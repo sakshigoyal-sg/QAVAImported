@@ -166,24 +166,37 @@ def audit_log(
 async def get_audit_log(
     user_id: Optional[int] = None,
     project_id: Optional[str] = None,
+    project_ids: Optional[list] = None,
     event_type: Optional[str] = None,
     resource_id: Optional[str] = None,
     limit: int = 200,
 ) -> list:
-    """Query the audit log. Supports filtering by user, project, event
-    type, and resource_id (added for Wave 3 Packet 1A — lets a caller query
-    by kb_entry_id or a backfill run_id directly instead of filtering
+    """Query the audit log. Supports filtering by user, project (single
+    project_id, or project_ids for an org-visibility IN-list — G1-1 Step 2),
+    event type, and resource_id (added for Wave 3 Packet 1A — lets a caller
+    query by kb_entry_id or a backfill run_id directly instead of filtering
     client-side). Callers that need tenant-scoped results MUST pass
-    project_id explicitly — this function applies whatever filter it's
-    given but does not itself decide what a caller is authorized to see
-    (matches the convention every other project-scoped read in this
-    codebase follows; the route layer is responsible for the actual
-    authorization check)."""
+    project_id/project_ids explicitly — this function applies whatever
+    filter it's given but does not itself decide what a caller is
+    authorized to see (matches the convention every other project-scoped
+    read in this codebase follows; the route layer is responsible for the
+    actual authorization check)."""
     clauses, params = [], []
     if user_id is not None:
         clauses.append("user_id = ?"); params.append(user_id)
     if project_id:
         clauses.append("project_id = ?"); params.append(project_id)
+    if project_ids is not None:
+        if project_ids:
+            placeholders = ",".join("?" * len(project_ids))
+            clauses.append(f"project_id IN ({placeholders})")
+            params.extend(project_ids)
+        else:
+            # Explicitly-empty visible-project list -> no project-scoped rows
+            # match; still allow a project_id-less (platform-level) row? No —
+            # per operating rule, a caller passing [] has zero visible
+            # projects, so nothing project-scoped is returned at all.
+            clauses.append("1 = 0")
     if event_type:
         clauses.append("event = ?"); params.append(event_type)
     if resource_id:

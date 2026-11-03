@@ -299,7 +299,8 @@ def generate_for_scope(
     try:
         from .knowledge_base import KnowledgeBase
         kb = KnowledgeBase()
-        hits = kb.retrieve_relevant_test_cases(query_text, module=detected_module, limit=6)
+        hits = kb.retrieve_relevant_test_cases(query_text, module=detected_module, limit=6,
+                                                caller_project_id=params.get("project_id"))
         kb_block = _build_similar_tc_context(_hydrate_kb_hits(hits))
     except Exception as e:
         logger.warning("[ChatTestGen] KB grounding lookup failed, generating unaided: %s", e)
@@ -340,6 +341,7 @@ def generate_without_inventory(
     test_type: Optional[str] = None,
     module_hint: str = "AUTO",
     allowed_providers: Optional[list] = None,
+    caller_project_id: Optional[str] = None,
 ) -> dict:
     """No document uploaded yet, but the user named a process/requirement
     directly in chat (e.g. "test cases for Order-to-Cash"). Two-tier lookup,
@@ -378,7 +380,8 @@ def generate_without_inventory(
 
     try:
         kb = KnowledgeBase()
-        hits = kb.retrieve_relevant_test_cases(query_text, module=module_hint, limit=10)
+        hits = kb.retrieve_relevant_test_cases(query_text, module=module_hint, limit=10,
+                                                caller_project_id=caller_project_id)
         if test_type:
             filtered = [h for h in hits if (h.get("test_type") or "").lower() == test_type.lower()]
             hits = filtered or hits

@@ -2025,18 +2025,24 @@ def _enforce_source_citations(items: list, fallback_release: str) -> list[dict]:
     return items
 
 
-def _find_existing_regression_tests(module_name: str, risk_area: str, limit: int = 3) -> list[dict]:
+def _find_existing_regression_tests(module_name: str, risk_area: str, limit: int = 3,
+                                      caller_project_id: Optional[str] = None) -> list[dict]:
     """Query the REAL test-case KB/library for coverage that already exists,
     before ever synthesizing a new test row. Previously this feature never
     called any of the KB's test-query functions at all — every regression
     recommendation was fabricated from module/AI-agent metadata alone, which
     directly contradicted "use the existing test library, don't build a
     separate test-generation engine." Fails open (empty list) on any error,
-    same fail-open pattern as every other KB lookup in this module."""
+    same fail-open pattern as every other KB lookup in this module.
+
+    G1-1 Step 1: caller_project_id scopes the lookup to this job's own
+    project (core/knowledge_base.py's tenant gate) — without it, only
+    global/infobeans-scoped KB content is visible, never another project's."""
     try:
         from core.knowledge_base import KnowledgeBase
         hits = KnowledgeBase().retrieve_relevant_test_cases(
-            f"{module_name} {risk_area}", module=module_name, limit=limit
+            f"{module_name} {risk_area}", module=module_name, limit=limit,
+            caller_project_id=caller_project_id,
         )
         return [h for h in hits if h.get("tc_name")]
     except Exception as e:
@@ -2049,6 +2055,7 @@ def _link_regression_to_findings(
     modules: list,
     ai_capabilities: list,
     existing_regression: list,
+    caller_project_id: Optional[str] = None,
 ) -> list[dict]:
     """
     Link High/Critical findings to regression coverage — query-first,
@@ -2078,7 +2085,8 @@ def _link_regression_to_findings(
                     continue
                 existing_areas.add(area.lower())
 
-                existing_hits = _find_existing_regression_tests(module_name, risk_area)
+                existing_hits = _find_existing_regression_tests(
+                    module_name, risk_area, caller_project_id=caller_project_id)
                 if existing_hits:
                     linked_regression.append({
                         "area": area,
@@ -2127,7 +2135,8 @@ def _link_regression_to_findings(
             continue
         existing_areas.add(area.lower())
 
-        existing_hits = _find_existing_regression_tests(ai_module, f"{agent_name} AI")
+        existing_hits = _find_existing_regression_tests(
+            ai_module, f"{agent_name} AI", caller_project_id=caller_project_id)
         if existing_hits:
             linked_regression.append({
                 "area": area,
@@ -3003,7 +3012,7 @@ def analyze_release_impact(
 
     # ── Step 8: Link regression tests to High/Critical findings ──────────────
     result["regression_test_areas"] = _link_regression_to_findings(
-        modules, ai_capabilities, regression
+        modules, ai_capabilities, regression, caller_project_id=params.get("project_id"),
     )
 
     # ── Step 9: Link actions to High/Critical findings ───────────────────────

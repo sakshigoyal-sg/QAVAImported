@@ -581,6 +581,48 @@ Fixed by separating two concepts that were previously conflated under `active_re
 
 ---
 
+## Tenant-Scope Enforcement (G1-1, 2026-11)
+
+Cross-tenant isolation for customer KB/test-case data, implemented in two steps:
+
+- **Step 1 (KB containment)** — `core/knowledge_base.py` entries and `kb_tc_index` rows
+  carry `project_id`/`scope_level`/`knowledge_tier`/`provenance_status`; read-time gates
+  (`_entry_in_scope`/`_row_in_scope`) exclude quarantined/cross-project content. All 1372
+  legacy KB files migrated to `provenance_status="quarantined"`
+  (`scripts/migrate_kb_legacy_quarantine.py`, one-time, already run).
+- **Step 2 (`core/scope_context.py`)** — `ScopeContext`/`resolve_scope(current_user,
+  requested_project_id)` is the one place a request's project claim (body field, stored
+  job.project_id, mesh payload key, workflow context key) gets verified against DB-recorded
+  visibility (`core.database.get_project_for_user`'s owner/org/super_admin rule — the same
+  one `_kg_for_user` already used) rather than trusted as-is. `ScopeDeniedError` on failure;
+  callers never fall back to unscoped. `visible_project_ids(current_user)` generalizes
+  `_kg_visible_project_ids`. Wired in at: chat-session creation (`POST
+  /api/test-chat/message`), `GET /api/audit` (now filters by the caller's visible projects —
+  `core.audit.get_audit_log`'s new `project_ids` IN-filter), `POST
+  /api/agents/mesh/dispatch` (every capability's payload `project_id`, not just
+  `PREDICT_REGRESSION`), `POST /api/v1/workflows/run` (context `project_id`), and
+  background-job mid-run revalidation (`app.py::_revalidate_job_scope`, called before each
+  job's main KB read/write phase in `run_generation_job`/`run_impact_job` — catches
+  membership revoked after job creation, not just at creation time). The KG test-case
+  semantic index (`core/tc_semantic_index.py`, ChromaDB `COLLECTION_KG_TC`) now carries
+  `project_id` metadata and `semantic_tc_search`'s `caller_project_id` filter (closes a Step 1
+  known gap).
+- **`core/repository_scope.py::require_scope()`** remains the separate "a query forgot to
+  pass any scope at all" guard (not yet called from any `core/database.py` site) — use
+  `resolve_scope()` to produce a legitimate scope value, `require_scope()` to guard a
+  repository-layer call with it.
+- **Known gap, stated not fixed**: `agent/memory.py`/`agent/redis_memory.py`'s AgentMemory
+  state has zero tenant scoping — confirmed no end-user-reachable route exposes it today (the
+  whole ManagerAgent/ReportAgent pipeline is CLI-only, `run_agent.py`), but any future mesh
+  capability reading it must gate with `core.scope_context` first. `project_members` table
+  (`core/database.py`) is defined but dead — org_id-based visibility is the real enforced
+  membership mechanism.
+- Tests: `tests/test_scope_context.py`, `tests/test_scope_context_routes.py`,
+  `tests/test_job_scope_revalidation.py`, `tests/test_tc_semantic_index_scoping.py`,
+  `tests/test_kb_tenant_scoping.py`.
+
+---
+
 ## Design System (InfoBeans)
 
 | Token | Value | Usage |

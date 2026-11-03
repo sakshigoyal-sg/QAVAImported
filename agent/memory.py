@@ -1,6 +1,23 @@
 """
 Agent persistent memory — JSON file backed, atomic writes.
 Stores: oracle_knowledge, quality_scores, improvement_history, agent_stats.
+
+G1-1 Step 2 note (2026-11-04): this whole state (and its Redis mirror,
+agent/redis_memory.py's push_state/pull_state) is a SINGLE global blob with
+no project/tenant scoping of any kind — quality_scores (keyed by job_id) and
+config_workbooks ({filename, module, parsed_at, summary}) could in principle
+carry customer-identifying content. Confirmed, not fixed this pass: nothing
+reachable by an end user (no app.py route, no mesh capability) ever reads
+this state back — the whole ManagerAgent/ReportAgent pipeline is CLI-only
+(run_agent.py), never imported by app.py. redis_memory.py's set_key/get_key
+helpers are unused dead code (grepped: zero callers) — the real surface is
+push_state/pull_state's single whole-state blob. Stated explicitly per
+CLAUDE.md's Definition of Done rather than left implicit: if a future mesh
+capability (e.g. GENERATE_REPORT, not currently registered to any agent) is
+ever wired to read this state, that capability's dispatch must gate it with
+core.scope_context before trusting a payload project_id, the same way
+COMPUTE_READINESS/PREDICT_REGRESSION do today — otherwise it becomes a live
+cross-tenant leak the moment it's reachable.
 """
 
 from __future__ import annotations

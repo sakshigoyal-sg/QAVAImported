@@ -118,8 +118,18 @@ class KnowledgeBase:
     # ── Save ──────────────────────────────────────────────────────────────────
 
     def _build_tg_entry(self, requirements: dict, test_data: dict, params: dict,
-                         job_stats: dict, tc_cap: int = 10, auto_verified: bool = False) -> dict:
-        """Build a test_generation KB entry dict (shared by direct save and review queue)."""
+                         job_stats: dict, tc_cap: int = 10, auto_verified: bool = False,
+                         project_id: Optional[str] = None) -> dict:
+        """Build a test_generation KB entry dict (shared by direct save and review queue).
+
+        G1-1 Step 1: project_id is stamped at creation when the caller has it
+        (see core/knowledge_base.py's callers in app.py/test_generator.py).
+        scope_level/knowledge_tier/provenance_status default to the smallest
+        safe values for a brand-new entry — "resolved" provenance because
+        this entry's origin is known right now, not because project_id is
+        necessarily non-null (see _entry_in_scope: a resolved entry with no
+        project_id simply never matches a scoped caller, fail-closed rather
+        than fail-open)."""
         kb_id = str(uuid.uuid4())
         module = (requirements.get("module") or params.get("module") or "Other").strip()
         release = (requirements.get("release") or params.get("oracle_release") or "AUTO").strip()
@@ -147,6 +157,12 @@ class KnowledgeBase:
             "entry_type": "test_generation",
             "created_at": _now_iso,
             "source": "auto_save",
+            # G1-1 Step 1 tenant-scope fields — see module docstring additions
+            # in find_match_for_requirement / _entry_in_scope / _row_in_scope.
+            "project_id": project_id,
+            "scope_level": "project",
+            "knowledge_tier": "private",
+            "provenance_status": "resolved",
             # P1 metadata fields
             "oracle_version": release,
             "confidence": self._compute_confidence(test_data),
@@ -257,7 +273,8 @@ class KnowledgeBase:
         try:
             from core.tc_semantic_index import upsert_tc_embeddings
             fresh = [tc for tc in all_tcs if tc.get("source") != "KB_REUSED"]
-            upsert_tc_embeddings(fresh, module, release, kb_entry_id=kb_id)
+            upsert_tc_embeddings(fresh, module, release, kb_entry_id=kb_id,
+                                 project_id=entry.get("project_id") or "")
         except Exception as _emb_err:
             logger.debug(f"KB incremental embedding skipped: {_emb_err}")
         # Full-detail index for match-engine reuse
@@ -267,6 +284,9 @@ class KnowledgeBase:
                 kb_id, module, release,
                 entry.get("meta", {}).get("process_name", ""),
                 all_tcs, entry.get("meta", {}).get("source_filename", ""),
+                project_id=entry.get("project_id"),
+                scope_level=entry.get("scope_level", "project"),
+                provenance_status=entry.get("provenance_status", "resolved"),
             )
         except Exception as _idx_err:
             logger.debug(f"KB TC indexing skipped: {_idx_err}")
@@ -287,7 +307,7 @@ class KnowledgeBase:
         return kb_id
 
     def save_test_generation(self, requirements: dict, test_data: dict, params: dict, job_stats: dict,
-                              auto_verified: bool = False) -> str:
+                              auto_verified: bool = False, project_id: Optional[str] = None) -> str:
         """Direct save — bypasses SME review. Used for trusted sources
         (verified imports, manual seeds). Generation jobs should use
         queue_for_review() instead.
@@ -297,7 +317,8 @@ class KnowledgeBase:
         away — only for explicit, human-requested bulk batches (e.g. a
         taxonomy gap-closing run the user asked to skip review for), never
         as a silent default."""
-        entry = self._build_tg_entry(requirements, test_data, params, job_stats, auto_verified=auto_verified)
+        entry = self._build_tg_entry(requirements, test_data, params, job_stats,
+                                      auto_verified=auto_verified, project_id=project_id)
         return self._activate_tg_entry(entry)
 
     def dedup_test_cases(self, test_cases: list, module: str) -> tuple:
@@ -368,7 +389,7 @@ class KnowledgeBase:
         return False
 
     def queue_for_review(self, requirements: dict, test_data: dict, params: dict,
-                          job_stats: dict) -> dict:
+                          job_stats: dict, project_id: Optional[str] = None) -> dict:
         """
         Queue generated test cases for SME approval instead of writing them
         straight into the live KB. Dedup runs first: cases that already exist
@@ -388,7 +409,8 @@ class KnowledgeBase:
             return {"kb_id": "", "queued": 0, "duplicates_skipped": len(duplicates)}
 
         queued_data = {**test_data, "test_cases": unique}
-        entry = self._build_tg_entry(requirements, queued_data, params, job_stats, tc_cap=0)
+        entry = self._build_tg_entry(requirements, queued_data, params, job_stats, tc_cap=0,
+                                      project_id=project_id)
         entry["source"] = "pending_review"
         entry["review_status"] = "pending"
         entry["duplicates_skipped"] = len(duplicates)
@@ -402,7 +424,8 @@ class KnowledgeBase:
         return {"kb_id": entry["kb_id"], "queued": len(unique),
                 "duplicates_skipped": len(duplicates)}
 
-    def save_impact_analysis(self, impact_data: dict, params: dict, job_stats: dict) -> str:
+    def save_impact_analysis(self, impact_data: dict, params: dict, job_stats: dict,
+                              project_id: Optional[str] = None) -> str:
         kb_id = str(uuid.uuid4())
         module = (params.get("module") or "All").strip()
         release = (params.get("oracle_release") or impact_data.get("release_version") or "AUTO").strip()
@@ -425,6 +448,11 @@ class KnowledgeBase:
             "entry_type": "impact_analysis",
             "created_at": _now_ia,
             "source": "auto_save",
+            # G1-1 Step 1 tenant-scope fields
+            "project_id": project_id,
+            "scope_level": "project",
+            "knowledge_tier": "private",
+            "provenance_status": "resolved",
             # P1 metadata fields
             "oracle_version": release,
             "confidence": 0.85,
@@ -464,7 +492,8 @@ class KnowledgeBase:
         logger.info(f"KB saved impact_analysis {kb_id[:8]} ({module}/{release})")
         return kb_id
 
-    def save_video_analysis(self, test_case: dict, params: dict, job_stats: dict) -> str:
+    def save_video_analysis(self, test_case: dict, params: dict, job_stats: dict,
+                             project_id: Optional[str] = None) -> str:
         kb_id = str(uuid.uuid4())
         module = (test_case.get("oracle_module") or params.get("module") or "Other").strip()
         process = (test_case.get("process_name") or "").strip()
@@ -485,6 +514,11 @@ class KnowledgeBase:
             "entry_type": "video_analysis",
             "created_at": datetime.now(timezone.utc).isoformat(),
             "source": "auto_save",
+            # G1-1 Step 1 tenant-scope fields
+            "project_id": project_id,
+            "scope_level": "project",
+            "knowledge_tier": "private",
+            "provenance_status": "resolved",
             "meta": {
                 "module": module,
                 "process_name": process,
@@ -530,6 +564,34 @@ class KnowledgeBase:
                 logger.warning(f"KB: skipping corrupt file {f.name}: {e}")
         return entries
 
+    # ── G1-1 Step 1: tenant-scope gate ──────────────────────────────────────
+    # Two parallel helpers because few-shot content comes from two different
+    # stores: JSON KB entry files (_entry_in_scope) and the kb_tc_index SQL
+    # table (_row_in_scope, columns kb_project_id/kb_scope_level/
+    # kb_provenance_status — see core/database.py::index_test_cases_sync).
+    # Both apply the same rule, approved in G1-1_architecture_decision_v3.md
+    # §2/§3: quarantine always wins; global/infobeans is always visible;
+    # project/customer scope requires an EXACT project_id match, and a
+    # caller with no project context at all sees neither (fail-closed, not
+    # fail-open) — this is deliberately narrower than the full retrieval
+    # matrix (no customer_sharing_enabled yet; that's a later step).
+
+    def _entry_in_scope(self, entry: dict, caller_project_id: Optional[str]) -> bool:
+        if entry.get("provenance_status", "quarantined") == "quarantined":
+            return False
+        level = entry.get("scope_level", "project")
+        if level in ("global", "infobeans"):
+            return True
+        return bool(caller_project_id) and entry.get("project_id") == caller_project_id
+
+    def _row_in_scope(self, row: dict, caller_project_id: Optional[str]) -> bool:
+        if row.get("kb_provenance_status", "quarantined") == "quarantined":
+            return False
+        level = row.get("kb_scope_level", "project")
+        if level in ("global", "infobeans"):
+            return True
+        return bool(caller_project_id) and row.get("kb_project_id") == caller_project_id
+
     def _score(self, entry: dict, module: str, release: str, extra_keywords: list) -> int:
         score = 0
         meta = entry.get("meta", {})
@@ -543,30 +605,44 @@ class KnowledgeBase:
                 score += 5
         return min(score, 100)
 
-    def retrieve_video_examples(self, module: str, max_results: int = MAX_EXAMPLES) -> list:
+    def retrieve_video_examples(self, module: str, max_results: int = MAX_EXAMPLES,
+                                 caller_project_id: Optional[str] = None) -> list:
         extra = MODULE_KEYWORDS.get(module.lower(), [])
-        return self._retrieve("video_analysis", module, "", extra, max_results)
+        return self._retrieve("video_analysis", module, "", extra, max_results, caller_project_id)
 
-    def _retrieve(self, entry_type: str, module: str, release: str, extra_keywords: list, max_results: int) -> list:
+    def _retrieve(self, entry_type: str, module: str, release: str, extra_keywords: list, max_results: int,
+                   caller_project_id: Optional[str] = None) -> list:
         entries = self._load_all(entry_type)
+        entries = [e for e in entries if self._entry_in_scope(e, caller_project_id)]
         scored = [(self._score(e, module, release, extra_keywords), e) for e in entries]
         scored.sort(key=lambda x: x[0], reverse=True)
         return [e for score, e in scored if score > 0][:max_results]
 
-    def retrieve_test_examples(self, module: str, release: str, doc_type: str = "", max_results: int = MAX_EXAMPLES) -> list:
+    def retrieve_test_examples(self, module: str, release: str, doc_type: str = "", max_results: int = MAX_EXAMPLES,
+                                caller_project_id: Optional[str] = None) -> list:
         extra = MODULE_KEYWORDS.get(module.lower(), []) + ([doc_type.lower()] if doc_type else [])
-        return self._retrieve("test_generation", module, release, extra, max_results)
+        return self._retrieve("test_generation", module, release, extra, max_results, caller_project_id)
 
-    def retrieve_impact_examples(self, module: str, release: str, max_results: int = MAX_EXAMPLES) -> list:
+    def retrieve_impact_examples(self, module: str, release: str, max_results: int = MAX_EXAMPLES,
+                                  caller_project_id: Optional[str] = None) -> list:
         extra = MODULE_KEYWORDS.get(module.lower(), [])
-        return self._retrieve("impact_analysis", module, release, extra, max_results)
+        return self._retrieve("impact_analysis", module, release, extra, max_results, caller_project_id)
 
-    def retrieve_relevant_test_cases(self, query_text: str, module: str = "", limit: int = 10) -> list:
+    def retrieve_relevant_test_cases(self, query_text: str, module: str = "", limit: int = 10,
+                                      caller_project_id: Optional[str] = None) -> list:
         """Search for test cases most relevant to query_text.
 
         Primary: semantic vector search over the KG test-case index (RAG).
         Fallback: keyword scoring over the per-TC SQLite index.
-        Returns list of individual TC dicts (not KB entry dicts)."""
+        Returns list of individual TC dicts (not KB entry dicts).
+
+        G1-1 Step 2: the semantic branch below is now tenant-scoped — the
+        Chroma vector metadata carries project_id (core/tc_semantic_index.py),
+        closing the Step 1 known gap on this path. A caller passing no
+        caller_project_id still gets the prior unscoped behavior (existing
+        callers not yet threaded through), but every caller in this codebase
+        that reaches this method already passes caller_project_id (test_generator,
+        chat_test_generator, impact_analyzer)."""
         # ── Semantic (vector) retrieval first ──────────────────────────────────
         try:
             from core.tc_semantic_index import semantic_tc_search, get_index_stats
@@ -575,6 +651,7 @@ class KnowledgeBase:
                     query_text, limit=limit,
                     module=module if module not in ("AUTO", "All", "Other", "") else None,
                     min_similarity=0.35,
+                    caller_project_id=caller_project_id,
                 )
                 if hits:
                     return [{
@@ -591,7 +668,8 @@ class KnowledgeBase:
         # ── Keyword fallback ───────────────────────────────────────────────────
         try:
             import core.database as _db
-            return _db.search_test_cases_sync(query_text, module, limit)
+            rows = _db.search_test_cases_sync(query_text, module, limit)
+            return [r for r in rows if self._row_in_scope(r, caller_project_id)]
         except Exception as e:
             logger.warning(f"KB TC retrieval failed: {e}")
             return []
@@ -710,10 +788,17 @@ class KnowledgeBase:
 
     def find_match_for_requirement(self, fr_description: str, module: str = "",
                                     process_name: str = "",
-                                    current_business_context_values: list = None) -> dict:
+                                    current_business_context_values: list = None,
+                                    caller_project_id: Optional[str] = None) -> dict:
         """
         Decide whether an existing test case can cover a requirement before
         calling AI at all.
+
+        G1-1 Step 1: caller_project_id gates both the semantic-search result
+        and the keyword fallback against the candidate's own kb_tc_index
+        scope columns (_row_in_scope) — an out-of-scope candidate is treated
+        exactly like "nothing indexed" (falls through to the next tier, and
+        ultimately to "generate"), never returned as a reuse/modify match.
 
         Returns {"match_type": "reuse"|"modify"|"generate", "tc": dict|None,
                   "score": float, "kb_reuse_mode": str}
@@ -743,11 +828,14 @@ class KnowledgeBase:
             from core.tc_semantic_index import semantic_tc_search, get_index_stats
             if get_index_stats().get("indexed_test_cases", 0) > 0:
                 hits = semantic_tc_search(query, limit=3, module=mod_filter,
-                                           min_similarity=self.MODIFY_THRESHOLD)
+                                           min_similarity=self.MODIFY_THRESHOLD,
+                                           caller_project_id=caller_project_id)
                 if hits:
                     top = hits[0]
                     import core.database as _db
                     full = _db.get_full_tc_by_name_sync(top["tc_name"], top.get("module", module))
+                    if full and not self._row_in_scope(full, caller_project_id):
+                        full = None
                     score = top["score"]
                     if full:
                         fr_leaves = self._taxonomy_l3_leaves(query)
@@ -774,6 +862,8 @@ class KnowledgeBase:
             import core.database as _db
             rows = _db.search_test_cases_sync(query, module, limit=3)
             for row in rows:
+                if not self._row_in_scope(row, caller_project_id):
+                    continue
                 if not mod_filter or row.get("module", "") == mod_filter:
                     return {"match_type": "modify", "tc": row, "score": 0.5,
                             "kb_reuse_mode": "ADAPT_TO_IMPLEMENTATION"}
@@ -784,7 +874,8 @@ class KnowledgeBase:
 
     def find_matches_for_requirements(self, requirements: list, module: str = "",
                                        process_name: str = "",
-                                       current_business_context_values: list = None) -> dict:
+                                       current_business_context_values: list = None,
+                                       caller_project_id: Optional[str] = None) -> dict:
         """Batch version of find_match_for_requirement, keyed by FR id."""
         matches = {}
         for fr in requirements:
@@ -794,6 +885,7 @@ class KnowledgeBase:
             matches[fr_id] = self.find_match_for_requirement(
                 fr.get("description", ""), module, process_name,
                 current_business_context_values=current_business_context_values,
+                caller_project_id=caller_project_id,
             )
         return matches
 
@@ -866,7 +958,8 @@ class KnowledgeBase:
         }
 
     def save_training_upload(self, training_type: str, module: str, filename: str,
-                              test_cases: list, process_text: str, keywords: list) -> str:
+                              test_cases: list, process_text: str, keywords: list,
+                              project_id: Optional[str] = None) -> str:
         """Save an uploaded training file (test cases or business process doc) to KB."""
         kb_id = str(uuid.uuid4())
         safe_module = module.replace(" ", "_")[:20]
@@ -877,6 +970,11 @@ class KnowledgeBase:
             "training_type": training_type,          # "test_cases" | "business_process"
             "created_at": datetime.now(timezone.utc).isoformat(),
             "source": "user_upload",
+            # G1-1 Step 1 tenant-scope fields
+            "project_id": project_id,
+            "scope_level": "project",
+            "knowledge_tier": "private",
+            "provenance_status": "resolved",
             "meta": {
                 "module": module,
                 "source_filename": filename,
@@ -900,7 +998,8 @@ class KnowledgeBase:
             try:
                 import core.database as _db
                 indexed = _db.index_test_cases_sync(
-                    kb_id, module, "", "", test_cases, filename
+                    kb_id, module, "", "", test_cases, filename,
+                    project_id=project_id, scope_level="project", provenance_status="resolved",
                 )
                 logger.info(f"KB indexed {indexed} individual test cases for {kb_id[:8]}")
             except Exception as _idx_err:
@@ -908,7 +1007,7 @@ class KnowledgeBase:
         logger.info(f"KB saved training/{training_type} {kb_id[:8]} ({module}, {len(test_cases)} TCs)")
         return kb_id
 
-    def save_smart_upload(self, analysis: dict) -> str:
+    def save_smart_upload(self, analysis: dict, project_id: Optional[str] = None) -> str:
         """Save the result of DocumentMemoryAgent.analyze_document() to the training KB."""
         kb_id = str(uuid.uuid4())
         module = analysis.get("module", "General")
@@ -926,6 +1025,11 @@ class KnowledgeBase:
             "oracle_version": oracle_release,
             "confidence": 0.85,
             "verified_by_human": False,
+            # G1-1 Step 1 tenant-scope fields
+            "project_id": project_id,
+            "scope_level": "project",
+            "knowledge_tier": "private",
+            "provenance_status": "resolved",
             "meta": {
                 "module": module,
                 "oracle_release": oracle_release,
@@ -962,7 +1066,10 @@ class KnowledgeBase:
         if test_cases:
             try:
                 import core.database as _db
-                indexed = _db.index_test_cases_sync(kb_id, module, oracle_release, "", test_cases, analysis.get("filename", ""))
+                indexed = _db.index_test_cases_sync(
+                    kb_id, module, oracle_release, "", test_cases, analysis.get("filename", ""),
+                    project_id=project_id, scope_level="project", provenance_status="resolved",
+                )
                 logger.info(f"KB smart-upload indexed {indexed} TCs for {kb_id[:8]}")
             except Exception as _idx_err:
                 logger.warning(f"KB smart-upload TC indexing failed: {_idx_err}")
@@ -1024,6 +1131,12 @@ class KnowledgeBase:
                     "source_filename": entry.get("meta", {}).get("source_filename", ""),
                     "tc_count":    len(entry.get("test_cases", [])),
                     "duplicates_skipped": entry.get("duplicates_skipped", 0),
+                    # G1-1 Step 1 — surfaced for SME visibility; promotion of
+                    # scope_level beyond "project" has no write path yet.
+                    "project_id":        entry.get("project_id"),
+                    "scope_level":       entry.get("scope_level", "project"),
+                    "knowledge_tier":    entry.get("knowledge_tier", "private"),
+                    "provenance_status": entry.get("provenance_status", "resolved"),
                 }
                 if include_cases:
                     item["test_cases"] = entry.get("test_cases", [])
@@ -1033,14 +1146,29 @@ class KnowledgeBase:
         queue.sort(key=lambda e: e.get("created_at", ""), reverse=True)
         return queue
 
+    _VALID_KNOWLEDGE_TIERS = ("private", "candidate", "approved")
+
     def approve_entry(self, kb_id: str, reviewer_id: int, notes: str = "",
-                       approved_tc_names: list = None) -> bool:
+                       approved_tc_names: list = None,
+                       knowledge_tier: Optional[str] = None) -> bool:
         """
         Approve an entry. For queued (pending) entries: promote into the live KB —
         write to test_generation/, seed the KG, index full detail, embed for
         matching. approved_tc_names lets the SME approve a subset of cases.
         For already-live legacy entries: mark verified in place.
+
+        G1-1 Step 1: knowledge_tier, when passed, lets the SME promote
+        private -> candidate -> approved on this (and only this) approval
+        call — a separate decision from verified_by_human/confidence. This
+        does NOT touch scope_level: promoting beyond "project" scope has no
+        write path in Step 1 (that's the two-step customer/global promotion
+        workflow from a later step, kept deliberately separate per the
+        user's safeguard that permission approval and content approval must
+        never be conflated).
         """
+        if knowledge_tier is not None and knowledge_tier not in self._VALID_KNOWLEDGE_TIERS:
+            logger.warning("KB %s approve: invalid knowledge_tier %r ignored", kb_id[:8], knowledge_tier)
+            knowledge_tier = None
         try:
             from core.audit import audit_log, AuditEvent
         except ImportError:
@@ -1097,6 +1225,8 @@ class KnowledgeBase:
                 data["review_notes"] = notes
                 data["reviewed_by"]  = reviewer_id
                 data["reviewed_at"]  = datetime.now(timezone.utc).isoformat()
+                if knowledge_tier is not None:
+                    data["knowledge_tier"] = knowledge_tier
                 data["summary"]["test_cases_count"] = len(data["test_cases"])
                 try:
                     self._activate_tg_entry(data, actor=reviewer_id)
@@ -1137,6 +1267,8 @@ class KnowledgeBase:
                     data["review_notes"] = notes
                     data["reviewed_by"]  = reviewer_id
                     data["reviewed_at"]  = datetime.now(timezone.utc).isoformat()
+                    if knowledge_tier is not None:
+                        data["knowledge_tier"] = knowledge_tier
                     try:
                         f.write_text(json.dumps(data, indent=2, default=str))
                     except Exception as _write_err:

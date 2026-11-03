@@ -43,6 +43,7 @@ import core.database as _db
 from core.auth import get_current_user, hash_password, verify_password, create_access_token, burn_password_check
 import core.auth_store as _auth_store
 from core.rbac import Permission, require_permission, require_privileged, is_privileged_user
+from core.scope_context import ScopeDeniedError, resolve_scope, visible_project_ids
 from core.settings import settings
 
 from core.document_parser import parse_document
@@ -240,6 +241,24 @@ def _job_log(job: Job, message: str, level: str = "info"):
     job.log.append({"ts": time.time(), "level": level, "message": message})
     if len(job.log) > _JOB_LOG_CAP:
         del job.log[: len(job.log) - _JOB_LOG_CAP]
+
+
+async def _revalidate_job_scope(job: Job, user_id: int) -> None:
+    """G1-1 Step 2 — re-check, right before a background job's next
+    sensitive KB/DB read-or-write phase, that the job's owning user can
+    still see its project. Catches revocation that happened mid-job (e.g.
+    project membership/org changed after the job started) — job creation
+    alone only proves scope held at that instant. No-op if the job carries
+    no project_id (nothing project-scoped to re-check). Raises
+    ScopeDeniedError to abort the job on failure; callers must let this
+    propagate into the job's own try/except (which marks it FAILED), never
+    log-and-continue past it."""
+    if not job.project_id:
+        return
+    user = await _db.get_user_by_id(user_id)
+    if user is None:
+        raise ScopeDeniedError(f"job owner user_id={user_id} no longer exists")
+    await resolve_scope(user, job.project_id)
 
 
 def _update_job(job: Job, status: JobStatus, progress: int, message: str):
@@ -696,6 +715,10 @@ async def run_generation_job(job_id: str, file_path: str, params: dict, user_id:
         _update_job(job, JobStatus.ANALYZING, 55, msg)
 
         # ── Step 5: Generate test cases (KB-first approach) ──
+        # G1-1 Step 2 — revalidate scope right before the job's main KB
+        # read/write phase (KB retrieval below, KB save at job completion),
+        # not just at job creation.
+        await _revalidate_job_scope(job, user_id)
         _update_job(job, JobStatus.GENERATING, 58, "Checking internal knowledge base for existing test cases...")
         kb_examples = []
         similar_tcs = []
@@ -1028,7 +1051,8 @@ async def run_generation_job(job_id: str, file_path: str, params: dict, user_id:
         # the live KB. Dedup runs inside queue_for_review — cases matching an
         # existing KB case are dropped. KB entry/KG/index happen on approval.
         try:
-            rq = await asyncio.to_thread(kb.queue_for_review, requirements, test_data, params, job.stats)
+            rq = await asyncio.to_thread(kb.queue_for_review, requirements, test_data, params, job.stats,
+                                          project_id=params.get("project_id"))
             if rq.get("queued"):
                 job.stats["review_queued"] = rq["queued"]
                 job.stats["duplicates_skipped"] = rq.get("duplicates_skipped", 0)
@@ -1089,11 +1113,16 @@ async def run_impact_job(job_id: str, release_text: str, params: dict, user_id: 
         client = await asyncio.to_thread(create_ai_client, provider, api_key)
 
         # ── Step 2: Analyze release impact ──
+        # G1-1 Step 2 — revalidate scope right before the job's main KB
+        # read/write phase (KB retrieval below, KB save at job completion),
+        # not just at job creation.
+        await _revalidate_job_scope(job, user_id)
         _update_job(job, JobStatus.ANALYZING, 30, "Analyzing release notes...")
         kb_impact_examples = []
         try:
             kb_impact_examples = await asyncio.to_thread(
-                kb.retrieve_impact_examples, params.get("module", "All"), params.get("oracle_release", "AUTO")
+                kb.retrieve_impact_examples, params.get("module", "All"), params.get("oracle_release", "AUTO"),
+                caller_project_id=params.get("project_id"),
             )
             if kb_impact_examples:
                 logger.info(f"[Job {job_id[:8]}] Injecting {len(kb_impact_examples)} KB impact examples")
@@ -1179,7 +1208,8 @@ async def run_impact_job(job_id: str, release_text: str, params: dict, user_id: 
             except Exception as _link_err:
                 logger.warning(f"[Job {job_id[:8]}] Release-assurance linkage skipped: {_link_err}")
         try:
-            await asyncio.to_thread(kb.save_impact_analysis, impact_data, params, job.stats)
+            await asyncio.to_thread(kb.save_impact_analysis, impact_data, params, job.stats,
+                                     project_id=params.get("project_id"))
         except Exception as _kb_err:
             logger.warning(f"[Job {job_id[:8]}] KB save skipped: {_kb_err}")
         # 2026-07-30 — same cross-machine diagnostics file the test-generation
@@ -1255,7 +1285,8 @@ async def run_video_job(job_id: str, file_path: str, params: dict, user_id: int 
             "elapsed_seconds": round(elapsed, 1),
         }
         try:
-            await asyncio.to_thread(kb.save_video_analysis, test_case, params, job.stats)
+            await asyncio.to_thread(kb.save_video_analysis, test_case, params, job.stats,
+                                     project_id=params.get("project_id"))
         except Exception as _kb_err:
             logger.warning(f"[Job {job_id[:8]}] Video KB save skipped: {_kb_err}")
         # Knowledge-graph ingestion: additive, best-effort — same posture as the
@@ -2259,6 +2290,16 @@ class WorkflowRunRequest(BaseModel):
 @app.post("/api/v1/workflows/run")
 async def run_workflow(req: WorkflowRunRequest, _user=Depends(get_current_user)):
     """Execute a named workflow. Existing APIs unchanged. Auth required."""
+    # G1-1 Step 2 — req.context is a fully client-supplied dict merged
+    # straight into the workflow's execution context with no validation;
+    # any task node reading a project_id out of it today would be trusting
+    # an unverified claim. Verify it up front, before any task runs, rather
+    # than leaving each task author to remember to check it themselves.
+    if req.context.get("project_id"):
+        try:
+            await resolve_scope(_user, req.context["project_id"])
+        except ScopeDeniedError:
+            raise HTTPException(status_code=404, detail="Project not found.")
     try:
         from orchestration.workflow_engine import WorkflowEngine
         from orchestration.workflow_loader import load_workflow
@@ -2493,6 +2534,10 @@ async def upload_document(
         "user_id": current_user["id"],
         "client_name": client_name.strip(),
         "project_context": project_context.strip(),
+        # G1-1 Step 1 — lets core/test_generator.py's KB match engine scope
+        # few-shot retrieval to this project instead of seeing every tenant's
+        # KB content (see core/knowledge_base.py::find_matches_for_requirements).
+        "project_id": project_id,
     }
 
     job = Job(job_id=job_id, job_type=JobType.TEST_GENERATION, params=_safe_params(params), project_id=project_id)
@@ -2717,6 +2762,8 @@ async def upload_video(
         "max_frames": max_frames,
         "filename": file.filename,
         "user_id": current_user["id"],
+        # G1-1 Step 1 — see /upload's identical params["project_id"] comment.
+        "project_id": project_id,
     }
 
     job = Job(job_id=job_id, job_type=JobType.VIDEO_ANALYSIS, params=_safe_params(params), project_id=project_id)
@@ -3367,7 +3414,8 @@ async def run_retry_failed_job(job_id: str, failed_frs: list, params: dict, user
                 "merged_into_original": bool(merged_paths),
             }
             try:
-                rq = await asyncio.to_thread(kb.queue_for_review, requirements, test_data, attempt_params, job.stats)
+                rq = await asyncio.to_thread(kb.queue_for_review, requirements, test_data, attempt_params, job.stats,
+                                              project_id=attempt_params.get("project_id"))
                 if rq.get("queued"):
                     job.stats["review_queued"] = rq["queued"]
             except Exception as _kb_err:
@@ -3562,7 +3610,8 @@ async def run_process_map_generate_job(job_id: str, source_job_id: str, fr_ids: 
                 "fr_ids": fr_ids,
             }
             try:
-                rq = await asyncio.to_thread(kb.queue_for_review, scoped_requirements, test_data, attempt_params, job.stats)
+                rq = await asyncio.to_thread(kb.queue_for_review, scoped_requirements, test_data, attempt_params, job.stats,
+                                              project_id=attempt_params.get("project_id"))
                 if rq.get("queued"):
                     job.stats["review_queued"] = rq["queued"]
                     job.stats["duplicates_skipped"] = rq.get("duplicates_skipped", 0)
@@ -5107,7 +5156,8 @@ async def run_scenario_job(job_id: str, params: dict, user_id: int = 0):
                      "detected_module": module, "source": "scenario_builder"}
         # SME review gate: queue new cases for approval; dedup inside
         try:
-            rq = await asyncio.to_thread(kb.queue_for_review, requirements, test_data, params, job.stats)
+            rq = await asyncio.to_thread(kb.queue_for_review, requirements, test_data, params, job.stats,
+                                          project_id=params.get("project_id"))
             if rq.get("queued"):
                 job.stats["review_queued"] = rq["queued"]
                 job.stats["duplicates_skipped"] = rq.get("duplicates_skipped", 0)
@@ -5226,7 +5276,8 @@ async def run_generation_from_release_job(job_id: str, params: dict, impact_cont
                      "oracle_release": oracle_release, "detected_module": module, "source": "release_knowledge"}
         # SME review gate: queue new cases for approval; dedup inside
         try:
-            rq = await asyncio.to_thread(kb.queue_for_review, requirements, test_data, params, job.stats)
+            rq = await asyncio.to_thread(kb.queue_for_review, requirements, test_data, params, job.stats,
+                                          project_id=params.get("project_id"))
             if rq.get("queued"):
                 job.stats["review_queued"] = rq["queued"]
                 job.stats["duplicates_skipped"] = rq.get("duplicates_skipped", 0)
@@ -8217,14 +8268,28 @@ async def test_chat_message(
     inventory + history, dispatch to scoped generation / export / a plain
     reply, save and return the assistant's response."""
     if body.session_id:
-        await _get_session_or_404(body.session_id, current_user["id"])
+        session = await _get_session_or_404(body.session_id, current_user["id"])
         session_id = body.session_id
     else:
+        # G1-1 Step 2 — body.project_id is a client-supplied claim; verify it
+        # against this user's actual DB-recorded project visibility before a
+        # session is ever created carrying it (previously trusted as-is, so
+        # a user could create a session claiming a project_id they cannot
+        # see, and every downstream KB-scoped read in this session would
+        # then be scoped to that unverified project).
+        if body.project_id:
+            try:
+                await resolve_scope(current_user, body.project_id)
+            except ScopeDeniedError:
+                raise HTTPException(status_code=404, detail="Project not found.")
         session = await _db.create_chat_session(
             user_id=current_user["id"], project_id=body.project_id,
             title=body.message[:60], session_type="test_gen",
         )
         session_id = session["id"]
+    # G1-1 Step 1 — scopes KB few-shot grounding below to this session's own
+    # project instead of the whole KB (core/knowledge_base.py's tenant gate).
+    _chat_project_id = session.get("project_id")
 
     await _db.save_chat_message(session_id=session_id, role="user", content=body.message, user_role="user")
 
@@ -8276,6 +8341,7 @@ async def test_chat_message(
                         c, p, m, body.message,
                         test_type=intent.get("test_type"),
                         allowed_providers=_TEST_CHAT_PROVIDERS,
+                        caller_project_id=_chat_project_id,
                     )
                 )
                 tcs = result.get("tcs", [])
@@ -8303,7 +8369,7 @@ async def test_chat_message(
                 from core.chat_test_generator import generate_for_scope
                 result = await _test_chat_generate_with_fallback(
                     lambda c, p, m: generate_for_scope(
-                        c, p, m, inventory, {},
+                        c, p, m, inventory, {"project_id": _chat_project_id},
                         process_id=intent.get("process_id"),
                         fr_ids=intent.get("fr_ids") or None,
                         test_type=intent.get("test_type"),
@@ -8372,7 +8438,7 @@ async def test_chat_export(
     cases have). Word/JSON available via ?format=. Also queues the working
     set for SME review — generated-but-unreviewed chat cases must go through
     the same gate as the batch flow (queue_for_review), never save_direct."""
-    await _get_session_or_404(session_id, current_user["id"])
+    _tc_session = await _get_session_or_404(session_id, current_user["id"])
     working_set = await _test_chat_get_working_set(session_id)
     if not working_set:
         raise HTTPException(400, "No test cases generated in this session yet.")
@@ -8409,7 +8475,8 @@ async def test_chat_export(
     kb = KnowledgeBase()
     stats = {"source": "test_chat", "chunks_attempted": len(working_set), "chunks_failed": 0}
     try:
-        rq = await asyncio.to_thread(kb.queue_for_review, requirements, test_data, params, stats)
+        rq = await asyncio.to_thread(kb.queue_for_review, requirements, test_data, params, stats,
+                                      project_id=_tc_session.get("project_id"))
         logger.info("[TestChat] Session %s: %d cases queued for SME review (%d duplicates skipped)",
                     session_id, rq.get("queued", 0), rq.get("duplicates_skipped", 0))
     except Exception as exc:
@@ -8819,14 +8886,31 @@ async def get_audit_trail(
     limit: int = 100,
     current_user: dict = Depends(get_current_user),
 ):
-    """Query the immutable audit log (org_admin or super_admin only)."""
+    """Query the immutable audit log (org_admin or super_admin only).
+
+    G1-1 Step 2: previously any org_admin could read the ENTIRE platform's
+    audit log across every tenant/org (no project/org filter was ever
+    applied here, despite audit_log rows carrying project_id). Fixed by
+    scoping non-privileged callers to their DB-recorded visible projects
+    (core.scope_context.visible_project_ids — the same org-visibility rule
+    get_project_for_user/get_visible_projects already enforce elsewhere),
+    never a caller-supplied project filter. Privileged users (super_admin,
+    CORE_ACCOUNTS) keep the unrestricted platform-wide view.
+
+    Known, accepted narrowing: a non-privileged org_admin now sees ONLY
+    project-scoped rows (project_id in their visible set) — platform-level
+    events with no project_id (e.g. login/logout) are no longer returned to
+    them, since audit_log has no org_id column to filter those by instead.
+    Fail-closed is preferred over leaking another org's platform events."""
     from core.rbac import require_permission, Permission, has_permission
     from core.audit import get_audit_log
 
     if not has_permission(current_user, Permission.VIEW_AUDIT):
         raise HTTPException(status_code=403, detail="Insufficient permissions — VIEW_AUDIT required")
 
+    project_ids = await visible_project_ids(current_user)  # None = unrestricted (privileged)
     entries = await get_audit_log(
+        project_ids=project_ids,
         event_type=event_type or None,
         limit=min(limit, 500),
     )
@@ -11017,6 +11101,7 @@ async def scenario_coverage_analysis(
                 scenario, limit=20,
                 module=module_filter if module_filter else None,
                 min_similarity=SEM_FLOOR,
+                caller_project_id=visible,
             )
             scored = [{
                 "tc_name":  r["tc_name"],
@@ -11779,7 +11864,14 @@ async def run_taxonomy_gap_job(job_id: str, mode: str, l0: str, count: int, para
                 "detected_module": l0, "detected_release": "AUTO", "mode": mode,
             }
             try:
-                rq = await asyncio.to_thread(kb.queue_for_review, requirements, test_data, params, job.stats)
+                # G1-1 Step 1 known gap: this job (L3 taxonomy-gap closer) has
+                # no project context anywhere in its call chain today —
+                # project_id is always None here, so entries land scoped to
+                # "project" with no project_id (fail-closed: invisible to
+                # every project-scoped caller until a later step gives this
+                # flow real project context, never silently global).
+                rq = await asyncio.to_thread(kb.queue_for_review, requirements, test_data, params, job.stats,
+                                              project_id=params.get("project_id"))
                 if rq.get("queued"):
                     job.stats["review_queued"] = rq["queued"]
                     job.stats["duplicates_skipped"] = rq.get("duplicates_skipped", 0)
@@ -11958,6 +12050,18 @@ async def mesh_dispatch(
         # through and risking a str-vs-int mismatch against KG project_id
         # columns, which are stored/compared as strings.
         body["payload"] = {**validated.model_dump(), "project_id": str(validated.project_id)}
+    elif (body.get("payload") or {}).get("project_id"):
+        # G1-1 Step 2 — generalizes the PREDICT_REGRESSION fix above to every
+        # other mesh capability: this route is reachable by any authenticated
+        # (privileged) user with an arbitrary payload, and until now every
+        # capability OTHER than PREDICT_REGRESSION trusted payload.project_id
+        # unchecked — exactly the "same class of gap" the comment above
+        # already called out. Verify it resolves to a project this caller can
+        # actually see before the mesh ever dispatches on it.
+        try:
+            await resolve_scope(current_user, body["payload"]["project_id"])
+        except ScopeDeniedError:
+            raise HTTPException(status_code=404, detail="Project not found.")
 
     mesh = get_default_mesh()
     msg  = AgentMessage(

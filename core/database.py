@@ -2621,6 +2621,33 @@ def init_kb_index() -> None:
         conn.commit()
     except Exception:
         pass
+    # G1-1 Step 1 — tenant-scope columns, additive and orthogonal to
+    # eligibility_status above (same relationship as content_class below:
+    # eligibility governs review-approval state, these columns govern WHICH
+    # project/customer/global tier the row belongs to). DEFAULT
+    # 'quarantined' is deliberate fail-closed: every row indexed before this
+    # migration has no real project provenance (confirmed in the G1-1 audit
+    # — zero existing KB entries carry project_id), so it must never surface
+    # as project/customer-scoped content for ANY caller until a human
+    # migration explicitly reclassifies it. New rows (post Step 1) are
+    # stamped explicitly by index_test_cases_sync's own parameters instead
+    # of relying on this column default. Columns are prefixed kb_ to stay
+    # unambiguous next to any other project-shaped column added later.
+    try:
+        conn.execute("ALTER TABLE kb_tc_index ADD COLUMN kb_project_id TEXT")
+        conn.commit()
+    except Exception:
+        pass
+    try:
+        conn.execute("ALTER TABLE kb_tc_index ADD COLUMN kb_scope_level TEXT NOT NULL DEFAULT 'project'")
+        conn.commit()
+    except Exception:
+        pass
+    try:
+        conn.execute("ALTER TABLE kb_tc_index ADD COLUMN kb_provenance_status TEXT NOT NULL DEFAULT 'quarantined'")
+        conn.commit()
+    except Exception:
+        pass
     # New tables for the durable review-sync operation log and the exact
     # per-run migration snapshot used for rollback — see core/kb_eligibility.py.
     conn.executescript("""
@@ -2761,14 +2788,23 @@ def _is_quality_tc(tc: dict) -> bool:
 
 
 def index_test_cases_sync(kb_entry_id: str, module: str, release: str,
-                           process_name: str, test_cases: list, source_filename: str) -> int:
+                           process_name: str, test_cases: list, source_filename: str,
+                           project_id: Optional[str] = None, scope_level: str = "project",
+                           provenance_status: str = "quarantined") -> int:
     """Index individual test cases for retrieval. Quality-filtered. Returns count indexed.
     Each tc dict may carry a "feature_tags" list (taxonomy feature_ids) assigned
     at generation time — persisted so impact analysis can find it by exact tag.
     Each tc dict may also carry "business_context_value" (Implementation-Aware
     Test Case Generation, Phase 1) — persisted so the KB match engine can later
     check implementation-context compatibility before reusing this case verbatim
-    (Phase 2)."""
+    (Phase 2).
+
+    G1-1 Step 1: project_id/scope_level/provenance_status are stamped
+    explicitly here at write time (not left to the column's fail-closed
+    default, which exists only to quarantine pre-Step-1 legacy rows) — the
+    caller (core/knowledge_base.py) already knows these from the KB entry
+    it just built. core/knowledge_base.py::_row_in_scope() is the read-side
+    gate that checks them; nothing in this function filters on read."""
     import time
     now = time.time()
     conn = _kb_sync_conn()
@@ -2807,12 +2843,13 @@ def index_test_cases_sync(kb_entry_id: str, module: str, release: str,
             INSERT INTO kb_tc_index
             (kb_entry_id, module, release, process_name, tc_name, tc_type, priority,
              preconditions, steps_text, expected_result, test_data_raw, source_filename,
-             search_blob, created_at, feature_tags, business_context_values, execution_system)
-            VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+             search_blob, created_at, feature_tags, business_context_values, execution_system,
+             kb_project_id, kb_scope_level, kb_provenance_status)
+            VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
         """, (kb_entry_id, module, release, proc, tc_name, tc_type, priority,
               preconditions, steps_text, expected, test_data, source_filename,
               search_blob, now, json.dumps(feature_tags), json.dumps(business_context_values),
-              execution_system))
+              execution_system, project_id, scope_level, provenance_status))
         count += 1
     conn.commit()
     conn.close()
@@ -5413,7 +5450,11 @@ async def create_chat_session(user_id: int, project_id: Optional[int], title: st
             (user_id, project_id, title, session_type, now, now)
         )
         await conn.commit()
-        return {"id": cur.lastrowid, "title": title, "session_type": session_type, "created_at": now}
+        # project_id included so callers (e.g. G1-1 Step 1's KB tenant-scope
+        # gate in app.py's /api/test-chat/message) don't have to re-fetch the
+        # row just to learn what they themselves just inserted.
+        return {"id": cur.lastrowid, "project_id": project_id, "title": title,
+                "session_type": session_type, "created_at": now}
 
 
 async def get_chat_sessions(user_id: int, limit: int = 50, session_type: Optional[str] = None) -> list:

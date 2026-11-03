@@ -2912,6 +2912,7 @@ def generate_test_cases(client, provider: str, model: str, requirements: dict, p
         matches = _kb.find_matches_for_requirements(
             frs, detected_module, process_name,
             current_business_context_values=requirements.get("business_context_values", []),
+            caller_project_id=params.get("project_id"),
         )
         # Phase 2: kb_reuse_mode per FR, applied to whatever test case(s)
         # eventually get generated for it — REUSE_AS_IS only when a
