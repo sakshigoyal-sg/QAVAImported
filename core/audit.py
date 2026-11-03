@@ -64,6 +64,8 @@ class AuditEvent(str, Enum):
     CONFLUENCE_PUBLISH = "confluence_publish"
     # Admin
     USER_ROLE_CHANGE = "user_role_change"
+    PROJECT_MEMBER_ADDED   = "project_member_added"
+    PROJECT_MEMBER_REMOVED = "project_member_removed"
     PLUGIN_CONFIGURE = "plugin_configure"
     PROMPT_ACTIVATE  = "prompt_activate"
     RELEASE_INGEST   = "release_ingest"

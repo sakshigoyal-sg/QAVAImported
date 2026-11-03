@@ -128,11 +128,27 @@ class TestJobArtifactAuthorization:
         assert res_summary.status_code == 200, res_summary.text
         assert res_download.status_code == 200, res_download.text
 
-    async def test_same_org_admin_access_through_project(self):
+    async def test_same_org_admin_rejected_without_membership(self):
+        """G1-1 Step 3 — same-org org_admin access alone no longer grants
+        job-artifact access; explicit project membership is required (see
+        CLAUDE.md's Tenant-Scope Enforcement section)."""
         org_id = await ensure_organization(f"OrgA-{uuid.uuid4().hex[:8]}")
         owner, owner_token = await _make_user("owner", "project_admin", org_id=org_id)
         admin, admin_token = await _make_user("orgadmin", "org_admin", org_id=org_id)
         project = await _create_project(owner["id"], org_id=org_id)
+        job_id = await _run_completed_job(owner_token, project_id=project["id"])
+
+        res_summary = await _get(f"/api/jobs/{job_id}/summary", admin_token)
+        res_download = await _get(f"/download/{job_id}?format=json", admin_token)
+        assert res_summary.status_code == 403, res_summary.text
+        assert res_download.status_code == 403, res_download.text
+
+    async def test_same_org_admin_access_through_explicit_membership(self):
+        org_id = await ensure_organization(f"OrgA2-{uuid.uuid4().hex[:8]}")
+        owner, owner_token = await _make_user("owner", "project_admin", org_id=org_id)
+        admin, admin_token = await _make_user("orgadmin", "org_admin", org_id=org_id)
+        project = await _create_project(owner["id"], org_id=org_id)
+        await _database.add_project_member(project["id"], admin["id"])
         job_id = await _run_completed_job(owner_token, project_id=project["id"])
 
         res_summary = await _get(f"/api/jobs/{job_id}/summary", admin_token)
@@ -154,8 +170,9 @@ class TestJobArtifactAuthorization:
 
     async def test_ordinary_same_org_non_owner_rejected(self):
         """A same-org, non-owner, non-admin (plain analyst/project_admin)
-        user must NOT gain visibility just by sharing an org — org-wide
-        visibility is an org_admin/super_admin-only privilege
+        user must NOT gain visibility just by sharing an org. Since G1-1
+        Step 3, no role gets automatic same-org visibility at all — only
+        ownership, explicit project_members, or super_admin
         (core.database._project_visibility_where)."""
         org_id = await ensure_organization(f"OrgC-{uuid.uuid4().hex[:8]}")
         owner, owner_token = await _make_user("owner", "project_admin", org_id=org_id)

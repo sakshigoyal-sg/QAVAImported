@@ -14,7 +14,14 @@ import pytest
 
 import core.database as _database
 import core.settings as _settings
-from core.database import create_project, create_user_with_role, init_db
+from core.database import (
+    add_project_member,
+    create_project,
+    create_user_with_role,
+    ensure_organization,
+    init_db,
+    remove_project_member,
+)
 from core.auth import hash_password
 from core.scope_context import ScopeDeniedError
 
@@ -74,3 +81,24 @@ async def test_revalidate_raises_when_owning_user_no_longer_exists():
     job = Job(job_id="j4", project_id=1)
     with pytest.raises(ScopeDeniedError):
         await _revalidate_job_scope(job, 999999)
+
+
+@pytest.mark.anyio
+async def test_revalidate_denies_next_check_after_membership_revoked_mid_run():
+    """G1-1 Step 3 — a job running under an explicit project_members grant
+    (not ownership) must be denied on the next mid-run revalidation once
+    that membership is revoked, exactly as job-start-time visibility
+    changes are already caught."""
+    org_id = await ensure_organization(f"Org-{_suffix()}")
+    owner = await _make_user()
+    member = await create_user_with_role(
+        f"jobscope-{_suffix()}@test.local", f"jobscope-{_suffix()}", hash_password("x"),
+        "org_admin", org_id=org_id,
+    )
+    project = await create_project(owner["id"], f"P-{_suffix()}", "Client Co", [], org_id=org_id)
+    await add_project_member(project["id"], member["id"])
+    job = Job(job_id="j5", project_id=project["id"])
+    await _revalidate_job_scope(job, member["id"])  # still valid, must not raise
+    await remove_project_member(project["id"], member["id"])
+    with pytest.raises(ScopeDeniedError):
+        await _revalidate_job_scope(job, member["id"])

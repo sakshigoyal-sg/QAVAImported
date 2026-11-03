@@ -611,15 +611,29 @@ Cross-tenant isolation for customer KB/test-case data, implemented in two steps:
   pass any scope at all" guard (not yet called from any `core/database.py` site) — use
   `resolve_scope()` to produce a legitimate scope value, `require_scope()` to guard a
   repository-layer call with it.
+- **Step 3 (`project_members`, 2026-11-04) — Project-Level Membership Enforcement.**
+  `_project_visibility_where()` (`core/database.py`) no longer grants same-org `org_admin`
+  visibility: it now reads **owner OR explicit `project_members` row**, for every non-`super_admin`
+  role. This reverses ADR-034's org-level-grouping choice (`docs/DECISIONS.md`) after a reviewer's
+  regression test showed same-org `org_admin` access let anyone with that role read another
+  project's private KB/chat/job/embedding data — broader than the approved v3 access model allows.
+  `super_admin` is unchanged (sees everything); mutating routes stay on the separate, untouched
+  owner-only `get_project()`. Because `get_project_for_user`/`get_visible_projects`/`resolve_scope`/
+  `visible_project_ids`/`_kg_for_user` all share this one function, the fix applies automatically
+  across KB, chat, audit, workflows, agent mesh, jobs, embeddings, and Knowledge Graph — no other
+  call site changed. New data-access functions: `add_project_member`/`remove_project_member`/
+  `is_project_member`/`list_project_members` (`core/database.py`), each membership grant/revoke
+  logged via `core.audit.AuditEvent.PROJECT_MEMBER_ADDED`/`PROJECT_MEMBER_REMOVED`. Membership is
+  binary (exists = access) — `project_members.role` is stored but not yet interpreted for
+  graduated permissions. No membership-management UI/routes exist yet (`list_project_members` is
+  for testability only) — a deliberate, separate follow-up, not part of this step.
 - **Known gap, stated not fixed**: `agent/memory.py`/`agent/redis_memory.py`'s AgentMemory
   state has zero tenant scoping — confirmed no end-user-reachable route exposes it today (the
   whole ManagerAgent/ReportAgent pipeline is CLI-only, `run_agent.py`), but any future mesh
-  capability reading it must gate with `core.scope_context` first. `project_members` table
-  (`core/database.py`) is defined but dead — org_id-based visibility is the real enforced
-  membership mechanism.
+  capability reading it must gate with `core.scope_context` first.
 - Tests: `tests/test_scope_context.py`, `tests/test_scope_context_routes.py`,
   `tests/test_job_scope_revalidation.py`, `tests/test_tc_semantic_index_scoping.py`,
-  `tests/test_kb_tenant_scoping.py`.
+  `tests/test_kb_tenant_scoping.py`, `tests/test_project_membership.py`.
 
 ---
 

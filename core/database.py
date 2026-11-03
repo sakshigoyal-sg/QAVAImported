@@ -3246,23 +3246,22 @@ async def get_project_by_id(project_id: int) -> Optional[dict]:
 
 def _project_visibility_where(current_user: dict):
     """Shared visibility rule for get_project_for_user / get_visible_projects,
-    so the two never drift. Returns (extra_where_sql, params_tuple) to append
-    after a base WHERE, or ('', ()) meaning owner-only via user_id.
+    so the two never drift. Returns (mode, params_tuple).
 
     - super_admin: everything, org-independent.
-    - org_admin WITH a real org_id: owner OR same-org.
-    - everyone else (incl. org_admin whose org_id IS NULL): owner-only.
-
-    The org_id-is-None check happens here in Python, before any SQL runs, so
-    two NULL-org rows can never match each other by accident (no COALESCE)."""
+    - everyone else (including org_admin): owner OR explicit project_members
+      row for that (project, user). Same-org admin access alone is NOT
+      sufficient — closed in G1-1 Step 3 (2026-11-04): org-level visibility
+      previously granted here (ADR-034) let any org_admin read another
+      project's private KB/chat/job/embedding data just by org_id matching,
+      contradicting the approved v3 access model. See CLAUDE.md's
+      Tenant-Scope Enforcement section and docs/DECISIONS.md's ADR-034 for
+      the superseded rule and why this reverses it."""
     role = current_user.get("role", "user")
     user_id = current_user["id"]
-    org_id = current_user.get("org_id")
     if role == "super_admin":
         return "super_admin", ()
-    if role == "org_admin" and org_id is not None:
-        return "org", (user_id, org_id)
-    return "owner", (user_id,)
+    return "owner_or_member", (user_id, user_id)
 
 
 async def get_project_for_user(project_id: int, current_user: dict) -> Optional[dict]:
@@ -3272,11 +3271,12 @@ async def get_project_for_user(project_id: int, current_user: dict) -> Optional[
     mode, extra = _project_visibility_where(current_user)
     if mode == "super_admin":
         query, params = "SELECT * FROM copilot_projects WHERE id=?", (project_id,)
-    elif mode == "org":
-        query = "SELECT * FROM copilot_projects WHERE id=? AND (user_id=? OR org_id=?)"
+    else:  # owner_or_member
+        query = (
+            "SELECT * FROM copilot_projects WHERE id=? AND (user_id=? OR EXISTS ("
+            "SELECT 1 FROM project_members WHERE project_id=copilot_projects.id AND user_id=?))"
+        )
         params = (project_id, extra[0], extra[1])
-    else:  # owner
-        query, params = "SELECT * FROM copilot_projects WHERE id=? AND user_id=?", (project_id, extra[0])
     async with _repo.connection(DatabaseDomain.IDENTITY) as conn:
         conn.row_factory = aiosqlite.Row
         async with conn.execute(query, params) as cur:
@@ -3293,13 +3293,13 @@ async def get_visible_projects(current_user: dict) -> list:
     mode, extra = _project_visibility_where(current_user)
     if mode == "super_admin":
         query, params = "SELECT * FROM copilot_projects ORDER BY created_at DESC", ()
-    elif mode == "org":
-        query = ("SELECT * FROM copilot_projects WHERE (user_id=? OR org_id=?) "
-                 "ORDER BY created_at DESC")
+    else:  # owner_or_member
+        query = (
+            "SELECT * FROM copilot_projects WHERE (user_id=? OR EXISTS ("
+            "SELECT 1 FROM project_members WHERE project_id=copilot_projects.id AND user_id=?)) "
+            "ORDER BY created_at DESC"
+        )
         params = (extra[0], extra[1])
-    else:  # owner
-        query, params = ("SELECT * FROM copilot_projects WHERE user_id=? ORDER BY created_at DESC",
-                         (extra[0],))
     async with _repo.connection(DatabaseDomain.IDENTITY) as conn:
         conn.row_factory = aiosqlite.Row
         async with conn.execute(query, params) as cur:
@@ -3310,6 +3310,72 @@ async def get_visible_projects(current_user: dict) -> list:
                 d["modules_scope"] = json.loads(d.get("modules_scope") or "[]")
                 result.append(d)
             return result
+
+
+async def add_project_member(
+    project_id: int, user_id: int, role: str = "analyst", invited_by: Optional[int] = None
+) -> dict:
+    """G1-1 Step 3 — grant explicit project access. Idempotent: re-adding an
+    existing member updates role/invited_by/joined_at rather than erroring,
+    via the table's UNIQUE(project_id, user_id) constraint."""
+    joined_at = time.time()
+    async with _repo.connection(DatabaseDomain.IDENTITY) as conn:
+        await conn.execute(
+            "INSERT INTO project_members (project_id, user_id, role, invited_by, joined_at) "
+            "VALUES (?, ?, ?, ?, ?) "
+            "ON CONFLICT(project_id, user_id) DO UPDATE SET "
+            "role=excluded.role, invited_by=excluded.invited_by, joined_at=excluded.joined_at",
+            (project_id, user_id, role, invited_by, joined_at),
+        )
+        await conn.commit()
+    from core.audit import AuditEvent, audit_log
+    audit_log(
+        AuditEvent.PROJECT_MEMBER_ADDED, invited_by or 0, project_id=str(project_id),
+        resource_id=str(user_id), metadata={"role": role},
+    )
+    return {"project_id": project_id, "user_id": user_id, "role": role, "invited_by": invited_by, "joined_at": joined_at}
+
+
+async def remove_project_member(project_id: int, user_id: int, removed_by: Optional[int] = None) -> bool:
+    """G1-1 Step 3 — revoke explicit project access. Returns whether a row
+    was actually removed."""
+    async with _repo.connection(DatabaseDomain.IDENTITY) as conn:
+        cur = await conn.execute(
+            "DELETE FROM project_members WHERE project_id=? AND user_id=?", (project_id, user_id)
+        )
+        await conn.commit()
+        removed = cur.rowcount > 0
+    if removed:
+        from core.audit import AuditEvent, audit_log
+        audit_log(
+            AuditEvent.PROJECT_MEMBER_REMOVED, removed_by or 0, project_id=str(project_id),
+            resource_id=str(user_id),
+        )
+    return removed
+
+
+async def is_project_member(project_id: int, user_id: int) -> bool:
+    """G1-1 Step 3 — existence check for a project_members row. Used by
+    tests/callers that need a direct answer rather than the full
+    owner-or-member query inlined in get_project_for_user/get_visible_projects."""
+    async with _repo.connection(DatabaseDomain.IDENTITY) as conn:
+        async with conn.execute(
+            "SELECT 1 FROM project_members WHERE project_id=? AND user_id=?", (project_id, user_id)
+        ) as cur:
+            return await cur.fetchone() is not None
+
+
+async def list_project_members(project_id: int) -> list:
+    """G1-1 Step 3 — list a project's explicit members. Not wired into any
+    route yet (no membership-management UI exists); exists for testability
+    and future use."""
+    async with _repo.connection(DatabaseDomain.IDENTITY) as conn:
+        conn.row_factory = aiosqlite.Row
+        async with conn.execute(
+            "SELECT * FROM project_members WHERE project_id=? ORDER BY joined_at", (project_id,)
+        ) as cur:
+            rows = await cur.fetchall()
+            return [dict(r) for r in rows]
 
 
 # ── Manual test execution records ───────────────────────────────────────────
