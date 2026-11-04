@@ -202,17 +202,26 @@ async def test_project_crud_and_visibility(postgres_identity, cleanup_users):
     # Owner-only get_project() must reject a non-owner even in the same org.
     assert await db.get_project(proj["id"], other["id"]) is None
 
-    # get_project_for_user() / get_visible_projects() are org-aware for
-    # org_admin — "other" is a plain analyst here, so should still be owner-only.
+    # get_project_for_user() / get_visible_projects() are owner-or-member
+    # (G1-1 Step 3) — "other" is a plain analyst here with no membership
+    # grant, so should be owner-only.
     other_user_row = await db.get_user_by_id(other["id"])
     assert await db.get_project_for_user(proj["id"], other_user_row) is None
     visible = await db.get_visible_projects(other_user_row)
     assert not any(p["id"] == proj["id"] for p in visible)
 
-    # Promote "other" to org_admin and re-check — should now see the project.
+    # Promoting "other" to org_admin must NOT grant visibility on its own
+    # (same-org org_admin access alone is no longer sufficient — see
+    # CLAUDE.md's Tenant-Scope Enforcement section).
     await db.update_user_role(other["id"], "org_admin")
     other_user_row = await db.get_user_by_id(other["id"])
     assert other_user_row["role"] == "org_admin"
+    assert await db.get_project_for_user(proj["id"], other_user_row) is None
+    visible = await db.get_visible_projects(other_user_row)
+    assert not any(p["id"] == proj["id"] for p in visible)
+
+    # Only an explicit project_members grant restores visibility.
+    await db.add_project_member(proj["id"], other["id"])
     assert await db.get_project_for_user(proj["id"], other_user_row) is not None
     visible = await db.get_visible_projects(other_user_row)
     assert any(p["id"] == proj["id"] for p in visible)

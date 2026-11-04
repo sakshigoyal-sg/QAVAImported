@@ -1568,11 +1568,29 @@ async def test_another_user_cannot_read_or_update_via_route_ownership_check():
     assert stranger_read_check is None
 
 
-async def test_same_org_admin_can_view_but_not_edit_by_policy():
+async def test_same_org_admin_without_membership_cannot_view_or_edit():
+    """G1-1 Step 3 — same-org org_admin access alone no longer grants
+    read visibility either; explicit project membership is required (see
+    CLAUDE.md's Tenant-Scope Enforcement section)."""
     org_id = await _make_org("Acme")
     owner = await _make_user("owner3@test.com", org_id=org_id)
     org_admin = await _make_user("orgadmin3@test.com", role="org_admin", org_id=org_id)
     project = await _make_project(owner["id"], "Org Project", org_id=org_id)
+
+    view_check = await _database.get_project_for_user(project["id"], org_admin)
+    assert view_check is None
+
+    edit_check = await _database.get_project(project["id"], org_admin["id"])
+    assert edit_check is None
+    assert otm_lib.ORG_ADMIN_CAN_EDIT_PROJECT_OVERLAY is False
+
+
+async def test_same_org_admin_with_membership_can_view_but_not_edit_by_policy():
+    org_id = await _make_org("Acme2")
+    owner = await _make_user("owner3b@test.com", org_id=org_id)
+    org_admin = await _make_user("orgadmin3b@test.com", role="org_admin", org_id=org_id)
+    project = await _make_project(owner["id"], "Org Project 2", org_id=org_id)
+    await _database.add_project_member(project["id"], org_admin["id"])
 
     view_check = await _database.get_project_for_user(project["id"], org_admin)
     assert view_check is not None

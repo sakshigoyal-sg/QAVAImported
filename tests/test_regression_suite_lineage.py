@@ -1100,13 +1100,27 @@ class TestPermissionAlignment:
         )
         assert approve_res.status_code == 404
 
-    async def test_org_admin_same_org_non_owner_can_preview_but_not_approve(self, tmp_path):
-        """The exact mismatch item #4 named: an org_admin sees the CTA
-        (role check passes) and must now genuinely be able to preview
-        (org-visibility) — but approval remains owner-scoped, so the SAME
-        org_admin still cannot approve someone else's project's suite."""
+    async def test_org_admin_same_org_non_owner_rejected_without_membership(self, tmp_path):
+        """G1-1 Step 3 — same-org org_admin access alone is no longer
+        sufficient for preview either; explicit project membership is
+        required (see CLAUDE.md's Tenant-Scope Enforcement section)."""
         owner, _owner_token, project, job_id = await self._setup(tmp_path, owner_org_id=300)
         org_admin, org_admin_token = await _make_user(role="org_admin", org_id=300)
+        preview_res = await self._post(
+            f"/api/copilot/projects/{project['id']}/impact-jobs/{job_id}/regression-suite/preview",
+            org_admin_token,
+        )
+        assert preview_res.status_code == 404
+
+    async def test_org_admin_with_membership_can_preview_but_not_approve(self, tmp_path):
+        """The exact mismatch item #4 named: an org_admin sees the CTA
+        (role check passes) and, once explicitly added as a project member,
+        must genuinely be able to preview — but approval remains
+        owner-scoped, so the SAME org_admin still cannot approve someone
+        else's project's suite."""
+        owner, _owner_token, project, job_id = await self._setup(tmp_path, owner_org_id=301)
+        org_admin, org_admin_token = await _make_user(role="org_admin", org_id=301)
+        await _database.add_project_member(project["id"], org_admin["id"])
         preview_res = await self._post(
             f"/api/copilot/projects/{project['id']}/impact-jobs/{job_id}/regression-suite/preview",
             org_admin_token,
@@ -1124,7 +1138,7 @@ class TestPermissionAlignment:
             org_admin_token,
             body={"name": "X", "selected_tc_entity_ids": ["tc_x"], "preview_hash": "x" * 64},
         )
-        assert approve_res.status_code == 404  # protected separately — org visibility never implies approval
+        assert approve_res.status_code == 404  # protected separately — membership never implies approval
 
     async def test_forged_can_approve_field_in_approve_request_is_rejected(self, tmp_path):
         """A hostile/forged frontend cannot smuggle a client-supplied

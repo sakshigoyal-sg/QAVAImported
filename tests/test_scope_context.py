@@ -14,7 +14,14 @@ import pytest
 
 import core.database as _database
 import core.settings as _settings
-from core.database import create_project, create_user_with_role, ensure_organization, init_db
+from core.database import (
+    add_project_member,
+    create_project,
+    create_user_with_role,
+    ensure_organization,
+    init_db,
+    remove_project_member,
+)
 from core.auth import hash_password
 from core.scope_context import ScopeDeniedError, resolve_scope, visible_project_ids
 
@@ -60,13 +67,41 @@ async def test_resolve_scope_rejects_cross_tenant_project_claim():
 
 
 @pytest.mark.anyio
-async def test_resolve_scope_allows_same_org_admin():
+async def test_resolve_scope_denies_same_org_admin_not_a_member():
+    """G1-1 Step 3 — same-org org_admin access alone is no longer sufficient
+    (closes the gap ADR-034's org-level visibility rule left open; see
+    CLAUDE.md's Tenant-Scope Enforcement section)."""
     org_id = await ensure_organization(f"Org-{_suffix()}")
     owner = await _make_user(role="project_admin", org_id=org_id)
     org_admin = await _make_user(role="org_admin", org_id=org_id)
     project = await create_project(owner["id"], f"P-{_suffix()}", "Client Co", [], org_id=org_id)
+    with pytest.raises(ScopeDeniedError):
+        await resolve_scope(org_admin, project["id"])
+
+
+@pytest.mark.anyio
+async def test_resolve_scope_allows_explicit_project_member():
+    org_id = await ensure_organization(f"Org-{_suffix()}")
+    owner = await _make_user(role="project_admin", org_id=org_id)
+    org_admin = await _make_user(role="org_admin", org_id=org_id)
+    project = await create_project(owner["id"], f"P-{_suffix()}", "Client Co", [], org_id=org_id)
+    await add_project_member(project["id"], org_admin["id"])
     ctx = await resolve_scope(org_admin, project["id"])
     assert ctx.project_id == str(project["id"])
+
+
+@pytest.mark.anyio
+async def test_resolve_scope_denies_after_membership_revoked():
+    org_id = await ensure_organization(f"Org-{_suffix()}")
+    owner = await _make_user(role="project_admin", org_id=org_id)
+    member = await _make_user(role="analyst", org_id=org_id)
+    project = await create_project(owner["id"], f"P-{_suffix()}", "Client Co", [], org_id=org_id)
+    await add_project_member(project["id"], member["id"])
+    ctx = await resolve_scope(member, project["id"])
+    assert ctx.project_id == str(project["id"])
+    await remove_project_member(project["id"], member["id"])
+    with pytest.raises(ScopeDeniedError):
+        await resolve_scope(member, project["id"])
 
 
 @pytest.mark.anyio

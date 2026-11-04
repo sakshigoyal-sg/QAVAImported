@@ -24,7 +24,7 @@ from core.auth import create_access_token, hash_password
 import core.database as _database
 import core.settings as _settings
 from core.database import (
-    create_project, create_user_with_role, ensure_organization, init_db,
+    add_project_member, create_project, create_user_with_role, ensure_organization, init_db,
 )
 from core.audit import AuditEvent, audit_log
 
@@ -75,6 +75,9 @@ async def test_chat_message_rejects_unvisible_project_claim():
 
 @pytest.mark.anyio
 async def test_audit_route_excludes_cross_org_rows_for_non_privileged_org_admin():
+    """G1-1 Step 3 — same-org org_admin access alone no longer surfaces a
+    teammate's project in the audit trail; explicit project membership is
+    required (see CLAUDE.md's Tenant-Scope Enforcement section)."""
     org_a = await ensure_organization(f"Org-{_suffix()}")
     org_b = await ensure_organization(f"Org-{_suffix()}")
     owner_a = await _make_user(role="project_admin", org_id=org_a)
@@ -94,7 +97,16 @@ async def test_audit_route_excludes_cross_org_rows_for_non_privileged_org_admin(
     assert resp.status_code == 200
     body = resp.json()
     project_ids_seen = {e.get("project_id") for e in body["entries"]}
-    assert str(project_a["id"]) in project_ids_seen
+    assert str(project_a["id"]) not in project_ids_seen, (
+        "org_admin_a is not an explicit member of project_a -- should not see its audit rows"
+    )
+    assert str(project_b["id"]) not in project_ids_seen
+
+    await add_project_member(project_a["id"], org_admin_a["id"])
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://test") as client:
+        resp = await client.get("/api/audit", headers={"Authorization": f"Bearer {token}"})
+    project_ids_seen = {e.get("project_id") for e in resp.json()["entries"]}
+    assert str(project_a["id"]) in project_ids_seen, "explicit membership should now surface the project"
     assert str(project_b["id"]) not in project_ids_seen
 
 
