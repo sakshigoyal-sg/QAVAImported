@@ -1,0 +1,11 @@
+# QAVA Automation Studio execution runtime.
+#
+# Used by
+#   - QAVA-managed runners:  python -m core.automation_studio.worker   (also needs requirements.txt: it reads the QAVA DB)
+#   - the customer agent:    python -m core.automation_studio.agent_cli (needs ONLY this file; no QAVA DB access)
+#
+# After installing, download the browsers once:
+#   python -m playwright install chromium firefox webkit
+# (Microsoft Edge / Google Chrome runs use the browser already installed on the machine.)
+playwright==1.64.1
+httpx==0.28.1

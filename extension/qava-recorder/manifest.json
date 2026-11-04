@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "QAVA Recorder",
+  "version": "1.0.0",
+  "description": "Records business processes in the browser for QAVA Automation Studio. Steps are saved in QAVA and run by the QAVA runtime; this extension never replays tests.",
+  "minimum_chrome_version": "116",
+  "permissions": ["sidePanel", "scripting", "storage", "tabs"],
+  "optional_host_permissions": ["https://*/*", "http://localhost/*", "http://127.0.0.1/*"],
+  "background": { "service_worker": "background.js" },
+  "side_panel": { "default_path": "panel.html" },
+  "action": { "default_title": "Open QAVA Recorder" },
+  "content_security_policy": { "extension_pages": "script-src 'self'; object-src 'none'; base-uri 'none'" }
+}

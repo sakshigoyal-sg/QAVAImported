@@ -32,7 +32,7 @@ const ST_STATUS_TEXT = {
   AWAITING_LIVE_VALIDATION: 'Awaiting live validation', SEPARATE_RUNTIME: 'Needs separate runtime', NOT_SUPPORTED: 'Not supported',
   NOT_CHECKED: 'Not checked', REACHABLE: 'Reachable', UNREACHABLE: 'Unreachable', STABLE: 'Stable', WATCH: 'Watch',
   FRAGILE: 'Fragile', BROKEN: 'Broken', WAITING_FOR_EXTENSION: 'Waiting for extension', RECORDING: 'Recording',
-  FINISHED: 'Saved', DISCARDED: 'Discarded', REVOKED: 'Revoked',
+  FINISHED: 'Saved', DISCARDED: 'Discarded', REVOKED: 'Revoked', PAUSED: 'Paused',
 };
 const ST_ACTIVE = new Set(['QUEUED', 'RUNNING']);
 const ST_ICON = {
@@ -366,7 +366,7 @@ async function stWatchRecording(id, code) {
   const draw = async () => {
     let r; try { r = await stJson(`${_stBase()}/recorder/sessions/${id}`); } catch (e) { return; }
     const s = r.session; const box = _stEl('st-rec-live'); if (!box) { clearInterval(st.recPoll); return; }
-    box.innerHTML = `<div class="st-card st-rec-card"><div class="st-row" style="justify-content:space-between"><h3 style="margin:0">Recording: ${esc(s.name)} ${stChip(s.status)}</h3>
+    box.innerHTML = `<div class="st-card st-rec-card"><div class="st-row" style="justify-content:space-between"><h3 style="margin:0">Recording: ${esc(s.name)} ${stChip(s.status)}${s.paused && s.status === 'RECORDING' ? ' ' + stChip('PAUSED') : ''}</h3>
       <span class="st-muted">Session expires ${stTime(s.expires_at)}</span></div>
       ${s.status === 'WAITING_FOR_EXTENSION' ? `<div class="st-grid st-g2" style="margin-top:12px"><div><p style="font-size:13px;margin:0 0 6px">Pairing code</p><div class="st-pair">${esc(code || s.pairing_code || '')}</div><p class="st-help">Works once, for this recording only. It expires with the session.</p></div>
         <ol style="font-size:13px;line-height:1.8;margin:0;padding-left:18px"><li>Open the environment in Chrome or Edge with the QAVA Recorder extension installed (<a href="#" onclick="stGo('governance');return false">install guide</a>).</li>
@@ -417,6 +417,7 @@ async function stRepository(kind, q) {
   const isComp = kind === 'component';
   _stEl('st-body').innerHTML = `
     <div class="st-head"><div><h1 class="st-h1">${isComp ? 'Components' : 'Test Repository'}</h1><p class="st-sub">${isComp ? 'Reusable business actions and subflows. Change a component once and every test that calls it picks up the change; the impact is shown before you approve.' : 'Every versioned test in this project. Editing an approved test creates a new draft version; the approved version keeps running until the draft is approved.'}</p></div>
+      ${stCan('author_automation') && !isComp ? '<button class="st-btn" onclick="stMigrateDialog()">Import older tests</button>' : ''}
       ${stCan('author_automation') ? `<button class="st-btn dark" onclick="stNewTest(${jsArg(kind)})">New ${isComp ? 'component' : 'test'}</button>` : ''}</div>
     <div class="st-split"><div class="st-card"><h3>Folders</h3><div><a href="#" onclick="st.repoFolder='';stRepository(${jsArg(kind)});return false" style="font-size:13px;${!st.repoFolder ? 'font-weight:600' : ''}">All</a></div>
       ${r.folders.map((f) => `<div style="margin-top:6px"><a href="#" onclick="st.repoFolder=${jsArg(f)};stRepository(${jsArg(kind)});return false" style="font-size:13px;${st.repoFolder === f ? 'font-weight:600' : ''}">${esc(f)}</a></div>`).join('')}
@@ -431,6 +432,42 @@ async function stRepository(kind, q) {
           <td>${isComp ? '' : t.assertions ? t.assertions : '<span class="st-chip warn">none</span>'}</td>${isComp ? '' : `<td>${t.last_run ? stChip(t.last_run.status) : '<span class="st-muted">never</span>'}</td>`}
           <td class="st-muted">${stAgo(t.updated_at)}</td></tr>`).join('')}</table></div>`
         : `<div class="st-empty"><b>${isComp ? 'No components yet' : 'No tests yet'}</b>${isComp ? 'Select steps in a test and choose "Make component", or create one.' : 'Record a process or create a test to get started.'}</div>`}</div></div>`;
+}
+
+// ── Import older tests (read-only migration) ────────────────────────────────
+async function stMigrateDialog() {
+  const s = await stJson(`${_stBase()}/migration/sources`);
+  const row = (fmt, id, label, meta, imported) => `<tr><td>${esc(label)}<div class="st-muted">${esc(meta)}</div></td>
+    <td>${imported ? `<a href="#" onclick="stCloseModal();stGo('builder', ${imported.id});return false">${esc(imported.test_key)}</a>` : ''}</td>
+    <td><button class="st-btn sm" onclick="stMigratePreview(${jsArg(fmt)}, ${id})">${imported ? 'Report' : 'Preview'}</button></td></tr>`;
+  const flows = s.flow_versions.flatMap((f) => f.versions.map((v) => row('flow_version', v.id, `${f.name} · v${v.version_number}`, `Older Flow Builder · ${v.status} · ${v.steps} steps${v.source ? ' · ' + v.source : ''}`, v.imported_test)));
+  const tests = s.executable_tests.map((d) => row('executable_test', d.id, `${d.tc_id} · automated v${d.version}`, `Approved automation of a generated test case · ${d.steps} steps`, d.imported_test));
+  stModal(`<h3>Import older tests</h3><p class="st-sub">Copies tests from the older Flow Builder and from approved test-case automation into the QAVA test format. The originals are not changed. Each import is a draft with a report of anything that could not be mapped; nothing is dropped silently.</p>
+    ${flows.length + tests.length ? `<div class="st-scroll" style="max-height:46vh"><table class="st-table"><tr><th>Older test</th><th>Imported as</th><th></th></tr>${flows.join('')}${tests.join('')}</table></div>` : '<div class="st-empty"><b>Nothing to import</b>This project has no tests in the older formats.</div>'}
+    <div id="mig-out"></div><div class="st-row" style="margin-top:10px"><button class="st-btn ghost" onclick="stCloseModal()">Close</button></div>`);
+}
+async function stMigratePreview(fmt, id) {
+  const r = await stJson(`${_stBase()}/migration/preview`, { json: { format: fmt, id } });
+  const box = _stEl('mig-out');
+  if (r.result === 'REJECTED') { box.innerHTML = `<div class="st-msg show bad">${esc(r.name)}: cannot be imported. ${esc(r.reason)}</div>`; return; }
+  const list = (title, items, fn) => items.length ? `<h4 style="margin:10px 0 4px">${esc(title)} (${items.length})</h4>${items.slice(0, 20).map((x) => `<div class="st-muted">${esc(fn(x))}</div>`).join('')}` : '';
+  box.innerHTML = `<div class="st-card" style="margin-top:12px"><div class="st-row" style="justify-content:space-between"><b>${esc(r.name)}</b>${stChip(r.result === 'MIGRATED' ? 'PASSED' : 'NOT_VERIFIED').replace(/>[^<]+</, `>${r.result === 'MIGRATED' ? 'Fully mapped' : 'Partly mapped'}<`)}</div>
+    <p class="st-muted">${r.mapped.length} of ${r.steps_total} steps mapped · ${r.assertions} verification${r.assertions === 1 ? '' : 's'}${r.review_required.length ? ` · ${r.review_required.length} step(s) from AI or the knowledge base need review` : ''}</p>
+    ${list('Need an element or address', r.needs_locator, (x) => `Step ${x.step}: ${x.target} (${x.reason})`)}
+    ${list('Approximated', r.approximated, (x) => (x.step ? `Step ${x.step}: ` : '') + x.note)}
+    ${list('Not supported', r.unsupported, (x) => (x.step ? `Step ${x.step}: ` : '') + (x.action || JSON.stringify(x.assertion || '')) + ' — ' + x.reason)}
+    ${list('Kept in history, not mapped', r.not_mapped_fields, (x) => x.field)}
+    ${list('Notes', r.notes, (x) => x)}
+    ${list('Objects to add to the Object Repository', r.objects_to_import, (x) => `${x.name} (${x.locators} locator${x.locators === 1 ? '' : 's'})${x.locators_not_mapped.length ? ' · not mapped: ' + x.locators_not_mapped.join(', ') : ''}`)}
+    <div class="st-row" style="margin-top:10px">${r.already_imported ? `<button class="st-btn" onclick="stCloseModal();stGo('builder', ${r.already_imported.id})">Open ${esc(r.already_imported.test_key)}</button>`
+      : stCan('author_automation') ? `<button class="st-btn primary" onclick="stMigrateImport(${jsArg(fmt)}, ${id})">Import as draft</button>` : ''}</div></div>`;
+}
+async function stMigrateImport(fmt, id) {
+  try {
+    const r = await stJson(`${_stBase()}/migration/import`, { json: { format: fmt, id } });
+    stCloseModal(); stGo('builder', r.test.id);
+    stMsg(r.result === 'ALREADY_IMPORTED' ? `Already imported as ${r.test.test_key}.` : `Imported ${r.test.test_key} as a draft (${r.result === 'MIGRATED' ? 'fully mapped' : 'partly mapped: see the to-do items'}).`, r.result === 'MIGRATED' ? 'ok' : 'info');
+  } catch (e) { _stEl('mig-out').insertAdjacentHTML('afterbegin', `<div class="st-msg show bad">${esc(e.message)}</div>`); }
 }
 
 // ── Flow Builder ────────────────────────────────────────────────────────────
@@ -1060,7 +1097,8 @@ async function stRunDetail(id) {
   _stEl('st-body').innerHTML = `
     <div class="st-row" style="margin-bottom:10px"><button class="st-btn ghost" onclick="st.runId=null;stRuns()">← All runs</button>${r.parent_run_id ? `<button class="st-btn ghost" onclick="stGo('runs', ${r.parent_run_id})">↑ Suite run #${r.parent_run_id}</button>` : ''}</div>
     <div class="st-banner ${esc(r.status)}"><div style="flex:1"><h2>${stChip(r.status)} Run #${r.id} · ${esc(what)}</h2><p>${esc(r.verdict_reason || (ST_ACTIVE.has(r.status) ? 'In progress…' : ''))}</p>
-      <p>${esc(r.environment_name || '')} · ${esc(r.browser)} · started ${stTime(r.started_at)} · ${stDur(r.started_at, r.finished_at)} · ${esc(r.trigger)}</p></div>
+      <p>${esc(r.environment_name || '')} · ${esc(r.browser)} · started ${stTime(r.started_at)} · ${stDur(r.started_at, r.finished_at)} · ${esc(r.trigger)}
+        · ${r.summary && r.summary.runner === 'customer_agent' ? `customer-hosted agent ${esc(r.summary.agent || '')}` : r.worker_id ? 'QAVA runner' : 'not started'}</p></div>
       <div class="st-row">${ST_ACTIVE.has(r.status) && stCan('run_automation') ? `<button class="st-btn" onclick="stRunCancel(${r.id})">Cancel</button>` : ''}
         ${!ST_ACTIVE.has(r.status) && stCan('run_automation') ? `<button class="st-btn" onclick="stRerun(${r.id})">Run again</button>` : ''}
         ${!ST_ACTIVE.has(r.status) ? `<button class="st-btn dark" onclick="_openDownload(${jsArg(`${_stBase()}/runs/${r.id}/report.html`)}, ${jsArg(`qava-run-${r.id}.html`)})">Evidence report</button>` : ''}
@@ -1189,13 +1227,18 @@ async function stEnvDelete(id) { if (!confirm('Remove this environment? Its stor
 function stWorkerAdd() {
   stModal(`<h3>Register a customer agent</h3><p class="st-sub">The agent runs inside the customer's network, pulls this project's runs over HTTPS and reports results. Credentials can stay on the agent.</p>
     <div class="st-field"><label>Agent name</label><input id="wa-name" type="text" placeholder="e.g. acme-dc1-agent"></div>
+    <div class="st-field"><label>Environments it may run</label>${st.envs.filter((e) => e.runner_provider === 'agent').map((e) => `<label class="st-row" style="font-size:13px"><input type="checkbox" class="wa-env" value="${e.id}" checked> ${esc(e.name)} · ${esc(e.tier)}</label>`).join('')
+      || '<div class="st-help">No environment uses the customer-hosted agent yet. Edit an environment and set Runner to "Customer-hosted agent".</div>'}
+      <div class="st-help">Leave all unticked to let it run every customer-agent environment of this project.</div></div>
     <div class="st-row"><button class="st-btn primary" onclick="stWorkerAddGo()">Register</button><button class="st-btn ghost" onclick="stCloseModal()">Cancel</button></div><div id="wa-out"></div>`);
 }
 async function stWorkerAddGo() {
   try {
-    const r = await stJson(`${_stBase()}/workers`, { json: { name: _stEl('wa-name').value.trim() || 'agent', kind: 'agent' } });
+    const envIds = [...document.querySelectorAll('.wa-env:checked')].map((x) => Number(x.value));
+    const r = await stJson(`${_stBase()}/workers`, { json: { name: _stEl('wa-name').value.trim() || 'agent', kind: 'agent', environment_ids: envIds } });
+    const local = st.envs.filter((e) => e.runner_provider === 'agent' && e.credential_mode === 'agent_local' && (!envIds.length || envIds.includes(e.id)));
     _stEl('wa-out').innerHTML = `<div class="st-msg show info" style="margin-top:10px">${esc(r.note)}</div><div class="st-field"><label>Token (shown once)</label><input type="text" readonly value="${esc(r.token)}" onclick="this.select()"></div>
-      <p class="st-muted">On the agent machine:</p><pre class="st-mono" style="background:#f6f6f9;padding:8px;white-space:pre-wrap">pip install -r requirements-worker.txt\nset QAVA_URL=${esc(location.origin)}\nset QAVA_AGENT_TOKEN=&lt;token&gt;\npython -m core.automation_studio.agent_cli</pre>`;
+      <p class="st-muted">On the agent machine (full guide: docs/architecture/automation-studio/13-customer-agent-guide.md):</p><pre class="st-mono" style="background:#f6f6f9;padding:8px;white-space:pre-wrap">pip install -r requirements-worker.txt\npython -m playwright install chromium\nset QAVA_URL=${esc(location.origin)}\nset QAVA_AGENT_TOKEN=&lt;token&gt;\n${local.map((e) => `set QAVA_ENV_PASSWORD_${e.id}=&lt;password for ${esc(e.credential_username || 'the test user')} on ${esc(e.name)}&gt;\n`).join('')}python -m core.automation_studio.agent_cli</pre>`;
   } catch (e) { alert(e.message); }
 }
 async function stWorkerRevoke(id) { if (!confirm('Revoke this agent? It stops receiving runs immediately.')) return; await stJson(`${_stBase()}/workers/${id}`, { method: 'DELETE' }); stEnvironments(); }

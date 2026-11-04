@@ -150,6 +150,7 @@ class AuditEvent(str, Enum):
     STUDIO_WORKER_REGISTERED   = "studio_worker_registered"
     STUDIO_WORKER_REVOKED      = "studio_worker_revoked"
     STUDIO_EVIDENCE_PURGED     = "studio_evidence_purged"
+    STUDIO_TEST_MIGRATED       = "studio_test_migrated"
 
 
 def audit_log(

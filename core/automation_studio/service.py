@@ -75,6 +75,29 @@ def runnable_version(test: dict, allow_draft: bool) -> Optional[int]:
     return int(test["approved_version"]) if test.get("approved_version") else None
 
 
+def reference_problems(project_id: int, d: dict, self_id: Optional[int] = None) -> List[str]:
+    """Objects, components and data sets a definition points to must exist in
+    THIS project. A reference to anything else (deleted, or another project's
+    id) is reported, never followed: the run-time lookups are project-scoped
+    too, so such a reference can never resolve to another project's data."""
+    from core.automation_studio.model import iter_nodes, referenced_components, referenced_objects
+    errs: List[str] = []
+    for oid in sorted(referenced_objects(d)):
+        if not store.get_object(project_id, oid):
+            errs.append(f"Uses object #{oid}, which is not in this project's Object Repository")
+    for cid in sorted(referenced_components(d)):
+        c = store.get_test(project_id, cid)
+        if not c or c["kind"] != "component":
+            errs.append(f"Calls component #{cid}, which is not a component of this project")
+        elif self_id is not None and cid == self_id:
+            errs.append("A component cannot call itself")
+    for n, _, _ in iter_nodes(d.get("nodes") or []):
+        did = n.get("dataset_id") if n.get("type") == "loop" and n.get("mode") == "rows" else None
+        if did and not store.get_dataset(project_id, int(did)):
+            errs.append(f"Loops over data set #{did}, which is not in this project")
+    return errs
+
+
 def preflight(project_id: int, test: dict, version: int, env: dict) -> List[str]:
     """Problems that must be fixed before a run can be queued."""
     problems = []
@@ -83,6 +106,7 @@ def preflight(project_id: int, test: dict, version: int, env: dict) -> List[str]
         return ["Version not found"]
     defn = v["definition"] or {}
     problems += validate_definition(defn, adapters.all_action_meta())
+    problems += reference_problems(project_id, defn, test["id"])
     ad = adapters.get(env["application_type"])
     if ad.runtime != "playwright":
         problems.append(f"{ad.name} needs a separate runtime that is not part of this build ({ad.summary})")

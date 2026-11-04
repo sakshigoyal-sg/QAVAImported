@@ -141,26 +141,7 @@ def execute_run(run: dict, worker_id: str, driver_factory=None) -> str:
 
         def record(rec: dict):
             store.add_run_step(rid, pid, rec)
-            sugg = rec.get("suggestion")
-            if sugg and rec.get("status") == "FAILED":
-                store.add_healing(pid, {"object_id": rec.get("object_id"), "test_id": test["id"], "run_id": rid,
-                                        "node_id": rec.get("node_id"), "kind": "locator_rediscovery",
-                                        "current": rec.get("candidates") or [], "proposed": sugg["candidates"],
-                                        "confidence": sugg.get("confidence", 0),
-                                        "evidence": {"observed": sugg.get("observed"), "message": rec.get("message"),
-                                                     "screenshot": rec.get("screenshot")}})
-            if rec.get("status") == "PASSED" and (rec.get("winning_index") or 0) > 0 and rec.get("candidates"):
-                # The primary locator no longer works; a fallback did. Suggest promoting it.
-                cands = rec["candidates"]
-                wi = rec["winning_index"]
-                store.add_healing(pid, {"object_id": rec.get("object_id"), "test_id": test["id"], "run_id": rid,
-                                        "node_id": rec.get("node_id"), "kind": "promote_fallback",
-                                        "current": cands, "proposed": [cands[wi]] + [c for i, c in enumerate(cands) if i != wi],
-                                        "confidence": 0.9,
-                                        "evidence": {"message": f"Primary locator failed; fallback #{wi + 1} matched exactly one element",
-                                                     "report": rec.get("candidates_report")}})
-                if rec.get("object_id"):
-                    store.flag_object(pid, rec["object_id"])
+            on_step_recorded(pid, test["id"], rid, rec)
 
         ctx = build_engine_context(run, record, lambda: cancel_flag["v"], revalidate, defn.get("application", ""))
         iterations = None
@@ -190,6 +171,32 @@ def execute_run(run: dict, worker_id: str, driver_factory=None) -> str:
     _audit("STUDIO_RUN_FINISHED", run, {"status": status})
     log(f"Finished: {status}. {reason}")
     return status
+
+
+def on_step_recorded(pid: int, test_id: int, rid: int, rec: dict) -> None:
+    """Healing proposals from a recorded step. Shared by QAVA runners and the
+    customer-agent API so both produce the same reviewable suggestions; nothing
+    here changes an object or a test (a person accepts or rejects)."""
+    sugg = rec.get("suggestion")
+    if sugg and rec.get("status") == "FAILED" and isinstance(sugg.get("candidates"), list):
+        store.add_healing(pid, {"object_id": rec.get("object_id"), "test_id": test_id, "run_id": rid,
+                                "node_id": rec.get("node_id"), "kind": "locator_rediscovery",
+                                "current": rec.get("candidates") or [], "proposed": sugg["candidates"],
+                                "confidence": float(sugg.get("confidence") or 0),
+                                "evidence": {"observed": sugg.get("observed"), "message": rec.get("message"),
+                                             "screenshot": rec.get("screenshot")}})
+    cands = rec.get("candidates")
+    wi = rec.get("winning_index") or 0
+    if rec.get("status") == "PASSED" and isinstance(cands, list) and 0 < wi < len(cands):
+        # The primary locator no longer works; a fallback did. Suggest promoting it.
+        store.add_healing(pid, {"object_id": rec.get("object_id"), "test_id": test_id, "run_id": rid,
+                                "node_id": rec.get("node_id"), "kind": "promote_fallback",
+                                "current": cands, "proposed": [cands[wi]] + [c for i, c in enumerate(cands) if i != wi],
+                                "confidence": 0.9,
+                                "evidence": {"message": f"Primary locator failed; fallback #{wi + 1} matched exactly one element",
+                                             "report": rec.get("candidates_report")}})
+        if rec.get("object_id"):
+            store.flag_object(pid, rec["object_id"])
 
 
 def _playwright_factory(**kw):

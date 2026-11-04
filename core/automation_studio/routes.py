@@ -38,10 +38,10 @@ from core.audit import AuditEvent, audit_log
 from core.auth import get_current_user
 from core.automation_studio import adapters, agents, discovery, normalizer, service, store
 from core.automation_studio.locators import fragility
-from core.automation_studio.model import (SCHEMA, assertion_count, empty_definition, ensure_ids, iter_nodes,
-                                          referenced_components, referenced_objects, referenced_secrets,
-                                          validate_definition)
-from core.automation_studio.redaction import PolicyError, host_allowed, normalize_base_url
+from core.automation_studio.model import (ACTIONS, LOCATOR_STRATEGIES, SCHEMA, assertion_count, empty_definition,
+                                          ensure_ids, iter_nodes, referenced_components, referenced_objects,
+                                          referenced_secrets, validate_definition)
+from core.automation_studio.redaction import PolicyError, host_allowed, is_sensitive, normalize_base_url
 from core.rbac import Permission, has_permission
 
 logger = logging.getLogger(__name__)
@@ -335,11 +335,14 @@ class VersionIn(BaseModel):
     change_note: str = ""
 
 
+_reference_errors = service.reference_problems
+
+
 def _test_out(project_id: int, t: dict, with_definition: bool = True) -> dict:
     meta = adapters.all_action_meta()
     v = store.get_version(project_id, t["id"])
     d = (v or {}).get("definition") or {}
-    t["errors"] = validate_definition(d, meta)
+    t["errors"] = validate_definition(d, meta) + _reference_errors(project_id, d, t["id"])
     t["assertions"] = assertion_count(d, meta)
     t["steps"] = sum(1 for n, _, _ in iter_nodes(d.get("nodes") or []) if n.get("type") == "step")
     if with_definition:
@@ -379,6 +382,9 @@ async def create_test(project_id: int, body: TestIn, user: dict = Depends(get_cu
     defn = ensure_ids(body.definition) if body.definition else empty_definition(body.application)
     defn["schema"] = SCHEMA
     defn.setdefault("application", body.application)
+    bad = _reference_errors(project_id, defn)
+    if bad:
+        raise HTTPException(422, bad[0])
     t = store.create_test(project_id, user["id"], body.name, defn, kind=body.kind, description=body.description,
                           folder=body.folder, tags=body.tags, priority=body.priority)
     return _test_out(project_id, t)
@@ -413,15 +419,9 @@ async def save_version(project_id: int, test_id: int, body: VersionIn, user: dic
     hard = [e for e in errors if "secret reference" in e]
     if hard:
         raise HTTPException(422, hard[0])
-    for cid in referenced_components(defn):
-        c = store.get_test(project_id, cid)
-        if not c or c["kind"] != "component":
-            raise HTTPException(422, f"Component #{cid} is not in this project")
-        if cid == test_id:
-            raise HTTPException(422, "A component cannot call itself")
-    for oid in referenced_objects(defn):
-        if not store.get_object(project_id, oid):
-            raise HTTPException(422, f"Object #{oid} is not in this project")
+    bad = _reference_errors(project_id, defn, test_id)
+    if bad:
+        raise HTTPException(422, bad[0])
     v = store.add_version(project_id, test_id, user["id"], defn, body.change_note or "Edited")
     store.log_test_event(project_id, test_id, user["id"], "VERSION_SAVED", {"version": v})
     out = _test_out(project_id, store.get_test(project_id, test_id))
@@ -466,7 +466,7 @@ async def change_state(project_id: int, test_id: int, body: StateIn, user: dict 
     meta = adapters.all_action_meta()
     v = store.get_version(project_id, test_id)
     d = (v or {}).get("definition") or {}
-    errs = validate_definition(d, meta)
+    errs = validate_definition(d, meta) + _reference_errors(project_id, d, test_id)
     if body.action == "submit":
         if errs:
             raise HTTPException(422, "Fix these before review: " + "; ".join(errs[:3]))
@@ -1070,40 +1070,51 @@ async def recording_sessions(project_id: int, user: dict = Depends(get_current_u
     return {"sessions": store.list_recorder_sessions(project_id)}
 
 
+def _recording(project_id: int, s: dict):
+    """Normalise a session's events and apply its side-panel edits.
+
+    Returns (definition, elements, warnings, event_count). One code path for the
+    Studio preview, the extension's step list and the saved test."""
+    events = store.list_recorder_events(project_id, s["id"])
+    env = store.get_environment(project_id, s["environment_id"]) or {}
+    defn, elements, warnings = normalizer.normalize(events, s["application_type"], env.get("base_url", ""))
+    defn, elements, notes = normalizer.apply_edits(defn, elements, s.get("edits") or {})
+    return defn, elements, warnings + notes, len(events)
+
+
 @router.get(_P + "/recorder/sessions/{session_id}")
 async def recording_status(project_id: int, session_id: int, user: dict = Depends(get_current_user)):
     await _project(project_id, user)
     s = _need(store.get_recorder_session(project_id, session_id), "Recording")
-    events = store.list_recorder_events(project_id, session_id)
-    env = store.get_environment(project_id, s["environment_id"]) or {}
-    defn, elements, warnings = normalizer.normalize(events, s["application_type"], env.get("base_url", ""))
-    from core.automation_studio.model import describe_step
-    meta = adapters.all_action_meta()
-    preview = []
-    for n in defn["nodes"]:
-        label = describe_step(dict(n, target={"description": elements[n["_el"]]["name"]}) if "_el" in n else n, meta)
-        preview.append({"action": n["action"], "label": label, "mutating": bool(n.get("mutating"))})
+    defn, elements, warnings, n_events = _recording(project_id, s)
     if s["pairing_code"].startswith("USED-"):
         s["pairing_code"] = None
-    return {"session": s, "events": len(events), "steps": preview, "warnings": warnings}
+    s.pop("edits", None)
+    return {"session": s, "events": n_events, "steps": normalizer.preview(defn, elements), "warnings": warnings}
 
 
 class RecFinishIn(BaseModel):
     name: str = Field(min_length=1, max_length=160)
-    folder: str = ""
+    folder: str = Field(default="", max_length=120)
 
 
 @router.post(_P + "/recorder/sessions/{session_id}/finish")
 async def finish_recording(project_id: int, session_id: int, body: RecFinishIn, user: dict = Depends(get_current_user)):
     await _project(project_id, user, Permission.AUTHOR_AUTOMATION)
     s = _need(store.get_recorder_session(project_id, session_id), "Recording")
-    if s["status"] in ("FINISHED", "DISCARDED"):
+    return _save_recording(project_id, s, user, body)
+
+
+def _save_recording(project_id: int, s: dict, user: dict, body: "RecFinishIn") -> dict:
+    session_id = s["id"]
+    if s["status"] in ("FINISHED", "DISCARDED", "REVOKED"):
         raise HTTPException(409, "This recording was already closed")
-    env = store.get_environment(project_id, s["environment_id"]) or {}
-    events = store.list_recorder_events(project_id, session_id)
-    if not events:
+    defn, elements, warnings, n_events = _recording(project_id, s)
+    if not n_events:
         raise HTTPException(422, "Nothing was recorded yet")
-    defn, elements, warnings = normalizer.normalize(events, s["application_type"], env.get("base_url", ""))
+    if not defn["nodes"]:
+        raise HTTPException(422, "Every recorded step was removed; there is nothing to save")
+    defn = normalizer.finalize_ids(defn)
     defn, created = normalizer.materialise(project_id, user["id"], defn, elements)
     if s.get("test_id"):
         t = _need(store.get_test(project_id, s["test_id"]), "Test")
@@ -1146,6 +1157,10 @@ async def _rec_session(authorization: Optional[str]) -> dict:
     if not user or not await _db.get_project_for_user(s["project_id"], user):
         store.finish_recorder_session(s["project_id"], s["id"], "REVOKED")
         raise HTTPException(403, "Project access was revoked; recording stopped")
+    if not has_permission(user, Permission.AUTHOR_AUTOMATION):
+        store.finish_recorder_session(s["project_id"], s["id"], "REVOKED")
+        raise HTTPException(403, "'author_automation' is no longer granted; recording stopped")
+    s["_user"] = user
     return s
 
 
@@ -1190,8 +1205,10 @@ async def recorder_events(body: EventsIn, authorization: Optional[str] = Header(
         el = e.get("element") or {}
         attrs = el.get("attributes") or {}
         # Defence in depth: the extension redacts at capture; the server refuses to store a value anyway.
+        name = str(el.get("label") or el.get("name") or attrs.get("name") or attrs.get("id") or "")
         if el.get("sensitive") or str(el.get("type", "")).lower() == "password" or \
-                str(attrs.get("type", "")).lower() == "password":
+                str(attrs.get("type", "")).lower() == "password" or \
+                (e.get("type") in ("input", "change") and is_sensitive(name, e.get("value"), str(el.get("type", "")))):
             e["value"], e["value_redacted"] = None, True
             el["sensitive"] = True
         attrs.pop("value", None)
@@ -1205,7 +1222,58 @@ async def recorder_events(body: EventsIn, authorization: Optional[str] = Header(
 @router.get("/api/studio/recorder/session")
 async def recorder_session_state(authorization: Optional[str] = Header(None)):
     s = await _rec_session(authorization)
-    return {"session_id": s["id"], "status": s["status"], "last_seq": s["last_seq"], "expires_at": s["expires_at"]}
+    return {"session_id": s["id"], "status": s["status"], "last_seq": s["last_seq"], "expires_at": s["expires_at"],
+            "paused": s["paused"]}
+
+
+def _ext_steps(s: dict) -> dict:
+    defn, elements, warnings, n_events = _recording(s["project_id"], s)
+    return {"steps": normalizer.preview(defn, elements), "warnings": warnings, "events": n_events,
+            "last_seq": s["last_seq"], "edits": s.get("edits") or {}, "paused": s["paused"],
+            "actions": [{"action": k, "label": v[4], "needs_target": v[0], "takes_value": v[1], "is_assertion": v[2]}
+                        for k, v in ACTIONS.items() if k != "sign_in"],
+            "strategies": list(LOCATOR_STRATEGIES)}
+
+
+@router.get("/api/studio/recorder/steps")
+async def recorder_steps(authorization: Optional[str] = Header(None)):
+    """The canonical steps of the open recording, with the panel's edits applied."""
+    return _ext_steps(await _rec_session(authorization))
+
+
+class EditsIn(BaseModel):
+    edits: Dict[str, Any]
+
+
+@router.put("/api/studio/recorder/edits")
+async def recorder_edits(body: EditsIn, authorization: Optional[str] = Header(None)):
+    s = await _rec_session(authorization)
+    clean, problems = normalizer.validate_edits(body.edits)
+    if problems:
+        raise HTTPException(422, "; ".join(problems[:6]))
+    store.set_recorder_edits(s["project_id"], s["id"], clean)
+    s["edits"] = clean
+    return _ext_steps(s)
+
+
+class PauseIn(BaseModel):
+    paused: bool
+
+
+@router.post("/api/studio/recorder/pause")
+async def recorder_pause(body: PauseIn, authorization: Optional[str] = Header(None)):
+    s = await _rec_session(authorization)
+    store.set_recorder_paused(s["project_id"], s["id"], body.paused)
+    return {"paused": body.paused}
+
+
+@router.post("/api/studio/recorder/finish")
+async def recorder_finish(body: RecFinishIn, authorization: Optional[str] = Header(None)):
+    """Stop & save from the extension: the same save path as the Studio's button."""
+    s = await _rec_session(authorization)
+    out = _save_recording(s["project_id"], s, s.pop("_user"), body)
+    out["studio_path"] = f"/app/automation-studio"
+    return out
 
 
 # ── discovery ────────────────────────────────────────────────────────────────
@@ -1412,6 +1480,20 @@ async def decide_healing(project_id: int, healing_id: int, decision: str, user: 
 class WorkerIn(BaseModel):
     name: str = Field(min_length=1, max_length=80)
     kind: str = "agent"
+    # environments this agent may run; empty = every environment of the project
+    # that uses the customer-agent runner
+    environment_ids: List[int] = Field(default_factory=list, max_length=100)
+
+
+class WorkerEnvIn(BaseModel):
+    environment_ids: List[int] = Field(default_factory=list, max_length=100)
+
+
+def _check_env_ids(project_id: int, ids: List[int]) -> List[int]:
+    for eid in ids:
+        if not store.get_environment(project_id, eid):
+            raise HTTPException(422, f"Environment {eid} is not in this project")
+    return list(dict.fromkeys(int(x) for x in ids))
 
 
 @router.get(_P + "/workers")
@@ -1429,10 +1511,21 @@ async def register_worker(project_id: int, body: WorkerIn, user: dict = Depends(
     await _project(project_id, user, Permission.MANAGE_AUTOMATION_ENVIRONMENTS)
     if body.kind not in ("agent", "cloud"):
         raise HTTPException(422, "kind must be agent or cloud")
-    w, token = store.register_worker(body.name, body.kind, project_id, user["id"], {})
-    _audit(AuditEvent.STUDIO_WORKER_REGISTERED, user, project_id, w["id"], {"name": body.name, "kind": body.kind})
+    caps = {"environment_ids": _check_env_ids(project_id, body.environment_ids)} if body.environment_ids else {}
+    w, token = store.register_worker(body.name, body.kind, project_id, user["id"], caps)
+    _audit(AuditEvent.STUDIO_WORKER_REGISTERED, user, project_id, w["id"], {"name": body.name, "kind": body.kind,
+                                                                            "environment_ids": body.environment_ids})
     return {"worker": w, "token": token,
             "note": "Copy this token now; QAVA stores only its hash. Start the agent with QAVA_AGENT_TOKEN set to it."}
+
+
+@router.put(_P + "/workers/{worker_id}/environments")
+async def worker_environments(project_id: int, worker_id: int, body: WorkerEnvIn, user: dict = Depends(get_current_user)):
+    await _project(project_id, user, Permission.MANAGE_AUTOMATION_ENVIRONMENTS)
+    ids = _check_env_ids(project_id, body.environment_ids)
+    _need(store.set_worker_environments(project_id, worker_id, ids), "Runner")
+    _audit(AuditEvent.STUDIO_WORKER_REGISTERED, user, project_id, worker_id, {"environment_ids": ids, "change": "environments"})
+    return {"environment_ids": ids}
 
 
 @router.delete(_P + "/workers/{worker_id}")
@@ -1445,24 +1538,67 @@ async def revoke_worker(project_id: int, worker_id: int, user: dict = Depends(ge
 
 # ── customer-hosted agent API (agent token auth) ─────────────────────────────
 
+AGENT_LEASE_SECONDS = 90
+
+
 def _agent(authorization: Optional[str]) -> dict:
     w = store.worker_by_token(_bearer(authorization))
-    if not w or not w.get("project_id"):
+    if not w or not w.get("project_id") or w.get("kind") not in ("agent", "cloud"):
         raise HTTPException(401, "Unknown or revoked runner token")
     return w
 
 
-async def _agent_run(w: dict, run_id: int) -> dict:
+async def _agent_run(w: dict, run_id: int, check_scope: bool = True) -> dict:
+    """The run must be this agent's and still RUNNING; with ``check_scope`` its
+    requester must still have project access (G1-1 revalidation). The agent
+    calls /check before every step, exactly where QAVA's own runner revalidates;
+    the result of a step that began while access was valid is still recorded."""
     run = store.get_run(w["project_id"], run_id)
     if not run or run["worker_id"] != f"agent:{w['id']}":
         raise HTTPException(404, "Run not found")
+    if not check_scope:
+        if run["status"] != "RUNNING":
+            raise HTTPException(409, "cancelled" if run["status"] == "CANCELLED" else "finished")
+        return run
     user = await _db.get_user_by_id(run["requested_by"])
     if not user or not await _db.get_project_for_user(run["project_id"], user):
-        store.finish_run(run_id, "BLOCKED", "The user who started this run no longer has access to the project", {})
+        store.finish_run(run_id, "BLOCKED", "Stopped: the user who started this run no longer has access to the project", {})
+        _audit(AuditEvent.STUDIO_RUN_BLOCKED, {"id": run["requested_by"]}, run["project_id"], run_id,
+               {"reason": "scope revoked during agent run"})
         raise HTTPException(409, "revoked")
     if run["status"] != "RUNNING":
         raise HTTPException(409, "cancelled" if run["status"] == "CANCELLED" else "finished")
     return run
+
+
+class AgentHeartbeatIn(BaseModel):
+    status: str = Field(default="IDLE", pattern="^(IDLE|BUSY|STOPPING)$")
+    current_run_id: Optional[int] = None
+    capabilities: Dict[str, Any] = Field(default_factory=dict)
+
+
+@router.post("/api/studio/agent/heartbeat")
+async def agent_heartbeat(body: AgentHeartbeatIn, authorization: Optional[str] = Header(None)):
+    """Health and status report. Tells the agent which project and environments
+    it serves; the assignment itself is set by an admin, never by the agent."""
+    w = _agent(authorization)
+    store.touch_worker(w["id"], body.status, body.current_run_id, reported=body.capabilities)
+    envs = store.list_environments(w["project_id"])
+    allowed = (w.get("capabilities") or {}).get("environment_ids")
+    envs = [e for e in envs if e.get("runner_provider") == "agent" and (allowed is None or e["id"] in allowed)]
+    return {"ok": True, "worker": {"id": w["id"], "name": w["name"], "project_id": w["project_id"]},
+            "environments": [{"id": e["id"], "name": e["name"], "tier": e["tier"], "base_url": e["base_url"],
+                              "credential_mode": e["credential_mode"]} for e in envs]}
+
+
+@router.post("/api/studio/agent/runs/{run_id}/check")
+async def agent_check(run_id: int, authorization: Optional[str] = Header(None)):
+    """Called by the agent before every step: renews the lease and re-checks
+    project access. 409 'revoked' means stop now; the run is already BLOCKED."""
+    w = _agent(authorization)
+    run = await _agent_run(w, run_id)
+    alive = store.heartbeat(run_id, f"agent:{w['id']}", AGENT_LEASE_SECONDS)
+    return {"ok": True, "cancel": (not alive) or bool(store.get_run(run["project_id"], run_id)["cancel_requested"])}
 
 
 @router.post("/api/studio/agent/claim")
@@ -1470,7 +1606,8 @@ async def agent_claim(authorization: Optional[str] = Header(None)):
     w = _agent(authorization)
     store.touch_worker(w["id"], "IDLE")
     store.expire_stale_leases()
-    run = store.claim_next_run(f"agent:{w['id']}", ("agent",), 90, project_id=w["project_id"])
+    run = store.claim_next_run(f"agent:{w['id']}", ("agent",), AGENT_LEASE_SECONDS, project_id=w["project_id"],
+                               environment_ids=(w.get("capabilities") or {}).get("environment_ids"))
     if not run:
         return {"run": None}
     pid = run["project_id"]
@@ -1502,9 +1639,14 @@ async def agent_claim(authorization: Optional[str] = Header(None)):
     login = dict(ad.login_profile)
     login.update(env.get("login_profile") or {})
     secrets_needed = referenced_secrets(defn)
+    test = store.get_test(pid, run["test_id"]) or {}
     payload = {"id": run["id"], "browser": run["browser"], "definition": defn, "components": comps, "objects": objs,
+               "test": {"id": run["test_id"], "test_key": test.get("test_key"), "name": test.get("name"),
+                        "version": run["test_version"]},
+               "lease_seconds": AGENT_LEASE_SECONDS, "is_fixture": bool(env.get("is_fixture")),
                "dataset": store.get_dataset(pid, run["dataset_id"]) if run.get("dataset_id") else None,
-               "environment": {"base_url": env["base_url"], "allowed_hosts": env["allowed_hosts"],
+               "environment": {"id": env["id"], "name": env["name"], "tier": env["tier"],
+                               "base_url": env["base_url"], "allowed_hosts": env["allowed_hosts"],
                                "application_type": env["application_type"], "idle_script": ad.idle_script,
                                "login_profile": login, "username": env.get("credential_username", ""),
                                "credential_mode": env["credential_mode"]},
@@ -1516,16 +1658,36 @@ async def agent_claim(authorization: Optional[str] = Header(None)):
     return {"run": payload}
 
 
+_CLOSING_STATUSES = {"NOT_RUN", "BLOCKED", "SKIPPED", "CANCELLED"}
+
+
 @router.post("/api/studio/agent/runs/{run_id}/steps")
 async def agent_steps(run_id: int, body: Dict[str, Any], authorization: Optional[str] = Header(None)):
     w = _agent(authorization)
-    run = await _agent_run(w, run_id)
-    store.heartbeat(run_id, f"agent:{w['id']}", 90)
-    for rec in (body.get("steps") or [])[:200]:
+    steps = body.get("steps") or []
+    if not isinstance(steps, list):
+        raise HTTPException(422, "steps must be a list")
+    own = store.get_run(w["project_id"], run_id)
+    if own and own["worker_id"] == f"agent:{w['id']}" and own["status"] in ("BLOCKED", "CANCELLED") and steps and \
+            all(isinstance(s, dict) and s.get("status") in _CLOSING_STATUSES for s in steps[:200]):
+        # The run was stopped (access revoked, cancelled): the agent may still list
+        # the steps that did not run, so the result shows them as Not run / Blocked.
+        for rec in steps[:200]:
+            store.add_run_step(run_id, w["project_id"], {k: rec.get(k) for k in (
+                "seq", "node_id", "path", "iteration", "action", "description", "status", "message", "is_assertion", "mutating")})
+        return {"ok": True, "cancel": True}
+    run = await _agent_run(w, run_id, check_scope=False)
+    alive = store.heartbeat(run_id, f"agent:{w['id']}", AGENT_LEASE_SECONDS)
+    from core.automation_studio.worker import on_step_recorded
+    for rec in steps[:200]:
+        if not isinstance(rec, dict) or rec.get("status") not in ("PASSED", "FAILED", "NOT_RUN", "SKIPPED", "BLOCKED",
+                                                                   "CANCELLED", "DONE"):
+            raise HTTPException(422, "Each step needs a valid status")
         store.add_run_step(run_id, run["project_id"], rec)
+        on_step_recorded(run["project_id"], run["test_id"], run_id, rec)
     for m in (body.get("logs") or [])[:200]:
         store.add_run_log(run_id, run["project_id"], str(m))
-    return {"ok": True, "cancel": bool(store.get_run(run["project_id"], run_id)["cancel_requested"])}
+    return {"ok": True, "cancel": (not alive) or bool(store.get_run(run["project_id"], run_id)["cancel_requested"])}
 
 
 @router.post("/api/studio/agent/runs/{run_id}/evidence")
@@ -1556,6 +1718,8 @@ async def agent_finish(run_id: int, body: Dict[str, Any], authorization: Optiona
     passed_checks = sum(1 for s in steps if s["is_assertion"] and s["status"] == "PASSED")
     if any(s["status"] == "FAILED" for s in steps):
         status = "FAILED"
+    elif status == "PASSED" and any(s["status"] in ("BLOCKED", "NOT_RUN") for s in steps):
+        status = "BLOCKED"          # a step that did not run cannot be part of a pass
     elif status == "PASSED" and passed_checks == 0:
         status = "NOT_VERIFIED"
     store.finish_run(run_id, status, str(body.get("reason") or "")[:500], body.get("summary") or {},
@@ -1563,6 +1727,47 @@ async def agent_finish(run_id: int, body: Dict[str, Any], authorization: Optiona
     store.set_run_rca(run["project_id"], run_id, agents.failure_rca(store.get_run(run["project_id"], run_id), steps))
     store.touch_worker(w["id"], "IDLE")
     return {"status": status}
+
+
+# ── legacy migration (read-only copy of older formats) ───────────────────────
+
+class MigrationIn(BaseModel):
+    format: str = Field(pattern="^(flow_version|executable_test)$")
+    id: int
+    folder: str = Field(default="Migrated", max_length=120)
+
+
+@router.get(_P + "/migration/sources")
+async def migration_sources(project_id: int, user: dict = Depends(get_current_user)):
+    await _project(project_id, user)
+    from core.automation_studio import migration
+    return await migration.list_sources(project_id)
+
+
+@router.post(_P + "/migration/preview")
+async def migration_preview(project_id: int, body: MigrationIn, user: dict = Depends(get_current_user)):
+    await _project(project_id, user)
+    from core.automation_studio import migration
+    try:
+        return await migration.preview(project_id, body.format, body.id)
+    except LookupError as e:
+        raise HTTPException(404, str(e))
+
+
+@router.post(_P + "/migration/import", status_code=201)
+async def migration_import(project_id: int, body: MigrationIn, user: dict = Depends(get_current_user)):
+    await _project(project_id, user, Permission.AUTHOR_AUTOMATION)
+    from core.automation_studio import migration
+    try:
+        out = await migration.import_one(project_id, user["id"], body.format, body.id, body.folder or "Migrated")
+    except LookupError as e:
+        raise HTTPException(404, str(e))
+    except migration.MigrationRejected as e:
+        raise HTTPException(422, f"Not imported: {e}")
+    if out.get("result") != "ALREADY_IMPORTED":
+        _audit(AuditEvent.STUDIO_TEST_MIGRATED, user, project_id, out["test"]["id"],
+               {"format": body.format, "legacy_id": body.id, "result": out["result"]})
+    return out
 
 
 # ── governance ───────────────────────────────────────────────────────────────

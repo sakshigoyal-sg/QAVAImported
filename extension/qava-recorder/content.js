@@ -1,0 +1,200 @@
+// QAVA Recorder — content script.
+//
+// Injected ONLY into the hosts approved for the active recording (registered by
+// background.js after the user grants that host). It describes what the user
+// did — element facts, never a replay script — and hands each event to the
+// background worker, which numbers, queues and delivers it to QAVA.
+//
+// Redaction happens here, before anything leaves the page: a password-like
+// field never sends its value (value: null, value_redacted: true). The server
+// applies the same rule again. Nothing is written to page or extension storage.
+// Role / accessible-name logic adapted from Stepwise's content.js.
+(() => {
+  if (window.__qavaRec) return;
+  window.__qavaRec = true;
+
+  const norm = (s) => (s || '').replace(/\s+/g, ' ').trim();
+  const isTop = window === window.top;
+  let state = { recording: false, paused: false, picking: null };
+
+  // ── element facts ──────────────────────────────────────────────────────────
+  const ROLES = {
+    button: 'button,[role=button],input[type=button],input[type=submit],input[type=reset]',
+    link: 'a[href],[role=link]',
+    textbox: 'input:not([type]),input[type=text],input[type=email],input[type=password],input[type=search],input[type=tel],input[type=url],input[type=number],input[type=date],textarea,[role=textbox]',
+    checkbox: 'input[type=checkbox],[role=checkbox]', radio: 'input[type=radio],[role=radio]',
+    combobox: 'select,[role=combobox]', heading: 'h1,h2,h3,h4,h5,h6,[role=heading]',
+    option: 'option,[role=option]', tab: '[role=tab]', menuitem: '[role=menuitem]', gridcell: 'td,[role=gridcell]',
+  };
+  function roleOf(el) {
+    const a = el.getAttribute('role'); if (a) return a.split(/\s+/)[0];
+    for (const [r, s] of Object.entries(ROLES)) { try { if (el.matches(s)) return r; } catch (e) { /* invalid selector in old engines */ } }
+    return '';
+  }
+  function labelOf(el) {
+    if (el.labels && el.labels.length) return norm(el.labels[0].textContent);
+    const lb = el.getAttribute('aria-labelledby');
+    if (lb) { const t = norm(lb.split(/\s+/).map((i) => document.getElementById(i)).filter(Boolean).map((e) => e.textContent).join(' ')); if (t) return t; }
+    const wrap = el.closest('label'); if (wrap) return norm(wrap.textContent);
+    return '';
+  }
+  function nameOf(el) {
+    const a = el.getAttribute('aria-label'); if (a) return norm(a);
+    const l = labelOf(el); if (l) return l;
+    if (el.matches('input[type=button],input[type=submit],input[type=reset]')) return norm(el.value);
+    if (!el.matches('input,textarea,select')) { const t = norm(el.innerText || el.textContent); if (t) return t.slice(0, 120); }
+    return norm(el.getAttribute('placeholder') || el.getAttribute('alt') || el.getAttribute('title') || '');
+  }
+  const SECRET_HINT = /pass(word|code|phrase)?|pwd|secret|token|otp|one.?time|\bpin\b|cvv|cvc|card.?num|iban|ssn|social.?security|api.?key|private.?key/i;
+  function isSensitive(el) {
+    const t = (el.getAttribute('type') || '').toLowerCase();
+    if (t === 'password') return true;
+    const ac = (el.getAttribute('autocomplete') || '').toLowerCase();
+    if (/password|one-time-code|cc-/.test(ac)) return true;
+    const hint = [el.getAttribute('name'), el.id, el.getAttribute('aria-label'), el.getAttribute('placeholder'), labelOf(el)].join(' ');
+    return SECRET_HINT.test(hint);
+  }
+  const KEEP_ATTRS = ['id', 'name', 'type', 'data-testid', 'data-test', 'data-qa', 'data-test-id', 'data-automation-id',
+    'aria-label', 'placeholder', 'title', 'role', 'data-oj-subid', 'data-afr-fcs', 'data-aura-class', 'data-component-id'];
+  function attrsOf(el) {
+    const out = {};
+    for (const k of KEEP_ATTRS) { const v = el.getAttribute(k); if (v != null && v !== '' && v.length < 300) out[k] = v; }
+    if (el.tagName === 'A' && el.getAttribute('href')) { try { const u = new URL(el.getAttribute('href'), location.href); out.href = u.pathname; } catch (e) { /* ignore */ } }
+    return out;   // never "value": typed data travels only in the event's value field, after redaction
+  }
+  function rowContext(el) {
+    const row = el.closest('tr,[role=row]'); if (!row) return null;
+    for (const a of ['data-row-key', 'data-afrrk', 'data-rowkey', 'data-id', 'aria-rowindex']) {
+      const v = row.getAttribute(a);
+      if (v != null && v !== '') {
+        const cell = el.closest('td,[role=gridcell],[role=cell]');
+        const cells = [...row.querySelectorAll(':scope > td, :scope > [role=gridcell], :scope > [role=cell]')];
+        return { attribute: a, value: v, cell_index: Math.max(0, cells.indexOf(cell)) };
+      }
+    }
+    return null;
+  }
+  function ancestors(el) {
+    const out = []; let p = el.parentElement;
+    while (p && out.length < 3 && p !== document.body) {
+      const r = p.getAttribute('role'); const h = p.querySelector(':scope > h1,:scope > h2,:scope > h3,:scope > legend');
+      if (r || h || /^(SECTION|FORM|FIELDSET|DIALOG|TABLE)$/.test(p.tagName)) out.push({ tag: p.tagName.toLowerCase(), role: r || '', name: h ? norm(h.textContent).slice(0, 60) : norm(p.getAttribute('aria-label') || '') });
+      p = p.parentElement;
+    }
+    return out;
+  }
+  function framePath() {
+    if (isTop) return '';
+    const parts = []; let w = window;
+    try {
+      while (w !== w.top) { const par = w.parent; let idx = -1; for (let i = 0; i < par.frames.length; i++) if (par.frames[i] === w) { idx = i; break; } if (idx < 0) return ''; parts.unshift(String(idx)); w = par; }
+    } catch (e) { return ''; }
+    return parts.join('/');
+  }
+  function describe(el) {
+    return { tag: el.tagName.toLowerCase(), role: roleOf(el), name: nameOf(el), label: labelOf(el), type: (el.getAttribute('type') || '').toLowerCase(),
+      text: norm(el.innerText || el.textContent).slice(0, 120), attributes: attrsOf(el), row_context: rowContext(el), ancestors: ancestors(el),
+      sensitive: isSensitive(el) };
+  }
+  const target = (e) => (e.composedPath && e.composedPath()[0]) || e.target;
+  const own = (el) => el && el.closest && el.closest('#__qava_badge,#__qava_hl');
+  function send(type, el, extra) {
+    if (!state.recording || state.paused || state.picking) return;
+    const ev = Object.assign({ type, url: location.href, title: document.title, frame_path: framePath() }, extra || {});
+    if (el) ev.element = describe(el);
+    if (el && ev.element.sensitive && 'value' in ev) { ev.value = null; ev.value_redacted = true; }
+    try { chrome.runtime.sendMessage({ type: 'capture', event: ev }); } catch (e) { /* extension reloaded */ }
+  }
+
+  // ── capture ────────────────────────────────────────────────────────────────
+  const TEXTLIKE = 'textarea,input:not([type=checkbox]):not([type=radio]):not([type=button]):not([type=submit]):not([type=reset]):not([type=image]):not([type=file])';
+  const pending = new Map();   // element -> timer: typing is sent once it pauses, not per key
+  function flushInput(el) {
+    const t = pending.get(el); if (t) { clearTimeout(t); pending.delete(el); }
+    if (el.__qavaLast === el.value) return;
+    el.__qavaLast = el.value;
+    send('input', el, { value: el.value });
+  }
+  document.addEventListener('input', (e) => {
+    const el = target(e); if (!el.matches || !el.matches(TEXTLIKE) || own(el)) return;
+    const t = pending.get(el); if (t) clearTimeout(t);
+    pending.set(el, setTimeout(() => flushInput(el), 700));
+  }, true);
+  document.addEventListener('blur', (e) => { const el = target(e); if (el.matches && el.matches(TEXTLIKE)) flushInput(el); }, true);
+  document.addEventListener('change', (e) => {
+    const el = target(e); if (!el.matches || own(el)) return;
+    if (el.tagName === 'SELECT') { const o = el.selectedOptions && el.selectedOptions[0]; send('change', el, { value: o ? norm(o.textContent) : el.value }); }
+    else if (el.matches('input[type=checkbox],input[type=radio]')) send('check', el, { value: el.checked });
+    else if (el.matches(TEXTLIKE)) flushInput(el);
+  }, true);
+  document.addEventListener('click', (e) => {
+    if (state.picking) return;
+    const t0 = target(e); if (own(t0)) return;
+    let el = (t0.closest && t0.closest('a,button,input,select,textarea,summary,[role=button],[role=link],[role=option],[role=tab],[role=menuitem],[role=checkbox],[role=gridcell],[onclick]')) || t0;
+    if (el.matches('select,' + TEXTLIKE)) return;              // typing / choosing is captured by input/change
+    if (el.matches('input[type=checkbox],input[type=radio]')) return; // captured by change
+    for (const el2 of pending.keys()) flushInput(el2);           // typing before a click belongs before it
+    send('click', el);
+  }, true);
+  document.addEventListener('keydown', (e) => {
+    if (state.picking && e.key === 'Escape') { stopPick(true); return; }
+    if (!['Enter', 'Escape'].includes(e.key)) return;
+    const el = target(e); if (!el.matches || !el.matches('input,textarea,select')) return;
+    if (el.matches(TEXTLIKE)) flushInput(el);
+    if (!(e.key === 'Enter' && el.tagName === 'TEXTAREA')) send('key', null, { key: e.key });
+  }, true);
+
+  // ── "Add check" picker and highlight ───────────────────────────────────────
+  function box(el, color) {
+    let b = document.getElementById('__qava_hl');
+    if (!b) { b = document.createElement('div'); b.id = '__qava_hl'; b.style.cssText = 'position:fixed;z-index:2147483646;pointer-events:none;border-radius:4px'; document.documentElement.appendChild(b); }
+    const r = el.getBoundingClientRect();
+    Object.assign(b.style, { left: r.left - 2 + 'px', top: r.top - 2 + 'px', width: r.width + 4 + 'px', height: r.height + 4 + 'px', border: `2px solid ${color}`, background: color + '22', display: 'block' });
+  }
+  function hideBox() { const b = document.getElementById('__qava_hl'); if (b) b.style.display = 'none'; }
+  const onMove = (e) => { const el = target(e); if (!own(el)) box(el, '#ea1b3d'); };
+  const onPick = (e) => {
+    const el = target(e); if (own(el)) return;
+    e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
+    const kind = state.picking; stopPick(false);
+    const d = describe(el);
+    const text = norm(el.innerText || el.textContent).slice(0, 300);
+    let expected = '';
+    if (kind === 'text') expected = text;
+    else if (kind === 'value') expected = d.sensitive ? '' : (el.value != null ? String(el.value) : '');
+    if (d.sensitive && kind === 'value') { try { chrome.runtime.sendMessage({ type: 'pick-refused', reason: 'That field is sensitive; QAVA does not record or check its value.' }); } catch (x) { /* ignore */ } return; }
+    try {
+      chrome.runtime.sendMessage({ type: 'capture', event: { type: 'assert', url: location.href, title: document.title, frame_path: framePath(), element: d,
+        assertion: { kind, expected, match: kind === 'text' ? 'contains' : 'equals' } } });
+    } catch (x) { /* ignore */ }
+  };
+  function startPick(kind) { state.picking = kind; document.addEventListener('mousemove', onMove, true); document.addEventListener('click', onPick, true); }
+  function stopPick(cancelled) {
+    state.picking = null; document.removeEventListener('mousemove', onMove, true); document.removeEventListener('click', onPick, true); hideBox(); badge();
+    if (cancelled) { try { chrome.runtime.sendMessage({ type: 'pick-cancelled' }); } catch (e) { /* ignore */ } }
+  }
+
+  // ── recording badge (top frame only) ───────────────────────────────────────
+  function badge() {
+    if (!isTop) return;
+    let b = document.getElementById('__qava_badge');
+    if (!state.recording) { if (b) b.remove(); return; }
+    if (!b) { b = document.createElement('div'); b.id = '__qava_badge'; b.style.cssText = 'position:fixed;left:12px;bottom:12px;z-index:2147483647;background:#2f2f39;color:#fff;font:600 12px system-ui,Arial;padding:6px 12px;border-radius:99px;box-shadow:0 2px 8px #0006;pointer-events:none'; document.documentElement.appendChild(b); }
+    b.textContent = state.picking ? 'QAVA: click the element to check (Esc to cancel)' : state.paused ? 'QAVA recording paused' : '● QAVA recording';
+  }
+
+  chrome.runtime.onMessage.addListener((m, sender, reply) => {
+    if (m.type === 'state') { const was = state.recording; state.recording = !!m.recording; state.paused = !!m.paused; badge(); if (!was && state.recording && isTop && m.announce) send('navigate', null); reply({ ok: true }); return; }
+    if (m.type === 'pick') { if (!isTop && !m.allFrames) return; startPick(m.kind); badge(); reply({ ok: true }); return; }
+    if (m.type === 'cancel-pick') { stopPick(false); badge(); reply({ ok: true }); return; }
+    if (m.type === 'highlight') { if (!isTop) return; reply({ ok: true }); return; }
+  });
+  // Ask the background whether this tab is being recorded; announce the page if so.
+  try {
+    chrome.runtime.sendMessage({ type: 'hello', top: isTop }, (r) => {
+      if (chrome.runtime.lastError || !r) return;
+      state.recording = !!r.recording; state.paused = !!r.paused; badge();
+      if (state.recording && !state.paused && isTop) send('navigate', null);
+    });
+  } catch (e) { /* not in a recording */ }
+})();

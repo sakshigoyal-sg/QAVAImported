@@ -375,6 +375,18 @@ def init_schema_sync() -> None:
             "WHEN (SELECT status FROM studio_runs WHERE id=OLD.run_id) IN "
             "('PASSED','FAILED','NOT_VERIFIED','BLOCKED','CANCELLED') "
             "BEGIN SELECT RAISE(ABORT, 'steps of a finished run are immutable'); END;")
+        # additive columns for databases created before they existed
+        for table, col, ddl in _ADDED_COLUMNS:
+            have = {r[1] for r in c.execute(f"PRAGMA table_info({table})").fetchall()}
+            if col not in have:
+                c.execute(f"ALTER TABLE {table} ADD COLUMN {col} {ddl}")
+
+
+_ADDED_COLUMNS = [
+    # recorder side-panel edits (reorder/remove/override), applied after normalisation
+    ("studio_recorder_sessions", "edits_json", "TEXT NOT NULL DEFAULT '{}'"),
+    ("studio_recorder_sessions", "paused", "INTEGER NOT NULL DEFAULT 0"),
+]
 
 
 @contextmanager
@@ -392,10 +404,11 @@ _JSON_COLS = {"allowed_hosts_json", "login_profile_json", "last_check_json", "oi
               "source_refs_json", "definition_json", "detail_json", "candidates_json", "fingerprint_json",
               "columns_json", "rows_json", "members_json", "browsers_json", "summary_json", "rca_json",
               "depends_on_run_ids_json", "candidates_report_json", "capabilities_json", "steps_json",
-              "scenarios_json", "actors_json", "source_ids_json", "current_json", "proposed_json", "evidence_json"}
+              "scenarios_json", "actors_json", "source_ids_json", "current_json", "proposed_json", "evidence_json",
+              "edits_json"}
 _HIDDEN_COLS = {"credential_secret_enc", "value_enc", "token_hash"}
 _BOOL_COLS = {"is_fixture", "active", "is_system", "needs_review", "sensitive", "enabled", "revoked",
-              "cancel_requested", "is_assertion", "mutating", "is_fixture_environment", "stop_on_failure"}
+              "cancel_requested", "is_assertion", "mutating", "is_fixture_environment", "stop_on_failure", "paused"}
 
 
 def _row(r) -> Optional[dict]:
@@ -876,22 +889,28 @@ def list_runs(project_id: int, limit: int = 100, test_id: Optional[int] = None, 
 
 
 def claim_next_run(worker_id: str, providers: Iterable[str] = ("local",), lease_seconds: int = 120,
-                   project_id: Optional[int] = None) -> Optional[dict]:
+                   project_id: Optional[int] = None, environment_ids: Optional[Iterable[int]] = None) -> Optional[dict]:
     """Atomically take the oldest runnable QUEUED test run. Suite parent runs
     are not claimed (their state is derived from children). A run whose
     dependencies have not PASSED waits; if a dependency ended in any other
-    terminal state the run is BLOCKED rather than executed."""
+    terminal state the run is BLOCKED rather than executed.
+
+    ``environment_ids`` restricts a customer agent to the environments it was
+    registered for (an empty list means: none)."""
     providers = list(providers)
+    env_ids = None if environment_ids is None else [int(x) for x in environment_ids]
+    if env_ids is not None and not env_ids:
+        return None
     now = time.time()
     blocked_parents: List[tuple] = []
     try:
-        return _claim(worker_id, providers, lease_seconds, project_id, now, blocked_parents)
+        return _claim(worker_id, providers, lease_seconds, project_id, now, blocked_parents, env_ids)
     finally:
         for pid, parent in blocked_parents:
             refresh_parent(pid, parent)
 
 
-def _claim(worker_id, providers, lease_seconds, project_id, now, blocked_parents) -> Optional[dict]:
+def _claim(worker_id, providers, lease_seconds, project_id, now, blocked_parents, env_ids=None) -> Optional[dict]:
     with _conn() as c:
         c.execute("BEGIN IMMEDIATE")
         sql = ("SELECT * FROM studio_runs WHERE status='QUEUED' AND kind='test' AND runner_provider IN (%s)"
@@ -899,6 +918,8 @@ def _claim(worker_id, providers, lease_seconds, project_id, now, blocked_parents
         params: List[Any] = list(providers)
         if project_id is not None:
             sql += " AND project_id=?"; params.append(project_id)
+        if env_ids is not None:
+            sql += " AND environment_id IN (%s)" % ",".join("?" * len(env_ids)); params += env_ids
         rows = c.execute(sql + " ORDER BY priority, id LIMIT 50", params).fetchall()
         for r in rows:
             if r["parent_run_id"]:
@@ -1078,9 +1099,27 @@ def worker_by_token(token: str) -> Optional[dict]:
     return _row(r)
 
 
-def touch_worker(worker_id: int, status: str, current_run_id: Optional[int] = None) -> None:
-    _update("studio_workers", "id=?", (worker_id,), {"last_seen_at": time.time(), "status": status,
-                                                    "current_run_id": current_run_id})
+def touch_worker(worker_id: int, status: str, current_run_id: Optional[int] = None,
+                 reported: Optional[dict] = None) -> None:
+    vals: Dict[str, Any] = {"last_seen_at": time.time(), "status": status, "current_run_id": current_run_id}
+    if reported is not None:
+        # what the agent says about itself (version, browsers, host); never the
+        # server-side assignment (environment_ids), which only an admin sets
+        w = _one("SELECT capabilities_json FROM studio_workers WHERE id=?", (worker_id,)) or {}
+        caps = dict(w.get("capabilities") or {})
+        caps["reported"] = {k: reported[k] for k in ("version", "browsers", "hostname", "platform", "python", "playwright",
+                                                     "concurrency") if k in reported}
+        vals["capabilities_json"] = _j(caps)
+    _update("studio_workers", "id=?", (worker_id,), vals)
+
+
+def set_worker_environments(project_id: int, worker_id: int, environment_ids: List[int]) -> bool:
+    w = _one("SELECT capabilities_json FROM studio_workers WHERE id=? AND project_id=?", (worker_id, project_id))
+    if not w:
+        return False
+    caps = dict(w.get("capabilities") or {})
+    caps["environment_ids"] = [int(x) for x in environment_ids]
+    return _update("studio_workers", "id=? AND project_id=?", (worker_id, project_id), {"capabilities_json": _j(caps)}) > 0
 
 
 def upsert_local_worker(name: str, capabilities: dict) -> dict:
@@ -1170,6 +1209,16 @@ def list_recorder_events(project_id: int, session_id: int) -> List[dict]:
         raw = c.execute("SELECT payload_json FROM studio_recorder_events WHERE project_id=? AND session_id=? ORDER BY seq",
                         (project_id, session_id)).fetchall()
     return [json.loads(r[0]) for r in raw] if rows or raw else []
+
+
+def set_recorder_edits(project_id: int, session_id: int, edits: dict) -> None:
+    _update("studio_recorder_sessions", "project_id=? AND id=? AND status='RECORDING'", (project_id, session_id),
+            {"edits_json": _j(edits)})
+
+
+def set_recorder_paused(project_id: int, session_id: int, paused: bool) -> None:
+    _update("studio_recorder_sessions", "project_id=? AND id=? AND status='RECORDING'", (project_id, session_id),
+            {"paused": 1 if paused else 0})
 
 
 def finish_recorder_session(project_id: int, session_id: int, status: str = "FINISHED",

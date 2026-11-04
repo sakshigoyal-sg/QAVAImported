@@ -27,10 +27,19 @@
 .st-g2 { grid-template-columns: repeat(2, minmax(0,1fr)); } .st-g3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
 .st-g4 { grid-template-columns: repeat(4, minmax(0,1fr)); }
 .st-split { display: grid; grid-template-columns: 300px minmax(0,1fr); gap: 14px; align-items: start; }
-@media (max-width: 1100px) { .st-g3,.st-g4 { grid-template-columns: repeat(2, minmax(0,1fr)); } .st-split { grid-template-columns: 1fr; } }
-@media (max-width: 760px) { .st-shell { grid-template-columns: 1fr; } .st-rail { position: static; height: auto; display: flex; overflow-x: auto; padding: 6px; }
+/* minmax(0,1fr), never bare 1fr: a bare 1fr track grows to its widest child
+   (a long URL, a wide table) and pushes the page into horizontal scroll. */
+@media (max-width: 1100px) { .st-g3,.st-g4 { grid-template-columns: repeat(2, minmax(0,1fr)); } .st-split { grid-template-columns: minmax(0,1fr); } }
+@media (max-width: 760px) { .st-shell { grid-template-columns: minmax(0,1fr); } .st-rail { position: static; height: auto; display: flex; overflow-x: auto; padding: 6px; }
   .st-rail a { white-space: nowrap; border-left: 0; border-bottom: 3px solid transparent; } .st-rail a.active { border-bottom-color: var(--ib-red); }
-  .st-rail-title,.st-rail-sep { display: none; } .st-g2,.st-g3,.st-g4 { grid-template-columns: 1fr; } }
+  .st-rail-title,.st-rail-sep { display: none; } .st-g2,.st-g3,.st-g4 { grid-template-columns: minmax(0,1fr); }
+  .st-body { padding: 14px 12px 60px; } .st-context { padding: 8px 12px; } .st-head > div:first-child { min-width: 0; flex-basis: 100%; }
+  .st-banner { flex-wrap: wrap; } .st-card { padding: 12px; } }
+/* Wide tables scroll inside their card instead of widening the page. */
+.st-card { overflow-x: auto; }
+.st-table td.st-mono, .st-table .st-mono { overflow-wrap: anywhere; }
+/* A checkbox and its sentence stay on one line; the sentence wraps beside the box. */
+label.st-row { flex-wrap: nowrap; align-items: flex-start; } label.st-row > input { flex: none; margin-top: 2px; }
 .st-kpi { background: #fff; border: 1px solid #ececf2; border-radius: 8px; padding: 14px 16px; cursor: default; }
 .st-kpi[onclick] { cursor: pointer; } .st-kpi[onclick]:hover { border-color: var(--ib-red-soft); }
 .st-kpi b { display: block; font-size: 24px; font-weight: 600; color: var(--ib-charcoal); }
@@ -92,8 +101,14 @@
 
 /* ── Flow Builder ─────────────────────────────────────────────── */
 .fb2 { display: grid; grid-template-columns: 230px minmax(0,1fr) 320px; gap: 0; border: 1px solid #e6e6ee; border-radius: 8px; background: #fff; min-height: 640px; }
-@media (max-width: 1250px) { .fb2 { grid-template-columns: 200px minmax(0,1fr); } .fb2-inspector { grid-column: 1 / -1; border-left: 0 !important; border-top: 1px solid #ececf2; } }
-@media (max-width: 760px) { .fb2 { grid-template-columns: 1fr; } }
+/* The Studio sits beside two menus (the portal's and its own), so the canvas
+   is narrower than the viewport suggests: slim the side panels first, and let
+   the canvas itself decide when decision branches stack (container query). */
+@media (max-width: 1700px) { .fb2 { grid-template-columns: 190px minmax(0,1fr) 280px; } }
+.fb2-canvas { container-type: inline-size; }
+@container (max-width: 540px) { .fb2-canvas .fb2-branches { grid-template-columns: minmax(0,1fr); } }
+@media (max-width: 1250px) { .fb2 { grid-template-columns: 190px minmax(0,1fr); } .fb2-inspector { grid-column: 1 / -1; border-left: 0 !important; border-top: 1px solid #ececf2; } }
+@media (max-width: 760px) { .fb2 { grid-template-columns: minmax(0,1fr); } .fb2-canvas .fb2-branches { grid-template-columns: minmax(0,1fr); } .fb2-diamond { width: auto; max-width: 220px; } }
 .fb2-palette { border-right: 1px solid #ececf2; padding: 10px; overflow-y: auto; max-height: 78vh; background: #fbfbfd; }
 .fb2-palette h4 { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: #8a8a98; margin: 12px 4px 6px; }
 .fb2-pi { display: flex; align-items: center; gap: 8px; padding: 6px 8px; margin-bottom: 4px; font-size: 12.5px; border: 1px solid #ececf2; border-radius: 6px; background: #fff; cursor: grab; user-select: none; }
