@@ -1448,6 +1448,9 @@ async def init_db() -> None:
     # Configuration execution platform tables (docs/architecture/config-execution.md)
     from core.config_platform.store import init_schema_sync
     await asyncio.to_thread(init_schema_sync)
+    # QAVA Automation Studio tables (core/automation_studio/store.py)
+    from core.automation_studio.store import init_schema_sync as _studio_schema
+    await asyncio.to_thread(_studio_schema)
     logger.info("Database initialised at %s", DB_PATH)
 
 

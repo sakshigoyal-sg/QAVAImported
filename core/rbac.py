@@ -33,15 +33,22 @@ class Permission(str, Enum):
     PLAN_CONFIG_CHANGE    = "plan_config_change"     # draft/propose a Fusion configuration change (config platform)
     APPROVE_CONFIG_CHANGE = "approve_config_change"  # approve a configuration change plan
     APPLY_CONFIG_CHANGE   = "apply_config_change"    # give the payload-bound execution approval and run it
+    # QAVA Automation Studio (2026-11-04, decision D6): explicit project members
+    # holding these may author and run; approval stays APPROVE_AUTOMATION.
+    AUTHOR_AUTOMATION = "author_automation"   # record, create and edit Studio tests, components, objects, data
+    RUN_AUTOMATION    = "run_automation"      # queue Studio runs against DEV/TEST environments
+    MANAGE_AUTOMATION_ENVIRONMENTS = "manage_automation_environments"  # environments, credentials, runners, schedules
     ADMIN             = "admin"   # super-permission: bypasses all checks
 
 
 _VIEWER:        Set[Permission] = {Permission.VIEW_JOBS, Permission.VIEW_KB}
 _ANALYST:       Set[Permission] = _VIEWER | {Permission.CREATE_JOB, Permission.CREATE_KB,
-                                               Permission.PLAN_CONFIG_CHANGE}
+                                               Permission.PLAN_CONFIG_CHANGE,
+                                               Permission.AUTHOR_AUTOMATION, Permission.RUN_AUTOMATION}
 _PROJECT_ADMIN: Set[Permission] = _ANALYST | {Permission.APPROVE_KB, Permission.DELETE_KB,
                                                Permission.MANAGE_USERS, Permission.MANAGE_PLUGINS,
-                                               Permission.APPROVE_AUTOMATION, Permission.EXECUTE_AUTOMATION}
+                                               Permission.APPROVE_AUTOMATION, Permission.EXECUTE_AUTOMATION,
+                                               Permission.MANAGE_AUTOMATION_ENVIRONMENTS}
 _ORG_ADMIN:     Set[Permission] = _PROJECT_ADMIN | {Permission.VIEW_AUDIT, Permission.MANAGE_INGESTION,
                                                  Permission.APPROVE_CONFIG_CHANGE,
                                                  Permission.APPLY_CONFIG_CHANGE}

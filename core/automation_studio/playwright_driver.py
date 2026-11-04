@@ -1,0 +1,484 @@
+"""Real browser driver for the Studio engine (Playwright, sync API).
+
+Runs only inside a worker or customer agent process, never in the web server.
+Ported from fusion_test_studio/browser_agent.py's _ManagedBrowserPlaybackDriver:
+
+- a fresh browser context per run (no shared cookies between runs);
+- main-frame navigation outside the environment's approved hosts is aborted
+  and the step is BLOCKED;
+- a locator candidate is used only if it resolves to exactly one element, or
+  exactly one *visible* element; more than one visible match is an ambiguity
+  failure, never ``.first()``;
+- non-mutating actions may be re-attempted within the step timeout when the
+  element is not yet actionable; mutating actions are dispatched once;
+- fields filled from a secret are masked in every later screenshot;
+- when every recorded candidate fails, a rediscovery pass looks for one
+  similar element and returns it as a *suggestion* for a human to approve. It
+  is never used to continue the run.
+"""
+from __future__ import annotations
+
+import json
+import re
+import time
+from pathlib import Path
+from typing import Any, Dict, List, Optional
+from urllib.parse import urljoin, urlparse
+
+from core.automation_studio.engine import Driver, ResolvedStep, RunBlocked, StepOutcome
+from core.automation_studio.locators import normalize_role, text_similarity
+from core.automation_studio.redaction import host_allowed
+
+SUPPORTED_BROWSERS = ("chromium", "firefox", "webkit", "msedge", "chrome")
+_ATTR_KEY_RE = re.compile(r"^[a-zA-Z][a-zA-Z0-9_:-]{0,63}$")
+MAX_FRAME_DEPTH = 4
+
+_REDISCOVER_JS = r"""() => Array.from(document.querySelectorAll(
+  'button,a,[role="button"],[role="link"],[role="option"],[role="tab"],[role="menuitem"],input,select,textarea'))
+  .slice(0, 500).filter(el => { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0; })
+  .map(el => {
+    let label = '';
+    if (el.id) { const l = document.querySelector('label[for="' + CSS.escape(el.id) + '"]'); if (l) label = l.innerText.trim(); }
+    if (!label && el.getAttribute('aria-label')) label = el.getAttribute('aria-label');
+    return {tag: el.tagName.toLowerCase(), role: el.getAttribute('role') || '', type: el.getAttribute('type') || '',
+            text: (el.innerText || el.value || '').trim().slice(0, 120), label: (label || '').slice(0, 120),
+            testid: el.getAttribute('data-testid') || '', name: el.getAttribute('name') || '',
+            placeholder: el.getAttribute('placeholder') || '', title: el.getAttribute('title') || ''};
+  })"""
+
+
+class PlaywrightDriver(Driver):
+    def __init__(self, *, base_url: str, allowed_hosts: List[str], evidence_dir: Path, browser: str = "chromium",
+                 headless: bool = True, idle_script: str = "", login_profile: Optional[Dict[str, dict]] = None,
+                 username: str = "", password_provider=None, upload_root: Optional[Path] = None,
+                 viewport: Optional[Dict[str, int]] = None, log=None):
+        if browser not in SUPPORTED_BROWSERS:
+            raise ValueError(f"unsupported browser {browser!r}")
+        from playwright.sync_api import sync_playwright
+        self.base_url = base_url.rstrip("/")
+        self.allowed_hosts = list(allowed_hosts) or [urlparse(base_url).hostname or ""]
+        self.evidence_dir = Path(evidence_dir)
+        self.evidence_dir.mkdir(parents=True, exist_ok=True)
+        self.idle_script = idle_script
+        self.login_profile = login_profile or {}
+        self.username = username
+        self._password_provider = password_provider
+        self.upload_root = Path(upload_root) if upload_root else None
+        self.log = log or (lambda m: None)
+        self.violations: List[str] = []
+        self._masks: List[Any] = []
+        self._shots = 0
+        self._pw = sync_playwright().start()
+        try:
+            if browser in ("msedge", "chrome"):
+                self.browser = self._pw.chromium.launch(headless=headless, channel=browser)
+            else:
+                self.browser = getattr(self._pw, browser).launch(headless=headless)
+        except Exception:
+            self._pw.stop()
+            raise
+        self.context = self.browser.new_context(viewport=viewport or {"width": 1440, "height": 900},
+                                                ignore_https_errors=False, accept_downloads=False)
+        self.context.route("**/*", self._route)
+        self.page = self.context.new_page()
+
+    # ── policy ──
+    def _route(self, route):
+        req = route.request
+        try:
+            is_main = req.is_navigation_request() and req.frame == req.frame.page.main_frame
+        except Exception:
+            is_main = False
+        if is_main and not host_allowed(req.url, self.allowed_hosts):
+            self.violations.append(urlparse(req.url).hostname or "unknown")
+            return route.abort("blockedbyclient")
+        return route.continue_()
+
+    def _check_policy(self) -> None:
+        if self.violations:
+            host = self.violations[-1]
+            self.violations.clear()
+            raise RunBlocked(f"Navigation to '{host}' was blocked: it is not an approved host for this environment")
+
+    def _idle(self, timeout: float = 10.0) -> bool:
+        if not self.idle_script:
+            return True
+        deadline = time.monotonic() + timeout
+        while time.monotonic() < deadline:
+            try:
+                if self.page.evaluate(self.idle_script):
+                    return True
+            except Exception:
+                pass
+            self.page.wait_for_timeout(150)
+        self.log("Application did not report idle within the wait limit; continuing with element checks")
+        return False
+
+    # ── locators ──
+    def _scope(self, frame_path: str):
+        if not frame_path:
+            return self.page
+        parts = frame_path.split("/")
+        if len(parts) > MAX_FRAME_DEPTH or not all(p.isdigit() for p in parts):
+            raise RuntimeError("recorded frame path is not supported")
+        scope = self.page
+        for p in parts:
+            scope = scope.frame_locator("iframe").nth(int(p))
+        return scope
+
+    def _locator(self, c: dict, scope):
+        s, v = c.get("strategy"), str(c.get("value", ""))
+        if s == "test_id":
+            return scope.get_by_test_id(v)
+        if s == "label":
+            return scope.get_by_label(v, exact=True)
+        if s == "placeholder":
+            return scope.get_by_placeholder(v, exact=True)
+        if s == "role":
+            role, _, name = v.partition(":")
+            return scope.get_by_role(normalize_role(role), name=name, exact=True) if name else scope.get_by_role(normalize_role(role))
+        if s == "attribute":
+            k, _, val = v.partition("=")
+            if not _ATTR_KEY_RE.match(k):
+                raise RuntimeError("unsafe attribute name")
+            return scope.locator(f"[{k}={json.dumps(val)}]")
+        if s == "text":
+            return scope.get_by_text(v, exact=True)
+        if s == "row_cell":
+            k, _, rest = v.partition("=")
+            row_val, _, idx = rest.rpartition("::")
+            if not _ATTR_KEY_RE.match(k) or not idx.isdigit():
+                raise RuntimeError("invalid row locator")
+            return scope.locator(f"[{k}={json.dumps(row_val)}]").locator(":scope > *").nth(int(idx))
+        if s in ("css", "xpath"):
+            return scope.locator(v if s == "css" else f"xpath={v}")
+        raise RuntimeError(f"locator strategy {s!r} is not executable")
+
+    def _resolve(self, candidates: List[dict], frame_path: str, timeout: float):
+        if not candidates:
+            raise LookupError("no locator recorded for this step")
+        scope = self._scope(frame_path)
+        deadline = time.monotonic() + max(0.2, timeout)
+        while True:
+            report, waiting = [], False
+            for i, c in enumerate(candidates):
+                try:
+                    loc = self._locator(c, scope)
+                    n = loc.count()
+                    if n == 1:
+                        report.append({**c, "matches": 1, "visible": None})
+                        return loc, i, c, report
+                    vis = [loc.nth(k) for k in range(min(n, 20)) if loc.nth(k).is_visible()]
+                    report.append({**c, "matches": n, "visible": len(vis)})
+                    if len(vis) == 1:
+                        return vis[0], i, c, report
+                    waiting = waiting or n == 0 or not vis
+                except Exception as e:
+                    report.append({**c, "matches": None, "error": type(e).__name__})
+            if not waiting or time.monotonic() >= deadline:
+                raise _Unresolved(report)
+            self.page.wait_for_timeout(150)
+
+    # ── interface ──
+    def condition(self, kind: str, candidates: List[dict], frame_path: str) -> bool:
+        try:
+            self._resolve(candidates, frame_path, 2.0)
+            return True
+        except _Unresolved:
+            return False
+
+    def screenshot(self, label: str) -> str:
+        self._shots += 1
+        name = f"{self._shots:03d}-{re.sub(r'[^a-z0-9-]+', '-', label.lower())[:40]}.jpg"
+        try:
+            self.page.screenshot(path=str(self.evidence_dir / name), type="jpeg", quality=70,
+                                 mask=self._masks or None, mask_color="#111111", full_page=False)
+            return name
+        except Exception:
+            return ""
+
+    def close(self) -> None:
+        for fn in (self.context.close, self.browser.close, self._pw.stop):
+            try:
+                fn()
+            except Exception:
+                pass
+
+    def perform(self, step: ResolvedStep, allow_retry: bool) -> StepOutcome:
+        a = step.action
+        try:
+            if a == "sign_in":
+                return self._sign_in(step)
+            if a == "navigate":
+                url = urljoin(self.base_url + "/", step.value or "")
+                if not host_allowed(url, self.allowed_hosts):
+                    raise RunBlocked(f"'{urlparse(url).hostname}' is not an approved host for this environment")
+                self.page.goto(url, wait_until="domcontentloaded", timeout=int(step.timeout_seconds * 2000))
+                self._check_policy()
+                self._idle()
+                return self._ok(step, actual=self.page.url)
+            if a == "wait_idle":
+                ok = self._idle(step.timeout_seconds)
+                return self._ok(step, message="Page settled" if ok else "Page kept reporting busy; continued")
+            if a == "wait_seconds":
+                secs = max(0.0, min(60.0, float(step.value or 1)))
+                self.page.wait_for_timeout(int(secs * 1000))
+                return self._ok(step, message=f"Waited {secs:g}s")
+            if a == "screenshot":
+                return StepOutcome(ok=True, message="Screenshot captured", screenshot=self.screenshot("capture"))
+            if a == "set_variable":
+                return self._ok(step, message="Variable set")
+            if a == "assert_url":
+                actual = self.page.url
+                ok = _matches(actual, step.expected or "", step.match)
+                return self._result(step, ok, actual, f"Page URL {'matched' if ok else 'did not match'}")
+            if a == "press_key" and not step.candidates:
+                self.page.keyboard.press(step.value or "Enter")
+                self._idle()
+                return self._ok(step)
+            return self._element_action(step, allow_retry)
+        except RunBlocked:
+            raise
+        except _Unresolved as u:
+            return self._unresolved(step, u.report)
+        except Exception as e:
+            return StepOutcome(ok=False, message=_clean(e), screenshot=self.screenshot("error"))
+
+    # ── helpers ──
+    def _ok(self, step: ResolvedStep, message: str = "Done", actual: str = "") -> StepOutcome:
+        return StepOutcome(ok=True, message=message, actual=actual,
+                           screenshot=self.screenshot(step.action) if step.capture else "")
+
+    def _result(self, step, ok: bool, actual: str, msg: str, **kw) -> StepOutcome:
+        return StepOutcome(ok=ok, message=msg, actual=actual,
+                           screenshot=self.screenshot(step.action) if (step.capture or not ok) else "", **kw)
+
+    def _element_action(self, step: ResolvedStep, allow_retry: bool) -> StepOutcome:
+        a = step.action
+        if a == "assert_hidden":
+            deadline = time.monotonic() + step.timeout_seconds
+            while True:
+                try:
+                    self._resolve(step.candidates, step.frame_path, 0.2)
+                    present = True
+                except _Unresolved:
+                    present = False
+                if not present or time.monotonic() > deadline:
+                    return self._result(step, not present, "not shown" if not present else "still shown",
+                                        "Element is not shown" if not present else "Element is still shown")
+                self.page.wait_for_timeout(200)
+        if a == "assert_count":
+            loc = self._locator(step.candidates[0], self._scope(step.frame_path))
+            n = loc.count()
+            ok = str(n) == str(step.expected).strip()
+            return self._result(step, ok, str(n), f"Found {n} matching element(s)")
+        deadline = time.monotonic() + step.timeout_seconds
+        attempts = 0
+        while True:
+            attempts += 1
+            loc, idx, cand, report = self._resolve(step.candidates, step.frame_path, max(0.2, deadline - time.monotonic()))
+            try:
+                out = self._do(step, loc)
+                out.attempts, out.winning_index = attempts, idx
+                out.winning_candidate = f"{cand['strategy']}:{cand['value']}"
+                out.candidates_report = report
+                return out
+            except AssertionError as e:
+                if time.monotonic() >= deadline or not allow_retry:
+                    return StepOutcome(ok=False, message=str(e), actual=getattr(e, "actual", ""), attempts=attempts,
+                                       winning_index=idx, winning_candidate=f"{cand['strategy']}:{cand['value']}",
+                                       candidates_report=report, screenshot=self.screenshot("check-failed"))
+            except Exception as e:
+                if not allow_retry:
+                    return StepOutcome(ok=False, attempts=attempts, winning_index=idx,
+                                       message=f"{_clean(e)} — not retried because this step changes data",
+                                       candidates_report=report, screenshot=self.screenshot("error"))
+                if time.monotonic() >= deadline:
+                    return StepOutcome(ok=False, message=_clean(e), attempts=attempts, candidates_report=report,
+                                       screenshot=self.screenshot("error"))
+            self.page.wait_for_timeout(200)
+
+    def _do(self, step: ResolvedStep, loc) -> StepOutcome:
+        a, v = step.action, step.value or ""
+        if a == "click":
+            loc.click(timeout=5000)
+        elif a == "double_click":
+            loc.dblclick(timeout=5000)
+        elif a == "fill":
+            loc.fill(v, timeout=5000)
+            if step.value_is_secret:
+                self._masks.append(loc)
+        elif a == "clear":
+            loc.fill("", timeout=5000)
+        elif a == "select":
+            try:
+                loc.select_option(label=v, timeout=3000)
+            except Exception:
+                loc.select_option(v, timeout=3000)
+        elif a == "check":
+            loc.check(timeout=5000)
+        elif a == "uncheck":
+            loc.uncheck(timeout=5000)
+        elif a == "hover":
+            loc.hover(timeout=5000)
+        elif a == "press_key":
+            loc.press(v or "Enter", timeout=5000)
+        elif a == "upload_file":
+            if not self.upload_root:
+                raise RuntimeError("file upload is not configured for this runner")
+            path = (self.upload_root / Path(v).name).resolve()
+            if not str(path).startswith(str(self.upload_root.resolve())) or not path.is_file():
+                raise RuntimeError(f"upload file '{Path(v).name}' is not in the project's test files")
+            loc.set_input_files(str(path), timeout=5000)
+        elif a in ("wait_visible", "assert_visible"):
+            loc.wait_for(state="visible", timeout=5000)
+            if a == "assert_visible":
+                return self._result(step, True, "visible", "Element is visible")
+        elif a == "wait_hidden":
+            loc.wait_for(state="hidden", timeout=int(step.timeout_seconds * 1000))
+        elif a == "assert_enabled":
+            if not loc.is_enabled():
+                raise _check_failed("Element is disabled", "disabled")
+            return self._result(step, True, "enabled", "Element is enabled")
+        elif a == "assert_text":
+            actual = (loc.inner_text(timeout=5000) or "").strip()
+            if not _matches(actual, step.expected or "", step.match):
+                raise _check_failed(f"Text did not {_mverb(step.match)} the expected value", actual)
+            return self._result(step, True, actual, "Text matched")
+        elif a == "assert_value":
+            actual = loc.input_value(timeout=5000)
+            if not _matches(actual, step.expected or "", step.match):
+                raise _check_failed(f"Field value did not {_mverb(step.match)} the expected value", actual)
+            return self._result(step, True, actual, "Field value matched")
+        elif a == "extract_text":
+            try:
+                txt = loc.input_value(timeout=2000)
+            except Exception:
+                txt = (loc.inner_text(timeout=5000) or "").strip()
+            return StepOutcome(ok=True, message=f"Saved to {step.variable}", actual=txt[:500], extracted=txt)
+        else:
+            raise RuntimeError(f"action {a!r} is not supported by the browser runner")
+        self._check_policy()
+        if a in ("click", "double_click", "press_key", "select"):
+            self._idle()
+        return self._ok(step, message="Done")
+
+    def _sign_in(self, step: ResolvedStep) -> StepOutcome:
+        prof = self.login_profile
+        if not all(prof.get(k, {}).get("candidates") for k in ("username", "password", "submit")):
+            raise RunBlocked("The environment has no sign-in field locators configured")
+        password = self._password_provider() if self._password_provider else ""
+        if not self.username or not password:
+            raise RunBlocked("Sign-in problem: the environment has no stored test credentials for this runner")
+        start = prof.get("start_path") or ""
+        self.page.goto(urljoin(self.base_url + "/", start), wait_until="domcontentloaded", timeout=45000)
+        self._check_policy()
+        self._idle()
+        try:
+            user_loc, *_ = self._resolve(prof["username"]["candidates"], "", 20)
+            user_loc.fill(self.username, timeout=5000)
+            pw_loc, *_ = self._resolve(prof["password"]["candidates"], "", 10)
+            pw_loc.fill(password, timeout=5000)
+            self._masks.append(pw_loc)
+            sub, *_ = self._resolve(prof["submit"]["candidates"], "", 10)
+            sub.click(timeout=5000)
+        except _Unresolved as u:
+            raise RunBlocked("Sign-in problem: the sign-in page did not match the environment's sign-in profile ("
+                             + "; ".join(f"{r.get('strategy')}:{r.get('value')} → {r.get('matches')}" for r in u.report[:3])
+                             + ")")
+        try:
+            self.page.wait_for_load_state("domcontentloaded", timeout=30000)
+        except Exception:
+            pass
+        self._idle(20)
+        # Sign-in is confirmed when the password field has gone away.
+        deadline = time.monotonic() + 20
+        while time.monotonic() < deadline:
+            try:
+                if not pw_loc.is_visible():
+                    break
+            except Exception:
+                break
+            self.page.wait_for_timeout(250)
+        else:
+            raise RunBlocked("Sign-in problem: the sign-in page was still shown after submitting (wrong credentials, "
+                             "MFA or a changed sign-in page)")
+        self._masks = [m for m in self._masks if m is not pw_loc]
+        return StepOutcome(ok=True, message=f"Signed in as {self.username}", actual=self.page.url,
+                           screenshot=self.screenshot("signed-in"))
+
+    def _unresolved(self, step: ResolvedStep, report: List[dict]) -> StepOutcome:
+        amb = [r for r in report if (r.get("visible") or 0) > 1]
+        if amb:
+            msg = (f"Ambiguous: '{amb[0]['strategy']}:{amb[0]['value']}' matched {amb[0]['visible']} visible elements. "
+                   "QAVA never guesses between them; make the locator more specific (e.g. anchor it to a row).")
+        else:
+            msg = "Element not found with any recorded locator: " + "; ".join(
+                f"{r.get('strategy')}:{r.get('value')} → {r.get('matches')}" for r in report[:4])
+        out = StepOutcome(ok=False, message=msg[:600], candidates_report=report,
+                          screenshot=self.screenshot("not-found"))
+        out.suggestion = self._rediscover(step) if not amb else None  # type: ignore[attr-defined]
+        return out
+
+    def _rediscover(self, step: ResolvedStep) -> Optional[dict]:
+        if step.frame_path:
+            return None
+        want = " ".join([step.description] + [str(c.get("value", "")).split(":", 1)[-1] for c in step.candidates])
+        try:
+            elements = self.page.evaluate(_REDISCOVER_JS)
+        except Exception:
+            return None
+        scored = []
+        for el in elements:
+            text = el.get("label") or el.get("text") or el.get("placeholder") or el.get("title") or ""
+            sim = text_similarity(want, text)
+            if sim >= 0.34:
+                scored.append((sim, el, text))
+        scored.sort(key=lambda t: -t[0])
+        if not scored or (len(scored) > 1 and scored[1][0] >= scored[0][0] - 0.05):
+            return None   # nothing similar, or two equally similar elements: no suggestion rather than a guess
+        sim, el, text = scored[0]
+        cands = []
+        if el.get("testid"):
+            cands.append({"strategy": "test_id", "value": el["testid"]})
+        role = el.get("role") or normalize_role(el.get("tag", ""), {"type": el.get("type", "")})
+        if role and text:
+            cands.append({"strategy": "role", "value": f"{role}:{text}"})
+        if el.get("label"):
+            cands.append({"strategy": "label", "value": el["label"]})
+        if el.get("name"):
+            cands.append({"strategy": "attribute", "value": f"name={el['name']}"})
+        return {"candidates": cands, "confidence": round(sim, 2), "observed": el} if cands else None
+
+
+class _Unresolved(Exception):
+    def __init__(self, report: List[dict]):
+        super().__init__("unresolved")
+        self.report = report
+
+
+def _check_failed(msg: str, actual: str) -> AssertionError:
+    e = AssertionError(msg)
+    e.actual = actual  # type: ignore[attr-defined]
+    return e
+
+
+def _matches(actual: str, expected: str, mode: str) -> bool:
+    a, e = (actual or "").strip(), (expected or "").strip()
+    if mode == "contains":
+        return e.casefold() in a.casefold()
+    if mode == "regex":
+        try:
+            return re.search(e, a) is not None
+        except re.error:
+            return False
+    return a == e
+
+
+def _mverb(mode: str) -> str:
+    return {"contains": "contain", "regex": "match"}.get(mode, "equal")
+
+
+def _clean(e: Exception) -> str:
+    msg = str(e).split("\n")[0]
+    return f"{type(e).__name__}: {msg}"[:400]

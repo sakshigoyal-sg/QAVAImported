@@ -698,7 +698,7 @@ const _PAGE_INIT_FN = {
   projects: 'pdInit', 'feature-adoption': 'faInit', 'release-explorer': 'rxInit', 'config-review': 'crvInit',
   automation: 'automationInit', 'platform-intel': 'platformIntelInit',
   'taxonomy-coverage': 'platformTaxonomyCoverageInit', 'test-chat': 'testChatInit',
-  est: 'estInit', 'automation-pricing': 'apInit', 'flow-builder': 'fbInit',
+  est: 'estInit', 'automation-pricing': 'apInit', 'flow-builder': 'fbInit', 'automation-studio': 'stInit',
   copilot: 'copilotInit', 'copilot-admin': 'copilotAdminInit',
   'platform-kg': 'platformKgInit', 'platform-dash': 'platformDashInit',
   'platform-review': 'platformReviewInit', 'platform-mesh': 'platformMeshInit',

@@ -1,0 +1,1642 @@
+"""HTTP API for QAVA Automation Studio, mounted by app.py.
+
+Access model (G1-1 + decision D6):
+- every project route resolves the project with get_project_for_user (owner
+  or explicit project member; super_admin sees all). Not visible -> 404.
+- per-action permission: AUTHOR_AUTOMATION (analyst+) to create/edit,
+  RUN_AUTOMATION (analyst+) to queue runs, APPROVE_AUTOMATION (project_admin+)
+  to approve, MANAGE_AUTOMATION_ENVIRONMENTS (project_admin+) for environments,
+  credentials, runners and schedules.
+- the browser extension authenticates with a one-time pairing code exchanged
+  for a recorder-session token; customer agents with a registered agent token.
+  Both are revalidated against the owning user's project access per request.
+
+No route returns a password, secret value or token hash. Errors from
+unexpected exceptions are never echoed.
+"""
+from __future__ import annotations
+
+import asyncio
+import csv
+import html
+import io
+import json
+import logging
+import os
+import re
+import time
+from pathlib import Path
+from typing import Any, Dict, List, Optional
+from urllib.parse import urlparse
+
+from fastapi import APIRouter, Depends, File, Form, Header, HTTPException, UploadFile
+from fastapi.responses import FileResponse, HTMLResponse, Response
+from pydantic import BaseModel, Field
+
+import core.database as _db
+from core.audit import AuditEvent, audit_log
+from core.auth import get_current_user
+from core.automation_studio import adapters, agents, discovery, normalizer, service, store
+from core.automation_studio.locators import fragility
+from core.automation_studio.model import (SCHEMA, assertion_count, empty_definition, ensure_ids, iter_nodes,
+                                          referenced_components, referenced_objects, referenced_secrets,
+                                          validate_definition)
+from core.automation_studio.redaction import PolicyError, host_allowed, normalize_base_url
+from core.rbac import Permission, has_permission
+
+logger = logging.getLogger(__name__)
+router = APIRouter()
+_P = "/api/studio/projects/{project_id}"
+MAX_UPLOAD_MB = 20
+_SAFE_NAME = re.compile(r"^[A-Za-z0-9._-]{1,120}$")
+
+
+def _loopback_ok() -> bool:
+    return os.environ.get("STUDIO_ALLOW_LOOPBACK_HTTP", "false").lower() == "true"
+
+
+async def _project(project_id: int, user: dict, perm: Optional[Permission] = None) -> dict:
+    project = await _db.get_project_for_user(project_id, user)
+    if not project:
+        raise HTTPException(404, "Project not found")
+    if perm and not has_permission(user, perm):
+        raise HTTPException(403, f"'{perm.value}' is required for this action")
+    return project
+
+
+def _need(obj, what: str):
+    if not obj:
+        raise HTTPException(404, f"{what} not found")
+    return obj
+
+
+def _audit(event: AuditEvent, user: dict, pid: int, rid: Any = "", meta: Optional[dict] = None) -> None:
+    audit_log(event, user.get("id", 0), project_id=str(pid), resource_id=str(rid), metadata=meta or {})
+
+
+# ── meta ─────────────────────────────────────────────────────────────────────
+
+@router.get("/api/studio/meta")
+async def studio_meta(user: dict = Depends(get_current_user)):
+    from core.automation_studio.model import ACTIONS, CONDITION_KINDS, LOOP_MODES, NODE_TYPES, VALUE_KINDS
+    return {"schema": SCHEMA,
+            "actions": [{"action": k, "needs_target": v[0], "takes_value": v[1], "is_assertion": v[2], "label": v[4]}
+                        for k, v in ACTIONS.items()],
+            "adapters": [a.public() for a in adapters.ADAPTERS.values()],
+            "node_types": NODE_TYPES, "loop_modes": LOOP_MODES, "condition_kinds": CONDITION_KINDS,
+            "value_kinds": VALUE_KINDS, "browsers": ["chromium", "firefox", "webkit", "msedge", "chrome"],
+            "permissions": {p: has_permission(user, Permission(p)) for p in (
+                "author_automation", "run_automation", "approve_automation", "manage_automation_environments")}}
+
+
+@router.get("/api/studio/capabilities")
+async def studio_capabilities(user: dict = Depends(get_current_user)):
+    return {"adapters": [{"key": a.key, "name": a.name, "status": a.status, "runtime": a.runtime,
+                          "capabilities": a.capabilities, "summary": a.summary} for a in adapters.ADAPTERS.values()]}
+
+
+# ── overview ─────────────────────────────────────────────────────────────────
+
+@router.get(_P + "/overview")
+async def overview(project_id: int, user: dict = Depends(get_current_user)):
+    await _project(project_id, user)
+    service.ensure_system_components(project_id, user["id"])
+    runs = store.list_runs(project_id, limit=400, top_level_only=False)
+    test_runs = [r for r in runs if r["kind"] == "test" and r["status"] in store.TERMINAL_RUN_STATES]
+    now = time.time()
+    days = []
+    for d in range(13, -1, -1):
+        start = now - (d + 1) * 86400
+        end = now - d * 86400
+        bucket = [r for r in test_runs if start <= (r["finished_at"] or 0) < end]
+        days.append({"day": time.strftime("%Y-%m-%d", time.localtime(end)),
+                     **{s: sum(1 for r in bucket if r["status"] == s) for s in store.TERMINAL_RUN_STATES}})
+    tests = store.list_tests(project_id, kind="test")
+    adv = agents.coverage_advisor(project_id)
+    workers = store.list_workers(project_id)
+    online = [w for w in workers if w.get("last_seen_at") and now - w["last_seen_at"] < 30]
+    recent = [service.run_detail(project_id, r["id"]) for r in store.list_runs(project_id, limit=8, top_level_only=True)]
+    for r in recent:
+        if r:
+            r.pop("steps", None); r.pop("logs", None); r.pop("children", None)
+    return {
+        "counts": {"tests": len(tests), "approved": sum(1 for t in tests if t["state"] == "APPROVED"),
+                   "drafts": sum(1 for t in tests if t["state"] in ("DRAFT", "IN_REVIEW")),
+                   "components": store.count("studio_tests", project_id, "kind='component'"),
+                   "objects": store.count("studio_objects", project_id),
+                   "suites": store.count("studio_suites", project_id),
+                   "environments": store.count("studio_environments", project_id, "active=1"),
+                   "processes": store.count("studio_processes", project_id),
+                   "open_healing": store.count("studio_healing", project_id, "status='PROPOSED'"),
+                   "runs_14d": sum(sum(d[s] for s in store.TERMINAL_RUN_STATES) for d in days)},
+        "trend": days, "recent_runs": [r for r in recent if r],
+        "status_mix": {s: sum(1 for r in test_runs[:200] if r["status"] == s) for s in store.TERMINAL_RUN_STATES},
+        "recommendations": adv["recommendations"][:6], "process_coverage": adv["process_coverage"],
+        "runners_online": len(online), "runners": [{"name": w["name"], "kind": w["kind"], "status": w["status"],
+                                                    "last_seen_at": w.get("last_seen_at")} for w in workers],
+        "queued": sum(1 for r in runs if r["status"] == "QUEUED" and r["kind"] == "test")}
+
+
+# ── environments ─────────────────────────────────────────────────────────────
+
+class EnvIn(BaseModel):
+    name: str = Field(min_length=1, max_length=80)
+    application_type: str = "generic_web"
+    tier: str = "TEST"
+    base_url: str
+    tenant: str = ""
+    allowed_hosts: List[str] = Field(default_factory=list)
+    auth_type: str = "form_login"
+    login_profile: Dict[str, Any] = Field(default_factory=dict)
+    credential_mode: str = "stored"
+    credential_username: str = ""
+    password: Optional[str] = None
+    oidc: Dict[str, Any] = Field(default_factory=dict)
+    runner_provider: str = "local"
+    is_fixture: bool = False
+
+
+def _clean_env(body: EnvIn) -> dict:
+    if body.application_type not in adapters.ADAPTERS:
+        raise HTTPException(422, "Unknown application type")
+    if body.tier not in ("DEV", "TEST", "UAT", "SANDBOX", "PROD"):
+        raise HTTPException(422, "Tier must be DEV, TEST, UAT, SANDBOX or PROD")
+    if body.auth_type not in ("form_login", "none", "sso_oidc", "manual_session"):
+        raise HTTPException(422, "Unknown sign-in type")
+    if body.credential_mode not in ("stored", "agent_local"):
+        raise HTTPException(422, "Unknown credential mode")
+    if body.runner_provider not in ("local", "agent"):
+        raise HTTPException(422, "Runner must be 'local' or 'agent'")
+    try:
+        base = normalize_base_url(body.base_url, allow_loopback_http=_loopback_ok())
+    except PolicyError as e:
+        raise HTTPException(422, str(e))
+    hosts = []
+    for h in [urlparse(base).hostname] + list(body.allowed_hosts):
+        h = (h or "").strip().casefold()
+        if h and re.fullmatch(r"(\*\.)?[a-z0-9.-]+|[0-9.:]+", h) and h not in hosts:
+            hosts.append(h)
+    is_fixture = body.is_fixture or (urlparse(base).hostname in ("127.0.0.1", "localhost", "::1"))
+    for k, v in (body.login_profile or {}).items():
+        if k not in ("username", "password", "submit", "start_path"):
+            raise HTTPException(422, f"Unknown sign-in profile field {k}")
+    d = body.model_dump(exclude={"password"})
+    d.update(base_url=base, allowed_hosts=hosts, is_fixture=is_fixture)
+    return d
+
+
+def _env_out(project_id: int, env: dict) -> dict:
+    runs = [r for r in store.list_runs(project_id, limit=50) if r.get("environment_id") == env["id"] and r["kind"] == "test"]
+    env["last_run"] = ({"id": runs[0]["id"], "status": runs[0]["status"], "finished_at": runs[0]["finished_at"]}
+                       if runs else None)
+    env["adapter"] = adapters.get(env["application_type"]).public()
+    return env
+
+
+@router.get(_P + "/environments")
+async def list_envs(project_id: int, user: dict = Depends(get_current_user)):
+    await _project(project_id, user)
+    return {"environments": [_env_out(project_id, e) for e in store.list_environments(project_id)]}
+
+
+@router.post(_P + "/environments", status_code=201)
+async def create_env(project_id: int, body: EnvIn, user: dict = Depends(get_current_user)):
+    await _project(project_id, user, Permission.MANAGE_AUTOMATION_ENVIRONMENTS)
+    env = store.create_environment(project_id, user["id"], _clean_env(body), body.password or None)
+    _audit(AuditEvent.STUDIO_ENVIRONMENT_SAVED, user, project_id, env["id"],
+           {"name": env["name"], "tier": env["tier"], "application": env["application_type"], "password_set": bool(body.password)})
+    return _env_out(project_id, env)
+
+
+@router.put(_P + "/environments/{env_id}")
+async def update_env(project_id: int, env_id: int, body: EnvIn, user: dict = Depends(get_current_user)):
+    await _project(project_id, user, Permission.MANAGE_AUTOMATION_ENVIRONMENTS)
+    _need(store.get_environment(project_id, env_id), "Environment")
+    env = store.update_environment(project_id, env_id, _clean_env(body), body.password)
+    _audit(AuditEvent.STUDIO_ENVIRONMENT_SAVED, user, project_id, env_id,
+           {"name": env["name"], "password_changed": body.password is not None})
+    return _env_out(project_id, env)
+
+
+@router.delete(_P + "/environments/{env_id}")
+async def delete_env(project_id: int, env_id: int, user: dict = Depends(get_current_user)):
+    await _project(project_id, user, Permission.MANAGE_AUTOMATION_ENVIRONMENTS)
+    _need(store.deactivate_environment(project_id, env_id), "Environment")
+    _audit(AuditEvent.STUDIO_ENVIRONMENT_REMOVED, user, project_id, env_id)
+    return {"removed": True}
+
+
+@router.post(_P + "/environments/{env_id}/check")
+async def check_env(project_id: int, env_id: int, user: dict = Depends(get_current_user)):
+    """Reachability only: HTTPS response from the base URL, from this server.
+    It does not prove that sign-in or recording works (see sign-in-check)."""
+    await _project(project_id, user, Permission.MANAGE_AUTOMATION_ENVIRONMENTS)
+    env = _need(store.get_environment(project_id, env_id), "Environment")
+    import httpx
+    result: Dict[str, Any] = {"checked_at": time.time(), "kind": "reachability", "from": "QAVA server"}
+    try:
+        async with httpx.AsyncClient(timeout=10, follow_redirects=False, verify=True) as c:
+            r = await c.get(env["base_url"])
+        loc = r.headers.get("location", "")
+        result.update(http_status=r.status_code, ok=r.status_code < 500,
+                      redirect_host=urlparse(loc).hostname if loc else None)
+        if loc and urlparse(loc).hostname and not host_allowed(loc if "://" in loc else env["base_url"], env["allowed_hosts"]):
+            result["note"] = (f"The application redirects to {urlparse(loc).hostname}, which is not an approved host. "
+                              "Add it (for example your identity provider) or recording and runs will stop there.")
+    except Exception as e:
+        result.update(ok=False, error=type(e).__name__)
+    status = "REACHABLE" if result.get("ok") else "UNREACHABLE"
+    if env.get("runner_provider") == "agent":
+        result["note"] = (result.get("note", "") + " This environment runs on a customer agent; the agent's own network "
+                          "path is what matters, and is checked by the sign-in check.").strip()
+    store.set_environment_status(project_id, env_id, status, result)
+    return {"status": status, "check": result}
+
+
+@router.post(_P + "/environments/{env_id}/sign-in-check")
+async def sign_in_check(project_id: int, env_id: int, user: dict = Depends(get_current_user)):
+    """Queue a real run that signs in with the environment's test user in a fresh browser."""
+    await _project(project_id, user, Permission.RUN_AUTOMATION)
+    env = _need(store.get_environment(project_id, env_id), "Environment")
+    host = urlparse(env["base_url"]).hostname or ""
+    name = "Environment sign-in check"
+    t = next((x for x in store.list_tests(project_id) if x["is_system"] and x["name"] == name), None)
+    defn = {"schema": SCHEMA, "application": env["application_type"], "parameters": [], "nodes": [
+        {"id": "c1", "type": "step", "action": "sign_in"},
+        {"id": "c2", "type": "step", "action": "assert_url", "value": {"kind": "literal", "value": host},
+         "match": "contains", "description": "Still on the environment's own host after sign-in"}]}
+    if not t:
+        t = store.create_test(project_id, user["id"], name, defn, folder="System", origin="system", is_system=True,
+                              description="Signs in with the environment's test user and confirms the session.")
+    else:
+        store.add_version(project_id, t["id"], user["id"], defn, "Refreshed for " + env["name"])
+        t = store.get_test(project_id, t["id"])
+    try:
+        run = service.enqueue_test_run(project_id, user["id"], t, env, trigger="sign_in_check")
+    except ValueError as e:
+        raise HTTPException(422, str(e))
+    _audit(AuditEvent.STUDIO_RUN_REQUESTED, user, project_id, run["id"], {"kind": "sign_in_check", "environment": env_id})
+    return {"run": run}
+
+
+# ── secrets ──────────────────────────────────────────────────────────────────
+
+class SecretIn(BaseModel):
+    name: str = Field(pattern=r"^[A-Za-z_][A-Za-z0-9_.]{0,63}$")
+    value: str = Field(min_length=1, max_length=4000)
+    description: str = ""
+
+
+@router.get(_P + "/secrets")
+async def list_secrets(project_id: int, user: dict = Depends(get_current_user)):
+    await _project(project_id, user)
+    return {"secrets": store.list_secrets(project_id)}
+
+
+@router.put(_P + "/secrets")
+async def put_secret(project_id: int, body: SecretIn, user: dict = Depends(get_current_user)):
+    await _project(project_id, user, Permission.MANAGE_AUTOMATION_ENVIRONMENTS)
+    out = store.put_secret(project_id, user["id"], body.name, body.value, body.description)
+    _audit(AuditEvent.STUDIO_SECRET_SAVED, user, project_id, body.name)
+    return out
+
+
+@router.delete(_P + "/secrets/{name}")
+async def delete_secret(project_id: int, name: str, user: dict = Depends(get_current_user)):
+    await _project(project_id, user, Permission.MANAGE_AUTOMATION_ENVIRONMENTS)
+    _need(store.delete_secret(project_id, name), "Secret")
+    _audit(AuditEvent.STUDIO_SECRET_DELETED, user, project_id, name)
+    return {"deleted": True}
+
+
+# ── tests and components ─────────────────────────────────────────────────────
+
+class TestIn(BaseModel):
+    name: str = Field(min_length=1, max_length=160)
+    kind: str = "test"
+    application: str = "generic_web"
+    description: str = ""
+    folder: str = ""
+    tags: List[str] = Field(default_factory=list)
+    priority: str = "MEDIUM"
+    definition: Optional[Dict[str, Any]] = None
+
+
+class TestMetaIn(BaseModel):
+    name: Optional[str] = None
+    description: Optional[str] = None
+    folder: Optional[str] = None
+    priority: Optional[str] = None
+    tags: Optional[List[str]] = None
+
+
+class VersionIn(BaseModel):
+    definition: Dict[str, Any]
+    change_note: str = ""
+
+
+def _test_out(project_id: int, t: dict, with_definition: bool = True) -> dict:
+    meta = adapters.all_action_meta()
+    v = store.get_version(project_id, t["id"])
+    d = (v or {}).get("definition") or {}
+    t["errors"] = validate_definition(d, meta)
+    t["assertions"] = assertion_count(d, meta)
+    t["steps"] = sum(1 for n, _, _ in iter_nodes(d.get("nodes") or []) if n.get("type") == "step")
+    if with_definition:
+        t["definition"] = d
+        t["versions"] = store.list_versions(project_id, t["id"])
+        t["events"] = store.list_test_events(project_id, t["id"])[:50]
+        t["health"] = service.test_health(project_id, t["id"])
+        if t["kind"] == "component":
+            t["used_by"] = store.tests_using_component(project_id, t["id"])
+    return t
+
+
+@router.get(_P + "/tests")
+async def list_tests(project_id: int, kind: str = "test", q: str = "", state: str = "", folder: str = "",
+                     application: str = "", user: dict = Depends(get_current_user)):
+    await _project(project_id, user)
+    service.ensure_system_components(project_id, user["id"])
+    rows = [_test_out(project_id, t, False) for t in store.list_tests(project_id, kind or None, q, state, folder, application)
+            if not (t["is_system"] and t["kind"] == "test")]
+    last = {}
+    for r in store.list_runs(project_id, limit=500):
+        if r["kind"] == "test" and r["test_id"] not in last:
+            last[r["test_id"]] = {"id": r["id"], "status": r["status"], "finished_at": r["finished_at"]}
+    for t in rows:
+        t["last_run"] = last.get(t["id"])
+    folders = sorted({t["folder"] for t in store.list_tests(project_id, kind or None) if t["folder"]})
+    return {"tests": rows, "folders": folders}
+
+
+@router.post(_P + "/tests", status_code=201)
+async def create_test(project_id: int, body: TestIn, user: dict = Depends(get_current_user)):
+    await _project(project_id, user, Permission.AUTHOR_AUTOMATION)
+    if body.kind not in ("test", "component"):
+        raise HTTPException(422, "kind must be test or component")
+    if body.application not in adapters.ADAPTERS:
+        raise HTTPException(422, "Unknown application type")
+    defn = ensure_ids(body.definition) if body.definition else empty_definition(body.application)
+    defn["schema"] = SCHEMA
+    defn.setdefault("application", body.application)
+    t = store.create_test(project_id, user["id"], body.name, defn, kind=body.kind, description=body.description,
+                          folder=body.folder, tags=body.tags, priority=body.priority)
+    return _test_out(project_id, t)
+
+
+@router.get(_P + "/tests/{test_id}")
+async def get_test(project_id: int, test_id: int, user: dict = Depends(get_current_user)):
+    await _project(project_id, user)
+    return _test_out(project_id, _need(store.get_test(project_id, test_id), "Test"))
+
+
+@router.put(_P + "/tests/{test_id}")
+async def update_test(project_id: int, test_id: int, body: TestMetaIn, user: dict = Depends(get_current_user)):
+    await _project(project_id, user, Permission.AUTHOR_AUTOMATION)
+    t = _need(store.get_test(project_id, test_id), "Test")
+    if t["is_system"]:
+        raise HTTPException(409, "Built-in components cannot be edited")
+    return _test_out(project_id, store.update_test_meta(project_id, test_id, body.model_dump(exclude_none=True)))
+
+
+@router.post(_P + "/tests/{test_id}/versions", status_code=201)
+async def save_version(project_id: int, test_id: int, body: VersionIn, user: dict = Depends(get_current_user)):
+    await _project(project_id, user, Permission.AUTHOR_AUTOMATION)
+    t = _need(store.get_test(project_id, test_id), "Test")
+    if t["is_system"]:
+        raise HTTPException(409, "Built-in components cannot be edited")
+    if t["state"] == "RETIRED":
+        raise HTTPException(409, "A retired test cannot be edited")
+    defn = ensure_ids(body.definition)
+    defn["schema"] = SCHEMA
+    errors = validate_definition(defn, adapters.all_action_meta())
+    hard = [e for e in errors if "secret reference" in e]
+    if hard:
+        raise HTTPException(422, hard[0])
+    for cid in referenced_components(defn):
+        c = store.get_test(project_id, cid)
+        if not c or c["kind"] != "component":
+            raise HTTPException(422, f"Component #{cid} is not in this project")
+        if cid == test_id:
+            raise HTTPException(422, "A component cannot call itself")
+    for oid in referenced_objects(defn):
+        if not store.get_object(project_id, oid):
+            raise HTTPException(422, f"Object #{oid} is not in this project")
+    v = store.add_version(project_id, test_id, user["id"], defn, body.change_note or "Edited")
+    store.log_test_event(project_id, test_id, user["id"], "VERSION_SAVED", {"version": v})
+    out = _test_out(project_id, store.get_test(project_id, test_id))
+    out["saved_version"] = v
+    return out
+
+
+@router.get(_P + "/tests/{test_id}/versions/{version}")
+async def get_version(project_id: int, test_id: int, version: int, user: dict = Depends(get_current_user)):
+    await _project(project_id, user)
+    return _need(store.get_version(project_id, test_id, version), "Version")
+
+
+@router.get(_P + "/tests/{test_id}/compare")
+async def compare_versions(project_id: int, test_id: int, a: int, b: int, user: dict = Depends(get_current_user)):
+    await _project(project_id, user)
+    va = _need(store.get_version(project_id, test_id, a), "Version")
+    vb = _need(store.get_version(project_id, test_id, b), "Version")
+    meta = adapters.all_action_meta()
+    from core.automation_studio.model import describe_step
+
+    def flat(d):
+        return {n["id"]: (p, describe_step(n, meta) if n.get("type") == "step" else n.get("type"), json.dumps(n, sort_keys=True))
+                for n, _, p in iter_nodes(d.get("nodes") or []) if n.get("id")}
+    fa, fb = flat(va["definition"]), flat(vb["definition"])
+    return {"added": [{"id": k, "path": fb[k][0], "label": fb[k][1]} for k in fb if k not in fa],
+            "removed": [{"id": k, "path": fa[k][0], "label": fa[k][1]} for k in fa if k not in fb],
+            "changed": [{"id": k, "path": fb[k][0], "label": fb[k][1]} for k in fb if k in fa and fa[k][2] != fb[k][2]]}
+
+
+class StateIn(BaseModel):
+    action: str
+    note: str = ""
+
+
+@router.post(_P + "/tests/{test_id}/state")
+async def change_state(project_id: int, test_id: int, body: StateIn, user: dict = Depends(get_current_user)):
+    await _project(project_id, user, Permission.AUTHOR_AUTOMATION)
+    t = _need(store.get_test(project_id, test_id), "Test")
+    if t["is_system"]:
+        raise HTTPException(409, "Built-in assets are managed by QAVA")
+    meta = adapters.all_action_meta()
+    v = store.get_version(project_id, test_id)
+    d = (v or {}).get("definition") or {}
+    errs = validate_definition(d, meta)
+    if body.action == "submit":
+        if errs:
+            raise HTTPException(422, "Fix these before review: " + "; ".join(errs[:3]))
+        store.set_test_state(project_id, test_id, "IN_REVIEW")
+    elif body.action == "approve":
+        if not has_permission(user, Permission.APPROVE_AUTOMATION):
+            raise HTTPException(403, "'approve_automation' is required to approve")
+        if errs:
+            raise HTTPException(422, "Cannot approve: " + "; ".join(errs[:3]))
+        if t["kind"] == "test" and assertion_count(d, meta) == 0:
+            raise HTTPException(422, "Cannot approve a test with no verification step")
+        todo = [n for n, _, _ in iter_nodes(d.get("nodes") or []) if n.get("type") == "comment" and n.get("todo")]
+        if todo:
+            raise HTTPException(422, f"Cannot approve: {len(todo)} placeholder(s) still need recording or a check")
+        store.set_test_state(project_id, test_id, "APPROVED", approved_version=t["latest_version"],
+                             review_status="APPROVED" if t["review_status"] != "HUMAN_AUTHORED" else None)
+    elif body.action == "reject":
+        if not has_permission(user, Permission.APPROVE_AUTOMATION):
+            raise HTTPException(403, "'approve_automation' is required")
+        store.set_test_state(project_id, test_id, "DRAFT")
+    elif body.action == "retire":
+        store.set_test_state(project_id, test_id, "RETIRED")
+    elif body.action == "restore":
+        store.set_test_state(project_id, test_id, "DRAFT")
+    else:
+        raise HTTPException(422, "Unknown action")
+    store.log_test_event(project_id, test_id, user["id"], body.action.upper(), {"note": body.note, "version": t["latest_version"]})
+    _audit(AuditEvent.STUDIO_TEST_STATE, user, project_id, test_id, {"action": body.action, "version": t["latest_version"]})
+    return _test_out(project_id, store.get_test(project_id, test_id))
+
+
+@router.post(_P + "/tests/{test_id}/duplicate", status_code=201)
+async def duplicate_test(project_id: int, test_id: int, user: dict = Depends(get_current_user)):
+    await _project(project_id, user, Permission.AUTHOR_AUTOMATION)
+    t = _need(store.get_test(project_id, test_id), "Test")
+    v = store.get_version(project_id, test_id)
+    n = store.create_test(project_id, user["id"], f"{t['name']} (copy)", v["definition"], kind=t["kind"],
+                          description=t["description"], folder=t["folder"], tags=t["tags"], priority=t["priority"],
+                          change_note=f"Copied from {t['test_key']} v{t['latest_version']}")
+    return _test_out(project_id, n)
+
+
+class ExtractIn(BaseModel):
+    node_ids: List[str]
+    name: str = Field(min_length=1, max_length=120)
+    parameterise: bool = True
+
+
+@router.post(_P + "/tests/{test_id}/extract-component", status_code=201)
+async def extract_component(project_id: int, test_id: int, body: ExtractIn, user: dict = Depends(get_current_user)):
+    """Create a reusable component from selected top-level steps and call it in their place."""
+    await _project(project_id, user, Permission.AUTHOR_AUTOMATION)
+    t = _need(store.get_test(project_id, test_id), "Test")
+    d = store.get_version(project_id, test_id)["definition"]
+    picked = [n for n in d["nodes"] if n.get("id") in set(body.node_ids)]
+    if not picked:
+        raise HTTPException(422, "Select at least one top-level step")
+    comp_def = {"schema": SCHEMA, "application": d.get("application", "generic_web"), "parameters": [], "nodes": picked}
+    inputs = {}
+    if body.parameterise:
+        res = agents.parameterise(comp_def)
+        comp_def = res["definition"]
+        for c in res["columns"]:
+            inputs[c] = {"kind": "literal", "value": res["row"][c]}
+    comp = store.create_test(project_id, user["id"], body.name, comp_def, kind="component",
+                             description=f"Extracted from {t['test_key']}", origin="extracted")
+    first = d["nodes"].index(picked[0])
+    rest = [n for n in d["nodes"] if n not in picked]
+    rest.insert(first, {"id": f"n_c{comp['id']}_{int(time.time())}", "type": "component", "component_id": comp["id"],
+                        "component_name": comp["name"], "inputs": inputs})
+    d["nodes"] = rest
+    store.add_version(project_id, test_id, user["id"], d, f"Steps moved into component {comp['test_key']}")
+    return {"component": _test_out(project_id, store.get_test(project_id, comp["id"])),
+            "test": _test_out(project_id, store.get_test(project_id, test_id))}
+
+
+@router.post(_P + "/tests/{test_id}/parameterise", status_code=201)
+async def parameterise_test(project_id: int, test_id: int, user: dict = Depends(get_current_user)):
+    await _project(project_id, user, Permission.AUTHOR_AUTOMATION)
+    t = _need(store.get_test(project_id, test_id), "Test")
+    res = agents.parameterise(store.get_version(project_id, test_id)["definition"])
+    if not res["columns"]:
+        raise HTTPException(422, "There are no typed values to turn into test data")
+    name = f"{t['test_key']} data"
+    existing = next((x for x in store.list_datasets(project_id) if x["name"] == name), None)
+    ds = store.save_dataset(project_id, user["id"], name, res["columns"], [res["row"]],
+                            f"Created from {t['test_key']}", existing["id"] if existing else None)
+    v = store.add_version(project_id, test_id, user["id"], res["definition"], "Typed values turned into variables")
+    return {"dataset": ds, "version": v, "columns": res["columns"]}
+
+
+@router.post(_P + "/tests/{test_id}/variants", status_code=201)
+async def test_variants(project_id: int, test_id: int, user: dict = Depends(get_current_user)):
+    await _project(project_id, user, Permission.AUTHOR_AUTOMATION)
+    t = _need(store.get_test(project_id, test_id), "Test")
+    created = []
+    for var in agents.design_variants(store.get_version(project_id, test_id)["definition"])[:10]:
+        n = store.create_test(project_id, user["id"], f"{t['name']} — {var['name']}", var["definition"],
+                              description=f"{var['kind'].title()} variant of {t['test_key']} drafted by the Test Design "
+                                          "agent. Review and add the expected response before approving.",
+                              folder=t["folder"], tags=list(t["tags"] or []) + [var["kind"], "ai-drafted"],
+                              origin="ai", review_status="NEEDS_REVIEW",
+                              change_note=f"Drafted from {t['test_key']} v{t['latest_version']}")
+        created.append({"id": n["id"], "test_key": n["test_key"], "name": n["name"], "kind": var["kind"]})
+    if not created:
+        raise HTTPException(422, "No field entries to vary in this test")
+    return {"created": created}
+
+
+class RunIn(BaseModel):
+    environment_id: int
+    browser: str = "chromium"
+    dataset_id: Optional[int] = None
+    version: Optional[int] = None
+
+
+@router.post(_P + "/tests/{test_id}/run", status_code=201)
+async def run_test(project_id: int, test_id: int, body: RunIn, user: dict = Depends(get_current_user)):
+    await _project(project_id, user, Permission.RUN_AUTOMATION)
+    t = _need(store.get_test(project_id, test_id), "Test")
+    if t["kind"] != "test":
+        raise HTTPException(422, "Components run as part of a test")
+    env = _need(store.get_environment(project_id, body.environment_id), "Environment")
+    if body.dataset_id and not store.get_dataset(project_id, body.dataset_id):
+        raise HTTPException(404, "Data set not found")
+    try:
+        run = service.enqueue_test_run(project_id, user["id"], t, env, version=body.version, browser=body.browser,
+                                       dataset_id=body.dataset_id)
+    except ValueError as e:
+        raise HTTPException(422, str(e))
+    _audit(AuditEvent.STUDIO_RUN_REQUESTED, user, project_id, run["id"], {"test": t["test_key"], "env": env["name"]})
+    return {"run": run}
+
+
+@router.get(_P + "/tests/{test_id}/guide")
+async def training_guide(project_id: int, test_id: int, run_id: Optional[int] = None, user: dict = Depends(get_current_user)):
+    """Step-by-step guide built from a real run's screenshots (latest passing run by default)."""
+    await _project(project_id, user)
+    t = _need(store.get_test(project_id, test_id), "Test")
+    runs = store.list_runs(project_id, limit=50, test_id=test_id)
+    run = next((r for r in runs if (run_id and r["id"] == run_id) or (not run_id and r["status"] in ("PASSED", "NOT_VERIFIED"))), None)
+    if not run:
+        return {"test": {"id": t["id"], "name": t["name"], "test_key": t["test_key"]}, "run": None, "steps": [],
+                "note": "Run this test successfully once to build its guide from real screenshots."}
+    steps = [s for s in store.list_run_steps(project_id, run["id"]) if s["status"] in ("PASSED", "DONE")
+             and s["action"] not in ("wait_idle", "wait_seconds", "decision", "component")]
+    return {"test": {"id": t["id"], "name": t["name"], "test_key": t["test_key"], "description": t["description"]},
+            "run": {"id": run["id"], "status": run["status"], "finished_at": run["finished_at"]},
+            "steps": [{"n": i + 1, "title": s["description"], "action": s["action"], "screenshot": s["screenshot"],
+                       "detail": s["actual"] if s["action"].startswith("assert") else ""} for i, s in enumerate(steps)]}
+
+
+# ── objects ──────────────────────────────────────────────────────────────────
+
+class ObjectIn(BaseModel):
+    name: str = Field(min_length=1, max_length=120)
+    page: str = ""
+    object_type: str = "element"
+    application_type: str = "generic_web"
+    candidates: List[Dict[str, str]]
+    frame_path: str = ""
+    sensitive: bool = False
+
+
+class ObjectVersionIn(BaseModel):
+    candidates: List[Dict[str, str]]
+    reason: str = Field(min_length=1, max_length=300)
+
+
+def _obj_out(o: dict, used: Dict[int, list]) -> dict:
+    o["fragility"] = fragility(o.get("candidates") or [])
+    o["used_by"] = used.get(o["id"], [])
+    return o
+
+
+@router.get(_P + "/objects")
+async def list_objects(project_id: int, q: str = "", user: dict = Depends(get_current_user)):
+    await _project(project_id, user)
+    used = store.objects_used_by(project_id)
+    return {"objects": [_obj_out(o, used) for o in store.list_objects(project_id, q)]}
+
+
+@router.post(_P + "/objects", status_code=201)
+async def create_object(project_id: int, body: ObjectIn, user: dict = Depends(get_current_user)):
+    await _project(project_id, user, Permission.AUTHOR_AUTOMATION)
+    errs = validate_definition({"schema": SCHEMA, "nodes": [{"id": "x", "type": "step", "action": "click",
+                                                             "target": {"candidates": body.candidates}}]})
+    if errs:
+        raise HTTPException(422, errs[0])
+    o = store.create_object(project_id, user["id"], body.name, body.candidates, page=body.page, object_type=body.object_type,
+                            application_type=body.application_type, frame_path=body.frame_path, sensitive=body.sensitive)
+    return _obj_out(o, {})
+
+
+@router.get(_P + "/objects/{object_id}")
+async def get_object(project_id: int, object_id: int, user: dict = Depends(get_current_user)):
+    await _project(project_id, user)
+    o = _obj_out(_need(store.get_object(project_id, object_id), "Object"), store.objects_used_by(project_id))
+    o["versions"] = store.list_object_versions(project_id, object_id)
+    return o
+
+
+@router.put(_P + "/objects/{object_id}")
+async def update_object(project_id: int, object_id: int, body: Dict[str, Any], user: dict = Depends(get_current_user)):
+    await _project(project_id, user, Permission.AUTHOR_AUTOMATION)
+    _need(store.get_object(project_id, object_id), "Object")
+    return store.update_object_meta(project_id, object_id, body)
+
+
+@router.post(_P + "/objects/{object_id}/versions", status_code=201)
+async def new_object_version(project_id: int, object_id: int, body: ObjectVersionIn, user: dict = Depends(get_current_user)):
+    await _project(project_id, user, Permission.AUTHOR_AUTOMATION)
+    errs = validate_definition({"schema": SCHEMA, "nodes": [{"id": "x", "type": "step", "action": "click",
+                                                             "target": {"candidates": body.candidates}}]})
+    if errs:
+        raise HTTPException(422, errs[0])
+    return _need(store.new_object_version(project_id, object_id, user["id"], body.candidates, body.reason), "Object")
+
+
+@router.get(_P + "/locator-report")
+async def locator_report(project_id: int, user: dict = Depends(get_current_user)):
+    await _project(project_id, user)
+    return {"objects": agents.locator_report(project_id)}
+
+
+# ── test data ────────────────────────────────────────────────────────────────
+
+class DatasetIn(BaseModel):
+    name: str = Field(min_length=1, max_length=120)
+    description: str = ""
+    columns: List[str]
+    rows: List[Dict[str, Any]] = Field(default_factory=list)
+
+
+def _clean_dataset(body: DatasetIn) -> DatasetIn:
+    for c in body.columns:
+        if not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]{0,63}", c):
+            raise HTTPException(422, f"Column '{c}' must be a simple name (letters, digits, underscore)")
+        if re.search(r"password|secret|token|otp", c, re.I):
+            raise HTTPException(422, f"Column '{c}' looks sensitive: store it as a project secret instead")
+    if len(body.rows) > 500:
+        raise HTTPException(422, "A data set can hold up to 500 rows")
+    body.rows = [{c: ("" if r.get(c) is None else str(r.get(c)))[:2000] for c in body.columns} for r in body.rows]
+    return body
+
+
+@router.get(_P + "/datasets")
+async def list_datasets(project_id: int, user: dict = Depends(get_current_user)):
+    await _project(project_id, user)
+    return {"datasets": store.list_datasets(project_id)}
+
+
+@router.post(_P + "/datasets", status_code=201)
+async def create_dataset(project_id: int, body: DatasetIn, user: dict = Depends(get_current_user)):
+    await _project(project_id, user, Permission.AUTHOR_AUTOMATION)
+    b = _clean_dataset(body)
+    try:
+        return store.save_dataset(project_id, user["id"], b.name, b.columns, b.rows, b.description)
+    except Exception:
+        raise HTTPException(409, "A data set with this name already exists")
+
+
+@router.put(_P + "/datasets/{dataset_id}")
+async def update_dataset(project_id: int, dataset_id: int, body: DatasetIn, user: dict = Depends(get_current_user)):
+    await _project(project_id, user, Permission.AUTHOR_AUTOMATION)
+    _need(store.get_dataset(project_id, dataset_id), "Data set")
+    b = _clean_dataset(body)
+    return store.save_dataset(project_id, user["id"], b.name, b.columns, b.rows, b.description, dataset_id)
+
+
+@router.delete(_P + "/datasets/{dataset_id}")
+async def delete_dataset(project_id: int, dataset_id: int, user: dict = Depends(get_current_user)):
+    await _project(project_id, user, Permission.AUTHOR_AUTOMATION)
+    _need(store.delete_dataset(project_id, dataset_id), "Data set")
+    return {"deleted": True}
+
+
+@router.post(_P + "/datasets/import", status_code=201)
+async def import_dataset(project_id: int, name: str = Form(...), file: UploadFile = File(...),
+                         user: dict = Depends(get_current_user)):
+    await _project(project_id, user, Permission.AUTHOR_AUTOMATION)
+    raw = await file.read(MAX_UPLOAD_MB * 1024 * 1024 + 1)
+    if len(raw) > 2 * 1024 * 1024:
+        raise HTTPException(413, "CSV files up to 2 MB")
+    rows = list(csv.DictReader(io.StringIO(raw.decode("utf-8-sig", errors="replace"))))
+    cols = [c.strip() for c in (rows[0].keys() if rows else [])]
+    b = _clean_dataset(DatasetIn(name=name, columns=cols, rows=[{k.strip(): v for k, v in r.items()} for r in rows]))
+    return store.save_dataset(project_id, user["id"], b.name, b.columns, b.rows, f"Imported from {file.filename}")
+
+
+# ── suites and schedules ─────────────────────────────────────────────────────
+
+class SuiteIn(BaseModel):
+    name: str = Field(min_length=1, max_length=120)
+    description: str = ""
+    members: List[Dict[str, Any]] = Field(default_factory=list)
+    parallelism: int = 1
+    stop_on_failure: bool = False
+    browsers: List[str] = Field(default_factory=lambda: ["chromium"])
+    environment_id: Optional[int] = None
+    tags: List[str] = Field(default_factory=list)
+
+
+def _check_suite(project_id: int, body: SuiteIn) -> dict:
+    ids = []
+    for i, m in enumerate(body.members):
+        t = store.get_test(project_id, int(m.get("test_id", 0)))
+        if not t or t["kind"] != "test":
+            raise HTTPException(422, f"Suite member {i + 1} is not a test in this project")
+        if m.get("dataset_id") and not store.get_dataset(project_id, int(m["dataset_id"])):
+            raise HTTPException(422, f"Suite member {i + 1}: data set not found")
+        ids.append(t["id"])
+        m["order"] = i + 1
+    for m in body.members:
+        for d in m.get("depends_on") or []:
+            if int(d) not in ids or ids.index(int(d)) >= ids.index(int(m["test_id"])):
+                raise HTTPException(422, "A test can only depend on a test that comes before it in the suite")
+    bad = [b for b in body.browsers if b not in ("chromium", "firefox", "webkit", "msedge", "chrome")]
+    if bad or not body.browsers:
+        raise HTTPException(422, "Choose at least one supported browser")
+    if body.environment_id and not store.get_environment(project_id, body.environment_id):
+        raise HTTPException(422, "Environment not found")
+    return body.model_dump()
+
+
+def _suite_out(project_id: int, s: dict) -> dict:
+    names = {t["id"]: t for t in store.list_tests(project_id, "test")}
+    for m in s.get("members") or []:
+        t = names.get(int(m["test_id"]))
+        m["test_key"], m["name"], m["state"] = (t or {}).get("test_key"), (t or {}).get("name"), (t or {}).get("state")
+    runs = store.list_runs(project_id, limit=10, suite_id=s["id"])
+    s["recent_runs"] = [{"id": r["id"], "status": r["status"], "created_at": r["created_at"]} for r in runs if r["kind"] == "suite"]
+    return s
+
+
+@router.get(_P + "/suites")
+async def list_suites(project_id: int, user: dict = Depends(get_current_user)):
+    await _project(project_id, user)
+    return {"suites": [_suite_out(project_id, s) for s in store.list_suites(project_id)]}
+
+
+@router.post(_P + "/suites", status_code=201)
+async def create_suite(project_id: int, body: SuiteIn, user: dict = Depends(get_current_user)):
+    await _project(project_id, user, Permission.AUTHOR_AUTOMATION)
+    return _suite_out(project_id, store.save_suite(project_id, user["id"], _check_suite(project_id, body)))
+
+
+@router.put(_P + "/suites/{suite_id}")
+async def update_suite(project_id: int, suite_id: int, body: SuiteIn, user: dict = Depends(get_current_user)):
+    await _project(project_id, user, Permission.AUTHOR_AUTOMATION)
+    _need(store.get_suite(project_id, suite_id), "Suite")
+    return _suite_out(project_id, store.save_suite(project_id, user["id"], _check_suite(project_id, body), suite_id))
+
+
+@router.delete(_P + "/suites/{suite_id}")
+async def delete_suite(project_id: int, suite_id: int, user: dict = Depends(get_current_user)):
+    await _project(project_id, user, Permission.AUTHOR_AUTOMATION)
+    _need(store.delete_suite(project_id, suite_id), "Suite")
+    return {"deleted": True}
+
+
+class SuiteRunIn(BaseModel):
+    environment_id: Optional[int] = None
+    browsers: Optional[List[str]] = None
+
+
+@router.post(_P + "/suites/{suite_id}/run", status_code=201)
+async def run_suite(project_id: int, suite_id: int, body: SuiteRunIn, user: dict = Depends(get_current_user)):
+    await _project(project_id, user, Permission.RUN_AUTOMATION)
+    s = _need(store.get_suite(project_id, suite_id), "Suite")
+    env = _need(store.get_environment(project_id, body.environment_id or s.get("environment_id") or 0), "Environment")
+    try:
+        run = service.enqueue_suite(project_id, user["id"], s, env, browsers=body.browsers)
+    except ValueError as e:
+        raise HTTPException(422, str(e))
+    _audit(AuditEvent.STUDIO_RUN_REQUESTED, user, project_id, run["id"], {"suite": s["name"], "env": env["name"]})
+    return {"run": run}
+
+
+class ScheduleIn(BaseModel):
+    name: str = Field(min_length=1, max_length=120)
+    suite_id: int
+    environment_id: int
+    interval_minutes: int = 0
+    daily_at: str = ""
+
+
+@router.get(_P + "/schedules")
+async def list_schedules(project_id: int, user: dict = Depends(get_current_user)):
+    await _project(project_id, user)
+    return {"schedules": store.list_schedules(project_id)}
+
+
+@router.post(_P + "/schedules", status_code=201)
+async def create_schedule(project_id: int, body: ScheduleIn, user: dict = Depends(get_current_user)):
+    await _project(project_id, user, Permission.MANAGE_AUTOMATION_ENVIRONMENTS)
+    _need(store.get_suite(project_id, body.suite_id), "Suite")
+    _need(store.get_environment(project_id, body.environment_id), "Environment")
+    if body.interval_minutes and not 15 <= body.interval_minutes <= 10080:
+        raise HTTPException(422, "Interval must be between 15 minutes and 7 days")
+    if not body.interval_minutes and not re.fullmatch(r"([01]\d|2[0-3]):[0-5]\d", body.daily_at or ""):
+        raise HTTPException(422, "Give an interval or a daily time (HH:MM)")
+    data = body.model_dump()
+    data["next_run_at"] = service.next_schedule_time(data, time.time())
+    return store.save_schedule(project_id, user["id"], data)
+
+
+@router.patch(_P + "/schedules/{schedule_id}")
+async def toggle_schedule(project_id: int, schedule_id: int, body: Dict[str, Any], user: dict = Depends(get_current_user)):
+    await _project(project_id, user, Permission.MANAGE_AUTOMATION_ENVIRONMENTS)
+    s = next((x for x in store.list_schedules(project_id) if x["id"] == schedule_id), None)
+    _need(s, "Schedule")
+    enabled = bool(body.get("enabled"))
+    store.update_schedule(project_id, schedule_id, {"enabled": 1 if enabled else 0,
+                                                    "next_run_at": service.next_schedule_time(s, time.time()) if enabled else None})
+    return {"enabled": enabled}
+
+
+@router.delete(_P + "/schedules/{schedule_id}")
+async def delete_schedule(project_id: int, schedule_id: int, user: dict = Depends(get_current_user)):
+    await _project(project_id, user, Permission.MANAGE_AUTOMATION_ENVIRONMENTS)
+    _need(store.delete_schedule(project_id, schedule_id), "Schedule")
+    return {"deleted": True}
+
+
+# ── runs and evidence ────────────────────────────────────────────────────────
+
+@router.get(_P + "/runs")
+async def list_runs(project_id: int, test_id: Optional[int] = None, suite_id: Optional[int] = None, limit: int = 100,
+                    user: dict = Depends(get_current_user)):
+    await _project(project_id, user)
+    runs = store.list_runs(project_id, limit=min(limit, 500), test_id=test_id, suite_id=suite_id,
+                           top_level_only=not (test_id or suite_id))
+    names = {t["id"]: t for t in store.list_tests(project_id)}
+    suites = {s["id"]: s["name"] for s in store.list_suites(project_id)}
+    envs = {e["id"]: e["name"] for e in store.list_environments(project_id)}
+    for r in runs:
+        t = names.get(r.get("test_id"))
+        r["test_name"], r["test_key"] = (t or {}).get("name"), (t or {}).get("test_key")
+        r["suite_name"] = suites.get(r.get("suite_id"))
+        r["environment_name"] = envs.get(r.get("environment_id"))
+    return {"runs": runs, "runners_online": sum(1 for w in store.list_workers(project_id)
+                                                if w.get("last_seen_at") and time.time() - w["last_seen_at"] < 30)}
+
+
+@router.get(_P + "/runs/{run_id}")
+async def get_run(project_id: int, run_id: int, user: dict = Depends(get_current_user)):
+    await _project(project_id, user)
+    return _need(service.run_detail(project_id, run_id), "Run")
+
+
+@router.post(_P + "/runs/{run_id}/cancel")
+async def cancel_run(project_id: int, run_id: int, user: dict = Depends(get_current_user)):
+    await _project(project_id, user, Permission.RUN_AUTOMATION)
+    _need(store.get_run(project_id, run_id), "Run")
+    r = store.request_cancel(project_id, run_id)
+    _audit(AuditEvent.STUDIO_RUN_CANCELLED, user, project_id, run_id)
+    return r
+
+
+@router.post(_P + "/runs/{run_id}/rerun", status_code=201)
+async def rerun(project_id: int, run_id: int, user: dict = Depends(get_current_user)):
+    await _project(project_id, user, Permission.RUN_AUTOMATION)
+    r = _need(store.get_run(project_id, run_id), "Run")
+    env = _need(store.get_environment(project_id, r["environment_id"] or 0), "Environment")
+    try:
+        if r["kind"] == "suite":
+            new = service.enqueue_suite(project_id, user["id"], _need(store.get_suite(project_id, r["suite_id"]), "Suite"), env)
+        else:
+            t = _need(store.get_test(project_id, r["test_id"]), "Test")
+            new = service.enqueue_test_run(project_id, user["id"], t, env, version=r["test_version"], browser=r["browser"],
+                                           dataset_id=r["dataset_id"], trigger=f"rerun:{run_id}")
+    except ValueError as e:
+        raise HTTPException(422, str(e))
+    _audit(AuditEvent.STUDIO_RUN_REQUESTED, user, project_id, new["id"], {"rerun_of": run_id})
+    return {"run": new}
+
+
+def _evidence_path(project_id: int, run: dict, name: str) -> Path:
+    if not _SAFE_NAME.match(name or ""):
+        raise HTTPException(404, "Not found")
+    base = service.evidence_dir(project_id, run["id"]).resolve()
+    p = (base / name).resolve()
+    if base not in p.parents or not p.is_file():
+        raise HTTPException(404, "Not found")
+    return p
+
+
+@router.get(_P + "/runs/{run_id}/evidence/{name}")
+async def get_evidence(project_id: int, run_id: int, name: str, user: dict = Depends(get_current_user)):
+    await _project(project_id, user)
+    run = _need(store.get_run(project_id, run_id), "Run")
+    return FileResponse(_evidence_path(project_id, run, name), media_type="image/jpeg",
+                        headers={"Cache-Control": "private, max-age=3600"})
+
+
+@router.get(_P + "/runs/{run_id}/report.html")
+async def run_report(project_id: int, run_id: int, user: dict = Depends(get_current_user)):
+    """Self-contained evidence pack (screenshots inlined) for download and sign-off."""
+    project = await _project(project_id, user)
+    run = _need(service.run_detail(project_id, run_id), "Run")
+    import base64
+    e = html.escape
+    rows = []
+    for s in run["steps"][:400]:
+        img = ""
+        if s.get("screenshot"):
+            try:
+                data = _evidence_path(project_id, run, s["screenshot"]).read_bytes()
+                img = f'<img src="data:image/jpeg;base64,{base64.b64encode(data).decode()}" alt="step {e(s["path"])}">'
+            except HTTPException:
+                pass
+        rows.append(f"<tr class='{e(s['status'])}'><td>{e(s['path'])}</td><td>{e(s['iteration'] or '')}</td>"
+                    f"<td>{e(s['description'])}</td><td><b>{e(s['status'])}</b></td><td>{e(s['message'])}"
+                    f"{'<br>Expected: ' + e(s['expected']) if s['expected'] else ''}"
+                    f"{'<br>Actual: ' + e(s['actual']) if s['actual'] else ''}</td><td>{img}</td></tr>")
+    rca = run.get("rca") or {}
+    fixture = "<p class='warn'>Executed against a FIXTURE environment (local test application), not a customer system.</p>" \
+        if run.get("is_fixture_environment") else ""
+    body = f"""<!doctype html><html><head><meta charset="utf-8"><title>QAVA run #{run_id}</title>
+<style>body{{font-family:Segoe UI,Arial,sans-serif;margin:24px;color:#2f2f39}}table{{border-collapse:collapse;width:100%}}
+td,th{{border:1px solid #ddd;padding:6px;vertical-align:top;font-size:13px}}img{{max-width:420px}}
+.FAILED td{{background:#fee2e2}}.BLOCKED td{{background:#fef3c7}}.NOT_RUN td,.SKIPPED td{{color:#888}}
+.warn{{background:#fef3c7;padding:8px}}h1{{font-size:20px}}</style></head><body>
+<h1>QAVA Automation Studio — run #{run_id}: {e(run['status'])}</h1>{fixture}
+<p>Project: {e(project['name'])} · {'Suite: ' + e(run.get('suite_name') or '') if run['kind'] == 'suite' else 'Test: ' + e((run.get('test_key') or '') + ' ' + (run.get('test_name') or '')) + ' v' + str(run.get('test_version'))}
+· Environment: {e(run.get('environment_name') or '')} · Browser: {e(run['browser'])}<br>
+Started: {e(time.strftime('%Y-%m-%d %H:%M:%S', time.localtime(run['started_at'])) if run.get('started_at') else '-')}
+· Finished: {e(time.strftime('%Y-%m-%d %H:%M:%S', time.localtime(run['finished_at'])) if run.get('finished_at') else '-')}</p>
+<p><b>Verdict:</b> {e(run['verdict_reason'])}</p>
+{('<p><b>Why it failed:</b> ' + e(rca.get('title', '')) + ' — ' + e(rca.get('explanation', '')) + '<br><b>What to do:</b> ' + e(rca.get('recommendation', '')) + '</p>') if rca.get('title') else ''}
+<table><tr><th>Step</th><th>Data</th><th>Description</th><th>Status</th><th>Detail</th><th>Evidence</th></tr>{''.join(rows)}</table>
+<p style="color:#888;font-size:12px">Generated {e(time.strftime('%Y-%m-%d %H:%M:%S'))} by QAVA. Secrets are masked in values and screenshots.</p>
+</body></html>"""
+    return HTMLResponse(body, headers={"Content-Disposition": f'attachment; filename="qava-run-{run_id}.html"'})
+
+
+@router.get(_P + "/reports")
+async def reports(project_id: int, days: int = 30, user: dict = Depends(get_current_user)):
+    await _project(project_id, user)
+    since = time.time() - max(1, min(days, 365)) * 86400
+    runs = [r for r in store.list_runs(project_id, limit=5000) if r["kind"] == "test" and (r["finished_at"] or 0) >= since
+            and r["status"] in store.TERMINAL_RUN_STATES]
+    tests = {t["id"]: t for t in store.list_tests(project_id)}
+    by_test: Dict[int, List[str]] = {}
+    for r in sorted(runs, key=lambda x: x["finished_at"]):
+        by_test.setdefault(r["test_id"], []).append(r["status"])
+    per_test = []
+    for tid, seq in by_test.items():
+        t = tests.get(tid) or {}
+        flips = sum(1 for a, b in zip(seq, seq[1:]) if (a == "PASSED") != (b == "PASSED"))
+        per_test.append({"test_id": tid, "test_key": t.get("test_key"), "name": t.get("name"), "runs": len(seq),
+                         "passed": seq.count("PASSED"), "failed": seq.count("FAILED"),
+                         "not_verified": seq.count("NOT_VERIFIED"), "blocked": seq.count("BLOCKED"),
+                         "pass_rate": round(seq.count("PASSED") / len(seq), 3), "flip_rate": round(flips / max(1, len(seq) - 1), 3),
+                         "last": seq[-1]})
+    per_test.sort(key=lambda x: (x["pass_rate"], -x["runs"]))
+    by_app: Dict[str, Dict[str, int]] = {}
+    for r in runs:
+        app = (tests.get(r["test_id"]) or {}).get("application_type", "?")
+        by_app.setdefault(app, {}).setdefault(r["status"], 0)
+        by_app[app][r["status"]] += 1
+    causes: Dict[str, int] = {}
+    for r in runs:
+        c = (r.get("rca") or {}).get("title")
+        if c:
+            causes[c] = causes.get(c, 0) + 1
+    durations = [(r["finished_at"] - r["started_at"]) for r in runs if r.get("started_at") and r.get("finished_at")]
+    return {"days": days, "total_runs": len(runs),
+            "status_counts": {s: sum(1 for r in runs if r["status"] == s) for s in store.TERMINAL_RUN_STATES},
+            "fixture_runs": sum(1 for r in runs if r.get("is_fixture_environment")),
+            "per_test": per_test, "by_application": by_app, "failure_causes": causes,
+            "avg_duration_s": round(sum(durations) / len(durations), 1) if durations else None}
+
+
+# ── recorder (portal side) ───────────────────────────────────────────────────
+
+class RecSessionIn(BaseModel):
+    environment_id: int
+    name: str = Field(default="", max_length=160)
+    test_id: Optional[int] = None
+
+
+@router.post(_P + "/recorder/sessions", status_code=201)
+async def start_recording(project_id: int, body: RecSessionIn, user: dict = Depends(get_current_user)):
+    await _project(project_id, user, Permission.AUTHOR_AUTOMATION)
+    env = _need(store.get_environment(project_id, body.environment_id), "Environment")
+    if env["tier"] == "PROD":
+        raise HTTPException(422, "Recording against PROD is not allowed")
+    if body.test_id:
+        _need(store.get_test(project_id, body.test_id), "Test")
+    s = store.create_recorder_session(project_id, env["id"], user["id"], body.name or "New recording",
+                                      env["allowed_hosts"], env["application_type"], body.test_id)
+    s["base_url"] = env["base_url"]
+    return s
+
+
+@router.get(_P + "/recorder/sessions")
+async def recording_sessions(project_id: int, user: dict = Depends(get_current_user)):
+    await _project(project_id, user)
+    return {"sessions": store.list_recorder_sessions(project_id)}
+
+
+@router.get(_P + "/recorder/sessions/{session_id}")
+async def recording_status(project_id: int, session_id: int, user: dict = Depends(get_current_user)):
+    await _project(project_id, user)
+    s = _need(store.get_recorder_session(project_id, session_id), "Recording")
+    events = store.list_recorder_events(project_id, session_id)
+    env = store.get_environment(project_id, s["environment_id"]) or {}
+    defn, elements, warnings = normalizer.normalize(events, s["application_type"], env.get("base_url", ""))
+    from core.automation_studio.model import describe_step
+    meta = adapters.all_action_meta()
+    preview = []
+    for n in defn["nodes"]:
+        label = describe_step(dict(n, target={"description": elements[n["_el"]]["name"]}) if "_el" in n else n, meta)
+        preview.append({"action": n["action"], "label": label, "mutating": bool(n.get("mutating"))})
+    if s["pairing_code"].startswith("USED-"):
+        s["pairing_code"] = None
+    return {"session": s, "events": len(events), "steps": preview, "warnings": warnings}
+
+
+class RecFinishIn(BaseModel):
+    name: str = Field(min_length=1, max_length=160)
+    folder: str = ""
+
+
+@router.post(_P + "/recorder/sessions/{session_id}/finish")
+async def finish_recording(project_id: int, session_id: int, body: RecFinishIn, user: dict = Depends(get_current_user)):
+    await _project(project_id, user, Permission.AUTHOR_AUTOMATION)
+    s = _need(store.get_recorder_session(project_id, session_id), "Recording")
+    if s["status"] in ("FINISHED", "DISCARDED"):
+        raise HTTPException(409, "This recording was already closed")
+    env = store.get_environment(project_id, s["environment_id"]) or {}
+    events = store.list_recorder_events(project_id, session_id)
+    if not events:
+        raise HTTPException(422, "Nothing was recorded yet")
+    defn, elements, warnings = normalizer.normalize(events, s["application_type"], env.get("base_url", ""))
+    defn, created = normalizer.materialise(project_id, user["id"], defn, elements)
+    if s.get("test_id"):
+        t = _need(store.get_test(project_id, s["test_id"]), "Test")
+        old = store.get_version(project_id, t["id"])["definition"]
+        old["nodes"] = (old.get("nodes") or []) + defn["nodes"]
+        store.add_version(project_id, t["id"], user["id"], old, f"Recorded {len(defn['nodes'])} more steps")
+        tid = t["id"]
+    else:
+        t = store.create_test(project_id, user["id"], body.name, defn, folder=body.folder, origin="recorded",
+                              change_note=f"Recorded {len(defn['nodes'])} steps", tags=["recorded"])
+        tid = t["id"]
+    store.finish_recorder_session(project_id, session_id, "FINISHED", tid)
+    _audit(AuditEvent.STUDIO_RECORDING_SAVED, user, project_id, tid, {"session": session_id, "steps": len(defn["nodes"]),
+                                                                      "objects_created": len(created)})
+    return {"test": _test_out(project_id, store.get_test(project_id, tid)), "objects_created": len(created),
+            "warnings": warnings}
+
+
+@router.post(_P + "/recorder/sessions/{session_id}/discard")
+async def discard_recording(project_id: int, session_id: int, user: dict = Depends(get_current_user)):
+    await _project(project_id, user, Permission.AUTHOR_AUTOMATION)
+    _need(store.get_recorder_session(project_id, session_id), "Recording")
+    store.finish_recorder_session(project_id, session_id, "DISCARDED")
+    return {"discarded": True}
+
+
+# ── recorder (extension side, session-token auth) ────────────────────────────
+
+def _bearer(authorization: Optional[str]) -> str:
+    if not authorization or not authorization.lower().startswith("bearer "):
+        raise HTTPException(401, "Missing token")
+    return authorization.split(" ", 1)[1].strip()
+
+
+async def _rec_session(authorization: Optional[str]) -> dict:
+    s = store.recorder_session_by_token(_bearer(authorization))
+    if not s:
+        raise HTTPException(401, "This recording session has ended or the token is not valid")
+    user = await _db.get_user_by_id(s["user_id"])
+    if not user or not await _db.get_project_for_user(s["project_id"], user):
+        store.finish_recorder_session(s["project_id"], s["id"], "REVOKED")
+        raise HTTPException(403, "Project access was revoked; recording stopped")
+    return s
+
+
+class ClaimIn(BaseModel):
+    pairing_code: str = Field(min_length=4, max_length=40)
+
+
+@router.post("/api/studio/recorder/claim")
+async def recorder_claim(body: ClaimIn):
+    got = store.claim_recorder_session(body.pairing_code)
+    if not got:
+        raise HTTPException(404, "Pairing code not recognised, already used or expired")
+    s, token = got
+    env = store.get_environment(s["project_id"], s["environment_id"]) or {}
+    project = await _db.get_project_for_user(s["project_id"], await _db.get_user_by_id(s["user_id"]) or {"id": 0})
+    ad = adapters.get(s["application_type"])
+    return {"token": token, "session_id": s["id"], "expires_at": s["expires_at"],
+            "context": {"project": (project or {}).get("name"), "environment": env.get("name"), "tier": env.get("tier"),
+                        "base_url": env.get("base_url"), "allowed_hosts": s["allowed_hosts"],
+                        "application_type": s["application_type"], "application_name": ad.name,
+                        "preferred_attributes": ad.preferred_attributes, "excluded_attributes": ad.excluded_attributes,
+                        "recording_name": s["name"]}}
+
+
+class EventsIn(BaseModel):
+    events: List[Dict[str, Any]] = Field(max_length=500)
+
+
+@router.post("/api/studio/recorder/events")
+async def recorder_events(body: EventsIn, authorization: Optional[str] = Header(None)):
+    s = await _rec_session(authorization)
+    clean, rejected = [], 0
+    for e in body.events:
+        try:
+            seq = int(e.get("seq"))
+        except (TypeError, ValueError):
+            rejected += 1
+            continue
+        if not host_allowed(str(e.get("url") or ""), s["allowed_hosts"]):
+            rejected += 1
+            continue
+        el = e.get("element") or {}
+        attrs = el.get("attributes") or {}
+        # Defence in depth: the extension redacts at capture; the server refuses to store a value anyway.
+        if el.get("sensitive") or str(el.get("type", "")).lower() == "password" or \
+                str(attrs.get("type", "")).lower() == "password":
+            e["value"], e["value_redacted"] = None, True
+            el["sensitive"] = True
+        attrs.pop("value", None)
+        e["seq"] = seq
+        clean.append(e)
+    res = store.add_recorder_events(s, clean)
+    res["rejected"] = rejected
+    return res
+
+
+@router.get("/api/studio/recorder/session")
+async def recorder_session_state(authorization: Optional[str] = Header(None)):
+    s = await _rec_session(authorization)
+    return {"session_id": s["id"], "status": s["status"], "last_seq": s["last_seq"], "expires_at": s["expires_at"]}
+
+
+# ── discovery ────────────────────────────────────────────────────────────────
+
+@router.get(_P + "/sources")
+async def list_sources(project_id: int, user: dict = Depends(get_current_user)):
+    await _project(project_id, user)
+    return {"sources": store.list_sources(project_id), "kinds": discovery.SOURCE_KINDS}
+
+
+@router.post(_P + "/sources", status_code=201)
+async def add_source(project_id: int, title: str = Form(...), kind: str = Form("OTHER"), text: str = Form(""),
+                     file: Optional[UploadFile] = File(None), user: dict = Depends(get_current_user)):
+    await _project(project_id, user, Permission.AUTHOR_AUTOMATION)
+    if kind not in discovery.SOURCE_KINDS:
+        raise HTTPException(422, "Unknown document type")
+    filename = ""
+    if file is not None and file.filename:
+        raw = await file.read(MAX_UPLOAD_MB * 1024 * 1024 + 1)
+        if len(raw) > MAX_UPLOAD_MB * 1024 * 1024:
+            raise HTTPException(413, f"Files up to {MAX_UPLOAD_MB} MB")
+        try:
+            text = await asyncio.to_thread(discovery.extract_text, file.filename, raw)
+        except ValueError as e:
+            raise HTTPException(422, str(e))
+        filename = file.filename
+    if not text.strip():
+        raise HTTPException(422, "The document has no readable text")
+    return store.add_source(project_id, user["id"], title, kind, text[:2_000_000], filename)
+
+
+@router.get(_P + "/sources/{source_id}")
+async def get_source(project_id: int, source_id: int, user: dict = Depends(get_current_user)):
+    await _project(project_id, user)
+    return _need(store.get_source(project_id, source_id), "Document")
+
+
+class DiscoverIn(BaseModel):
+    source_ids: List[int]
+    mode: str = "rules"
+
+
+@router.post(_P + "/discovery/run")
+async def run_discovery(project_id: int, body: DiscoverIn, user: dict = Depends(get_current_user)):
+    await _project(project_id, user, Permission.AUTHOR_AUTOMATION)
+    sources = [store.get_source(project_id, i) for i in body.source_ids]
+    if not sources or not all(sources):
+        raise HTTPException(404, "Document not found")
+    stats: Dict[str, Any] = {"mode": body.mode}
+    if body.mode == "ai":
+        try:
+            procs, st = await asyncio.to_thread(discovery.extract_processes_ai, sources)
+            stats.update(st)
+        except Exception as e:
+            logger.warning("AI discovery unavailable: %s", type(e).__name__)
+            procs = discovery.extract_processes_rules(sources)
+            stats.update(mode="rules", note="AI discovery was not available, so rule-based extraction was used instead.")
+    else:
+        procs = discovery.extract_processes_rules(sources)
+    saved = [store.save_process(project_id, user["id"], p) for p in procs]
+    return {"processes": saved, "stats": stats}
+
+
+@router.get(_P + "/processes")
+async def list_processes(project_id: int, user: dict = Depends(get_current_user)):
+    await _project(project_id, user)
+    tests = store.list_tests(project_id, "test")
+    out = []
+    for p in store.list_processes(project_id):
+        p["coverage"] = discovery.coverage_for_process(p, tests)
+        out.append(p)
+    return {"processes": out}
+
+
+@router.put(_P + "/processes/{process_id}")
+async def update_process(project_id: int, process_id: int, body: Dict[str, Any], user: dict = Depends(get_current_user)):
+    await _project(project_id, user, Permission.AUTHOR_AUTOMATION)
+    p = _need(store.get_process(project_id, process_id), "Process")
+    p.update({k: v for k, v in body.items() if k in ("name", "domain", "description", "steps", "scenarios")})
+    p["review_status"] = "NEEDS_REVIEW"
+    return store.save_process(project_id, user["id"], p, process_id)
+
+
+@router.post(_P + "/processes/{process_id}/review")
+async def review_process(project_id: int, process_id: int, body: Dict[str, Any], user: dict = Depends(get_current_user)):
+    await _project(project_id, user, Permission.AUTHOR_AUTOMATION)
+    _need(store.get_process(project_id, process_id), "Process")
+    status = body.get("status")
+    if status not in ("APPROVED", "REJECTED", "NEEDS_REVIEW"):
+        raise HTTPException(422, "status must be APPROVED, REJECTED or NEEDS_REVIEW")
+    store.set_process_review(project_id, process_id, status, user["id"])
+    _audit(AuditEvent.STUDIO_PROCESS_REVIEWED, user, project_id, process_id, {"status": status})
+    return store.get_process(project_id, process_id)
+
+
+@router.delete(_P + "/processes/{process_id}")
+async def delete_process(project_id: int, process_id: int, user: dict = Depends(get_current_user)):
+    await _project(project_id, user, Permission.AUTHOR_AUTOMATION)
+    _need(store.delete_process(project_id, process_id), "Process")
+    return {"deleted": True}
+
+
+class GenFlowIn(BaseModel):
+    application: str = "generic_web"
+    include_sign_in: bool = True
+    name: str = ""
+
+
+@router.post(_P + "/processes/{process_id}/generate-flow", status_code=201)
+async def generate_flow(project_id: int, process_id: int, body: GenFlowIn, user: dict = Depends(get_current_user)):
+    await _project(project_id, user, Permission.AUTHOR_AUTOMATION)
+    p = _need(store.get_process(project_id, process_id), "Process")
+    if p["review_status"] != "APPROVED":
+        raise HTTPException(409, "Approve the discovered process before generating a flow from it")
+    if body.application not in adapters.ADAPTERS:
+        raise HTTPException(422, "Unknown application type")
+    sign_in = service.ensure_system_components(project_id, user["id"]) if body.include_sign_in else None
+    comps = store.list_tests(project_id, kind="component")
+    defn = discovery.process_to_flow(p, comps, body.application, sign_in["id"] if sign_in else None)
+    refs = [s.get("source_ref") for s in p["steps"] if s.get("source_ref")]
+    t = store.create_test(project_id, user["id"], body.name or f"{p['name']} (end to end)", defn,
+                          description=p.get("description", ""), folder=p.get("domain") or "Discovered",
+                          tags=["discovered", p.get("generated_by", "rules")], origin="discovery",
+                          review_status="NEEDS_REVIEW", source_refs=refs, process_id=process_id,
+                          change_note=f"Generated from discovered process '{p['name']}'")
+    return _test_out(project_id, t)
+
+
+# ── AI agents ────────────────────────────────────────────────────────────────
+
+@router.get(_P + "/advisor")
+async def advisor(project_id: int, user: dict = Depends(get_current_user)):
+    await _project(project_id, user)
+    return agents.coverage_advisor(project_id)
+
+
+class ImpactIn(BaseModel):
+    object_ids: List[int] = Field(default_factory=list)
+    component_ids: List[int] = Field(default_factory=list)
+    pages: List[str] = Field(default_factory=list)
+    change_text: str = ""
+    create_suite: bool = False
+    suite_name: str = ""
+
+
+@router.post(_P + "/impact")
+async def impact(project_id: int, body: ImpactIn, user: dict = Depends(get_current_user)):
+    await _project(project_id, user)
+    for oid in body.object_ids:
+        _need(store.get_object(project_id, oid), "Object")
+    return agents.impact_analysis(project_id, body.object_ids, body.component_ids, body.pages)
+
+
+@router.post(_P + "/regression-selection")
+async def regression(project_id: int, body: ImpactIn, user: dict = Depends(get_current_user)):
+    await _project(project_id, user)
+    res = agents.regression_selection(project_id, body.change_text, body.object_ids, body.component_ids)
+    if body.create_suite:
+        if not has_permission(user, Permission.AUTHOR_AUTOMATION):
+            raise HTTPException(403, "'author_automation' is required to create a suite")
+        if not res["recommended"]:
+            raise HTTPException(422, "No tests were recommended for this change")
+        s = store.save_suite(project_id, user["id"], {
+            "name": body.suite_name or f"Regression {time.strftime('%Y-%m-%d %H:%M')}",
+            "description": "Selected by the Regression Selection agent: " + (body.change_text[:200] or "changed objects"),
+            "members": [{"test_id": r["test_id"], "order": i + 1} for i, r in enumerate(res["recommended"])],
+            "tags": ["regression", "ai-selected"]})
+        res["suite"] = s
+    return res
+
+
+@router.get(_P + "/healing")
+async def list_healing(project_id: int, status: str = "", user: dict = Depends(get_current_user)):
+    await _project(project_id, user)
+    out = store.list_healing(project_id, status)
+    objs = {o["id"]: o["name"] for o in store.list_objects(project_id)}
+    tests = {t["id"]: t["test_key"] for t in store.list_tests(project_id)}
+    for h in out:
+        h["object_name"] = objs.get(h.get("object_id"))
+        h["test_key"] = tests.get(h.get("test_id"))
+    return {"proposals": out}
+
+
+@router.post(_P + "/healing/{healing_id}/{decision}")
+async def decide_healing(project_id: int, healing_id: int, decision: str, user: dict = Depends(get_current_user)):
+    await _project(project_id, user, Permission.AUTHOR_AUTOMATION)
+    _need(store.get_healing(project_id, healing_id), "Suggestion")
+    if decision == "accept":
+        try:
+            res = agents.apply_healing(project_id, healing_id, user["id"])
+        except ValueError as e:
+            raise HTTPException(409, str(e))
+    elif decision == "reject":
+        store.decide_healing(project_id, healing_id, "REJECTED", user["id"])
+        res = {"healing_id": healing_id}
+    else:
+        raise HTTPException(404, "Not found")
+    _audit(AuditEvent.STUDIO_HEALING_DECIDED, user, project_id, healing_id, {"decision": decision})
+    return res
+
+
+# ── runners / agents ─────────────────────────────────────────────────────────
+
+class WorkerIn(BaseModel):
+    name: str = Field(min_length=1, max_length=80)
+    kind: str = "agent"
+
+
+@router.get(_P + "/workers")
+async def list_workers(project_id: int, user: dict = Depends(get_current_user)):
+    await _project(project_id, user)
+    now = time.time()
+    out = store.list_workers(project_id)
+    for w in out:
+        w["online"] = bool(w.get("last_seen_at") and now - w["last_seen_at"] < 30)
+    return {"workers": out}
+
+
+@router.post(_P + "/workers", status_code=201)
+async def register_worker(project_id: int, body: WorkerIn, user: dict = Depends(get_current_user)):
+    await _project(project_id, user, Permission.MANAGE_AUTOMATION_ENVIRONMENTS)
+    if body.kind not in ("agent", "cloud"):
+        raise HTTPException(422, "kind must be agent or cloud")
+    w, token = store.register_worker(body.name, body.kind, project_id, user["id"], {})
+    _audit(AuditEvent.STUDIO_WORKER_REGISTERED, user, project_id, w["id"], {"name": body.name, "kind": body.kind})
+    return {"worker": w, "token": token,
+            "note": "Copy this token now; QAVA stores only its hash. Start the agent with QAVA_AGENT_TOKEN set to it."}
+
+
+@router.delete(_P + "/workers/{worker_id}")
+async def revoke_worker(project_id: int, worker_id: int, user: dict = Depends(get_current_user)):
+    await _project(project_id, user, Permission.MANAGE_AUTOMATION_ENVIRONMENTS)
+    _need(store.revoke_worker(project_id, worker_id), "Runner")
+    _audit(AuditEvent.STUDIO_WORKER_REVOKED, user, project_id, worker_id)
+    return {"revoked": True}
+
+
+# ── customer-hosted agent API (agent token auth) ─────────────────────────────
+
+def _agent(authorization: Optional[str]) -> dict:
+    w = store.worker_by_token(_bearer(authorization))
+    if not w or not w.get("project_id"):
+        raise HTTPException(401, "Unknown or revoked runner token")
+    return w
+
+
+async def _agent_run(w: dict, run_id: int) -> dict:
+    run = store.get_run(w["project_id"], run_id)
+    if not run or run["worker_id"] != f"agent:{w['id']}":
+        raise HTTPException(404, "Run not found")
+    user = await _db.get_user_by_id(run["requested_by"])
+    if not user or not await _db.get_project_for_user(run["project_id"], user):
+        store.finish_run(run_id, "BLOCKED", "The user who started this run no longer has access to the project", {})
+        raise HTTPException(409, "revoked")
+    if run["status"] != "RUNNING":
+        raise HTTPException(409, "cancelled" if run["status"] == "CANCELLED" else "finished")
+    return run
+
+
+@router.post("/api/studio/agent/claim")
+async def agent_claim(authorization: Optional[str] = Header(None)):
+    w = _agent(authorization)
+    store.touch_worker(w["id"], "IDLE")
+    store.expire_stale_leases()
+    run = store.claim_next_run(f"agent:{w['id']}", ("agent",), 90, project_id=w["project_id"])
+    if not run:
+        return {"run": None}
+    pid = run["project_id"]
+    user = await _db.get_user_by_id(run["requested_by"])
+    if not user or not await _db.get_project_for_user(pid, user):
+        store.finish_run(run["id"], "BLOCKED", "The user who started this run no longer has access to the project", {})
+        return {"run": None}
+    store.touch_worker(w["id"], "BUSY", run["id"])
+    ver = store.get_version(pid, run["test_id"], run["test_version"])
+    env = store.get_environment(pid, run["environment_id"])
+    defn = ver["definition"]
+    comps, objs = {}, {}
+    todo = list(referenced_components(defn))
+    while todo:
+        cid = todo.pop()
+        if cid in comps:
+            continue
+        t = store.get_test(pid, cid)
+        if t:
+            v = store.get_version(pid, cid, t.get("approved_version") or t["latest_version"])
+            comps[cid] = {"name": t["name"], "version": v["version"], "definition": v["definition"]}
+            todo += referenced_components(v["definition"])
+    for d in [defn] + [c["definition"] for c in comps.values()]:
+        for oid in referenced_objects(d):
+            o = store.get_object(pid, oid)
+            if o:
+                objs[oid] = {"candidates": o["candidates"], "frame_path": o["frame_path"]}
+    ad = adapters.get(env["application_type"])
+    login = dict(ad.login_profile)
+    login.update(env.get("login_profile") or {})
+    secrets_needed = referenced_secrets(defn)
+    payload = {"id": run["id"], "browser": run["browser"], "definition": defn, "components": comps, "objects": objs,
+               "dataset": store.get_dataset(pid, run["dataset_id"]) if run.get("dataset_id") else None,
+               "environment": {"base_url": env["base_url"], "allowed_hosts": env["allowed_hosts"],
+                               "application_type": env["application_type"], "idle_script": ad.idle_script,
+                               "login_profile": login, "username": env.get("credential_username", ""),
+                               "credential_mode": env["credential_mode"]},
+               "secrets_needed": secrets_needed}
+    if env["credential_mode"] == "stored":
+        # Only when the environment owner chose to store the credential in QAVA.
+        payload["environment"]["password"] = store.environment_password(pid, env["id"])
+        payload["secrets"] = {n: store.resolve_secret(pid, n) for n in secrets_needed}
+    return {"run": payload}
+
+
+@router.post("/api/studio/agent/runs/{run_id}/steps")
+async def agent_steps(run_id: int, body: Dict[str, Any], authorization: Optional[str] = Header(None)):
+    w = _agent(authorization)
+    run = await _agent_run(w, run_id)
+    store.heartbeat(run_id, f"agent:{w['id']}", 90)
+    for rec in (body.get("steps") or [])[:200]:
+        store.add_run_step(run_id, run["project_id"], rec)
+    for m in (body.get("logs") or [])[:200]:
+        store.add_run_log(run_id, run["project_id"], str(m))
+    return {"ok": True, "cancel": bool(store.get_run(run["project_id"], run_id)["cancel_requested"])}
+
+
+@router.post("/api/studio/agent/runs/{run_id}/evidence")
+async def agent_evidence(run_id: int, file: UploadFile = File(...), authorization: Optional[str] = Header(None)):
+    w = _agent(authorization)
+    run = await _agent_run(w, run_id)
+    name = Path(file.filename or "").name
+    if not _SAFE_NAME.match(name) or not name.lower().endswith((".jpg", ".jpeg", ".png")):
+        raise HTTPException(422, "Evidence must be a .jpg or .png screenshot")
+    data = await file.read(5 * 1024 * 1024 + 1)
+    if len(data) > 5 * 1024 * 1024:
+        raise HTTPException(413, "Screenshot too large")
+    d = service.evidence_dir(run["project_id"], run_id)
+    d.mkdir(parents=True, exist_ok=True)
+    (d / name).write_bytes(data)
+    return {"stored": name}
+
+
+@router.post("/api/studio/agent/runs/{run_id}/finish")
+async def agent_finish(run_id: int, body: Dict[str, Any], authorization: Optional[str] = Header(None)):
+    w = _agent(authorization)
+    run = await _agent_run(w, run_id)
+    status = body.get("status")
+    if status not in store.TERMINAL_RUN_STATES:
+        raise HTTPException(422, "Invalid status")
+    # The server re-derives the verdict from the recorded steps: an agent cannot report PASSED without passed checks.
+    steps = store.list_run_steps(run["project_id"], run_id)
+    passed_checks = sum(1 for s in steps if s["is_assertion"] and s["status"] == "PASSED")
+    if any(s["status"] == "FAILED" for s in steps):
+        status = "FAILED"
+    elif status == "PASSED" and passed_checks == 0:
+        status = "NOT_VERIFIED"
+    store.finish_run(run_id, status, str(body.get("reason") or "")[:500], body.get("summary") or {},
+                     str(service.evidence_dir(run["project_id"], run_id)))
+    store.set_run_rca(run["project_id"], run_id, agents.failure_rca(store.get_run(run["project_id"], run_id), steps))
+    store.touch_worker(w["id"], "IDLE")
+    return {"status": status}
+
+
+# ── governance ───────────────────────────────────────────────────────────────
+
+ROLE_MATRIX = ["viewer", "analyst", "project_admin", "org_admin", "super_admin"]
+
+
+@router.get(_P + "/governance")
+async def governance(project_id: int, user: dict = Depends(get_current_user)):
+    project = await _project(project_id, user)
+    perms = ["author_automation", "run_automation", "approve_automation", "manage_automation_environments"]
+    matrix = {r: {p: has_permission({"role": r}, Permission(p)) for p in perms} for r in ROLE_MATRIX}
+    members = await _db.list_project_members(project_id)
+    users = {}
+    for m in members:
+        u = await _db.get_user_by_id(m["user_id"])
+        users[m["user_id"]] = {"email": (u or {}).get("email"), "account_role": (u or {}).get("role")}
+    owner = await _db.get_user_by_id(project["user_id"])
+    from core.audit import get_audit_log
+    log = await get_audit_log(project_id=str(project_id), limit=300)
+    studio_log = [e for e in (log or []) if str(e.get("event", "")).startswith("studio_") or
+                  str(e.get("event", "")).startswith("project_member")][:100]
+    return {"owner": {"id": project["user_id"], "email": (owner or {}).get("email")},
+            "members": [dict(m, **users.get(m["user_id"], {})) for m in members],
+            "permission_matrix": matrix, "your_role": user.get("role"),
+            "can_manage_members": project["user_id"] == user["id"] or user.get("role") == "super_admin",
+            "retention_days": int(os.environ.get("STUDIO_EVIDENCE_RETENTION_DAYS", "90")),
+            "audit": studio_log,
+            "policies": ["Runs against PROD environments are refused.",
+                         "A test cannot be approved without at least one verification step.",
+                         "Runs with no passed verification are reported Not verified, never Passed.",
+                         "Data-changing steps are never retried automatically.",
+                         "Locator changes from self-healing need a person to accept them.",
+                         "Credentials live in environments or project secrets, encrypted; never in tests or recordings.",
+                         "Every step re-checks that the person who started the run still has project access."]}
+
+
+class MemberIn(BaseModel):
+    email: str
+    role: str = "analyst"
+
+
+@router.post(_P + "/members", status_code=201)
+async def add_member(project_id: int, body: MemberIn, user: dict = Depends(get_current_user)):
+    project = await _project(project_id, user)
+    if project["user_id"] != user["id"] and user.get("role") != "super_admin":
+        raise HTTPException(403, "Only the project owner can add members")
+    u = await _db.get_user_by_email(body.email.strip().lower())
+    if not u:
+        raise HTTPException(404, "No QAVA user with that email")
+    return await _db.add_project_member(project_id, u["id"], body.role, user["id"])
+
+
+@router.delete(_P + "/members/{member_user_id}")
+async def remove_member(project_id: int, member_user_id: int, user: dict = Depends(get_current_user)):
+    project = await _project(project_id, user)
+    if project["user_id"] != user["id"] and user.get("role") != "super_admin":
+        raise HTTPException(403, "Only the project owner can remove members")
+    return {"removed": await _db.remove_project_member(project_id, member_user_id, user["id"])}
+
+
+@router.post(_P + "/retention/purge")
+async def purge_evidence(project_id: int, user: dict = Depends(get_current_user)):
+    await _project(project_id, user, Permission.MANAGE_AUTOMATION_ENVIRONMENTS)
+    days = int(os.environ.get("STUDIO_EVIDENCE_RETENTION_DAYS", "90"))
+    cutoff = time.time() - days * 86400
+    removed = 0
+    for r in store.list_runs(project_id, limit=100000):
+        if r["status"] in store.TERMINAL_RUN_STATES and (r["finished_at"] or 0) < cutoff:
+            d = service.evidence_dir(project_id, r["id"])
+            if d.is_dir():
+                for f in d.iterdir():
+                    f.unlink(missing_ok=True)
+                    removed += 1
+                d.rmdir()
+    _audit(AuditEvent.STUDIO_EVIDENCE_PURGED, user, project_id, "", {"files": removed, "older_than_days": days})
+    return {"files_removed": removed, "older_than_days": days}

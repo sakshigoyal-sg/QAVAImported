@@ -134,6 +134,23 @@ class AuditEvent(str, Enum):
     CONFIG_EXECUTION_APPROVED    = "config_execution_approved"
     CONFIG_EXECUTION_STARTED     = "config_execution_started"
 
+    # QAVA Automation Studio (2026-11-04, core/automation_studio/)
+    STUDIO_ENVIRONMENT_SAVED   = "studio_environment_saved"
+    STUDIO_ENVIRONMENT_REMOVED = "studio_environment_removed"
+    STUDIO_SECRET_SAVED        = "studio_secret_saved"
+    STUDIO_SECRET_DELETED      = "studio_secret_deleted"
+    STUDIO_TEST_STATE          = "studio_test_state"
+    STUDIO_RECORDING_SAVED     = "studio_recording_saved"
+    STUDIO_RUN_REQUESTED       = "studio_run_requested"
+    STUDIO_RUN_FINISHED        = "studio_run_finished"
+    STUDIO_RUN_BLOCKED         = "studio_run_blocked"
+    STUDIO_RUN_CANCELLED       = "studio_run_cancelled"
+    STUDIO_HEALING_DECIDED     = "studio_healing_decided"
+    STUDIO_PROCESS_REVIEWED    = "studio_process_reviewed"
+    STUDIO_WORKER_REGISTERED   = "studio_worker_registered"
+    STUDIO_WORKER_REVOKED      = "studio_worker_revoked"
+    STUDIO_EVIDENCE_PURGED     = "studio_evidence_purged"
+
 
 def audit_log(
     event: AuditEvent,

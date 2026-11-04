@@ -261,6 +261,18 @@ async def _revalidate_job_scope(job: Job, user_id: int) -> None:
     await resolve_scope(user, job.project_id)
 
 
+async def _revalidate_execution_scope(project_id, user_id: int) -> None:
+    """G1-1 for execution jobs (Automation Studio Phase 0 defect G3): the same
+    check as _revalidate_job_scope, for jobs whose project is a function
+    argument rather than job.project_id. Raises ScopeDeniedError."""
+    if not project_id:
+        return
+    user = await _db.get_user_by_id(user_id)
+    if user is None:
+        raise ScopeDeniedError(f"job owner user_id={user_id} no longer exists")
+    await resolve_scope(user, project_id)
+
+
 def _update_job(job: Job, status: JobStatus, progress: int, message: str):
     job.status = status
     # Never let progress regress on an existing job. A provider-cascade retry
@@ -1398,8 +1410,10 @@ async def run_execution_job(job_id: str, run_id: str, project_id: int, tc_entity
                 return
 
         _update_job(job, JobStatus.ANALYZING, 30, "Running automated test steps...")
+        await _revalidate_execution_scope(project_id, user_id)
         result = await asyncio.to_thread(run_execution, run_id, executable_test, adapter, artifact_dir,
                                           None, str(project_id))
+        await _revalidate_execution_scope(project_id, user_id)
         # Pre-push hardening: automation/runner.py can set observed_message
         # from a raw caught exception (str(e)) or a step's error_message,
         # either of which may embed request/auth details. Sanitize once
@@ -1510,10 +1524,12 @@ async def run_flow_execution_job(job_id: str, run_id: str, project_id: int, vers
     try:
         _update_job(job, JobStatus.ANALYZING, 20, "Authorizing and running flow version...")
         from core.flow_execution_engine import execute_flow_version
+        await _revalidate_execution_scope(project_id, user_id)
         result = await execute_flow_version(
             project_id=project_id, version_id=version_id, run_id=run_id,
             triggered_by=user_id, environment=environment,
         )
+        await _revalidate_execution_scope(project_id, user_id)
         # Pre-push hardening: same rationale as run_execution_job above —
         # sanitize once here so every downstream use of observed_message
         # gets the redacted value.
@@ -2018,6 +2034,14 @@ async def lifespan(app: FastAPI):
         logger.warning("Orphaned-job recovery failed (non-fatal): %s", _orphan_err)
     asyncio.create_task(cleanup_old_jobs())
     asyncio.create_task(_daily_retrain_loop())
+    # Automation Studio: execution runs in its own worker process
+    # (python -m core.automation_studio.worker). STUDIO_EMBEDDED_WORKER=true starts
+    # one inside this process for local development only.
+    if os.environ.get("STUDIO_EMBEDDED_WORKER", "false").lower() == "true":
+        import threading as _threading
+        from core.automation_studio.worker import start_embedded as _studio_worker
+        _studio_worker(_threading.Event())
+        logger.warning("Automation Studio embedded worker started (development mode)")
     logger.info("InfoBeans QAVA started.")
     kb.ensure_dirs()
     # Seed default prompts into the prompt store (idempotent)
@@ -2171,6 +2195,10 @@ import re as _re_gate
 # Configuration execution platform routes (core/config_platform/routes.py)
 from core.config_platform.routes import router as _config_platform_router  # noqa: E402
 app.include_router(_config_platform_router)
+
+# QAVA Automation Studio routes (core/automation_studio/routes.py)
+from core.automation_studio.routes import router as _studio_router  # noqa: E402
+app.include_router(_studio_router)
 
 _LLM_ROUTE_PATTERNS = [_re_gate.compile(p) for p in (
     r"^/api/jobs/",

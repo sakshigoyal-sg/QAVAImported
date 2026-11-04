@@ -1,0 +1,207 @@
+"""Automation Studio engine: the mandatory execution quality gates, with a
+scripted driver (no browser, no database). The real browser path is covered by
+tests/test_automation_studio_e2e.py."""
+from typing import Dict, List
+
+import pytest
+
+from core.automation_studio import adapters
+from core.automation_studio.engine import Engine, EngineContext, StepOutcome
+from core.automation_studio.model import SCHEMA, validate_definition
+
+
+class ScriptedDriver:
+    """Test double. fail_on: node_id -> message; visible: set of candidate values."""
+
+    def __init__(self, fail_on: Dict[str, str] = None, visible=()):
+        self.fail_on = fail_on or {}
+        self.visible = set(visible)
+        self.calls: List[tuple] = []
+
+    def perform(self, step, allow_retry):
+        self.calls.append((step.node_id, step.action, step.value, allow_retry))
+        if step.node_id in self.fail_on:
+            return StepOutcome(ok=False, message=self.fail_on[step.node_id])
+        return StepOutcome(ok=True, message="ok", actual=step.expected or "")
+
+    def condition(self, kind, candidates, frame_path):
+        return any(c["value"] in self.visible for c in candidates)
+
+    def screenshot(self, label):
+        return ""
+
+    def close(self):
+        pass
+
+
+def _ctx(records, revalidate=lambda: None, cancelled=lambda: False, components=None, secrets=None, datasets=None):
+    return EngineContext(project_id=1, application="generic_web",
+                         resolve_component=lambda cid, v: (components or {}).get(cid),
+                         resolve_object=lambda oid: None,
+                         resolve_secret=lambda n: (secrets or {}).get(n),
+                         resolve_dataset=lambda d: (datasets or {}).get(d),
+                         revalidate=revalidate, cancelled=cancelled, record=records.append, log=lambda m: None)
+
+
+T = lambda v: {"candidates": [{"strategy": "label", "value": v}], "description": v}
+
+
+def _flow(nodes):
+    return {"schema": SCHEMA, "application": "generic_web", "parameters": [], "nodes": nodes}
+
+
+def step(i, action, target=None, value=None, spec=None, **kw):
+    n = {"id": i, "type": "step", "action": action}
+    if target:
+        n["target"] = T(target)
+    if value is not None:
+        n["value"] = {"kind": "literal", "value": value}
+    if spec is not None:
+        n["value"] = spec
+    n.update(kw)
+    return n
+
+
+def test_no_assertions_is_not_verified_never_passed():
+    recs = []
+    v = Engine(ScriptedDriver(), _ctx(recs)).run(_flow([step("a", "navigate", value="/"), step("b", "click", "Go")]))
+    assert v.status == "NOT_VERIFIED"
+    assert all(r["status"] == "PASSED" for r in recs)
+
+
+def test_passes_only_with_a_passed_check():
+    recs = []
+    v = Engine(ScriptedDriver(), _ctx(recs)).run(_flow([step("a", "click", "Go"),
+                                                        step("b", "assert_text", "Status", "Done")]))
+    assert v.status == "PASSED" and v.assertions_passed == 1
+
+
+def test_failure_keeps_remaining_steps_visible_as_not_run():
+    recs = []
+    nodes = [step(f"s{i}", "click", f"B{i}") for i in range(1, 7)]
+    v = Engine(ScriptedDriver(fail_on={"s3": "not found"}), _ctx(recs)).run(_flow(nodes))
+    assert v.status == "FAILED"
+    assert [r["status"] for r in recs] == ["PASSED", "PASSED", "FAILED", "NOT_RUN", "NOT_RUN", "NOT_RUN"]
+    assert [r["path"] for r in recs] == ["1", "2", "3", "4", "5", "6"]
+
+
+def test_nested_failure_marks_inner_and_outer_remaining_steps():
+    recs = []
+    nodes = [{"id": "g", "type": "group", "name": "Stage", "children": [step("a", "click", "A"), step("b", "click", "B")]},
+             step("c", "click", "C")]
+    Engine(ScriptedDriver(fail_on={"a": "x"}), _ctx(recs)).run(_flow(nodes))
+    assert [(r["path"], r["status"]) for r in recs] == [("1.1", "FAILED"), ("1.2", "NOT_RUN"), ("2", "NOT_RUN")]
+
+
+def test_mutating_steps_are_never_retried():
+    d = ScriptedDriver()
+    Engine(d, _ctx([])).run(_flow([step("a", "click", "Submit", mutating=True), step("b", "click", "Next")]))
+    assert d.calls[0][3] is False and d.calls[1][3] is True
+
+
+def test_revoked_scope_blocks_and_stops():
+    recs = []
+    state = {"n": 0}
+
+    def reval():
+        state["n"] += 1
+        if state["n"] >= 2:
+            raise PermissionError("revoked")
+    v = Engine(ScriptedDriver(), _ctx(recs, revalidate=reval)).run(
+        _flow([step("a", "click", "A"), step("b", "click", "B"), step("c", "assert_visible", "C")]))
+    assert v.status == "BLOCKED"
+    assert [r["status"] for r in recs] == ["PASSED", "BLOCKED", "NOT_RUN"]
+
+
+def test_cancel_marks_cancelled():
+    recs = []
+    v = Engine(ScriptedDriver(), _ctx(recs, cancelled=lambda: True)).run(_flow([step("a", "click", "A")]))
+    assert v.status == "CANCELLED" and recs[0]["status"] == "CANCELLED"
+
+
+def test_branch_not_taken_is_recorded_skipped():
+    recs = []
+    nodes = [{"id": "i", "type": "if", "condition": {"kind": "element_visible", "target": T("Warning")},
+              "then": [step("t", "click", "Dismiss")], "else": [step("e", "click", "Continue")]},
+             step("z", "assert_visible", "Done")]
+    v = Engine(ScriptedDriver(visible=()), _ctx(recs)).run(_flow(nodes))
+    assert v.status == "PASSED"
+    st = {r["node_id"]: r["status"] for r in recs}
+    assert st["t"] == "SKIPPED" and st["e"] == "PASSED"
+
+
+def test_recovery_runs_but_failure_still_counts():
+    recs = []
+    nodes = [{"id": "tr", "type": "try", "children": [step("a", "click", "A")], "recovery": [step("r", "click", "Close")]},
+             step("b", "assert_visible", "B")]
+    v = Engine(ScriptedDriver(fail_on={"a": "boom"}), _ctx(recs)).run(_flow(nodes))
+    assert v.status == "FAILED"
+    st = {r["node_id"]: r["status"] for r in recs}
+    assert st["r"] == "PASSED" and st["b"] == "PASSED"
+
+
+def test_failed_mutating_step_inside_try_still_stops_the_run():
+    recs = []
+    nodes = [{"id": "tr", "type": "try", "children": [step("a", "click", "Submit", mutating=True)],
+              "recovery": [step("r", "click", "Close")]}, step("b", "click", "B")]
+    Engine(ScriptedDriver(fail_on={"a": "boom"}), _ctx(recs)).run(_flow(nodes))
+    st = {r["node_id"]: r["status"] for r in recs}
+    assert "r" not in st and st["b"] == "NOT_RUN"
+
+
+def test_component_inputs_and_secret_never_recorded():
+    recs = []
+    comp = {"name": "Login", "version": 1, "definition": _flow([
+        step("c1", "fill", "User", spec={"kind": "variable", "name": "user"}),
+        step("c2", "fill", "Password", spec={"kind": "variable", "name": "pw"})])}
+    nodes = [{"id": "k", "type": "component", "component_id": 5,
+              "inputs": {"user": {"kind": "literal", "value": "alice"}, "pw": {"kind": "secret", "name": "app_pw"}}},
+             step("z", "assert_visible", "Home")]
+    d = ScriptedDriver()
+    v = Engine(d, _ctx(recs, components={5: comp}, secrets={"app_pw": "S3cr3t-Canary"})).run(_flow(nodes))
+    assert v.status == "PASSED"
+    assert ("c2", "fill", "S3cr3t-Canary", True) in d.calls       # the driver receives the secret
+    assert "S3cr3t-Canary" not in repr(recs)                      # no record contains it
+
+
+def test_missing_secret_blocks():
+    recs = []
+    v = Engine(ScriptedDriver(), _ctx(recs)).run(_flow([step("a", "fill", "Password",
+                                                             spec={"kind": "secret", "name": "nope"})]))
+    assert v.status == "BLOCKED"
+
+
+def test_dataset_iterations_and_rows_loop():
+    recs = []
+    d = ScriptedDriver()
+    nodes = [step("a", "fill", "Supplier", spec={"kind": "variable", "name": "supplier"}),
+             step("b", "assert_value", "Supplier", spec={"kind": "variable", "name": "supplier"})]
+    v = Engine(d, _ctx(recs)).run(_flow(nodes), iterations=[{"supplier": "Acme"}, {"supplier": "Globex"}])
+    assert v.status == "PASSED" and v.assertions_passed == 2
+    assert [c[2] for c in d.calls if c[0] == "a"] == ["Acme", "Globex"]
+    assert {r["iteration"] for r in recs} == {"Row 1", "Row 2"}
+
+
+def test_loop_times_and_while_visible_cap():
+    recs = []
+    v = Engine(ScriptedDriver(visible={"More"}), _ctx(recs)).run(_flow([
+        {"id": "l", "type": "loop", "mode": "while_visible", "max_iterations": 3,
+         "condition": {"target": T("More")}, "children": [step("c", "click", "More")]}]))
+    assert v.status == "FAILED" and "safety limit" in v.reason
+
+
+def test_adapter_action_expands_with_bound_params():
+    d = ScriptedDriver()
+    node = {"id": "x", "type": "step", "action": "oracle_fusion.select_lov",
+            "params": {"field": {"kind": "literal", "value": "Supplier"}, "value": {"kind": "variable", "name": "sup"}}}
+    Engine(d, _ctx([])).run(_flow([node]), variables={"sup": "Acme Corporation"})
+    acts = [(c[1], c[2]) for c in d.calls]
+    assert ("fill", "Acme Corporation") in acts and acts[-2][0] == "click"
+
+
+def test_validation_refuses_typed_password_and_unknown_actions():
+    bad = _flow([step("a", "fill", "Password", "hunter2"), step("b", "teleport")])
+    errs = validate_definition(bad, adapters.all_action_meta())
+    assert any("secret reference" in e for e in errs) and any("unknown action" in e for e in errs)
+    ok = _flow([step("a", "fill", "Password", spec={"kind": "secret", "name": "pw"})])
+    assert validate_definition(ok, adapters.all_action_meta()) == []

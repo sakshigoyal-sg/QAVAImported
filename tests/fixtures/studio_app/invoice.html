@@ -1,0 +1,68 @@
+<!doctype html>
+<!-- Automation Studio test fixture: NOT Oracle Fusion. Reproduces ADF/Redwood-like patterns:
+     generated colon ids, an async list of values, a blocking glass pane, duplicate row buttons,
+     a confirmation dialog. -->
+<html><head><meta charset="utf-8"><title>Create Invoice</title>
+<style>body{font-family:Arial;margin:30px}label{display:block;margin-top:10px}
+.AFBlockingGlassPane{position:fixed;inset:0;background:rgba(255,255,255,.6);display:none}
+[role=listbox]{border:1px solid #999;max-width:260px}[role=option]{padding:4px;cursor:pointer}
+dialog{border:2px solid #333}td,th{border:1px solid #ccc;padding:4px}</style></head>
+<body>
+<h1>Create Invoice</h1>
+<section aria-label="Invoice Header">
+  <label for="pt1:r1:0:it1::content">Supplier</label>
+  <input id="pt1:r1:0:it1::content" role="combobox" aria-autocomplete="list" oninput="lov(this.value)" autocomplete="off">
+  <div id="lov" role="listbox" hidden></div>
+
+  <label for="pt1:r1:0:it2::content">Amount</label>
+  <input id="pt1:r1:0:it2::content" data-oj-subid="invoice-amount">
+
+  <label for="bu">Business Unit</label>
+  <select id="bu" name="bu"><option value="">--</option><option value="US1">US1 Business Unit</option>
+    <option value="UK1">UK1 Business Unit</option></select>
+
+  <label for="pt1:r1:0:it3::content">Description</label>
+  <textarea id="pt1:r1:0:it3::content"></textarea>
+  <label><input type="checkbox" id="hold"> Place on hold</label>
+</section>
+
+<h3>Lines</h3>
+<table><tr><th>Line</th><th>Item</th><th></th></tr>
+  <tr data-row-key="L1"><td>1</td><td>Laptop</td><td><button>Edit</button></td></tr>
+  <tr data-row-key="L2"><td>2</td><td>Monitor</td><td><button>Edit</button></td></tr>
+</table>
+
+<p><button id="pt1:r1:0:cb1" onclick="submitInv()">Submit</button>
+   <span>Status: <b id="status" data-testid="invoice-status">Draft</b></span></p>
+
+<div class="AFBlockingGlassPane" id="glass"></div>
+<dialog id="dlg" aria-label="Confirmation"><p id="msg"></p><button onclick="document.getElementById('dlg').close()">OK</button></dialog>
+
+<script>
+if (!sessionStorage.getItem('signedIn')) location.href = 'login.html';
+const SUPPLIERS = ['Acme Corporation', 'Acme Logistics', 'Globex Ltd', 'Initech Supplies'];
+function lov(v){
+  const box = document.getElementById('lov'); box.hidden = true; box.innerHTML = '';
+  if (!v) return;
+  setTimeout(() => {   // options arrive asynchronously, like a Redwood LOV
+    SUPPLIERS.filter(s => s.toLowerCase().includes(v.toLowerCase())).forEach(s => {
+      const o = document.createElement('div'); o.setAttribute('role','option'); o.textContent = s;
+      o.onclick = () => { document.getElementById('pt1:r1:0:it1::content').value = s; box.hidden = true; };
+      box.appendChild(o); });
+    box.hidden = false; }, 300);
+}
+function submitInv(){
+  const sup = document.getElementById('pt1:r1:0:it1::content').value;
+  const amt = document.getElementById('pt1:r1:0:it2::content').value;
+  const g = document.getElementById('glass'); g.style.display = 'block';
+  window.__submits = (window.__submits || 0) + 1;
+  setTimeout(() => {
+    g.style.display = 'none';
+    if (!sup || !amt) { document.getElementById('status').textContent = 'Incomplete'; return; }
+    document.getElementById('status').textContent = 'Validated';
+    document.getElementById('msg').textContent = 'Invoice INV-' + (1000 + window.__submits) + ' was created for ' + sup;
+    document.getElementById('dlg').showModal();
+  }, 500);
+}
+</script>
+</body></html>

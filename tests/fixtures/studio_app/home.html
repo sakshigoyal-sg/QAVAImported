@@ -1,0 +1,20 @@
+<!doctype html>
+<!-- Automation Studio test fixture: NOT Oracle Fusion. -->
+<html><head><meta charset="utf-8"><title>Home</title>
+<style>body{font-family:Arial;margin:30px}#nav{display:none;border:1px solid #ccc;padding:10px;margin-top:8px}</style></head>
+<body>
+<header><button id="pt1:_UIScmil1u" title="Navigator" aria-label="Navigator" onclick="toggleNav()">☰</button>
+  <span>Welcome, tester</span></header>
+<nav id="nav" aria-label="Navigator menu">
+  <h3>Payables</h3>
+  <a href="invoice.html">Invoices</a> · <a href="#" onclick="return false">Payments</a>
+</nav>
+<main>
+  <h2>Things to finish</h2>
+  <p><a href="https://example.org/" id="ext">Partner portal</a></p>
+</main>
+<script>
+if (!sessionStorage.getItem('signedIn')) location.href = 'login.html';
+function toggleNav(){ const n=document.getElementById('nav'); n.style.display = n.style.display==='block'?'none':'block'; }
+</script>
+</body></html>

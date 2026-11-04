@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="/style.css?v=20261101a" />
+<link rel="stylesheet" href="/studio.css?v=20261104a" />
 </head>
 <body>
 
@@ -72,6 +73,13 @@
   </a>
 
   <div class="sidebar-divider"></div>
+  <div class="sidebar-section-label">AUTOMATION</div>
+  <a class="nav-item" onclick="navigateTo('automation-studio'); stInit();" data-page="automation-studio">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><path d="M10 6.5h4a2 2 0 012 2V14"/><circle cx="17.5" cy="6.5" r="2.5"/></svg>
+    Automation Studio
+  </a>
+
+  <div class="sidebar-divider"></div>
   <div class="sidebar-section-label">DESIGN &amp; BUILD</div>
   <a class="nav-item" onclick="navigateTo('config-studio'); csInit();" data-page="config-studio">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>
@@ -113,10 +121,13 @@
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="10" y2="10"/><line x1="12" y1="10" x2="14" y2="10"/><line x1="16" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="10" y2="14"/><line x1="12" y1="14" x2="14" y2="14"/><line x1="16" y1="14" x2="16" y2="14"/><line x1="8" y1="18" x2="10" y2="18"/><line x1="12" y1="18" x2="14" y2="18"/><line x1="16" y1="18" x2="16" y2="18"/></svg>
     Automation Pricing
   </a>
+  <!-- RETIRED from the sidebar (2026-11-04, Automation Studio decision D9): the
+       Automation Studio's Flow Builder supersedes it. The legacy page stays
+       reachable via navigateTo('flow-builder') for existing flows.
   <a class="nav-item" onclick="navigateTo('flow-builder'); fbInit();" data-page="flow-builder">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><path d="M10 6.5h4a2 2 0 012 2V14"/><path d="M14 17.5H10a2 2 0 01-2-2V10"/></svg>
     Flow Builder
   </a>
+  -->
 
   <div class="sidebar-divider"></div>
   <div class="sidebar-section-label">KNOWLEDGE &amp; INSIGHT</div>
@@ -2899,6 +2910,10 @@
   </div>
 </div>
 
+<!-- ─────────────── PAGE: AUTOMATION STUDIO (2026-11-04) ─────────────── -->
+<!-- All behaviour lives in pages/studio.js; this container just hosts it. -->
+<div id="page-automation-studio" class="page hidden"></div>
+
 <!-- ─────────────── PAGE: FLOW BUILDER (Wave 3 Packet 3.5) ─────────────── -->
 <!-- First real application of ADR-046's page-module pattern — all behavior
      lives in pages/flow-builder.js, this container just hosts it. -->
@@ -3925,6 +3940,7 @@
 <script src="/automation_data.js?v=20260731a"></script>
 <script src="/portal.js?v=20261014a"></script>
 <script src="/pages/flow-builder.js?v=20260826b"></script>
+<script src="/pages/studio.js?v=20261104a"></script>
 <script src="/pages/automation-pricing.js?v=20260914a"></script>
 <script src="/pages/impact-detail.js?v=20261006a"></script>
 <script src="/pages/regression-suite-review.js?v=20261003a"></script>

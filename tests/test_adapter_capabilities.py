@@ -122,7 +122,8 @@ class TestRunnerAbortsOnMalformedDescriptor:
 
     def test_valid_descriptor_run_includes_descriptor_in_result(self, tmp_path):
         result = run_execution("run-good-1", _test(), MockAdapter(), str(tmp_path))
-        assert result["overall_status"] == "PASSED"
+        # A navigate-only test verifies nothing: NOT_VERIFIED, never PASSED (Automation Studio defect G1).
+        assert result["overall_status"] == "NOT_VERIFIED"
         assert result["adapter_descriptor"]["adapter_name"] == "mock_v1"
         assert result["adapter_descriptor"]["contract_version"] == 1
 
