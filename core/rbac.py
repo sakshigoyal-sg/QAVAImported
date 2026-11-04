@@ -30,15 +30,21 @@ class Permission(str, Enum):
     MANAGE_INGESTION  = "manage_ingestion"  # trigger/view ingestion runs, view ingested sources
     APPROVE_AUTOMATION = "approve_automation"  # map generated steps into the executable-step vocabulary (Phase 4)
     EXECUTE_AUTOMATION = "execute_automation"  # trigger a real automated run against Oracle Fusion (Phase 4)
+    PLAN_CONFIG_CHANGE    = "plan_config_change"     # draft/propose a Fusion configuration change (config platform)
+    APPROVE_CONFIG_CHANGE = "approve_config_change"  # approve a configuration change plan
+    APPLY_CONFIG_CHANGE   = "apply_config_change"    # give the payload-bound execution approval and run it
     ADMIN             = "admin"   # super-permission: bypasses all checks
 
 
 _VIEWER:        Set[Permission] = {Permission.VIEW_JOBS, Permission.VIEW_KB}
-_ANALYST:       Set[Permission] = _VIEWER | {Permission.CREATE_JOB, Permission.CREATE_KB}
+_ANALYST:       Set[Permission] = _VIEWER | {Permission.CREATE_JOB, Permission.CREATE_KB,
+                                               Permission.PLAN_CONFIG_CHANGE}
 _PROJECT_ADMIN: Set[Permission] = _ANALYST | {Permission.APPROVE_KB, Permission.DELETE_KB,
                                                Permission.MANAGE_USERS, Permission.MANAGE_PLUGINS,
                                                Permission.APPROVE_AUTOMATION, Permission.EXECUTE_AUTOMATION}
-_ORG_ADMIN:     Set[Permission] = _PROJECT_ADMIN | {Permission.VIEW_AUDIT, Permission.MANAGE_INGESTION}
+_ORG_ADMIN:     Set[Permission] = _PROJECT_ADMIN | {Permission.VIEW_AUDIT, Permission.MANAGE_INGESTION,
+                                                 Permission.APPROVE_CONFIG_CHANGE,
+                                                 Permission.APPLY_CONFIG_CHANGE}
 _SUPER_ADMIN:   Set[Permission] = {Permission.ADMIN}
 
 _ROLE_PERMISSIONS: dict = {

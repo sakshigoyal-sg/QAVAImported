@@ -555,3 +555,55 @@ def build_report_xlsx(review: dict, project_name: str = "") -> bytes:
     buf = BytesIO()
     wb.save(buf)
     return buf.getvalue()
+
+
+# ── Target vs actual (configuration platform readback, 2026-11-01) ────────────
+#
+# The comparisons above check one business unit against a reference. After an
+# approved Fusion change, the question is different: does what Fusion now holds
+# match the approved target? compare_target_to_actual() answers that per field
+# with the shared verification statuses (core/verification_status.py). Values
+# are compared after trimming, case-folding and date normalisation only: no
+# fuzzy match, so a near miss is a FAIL, not a PASS.
+
+_TARGET_FIELD_ALIASES = {
+    "name": ("name", "departmentname", "organizationname"),
+    "effectivestartdate": ("effectivestartdate", "effectivedate", "startdate"),
+    "setcode": ("setcode", "referencedatasetcode", "setname"),
+    "location": ("location", "locationcode", "locationname"),
+}
+
+
+def _canon(v) -> str:
+    s = re.sub(r"\s+", " ", str(v if v is not None else "")).strip().lower()
+    m = re.match(r"^(\d{4})[/-](\d{2})[/-](\d{2})", s)
+    return f"{m.group(1)}-{m.group(2)}-{m.group(3)}" if m else s
+
+
+def _actual_value(row: dict, field: str):
+    flat = {re.sub(r"[^a-z]", "", str(k).lower()): v for k, v in (row or {}).items()}
+    key = re.sub(r"[^a-z]", "", field.lower())
+    for alias in _TARGET_FIELD_ALIASES.get(key, (key,)):
+        if alias in flat:
+            return True, flat[alias]
+    return False, None
+
+
+def compare_target_to_actual(target: dict, actual_row) -> list:
+    """[{field, expected, actual, status, note}] with status PASS / FAIL /
+    NEEDS_MANUAL_VALIDATION (the field was not in what Fusion returned)."""
+    out = []
+    for field, expected in (target or {}).items():
+        if actual_row is None:
+            out.append({"field": field, "expected": expected, "actual": None, "status": "FAIL",
+                        "note": "record not found in Fusion"})
+            continue
+        present, actual = _actual_value(actual_row, field)
+        if not present:
+            out.append({"field": field, "expected": expected, "actual": None,
+                        "status": "NEEDS_MANUAL_VALIDATION", "note": "field not returned by the readback"})
+        else:
+            ok = _canon(actual) == _canon(expected)
+            out.append({"field": field, "expected": expected, "actual": actual,
+                        "status": "PASS" if ok else "FAIL", "note": "" if ok else "value differs"})
+    return out

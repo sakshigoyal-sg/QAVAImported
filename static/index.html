@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="/style.css?v=20261014b" />
+<link rel="stylesheet" href="/style.css?v=20261101a" />
 </head>
 <body>
 
@@ -73,6 +73,10 @@
 
   <div class="sidebar-divider"></div>
   <div class="sidebar-section-label">DESIGN &amp; BUILD</div>
+  <a class="nav-item" onclick="navigateTo('config-studio'); csInit();" data-page="config-studio">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>
+    Configuration Studio
+  </a>
   <a class="nav-item active" onclick="navigateTo('testgen')" data-page="testgen">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg>
     Generate Test Cases
@@ -135,6 +139,10 @@
 
   <div class="sidebar-divider"></div>
   <div class="sidebar-section-label">PLATFORM</div>
+  <a class="nav-item" onclick="navigateTo('fusion-setup'); fcInit();" data-page="fusion-setup">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 13a5 5 0 007.5.5l3-3a5 5 0 00-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 00-7.5-.5l-3 3a5 5 0 007 7l1.7-1.7"/></svg>
+    Setup: Fusion connections
+  </a>
   <a class="nav-item" onclick="navigateTo('platform-dash'); platformDashInit();" data-page="platform-dash">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
     Platform Dashboard
@@ -3154,6 +3162,31 @@
   </div>
 </div><!-- /page-config-review -->
 
+<!-- Configuration Studio (2026-11-01): design documents, requirements, integrations, the planning
+     assistant, change requests and readiness. Rendered by pages/config-studio.js from /api/config-platform. -->
+<div id="page-config-studio" class="page hidden">
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">Configuration Studio</h1>
+      <p class="page-subtitle">From the customer's design to a verified Fusion change, with evidence at every step</p>
+    </div>
+    <select id="cs-project" class="cs-project" onchange="csSelectProject(this.value)" aria-label="Project"></select>
+  </div>
+  <div class="cs-tabs" id="cs-tabs" role="tablist" aria-label="Configuration Studio"></div>
+  <div id="cs-msg" class="cs-msg" role="status"></div>
+  <div id="cs-body"></div>
+</div><!-- /page-config-studio -->
+
+<div id="page-fusion-setup" class="page hidden">
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">Setup: Fusion connections</h1>
+      <p class="page-subtitle">Platform administrators register, approve and connect Oracle Fusion environments</p>
+    </div>
+  </div>
+  <div id="fc-body"></div>
+</div><!-- /page-fusion-setup -->
+
 <!-- Release Explorer (2026-10-25): every Oracle 26D change by pillar and module, down to a full
      page per change. Rendered entirely by pages/release-explorer.js from /api/release-explorer. -->
 <div id="page-release-explorer" class="page hidden">
@@ -3899,6 +3932,7 @@
 <script src="/pages/config-review.js?v=20261003d"></script>
 <script src="/pages/feature-adoption.js?v=20261026b"></script>
 <script src="/pages/release-explorer.js?v=20261026b"></script>
+<script src="/pages/config-studio.js?v=20261101a"></script>
 <script src="/pages/product-shell.js?v=20261003a"></script>
 
 <!-- ─── Navigation Warning Modal ─────────────────────────────────── -->

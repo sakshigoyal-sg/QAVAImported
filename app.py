@@ -1942,6 +1942,12 @@ async def _daily_retrain_loop():
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     await _db.init_db()
+    # A configuration write interrupted by a restart is never resumed: it
+    # becomes OUTCOME_UNKNOWN and must be reconciled (core/config_execution.py).
+    from core.config_execution import recover_interrupted_executions
+    _recovered = await asyncio.to_thread(recover_interrupted_executions)
+    if _recovered:
+        logger.warning("%d configuration change(s) were mid-execution at shutdown; marked OUTCOME_UNKNOWN", _recovered)
     # Wave 3 Packet 1A (ADR-076): fail CLOSED, not open. If enforcement is
     # requested (ENFORCE_KB_ELIGIBILITY=true) but legacy kb_tc_index content
     # hasn't been classified yet, refuse to start rather than silently
@@ -2162,6 +2168,10 @@ async def add_security_headers(request: Request, call_next):
 # (RATE_LIMIT_RPM_PER_USER, default 20) so one account can't use up the
 # whole shared budget.
 import re as _re_gate
+# Configuration execution platform routes (core/config_platform/routes.py)
+from core.config_platform.routes import router as _config_platform_router  # noqa: E402
+app.include_router(_config_platform_router)
+
 _LLM_ROUTE_PATTERNS = [_re_gate.compile(p) for p in (
     r"^/api/jobs/",
     r"^/upload$", r"^/impact/analyze$", r"^/video/upload$", r"^/fdd/generate$",
@@ -2175,6 +2185,9 @@ _LLM_ROUTE_PATTERNS = [_re_gate.compile(p) for p in (
     r"^/api/copilot/projects/[^/]+/flow-versions/[^/]+/generate-",
     r"^/api/scenarios/build$", r"^/api/evaluation/score$",
     r"^/api/agents/mesh/dispatch$", r"^/api/v1/workflows/run$",
+    # Configuration execution platform: design-document extraction and the planning assistant
+    r"^/api/config-platform/projects/[^/]+/design-documents$",
+    r"^/api/config-platform/projects/[^/]+/assistant/chat$",
 )]
 _PER_USER_RPM = int(os.environ.get("RATE_LIMIT_RPM_PER_USER", "20") or 20)
 _user_request_times: dict = {}

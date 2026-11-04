@@ -19,6 +19,9 @@ each time.
 `EntityType`: `MODULE`, `PROCESS`, `TEST_CASE`, `REQUIREMENT`, `RELEASE`,
 `CHANGE`, `AI_AGENT`, `INTEGRATION`, `KB_ENTRY`, `E2E_SCENARIO`,
 `EXECUTION_RUN` (added Phase 4 — one automated test-execution run).
+Configuration platform (2026-11-01, always project-scoped): `DOCUMENT` (one customer
+design document version), `CONFIG_ITEM` (one Fusion object/field/scope a requirement
+specifies), `CONFIG_CHANGE`, `CONFIG_SNAPSHOT`, `ENVIRONMENT`, `VERIFICATION_CHECK`.
 
 ## Relation types (`relations.py`)
 
@@ -33,6 +36,13 @@ process, added 2026-10-04 — kept distinct from `AFFECTED_BY` because this edge
 is Tier-4 shared-terminology *inference* from `producers/release_
 relationships.py`, not an Oracle-stated fact; never conflate the two when
 reading edge weight/confidence).
+Configuration platform (2026-11-01): `DERIVED_FROM` (requirement → document),
+`SPECIFIES` (requirement → config_item), `MODIFIES` (config_change → config_item),
+`VERIFIED_BY` (config_change → verification_check), `DEPENDS_ON` (config_item →
+integration, written only when the integration's documented name or mapping names the
+object). Producer: `producers/config_platform.py`, called best-effort by
+`core/config_platform/kg_sync.py`; the platform's own tables stay the source of truth
+(see `docs/architecture/config-execution.md`).
 
 ## The producer pattern
 

@@ -119,6 +119,21 @@ class AuditEvent(str, Enum):
     # event_leads, same cross-feature pattern as the release-cycle events above.
     EVENT_LEAD_CAPTURED = "event_lead_captured"
 
+    # Configuration execution platform (2026-11-01, docs/architecture/config-execution.md).
+    # The change request's own append-only config_change_events table is the
+    # detailed record; these are the cross-feature audit entries.
+    FUSION_CONNECTION_REGISTER   = "fusion_connection_register"
+    FUSION_CONNECTION_CONNECT    = "fusion_connection_connect"
+    FUSION_CONNECTION_DISCONNECT = "fusion_connection_disconnect"
+    FUSION_PREFLIGHT             = "fusion_preflight"
+    CONFIG_SNAPSHOT              = "config_snapshot"
+    DESIGN_DOCUMENT_UPLOAD       = "design_document_upload"
+    DESIGN_DECISION_RECORDED     = "design_decision_recorded"
+    CONFIG_CHANGE_TRANSITION     = "config_change_transition"
+    CONFIG_PLAN_APPROVED         = "config_plan_approved"
+    CONFIG_EXECUTION_APPROVED    = "config_execution_approved"
+    CONFIG_EXECUTION_STARTED     = "config_execution_started"
+
 
 def audit_log(
     event: AuditEvent,

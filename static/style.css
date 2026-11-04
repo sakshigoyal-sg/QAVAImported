@@ -7343,3 +7343,44 @@ input[type="checkbox"], input[type="radio"], input[type="range"], progress { acc
 #page-release-explorer .rx-meta { font-size: 12.5px !important; color: var(--ib-text-2); }
 #page-release-explorer .rx-adv-h { font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--ib-text-2); margin: 22px 0 10px; }
 #page-release-explorer .rx-actions { max-width: 860px; margin: 0; padding-left: 22px; font-size: 14.5px; line-height: 1.6; }
+
+
+/* ── Configuration Studio + Setup: Fusion connections (2026-11-01) ───────────── */
+.cs-project { min-width: 220px; padding: 6px 10px; border: 1px solid var(--ib-border); border-radius: 4px; }
+.cs-tabs { display: flex; gap: 4px; flex-wrap: wrap; margin: 0 0 12px; border-bottom: 1px solid var(--ib-border); }
+.cs-tab { background: none; border: none; border-bottom: 2px solid transparent; padding: 8px 12px; cursor: pointer; color: var(--ib-text); font: inherit; }
+.cs-tab.active { border-bottom-color: var(--ib-red); font-weight: 600; }
+.cs-card { margin-bottom: 14px; }
+.cs-card h3 { margin: 0 0 8px; } .cs-card h4 { margin: 16px 0 6px; }
+.cs-row { display: flex; align-items: center; gap: 10px; justify-content: space-between; flex-wrap: wrap; }
+.cs-note { color: var(--ib-text-2, #6b6b78); font-size: 12.5px; }
+.cs-empty { padding: 18px; color: var(--ib-text-2, #6b6b78); text-align: center; }
+.cs-msg { min-height: 0; margin: 0 0 10px; font-size: 13px; }
+.cs-msg.cs-ok, .cs-ok { color: #166534; } .cs-msg.cs-bad, .cs-bad { color: #b42318; }
+.cs-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; align-items: end; }
+.cs-form label { display: flex; flex-direction: column; gap: 4px; font-size: 12.5px; }
+.cs-form input, .cs-form select, .cs-chatform textarea { padding: 7px 9px; border: 1px solid var(--ib-border); border-radius: 4px; font: inherit; }
+.cs-table { width: 100%; border-collapse: collapse; font-size: 13px; margin: 6px 0; }
+.cs-table th, .cs-table td { text-align: left; vertical-align: top; padding: 7px 8px; border-bottom: 1px solid var(--ib-border); }
+.cs-table blockquote { margin: 6px 0; padding: 6px 10px; border-left: 3px solid var(--ib-border); background: var(--ib-red-bg); }
+.cs-click { cursor: pointer; } .cs-click:hover { background: var(--ib-red-bg); }
+.cs-badge { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 11.5px; font-weight: 600; white-space: nowrap; }
+.cs-badge.cs-ok { background: #e7f6ec; color: #166534; } .cs-badge.cs-bad { background: #fde8e8; color: #b42318; }
+.cs-badge.cs-warn { background: #fff4e0; color: #8a5300; } .cs-badge.cs-info { background: #e8f0fe; color: #1d4ed8; }
+.cs-badge.cs-mute { background: #eef0f3; color: #5b6170; }
+.cs-int { border: 1px solid var(--ib-border); border-radius: 6px; padding: 10px 12px; margin: 8px 0; }
+.cs-grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px; margin-top: 6px; font-size: 13px; }
+.cs-list { margin: 6px 0 0 18px; font-size: 13px; }
+.cs-actions { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+.cs-risk { border-left: 3px solid #d97706; background: #fff8eb; padding: 10px 12px; margin: 12px 0; font-size: 13px; }
+.cs-mono { font-family: ui-monospace, Menlo, monospace; font-size: 12px; word-break: break-all; background: #f6f7f9; padding: 6px 8px; border-radius: 4px; }
+.cs-timeline { margin: 6px 0 0 18px; font-size: 13px; } .cs-timeline li { margin-bottom: 6px; }
+.cs-chat { max-height: 420px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; margin: 10px 0; }
+.cs-bubble { padding: 9px 12px; border-radius: 8px; max-width: 80%; font-size: 13.5px; line-height: 1.45; }
+.cs-bubble.cs-user { align-self: flex-end; background: var(--ib-red-bg); }
+.cs-bubble.cs-assistant { align-self: flex-start; background: #f3f4f6; }
+.cs-chatform { display: flex; gap: 8px; } .cs-chatform textarea { flex: 1; resize: vertical; }
+.cs-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin: 10px 0; }
+.cs-tile { border: 1px solid var(--ib-border); border-radius: 6px; padding: 10px; }
+.cs-tile-v { font-size: 20px; font-weight: 700; }
+@media (max-width: 640px) { .cs-bubble { max-width: 100%; } .cs-table { font-size: 12px; } }
