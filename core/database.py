@@ -208,13 +208,23 @@ async def init_db() -> None:
                 last_login   REAL
             );
 
-            CREATE TABLE IF NOT EXISTS api_keys (
+            -- Per-user self-service API key storage (retired 2026-11-05) used to
+            -- be created here. Provider LLM keys are now admin-managed
+            -- platform-wide only — see platform_api_keys below and
+            -- /api/admin/platform-keys in app.py. An existing DB's legacy
+            -- `api_keys` table/rows are removed by
+            -- scripts/remove_legacy_user_api_keys.py, not recreated here.
+            -- `id` is required even though no application code reads it: every
+            -- IDENTITY-domain table needs one because core/repository.py's
+            -- Postgres shim blindly appends `RETURNING id` to any plain
+            -- INSERT (see _needs_returning_id) — a `provider`-only PRIMARY KEY
+            -- makes that `RETURNING id` fail with UndefinedColumnError.
+            CREATE TABLE IF NOT EXISTS platform_api_keys (
                 id            INTEGER PRIMARY KEY AUTOINCREMENT,
-                user_id       INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-                provider      TEXT    NOT NULL,
+                provider      TEXT    NOT NULL UNIQUE,
                 encrypted_key TEXT    NOT NULL,
                 updated_at    REAL    NOT NULL,
-                UNIQUE(user_id, provider)
+                updated_by    INTEGER REFERENCES users(id)
             );
 
             CREATE TABLE IF NOT EXISTS job_history (
@@ -236,7 +246,6 @@ async def init_db() -> None:
             );
 
             CREATE INDEX IF NOT EXISTS idx_jh_user ON job_history(user_id, created_at DESC);
-            CREATE INDEX IF NOT EXISTS idx_ak_user ON api_keys(user_id);
 
             -- ── Copilot: projects ─────────────────────────────────────────────────────
             CREATE TABLE IF NOT EXISTS copilot_projects (
@@ -2356,36 +2365,56 @@ async def update_last_login(user_id: int) -> None:
         await conn.commit()
 
 
-# ── API key operations ────────────────────────────────────────────────────────
+# ── Platform API key operations (admin-managed, not per-user) ──────────────────
+# LLM provider keys are a platform-wide setting a super_admin configures once
+# (see /api/admin/platform-keys in app.py), never a value a regular user stores.
 
-async def upsert_api_key(user_id: int, provider: str, raw_key: str) -> None:
+async def upsert_platform_api_key(provider: str, raw_key: str, updated_by: int) -> None:
     if not raw_key or not raw_key.strip():
         return
     enc = encrypt_api_key(raw_key.strip())
     now = time.time()
     async with _repo.connection(DatabaseDomain.IDENTITY) as conn:
         await conn.execute("""
-            INSERT INTO api_keys (user_id, provider, encrypted_key, updated_at)
+            INSERT INTO platform_api_keys (provider, encrypted_key, updated_at, updated_by)
             VALUES (?,?,?,?)
-            ON CONFLICT(user_id, provider) DO UPDATE SET
+            ON CONFLICT(provider) DO UPDATE SET
                 encrypted_key = excluded.encrypted_key,
-                updated_at    = excluded.updated_at
-        """, (user_id, provider, enc, now))
+                updated_at    = excluded.updated_at,
+                updated_by    = excluded.updated_by
+        """, (provider, enc, now, updated_by))
         await conn.commit()
 
 
-async def get_api_keys_for_user(user_id: int) -> dict:
-    """Returns {provider: decrypted_key} for all saved providers."""
+async def delete_platform_api_key(provider: str) -> None:
+    async with _repo.connection(DatabaseDomain.IDENTITY) as conn:
+        await conn.execute("DELETE FROM platform_api_keys WHERE provider=?", (provider,))
+        await conn.commit()
+
+
+async def get_platform_api_keys() -> dict:
+    """Returns {provider: decrypted_key} for every admin-configured provider."""
     async with _repo.connection(DatabaseDomain.IDENTITY) as conn:
         conn.row_factory = aiosqlite.Row
         async with conn.execute(
-            "SELECT provider, encrypted_key FROM api_keys WHERE user_id=?", (user_id,)
+            "SELECT provider, encrypted_key FROM platform_api_keys"
         ) as cur:
             rows = await cur.fetchall()
     result = {}
     for row in rows:
         result[row["provider"]] = decrypt_api_key(row["encrypted_key"])
     return result
+
+
+async def list_platform_api_key_status() -> dict:
+    """Returns {provider: {"configured": bool, "updated_at": float|None}} — no secret material."""
+    async with _repo.connection(DatabaseDomain.IDENTITY) as conn:
+        conn.row_factory = aiosqlite.Row
+        async with conn.execute(
+            "SELECT provider, updated_at FROM platform_api_keys"
+        ) as cur:
+            rows = await cur.fetchall()
+    return {row["provider"]: {"configured": True, "updated_at": row["updated_at"]} for row in rows}
 
 
 # ── Job history operations ────────────────────────────────────────────────────

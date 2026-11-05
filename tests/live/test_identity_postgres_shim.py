@@ -121,7 +121,7 @@ async def test_update_no_returning_needed(conn, org_id):
 
 @pytest.mark.anyio
 async def test_upsert_on_conflict_do_update(conn):
-    """The exact SQL shape core/database.py's upsert_api_key() uses —
+    """The exact SQL shape core/database.py's upsert_platform_api_key() uses —
     ON CONFLICT ... DO UPDATE SET col = excluded.col (lowercase, SQLite
     style) must work unchanged against Postgres (case-insensitive
     unquoted identifiers)."""

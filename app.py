@@ -2589,17 +2589,19 @@ def _mask_api_key(raw: str) -> str:
     return f"{'*' * (len(raw) - 4)}{raw[-4:]}"
 
 
-def _mask_saved_keys(keys: dict) -> dict:
-    """Mask all key values so full secrets are never sent to the client."""
-    return {provider: _mask_api_key(key) for provider, key in keys.items()}
-
-
 async def _resolve_api_key(api_key: str, provider: str, user_id: int) -> str:
-    """Return the API key: uses the provided value, or falls back to the DB-stored key."""
+    """Return the API key to use: an explicit one-off value typed for this single
+    request (never persisted), else the admin-configured platform key for this
+    provider, else that provider's env var. No key is ever stored per user —
+    see /api/admin/platform-keys and core/database.py's platform_api_keys table."""
     if api_key and api_key.strip():
         return api_key.strip()
-    saved = await _db.get_api_keys_for_user(user_id)
-    return saved.get(provider.lower(), "").strip()
+    platform_keys = await _db.get_platform_api_keys()
+    key = platform_keys.get(provider.lower(), "").strip()
+    if key:
+        return key
+    from core.enterprise_provider import _API_KEY_ENVS
+    return os.environ.get(_API_KEY_ENVS.get(provider.lower(), ""), "").strip()
 
 
 def _lockout_message(locked_until: float) -> str:
@@ -2640,7 +2642,7 @@ async def auth_login(req: LoginRequest):
     await _auth_store.clear_failed_logins(req.email)
     await _db.update_last_login(user["id"])
     token = create_access_token(user["id"], user["email"])
-    saved_keys = await _db.get_api_keys_for_user(user["id"])
+    platform_providers = list((await _db.list_platform_api_key_status()).keys())
     public_user = {
         "id": user["id"], "email": user["email"], "username": user["username"],
         "role": user.get("role", "user"),
@@ -2654,14 +2656,15 @@ async def auth_login(req: LoginRequest):
         "access_token": token,
         "token_type": "bearer",
         "user": public_user,
-        "saved_keys": _mask_saved_keys(saved_keys),
-        "saved_providers": list(saved_keys.keys()),  # provider list for UI hints
+        # Providers with an admin-configured platform key — no secret material,
+        # and no per-user key exists any more (see /api/admin/platform-keys).
+        "saved_providers": platform_providers,
     }
 
 
 @app.get("/auth/me")
 async def auth_me(current_user: dict = Depends(get_current_user)):
-    saved_keys = await _db.get_api_keys_for_user(current_user["id"])
+    platform_providers = list((await _db.list_platform_api_key_status()).keys())
     return {
         "id":              current_user["id"],
         "email":           current_user["email"],
@@ -2670,24 +2673,48 @@ async def auth_me(current_user: dict = Depends(get_current_user)):
         "client_name":     current_user.get("client_name", ""),
         "allowed_features": [f for f in (current_user.get("allowed_features") or "").split(",") if f],
         "theme_variant":   current_user.get("theme_variant") or "",
-        "saved_keys":      _mask_saved_keys(saved_keys),
-        "saved_providers": list(saved_keys.keys()),
+        "saved_providers": platform_providers,
     }
 
 
-@app.post("/auth/save-key")
-async def auth_save_key(
+@app.get("/api/admin/platform-keys")
+async def list_platform_keys(current_user: dict = Depends(require_privileged())):
+    """Super-admin-only: which providers have a platform-wide key configured.
+    Shows a masked (last-4-chars) preview, never the full secret."""
+    status = await _db.list_platform_api_key_status()
+    keys = await _db.get_platform_api_keys()
+    for provider, info in status.items():
+        info["masked_key"] = _mask_api_key(keys.get(provider, ""))
+    return status
+
+
+@app.post("/api/admin/platform-keys")
+async def set_platform_key(
     provider: str = Form(...),
     api_key: str = Form(...),
-    current_user: dict = Depends(get_current_user),
+    current_user: dict = Depends(require_privileged()),
 ):
-    """Save (encrypt + store) a user's API key for a provider."""
+    """Super-admin-only: set the platform-wide key used for every LLM call
+    against this provider, for every user. Replaces per-user self-service key
+    storage entirely — see CLAUDE.md's Security Controls."""
     if provider not in ALLOWED_PROVIDERS:
         raise HTTPException(400, f"Unknown provider: {provider}")
     if not api_key.strip():
         raise HTTPException(400, "API key cannot be empty.")
-    await _db.upsert_api_key(current_user["id"], provider, api_key.strip())
+    await _db.upsert_platform_api_key(provider, api_key.strip(), current_user["id"])
+    from core.audit import audit_log, AuditEvent
+    audit_log(AuditEvent.PLATFORM_API_KEY_SET, user_id=current_user["id"], metadata={"provider": provider})
     return {"saved": True, "provider": provider}
+
+
+@app.delete("/api/admin/platform-keys/{provider}")
+async def delete_platform_key(provider: str, current_user: dict = Depends(require_privileged())):
+    """Super-admin-only: remove the platform-wide key for a provider (calls
+    then fall back to that provider's env var, if any)."""
+    await _db.delete_platform_api_key(provider)
+    from core.audit import audit_log, AuditEvent
+    audit_log(AuditEvent.PLATFORM_API_KEY_REMOVED, user_id=current_user["id"], metadata={"provider": provider})
+    return {"deleted": True, "provider": provider}
 
 
 @app.post("/auth/logout")
@@ -10070,18 +10097,18 @@ async def get_model_recommendations(
     task_type: str = "test_generation",
     current_user: dict = Depends(get_current_user),
 ):
-    """Return top-3 model recommendations for a task type based on user's saved keys."""
+    """Return top-3 model recommendations for a task type based on the admin-configured platform keys."""
     from core.model_router import ModelRouter, TaskType
-    from core.database import get_api_keys_for_user, decrypt_api_key
+    from core.database import get_platform_api_keys
 
     try:
         tt = TaskType(task_type)
     except ValueError:
         raise HTTPException(status_code=400, detail=f"Unknown task_type '{task_type}'")
 
-    saved_keys = await get_api_keys_for_user(current_user["id"])
+    platform_keys = await get_platform_api_keys()
     router = ModelRouter()
-    recs = router.get_recommendations(tt, saved_keys, top_n=5)
+    recs = router.get_recommendations(tt, platform_keys, top_n=5)
     return {"task_type": task_type, "recommendations": recs}
 
 

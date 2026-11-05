@@ -152,7 +152,7 @@ async def test_session_token_refused_in_query_string_download_token_accepted():
         assert (await c.get(f"/auth/me?token={dl}")).status_code == 200
         # A download token is not a session token, and is GET-only.
         assert (await c.get("/auth/me", headers=_h(dl))).status_code == 401
-        assert (await c.post(f"/auth/save-key?token={dl}", data={"provider": "groq", "api_key": "k"})).status_code == 401
+        assert (await c.post(f"/api/admin/platform-keys?token={dl}", data={"provider": "groq", "api_key": "k"})).status_code == 401
 
 
 # ── Knowledge graph tenant scoping ────────────────────────────────────────────
@@ -213,6 +213,33 @@ async def test_kb_writes_restricted_to_privileged_users():
                              files={"file": ("a.csv", b"a,b\n", "text/csv")})).status_code == 403
         # Privileged: passes the gate, then a normal 404 for the missing entry.
         assert (await c.delete("/kb/entries/does-not-exist", headers=_h(admin_token))).status_code == 404
+
+
+@pytest.mark.anyio
+async def test_platform_api_keys_are_super_admin_only_and_never_leak_the_raw_value():
+    # Provider LLM keys are platform-wide and admin-managed (2026-11-05) — no
+    # user, including a tenant project_admin, can view or set them, and the
+    # list endpoint never returns the decrypted secret.
+    _, user_token = await _user()
+    _, pa_token = await _user("project_admin")
+    _, admin_token = await _user("super_admin")
+    async with _client() as c:
+        for tok in (user_token, pa_token):
+            assert (await c.get("/api/admin/platform-keys", headers=_h(tok))).status_code == 403
+            assert (await c.post("/api/admin/platform-keys", headers=_h(tok),
+                                 data={"provider": "groq", "api_key": "k"})).status_code == 403
+            assert (await c.delete("/api/admin/platform-keys/groq", headers=_h(tok))).status_code == 403
+
+        assert (await c.post("/api/admin/platform-keys", headers=_h(admin_token),
+                             data={"provider": "groq", "api_key": "gsk_real_secret_value"})).status_code == 200
+        listed = (await c.get("/api/admin/platform-keys", headers=_h(admin_token))).json()
+        assert listed["groq"]["configured"] is True
+        assert "gsk_real_secret_value" not in str(listed)
+        assert listed["groq"]["masked_key"].endswith("alue")
+
+        assert (await c.delete("/api/admin/platform-keys/groq", headers=_h(admin_token))).status_code == 200
+        listed = (await c.get("/api/admin/platform-keys", headers=_h(admin_token))).json()
+        assert "groq" not in listed
 
 
 def test_demo_accounts_are_privileged():

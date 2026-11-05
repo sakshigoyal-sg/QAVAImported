@@ -3,9 +3,13 @@
 Rotate the portal's Fernet key and re-encrypt every stored secret with it.
 
 Covers every column written by core/database.py's encrypt_api_key():
-  api_keys.encrypted_key                          (IDENTITY domain)
+  platform_api_keys.encrypted_key                 (IDENTITY domain)
   webhook_sources.secret_encrypted                (AUTOMATION domain)
   webhook_sources.previous_secret_encrypted       (AUTOMATION domain)
+
+(The legacy per-user `api_keys` table was retired and dropped 2026-11-05,
+ADR-090 — see scripts/remove_legacy_user_api_keys.py. Run that first on any
+DB that still has it; this script no longer targets it.)
 
 Safety order:
   1. Read the current key (PORTAL_FERNET_KEY or data/.fernet_key).
@@ -45,7 +49,7 @@ from core.repository import DatabaseDomain, router as repo  # noqa: E402
 
 _TARGETS = [
     # (domain, table, key column, [encrypted columns])
-    (DatabaseDomain.IDENTITY, "api_keys", "id", ["encrypted_key"]),
+    (DatabaseDomain.IDENTITY, "platform_api_keys", "provider", ["encrypted_key"]),
     (DatabaseDomain.AUTOMATION, "webhook_sources", "id", ["secret_encrypted", "previous_secret_encrypted"]),
 ]
 

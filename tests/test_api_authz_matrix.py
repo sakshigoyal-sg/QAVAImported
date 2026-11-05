@@ -118,6 +118,9 @@ REQUIRE_PRIVILEGED = PRIVILEGED_PROJECT_ROUTES | {
     ("GET", "/api/event/26d-impact/leads/export"),
     ("POST", "/api/knowledge-graph/reindex"),
     ("POST", "/api/agents/mesh/dispatch"),
+    ("GET", "/api/admin/platform-keys"),
+    ("POST", "/api/admin/platform-keys"),
+    ("DELETE", "/api/admin/platform-keys/{provider}"),
 }
 
 # POST handlers that reach LLM-provider code but are deliberately outside the cost gate.

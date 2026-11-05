@@ -69,6 +69,8 @@ class AuditEvent(str, Enum):
     PLUGIN_CONFIGURE = "plugin_configure"
     PROMPT_ACTIVATE  = "prompt_activate"
     RELEASE_INGEST   = "release_ingest"
+    PLATFORM_API_KEY_SET     = "platform_api_key_set"
+    PLATFORM_API_KEY_REMOVED = "platform_api_key_removed"
     # Environment profiles (Wave 2 Packet 2.2, ADR-043/060)
     ENVIRONMENT_PROFILE_CREATE     = "environment_profile_create"
     ENVIRONMENT_PROFILE_APPROVE    = "environment_profile_approve"

@@ -53,8 +53,7 @@ let _currentUserId = null; // set in _onAuthSuccess — lets page modules (e.g.
                             // org-visible one (read-only for mutating routes,
                             // which are owner-only by this codebase's design —
                             // see .claude/skills/backend-api-change.md)
-let _savedKeys = {};       // masked display values {provider: '****XXXX'}
-let _savedProviders = new Set(); // providers that have a saved key in DB
+let _savedProviders = new Set(); // providers with an admin-configured platform key (see /api/admin/platform-keys) — never a per-user stored key
 
 // ════════════════════════════════════════════════════════
 // ── PORTAL MODE (lite / enterprise) ─────────────────
@@ -271,7 +270,7 @@ async function authLogin(e) {
     const data = await res.json();
     if (!res.ok) throw new Error(QavaUI.detailToText(data.detail) || 'Login failed');
     _setToken(data.access_token);
-    _onAuthSuccess(data.user, data.saved_keys || {}, data.saved_providers || []);
+    _onAuthSuccess(data.user, data.saved_providers || []);
   } catch (err) {
     errEl.textContent = QavaUI.friendlyError(err, 'Sign-in failed. Please try again.');
     errEl.classList.remove('hidden');
@@ -299,7 +298,7 @@ async function authRegister(e) {
     const data = await res.json();
     if (!res.ok) throw new Error(QavaUI.detailToText(data.detail) || 'Registration failed');
     _setToken(data.access_token);
-    _onAuthSuccess(data.user, {}, []);
+    _onAuthSuccess(data.user, []);
   } catch (err) {
     errEl.textContent = err.message;
     errEl.classList.remove('hidden');
@@ -314,7 +313,6 @@ function authLogout() {
     fetch('/auth/logout', { method: 'POST', headers: { 'Authorization': `Bearer ${_authToken}` } }).catch(() => {});
   }
   _setToken(null);
-  _savedKeys = {};
   _savedProviders = new Set();
   // Stop any job pollers and drop cached lists: they belong to the account that just left.
   ['tgStopAll', 'iaStopAll', 'vcStopAll'].forEach(fn => { try { if (typeof window[fn] === 'function') window[fn](); } catch (_) { /* best effort */ } });
@@ -332,7 +330,7 @@ function authLogout() {
   });
 }
 
-function _onAuthSuccess(user, savedKeys, savedProviders) {
+function _onAuthSuccess(user, savedProviders) {
   _currentUserId = user.id;
   QavaUI.invalidateCache(); // a different account must never see the previous one's cached lists
   // authLogout() doesn't reload the page, so a second account signing in in
@@ -353,8 +351,7 @@ function _onAuthSuccess(user, savedKeys, savedProviders) {
   // action on the regression-suite review page for a role that would just
   // get a 403 back. Mirrors core/rbac.py's _PROJECT_ADMIN-and-above set.
   window._currentUserRole = user.role || 'user';
-  _savedKeys = savedKeys || {};
-  _savedProviders = new Set(savedProviders || Object.keys(_savedKeys));
+  _savedProviders = new Set(savedProviders || []);
   _updateSidebarUser(user);
   _updateSavedKeyBadges();
   _applyFeatureScope(user);
@@ -438,6 +435,12 @@ function _applyFeatureScope(user) {
   document.querySelectorAll('.nav-item[data-page]').forEach(navEl => {
     const page = navEl.getAttribute('data-page');
     navEl.classList.toggle('hidden', allowed.length > 0 && !allowed.includes(page));
+  });
+  // UX hint only — the real gate is server-side require_privileged() on
+  // /api/admin/platform-keys; a non-super_admin who reaches the page anyway
+  // (e.g. a stale bookmark) sees platformSettingsInit()'s own 403 message.
+  document.querySelectorAll('.nav-item[data-requires-privileged]').forEach(navEl => {
+    if (window._currentUserRole !== 'super_admin') navEl.classList.add('hidden');
   });
   _gateAssuranceJourneySteps(allowed);
 
@@ -662,16 +665,17 @@ function _updateSidebarUser(user) {
 }
 
 function _updateSavedKeyBadges() {
-  // Show placeholder hint when a saved key exists for the selected provider.
-  // Never fill the input with the masked value — submit empty and let backend resolve.
+  // Show placeholder hint when an admin-configured platform key exists for the
+  // selected provider. Never prefill the input — submit empty and let the
+  // backend resolve the platform key; typing a value here only overrides it
+  // for this one request, it is never stored (see /api/admin/platform-keys).
   [['tg', 'tg-api-key'], ['ia', 'ia-api-key'], ['vc', 'vc-api-key'], ['ng', 'ng-api-key']].forEach(([prefix, inputId]) => {
     const providerEl = document.getElementById(`${prefix}-provider`);
     const keyEl      = document.getElementById(inputId);
     if (!providerEl || !keyEl) return;
     const provider = providerEl.value;
     if (_savedProviders.has(provider) && !keyEl.value) {
-      const masked = _savedKeys[provider] || 'saved';
-      keyEl.placeholder = `Saved key active (${masked}) — type to override`;
+      keyEl.placeholder = 'Platform key configured by admin — type to override for this run';
     } else if (!keyEl.value) {
       keyEl.placeholder = 'Enter API Key';
     }
@@ -691,7 +695,7 @@ async function _checkAuth() {
     });
     if (res.ok) {
       const data = await res.json();
-      _onAuthSuccess(data, data.saved_keys || {}, data.saved_providers || []);
+      _onAuthSuccess(data, data.saved_providers || []);
     } else {
       _setToken(null);
       _showAuthOverlay();
@@ -745,6 +749,7 @@ const _PAGE_INIT_FN = {
   copilot: 'copilotInit', 'copilot-admin': 'copilotAdminInit',
   'platform-kg': 'platformKgInit', 'platform-dash': 'platformDashInit',
   'platform-review': 'platformReviewInit', 'platform-mesh': 'platformMeshInit',
+  'platform-settings': 'platformSettingsInit',
 };
 
 // Internal page/tab ids (_currentPage, data-page attributes, DOM ids like
@@ -1162,8 +1167,7 @@ function _applyProviderUI(prefix, provider) {
     const keyInput = document.getElementById(`${prefix}-api-key`);
     if (keyInput && !keyInput.value) {
       if (_savedProviders.has(provider)) {
-        const masked = _savedKeys[provider] || 'saved';
-        keyInput.placeholder = `Saved key active (${masked}) — type to override`;
+        keyInput.placeholder = 'Platform key configured by admin — type to override for this run';
       } else {
         keyInput.placeholder = info.placeholder || 'Enter API Key';
       }

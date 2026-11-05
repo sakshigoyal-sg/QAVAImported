@@ -283,9 +283,17 @@ Rules to keep when touching auth, routes or the SPA. Tests: `tests/test_security
 - **Errors** — catch-all handlers use `_server_error()` / `_server_error_body()` (log the exception,
   return a fixed message); don't put `str(e)` from an unexpected exception in a response.
 - **Secrets** — `data/.fernet_key` written 0600 via `core/database.py::write_secret_file`; rotate with
-  `scripts/rotate_fernet_key.py` (re-encrypts `api_keys` and `webhook_sources`). In production a missing
-  key is fatal instead of silently regenerated. Agent tools only fetch `AGENT_URL_ALLOWLIST` hosts
+  `scripts/rotate_fernet_key.py` (re-encrypts `platform_api_keys` and `webhook_sources`). In production a
+  missing key is fatal instead of silently regenerated. Agent tools only fetch `AGENT_URL_ALLOWLIST` hosts
   (default `oracle.com`) and only ingest files under the upload/temp dirs.
+- **LLM provider API keys are admin-managed platform-wide, never per-user** (2026-11-05). There is no
+  self-service key storage any more — `/auth/save-key` was removed. `GET/POST /api/admin/platform-keys`
+  and `DELETE /api/admin/platform-keys/{provider}` (`require_privileged()`, super_admin only) manage
+  `core/database.py`'s `platform_api_keys` table (Fernet-encrypted, same key as above); every LLM call
+  resolves a provider's key via `app.py::_resolve_api_key` — an explicit one-off value typed for a single
+  request (never persisted) first, else the platform key, else that provider's env var
+  (`core/enterprise_provider.py::_API_KEY_ENVS`). The legacy per-user `api_keys` table is retired —
+  `scripts/remove_legacy_user_api_keys.py` wipes and drops it on an existing DB.
 - **CSP `'unsafe-eval'`** (`add_security_headers` in `app.py`) is granted only on
   `/assets/videos/*.html` (the 4 self-contained marketing-site product-tab animation
   bundles, which compile JSX to JS at load time via `new Function(...)`) — confirmed live
