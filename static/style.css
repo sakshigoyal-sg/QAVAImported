@@ -54,7 +54,88 @@
   --shadow-sm:      0 2px 8px rgba(0,0,0,0.06);
   --shadow-stat:    8px 8px 0 var(--ib-red-soft);  /* stats boxes only */
   --font-family:    'Lexend', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono:      'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* ── Stage 1 UI transformation (2026-11-05): typography scale ──────────
+     --ib-red itself stays the literal InfoBeans brand hex (used for borders,
+     accents, non-text surfaces). --ib-action is the AA-safe variant for any
+     surface that carries WHITE TEXT (buttons, solid badges) — fixes the
+     previously-flagged 4.45:1 white-on-#ea1b3d gap (needs 4.5) without
+     changing the brand color itself. New work should use --ib-action for
+     button/badge backgrounds; existing scattered button definitions migrate
+     in later stages, not retrofitted wholesale here. */
+  --ib-action:      var(--ib-red-dark);   /* #c4162f — 6.0:1 with white */
+  --ib-action-hover:#a81228;
+
+  --text-xs:   11px; --text-xs-lh:   1.45;
+  --text-sm:   12.5px; --text-sm-lh: 1.5;
+  --text-base: 14px; --text-base-lh: 1.55;
+  --text-md:   16px; --text-md-lh:   1.4;
+  --text-lg:   19px; --text-lg-lh:   1.3;
+  --text-xl:   24px; --text-xl-lh:   1.2;
+  --text-2xl:  30px; --text-2xl-lh:  1.15;
+
+  /* Spacing — 4/8px grid (docs/architecture/automation-studio/01-panel-report.md) */
+  --space-1: 4px;  --space-2: 8px;  --space-3: 12px; --space-4: 16px;
+  --space-5: 20px; --space-6: 24px; --space-7: 32px; --space-8: 40px;
+
+  --row-h-dense: 36px;   /* enterprise-dense table rows */
+  --row-h: 44px;         /* default table rows */
 }
+
+/* ═══════════════════════════════════════════════════════════════
+   Stage 1 shared components (2026-11-05) — new canonical button,
+   badge and dense-table primitives for the Automation Studio redesign.
+   Used by Flow Builder + Execution Centre first; other screens adopt
+   these in later stages rather than being retrofitted here.
+   ═══════════════════════════════════════════════════════════════ */
+
+.ib-btn {
+  display: inline-flex; align-items: center; gap: var(--space-2);
+  font-family: var(--font-family); font-size: var(--text-sm); font-weight: 600;
+  line-height: 1; padding: var(--space-2) var(--space-4); height: 34px;
+  border-radius: var(--radius-md); border: 1px solid transparent;
+  cursor: pointer; transition: background .12s ease, border-color .12s ease, color .12s ease;
+  white-space: nowrap;
+}
+.ib-btn:disabled { opacity: .5; cursor: not-allowed; }
+.ib-btn-sm { height: 28px; padding: var(--space-1) var(--space-3); font-size: var(--text-xs); }
+.ib-btn-primary { background: var(--ib-action); color: #fff; }
+.ib-btn-primary:hover:not(:disabled) { background: var(--ib-action-hover); }
+.ib-btn-secondary { background: var(--white); color: var(--ib-text); border-color: var(--border); }
+.ib-btn-secondary:hover:not(:disabled) { background: var(--gray-bg); }
+.ib-btn-ghost { background: transparent; color: var(--ib-text-2); }
+.ib-btn-ghost:hover:not(:disabled) { background: var(--gray-bg); color: var(--ib-text); }
+.ib-btn-danger { background: var(--danger); color: #fff; }
+.ib-btn-danger:hover:not(:disabled) { background: #b91c1c; }
+.ib-btn:focus-visible { outline: 2px solid var(--ib-action); outline-offset: 2px; }
+
+.ib-badge {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: var(--text-xs); font-weight: 600; line-height: 1;
+  padding: 4px 9px; border-radius: 999px; white-space: nowrap;
+}
+.ib-badge-dot { width: 6px; height: 6px; border-radius: 50%; display: inline-block; flex: none; }
+.ib-badge-success { background: var(--green-soft); color: var(--green); }
+.ib-badge-success .ib-badge-dot { background: var(--green); }
+.ib-badge-danger  { background: var(--danger-bg); color: var(--danger); }
+.ib-badge-danger .ib-badge-dot { background: var(--danger); }
+.ib-badge-warn    { background: var(--amber-soft); color: var(--amber); }
+.ib-badge-warn .ib-badge-dot { background: var(--amber); }
+.ib-badge-neutral { background: var(--border-soft); color: var(--ib-text-2); }
+.ib-badge-neutral .ib-badge-dot { background: var(--ib-text-2); }
+.ib-badge-info    { background: var(--impact-soft); color: var(--impact); }
+.ib-badge-info .ib-badge-dot { background: var(--impact); }
+
+.ib-table-dense { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
+.ib-table-dense th {
+  text-align: left; font-size: var(--text-xs); font-weight: 600; color: var(--ib-text-2);
+  text-transform: uppercase; letter-spacing: .04em; padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--border); position: sticky; top: 0; background: var(--white);
+}
+.ib-table-dense td { padding: 0 var(--space-3); height: var(--row-h-dense); border-bottom: 1px solid var(--border-soft); vertical-align: middle; }
+.ib-table-dense tbody tr:hover { background: var(--gray-bg); }
+.ib-table-dense tbody tr.clickable { cursor: pointer; }
 
 /* ── Oracle Release Assurance workspace ────────────────────────────────
    Shared production treatment for Release Command Centre, Business

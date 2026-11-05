@@ -236,43 +236,56 @@ def _journey(base, fixture_url, token, pid):
         page.fill("#st-new-name", "Sign-in page shows fields")
         page.fill("#st-new-folder", "Smoke")
         ui.modal_click("Create")
-        page.wait_for_selector("#fb-canvas .fb2-start")
+        page.wait_for_selector("#fb-canvas .qfc-start")
         tid = page.evaluate("st.ed.test.id")
         # 1) double-click to append "Open page", set its URL in the inspector
         page.dblclick(".fb2-pi[data-new='navigate']")
         page.fill("#fbv-value", "login.html")
-        # 2) real drag and drop of a Stage onto the canvas (first drop zone)
-        page.drag_and_drop(".fb2-pi[data-new='@group']", "#fb-canvas > .fb2-drop[data-index='1']")
+        # 2) "Open page" is selected (a step, not a container), so double-clicking
+        # Stage inserts it right after — the React Flow canvas auto-lays-out
+        # rather than accepting drops at an exact position, so the old canvas's
+        # per-container drop zones are replaced by "selection decides where the
+        # next palette item lands" (see fbAppend in static/pages/studio.js).
+        page.dblclick(".fb2-pi[data-new='@group']")
         assert page.evaluate("st.ed.defn.nodes.map(n => n.type)") == ["step", "group"]
         page.fill("#fbi-name", "Check the page")
-        # 3) drop a verification INTO the stage, bound to the repository object
-        page.drag_and_drop(".fb2-pi[data-new='assert_visible']", ".fb2-group .fb2-drop[data-key='children']")
+        # 3) the empty Stage is now selected, so the next item lands INSIDE it
+        page.dblclick(".fb2-pi[data-new='assert_visible']")
         page.select_option("#fb-inspector .st-field select", "object")
         assert page.evaluate("st.ed.defn.nodes[1].children[0].target.object_id") == obj["id"]
-        # 4) a decision with a typed-locator verification in its Then branch
+        # 4) deselect (back to root level), then a decision with a typed-locator
+        # verification in its Then branch
+        page.evaluate("fbSelect(null)")
         page.dblclick(".fb2-pi[data-new='@if']")
         page.fill("#fbi-desc", "Password field shown?")
         page.click("#fb-inspector button:has-text('+ Locator')")
         page.select_option("#fb-inspector .fb2-cand select", "label")
         page.fill("#fb-inspector .fb2-cand input", "Password")
-        page.drag_and_drop(".fb2-pi[data-new='assert_visible']", ".fb2-if .fb2-branch:first-child .fb2-drop")
+        # the decision is selected -> the next item lands in its Then branch
+        page.dblclick(".fb2-pi[data-new='assert_visible']")
         page.click("#fb-inspector button:has-text('+ Locator')")
         page.select_option("#fb-inspector .fb2-cand select", "role")
         page.fill("#fb-inspector .fb2-cand input", "button:Sign In")
-        # 5) a loop over the data set containing a screenshot
+        # 5) deselect (back to root level), then a loop over the data set
+        # containing a screenshot
+        page.evaluate("fbSelect(null)")
         page.dblclick(".fb2-pi[data-new='@loop']")
         page.select_option("#fb-inspector .st-field select", "rows")
         page.select_option("#fb-inspector .st-field:nth-of-type(2) select", str(ds[0]["id"]))
-        page.drag_and_drop(".fb2-pi[data-new='screenshot']", ".fb2-group.loop .fb2-drop[data-key='children']")
+        page.dblclick(".fb2-pi[data-new='screenshot']")
         # 6) reorder: move the decision above the stage with the Up button
         if_id = page.evaluate("st.ed.defn.nodes[2].id")
         page.evaluate("(id) => fbSelect(id)", if_id)
         page.click("#fb-inspector button:has-text('↑ Up')")
         assert page.evaluate("st.ed.defn.nodes.map(n => n.type)") == ["step", "if", "group", "loop"]
         assert "Unsaved changes" in page.inner_text("#fb-dirty")
-        # 7) navigating away with unsaved changes asks first (dialog accepted -> handled), so save now
-        ui.dialog_answers.append("Built in the UI test")
+        # 7) Save version: fbSave now shows ui-kit's own prompt dialog (never a
+        # native prompt()), so fill and confirm it directly instead of the
+        # Studio helper's native-dialog auto-accept.
         page.click("#fb-save")
+        page.wait_for_selector(".ui-dialog .field-input")
+        page.fill(".ui-dialog .field-input", "Built in the UI test")
+        page.click(".ui-dialog button.btn-primary")
         page.wait_for_function("() => /Saved version 2/.test(document.getElementById('st-msg').innerText)", timeout=15000)
         saved = api.get(P + f"/tests/{tid}").json()
         assert saved["latest_version"] == 2 and saved["errors"] == [], saved["errors"]
@@ -288,7 +301,7 @@ def _journey(base, fixture_url, token, pid):
         # 8) reopen from the repository: the canvas shows the saved flow
         ui.go("tests")
         page.click(f"#st-body tr.click:has-text('Sign-in page shows fields')")
-        page.wait_for_selector("#fb-canvas .fb2-if")
+        page.wait_for_selector("#fb-canvas .qfc-decision")
         assert page.evaluate("st.ed.defn.nodes.length") == 4 and "Saved" == page.inner_text("#fb-dirty")
         # 9) step list and technical view render the same definition
         page.click(".fb2-toolbar button:has-text('Step list')")
@@ -462,6 +475,8 @@ def _error_states(base, token, pid):
         page.dblclick(".fb2-pi[data-new='navigate']")
         page.fill("#fbv-value", "login.html")
         page.click("#fb-save")
+        page.wait_for_selector(".ui-dialog .field-input")
+        page.click(".ui-dialog button.btn-primary")
         page.wait_for_function("() => /Saved version/.test(document.getElementById('st-msg').innerText)", timeout=15000)
         page.select_option("select[aria-label='More actions']", "approve")
         page.wait_for_function("() => document.getElementById('st-msg').className.includes('bad')", timeout=15000)

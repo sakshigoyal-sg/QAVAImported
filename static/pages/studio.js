@@ -172,6 +172,7 @@ async function stRunnerStatus() {
 }
 function stGo(area, arg) {
   if (st.area === 'builder' && area !== 'builder' && st.ed && st.ed.dirty && !confirm('You have unsaved changes in the Flow Builder. Leave without saving?')) return;
+  if (st.area === 'builder' && area !== 'builder') fbUnmountCanvas();
   stStopPolls(); if (area !== 'record' && st.recPoll) { clearInterval(st.recPoll); st.recPoll = null; }
   st.area = area; stMsg('');
   document.querySelectorAll('.st-rail a[data-area]').forEach((a) => a.classList.toggle('active', a.dataset.area === area));
@@ -554,9 +555,28 @@ function fbRender() {
     <div class="fb2"><div class="fb2-toolbar"><div class="st-tabs" style="margin:0;border:0">${['canvas', 'steps', 'code'].map((v) => `<button class="${e.view === v ? 'active' : ''}" onclick="st.ed.view=${jsArg(v)};fbRender()">${{ canvas: 'Canvas', steps: 'Step list', code: 'Technical view' }[v]}</button>`).join('')}</div>
       <span class="st-spacer" style="flex:1"></span><span class="st-muted" id="fb-dirty">${e.dirty ? 'Unsaved changes' : 'Saved'}</span></div>
       ${e.view === 'code' ? fbCodeView() : `<div class="fb2-palette" aria-label="Action library">${fbPalette()}</div>
-      <div class="fb2-canvas" id="fb-canvas">${e.view === 'steps' ? fbStepsView() : `<div class="fb2-start">START</div>${fbList(e.defn.nodes, 'root', 'nodes')}<div class="fb2-end">END</div>`}</div>
+      <div class="fb2-canvas" id="fb-canvas">${e.view === 'steps' ? fbStepsView() : ''}</div>
       <div class="fb2-inspector" id="fb-inspector">${fbInspector()}</div>`}</div>`;
+  if (e.view === 'canvas') fbMountCanvas(); else fbUnmountCanvas();
   fbWireDnD();
+}
+function fbCanvasProps() {
+  const e = st.ed;
+  return { defn: e.defn, selectedId: e.sel, readOnly: !!e.ro, onSelect: fbSelect, onPaletteDrop: (key) => fbAppend(key) };
+}
+function fbMountCanvas() {
+  const el = _stEl('fb-canvas'); if (!el) return;
+  if (typeof FlowCanvasMount !== 'function') { el.innerHTML = '<div class="st-empty"><b>Flow canvas unavailable</b>The canvas engine failed to load. Use the Step list or Technical view tab.</div>'; return; }
+  try { FlowCanvasMount(el, fbCanvasProps()); } catch (e) { console.error('FlowCanvasMount failed', e); el.innerHTML = '<div class="st-empty"><b>Flow canvas error</b>' + esc(e.message) + '</div>'; }
+}
+function fbUnmountCanvas() {
+  const el = _stEl('fb-canvas');
+  if (el && typeof FlowCanvasUnmount === 'function') { try { FlowCanvasUnmount(el); } catch (e) { /* ignore */ } }
+}
+function fbUpdateCanvas() {
+  const el = _stEl('fb-canvas'); if (!el || st.ed.view !== 'canvas') return;
+  if (typeof FlowCanvasUpdate !== 'function') return;
+  try { FlowCanvasUpdate(el, fbCanvasProps()); } catch (e) { console.error('FlowCanvasUpdate failed', e); }
 }
 function fbPalette() {
   if (st.ed.ro) return '<div class="st-muted">Read-only.</div>';
@@ -643,7 +663,23 @@ function fbContains(node, id) {
   return false;
 }
 function fbDirty() { st.ed.dirty = true; const d = _stEl('fb-dirty'); if (d) d.textContent = 'Unsaved changes'; }
-function fbAppend(key) { const n = fbTemplate(key); st.ed.defn.nodes.push(n); st.ed.sel = n.id; fbDirty(); fbRender(); }
+// Selection determines where a new node lands: an empty-of-children container
+// (group/loop/try/if) gets it as its first child; selecting any other node
+// (including one already nested inside a branch) inserts right after it in
+// that same list, so a user "drills into" a branch by selecting something
+// already in it. Nothing selected falls back to the root list's end. This
+// replaces the old canvas's precise per-container drop zones (removed with
+// the React Flow canvas, which auto-lays-out rather than accepting drops at
+// an exact position) without losing the ability to reach any list in the tree.
+function fbAppend(key) {
+  const n = fbTemplate(key);
+  const sel = st.ed.sel ? fbFind(st.ed.sel) : null;
+  if (sel && sel.node.type === 'if') { (sel.node.then = sel.node.then || []).push(n); }
+  else if (sel && (sel.node.type === 'group' || sel.node.type === 'loop' || sel.node.type === 'try')) { (sel.node.children = sel.node.children || []).push(n); }
+  else if (sel) { sel.list.splice(sel.index + 1, 0, n); }
+  else { st.ed.defn.nodes.push(n); }
+  st.ed.sel = n.id; fbDirty(); fbRender();
+}
 function fbWireDnD() {
   const canvas = _stEl('fb-canvas'); if (!canvas || st.ed.ro) return;
   document.querySelectorAll('.fb2-pi[data-new]').forEach((el) => el.addEventListener('dragstart', (ev) => { ev.dataTransfer.setData('text/plain', 'new:' + el.dataset.new); ev.dataTransfer.effectAllowed = 'copy'; }));
@@ -667,7 +703,16 @@ function fbWireDnD() {
     });
   });
 }
-function fbSelect(id) { st.ed.sel = id; fbRender(); const el = document.querySelector(`[data-node="${CSS.escape(id)}"]`); if (el && el.scrollIntoView) el.scrollIntoView({ block: 'nearest' }); }
+function fbSelect(id) {
+  st.ed.sel = id;
+  if (st.ed.view === 'canvas') {
+    fbUpdateCanvas();
+    const insp = _stEl('fb-inspector'); if (insp) insp.innerHTML = fbInspector();
+  } else {
+    fbRender();
+    if (id) { const el = document.querySelector(`[data-node="${CSS.escape(id)}"]`); if (el && el.scrollIntoView) el.scrollIntoView({ block: 'nearest' }); }
+  }
+}
 function fbSet(path, value) {
   const f = fbFind(st.ed.sel); if (!f) return;
   const parts = path.split('.'); let o = f.node;
@@ -675,8 +720,8 @@ function fbSet(path, value) {
   if (value === undefined) delete o[parts[parts.length - 1]]; else o[parts[parts.length - 1]] = value;
   fbDirty();
   const keep = document.activeElement && document.activeElement.id;
-  const canvas = _stEl('fb-canvas');
-  if (canvas) { const top = canvas.scrollTop; canvas.innerHTML = st.ed.view === 'steps' ? fbStepsView() : `<div class="fb2-start">START</div>${fbList(st.ed.defn.nodes, 'root', 'nodes')}<div class="fb2-end">END</div>`; canvas.scrollTop = top; fbWireDnD(); }
+  if (st.ed.view === 'canvas') fbUpdateCanvas();
+  else { const canvas = _stEl('fb-canvas'); if (canvas) { const top = canvas.scrollTop; canvas.innerHTML = fbStepsView(); canvas.scrollTop = top; fbWireDnD(); } }
   if (keep && _stEl(keep)) _stEl(keep).focus();
 }
 function fbInspValue(label, path, spec, opts) {
@@ -793,9 +838,9 @@ function fbDuplicate() {
   const reid = (n) => { n.id = 'n_' + Math.random().toString(16).slice(2, 12); ['children', 'then', 'else', 'recovery'].forEach((k) => (n[k] || []).forEach(reid)); };
   reid(copy); f.list.splice(f.index + 1, 0, copy); st.ed.sel = copy.id; fbDirty(); fbRender();
 }
-function fbDelete() { const f = fbFind(st.ed.sel); if (!f) return; if (!confirm('Delete this step' + (f.node.children && f.node.children.length ? ' and everything inside it' : '') + '?')) return; f.list.splice(f.index, 1); st.ed.sel = null; fbDirty(); fbRender(); }
+async function fbDelete() { const f = fbFind(st.ed.sel); if (!f) return; if (!await uiConfirm('Delete this step' + (f.node.children && f.node.children.length ? ' and everything inside it' : '') + '?', { danger: true })) return; f.list.splice(f.index, 1); st.ed.sel = null; fbDirty(); fbRender(); }
 async function fbSave(note) {
-  if (note === undefined) { note = prompt('Describe this change (shown in version history)', 'Edited'); if (note === null) return; }
+  if (note === undefined) { note = await uiPrompt('Describe this change (shown in version history)', { defaultValue: 'Edited' }); if (note === null || note === undefined) return; }
   try {
     const t = await stJson(`${_stBase()}/tests/${st.ed.test.id}/versions`, { json: { definition: st.ed.defn, change_note: note } });
     const view = st.ed.view, sel = st.ed.sel;
@@ -1082,8 +1127,8 @@ async function stRuns(runId) {
     <div class="st-head"><div><h1 class="st-h1">Execution Centre</h1><p class="st-sub">Every run in this project with live status. Runs execute in a fresh browser on a QAVA runner or a customer-hosted agent. A run with no passed verification is <b>Not verified</b>; steps that did not run are listed as <b>Not run</b> or <b>Blocked</b>.</p></div>
       ${f.test_id ? `<button class="st-btn" onclick="st.runFilter=null;stRuns()">Show all runs</button>` : ''}</div>
     ${!r.runners_online && r.runs.some((x) => x.status === 'QUEUED') ? '<div class="st-msg show info">Runs are queued but no runner is online. Start one with <span class="st-mono">python -m core.automation_studio.worker</span>, or connect the customer agent for this environment.</div>' : ''}
-    <div class="st-card">${r.runs.length ? `<div class="st-scroll"><table class="st-table"><tr><th>Run</th><th>What</th><th>Environment</th><th>Browser</th><th>Result</th><th>Steps</th><th>Started</th><th>Duration</th><th>Trigger</th></tr>
-      ${r.runs.map((x) => `<tr class="click" onclick="stGo('runs', ${x.id})"><td>#${x.id}</td><td>${x.kind === 'suite' ? `<b>Suite</b> ${esc(x.suite_name || '')}` : `${esc(x.test_key || '')} ${esc(x.test_name || '')} <span class="st-muted">v${x.test_version}</span>`}
+    <div class="st-card">${r.runs.length ? `<div class="st-scroll"><table class="ib-table-dense"><tr><th>Run</th><th>What</th><th>Environment</th><th>Browser</th><th>Result</th><th>Steps</th><th>Started</th><th>Duration</th><th>Trigger</th></tr>
+      ${r.runs.map((x) => `<tr class="clickable" onclick="stGo('runs', ${x.id})"><td>#${x.id}</td><td>${x.kind === 'suite' ? `<b>Suite</b> ${esc(x.suite_name || '')}` : `${esc(x.test_key || '')} ${esc(x.test_name || '')} <span class="st-muted">v${x.test_version}</span>`}
         ${x.is_fixture_environment ? ' <span class="st-chip fixture">Fixture</span>' : ''}</td><td class="st-muted">${esc(x.environment_name || '')}</td><td class="st-muted">${esc(x.browser)}</td><td>${stChip(x.status)}</td>
         <td class="st-muted">${x.summary && x.summary.counts ? Object.entries(x.summary.counts).filter(([k]) => k !== 'DONE').map(([k, v]) => `${v} ${esc((ST_STATUS_TEXT[k] || k).toLowerCase())}`).join(', ') : ''}</td>
         <td class="st-muted">${stAgo(x.started_at || x.created_at)}</td><td class="st-muted">${stDur(x.started_at, x.finished_at)}</td><td class="st-muted">${esc(x.trigger)}</td></tr>`).join('')}</table></div>`
@@ -1111,12 +1156,15 @@ async function stRunDetail(id) {
       <p style="font-size:13px;margin:0 0 6px">${esc(rca.explanation)}</p><p style="font-size:13px;margin:0"><b>What to do:</b> ${esc(rca.recommendation)}</p>
       ${rca.history && rca.history.note ? `<p class="st-muted" style="margin:6px 0 0">${esc(rca.history.note)}</p>` : ''}${rca.mutating_step ? '<p class="st-muted" style="margin:6px 0 0">The failed step changes business data, so it was not retried. Check the application for a partial transaction before running again.</p>' : ''}
       ${(rca.healing_proposals || []).length ? `<p style="margin:6px 0 0"><a href="#" onclick="stGo('objects');return false">Review ${rca.healing_proposals.length} healing suggestion${rca.healing_proposals.length > 1 ? 's' : ''}</a></p>` : ''}</div>` : ''}
-    ${r.kind === 'suite' ? `<div class="st-card"><h3>Tests in this run</h3><table class="st-table"><tr><th>Run</th><th>Test</th><th>Browser</th><th>Result</th><th>Detail</th></tr>${(r.children || []).map((c) => `<tr class="click" onclick="stGo('runs', ${c.id})"><td>#${c.id}</td><td>${esc(c.test_name)}</td><td class="st-muted">${esc(c.browser)}</td><td>${stChip(c.status)}</td><td class="st-muted">${esc(c.verdict_reason)}</td></tr>`).join('')}</table></div>`
-      : `<div class="st-card"><h3>Steps</h3>${steps.length ? `<div class="st-scroll"><table class="st-table"><tr><th>#</th><th>Step</th><th>Result</th><th>Detail</th><th>Evidence</th><th>Time</th></tr>${steps.map((s) => `<tr>
-        <td class="st-mono">${esc(s.path)}${s.iteration ? `<div class="st-muted">${esc(s.iteration)}</div>` : ''}</td><td>${esc(s.description)}${s.mutating ? ' <span class="fb2-badge commit">changes data</span>' : ''}${s.is_assertion ? ' <span class="fb2-badge check">check</span>' : ''}</td>
-        <td>${stChip(s.status)}</td><td style="max-width:420px"><div style="font-size:12.5px">${esc(s.message)}</div>${s.expected ? `<div class="st-muted">Expected: ${esc(s.expected)}</div>` : ''}${s.actual && s.action !== 'navigate' ? `<div class="st-muted">Actual: ${esc(s.actual)}</div>` : ''}
-          ${s.winning_index ? `<div class="st-muted" style="color:#b45309">Found with fallback locator #${s.winning_index + 1}</div>` : ''}</td>
-        <td>${s.screenshot ? `<img class="st-thumb" data-ev="${r.id}|${esc(s.screenshot)}" alt="Screenshot of step ${esc(s.path)}">` : ''}</td><td class="st-muted">${s.duration_ms ? (s.duration_ms / 1000).toFixed(1) + ' s' : ''}</td></tr>`).join('')}</table></div>`
+    ${r.kind === 'suite' ? `<div class="st-card"><h3>Tests in this run</h3><table class="ib-table-dense"><tr><th>Run</th><th>Test</th><th>Browser</th><th>Result</th><th>Detail</th></tr>${(r.children || []).map((c) => `<tr class="clickable" onclick="stGo('runs', ${c.id})"><td>#${c.id}</td><td>${esc(c.test_name)}</td><td class="st-muted">${esc(c.browser)}</td><td>${stChip(c.status)}</td><td class="st-muted">${esc(c.verdict_reason)}</td></tr>`).join('')}</table></div>`
+      : `<div class="st-card"><h3>Steps</h3>${steps.length ? `<div class="st-timeline">${steps.map((s) => `<div class="st-timeline-item ${esc(s.status)}">
+        <div class="st-timeline-rail"><span class="st-timeline-dot"></span></div>
+        <div class="st-timeline-body">
+          <div class="st-timeline-head"><span class="st-mono st-timeline-n">${esc(s.path)}</span><span class="st-timeline-desc">${esc(s.description)}</span>${s.mutating ? ' <span class="fb2-badge commit">changes data</span>' : ''}${s.is_assertion ? ' <span class="fb2-badge check">check</span>' : ''}${s.iteration ? `<span class="st-muted">${esc(s.iteration)}</span>` : ''}
+            <span class="st-timeline-spacer"></span>${stChip(s.status)}${s.duration_ms ? `<span class="st-muted">${(s.duration_ms / 1000).toFixed(1)} s</span>` : ''}</div>
+          ${s.message || s.expected || s.actual || s.winning_index ? `<div class="st-timeline-detail">${s.message ? esc(s.message) : ''}${s.expected ? `<div class="st-muted">Expected: ${esc(s.expected)}</div>` : ''}${s.actual && s.action !== 'navigate' ? `<div class="st-muted">Actual: ${esc(s.actual)}</div>` : ''}${s.winning_index ? `<div class="st-muted" style="color:var(--amber)">Found with fallback locator #${s.winning_index + 1}</div>` : ''}</div>` : ''}
+          ${s.screenshot ? `<img class="st-thumb" data-ev="${r.id}|${esc(s.screenshot)}" alt="Screenshot of step ${esc(s.path)}">` : ''}
+        </div></div>`).join('')}</div>`
         : `<div class="st-muted">${ST_ACTIVE.has(r.status) ? 'Waiting for the runner…' : 'No steps were recorded.'}</div>`}</div>
       <details class="st-card"><summary style="cursor:pointer;font-size:13px">Runner log (${(r.logs || []).length})</summary><pre class="st-mono" style="white-space:pre-wrap;margin:8px 0 0">${(r.logs || []).map((l) => `${new Date(l.created_at * 1000).toLocaleTimeString()}  ${esc(l.message)}`).join('\n')}</pre></details>`}`;
   stHydrateImages(_stEl('st-body'));
