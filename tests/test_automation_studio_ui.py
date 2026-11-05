@@ -169,13 +169,22 @@ def _journey(base, fixture_url, token, pid):
         assert headings["overview"].endswith("Automation overview")
         assert headings["environments"] == "Environments" and headings["governance"] == "Settings & Governance"
         assert headings["builder"] == "Flow Builder"                        # empty state when no test is open
-        # Overview empty state offers the three getting-started links
+        # Overview: the getting-started checklist reflects real project state (nothing done yet)
         ui.go("overview")
-        assert "Get started in three steps" in page.inner_text("#st-body")
+        body = page.inner_text("#st-body")
+        assert "Get started" in body and "0 of 4 done" in body
+        # shell: breadcrumb follows the area, the rail collapses and remembers it
+        assert page.inner_text("#st-crumb") == "Overview"
+        page.click(".st-rail-collapse")
+        assert "collapsed" in page.get_attribute("#st-shell", "class")
+        page.click(".st-rail-collapse")
+        assert "collapsed" not in page.get_attribute("#st-shell", "class")
 
         # ── Environments: register through the form ──
         ui.go("environments")
         page.click("#st-body button:has-text('Register environment')")
+        # dialogs live outside the Studio page: their design tokens must still resolve (solid panel)
+        assert page.evaluate("getComputedStyle(document.querySelector('.st-modal')).backgroundColor") == "rgb(255, 255, 255)"
         page.fill("#en-name", "Fixture TEST")
         page.select_option("#en-app", "oracle_fusion")
         page.fill("#en-url", fixture_url)
@@ -270,6 +279,16 @@ def _journey(base, fixture_url, token, pid):
         page.click("#fb-inspector button:has-text('↑ Up')")
         assert page.evaluate("st.ed.defn.nodes.map(n => n.type)") == ["step", "if", "group", "loop"]
         assert "Unsaved changes" in page.inner_text("#fb-dirty")
+        # undo / redo (toolbar and keyboard) restore the exact definition
+        page.click(".fb2-toolbar button[aria-label='Undo']")
+        assert page.evaluate("st.ed.defn.nodes.map(n => n.type)") == ["step", "group", "if", "loop"]
+        page.keyboard.press("Control+y")
+        assert page.evaluate("st.ed.defn.nodes.map(n => n.type)") == ["step", "if", "group", "loop"]
+        # the action library filters as you type
+        page.fill("#fb-pal-q", "verify text")
+        visible = page.eval_on_selector_all(".fb2-pi:not(.hide)", "xs => xs.map(x => x.dataset.new)")
+        assert "assert_text" in visible and "click" not in visible
+        page.fill("#fb-pal-q", "")
         # 7) navigating away with unsaved changes asks first (dialog accepted -> handled), so save now
         ui.dialog_answers.append("Built in the UI test")
         page.click("#fb-save")
@@ -355,10 +374,16 @@ def _journey(base, fixture_url, token, pid):
         ui.go("overview")
         assert "Get started" not in page.inner_text("#st-body")
 
-        # ── Governance renders policies and the audit trail of what we just did ──
+        # ── Governance: tabs for access, rules and the audit trail of what we just did ──
         ui.go("governance")
-        g = page.inner_text("#st-body")
-        assert "Rules QAVA enforces" in g and "STUDIO_" in g
+        assert "Project access" in page.inner_text("#st-body")
+        page.click(".st-tabs button:has-text('Rules')")
+        page.wait_for_selector("#st-body h3:has-text('Rules QAVA enforces')")
+        page.click(".st-tabs button:has-text('Audit trail')")
+        page.wait_for_selector("#gov-audit")
+        assert "studio_" in page.inner_text("#gov-audit").lower()
+        page.fill("#gov-q", "zz-no-such-event")
+        assert page.eval_on_selector_all("#gov-audit tr:not([hidden])", "rs => rs.length") == 1   # header only
 
         # ── 375 px: no horizontal page scroll on any area ──
         page.set_viewport_size({"width": 375, "height": 812})
@@ -450,9 +475,10 @@ def _error_states(base, token, pid):
         page.remove_listener("dialog", ui._dialog)
         page.on("dialog", lambda d: (alerts.append(d.message), d.accept()))
         ui.open(token)
-        # Run is disabled without an environment; Record says to register one
+        # Without an environment, Record & Create explains what to do instead of offering a dead button
         ui.go("record")
-        assert page.is_disabled("#st-body button:has-text('Start recording')")
+        assert page.query_selector("#st-body button:has-text('Start recording')") is None
+        assert "Register an environment first" in page.inner_text("#st-body")
         # Approving a test with no verification is refused, and the reason is shown
         ui.go("tests")
         page.click("#st-body button:has-text('New test')")

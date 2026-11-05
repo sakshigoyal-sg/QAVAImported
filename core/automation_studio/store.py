@@ -695,6 +695,13 @@ def list_test_events(project_id: int, test_id: int) -> List[dict]:
                    (project_id, test_id))
 
 
+def recent_test_events(project_id: int, limit: int = 12) -> List[dict]:
+    """Latest authoring activity across the project (Overview's activity feed)."""
+    return _select("SELECT e.*, t.test_key, t.name AS test_name, t.kind AS test_kind FROM studio_test_events e "
+                   "JOIN studio_tests t ON t.id=e.test_id AND t.project_id=e.project_id "
+                   "WHERE e.project_id=? ORDER BY e.id DESC LIMIT ?", (project_id, int(limit)))
+
+
 def tests_using_component(project_id: int, component_id: int) -> List[dict]:
     out = []
     for t in list_tests(project_id):
