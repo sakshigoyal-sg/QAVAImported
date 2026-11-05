@@ -27,7 +27,13 @@ asyncpg==0.31.0
 openpyxl==3.1.5
 python-docx==1.2.0
 pdfplumber==0.11.8
-PyPDF2==3.0.1
+# PyPDF2 is deprecated/unmaintained by its own project (folded into pypdf) and
+# carries unpatched parsing DoS reports; agent/knowledge_ingester.py and
+# agent/document_memory_agent.py already prefer `import pypdf` and only fall
+# back to PyPDF2 if pypdf is absent, so pinning pypdf directly (rather than
+# riding along as pdfplumber's transitive dependency) keeps that fallback
+# permanently unreachable instead of relying on it.
+pypdf==6.14.2
 pandas==2.3.3
 
 # ── Authentication / encryption ───────────────────────────────────────────────
@@ -48,8 +54,16 @@ reportlab==4.4.1
 opencv-python==4.11.0.86
 
 # ── Copilot: knowledge ingestion ──────────────────────────────────────────────
-youtube-transcript-api>=0.6.2
-yt-dlp>=2024.1.0
-beautifulsoup4>=4.12.0
-chromadb>=0.5.0
-apscheduler>=3.10.0
+# Pinned per this file's own stated policy above (bump deliberately, not via
+# >=) — these five were the one exception, left open-ended since introduction.
+youtube-transcript-api==1.2.4
+yt-dlp==2025.10.14
+beautifulsoup4==4.14.3
+chromadb==1.5.5
+apscheduler==3.11.2
+
+# ── Test suite (not imported by app.py/core/ - needed to run `pytest tests/`) ──
+# anyio's own pytest plugin runs this repo's @pytest.mark.anyio tests; there is
+# no pytest-asyncio dependency anywhere in tests/ (see conftest.py's docstring).
+pytest==8.4.2
+anyio==4.12.1

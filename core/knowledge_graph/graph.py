@@ -292,6 +292,32 @@ class KnowledgeGraph:
         finally:
             conn.close()
 
+    def remove_kb_entry(self, kb_id: str) -> int:
+        """Cascade delete for one KB entry (knowledge_base.py's delete_entry):
+        before this, deleting a KB entry's JSON/SQL/vector copies left its
+        seed_from_kb_entry() graph nodes behind forever, so the KG kept
+        serving a test case's name/module links after the entry itself was
+        gone. Only removes entities that seed_from_kb_entry() creates
+        EXCLUSIVELY for this one kb_id - the KB_ENTRY node itself
+        (id f"kb_{kb_id[:12]}") and its TEST_CASE nodes (id prefix
+        f"tc_{kb_id[:8]}_", per _kb_tc_entity_id) - never the shared,
+        governed_global MODULE/RELEASE entities it links to, which other
+        KB entries and producers still reference."""
+        if not kb_id:
+            return 0
+        kb_eid = f"kb_{kb_id[:12]}"
+        tc_prefix = f"tc_{kb_id[:8]}_"
+        conn = self._read_conn()
+        try:
+            rows = conn.execute(
+                "SELECT id FROM kg_entities WHERE id = ? OR id LIKE ? ESCAPE '\\'",
+                (kb_eid, tc_prefix.replace("_", "\\_") + "%"),
+            ).fetchall()
+        finally:
+            conn.close()
+        ids = [r[0] for r in rows]
+        return self.remove_entities(ids) if ids else 0
+
     def find_entities(self, entity_type: EntityType, name_contains: str = "",
                       project_id: str = "", limit: int = 100,
                       pillar: str = "") -> List[dict]:

@@ -2431,10 +2431,17 @@ async def cost_and_rate_gate(request: Request, call_next):
                 "detail": f"Too many requests: limit is {_PER_USER_RPM} per minute per user. Please wait a moment and try again."})
         try:
             from core.cost_tracker import cost_tracker, CostLimitError
-            # Estimate tokens conservatively (actual count unknown at middleware level)
-            cost_tracker.pre_flight(provider="anthropic", estimated_tokens=4000)
-        except Exception as _ce:  # CostLimitError or any import error
-            if "CostLimitError" in type(_ce).__name__ or "limit" in str(_ce).lower():
+        except Exception:
+            cost_tracker, CostLimitError = None, None
+        if cost_tracker is not None:
+            try:
+                # Estimate tokens conservatively (actual count unknown at middleware level)
+                cost_tracker.pre_flight(provider="anthropic", estimated_tokens=4000)
+            except CostLimitError as _ce:
+                # Only this specific, controlled-message exception reaches the client -
+                # the old broad `except Exception` + "limit" in str(e) heuristic could
+                # leak an unrelated internal exception's raw text whenever its message
+                # happened to contain the word "limit".
                 return JSONResponse(status_code=429, content={"detail": str(_ce)})
         recent.append(now)
         _user_request_times[key] = recent
@@ -4258,6 +4265,8 @@ async def kb_list(entry_type: Optional[str] = None, module: Optional[str] = None
 @app.delete("/kb/entries/{kb_id}")
 async def kb_delete(kb_id: str, current_user: dict = Depends(require_privileged())):
     if await asyncio.to_thread(kb.delete_entry, kb_id):
+        from core.audit import audit_log, AuditEvent
+        audit_log(AuditEvent.KB_DELETE, user_id=current_user.get("id", 0), resource_id=kb_id)
         return JSONResponse({"deleted": True})
     raise HTTPException(status_code=404, detail="KB entry not found")
 
@@ -4279,6 +4288,9 @@ async def kb_upload(
     if ext == ".json" and entry_type in ("test_generation", "impact_analysis"):
         try:
             kb_id = await asyncio.to_thread(kb.import_from_json, contents, entry_type)
+            from core.audit import audit_log, AuditEvent
+            audit_log(AuditEvent.KB_CREATE, user_id=current_user.get("id", 0), resource_id=kb_id,
+                      metadata={"entry_type": entry_type, "filename": file.filename})
             # Honest about the outcome: scope fields inside an uploaded file are
             # ignored, so the entry is held out of retrieval until reviewed.
             return JSONResponse({
@@ -4299,6 +4311,9 @@ async def kb_upload(
         kb_id = await asyncio.to_thread(
             kb.save_training_upload, "test_cases", module, file.filename, test_cases, "", keywords
         )
+        from core.audit import audit_log, AuditEvent
+        audit_log(AuditEvent.KB_CREATE, user_id=current_user.get("id", 0), resource_id=kb_id,
+                  metadata={"entry_type": "test_cases", "filename": file.filename})
         return JSONResponse({
             "kb_id": kb_id,
             "message": f"Imported {len(test_cases)} test cases into Knowledge Base.",
@@ -4324,6 +4339,9 @@ async def kb_upload(
         kb_id = await asyncio.to_thread(
             kb.save_training_upload, "business_process", module, file.filename, [], process_text, keywords
         )
+        from core.audit import audit_log, AuditEvent
+        audit_log(AuditEvent.KB_CREATE, user_id=current_user.get("id", 0), resource_id=kb_id,
+                  metadata={"entry_type": "business_process", "filename": file.filename})
         return JSONResponse({
             "kb_id": kb_id,
             "message": f"Business process document added to Knowledge Base ({len(process_text)} chars).",
@@ -4401,6 +4419,9 @@ async def kb_smart_ingest(
 
     tc_count = analysis.get("test_case_count", 0)
     bp_count = len(analysis.get("best_practices", []))
+    from core.audit import audit_log, AuditEvent
+    audit_log(AuditEvent.KB_SMART_INGEST, user_id=current_user.get("id", 0), resource_id=kb_id,
+              metadata={"filename": file.filename, "test_case_count": tc_count, "best_practices_count": bp_count})
     return JSONResponse({
         "kb_id": kb_id,
         "message": f"AI extracted {tc_count} test case(s) and {bp_count} best practice(s) from '{file.filename}'.",
@@ -4987,11 +5008,27 @@ async def test_oci_connection(body: OCITestRequest, current_user: dict = Depends
 # placeholders like "ABC Corp". Stored per client_name, auto-loaded by
 # build_client_config() wherever test generation already resolves a project config.
 
+async def _require_client_name_access(current_user: dict, client_name: str) -> None:
+    """The catalog is keyed by the free-text client_name alone, with no
+    project_id column to scope on - previously ANY signed-in user could
+    read/write/delete ANY other tenant's reference-value catalog just by
+    knowing (or guessing) its client_name string. Require that the caller
+    is privileged, or owns/is a member of at least one visible project
+    using that client_name."""
+    if is_privileged_user(current_user):
+        return
+    projects = await _db.get_visible_projects(current_user)
+    if any((p.get("client_name") or "") == client_name for p in projects):
+        return
+    raise HTTPException(status_code=404, detail="No accessible project found for this client_name.")
+
+
 @app.get("/api/project-config/test-data-catalog")
 async def get_test_data_catalog(client_name: str, current_user: dict = Depends(get_current_user)):
     from core.project_config import load_test_data_catalog
     if not client_name.strip():
         raise HTTPException(422, "client_name is required")
+    await _require_client_name_access(current_user, client_name.strip())
     return {"client_name": client_name, "catalog": load_test_data_catalog(client_name)}
 
 
@@ -5008,6 +5045,7 @@ async def set_test_data_catalog(body: dict, current_user: dict = Depends(get_cur
         raise HTTPException(422, "client_name is required")
     if not isinstance(catalog, dict):
         raise HTTPException(422, "catalog must be an object of {field_name: [values]}")
+    await _require_client_name_access(current_user, client_name)
     try:
         save_test_data_catalog(client_name, catalog)
     except Exception as e:
@@ -5021,6 +5059,7 @@ async def remove_test_data_catalog(client_name: str, current_user: dict = Depend
     from core.project_config import delete_test_data_catalog
     if not client_name.strip():
         raise HTTPException(422, "client_name is required")
+    await _require_client_name_access(current_user, client_name.strip())
     deleted = delete_test_data_catalog(client_name)
     return {"success": True, "deleted": deleted}
 
@@ -9995,14 +10034,20 @@ async def get_telemetry_dashboard(
 ):
     """Return structured telemetry: cost, latency, quality, error rate."""
     from core.telemetry import Telemetry
-    if project_id.strip():
+    project_id = project_id.strip()
+    if project_id:
         # A caller-supplied project filter is a claim, not a fact: another tenant's
         # per-project cost and latency must not be readable by guessing its id.
         try:
-            await resolve_scope(current_user, project_id.strip())
+            await resolve_scope(current_user, project_id)
         except ScopeDeniedError:
             raise HTTPException(status_code=404, detail="Project not found.")
-    return await Telemetry().get_dashboard(days=max(1, min(days, 90)), project_id=project_id.strip())
+    elif not is_privileged_user(current_user):
+        # With no project_id this is the platform-wide aggregate across every
+        # tenant's cost/latency/error data - that's a platform-admin view, not
+        # something any signed-in user should see by omitting the filter.
+        raise HTTPException(status_code=403, detail="Platform-wide telemetry requires a project_id or admin access.")
+    return await Telemetry().get_dashboard(days=max(1, min(days, 90)), project_id=project_id)
 
 
 @app.get("/api/prompts")

@@ -330,10 +330,37 @@ Rules to keep when touching auth, routes or the SPA. Tests: `tests/test_security
   only their own jobs (plus KB events of their visible projects). Prompt-store writes
   (`POST /api/prompts/*`) are platform-admin actions, and approving an environment for an L4 Fusion
   **write** needs a platform admin plus a valid expiry of at most 365 days (`write_approval_problem`).
-  `GET /api/telemetry/dashboard?project_id=` runs `resolve_scope`; without `project_id` it is still the
-  platform-wide aggregate for any signed-in user (known gap).
+  `GET /api/telemetry/dashboard?project_id=` runs `resolve_scope`; without `project_id` it now requires
+  `is_privileged_user()` (2026-11-05 — was the platform-wide aggregate for any signed-in user).
 - **Compression** — `core/http_compression.py::SelectiveGZipMiddleware` gzips text-like responses only
   (SPA js/css, JSON, CSV); binary downloads, 206 and already-encoded responses pass through untouched.
+- **Governance/GDPR follow-ups (2026-11-05, code-fixable items from `docs/REVIEW_2026-11-04.md`)** —
+  `/api/project-config/test-data-catalog` (GET/POST/DELETE) is keyed by free-text `client_name` with no
+  project_id column; it now requires the caller to be privileged or to own/be a member of a visible
+  project with that `client_name` (`app.py::_require_client_name_access`). KB `expires_at` (written at
+  save time per the P1 schema) is now honoured on read — `core/knowledge_base.py::_entry_expired()` gates
+  both `_entry_in_scope` and `_entry_visible_to`; fails open on a missing/unparseable value so pre-field
+  entries are unaffected. Deleting a KB entry (`KnowledgeBase.delete_entry`) now cascades to its
+  `seed_from_kb_entry()` graph nodes via `KnowledgeGraph.remove_kb_entry()` — removes only that entry's
+  own `KB_ENTRY`/`TEST_CASE` nodes, never the shared `governed_global` MODULE/RELEASE entities. KB
+  create/delete/smart-ingest now emit `AuditEvent.KB_CREATE`/`KB_DELETE`/`KB_SMART_INGEST` (the enum
+  values existed but nothing called them). `core/rbac.py::has_permission` now fails safe to viewer-level
+  for an unrecognized role (was defaulting to analyst-level; the explicit legacy `"user"` → analyst
+  mapping is unchanged). The `cost_and_rate_gate` middleware's cost-limit catch narrowed from
+  `except Exception` + `"limit" in str(e)` to `except CostLimitError` specifically — the old heuristic
+  could leak an unrelated internal exception's raw text to the client whenever its message happened to
+  contain "limit". `requirements.txt`: `PyPDF2` (unmaintained, unpatched parsing-DoS reports) replaced
+  with an explicit `pypdf` pin — both PDF extraction call sites already preferred `pypdf` and only fell
+  back to `PyPDF2`, which was riding along as pdfplumber's undeclared transitive dependency; the five
+  previously-`>=` Copilot ingestion deps and the test suite's `pytest`/`anyio` are now pinned too, per
+  this file's own stated policy. **Not fixed, left as a documented, accepted limitation** (too invasive/
+  infra-sensitive for this pass): `core/url_safety.py`'s DNS-rebinding gap (hostname re-resolves between
+  the pre-flight check and the actual connect) — closing it means pinning every outbound HTTP client
+  (webhooks, Jira, Slack, CRM, agent tools) to the validated IP while still presenting the correct TLS
+  SNI/Host header, across ~8 call sites. **Deferred as a product decision, not a code bug**:
+  `core/scenario_retrieval.py` serving unowned legacy/starter-library rows is deliberate (TENANT mode,
+  not STRICT) — flipping it would turn every Scenario-to-Flow action into a GAP; see the module's own
+  docstring.
 
 ---
 

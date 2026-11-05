@@ -243,6 +243,33 @@ async def test_signed_in_requests_are_still_gated_per_user(isolated_db, monkeypa
     assert codes[2] == 429 and 429 not in codes[:2]
 
 
+@pytest.mark.anyio
+async def test_cost_gate_only_surfaces_the_controlled_cost_limit_message(isolated_db, monkeypatch):
+    """Before: `except Exception as _ce: if "limit" in str(_ce).lower(): ...` would leak ANY
+    exception's raw text to the client as long as its message happened to contain "limit" -
+    not just the real, controlled CostLimitError. An unrelated internal error must now pass
+    straight through to the route (and ultimately a 5xx / normal error path), never surface
+    its own message in a 429."""
+    from core.cost_tracker import cost_tracker, CostLimitError
+    monkeypatch.setattr(app_module, "_user_request_times", {})
+    _, h = await _user()
+
+    monkeypatch.setattr(cost_tracker, "pre_flight",
+                        lambda *a, **k: (_ for _ in ()).throw(CostLimitError("Daily cost limit of $50 reached.")))
+    async with _client() as c:
+        resp = await c.post("/impact/analyze", headers=h)
+    assert resp.status_code == 429
+    assert resp.json()["detail"] == "Daily cost limit of $50 reached."
+
+    monkeypatch.setattr(app_module, "_user_request_times", {})
+    monkeypatch.setattr(cost_tracker, "pre_flight",
+                        lambda *a, **k: (_ for _ in ()).throw(RuntimeError("internal socket limit of 42 hit")))
+    async with _client() as c:
+        resp = await c.post("/impact/analyze", headers=h)
+    assert resp.status_code != 429
+    assert "internal socket limit" not in resp.text
+
+
 def test_close_gaps_route_is_inside_the_cost_gate():
     assert app_module._is_llm_route("/api/taxonomy/coverage/close-gaps")
 
@@ -412,6 +439,46 @@ async def test_telemetry_project_filter_is_scope_checked(isolated_db):
         other = await c.get(f"/api/telemetry/dashboard?project_id={project['id']}", headers=hb)
         none = await c.get("/api/telemetry/dashboard?project_id=not-a-number", headers=hb)
     assert other.status_code == 404 and none.status_code == 404
+
+
+@pytest.mark.anyio
+async def test_telemetry_without_project_id_is_platform_admin_only(isolated_db):
+    """Omitting project_id used to return the platform-wide aggregate (every tenant's
+    cost/latency/error data) to any signed-in user. Now it is gated to privileged users;
+    a non-privileged caller must scope the request to a project they can see."""
+    _, hb = await _user()  # plain "user" role, not privileged
+    admin, ab = await _user("super_admin")
+    async with _client() as c:
+        denied = await c.get("/api/telemetry/dashboard", headers=hb)
+        allowed = await c.get("/api/telemetry/dashboard", headers=ab)
+    assert denied.status_code == 403
+    assert allowed.status_code == 200
+
+
+@pytest.mark.anyio
+async def test_test_data_catalog_is_scoped_to_the_owning_clients_project(isolated_db):
+    """The catalog is keyed by client_name alone with no project_id column -
+    before this fix, any signed-in user could read/write/delete another
+    tenant's reference-value catalog just by knowing its client_name."""
+    owner, ob = await _user()
+    stranger, sb = await _user()
+    admin, ab = await _user("super_admin")
+    await create_project(owner["id"], "Acme Rollout", "Acme Corp", ["HCM"])
+
+    async with _client() as c:
+        owner_read = await c.get("/api/project-config/test-data-catalog?client_name=Acme Corp", headers=ob)
+        stranger_read = await c.get("/api/project-config/test-data-catalog?client_name=Acme Corp", headers=sb)
+        stranger_write = await c.post("/api/project-config/test-data-catalog",
+                                       json={"client_name": "Acme Corp", "catalog": {"Supplier": ["Evil Co"]}},
+                                       headers=sb)
+        stranger_delete = await c.delete("/api/project-config/test-data-catalog?client_name=Acme Corp", headers=sb)
+        admin_read = await c.get("/api/project-config/test-data-catalog?client_name=Acme Corp", headers=ab)
+
+    assert owner_read.status_code == 200
+    assert stranger_read.status_code == 404
+    assert stranger_write.status_code == 404
+    assert stranger_delete.status_code == 404
+    assert admin_read.status_code == 200
 
 
 # ═════════════════════════════ seed accounts ═════════════════════════════════

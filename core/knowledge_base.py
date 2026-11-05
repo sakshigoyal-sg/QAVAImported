@@ -625,8 +625,28 @@ class KnowledgeBase:
             return False
         return str(owner).strip() == str(caller).strip()
 
+    @staticmethod
+    def _entry_expired(entry: dict) -> bool:
+        """The P1 KB schema writes expires_at (created_at + _KB_TTL_DAYS) on every
+        new entry, but nothing checked it on read — an expired entry stayed in
+        every retrieval/prompt indefinitely. Fails open (not expired) on a missing
+        or unparseable value, since older entries predate this field and a parse
+        error here must never remove a KB entry that was actually meant to stay."""
+        raw = entry.get("expires_at")
+        if not raw:
+            return False
+        try:
+            expires = datetime.fromisoformat(raw)
+        except (TypeError, ValueError):
+            return False
+        if expires.tzinfo is None:
+            expires = expires.replace(tzinfo=timezone.utc)
+        return expires <= datetime.now(timezone.utc)
+
     def _entry_in_scope(self, entry: dict, caller_project_id: Optional[str]) -> bool:
         if entry.get("provenance_status", "quarantined") == "quarantined":
+            return False
+        if self._entry_expired(entry):
             return False
         level = entry.get("scope_level", "project")
         if level in ("global", "infobeans"):
@@ -965,6 +985,8 @@ class KnowledgeBase:
         infobeans is visible, otherwise the entry's project must be one of them."""
         if entry.get("provenance_status", "quarantined") == "quarantined":
             return False
+        if self._entry_expired(entry):
+            return False
         if entry.get("scope_level", "project") in ("global", "infobeans"):
             return True
         pid = entry.get("project_id")
@@ -1051,6 +1073,11 @@ class KnowledgeBase:
                         try:
                             from core.tc_semantic_index import delete_tc_embeddings
                             delete_tc_embeddings(full_id)
+                        except Exception:
+                            pass
+                        try:
+                            from core.knowledge_graph.graph import KnowledgeGraph
+                            KnowledgeGraph().remove_kb_entry(full_id)
                         except Exception:
                             pass
                     except Exception:

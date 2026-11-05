@@ -65,9 +65,15 @@ _ROLE_PERMISSIONS: dict = {
 
 
 def has_permission(user: dict, permission: Permission) -> bool:
-    """Pure check — no side effects. Safe to call outside FastAPI context."""
+    """Pure check — no side effects. Safe to call outside FastAPI context.
+
+    An unrecognized role (corrupted record, typo, a role this table hasn't
+    been taught yet) used to default to analyst-level permissions - broader
+    than intended. "user" is an explicit, deliberate legacy mapping (see
+    module docstring); anything else not in the table fails safe to the
+    lowest privilege tier instead."""
     role = user.get("role", "user")
-    perms = _ROLE_PERMISSIONS.get(role, _ANALYST)
+    perms = _ROLE_PERMISSIONS.get(role, _VIEWER)
     return Permission.ADMIN in perms or permission in perms
 
 

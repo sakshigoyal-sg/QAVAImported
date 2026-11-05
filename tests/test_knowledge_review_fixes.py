@@ -264,6 +264,40 @@ def test_seed_from_kb_entry_keeps_every_test_case_and_is_idempotent(kg_db):
     assert len(tcs) == 9
 
 
+def test_remove_kb_entry_cascades_but_keeps_shared_entities(kg_db):
+    """Before this fix, deleting a KB entry removed its JSON/SQL/vector copies but
+    left its seed_from_kb_entry() graph nodes behind forever - a deleted entry's
+    test cases and KB_ENTRY node kept being served by the KG indefinitely. This
+    must remove exactly the entry's own KB_ENTRY + TEST_CASE nodes, never the
+    shared governed_global MODULE/RELEASE entities another entry still uses."""
+    kg = KnowledgeGraph()
+    kb_id = "0255cf12-1111-2222-3333-444455556666"
+    entry = {"kb_id": kb_id, "entry_type": "test_generation",
+             "project_id": "685", "meta": {"module": "Supplier Management", "oracle_release": "26B"},
+             "test_cases": [{"tc_id": f"0255cf12-{n:03d}", "tc_name": f"Supplier scenario number {n}"}
+                            for n in range(1, 4)]}
+    seed_from_kb_entry(kg, entry)
+
+    other_kb_id = "deadbeef-9999-8888-7777-666655554444"
+    other_entry = {"kb_id": other_kb_id, "entry_type": "test_generation",
+                   "project_id": "685", "meta": {"module": "Supplier Management", "oracle_release": "26B"},
+                   "test_cases": [{"tc_id": "deadbeef-001", "tc_name": "Other entry's own case"}]}
+    seed_from_kb_entry(kg, other_entry)
+
+    removed = kg.remove_kb_entry(kb_id)
+    assert removed == 4  # 1 KB_ENTRY + 3 TEST_CASE nodes
+
+    remaining_tcs = {e["name"] for e in kg.find_entities(EntityType.TEST_CASE, project_id="685", limit=100)}
+    assert remaining_tcs == {"Other entry's own case"}
+    assert kg.find_entities(EntityType.KB_ENTRY, project_id="685", limit=100)
+    assert len(kg.find_entities(EntityType.MODULE, limit=100)) == 1   # shared entity survives
+    assert len(kg.find_entities(EntityType.RELEASE, limit=100)) == 1  # shared entity survives
+
+    # Idempotent: a second delete (or an unknown id) is a no-op, not an error.
+    assert kg.remove_kb_entry(kb_id) == 0
+    assert kg.remove_kb_entry("") == 0
+
+
 # ══════════════════════════════════════════════════════════════════════════════
 # B. knowledge_service
 # ══════════════════════════════════════════════════════════════════════════════
@@ -1140,6 +1174,34 @@ async def test_kb_delete_route_refuses_a_wildcard_instead_of_wiping_the_kb(route
             resp = await c.delete(f"/kb/entries/{hostile}", headers=_auth(admin))
             assert resp.status_code == 404, hostile
     assert keep.exists()
+
+
+@pytest.mark.anyio
+async def test_kb_create_and_delete_emit_audit_events(routes_env):
+    """KB_CREATE/KB_DELETE/KB_SMART_INGEST were defined in the AuditEvent enum but
+    no route ever called audit_log with them - KB writes left no governance trail."""
+    from core.audit import get_audit_log
+    admin = await _user(role="super_admin", email="admin-audit@test.local")
+    entry_json = json.dumps({
+        "kb_id": "audit-0001-aaaa", "entry_type": "test_generation",
+        "meta": {"module": "Finance", "oracle_release": "26B"}, "test_cases": [],
+    }).encode()
+
+    async with _client() as c:
+        up = await c.post("/kb/upload",
+                          files={"file": ("entry.json", entry_json, "application/json")},
+                          data={"entry_type": "test_generation"}, headers=_auth(admin))
+        assert up.status_code == 200
+        kb_id = up.json()["kb_id"]
+
+        created = await get_audit_log(resource_id=kb_id)
+        assert any(r["event"] == "kb_create" for r in created)
+
+        de = await c.delete(f"/kb/entries/{kb_id}", headers=_auth(admin))
+        assert de.status_code == 200
+
+        deleted = await get_audit_log(resource_id=kb_id)
+        assert any(r["event"] == "kb_delete" for r in deleted)
 
 
 @pytest.mark.anyio
