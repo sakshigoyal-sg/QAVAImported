@@ -22,14 +22,21 @@ cross-tenant leak the moment it's reachable.
 
 from __future__ import annotations
 
+import copy
 import json
 import logging
 import os
+import tempfile
 import time
 from pathlib import Path
 from typing import Any
 
 logger = logging.getLogger(__name__)
+
+# Retention caps applied on every save (see AgentMemory._trim).
+_MAX_FACTS = 10_000
+_MAX_IMPROVEMENTS = 2_000
+_MAX_QUALITY_SCORES = 5_000
 
 _DEFAULT_STATE: dict = {
     "oracle_knowledge": {
@@ -261,51 +268,118 @@ class AgentMemory:
     # ── Persistence ────────────────────────────────────────────────────────────
 
     def _load(self):
-        # P0: try Redis first for warm-start (falls through to JSON if unavailable)
+        # Optional Redis warm-start: Redis is only a cache of the JSON file (JSON stays the
+        # source of truth), so its snapshot is used only when it is NEWER than the file.
+        # It used to win unconditionally; a snapshot left in Redis for up to REDIS_TTL
+        # seconds then replaced a newer JSON file and the next save wrote the stale state
+        # back, silently discarding everything learned since.
+        redis_state = None
         try:
             from .redis_memory import redis_layer
-            cached = redis_layer.pull_state()
-            if cached:
-                self._state = cached
-                logger.info("[Memory] Warm-loaded from Redis")
-                return
+            redis_state = redis_layer.pull_state()
         except Exception:
-            pass  # Redis failure → load from JSON normally
+            redis_state = None  # Redis failure → load from JSON normally
 
+        file_state = None
         if self.path.exists():
             try:
                 with open(self.path) as f:
-                    self._state = json.load(f)
-                # Merge any missing top-level keys from default
-                for k, v in _DEFAULT_STATE.items():
-                    if k not in self._state:
-                        self._state[k] = v
-                # Seed module info if missing
-                ok = self._state.get("oracle_knowledge", {})
-                if not ok.get("fusion_modules"):
-                    ok["fusion_modules"] = _SEED_ORACLE_KNOWLEDGE["fusion_modules"]
-                if not ok.get("best_practices"):
-                    ok["best_practices"] = _SEED_ORACLE_KNOWLEDGE["best_practices"]
-                if not ok.get("oic_patterns"):
-                    ok["oic_patterns"] = _SEED_ORACLE_KNOWLEDGE["oic_patterns"]
-                logger.info("[Memory] Loaded from %s", self.path)
-                return
+                    file_state = json.load(f)
+                if not isinstance(file_state, dict):
+                    raise ValueError("state file does not hold a JSON object")
             except Exception as e:
                 logger.warning("[Memory] Failed to load (%s), starting fresh", e)
+                file_state = None
+                self._set_aside_unreadable_file()
+
+        if isinstance(redis_state, dict) and redis_state and (
+            file_state is None or _saved_at(redis_state) > _saved_at(file_state)
+        ):
+            self._state = redis_state
+            self._fill_missing_defaults()
+            logger.info("[Memory] Warm-loaded from Redis")
+            return
+        if file_state is not None:
+            self._state = file_state
+            self._fill_missing_defaults()
+            logger.info("[Memory] Loaded from %s", self.path)
+            return
+
         # Fresh start — seed Oracle knowledge
-        self._state = json.loads(json.dumps(_DEFAULT_STATE))  # deep copy
-        self._state["oracle_knowledge"]["fusion_modules"] = _SEED_ORACLE_KNOWLEDGE["fusion_modules"]
-        self._state["oracle_knowledge"]["best_practices"] = _SEED_ORACLE_KNOWLEDGE["best_practices"]
-        self._state["oracle_knowledge"]["oic_patterns"] = _SEED_ORACLE_KNOWLEDGE["oic_patterns"]
+        self._state = copy.deepcopy(_DEFAULT_STATE)
+        self._state["oracle_knowledge"]["fusion_modules"] = copy.deepcopy(_SEED_ORACLE_KNOWLEDGE["fusion_modules"])
+        self._state["oracle_knowledge"]["best_practices"] = copy.deepcopy(_SEED_ORACLE_KNOWLEDGE["best_practices"])
+        self._state["oracle_knowledge"]["oic_patterns"] = copy.deepcopy(_SEED_ORACLE_KNOWLEDGE["oic_patterns"])
         self._save()
         logger.info("[Memory] Initialized fresh memory at %s", self.path)
 
+    def _fill_missing_defaults(self) -> None:
+        """Add any top-level key / Oracle seed the loaded state lacks. Deep copies: the
+        defaults/seeds are module-level mutable objects, and sharing them meant every
+        later append (add_fact, add_best_practice, ...) also mutated the defaults the
+        NEXT AgentMemory in this process starts from."""
+        for k, v in _DEFAULT_STATE.items():
+            if k not in self._state:
+                self._state[k] = copy.deepcopy(v)
+        ok = self._state.setdefault("oracle_knowledge", {})
+        if not ok.get("fusion_modules"):
+            ok["fusion_modules"] = copy.deepcopy(_SEED_ORACLE_KNOWLEDGE["fusion_modules"])
+        if not ok.get("best_practices"):
+            ok["best_practices"] = copy.deepcopy(_SEED_ORACLE_KNOWLEDGE["best_practices"])
+        if not ok.get("oic_patterns"):
+            ok["oic_patterns"] = copy.deepcopy(_SEED_ORACLE_KNOWLEDGE["oic_patterns"])
+
+    def _set_aside_unreadable_file(self) -> None:
+        """Keep an unreadable state file instead of letting the fresh _save() below
+        overwrite it: the old behaviour turned one corrupt/partial file into silent,
+        permanent loss of everything the agent had learned."""
+        try:
+            aside = self.path.with_name(f"{self.path.stem}.corrupt-{int(time.time())}{self.path.suffix}")
+            os.replace(self.path, aside)
+            logger.warning("[Memory] Unreadable state file kept as %s", aside)
+        except OSError as e:
+            logger.warning("[Memory] Could not set the unreadable state file aside: %s", e)
+
+    def _trim(self) -> None:
+        """Bound the three collections that otherwise grow for the life of the file —
+        every _save() rewrites the whole document, so unbounded growth made each
+        write slower than the last. Oldest entries go first; the caps are far above
+        anything a normal deployment reaches."""
+        s = self._state
+        ok = s.get("oracle_knowledge", {})
+        for coll, cap in ((ok.get("facts"), _MAX_FACTS), (s.get("improvement_history"), _MAX_IMPROVEMENTS)):
+            if isinstance(coll, list) and len(coll) > cap:
+                del coll[:len(coll) - cap]
+        scores = s.get("quality_scores")
+        if isinstance(scores, dict) and len(scores) > _MAX_QUALITY_SCORES:
+            newest = sorted(scores, key=lambda k: scores[k].get("timestamp", ""), reverse=True)[:_MAX_QUALITY_SCORES]
+            s["quality_scores"] = {k: scores[k] for k in newest}
+
     def _save(self):
-        """Atomic write: write to .tmp then rename. Also pushes to Redis if enabled."""
-        tmp = self.path.with_suffix(".tmp")
-        with open(tmp, "w") as f:
-            json.dump(self._state, f, indent=2, default=str)
-        os.replace(tmp, self.path)
+        """Atomic write: write to a unique temp file in the same directory, fsync,
+        then os.replace. Also pushes to Redis if enabled.
+
+        The temp name used to be the fixed `agent_state.tmp`, so two writers (two
+        agent processes, or a retry racing a slow write) truncated each other's
+        half-written file and one of them renamed it into place as the state."""
+        try:
+            self._trim()
+        except Exception as e:  # a malformed entry must not stop the state being saved
+            logger.warning("[Memory] retention trim skipped: %s", e)
+        self._state["_saved_at"] = time.time()     # lets _load() tell a stale Redis snapshot from the file
+        fd, tmp_name = tempfile.mkstemp(dir=str(self.path.parent), prefix=self.path.stem + ".", suffix=".tmp")
+        try:
+            with os.fdopen(fd, "w") as f:
+                json.dump(self._state, f, indent=2, default=str)
+                f.flush()
+                os.fsync(f.fileno())
+            os.replace(tmp_name, self.path)
+        except BaseException:
+            try:
+                os.unlink(tmp_name)
+            except OSError:
+                pass
+            raise
         # P0: hybrid write to Redis (no-op when ENABLE_REDIS=false or Redis unavailable)
         try:
             from .redis_memory import redis_layer
@@ -419,8 +493,12 @@ class AgentMemory:
         if len(recent) < 4:
             return {"trend": "insufficient_data", "delta": 0}
         half = len(recent) // 2
-        older_avg = sum(s.get("overall", 0) for s in recent[half:]) / half
-        newer_avg = sum(s.get("overall", 0) for s in recent[:half]) / half
+        older, newer = recent[half:], recent[:half]
+        # Divide each half by its OWN length. With an odd number of scores the older
+        # half has one more item than `half`, and dividing its sum by `half` inflated
+        # older_avg (e.g. 5 scores of 70 gave older 105 / newer 70 -> "declining").
+        older_avg = sum(s.get("overall", 0) for s in older) / len(older)
+        newer_avg = sum(s.get("overall", 0) for s in newer) / len(newer)
         delta = round(newer_avg - older_avg, 1)
         trend = "improving" if delta > 2 else "declining" if delta < -2 else "stable"
         return {
@@ -501,3 +579,11 @@ class AgentMemory:
 
 def _now() -> str:
     return time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+
+
+def _saved_at(state: dict) -> float:
+    """When this state document was last written (0.0 for a legacy one with no stamp)."""
+    try:
+        return float(state.get("_saved_at") or 0.0)
+    except (TypeError, ValueError):
+        return 0.0

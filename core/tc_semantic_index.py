@@ -13,6 +13,7 @@ Design notes:
     so exact-token matches still rank highly (best of both retrieval worlds).
 """
 
+import hashlib
 import json
 import logging
 import re
@@ -149,7 +150,15 @@ def upsert_tc_embeddings(test_cases: List[Dict], module: str, release: str = "",
         from core.copilot.vector_store import upsert_chunks, COLLECTION_KG_TC
         embeddings = embed_texts(names)
         items = [{
-            "id":        f"kb_{kb_entry_id[:8]}_{i}" if kb_entry_id else f"inc_{abs(hash(n)) % 10**10}",
+            # Review fix: the no-kb_entry id used Python's per-process-salted
+            # hash(), so the same name got a NEW id after every restart
+            # (duplicate vectors piling up), and two tenants embedding the
+            # same name shared one id — the second tenant's upsert silently
+            # overwrote the first's project_id metadata. Now stable across
+            # restarts and distinct per project/module.
+            "id":        (f"kb_{kb_entry_id[:8]}_{i}" if kb_entry_id
+                          else "inc_" + hashlib.sha1(
+                              f"{project_id}|{module}|{n}".encode("utf-8")).hexdigest()[:20]),
             "embedding": e,
             "text":      n,
             "metadata":  {
@@ -158,6 +167,7 @@ def upsert_tc_embeddings(test_cases: List[Dict], module: str, release: str = "",
                 "release":    release or "",
                 "ai_based":   "yes" if is_ai_based(n) else "no",
                 "project_id": project_id or "",
+                "kb_entry_id": kb_entry_id or "",
             },
         } for i, (n, e) in enumerate(zip(names, embeddings))]
         count = upsert_chunks(COLLECTION_KG_TC, items)
@@ -165,6 +175,34 @@ def upsert_tc_embeddings(test_cases: List[Dict], module: str, release: str = "",
         return count
     except Exception as e:
         logger.debug("upsert_tc_embeddings skipped: %s", e)
+        return 0
+
+
+def delete_tc_embeddings(kb_entry_id: str) -> int:
+    """Remove the incrementally-embedded vectors of one KB entry.
+
+    Review fix: KnowledgeBase.delete_entry() removed the JSON file and the SQL
+    index rows but left these vectors behind, so a deleted entry's test-case
+    names kept coming back from semantic search as "reference examples" (and a
+    deleted tenant entry stayed retrievable). Vectors written since this fix
+    carry kb_entry_id metadata; older ones are addressed by their deterministic
+    id (kb_<first 8 chars>_<n>). Best effort — returns the number of id slots
+    addressed, never raises."""
+    if not kb_entry_id:
+        return 0
+    try:
+        from core.copilot.vector_store import get_collection, COLLECTION_KG_TC
+        col = get_collection(COLLECTION_KG_TC)
+        try:
+            col.delete(where={"kb_entry_id": kb_entry_id})
+        except Exception as e:
+            logger.debug("delete_tc_embeddings: metadata delete skipped: %s", e)
+        prefix = kb_entry_id[:8]
+        legacy_ids = [f"kb_{prefix}_{i}" for i in range(0, 300)]
+        col.delete(ids=legacy_ids)
+        return len(legacy_ids)
+    except Exception as e:
+        logger.debug("delete_tc_embeddings skipped: %s", e)
         return 0
 
 
@@ -197,6 +235,8 @@ def semantic_tc_search(query: str, limit: int = 10,
             if isinstance(caller_project_id, (list, set, tuple))
             else {str(caller_project_id)}
         )
+        if not allowed_project_ids:
+            return []          # a caller who may see no project sees nothing (fail-closed)
     if not query or not query.strip():
         return []
 
@@ -208,8 +248,21 @@ def semantic_tc_search(query: str, limit: int = 10,
         return []
 
     qvec = embed_single(query)
+    # Tenant filter is pushed INTO the vector query (review fix). It used to be
+    # applied only after the global top-K came back, so a tenant whose cases
+    # were not among the K nearest vectors of ALL tenants got an empty result
+    # even though it had relevant cases — silently disabling reuse for small
+    # projects. The post-filter below stays as defence in depth.
+    where = None
+    # A blank id means "unattributed vectors" — and older vectors have NO
+    # project_id key at all, which a Chroma `where` cannot match. Callers that
+    # include "" (library-level dedup, Scenario-to-Flow) therefore keep the
+    # post-filter below as their only filter; real project ids are pushed down.
+    if allowed_project_ids is not None and "" not in allowed_project_ids:
+        ids = sorted(allowed_project_ids)
+        where = {"project_id": ids[0]} if len(ids) == 1 else {"project_id": {"$in": ids}}
     # Over-fetch, then re-rank with keyword overlap and optional module filter
-    raw = search(COLLECTION_KG_TC, qvec, n_results=max(limit * 4, 40))
+    raw = search(COLLECTION_KG_TC, qvec, n_results=max(limit * 4, 40), filters=where)
     if not raw:
         return []
 

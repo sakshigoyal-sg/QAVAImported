@@ -97,10 +97,19 @@ class WorkflowEngine:
         Returns:
             {
                 "workflow":  str,
-                "status":    "complete" | "partial" | "failed",
+                "status":    "complete" | "partial" | "failed" | "not_implemented",
                 "elapsed_s": float,
                 "steps":     {step_name: StepResult},
+                "not_implemented_steps": [step names]      # only when there are any
             }
+
+        "complete" now means every step that ran did real work. A step whose
+        function reports status "not_implemented" (the built-in workflows still ship
+        placeholder steps — see workflow_loader._noop) no longer counts as success:
+        the workflow is "partial" when it ran real steps alongside placeholders and
+        "not_implemented" when it ran nothing but placeholders. A failing task inside
+        a parallel node is a failure of that workflow (per the task's on_error) rather
+        than being buried as a string in an otherwise "complete" run.
         """
         start = time.time()
         step_results: dict[str, Any] = {}
@@ -112,21 +121,69 @@ class WorkflowEngine:
                 result = await self._execute_node(node, context, step_results)
                 step_results[node.name] = result
             except Exception as exc:
-                logger.error("[WorkflowEngine] Step %s failed: %s", node.name, exc)
-                step_results[node.name] = {"status": "error", "error": str(exc)}
+                # Full detail goes to the log only: step results are returned to the
+                # HTTP caller, and an arbitrary exception message can carry paths, SQL
+                # or other internals.
+                logger.exception("[WorkflowEngine] Step %s failed: %s", node.name, exc)
+                step_results[node.name] = {"status": "error", "error": f"{type(exc).__name__} (see server log)"}
                 if getattr(node, "on_error", "fail") == "fail":
                     status = "failed"
                     break
                 status = "partial"
+                continue
+
+            for task in self._failed_parallel_tasks(node, result):
+                logger.error("[WorkflowEngine] Parallel task %s (in %s) failed", task.name, node.name)
+                if task.on_error == "fail":
+                    status = "failed"
+                elif status != "failed":
+                    status = "partial"
+            if status == "failed":
+                break
+
+        placeholders = [name for name, res in self._leaf_results(step_results) if res.get("status") == "not_implemented"]
+        real = [name for name, res in self._leaf_results(step_results) if res.get("status") != "not_implemented"]
+        if status == "complete" and placeholders:
+            status = "partial" if real else "not_implemented"
 
         elapsed = round(time.time() - start, 2)
         logger.info("[WorkflowEngine] %s done in %.2fs — status=%s", workflow.name, elapsed, status)
-        return {
+        out = {
             "workflow":  workflow.name,
             "status":    status,
             "elapsed_s": elapsed,
             "steps":     step_results,
         }
+        if placeholders:
+            out["not_implemented_steps"] = placeholders
+        return out
+
+    @staticmethod
+    def _leaf_results(step_results: dict) -> list:
+        """(name, result-dict) for every task result in a run, including the tasks
+        inside parallel nodes; a failed parallel task (a plain string) is skipped."""
+        leaves = []
+        for name, res in step_results.items():
+            if not isinstance(res, dict):
+                continue
+            if "status" in res or "_elapsed_s" in res:
+                leaves.append((name, res))
+            else:
+                leaves.extend((k, v) for k, v in res.items() if isinstance(v, dict))
+        return leaves
+
+    def _failed_parallel_tasks(self, node: Node, result: Any) -> list:
+        """TaskNodes inside `node` (a parallel node, or a condition branch that is
+        one) whose entry in `result` is the failure marker _run_parallel leaves."""
+        if node.type == "parallel" and isinstance(result, dict):
+            return [t for t in node.tasks if isinstance(result.get(t.name), str)]
+        if node.type == "condition":
+            failed: list = []
+            for branch in (node.if_true, node.if_false):
+                if branch is not None and branch.type in ("parallel", "condition"):
+                    failed.extend(self._failed_parallel_tasks(branch, result))
+            return failed
+        return []
 
     async def _execute_node(self, node: Node, ctx: Context, prior: dict) -> Any:
         if node.type == "task":
@@ -150,8 +207,13 @@ class WorkflowEngine:
             *[self._run_task(t, ctx) for t in node.tasks],
             return_exceptions=True,
         )
+        for t, r in zip(node.tasks, results):
+            if isinstance(r, Exception):
+                logger.error("[WorkflowEngine] Parallel task %s raised: %r", t.name, r)
         return {
-            t.name: (str(r) if isinstance(r, Exception) else r)
+            # a failed task is the string marker _failed_parallel_tasks() looks for; the
+            # exception text itself stays in the log (this dict is returned to HTTP callers)
+            t.name: (f"{type(r).__name__} (see server log)" if isinstance(r, Exception) else r)
             for t, r in zip(node.tasks, results)
         }
 

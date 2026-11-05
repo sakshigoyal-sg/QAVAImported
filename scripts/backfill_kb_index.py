@@ -47,7 +47,19 @@ def backfill_tc_index():
         process_name = meta.get("process_name", "")
         filename = meta.get("source_filename", "")
         tcs = [_normalize_tc(tc) for tc in entry.get("test_cases", [])]
-        count = db.index_test_cases_sync(kb_id, module, release, process_name, tcs, filename)
+        # G1-1 Step 1: thread the KB entry's own tenant-scope fields through
+        # to the index row instead of relying on index_test_cases_sync's
+        # fail-closed default (quarantined) — an entry already marked
+        # "resolved" by the legacy-quarantine migration (or a fresh save)
+        # must re-index as resolved, not get silently re-quarantined by a
+        # backfill run; an entry never migrated/stamped (no provenance_status
+        # key at all) correctly inherits the quarantined default instead.
+        count = db.index_test_cases_sync(
+            kb_id, module, release, process_name, tcs, filename,
+            project_id=entry.get("project_id"),
+            scope_level=entry.get("scope_level", "project"),
+            provenance_status=entry.get("provenance_status", "quarantined"),
+        )
         if count:
             total_indexed += count
             total_entries += 1

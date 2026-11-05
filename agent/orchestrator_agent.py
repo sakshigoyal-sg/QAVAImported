@@ -26,7 +26,7 @@ from typing import TYPE_CHECKING, Any
 if TYPE_CHECKING:
     from .agent import OracleAgent
 
-from .sub_agents import SubAgentBase
+from .sub_agents import SubAgentBase, tool_result_failed
 
 logger = logging.getLogger(__name__)
 
@@ -78,6 +78,12 @@ before each tool call.
         self._replan_count = 0
         self._execution_log: list[dict] = []
 
+    def _on_tool_result(self, tool_name: str, tool_input: dict, result_str: str) -> None:
+        """Record whether the call that _on_tool_call just logged actually worked, so
+        the ValidatorAgent can refuse to credit a tool that only failed."""
+        if self._execution_log and self._execution_log[-1].get("tool") == tool_name:
+            self._execution_log[-1]["ok"] = not tool_result_failed(tool_name, result_str)
+
     def _on_tool_call(self, tool_name: str, tool_input: dict) -> None:
         self._execution_log.append({"tool": tool_name, "input_keys": list(tool_input.keys())})
         if tool_name in ("analyze_job_quality", "get_all_activity"):
@@ -104,6 +110,11 @@ before each tool call.
         """
         task = goal
         last_result: dict = {}
+        # Fresh state per call: the log is shared across the replan attempts of THIS
+        # call on purpose, but a reused instance must not judge a new goal against
+        # the tools an earlier goal called.
+        self._replan_count = 0
+        self._execution_log = []
 
         for attempt in range(MAX_REPLANS + 1):
             if attempt > 0:

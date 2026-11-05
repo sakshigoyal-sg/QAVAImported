@@ -43,6 +43,25 @@ except ImportError:
 
 logger = logging.getLogger(__name__)
 
+from . import impact_chunking as _ic
+from . import impact_result_utils as _iru
+
+
+class ImpactAnalysisError(RuntimeError):
+    """Raised when NO analysis pass produced usable output (every LLM call
+    failed). Before this existed the pillar-group path swallowed each failure,
+    merged two empty results and finished as a *completed* job reporting "0
+    modules impacted" — an all-clear for an analysis that never ran (the 26D
+    / Groq 413 incident in CLAUDE.md). The message keeps the provider's own
+    error text so the enterprise provider cascade (app.py) can still classify
+    the failure and move on to the next provider."""
+
+    def __init__(self, message: str, failed_groups: Optional[list] = None, groups_total: int = 0):
+        super().__init__(message)
+        self.failed_groups = failed_groups or []
+        self.groups_total = groups_total
+
+
 # ─── Master Pillar Registry ───────────────────────────────────────────────────
 # Each pillar has canonical name + detection keywords used for coverage validation
 # and dynamic module extraction. Never hardcode in prompts — always derive from here.
@@ -559,6 +578,19 @@ DEPRECATION_KEYWORDS = [
     "end of life", "eol", "will be retired", "retirement", "phased out",
     "no longer available", "sunset", "legacy", "obsolete",
 ]
+# Word-boundary form of the list above. A bare substring test matched "eol"
+# inside "geolocation"/"protocol"-style words and "removed" inside longer
+# tokens; on a 643-feature catalogue that flooded deprecated_features with
+# false positives. DEPRECATION_KEYWORDS itself is unchanged (core/release_diff.py
+# imports it).
+_DEPRECATION_RE = re.compile(
+    r"(?<![a-z0-9])(?:" + "|".join(re.escape(k) for k in DEPRECATION_KEYWORDS) + r")(?![a-z0-9])"
+)
+
+
+def _mentions_deprecation(text_lower: str) -> bool:
+    return bool(_DEPRECATION_RE.search(text_lower or ""))
+
 
 # ─── Historically High-Risk Oracle Regression Areas ──────────────────────────
 # If a finding touches these areas → auto-elevate risk and flag regression required
@@ -576,6 +608,12 @@ HIGH_RISK_REGRESSION_TRIGGERS = [
 # Includes both upgrade AND downgrade paths — prevents everything defaulting to High.
 # Structure: {"name", "direction": "force"|"upgrade"|"downgrade", "check", "severity", "reason"}
 
+_FORCE_DEPRECATION_RE = re.compile(
+    r"(?<![a-z0-9])(?:deprecated|discontinued|no longer supported|end of life|removed|"
+    r"(?:will be|has been|have been|is being|are being|been) retired)(?![a-z0-9])"
+)
+_FORCE_AI_RE = re.compile(r"\bagents?\b|\bagentic\b|\bgenai\b|\bcopilot\b|\bai-powered\b|\bautonomous\b|\btouchless\b")
+
 SEVERITY_RULES = [
     # ── FORCE-HIGH rules (always override, no exceptions) ─────────────────────
     {
@@ -588,9 +626,14 @@ SEVERITY_RULES = [
     {
         "name": "Deprecated API",
         "direction": "force",
-        "check": lambda item, text: item.get("change_type") == "Deprecated" or
-                  any(k in text.lower() for k in ["deprecated", "discontinued", "no longer supported",
-                                                    "end of life", "retired", "removed"]),
+        # change_type "Deprecation" is the MODULE schema's spelling (see
+        # _build_impact_schema); "Deprecated" is the integration schema's. Only the
+        # latter used to be recognised, so a module the model explicitly typed as a
+        # Deprecation fell through to the keyword test (and to the downgrade rules
+        # when its text happened to say "minor"). The keyword test is word-bounded
+        # so HCM "retired employees" no longer forces a deprecation verdict.
+        "check": lambda item, text: str(item.get("change_type") or "").strip().lower() in ("deprecated", "deprecation") or
+                  bool(_FORCE_DEPRECATION_RE.search(text.lower())),
         "severity": "High",
         "reason": "Deprecated/removed functionality — plan migration before retirement deadline",
     },
@@ -598,8 +641,7 @@ SEVERITY_RULES = [
         "name": "AI/Agentic Feature",
         "direction": "force",
         "check": lambda item, text: item.get("ai_impact") is True or
-                  any(k in text.lower() for k in ["agent", "agentic", "genai", "copilot",
-                                                    "ai-powered", "autonomous", "touchless"]),
+                  bool(_FORCE_AI_RE.search(text.lower())),
         "severity": "High",
         "reason": "AI/agentic capability — automation conflict and governance assessment required",
     },
@@ -694,31 +736,61 @@ SEVERITY_RULES = [
 ]
 
 
-def _apply_severity_rubric(item: dict, context_text: str = "") -> tuple[str, str]:
+_SEVERITY_ORDER = {"Critical": 4, "High": 3, "Medium": 2, "Low": 1}
+
+
+def _canonical_severity(value) -> str:
+    """Case/whitespace-normalised severity from the closed set Critical|High|
+    Medium|Low; anything else (None, "Moderate", "") is the documented default,
+    Medium. Before this the rubric compared raw strings: a lowercase "high" ranked
+    below "Low" (so any upgrade rule "raised" it to High and no downgrade rule could
+    ever touch it) and a "Critical" ranked below everything, so the Financial
+    upgrade rule silently turned it into High."""
+    return {k.lower(): k for k in _SEVERITY_ORDER}.get(str(value or "").strip().lower(), "Medium")
+
+
+def _text_list(value) -> list:
+    """List-of-strings view of an LLM field that may arrive as null / a bare
+    string / a list with non-strings (any of which used to raise TypeError inside
+    ``" ".join(...)`` and abort the whole run after the LLM spend)."""
+    if value is None:
+        return []
+    if isinstance(value, str):
+        return [value]
+    try:
+        return [str(v) for v in value if v is not None]
+    except TypeError:
+        return [str(value)]
+
+
+def _apply_severity_rubric_detailed(item: dict, context_text: str = "") -> tuple[str, str, str]:
     """
     BUG 3 FIX: Two-pass severity engine.
     Pass 1 — force/upgrade rules (raise severity for dangerous patterns).
     Pass 2 — downgrade rules (cap severity for genuinely minor changes).
     Force rules always win over downgrade rules (deprecation/breaking/AI can't be downgraded).
-    Returns (severity, justification).
+    Returns (severity, justification, basis) where basis is "llm" or
+    "<forced|upgraded|downgraded>:<rule name>" — the whole-run calibration later
+    in analyze_release_impact must not override a "forced" verdict.
     """
-    llm_severity = item.get("severity", "Medium")
+    llm_severity = _canonical_severity(item.get("severity"))
     # Match rules against THIS finding's own content only. Blending in the full
     # release text (context_text) made every module inherit release-wide keywords —
     # one "deprecated" mention anywhere force-upgraded all 10 modules to High
     # with the wrong justification. context_text is intentionally unused now.
     combined_text = " ".join([
-        str(item.get("module_name", "")),
-        str(item.get("impact_description", "")),
-        str(item.get("description", "")),
-        str(item.get("change_type", "")),
-        " ".join(item.get("key_changes", [])),
-        " ".join(item.get("affected_features", [])),
+        str(item.get("module_name") or ""),
+        str(item.get("impact_description") or ""),
+        str(item.get("description") or ""),
+        str(item.get("change_type") or ""),
+        " ".join(_text_list(item.get("key_changes"))),
+        " ".join(_text_list(item.get("affected_features"))),
     ]).lower()
 
-    severity_rank = {"High": 3, "Medium": 2, "Low": 1}
+    severity_rank = _SEVERITY_ORDER
     best_severity = llm_severity
-    best_reason = item.get("severity_justification", "LLM assessment")
+    best_reason = item.get("severity_justification") or "LLM assessment"
+    basis = "llm"
     force_locked = False  # if a force rule fires, downgrade rules cannot override
 
     # Pass 1: force + upgrade rules
@@ -729,13 +801,18 @@ def _apply_severity_rubric(item: dict, context_text: str = "") -> tuple[str, str
             if rule["check"](item, combined_text):
                 rule_sev = rule["severity"]
                 if rule.get("direction") == "force":
-                    best_severity = rule_sev
-                    best_reason = rule["reason"]
+                    # Never LOWER a stricter LLM verdict (e.g. "Critical") just
+                    # because the rule's floor is High.
+                    if severity_rank.get(rule_sev, 0) >= severity_rank.get(best_severity, 0):
+                        best_severity = rule_sev
+                        best_reason = rule["reason"]
+                    basis = f"forced:{rule['name']}"
                     force_locked = True
                     break  # force rules stop processing (first match wins)
                 elif severity_rank.get(rule_sev, 0) > severity_rank.get(best_severity, 0):
                     best_severity = rule_sev
                     best_reason = rule["reason"]
+                    basis = f"upgraded:{rule['name']}"
         except Exception:
             pass
 
@@ -752,11 +829,19 @@ def _apply_severity_rubric(item: dict, context_text: str = "") -> tuple[str, str
                     if severity_rank.get(best_severity, 0) > severity_rank.get(max_sev, 0):
                         best_severity = rule_sev
                         best_reason = rule["reason"]
+                        basis = f"downgraded:{rule['name']}"
                         break  # first downgrade match wins
             except Exception:
                 pass
 
-    return best_severity, best_reason
+    return best_severity, best_reason, basis
+
+
+def _apply_severity_rubric(item: dict, context_text: str = "") -> tuple[str, str]:
+    """Back-compatible (severity, justification) view of
+    _apply_severity_rubric_detailed()."""
+    severity, reason, _basis = _apply_severity_rubric_detailed(item, context_text)
+    return severity, reason
 
 
 def _calculate_risk_score(item: dict) -> tuple[float, str]:
@@ -774,20 +859,24 @@ def _calculate_risk_score(item: dict) -> tuple[float, str]:
     Normalized: 13+ → CRITICAL (5), 10-12 → HIGH (4), 7-9 → MEDIUM (3), <7 → LOW (1-2)
     """
     impact_map = {"High": 3, "Medium": 2, "Low": 1, "Yes": 2, "No": 1}
+    # Keys are lowercase and include the MODULE schema's own spellings
+    # ("Deprecation", "New Feature", "UI (Redwood)", see _build_impact_schema) —
+    # the table used to list only the integration spellings, so a module typed
+    # "Deprecation" scored 2 instead of 3 and "UI (Redwood)" 2 instead of 1.
     type_weights = {
-        "Breaking": 3, "Removed": 3, "Deprecated": 3,
-        "New": 2, "Enhancement": 2, "Bug Fix": 2,
-        "Enhanced": 2, "UI": 1, "High Impact": 3,
+        "breaking": 3, "removed": 3, "deprecated": 3, "deprecation": 3,
+        "new": 2, "new feature": 2, "enhancement": 2, "bug fix": 2,
+        "enhanced": 2, "ui": 1, "ui (redwood)": 1, "high impact": 3,
     }
 
     tx_impact     = impact_map.get(item.get("transaction_impact", "Medium"), 2)
     fin_impact    = impact_map.get(item.get("financial_impact", "Low"), 1)
     intg_impact   = 2 if item.get("integration_impact") else 1
     ai_bonus      = 2 if item.get("ai_impact") else 0
-    change_weight = type_weights.get(item.get("change_type", "Enhancement"), 2)
+    change_weight = type_weights.get(str(item.get("change_type") or "Enhancement").strip().lower(), 2)
 
     # Also factor severity from rubric
-    severity_bonus = {"High": 2, "Medium": 1, "Low": 0}.get(item.get("severity", "Medium"), 1)
+    severity_bonus = {"Critical": 2, "High": 2, "Medium": 1, "Low": 0}.get(item.get("severity", "Medium"), 1)
 
     raw = (tx_impact * 2) + (fin_impact * 2) + (intg_impact * 1.5) + change_weight + ai_bonus + severity_bonus
 
@@ -837,13 +926,17 @@ def _detect_ai_capabilities(
 
     def _add_cap(agent_name, module, description, combined_text, source_citation="",
                  enablement=None, config_required=None, automation_conflict=None,
-                 risk_level="High"):
+                 risk_level="High", detection_source="llm_text"):
         key = agent_name.lower().strip()[:80]
         if key in seen:
             return
         seen.add(key)
         capabilities.append({
             "agent_name": agent_name,
+            # Provenance (additive): where this row came from, so a reader can tell
+            # a feature found in THEIR release text from one the model flagged or one
+            # injected from the QAVA known-agent registry (see the fallback below).
+            "detection_source": detection_source,
             "module": module,
             "description": str(description)[:400],
             "enablement": enablement or (
@@ -882,10 +975,10 @@ def _detect_ai_capabilities(
     for mod in modules:
         if mod.get("ai_impact") is True:
             combined = " ".join([
-                mod.get("module_name", ""),
-                mod.get("impact_description", ""),
-                " ".join(mod.get("key_changes", [])),
-                " ".join(mod.get("affected_features", [])),
+                str(mod.get("module_name") or ""),
+                str(mod.get("impact_description") or ""),
+                " ".join(_text_list(mod.get("key_changes"))),
+                " ".join(_text_list(mod.get("affected_features"))),
             ])
             _add_cap(
                 agent_name=_module_agent_name(mod, combined),
@@ -893,15 +986,16 @@ def _detect_ai_capabilities(
                 description=mod.get("impact_description", ""),
                 combined_text=combined,
                 source_citation=mod.get("source_citation", ""),
+                detection_source="llm_flag",
             )
 
     # ── Source 2: Module text contains AI keywords (LLM missed the flag) ────
     for mod in modules:
         combined = " ".join([
-            mod.get("module_name", ""),
-            mod.get("impact_description", ""),
-            " ".join(mod.get("key_changes", [])),
-            " ".join(mod.get("affected_features", [])),
+            str(mod.get("module_name") or ""),
+            str(mod.get("impact_description") or ""),
+            " ".join(_text_list(mod.get("key_changes"))),
+            " ".join(_text_list(mod.get("affected_features"))),
         ])
         if _ai_keyword_hit(combined):
             _add_cap(
@@ -910,6 +1004,7 @@ def _detect_ai_capabilities(
                 description=mod.get("impact_description", ""),
                 combined_text=combined,
                 source_citation=mod.get("source_citation", ""),
+                detection_source="llm_text",
             )
             mod["ai_impact"] = True  # retroactively flag the module
 
@@ -928,6 +1023,7 @@ def _detect_ai_capabilities(
                     description=clean[:400],
                     combined_text=clean,
                     source_citation="Detected in release notes — verify against Oracle Readiness",
+                    detection_source="release_text_scan",
                 )
 
     # ── Authoritative fallback: inject confirmed agents for known releases ───
@@ -976,6 +1072,21 @@ def _detect_ai_capabilities(
                 return True
         return False
 
+    hardcoded_names = {ag["agent_name"].lower() for ag in hardcoded}
+
+    def _registry_capability(agent: dict) -> dict:
+        """Copy of a registry / discovered-agents row, labelled with where it came
+        from and whether the user's own release text actually names it — these rows
+        are injected from QAVA's data, not detected in the document, and used to be
+        indistinguishable from detected ones."""
+        row = dict(agent)
+        row["detection_source"] = (
+            "known_agent_registry" if str(agent.get("agent_name", "")).lower() in hardcoded_names
+            else "discovered_agents_file"
+        )
+        row["mentioned_in_release_text"] = bool(release_lower) and str(agent.get("agent_name", "")).lower() in release_lower
+        return row
+
     scoped_known = [ag for ag in known_agents if _agent_in_scope(ag)]
     # If scoping removes everything (very narrow text), fall back to full list capped at 5
     if not scoped_known and known_agents:
@@ -991,7 +1102,7 @@ def _detect_ai_capabilities(
             key = agent["agent_name"].lower().strip()[:80]
             if key not in seen:
                 seen.add(key)
-                capabilities.append(dict(agent))
+                capabilities.append(_registry_capability(agent))
 
     # Supplement: add scoped known agents not yet discovered
     elif scoped_known and len(capabilities) >= 2:
@@ -999,26 +1110,15 @@ def _detect_ai_capabilities(
             key = agent["agent_name"].lower().strip()[:80]
             if key not in seen:
                 seen.add(key)
-                capabilities.append(dict(agent))
+                capabilities.append(_registry_capability(agent))
                 logger.debug("[AIDetection] Added missing known agent: %s", agent["agent_name"])
 
-    if not capabilities:
-        # Last resort: generic placeholder
-        capabilities.append({
-            "agent_name": "AI Detection — Manual Review Required",
-            "module": "Platform",
-            "description": (
-                "No specific AI/agentic features were detected in the provided release notes. "
-                "If this release includes AI capabilities, they may be embedded in product-specific "
-                "documentation not included in the upload. Review Oracle Readiness portal directly."
-            ),
-            "enablement": "Unknown — check Oracle Readiness",
-            "config_required": "Navigate to Oracle Readiness > What's New > AI & Automation Features",
-            "automation_conflict": "Manual review required before enabling any AI features",
-            "source_citation": "https://www.oracle.com/erp/cloud/readiness/",
-            "risk_level": "High",
-            "_detection_fallback": True,
-        })
+    # No generic "AI Detection — Manual Review Required" placeholder row any more:
+    # it was counted in ai_capabilities_count ("1 AI capability" for a release in
+    # which none was found), fed _link_regression_to_findings (a P1 "AI Output
+    # Validation" regression area for a feature that does not exist) and the
+    # citation grounding. analyze_release_impact() now reports the same guidance
+    # as result["ai_detection_note"] and leaves the list honestly empty.
 
     logger.info("[AIDetection] Final count: %d AI capabilities detected for release %s",
                 len(capabilities), release_upper or "unknown")
@@ -1090,7 +1190,7 @@ def _detect_deprecations(release_text: str, integrations: list) -> list[dict]:
         sentences = re.split(r'[.!?\n]', release_text)
         for sentence in sentences:
             s_lower = sentence.lower()
-            if any(k in s_lower for k in DEPRECATION_KEYWORDS):
+            if _mentions_deprecation(s_lower):
                 clean = sentence.strip()
                 if len(clean) > 20:
                     key = clean[:50].lower()
@@ -2135,13 +2235,24 @@ def _link_regression_to_findings(
             continue
         existing_areas.add(area.lower())
 
+        # An agent that came only from QAVA's own known-agent / ingested-agent data
+        # (never named in the user's release text) is relevant only IF the customer
+        # enables it — it must not fill the top of the plan with P1 rows, which the
+        # result is now sorted by.
+        registry_only = (ai.get("detection_source") in ("known_agent_registry", "discovered_agents_file")
+                         and ai.get("mentioned_in_release_text") is False)
+        ai_priority = "P3" if registry_only else "P1"
+        registry_note = (" Listed from QAVA's agent data, not found in your release text — only relevant if you "
+                         "enable it." if registry_only else "")
+
         existing_hits = _find_existing_regression_tests(
             ai_module, f"{agent_name} AI", caller_project_id=caller_project_id)
         if existing_hits:
             linked_regression.append({
                 "area": area,
-                "priority": "P1",
-                "rationale": f"Existing test coverage found for {agent_name} — re-run to validate this release.",
+                "priority": ai_priority,
+                "rationale": f"Existing test coverage found for {agent_name} — re-run to validate this release."
+                             + registry_note,
                 "test_scope": f"Execute existing regression coverage for {agent_name}.",
                 "existing_test_cases": [
                     {"tc_name": h.get("tc_name", ""), "test_type": h.get("test_type", "")}
@@ -2158,8 +2269,9 @@ def _link_regression_to_findings(
         else:
             linked_regression.append({
                 "area": area,
-                "priority": "P1",
-                "rationale": "Coverage gap — AI agent introduces automation risk with no existing test found.",
+                "priority": ai_priority,
+                "rationale": "Coverage gap — AI agent introduces automation risk with no existing test found."
+                             + registry_note,
                 "test_scope": (
                     f"Validate {agent_name} AI suggestions are accurate and do not bypass "
                     f"existing controls. Test with edge cases and boundary data."
@@ -2365,13 +2477,23 @@ def _generate_test_scenarios(module_name: str, risk_area: str, mod: dict) -> lis
 
 # ─── System Prompt ────────────────────────────────────────────────────────────
 
-def _build_system_prompt(pillars: dict) -> str:
-    """Build system prompt dynamically from ORACLE_PILLAR_MASTER. Never hardcoded."""
+def _build_system_prompt(pillars: dict, include_minimums: bool = True) -> str:
+    """Build system prompt dynamically from ORACLE_PILLAR_MASTER. Never hardcoded.
+
+    include_minimums=False is used for release-text *excerpt* passes (see
+    impact_chunking): demanding "8+ impacted modules ... 10+ regression areas"
+    from a model that was shown one slice of a large document pushes it to pad
+    each slice with generic items, which then multiply across excerpts."""
     pillar_lines = []
     for pillar, meta in pillars.items():
         subs = ", ".join(meta["sub_modules"][:6])
         pillar_lines.append(f"  - {pillar}: {subs}")
     pillar_block = "\n".join(pillar_lines)
+    minimums_line = (
+        "• Minimum: 8+ impacted modules, 4+ configs, all breaking/deprecated APIs, 10+ regression areas, 6+ actions."
+        if include_minimums else
+        "• Report ONLY what the provided release-notes excerpt evidences — no minimum counts; never pad with generic items."
+    )
 
     return f"""You are an Oracle Fusion Solution Architect and QA Director (15+ yrs). Generate a COMPLETE, IMPLEMENTATION-GRADE Release Impact Analysis for Test Managers, Solution Architects, Delivery Leaders, and Finance stakeholders.
 
@@ -2390,7 +2512,7 @@ MANDATORY RULES:
   Bad: "Test invoice processing"
 • Severity CALIBRATED — not everything is High. Minor UI → Low. Opt-in → Medium. Breaking/AI/Financial → High.
 • Deprecated items → never zero if deprecation keywords present.
-• Minimum: 8+ impacted modules, 4+ configs, all breaking/deprecated APIs, 10+ regression areas, 6+ actions.
+{minimums_line}
 
 Return ONLY valid JSON. No markdown. No explanation. No code fences."""
 
@@ -2563,6 +2685,63 @@ def _check_severity_calibration(modules: list) -> Optional[str]:
     return None
 
 
+def _calibrate_inflated_severity(modules: list, ai_capabilities: list) -> int:
+    """Whole-run calibration. LLMs systematically over-rate: if EVERY module is
+    High/Critical (and there are at least 3), cap the ones with no hard reason at
+    Medium so the signal stays meaningful. Returns how many modules changed.
+
+    Hard reasons that are never overridden: a rubric *force* verdict (breaking /
+    removed / deprecated / AI-agentic — ``severity_basis`` starts with "forced:"),
+    a Breaking/Removed change type or "break" in the key changes, an opt-in
+    feature, or an AI capability recorded against the module. Previously only the
+    last three were protected, so a force-locked Deprecation was silently
+    downgraded here — contradicting _apply_severity_rubric's "force rules can't be
+    downgraded" contract.
+
+    A changed module gets its justification rewritten (it used to keep a reason
+    such as "Financial impact — High priority" beside a Medium verdict), a
+    ``severity_basis`` of "downgraded:whole-run calibration", and a refreshed risk
+    score (the score includes a severity bonus and was left stale)."""
+    if len(modules) < 3:
+        return 0
+    if not all(_SEVERITY_ORDER.get(_canonical_severity(m.get("severity")), 0) >= 3 for m in modules):
+        return 0
+    ai_modules = {
+        str(cap.get("module") or "").strip().lower()
+        for cap in (ai_capabilities or []) if cap.get("module")
+    }
+    changed = 0
+    for m in modules:
+        if str(m.get("severity_basis") or "").startswith("forced:"):
+            continue
+        is_breaking = (
+            str(m.get("change_type") or "") in ("Breaking", "Removed") or
+            any("break" in str(kc).lower() for kc in _text_list(m.get("key_changes")))
+        )
+        has_opt_in = bool(m.get("opt_in_required", False) or m.get("opt_in_features"))
+        has_ai_cap = str(m.get("module_name") or "").strip().lower() in ai_modules
+        sev = _canonical_severity(m.get("severity"))
+        new_sev = sev
+        if sev == "High" and not is_breaking and not has_opt_in and not has_ai_cap:
+            new_sev = "Medium"
+        elif sev == "Critical" and not is_breaking:
+            new_sev = "High"
+        if new_sev != sev:
+            m["severity"] = new_sev
+            m["severity_basis"] = "downgraded:whole-run calibration"
+            m["severity_justification"] = (
+                f"Capped at {new_sev}: every module in this run was rated High/Critical, so findings with no "
+                f"breaking, opt-in or AI trigger were reduced one level to keep the signal meaningful. "
+                f"(Original rating: {sev}.)"
+            )
+            score, level = _calculate_risk_score(m)
+            m["risk_score"], m["risk_level"], m["risk_score_label"] = score, level, f"{score}/5 — {level}"
+            changed += 1
+    if changed:
+        logger.info("[SeverityCalibration] Whole-run calibration reduced %d of %d modules", changed, len(modules))
+    return changed
+
+
 def _smart_truncate(text: str, max_chars: int = 32_000) -> str:  # was 48000 — saves ~4000 tokens
     """
     Token-smart truncation: preserve front (feature list) + end (deprecations/AI sections).
@@ -2621,31 +2800,23 @@ _PILLAR_GROUPS = [
 ]
 
 
-def _run_impact_pass(
-    client, provider: str, model: str, oracle_release: str,
-    module_context: str, hint_block: str, content_block: str, kb_block: str,
-    min_modules: int, min_configs: int, min_regression: int, min_actions: int,
-    system_prompt: str, effective_call_ai,
-    _trace_binding: tuple = None,
-) -> dict:
-    """One LLM analysis pass — the exact prompt/call/parse sequence
-    analyze_release_impact() used to run inline exactly once. Now shared by
-    both the single-call path (module_hint is a specific pillar) and each
-    pillar-group chunk (module_hint == "All"). `min_*` are scaled down by the
-    caller for a chunked pass covering fewer pillars, so the combined total
-    across chunks still lands near the original single-call minimums instead
-    of doubling them."""
-    # 2026-07-30 — re-bind the caller's LLM trace on this worker thread when
-    # one is passed (pillar-group dispatch runs this inside a
-    # ThreadPoolExecutor; threading.local() bindings don't cross threads on
-    # their own). No-op (and harmless) when called without one — the
-    # single-call, non-chunked path already has the trace bound on the main
-    # thread from analyze_release_impact().
-    if _trace_binding is not None:
-        from . import call_trace as _call_trace_mod
-        _call_trace_mod.bind_trace(*_trace_binding)
+def _assemble_impact_user_prompt(
+    oracle_release: str, module_context: str, hint_block: str, content_block: str, kb_block: str,
+    min_modules: Optional[int], min_configs: Optional[int],
+    min_regression: Optional[int], min_actions: Optional[int],
+) -> str:
+    """The user prompt of one analysis pass. ``min_*`` of None (release-text
+    excerpt passes) replaces the "Minimum: N+ ..." instruction with "report only
+    what the excerpt evidences" so a slice of a large document is never padded
+    to hit a count meant for a whole release."""
     schema = _build_impact_schema()
-    user_prompt = (
+    if min_modules is None:
+        minimums = ("• Report ONLY findings the release-notes excerpt below evidences — do NOT pad with "
+                    "generic items to reach a count; omit a section that has nothing in this excerpt.\n")
+    else:
+        minimums = (f"• Minimum: {min_modules}+ impacted modules, {min_configs}+ configs, all breaking/deprecated APIs, "
+                    f"{min_regression}+ regression areas, {min_actions}+ actions\n")
+    return (
         f"Produce a COMPREHENSIVE, IMPLEMENTATION-GRADE impact assessment for Oracle Fusion Cloud {oracle_release}."
         f"{module_context}\n\n"
         "MANDATORY RULES:\n"
@@ -2657,54 +2828,208 @@ def _run_impact_pass(
         "• Test scenarios: SPECIFIC — include role, exact action, expected outcome. Never generic.\n"
         "• Severity must be CALIBRATED — not everything is High. Use Low/Medium where appropriate.\n"
         "  Minor UI changes → Low. Optional opt-in → Medium. Breaking/AI/Financial → High.\n"
-        f"• Minimum: {min_modules}+ impacted modules, {min_configs}+ configs, all breaking/deprecated APIs, "
-        f"{min_regression}+ regression areas, {min_actions}+ actions\n"
+        f"{minimums}"
         f"{hint_block}"
         f"{content_block}"
         f"{kb_block}\n\n"
         f"Return ONLY this JSON (no markdown, no explanation):\n{schema}"
     )
 
+
+def _run_impact_pass(
+    client, provider: str, model: str, oracle_release: str,
+    module_context: str, hint_block: str, content_block: str, kb_block: str,
+    min_modules: Optional[int], min_configs: Optional[int],
+    min_regression: Optional[int], min_actions: Optional[int],
+    system_prompt: str, effective_call_ai,
+    _trace_binding: tuple = None,
+    max_tokens: int = 6000,
+) -> dict:
+    """One LLM analysis pass — the exact prompt/call/parse sequence
+    analyze_release_impact() used to run inline exactly once. Now shared by
+    the single-call path (module_hint is a specific pillar), each pillar-group
+    pass (module_hint == "All") and each release-text excerpt pass.
+    `min_*` are scaled down by the caller for a pass covering fewer pillars, so
+    the combined total across passes still lands near the original single-call
+    minimums instead of doubling them; None means "no minimums" (excerpts)."""
+    # 2026-07-30 — re-bind the caller's LLM trace on this worker thread when
+    # one is passed (pillar-group dispatch runs this inside a
+    # ThreadPoolExecutor; threading.local() bindings don't cross threads on
+    # their own). No-op (and harmless) when called without one — the
+    # single-call, non-chunked path already has the trace bound on the main
+    # thread from analyze_release_impact().
+    if _trace_binding is not None:
+        from . import call_trace as _call_trace_mod
+        _call_trace_mod.bind_trace(*_trace_binding)
+    user_prompt = _assemble_impact_user_prompt(
+        oracle_release, module_context, hint_block, content_block, kb_block,
+        min_modules, min_configs, min_regression, min_actions,
+    )
+
     def _call():
-        return effective_call_ai(client, provider, model, system_prompt, user_prompt, max_tokens=6000)
+        return effective_call_ai(client, provider, model, system_prompt, user_prompt, max_tokens=max_tokens)
 
     raw = _call_with_retry(_call)
-    return _parse_json_with_recovery(raw, client, provider, model, system_prompt, max_tokens=6000, user_prompt=user_prompt)
+    return _parse_json_with_recovery(raw, client, provider, model, system_prompt, max_tokens=max_tokens, user_prompt=user_prompt)
 
 
 def _merge_pillar_group_results(chunk_results: list, oracle_release: str) -> dict:
-    """Concatenate list-shaped fields across pillar-group chunks; take the
+    """Concatenate list-shaped fields across pillar-group passes; take the
     first non-empty value for singular fields. release_version is always set
     from `oracle_release` directly (the deterministic override the
     single-call path already applies at analyze_release_impact()'s "Step 2"
     when the LLM's own value is missing/Unknown — chunking just applies it
     unconditionally instead of conditionally, since two chunks could
-    disagree)."""
-    merged = {
-        "release_version": oracle_release,
-        "analysis_date": "",
-        "document_summary": "",
-        "overall_risk": "Medium",
-        "executive_summary": "",
-        "impacted_modules": [],
-        "impacted_configurations": [],
-        "impacted_integrations": [],
-        "regression_test_areas": [],
-        "recommended_actions": [],
-    }
-    list_keys = ["impacted_modules", "impacted_configurations", "impacted_integrations",
-                 "regression_test_areas", "recommended_actions"]
-    singular_keys = ["analysis_date", "document_summary", "overall_risk", "executive_summary"]
-    for chunk in chunk_results:
-        for key in list_keys:
-            merged[key].extend(chunk.get(key) or [])
-        for key in singular_keys:
-            if not merged[key] and chunk.get(key):
-                merged[key] = chunk[key]
-    return merged
+    disagree). Action ids are renumbered: each pass restarts at RA-001, so a
+    plain concatenation produced duplicate ids and ambiguous dependencies."""
+    return _ic.merge_pass_results(chunk_results, oracle_release, dedupe=False, tag_excerpts=False)
+
+
+def _dispatch_passes(specs: list, run_one, workers: int, cooloff_seconds: int,
+                     retry_failed: bool = True) -> tuple:
+    """Run analysis passes with bounded concurrency and ONE cool-off retry of the
+    passes whose failure could plausibly clear (rate limit / transient / bad JSON —
+    never an oversized request or a bad key). Results come back in spec order
+    regardless of completion order, so the downstream merge is deterministic.
+
+    Returns (results, errors, attempts, elapsed_ms): ``results[i]`` is the pass's
+    dict or None when it failed, ``errors[i]`` the final exception (or None)."""
+    import time as _time
+    from concurrent.futures import ThreadPoolExecutor
+
+    n = len(specs)
+    results: list = [None] * n
+    errors: list = [None] * n
+    attempts = [0] * n
+    elapsed_ms = [0] * n
+    t0 = _time.time()
+
+    def _attempt(i: int) -> None:
+        attempts[i] += 1
+        try:
+            results[i] = run_one(specs[i])
+            errors[i] = None
+        except Exception as exc:  # noqa: BLE001 — recorded, never swallowed silently
+            results[i] = None
+            errors[i] = exc
+            logger.warning("[ImpactAnalyzer] Analysis pass %s failed (attempt %d): %s",
+                           specs[i].get("label"), attempts[i], _iru.safe_error_text(exc))
+        finally:
+            elapsed_ms[i] = int((_time.time() - t0) * 1000)
+
+    def _run_batch(indices: list) -> None:
+        if workers <= 1 or len(indices) <= 1:
+            for i in indices:
+                _attempt(i)
+            return
+        with ThreadPoolExecutor(max_workers=min(workers, len(indices))) as pool:
+            list(pool.map(_attempt, indices))
+
+    _run_batch(list(range(n)))
+
+    if retry_failed:
+        retryable = [i for i in range(n) if errors[i] is not None and _iru.is_retryable_error(errors[i])]
+        if retryable:
+            logger.warning("[ImpactAnalyzer] %d of %d analysis pass(es) failed with a retryable error — "
+                           "cooling off %ds, then retrying once.", len(retryable), n, cooloff_seconds)
+            if cooloff_seconds > 0:
+                _time.sleep(cooloff_seconds)
+            _run_batch(retryable)
+    return results, errors, attempts, elapsed_ms
+
+
+def _plan_excerpt_passes(provider: str, oracle_release: str, module_hint: str, release_text: str,
+                         hint_block: str, grounded_block: str, kb_block: str) -> dict:
+    """Split a release text that does not fit one call into token-budgeted
+    excerpts and build one analysis pass per excerpt (see core/impact_chunking).
+
+    Differences from the single-call prompt, all deliberate: no "Minimum N+
+    modules" demand (an excerpt must not be padded), a scope line telling the
+    model to rely on the excerpt rather than its training memory (N excerpts x
+    training-knowledge filler = N times the hallucination), and — on TPM-capped
+    providers — a smaller max_tokens and no hint / KB / grounded blocks (they
+    would eat the per-request ceiling; the first excerpt of any other provider
+    carries them)."""
+    tight = _ic.is_tight_tpm_provider(provider)
+    out_tokens = _ic.pass_output_tokens(provider, chunked=True)
+    system_prompt = _build_system_prompt(ORACLE_PILLAR_MASTER, include_minimums=False)
+    if module_hint and module_hint != "All":
+        module_context = (
+            f"\nPRIMARY FOCUS: {module_hint} pillar — report every {module_hint} change this excerpt "
+            f"evidences (sub-modules, configurations, integrations, regression areas), plus any other-pillar "
+            f"change it evidences. Base findings on the excerpt, not on memory."
+        )
+    else:
+        module_context = (
+            "\nSCOPE: ALL ORACLE FUSION PILLARS that the excerpt below covers. Base findings on the excerpt; "
+            "use training knowledge only to name Oracle modules correctly, never to add changes it does not mention."
+        )
+    # + the excerpt header wrapped around every chunk (~330 chars; 450 leaves slack)
+    overhead_chars = len(system_prompt) + len(_assemble_impact_user_prompt(
+        oracle_release, module_context, "", "", "", None, None, None, None)) + 450
+    budget = _ic.text_char_budget(provider, overhead_chars, out_tokens)
+    plan = _ic.plan_text_chunks(release_text, budget, _ic.max_chunks(), condense=_smart_truncate)
+    chunks = plan["chunks"]
+    n = len(chunks)
+    specs = []
+    for i, chunk in enumerate(chunks):
+        header = (
+            f"\nRELEASE NOTES EXCERPT {i + 1} of {n} (primary source — prioritise over training knowledge; "
+            f"this is one part of a larger document: report only what THIS excerpt evidences and do not "
+            f"repeat findings that belong to the other excerpts):\n---\n{chunk}\n---"
+        )
+        extras_ok = (i == 0 and not tight)
+        specs.append({
+            "label": f"excerpt {i + 1}/{n}", "kind": "text_chunk", "module_context": module_context,
+            "hint_block": hint_block if extras_ok else "",
+            "content_block": header + (grounded_block if extras_ok else ""),
+            "kb_block": kb_block if extras_ok else "",
+            "mins": (None, None, None, None), "system_prompt": system_prompt, "max_tokens": out_tokens,
+        })
+    logger.info("[ImpactAnalyzer] Release text %s chars exceeds one call's budget on %s — analysing in %d "
+                "excerpts (budget %s chars each%s)", f"{plan['total_chars']:,}", provider, n, f"{budget:,}",
+                ", tail condensed" if plan["condensed_tail"] else "")
+    return {"specs": specs, "coverage": {
+        "total_chars": plan["total_chars"], "chunk_count": n, "chunk_char_budget": budget,
+        "condensed_tail": plan["condensed_tail"], "condensed_chars_dropped": plan["condensed_chars_dropped"],
+        "mode": "excerpts",
+    }}
 
 
 def analyze_release_impact(
+    client,
+    provider: str,
+    model: str,
+    release_text: str,
+    params: dict,
+    kb_examples=None,
+    scope_provenance: Optional[dict] = None,
+    project_integration_rows: Optional[list] = None,
+) -> dict:
+    """Enterprise-grade Oracle Fusion release impact analysis (public entry).
+
+    Thin wrapper over _analyze_release_impact_inner that guarantees the
+    job-scoped LLM call trace is unbound from this worker thread on EVERY exit
+    path. The trace used to be unbound only at the very end of the success path,
+    so any exception (e.g. a failed analysis) left it bound to a reused
+    asyncio.to_thread worker and the next, unrelated LLM call on that thread
+    appended to a dead job's list.
+
+    Raises ImpactAnalysisError when no analysis pass produced usable output.
+    A result with ``analysis_complete`` False (some passes failed, or the model
+    returned nothing) is a PARTIAL / NOT-ASSESSED result, never an all-clear —
+    callers must not publish it as the project's assessment."""
+    from . import call_trace as _call_trace_mod
+    try:
+        return _analyze_release_impact_inner(
+            client, provider, model, release_text, params, kb_examples=kb_examples,
+            scope_provenance=scope_provenance, project_integration_rows=project_integration_rows,
+        )
+    finally:
+        _call_trace_mod.unbind_trace()
+
+
+def _analyze_release_impact_inner(
     client,
     provider: str,
     model: str,
@@ -2777,16 +3102,19 @@ def analyze_release_impact(
 
         # Quick scan for deprecation signals
         for line in scan_text.split("\n"):
-            if any(k in line.lower() for k in DEPRECATION_KEYWORDS):
+            if _mentions_deprecation(line.lower()):
                 clean = line.strip()[:120]
                 if clean:
                     deprecation_hints.append(clean)
         deprecation_hints = deprecation_hints[:8]
 
-        # Detect release themes from first section
-        if any(k in scan_lower for k in ["ai", "agent", "genai", "copilot"]):
+        # Detect release themes from first section. "ai" / "ux" are matched as
+        # whole words: the bare substring "ai" is inside "available", "maintain",
+        # "main", ... so every document was tagged "AI Expansion" and the model
+        # was told so in the prompt.
+        if re.search(r"\bai\b", scan_lower) or any(k in scan_lower for k in ["agent", "genai", "copilot"]):
             release_themes.append("AI Expansion")
-        if any(k in scan_lower for k in ["redwood", "vb studio", "ux"]):
+        if re.search(r"\bux\b", scan_lower) or any(k in scan_lower for k in ["redwood", "vb studio"]):
             release_themes.append("Redwood UX Transformation")
         if any(k in scan_lower for k in ["payment", "accounting", "financial", "ledger"]):
             release_themes.append("Financial Modernization")
@@ -2794,7 +3122,8 @@ def analyze_release_impact(
             release_themes.append("Process Automation")
 
     # ── Pass 1 content prep ─────────────────────────────────────────────────
-    truncated = _smart_truncate(release_text or "", max_chars=32_000)  # was 44000
+    release_text = release_text or ""
+    truncated = _smart_truncate(release_text, max_chars=32_000)  # was 44000
     has_content = bool(truncated and truncated.strip() and len(truncated.strip()) > 50)
 
     # Chunking (see _PILLAR_GROUPS above) only applies to the "All pillars"
@@ -2854,13 +3183,21 @@ def analyze_release_impact(
         # grounding, silently. Trigger ingestion now instead — bounded by
         # release_ingester's own per-source page cap, so this adds latency
         # only on a release's first-ever request, not every run.
+        # Skipped when the release already has a structured feature catalogue
+        # (data/release_features/{release}.json, built from the QC'd register):
+        # such a release never writes the crawl's ingestion-state record, so
+        # is_release_ingested() is False for it forever — every analysis would
+        # re-crawl docs.oracle.com for minutes, and the crawl's output could
+        # clobber the richer register-built catalogue.
         if _strict:
             try:
                 from core.copilot.ingestion.release_ingester import is_release_ingested
-                if not is_release_ingested(oracle_release.strip().upper()):
+                from core.release_whats_new import get_release_catalog as _catalog_for
+                _rel_code = oracle_release.strip().upper()
+                if not is_release_ingested(_rel_code) and not _catalog_for(_rel_code).get("available"):
                     from core.copilot.ingestion.scheduler import run_release_ingestion
                     logger.info("[ImpactAnalyzer] %s not yet ingested — triggering on-demand ingestion", oracle_release)
-                    run_release_ingestion(oracle_release.strip().upper())
+                    run_release_ingestion(_rel_code)
             except Exception as _ing_err:
                 logger.debug("[ImpactAnalyzer] On-demand ingestion skipped: %s", _ing_err)
         grounded_ctx = _kg_get_context(
@@ -2885,6 +3222,21 @@ def analyze_release_impact(
     kb_block = _build_impact_kb_context(kb_examples or [])
     system_prompt = _build_system_prompt(ORACLE_PILLAR_MASTER)
 
+    # ── Scale: does the release text fit ONE call? ───────────────────────────
+    # Anything up to the historical 32K-char budget (and, on TPM-capped
+    # providers, anything whose single request fits the ceiling) takes the
+    # unchanged single-call / pillar-group path below. A larger text used to be
+    # _smart_truncate'd to 32K — silently dropping ~80% of the 643-feature 26D
+    # catalogue — and on Groq/Cerebras even the truncated request was a
+    # guaranteed 413. It is now split into excerpts and every excerpt analysed.
+    _text_plan = None
+    if has_content and not _debate_active:
+        _fixed_overhead = len(system_prompt) + len(_assemble_impact_user_prompt(
+            oracle_release, module_context, hint_block, grounded_block, kb_block, 4, 2, 5, 3))
+        if _ic.needs_text_chunking(provider, len(release_text), _fixed_overhead):
+            _text_plan = _plan_excerpt_passes(
+                provider, oracle_release, module_hint, release_text, hint_block, grounded_block, kb_block)
+
     # ── Pass 1: Main LLM call(s) (debate-aware on the single-call path) ─────
     # When ENABLE_DEBATE_MODE=true, get_debate_caller returns a wrapper that:
     #   1. Calls all DEBATE_PROVIDERS in parallel
@@ -2894,60 +3246,117 @@ def analyze_release_impact(
     # or chunking is active (do_chunk already excludes debate — see above).
     _effective_call_ai = (
         get_debate_caller(call_ai, provider, model, "impact_analysis", max_tokens=6000)
-        if _DEBATE_AVAILABLE and not do_chunk else call_ai
+        if _DEBATE_AVAILABLE and not do_chunk and _text_plan is None else call_ai
     )
 
-    if do_chunk:
-        from concurrent.futures import ThreadPoolExecutor, as_completed
+    if _text_plan is not None:
+        pass_kind = "text_chunk"
+        specs = _text_plan["specs"]
+        workers = 1 if _ic.is_tight_tpm_provider(provider) else min(_ic.chunk_concurrency(), len(specs))
+    elif do_chunk:
+        pass_kind = "pillar_group"
         other_pillars_map = {
             i: [p for j, g in enumerate(_PILLAR_GROUPS) if j != i for p in g]
             for i in range(len(_PILLAR_GROUPS))
         }
-        import time as _time
-        chunk_results = [None] * len(_PILLAR_GROUPS)
-        _t_dispatch0 = _time.time()
-        with ThreadPoolExecutor(max_workers=len(_PILLAR_GROUPS)) as pool:
-            futures = {}
-            for i, group in enumerate(_PILLAR_GROUPS):
-                group_context = (
-                    f"\nPRIMARY FOCUS: {', '.join(group)} pillars ONLY — deep, comprehensive coverage "
-                    f"of all sub-modules, configurations, integrations, and regression areas within "
-                    f"these pillars. A separate pass covers {', '.join(other_pillars_map[i])} — do NOT "
-                    f"report findings for those pillars here, to avoid duplicate findings."
-                )
-                futures[pool.submit(
-                    _run_impact_pass, client, provider, model, oracle_release,
-                    group_context, hint_block, content_block, kb_block,
-                    min_modules=4, min_configs=2, min_regression=5, min_actions=3,
-                    system_prompt=system_prompt, effective_call_ai=_effective_call_ai,
-                    _trace_binding=(_llm_trace, _llm_trace_lock),
-                )] = i
-            for future in as_completed(futures):
-                i = futures[future]
-                try:
-                    chunk_results[i] = future.result()
-                    _pillar_group_trace.append({
-                        "group": _PILLAR_GROUPS[i], "ok": True,
-                        "modules_found": len((chunk_results[i] or {}).get("impacted_modules", [])),
-                        "elapsed_since_dispatch_ms": int((_time.time() - _t_dispatch0) * 1000),
-                    })
-                except Exception as e:
-                    logger.warning(f"[ImpactAnalyzer] Pillar group {_PILLAR_GROUPS[i]} failed: {e}. "
-                                    "Continuing with the other group's findings only.")
-                    chunk_results[i] = {}
-                    _pillar_group_trace.append({
-                        "group": _PILLAR_GROUPS[i], "ok": False,
-                        "error": str(e), "error_type": type(e).__name__,
-                        "elapsed_since_dispatch_ms": int((_time.time() - _t_dispatch0) * 1000),
-                    })
-        result = _merge_pillar_group_results(chunk_results, oracle_release)
+        specs = []
+        for i, group in enumerate(_PILLAR_GROUPS):
+            group_context = (
+                f"\nPRIMARY FOCUS: {', '.join(group)} pillars ONLY — deep, comprehensive coverage "
+                f"of all sub-modules, configurations, integrations, and regression areas within "
+                f"these pillars. A separate pass covers {', '.join(other_pillars_map[i])} — do NOT "
+                f"report findings for those pillars here, to avoid duplicate findings."
+            )
+            specs.append({
+                "label": list(group), "kind": "pillar_group", "module_context": group_context,
+                "hint_block": hint_block, "content_block": content_block, "kb_block": kb_block,
+                "mins": (4, 2, 5, 3), "system_prompt": system_prompt, "max_tokens": 6000,
+            })
+        workers = len(specs)
     else:
-        result = _run_impact_pass(
+        pass_kind = "single"
+        specs = [{
+            "label": module_hint or "All", "kind": "single", "module_context": module_context,
+            "hint_block": hint_block, "content_block": content_block, "kb_block": kb_block,
+            "mins": (8, 4, 10, 6), "system_prompt": system_prompt, "max_tokens": 6000,
+        }]
+        workers = 1
+
+    def _run_spec(spec: dict) -> dict:
+        min_modules, min_configs, min_regression, min_actions = spec["mins"]
+        return _run_impact_pass(
             client, provider, model, oracle_release,
-            module_context, hint_block, content_block, kb_block,
-            min_modules=8, min_configs=4, min_regression=10, min_actions=6,
-            system_prompt=system_prompt, effective_call_ai=_effective_call_ai,
+            spec["module_context"], spec["hint_block"], spec["content_block"], spec["kb_block"],
+            min_modules=min_modules, min_configs=min_configs,
+            min_regression=min_regression, min_actions=min_actions,
+            system_prompt=spec["system_prompt"], effective_call_ai=_effective_call_ai,
+            _trace_binding=(_llm_trace, _llm_trace_lock), max_tokens=spec["max_tokens"],
         )
+
+    pass_results, pass_errors, pass_attempts, pass_elapsed_ms = _dispatch_passes(
+        specs, _run_spec, workers, _ic.failed_chunk_cooloff_seconds(), retry_failed=True)
+
+    failed_idx = [i for i, r in enumerate(pass_results) if r is None]
+    failed_groups = []
+    for i, spec in enumerate(specs):
+        entry = {
+            "group": spec["label"], "kind": spec["kind"], "ok": pass_results[i] is not None,
+            "attempts": pass_attempts[i], "elapsed_since_dispatch_ms": pass_elapsed_ms[i],
+        }
+        if pass_results[i] is not None:
+            entry["modules_found"] = len((pass_results[i] or {}).get("impacted_modules") or [])
+        else:
+            entry["error"] = _iru.safe_error_text(pass_errors[i])
+            entry["error_type"] = type(pass_errors[i]).__name__
+            failed_groups.append({
+                "group": spec["label"], "kind": spec["kind"], "error_type": entry["error_type"],
+                "error": entry["error"], "reason": _iru.classify_llm_error(pass_errors[i])[1],
+            })
+        _pillar_group_trace.append(entry)
+
+    if len(failed_idx) == len(specs):
+        _first = pass_errors[failed_idx[0]]
+        _kind, _hint = _iru.classify_llm_error(_first)
+        raise ImpactAnalysisError(
+            f"Release impact analysis failed: all {len(specs)} analysis call(s) returned errors, so no "
+            f"findings were produced ({_hint}). First error: {type(_first).__name__}: "
+            f"{_iru.safe_error_text(_first, 400)}",
+            failed_groups=failed_groups, groups_total=len(specs),
+        )
+
+    analysis_notes: list = []
+    for i, raw_result in enumerate(pass_results):
+        if raw_result is None:
+            continue
+        pass_results[i], _notes = _iru.normalize_pass_result(raw_result)
+        analysis_notes.extend(_notes)
+
+    if pass_kind == "single":
+        result = pass_results[0]
+    elif pass_kind == "pillar_group":
+        result = _merge_pillar_group_results(pass_results, oracle_release)
+    else:
+        result = _ic.merge_pass_results(pass_results, oracle_release, dedupe=True, tag_excerpts=True)
+        result["text_coverage"] = _text_plan["coverage"]
+
+    groups_total = len(specs)
+    groups_succeeded = groups_total - len(failed_idx)
+    analysis_warnings: list = []
+    if failed_groups:
+        labels = ", ".join(
+            (", ".join(g["group"]) if isinstance(g["group"], list) else str(g["group"])) for g in failed_groups
+        )
+        analysis_warnings.append(
+            f"{len(failed_groups)} of {groups_total} analysis pass(es) failed ({labels}) — "
+            f"findings from those passes are missing, so this result is PARTIAL. "
+            f"{failed_groups[0]['error_type']}: {failed_groups[0]['reason']}."
+        )
+    if (result.get("text_coverage") or {}).get("condensed_tail"):
+        analysis_warnings.append(
+            "The release text was larger than the per-analysis excerpt cap; its final part was condensed "
+            "(AI / deprecation / breaking paragraphs kept) rather than analysed in full."
+        )
+    analysis_warnings.extend(analysis_notes)
 
     # Propagate detected release version if LLM missed it
     if not result.get("release_version") or result.get("release_version") == "Unknown":
@@ -2970,19 +3379,22 @@ def analyze_release_impact(
     actions      = result.get("recommended_actions", [])
 
     for mod in modules:
-        new_sev, justification = _apply_severity_rubric(mod, release_text)
+        new_sev, justification, basis = _apply_severity_rubric_detailed(mod, release_text)
         if new_sev != mod.get("severity"):
             logger.debug(f"Severity upgraded: {mod.get('module_name')} {mod.get('severity')} → {new_sev}")
         mod["severity"] = new_sev
         mod["severity_justification"] = justification
+        mod["severity_basis"] = basis  # "llm" | "forced:/upgraded:/downgraded:<rule>" (additive)
 
     for cfg in configs:
-        new_sev, justification = _apply_severity_rubric(cfg, release_text)
+        new_sev, justification, basis = _apply_severity_rubric_detailed(cfg, release_text)
         cfg["severity"] = new_sev
+        cfg["severity_basis"] = basis
 
     for intg in integrations:
-        new_sev, _ = _apply_severity_rubric(intg, release_text)
+        new_sev, _, basis = _apply_severity_rubric_detailed(intg, release_text)
         intg["severity"] = new_sev
+        intg["severity_basis"] = basis
 
     # ── Step 3b: Severity calibration check ─────────────────────────────────
     # BUG 3 FIX: Detect when LLM has assigned everything the same severity.
@@ -3001,6 +3413,21 @@ def analyze_release_impact(
     # ── Step 5: AI agent detection ───────────────────────────────────────────
     ai_capabilities = _detect_ai_capabilities(release_text, modules, oracle_release=oracle_release)
     result["ai_capabilities"] = ai_capabilities
+    if not ai_capabilities:
+        result["ai_detection_note"] = (
+            "No specific AI/agentic features were detected in the provided release notes. If this release "
+            "includes AI capabilities, they may be embedded in product-specific documentation that was not "
+            "included — review the Oracle Readiness portal directly."
+        )
+
+    # ── Step 5b: whole-run severity calibration ──────────────────────────────
+    # Moved up from after the evidence step: it used to run AFTER the regression
+    # areas and the "Address High Impact: X" actions had already been generated
+    # from the pre-calibration severities, so a module downgraded to Medium still
+    # had an Immediate "High Impact" action and a P1 regression area, and its
+    # risk score still counted the old severity. Force-locked verdicts
+    # (breaking / deprecated / AI) are never overridden.
+    _calibrate_inflated_severity(modules, ai_capabilities)
 
     # ── Step 6: Deprecation detection ───────────────────────────────────────
     deprecated_features = _detect_deprecations(release_text, integrations)
@@ -3142,30 +3569,8 @@ def analyze_release_impact(
         _grounded_catalog_by_module, project_id=params.get("project_id"),
     )
 
-    # ── Severity calibration: actively downgrade when everything is inflated ─────
-    # LLMs systematically over-rate. If ALL modules are High/Critical, downgrade
-    # non-breaking, non-opt-in ones to Medium so the signal stays meaningful.
-    total_mods = len(result.get("impacted_modules", []))
-    all_high = all(
-        m.get("severity", "High") in ("High", "Critical")
-        for m in result.get("impacted_modules", [])
-    )
-    if all_high and total_mods >= 3:
-        for m in result.get("impacted_modules", []):
-            is_breaking = (
-                m.get("change_type", "") in ("Breaking", "Removed") or
-                any("break" in str(kc).lower() for kc in m.get("key_changes", []))
-            )
-            has_opt_in = bool(m.get("opt_in_required", False) or m.get("opt_in_features"))
-            has_ai_cap = any(
-                cap.get("module", "") == m.get("module_name", "")
-                for cap in result.get("ai_capabilities", [])
-            )
-            sev = m.get("severity", "High")
-            if sev == "High" and not is_breaking and not has_opt_in and not has_ai_cap:
-                m["severity"] = "Medium"
-            elif sev == "Critical" and not is_breaking:
-                m["severity"] = "High"
+    # ── Step 12c: what to do first — stable severity / priority ordering ─────
+    _iru.order_result(result)
 
     # ── Step 13: Recalculate stats post-calibration so counts match output ───
     final_modules      = result.get("impacted_modules", [])
@@ -3174,6 +3579,29 @@ def analyze_release_impact(
     final_actions      = result.get("recommended_actions", [])
     final_configs      = result.get("impacted_configurations", [])
     all_findings       = final_modules + final_configs
+
+    # ── Analysis completeness (additive, never inferred from the findings) ───
+    # complete    every analysis pass returned and at least one finding exists
+    # partial     one or more passes failed — findings are missing, NOT "unaffected"
+    # no_findings every pass returned but the model produced no module / config /
+    #             integration at all — "not assessed", never "no impact"
+    if failed_groups:
+        analysis_status = "partial"
+    elif not (final_modules or final_configs or final_integrations):
+        analysis_status = "no_findings"
+        analysis_warnings.append(
+            "The model returned no impacted modules, configurations or integrations. Treat this result as "
+            "NOT ASSESSED — it is not evidence that nothing is impacted."
+        )
+    else:
+        analysis_status = "complete"
+    analysis_complete = analysis_status == "complete"
+    result["analysis_status"] = analysis_status
+    result["analysis_complete"] = analysis_complete
+    result["groups_total"] = groups_total
+    result["groups_succeeded"] = groups_succeeded
+    result["failed_groups"] = failed_groups
+    result["analysis_warnings"] = analysis_warnings
 
     high_c  = sum(1 for m in final_modules if m.get("severity") in ("High", "Critical"))
     med_c   = sum(1 for m in final_modules if m.get("severity") == "Medium")
@@ -3200,10 +3628,18 @@ def analyze_release_impact(
         # whenever no integration happened to carry that change_type.
         "breaking_changes":        sum(1 for i in all_findings + final_integrations
                                        if i.get("change_type") in ("Breaking", "Removed")),
-        "deprecated_items":        sum(1 for i in final_integrations
-                                       if i.get("change_type") == "Deprecated") +
-                                   len(result.get("deprecated_features", [])),
+        # deprecated_features already contains every Deprecated/Removed integration
+        # (_detect_deprecations folds them in first), so adding the integration
+        # count on top counted each of them twice.
+        "deprecated_items":        len(result.get("deprecated_features", [])),
         "ai_capabilities_count":   len(result.get("ai_capabilities", [])),
+        # Completeness (see Step 13 above) — read by run_impact_job and the UI so a
+        # partial / empty analysis can never present as an all-clear.
+        "analysis_status":         analysis_status,
+        "analysis_complete":       analysis_complete,
+        "groups_total":            groups_total,
+        "groups_failed":           len(failed_groups),
+        "analysis_warnings":       analysis_warnings,
         "opt_in_required_count":   len(result.get("opt_in_tracker", [])),
         "redwood_changes_count":   len(result.get("redwood_impacts", [])),
         # Phase 1 of the knowledge-layer plan (.claude/plans/crystalline-drifting-sloth.md):
@@ -3247,6 +3683,19 @@ def analyze_release_impact(
 
     result["risk_score"]    = risk_score   # satisfies validator requirement
     result["stats"]         = stats
+
+    # Multi-excerpt analyses: the model only ever saw one slice at a time, so a
+    # document/executive summary written by it describes that slice, not the
+    # release. Replace with a deterministic summary of the merged numbers and
+    # keep the per-excerpt summaries for reference (merge_pass_results).
+    if (result.get("text_coverage") or {}).get("mode") == "excerpts":
+        result["document_summary"] = (
+            f"Release notes analysed in {result['text_coverage']['chunk_count']} excerpts "
+            f"({result['text_coverage']['total_chars']:,} characters)."
+        )
+        result["executive_summary"] = _iru.build_deterministic_summary(result)
+    result["summary_lines"] = _iru.build_summary_lines(result)
+    result["next_steps"] = _iru.build_next_steps(result)
 
     logger.info(
         f"[ImpactAnalyzer] Analysis complete: {stats['total_impacted_modules']} modules, "

@@ -93,7 +93,7 @@ async def test_text_only_end_without_finish_is_failed():
     assert out["status"] == "FAILED"
 
 
-def test_openai_conversion_keeps_tool_round_trips():
+async def test_openai_conversion_keeps_tool_round_trips():  # async: pytest 9 rejects a sync test that uses the async autouse fixture
     msgs = [{"role": "user", "content": [{"type": "text", "text": "go"}]},
             {"role": "assistant", "content": [{"type": "text", "text": "reading"},
                                               {"type": "tool_use", "id": "c1", "name": "read_file", "input": {"path": "a"}}]},

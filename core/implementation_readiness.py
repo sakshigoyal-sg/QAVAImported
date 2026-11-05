@@ -18,6 +18,7 @@ from typing import Dict, List
 
 from core import config_testing, integration_readiness
 from core.config_platform import store
+from core.configuration_review import canon_value as canonical_value
 from core.verification_status import (BLOCKED, FAIL, NEEDS_MANUAL_VALIDATION, NOT_EXECUTED, PASS,
                                       process_readiness)
 
@@ -38,15 +39,28 @@ def build_report(project_id: int) -> Dict:
     by_state = defaultdict(int)
     for c in changes:
         by_state[c["state"]] += 1
-    configured_fields = defaultdict(set)  # (object, scope) -> fields verified
+    configured_fields = defaultdict(dict)  # object -> {field: the value a VERIFIED change set}
     for c in changes:
         if c["state"] == "VERIFIED":
             plan = c["plan"] or {}
-            for f in (plan.get("target") or {}):
-                configured_fields[(plan.get("object") or "Department").lower()].add(f.lower())
+            for f, v in (plan.get("target") or {}).items():
+                configured_fields[(plan.get("object") or "Department").lower()][f.lower()] = v
+
+    def _satisfied(r) -> bool:
+        """Configured AND verified means a verified change set this field to the value the
+        requirement asks for. Counting a requirement as done because the same field was touched
+        (to a different value) overstated readiness."""
+        done = configured_fields.get(r["target_object"].lower(), {})
+        field_key = r["target_field"].lower()
+        if field_key not in done:
+            return False
+        expected = r.get("expected_value")
+        if expected in (None, ""):
+            return True        # the requirement states no value: the field was configured and verified
+        return canonical_value(done[field_key]) == canonical_value(expected)
 
     config_reqs = [r for r in reqs if r["target_object"] and r["target_field"] and r["status"] != "outdated"]
-    configured = [r for r in config_reqs if r["target_field"].lower() in configured_fields.get(r["target_object"].lower(), set())]
+    configured = [r for r in config_reqs if _satisfied(r)]
     unconfigured = [r for r in config_reqs if r not in configured]
     fn_checks = [c for c in checks if c["check_type"] in ("functional", "regression", "e2e")]
 
@@ -179,32 +193,62 @@ def to_markdown(rep: Dict, project_name: str = "") -> str:
 
 def to_xlsx(rep: Dict) -> bytes:
     from openpyxl import Workbook
+    from openpyxl.styles import Alignment, Font, PatternFill
+    from openpyxl.utils import get_column_letter
+    from core.excel_safety import harden_workbook
+    from core.export_helpers import apply_print_setup, clean_cell, safe_sheet_title
+
+    head_fill = PatternFill("solid", fgColor="2F2F39")
+    head_font = Font(bold=True, color="FFFFFF")
+
+    def finish(ws, widths):
+        """Header styling, widths, wrapping, freeze panes and print setup for one sheet."""
+        for c in ws[1]:
+            c.fill, c.font = head_fill, head_font
+            c.alignment = Alignment(vertical="center", wrap_text=True)
+        for i, w in enumerate(widths, start=1):
+            ws.column_dimensions[get_column_letter(i)].width = w
+        for row in ws.iter_rows(min_row=2):
+            for c in row:
+                c.alignment = Alignment(vertical="top", wrap_text=True)
+        ws.freeze_panes = "A2"
+        apply_print_setup(ws, header_rows=1)
 
     wb = Workbook()
     ws = wb.active
     ws.title = "Overall"
     ws.append(["Measure", "Value"])
     for k, v in rep["overall"].items():
-        ws.append([k.replace("_", " "), str(v) if isinstance(v, dict) else v])
+        ws.append([k.replace("_", " ").capitalize(), clean_cell(str(v) if isinstance(v, dict) else v)])
+    finish(ws, [44, 40])
     ws2 = wb.create_sheet("Processes")
     ws2.append(["Process", "Configuration", "Functional testing", "Integration", "Security", "End to end"])
     for name, p in rep["processes"].items():
-        ws2.append([name, p["configuration"], p["functional_testing"], p["integration"], p["security"],
+        ws2.append([clean_cell(name), p["configuration"], p["functional_testing"], p["integration"], p["security"],
                     p["end_to_end_label"]])
+    finish(ws2, [46, 18, 20, 26, 14, 34])
     ws3 = wb.create_sheet("Outstanding")
     ws3.append(["#", "Action"])
     for i, a in enumerate(rep["outstanding_actions"], 1):
-        ws3.append([i, a])
+        ws3.append([i, clean_cell(a)])
+    finish(ws3, [6, 120])
     for key, rows in rep["traceability"].items():
-        sheet = wb.create_sheet(key[:31])
+        sheet = wb.create_sheet(safe_sheet_title(key))
         rows = rows if isinstance(rows, list) else []
         if rows and isinstance(rows[0], dict):
-            sheet.append(list(rows[0].keys()))
+            keys = list(rows[0].keys())
+            sheet.append(keys)
             for r in rows:
-                sheet.append([str(v) for v in r.values()])
+                sheet.append([clean_cell(str(r.get(k, ""))) for k in keys])
+            finish(sheet, [max(14, min(60, len(k) * 3)) for k in keys])
         else:
+            sheet.append(["Item"])
             for r in rows:
-                sheet.append([str(r)])
+                sheet.append([clean_cell(str(r))])
+            if not rows:
+                sheet.append(["None recorded."])
+            finish(sheet, [80])
+    harden_workbook(wb)
     buf = io.BytesIO()
     wb.save(buf)
     return buf.getvalue()

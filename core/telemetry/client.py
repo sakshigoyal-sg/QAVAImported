@@ -28,6 +28,21 @@ from typing import Optional
 
 logger = logging.getLogger(__name__)
 
+_seen_write_failures: set = set()
+
+
+def _log_write_failure(exc: Exception) -> None:
+    """Telemetry writes are best-effort and must never raise, but logging every failure
+    at DEBUG hid a constraint violation that discarded all job-completion events. The
+    first occurrence of each distinct failure is now a WARNING; repeats stay at DEBUG
+    so a persistently broken database cannot flood the log."""
+    key = f"{type(exc).__name__}: {exc}"
+    if key not in _seen_write_failures and len(_seen_write_failures) < 50:
+        _seen_write_failures.add(key)
+        logger.warning("Telemetry write failed (repeats of this error are logged at debug): %s", key)
+    else:
+        logger.debug("Telemetry write failed: %s", key)
+
 
 class _Span:
     """Mutable context for an in-progress telemetry span."""
@@ -129,7 +144,7 @@ class Telemetry:
             conn.commit()
             conn.close()
         except Exception as e:
-            logger.debug("Telemetry write failed: %s", e)
+            _log_write_failure(e)
 
     def _write_direct(self, event_type: str, job_type: str, project_id: str, user_id: int,
                       module: str, provider: str, model: str, duration_ms: int,
@@ -138,47 +153,58 @@ class Telemetry:
         try:
             from core.database import DB_PATH
             conn = sqlite3.connect(str(DB_PATH))
+            # cost_usd is NOT NULL (DEFAULT 0): an explicit None — which is what
+            # record_job_complete() passes, since a job-level event carries no LLM
+            # cost of its own (per-call cost is recorded by core/cost_tracker.py) —
+            # violated the constraint, and because every write here is best-effort
+            # the failure was swallowed: job-completion telemetry was never stored.
             conn.execute("""
                 INSERT INTO telemetry_events
                 (event_type, job_type, project_id, user_id, module, provider, model,
                  duration_ms, input_tokens, output_tokens, cost_usd, quality_score, error, created_at)
                 VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)
             """, (event_type, job_type, project_id, user_id, module, provider, model,
-                  duration_ms, input_tokens, output_tokens, cost_usd, quality_score, error, time.time()))
+                  duration_ms, input_tokens, output_tokens,
+                  0.0 if cost_usd is None else cost_usd,
+                  quality_score, error, time.time()))
             conn.commit()
             conn.close()
         except Exception as e:
-            logger.debug("Telemetry write failed: %s", e)
+            _log_write_failure(e)
 
     async def get_dashboard(self, days: int = 7, project_id: str = "") -> dict:
-        """Return telemetry summary for the dashboard API."""
+        """Return telemetry summary for the dashboard API.
+
+        Three aggregate queries on telemetry_events and one on job_history (this
+        used to be six and four, each a separate pass over the window). The
+        project filter now applies to the job_history counts too — before, a
+        project-scoped request mixed that project's LLM cost with every
+        project's job counts.
+        """
         import aiosqlite
-        from core.database import DB_PATH
+        from core.repository import DatabaseDomain, router as _repo
 
         cutoff = time.time() - (days * 86400)
         project_filter = "AND project_id = ?" if project_id else ""
         base_params = [cutoff] + ([project_id] if project_id else [])
 
-        async with aiosqlite.connect(DB_PATH) as conn:
+        async with _repo.connection(DatabaseDomain.SYSTEM) as conn:
             conn.row_factory = aiosqlite.Row
 
-            # LLM-level cost + tokens from telemetry_events (populated as spans are wired in)
+            # LLM-level totals from telemetry_events in a single pass
             async with conn.execute(
-                f"SELECT SUM(cost_usd), SUM(input_tokens), SUM(output_tokens) FROM telemetry_events WHERE created_at > ? {project_filter}",
+                "SELECT SUM(cost_usd), SUM(input_tokens), SUM(output_tokens), AVG(duration_ms), COUNT(*), "
+                "       SUM(CASE WHEN error IS NOT NULL THEN 1 ELSE 0 END) "
+                f"FROM telemetry_events WHERE created_at > ? {project_filter}",
                 base_params
             ) as c:
                 row = await c.fetchone()
                 total_cost       = round(row[0] or 0, 4)
                 total_input_tok  = int(row[1] or 0)
                 total_output_tok = int(row[2] or 0)
-
-            async with conn.execute(
-                f"SELECT AVG(duration_ms), COUNT(*) FROM telemetry_events WHERE created_at > ? {project_filter}",
-                base_params
-            ) as c:
-                row = await c.fetchone()
-                avg_latency_ms = int(row[0] or 0)
-                total_events   = int(row[1] or 0)
+                avg_latency_ms   = int(row[3] or 0)
+                total_events     = int(row[4] or 0)
+                tel_error_count  = int(row[5] or 0)
 
             async with conn.execute(
                 f"SELECT provider, SUM(cost_usd) as cost FROM telemetry_events WHERE created_at > ? {project_filter} GROUP BY provider ORDER BY cost DESC",
@@ -186,53 +212,42 @@ class Telemetry:
             ) as c:
                 cost_by_provider = {r["provider"]: round(r["cost"] or 0, 4) for r in await c.fetchall()}
 
+            # cost and quality per job_type share one grouped pass (cost is only
+            # reported for named job types; quality keeps the unnamed bucket, as before)
+            cost_by_telemetry: dict = {}
+            quality_by_telemetry: dict = {}
             async with conn.execute(
-                f"SELECT job_type, SUM(cost_usd) as cost FROM telemetry_events WHERE created_at > ? {project_filter} AND job_type != '' GROUP BY job_type ORDER BY cost DESC",
+                "SELECT job_type, SUM(cost_usd) AS cost, AVG(quality_score) AS avg_q "
+                f"FROM telemetry_events WHERE created_at > ? {project_filter} "
+                "GROUP BY job_type ORDER BY cost DESC",
                 base_params
             ) as c:
-                cost_by_telemetry = {r["job_type"]: round(r["cost"] or 0, 4) for r in await c.fetchall()}
+                for r in await c.fetchall():
+                    if r["job_type"] != "":
+                        cost_by_telemetry[r["job_type"]] = round(r["cost"] or 0, 4)
+                    if r["avg_q"] is not None:   # AVG ignores NULL quality scores
+                        quality_by_telemetry[r["job_type"]] = round(r["avg_q"], 3)
 
+            # Job counts and failure rate from job_history (the authoritative source).
+            # Config errors (invalid API key, rate limit) are excluded from the
+            # platform error rate, so they are counted in the same grouped pass.
+            job_project_filter = "AND project_id = ?" if project_id else ""
             async with conn.execute(
-                f"SELECT job_type, AVG(quality_score) as avg_q FROM telemetry_events WHERE created_at > ? {project_filter} AND quality_score IS NOT NULL GROUP BY job_type",
+                "SELECT job_type, COUNT(*) AS cnt, "
+                "       SUM(CASE WHEN status='complete' THEN 1 ELSE 0 END) AS done, "
+                "       SUM(CASE WHEN status='failed' THEN 1 ELSE 0 END) AS fails, "
+                "       SUM(CASE WHEN status='failed' "
+                "                 AND (error LIKE '%401%' OR error LIKE '%Invalid API%' OR error LIKE '%invalid_api_key%' "
+                "                      OR error LIKE '%429%' OR error LIKE '%Rate limit%' OR error LIKE '%rate_limit%' "
+                "                      OR error LIKE '%INVALID_ARGUMENT%' OR error LIKE '%invalid key%') "
+                "            THEN 1 ELSE 0 END) AS cfg_fails "
+                f"FROM job_history WHERE created_at > ? {job_project_filter} GROUP BY job_type",
                 base_params
-            ) as c:
-                quality_by_telemetry = {r["job_type"]: round(r["avg_q"] or 0, 3) for r in await c.fetchall()}
-
-            async with conn.execute(
-                f"SELECT COUNT(*) FROM telemetry_events WHERE created_at > ? {project_filter} AND error IS NOT NULL",
-                base_params
-            ) as c:
-                tel_error_count = (await c.fetchone())[0]
-
-            # Job counts and failure rate from job_history (the authoritative source)
-            async with conn.execute(
-                "SELECT job_type, COUNT(*) as cnt, SUM(CASE WHEN status='failed' THEN 1 ELSE 0 END) as fails "
-                "FROM job_history WHERE created_at > ? GROUP BY job_type",
-                [cutoff]
             ) as c:
                 job_rows = await c.fetchall()
-
-            async with conn.execute(
-                "SELECT COUNT(*) FROM job_history WHERE created_at > ? AND status='complete'",
-                [cutoff]
-            ) as c:
-                total_jobs = (await c.fetchone())[0]
-
-            async with conn.execute(
-                "SELECT COUNT(*) FROM job_history WHERE created_at > ? AND status='failed'",
-                [cutoff]
-            ) as c:
-                total_failed = (await c.fetchone())[0]
-
-            # Config errors (invalid API key, rate limit) excluded from platform error rate
-            async with conn.execute(
-                "SELECT COUNT(*) FROM job_history WHERE created_at > ? AND status='failed' "
-                "AND (error LIKE '%401%' OR error LIKE '%Invalid API%' OR error LIKE '%invalid_api_key%' "
-                "     OR error LIKE '%429%' OR error LIKE '%Rate limit%' OR error LIKE '%rate_limit%' "
-                "     OR error LIKE '%INVALID_ARGUMENT%' OR error LIKE '%invalid key%')",
-                [cutoff]
-            ) as c:
-                config_errors = (await c.fetchone())[0]
+            total_jobs    = sum(int(r["done"] or 0) for r in job_rows)
+            total_failed  = sum(int(r["fails"] or 0) for r in job_rows)
+            config_errors = sum(int(r["cfg_fails"] or 0) for r in job_rows)
 
         # Build unified by_feature from job_history counts + telemetry cost/quality
         by_feature = {}

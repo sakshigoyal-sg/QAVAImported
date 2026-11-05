@@ -54,6 +54,19 @@ def _rank(level: str) -> int:
         return -1  # unknown level ranks below L0 — never satisfies any floor check
 
 
+def _approval_expired(expires_at: Any) -> bool:
+    """True when an environment profile's approval has lapsed. No expiry recorded
+    means "does not lapse" (unchanged), but a value that is not a number counts as
+    lapsed: the approve route stores whatever JSON the caller sent, and a string
+    here used to raise TypeError (a 500) instead of failing closed."""
+    if not expires_at:
+        return False
+    try:
+        return time.time() > float(expires_at)
+    except (TypeError, ValueError):
+        return True
+
+
 def deployment_ceiling(fusion_execution_enabled: bool) -> str:
     """ENABLE_FUSION_EXECUTION mapped onto the L0-L4 scale — see module
     docstring for why off maps to L2 (below the L3 threshold real browser
@@ -80,8 +93,7 @@ def authorize_execution(
     if not environment_profile.get("is_active"):
         return ValidationResult(ok=False, reason="environment profile is inactive")
 
-    expires_at = environment_profile.get("approval_expires_at")
-    if expires_at and time.time() > expires_at:
+    if _approval_expired(environment_profile.get("approval_expires_at")):
         return ValidationResult(ok=False, reason="environment profile's approval has expired")
 
     allowed_classes = environment_profile.get("allowed_action_classes") or []
@@ -141,8 +153,7 @@ def authorize_config_action(environment_profile: Dict[str, Any], connection: Opt
         return ValidationResult(ok=False, reason="environment profile is inactive")
     if not environment_profile.get("approval_owner_id"):
         return ValidationResult(ok=False, reason="environment profile has not been approved")
-    expires_at = environment_profile.get("approval_expires_at")
-    if expires_at and time.time() > expires_at:
+    if _approval_expired(environment_profile.get("approval_expires_at")):
         return ValidationResult(ok=False, reason="environment profile's approval has expired")
     level = environment_profile.get("capability_level", "L0")
     floor = CONFIG_ACTION_FLOORS[action_class]

@@ -4,7 +4,9 @@ Impact Output Builder — Generates Excel and JSON reports for Release Impact An
 """
 
 import json
+import math
 import os
+import re
 from datetime import datetime
 from pathlib import Path
 
@@ -14,8 +16,64 @@ from .output_builder import (
     ORACLE_PINK_ALT, ORACLE_BLUE_ALT, INFOBEANS,
     _today_str, _now_iso, _safe,
 )
+from .excel_safety import harden_workbook
+
+
+def _file_part(value, default: str = "All") -> str:
+    """Filename-safe fragment of a user-supplied release / module value. The
+    module field is free text (Form(default="All")); a value such as "AP/AR"
+    or "..\\x" used to be interpolated straight into the output filename, making
+    open() fail with ENOENT *after* the LLM spend, or write outside output_dir."""
+    cleaned = re.sub(r"[^A-Za-z0-9._-]+", "-", str(value if value not in (None, "") else default)).strip("-._")
+    return (cleaned or default)[:40]
+
+
+def _autosize_rows(ws, first_row: int = 2, min_height: float = 30.0, max_height: float = 300.0,
+                   line_height: float = 12.5) -> None:
+    """Row heights from the wrapped length of the longest cell. The sheets used a
+    fixed 40/45pt height whatever the text, so a 3-sentence impact description in a
+    50-wide column was cut off at ~3 lines and readable only by resizing rows."""
+    widths = {letter: (dim.width or 10) for letter, dim in ws.column_dimensions.items()}
+    merged_rows = {r for rng in ws.merged_cells.ranges for r in range(rng.min_row, rng.max_row + 1)}
+    for row in ws.iter_rows(min_row=first_row):
+        if not row or row[0].row in merged_rows:
+            continue
+        lines = 1
+        for cell in row:
+            if cell.value is None:
+                continue
+            per_line = max(1, int(widths.get(cell.column_letter, 10) * 1.15))
+            needed = sum(max(1, math.ceil(len(part) / per_line)) for part in str(cell.value).split("\n"))
+            lines = max(lines, needed)
+        ws.row_dimensions[row[0].row].height = min(max_height, max(min_height, lines * line_height + 4))
+
+
+def _add_filter(ws, ncols: int) -> None:
+    """Header-row filter over the data block (skipped for the one-row 'nothing
+    found' placeholder, which is a merged cell)."""
+    if ws.max_row >= 2 and not ws.merged_cells.ranges:
+        from openpyxl.utils import get_column_letter
+        ws.auto_filter.ref = f"A1:{get_column_letter(ncols)}{ws.max_row}"
+
+
+_AI_SOURCE_LABELS = {
+    "llm_flag": "Flagged by the model",
+    "llm_text": "AI keywords in a finding",
+    "release_text_scan": "Found in your release text",
+    "known_agent_registry": "QAVA known-agent registry",
+    "discovered_agents_file": "Ingested-agents file",
+}
+
+
+def _ai_source_label(ai: dict) -> str:
+    label = _AI_SOURCE_LABELS.get(ai.get("detection_source", ""), "")
+    if ai.get("detection_source") in ("known_agent_registry", "discovered_agents_file") \
+            and ai.get("mentioned_in_release_text") is False:
+        label += " — not named in your release text"
+    return label or "—"
 
 SEVERITY_COLORS = {
+    "Critical": ("7F1D1D", "FFFFFF"),  # dark red (the model may rate above High)
     "High":   ("C50034", "FFFFFF"),  # red bg, white text
     "Medium": ("E8520A", "FFFFFF"),  # orange bg, white text
     "Low":    ("1A7A3C", "FFFFFF"),  # green bg, white text
@@ -132,9 +190,9 @@ def build_impact_excel(analysis: dict, params: dict, job_id: str, output_dir: st
         cell = ws.cell(row=2, column=1, value=message)
         cell.fill = PatternFill("solid", fgColor="F9F9F9")
         cell.font = Font(italic=True, size=9, color="888888")
-        cell.alignment = Alignment(horizontal="center", vertical="center")
+        cell.alignment = Alignment(horizontal="center", vertical="center", wrap_text=True)
         cell.border = thin
-        ws.row_dimensions[2].height = 28
+        ws.row_dimensions[2].height = 28 if len(message) < 160 else 44
 
     stats = analysis.get("stats", {})
     modules = analysis.get("impacted_modules", [])
@@ -195,6 +253,24 @@ def build_impact_excel(analysis: dict, params: dict, job_id: str, output_dir: st
     risk_cell.font = Font(bold=True, size=16, color="FFFFFF")
     risk_cell.alignment = Alignment(horizontal="center", vertical="center")
     ws1.row_dimensions[4].height = 36
+
+    # Analysis-completeness banner (row 5 is otherwise blank). A partial or
+    # empty analysis must never read as an all-clear: when passes failed or the
+    # model returned nothing, say so in red directly under the risk level.
+    analysis_status = analysis.get("analysis_status", "complete")
+    analysis_complete = analysis.get("analysis_complete", True) is not False and analysis_status == "complete"
+    if not analysis_complete:
+        ws1.merge_cells("A5:G5")
+        pc = ws1["A5"]
+        warnings_text = " ".join(analysis.get("analysis_warnings") or [])
+        pc.value = (
+            ("⚠ PARTIAL ANALYSIS — " if analysis_status == "partial" else "⚠ NOT ASSESSED — ")
+            + (warnings_text or "The analysis did not complete; do not treat missing findings as 'not impacted'.")
+        )
+        pc.fill = PatternFill("solid", fgColor="B45309")
+        pc.font = Font(bold=True, size=10, color="FFFFFF")
+        pc.alignment = Alignment(horizontal="center", vertical="center", wrap_text=True)
+        ws1.row_dimensions[5].height = 44
 
     # Stats cards (row 6 labels, row 7 values)
     stat_data = [
@@ -327,8 +403,12 @@ def build_impact_excel(analysis: dict, params: dict, job_id: str, output_dir: st
                     dat(cell, fill=row_fill)
             ws_bc.row_dimensions[row_idx].height = 45
     else:
-        empty_row(ws_bc, len(bc_headers), "No breaking changes identified for this release. ✓")
-        ws_bc.cell(row=2, column=1).font = Font(italic=True, size=9, color="1A7A3C")
+        # A tick only when the analysis actually completed — after a partial /
+        # empty analysis "none identified" is not evidence of none.
+        empty_row(ws_bc, len(bc_headers),
+                  "No breaking changes identified for this release. ✓" if analysis_complete
+                  else "None identified in the analysed content — analysis was incomplete (see Executive Summary).")
+        ws_bc.cell(row=2, column=1).font = Font(italic=True, size=9, color="1A7A3C" if analysis_complete else "B45309")
 
     # ════════════════════════════════════════════════════════
     # SHEET 3: Impacted Modules
@@ -599,8 +679,8 @@ def build_impact_excel(analysis: dict, params: dict, job_id: str, output_dir: st
     ws_ai.sheet_properties.tabColor = "7C3AED"  # purple tab
 
     ai_headers = ["Agent / Feature", "Module", "Enablement", "Config Required",
-                  "Automation Conflict", "Risk Level", "Source Citation", "Evidence"]
-    ai_widths = {1: 30, 2: 20, 3: 18, 4: 40, 5: 45, 6: 12, 7: 50, 8: 14}
+                  "Automation Conflict", "Risk Level", "Source Citation", "Evidence", "Detected By"]
+    ai_widths = {1: 30, 2: 20, 3: 18, 4: 40, 5: 45, 6: 12, 7: 50, 8: 14, 9: 30}
     ai_evidence_col = 8
     purple_fill = PatternFill("solid", fgColor="7C3AED")
     for col_idx, h in enumerate(ai_headers, 1):
@@ -622,6 +702,7 @@ def build_impact_excel(analysis: dict, params: dict, job_id: str, output_dir: st
                 risk,
                 ai.get("source_citation", "Inferred — verify against Oracle docs"),
                 tier,
+                _ai_source_label(ai),
             ]
             for col_idx, val in enumerate(row_data, 1):
                 cell = ws_ai.cell(row=row_idx, column=col_idx, value=val)
@@ -639,7 +720,8 @@ def build_impact_excel(analysis: dict, params: dict, job_id: str, output_dir: st
                     dat(cell, fill=row_fill)
             ws_ai.row_dimensions[row_idx].height = 40
     else:
-        empty_row(ws_ai, len(ai_headers), "No AI/agentic features detected in this release.")
+        empty_row(ws_ai, len(ai_headers),
+                  analysis.get("ai_detection_note") or "No AI/agentic features detected in this release.")
 
     # ════════════════════════════════════════════════════════
     # SHEET 8: Opt-In Tracker
@@ -819,11 +901,61 @@ def build_impact_excel(analysis: dict, params: dict, job_id: str, output_dir: st
         vc.alignment = Alignment(horizontal="center", vertical="center")
         vc.border = thin
 
+    # Key points + "what to do next" (rows 15+ of the Executive Summary): plain
+    # sentences read back from the finished result, ordered by what matters most.
+    kp_row = 15
+    summary_lines = analysis.get("summary_lines") or []
+    next_steps = analysis.get("next_steps") or []
+    if summary_lines:
+        kp_label = ws1.cell(row=kp_row, column=1, value="Key Points")
+        kp_label.fill = gray_fill
+        kp_label.font = Font(bold=True, size=9)
+        kp_label.border = thin
+        kp_label.alignment = Alignment(horizontal="left", vertical="top")
+        ws1.merge_cells(start_row=kp_row, start_column=2, end_row=kp_row, end_column=7)
+        kp_cell = ws1.cell(row=kp_row, column=2, value="\n".join(f"• {line}" for line in summary_lines))
+        kp_cell.font = Font(size=9)
+        kp_cell.alignment = Alignment(horizontal="left", vertical="top", wrap_text=True)
+        kp_cell.border = thin
+        ws1.row_dimensions[kp_row].height = min(300, 16 + 14 * sum(max(1, math.ceil(len(s) / 125)) for s in summary_lines))
+        kp_row += 1
+    if next_steps:
+        ns_label = ws1.cell(row=kp_row, column=1, value="What To Do Next")
+        ns_label.fill = gray_fill
+        ns_label.font = Font(bold=True, size=9)
+        ns_label.border = thin
+        ns_label.alignment = Alignment(horizontal="left", vertical="top")
+        ws1.merge_cells(start_row=kp_row, start_column=2, end_row=kp_row, end_column=7)
+        lines = []
+        for step in next_steps:
+            owner = f" — {step['owner_role']}" if step.get("owner_role") else ""
+            lines.append(f"{step.get('order')}. [{step.get('priority', '')}] {step.get('title', '')}{owner}")
+        ns_cell = ws1.cell(row=kp_row, column=2, value="\n".join(lines))
+        ns_cell.font = Font(size=9)
+        ns_cell.alignment = Alignment(horizontal="left", vertical="top", wrap_text=True)
+        ns_cell.border = thin
+        ws1.row_dimensions[kp_row].height = min(300, 16 + 14 * sum(max(1, math.ceil(len(s) / 125)) for s in lines))
+
+    # Usability pass over the data sheets: wrapped-text row heights, header filters,
+    # and print setup (landscape, one page wide, header row repeated) — the sheets
+    # are 8-9 columns wide and used to print across several pages sideways.
+    for ws_ in (ws_bc, ws2, ws3, ws4, ws5, ws6, ws_ai, ws_oi, ws_rw, ws_cg):
+        _autosize_rows(ws_)
+        _add_filter(ws_, ws_.max_column)
+        ws_.print_title_rows = "1:1"
+    from openpyxl.worksheet.properties import PageSetupProperties
+    for ws_ in wb.worksheets:
+        ws_.page_setup.orientation = "landscape"
+        ws_.page_setup.fitToWidth = 1
+        ws_.page_setup.fitToHeight = 0
+        ws_.sheet_properties.pageSetUpPr = PageSetupProperties(fitToPage=True)
+
     # Save
     os.makedirs(output_dir, exist_ok=True)
     timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-    filename = f"ReleaseImpact_{release}_{module_hint}_{timestamp}.xlsx"
+    filename = f"ReleaseImpact_{_file_part(release, '26A')}_{_file_part(module_hint)}_{timestamp}.xlsx"
     filepath = os.path.join(output_dir, filename)
+    harden_workbook(wb)  # neutralise any LLM/user text that Excel would parse as a formula
     wb.save(filepath)
     return filepath
 
@@ -849,7 +981,7 @@ def build_impact_json(analysis: dict, params: dict, output_dir: str, elapsed_sec
     timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
     release = params.get("oracle_release", "26A")
     module_hint = params.get("module", "All")
-    filename = f"ReleaseImpact_{release}_{module_hint}_{timestamp}.json"
+    filename = f"ReleaseImpact_{_file_part(release, '26A')}_{_file_part(module_hint)}_{timestamp}.json"
     filepath = os.path.join(output_dir, filename)
     with open(filepath, "w", encoding="utf-8") as f:
         json.dump(output, f, indent=2, ensure_ascii=False)
@@ -984,6 +1116,28 @@ def build_impact_word(analysis: dict, params: dict, job_id: str, output_dir: str
     if exec_summary:
         doc.add_paragraph()
         _para(exec_summary, size=9.5)
+
+    # Completeness first: a partial / empty analysis must not read as an all-clear.
+    if analysis.get("analysis_status", "complete") != "complete":
+        doc.add_paragraph()
+        _para(
+            ("PARTIAL ANALYSIS — " if analysis.get("analysis_status") == "partial" else "NOT ASSESSED — ")
+            + (" ".join(analysis.get("analysis_warnings") or []) or "The analysis did not complete."),
+            bold=True, color=RED, size=10,
+        )
+    summary_lines = analysis.get("summary_lines") or []
+    if summary_lines:
+        doc.add_paragraph()
+        _heading("Key Points", level=3)
+        for line in summary_lines:
+            _para(f"• {line}", size=9.5, indent=0.15)
+    next_steps = analysis.get("next_steps") or []
+    if next_steps:
+        _heading("What To Do Next", level=3)
+        for step in next_steps:
+            owner = f" — {step['owner_role']}" if step.get("owner_role") else ""
+            _para(f"{step.get('order')}. [{step.get('priority', '')}] {step.get('title', '')}{owner}",
+                  size=9.5, indent=0.15)
 
     # ── Impacted Modules ──
     if modules:
@@ -1146,7 +1300,7 @@ def build_impact_word(analysis: dict, params: dict, job_id: str, output_dir: str
     # ── Save ──
     os.makedirs(output_dir, exist_ok=True)
     timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-    filename = f"ReleaseImpact_{release}_{module_hint}_{timestamp}.docx"
+    filename = f"ReleaseImpact_{_file_part(release, '26A')}_{_file_part(module_hint)}_{timestamp}.docx"
     filepath = os.path.join(output_dir, filename)
     doc.save(filepath)
     return filepath

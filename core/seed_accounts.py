@@ -147,9 +147,19 @@ async def ensure_core_accounts() -> None:
     from core.database import create_user_with_role, ensure_organization
 
     org_ids: dict = {}  # org_name -> id, resolved once, reused across accounts
+    production = os.environ.get("ENV", "development").strip().lower() == "production"
     for acct in CORE_ACCOUNTS:
         try:
-            password = os.environ.get(acct["password_env"], "").strip() or acct["default_password"]
+            env_password = os.environ.get(acct["password_env"], "").strip()
+            if production and not env_password:
+                # The literal default passwords below are committed to git. In production
+                # they must never become (or be reset to be) a live credential for a
+                # super_admin: skip the account and keep whatever password it already has.
+                logger.error("[seed_accounts] ENV=production and %s is not set: NOT provisioning %s "
+                             "with the committed default password. Set %s to create or rotate it.",
+                             acct["password_env"], acct["email"], acct["password_env"])
+                continue
+            password = env_password or acct["default_password"]
             hashed = await asyncio.to_thread(hash_password, password)
             org_name = acct.get("org_name", "").strip()
             org_id = None

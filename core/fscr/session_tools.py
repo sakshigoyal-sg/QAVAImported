@@ -232,6 +232,52 @@ def _flag_names(args: List[str]) -> List[str]:
     return [a.split("=", 1)[0] for a in args if a.startswith("--")]
 
 
+_FALSY = {"false", "0", "no", "off", "none"}
+
+
+def _is_short_option(a: str) -> bool:
+    """-x / -xVALUE, but not '-' (stdin), '--' or a negative number."""
+    return len(a) > 1 and a[0] == "-" and a[1] != "-" and not a[1:].replace(".", "", 1).isdigit()
+
+
+def _classification_flags(spec: dict, classes: dict) -> Set[str]:
+    """Every flag whose exact spelling decides how a call is classified or whether
+    it is allowed at all, for this script."""
+    out = set(classes.get("global_deny_flags") or []) | {"--properties"}
+    out |= set(spec.get("side_effect_if_flags") or []) | set(spec.get("preview_if_flags") or [])
+    if spec.get("side_effect_if_method"):
+        out.add("--method")
+    return out
+
+
+def _refuse_evasive_arguments(spec: dict, args: List[str], classes: dict) -> None:
+    """The classifier matches flag names by exact spelling, but the FSCR scripts are
+    argparse programs, and argparse also accepts: any unambiguous PREFIX of a long
+    option (--approve-up for --approve-upload), a --no- negation of a boolean option
+    (--no-dry-run), and any short alias (-X for --method). Each of those would reach
+    the same behaviour while slipping past an exact-name check, so a session that
+    uses them is refused instead of run. Applied to the scripts that have
+    classification rules."""
+    sensitive = _classification_flags(spec, classes)
+    ruled = bool(spec.get("side_effect_if_flags") or spec.get("preview_if_flags")
+                 or spec.get("side_effect_if_method") or spec.get("side_effect_if_subcommand"))
+    for a in args:
+        if a == "--":
+            continue
+        if ruled and _is_short_option(a):
+            raise ToolRefused(f"short option {a!r} is not allowed for this script; use the full --long-option name")
+        if not a.startswith("--"):
+            continue
+        name = a.split("=", 1)[0]
+        bare = name[5:] if name.startswith("--no-") else None
+        for s in sensitive:
+            if name == s:
+                continue
+            if s.startswith(name) or (bare is not None and (s == "--" + bare or s.startswith("--" + bare))):
+                raise ToolRefused(f"{name!r} is an abbreviation or negation of {s!r}; "
+                                  "use the exact long option name, spelled in full")
+
+
 def classify(script_rel: str, args: List[str], classes: dict) -> (str, str):
     """Return (class, operation). Unlisted scripts are side_effect."""
     spec = (classes.get("scripts") or {}).get(script_rel)
@@ -242,10 +288,13 @@ def classify(script_rel: str, args: List[str], classes: dict) -> (str, str):
     flags = set(_flag_names(args))
     if flags & set(spec.get("side_effect_if_flags") or []):
         cls = "side_effect"
+    # ANY positional token, not just the first: argparse accepts the sub-command after
+    # a value-taking global option, and then positional[0] is that option's value.
     positional = [a for a in args if not a.startswith("-")]
-    if positional and positional[0] in (spec.get("side_effect_if_subcommand") or []):
+    subcommands = set(spec.get("side_effect_if_subcommand") or [])
+    if subcommands and any(p in subcommands for p in positional):
         cls = "side_effect"
-    methods = spec.get("side_effect_if_method") or []
+    methods = {m.upper() for m in (spec.get("side_effect_if_method") or [])}
     if methods:
         method = "GET"
         for i, a in enumerate(args):
@@ -255,8 +304,20 @@ def classify(script_rel: str, args: List[str], classes: dict) -> (str, str):
                 method = a.split("=", 1)[1]
         if method.upper() in methods:
             cls = "side_effect"
-    if cls == "side_effect" and flags & set(spec.get("preview_if_flags") or []):
-        cls = "preview"
+        # A write verb anywhere else on the command line (e.g. behind an alias the
+        # parser above does not know) is treated the same way.
+        for a in args:
+            v = a.split("=", 1)[1] if (a.startswith("--") and "=" in a) else a
+            if v.upper() in methods:
+                cls = "side_effect"
+    # --dry-run style demotion only counts when the flag is given bare and not
+    # switched off (--dry-run=false, --dry-run false).
+    demoting = set(spec.get("preview_if_flags") or [])
+    if cls == "side_effect" and demoting:
+        for i, a in enumerate(args):
+            if a in demoting and not (i + 1 < len(args) and args[i + 1].lower() in _FALSY):
+                cls = "preview"
+                break
     return cls, op
 
 
@@ -290,8 +351,19 @@ def _validate_args(ctx: SessionContext, args: List[str]) -> Dict[str, str]:
         if p.is_absolute() and not p.parent.exists():
             continue  # a Fusion resource path such as /hcmRestApi/..., not a file
         p = (p if p.is_absolute() else ws / p).resolve()
-        if p != ws and ws not in p.parents and ctx.fscr_root.resolve() not in p.parents:
+        root = ctx.fscr_root.resolve()
+        if p != ws and ws not in p.parents and root not in p.parents:
             raise ToolRefused(f"path argument outside the workspace: {value}")
+        if ws not in p.parents and p != ws:
+            # Inside the FSCR checkout but outside this project's workspace: acceptable only
+            # as an existing INPUT (a template, a schema). A path that does not exist yet
+            # would be an output file created in the shared checkout, and a skill manifest
+            # or the router must never be a script argument at all.
+            rel_parts = p.relative_to(root).parts if p != root else ()
+            if not p.exists():
+                raise ToolRefused(f"path argument outside the workspace must already exist: {value}")
+            if p.name == "SKILL.md" or (rel_parts and rel_parts[0] in ("router", ".git")):
+                raise ToolRefused(f"skill manifests, the router and git data cannot be script arguments: {value}")
         if p.is_file() and ws in p.parents:
             hashes[p.relative_to(ws).as_posix()] = hashlib.sha256(p.read_bytes()).hexdigest()
     return hashes
@@ -347,6 +419,7 @@ def run_script(ctx: SessionContext, script: str, args: Optional[List[str]] = Non
     owner = _owning_skill_dir(ctx, p)
     if not ctx.router_loaded or owner is None or owner not in ctx.loaded_skill_dirs:
         raise ToolRefused(f"{rel} does not belong to a skill loaded in this session")
+    _refuse_evasive_arguments((ctx.script_classes.get("scripts") or {}).get(rel) or {}, args, ctx.script_classes)
     file_hashes = _validate_args(ctx, args)
     cls, op = classify(rel, args, ctx.script_classes)
     if cls == "side_effect":
@@ -376,6 +449,8 @@ def run_approved_command(ctx: SessionContext, cmd: PendingCommand) -> dict:
     p = _script_path(ctx, cmd.script)
     if _argv_sha(cmd.script, cmd.args) != cmd.argv_sha256:
         raise ToolRefused("command does not match its approved hash")
+    _refuse_evasive_arguments((ctx.script_classes.get("scripts") or {}).get(cmd.script) or {}, cmd.args,
+                              ctx.script_classes)
     current = _validate_args(ctx, cmd.args)
     for rel, sha in cmd.workspace_files.items():
         if current.get(rel) != sha:

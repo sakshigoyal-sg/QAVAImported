@@ -31,9 +31,19 @@ _SENSITIVE_KEYS = frozenset({
 # match on "password" below already covers it, same as every other *_PASSWORD-
 # shaped key in this codebase.
 _API_KEY_RE = re.compile(
-    r"(sk-ant-api|sk-ant-|gsk_|sk-or-v1-|AIza)\S+",
+    r"(sk-ant-api|sk-ant-|gsk_|sk-or-v1-|sk-proj-|csk-|AIza)\S+",
     re.IGNORECASE,
 )
+# An Authorization header embedded in a client library's error text, whatever the
+# provider's key shape (same idea as app.py's _AUTH_HEADER_RE).
+_AUTH_HEADER_RE = re.compile(
+    r"(authorization[\"']?\s*[:=]\s*[\"']?)(bearer|basic|token)\s+[^\s\"',)}]+",
+    re.IGNORECASE,
+)
+
+
+def _redact_text(text: str) -> str:
+    return _AUTH_HEADER_RE.sub(r"\1\2 [REDACTED]", _API_KEY_RE.sub("[REDACTED]", text))
 
 
 def _redact(value: Any) -> Any:
@@ -47,7 +57,7 @@ def _redact(value: Any) -> Any:
     if isinstance(value, list):
         return [_redact(v) for v in value]
     if isinstance(value, str):
-        return _API_KEY_RE.sub("[REDACTED]", value)
+        return _redact_text(value)
     return value
 
 
@@ -71,7 +81,9 @@ class _JsonFormatter(logging.Formatter):
                 payload[key] = val
 
         if record.exc_info:
-            payload["exc"] = self.formatException(record.exc_info)
+            # redacted like the message: a provider SDK's exception text routinely
+            # embeds the key / Authorization header it was called with
+            payload["exc"] = _redact(self.formatException(record.exc_info))
 
         return json.dumps(payload, ensure_ascii=False)
 
@@ -80,6 +92,15 @@ class _JsonFormatter(logging.Formatter):
 
 _DEV_FORMAT = "%(asctime)s [%(levelname)s] %(name)s — %(message)s"
 _DEV_DATE   = "%Y-%m-%d %H:%M:%S"
+
+
+class _DevFormatter(logging.Formatter):
+    """The development format, with provider keys / Authorization headers masked.
+    Only the JSON (production) formatter redacted before, but start_server.sh runs
+    the portal in development mode and appends everything to app.log on disk."""
+
+    def format(self, record: logging.LogRecord) -> str:
+        return _redact_text(super().format(record))
 
 
 # ── Public configuration function ─────────────────────────────────────────────
@@ -106,7 +127,7 @@ def configure_logging(level: str | None = None) -> None:
     if env == "production":
         handler.setFormatter(_JsonFormatter())
     else:
-        handler.setFormatter(logging.Formatter(_DEV_FORMAT, datefmt=_DEV_DATE))
+        handler.setFormatter(_DevFormatter(_DEV_FORMAT, datefmt=_DEV_DATE))
 
     root.addHandler(handler)
 

@@ -39,7 +39,10 @@ def list_releases() -> list:
     return sorted((d for d in os.listdir(DATA_ROOT) if _RELEASE_RX.match(d)), reverse=True)
 
 
-@lru_cache(maxsize=4)
+# One release = changes.json + 5 detail shards (+ the id index below), so the old
+# maxsize=4 could never hold a release's working set: browsing change pages across
+# shards evicted and re-parsed a 1-1.5 MB shard on nearly every request.
+@lru_cache(maxsize=16)
 def _load_json(path: str, mtime: float) -> Any:
     with open(path, encoding="utf-8") as f:
         return json.load(f)
@@ -47,6 +50,14 @@ def _load_json(path: str, mtime: float) -> Any:
 
 def _json(path: str) -> Any:
     return _load_json(path, os.path.getmtime(path))
+
+
+@lru_cache(maxsize=4)
+def _rows_by_id(path: str, mtime: float) -> Dict[str, Dict[str, Any]]:
+    """{change id: list row} for one changes.json, built once per file version —
+    get_change() used to scan all ~730 rows linearly on every request."""
+    listing = _load_json(path, mtime)
+    return {r["id"]: r for r in (listing or {}).get("rows", []) if isinstance(r, dict) and "id" in r}
 
 
 def get_changes(release: str) -> Optional[Dict[str, Any]]:
@@ -62,8 +73,10 @@ def get_change(release: str, change_id: str) -> Optional[Dict[str, Any]]:
     d = _release_dir(release)
     if not d or not _CHANGE_RX.match(change_id or ""):
         return None
-    listing = get_changes(release)
-    row = next((r for r in (listing or {}).get("rows", []) if r["id"] == change_id), None)
+    changes_path = os.path.join(d, "changes.json")
+    if not os.path.isfile(changes_path):
+        return None
+    row = _rows_by_id(changes_path, os.path.getmtime(changes_path)).get(change_id)
     if not row or row.get("sh") not in _SHARDS:
         return None
     shard_path = os.path.join(d, f"detail-{row['sh']}.json")

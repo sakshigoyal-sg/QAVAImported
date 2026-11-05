@@ -7,8 +7,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="/style.css?v=20261101a" />
-<link rel="stylesheet" href="/studio.css?v=20261104c" />
+<link rel="stylesheet" href="/style.css?v=20261105b" />
+<link rel="stylesheet" href="/studio.css?v=20261105b" />
 </head>
 <body>
 
@@ -23,10 +23,9 @@
     <img src="/marketing/oracle-ai-site/assets/qava-logo-white.svg" alt="Qava by InfoBeans" style="display:block;height:36px;width:auto;" />
   </div>
 
-  <!-- Mode Switcher -->
+  <!-- Mode Switcher: Enterprise User is now the only mode (Lite User removed 2026-11-05) -->
   <div class="mode-switcher">
-    <button class="mode-btn active" id="mode-btn-lite" onclick="setPortalMode('lite')">Lite User</button>
-    <button class="mode-btn" id="mode-btn-enterprise" onclick="setPortalMode('enterprise')">Enterprise User</button>
+    <span class="mode-btn active" id="mode-btn-enterprise">Enterprise User</span>
   </div>
 
   <div class="sidebar-divider"></div>
@@ -285,12 +284,9 @@
       <span>Project</span>
       <select id="product-project-context" aria-label="Current project"><option value="">All projects</option></select>
     </label>
-    <label class="product-context-control product-release-context">
-      <span>Release</span>
-      <select id="product-release-context" aria-label="Current Oracle release">
-        <option value="AUTO">Auto</option><option value="26B">26B</option><option value="26C">26C</option><option value="26D">26D</option>
-      </select>
-    </label>
+    <!-- A topbar "Release" selector used to sit here but nothing read its value (it implied a
+         release filter that did not exist). Pages that depend on a release carry their own
+         selector (Release Cycle, Feature Adoption, Release Explorer). Re-add only when wired. -->
     <div class="product-environment-context" id="product-environment-context" title="Environment context: Test">
       <i></i><span>Environment · Test</span>
     </div>
@@ -884,7 +880,7 @@
                   <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#ea1b3d" stroke-width="1.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
                 </div>
                 <div class="drop-text" id="ia-drop-text">Drop a config workbook or release analysis file here</div>
-                <div class="drop-sub" id="ia-drop-sub">PDF &middot; DOCX &middot; XLSX &middot; CSV &mdash; up to 30 MB each &middot; or <span class="drop-link">browse files</span></div>
+                <div class="drop-sub" id="ia-drop-sub">PDF &middot; DOCX &middot; XLSX &middot; CSV &mdash; up to 150 MB each &middot; or <span class="drop-link">browse files</span></div>
               </div>
               <div id="ia-file-info" class="file-info-bar hidden"></div>
               <div id="ia-config-handoff-banner" class="hidden" style="margin-top:12px;padding:12px 14px;background:var(--gray-bg);border:1px solid var(--border);border-radius:var(--radius-lg);color:var(--ib-text);font-size:13px;">
@@ -1008,7 +1004,7 @@
       <div class="page-header">
         <div>
           <h1 class="page-title">Knowledge Base</h1>
-          <p class="page-subtitle">Every result auto-saved &middot; Claude, Grok, OpenAI &amp; Gemini learn from each other's outputs</p>
+          <p class="page-subtitle">Saved test cases, impact analyses and video analyses, reused as grounding for later generations. Generated test cases wait for SME review before they join the knowledge base.</p>
         </div>
         <div style="display:flex;gap:10px;align-items:center">
           <span id="kb-storage-badge" class="kb-storage-badge" style="margin-right:4px"></span>
@@ -1406,7 +1402,7 @@
                  ondrop="ngHandleDrop(event)">
               <div class="drop-icon" id="ng-drop-icon"></div>
               <div class="drop-text" id="ng-drop-text">Drop your FDD / TDD or <span class="drop-link">browse</span></div>
-              <div class="drop-sub" id="ng-drop-sub">PDF &middot; DOCX &middot; XLSX &mdash; up to 50 MB &mdash; or leave blank</div>
+              <div class="drop-sub" id="ng-drop-sub">PDF &middot; DOCX &middot; XLSX &mdash; up to 150 MB &mdash; or leave blank</div>
             </div>
             <input type="file" id="ng-file-input" class="hidden" accept=".pdf,.docx,.doc,.xlsx,.xls" onchange="ngOnFileSelected(this)" />
             <div class="ng-file-clear hidden" id="ng-file-clear">
@@ -1758,7 +1754,7 @@
                 <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#ea1b3d" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 12h8M12 8v8"/></svg>
               </div>
               <div class="drop-text" id="cr-drop-text">Drop your Oracle config workbook here</div>
-              <div class="drop-sub">Excel (.xlsx / .xls / .xlsm) &mdash; Setup, Configuration, Design Decisions workbooks &mdash; up to 50 MB &middot; or <span class="drop-link">browse files</span></div>
+              <div class="drop-sub">Excel (.xlsx / .xls / .xlsm) &mdash; Setup, Configuration, Design Decisions workbooks &mdash; up to 150 MB &middot; or <span class="drop-link">browse files</span></div>
             </div>
             <div id="cr-file-info" class="file-info-bar hidden"></div>
             <div class="generate-row mt-3">
@@ -1882,40 +1878,16 @@
             </div>
           </div>
 
-          <!-- Trigger Automation Suite (Demo2 journey, interim) — shown only
-               when cr-suite-box above stays hidden, i.e. no real automation
-               suite exists for this project yet. Simulated execution over the
-               review's own real generated test cases (test names are real;
-               the pass/fail outcome is a paced simulation, clearly labeled
-               as such) — same precedent as the Automation page's own
-               "Run Regression Automation" simulated button. Swap for the
-               real preview/approve/run pipeline once it's available here. -->
+          <!-- No automation suite linked to this project (Demo2 journey) — shown
+               only when cr-suite-box above stays hidden. Nothing can be run
+               without a real suite, so this is an honest notice, not a
+               control: the portal never simulates an execution. -->
           <div id="cr-trigger-suite-box" class="hidden" style="margin-top:14px">
             <div class="cr-section-label">Automation Suite</div>
-            <div style="background:var(--gray-bg);border:1px solid var(--border);border-radius:var(--radius-lg);padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
-              <div>
-                <div style="font-weight:700;font-size:13px">No automation suite linked to this project yet</div>
-                <div style="font-size:12px;color:var(--ib-text-2);margin-top:2px" id="cr-trigger-suite-desc"></div>
-                <div style="font-size:11px;color:var(--ib-text-2);margin-top:4px" id="cr-trigger-suite-status"></div>
-              </div>
-              <button id="cr-trigger-suite-btn" class="btn-primary" style="white-space:nowrap" onclick="crTriggerSuite()">Trigger Automation Suite</button>
-            </div>
-
-            <div style="margin-top:14px">
-              <div class="cr-section-label">Previous Executions</div>
-              <div style="overflow-x:auto">
-                <table class="data-table" id="cr-suite-runs-table">
-                  <thead>
-                    <tr>
-                      <th>Run</th><th>Date</th><th>Environment</th><th>Tests</th>
-                      <th>Passed</th><th>Failed</th><th>Pass %</th><th>Status</th>
-                    </tr>
-                  </thead>
-                  <tbody id="cr-suite-runs-tbody">
-                    <tr><td colspan="8" style="text-align:center;color:var(--ib-text-2);padding:16px">No executions yet — trigger the suite above to start one.</td></tr>
-                  </tbody>
-                </table>
-              </div>
+            <div style="background:var(--gray-bg);border:1px solid var(--border);border-radius:var(--radius-lg);padding:12px 14px">
+              <div style="font-weight:700;font-size:13px">No automation suite linked to this project yet</div>
+              <div style="font-size:12px;color:var(--ib-text-2);margin-top:2px" id="cr-trigger-suite-desc"></div>
+              <div style="font-size:11px;color:var(--ib-text-2);margin-top:4px" id="cr-trigger-suite-status"></div>
             </div>
           </div>
 
@@ -3673,20 +3645,6 @@
   </div>
 </div><!-- /whats-new-modal -->
 
-<!-- Config Review — Automation Suite run detail modal (Demo2 journey, interim
-     simulated execution — see cr-trigger-suite-box above) -->
-<div id="cr-suite-run-modal" class="modal-overlay hidden">
-  <div class="modal-box" style="max-width:640px">
-    <div class="modal-header">
-      <div class="card-title" style="margin:0">Execution Detail</div>
-      <button class="modal-close" onclick="crSuiteRunModalClose()">&times;</button>
-    </div>
-    <div class="modal-body" id="cr-suite-run-modal-body" style="max-height:70vh;overflow-y:auto">
-      <div style="color:var(--ib-text-2);font-size:13px;padding:8px">Loading…</div>
-    </div>
-  </div>
-</div><!-- /cr-suite-run-modal -->
-
 
 <!-- ─────────────── PAGE: TAXONOMY COVERAGE ─────────────── -->
 <div id="page-taxonomy-coverage" class="page hidden assurance-page">
@@ -3937,35 +3895,36 @@
 
 </main>
 
+<script src="/ui-kit.js?v=20261104a"></script>
 <script src="/automation_data.js?v=20260731a"></script>
-<script src="/portal.js?v=20261014a"></script>
+<script src="/portal.js?v=20261105b"></script>
 <script src="/pages/flow-builder.js?v=20260826b"></script>
-<script src="/pages/studio.js?v=20261104c"></script>
-<script src="/pages/automation-pricing.js?v=20260914a"></script>
-<script src="/pages/impact-detail.js?v=20261006a"></script>
-<script src="/pages/regression-suite-review.js?v=20261003a"></script>
-<script src="/pages/release-cycle.js?v=20260928b"></script>
-<script src="/pages/config-review.js?v=20261003d"></script>
-<script src="/pages/feature-adoption.js?v=20261026b"></script>
-<script src="/pages/release-explorer.js?v=20261026b"></script>
-<script src="/pages/config-studio.js?v=20261101a"></script>
-<script src="/pages/product-shell.js?v=20261003a"></script>
+<script src="/pages/studio.js?v=20261105b"></script>
+<script src="/pages/automation-pricing.js?v=20261105b"></script>
+<script src="/pages/impact-detail.js?v=20261105b"></script>
+<script src="/pages/regression-suite-review.js?v=20261105b"></script>
+<script src="/pages/release-cycle.js?v=20261105b"></script>
+<script src="/pages/config-review.js?v=20261105b"></script>
+<script src="/pages/feature-adoption.js?v=20261105b"></script>
+<script src="/pages/release-explorer.js?v=20261105b"></script>
+<script src="/pages/config-studio.js?v=20261105b"></script>
+<script src="/pages/product-shell.js?v=20261105b"></script>
 
 <!-- ─── Navigation Warning Modal ─────────────────────────────────── -->
 <div id="nav-warn-modal" class="modal-overlay hidden">
   <div class="modal-box" style="max-width:420px">
     <div class="modal-header">
-      <div class="modal-title">&#9888;&#xFE0F; Job Still Running</div>
+      <div class="modal-title">A job is still running</div>
     </div>
     <div class="modal-body">
       <p style="margin:0 0 10px;color:var(--text-primary);line-height:1.55;">
-        A job is currently in progress. If you navigate away now, you won't be able to track its progress — and it <strong>will not appear in History</strong> once you leave this page.
+        You can leave this page. The job keeps running on the server, and you will get a notification when it finishes.
       </p>
-      <p style="margin:0;color:var(--text-muted);font-size:13px;">The AI process will continue running in the background, but results won't be retrievable from this session.</p>
+      <p style="margin:0;color:var(--text-muted);font-size:13px;">Come back to this page to see its progress or results, or find it in <strong>Job History</strong> to download the results once it completes.</p>
     </div>
     <div class="modal-footer" style="gap:10px">
-      <button class="btn-outline" onclick="navWarnStay()">Stay on Page</button>
-      <button class="btn-danger" onclick="navWarnLeave()">Leave Anyway</button>
+      <button class="btn-outline" data-dialog-cancel onclick="navWarnStay()">Stay on this page</button>
+      <button class="btn-primary" onclick="navWarnLeave()">Leave page</button>
     </div>
   </div>
 </div>
@@ -4016,25 +3975,7 @@
   </div>
 </div>
 
-<!-- ─── Training Toast ─── -->
-<div id="training-toast" class="training-toast hidden">
-  <div class="training-toast-icon">&#127968;</div>
-  <div class="training-toast-body">
-    <div class="training-toast-title">Saved to Cross-Provider Training Pool</div>
-    <div class="training-toast-sub" id="training-toast-sub">Result available for Claude, Grok, OpenAI &amp; Gemini</div>
-  </div>
-  <button class="training-toast-close" onclick="document.getElementById('training-toast').classList.add('hidden')" title="Dismiss">&#10005;</button>
-</div>
-
-<!-- ─── Automation Toast (Test Automation & Regression page only) ─── -->
-<div id="automation-toast" class="training-toast hidden">
-  <div class="training-toast-icon">&#9881;</div>
-  <div class="training-toast-body">
-    <div class="training-toast-title" id="automation-toast-title">Regression automation initiated successfully.</div>
-    <div class="training-toast-sub" id="automation-toast-sub"></div>
-  </div>
-  <button class="training-toast-close" onclick="document.getElementById('automation-toast').classList.add('hidden')" title="Dismiss">&#10005;</button>
-</div>
+<!-- Notifications: every toast is created by showToast() in ui-kit.js (aria-live region). -->
 
 <!-- ─── Automation Run Detail Modal (Test Automation & Regression page only) ─── -->
 <div id="automation-run-modal" class="tc-modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="automation-run-modal-title">

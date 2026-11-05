@@ -26,8 +26,10 @@ Usage:
     # Impact propagation: what's affected if GL changes?
     at_risk = kg.impact_propagation("26B", "General Ledger")
 """
+import hashlib
 import json
 import logging
+import re
 import sqlite3
 import time
 import uuid
@@ -37,6 +39,19 @@ from core.knowledge_graph.entity_types import EntityType
 from core.knowledge_graph.relations import Relation
 
 logger = logging.getLogger(__name__)
+
+# A project-scope value that can never be a real project id (real ids are
+# numeric strings). Passed as `project_id=` to traverse()/find_entities() it
+# means "no project context at all": only GOVERNED_GLOBAL reference data and
+# global edges qualify, nothing project-owned. Lets a caller that has no
+# verified project (e.g. knowledge_service.get_context, which no feature
+# passes a project to yet) stay fail-closed instead of falling back to
+# traverse()'s legacy unscoped project_id="" behaviour.
+GLOBAL_ONLY_SCOPE = "__governed_global_only__"
+
+# Frontier chunk size for the level-batched BFS in traverse(); stays well
+# under SQLite's historical 999 bound-variable limit.
+_BFS_CHUNK = 400
 
 
 class KGWriteError(RuntimeError):
@@ -553,39 +568,85 @@ class KnowledgeGraph:
         (otm_scenario_library's graph projection, impact_propagation(),
         etc.) — this is additive, not a behavior change for callers that
         don't opt in.
+
+        Tenant-scoped graphs (review fix): a KnowledgeGraph built with
+        visible_project_ids used to scope only find_entities()/get_stats()/
+        get_module_coverage() — traverse() opened its own UNSCOPED connection,
+        so any traversal on a scoped graph (impact_propagation(), the E2E
+        scenario builder) walked straight into other tenants' test cases. It
+        now runs on the same scoped read connection as every other read.
+
+        Each BFS level is ONE query over the whole frontier (was one query
+        per node — hundreds for a busy module); results are identical, only
+        the order within a level can differ.
         """
-        visited = {start_id}
-        queue = [start_id]
-        result = []
-
-        conn = _conn()
+        conn = self._read_conn()
         try:
-            if project_id:
-                start_row = conn.execute(
-                    "SELECT project_id, entity_scope FROM kg_entities WHERE id=?", (start_id,)
-                ).fetchone()
-                if not start_row or (start_row["project_id"] != project_id
-                                      and start_row["entity_scope"] != "GOVERNED_GLOBAL"):
-                    return []
-
-            for _ in range(depth):
-                next_queue = []
-                for node_id in queue:
-                    neighbors = self._get_neighbors(conn, node_id, relation, direction, project_id)
-                    for nb in neighbors:
-                        if nb["id"] not in visited:
-                            visited.add(nb["id"])
-                            if entity_type_filter is None or nb["type"] == entity_type_filter.value:
-                                nb["props"] = json.loads(nb.get("props_json") or "{}")
-                                result.append(nb)
-                            next_queue.append(nb["id"])
-                queue = next_queue
-                if not queue:
-                    break
+            return self._traverse_on(conn, start_id, relation, direction, depth,
+                                     entity_type_filter, project_id)
         finally:
             conn.close()
 
+    def _traverse_on(self, conn, start_id: str, relation: Relation, direction: str,
+                     depth: int, entity_type_filter: Optional[EntityType],
+                     project_id: str) -> List[dict]:
+        """traverse() body on a caller-supplied connection, so a caller that
+        traverses repeatedly (impact_propagation) pays the scoped-view setup
+        once instead of once per start node."""
+        visited = {start_id}
+        frontier = [start_id]
+        result: List[dict] = []
+
+        if project_id:
+            start_row = conn.execute(
+                "SELECT project_id, entity_scope FROM kg_entities WHERE id=?", (start_id,)
+            ).fetchone()
+            if not start_row or (start_row["project_id"] != project_id
+                                  and start_row["entity_scope"] != "GOVERNED_GLOBAL"):
+                return []
+
+        for _ in range(depth):
+            if not frontier:
+                break
+            next_frontier: List[str] = []
+            for nb in self._get_neighbors_batch(conn, frontier, relation, direction, project_id):
+                if nb["id"] in visited:
+                    continue
+                visited.add(nb["id"])
+                if entity_type_filter is None or nb["type"] == entity_type_filter.value:
+                    nb["props"] = json.loads(nb.get("props_json") or "{}")
+                    result.append(nb)
+                next_frontier.append(nb["id"])
+            frontier = next_frontier
+
         return result
+
+    def _get_neighbors_batch(self, conn, node_ids: List[str], relation: Relation,
+                             direction: str, project_id: str = "") -> list:
+        """Level-batched sibling of _get_neighbors(): the same entity-scope and
+        edge-scope clauses, applied once to a whole BFS frontier via IN (...).
+        _get_neighbors() is kept unchanged for direct callers/tests."""
+        rel = relation.value
+        entity_scope_clause = " AND (e.project_id=? OR e.entity_scope='GOVERNED_GLOBAL')" if project_id else ""
+        edge_scope_clause = (
+            " AND (g.edge_scope='GOVERNED_GLOBAL' OR (g.edge_scope='PROJECT' AND g.edge_project_id=?))"
+            if project_id else ""
+        )
+        scope_clause = entity_scope_clause + edge_scope_clause
+        scope_params = [project_id, project_id] if project_id else []
+        out: list = []
+        for i in range(0, len(node_ids), _BFS_CHUNK):
+            chunk = list(node_ids[i:i + _BFS_CHUNK])
+            ph = ",".join("?" * len(chunk))
+            if direction in ("outgoing", "both"):
+                q = (f"SELECT e.* FROM kg_entities e JOIN kg_edges g ON e.id=g.to_id "
+                     f"WHERE g.from_id IN ({ph}) AND g.relation=?{scope_clause}")
+                out.extend(dict(r) for r in conn.execute(q, [*chunk, rel, *scope_params]).fetchall())
+            if direction in ("incoming", "both"):
+                q = (f"SELECT e.* FROM kg_entities e JOIN kg_edges g ON e.id=g.from_id "
+                     f"WHERE g.to_id IN ({ph}) AND g.relation=?{scope_clause}")
+                out.extend(dict(r) for r in conn.execute(q, [*chunk, rel, *scope_params]).fetchall())
+        return out
 
     def _get_neighbors(self, conn, node_id: str, relation: Relation,
                        direction: str, project_id: str = "") -> list:
@@ -655,9 +716,12 @@ class KnowledgeGraph:
             change_ids = [r["id"] for r in rows]
 
             for cid in change_ids:
-                # Find test cases affected by this change
-                tcs = self.traverse(cid, Relation.AFFECTED_BY, direction="incoming",
-                                    depth=2, entity_type_filter=EntityType.TEST_CASE)
+                # Find test cases affected by this change. Runs on THIS scoped
+                # connection (a tenant-scoped graph must stay scoped through
+                # the traversal, not only for the change lookup above) and
+                # opens no further connection per change.
+                tcs = self._traverse_on(conn, cid, Relation.AFFECTED_BY, "incoming", 2,
+                                        EntityType.TEST_CASE, "")
                 at_risk.extend(tcs)
         finally:
             conn.close()
@@ -677,7 +741,13 @@ class KnowledgeGraph:
         """
         conn = self._read_conn()
         try:
-            filter_clause = "AND m.project_id=?" if project_id else ""
+            # project_id narrows WHICH TEST CASES are counted, not which modules
+            # are listed. It used to filter the module rows (`m.project_id=?`),
+            # but modules are shared reference entities with a blank project_id,
+            # so a project-filtered call returned no modules at all — the
+            # heatmap showed an empty (all-gap) picture for any project.
+            tc_project_clause = " AND tc.project_id=?" if project_id else ""
+            filter_clause = ""
             params = [project_id] if project_id else []
             # Exclude pillar-level entities stored as module type (pillar="Other" is the
             # signature — real modules always have a named pillar from _module_pillar())
@@ -700,7 +770,7 @@ class KnowledgeGraph:
                        COUNT(DISTINCT tc.id) as tc_count
                 FROM kg_entities m
                 LEFT JOIN kg_edges e ON e.to_id=m.id AND e.relation IN ('TESTS','belongs_to','BELONGS_TO')
-                LEFT JOIN kg_entities tc ON tc.id=e.from_id AND tc.type='test_case'
+                LEFT JOIN kg_entities tc ON tc.id=e.from_id AND tc.type='test_case'{tc_project_clause}
                 WHERE m.type='module'
                   AND json_extract(m.props_json, '$.pillar') != 'Other'
                   {filter_clause}
@@ -825,6 +895,35 @@ class KnowledgeGraph:
 
 # ── KB → Graph seeding helper ──────────────────────────────────────────────────
 
+_SAFE_ID_CHARS = re.compile(r"[^A-Za-z0-9._-]")
+
+
+def _kb_tc_entity_id(kb_id: str, tc_id_val, tc_name: str) -> str:
+    """Deterministic KG entity id for ONE test case of a KB entry.
+
+    The previous scheme was f"tc_{kb_id[:8]}_{tc_id[:8]}". Real KB test-case
+    ids look like "0255cf12-001" — their first 8 characters are the KB entry's
+    own prefix — so every test case of an entry hashed to the SAME entity id
+    and the upsert folded them into one node. Measured on the committed
+    knowledge_base/test_generation files: 3,219 test cases became 498 graph
+    entities, so the coverage heatmap and module test-case counts under-counted
+    by ~6.5x for KB-seeded cases.
+
+    Now the FULL tc_id is used (sanitised; hashed down when long), so ids that
+    were already <= 8 safe characters keep exactly the id they had before.
+    A case with no tc_id used to get a random uuid on every seeding, i.e. a
+    duplicate entity per re-seed; it now derives a stable id from its name."""
+    kb8 = (kb_id or "")[:8]
+    raw = str(tc_id_val).strip() if tc_id_val not in (None, "") else ""
+    if raw:
+        safe = _SAFE_ID_CHARS.sub("_", raw)
+        if len(safe) > 48:
+            safe = f"{safe[:24]}_{hashlib.sha1(raw.encode('utf-8')).hexdigest()[:12]}"
+        return f"tc_{kb8}_{safe}"
+    digest = hashlib.sha1((tc_name or "").strip().lower().encode("utf-8")).hexdigest()[:12]
+    return f"tc_{kb8}_n{digest}"
+
+
 def seed_from_kb_entry(kg: KnowledgeGraph, entry: dict) -> int:
     """
     Build graph entities and edges from one KB entry.
@@ -901,7 +1000,7 @@ def seed_from_kb_entry(kg: KnowledgeGraph, entry: dict) -> int:
                     "tc_id": tc_id_val,
                 },
                 project_id=project_id,
-                entity_id=f"tc_{kb_id[:8]}_{tc_id_val[:8]}" if tc_id_val else None,
+                entity_id=_kb_tc_entity_id(kb_id, tc_id_val, tc_name),
             )
             kg.add_edge(tc_eid, kb_eid, Relation.TRAINED_FROM)
             if mod_eid:

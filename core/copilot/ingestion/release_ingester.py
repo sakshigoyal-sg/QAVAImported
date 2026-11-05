@@ -15,7 +15,10 @@ from __future__ import annotations
 import hashlib
 import json
 import logging
+import os
 import re
+import tempfile
+import threading
 import time
 from pathlib import Path
 from typing import Optional
@@ -63,6 +66,49 @@ _OPT_IN_KEYWORDS = ["opt-in", "opt in", "enable feature", "feature opt", "requir
 _RISK_KEYWORDS   = {"critical": "Critical", "high impact": "High", "significant": "High", "breaking": "High"}
 
 
+# ── Atomic file writes ────────────────────────────────────────────────────────
+
+def _atomic_write_text(path: Path, text: str) -> None:
+    """Write via a temp file in the same directory + os.replace, so a crash or a
+    concurrent reader never sees a half-written JSON file. A truncated
+    release_ingestion_state.json made _load_state() fall back to "nothing is
+    ingested" (re-triggering a full crawl) and a truncated
+    data/release_features/{release}.json made the What's New catalogue read as
+    "not published". The temp name never ends in .json, so the release-picker
+    glob can't mistake it for a catalogue."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp = tempfile.mkstemp(prefix=path.name + ".", suffix=".tmp", dir=str(path.parent))
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as fh:
+            fh.write(text)
+        os.replace(tmp, path)
+    except BaseException:
+        try:
+            os.unlink(tmp)
+        except OSError:
+            pass
+        raise
+
+
+def _catalog_profile(path: Path) -> Optional[dict]:
+    """{"total": feature count, "register_built": bool} of an existing
+    data/release_features/{release}.json, or None if absent/unreadable.
+    register_built is True for a catalogue produced by
+    build_catalog_from_structured_register() (its _meta.source names the
+    structured register)."""
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except Exception:
+        return None
+    if not isinstance(data, dict):
+        return None
+    modules = data.get("modules") if "modules" in data else data
+    meta = data.get("_meta") if isinstance(data.get("_meta"), dict) else {}
+    total = sum(len(v) for v in modules.values() if isinstance(v, list)) if isinstance(modules, dict) else 0
+    source = str(meta.get("source") or "")
+    return {"total": total, "register_built": ("release_knowledge" in source or "change_register" in source)}
+
+
 # ── State management ──────────────────────────────────────────────────────────
 
 def _load_state() -> dict:
@@ -75,8 +121,7 @@ def _load_state() -> dict:
 
 
 def _save_state(state: dict) -> None:
-    _STATE_FILE.parent.mkdir(parents=True, exist_ok=True)
-    _STATE_FILE.write_text(json.dumps(state, indent=2, default=str))
+    _atomic_write_text(_STATE_FILE, json.dumps(state, indent=2, default=str))
 
 
 def is_release_ingested(oracle_release: str) -> bool:
@@ -489,6 +534,21 @@ def _save_structural_features(release: str, module_features: dict[str, list[dict
         if rows:
             tagged[module] = rows
 
+    # Never let a web-crawl result replace a catalogue built from the structured
+    # register. The register covers every pillar (26D: 643 features / 159 modules)
+    # while the crawl only ever reached 2 pillars (141 features); an on-demand or
+    # forced re-ingest of a register-built release used to overwrite the complete
+    # catalogue with the smaller crawl output — the exact regression 2026-10-05's
+    # register build fixed — without any error.
+    new_total = sum(len(r) for r in tagged.values())
+    prior = _catalog_profile(out_path)
+    if prior and prior["register_built"] and new_total < prior["total"]:
+        logger.warning(
+            "[ReleaseIngester] Not overwriting %s: it was built from the structured register (%d features) "
+            "and this web-crawl result has only %d. Rebuild it with build_catalog_from_structured_register() "
+            "if the register changed.", out_path.name, prior["total"], new_total)
+        return
+
     payload = {
         "_meta": {
             "release": release.upper(),
@@ -503,7 +563,7 @@ def _save_structural_features(release: str, module_features: dict[str, list[dict
         },
         "modules": tagged,
     }
-    out_path.write_text(json.dumps(payload, indent=2))
+    _atomic_write_text(out_path, json.dumps(payload, indent=2))
     logger.info("[ReleaseIngester] Structural features saved: %s (%d modules)", out_path.name, len(tagged))
 
 
@@ -790,6 +850,14 @@ def retry_failed_extractions(oracle_release: str) -> dict:
     failed = json.loads(failures_path.read_text()).get("pages", [])
     out_path = (Path(__file__).parent.parent.parent.parent / "data" / "release_features"
                 / f"{release_upper}.json")
+    prior = _catalog_profile(out_path)
+    if prior and prior["register_built"]:
+        # The structured register is authoritative and complete for this release;
+        # merging crawl-shaped features (coarse pillar names, FeatureTaxonomy ids)
+        # into it would mix two vocabularies in one file.
+        return {"success": True, "release": release_upper, "retried": 0, "recovered_features": 0,
+                "still_failed": 0, "note": "catalogue is built from the structured register — crawl "
+                                           "retry skipped"}
     existing = json.loads(out_path.read_text()) if out_path.exists() else {"modules": {}}
     module_features: dict[str, list[dict]] = {
         m: list(feats) for m, feats in existing.get("modules", {}).items()
@@ -925,7 +993,7 @@ def _save_discovered_agents(release: str, agents: list[dict]) -> None:
     seen = {ag["agent_name"].lower() for ag in existing}
     new_agents = [ag for ag in agents if ag["agent_name"].lower() not in seen]
     combined = existing + new_agents
-    out.write_text(json.dumps(combined, indent=2, default=str))
+    _atomic_write_text(out, json.dumps(combined, indent=2, default=str))
     logger.info("[ReleaseIngester] Saved %d discovered agents for %s → %s", len(new_agents), release, out.name)
 
 
@@ -1040,7 +1108,7 @@ def build_catalog_from_structured_register(release: str) -> dict:
     out_dir = Path(__file__).parent.parent.parent.parent / "data" / "release_features"
     out_dir.mkdir(parents=True, exist_ok=True)
     out_path = out_dir / f"{release_upper}.json"
-    out_path.write_text(json.dumps(payload, indent=2))
+    _atomic_write_text(out_path, json.dumps(payload, indent=2))
 
     total = sum(len(v) for v in module_features.values())
     logger.info("[ReleaseIngester] Built %s from structured register — %d features across %d modules",

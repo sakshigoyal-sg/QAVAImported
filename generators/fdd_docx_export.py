@@ -20,6 +20,9 @@ from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.oxml.ns import qn
 from docx.oxml import OxmlElement
 
+from core.export_helpers import as_text
+from generators.fdd_normalize import normalize_fdd_data
+
 logger = logging.getLogger(__name__)
 
 # Colour constants
@@ -103,9 +106,10 @@ def _dict_rows(raw: list) -> list:
 
 
 def _body(doc: Document, text):
-    if not str(text or "").strip():
+    text = as_text(text)
+    if not text.strip():
         return
-    para = doc.add_paragraph(str(text))
+    para = doc.add_paragraph(text)
     para.paragraph_format.space_after = Pt(6)
     for run in para.runs:
         run.font.size = Pt(11)
@@ -113,19 +117,30 @@ def _body(doc: Document, text):
 
 
 def _bullets(doc: Document, items: list):
-    for item in (items or []):
-        para = doc.add_paragraph(str(item), style="List Bullet")
+    # A bare string is ONE item (iterating it printed one bullet per character).
+    for item in ([items] if isinstance(items, str) else (items or [])):
+        para = doc.add_paragraph(as_text(item), style="List Bullet")
         para.paragraph_format.space_after = Pt(3)
         for run in para.runs:
             run.font.size = Pt(11)
 
 
 def _numbered(doc: Document, items: list):
-    for item in (items or []):
-        para = doc.add_paragraph(str(item), style="List Number")
+    for item in ([items] if isinstance(items, str) else (items or [])):
+        para = doc.add_paragraph(as_text(item), style="List Number")
         para.paragraph_format.space_after = Pt(3)
         for run in para.runs:
             run.font.size = Pt(11)
+
+
+def _row_props(row, header: bool = False):
+    """Keep a row on one page, and repeat the header row on every page the table spans."""
+    trPr = row._tr.get_or_add_trPr()
+    cant_split = OxmlElement("w:cantSplit")
+    trPr.append(cant_split)
+    if header:
+        tbl_header = OxmlElement("w:tblHeader")
+        trPr.append(tbl_header)
 
 
 def _table(doc: Document, headers: list, rows: list):
@@ -138,23 +153,27 @@ def _table(doc: Document, headers: list, rows: list):
     hdr_cells = tbl.rows[0].cells
     for i, h in enumerate(headers):
         hdr_cells[i].text = ""
-        run = hdr_cells[i].paragraphs[0].add_run(str(h))
+        run = hdr_cells[i].paragraphs[0].add_run(as_text(h))
         run.bold = True
         run.font.size = Pt(10)
         run.font.color.rgb = RGBColor(0xFF, 0xFF, 0xFF)
         _cell_bg(hdr_cells[i], _TBL_HDR_HEX)
+    _row_props(tbl.rows[0], header=True)
 
     # Data rows
     for r_idx, row_data in enumerate(rows or []):
         tr = tbl.add_row()
         bg = _TBL_ALT_HEX if r_idx % 2 == 1 else "FFFFFF"
         for c_idx, val in enumerate(row_data):
+            if c_idx >= len(tr.cells):
+                break
             cell = tr.cells[c_idx]
-            cell.text = str(val or "")
+            cell.text = as_text(val)
             if cell.paragraphs and cell.paragraphs[0].runs:
                 cell.paragraphs[0].runs[0].font.size = Pt(10)
             if bg != "FFFFFF":
                 _cell_bg(cell, bg)
+        _row_props(tr)
 
     doc.add_paragraph()
 
@@ -497,6 +516,7 @@ def _build_s10(doc, s10, source_files):
 
 def build_fdd_docx(fdd_data: dict, output_dir: str, job_id: str) -> str:
     """Build and save FDD as DOCX. Returns the output file path."""
+    fdd_data = normalize_fdd_data(fdd_data)   # shape/control-character safety; never adds content
     doc = Document()
 
     # Set margins (2.54 cm on all sides)

@@ -3,12 +3,22 @@ FDD PDF Export — builds a PDF from FDD data using reportlab.
 Mirrors the DOCX styling spec (H1 #1F3864, H2 #2E75B6, H3 #C55A11, etc.)
 """
 import logging
+import math
+import os
 from datetime import datetime
 from pathlib import Path
+from xml.sax.saxutils import escape as _xml_escape
+
+from core.export_helpers import as_text
+from generators.fdd_normalize import normalize_fdd_data
 
 logger = logging.getLogger(__name__)
 
 _INSUFFICIENT = "Insufficient source material — requires input from stakeholders"
+
+# A single table cell that cannot fit on one page makes reportlab raise LayoutError and loses
+# the whole PDF; cap what one cell may print (the Word and Excel files carry the full text).
+_MAX_CELL_CHARS = 2500
 
 
 def _dict_rows(raw: list) -> list:
@@ -16,6 +26,122 @@ def _dict_rows(raw: list) -> list:
     why: the LLM occasionally returns a plain string list instead of row dicts for an
     empty table, which crashed this exporter on `rt[0].keys()`."""
     return [r for r in (raw or []) if isinstance(r, dict)]
+
+
+# ── fonts ────────────────────────────────────────────────────────────────────
+# reportlab's built-in Helvetica only covers Windows-1252. Anything else ("→" in
+# "ERP → WMS", "≥", "₹" for Indian customers, "✓") was silently rendered as a DIFFERENT
+# glyph ("fi", "‡", "n", "3"). A Unicode TrueType family is used when the machine has one;
+# characters the chosen font still lacks are transliterated, never mis-drawn.
+
+_FONT_FAMILIES = [
+    # (regular, bold, italic)
+    ("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+     "/usr/share/fonts/truetype/dejavu/DejaVuSans-Oblique.ttf"),
+    ("/usr/share/fonts/dejavu/DejaVuSans.ttf", "/usr/share/fonts/dejavu/DejaVuSans-Bold.ttf",
+     "/usr/share/fonts/dejavu/DejaVuSans-Oblique.ttf"),
+    ("/usr/share/fonts/truetype/noto/NotoSans-Regular.ttf", "/usr/share/fonts/truetype/noto/NotoSans-Bold.ttf",
+     "/usr/share/fonts/truetype/noto/NotoSans-Italic.ttf"),
+    ("/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf",
+     "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf",
+     "/usr/share/fonts/truetype/liberation/LiberationSans-Italic.ttf"),
+    ("C:\\Windows\\Fonts\\segoeui.ttf", "C:\\Windows\\Fonts\\segoeuib.ttf", "C:\\Windows\\Fonts\\segoeuii.ttf"),
+    ("C:\\Windows\\Fonts\\arial.ttf", "C:\\Windows\\Fonts\\arialbd.ttf", "C:\\Windows\\Fonts\\ariali.ttf"),
+    ("/System/Library/Fonts/Supplemental/Arial.ttf", "/System/Library/Fonts/Supplemental/Arial Bold.ttf",
+     "/System/Library/Fonts/Supplemental/Arial Italic.ttf"),
+    ("/Library/Fonts/Arial.ttf", "/Library/Fonts/Arial Bold.ttf", "/Library/Fonts/Arial Italic.ttf"),
+]
+
+_TRANSLITERATE = {
+    "→": "->", "←": "<-", "↔": "<->", "⇒": "=>", "⇐": "<=", "➔": "->", "➜": "->", "▶": ">",
+    "≥": ">=", "≤": "<=", "≠": "!=", "≈": "~", "✓": "[x]", "✔": "[x]", "☑": "[x]", "✗": "[ ]", "✘": "[ ]",
+    "☐": "[ ]", "•": "-", "●": "-", "▪": "-", "◦": "-", "–": "-", "—": "-", "‑": "-", "−": "-",
+    "…": "...", "“": '"', "”": '"', "‘": "'", "’": "'", "\u00a0": " ", "\u200b": "", "\u2009": " ",
+    "₹": "INR ", "€": "EUR ", "£": "GBP ", "×": "x", "±": "+/-", "°": " deg", "™": "(TM)", "®": "(R)",
+}
+
+_font_cache = {}
+
+
+def _pdf_fonts():
+    """(regular, bold, italic, supports) for the PDF. ``supports(ch)`` says whether the
+    regular font can draw ``ch``."""
+    if _font_cache:
+        return _font_cache["fonts"]
+    regular, bold, italic = "Helvetica", "Helvetica-Bold", "Helvetica-Oblique"
+
+    def _winansi(ch: str) -> bool:
+        try:
+            ch.encode("cp1252")
+            return True
+        except UnicodeEncodeError:
+            return False
+
+    supports = _winansi
+    try:
+        from reportlab.pdfbase import pdfmetrics
+        from reportlab.pdfbase.ttfonts import TTFont
+        for reg_path, bold_path, italic_path in _FONT_FAMILIES:
+            if not (os.path.isfile(reg_path) and os.path.isfile(bold_path) and os.path.isfile(italic_path)):
+                continue
+            try:
+                reg = TTFont("FDD-Regular", reg_path)
+                pdfmetrics.registerFont(reg)
+                pdfmetrics.registerFont(TTFont("FDD-Bold", bold_path))
+                pdfmetrics.registerFont(TTFont("FDD-Italic", italic_path))
+                pdfmetrics.registerFontFamily("FDD-Regular", normal="FDD-Regular", bold="FDD-Bold",
+                                              italic="FDD-Italic", boldItalic="FDD-Bold")
+            except Exception as exc:       # a broken font file must not cost the user the PDF
+                logger.warning("FDD PDF: could not load %s (%s); trying the next font", reg_path, exc)
+                continue
+            glyphs = reg.face.charToGlyph
+            regular, bold, italic = "FDD-Regular", "FDD-Bold", "FDD-Italic"
+            supports = lambda ch, _g=glyphs: ord(ch) in _g
+            break
+    except Exception as exc:               # reportlab font machinery unavailable: stay on Helvetica
+        logger.warning("FDD PDF: Unicode font setup failed (%s); using Helvetica", exc)
+    _font_cache["fonts"] = (regular, bold, italic, supports)
+    return _font_cache["fonts"]
+
+
+def _drawable(text: str) -> str:
+    """``text`` with every character the PDF font cannot draw replaced by a readable
+    equivalent (or '?'), so nothing is rendered as the wrong glyph."""
+    supports = _pdf_fonts()[3]
+    out = []
+    for ch in text:
+        if ch in "\n\t" or supports(ch):
+            out.append(ch)
+        else:
+            out.append(_TRANSLITERATE.get(ch, "?"))
+    return "".join(out)
+
+
+def _esc(value, limit: int = _MAX_CELL_CHARS) -> str:
+    """Text safe for a reportlab Paragraph: drawable, XML-escaped (a bare '<' in
+    "if qty<5" used to raise and lose the whole PDF), newlines kept as line breaks."""
+    text = _drawable(as_text(value))
+    if len(text) > limit:
+        text = text[:limit].rstrip() + " … (full text in the Word / Excel version)"
+        text = _drawable(text)
+    return _xml_escape(text).replace("\n", "<br/>")
+
+
+def _column_widths(headers: list, rows: list, usable_w: float) -> list:
+    """Column widths in proportion to how much text each column holds (square-root
+    damped, with a floor and a ceiling) instead of equal widths, which made a 'FR ID' column as wide as
+    'Description' and the description a tall sliver."""
+    n = len(headers)
+    weights = []
+    for c in range(n):
+        longest = len(as_text(headers[c]))
+        lengths = [len(as_text(r[c])) for r in rows if c < len(r)]
+        typical = (sum(lengths) / len(lengths)) if lengths else 0
+        weights.append(math.sqrt(max(longest * 1.2, min(typical, 120), 6)))
+    total = sum(weights) or 1.0
+    shares = [min(0.55, max(0.08, w / total)) for w in weights]
+    norm = sum(shares)
+    return [usable_w * s / norm for s in shares]
 
 
 def build_fdd_pdf(fdd_data: dict, output_dir: str, job_id: str) -> str:
@@ -45,11 +171,14 @@ def build_fdd_pdf(fdd_data: dict, output_dir: str, job_id: str) -> str:
     C_GRY = HexColor("#606060")
     C_BAN = HexColor("#C05020")
 
+    fdd_data = normalize_fdd_data(fdd_data)   # shape/control-character safety; never adds content
+    F_REG, F_BOLD, F_IT, _ = _pdf_fonts()
+
     ts = datetime.now().strftime("%Y%m%d_%H%M%S")
     out_path = Path(output_dir) / f"FDD_{job_id[:8]}_{ts}.pdf"
 
-    project_name = fdd_data.get("project_name", "Oracle Fusion Cloud Implementation")
-    today        = fdd_data.get("generated_date", datetime.now().strftime("%d %B %Y"))
+    project_name = fdd_data.get("project_name") or "Oracle Fusion Cloud Implementation"
+    today        = fdd_data.get("generated_date") or datetime.now().strftime("%d %B %Y")
     sections     = fdd_data.get("sections", {})
     test_cases   = fdd_data.get("test_cases_doc", fdd_data.get("test_cases", []))
     tc_note      = sections.get("8", {}).get("note", "")
@@ -72,26 +201,26 @@ def build_fdd_pdf(fdd_data: dict, output_dir: str, job_id: str) -> str:
 
     base = getSampleStyleSheet()
     sty = {
-        "h1":   ParagraphStyle("H1FDD", parent=base["Normal"], fontName="Helvetica-Bold",
+        "h1":   ParagraphStyle("H1FDD", parent=base["Normal"], fontName=F_BOLD,
                                 fontSize=15, textColor=C_H1, spaceBefore=16, spaceAfter=8,
                                 leading=20),
-        "h2":   ParagraphStyle("H2FDD", parent=base["Normal"], fontName="Helvetica-Bold",
+        "h2":   ParagraphStyle("H2FDD", parent=base["Normal"], fontName=F_BOLD,
                                 fontSize=13, textColor=C_H2, spaceBefore=10, spaceAfter=6,
                                 leading=18),
-        "h3":   ParagraphStyle("H3FDD", parent=base["Normal"], fontName="Helvetica-Bold",
+        "h3":   ParagraphStyle("H3FDD", parent=base["Normal"], fontName=F_BOLD,
                                 fontSize=11, textColor=C_H3, spaceBefore=8, spaceAfter=4,
                                 leading=16),
-        "body": ParagraphStyle("BodyFDD", parent=base["Normal"], fontName="Helvetica",
+        "body": ParagraphStyle("BodyFDD", parent=base["Normal"], fontName=F_REG,
                                 fontSize=10, textColor=HexColor("#000000"),
                                 spaceAfter=5, leading=15),
-        "ban":  ParagraphStyle("BanFDD",  parent=base["Normal"], fontName="Helvetica-Oblique",
+        "ban":  ParagraphStyle("BanFDD",  parent=base["Normal"], fontName=F_IT,
                                 fontSize=9, textColor=C_BAN, spaceAfter=10, leading=14),
-        "cap":  ParagraphStyle("CapFDD",  parent=base["Normal"], fontName="Helvetica",
+        "cap":  ParagraphStyle("CapFDD",  parent=base["Normal"], fontName=F_REG,
                                 fontSize=8, textColor=C_GRY, alignment=TA_CENTER, leading=12),
-        "title": ParagraphStyle("TitleFDD", parent=base["Normal"], fontName="Helvetica-Bold",
+        "title": ParagraphStyle("TitleFDD", parent=base["Normal"], fontName=F_BOLD,
                                  fontSize=20, textColor=C_H1, alignment=TA_CENTER,
                                  spaceBefore=20, spaceAfter=8, leading=28),
-        "sub":   ParagraphStyle("SubFDD", parent=base["Normal"], fontName="Helvetica",
+        "sub":   ParagraphStyle("SubFDD", parent=base["Normal"], fontName=F_REG,
                                  fontSize=14, textColor=C_H2, alignment=TA_CENTER,
                                  spaceAfter=6, leading=20),
     }
@@ -102,43 +231,40 @@ def build_fdd_pdf(fdd_data: dict, output_dir: str, job_id: str) -> str:
 
     def H1(text):
         story.append(HRFlowable(width="100%", thickness=1.5, color=C_H1, spaceAfter=4))
-        story.append(Paragraph(text, sty["h1"]))
+        story.append(Paragraph(_esc(text), sty["h1"]))
 
     def H2(text):
-        story.append(Paragraph(text, sty["h2"]))
+        story.append(Paragraph(_esc(text), sty["h2"]))
 
     def H3(text):
-        story.append(Paragraph(text, sty["h3"]))
+        story.append(Paragraph(_esc(text), sty["h3"]))
 
     def BODY(text):
-        if str(text or "").strip():
-            story.append(Paragraph(str(text), sty["body"]))
+        if as_text(text).strip():
+            story.append(Paragraph(_esc(text), sty["body"]))
 
     def BULLETS(items):
-        for item in (items or []):
-            story.append(Paragraph(f"• {str(item)}", sty["body"]))
+        for item in ([items] if isinstance(items, str) else (items or [])):
+            story.append(Paragraph("&bull; " + _esc(item), sty["body"]))
 
     def NUMBERED(items):
-        for i, item in enumerate(items or [], 1):
-            story.append(Paragraph(f"{i}. {str(item)}", sty["body"]))
+        for i, item in enumerate([items] if isinstance(items, str) else (items or []), 1):
+            story.append(Paragraph(f"{i}. " + _esc(item), sty["body"]))
+
+    th_style = ParagraphStyle("TH", parent=base["Normal"], fontName=F_BOLD, fontSize=9, textColor=white)
+    td_style = ParagraphStyle("TD", parent=base["Normal"], fontName=F_REG, fontSize=9)
 
     def TABLE(headers, rows):
         if not headers:
             return
         n_cols = len(headers)
-        col_w  = usable_w / n_cols
+        rows = [list(r)[:n_cols] for r in (rows or [])]
 
         # Header row
-        tdata = [[Paragraph(f"<b>{h}</b>",
-                             ParagraphStyle("TH", parent=base["Normal"], fontName="Helvetica-Bold",
-                                            fontSize=9, textColor=white)) for h in headers]]
+        tdata = [[Paragraph("<b>" + _esc(h) + "</b>", th_style) for h in headers]]
         # Data rows
-        for row in (rows or []):
-            tdata.append([
-                Paragraph(str(v or ""),
-                          ParagraphStyle("TD", parent=base["Normal"], fontName="Helvetica",
-                                         fontSize=9)) for v in row
-            ])
+        for row in rows:
+            tdata.append([Paragraph(_esc(v), td_style) for v in row])
 
         cmds = [
             ("BACKGROUND", (0, 0), (-1, 0), C_TH),
@@ -153,7 +279,11 @@ def build_fdd_pdf(fdd_data: dict, output_dir: str, job_id: str) -> str:
             if r % 2 == 0:
                 cmds.append(("BACKGROUND", (0, r), (-1, r), C_ALT))
 
-        t = Table(tdata, colWidths=[col_w] * n_cols, repeatRows=1)
+        widths = _column_widths(headers, rows, usable_w)
+        try:
+            t = Table(tdata, colWidths=widths, repeatRows=1, splitInRow=1)
+        except TypeError:        # older reportlab without splitInRow
+            t = Table(tdata, colWidths=widths, repeatRows=1)
         t.setStyle(TableStyle(cmds))
         story.append(t)
         story.append(Spacer(1, 0.3 * cm))
@@ -165,28 +295,28 @@ def build_fdd_pdf(fdd_data: dict, output_dir: str, job_id: str) -> str:
 
     def _header_footer(canvas, doc_obj):
         canvas.saveState()
-        canvas.setFont("Helvetica", 8)
+        canvas.setFont(F_REG, 8)
         canvas.setFillColor(C_GRY)
         # Header
         canvas.drawCentredString(
             page_w / 2, A4[1] - 1.5 * cm,
-            f"{project_name}  —  Functional Design Document  |  v1.0",
+            _drawable(f"{project_name}  —  Functional Design Document  |  v1.0")[:140],
         )
         # Footer
         canvas.drawCentredString(
             page_w / 2, 1.2 * cm,
-            f"Page {canvas.getPageNumber()}   |   CONFIDENTIAL — FOR INTERNAL USE ONLY",
+            _drawable(f"Page {canvas.getPageNumber()}   |   CONFIDENTIAL — FOR INTERNAL USE ONLY"),
         )
         canvas.restoreState()
 
     # ─── Title page ───────────────────────────────────────────────────────────
     story.append(Spacer(1, 2 * cm))
     story.append(Paragraph("FUNCTIONAL DESIGN DOCUMENT", sty["title"]))
-    story.append(Paragraph(project_name, sty["sub"]))
+    story.append(Paragraph(_esc(project_name), sty["sub"]))
     story.append(Spacer(1, 0.3 * cm))
-    story.append(Paragraph(f"Generated: {today}", sty["cap"]))
+    story.append(Paragraph(_esc(f"Generated: {today}"), sty["cap"]))
     story.append(Spacer(1, 0.5 * cm))
-    story.append(Paragraph(banner, sty["ban"]))
+    story.append(Paragraph(_esc(banner, limit=4000), sty["ban"]))
     story.append(PageBreak())
 
     # ─── Section 1 ────────────────────────────────────────────────────────────
@@ -371,7 +501,7 @@ def build_fdd_pdf(fdd_data: dict, output_dir: str, job_id: str) -> str:
     # One compact table instead of a full card per test case — same fix as DOCX.
     H1("Section 8 — Unit Test Cases")
     if tc_note:
-        story.append(Paragraph(tc_note, sty["ban"]))
+        story.append(Paragraph(_esc(tc_note), sty["ban"]))
     if not test_cases:
         BODY("No test cases generated — functional requirements not found in source material.")
     else:

@@ -47,6 +47,9 @@ _COST_PER_1K: dict[str, float] = {
     "oci":       0.005,
 }
 _DEFAULT_COST_PER_1K = 0.010
+# Prompt-cache billing multipliers relative to the base input price (Anthropic).
+_CACHE_READ_WEIGHT = 0.1
+_CACHE_WRITE_WEIGHT = 1.25
 
 
 class CostTracker:
@@ -150,9 +153,20 @@ class CostTracker:
         Best-effort: a telemetry write failure must never break the LLM call
         it's describing — errors are logged and swallowed, not raised.
         """
-        total = input_tokens + output_tokens
+        # Anthropic reports prompt-cache tokens SEPARATELY from input_tokens
+        # (input_tokens is only the uncached remainder). Every generation call
+        # marks the shared system prompt as a cache breakpoint, so on a job
+        # where most input is cached, counting input+output alone undercounted
+        # both volume and spend — the daily cap/stat would read far too low.
+        # Cached reads bill at ~0.1x and cache writes at ~1.25x of the base
+        # input price (Anthropic's published multipliers); the per-1K rate below
+        # is still a blended ESTIMATE, not an invoice.
+        total = input_tokens + output_tokens + cache_read_tokens + cache_write_tokens
+        billed_equivalent = (input_tokens + output_tokens
+                             + _CACHE_READ_WEIGHT * cache_read_tokens
+                             + _CACHE_WRITE_WEIGHT * cache_write_tokens)
         rate = _COST_PER_1K.get(provider, _DEFAULT_COST_PER_1K)
-        cost = total * rate / 1000
+        cost = billed_equivalent * rate / 1000
         with self._lock:
             self._maybe_reset_day()
             self._daily_tokens += total

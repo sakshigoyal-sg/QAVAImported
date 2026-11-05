@@ -35,6 +35,27 @@ except ImportError:
 
 logger = logging.getLogger(__name__)
 
+
+class GenerationCancelled(Exception):
+    """Raised inside extraction/generation when the owning job was cancelled
+    (DELETE /jobs/{id}). Cooperative: workers only check at chunk/section
+    boundaries, so an in-flight provider call is allowed to finish, but no
+    further LLM calls (= no further spend) are started."""
+
+
+class _PartialDict(dict):
+    """A dict recovered from a truncated LLM response (``truncated`` is True).
+    Plain-dict compatible (json.dumps, .get, ==); the flag is only for callers
+    that want to know the tail of the response was lost."""
+    truncated = True
+
+
+def _is_cancelled(cancel_check) -> bool:
+    try:
+        return bool(cancel_check and cancel_check())
+    except Exception:
+        return False
+
 # ─── Cross-machine diagnostics ─────────────────────────────────────────────
 # Same document, different machine, wildly different case counts (30 vs 5) is
 # a real support pattern for a locally-run tool: every teammate has their own
@@ -100,6 +121,11 @@ def _kb_state_fingerprint(kb) -> dict:
 _CHUNK_CONCURRENCY = int(os.environ.get("TESTGEN_CHUNK_CONCURRENCY", "6"))
 
 _TIGHT_TPM_PROVIDERS = {"groq", "cerebras"}
+
+# How much of one document SECTION (section-based mode) is sent to the model as
+# the single requirement text. Longer sections are cut here — and now reported
+# as a warning in the job result instead of silently.
+_SECTION_CONTENT_WINDOW = 3000
 
 # Phase 2 (API Token Usage audit) — observed real 413 errors quoted
 # "Limit 12000" TPM for Groq's on-demand tier; kept a safety margin below the
@@ -219,6 +245,13 @@ def _call_with_provider_fallback(call_fn: Callable, client, provider: str, model
         ts=time.time(), event="all_providers_exhausted", tried=sorted(tried), call_purpose=call_purpose,
         error=str(last_err) if last_err else "no fallback provider configured",
     )
+    if last_err is None and _oversized_for_primary:
+        # Say what actually happened — "circuit-broken" would be wrong here and
+        # the friendly-error mapper keys off "too large" to advise the user.
+        raise RuntimeError(
+            f"Request too large for {provider}: about {estimated} tokens against its "
+            f"~{ceiling} tokens-per-minute limit, and no other AI provider is configured."
+        )
     raise last_err or RuntimeError(f"No fallback provider available ({provider} circuit-broken, none configured)")
 
 # ─── Oracle Module Context — loaded from data/oracle_modules.json ───────────
@@ -790,29 +823,111 @@ def _strip_json_fences(text: str) -> str:
     return text
 
 
+def _closers_for(stack: list) -> str:
+    return "".join("}" if c == "{" else "]" for c in reversed(stack))
+
+
+# A truncated response is almost always cut inside the LAST element, so the
+# latest few cut points are the ones that succeed; the cap only bounds the work
+# for text that is not JSON at all.
+_MAX_REPAIR_ATTEMPTS = 400
+
+
 def _repair_truncated_json(text: str) -> str:
-    """Attempt to close a truncated JSON string by balancing brackets and quotes."""
-    # Remove incomplete last property (find last complete value boundary)
-    # Try progressively shorter substrings to find valid JSON
-    for end in range(len(text), max(len(text) - 2000, 0), -1):
-        chunk = text[:end]
-        # Close any open string first
-        quote_count = chunk.count('"') - chunk.count('\\"')
-        if quote_count % 2 != 0:
-            chunk += '"'
-        # Count open brackets/braces
-        opens = chunk.count('{') - chunk.count('}')
-        arr_opens = chunk.count('[') - chunk.count(']')
-        # Strip trailing comma before closing
-        stripped = chunk.rstrip().rstrip(',')
-        closing = ']' * arr_opens + '}' * opens
-        candidate = stripped + closing
+    """Close a truncated JSON document at its last complete element.
+
+    One string-aware scan records every point where the document could legally
+    be cut (right after a ``}`` / ``]``, or just before a ``,``) together with
+    the containers still open there; the cut points are then tried from the
+    latest backwards. The previous implementation brute-forced a fixed 2000
+    character window from the end and balanced brackets by *counting* them
+    (so brackets inside strings, and the open-array/open-object ORDER, were
+    both wrong) — it could not recover a response cut more than ~2KB into one
+    element, which is most real truncations because a single generated test
+    case is 3-5KB. Returns ``text`` unchanged when nothing can be recovered."""
+    stack: list = []
+    in_str = False
+    esc = False
+    cands: list = []   # (cut_index, closers, stack_key)
+    for i, ch in enumerate(text):
+        if in_str:
+            if esc:
+                esc = False
+            elif ch == "\\":
+                esc = True
+            elif ch == '"':
+                in_str = False
+            continue
+        if ch == '"':
+            in_str = True
+        elif ch == "{" or ch == "[":
+            stack.append(ch)
+        elif ch == "}" or ch == "]":
+            if not stack or stack[-1] != ("{" if ch == "}" else "["):
+                break   # structurally broken beyond plain truncation
+            stack.pop()
+            cands.append((i + 1, _closers_for(stack), "".join(stack)))
+        elif ch == ",":
+            cands.append((i, _closers_for(stack), "".join(stack)))
+    if stack and not in_str:
+        cands.append((len(text), _closers_for(stack), "".join(stack)))
+
+    # Prefer cutting at an ELEMENT boundary of the outermost array that was
+    # still open when the text ran out (the "test_cases" / "impacted_modules"
+    # list). Cutting inside that last element would keep a half-written test
+    # case — say 2 of its 8 steps and no expected outcome — which then looks
+    # like a real, complete case and, worse, makes a top-up believe its slot
+    # is already covered. Fall back to any boundary when there is no such
+    # array or no candidate at that level parses.
+    ordered = list(reversed(cands))
+    first_array = next((k for k, c in enumerate(stack) if c == "["), None)
+    if first_array is not None:
+        target = "".join(stack[: first_array + 1])
+        ordered = [c for c in ordered if c[2] == target] + [c for c in ordered if c[2] != target]
+    for cut, closers, _key in ordered[:_MAX_REPAIR_ATTEMPTS]:
+        candidate = text[:cut].rstrip() + closers
         try:
-            json.loads(candidate)
+            json.loads(candidate, strict=False)
             return candidate
-        except json.JSONDecodeError:
+        except ValueError:
             continue
     return text
+
+
+def _extract_json_slice(text: str) -> str:
+    """Skip any prose the model put before the JSON ("Here are the cases: {...")."""
+    starts = [p for p in (text.find("{"), text.find("[")) if p != -1]
+    return text[min(starts):] if starts else text
+
+
+def _parse_json_text(clean: str):
+    """Parse an LLM JSON response as leniently as is still safe.
+
+    Returns ``(parsed, truncated)`` where ``truncated`` is True when the tail of
+    the response had to be dropped. Order: strict parse -> tolerate raw control
+    characters inside strings -> ignore prose/extra data around the JSON ->
+    close a truncated document at its last complete element. Raises
+    ``json.JSONDecodeError`` when nothing is recoverable."""
+    if not clean:
+        raise json.JSONDecodeError("empty AI response", "", 0)
+    try:
+        return json.loads(clean), False
+    except json.JSONDecodeError as first_err:
+        err = first_err
+    try:
+        return json.loads(clean, strict=False), False
+    except json.JSONDecodeError:
+        pass
+    sliced = _extract_json_slice(clean)
+    try:
+        obj, _end = json.JSONDecoder(strict=False).raw_decode(sliced)
+        return obj, False
+    except json.JSONDecodeError:
+        pass
+    repaired = _repair_truncated_json(sliced)
+    if repaired != sliced:
+        return json.loads(repaired, strict=False), True
+    raise err
 
 
 def _parse_json_with_recovery(raw: str, client, provider: str, model: str, system_prompt: str, max_tokens: int,
@@ -862,38 +977,36 @@ def _parse_json_with_recovery(raw: str, client, provider: str, model: str, syste
         raw = ""
 
     clean = _strip_json_fences(raw)
+
+    def _parse_and_report(text: str, source: str):
+        parsed, truncated = _parse_json_text(text)
+        result = _ensure_dict(parsed, source)
+        if not truncated:
+            return result
+        # The repair recovers the longest valid JSON *prefix* of a cut-off
+        # response — everything after the model's actual truncation point is
+        # gone, not just cosmetically malformed. A bare "repaired successfully"
+        # log reads as full success even when most of the content was silently
+        # dropped (confirmed live: extraction on a 44-page doc with
+        # max_tokens=4000 repaired "successfully" down to 5 of 100+ real
+        # functional requirements, 2026-07-09). Surface the surviving item
+        # counts so this is visible in the log instead of looking identical to
+        # a full parse.
+        list_counts = {k: len(v) for k, v in result.items() if isinstance(v, list) and v}
+        counts_str = ", ".join(f"{k}={n}" for k, n in list_counts.items()) or "no list fields"
+        logger.warning(
+            f"Truncated JSON repaired, but content after the cutoff is lost — "
+            f"kept: {counts_str}. If this looks low for the input size, "
+            f"raise this call's max_tokens."
+        )
+        return _PartialDict(result)
+
     try:
-        if not clean:
-            raise json.JSONDecodeError("empty AI response", "", 0)
-        return _ensure_dict(json.loads(clean), "initial-parse")
+        return _parse_and_report(clean, "initial-parse")
     except (json.JSONDecodeError, ValueError) as e:
-        # Truncation repair only makes sense for a genuine parse error, not a
-        # correctly-parsed-but-wrong-shape response (a ValueError from
-        # _ensure_dict) — either way, fall through to the recovery call below.
-        if isinstance(e, json.JSONDecodeError) and ("Unterminated" in str(e) or "Expecting" in str(e)):
-            logger.warning(f"JSON truncated ({e}). Attempting repair...")
-            try:
-                repaired = _repair_truncated_json(clean)
-                result = _ensure_dict(json.loads(repaired), "repair")
-                # _repair_truncated_json recovers the longest valid JSON *prefix*
-                # of a cut-off response — everything after the model's actual
-                # truncation point is gone, not just cosmetically malformed. A
-                # bare "repaired successfully" log reads as full success even
-                # when most of the content was silently dropped (confirmed live:
-                # extraction on a 44-page doc with max_tokens=4000 repaired
-                # "successfully" down to 5 of 100+ real functional requirements,
-                # 2026-07-09). Surface the surviving item counts so this is
-                # visible in the log instead of looking identical to a full parse.
-                list_counts = {k: len(v) for k, v in result.items() if isinstance(v, list) and v}
-                counts_str = ", ".join(f"{k}={n}" for k, n in list_counts.items()) or "no list fields"
-                logger.warning(
-                    f"Truncated JSON repaired, but content after the cutoff is lost — "
-                    f"kept: {counts_str}. If this looks low for the input size, "
-                    f"raise this call's max_tokens."
-                )
-                return result
-            except Exception:
-                pass
+        # Either unparseable even after lenient parsing + truncation repair, or
+        # parsed but the wrong shape (a ValueError from _ensure_dict) — fall
+        # through to the recovery call below.
         logger.warning(f"JSON parse failed ({e}). Attempting one recovery call...")
         if user_prompt:
             recovery_prompt = (
@@ -905,8 +1018,17 @@ def _parse_json_with_recovery(raw: str, client, provider: str, model: str, syste
                 "Your previous response was not valid JSON. "
                 "Return ONLY the JSON object matching the schema. No markdown, no explanation, no code fences."
             )
-        raw2 = call_ai(client, provider, model, system_prompt, recovery_prompt, max_tokens=max_tokens)
-        return _ensure_dict(json.loads(_strip_json_fences(raw2)), "recovery-call")
+        # Through the provider-fallback path (not a bare call_ai on the same
+        # client): the usual reason for an empty/garbled response is that this
+        # provider is struggling, so asking it again alone often fails the same
+        # way. The recovery reply also gets the same lenient parse + truncation
+        # repair, instead of a bare json.loads that threw away a nearly-good
+        # answer.
+        raw2 = _call_with_provider_fallback(
+            call_ai, client, provider, model, system_prompt, recovery_prompt,
+            max_tokens=max_tokens, allow_tight_tpm=True, call_purpose="json_recovery",
+        )
+        return _parse_and_report(_strip_json_fences(raw2 or ""), "recovery-call")
 
 
 # Upper bound on how long we'll honor a provider-supplied retry delay. Anything
@@ -922,6 +1044,21 @@ _RETRY_AFTER_PATTERNS = (
     r"please retry in\s+(\d+(?:\.\d+)?)\s*s",         # Gemini message text
     r"retry[-_ ]after[\"'\s:=]+(\d+(?:\.\d+)?)",      # HTTP Retry-After
     r"try again in\s+(\d+(?:\.\d+)?)\s*s",            # Groq/OpenAI phrasing
+)
+
+
+# Transient provider conditions worth retrying on the SAME provider. Word
+# boundaries matter: the old substring test ("429"/"503" in the message) also
+# fired on any error that merely quoted a token count such as "…14290 tokens…",
+# burning the whole 5+15+45s backoff schedule on a non-retryable request. 529 is
+# Anthropic's "overloaded_error"; it was never retried before. Timeouts are
+# deliberately NOT here — a call that already ran for the full client timeout
+# should fail over to another provider, not wait that long again.
+_RETRYABLE_ERROR_RE = re.compile(
+    r"rate[_ -]?limit|too many requests|\b429\b|\b50[0234]\b|\b529\b|overloaded|"
+    r"service unavailable|temporarily unavailable|bad gateway|"
+    r"connection (?:error|reset|aborted)|remote(?:ly)? disconnected|server disconnected",
+    re.IGNORECASE,
 )
 
 
@@ -958,13 +1095,19 @@ def _call_with_retry(fn: Callable, retries: int = 3, backoff: list = None) -> st
         except Exception as e:
             last_error = e
             err_str = str(e).lower()
-            if "rate_limit" in err_str or "429" in err_str or "503" in err_str:
+            if _RETRYABLE_ERROR_RE.search(err_str):
                 # A per-day cap won't clear inside this job — stop burning the
                 # backoff schedule (5+15+45s per chunk, x N concurrent chunks)
                 # on it and let the caller fall through to another provider now.
                 if quota_scope(err_str) == "day":
                     logger.warning("Provider is out of daily quota — not retrying, falling through to fallback.")
                     raise
+                # Out of attempts: fail over NOW. This used to compute the
+                # backoff and sleep once more after the final failed attempt
+                # (up to ~80s of dead time per exhausted chunk) before raising
+                # the error it was always going to raise.
+                if attempt >= retries - 1:
+                    break
                 # Honor the delay the provider itself asked for when it gives
                 # one. Gemini's per-minute throttle reports e.g. "Please retry
                 # in 13.1s"; the fixed [5, 15, 45] schedule woke up too early,
@@ -1034,9 +1177,9 @@ RULES (non-negotiable):
 3. ORACLE TERMINOLOGY: "Save and Close" not "Save", "Navigator" not "Menu",
    "Tasks panel" not "sidebar", "Manage [X]" / "Create [X]" exact page names.
 
-4. EXPECTED RESULTS: Exact screen name, exact Oracle confirmation/error text, exact status.
+4. EXPECTED RESULTS: Exact screen name, exact status, and the Oracle confirmation/error text when the requirements or reference material give it.
 
-5. NEGATIVE: Include exact Oracle validation popup text (e.g. "You must enter a value for Supplier.").
+5. NEGATIVE: State the exact rejection and, when the requirements or reference material quote the Oracle validation message, that exact text.
 
 6. BOUNDARY: Exact limit values (241 chars in 240-char field, 0 in required quantity).
 
@@ -1052,7 +1195,14 @@ RULES (non-negotiable):
      GOOD: "Attempt Journal Entry Posting with Zero-Balance Debit Line — Verify System Blocks"
      BAD:  "General Ledger - Journal Entry - Positive" (generic, formulaic)
      BAD:  "Test Invoice Processing" (vague)
-   Every test case in the same job must have a DIFFERENT tc_name — even when testing the same FR."""
+   Every test case in the same job must have a DIFFERENT tc_name — even when testing the same FR.
+
+10. NO INVENTED ORACLE NAMES (non-negotiable): use only page, task, work area, field, button, role,
+   privilege and message names that appear in the requirements/reference material, or that you are
+   certain are standard Oracle Fusion Cloud (Redwood) UI. If you are not certain of a name or of the
+   exact message text, describe it in plain words and append "[NOT VERIFIED]" (e.g. "an error stating
+   the supplier is mandatory [NOT VERIFIED]"). Never present a guessed name or message as verified
+   Oracle text — testers compare it to the real system."""
 
 
 # ─── Call 1: Requirements Extraction ─────────────────────────────────────────
@@ -1118,11 +1268,14 @@ REQUIREMENTS_SCHEMA = """{
 
 
 def extract_requirements(client, provider: str, model: str, parsed: ParsedDocument, params: dict,
-                          project_config=None, progress_cb=None) -> dict:
+                          project_config=None, progress_cb=None, cancel_check=None) -> dict:
     """
     Call 1 — Extract structured requirements from document.
     For large documents (>40k chars) uses multi-pass extraction: splits into
     40k-char sections, extracts each independently, then merges all results.
+
+    `cancel_check`, if given, is polled before each section's LLM call; a
+    cancelled job raises GenerationCancelled instead of spending on the rest.
     """
     from .project_config import ProjectConfig
     cfg: ProjectConfig = project_config or ProjectConfig()
@@ -1130,6 +1283,8 @@ def extract_requirements(client, provider: str, model: str, parsed: ParsedDocume
     system_prompt = build_system_prompt()
     full_text = parsed.raw_text
     SECTION_SIZE = 28000  # was 40000 — ~7k tokens per section (saves ~3k tokens/pass)
+    if _is_cancelled(cancel_check):
+        raise GenerationCancelled()
 
     # ── CHANGE 1: Section-based splitting ──────────────────────────────────
     doc_sections = []
@@ -1172,6 +1327,13 @@ def extract_requirements(client, provider: str, model: str, parsed: ParsedDocume
     merged: dict = {
         "module": "", "oracle_release": "", "document_type": parsed.doc_type_hint,
         "project_name": parsed.filename,
+        # REQUIREMENTS_SCHEMA's own keys: the multi-pass merge used to carry
+        # none of release/process_name/summary/data_flows through (it merged a
+        # non-schema "oracle_release" key that the model never emits), so every
+        # document big enough to need multi-pass — most real FDDs — lost its
+        # detected release and process name downstream (prompts said RELEASE:
+        # AUTO, the Excel summary fell back to "<module> Process").
+        "release": "", "process_name": "", "summary": "", "data_flows": [],
         "business_context_type": "", "business_context_values": [],
         "business_processes": [], "functional_requirements": [],
         "non_functional_requirements": [], "test_data_requirements": [],
@@ -1180,10 +1342,12 @@ def extract_requirements(client, provider: str, model: str, parsed: ParsedDocume
     _variant_families_by_name: dict = {}  # case-insensitive family_name -> merged entry
 
     bp_ids_seen: set = set()
+    bp_id_by_name: dict = {}   # normalized BP name -> merged BP id
     fr_ids_seen: set = set()
     bp_counter = 0
     fr_counter = 0
     failed_sections = 0
+    module_votes: dict = {}   # lower-cased module -> [count, first-seen spelling]
 
     # Sections are independent LLM calls merged in original order below, so
     # extraction is embarrassingly parallel — was a plain sequential loop,
@@ -1196,6 +1360,9 @@ def extract_requirements(client, provider: str, model: str, parsed: ParsedDocume
     section_errors = {}
 
     def _run_section(idx: int) -> None:
+        if _is_cancelled(cancel_check):
+            section_errors[idx] = GenerationCancelled()
+            return
         try:
             section_results[idx] = _extract_section(
                 client, provider, model, system_prompt,
@@ -1226,6 +1393,9 @@ def extract_requirements(client, provider: str, model: str, parsed: ParsedDocume
                 progress_cb(f"Extracting requirements — section {idx + 1}/{total}...", frac=idx / total)
             _run_section(idx)
 
+    if _is_cancelled(cancel_check):
+        raise GenerationCancelled()
+
     for idx in range(total):
         if idx in section_errors:
             logger.warning(f"[Extract] Section {idx + 1} failed: {section_errors[idx]}. Skipping.")
@@ -1236,11 +1406,25 @@ def extract_requirements(client, provider: str, model: str, parsed: ParsedDocume
             failed_sections += 1
             continue
 
-        # Auto-detect module from first section that has it
-        if not merged["module"] and result.get("module"):
-            merged["module"] = result["module"]
+        # Module: majority vote across sections (ties -> earliest). "First
+        # section that has one" let a cover/intro section naming the pillar
+        # ("Supply Chain Management") override every later section that named
+        # the actual module.
+        _mod = (result.get("module") or "").strip()
+        if _mod:
+            _vote = module_votes.setdefault(_mod.lower(), [0, _mod])
+            _vote[0] += 1
         if not merged["oracle_release"] and result.get("oracle_release"):
             merged["oracle_release"] = result["oracle_release"]
+        if not merged["release"] and (result.get("release") or result.get("oracle_release")):
+            merged["release"] = result.get("release") or result.get("oracle_release")
+        if not merged["process_name"] and result.get("process_name"):
+            merged["process_name"] = result["process_name"]
+        if not merged["summary"] and result.get("summary"):
+            merged["summary"] = result["summary"]
+        for flow in result.get("data_flows", []) or []:
+            if flow and flow not in merged["data_flows"]:
+                merged["data_flows"].append(flow)
         if not merged["project_name"] and result.get("project_name"):
             merged["project_name"] = result["project_name"]
         if not merged["business_context_type"] and result.get("business_context_type"):
@@ -1249,28 +1433,47 @@ def extract_requirements(client, provider: str, model: str, parsed: ParsedDocume
             if value and value not in merged["business_context_values"]:
                 merged["business_context_values"].append(value)
 
-        # Merge business processes (deduplicate by name)
+        # Merge business processes (deduplicate by name). Every section numbers
+        # its own BPs from BP-001, so remember local-id -> merged-id for THIS
+        # section; its FRs reference those local ids.
+        local_bp_map: dict = {}
+        last_local_bp_id = ""
         for bp in result.get("business_processes", []):
-            bp_name = bp.get("name", "").strip().lower()
+            if not isinstance(bp, dict):
+                continue
+            local_id = bp.get("id", "")
+            bp_name = (bp.get("name") or "").strip().lower()
             if bp_name and bp_name not in bp_ids_seen:
                 bp_ids_seen.add(bp_name)
                 bp_counter += 1
                 bp["id"] = f"BP-{bp_counter:03d}"
+                bp_id_by_name[bp_name] = bp["id"]
                 merged["business_processes"].append(bp)
+            if bp_name and bp_name in bp_id_by_name:
+                if local_id:
+                    local_bp_map[local_id] = bp_id_by_name[bp_name]
+                last_local_bp_id = bp_id_by_name[bp_name]
 
         # Merge functional requirements (deduplicate by description)
         for fr in result.get("functional_requirements", []):
-            fr_desc = fr.get("description", "").strip().lower()[:80]
+            if not isinstance(fr, dict):
+                continue
+            fr_desc = (fr.get("description") or "").strip().lower()[:80]
             if fr_desc and fr_desc not in fr_ids_seen:
                 fr_ids_seen.add(fr_desc)
                 fr_counter += 1
                 fr["id"] = f"FR-{fr_counter:03d}"
-                # Remap process_id to merged BP id by name match
+                # Remap process_id to the MERGED BP id using this section's own
+                # local-id map. The old code compared the section-local id
+                # ("BP-001") with the already-renumbered merged ids, so every FR
+                # from section 2 onward that referenced "BP-001" was attached to
+                # section 1's first process (wrong roles/navigation/chunking).
                 orig_proc = fr.get("process_id", "")
-                matched_bp = next(
-                    (bp["id"] for bp in merged["business_processes"]
-                     if orig_proc and (orig_proc in bp.get("id", "") or orig_proc in bp.get("name", ""))),
-                    merged["business_processes"][-1]["id"] if merged["business_processes"] else ""
+                matched_bp = (
+                    local_bp_map.get(orig_proc)
+                    or bp_id_by_name.get((orig_proc or "").strip().lower())
+                    or last_local_bp_id
+                    or (merged["business_processes"][-1]["id"] if merged["business_processes"] else "")
                 )
                 fr["process_id"] = matched_bp
                 merged["functional_requirements"].append(fr)
@@ -1303,6 +1506,14 @@ def extract_requirements(client, provider: str, model: str, parsed: ParsedDocume
                     existing["values"].append(v)
                     seen_values.add(v.lower())
 
+    if module_votes:
+        # max() keeps the earliest-inserted entry on a tie (dict order).
+        merged["module"] = max(module_votes.values(), key=lambda v: v[0])[1]
+    # Absent beats empty: callers use requirements.get("release", <param default>).
+    for _k in ("release", "process_name", "summary"):
+        if not merged.get(_k):
+            merged.pop(_k, None)
+
     logger.info(
         f"[Extract] Merged: {len(merged['business_processes'])} BPs, "
         f"{len(merged['functional_requirements'])} FRs from {total} sections"
@@ -1313,6 +1524,11 @@ def extract_requirements(client, provider: str, model: str, parsed: ParsedDocume
     # the caller can distinguish "provider was unreachable" from "document has
     # no requirements" instead of treating both as the same dead end.
     merged["_extraction_all_failed"] = failed_sections > 0 and failed_sections == total
+    # Partial failure: some sections errored, so their requirements are simply
+    # absent from everything downstream. Previously only logged — the job
+    # reported a clean result for a suite silently missing whole sections.
+    merged["_extraction_failed_sections"] = failed_sections
+    merged["_extraction_total_sections"] = total
     return merged
 
 
@@ -1443,7 +1659,7 @@ TEST_CASES_SCHEMA = """{
       "expected_final_outcome": "<system state after all steps>",
       "actual_result": "",
       "status": "Not Executed",
-      "expected_error_message": "<exact Oracle error text for Validation/Boundary, else null>",
+      "expected_error_message": "<Oracle error text for Validation/Boundary exactly as the requirements/reference give it, else null; if not given, describe it and append [NOT VERIFIED]>",
       "test_data_setup": "<data setup with specific IDs/values>",
       "automation_feasibility": "High|Medium|Low",
       "automation_notes": "<what makes automation easy or hard for this test case>",
@@ -1595,7 +1811,10 @@ def _redact_kb_leak(tc: dict, leaked_tokens: list) -> None:
     "Ex." inline rather than relying solely on a metadata flag)."""
     def _mark(text: str) -> str:
         for tok in leaked_tokens:
-            text = re.sub(rf'(?<!Ex\. ){re.escape(tok)}', f"Ex. {tok}", text)
+            # Whole-token only (see applicability_quality_gate.token_in_text):
+            # a bare substring sub turned "Org10" into "Ex. Org10" because the
+            # leaked token was "Org1".
+            text = re.sub(rf'(?<!Ex\. )(?<![A-Za-z0-9]){re.escape(tok)}(?![A-Za-z0-9])', f"Ex. {tok}", text)
         return text
 
     td = tc.get("test_data")
@@ -1611,7 +1830,8 @@ def _redact_kb_leak(tc: dict, leaked_tokens: list) -> None:
 
 
 def _apply_applicability_tags(tc: dict, applicability_map: dict, detected_module: str,
-                               kb_reuse_mode_map: dict = None, kb_match_map: dict = None) -> None:
+                               kb_reuse_mode_map: dict = None, kb_match_map: dict = None,
+                               source_text: str = "") -> None:
     """
     Force-set (not setdefault) the Phase-1 classification fields on a generated
     test case from the precomputed `applicability_map`, keyed by requirement_id.
@@ -1647,7 +1867,7 @@ def _apply_applicability_tags(tc: dict, applicability_map: dict, detected_module
 
     from validation.applicability_quality_gate import check_test_case
     kb_match = (kb_match_map or {}).get(fr_id)
-    gate_result = check_test_case(tc, kb_match=kb_match)
+    gate_result = check_test_case(tc, kb_match=kb_match, source_text=source_text)
     tc["quality_gate_verdict"] = gate_result.verdict
     tc["quality_gate_reasons"] = gate_result.reasons
     if gate_result.leaked_kb_tokens:
@@ -2256,6 +2476,81 @@ def _dynamic_chunk_max_tokens(expected_cases: int) -> int:
     return max(8192, min(32000, 500 + expected_cases * 1300))
 
 
+_REQ_JSON_LIMIT = 7000   # chars of requirements JSON per chunk prompt (token budget)
+
+# Background keys, least useful for writing test cases first. They are dropped
+# BEFORE any functional requirement is touched when the chunk JSON is too big.
+_REQ_JSON_DROP_ORDER = ("summary", "non_functional_requirements", "data_flows",
+                        "test_data_requirements", "project_name", "document_type",
+                        "oracle_release", "process_name")
+
+
+def _compact_requirements_json(chunk_reqs: dict, limit: int = _REQ_JSON_LIMIT) -> str:
+    """Compact JSON of a chunk's requirements that is ALWAYS valid JSON and
+    never sacrifices the functional requirements (what the cases are written
+    FOR) to make room for background keys.
+
+    The old code was ``json.dumps(chunk_reqs)[:7000]``: a blind character cut.
+    Because ``functional_requirements`` is the LAST key of the chunk dict, any
+    chunk whose integrations / explicit scenarios / variant families ran long
+    lost the tail of its requirements — the prompt then mandated cases for
+    requirements the model could only see half of (a hallucination driver) and
+    ended in broken JSON. Now: requirements are serialized first; if over
+    budget, background keys go first, then the lists already enumerated in the
+    REQUIRED TEST CASES block, then business-process detail, and only then are
+    trailing requirements reduced to id + description stubs (never dropped)."""
+    def dumps(d: dict) -> str:
+        return json.dumps(d, separators=(",", ":"))
+
+    ordered: dict = {}
+    for k in ("module", "release", "business_processes", "functional_requirements"):
+        if k in chunk_reqs:
+            ordered[k] = chunk_reqs[k]
+    for k, v in chunk_reqs.items():
+        if k not in ordered:
+            ordered[k] = v
+    text = dumps(ordered)
+    if len(text) <= limit:
+        return text
+
+    for k in _REQ_JSON_DROP_ORDER + ("variant_families", "explicit_test_scenarios"):
+        if k in ordered:
+            ordered.pop(k)
+            text = dumps(ordered)
+            if len(text) <= limit:
+                return text
+
+    bps = ordered.get("business_processes")
+    if isinstance(bps, list):
+        ordered["business_processes"] = [
+            {kk: (vv[:300] if isinstance(vv, str) else vv) for kk, vv in bp.items()
+             if kk in ("id", "name", "description", "roles", "navigation_path")}
+            if isinstance(bp, dict) else bp
+            for bp in bps
+        ]
+        text = dumps(ordered)
+        if len(text) <= limit:
+            return text
+
+    frs = ordered.get("functional_requirements")
+    if isinstance(frs, list) and frs:
+        rest = {k: v for k, v in ordered.items() if k != "functional_requirements"}
+        budget = limit - len(dumps({**rest, "functional_requirements": []}))
+        kept, stubs, used = [], [], 0
+        for fr in frs:
+            size = len(dumps(fr)) + 1 if isinstance(fr, dict) else 0
+            if not kept or used + size <= budget:
+                kept.append(fr)      # always keep the first requirement in full
+                used += size
+            elif isinstance(fr, dict):
+                stubs.append({"id": fr.get("id"), "process_id": fr.get("process_id"),
+                              "description": (fr.get("description") or "")[:160],
+                              "details_abbreviated": True})
+        ordered["functional_requirements"] = kept + stubs
+        text = dumps(ordered)
+    return text
+
+
 def _build_chunk_prompt(
     detected_module: str,
     detected_release: str,
@@ -2268,6 +2563,8 @@ def _build_chunk_prompt(
     test_type_mandate: list = None,
     fr_matches: dict = None,
     all_variant_families: list = None,
+    covered_slots: dict = None,
+    stats_out: dict = None,
 ) -> str:
     """Build a focused prompt for a single chunk of requirements.
 
@@ -2277,7 +2574,18 @@ def _build_chunk_prompt(
     standalone VARIANT COVERAGE block (see the idx>0 handling in
     generate_test_cases()). Falls back to chunk_reqs's own copy when not
     passed, so existing callers (e.g. generate_test_cases_for_chunk, used
-    standalone by the test-gen chat) keep working unchanged."""
+    standalone by the test-gen chat) keep working unchanged.
+
+    covered_slots (top-up only): {(requirement_id, test_type): n} counting the
+    cases a previous pass already produced ("" = cross-cutting integration /
+    document-scenario / variant cases). Mandated slots already covered are
+    left out, so a top-up asks ONLY for what is missing instead of
+    regenerating the whole chunk and duplicating every case that did succeed
+    (the old top-up fell back to "all FRs, full mandate" whenever every FR had
+    at least one case, and always re-requested the document-level integration
+    / scenario / variant cases). Standard (non-project) mandate only.
+
+    stats_out, if given, receives {"slots": <number of cases requested>}."""
     frs = chunk_reqs.get("functional_requirements", [])
     fr_count = len(frs)
     bp_count = len(chunk_reqs.get("business_processes", []))
@@ -2285,7 +2593,18 @@ def _build_chunk_prompt(
         MODULE_CONTEXT.get(detected_module, MODULE_CONTEXT.get("Other", {})).get("test_data_examples", {}),
         indent=2
     )[:600]
-    req_json = json.dumps(chunk_reqs, separators=(",", ":"))[:7000]  # compact JSON, was indent=2 [:14000]
+    covered = dict(covered_slots) if covered_slots else None
+    pending_fr_ids: set = set()
+
+    def _already_covered(fr_key: str, test_type: str) -> bool:
+        """True (and consumes one) when a prior pass already produced a case for this slot."""
+        if covered is None:
+            return False
+        k = (fr_key, test_type)
+        if covered.get(k, 0) > 0:
+            covered[k] -= 1
+            return True
+        return False
 
     section_label = f"SECTION: {section_name}  |  " if section_name else ""
 
@@ -2303,7 +2622,7 @@ def _build_chunk_prompt(
         fr_breakdown = ""
         for i, fr in enumerate(frs):
             fr_id = fr.get("id", f"FR-{i+1:03d}")
-            fr_desc = fr.get("description", "")[:80]  # was 120
+            fr_desc = (fr.get("description") or "")[:80]  # was 120
             tc_start = tc_id_start + (i * types_per_fr)
             fr_breakdown += f"\n  {fr_id}: {fr_desc}\n"
             for j, m in enumerate(test_type_mandate):
@@ -2345,23 +2664,32 @@ Module reference values: {td_examples}"""
         total_cases = 0
         for i, fr in enumerate(frs):
             fr_id = fr.get("id", f"FR-{i+1:03d}")
-            fr_desc = fr.get("description", "")[:80]  # was 120
+            fr_desc = (fr.get("description") or "")[:80]  # was 120
             # 2026-07-30 fix: a KB match only excuses Positive generation when
             # the matched case is ITSELF Positive — a Validation/Resilience/
             # Integration reuse used to silently suppress the FR's Positive
             # case entirely, leaving no happy-path coverage anywhere.
             match = fr_matches.get(fr_id, {}) if fr_matches else {}
             skip_positive = _kb_match_covers_positive(match)
-            fr_breakdown += f"\n  {fr_id}: {fr_desc}\n"
             family = _consumed_variant_family_for_fr(fr, fr_level_variant_families)
             if family:
                 consumed_family_names.add(family.get("family_name"))
+            fr_lines = ""
+            fr_slot_lines = 0
             for mandate_entry in _relevant_test_types_for_fr(fr, fr_level_variant_families):
                 if skip_positive and mandate_entry["test_type"] == "Positive":
-                    fr_breakdown += f"    → (Positive case already covered by an existing KB test case — do NOT generate one for {fr_id})\n"
+                    fr_lines += f"    → (Positive case already covered by an existing KB test case — do NOT generate one for {fr_id})\n"
                     continue
-                fr_breakdown += f"    → {module_prefix}-{tc_counter:03d} {mandate_entry['test_type']} — {mandate_entry['instruction']}\n"
-                tc_counter += 1; total_cases += 1
+                if _already_covered(fr_id, mandate_entry["test_type"]):
+                    continue
+                fr_lines += f"    → {module_prefix}-{tc_counter:03d} {mandate_entry['test_type']} — {mandate_entry['instruction']}\n"
+                tc_counter += 1; total_cases += 1; fr_slot_lines += 1
+            # A normal pass always names the requirement; a top-up only names
+            # requirements that still have something left to generate.
+            if covered is None or fr_slot_lines:
+                fr_breakdown += f"\n  {fr_id}: {fr_desc}\n" + fr_lines
+                if fr_slot_lines:
+                    pending_fr_ids.add(fr_id)
 
         # Integrations get their own mandated cases — one bucket set per
         # system, evidence-driven (Phase 3: Positive/Validation/Edge always;
@@ -2376,10 +2704,11 @@ Module reference values: {td_examples}"""
         # 44% of one job's cases landed under one unrelated FR this way).
         integrations = chunk_reqs.get("integrations", [])
         if integrations:
-            fr_breakdown += ("\n  INTEGRATIONS (one numbered slot per bucket per system — see INTEGRATION "
+            _integ_header = ("\n  INTEGRATIONS (one numbered slot per bucket per system — see INTEGRATION "
                               "COVERAGE rules. For EVERY case below, set requirement_id to \"\" (empty "
                               "string) — these are document-level, cross-cutting cases, not tied to a "
                               "single functional requirement, so do NOT attach them to the nearest FR):\n")
+            _integ_lines = ""
             for integ in integrations[:6]:
                 sys_name = integ.get("system", "") if isinstance(integ, dict) else str(integ)
                 trigger = integ.get("trigger", "") if isinstance(integ, dict) else ""
@@ -2398,8 +2727,12 @@ Module reference values: {td_examples}"""
                 if reconciliation_required:
                     buckets.append(("Reconciliation", f"{sys_name}: Fusion and {sys_name} balances/quantities/statuses match after the transaction"))
                 for btype, binstr in buckets:
-                    fr_breakdown += f"    → {module_prefix}-{tc_counter:03d} {btype} — {binstr}\n"
+                    if _already_covered("", btype):
+                        continue
+                    _integ_lines += f"    → {module_prefix}-{tc_counter:03d} {btype} — {binstr}\n"
                     tc_counter += 1; total_cases += 1
+            if covered is None or _integ_lines:
+                fr_breakdown += _integ_header + _integ_lines
 
         # The document's own named test scenarios (from a "Test Considerations"/
         # "Test Scenarios" section) get guaranteed slots too — otherwise the
@@ -2409,7 +2742,8 @@ Module reference values: {td_examples}"""
         # start date") only appears if the model happens to invent it.
         explicit_scenarios = chunk_reqs.get("explicit_test_scenarios", [])
         if explicit_scenarios:
-            fr_breakdown += "\n  DOCUMENT'S OWN TEST SCENARIOS (from its Test Considerations section — generate exactly one case per scenario, using its own wording):\n"
+            _scen_header = "\n  DOCUMENT'S OWN TEST SCENARIOS (from its Test Considerations section — generate exactly one case per scenario, using its own wording):\n"
+            _scen_lines = ""
             for scenario in explicit_scenarios[:15]:
                 desc = scenario.get("description", "") if isinstance(scenario, dict) else str(scenario)
                 stype = scenario.get("test_type", "Positive") if isinstance(scenario, dict) else "Positive"
@@ -2418,8 +2752,12 @@ Module reference values: {td_examples}"""
                     stype = "Integration"
                 if not desc:
                     continue
-                fr_breakdown += f"    → {module_prefix}-{tc_counter:03d} {stype} — {desc[:180]}\n"
+                if _already_covered("", stype):
+                    continue
+                _scen_lines += f"    → {module_prefix}-{tc_counter:03d} {stype} — {desc[:180]}\n"
                 tc_counter += 1; total_cases += 1
+            if covered is None or _scen_lines:
+                fr_breakdown += _scen_header + _scen_lines
 
         # Named variant families (3 different 3PL partners, B2B/B2C/Dropship
         # order types, Class A/B/C item tiers, etc.) each get their OWN
@@ -2436,15 +2774,30 @@ Module reference values: {td_examples}"""
             values = family.get("values", []) if isinstance(family, dict) else []
             if not fam_name or not values or fam_name in consumed_family_names:
                 continue
-            fr_breakdown += f"\n  VARIANT COVERAGE — {fam_name} (generate ONE case PER named value below, not one generic case for all of them):\n"
+            _var_header = f"\n  VARIANT COVERAGE — {fam_name} (generate ONE case PER named value below, not one generic case for all of them):\n"
+            _var_lines = ""
             for val in values[:12]:
-                fr_breakdown += f"    → {module_prefix}-{tc_counter:03d} Positive — {fam_name} = '{val}': exercise the process specifically for this variant, using its own rules/system/behavior if the document specifies any differences.\n"
+                if _already_covered("", "Positive"):
+                    continue
+                _var_lines += f"    → {module_prefix}-{tc_counter:03d} Positive — {fam_name} = '{val}': exercise the process specifically for this variant, using its own rules/system/behavior if the document specifies any differences.\n"
                 tc_counter += 1; total_cases += 1
+            if covered is None or _var_lines:
+                fr_breakdown += _var_header + _var_lines
         min_cases = total_cases
         mandate_block = f"""━━━ REQUIRED TEST CASES (generate ALL of these) ━━━{fr_breakdown}"""
         test_data_block = f"""━━━ TEST DATA RULES ━━━
 test_data MUST list every input value. NO empty {{}}, NO "valid value", NO "test data here".
 Module reference values: {td_examples}"""
+
+    json_reqs = chunk_reqs
+    if covered is not None and not test_type_mandate:
+        # Top-up: only the requirements that still have something to generate.
+        json_reqs = {**chunk_reqs, "functional_requirements": [
+            fr for fr in frs if isinstance(fr, dict) and fr.get("id", "") in pending_fr_ids]}
+    req_json = _compact_requirements_json(json_reqs)
+    if stats_out is not None:
+        stats_out["slots"] = min_cases
+        stats_out["pending_fr_ids"] = sorted(pending_fr_ids)
 
     context_prefix = f"{context_block}\n\n" if context_block else ""
 
@@ -2479,8 +2832,8 @@ full downstream effect, not just the immediate response.
 {test_data_block}
 
 ━━━ VALIDATION / BOUNDARY STEPS ━━━
-For Validation tests: enter the invalid value then click Save → include exact Oracle error message in expected_result
-For Boundary tests: enter the edge value (max chars, zero, past date) → include exact Oracle validation message
+For Validation tests: enter the invalid value then click Save → state the Oracle error in expected_result (exact text only when the requirements/reference give it; otherwise describe it and append [NOT VERIFIED])
+For Boundary tests: enter the edge value (max chars, zero, past date) → state the Oracle validation outcome (exact text only when given; otherwise describe it and append [NOT VERIFIED])
 For Security tests: log in as wrong role → navigate to feature → include exact error message
 
 ━━━ VARIATION COVERAGE (mandatory when variants exist in the requirements) ━━━
@@ -2564,7 +2917,13 @@ def _check_na(mandate_entry: dict, section_name: str) -> bool:
 # is a no-op unless the flag is on; no existing function above this point is
 # modified. ────────────────────────────────────────────────────────────────
 
-_NAV_RESOLUTION_CACHE: dict = {}
+_NAV_RESOLUTION_CACHE: dict = {}    # (module, business_process, release) -> (stored_at, result)
+_NAV_CACHE_LOCK = threading.Lock()
+_NAV_KEY_LOCKS: dict = {}           # same key -> Lock, so concurrent chunks resolve ONCE
+# A cached resolution expires so documentation ingested after the first lookup
+# is picked up without a server restart (the cache used to live forever).
+_NAV_CACHE_TTL_SECONDS = 900
+_NAV_CACHE_MAX_ENTRIES = 500
 _NAV_PATH_SEPARATORS = __import__("re").compile(r"\s*[>→▶]\s*")
 
 
@@ -2630,27 +2989,52 @@ def _resolve_chunk_navigation(detected_module: str, chunk_requirements: dict, de
     context within this process — the caller-owned cache the plan calls for.
     Never raises: any resolver failure just means no enrichment this chunk,
     generation proceeds exactly as it would with the flag off."""
+    import copy
     bps = chunk_requirements.get("business_processes", []) or []
-    business_process = bps[0].get("name", "") if bps else ""
+    business_process = bps[0].get("name", "") if bps and isinstance(bps[0], dict) else ""
     cache_key = (detected_module, business_process, detected_release)
-    if cache_key in _NAV_RESOLUTION_CACHE:
-        return _NAV_RESOLUTION_CACHE[cache_key]
 
-    try:
-        from .nav_resolver import resolve_navigation
-        result = resolve_navigation(
-            module=detected_module,
-            business_process=business_process,
-            release=detected_release,
-        )
-    except Exception as e:
-        logger.warning(f"[TestGen] Navigation resolver failed for module={detected_module}: {e}")
-        result = None
+    def _fresh_hit():
+        entry = _NAV_RESOLUTION_CACHE.get(cache_key)
+        if entry and time.time() - entry[0] < _NAV_CACHE_TTL_SECONDS:
+            return entry[1]
+        return None
 
-    _NAV_RESOLUTION_CACHE[cache_key] = result
-    if len(_NAV_RESOLUTION_CACHE) > 500:  # bound the process-lifetime cache
-        _NAV_RESOLUTION_CACHE.pop(next(iter(_NAV_RESOLUTION_CACHE)))
-    return result
+    # Thread-safe + single-flight. Chunks run in a ThreadPoolExecutor and the
+    # first wave of workers all share one (module, process, release) key — with
+    # a plain dict every one of them missed the cache together and ran its own
+    # retrieval + LLM synthesis. The cached object is also deep-copied for every
+    # caller, so nothing a chunk does to its resolution can leak into another
+    # chunk's. Failures are NOT cached (a transient error used to be remembered
+    # as "no resolution" for the life of the process).
+    with _NAV_CACHE_LOCK:
+        hit = _fresh_hit()
+        if hit is not None:
+            return copy.deepcopy(hit)
+        key_lock = _NAV_KEY_LOCKS.setdefault(cache_key, threading.Lock())
+
+    with key_lock:
+        with _NAV_CACHE_LOCK:
+            hit = _fresh_hit()
+        if hit is not None:
+            return copy.deepcopy(hit)
+        try:
+            from .nav_resolver import resolve_navigation
+            result = resolve_navigation(
+                module=detected_module,
+                business_process=business_process,
+                release=detected_release,
+            )
+        except Exception as e:
+            logger.warning(f"[TestGen] Navigation resolver failed for module={detected_module}: {e}")
+            return None
+        with _NAV_CACHE_LOCK:
+            _NAV_RESOLUTION_CACHE[cache_key] = (time.time(), result)
+            while len(_NAV_RESOLUTION_CACHE) > _NAV_CACHE_MAX_ENTRIES:   # bound the process-lifetime cache
+                oldest = min(_NAV_RESOLUTION_CACHE, key=lambda k: _NAV_RESOLUTION_CACHE[k][0])
+                _NAV_RESOLUTION_CACHE.pop(oldest, None)
+                _NAV_KEY_LOCKS.pop(oldest, None)
+        return copy.deepcopy(result)
 
 
 def _build_nav_context_block(nav_resolution: dict) -> str:
@@ -2698,6 +3082,208 @@ def _tag_navigation_fields(tc: dict, nav_resolution: dict) -> None:
     tc["navigation_drift"] = drift
 
 
+def _clean_generated_cases(tcs) -> list:
+    """Keep only well-formed test-case dicts from an LLM response.
+
+    A model can return ``"test_cases": null``, bare strings in the list, or
+    ``steps`` as one multi-line string / null. Every downstream consumer
+    (applicability tagging, the quality gate, the Excel/Word builders) assumes
+    dicts with a list of step dicts, and one malformed entry raised an
+    AttributeError that killed the whole chunk — losing the well-formed cases
+    next to it."""
+    out: list = []
+    for tc in tcs if isinstance(tcs, list) else []:
+        if not isinstance(tc, dict):
+            continue
+        steps = tc.get("steps")
+        if isinstance(steps, str):
+            lines = [ln.strip() for ln in re.split(r"\r?\n", steps) if ln.strip()]
+            tc["steps"] = [{"step_no": i + 1, "action": ln, "expected_result": ""}
+                           for i, ln in enumerate(lines)]
+        elif isinstance(steps, list):
+            tc["steps"] = [
+                s if isinstance(s, dict) else {"step_no": i + 1, "action": str(s), "expected_result": ""}
+                for i, s in enumerate(x for x in steps if x not in (None, ""))
+            ]
+        else:
+            tc["steps"] = []
+        out.append(tc)
+    return out
+
+
+def _generated_slot_counts(tcs: list, fr_ids: set) -> dict:
+    """{(requirement_id, test_type): n} for the cases already produced.
+    Cases whose requirement_id is not one of this chunk's FRs (the mandated
+    cross-cutting integration / document-scenario / variant cases carry "")
+    are counted under "" so they only ever satisfy cross-cutting slots."""
+    counts: dict = {}
+    for tc in tcs:
+        if not isinstance(tc, dict):
+            continue
+        rid = tc.get("requirement_id") or ""
+        if rid not in fr_ids:
+            rid = ""
+        key = (rid, tc.get("test_type") or "")
+        counts[key] = counts.get(key, 0) + 1
+    return counts
+
+
+def _drop_exact_duplicate_cases(tcs: list) -> tuple:
+    """Remove cases with the same (requirement_id, test_type, normalised
+    tc_name), keeping the first. Deliberately EXACT: near-duplicate detection
+    on names would also drop legitimate variant cases whose names differ by a
+    single word ("...for Class A" / "...for Class B"). Returns (kept, dropped)."""
+    seen: set = set()
+    kept: list = []
+    dropped = 0
+    for tc in tcs:
+        name = re.sub(r"[^a-z0-9]+", " ", str(tc.get("tc_name") or "").lower()).strip()
+        if not name:
+            kept.append(tc)
+            continue
+        key = (tc.get("requirement_id") or "", tc.get("test_type") or "", name)
+        if key in seen:
+            dropped += 1
+            continue
+        seen.add(key)
+        kept.append(tc)
+    return kept, dropped
+
+
+_PRIORITY_RANK = {"critical": 0, "p0": 0, "p1": 1, "high": 1, "p2": 2, "medium": 2, "p3": 3, "low": 3}
+
+
+def _highest_priority(tcs: list) -> str:
+    """Highest priority actually present among `tcs` (as the cases spell it);
+    "" when none carries a recognised priority — never a guessed value."""
+    best_rank, best = None, ""
+    for tc in tcs:
+        raw = str(tc.get("priority") or "").strip()
+        rank = _PRIORITY_RANK.get(raw.lower())
+        if rank is not None and (best_rank is None or rank < best_rank):
+            best_rank, best = rank, raw
+    return best
+
+
+def _scenario_type_for(tcs: list) -> str:
+    """Scenario category derived from the grouped cases' own test types."""
+    types = {str(tc.get("test_type") or "") for tc in tcs}
+    if types and types <= {"Integration", "Reconciliation", "Resilience"}:
+        return "Integration"
+    if types == {"Security"}:
+        return "Security"
+    return "Functional"
+
+
+def _merge_chunk_scenarios(outcome: dict, all_scenarios: list, all_test_cases: list) -> None:
+    """Append one chunk's test cases + scenarios to the job-wide lists with
+    JOB-UNIQUE scenario ids.
+
+    Every chunk's model numbers its own scenarios TS-001.., so after merging, N
+    different scenarios shared the id "TS-001" and the Test Scenarios sheet's
+    "# Test Cases" column (a count by scenario_id) showed the same inflated
+    number against all of them. Each chunk's scenarios are renumbered in merge
+    order and that chunk's cases are re-pointed at the new ids. A case that
+    references a scenario its own chunk never defined has its scenario_id
+    cleared — keeping the stale id would silently link it to a different
+    chunk's scenario."""
+    mapping: dict = {}
+    for sc in outcome.get("scenarios") or []:
+        if not isinstance(sc, dict):
+            continue
+        old_id = sc.get("scenario_id")
+        new_id = f"TS-{len(all_scenarios) + 1:03d}"
+        renumbered = dict(sc)
+        renumbered["scenario_id"] = new_id
+        if old_id and old_id not in mapping:
+            mapping[old_id] = new_id
+        all_scenarios.append(renumbered)
+    for tc in outcome.get("tcs") or []:
+        old_id = tc.get("scenario_id")
+        if old_id:
+            tc["scenario_id"] = mapping.get(old_id, "")
+        all_test_cases.append(tc)
+
+
+def _topup_chunk(
+    client, provider: str, model: str, *,
+    chunk_requirements: dict, frs: list, tcs: list, expected: int, got: int,
+    detected_module: str, detected_release: str, module_prefix: str, kb_block: str,
+    section_name: str, context_block: str, test_type_mandate, fr_matches: dict,
+    variant_families: list, tc_id_start: int, system_prompt: str,
+    allow_tight_tpm: bool = True, allowed_providers: list = None, cancel_check=None,
+) -> tuple:
+    """One TARGETED top-up call for the cases a chunk is still missing.
+
+    Returns (added_cases, added_scenarios, failed_frs). Replaces the inline
+    top-up blocks (the plain path and the debate path each had a copy) that
+    re-sent the chunk's FULL mandate whenever any shortfall existed: every case
+    the first pass DID produce was generated a second time (duplicates in the
+    deliverable plus a doubled call), and the document-level integration /
+    scenario / variant cases were always re-requested. Now the prompt lists only
+    mandated slots with no case yet, and no call is made at all when none are
+    left (the first pass's "AT LEAST N" is an estimate; a model that merged two
+    near-identical slots is not a shortfall worth paying for).
+
+    It also goes through the provider-fallback path like the first call — the
+    old bare call_ai retried the possibly-exhausted primary provider and lost
+    the FRs even though another provider was available."""
+    if _is_cancelled(cancel_check):
+        raise GenerationCancelled()
+    fr_ids = {fr.get("id", "") for fr in frs}
+    stats: dict = {}
+    if test_type_mandate:
+        # Project-specific mandate: slots are per (FR x mandate code), not
+        # per test type, so exact slot accounting is not possible — keep FR
+        # granularity and tell the model what already exists so it does not
+        # produce the same cases again.
+        covered_ids = {tc.get("requirement_id", "") for tc in tcs}
+        missing = [fr for fr in frs if fr.get("id", "") not in covered_ids] or frs
+        topup_reqs = {**chunk_requirements, "functional_requirements": missing}
+        covered_slots = None
+        existing_names = [str(tc.get("tc_name", ""))[:90] for tc in tcs if isinstance(tc, dict) and tc.get("tc_name")][:40]
+        if existing_names:
+            context_block = (
+                (context_block or "") +
+                "\n\nALREADY GENERATED IN THIS PASS (do NOT generate these again — produce ONLY the mandated "
+                "cases that are still missing):\n" + "\n".join(f"- {n}" for n in existing_names)
+            ).strip()
+    else:
+        topup_reqs = chunk_requirements
+        covered_slots = _generated_slot_counts(tcs, fr_ids)
+    prompt = _build_chunk_prompt(
+        detected_module, detected_release, topup_reqs,
+        tc_id_start + got, module_prefix, kb_block,
+        section_name=section_name, context_block=context_block,
+        test_type_mandate=test_type_mandate, fr_matches=fr_matches,
+        all_variant_families=variant_families,
+        covered_slots=covered_slots, stats_out=stats,
+    )
+    if covered_slots is not None and not stats.get("slots"):
+        logger.info("[TestGen] Top-up skipped — every mandated slot already has a case")
+        return [], [], []
+    pending = stats.get("slots") or max(expected - got, 1)
+    max_tokens = _dynamic_chunk_max_tokens(pending)
+    try:
+        raw = _call_with_provider_fallback(
+            call_ai, client, provider, model, system_prompt, prompt,
+            max_tokens=max_tokens, allow_tight_tpm=allow_tight_tpm, call_purpose="chunk_topup",
+            allowed_providers=allowed_providers,
+        )
+        tr = _parse_json_with_recovery(raw, client, provider, model, system_prompt,
+                                        max_tokens=max_tokens, user_prompt=prompt, list_wrap_key="test_cases")
+        added = _clean_generated_cases(tr.get("test_cases"))
+        scenarios = tr.get("test_scenarios") if isinstance(tr.get("test_scenarios"), list) else []
+        logger.info(f"[TestGen] Top-up added {len(added)} cases")
+        return added, scenarios, []
+    except Exception as e:
+        logger.warning(f"[TestGen] Top-up failed: {e}")
+        pending_ids = set(stats.get("pending_fr_ids") or [])
+        failed = [fr for fr in frs if fr.get("id", "") in pending_ids] if covered_slots is not None else \
+                 [fr for fr in frs if fr.get("id", "") in {m.get("id", "") for m in topup_reqs["functional_requirements"]}]
+        return [], [], failed
+
+
 def generate_test_cases_for_chunk(
     client, provider: str, model: str,
     chunk_requirements: dict,
@@ -2719,6 +3305,7 @@ def generate_test_cases_for_chunk(
     applicability_map: dict = None,
     kb_reuse_mode_map: dict = None,
     all_variant_families: list = None,
+    cancel_check=None,
 ) -> dict:
     """Generate test cases for one chunk of FRs/BPs — a fully-parameterized
     extraction of what was previously the FR-based _process_fr_chunk closure
@@ -2742,10 +3329,20 @@ def generate_test_cases_for_chunk(
     from .project_config import ProjectConfig
     from datetime import date as _date
 
+    if _is_cancelled(cancel_check):
+        raise GenerationCancelled()
     cfg = cfg or ProjectConfig()
     fr_matches = fr_matches or {}
     today = today or _date.today().strftime("%Y-%m-%d")
     frs = chunk_requirements.get("functional_requirements", [])
+    # The user prompt tells the model to match "the schema given in the system
+    # instructions". generate_test_cases() appends it, but the conversational
+    # chat and the process-map "generate selected" action (generate_for_scope /
+    # generate_without_inventory) build their own system prompt WITHOUT it — so
+    # those flows asked for JSON "matching the schema" and never supplied one.
+    # Ensure it here, once, for every caller (idempotent).
+    if TEST_CASES_OUTPUT_SCHEMA_INSTRUCTIONS not in (system_prompt or ""):
+        system_prompt = (system_prompt or "") + TEST_CASES_OUTPUT_SCHEMA_INSTRUCTIONS
     # 2026-07-30: falls back to this chunk's own variant_families when the
     # caller doesn't pass the full document's — correct for standalone/chat
     # callers, and for the batch pipeline's first FR chunk; later chunks pass
@@ -2790,41 +3387,41 @@ def generate_test_cases_for_chunk(
             max_tokens=_chunk_max_tokens, allow_tight_tpm=allow_tight_tpm, call_purpose="chunk_generation",
             allowed_providers=allowed_providers,
         )
-        chunk_result = _parse_json_with_recovery(raw, client, provider, model, system_prompt, max_tokens=_chunk_max_tokens, user_prompt=user_prompt, list_wrap_key="test_cases")
+        chunk_result = _parse_json_with_recovery(raw, client, provider, model, effective_system_prompt, max_tokens=_chunk_max_tokens, user_prompt=user_prompt, list_wrap_key="test_cases")
     except Exception as e:
         logger.warning(f"[TestGen] Chunk failed on all providers: {e}. Skipping.")
         return {"ok": False, "tcs": [], "scenarios": [], "failed_frs": frs}
 
-    got = len(chunk_result.get("test_cases", []))
+    chunk_result["test_cases"] = _clean_generated_cases(chunk_result.get("test_cases"))
+    if not isinstance(chunk_result.get("test_scenarios"), list):
+        chunk_result["test_scenarios"] = []
+    got = len(chunk_result["test_cases"])
     failed_frs: list = []
     if got < expected:
         logger.info(f"[TestGen] Chunk got {got}/{expected} — top-up")
-        covered = {tc.get("requirement_id", "") for tc in chunk_result.get("test_cases", [])}
-        missing = [fr for fr in frs if fr.get("id", "") not in covered] or frs
-        topup_reqs = {**chunk_requirements, "functional_requirements": missing}
-        topup_prompt = _build_chunk_prompt(
-            detected_module, detected_release, topup_reqs,
-            tc_id_start + got, module_prefix, kb_block,
-            section_name=section_name, context_block=context_block,
-            test_type_mandate=test_type_mandate,
-            fr_matches=fr_matches,
-            all_variant_families=effective_variant_families,
+        added, added_scenarios, failed_frs = _topup_chunk(
+            client, provider, model,
+            chunk_requirements=chunk_requirements, frs=frs, tcs=chunk_result["test_cases"],
+            expected=expected, got=got,
+            detected_module=detected_module, detected_release=detected_release,
+            module_prefix=module_prefix, kb_block=kb_block, section_name=section_name,
+            context_block=context_block, test_type_mandate=test_type_mandate,
+            fr_matches=fr_matches, variant_families=effective_variant_families,
+            tc_id_start=tc_id_start, system_prompt=effective_system_prompt,
+            allow_tight_tpm=allow_tight_tpm, allowed_providers=allowed_providers,
+            cancel_check=cancel_check,
         )
-        _topup_max_tokens = _dynamic_chunk_max_tokens(expected - got)
-        try:
-            def _topup(up=topup_prompt, sp=effective_system_prompt):
-                return call_ai(client, provider, model, sp, up, max_tokens=_topup_max_tokens, call_purpose="chunk_topup")
-            tr = _parse_json_with_recovery(_call_with_retry(_topup), client, provider, model, effective_system_prompt, max_tokens=_topup_max_tokens, user_prompt=topup_prompt, list_wrap_key="test_cases")
-            chunk_result["test_cases"] = chunk_result.get("test_cases", []) + tr.get("test_cases", [])
-            chunk_result["test_scenarios"] = chunk_result.get("test_scenarios", []) + tr.get("test_scenarios", [])
-            logger.info(f"[TestGen] Top-up added {len(tr.get('test_cases', []))} cases")
-        except Exception as e:
-            logger.warning(f"[TestGen] Top-up failed: {e}")
-            # Partial failure: `missing` is exactly the FRs the initial call
-            # left uncovered — record them so the retry-failed endpoint can
-            # regenerate just those.
-            failed_frs.extend(missing)
+        chunk_result["test_cases"] += added
+        chunk_result["test_scenarios"] += added_scenarios
 
+    if not chunk_result["test_cases"]:
+        # A response that parsed but held no usable test case is a failed
+        # chunk, not a successful empty one — otherwise it was reported "ok",
+        # skipped by the second pass, and its requirements vanished silently.
+        logger.warning("[TestGen] Chunk returned no usable test cases — treating as failed")
+        return {"ok": False, "tcs": [], "scenarios": [], "failed_frs": frs}
+
+    _source_text = json.dumps(chunk_requirements, default=str)
     for tc in chunk_result.get("test_cases", []):
         tc.setdefault("created_date", today)
         tc.setdefault("actual_result", "")
@@ -2837,7 +3434,8 @@ def generate_test_cases_for_chunk(
         tc.setdefault("client_specific", "NO")
         tc.setdefault("tpl_applicable", "YES" if cfg.has_3pl else "NO")
         tc.setdefault("coverage_status", "OK")
-        _apply_applicability_tags(tc, applicability_map or {}, detected_module, kb_reuse_mode_map, kb_match_map=fr_matches)
+        _apply_applicability_tags(tc, applicability_map or {}, detected_module, kb_reuse_mode_map,
+                                  kb_match_map=fr_matches, source_text=_source_text)
         if nav_resolution is not None:
             _tag_navigation_fields(tc, nav_resolution)
 
@@ -2847,7 +3445,34 @@ def generate_test_cases_for_chunk(
 
 def generate_test_cases(client, provider: str, model: str, requirements: dict, params: dict,
                          kb_examples=None, similar_tcs=None, project_config=None,
-                         progress_cb=None) -> dict:
+                         progress_cb=None, cancel_check=None) -> dict:
+    """Call 2 — Generate full test cases using multi-pass chunking.
+
+    Thin wrapper around _generate_test_cases_impl whose only job is the
+    ``finally``: the impl binds a job-scoped LLM call trace to the CALLING
+    thread (an asyncio.to_thread pool thread that is reused by later jobs) and
+    only unbound it on the success path, so any exception leaked this job's
+    trace list into whatever job ran next on that thread.
+
+    `cancel_check`: optional zero-arg callable; when it returns truthy the
+    run stops starting new LLM calls and raises GenerationCancelled."""
+    try:
+        return _generate_test_cases_impl(
+            client, provider, model, requirements, params,
+            kb_examples=kb_examples, similar_tcs=similar_tcs, project_config=project_config,
+            progress_cb=progress_cb, cancel_check=cancel_check,
+        )
+    finally:
+        try:
+            from . import call_trace as _ct
+            _ct.unbind_trace()
+        except Exception:
+            pass
+
+
+def _generate_test_cases_impl(client, provider: str, model: str, requirements: dict, params: dict,
+                               kb_examples=None, similar_tcs=None, project_config=None,
+                               progress_cb=None, cancel_check=None) -> dict:
     """
     Call 2 — Generate full test cases using multi-pass chunking.
     Supports project_config (ProjectConfig) for:
@@ -2875,6 +3500,16 @@ def generate_test_cases(client, provider: str, model: str, requirements: dict, p
         with _chunk_trace_lock:
             _chunk_trace.append(fields)
 
+    # Human-readable "this suite is not complete / not what you might assume"
+    # notes, surfaced in generation_stats["warnings"] -> job message, live log
+    # and the Excel summary. Thread-safe for the same reason as _chunk_trace.
+    _warnings: list = []
+
+    def _warn(message: str) -> None:
+        with _chunk_trace_lock:
+            if message not in _warnings:
+                _warnings.append(message)
+
     # 2026-07-30 — job-scoped LLM call trace (every attempt: provider, model,
     # duration, prompt/response previews, success/failure) for post-mortem
     # analysis. Bound on the main thread here; each ThreadPoolExecutor worker
@@ -2884,8 +3519,11 @@ def generate_test_cases(client, provider: str, model: str, requirements: dict, p
     _llm_trace, _llm_trace_lock = _call_trace_mod.new_trace()
     _call_trace_mod.bind_trace(_llm_trace, _llm_trace_lock)
 
-    detected_module = requirements.get("module", params.get("module", "AUTO"))
-    detected_release = requirements.get("release", params.get("oracle_release", "26B"))
+    # `or`, not a dict default: an extraction that found no module/release
+    # leaves the key present-but-empty, and "" then flowed into the prompts
+    # ("MODULE:  |  RELEASE: ") instead of the user's own selection.
+    detected_module = requirements.get("module") or params.get("module") or "AUTO"
+    detected_release = requirements.get("release") or params.get("oracle_release") or "26B"
     # Implementation-Aware Test Case Generation, Phase 1 — classify every FR's
     # applicability BEFORE generation so the resulting test cases inherit a
     # consistent, deterministic classification rather than each guessing its own.
@@ -2903,6 +3541,12 @@ def generate_test_cases(client, provider: str, model: str, requirements: dict, p
     # adapt for a partial match, or fall through to normal generation for gaps.
     reuse_tcs: list = []
     matches: dict = {}
+    # Bound BEFORE the try: it used to be assigned only inside it, so any
+    # failure of the match engine (KB file unreadable, index/DB error — logged
+    # at debug and "skipped") left it unbound and every chunk then died with
+    # "NameError: free variable 'kb_reuse_mode_map' referenced before
+    # assignment", failing the whole job over an optional optimisation.
+    kb_reuse_mode_map: dict = {}
     frs: list = requirements.get("functional_requirements", [])
     try:
         from .knowledge_base import KnowledgeBase
@@ -3066,6 +3710,15 @@ def generate_test_cases(client, provider: str, model: str, requirements: dict, p
             sec_name = sec.get("section_name", "")
             sec_content = sec.get("content", "")
             l2 = sec.get("l2_process", sec_name)
+            if _is_cancelled(cancel_check):
+                return {"ok": False, "cancelled": True, "tcs": [], "scenarios": [], "sec_name": sec_name,
+                        "failed_frs": []}
+            if len(sec_content) > _SECTION_CONTENT_WINDOW:
+                # Not silent any more: only this much of a section is sent to the
+                # model, so anything past it contributes no test cases.
+                _warn(f"Section '{sec_name}' is {len(sec_content):,} characters but only its first "
+                      f"{_SECTION_CONTENT_WINDOW:,} were used to generate test cases — later content in "
+                      f"that section is NOT covered.")
 
             sec_reqs = {
                 "module": detected_module,
@@ -3073,7 +3726,7 @@ def generate_test_cases(client, provider: str, model: str, requirements: dict, p
                 "business_processes": [{"id": "BP-001", "name": sec_name}],
                 "functional_requirements": [
                     {"id": "FR-001", "process_id": "BP-001",
-                     "description": sec_content[:3000],
+                     "description": sec_content[:_SECTION_CONTENT_WINDOW],
                      "acceptance_criteria": ""}
                 ],
             }
@@ -3111,36 +3764,44 @@ def generate_test_cases(client, provider: str, model: str, requirements: dict, p
                 return {"ok": False, "tcs": [], "scenarios": [], "sec_name": sec_name,
                         "failed_frs": sec_reqs["functional_requirements"]}
 
-            tcs = result.get("test_cases", [])
+            tcs = _clean_generated_cases(result.get("test_cases"))
             failed_frs: list = []
+            first_pass_count = len(tcs)
+            result_scenarios = result.get("test_scenarios") if isinstance(result.get("test_scenarios"), list) else []
 
             # Top-up if fewer than mandate count
             mandate_count = len(test_type_mandate) if test_type_mandate else 5
             if len(tcs) < mandate_count:
                 logger.info(f"[TestGen] Section '{sec_name}' got {len(tcs)}/{mandate_count} — top-up")
-                topup_prompt = _build_chunk_prompt(
-                    detected_module, detected_release, sec_reqs,
-                    tc_id_start + len(tcs), module_prefix, kb_block,
-                    section_name=sec_name, context_block=context_block,
-                    test_type_mandate=test_type_mandate,
+                added, _added_sc, topup_failed = _topup_chunk(
+                    client, provider, model,
+                    chunk_requirements=sec_reqs, frs=sec_reqs["functional_requirements"], tcs=tcs,
+                    expected=mandate_count, got=len(tcs),
+                    detected_module=detected_module, detected_release=detected_release,
+                    module_prefix=module_prefix, kb_block=kb_block, section_name=sec_name,
+                    context_block=context_block, test_type_mandate=test_type_mandate,
+                    fr_matches=None, variant_families=None, tc_id_start=tc_id_start,
+                    system_prompt=system_prompt, allow_tight_tpm=not _section_concurrent_ok,
+                    cancel_check=cancel_check,
                 )
-                try:
-                    def _topup(up=topup_prompt, sp=system_prompt):
-                        return call_ai(client, provider, model, sp, up, max_tokens=8192, call_purpose="chunk_topup")
-                    tr = _parse_json_with_recovery(_call_with_retry(_topup), client, provider, model, system_prompt, max_tokens=8192, user_prompt=topup_prompt, list_wrap_key="test_cases")
-                    tcs += tr.get("test_cases", [])
-                except Exception as e:
-                    logger.warning(f"[TestGen] Top-up for '{sec_name}' failed: {e}")
-                    # Partial failure: the section produced SOME cases but the top-up
-                    # for the shortfall died. Without this, these FRs were invisible
-                    # to the retry-failed endpoint (the outer except never fired), so
-                    # under-covered sections could never be retried. Not counted as a
-                    # hard failure — the chunk didn't wholly fail.
-                    if len(tcs) < mandate_count:
-                        failed_frs.extend(sec_reqs["functional_requirements"])
+                tcs = tcs + added
+                result_scenarios = result_scenarios + _added_sc
+                # Partial failure: the section produced SOME cases but the top-up
+                # for the shortfall died. Without this, these FRs were invisible
+                # to the retry-failed endpoint (the outer except never fired), so
+                # under-covered sections could never be retried. Not counted as a
+                # hard failure — the chunk didn't wholly fail.
+                if topup_failed and len(tcs) < mandate_count:
+                    failed_frs.extend(topup_failed)
+
+            if not tcs:
+                _record_chunk(unit="section", name=sec_name, provider=provider, ok=False,
+                               case_count=0, top_up=False, error="no usable test cases in response")
+                return {"ok": False, "tcs": [], "scenarios": [], "sec_name": sec_name,
+                        "failed_frs": sec_reqs["functional_requirements"]}
 
             _record_chunk(unit="section", name=sec_name, provider=provider, ok=True,
-                           case_count=len(tcs), top_up=len(result.get("test_cases", [])) < mandate_count,
+                           case_count=len(tcs), top_up=first_pass_count < mandate_count,
                            failed_fr_count=len(failed_frs))
 
             for tc in tcs:
@@ -3157,7 +3818,7 @@ def generate_test_cases(client, provider: str, model: str, requirements: dict, p
                 tc.setdefault("coverage_status", "OK")
                 _apply_applicability_tags(tc, applicability_map, detected_module, kb_reuse_mode_map)
 
-            return {"ok": True, "tcs": tcs, "scenarios": result.get("test_scenarios", []),
+            return {"ok": True, "tcs": tcs, "scenarios": result_scenarios,
                     "sec_name": sec_name, "failed_frs": failed_frs}
 
         # Empty-content sections were `continue`d (never attempted) in the
@@ -3165,6 +3826,18 @@ def generate_test_cases(client, provider: str, model: str, requirements: dict, p
         # from _chunks_attempted exactly as before.
         _section_work_items = [sec for sec in expanded_sections if sec.get("content", "").strip()]
         _section_concurrent_ok = provider.lower() not in _TIGHT_TPM_PROVIDERS
+
+        def _failed_section_result(sec: dict) -> dict:
+            """What a section that crashed (not just failed a provider call)
+            contributes: a failed unit that still names the FR to retry, instead
+            of an empty failed_frs the retry-failed route could never act on."""
+            return {
+                "ok": False, "tcs": [], "scenarios": [],
+                "sec_name": sec.get("section_name", ""),
+                "failed_frs": [{"id": "FR-001", "process_id": "BP-001",
+                                "description": (sec.get("content", "") or "")[:_SECTION_CONTENT_WINDOW],
+                                "acceptance_criteria": ""}],
+            }
 
         if _section_concurrent_ok and len(_section_work_items) > 1:
             _max_workers = min(len(_section_work_items), _effective_chunk_concurrency())
@@ -3184,11 +3857,7 @@ def generate_test_cases(client, provider: str, model: str, requirements: dict, p
                         # truly unexpected error (e.g. a bug in the worker itself)
                         # so one bad future never kills the rest of the batch.
                         logger.warning(f"[TestGen] Section worker raised unexpectedly: {e}")
-                        section_results[idx] = {
-                            "ok": False, "tcs": [], "scenarios": [],
-                            "sec_name": _section_work_items[idx].get("section_name", ""),
-                            "failed_frs": [],
-                        }
+                        section_results[idx] = _failed_section_result(_section_work_items[idx])
                     # See the identical completion-based progress note on the
                     # FR-chunk dispatch loop below — tracks real finished
                     # work, not dispatch order.
@@ -3202,7 +3871,15 @@ def generate_test_cases(client, provider: str, model: str, requirements: dict, p
             # Calls the exact same worker function as the concurrent path.
             section_results = []
             for idx, item in enumerate(_section_work_items):
-                section_results.append(_process_section(item))
+                # Same per-unit isolation as the pooled path above: one section
+                # raising used to abort the whole run and discard every section
+                # already generated (this branch is the one Groq/Cerebras and
+                # single-section jobs always take).
+                try:
+                    section_results.append(_process_section(item))
+                except Exception as e:
+                    logger.warning(f"[TestGen] Section worker raised unexpectedly: {e}")
+                    section_results.append(_failed_section_result(item))
                 if progress_cb:
                     progress_cb(f"Completed section {idx + 1}/{len(_section_work_items)}...",
                                 frac=(idx + 1) / len(_section_work_items))
@@ -3210,6 +3887,8 @@ def generate_test_cases(client, provider: str, model: str, requirements: dict, p
         # Same in-job second pass as the FR-chunk path below — see the rationale
         # there. A section lost to a transient throttle costs its whole share of
         # the suite otherwise.
+        if _is_cancelled(cancel_check):
+            raise GenerationCancelled()
         _retry_secs = [i for i, r in enumerate(section_results) if r and not r.get("ok")]
         if _retry_secs and len(_retry_secs) < len(_section_work_items):
             logger.info(f"[TestGen] Second pass: re-attempting {len(_retry_secs)} failed section(s) "
@@ -3233,9 +3912,7 @@ def generate_test_cases(client, provider: str, model: str, requirements: dict, p
             if not outcome["ok"]:
                 _chunks_failed += 1
             _failed_frs.extend(outcome["failed_frs"])
-            for tc in outcome["tcs"]:
-                all_test_cases.append(tc)
-            all_scenarios.extend(outcome["scenarios"])
+            _merge_chunk_scenarios(outcome, all_scenarios, all_test_cases)
             if outcome["tcs"]:
                 sections_covered.add(outcome["sec_name"])
 
@@ -3289,6 +3966,8 @@ def generate_test_cases(client, provider: str, model: str, requirements: dict, p
             docstring) — it's the one path not shared with the chat feature.
             """
             _call_trace_mod.bind_trace(_llm_trace, _llm_trace_lock)
+            if _is_cancelled(cancel_check):
+                return {"ok": False, "cancelled": True, "tcs": [], "scenarios": [], "failed_frs": []}
             # Cosmetic-only suggested TC-ID seed for the prompt text (see the
             # identical note in _process_section) — index-spaced so numbers
             # don't visually collide across chunks in the prompt, but nothing
@@ -3371,64 +4050,70 @@ def generate_test_cases(client, provider: str, model: str, requirements: dict, p
                 # see _dynamic_chunk_max_tokens.
                 expected = _expected_case_count(chunk["functional_requirements"], matches, test_type_mandate, _all_variant_families)
                 _chunk_max_tokens = _dynamic_chunk_max_tokens(expected)
+                chunk_result = None
                 try:
                     _chunk_call_ai = _get_debate_caller(call_ai, provider, model, "test_generation", max_tokens=_chunk_max_tokens)
                     raw = _call_with_retry(lambda: _chunk_call_ai(client, provider, model, _debate_system_prompt, user_prompt, max_tokens=_chunk_max_tokens, call_purpose="chunk_generation"))
                     chunk_result = _parse_json_with_recovery(raw, client, provider, model, _debate_system_prompt, max_tokens=_chunk_max_tokens, user_prompt=user_prompt, list_wrap_key="test_cases")
                 except Exception as e:
-                    logger.warning(f"[TestGen] Chunk {idx+1} failed on all providers: {e}. Skipping.")
+                    # Debate is an optional quality boost (5 provider calls per
+                    # chunk against the server's env keys). Its failure used to
+                    # cost the whole chunk; now the chunk falls through to the
+                    # normal single-model path below, which has the provider
+                    # fallback chain.
+                    logger.warning(f"[TestGen] Chunk {idx+1}: debate call failed ({e}) — falling back to a single-model call")
                     _record_chunk(unit="fr_chunk", name=f"chunk_{idx+1}", provider=provider, ok=False,
-                                   case_count=0, top_up=False, debate=True, error=str(e)[:200])
-                    return {"ok": False, "tcs": [], "scenarios": [], "failed_frs": chunk["functional_requirements"]}
+                                   case_count=0, top_up=False, debate=True, debate_fallback=True,
+                                   error=str(e)[:200])
+                    chunk_result = None
 
-                got = len(chunk_result.get("test_cases", []))
-                failed_frs: list = []
-                if got < expected:
-                    logger.info(f"[TestGen] Chunk {idx+1} got {got}/{expected} — top-up")
-                    covered = {tc.get("requirement_id", "") for tc in chunk_result.get("test_cases", [])}
-                    missing = [fr for fr in chunk["functional_requirements"] if fr.get("id", "") not in covered] or chunk["functional_requirements"]
-                    topup_reqs = {**chunk_reqs, "functional_requirements": missing}
-                    topup_prompt = _build_chunk_prompt(
-                        detected_module, detected_release, topup_reqs,
-                        tc_id_start + got, module_prefix, chunk_kb_block,
-                        section_name=sec_name, context_block=context_block,
-                        test_type_mandate=test_type_mandate,
-                        fr_matches=matches,
-                        all_variant_families=_all_variant_families,
-                    )
-                    _topup_max_tokens = _dynamic_chunk_max_tokens(expected - got)
-                    try:
-                        def _topup(up=topup_prompt, sp=_debate_system_prompt):
-                            return call_ai(client, provider, model, sp, up, max_tokens=_topup_max_tokens, call_purpose="chunk_topup")
-                        tr = _parse_json_with_recovery(_call_with_retry(_topup), client, provider, model, _debate_system_prompt, max_tokens=_topup_max_tokens, user_prompt=topup_prompt, list_wrap_key="test_cases")
-                        chunk_result["test_cases"] = chunk_result.get("test_cases", []) + tr.get("test_cases", [])
-                        chunk_result["test_scenarios"] = chunk_result.get("test_scenarios", []) + tr.get("test_scenarios", [])
-                        logger.info(f"[TestGen] Top-up added {len(tr.get('test_cases', []))} cases")
-                    except Exception as e:
-                        logger.warning(f"[TestGen] Top-up failed: {e}")
-                        failed_frs.extend(missing)
+                if chunk_result is not None:
+                    chunk_result["test_cases"] = _clean_generated_cases(chunk_result.get("test_cases"))
+                    if not isinstance(chunk_result.get("test_scenarios"), list):
+                        chunk_result["test_scenarios"] = []
+                    got = len(chunk_result["test_cases"])
+                    failed_frs: list = []
+                    if got < expected:
+                        logger.info(f"[TestGen] Chunk {idx+1} got {got}/{expected} — top-up")
+                        added, added_sc, failed_frs = _topup_chunk(
+                            client, provider, model,
+                            chunk_requirements=chunk_reqs, frs=chunk["functional_requirements"],
+                            tcs=chunk_result["test_cases"], expected=expected, got=got,
+                            detected_module=detected_module, detected_release=detected_release,
+                            module_prefix=module_prefix, kb_block=chunk_kb_block, section_name=sec_name,
+                            context_block=context_block, test_type_mandate=test_type_mandate,
+                            fr_matches=matches, variant_families=_all_variant_families,
+                            tc_id_start=tc_id_start, system_prompt=_debate_system_prompt,
+                            allow_tight_tpm=not _fr_concurrent_ok, cancel_check=cancel_check,
+                        )
+                        chunk_result["test_cases"] += added
+                        chunk_result["test_scenarios"] += added_sc
 
-                for tc in chunk_result.get("test_cases", []):
-                    tc.setdefault("created_date", today)
-                    tc.setdefault("actual_result", "")
-                    tc.setdefault("status", "Not Executed")
-                    tc["pillar"] = tc.get("pillar") or _derive_pillar(tc)
-                    tc.setdefault("module", detected_module)
-                    tc.setdefault("sub_module", "")
-                    tc.setdefault("summary", tc.get("tc_name", ""))
-                    tc.setdefault("l2_process", sec_name or detected_module)
-                    tc.setdefault("client_specific", "NO")
-                    tc.setdefault("tpl_applicable", "YES" if cfg.has_3pl else "NO")
-                    tc.setdefault("coverage_status", "OK")
-                    _apply_applicability_tags(tc, applicability_map, detected_module, kb_reuse_mode_map, kb_match_map=matches)
-                    if _debate_nav_resolution is not None:
-                        _tag_navigation_fields(tc, _debate_nav_resolution)
+                    if chunk_result["test_cases"]:
+                        _debate_source_text = json.dumps(chunk_reqs, default=str)
+                        for tc in chunk_result.get("test_cases", []):
+                            tc.setdefault("created_date", today)
+                            tc.setdefault("actual_result", "")
+                            tc.setdefault("status", "Not Executed")
+                            tc["pillar"] = tc.get("pillar") or _derive_pillar(tc)
+                            tc.setdefault("module", detected_module)
+                            tc.setdefault("sub_module", "")
+                            tc.setdefault("summary", tc.get("tc_name", ""))
+                            tc.setdefault("l2_process", sec_name or detected_module)
+                            tc.setdefault("client_specific", "NO")
+                            tc.setdefault("tpl_applicable", "YES" if cfg.has_3pl else "NO")
+                            tc.setdefault("coverage_status", "OK")
+                            _apply_applicability_tags(tc, applicability_map, detected_module, kb_reuse_mode_map,
+                                                      kb_match_map=matches, source_text=_debate_source_text)
+                            if _debate_nav_resolution is not None:
+                                _tag_navigation_fields(tc, _debate_nav_resolution)
 
-                _record_chunk(unit="fr_chunk", name=f"chunk_{idx+1}", provider=provider, ok=True,
-                               case_count=len(chunk_result.get("test_cases", [])),
-                               top_up=got < expected, debate=True, failed_fr_count=len(failed_frs))
-                return {"ok": True, "tcs": chunk_result.get("test_cases", []),
-                        "scenarios": chunk_result.get("test_scenarios", []), "failed_frs": failed_frs}
+                        _record_chunk(unit="fr_chunk", name=f"chunk_{idx+1}", provider=provider, ok=True,
+                                       case_count=len(chunk_result.get("test_cases", [])),
+                                       top_up=got < expected, debate=True, failed_fr_count=len(failed_frs))
+                        return {"ok": True, "tcs": chunk_result.get("test_cases", []),
+                                "scenarios": chunk_result.get("test_scenarios", []), "failed_frs": failed_frs}
+                    logger.warning(f"[TestGen] Chunk {idx+1}: debate produced no usable cases — falling back to a single-model call")
 
             _chunk_res = generate_test_cases_for_chunk(
                 client, provider, model, chunk_reqs,
@@ -3438,7 +4123,7 @@ def generate_test_cases(client, provider: str, model: str, requirements: dict, p
                 test_type_mandate=test_type_mandate, fr_matches=matches, cfg=cfg,
                 allow_tight_tpm=not _fr_concurrent_ok, today=today,
                 applicability_map=applicability_map, kb_reuse_mode_map=kb_reuse_mode_map,
-                all_variant_families=_all_variant_families,
+                all_variant_families=_all_variant_families, cancel_check=cancel_check,
             )
             _record_chunk(unit="fr_chunk", name=f"chunk_{idx+1}", provider=provider,
                            ok=_chunk_res.get("ok", False), case_count=len(_chunk_res.get("tcs", [])),
@@ -3457,9 +4142,15 @@ def generate_test_cases(client, provider: str, model: str, requirements: dict, p
                     idx = _futures[fut]
                     try:
                         chunk_results[idx] = fut.result()
+                    except GenerationCancelled:
+                        chunk_results[idx] = {"ok": False, "cancelled": True, "tcs": [], "scenarios": [],
+                                              "failed_frs": []}
                     except Exception as e:
                         logger.warning(f"[TestGen] FR chunk worker raised unexpectedly: {e}")
-                        chunk_results[idx] = {"ok": False, "tcs": [], "scenarios": [], "failed_frs": []}
+                        # Record the chunk's own FRs: an empty failed_frs made
+                        # a crashed chunk invisible to the retry-failed route.
+                        chunk_results[idx] = {"ok": False, "tcs": [], "scenarios": [],
+                                              "failed_frs": list(chunks[idx]["functional_requirements"])}
                     # Perf finding (2026-07-13): the "starting chunk N" call
                     # inside _process_fr_chunk fires at dispatch time, not
                     # completion — under bounded concurrency the first
@@ -3477,9 +4168,24 @@ def generate_test_cases(client, provider: str, model: str, requirements: dict, p
             # jobs. Calls the exact same worker function as the concurrent path.
             chunk_results = []
             for idx, chunk in enumerate(chunks):
-                chunk_results.append(_process_fr_chunk(idx, chunk))
+                # Same per-chunk isolation as the pooled path: this branch (the
+                # one Groq/Cerebras and single-chunk jobs always take) let any
+                # exception from one chunk abort generate_test_cases and throw
+                # away every chunk already generated.
+                try:
+                    chunk_results.append(_process_fr_chunk(idx, chunk))
+                except GenerationCancelled:
+                    chunk_results.append({"ok": False, "cancelled": True, "tcs": [], "scenarios": [],
+                                          "failed_frs": []})
+                except Exception as e:
+                    logger.warning(f"[TestGen] FR chunk worker raised unexpectedly: {e}")
+                    chunk_results.append({"ok": False, "tcs": [], "scenarios": [],
+                                          "failed_frs": list(chunk["functional_requirements"])})
                 if progress_cb:
                     progress_cb(f"Completed chunk {idx + 1}/{len(chunks)}...", frac=(idx + 1) / len(chunks))
+
+        if _is_cancelled(cancel_check):
+            raise GenerationCancelled()
 
         # Second pass over chunks that failed outright. Incident (2026-07-24):
         # a single failed chunk silently costs its whole share of the suite —
@@ -3496,6 +4202,8 @@ def generate_test_cases(client, provider: str, model: str, requirements: dict, p
                 progress_cb(f"Re-attempting {len(_retry_idxs)} failed chunk(s)...")
             time.sleep(_FAILED_CHUNK_COOLOFF_SECONDS)
             for i in _retry_idxs:
+                if _is_cancelled(cancel_check):
+                    break
                 try:
                     _second = _process_fr_chunk(i, chunks[i], is_retry=True)
                 except Exception as e:
@@ -3505,21 +4213,21 @@ def generate_test_cases(client, provider: str, model: str, requirements: dict, p
                     logger.info(f"[TestGen] Second pass recovered chunk {i + 1} "
                                 f"({len(_second.get('tcs', []))} case(s))")
                     chunk_results[i] = _second
+            if _is_cancelled(cancel_check):
+                raise GenerationCancelled()
 
         for outcome in chunk_results:
             _chunks_attempted += 1
             if not outcome["ok"]:
                 _chunks_failed += 1
             _failed_frs.extend(outcome["failed_frs"])
-            for tc in outcome["tcs"]:
-                all_test_cases.append(tc)
-            all_scenarios.extend(outcome["scenarios"])
+            _merge_chunk_scenarios(outcome, all_scenarios, all_test_cases)
 
     # ── Auto-synthesize scenarios if AI returned none ─────────────────────
     # The test-case prompt focuses the model on TCs; scenarios are often skipped.
     # Build one scenario per distinct l2_process/business-process group.
     if not all_scenarios and all_test_cases:
-        seen: dict = {}
+        groups: dict = {}
         for tc in all_test_cases:
             label = (
                 tc.get("l2_process")
@@ -3527,27 +4235,31 @@ def generate_test_cases(client, provider: str, model: str, requirements: dict, p
                 or tc.get("module")
                 or "General"
             )
-            if label not in seen:
-                idx = len(seen) + 1
-                seen[label] = {
-                    "scenario_id": f"TS-{idx:03d}",
-                    "scenario_name": f"{detected_module} — {label}",
-                    "process_id": f"BP-{idx:03d}",
-                    "description": (
-                        f"End-to-end validation of {label} process within {detected_module}"
-                    ),
-                    "test_type": "Regression",
-                    "priority": "P1" if idx == 1 else "P2",
-                    "estimated_duration_mins": max(
-                        20,
-                        sum(
-                            1
-                            for t in all_test_cases
-                            if (t.get("l2_process") or t.get("module")) == label
-                        ) * 5,
-                    ),
-                }
-        all_scenarios = list(seen.values())
+            groups.setdefault(label, []).append(tc)
+        for idx, (label, group_tcs) in enumerate(groups.items(), 1):
+            sid = f"TS-{idx:03d}"
+            all_scenarios.append({
+                "scenario_id": sid,
+                "scenario_name": f"{detected_module} — {label}",
+                # The grouping key IS the process; the old "BP-00N" here pointed
+                # at business-process ids that do not exist.
+                "process_id": label,
+                "description": (
+                    f"End-to-end validation of {label} process within {detected_module}"
+                ),
+                # Derived from the grouped cases. This used to hard-code every
+                # scenario as "Regression" and mark ONLY the first one P1 and
+                # the rest P2 regardless of content — an invented priority
+                # presented as a real one.
+                "test_type": _scenario_type_for(group_tcs),
+                "priority": _highest_priority(group_tcs),
+                "estimated_duration_mins": max(20, len(group_tcs) * 5),
+            })
+            for tc in group_tcs:
+                # Without this the Scenarios sheet's "# Test Cases" column was 0
+                # for every synthesized scenario (no case pointed at it).
+                if not tc.get("scenario_id"):
+                    tc["scenario_id"] = sid
         logger.info(
             f"[TestGen] Auto-synthesized {len(all_scenarios)} scenario(s) from test case groups"
         )
@@ -3589,6 +4301,15 @@ def generate_test_cases(client, provider: str, model: str, requirements: dict, p
         tc.setdefault("synthetic_test_data", False)
         all_test_cases.append(tc)
 
+    # ── Drop exact duplicates ──────────────────────────────────────────────
+    # Same requirement + type + (normalised) name appearing twice — a chunk and
+    # its second pass, a top-up echoing a case, KB-reuse colliding with a
+    # generated case. Done here (not only in the Excel builder) so the stats,
+    # the JSON export and the Excel all describe the same suite.
+    all_test_cases, _n_dupes = _drop_exact_duplicate_cases(all_test_cases)
+    if _n_dupes:
+        logger.info(f"[TestGen] Dropped {_n_dupes} exact duplicate test case(s)")
+
     # ── Correct Validation cases whose own outcome describes a success ─────
     # (2026-08-01) — run before stats are computed below so positive_count/
     # negative_count/boundary_count reflect the corrected labels, not the
@@ -3608,6 +4329,19 @@ def generate_test_cases(client, provider: str, model: str, requirements: dict, p
     for i, tc in enumerate(all_test_cases):
         tc["s_no"] = i + 1
         tc["tc_id"] = f"{module_prefix}-{i + 1:03d}"
+
+    # ── Completeness notes (surfaced in the job message, live log and Excel) ──
+    _ext_failed = int(requirements.get("_extraction_failed_sections") or 0)
+    if _ext_failed and not requirements.get("_extraction_all_failed"):
+        _warn(f"{_ext_failed} of {requirements.get('_extraction_total_sections', '?')} document section(s) "
+              f"could not be analysed (provider errors) — requirements in those sections are missing "
+              f"from this suite.")
+    if _chunks_failed:
+        _warn(f"{_chunks_failed} of {_chunks_attempted} requirement group(s) failed during generation "
+              f"and have no test cases.")
+    elif _failed_frs:
+        _warn(f"{len(_failed_frs)} requirement(s) received fewer test cases than planned "
+              f"(the follow-up generation call failed).")
 
     stats = {
         "test_cases_count":      len(all_test_cases),
@@ -3650,6 +4384,8 @@ def generate_test_cases(client, provider: str, model: str, requirements: dict, p
         # clean "complete" for output that's missing real coverage.
         "chunks_attempted":  _chunks_attempted,
         "chunks_failed":     _chunks_failed,
+        # Human-readable "this suite is incomplete / not what it seems" notes.
+        "warnings":          list(_warnings),
         # Capped so a pathological all-failed run on a huge document doesn't
         # bloat the job record — 60 FRs is already several times more than
         # a realistic single retry batch would need.
@@ -3730,11 +4466,12 @@ Set on every test case:
 Return ONLY valid JSON matching the schema given in the system instructions — no markdown, no explanation."""
 
     try:
-        def _call():
-            return call_ai(client, provider, model, system_prompt, prompt, max_tokens=8192, call_purpose="custom_tcs")
-        raw = _call_with_retry(_call)
+        raw = _call_with_provider_fallback(
+            call_ai, client, provider, model, system_prompt, prompt,
+            max_tokens=8192, allow_tight_tpm=True, call_purpose="custom_tcs",
+        )
         result = _parse_json_with_recovery(raw, client, provider, model, system_prompt, max_tokens=8192, user_prompt=prompt, list_wrap_key="test_cases")
-        tcs = result.get("test_cases", [])
+        tcs = _clean_generated_cases(result.get("test_cases"))
         for tc in tcs:
             tc["test_type"] = "Custom Design Decision"
             tc["client_specific"] = "YES"

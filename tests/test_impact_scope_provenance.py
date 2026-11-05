@@ -41,6 +41,13 @@ async def _isolated_env(monkeypatch, tmp_path):
     output_dir = tmp_path / "outputs"
     output_dir.mkdir()
     monkeypatch.setattr(_app, "OUTPUT_DIR", output_dir)
+    # run_impact_job auto-saves a KB entry and links the job into the project's
+    # presentation config — redirect both so a test run leaves the repo's tracked
+    # knowledge_base/ and data/project_presentation/ untouched.
+    import core.knowledge_base as _kb_module
+    import core.project_config as _project_config
+    monkeypatch.setattr(_kb_module, "SUBDIR_IA", tmp_path / "kb" / "impact_analysis")
+    monkeypatch.setattr(_project_config, "_PRESENTATION_DIR", tmp_path / "presentation")
     await init_db()
     yield
 
@@ -274,6 +281,11 @@ class TestRouteToPersistedProvenance:
         monkeypatch.setattr(_app, "build_impact_excel", _fake_build_binary)
         monkeypatch.setattr(_app, "build_impact_word", _fake_build_binary)
         # build_impact_json is left real — that's the persistence path under test.
+        # run_impact_job's side effects on REAL repo files (a KB entry per run under
+        # knowledge_base/impact_analysis/ and the tracked project presentation file
+        # data/project_presentation/{id}.json) are not under test — stop dirtying the tree.
+        monkeypatch.setattr(_app.kb, "save_impact_analysis", lambda *a, **k: None)
+        monkeypatch.setattr("core.project_config.save_presentation_config", lambda *a, **k: None)
 
     @staticmethod
     async def _post(path, token, active_modules):

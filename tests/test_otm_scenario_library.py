@@ -918,6 +918,12 @@ async def test_stale_fk_repair_fixes_insert_under_foreign_keys_on():
         # toggling legacy_alter_table, so the child tables keep a stale
         # `REFERENCES otm_pilot_collections` clause even after the parent
         # is renamed.
+        # legacy_alter_table is pinned ON explicitly: whether a plain RENAME
+        # rewrites child FK clauses depends on the SQLite build's compiled-in
+        # default (ON in the build this defect was found on, OFF on SQLite
+        # >= 3.26 builds such as the CI sandbox's 3.5x), and without the pin
+        # the defect is simply not reproduced there.
+        await conn.execute("PRAGMA legacy_alter_table=ON")
         await conn.execute("BEGIN")
         await conn.execute("ALTER TABLE otm_pilot_collections RENAME TO otm_scenario_library_collections")
         await conn.execute("ALTER TABLE otm_pilot_scenarios RENAME TO otm_scenario_library_scenarios")
@@ -925,6 +931,7 @@ async def test_stale_fk_repair_fixes_insert_under_foreign_keys_on():
         await conn.execute("ALTER TABLE otm_pilot_project_overlays RENAME TO otm_scenario_library_project_overlays")
         await conn.execute("ALTER TABLE otm_pilot_project_journey_drafts RENAME TO otm_scenario_library_project_journey_drafts")
         await conn.execute("COMMIT")
+        await conn.execute("PRAGMA legacy_alter_table=OFF")
 
         sql_before = (await (await conn.execute(
             "SELECT sql FROM sqlite_master WHERE type='table' AND name='otm_scenario_library_scenarios'"
@@ -964,6 +971,9 @@ async def test_stale_fk_repair_fixes_insert_under_foreign_keys_on():
 async def test_stale_fk_repair_is_idempotent():
     async with otm_lib._repo.connection(otm_lib.DatabaseDomain.AUTOMATION) as conn:
         await _create_old_pilot_named_tables_with_fk(conn)
+        # SQLite >= 3.26 rewrites child-table REFERENCES on RENAME unless legacy_alter_table is ON, which
+        # hid the defect (and failed this test) on a current SQLite; legacy mode reproduces it on any version.
+        await conn.execute("PRAGMA legacy_alter_table=ON")
         await conn.execute("BEGIN")
         await conn.execute("ALTER TABLE otm_pilot_collections RENAME TO otm_scenario_library_collections")
         await conn.execute("ALTER TABLE otm_pilot_scenarios RENAME TO otm_scenario_library_scenarios")
@@ -971,6 +981,7 @@ async def test_stale_fk_repair_is_idempotent():
         await conn.execute("ALTER TABLE otm_pilot_project_overlays RENAME TO otm_scenario_library_project_overlays")
         await conn.execute("ALTER TABLE otm_pilot_project_journey_drafts RENAME TO otm_scenario_library_project_journey_drafts")
         await conn.execute("COMMIT")
+        await conn.execute("PRAGMA legacy_alter_table=OFF")
 
         await _database._repair_otm_scenario_library_stale_fk_references(conn)
         await _database._repair_otm_scenario_library_stale_fk_references(conn)  # second call must be a clean no-op

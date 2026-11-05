@@ -54,6 +54,59 @@ def _bool_int(row: dict, field: str) -> int:
     return 1 if row.get(field) else 0
 
 
+_TOKEN_RE = re.compile(r"[a-z0-9]+")
+_RANK_NOISE = {"the", "a", "an", "of", "to", "in", "on", "for", "and", "or", "is", "are", "with",
+               "oracle", "fusion", "cloud", "new", "features", "feature", "changes", "change",
+               "release", "all"}
+
+
+def _rank_tokens(text: str) -> set:
+    return {t for t in _TOKEN_RE.findall((text or "").lower()) if len(t) > 2 and t not in _RANK_NOISE}
+
+
+def rank_release_features(rows: list, query: str, limit: Optional[int] = None) -> list:
+    """Stable relevance ordering of release_features rows against free text
+    (a requirement, a feature name, a change id), best first; ties keep the
+    original (table) order. Deterministic, no model, no network.
+
+    Why: the structured lookup returns EVERY row of a module and its caller keeps
+    only the first 10 — so for a module with more than 10 rows (e.g. 26D's
+    "Applications Security", 18 rows) the one feature actually being asked about
+    could sit at row 17 and be silently cut ("known limitation", CLAUDE.md). With
+    the query in hand the right rows can be put in the first 10 instead:
+      +100  the row's change_id appears in the query ("26D-F24269")
+      +80   its numeric Oracle feature id appears (>=5 digits)
+      +50   its whole feature name appears verbatim
+      +10/shared word between feature name and query, plus the share of the name
+            covered (so a 2-word name fully present beats a 9-word name partly)
+    An empty query returns the rows unchanged."""
+    rows = list(rows or [])
+    q = (query or "").strip().lower()
+    if not q or len(rows) < 2:
+        return rows[:limit] if limit else rows
+    qtok = _rank_tokens(q)
+
+    def _score(row: dict) -> float:
+        score = 0.0
+        change_id = str(row.get("change_id") or "").strip().lower()
+        feature_id = str(row.get("oracle_feature_id") or "").strip().lower()
+        if change_id and change_id in q:
+            score += 100
+        if len(feature_id) >= 5 and feature_id in q:
+            score += 80
+        name = str(row.get("feature_name") or "").strip().lower()
+        if len(name) >= 6 and name in q:
+            score += 50
+        name_tokens = _rank_tokens(name)
+        if name_tokens:
+            overlap = len(name_tokens & qtok)
+            score += overlap * 10 + overlap / len(name_tokens)
+        return score
+
+    ranked = [row for _, row in sorted(enumerate(rows), key=lambda p: (-_score(p[1]), p[0]))]
+    return ranked[:limit] if limit else ranked
+
+
 async def upsert_release_feature(release: str, row: dict, source: str) -> None:
     """row is one record from change_register.json (or an equivalently-shaped
     dict) — only RELEASE_FEATURE_COLUMNS + the three boolean ai_* flags are
@@ -130,6 +183,7 @@ async def list_release_features(release: str, module: str = "", pillar: str = ""
     if pillar:
         query += " AND pillar=?"
         params.append(pillar)
+    query += " ORDER BY id"  # deterministic table order (was implementation-defined)
     async with _repo.connection(DatabaseDomain.KNOWLEDGE) as conn:
         conn.row_factory = aiosqlite.Row
         async with conn.execute(query, params) as cur:
@@ -137,7 +191,7 @@ async def list_release_features(release: str, module: str = "", pillar: str = ""
             return [dict(r) for r in rows]
 
 
-async def search_release_features(release: str, text: str) -> list:
+async def search_release_features(release: str, text: str, rank_query: str = "", limit: int = 10) -> list:
     """Keyword fallback for when an exact module match misses — the register's
     own `module`/`product_area` values are Oracle's documentation taxonomy
     (e.g. "Payables Agent"), which does NOT always match entity_registry.
@@ -146,7 +200,12 @@ async def search_release_features(release: str, text: str) -> list:
     architecture_inventory.md §5). This is still keyword/exact retrieval
     (SQL LIKE), never vector similarity — consistent with
     portal_knowledge_architecture_assessment.md §1's 'keyword/exact
-    retrieval' bucket for feature/module/process names."""
+    retrieval' bucket for feature/module/process names.
+
+    The LIKE used to be cut with an unordered ``LIMIT 10``, i.e. an arbitrary 10
+    of however many rows matched. It now fetches up to 200 matches and returns
+    the ``limit`` best by rank_release_features() against ``rank_query`` (default:
+    the search text) — same filter, deterministic best-first top-10."""
     if not text:
         return []
     like = f"%{text.strip()}%"
@@ -155,11 +214,11 @@ async def search_release_features(release: str, text: str) -> list:
         async with conn.execute(
             """SELECT * FROM release_features WHERE release=? AND
                (module LIKE ? OR product_area LIKE ? OR feature_name LIKE ?)
-               LIMIT 10""",
+               ORDER BY id LIMIT 200""",
             (release, like, like, like),
         ) as cur:
             rows = await cur.fetchall()
-            return [dict(r) for r in rows]
+    return rank_release_features([dict(r) for r in rows], rank_query or text, limit=limit)
 
 
 async def count_release_features(release: str) -> int:
@@ -370,16 +429,22 @@ def upsert_navigation_path_sync(**kwargs) -> Optional[dict]:
     return _run_sync(upsert_navigation_path(**kwargs), None)
 
 
-def list_release_features_sync(release: str, module: str = "", pillar: str = "") -> list:
+def list_release_features_sync(release: str, module: str = "", pillar: str = "",
+                               rank_query: str = "") -> list:
     """Sync wrapper for core/knowledge_service.py's synchronous get_context
     pipeline (it already calls _query_knowledge_graph from a thread-pool
-    worker the same way — see that module's own concurrency comment)."""
-    return _run_sync(list_release_features(release, module=module, pillar=pillar), [])
+    worker the same way — see that module's own concurrency comment).
+
+    rank_query: when given, rows come back best-first for that text
+    (rank_release_features) so the caller's "first 10" is the 10 most relevant
+    rows of the module rather than the first 10 in table order."""
+    rows = _run_sync(list_release_features(release, module=module, pillar=pillar), [])
+    return rank_release_features(rows, rank_query) if rank_query else rows
 
 
-def search_release_features_sync(release: str, text: str) -> list:
+def search_release_features_sync(release: str, text: str, rank_query: str = "") -> list:
     """Sync wrapper, same rationale as list_release_features_sync above."""
-    return _run_sync(search_release_features(release, text), [])
+    return _run_sync(search_release_features(release, text, rank_query=rank_query), [])
 
 
 def find_durable_patterns_by_keyword_sync(keyword: str) -> list:

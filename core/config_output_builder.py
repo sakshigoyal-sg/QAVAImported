@@ -17,6 +17,8 @@ from .output_builder import (
     ORACLE_PINK_ALT, ORACLE_BLUE_ALT, INFOBEANS,
     _today_str, _safe,
 )
+from .excel_safety import harden_workbook
+from .export_helpers import apply_print_setup, as_text, clean_tree, est_row_height
 
 AMBER      = "B45309"
 GREEN      = "15803D"
@@ -44,6 +46,12 @@ def build_config_excel(
     from openpyxl import Workbook
     from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
     from openpyxl.utils import get_column_letter
+
+    # Customer workbook cells and model-written test cases: strip control characters up front
+    # (openpyxl raises on them) - the data is otherwise unchanged.
+    workbook_data, validation, test_cases, impact, release_whats_new = (
+        clean_tree(workbook_data), clean_tree(validation), clean_tree(test_cases), clean_tree(impact),
+        clean_tree(release_whats_new))
 
     wb = Workbook()
 
@@ -190,7 +198,7 @@ def build_config_excel(
         vc = ws1.cell(row=rn, column=2, value=str(val))
         vc.font = Font(size=9); vc.border = thin
         vc.alignment = Alignment(horizontal="left", vertical="top", wrap_text=True)
-        ws1.row_dimensions[rn].height = 18
+        ws1.row_dimensions[rn].height = est_row_height([lbl, str(val)], [26, 107], font_pt=9, min_height=18)
 
     # Issues
     issues = validation.get("issues", [])
@@ -206,7 +214,8 @@ def build_config_excel(
             c = ws1.cell(row=i, column=1, value=f"• {issue}")
             c.fill = amber_soft; c.font = Font(size=9)
             c.alignment = Alignment(horizontal="left", vertical="top", wrap_text=True)
-            c.border = thin; ws1.row_dimensions[i].height = 18
+            c.border = thin
+            ws1.row_dimensions[i].height = est_row_height([f"• {issue}"], [151], font_pt=9, min_height=18)
 
     set_col_widths(ws1, {1:26, 2:35, 3:18, 4:18, 5:18, 6:18, 7:18})
 
@@ -248,7 +257,7 @@ def build_config_excel(
                 c.font = Font(size=9, bold=True, color=AMBER)
             if ci == 7 and is_hr:
                 c.font = Font(size=9, bold=True, color=ORACLE_RED)
-        ws2.row_dimensions[ri].height = 16
+        ws2.row_dimensions[ri].height = est_row_height(vals, [widths2[i] for i in sorted(widths2)], font_pt=9, min_height=16)
 
     # ── Sheet 3: Test Cases ────────────────────────────────────────────────────
     ws3 = wb.create_sheet("Config Test Cases")
@@ -279,9 +288,9 @@ def build_config_excel(
                 action = "CONFIG CHANGE"
             elif "RETEST" in source_upper:
                 action = "RETEST"
-        steps = tc.get("steps", [])
+        steps = [st for st in (tc.get("steps") or []) if isinstance(st, dict)]
         steps_text = "\n".join(
-            f"{s.get('step_no','?')}. {s.get('action','')}" for s in steps
+            f"{st.get('step_no','?')}. {st.get('action','')}" for st in steps
         ) if steps else ""
         vals = [
             tc.get("tc_id", ""),
@@ -292,7 +301,7 @@ def build_config_excel(
             priority,
             action,
             tc.get("objective", ""),
-            tc.get("preconditions", ""),
+            as_text(tc.get("preconditions", "")),
             steps_text,
             tc.get("expected_result", ""),
             tc.get("source", ""),
@@ -304,7 +313,8 @@ def build_config_excel(
                 c.font = Font(size=9, bold=True, color=ORACLE_RED)
             if ci == 7 and action:
                 c.font = Font(size=9, bold=True, color=ORACLE_RED if action == "CONFIG CHANGE" else AMBER)
-        ws3.row_dimensions[ri].height = max(16, min(120, len(steps_text) // 4))
+        ws3.row_dimensions[ri].height = est_row_height(
+            [as_text(v) for v in vals], [widths3[i] for i in sorted(widths3)], font_pt=9, min_height=16)
 
     # ── Sheet 4: High-Risk & TBD ───────────────────────────────────────────────
     ws4 = wb.create_sheet("High-Risk & TBD")
@@ -345,7 +355,7 @@ def build_config_excel(
             dat(c, fill=row_fill)
             if ci == 4:
                 c.font = Font(size=9, bold=True, color=ORACLE_RED if is_hr else AMBER)
-        ws4.row_dimensions[ri].height = 18
+        ws4.row_dimensions[ri].height = est_row_height(vals, [widths4[i] for i in sorted(widths4)], font_pt=9, min_height=18)
         ri += 1
 
     # ── Sheet 5: Release Impact (always present now) ───────────────────────────
@@ -403,7 +413,7 @@ def build_config_excel(
                 dat(c, fill=row_fill)
                 if ci == 2:
                     c.font = Font(size=9, bold=True, color=ORACLE_RED if is_high else AMBER)
-            ws5.row_dimensions[ri5].height = 18
+            ws5.row_dimensions[ri5].height = est_row_height(vals, [36, 12, 55, 45], font_pt=9, min_height=18)
             ri5 += 1
 
         # ── Section B: TBD risks ───────────────────────────────────────────────
@@ -421,7 +431,7 @@ def build_config_excel(
                 c = ws5.cell(row=ri5, column=1,
                              value=f"• {tbd.get('parameter','')} (Sheet: {tbd.get('sheet','')}) — {tbd.get('note','')}")
                 dat(c, fill=amber_soft)
-                ws5.row_dimensions[ri5].height = 16
+                ws5.row_dimensions[ri5].height = est_row_height([c.value], [150], font_pt=9, min_height=16)
                 ri5 += 1
 
         # ── Section C: Recommendations ─────────────────────────────────────────
@@ -438,7 +448,7 @@ def build_config_excel(
                 ws5.merge_cells(f"A{ri5}:G{ri5}")
                 c = ws5.cell(row=ri5, column=1, value=f"• {rec}")
                 dat(c, fill=blue_soft)
-                ws5.row_dimensions[ri5].height = 18
+                ws5.row_dimensions[ri5].height = est_row_height([c.value], [150], font_pt=9, min_height=18)
 
         set_col_widths(ws5, widths5)
 
@@ -513,6 +523,9 @@ def build_config_excel(
     module_safe = re.sub(r"[^A-Za-z0-9_-]+", "_", module)[:40].strip("_")
     filename_out = f"ConfigReview_{module_safe}_{_timestamp()}.xlsx"
     out_path = os.path.join(output_dir, filename_out)
+    for _ws in wb.worksheets:
+        apply_print_setup(_ws, header_rows=None, landscape=(_ws.title != "Summary"))
+    harden_workbook(wb)
     wb.save(out_path)
     return out_path
 
@@ -531,6 +544,8 @@ def build_config_word(
     from docx.shared import Pt, RGBColor, Inches
     from docx.enum.text import WD_ALIGN_PARAGRAPH
 
+    workbook_data, validation, test_cases, impact = (
+        clean_tree(workbook_data), clean_tree(validation), clean_tree(test_cases), clean_tree(impact))
     doc = Document()
 
     # Page margins
@@ -707,6 +722,9 @@ def build_config_word(
             for t in tbd_risks[:10]:
                 p = doc.add_paragraph(style="List Bullet")
                 p.add_run(f"{t.get('parameter','')} ({t.get('sheet','')})").font.size = Pt(10)
+            if len(tbd_risks) > 10:
+                para(f"... and {len(tbd_risks) - 10} more TBD item(s): see the High-Risk & TBD sheet of the Excel report.",
+                     size=9, color="666666")
             doc.add_paragraph()
 
         for rec in impact.get("recommendations", []):
@@ -718,12 +736,15 @@ def build_config_word(
     if test_cases:
         doc.add_page_break()
         heading("6. Generated Config Test Cases")
+        if len(test_cases) > 50:
+            para(f"The first 50 of {len(test_cases)} test cases are listed here; the Excel report has all of them.",
+                 size=9, color="666666")
         for tc in test_cases[:50]:
             heading(f"{tc.get('tc_id','')} — {tc.get('tc_name','')}", level=2, color="1E3C78")
             para(f"Type: {tc.get('test_type','')}  |  Priority: {tc.get('priority','')}  |  Area: {tc.get('sub_module','')}")
             para(f"Objective: {tc.get('objective','')}")
             doc.add_paragraph()
-            steps = tc.get("steps", [])
+            steps = [st for st in (tc.get("steps") or []) if isinstance(st, dict)]
             if steps:
                 tbl_s = doc.add_table(rows=1, cols=3)
                 tbl_s.style = "Table Grid"

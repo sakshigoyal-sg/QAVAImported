@@ -87,7 +87,7 @@ NODE_TYPES = ("step", "group", "if", "loop", "component", "try", "comment")
 LOOP_MODES = ("times", "rows", "while_visible")
 CONDITION_KINDS = ("variable_equals", "variable_not_empty", "element_visible", "element_absent")
 VALUE_KINDS = ("literal", "variable", "secret", "generated")
-LOCATOR_STRATEGIES = ("test_id", "role", "label", "attribute", "text", "row_cell", "css", "xpath", "placeholder")
+LOCATOR_STRATEGIES = ("test_id", "role", "label", "attribute", "text", "row_cell", "landmark", "css", "xpath", "placeholder")
 MAX_LOOP_ITERATIONS = 200
 MAX_NESTING = 12
 

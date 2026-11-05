@@ -28,6 +28,7 @@ from core.test_generator import (
 )
 from core.document_parser import parse_document, truncate_for_llm
 from core.video_analyzer import extract_frames, check_vision_support
+from generators.fdd_normalize import normalize_synthesis, normalize_sections, normalize_test_cases
 
 # ─── Role/Report catalog (Section 7 / Section 12) ──────────────────────────────
 # Security roles and standard reports are Oracle's own fixed, published catalog per
@@ -295,20 +296,40 @@ def extract_file_content(
 
         elif ext in IMAGE_EXTENSIONS:
             # ── Use existing vision dispatcher ──
-            description = _call_with_retry(
-                lambda: _describe_image(client, provider, model, file_path),
-                retries=2,
-            )
-            result["extracted_content"] = description
-            result["extraction_method"] = f"vision/{provider}"
-            result["char_count"] = len(description)
+            if not check_vision_support(provider):
+                # A "[vision not supported]" placeholder used to be passed on as if it were the
+                # image's content; say plainly that the image was not read.
+                result["extracted_content"] = ""
+                result["extraction_method"] = "unsupported/image"
+                result["status"] = "skipped"
+                result["error"] = (f"Images need a vision-capable provider (Anthropic, OpenAI, Gemini, OpenRouter); "
+                                   f"'{provider}' cannot read them.")
+            else:
+                description = _call_with_retry(
+                    lambda: _describe_image(client, provider, model, file_path),
+                    retries=2,
+                )
+                result["extracted_content"] = description
+                result["extraction_method"] = f"vision/{provider}"
+                result["char_count"] = len(description)
 
         elif ext in VIDEO_EXTENSIONS:
             # ── Use existing extract_frames + vision dispatcher ──
             frames = extract_frames(file_path, interval_secs=3.0, max_frames=25,
                                     similarity_threshold=0.92)
-            if frames and check_vision_support(provider):
+            result["extraction_method"] = f"video_frames/{provider}"
+            if not frames:
+                result["status"] = "failed"
+                result["error"] = "No frames could be extracted from the video."
+                result["extracted_content"] = f"[{result['error']}]"
+            elif not check_vision_support(provider):
+                result["status"] = "skipped"
+                result["error"] = (f"{len(frames)} frames were extracted but provider '{provider}' cannot read images; "
+                                   "provide a text summary of the video instead.")
+                result["extracted_content"] = ""
+            else:
                 descriptions = []
+                failed_frames = 0
                 for frame in frames[:20]:
                     # Write frame to temp file for _describe_image
                     with tempfile.NamedTemporaryFile(suffix=".jpg", delete=False) as tf:
@@ -322,17 +343,17 @@ def extract_file_content(
                         )
                         descriptions.append(f"[Frame {frame['timestamp']}]: {desc}")
                     except Exception as ve:
+                        failed_frames += 1
                         logger.warning(f"Vision frame failed for {filename}: {ve}")
-                content = "\n\n".join(descriptions) if descriptions else "[No frames described]"
-            else:
-                content = (
-                    f"[Video: {filename} — {len(frames)} frames extracted. "
-                    f"Vision not available for provider '{provider}'. "
-                    f"Please provide a text summary of the video content.]"
-                )
-            result["extracted_content"] = content
-            result["extraction_method"] = f"video_frames/{provider}"
-            result["char_count"] = len(content)
+                if not descriptions:
+                    result["status"] = "failed"
+                    result["error"] = "None of the video frames could be described by the vision model."
+                    result["extracted_content"] = f"[{result['error']}]"
+                else:
+                    result["extracted_content"] = "\n\n".join(descriptions)
+                    if failed_frames:
+                        result["error"] = f"{failed_frames} of {len(frames[:20])} sampled frames could not be described."
+            result["char_count"] = len(result["extracted_content"])
 
         elif ext in AUDIO_EXTENSIONS:
             try:
@@ -347,17 +368,18 @@ def extract_file_content(
                 result["is_transcript"] = True
             except Exception as audio_exc:
                 logger.warning(f"Audio transcription failed for {filename}: {audio_exc}")
-                result["extracted_content"] = (
-                    f"[Audio file: {filename} — transcription failed ({audio_exc}). "
-                    f"Please provide a text transcript or summary.]"
-                )
+                # No placeholder text: it used to be fed to the synthesis model as if it were source material.
+                result["extracted_content"] = ""
                 result["extraction_method"] = "unsupported/audio"
                 result["status"] = "skipped"
+                result["error"] = ("The audio could not be transcribed (no Whisper-compatible provider is "
+                                   "configured, or the call failed). Provide a text transcript instead.")
 
         else:
-            result["extracted_content"] = f"[Unsupported file type: {ext}]"
+            result["extracted_content"] = ""
             result["extraction_method"] = "unsupported"
             result["status"] = "skipped"
+            result["error"] = f"Unsupported file type: {ext or 'unknown'}"
 
     except Exception as exc:
         logger.warning(f"Failed to extract content from {filename}: {exc}")
@@ -570,7 +592,8 @@ def synthesize_content(client, provider: str, model: str, extracted: list) -> di
     blocks = []
     has_transcript = False
     for ec in extracted:
-        if ec["status"] not in ("failed",) and ec["extracted_content"].strip():
+        # Failed and skipped files carry no usable source text (only a reason, kept in "error").
+        if ec["status"] not in ("failed", "skipped") and ec["extracted_content"].strip():
             tag = ""
             if ec.get("is_transcript"):
                 tag = " [TRANSCRIPT]"
@@ -581,9 +604,13 @@ def synthesize_content(client, provider: str, model: str, extracted: list) -> di
             )
 
     if not blocks:
+        reasons = "; ".join(
+            f"{ec.get('filename', 'file')}: {ec.get('error') or 'no readable text'}" for ec in extracted[:5]
+        )
         raise ValueError(
-            "No content could be extracted from the uploaded files. "
-            "Please check that the files contain readable text or are supported formats."
+            "No content could be extracted from the uploaded files"
+            + (f" ({reasons})" if reasons else "")
+            + ". Please check that the files contain readable text or are supported formats."
         )
 
     # Groq's free/on-demand tier caps at ~12,000 tokens PER MINUTE — the full
@@ -630,7 +657,9 @@ def synthesize_content(client, provider: str, model: str, extracted: list) -> di
 
     merged = dict(pass1)
     merged.update(pass2)
-    return merged
+    # Fix the SHAPE of what the model returned (a string where a list was promised, a list
+    # of strings where row objects were) so no later stage crashes on it. Content untouched.
+    return normalize_synthesis(merged)
 
 
 # ─── Stage 3a — FDD section generation ────────────────────────────────────────
@@ -652,16 +681,59 @@ _SECTION_SYSTEM = (
 )
 
 
-def generate_fdd_sections(client, provider: str, model: str, synthesis: dict, params: dict) -> dict:
-    """Stage 3a: Generate FDD sections 1-7 and 9-10 from synthesis data."""
+_SYNTHESIS_PROMPT_CHARS = 35000
+
+
+def fit_synthesis(synthesis: dict, limit: int = _SYNTHESIS_PROMPT_CHARS):
+    """The synthesis as compact JSON of at most ``limit`` characters, plus {category: items_left_out}.
+
+    The old code cut the pretty-printed JSON at 35,000 characters. The synthesis is ordered
+    narrative first, inventories last, so the cut always removed the LATER categories
+    wholesale (stakeholders, system roles, integrations, data requirements, open
+    questions) and the model then wrote "insufficient source material" for them. Here the
+    JSON is compact and, only when still too long, the tail of the LARGEST list is trimmed
+    repeatedly, so every category keeps representation and what was left out is reported."""
+    data = {k: (list(v) if isinstance(v, list) else v) for k, v in (synthesis or {}).items()}
+    original = {k: len(v) for k, v in data.items() if isinstance(v, list)}
+
+    def dump() -> str:
+        return json.dumps(data, ensure_ascii=False, separators=(",", ":"))
+
+    text = dump()
+    while len(text) > limit:
+        sized = [(len(json.dumps(v, ensure_ascii=False)), k) for k, v in data.items()
+                 if isinstance(v, list) and len(v) > 1]
+        if not sized:
+            break
+        _, biggest = max(sized)
+        keep = max(1, len(data[biggest]) - max(1, len(data[biggest]) // 5))
+        data[biggest] = data[biggest][:keep]
+        text = dump()
+    if len(text) > limit:       # a single enormous item: last resort, still valid-looking JSON text
+        text = text[:limit]
+    left_out = {k: original[k] - len(data[k]) for k in original if original[k] - len(data[k]) > 0}
+    return text, left_out
+
+
+def generate_fdd_sections(client, provider: str, model: str, synthesis: dict, params: dict,
+                          notes: Optional[list] = None) -> dict:
+    """Stage 3a: Generate FDD sections 1-7 and 9-10 from synthesis data.
+
+    ``notes`` (optional list) receives human-readable warnings: content that had to be left
+    out of the prompt for length, and required sections the model did not return."""
     project_name = params.get("project_name", "Oracle Fusion Cloud Implementation")
     today = datetime.now().strftime("%d %B %Y")
     insuf = "Insufficient source material — requires input from stakeholders"
 
-    # Trim synthesis to avoid prompt overflow
-    synthesis_str = json.dumps(synthesis, indent=2)
-    if len(synthesis_str) > 35000:
-        synthesis_str = synthesis_str[:35000] + "\n... [truncated]"
+    synthesis_str, left_out = fit_synthesis(synthesis)
+    omitted_note = ""
+    if left_out:
+        parts = ", ".join(f"{n} {k.replace('_', ' ')}" for k, n in left_out.items())
+        omitted_note = (f"\nNOTE: to fit the prompt, these items were left out of the data above: {parts}. "
+                        "Do not claim the document is complete for those categories.")
+        if notes is not None:
+            notes.append(f"Too much extracted content for one prompt - left out of the generated sections: {parts}. "
+                         "They remain in the Excel workbook.")
 
     user_prompt = f"""Using the synthesis data below, generate FDD sections 1–7 and 9–10.
 
@@ -669,7 +741,7 @@ PROJECT: {project_name}
 DATE: {today}
 
 SYNTHESIS DATA:
-{synthesis_str}
+{synthesis_str}{omitted_note}
 
 Return exactly this JSON structure (fill every field from source data, use "{insuf}" where data is absent):
 {{
@@ -779,7 +851,14 @@ Return exactly this JSON structure (fill every field from source data, use "{ins
         lambda: call_ai(client, provider, model, _SECTION_SYSTEM, user_prompt, max_tokens=16000),
         retries=2,
     )
-    return _parse_json_with_recovery(raw, client, provider, model, _SECTION_SYSTEM, max_tokens=16000, user_prompt=user_prompt)
+    sections = _parse_json_with_recovery(raw, client, provider, model, _SECTION_SYSTEM, max_tokens=16000, user_prompt=user_prompt)
+    # A response cut off at the token limit keeps only the sections written before the cut.
+    # Say which are missing instead of letting the document silently lack them.
+    sections, missing = normalize_sections(sections)
+    if missing and notes is not None:
+        notes.append("The model did not return these sections (they are marked LOW confidence and left for "
+                     "the author to complete): " + "; ".join(missing) + ".")
+    return sections
 
 
 # ─── Stage 3b — Test cases (Section 8) ────────────────────────────────────────
@@ -802,16 +881,31 @@ _TC_TEST_TYPE_FIELD = '"test_type": "Positive|Negative|Boundary|Reconciliation|R
 _FR_TC_BATCH_SIZE = 5  # per-FR test cases (3-5 each incl. steps) overflow 8000 tokens past ~5 FRs — confirmed live
 
 
-def generate_test_cases_section(client, provider: str, model: str, synthesis: dict) -> list:
+_MAX_FRS_FOR_TEST_CASES = 60   # 12 LLM calls; beyond this the cost is the user's decision, not a default
+_MAX_INTEGRATIONS_FOR_TEST_CASES = 15
+_MAX_EXCEPTIONS_FOR_TEST_CASES = 20
+
+
+def generate_test_cases_section(client, provider: str, model: str, synthesis: dict,
+                                issues: Optional[list] = None) -> list:
     """Stage 3b: Generate Section 8 test cases from functional requirements.
 
     Chunked into batches of _FR_TC_BATCH_SIZE FRs per call — a single call covering all
     FRs silently truncated on a real 14-FR transcript (the JSON array got cut mid-way and
     the LAST 5 FRs, all integration-related, lost every test case with no error surfaced).
-    Batching keeps each call's expected output comfortably under the token cap."""
+    Batching keeps each call's expected output comfortably under the token cap.
+
+    ``issues`` (optional list) receives a message for every batch that failed and for
+    requirements beyond the cost cap - a failed batch used to be logged and then show up
+    only as "GAP" in the traceability matrix, indistinguishable from an untested requirement."""
     reqs = synthesis.get("functional_requirements", [])
     if not reqs:
         return []
+    if len(reqs) > _MAX_FRS_FOR_TEST_CASES:
+        if issues is not None:
+            issues.append(f"Test cases were generated for the first {_MAX_FRS_FOR_TEST_CASES} of {len(reqs)} "
+                          f"functional requirements (cost cap); the rest show as GAP in the traceability matrix.")
+        reqs = reqs[:_MAX_FRS_FOR_TEST_CASES]
 
     all_test_cases = []
     for i in range(0, len(reqs), _FR_TC_BATCH_SIZE):
@@ -849,9 +943,13 @@ def generate_test_cases_section(client, provider: str, model: str, synthesis: di
             )
             result = _parse_json_with_recovery(raw, client, provider, model, _TC_SYSTEM, max_tokens=8000, user_prompt=user_prompt, list_wrap_key="test_cases")
             batch_cases = result if isinstance(result, list) else result.get("test_cases", [])
-            all_test_cases.extend(batch_cases)
+            all_test_cases.extend(normalize_test_cases(batch_cases))
         except Exception as exc:
             logger.warning(f"Test case generation failed for FR batch {i}-{i+len(batch)} (non-fatal): {exc}")
+            if issues is not None:
+                ids = ", ".join(str(r.get("id", "?")) for r in batch if isinstance(r, dict)) or f"{i + 1}-{i + len(batch)}"
+                issues.append(f"Test case generation failed for requirements {ids}; they have no test cases "
+                              "(this is a generation failure, not a decision that they need none).")
 
     return all_test_cases
 
@@ -870,7 +968,8 @@ _INTEGRATION_TC_SYSTEM = (
 )
 
 
-def generate_integration_test_cases(client, provider: str, model: str, synthesis: dict) -> list:
+def generate_integration_test_cases(client, provider: str, model: str, synthesis: dict,
+                                    issues: Optional[list] = None) -> list:
     """Dedicated test cases per integration — positive delivery + failure/resilience +
     reconciliation. Integrations are commonly the highest-risk, most-tested part of an
     Oracle Cloud implementation and were previously invisible in Section 8 (only FRs
@@ -878,8 +977,11 @@ def generate_integration_test_cases(client, provider: str, model: str, synthesis
     integrations = synthesis.get("integrations", [])
     if not integrations:
         return []
+    if len(integrations) > _MAX_INTEGRATIONS_FOR_TEST_CASES and issues is not None:
+        issues.append(f"Integration test cases were generated for the first {_MAX_INTEGRATIONS_FOR_TEST_CASES} of "
+                      f"{len(integrations)} interfaces; the others have none.")
 
-    integrations_str = json.dumps(integrations[:15], indent=2)
+    integrations_str = json.dumps(integrations[:_MAX_INTEGRATIONS_FOR_TEST_CASES], indent=2)
     user_prompt = (
         f"Generate integration test cases for these interfaces:\n\n"
         f"{integrations_str}\n\n"
@@ -909,9 +1011,11 @@ def generate_integration_test_cases(client, provider: str, model: str, synthesis
         )
         result = _parse_json_with_recovery(raw, client, provider, model, _INTEGRATION_TC_SYSTEM,
                                             max_tokens=8000, user_prompt=user_prompt, list_wrap_key="test_cases")
-        return result if isinstance(result, list) else result.get("test_cases", [])
+        return normalize_test_cases(result if isinstance(result, list) else result.get("test_cases", []))
     except Exception as exc:
         logger.warning(f"Integration test case generation failed (non-fatal): {exc}")
+        if issues is not None:
+            issues.append("Integration test case generation failed; the interfaces have no test cases.")
         return []
 
 
@@ -925,20 +1029,26 @@ _EXCEPTION_TC_SYSTEM = (
 )
 
 
-def generate_exception_test_cases(client, provider: str, model: str, synthesis: dict) -> list:
+def generate_exception_test_cases(client, provider: str, model: str, synthesis: dict,
+                                  issues: Optional[list] = None) -> list:
     """One test case per documented business-process exception/edge case. These are exactly
     the 'this nuance is easy to get wrong if just described generally' rules stakeholders
     call out in discovery — high value, previously never turned into their own test case."""
     processes = synthesis.get("business_processes", [])
     exception_pairs = []
     for bp in processes:
+        if not isinstance(bp, dict):
+            continue
         for exc in (bp.get("exceptions") or []):
-            if exc and exc.strip():
+            if isinstance(exc, str) and exc.strip():
                 exception_pairs.append({"process_name": bp.get("name", ""), "exception": exc})
     if not exception_pairs:
         return []
+    if len(exception_pairs) > _MAX_EXCEPTIONS_FOR_TEST_CASES and issues is not None:
+        issues.append(f"Edge-case test cases were generated for the first {_MAX_EXCEPTIONS_FOR_TEST_CASES} of "
+                      f"{len(exception_pairs)} documented exceptions.")
 
-    pairs_str = json.dumps(exception_pairs[:20], indent=2)
+    pairs_str = json.dumps(exception_pairs[:_MAX_EXCEPTIONS_FOR_TEST_CASES], indent=2)
     user_prompt = (
         f"Generate one edge-case test case for each of these business-process exceptions:\n\n"
         f"{pairs_str}\n\n"
@@ -967,9 +1077,11 @@ def generate_exception_test_cases(client, provider: str, model: str, synthesis: 
         )
         result = _parse_json_with_recovery(raw, client, provider, model, _EXCEPTION_TC_SYSTEM,
                                             max_tokens=8000, user_prompt=user_prompt, list_wrap_key="test_cases")
-        return result if isinstance(result, list) else result.get("test_cases", [])
+        return normalize_test_cases(result if isinstance(result, list) else result.get("test_cases", []))
     except Exception as exc:
         logger.warning(f"Exception test case generation failed (non-fatal): {exc}")
+        if issues is not None:
+            issues.append("Edge-case test generation for documented exceptions failed; they have no test cases.")
         return []
 
 
@@ -1003,13 +1115,19 @@ def build_traceability_matrix(synthesis: dict, test_cases: list) -> dict:
     every business process to the test cases that cover it, and flags anything with zero
     coverage. Computed from data already extracted, so it can't itself be truncated or
     hallucinated, and it directly answers 'did we actually test everything we designed?'"""
-    frs = synthesis.get("functional_requirements", [])
-    processes = synthesis.get("business_processes", [])
+    frs = [f for f in synthesis.get("functional_requirements", []) if isinstance(f, dict)]
+    processes = [p for p in synthesis.get("business_processes", []) if isinstance(p, dict)]
+    test_cases = [t for t in test_cases if isinstance(t, dict)]
+
+    def _key(value) -> str:
+        # "FR-001", "fr001", "FR 001" are the same requirement; the model is not consistent.
+        return re.sub(r"[^A-Z0-9]", "", str(value or "").upper())
 
     fr_rows = []
     for fr in frs:
         fr_id = fr.get("id", "")
-        covering = [tc.get("tc_id", "") for tc in test_cases if tc.get("related_fr_id") == fr_id]
+        covering = [tc.get("tc_id", "") for tc in test_cases
+                    if _key(fr_id) and _key(tc.get("related_fr_id")) == _key(fr_id)]
         fr_rows.append({
             "FR ID": fr_id,
             "Title": fr.get("title", ""),
@@ -1066,6 +1184,11 @@ def generate_fdd(
         if progress_fn:
             progress_fn(stage, pct, msg)
 
+    # Everything the author must know that is not visible in the finished document itself:
+    # files that could not be read, content left out for length, sections or test cases the
+    # model failed to produce. Shown on the title page and in the Excel workbook.
+    warnings: list = []
+
     # ── Stage 1: Extract file content ──
     _prog("extracting", 10, f"Processing {len(file_entries)} source file(s)...")
     extracted = []
@@ -1077,6 +1200,10 @@ def generate_fdd(
             entry["path"], entry["filename"], client, provider, model
         )
         extracted.append(content)
+        if content.get("status") != "ok":
+            warnings.append(f"{content['filename']} was not used: {content.get('error') or 'it could not be read'}")
+        elif content.get("error"):
+            warnings.append(f"{content['filename']}: {content['error']}")
 
     # ── Stage 2: Synthesize ──
     _prog("synthesizing", 32, "Synthesizing content from all sources...")
@@ -1084,7 +1211,7 @@ def generate_fdd(
 
     # ── Stage 3a: Generate document sections ──
     _prog("generating", 52, "Generating FDD document sections...")
-    sections = generate_fdd_sections(client, provider, model, synthesis, params)
+    sections = generate_fdd_sections(client, provider, model, synthesis, params, notes=warnings)
 
     # ── Deterministic catalog override (Section 7 roles + Section 12 reporting) ──
     # Not an LLM call: Oracle's own fixed role/report catalog per module, looked up
@@ -1154,13 +1281,13 @@ def generate_fdd(
     n_reqs = len(synthesis.get("functional_requirements", []))
     n_ints = len(synthesis.get("integrations", []))
     _prog("testcases", 70, f"Generating test cases for {n_reqs} functional requirement(s)...")
-    fr_test_cases = generate_test_cases_section(client, provider, model, synthesis)
+    fr_test_cases = generate_test_cases_section(client, provider, model, synthesis, issues=warnings)
 
     _prog("testcases", 78, f"Generating integration test cases for {n_ints} interface(s)...")
-    integration_test_cases = generate_integration_test_cases(client, provider, model, synthesis)
+    integration_test_cases = generate_integration_test_cases(client, provider, model, synthesis, issues=warnings)
 
     _prog("testcases", 84, "Generating edge-case test cases for documented exceptions...")
-    exception_test_cases = generate_exception_test_cases(client, provider, model, synthesis)
+    exception_test_cases = generate_exception_test_cases(client, provider, model, synthesis, issues=warnings)
 
     test_cases = fr_test_cases + integration_test_cases + exception_test_cases
 
@@ -1193,13 +1320,20 @@ def generate_fdd(
     today = datetime.now().strftime("%d %B %Y")
     elapsed = round(time.time() - start, 1)
 
+    banner = (
+        f"AUTO-GENERATED from {n} source file(s) on {today}. "
+        f"Review all sections before finalizing."
+    )
+    if warnings:
+        shown = "; ".join(warnings[:4])
+        more = f" (and {len(warnings) - 4} more - see the Notes sheet of the Excel workbook)" if len(warnings) > 4 else ""
+        banner += f" {len(warnings)} generation note(s): {shown}{more}"
+
     return {
         "project_name": params.get("project_name", "Oracle Fusion Cloud Implementation"),
         "generated_date": today,
-        "generation_banner": (
-            f"AUTO-GENERATED from {n} source file(s) on {today}. "
-            f"Review all sections before finalizing."
-        ),
+        "generation_banner": banner,
+        "warnings": warnings,
         "source_files": extracted,
         "synthesis": synthesis,
         "sections": sections,
@@ -1222,6 +1356,7 @@ def generate_fdd(
             "module_catalog_matched": bool(catalog_entry),
             "key_design_considerations_count": len(synthesis.get("key_design_considerations", [])),
             "functional_extensions_count": len(synthesis.get("functional_extensions", [])),
+            "warnings_count": len(warnings),
             "elapsed_seconds": elapsed,
         },
     }

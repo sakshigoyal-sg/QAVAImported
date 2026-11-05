@@ -13,6 +13,7 @@ Regression tests for the 2026-10-17 security hardening pass:
 Same isolated temp-DB pattern as tests/test_project_isolation.py: every
 domain, IDENTITY included, points at a disposable SQLite file per test.
 """
+import asyncio
 import socket
 import uuid
 
@@ -31,10 +32,13 @@ from core.url_safety import UnsafeURLError, validate_outbound_url
 
 
 @pytest.fixture(autouse=True)
-async def _isolated_env(monkeypatch, tmp_path):
+def _isolated_env(monkeypatch, tmp_path):
+    # A SYNC autouse fixture: this module mixes sync and async tests, and pytest 9
+    # errors on a sync test that depends on an async fixture. Creating the schema
+    # with asyncio.run() serves both kinds.
     monkeypatch.setattr(_database, "DB_PATH", tmp_path / "test_security_hardening.db")
     monkeypatch.setitem(_settings.settings.database_backend_map, "identity", "sqlite")
-    await init_db()
+    asyncio.run(init_db())
     yield
 
 

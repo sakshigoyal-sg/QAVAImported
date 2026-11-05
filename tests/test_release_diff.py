@@ -52,4 +52,7 @@ def test_compare_releases_summary_never_embeds_a_raw_list_repr():
 def test_compare_releases_falls_back_gracefully_with_no_feature_catalog():
     result = compare_releases("01A", "01B")
     assert result["feature_catalog"]["available"] is False
-    assert result["summary"] == "No significant documented differences detected between the two releases yet."
+    # 2026-11 honesty fix: with NOTHING ingested for either release the summary used
+    # to claim "no significant differences" — an absence of data presented as an
+    # absence of change. It now says the comparison could not be made.
+    assert result["summary"] == "Not enough ingested data to compare these two releases yet — see the notes."

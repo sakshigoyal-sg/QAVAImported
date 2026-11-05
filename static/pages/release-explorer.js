@@ -18,7 +18,7 @@ const RX_ACTION = { opt_in_decision: 'Decide: opt in', setup_or_configure: 'Conf
                     review: 'Review', none_stated: 'No action stated', unclear: 'Unclear' };
 const RX_PRIO = { high: 'Regression first', medium: 'Cover the changed flow', low: 'Watch', none: 'No testing needed', unrated: 'Not yet rated' };
 const RX_COVER = { new_coverage: 'New test coverage', regression_review: 'Review existing regression', both: 'New coverage and regression review', none: 'None' };
-const RX_LENS = { ai: 'AI and agentic', agentic: 'AI agents only', redwood: 'Redwood UI', integ: 'Integration and API',
+const RX_LENS = { needs: 'Needs action', ai: 'AI and agentic', agentic: 'AI agents only', redwood: 'Redwood UI', integ: 'Integration and API',
                   sec: 'Security and roles', optin: 'Opt in', ox: 'Opt-in ends with 26D', report: 'Reporting', workflow: 'Workflow and approvals' };
 const RX_PILLARS = [['', 'All pillars'], ['ERP', 'ERP'], ['SCM', 'SCM'], ['HCM', 'HCM'], ['Industries', 'Industries']];
 const RX_TABS = [['overview', 'Overview'], ['changes', 'All changes'], ['optin', 'Opt-in'], ['ai', 'AI and agents'],
@@ -40,14 +40,15 @@ const RX_AN_LABEL = {
 const rx = {
   loaded: false, rows: [], pillar: '', tab: 'overview', openId: null, seq: 0,
   f: { q: '', type: '', action: '', prio: '', lens: '', module: '', area: '', route: '', scale: '', geo: '', taxterm: '' },
-  shown: 40, detailCache: {}, blobs: [], lastScroll: 0, detailTab: 'summary',
+  shown: 40, detailCache: {}, blobs: [], blobCache: {}, lastScroll: 0, detailTab: 'summary', focusTitle: false, leaveBound: false, searchTimer: null,
 };
 
 function _rxEsc(v) { return escapeHtml(v == null ? '' : String(v)); }
 function _rxEl(id) { return document.getElementById(id); }
 function _rxPlural(n, one, many) { return n === 1 ? one : many; }
 async function _rxJson(path) {
-  const res = await _apiFetch(path);
+  let res;
+  try { res = await _apiFetch(path); } catch (e) { throw new Error(window.F2UI ? F2UI.friendlyError(e) : e.message); }
   if (!res.ok) {
     let detail = `Request failed (${res.status})`;
     try { const b = await res.json(); if (typeof b.detail === 'string') detail = b.detail; } catch (e) { /* non-JSON error body */ }
@@ -56,10 +57,20 @@ async function _rxJson(path) {
   return res.json();
 }
 
+function _rxKeep(el, fn) { if (window.F2UI) F2UI.keepFocus(el, fn); else fn(); }
+
+// Oracle's impact scale appears with inconsistent casing in the data ("Small Scale" and
+// "Large Scale" next to "Small scale" and "Larger scale"). Counted as written, they split into
+// separate buckets and 7 changes fell out of the Overview's three scale tiles. This is the same
+// normalisation the public export applies.
+const RX_SCALE_FIX = { 'small scale': 'Small scale', 'large scale': 'Larger scale', 'larger scale': 'Larger scale' };
+function _rxNormalize(r) { const k = String(r.oi || '').toLowerCase(); if (RX_SCALE_FIX[k]) r.oi = RX_SCALE_FIX[k]; }
+
 // ── data helpers ─────────────────────────────────────────────────────────────
 
 function _rxLensHit(r, k) {
   switch (k) {
+    case 'needs': return !r.nc && r.oe !== 'None';   // the Overview's "Needs action" count, as a list
     case 'ai': return !!r.ai;
     case 'agentic': return !!r.ag;
     case 'redwood': return !!r.rw;
@@ -95,7 +106,7 @@ function _rxMatch(r, skip) {
   if (skip !== 'geo' && f.geo && !(r.geo || []).includes(f.geo)) return false;
   if (skip !== 'taxterm' && f.taxterm && !(r.tx || []).includes(f.taxterm)) return false;
   if (f.q) {
-    const hay = `${r.n} ${r.m} ${r.a} ${r.s}`.toLowerCase();
+    const hay = r._hay || (r._hay = `${r.n} ${r.m} ${r.a} ${r.s}`.toLowerCase());
     if (hay.indexOf(f.q) < 0) return false;
   }
   return true;
@@ -121,11 +132,12 @@ function _rxShow(view) {
 }
 
 async function rxInit() {
+  if (!rx.leaveBound && window.F2UI) { rx.leaveBound = true; F2UI.onPageLeave('release-explorer', _rxRelease); }
   if (rx.loaded && rx.rows.length) { if (rx.openId) return _rxShow('detail'); _rxShow('main'); return _rxRender(); }
   _rxShow('loading');
   try {
     const d = await _rxJson(`/api/release-explorer/${RX_RELEASE}`);
-    rx.rows = d.rows; rx.loaded = true;
+    rx.rows = d.rows; rx.rows.forEach(_rxNormalize); rx.loaded = true;
   } catch (e) {
     _rxEl('rx-view-error').innerHTML = `<div class="rx-state"><div class="rx-state-title">The release explorer could not be loaded</div><div class="rx-state-text">${_rxEsc(e.message)}</div><button class="btn btn-secondary" onclick="rxInit()">Try again</button></div>`;
     return _rxShow('error');
@@ -148,8 +160,16 @@ function rxGo(tab, facet, value) {
   const el = _rxEl('rx-body'); if (el) el.scrollIntoView({ block: 'start' });
 }
 function rxFacet(k, v) { rx.f[k] = v; rx.shown = 40; _rxRenderBody(); _rxRenderFacetBar(); }
-function rxSearch(v) { rx.f.q = v.trim().toLowerCase(); rx.shown = 40; _rxRenderList(); }
-function rxMore() { rx.shown += 40; _rxRenderList(); }
+function rxSearch(v) {
+  rx.f.q = v.trim().toLowerCase(); rx.shown = 40;
+  clearTimeout(rx.searchTimer);
+  rx.searchTimer = setTimeout(_rxRenderList, 150);
+}
+function rxMore() {
+  const from = rx.shown; rx.shown += 40; _rxRenderList();
+  const next = document.querySelectorAll('#rx-list .rx-rowh')[from];
+  if (next) next.focus();   // keyboard focus continues at the first new row
+}
 function rxClear() { _rxResetFacets(); rx.shown = 40; _rxRender(); }
 
 function _rxRender() {
@@ -157,12 +177,19 @@ function _rxRender() {
   _rxEl('rx-page-subtitle').textContent = `Oracle ${RX_RELEASE}: ${rx.rows.length} changes across ERP, SCM, HCM and Industries, read from Oracle’s readiness notes`;
   const counts = { '': rx.rows.length };
   RX_PILLARS.slice(1).forEach((p) => { counts[p[0]] = rx.rows.filter((r) => r.p.indexOf(p[0]) > -1).length; });
-  _rxEl('rx-pillars').innerHTML = RX_PILLARS.map((p) => `<button type="button" class="rx-pill${rx.pillar === p[0] ? ' on' : ''}" onclick="rxSetPillar(${jsArg(p[0])})">${_rxEsc(p[1])} <b>${counts[p[0]]}</b></button>`).join('');
+  _rxKeep(_rxEl('rx-pillars'), () => {
+    const box = _rxEl('rx-pillars');
+    box.setAttribute('role', 'group'); box.setAttribute('aria-label', 'Pillar');
+    box.innerHTML = RX_PILLARS.map((p) => `<button type="button" class="rx-pill${rx.pillar === p[0] ? ' on' : ''}" data-f2-key="pill-${p[0] || 'all'}" aria-pressed="${rx.pillar === p[0]}" onclick="rxSetPillar(${jsArg(p[0])})">${_rxEsc(p[1])} <b>${counts[p[0]]}</b></button>`).join('');
+  });
   const tabCount = (k) => { const save = rx.tab; rx.tab = k; const n = scope.filter(_rxTabPred).length; rx.tab = save; return n; };
-  _rxEl('rx-tabs').innerHTML = RX_TABS.map((t) => {
-    const n = ['optin', 'ai', 'geo', 'tax'].includes(t[0]) ? ` <span>${tabCount(t[0])}</span>` : (t[0] === 'changes' ? ` <span>${scope.length}</span>` : '');
-    return `<button type="button" role="tab" class="rx-tab${rx.tab === t[0] ? ' on' : ''}" onclick="rxSetTab(${jsArg(t[0])})">${_rxEsc(t[1])}${n}</button>`;
-  }).join('');
+  _rxKeep(_rxEl('rx-tabs'), () => {
+    _rxEl('rx-tabs').innerHTML = RX_TABS.map((t) => {
+      const n = ['optin', 'ai', 'geo', 'tax'].includes(t[0]) ? ` <span>${tabCount(t[0])}</span>` : (t[0] === 'changes' ? ` <span>${scope.length}</span>` : '');
+      return `<button type="button" role="tab" class="rx-tab${rx.tab === t[0] ? ' on' : ''}" data-f2-key="tab-${t[0]}" onclick="rxSetTab(${jsArg(t[0])})">${_rxEsc(t[1])}${n}</button>`;
+    }).join('');
+    if (window.F2UI) F2UI.enhanceTabs(_rxEl('rx-tabs'), { isSelected: (b) => b.classList.contains('on') });
+  });
   _rxRenderBody();
 }
 
@@ -201,7 +228,7 @@ function _rxOverview() {
   let h = '<div class="rx-tiles">';
   h += _rxTile('Total changes', n, `${mods.size} modules affected`, "rxGo('changes')");
   h += _rxTile('Switched on for you', auto, `Nothing to do · ${_rxPct(auto, n)}`, `rxGo('changes','route','None')`, 'good');
-  h += _rxTile('Needs action', needs, `Setup, opt in or a decision · ${_rxPct(needs, n)}`, "rxGo('changes')", 'warn');
+  h += _rxTile('Needs action', needs, `Setup, opt in or a decision · ${_rxPct(needs, n)}`, "rxGo('changes','lens','needs')", 'warn');
   h += _rxTile('Opt in', optin, ox ? `Off until turned on · ${ox} stop being optional in 26D` : 'Off until someone turns it on', "rxGo('optin')");
   h += _rxTile('AI and agents', ai, `${agents} are agents or agentic apps`, "rxGo('ai')", 'ai');
   h += '</div>';
@@ -218,6 +245,10 @@ function _rxOverview() {
   h += '<h3 class="rx-h3">Oracle’s own scale of impact</h3><div class="rx-tiles three">';
   [['Larger scale', 'Major process changes'], ['Small scale', 'Minor process changes'], ['None', 'No process impact']].forEach(([k, s]) => {
     h += _rxTile(k, scale[k] || 0, `${s} · ${_rxPct(scale[k] || 0, n)}`, `rxGo('changes','scale',${jsArg(k)})`);
+  });
+  // any other classification Oracle uses (for example "Report") is shown, not dropped from the total
+  Object.keys(scale).filter((k) => !['Larger scale', 'Small scale', 'None'].includes(k)).forEach((k) => {
+    h += _rxTile(k, scale[k], `Other Oracle classification · ${_rxPct(scale[k], n)}`, `rxGo('changes','scale',${jsArg(k)})`);
   });
   h += '</div>';
 
@@ -266,7 +297,7 @@ function _rxFacetOpts(skip, keyFn, labelFn, selected, order) {
   return keys.filter((k) => c[k] || k === selected).map((k) => `<option value="${_rxEsc(k)}"${k === selected ? ' selected' : ''}>${_rxEsc(labelFn ? labelFn(k) : k)} (${c[k] || 0})</option>`).join('');
 }
 function _rxSel(label, key, opts) {
-  return `<select aria-label="${_rxEsc(label)}" onchange="rxFacet(${jsArg(key)}, this.value)"><option value="">${_rxEsc(label)}</option>${opts}</select>`;
+  return `<select aria-label="${_rxEsc(label)}" data-f2-key="facet-${_rxEsc(key)}" onchange="rxFacet(${jsArg(key)}, this.value)"><option value="">${_rxEsc(label)}</option>${opts}</select>`;
 }
 function _rxRenderFacetBar() {
   const el = _rxEl('rx-facets'); if (!el) return;
@@ -274,7 +305,7 @@ function _rxRenderFacetBar() {
   const lensKeys = Object.keys(RX_LENS);
   const lensCount = (k) => rx.rows.filter((r) => _rxMatch(r, 'lens') && _rxLensHit(r, k)).length;
   const lensOpts = lensKeys.map((k) => `<option value="${k}"${f.lens === k ? ' selected' : ''}>${RX_LENS[k]} (${lensCount(k)})</option>`).join('');
-  el.innerHTML = `<input type="search" id="rx-q" placeholder="Search changes" value="${_rxEsc(f.q)}" oninput="rxSearch(this.value)" aria-label="Search changes">` +
+  _rxKeep(el, () => { el.innerHTML = `<input type="search" id="rx-q" placeholder="Search changes" value="${_rxEsc(f.q)}" oninput="rxSearch(this.value)" aria-label="Search changes">` +
     _rxSel('Any type', 'type', _rxFacetOpts('type', (r) => r.t, (k) => RX_TYPE[k] || k, f.type, Object.keys(RX_TYPE))) +
     _rxSel('Any action', 'action', _rxFacetOpts('action', (r) => r.ca, (k) => RX_ACTION[k] || k, f.action, Object.keys(RX_ACTION))) +
     _rxSel('Any testing priority', 'prio', _rxFacetOpts('prio', (r) => r.tp, (k) => RX_PRIO[k] || k, f.prio, ['high', 'medium', 'low', 'none', 'unrated'])) +
@@ -283,7 +314,35 @@ function _rxRenderFacetBar() {
     _rxSel('Any product area', 'area', _rxFacetOpts('area', (r) => r.a, null, f.area)) +
     _rxSel('Any enablement route', 'route', _rxFacetOpts('route', (r) => r.oe, (k) => (k === 'None' ? 'Switched on for you' : k), f.route)) +
     _rxSel('Any Oracle impact scale', 'scale', _rxFacetOpts('scale', (r) => r.oi, null, f.scale)) +
-    `<button type="button" class="rx-clear" onclick="rxClear()">Clear</button>`;
+    `<button type="button" class="rx-clear" onclick="rxClear()">Clear</button>` +
+    `<button type="button" class="rx-clear" onclick="rxExportCsv()">Export CSV</button>`; });
+}
+
+function _rxActiveFilters() {
+  const f = rx.f, out = [];
+  if (f.q) out.push(`search “${f.q}”`);
+  if (f.type) out.push(RX_TYPE[f.type] || f.type);
+  if (f.action) out.push(RX_ACTION[f.action] || f.action);
+  if (f.prio) out.push(`testing: ${RX_PRIO[f.prio] || f.prio}`);
+  if (f.lens) out.push(RX_LENS[f.lens] || f.lens);
+  if (f.module) out.push(`module ${f.module}`);
+  if (f.area) out.push(`area ${f.area}`);
+  if (f.route) out.push(f.route === 'None' ? 'switched on for you' : f.route);
+  if (f.scale) out.push(`scale: ${f.scale}`);
+  if (f.geo) out.push(`country ${f.geo}`);
+  if (f.taxterm) out.push(`tax term ${f.taxterm}`);
+  return out;
+}
+
+// The list as it is on screen (every filter applied), for a spreadsheet.
+function rxExportCsv() {
+  const list = rx._list || [];
+  if (!window.F2UI || !list.length) return;
+  const head = ['Change ID', 'Change', 'Pillars', 'Product area', 'Module', 'Type', 'Oracle enablement', 'Oracle impact scale', 'What your team does', 'Testing priority', 'Summary', 'Oracle documentation'];
+  F2UI.downloadCsv(`release-explorer-${RX_RELEASE}-${list.length}-changes.csv`, [head].concat(list.map((r) => [
+    r.id, r.n, r.p.join(' / '), r.a, r.m, RX_TYPE[r.t] || r.t, r.oe === 'None' ? 'Switched on for you' : r.oe, r.oi,
+    RX_ACTION[r.ca] || r.ca, r.nc ? 'Not yet classified' : (RX_PRIO[r.tp] || r.tp), r.s, r.u && r.u.indexOf('https://') === 0 ? r.u : ''])));
+  F2UI.toast(`Exported ${list.length} ${_rxPlural(list.length, 'change', 'changes')}.`, 'ok');
 }
 
 function _rxRenderList() {
@@ -293,8 +352,8 @@ function _rxRenderList() {
   const tc = _rxCount(list, (r) => r.t);
   const parts = Object.keys(tc).sort((a, b) => tc[b] - tc[a]).map((k) => `${tc[k]} ${(RX_TYPE[k] || k).toLowerCase()}`);
   const scope = rx.f.module || rx.pillar || 'all pillars';
-  _rxEl('rx-sum').innerHTML = `<b>${list.length}</b> ${_rxPlural(list.length, 'change', 'changes')} in ${_rxEsc(scope)}${parts.length ? ` <span>${_rxEsc(parts.join(' · '))}</span>` : ''}`;
-  let h = list.slice(0, rx.shown).map((r) => `<div class="rx-row"><button type="button" class="rx-rowh" onclick="rxOpen(${jsArg(r.id)})">` +
+  _rxEl('rx-sum').innerHTML = `<b>${list.length}</b> ${_rxPlural(list.length, 'change', 'changes')} in ${_rxEsc(scope)}${parts.length ? ` <span>${_rxEsc(parts.join(' · '))}</span>` : ''}${_rxActiveFilters().length ? ` <span>Filtered by ${_rxEsc(_rxActiveFilters().join(', '))}. <button type="button" class="rx-clear" onclick="rxClear()">Clear all filters</button></span>` : ''}`;
+  let h = list.slice(0, rx.shown).map((r) => `<div class="rx-row"><button type="button" class="rx-rowh" data-id="${_rxEsc(r.id)}" onclick="rxOpen(${jsArg(r.id)})">` +
     `<span class="rx-rn">${_rxEsc(r.n)}</span><span class="rx-rs">${_rxEsc(r.s)}</span>` +
     `<span class="rx-rm">${_rxEsc(r.m)}${r.p.length > 1 ? ` · ${_rxEsc(r.p.join(', '))}` : ''}${r.im ? ` · ${r.im} screenshots` : ''}</span>` +
     `<span class="rx-rc">${_rxRowChips(r)}</span></button></div>`).join('');
@@ -346,10 +405,10 @@ function _rxTaxSummary() {
 
 // ── change page ──────────────────────────────────────────────────────────────
 
-function _rxRelease() { rx.blobs.forEach((u) => URL.revokeObjectURL(u)); rx.blobs = []; }
+function _rxRelease() { rx.blobs.forEach((u) => URL.revokeObjectURL(u)); rx.blobs = []; rx.blobCache = {}; }
 
 async function rxOpen(id) {
-  rx.lastScroll = window.scrollY; rx.openId = id; rx.detailTab = 'summary';
+  rx.lastScroll = window.scrollY; rx.openId = id; rx.detailTab = 'summary'; rx.focusTitle = true;
   const row = rx.rows.find((r) => r.id === id);
   _rxShow('detail');
   window.scrollTo(0, 0);
@@ -364,9 +423,12 @@ async function rxOpen(id) {
 }
 
 function rxBack() {
+  const backId = rx.openId;
   rx.openId = null; _rxRelease();
   _rxShow('main'); _rxRender();
   window.scrollTo(0, rx.lastScroll || 0);
+  const row = backId && document.querySelector(`#rx-list .rx-rowh[data-id="${CSS.escape(backId)}"]`);
+  if (row) row.focus({ preventScroll: true });
 }
 
 function rxDetailTab(t) { rx.detailTab = t; _rxRenderDetail(); }
@@ -390,15 +452,17 @@ function _rxRenderDetail() {
   const tabs = [['summary', 'Summary'], ['full', 'Full Oracle details'], ['shots', `Screenshots${shots.length ? ` (${shots.length})` : ''}`],
                 ['tests', `Test scenarios${d.tc.length ? ` (${d.tc.length})` : ''}`], ['analysis', 'Our analysis']];
   let h = `<button type="button" class="rx-back" onclick="rxBack()">&larr; Back to the list</button>`;
-  h += `<div class="rx-hero"><h2 class="rx-title">${_rxEsc(r.n)}</h2><p class="rx-hero-s">${_rxEsc(r.s)}</p><div class="rx-hero-chips">`;
+  h += `<div class="rx-hero"><h2 class="rx-title" id="rx-detail-title" tabindex="-1">${_rxEsc(r.n)}</h2><p class="rx-hero-s">${_rxEsc(r.s)}</p><div class="rx-hero-chips">`;
   h += _rxChip('', r.id) + _rxChip('', r.m) + _rxRowChips(r);
   if (r.geo && r.geo.length) h += _rxChip('', r.geo.join(', '));
   h += '</div>';
   if (r.u && r.u.indexOf('https://') === 0) h += `<a class="rx-oracle" href="${_rxEsc(r.u)}" target="_blank" rel="noopener">View Oracle documentation &rarr;</a>`;
   h += '</div>';
-  h += `<div class="rx-tabs rx-dtabs" role="tablist">${tabs.map((t) => `<button type="button" role="tab" class="rx-tab${rx.detailTab === t[0] ? ' on' : ''}" onclick="rxDetailTab(${jsArg(t[0])})">${_rxEsc(t[1])}</button>`).join('')}</div>`;
+  h += `<div class="rx-tabs rx-dtabs" role="tablist">${tabs.map((t) => `<button type="button" role="tab" class="rx-tab${rx.detailTab === t[0] ? ' on' : ''}" data-f2-key="dtab-${t[0]}" onclick="rxDetailTab(${jsArg(t[0])})">${_rxEsc(t[1])}</button>`).join('')}</div>`;
   h += `<div class="rx-dbody" id="rx-dbody">${_rxDetailPane(r, d, shots)}</div>`;
-  _rxEl('rx-view-detail').innerHTML = h;
+  _rxKeep(_rxEl('rx-view-detail'), () => { _rxEl('rx-view-detail').innerHTML = h; });
+  if (window.F2UI) F2UI.enhanceTabs(document.querySelector('#rx-view-detail .rx-dtabs'), { isSelected: (b) => b.classList.contains('on') });
+  if (rx.focusTitle) { rx.focusTitle = false; _rxEl('rx-detail-title')?.focus({ preventScroll: true }); }
   if (rx.detailTab === 'shots') _rxLoadShots(id, shots);
 }
 
@@ -413,7 +477,7 @@ function _rxDetailPane(r, d, shots) {
   }
   if (t === 'shots') {
     if (!shots.length) return '<div class="rx-state"><div class="rx-state-text">None.</div></div>';
-    return `<div class="rx-shots">${shots.map((b, i) => `<figure class="rx-shot"><a data-rx-shot="${i}" target="_blank" rel="noopener"><img alt="${_rxEsc(b[2])}" data-src="${_rxEsc(b[1])}"></a><figcaption>${_rxEsc(b[2])}</figcaption></figure>`).join('')}</div><p class="rx-note">Screenshots are from Oracle’s ${RX_RELEASE} readiness notes.</p>`;
+    return `<div class="rx-shots">${shots.map((b, i) => `<figure class="rx-shot"><a data-rx-shot="${i}" target="_blank" rel="noopener"><img alt="${_rxEsc(b[2])}" data-src="${_rxEsc(b[1])}"></a><figcaption aria-hidden="true">${_rxEsc(b[2])}</figcaption></figure>`).join('')}</div><p class="rx-note">Screenshots are from Oracle’s ${RX_RELEASE} readiness notes.</p>`;
   }
   if (t === 'tests') {
     let h = '<div class="rx-tests"><div><h4>From our test library</h4>';
@@ -458,18 +522,25 @@ function _rxAdvisory(ok) {
 }
 
 async function _rxLoadShots(id, shots) {
-  _rxRelease();
-  const imgs = document.querySelectorAll('#rx-dbody img[data-src]');
-  for (const img of imgs) {
-    if (rx.openId !== id) return;
-    const name = img.getAttribute('data-src').split('/')[1];
-    try {
-      const res = await _apiFetch(`/api/release-explorer/${RX_RELEASE}/changes/${encodeURIComponent(id)}/images/${encodeURIComponent(name)}`);
-      if (!res.ok) throw new Error('image');
-      const url = URL.createObjectURL(await res.blob());
-      rx.blobs.push(url);
-      img.src = url;
-      img.parentNode.href = url;
-    } catch (e) { img.alt = `${img.alt} (could not be loaded)`; }
-  }
+  const imgs = Array.from(document.querySelectorAll('#rx-dbody img[data-src]'));
+  const cache = rx.blobCache[id] || (rx.blobCache[id] = {});
+  const queue = imgs.slice();
+  // Three at a time; a screenshot already fetched for this change is reused when the tab is revisited.
+  const worker = async () => {
+    while (queue.length) {
+      const img = queue.shift();
+      if (rx.openId !== id || !document.contains(img)) return;
+      const name = img.getAttribute('data-src').split('/')[1];
+      try {
+        if (!cache[name]) {
+          const res = await _apiFetch(`/api/release-explorer/${RX_RELEASE}/changes/${encodeURIComponent(id)}/images/${encodeURIComponent(name)}`);
+          if (!res.ok) throw new Error('image');
+          cache[name] = URL.createObjectURL(await res.blob());
+          rx.blobs.push(cache[name]);
+        }
+        if (document.contains(img)) { img.src = cache[name]; if (img.parentNode) img.parentNode.href = cache[name]; }
+      } catch (e) { img.alt = `${img.alt} (could not be loaded)`; }
+    }
+  };
+  await Promise.all([worker(), worker(), worker()]);
 }

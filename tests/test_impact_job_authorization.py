@@ -35,6 +35,14 @@ async def _isolated_env(monkeypatch, tmp_path):
     output_dir = tmp_path / "outputs"
     output_dir.mkdir()
     monkeypatch.setattr(_app, "OUTPUT_DIR", output_dir)
+    # run_impact_job auto-saves a KB entry and links the job into the project's
+    # presentation config; without redirecting both, every run of this file
+    # dropped kb_*_All_26C.json files into the real knowledge_base/ and rewrote
+    # the tracked data/project_presentation/1.json.
+    import core.knowledge_base as _kb_module
+    import core.project_config as _project_config
+    monkeypatch.setattr(_kb_module, "SUBDIR_IA", tmp_path / "kb" / "impact_analysis")
+    monkeypatch.setattr(_project_config, "_PRESENTATION_DIR", tmp_path / "presentation")
     await init_db()
     yield
 
@@ -73,6 +81,10 @@ def _stub_pipeline(monkeypatch):
     monkeypatch.setattr(_app, "analyze_release_impact", _fake_analyze_release_impact)
     monkeypatch.setattr(_app, "build_impact_excel", _fake_build_binary)
     monkeypatch.setattr(_app, "build_impact_word", _fake_build_binary)
+    # Keep run_impact_job from writing to REAL repo files (a KB entry per run under
+    # knowledge_base/impact_analysis/ and the tracked data/project_presentation/{id}.json).
+    monkeypatch.setattr(_app.kb, "save_impact_analysis", lambda *a, **k: None)
+    monkeypatch.setattr("core.project_config.save_presentation_config", lambda *a, **k: None)
 
 
 async def _make_user(email_prefix, role, org_id=None):

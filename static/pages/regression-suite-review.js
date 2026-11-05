@@ -17,6 +17,19 @@ let _rsrPreview = null;
 let _rsrSelectedIds = new Set();
 let _rsrSearchText = '';
 
+// Messages are announced and visible wherever the user has scrolled to (they were blocking alert() boxes).
+function _rsrToast(msg) { if (window.F2UI) F2UI.toast(msg, 'error'); else alert(msg); }
+function _rsrShowError(text) {
+  document.getElementById('rsr-loading')?.classList.add('hidden');
+  document.getElementById('rsr-error').classList.remove('hidden');
+  const el = document.getElementById('rsr-error-text');
+  el.textContent = text + ' ';
+  const retry = document.createElement('button');
+  retry.type = 'button'; retry.className = 'btn-outline'; retry.textContent = 'Try again';
+  retry.addEventListener('click', _rsrLoadPreview);
+  el.appendChild(retry);
+}
+
 async function rsrOpen(jobId, projectId) {
   // Reset per-job form state explicitly — without this, opening job B
   // right after job A retained A's typed suite name/description and A's
@@ -63,9 +76,7 @@ async function _rsrLoadPreview() {
     );
     body = await res.json().catch(() => ({}));
   } catch (e) {
-    document.getElementById('rsr-loading')?.classList.add('hidden');
-    document.getElementById('rsr-error').classList.remove('hidden');
-    document.getElementById('rsr-error-text').textContent = 'Network error loading the regression-suite preview.';
+    _rsrShowError('Could not reach the server to load the regression-suite preview.');
     return;
   }
 
@@ -74,9 +85,7 @@ async function _rsrLoadPreview() {
   document.getElementById('rsr-loading')?.classList.add('hidden');
 
   if (!res.ok) {
-    document.getElementById('rsr-error').classList.remove('hidden');
-    document.getElementById('rsr-error-text').textContent =
-      _rsrErrorText(body, `Could not load the regression-suite preview (${res.status}).`);
+    _rsrShowError(_rsrErrorText(body, `Could not load the regression-suite preview (${res.status}).`));
     return;
   }
 
@@ -296,11 +305,11 @@ function _rsrRenderAutomationReady(candidates) {
   el.innerHTML = `
     <div style="overflow:auto;border:1px solid var(--border);border-radius:6px;">
       <table class="tc-steps-table" style="width:100%">
-        <thead><tr><th></th><th>Test Case</th><th>Module</th><th>Risk</th><th>Reason</th><th>Source</th><th>Definition</th></tr></thead>
+        <thead><tr><th aria-label="Select"></th><th>Test Case</th><th>Module</th><th>Risk</th><th>Reason</th><th>Source</th><th>Definition</th></tr></thead>
         <tbody>
           ${candidates.map(c => `
           <tr>
-            <td><input type="checkbox" class="rsr-select-cb" data-rsr-tc="${escapeHtml(c.tc_entity_id)}" ${_rsrSelectedIds.has(c.tc_entity_id) ? 'checked' : ''}></td>
+            <td><input type="checkbox" class="rsr-select-cb" aria-label="Select ${escapeHtml(c.tc_name || 'test case')}" data-rsr-tc="${escapeHtml(c.tc_entity_id)}" ${_rsrSelectedIds.has(c.tc_entity_id) ? 'checked' : ''}></td>
             <td>${escapeHtml(c.tc_name)}</td>
             <td>${escapeHtml(c.module)}</td>
             <td>${(c.risk_score * 100).toFixed(0)}%</td>
@@ -363,8 +372,8 @@ function _rsrDeselectAll() {
 async function rsrApprove() {
   if (!_rsrPreview) return;
   const name = document.getElementById('rsr-suite-name').value.trim();
-  if (!name) { alert('Suite name is required.'); return; }
-  if (_rsrSelectedIds.size === 0) { alert('Select at least one test case to create a suite.'); return; }
+  if (!name) { _rsrToast('Suite name is required.'); document.getElementById('rsr-suite-name').focus(); return; }
+  if (_rsrSelectedIds.size === 0) { _rsrToast('Select at least one test case to create a suite.'); return; }
 
   const btn = document.getElementById('rsr-approve-btn');
   btn.disabled = true;
@@ -404,9 +413,9 @@ async function rsrApprove() {
       document.getElementById('rsr-stale').classList.remove('hidden');
       return;
     }
-    alert(_rsrErrorText(body, `Could not create the regression suite (${res.status}).`));
+    _rsrToast(_rsrErrorText(body, `Could not create the regression suite (${res.status}).`));
   } catch (e) {
-    alert('Network error creating the regression suite.');
+    _rsrToast('Could not reach the server to create the regression suite. Nothing was created; try again.');
   } finally {
     btn.disabled = false;
     btn.textContent = 'Create Regression Suite';

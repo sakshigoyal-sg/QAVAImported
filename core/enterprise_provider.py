@@ -107,7 +107,10 @@ def _is_circuit_broken(provider: str) -> bool:
     if broken_until is None:
         return False
     if time.time() >= broken_until:
-        del _circuit_broken_until[provider]
+        # pop, not del: this runs from several chunk-worker threads at once, and
+        # two of them can both see the entry expired — the second `del` raised
+        # KeyError out of get_enterprise_providers() into the chunk.
+        _circuit_broken_until.pop(provider, None)
         return False
     return True
 

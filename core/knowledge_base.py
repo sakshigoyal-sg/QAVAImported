@@ -3,12 +3,17 @@ Knowledge Base — file-based few-shot learning store.
 Auto-saves completed jobs and injects relevant examples into AI prompts.
 Storage: knowledge_base/{test_generation,impact_analysis}/*.json
 """
+import copy
+import glob
 import json
 import logging
 import re
+import threading
 import uuid
 from datetime import datetime, timezone, timedelta
 from typing import Optional
+
+from core.kb_index import CACHE as _DIR_CACHE, atomic_write_json, safe_fs_token
 
 _KB_TTL_DAYS = 90  # P1: default KB entry lifespan
 from pathlib import Path
@@ -31,6 +36,16 @@ SUBDIR_VA = KB_DIR / "video_analysis"
 SUBDIR_TR = KB_DIR / "training"          # uploaded test cases / business processes
 SUBDIR_RQ = KB_DIR / "review_queue"      # pending SME approval — not yet live in KB
 MAX_EXAMPLES = 3
+
+# Serialises this process's read-modify-write updates of an entry file
+# (usage_count bumps, confidence, approve/reject). Two generation jobs that
+# reuse the same KB entry at once used to read the same usage_count and both
+# write N+1 — losing an increment (the counter feeds the reuse-trust gate).
+# Cross-PROCESS writers (the agent CLI) are not covered; the write itself is
+# atomic (core.kb_index.atomic_write_json), so the worst case there is one
+# lost increment, never a torn file.
+_ENTRY_WRITE_LOCK = threading.RLock()
+
 
 def resolve_test_steps_file(module_name: str, steps_dir: Path):
     """Find the pre-seeded knowledge_base/test_steps/{module}.json file for a
@@ -204,6 +219,14 @@ class KnowledgeBase:
         }
         return entry
 
+    @staticmethod
+    def _entry_filename(prefix: str, kb_id: str, module: str, release: str) -> str:
+        """kb_<id8>_<module>_<release>.json with module/release made file-name
+        safe. Both come from LLM extraction; a '/' in either (e.g. "Cash
+        Management/Treasury") used to make the write fail with ENOENT and lose
+        the entry. Lookups go by the <id8> prefix, so names stay interchangeable."""
+        return f"{prefix}_{kb_id[:8]}_{safe_fs_token(module, 20, 'Other')}_{safe_fs_token(release, 20, 'AUTO')}.json"
+
     def _tag_feature_ids(self, test_cases: list, module: str) -> None:
         """Best-effort tag each tc with existing taxonomy feature_ids (in place)
         so release impact analysis can later find it by exact feature match.
@@ -260,13 +283,14 @@ class KnowledgeBase:
         release = entry.get("meta", {}).get("oracle_release", "AUTO")
         all_tcs = entry.get("test_cases", [])
 
-        safe_module = module.replace(" ", "_")[:20]
-        fname = SUBDIR_TG / f"kb_{kb_id[:8]}_{safe_module}_{release}.json"
+        fname = SUBDIR_TG / self._entry_filename("kb", kb_id, module, release)
         vr = validate_kb_entry(entry)
         if not vr.valid:
             logger.warning("[KB] test_generation write BLOCKED by validator: %s", vr.errors)
             return kb_id  # return id but skip file write
-        fname.write_text(json.dumps(entry, indent=2, default=str))
+        SUBDIR_TG.mkdir(parents=True, exist_ok=True)
+        atomic_write_json(fname, entry)
+        _DIR_CACHE.invalidate(fname)
         self._seed_kg(entry)
         # Incrementally embed new TCs so the match engine sees them immediately.
         # Skip KB_REUSED cases — they are already in the semantic index.
@@ -321,7 +345,8 @@ class KnowledgeBase:
                                       auto_verified=auto_verified, project_id=project_id)
         return self._activate_tg_entry(entry)
 
-    def dedup_test_cases(self, test_cases: list, module: str) -> tuple:
+    def dedup_test_cases(self, test_cases: list, module: str,
+                         caller_project_id: Optional[str] = None) -> tuple:
         """Split TCs into (unique, duplicates) by semantic similarity against the
         existing KB. A case matching an existing one at >= REUSE_THRESHOLD is a
         duplicate and should not re-enter the knowledge base — UNLESS
@@ -331,8 +356,18 @@ class KnowledgeBase:
         while validating genuinely different behavior (a 3PL-controlled org
         vs. a directly-executed one) — merging those would silently drop
         real coverage, exactly the kind of context-blind merge this whole
-        effort exists to stop."""
+        effort exists to stop.
+
+        Tenant scope (review fix): the similarity search used to be
+        UNSCOPED, so a case was dropped from tenant A's review queue as a
+        "duplicate" of tenant B's near-identical case — A lost coverage it
+        never had, and B's test-case name leaked into A's `_duplicate_of`.
+        Duplicates are now judged only against the caller's own project. A
+        caller with NO project (the library-seeding scripts) compares against
+        unattributed, library-level vectors only — the same dedup they always
+        wanted — and never against any tenant's."""
         unique, duplicates = [], []
+        scope_arg = str(caller_project_id) if caller_project_id not in (None, "") else ""
         for tc in test_cases:
             tc_name = tc.get("tc_name", "")
             if not tc_name or tc.get("source") == "KB_REUSED":
@@ -341,9 +376,10 @@ class KnowledgeBase:
             try:
                 from core.tc_semantic_index import semantic_tc_search
                 hits = semantic_tc_search(tc_name, limit=1, module=module or None,
-                                           min_similarity=self.REUSE_THRESHOLD)
+                                           min_similarity=self.REUSE_THRESHOLD,
+                                           caller_project_id=scope_arg)
                 if hits:
-                    if self._differs_by_context(tc, hits[0], module):
+                    if self._differs_by_context(tc, hits[0], module, caller_project_id):
                         unique.append(tc)
                         continue
                     tc["_duplicate_of"] = hits[0]["tc_name"]
@@ -354,7 +390,8 @@ class KnowledgeBase:
             unique.append(tc)
         return unique, duplicates
 
-    def _differs_by_context(self, tc: dict, hit: dict, module: str) -> bool:
+    def _differs_by_context(self, tc: dict, hit: dict, module: str,
+                            caller_project_id: Optional[str] = None) -> bool:
         """True if `tc` and its semantic-search match `hit` disagree on either
         business_context_value or execution_system — meaning despite similar
         wording, they don't validate the same thing and should NOT be deduped
@@ -366,8 +403,9 @@ class KnowledgeBase:
         if not tc_context and not tc_exec_system:
             return False
         try:
-            import core.database as _db
-            full = _db.get_full_tc_by_name_sync(hit["tc_name"], hit.get("module", module))
+            from core.kb_scoped_queries import get_full_tc_by_name, STRICT
+            full = get_full_tc_by_name(hit["tc_name"], hit.get("module", module),
+                                       project_id=caller_project_id, mode=STRICT)
         except Exception:
             return False
         if not full:
@@ -402,7 +440,7 @@ class KnowledgeBase:
         all_tcs = test_data.get("test_cases", [])
         module = (requirements.get("module") or params.get("module") or "Other").strip()
 
-        unique, duplicates = self.dedup_test_cases(list(all_tcs), module)
+        unique, duplicates = self.dedup_test_cases(list(all_tcs), module, caller_project_id=project_id)
         if not unique:
             logger.info("[KB] Review queue: all %d cases were duplicates/reused — nothing queued",
                         len(all_tcs))
@@ -416,9 +454,9 @@ class KnowledgeBase:
         entry["duplicates_skipped"] = len(duplicates)
 
         release = entry.get("meta", {}).get("oracle_release", "AUTO")
-        safe_module = module.replace(" ", "_")[:20]
-        fname = SUBDIR_RQ / f"rq_{entry['kb_id'][:8]}_{safe_module}_{release}.json"
-        fname.write_text(json.dumps(entry, indent=2, default=str))
+        fname = SUBDIR_RQ / self._entry_filename("rq", entry["kb_id"], module, release)
+        atomic_write_json(fname, entry)
+        _DIR_CACHE.invalidate(fname)
         logger.info("[KB] Review queue: %d cases queued for SME approval (%d duplicates skipped) — %s",
                     len(unique), len(duplicates), entry["kb_id"][:8])
         return {"kb_id": entry["kb_id"], "queued": len(unique),
@@ -481,13 +519,14 @@ class KnowledgeBase:
             "executive_summary": impact_data.get("executive_summary", ""),
         }
 
-        safe_module = module.replace(" ", "_")[:20]
-        fname = SUBDIR_IA / f"kb_{kb_id[:8]}_{safe_module}_{release}.json"
+        fname = SUBDIR_IA / self._entry_filename("kb", kb_id, module, release)
         vr = validate_kb_entry(entry)
         if not vr.valid:
             logger.warning("[KB] impact_analysis write BLOCKED by validator: %s", vr.errors)
             return kb_id
-        fname.write_text(json.dumps(entry, indent=2, default=str))
+        SUBDIR_IA.mkdir(parents=True, exist_ok=True)
+        atomic_write_json(fname, entry)
+        _DIR_CACHE.invalidate(fname)
         self._seed_kg(entry)
         logger.info(f"KB saved impact_analysis {kb_id[:8]} ({module}/{release})")
         return kb_id
@@ -541,28 +580,27 @@ class KnowledgeBase:
             "expected_final_outcome": test_case.get("expected_final_outcome", ""),
         }
 
-        safe_module = module.replace(" ", "_")[:20]
-        fname = SUBDIR_VA / f"kb_{kb_id[:8]}_{safe_module}_video.json"
-        fname.write_text(json.dumps(entry, indent=2, default=str))
+        fname = SUBDIR_VA / f"kb_{kb_id[:8]}_{safe_fs_token(module, 20, 'Other')}_video.json"
+        SUBDIR_VA.mkdir(parents=True, exist_ok=True)
+        atomic_write_json(fname, entry)
+        _DIR_CACHE.invalidate(fname)
         logger.info(f"KB saved video_analysis {kb_id[:8]} ({module}/{process})")
         return kb_id
 
     # ── Retrieve ──────────────────────────────────────────────────────────────
 
+    def _subdir_for(self, entry_type: str) -> Path:
+        return (SUBDIR_TG if entry_type == "test_generation"
+                else SUBDIR_VA if entry_type == "video_analysis"
+                else SUBDIR_TR if entry_type == "training"
+                else SUBDIR_IA)
+
     def _load_all(self, entry_type: str) -> list:
-        subdir = (SUBDIR_TG if entry_type == "test_generation"
-                  else SUBDIR_VA if entry_type == "video_analysis"
-                  else SUBDIR_TR if entry_type == "training"
-                  else SUBDIR_IA)
-        entries = []
-        if not subdir.exists():
-            return entries
-        for f in subdir.glob("*.json"):
-            try:
-                entries.append(json.loads(f.read_text()))
-            except Exception as e:
-                logger.warning(f"KB: skipping corrupt file {f.name}: {e}")
-        return entries
+        """Every parsed entry of one type. Served from core.kb_index.CACHE
+        (revalidated per file by mtime/size on each call), so the returned
+        dicts are SHARED — treat them as read-only; callers that hand an entry
+        onward must copy it (see _retrieve)."""
+        return [data for _path, data in _DIR_CACHE.entries(self._subdir_for(entry_type))]
 
     # ── G1-1 Step 1: tenant-scope gate ──────────────────────────────────────
     # Two parallel helpers because few-shot content comes from two different
@@ -576,13 +614,24 @@ class KnowledgeBase:
     # fail-open) — this is deliberately narrower than the full retrieval
     # matrix (no customer_sharing_enabled yet; that's a later step).
 
+    @staticmethod
+    def _same_project(owner, caller) -> bool:
+        """Project ids reach this layer as str (stored in the entry/row) AND as
+        int (a request/job param). A bare == made int 685 != "685", so a
+        caller holding the right project silently saw nothing (fail-closed,
+        but wrong). Compare their string forms; blank on either side never
+        matches."""
+        if owner in (None, "") or caller in (None, ""):
+            return False
+        return str(owner).strip() == str(caller).strip()
+
     def _entry_in_scope(self, entry: dict, caller_project_id: Optional[str]) -> bool:
         if entry.get("provenance_status", "quarantined") == "quarantined":
             return False
         level = entry.get("scope_level", "project")
         if level in ("global", "infobeans"):
             return True
-        return bool(caller_project_id) and entry.get("project_id") == caller_project_id
+        return self._same_project(entry.get("project_id"), caller_project_id)
 
     def _row_in_scope(self, row: dict, caller_project_id: Optional[str]) -> bool:
         if row.get("kb_provenance_status", "quarantined") == "quarantined":
@@ -590,7 +639,7 @@ class KnowledgeBase:
         level = row.get("kb_scope_level", "project")
         if level in ("global", "infobeans"):
             return True
-        return bool(caller_project_id) and row.get("kb_project_id") == caller_project_id
+        return self._same_project(row.get("kb_project_id"), caller_project_id)
 
     def _score(self, entry: dict, module: str, release: str, extra_keywords: list) -> int:
         score = 0
@@ -616,7 +665,9 @@ class KnowledgeBase:
         entries = [e for e in entries if self._entry_in_scope(e, caller_project_id)]
         scored = [(self._score(e, module, release, extra_keywords), e) for e in entries]
         scored.sort(key=lambda x: x[0], reverse=True)
-        return [e for score, e in scored if score > 0][:max_results]
+        # Copy only the few survivors: _load_all() returns cache-shared dicts, and
+        # callers (prompt builders) are free to mutate what they receive.
+        return [copy.deepcopy(e) for e in [e for score, e in scored if score > 0][:max_results]]
 
     def retrieve_test_examples(self, module: str, release: str, doc_type: str = "", max_results: int = MAX_EXAMPLES,
                                 caller_project_id: Optional[str] = None) -> list:
@@ -643,33 +694,43 @@ class KnowledgeBase:
         callers not yet threaded through), but every caller in this codebase
         that reaches this method already passes caller_project_id (test_generator,
         chat_test_generator, impact_analyzer)."""
+        # Review fix (tenant isolation): a caller with no project used to get
+        # the UNSCOPED semantic result (every tenant's test-case names, which
+        # the generation jobs then put into their prompts) while the keyword
+        # branch below was already fail-closed for the same caller. Both
+        # branches now follow the one G1-1 rule: no project context -> nothing
+        # project-scoped is visible.
+        pid = caller_project_id if caller_project_id not in (None, "") else None
+
         # ── Semantic (vector) retrieval first ──────────────────────────────────
-        try:
-            from core.tc_semantic_index import semantic_tc_search, get_index_stats
-            if get_index_stats().get("indexed_test_cases", 0) > 0:
-                hits = semantic_tc_search(
-                    query_text, limit=limit,
-                    module=module if module not in ("AUTO", "All", "Other", "") else None,
-                    min_similarity=0.35,
-                    caller_project_id=caller_project_id,
-                )
-                if hits:
-                    return [{
-                        "tc_name":      h["tc_name"],
-                        "module":       h["module"],
-                        "test_type":    h["type"],
-                        "ai_based":     h["ai_based"],
-                        "relevance":    h["score"],
-                        "process_name": h["module"],
-                    } for h in hits]
-        except Exception as e:
-            logger.debug(f"Semantic TC retrieval unavailable, using keyword: {e}")
+        if pid is not None:
+            try:
+                from core.tc_semantic_index import semantic_tc_search, get_index_stats
+                if get_index_stats().get("indexed_test_cases", 0) > 0:
+                    hits = semantic_tc_search(
+                        query_text, limit=limit,
+                        module=module if module not in ("AUTO", "All", "Other", "") else None,
+                        min_similarity=0.35,
+                        caller_project_id=str(pid),
+                    )
+                    if hits:
+                        return [{
+                            "tc_name":      h["tc_name"],
+                            "module":       h["module"],
+                            "test_type":    h["type"],
+                            "ai_based":     h["ai_based"],
+                            "relevance":    h["score"],
+                            "process_name": h["module"],
+                        } for h in hits]
+            except Exception as e:
+                logger.debug(f"Semantic TC retrieval unavailable, using keyword: {e}")
 
         # ── Keyword fallback ───────────────────────────────────────────────────
+        # Scope is part of the SQL WHERE (core/kb_scoped_queries.py), so other
+        # tenants' and quarantined rows never occupy the candidate window.
         try:
-            import core.database as _db
-            rows = _db.search_test_cases_sync(query_text, module, limit)
-            return [r for r in rows if self._row_in_scope(r, caller_project_id)]
+            from core.kb_scoped_queries import search_test_cases, STRICT
+            return search_test_cases(query_text, module, limit, project_id=pid, mode=STRICT)
         except Exception as e:
             logger.warning(f"KB TC retrieval failed: {e}")
             return []
@@ -706,7 +767,7 @@ class KnowledgeBase:
         lives on the entry JSON (see approve_entry/increment_usage_count)."""
         if not kb_entry_id:
             return False, 0
-        prefix = kb_entry_id[:8]
+        prefix = glob.escape(kb_entry_id[:8])
         try:
             for f in SUBDIR_TG.glob(f"kb_{prefix}_*.json"):
                 try:
@@ -826,17 +887,24 @@ class KnowledgeBase:
 
         try:
             from core.tc_semantic_index import semantic_tc_search, get_index_stats
+            from core.kb_scoped_queries import get_full_tc_by_name, STRICT
             if get_index_stats().get("indexed_test_cases", 0) > 0:
                 hits = semantic_tc_search(query, limit=3, module=mod_filter,
                                            min_similarity=self.MODIFY_THRESHOLD,
                                            caller_project_id=caller_project_id)
                 if hits:
-                    top = hits[0]
-                    import core.database as _db
-                    full = _db.get_full_tc_by_name_sync(top["tc_name"], top.get("module", module))
-                    if full and not self._row_in_scope(full, caller_project_id):
-                        full = None
-                    score = top["score"]
+                    # Resolve each hit to ITS OWN tenant-visible row (scope in the
+                    # SQL), best first. Resolving by bare name returned the newest
+                    # same-named row of ANY tenant, which the old post-filter then
+                    # discarded — silently disabling reuse for the right caller.
+                    top, full = None, None
+                    for cand in hits:
+                        row = get_full_tc_by_name(cand["tc_name"], cand.get("module", module),
+                                                   project_id=caller_project_id, mode=STRICT)
+                        if row and self._row_in_scope(row, caller_project_id):
+                            top, full = cand, row
+                            break
+                    score = top["score"] if top else 0.0
                     if full:
                         fr_leaves = self._taxonomy_l3_leaves(query)
                         tc_probe = f"{full.get('tc_name', '')} {full.get('process_name', '')}"
@@ -859,8 +927,8 @@ class KnowledgeBase:
         # TCs; for a match *decision* (not general retrieval) that's too loose —
         # only accept a fallback hit if its module actually matches.
         try:
-            import core.database as _db
-            rows = _db.search_test_cases_sync(query, module, limit=3)
+            from core.kb_scoped_queries import search_test_cases, STRICT
+            rows = search_test_cases(query, module, limit=3, project_id=caller_project_id, mode=STRICT)
             for row in rows:
                 if not self._row_in_scope(row, caller_project_id):
                     continue
@@ -891,49 +959,102 @@ class KnowledgeBase:
 
     # ── Management ────────────────────────────────────────────────────────────
 
-    def list_entries(self, entry_type: str = None) -> list:
+    def _entry_visible_to(self, entry: dict, project_ids: set) -> bool:
+        """Listing-time twin of _entry_in_scope for a caller who may see SEVERAL
+        projects (project_ids: set of str). Same rule: quarantine wins, global/
+        infobeans is visible, otherwise the entry's project must be one of them."""
+        if entry.get("provenance_status", "quarantined") == "quarantined":
+            return False
+        if entry.get("scope_level", "project") in ("global", "infobeans"):
+            return True
+        pid = entry.get("project_id")
+        return pid not in (None, "") and str(pid).strip() in project_ids
+
+    def iter_entries(self, entry_type: str, scope_project_ids=None):
+        """Yield the live entries of one type that the caller may read, in full
+        (not summarised). `scope_project_ids` as in list_entries: None =
+        unscoped. The dicts are shared with the file cache — read-only."""
+        visible = None if scope_project_ids is None else {str(p).strip() for p in scope_project_ids if str(p).strip()}
+        for entry in self._load_all(entry_type):
+            if visible is None or self._entry_visible_to(entry, visible):
+                yield entry
+
+    def list_entries(self, entry_type: str = None, scope_project_ids=None) -> list:
+        """Summaries of live entries, newest first.
+
+        `scope_project_ids` (review fix, tenant isolation): None = unscoped,
+        exactly the old behaviour (platform admins; internal callers). A list =
+        the caller's visible project ids; only entries that caller may read are
+        returned. GET /kb/entries used to return EVERY tenant's entries
+        (module, source filename, process name, recommended actions...) to any
+        signed-in user, bypassing the G1-1 read gate."""
         results = []
+        visible = None if scope_project_ids is None else {str(p).strip() for p in scope_project_ids if str(p).strip()}
         types = ["test_generation", "impact_analysis", "video_analysis", "training"] if not entry_type else [entry_type]
         for et in types:
             for entry in self._load_all(et):
+                if visible is not None and not self._entry_visible_to(entry, visible):
+                    continue
                 results.append({
                     "kb_id": entry.get("kb_id"),
                     "entry_type": entry.get("entry_type"),
                     "created_at": entry.get("created_at"),
                     "source": entry.get("source"),
-                    "meta": entry.get("meta"),
-                    "summary": entry.get("summary"),
-                    "keywords": entry.get("keywords", [])[:8],
-                    "recommended_actions": entry.get("recommended_actions", []),
-                    "regression_test_areas": entry.get("regression_test_areas", []),
+                    # shallow copies: the entry dicts are shared with the file cache
+                    "meta": dict(entry["meta"]) if isinstance(entry.get("meta"), dict) else entry.get("meta"),
+                    "summary": dict(entry["summary"]) if isinstance(entry.get("summary"), dict) else entry.get("summary"),
+                    "keywords": list(entry.get("keywords", []))[:8],
+                    "recommended_actions": list(entry.get("recommended_actions", [])),
+                    "regression_test_areas": list(entry.get("regression_test_areas", [])),
                 })
-        results.sort(key=lambda x: x.get("created_at", ""), reverse=True)
+        results.sort(key=lambda x: x.get("created_at") or "", reverse=True)
         return results
 
+    _KB_ID_RE = re.compile(r"^[A-Za-z0-9-]{8,64}$")
+
     def delete_entry(self, kb_id: str) -> bool:
-        prefix = kb_id[:8]
+        """Delete one live entry: its JSON file, its SQL index rows and its
+        semantic-index vectors.
+
+        Review fixes: (1) `kb_id` came straight from the URL path and was used
+        in a glob, so `DELETE /kb/entries/*` expanded to `kb_*_*.json` and
+        deleted EVERY entry in all four directories — it is now validated as an
+        id and glob-escaped, and a file is only removed when its own `kb_id`
+        matches; (2) the entry's vectors in the semantic index were left
+        behind, so a deleted entry's test-case names kept being served as
+        reference examples."""
+        if not isinstance(kb_id, str) or not self._KB_ID_RE.match(kb_id):
+            return False
+        prefix = glob.escape(kb_id[:8])
         found = False
-        for subdir in [SUBDIR_TG, SUBDIR_IA, SUBDIR_VA, SUBDIR_TR]:
-            if not subdir.exists():
-                continue
-            for f in subdir.glob(f"kb_{prefix}_*.json"):
-                try:
-                    # Find full kb_id from file content before deleting
+        with _ENTRY_WRITE_LOCK:
+            for subdir in [SUBDIR_TG, SUBDIR_IA, SUBDIR_VA, SUBDIR_TR]:
+                if not subdir.exists():
+                    continue
+                for f in subdir.glob(f"kb_{prefix}_*.json"):
                     try:
-                        data = json.loads(f.read_text())
-                        full_id = data.get("kb_id", kb_id)
-                    except Exception:
-                        full_id = kb_id
-                    f.unlink()
-                    found = True
-                    # Also remove from TC index
-                    try:
-                        import core.database as _db
-                        _db.delete_kb_entry_index(full_id)
+                        try:
+                            data = json.loads(f.read_text())
+                        except Exception:
+                            data = None       # unreadable file: the name prefix is all we have
+                        if data is not None and data.get("kb_id") != kb_id:
+                            continue
+                        full_id = (data or {}).get("kb_id", kb_id)
+                        f.unlink()
+                        _DIR_CACHE.invalidate(f)
+                        found = True
+                        try:
+                            import core.database as _db
+                            _db.delete_kb_entry_index(full_id)
+                        except Exception:
+                            pass
+                        try:
+                            from core.tc_semantic_index import delete_tc_embeddings
+                            delete_tc_embeddings(full_id)
+                        except Exception:
+                            pass
                     except Exception:
                         pass
-                except Exception:
-                    pass
         return found
 
     def get_stats(self) -> dict:
@@ -991,8 +1112,9 @@ class KnowledgeBase:
             "process_text": process_text[:8000],     # business process raw text
         }
         SUBDIR_TR.mkdir(parents=True, exist_ok=True)
-        fname = SUBDIR_TR / f"kb_{kb_id[:8]}_{safe_module}_{training_type}.json"
-        fname.write_text(json.dumps(entry, indent=2, default=str))
+        fname = SUBDIR_TR / f"kb_{kb_id[:8]}_{safe_fs_token(module, 20, 'Other')}_{training_type}.json"
+        atomic_write_json(fname, entry)
+        _DIR_CACHE.invalidate(fname)
         # Index individual test cases for per-TC retrieval
         if training_type == "test_cases" and test_cases:
             try:
@@ -1060,8 +1182,9 @@ class KnowledgeBase:
             "key_processes": analysis.get("key_processes", []),
         }
         SUBDIR_TR.mkdir(parents=True, exist_ok=True)
-        fname = SUBDIR_TR / f"kb_{kb_id[:8]}_{safe_module}_{training_type}_smart.json"
-        fname.write_text(json.dumps(entry, indent=2, default=str))
+        fname = SUBDIR_TR / f"kb_{kb_id[:8]}_{safe_fs_token(module, 20, 'Other')}_{training_type}_smart.json"
+        atomic_write_json(fname, entry)
+        _DIR_CACHE.invalidate(fname)
         # Index individual test cases
         if test_cases:
             try:
@@ -1084,41 +1207,79 @@ class KnowledgeBase:
         except Exception as _e:
             logger.debug("KG seeding skipped: %s", _e)
 
+    def _find_entry(self, kb_id: str, subdirs) -> Optional[Path]:
+        """Path of the entry file holding `kb_id`, or None. Uses the per-file
+        cache, so locating an entry costs a stat per file rather than a JSON
+        parse per file (update_confidence / increment_usage_count / approve /
+        reject each used to parse every file in up to four directories until
+        they hit the right one — and increment_usage_count runs once per reused
+        test case in a generation job)."""
+        if not kb_id:
+            return None
+        for subdir in subdirs:
+            for path, data in _DIR_CACHE.entries(subdir):
+                if data.get("kb_id") == kb_id:
+                    return path
+        return None
+
+    def _mutate_live_entry(self, kb_id: str, mutate, subdirs=None) -> bool:
+        """Read-modify-write one live entry file under a lock, from a FRESH read
+        of the file (never the cache's shared dict), written atomically.
+        `mutate(data)` edits in place and may return False to abort without
+        writing. Returns True when the entry was found and written."""
+        subdirs = subdirs or [SUBDIR_TG, SUBDIR_IA, SUBDIR_VA, SUBDIR_TR]
+        with _ENTRY_WRITE_LOCK:
+            path = self._find_entry(kb_id, subdirs)
+            if path is None:
+                return False
+            try:
+                data = json.loads(path.read_text())
+            except Exception:
+                return False
+            if mutate(data) is False:
+                return False
+            atomic_write_json(path, data)
+            _DIR_CACHE.invalidate(path)
+            return True
+
     def update_confidence(self, kb_id: str, confidence: float) -> bool:
         """Update confidence score in the KB JSON file for a given kb_id."""
-        for subdir in [SUBDIR_TG, SUBDIR_IA, SUBDIR_VA, SUBDIR_TR]:
-            if not subdir.exists():
-                continue
-            for f in subdir.glob("*.json"):
-                try:
-                    data = json.loads(f.read_text())
-                    if data.get("kb_id") == kb_id:
-                        data["confidence"] = round(min(1.0, max(0.0, confidence)), 3)
-                        f.write_text(json.dumps(data, indent=2, default=str))
-                        return True
-                except Exception:
-                    continue
-        return False
+        def _set(data):
+            data["confidence"] = round(min(1.0, max(0.0, confidence)), 3)
+        return self._mutate_live_entry(kb_id, _set)
 
     # ── SME Review Workflow ────────────────────────────────────────────────────
 
     def get_review_queue(self, project_id: str = "", role: str = "",
-                          include_cases: bool = False) -> list:
+                          include_cases: bool = False, scope_project_ids=None) -> list:
         """
         Return pending entries awaiting SME approval, newest first.
         Pending entries live in knowledge_base/review_queue/ and are NOT part
         of the live KB (not seeded to KG, not indexed, not matchable) until
         approved. include_cases=True embeds the full test case list for review UI.
+
+        `scope_project_ids` (review fix, tenant isolation): None = unscoped
+        (platform admins). A list = the projects the caller may see; only
+        queue entries owned by one of them are returned, and an entry with NO
+        project (library seeds, pre-G1-1 entries) is shown to platform admins
+        only. The route used to pass nothing, so any project_admin received
+        every tenant's pending entries — full test cases included when
+        include_cases=true — just by omitting `project_id`.
         """
         queue = []
         if not SUBDIR_RQ.exists():
             return queue
-        for f in SUBDIR_RQ.glob("*.json"):
+        visible = None if scope_project_ids is None else {str(p).strip() for p in scope_project_ids if str(p).strip()}
+        if visible is not None and project_id and str(project_id).strip() not in visible:
+            return queue
+        for f, entry in _DIR_CACHE.entries(SUBDIR_RQ):
             try:
-                entry = json.loads(f.read_text())
                 if entry.get("review_status") != "pending":
                     continue
-                if project_id and entry.get("project_id") and entry.get("project_id") != project_id:
+                owner = entry.get("project_id")
+                if visible is not None and (owner in (None, "") or str(owner).strip() not in visible):
+                    continue
+                if project_id and owner and str(owner) != str(project_id):
                     continue
                 item = {
                     "kb_id":       entry.get("kb_id", ""),
@@ -1139,11 +1300,11 @@ class KnowledgeBase:
                     "provenance_status": entry.get("provenance_status", "resolved"),
                 }
                 if include_cases:
-                    item["test_cases"] = entry.get("test_cases", [])
+                    item["test_cases"] = list(entry.get("test_cases", []))
                 queue.append(item)
             except Exception:
                 continue
-        queue.sort(key=lambda e: e.get("created_at", ""), reverse=True)
+        queue.sort(key=lambda e: e.get("created_at") or "", reverse=True)
         return queue
 
     _VALID_KNOWLEDGE_TIERS = ("private", "candidate", "approved")
@@ -1201,14 +1362,20 @@ class KnowledgeBase:
         op_id = create_operation(kb_id, "APPROVE", reviewer_id) if create_operation else None
 
         # ── Queued entry → promote to live KB ────────────────────────────────
-        if SUBDIR_RQ.exists():
-            for f in SUBDIR_RQ.glob("*.json"):
+        _rq_path = self._find_entry(kb_id, [SUBDIR_RQ])
+        if _rq_path is not None:
+            for f in [_rq_path]:
                 try:
                     data = json.loads(f.read_text())
                 except Exception:
                     continue
-                if data.get("kb_id") != kb_id:
-                    continue
+                if data.get("review_status") == "rejected":
+                    # A rejected queue file is kept for audit; a late/duplicate
+                    # approve call must not resurrect it into the live KB.
+                    logger.warning("KB %s approval refused: entry was already rejected", kb_id[:8])
+                    if mark_operation_failed and op_id:
+                        mark_operation_failed(op_id, "entry was already rejected")
+                    return False
                 if approved_tc_names:
                     keep = set(approved_tc_names)
                     data["test_cases"] = [tc for tc in data.get("test_cases", [])
@@ -1254,23 +1421,27 @@ class KnowledgeBase:
                 return True
 
         # ── Legacy: already-live entry → mark verified in place ─────────────
-        for subdir in [SUBDIR_TG, SUBDIR_IA, SUBDIR_VA, SUBDIR_TR]:
-            if not subdir.exists():
-                continue
-            for f in subdir.glob("*.json"):
+        _live_path = self._find_entry(kb_id, [SUBDIR_TG, SUBDIR_IA, SUBDIR_VA, SUBDIR_TR])
+        for subdir in ([_live_path.parent] if _live_path else []):
+            for f in [_live_path]:
                 try:
                     data = json.loads(f.read_text())
                     if data.get("kb_id") != kb_id:
                         continue
+                    # Idempotent: approving an already-approved entry (a double
+                    # click, a second reviewer) must not keep inflating its
+                    # confidence by +0.1 per call until it saturates at 1.0.
+                    if not data.get("verified_by_human"):
+                        data["confidence"] = min(1.0, data.get("confidence", 0.8) + 0.1)
                     data["verified_by_human"] = True
-                    data["confidence"] = min(1.0, data.get("confidence", 0.8) + 0.1)
                     data["review_notes"] = notes
                     data["reviewed_by"]  = reviewer_id
                     data["reviewed_at"]  = datetime.now(timezone.utc).isoformat()
                     if knowledge_tier is not None:
                         data["knowledge_tier"] = knowledge_tier
                     try:
-                        f.write_text(json.dumps(data, indent=2, default=str))
+                        atomic_write_json(f, data)
+                        _DIR_CACHE.invalidate(f)
                     except Exception as _write_err:
                         logger.error(
                             "KB %s approval JSON write failed — index left non-eligible, "
@@ -1315,20 +1486,10 @@ class KnowledgeBase:
         entries only (SUBDIR_RQ/pending entries aren't reusable yet)."""
         if not kb_id:
             return False
-        for subdir in [SUBDIR_TG, SUBDIR_IA, SUBDIR_VA, SUBDIR_TR]:
-            if not subdir.exists():
-                continue
-            for f in subdir.glob("*.json"):
-                try:
-                    data = json.loads(f.read_text())
-                    if data.get("kb_id") != kb_id:
-                        continue
-                    data["usage_count"] = data.get("usage_count", 0) + 1
-                    f.write_text(json.dumps(data, indent=2, default=str))
-                    return True
-                except Exception:
-                    continue
-        return False
+
+        def _bump(data):
+            data["usage_count"] = int(data.get("usage_count", 0) or 0) + 1
+        return self._mutate_live_entry(kb_id, _bump)
 
     def reject_entry(self, kb_id: str, reviewer_id: int, reason: str = "") -> bool:
         """
@@ -1362,8 +1523,9 @@ class KnowledgeBase:
                               actor=reviewer_id, source="kb_review_sync")
 
         # ── Queued entry → mark rejected, never activates ─────────────────────
-        if SUBDIR_RQ.exists():
-            for f in SUBDIR_RQ.glob("*.json"):
+        _rq_path = self._find_entry(kb_id, [SUBDIR_RQ])
+        if _rq_path is not None:
+            for f in [_rq_path]:
                 try:
                     data = json.loads(f.read_text())
                 except Exception:
@@ -1375,7 +1537,8 @@ class KnowledgeBase:
                 data["reviewed_by"]   = reviewer_id
                 data["reviewed_at"]   = datetime.now(timezone.utc).isoformat()
                 try:
-                    f.write_text(json.dumps(data, indent=2, default=str))
+                    atomic_write_json(f, data)
+                    _DIR_CACHE.invalidate(f)
                 except Exception as _write_err:
                     logger.error(
                         "KB %s reject JSON write failed — rows remain QUARANTINED, "
@@ -1399,21 +1562,23 @@ class KnowledgeBase:
                 return True
 
         # ── Legacy: already-live entry ────────────────────────────────────────
-        for subdir in [SUBDIR_TG, SUBDIR_IA, SUBDIR_VA, SUBDIR_TR]:
-            if not subdir.exists():
-                continue
-            for f in subdir.glob("*.json"):
+        _live_path = self._find_entry(kb_id, [SUBDIR_TG, SUBDIR_IA, SUBDIR_VA, SUBDIR_TR])
+        for subdir in ([_live_path.parent] if _live_path else []):
+            for f in [_live_path]:
                 try:
                     data = json.loads(f.read_text())
                     if data.get("kb_id") != kb_id:
                         continue
+                    # Idempotent: a repeated reject must not keep lowering confidence by 0.3.
+                    if data.get("review_status") != "rejected":
+                        data["confidence"] = max(0.0, data.get("confidence", 0.8) - 0.3)
                     data["review_status"] = "rejected"
-                    data["confidence"]    = max(0.0, data.get("confidence", 0.8) - 0.3)
                     data["reject_reason"] = reason
                     data["reviewed_by"]   = reviewer_id
                     data["reviewed_at"]   = datetime.now(timezone.utc).isoformat()
                     try:
-                        f.write_text(json.dumps(data, indent=2, default=str))
+                        atomic_write_json(f, data)
+                        _DIR_CACHE.invalidate(f)
                     except Exception as _write_err:
                         logger.error(
                             "KB %s reject JSON write failed — rows remain QUARANTINED, "
@@ -1441,19 +1606,47 @@ class KnowledgeBase:
             mark_operation_failed(op_id, "kb_id not found in any KB directory — JSON write never attempted")
         return False
 
+    # Fields that decide WHO may read an entry. An uploaded file must not be
+    # able to declare them: a JSON claiming scope_level "global" +
+    # provenance_status "resolved" became visible to every tenant, i.e. one
+    # upload could inject content into all tenants' prompts.
+    _IMPORT_RESERVED = ("project_id", "scope_level", "knowledge_tier", "provenance_status",
+                        "verified_by_human", "review_status", "reviewed_by", "reviewed_at")
+
     def import_from_json(self, file_bytes: bytes, entry_type: str) -> str:
+        """Import a JSON export as a live entry.
+
+        Review fixes: (1) the file's own tenant-scope / review fields are
+        discarded and replaced with the same explicit safe defaults every other
+        save path stamps — an imported entry is NOT visible to any tenant until
+        it is promoted, which is the documented G1-1 posture for content of
+        unknown provenance; (2) the payload must be a JSON object and the
+        entry type must be one this method can store; (3) module/release are
+        made file-name safe."""
+        if entry_type not in ("test_generation", "impact_analysis"):
+            raise ValueError(f"unsupported entry_type for JSON import: {entry_type!r}")
         data = json.loads(file_bytes.decode("utf-8"))
+        if not isinstance(data, dict):
+            raise ValueError("a Knowledge Base entry must be a JSON object")
+        for field in self._IMPORT_RESERVED:
+            data.pop(field, None)
         data["kb_id"] = str(uuid.uuid4())
         data["entry_type"] = entry_type
         data["source"] = "user_upload"
         data["created_at"] = datetime.now(timezone.utc).isoformat()
-        if "meta" not in data:
+        data["project_id"] = None
+        data["scope_level"] = "project"
+        data["knowledge_tier"] = "private"
+        data["provenance_status"] = "quarantined"
+        if not isinstance(data.get("meta"), dict):
             data["meta"] = {}
         subdir = SUBDIR_TG if entry_type == "test_generation" else SUBDIR_IA
-        module = data.get("meta", {}).get("module", "unknown").replace(" ", "_")[:20]
-        release = data.get("meta", {}).get("oracle_release", "AUTO")
-        fname = subdir / f"kb_{data['kb_id'][:8]}_{module}_{release}.json"
-        fname.write_text(json.dumps(data, indent=2, default=str))
+        module = data["meta"].get("module") or "unknown"
+        release = data["meta"].get("oracle_release") or "AUTO"
+        fname = subdir / self._entry_filename("kb", data["kb_id"], module, release)
+        subdir.mkdir(parents=True, exist_ok=True)
+        atomic_write_json(fname, data)
+        _DIR_CACHE.invalidate(fname)
         return data["kb_id"]
 
 
@@ -1475,7 +1668,7 @@ def find_test_case_detail(kb_entry_id: str, tc_name: str) -> Optional[dict]:
     if not kb_entry_id or not tc_name:
         return None
     target = tc_name.strip().lower()
-    prefix = kb_entry_id[:8]
+    prefix = glob.escape(kb_entry_id[:8])
     for subdir in (SUBDIR_TG, SUBDIR_TR, SUBDIR_VA):
         if not subdir.exists():
             continue

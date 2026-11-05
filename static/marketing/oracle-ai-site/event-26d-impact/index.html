@@ -8,11 +8,17 @@
   <meta name="description" content="Choose your industry, Fusion pillars and modules to see which Oracle Fusion 26D release changes matter to your business." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@200;300;400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet" />
+  <!-- Fonts must not block the first paint on a slow connection: the stylesheet is requested
+       as "print" (non-blocking) and switched to "all" once it arrives; the text shows in the
+       fallback font meanwhile (display=swap). -->
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@200;300;400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Lexend:wght@200;300;400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet" /></noscript>
   <link rel="stylesheet" href="../assets/site.css?v=20261025b" />
-  <link rel="stylesheet" href="event.css?v=20261026f" />
+  <link rel="stylesheet" href="event.css?v=20261104a" />
 </head>
 <body class="evt-body">
+
+<a class="evt-skip" href="#evt-app">Skip to main content</a>
 
 <header class="evt-topbar">
   <div class="evt-brand">
@@ -21,18 +27,28 @@
   <span class="evt-event-tag">Oracle AI World 2026</span>
 </header>
 
-<main id="evt-app" class="evt-app" role="main" aria-live="polite">
+<!-- Not a live region on purpose: the whole step is re-rendered on every change, and a
+     live <main> would read the entire page aloud each time. Announcements go through
+     #evt-live below; focus moves to each step's heading instead. -->
+<main id="evt-app" class="evt-app" tabindex="-1">
   <!-- Rendered entirely by app.js -->
-  <div class="evt-loading" id="evt-initial-loading">
+  <div class="evt-loading" id="evt-initial-loading" role="status">
     <div class="evt-spinner" aria-hidden="true"></div>
-    <p>Loading the 26D release catalogue…</p>
+    <p>Loading…</p>
   </div>
+  <noscript>
+    <div class="evt-error">
+      <p>This page needs JavaScript to build your personalised view. Oracle publishes the 26D release notes on
+        <a href="https://docs.oracle.com/" rel="noopener">docs.oracle.com</a>.</p>
+    </div>
+  </noscript>
 </main>
+<div id="evt-live" class="evt-sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
 
 <footer class="evt-footer">
   <p>QAVA — Oracle Fusion test assurance, built by InfoBeans. Oracle, Java, MySQL and NetSuite are registered trademarks of Oracle and/or its affiliates. &copy; 2026 InfoBeans.</p>
 </footer>
 
-<script src="app.js?v=20261026e"></script>
+<script src="app.js?v=20261104a"></script>
 </body>
 </html>

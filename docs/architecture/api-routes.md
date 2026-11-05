@@ -35,17 +35,10 @@ guesses) are correct as of that date.
 | `GET` | `/api/copilot/projects/{id}/automation-suites/{suite_id}/operations` | Packet UX-1 Part 2 Packet A (2026-09) — Automation Operations inspector data for one suite: `failure_triage` (real `automation/runner.py` `failure_classification`, bucketed into Mapping issue/Environment mismatch/Real failure/Needs review via `core/database.py::get_suite_failure_triage()`), `evidence_distribution` (each suite member's LAST run classified individually via `_classify_execution_rows()` — not one shared batch verdict like `get_automation_suites()`'s `execution_evidence` field), `pass_rate_trend` (`get_suite_pass_rate_trend()`, only over runs tagged with the new `execution_runs.suite_id` column — see below), and `members` (trimmed `get_suite_member_definitions()` rows — tc_id/environment_binding/version/status only, steps_json dropped). Deliberately a separate route from the list route (4 extra queries per suite, only needed once an inspector is opened). Frontend: `static/portal.js`'s `automationInspectorOpen()` renders this across a 6-tab panel (Overview/Tests/Evidence/Failure Triage/Run History/Actions) — Overview/Tests/Actions render from data already in hand (the cached suite row + this route's `members`), no fabricated "recommended action" or live-progress ticker (none exists — see the Automation Operations non-goals below). The suites list itself is grouped by `scope_label` (the only real grouping dimension `automation_suites` has — there is no release/process column) |
 | `GET` | `/api/copilot/projects/{id}/environments` | `active_only` query param now defaults `true` (unchanged contract) but the frontend's new Automation Operations readiness panel passes `?active_only=false` to also see inactive/never-approved profiles, rendered as real blockers (`_automationRenderEnvironmentReadiness()` in `portal.js`) |
 
-**Known limitation, Packet A (2026-09):** `static/portal.js`'s pre-existing top-level
-"View Failures" modal (`automationFailuresModalOpen`, fed by `getLastRunFailures()`/
-`_categorizeFailure()`) still assigns each failure a category via a deterministic
-**hash of the test-case id** — a stable-looking but fabricated categorization, not
-`automation/runner.py`'s real `failure_classification` column. The NEW per-suite
-"Failure Triage" tab in the suite operations inspector (added this packet) uses the
-real column and is honest. The two are not yet reconciled — the old modal was left
-as-is to keep this packet's diff scoped to the suite inspector, not a rewrite of the
-existing top-of-page failures modal. Do not treat the old modal's categories as real
-when working nearby; replacing `_categorizeFailure()` with the real per-run
-classification is legitimate, scoped follow-up work, not done here.
+**Resolved 2026-11-04 (was: Known limitation, Packet A):** the top-level "View Failures" modal and the
+Project Dashboard attention queue no longer derive a category from a hash of the test-case id. They show
+the execution record's real `failure_type` / notes, or "Not yet classified"; the per-suite Failure
+Triage tab (real `failure_classification`) is unchanged.
 | `GET`/`POST`/`PATCH` | `/api/copilot/projects/{id}/flows`, `/flow-versions/*`, `/objects/*` | Wave 3 Packet 3.5 (ADR-069) — Flow Builder: create/list/get flows; get/patch/submit/approve/reject/activate/new-draft flow versions + version compare; create/list/get objects + locator updates. Thin HTTP layer over `core/automation_flow_engine.py`/`core/automation_object_repository.py` — `CREATE_JOB` gates authoring, `APPROVE_AUTOMATION` gates approve/reject/activate |
 | `POST` | `/api/admin/otm-scenario-library/register`, `/rollback`; `GET` `/inspect-dependents` | Wave 3 Packet 1C (ADR-080) — admin-only (`MANAGE_INGESTION`) idempotent registration / confirmed rollback / dependents-report for the governed OTM Scenario Library ("Global 3PL and Transportation Operations") collection. No project scope — registers the shared collection once. Registration also idempotently projects Transportation Management into the existing Knowledge Graph — see `core/otm_scenario_library.py` above |
 | `GET` | `/api/copilot/projects/{id}/otm-scenario-library` | Org-visibility-checked read of the 28-scenario collection (titles + Oracle source snapshots) + frozen conceptual journey + this project's overlay + journey draft. No Run/Automate action exists here — nothing in this collection is executable |
@@ -91,3 +84,14 @@ classification is legitimate, scoped follow-up work, not done here.
 | `GET` | `/api/event/26d-impact/industry-relevance` | Public (no login), InfoBeans' industry relevance notes for the event page |
 | `POST` | `/api/event/26d-impact/leads` | Public (no login), event booth lead capture — rate-limited, deduped |
 | `GET` | `/api/event/26d-impact/leads/export` | Privileged login required — CSV of captured event leads |
+
+## Contract changes 2026-11-04 (multi-agent review pass)
+
+See CLAUDE.md "Multi-agent review pass (2026-11-04)" for the full list. Routes and payloads:
+`POST /api/copilot/projects/{id}/release-cycles/{release}/reanalyze` (re-run a failed/partial cycle);
+impact results gain `analysis_status`/`analysis_complete`/`failed_groups`/`summary_lines`/`next_steps`;
+`/status/{job_id}` gains `error_message`; batch upload returns `skipped`, `/batch/*` and `/api/batch/{id}/status`
+are owner-only (404 for others); `POST /api/copilot/messages/{id}/feedback` is owner-only (404 otherwise);
+copilot chat gains `grounded`/`grounding_status` and may return `sources: []`; `GET /agent/activity` is
+per-owner for non-admins; estimation answers 422 on unknown input; `GET /api/telemetry/dashboard?project_id=`
+is scope-checked. Anonymous multipart is refused with 401 and bodies are capped (413) by `core/request_guard.py`.

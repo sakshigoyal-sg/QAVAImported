@@ -6,6 +6,7 @@ Depends on: core/settings.py (for env vars), chromadb package.
 import hashlib
 import logging
 import os
+import threading
 from pathlib import Path
 from typing import Optional
 
@@ -22,16 +23,33 @@ USE_LOCAL    = os.environ.get("USE_LOCAL_VECTOR_DB", "true").lower() != "false"
 CHROMA_DIR   = os.environ.get("CHROMA_PERSIST_DIR", str(Path(__file__).parent.parent.parent / "chroma_db"))
 
 _chroma_client = None
+_chroma_lock = threading.Lock()
 
 
 def _get_chroma():
     global _chroma_client
     if _chroma_client is None:
-        import chromadb
-        Path(CHROMA_DIR).mkdir(parents=True, exist_ok=True)
-        _chroma_client = chromadb.PersistentClient(path=CHROMA_DIR)
-        logger.info("ChromaDB initialised at %s", CHROMA_DIR)
+        # Double-checked under a lock: get_context() runs retrievers on worker
+        # threads, so two first calls could otherwise both construct a client.
+        with _chroma_lock:
+            if _chroma_client is None:
+                import chromadb
+                Path(CHROMA_DIR).mkdir(parents=True, exist_ok=True)
+                _chroma_client = chromadb.PersistentClient(path=CHROMA_DIR)
+                logger.info("ChromaDB initialised at %s", CHROMA_DIR)
     return _chroma_client
+
+
+def _is_degenerate_vector(vec) -> bool:
+    """True for an embedding that carries no information — empty, or all zeros.
+    embeddings.embed_texts() returns zero vectors when the local model raises;
+    a zero vector has undefined cosine similarity, so indexing one pollutes the
+    collection with a chunk that can never be retrieved correctly, and
+    searching with one returns arbitrary neighbours dressed up as matches."""
+    try:
+        return vec is None or len(vec) == 0 or not any(vec)
+    except TypeError:
+        return True
 
 
 def get_collection(name: str):
@@ -56,6 +74,15 @@ def upsert_chunks(collection_name: str, chunks: list[dict]) -> int:
     """
     if not chunks:
         return 0
+    # Never index a degenerate (empty / all-zero) embedding — see
+    # _is_degenerate_vector. Skipped chunks are logged, not silently counted.
+    usable = [c for c in chunks if not _is_degenerate_vector(c.get("embedding"))]
+    if len(usable) != len(chunks):
+        logger.warning("upsert_chunks(%s): skipped %d/%d chunk(s) with a degenerate embedding "
+                       "(embedding backend failed?)", collection_name, len(chunks) - len(usable), len(chunks))
+    if not usable:
+        return 0
+    chunks = usable
     col = get_collection(collection_name)
     ids        = [c["id"]        for c in chunks]
     embeddings = [c["embedding"] for c in chunks]
@@ -71,6 +98,10 @@ def search(collection_name: str, query_embedding: list, n_results: int = 6,
     Semantic search. Returns list of {text, metadata, distance, id}.
     Filters: ChromaDB where clause e.g. {"module": "AP"} or {"ui_type": "redwood"}.
     """
+    if _is_degenerate_vector(query_embedding):
+        # A zero query vector (embedding failure) has no defined neighbours.
+        logger.warning("Vector search in %s skipped: degenerate query embedding", collection_name)
+        return []
     col = get_collection(collection_name)
     try:
         count = col.count()

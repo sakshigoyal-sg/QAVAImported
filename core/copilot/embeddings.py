@@ -5,6 +5,7 @@ Fallback: OpenAI text-embedding-3-small when OPENAI_API_KEY is set.
 """
 import logging
 import os
+import threading
 import time
 
 logger = logging.getLogger(__name__)
@@ -20,6 +21,7 @@ _RETRY_DELAY      = 1.0
 
 _openai_client = None
 _local_model   = None
+_local_model_lock = threading.Lock()
 
 
 def embeddings_available() -> bool:
@@ -30,9 +32,14 @@ def embeddings_available() -> bool:
 def _get_local_model():
     global _local_model
     if _local_model is None:
-        from sentence_transformers import SentenceTransformer
-        _local_model = SentenceTransformer(LOCAL_MODEL_NAME)
-        logger.info("Loaded local embedding model: %s (dim=%d)", LOCAL_MODEL_NAME, _local_model.get_sentence_embedding_dimension())
+        # Serialised: knowledge_service runs several retrievers on worker
+        # threads, and two simultaneous first calls each loaded their own ~90 MB
+        # copy of the model (and raced on the global).
+        with _local_model_lock:
+            if _local_model is None:
+                from sentence_transformers import SentenceTransformer
+                _local_model = SentenceTransformer(LOCAL_MODEL_NAME)
+                logger.info("Loaded local embedding model: %s (dim=%d)", LOCAL_MODEL_NAME, _local_model.get_sentence_embedding_dimension())
     return _local_model
 
 

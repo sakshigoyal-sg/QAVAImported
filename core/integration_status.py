@@ -215,7 +215,7 @@ def get_integration_status_dashboard(project_id: Optional[str] = None) -> dict:
             row["failure_reason"] = scenario["reason"]
             row["detailed_analysis"] = scenario["detailed_analysis"]
             row["recommended_action"] = scenario["recommended_action"]
-            row["defect"] = get_defect(integration_id)
+            row["defect"] = get_defect(integration_id, project_id)
         integrations.append(row)
 
     grounded_count = sum(1 for i in integrations if i["grounded"])

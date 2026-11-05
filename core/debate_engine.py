@@ -141,7 +141,12 @@ def _call_openai_compat(
         temperature=0.3,
         max_tokens=max_tokens,
     )
-    return resp.choices[0].message.content.strip()
+    content = resp.choices[0].message.content
+    if content is None:
+        # Same technically-successful-but-empty response core.test_generator.call_ai
+        # already raises on; .strip() on None was an AttributeError with no hint why.
+        raise RuntimeError(f"provider returned empty content (finish_reason={getattr(resp.choices[0], 'finish_reason', 'unknown')})")
+    return content.strip()
 
 
 def _call_gemini(system: str, user: str, model: str, max_tokens: int) -> str:
@@ -526,6 +531,14 @@ class DebateEngine:
         logger.info("[Debate] Phase 1 — parallel generation (%d providers)", len(self._participants))
         raw_responses = self._parallel_generate(system_prompt, user_prompt)
 
+        if not raw_responses:
+            # Every participant failed. next(iter({}.items())) below raised a bare
+            # StopIteration out of debate() (an empty-message error that skipped
+            # the caller's single-call fallback entirely).
+            return DebateResult(
+                final_output="", raw_responses={}, critiques={}, debate_metadata={},
+                success=False, error="no debate participant returned a response",
+            )
         if len(raw_responses) < 2:
             role_id, raw = next(iter(raw_responses.items()))
             return DebateResult(
@@ -745,9 +758,16 @@ def get_debate_caller(
         max_tokens: int = max_tokens,
         call_purpose: str = "",
     ) -> str:
-        result = engine.debate(system_prompt, user_prompt, response_type=response_type)
-        if not result.success:
-            logger.warning("[Debate] Debate failed (%s) — falling back to single call", result.error)
+        try:
+            result = engine.debate(system_prompt, user_prompt, response_type=response_type)
+        except Exception as exc:
+            # A failure in any phase (e.g. the synthesis call) used to propagate
+            # and fail the caller's whole chunk even though the plain single
+            # call it falls back to for "result.success is False" was available.
+            logger.warning("[Debate] Debate raised (%s) — falling back to single call", exc)
+            return call_ai_fn(_client, _provider, _model, system_prompt, user_prompt, max_tokens, call_purpose=call_purpose)
+        if not result.success or not (result.final_output or "").strip():
+            logger.warning("[Debate] Debate failed (%s) — falling back to single call", result.error or "empty output")
             return call_ai_fn(_client, _provider, _model, system_prompt, user_prompt, max_tokens, call_purpose=call_purpose)
         return result.final_output
 

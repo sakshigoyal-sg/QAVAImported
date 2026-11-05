@@ -45,12 +45,25 @@ from core.auth import get_current_user
 from core.capability_gate import authorize_config_action
 from core.config_platform import store
 from core.fscr import paths, registry
-from core.rbac import Permission, has_permission, require_privileged
+from core.rbac import Permission, has_permission, is_privileged_user, require_privileged
 
 logger = logging.getLogger(__name__)
 router = APIRouter()
 _P = "/api/config-platform/projects/{project_id}"
 MAX_DOC_MB = 25
+MAX_WRITE_APPROVAL_DAYS = 365
+
+
+def _int_field(body: Optional[dict], name: str, default: int) -> int:
+    """An integer from a loose JSON body, or 422. (int(x) on user JSON raised
+    ValueError/TypeError, which surfaced as a 500.)"""
+    value = (body or {}).get(name, default)
+    if isinstance(value, bool):
+        raise HTTPException(422, f"{name} must be a whole number")
+    try:
+        return int(value)
+    except (TypeError, ValueError):
+        raise HTTPException(422, f"{name} must be a whole number")
 
 
 def _exec_enabled() -> bool:
@@ -66,6 +79,31 @@ async def _project(project_id: int, user: dict, perm: Optional[Permission] = Non
     return project
 
 
+async def write_approval_problem(profile: dict) -> Optional[str]:
+    """Extra conditions on the environment approval behind a Fusion WRITE, beyond
+    capability_gate.authorize_config_action. Returns why not, or None.
+
+    The documented model is that a platform administrator approves an environment
+    for writes, for a bounded period (approve_connection, 1-365 days). But
+    POST /api/copilot/projects/{id}/environments/{profile_id}/approve also accepts
+    any project owner with APPROVE_AUTOMATION and an arbitrary - or missing - expiry,
+    and the capability gate alone treats "no expiry" as "never lapses". Checked here,
+    at the one place every write passes, rather than trusting whichever route
+    recorded the approval."""
+    exp = profile.get("approval_expires_at")
+    if isinstance(exp, bool) or not isinstance(exp, (int, float)) or exp <= 0:
+        return ("the environment approval has no valid expiry; a platform administrator must approve it "
+                "again on the Setup page")
+    if exp > time.time() + (MAX_WRITE_APPROVAL_DAYS + 1) * 86400:
+        return (f"the environment approval runs longer than the {MAX_WRITE_APPROVAL_DAYS}-day maximum; "
+                "a platform administrator must approve it again on the Setup page")
+    approver = await _db.get_user_by_id(profile.get("approval_owner_id") or 0)
+    if not approver or not is_privileged_user(approver):
+        return ("the environment was not approved for writes by a platform administrator; approve it on the "
+                "Setup page")
+    return None
+
+
 async def _gate(project_id: int, environment_id: int, action: str, user: dict) -> dict:
     profile = await _db.get_environment_profile(project_id, environment_id)
     conn = store.get_connection(project_id, environment_id)
@@ -75,6 +113,10 @@ async def _gate(project_id: int, environment_id: int, action: str, user: dict) -
     r = authorize_config_action(profile, conn, action, has_permission(user, perm), _exec_enabled())
     if not r.ok:
         raise HTTPException(403, r.reason)
+    if action == "config_write":
+        problem = await write_approval_problem(profile)
+        if problem:
+            raise HTTPException(403, problem)
     return conn
 
 
@@ -159,9 +201,9 @@ def _conn_or_404(project_id: int, env_id: int) -> dict:
 
 @router.post(_P + "/connections/{env_id}/approve")
 async def approve_connection(project_id: int, env_id: int, body: dict, user: dict = Depends(require_privileged())):
-    days = int((body or {}).get("days", 90))
-    if not 1 <= days <= 365:
-        raise HTTPException(422, "approval must be 1 to 365 days")
+    days = _int_field(body, "days", 90)
+    if not 1 <= days <= MAX_WRITE_APPROVAL_DAYS:
+        raise HTTPException(422, f"approval must be 1 to {MAX_WRITE_APPROVAL_DAYS} days")
     _conn_or_404(project_id, env_id)
     profile = await _db.approve_environment_profile(project_id=project_id, profile_id=env_id,
                                                     approval_owner_id=user["id"],
@@ -232,7 +274,7 @@ async def project_environments(project_id: int, user: dict = Depends(get_current
 @router.post(_P + "/snapshots")
 async def take_snapshot(project_id: int, body: dict, bg: BackgroundTasks, user: dict = Depends(get_current_user)):
     await _project(project_id, user, Permission.PLAN_CONFIG_CHANGE)
-    env_id = int((body or {}).get("environment_id", 0))
+    env_id = _int_field(body, "environment_id", 0)
     c = await _gate(project_id, env_id, "config_read", user)
     bg.add_task(_bg, fe.snapshot_departments, project_id, c, user["id"])
     audit_log(AuditEvent.CONFIG_SNAPSHOT, user_id=user["id"], project_id=str(project_id), resource_id=str(env_id))
@@ -278,6 +320,11 @@ async def upload_design_document(project_id: int, bg: BackgroundTasks, file: Upl
     data = await file.read(MAX_DOC_MB * 1024 * 1024 + 1)
     if len(data) > MAX_DOC_MB * 1024 * 1024:
         raise HTTPException(413, f"document is larger than {MAX_DOC_MB} MB")
+    from core.security_utils import UnsafeUploadError, check_zip_bomb
+    try:  # a .docx is a ZIP: refuse decompression bombs before python-docx opens it
+        check_zip_bomb(data)
+    except UnsafeUploadError as e:
+        raise HTTPException(422, str(e))
     from core.document_parser import parse_document_units
     with tempfile.NamedTemporaryFile(suffix=suffix, delete=False) as tmp:
         tmp.write(data)

@@ -24,13 +24,18 @@ No new vector DB collection, no new graph DB — per CLAUDE.md's Knowledge
 Layer non-goal and the review's Decision 6, this reuses core/tc_semantic_index.py's
 existing `kg_test_cases` collection exactly as-is.
 
-Tenant isolation is structural, not a filter applied here: kb_tc_index and
-the kg_test_cases collection carry no project_id column at all anywhere in
-their schema (confirmed by direct inspection) — they are global, governed
-reference content by existing design (the same content every project's
-Test Case Generator/KB reuse already draws from), so nothing in this
-module can leak project-owned data, because there is none to leak at this
-layer. Anything that DOES need project scoping (an automation_objects
+Tenant isolation (corrected 2026-11 review): this docstring used to claim
+that kb_tc_index and the kg_test_cases collection "carry no project_id column
+at all", so nothing here could leak project-owned data. That stopped being true
+with G1-1 — kb_tc_index rows carry kb_project_id/kb_scope_level/
+kb_provenance_status and every vector carries project_id metadata — and this
+module kept returning ANY tenant's steps and test data (the full kb_tc_index
+row) into the caller's flow. It now uses core/kb_scoped_queries.py in TENANT
+mode: a row/vector owned by a DIFFERENT project is never returned, while
+unowned legacy/starter-library content stays available exactly as before
+(STRICT mode would hide all of it, since every legacy row is quarantined —
+making all flows GAPs is a product decision, not something to slip in here).
+Anything that DOES need project scoping beyond that (an automation_objects
 reference) is validated downstream in core/scenario_composer.py via the
 existing core/automation_object_repository.py::validate_object_refs.
 """
@@ -103,12 +108,17 @@ def contradiction_guard(candidate_tc_name: str, candidate_process_name: str, req
     return True
 
 
-def _semantic_candidates(query: str, module: str) -> List[Dict[str, Any]]:
+def _semantic_candidates(query: str, module: str, project_id=None) -> List[Dict[str, Any]]:
     try:
         from core.tc_semantic_index import get_index_stats, semantic_tc_search
+        from core.kb_scoped_queries import get_full_tc_by_name, TENANT
         if get_index_stats().get("indexed_test_cases", 0) <= 0:
             return []
-        hits = semantic_tc_search(query, limit=5, module=module or None, min_similarity=MODIFY_THRESHOLD)
+        # Vectors of this project plus unattributed (library-level) ones; never
+        # another tenant's.
+        allowed = [""] + ([str(project_id)] if project_id not in (None, "") else [])
+        hits = semantic_tc_search(query, limit=5, module=module or None,
+                                  min_similarity=MODIFY_THRESHOLD, caller_project_id=allowed)
     except Exception:
         # Fails open, same posture as every other semantic_tc_search caller
         # in this codebase — never lets an embedding/ChromaDB hiccup break
@@ -116,7 +126,8 @@ def _semantic_candidates(query: str, module: str) -> List[Dict[str, Any]]:
         return []
     resolved = []
     for hit in hits:
-        full = db.get_full_tc_by_name_sync(hit["tc_name"], hit.get("module") or module)
+        full = get_full_tc_by_name(hit["tc_name"], hit.get("module") or module,
+                                   project_id=project_id, mode=TENANT)
         if full:
             full = dict(full)
             full["_score"] = hit["score"]
@@ -133,7 +144,7 @@ def _content_words(text: str) -> set:
             if len(w.strip(".,;:()\"'")) > 3 and w.lower() not in _STOPWORDS}
 
 
-def _keyword_candidates(query: str, module: str, business_object: str) -> List[Dict[str, Any]]:
+def _keyword_candidates(query: str, module: str, business_object: str, project_id=None) -> List[Dict[str, Any]]:
     """search_test_cases_sync scores by ANY word overlap, including the
     action verb itself ("create"/"approve"/...) — with a large real KB
     this means a query like "create nonexistent widget xyz123" still
@@ -148,7 +159,8 @@ def _keyword_candidates(query: str, module: str, business_object: str) -> List[D
     e.g. a one-word object below the length filter), the floor can't be
     evaluated meaningfully, so it's skipped rather than blocking
     everything."""
-    hits = db.search_test_cases_sync(query, module=module, limit=5)
+    from core.kb_scoped_queries import search_test_cases, TENANT
+    hits = search_test_cases(query, module=module, limit=5, project_id=project_id, mode=TENANT)
     required = _content_words(business_object)
     out = []
     for h in hits:
@@ -187,8 +199,8 @@ def retrieve_for_action(action: Dict[str, Any], project_id: int) -> Dict[str, An
     module = action.get("module", "")
     query = _expand_abbreviations(f"{verb} {business_object}".strip())
 
-    semantic = _semantic_candidates(query, module)
-    keyword = _keyword_candidates(query, module, business_object)
+    semantic = _semantic_candidates(query, module, project_id)
+    keyword = _keyword_candidates(query, module, business_object, project_id)
 
     # Merge: semantic candidates first (real primary signal per Decision 2
     # when available), keyword candidates appended and de-duplicated by

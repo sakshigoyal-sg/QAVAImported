@@ -74,11 +74,14 @@
     }
     return null;
   }
+  const IMPLICIT_LANDMARK_ROLE = { nav: 'navigation', header: 'banner', footer: 'contentinfo', aside: 'complementary', main: 'main' };
   function ancestors(el) {
     const out = []; let p = el.parentElement;
     while (p && out.length < 3 && p !== document.body) {
-      const r = p.getAttribute('role'); const h = p.querySelector(':scope > h1,:scope > h2,:scope > h3,:scope > legend');
-      if (r || h || /^(SECTION|FORM|FIELDSET|DIALOG|TABLE)$/.test(p.tagName)) out.push({ tag: p.tagName.toLowerCase(), role: r || '', name: h ? norm(h.textContent).slice(0, 60) : norm(p.getAttribute('aria-label') || '') });
+      const tag = p.tagName.toLowerCase();
+      const r = p.getAttribute('role') || IMPLICIT_LANDMARK_ROLE[tag] || '';
+      const h = p.querySelector(':scope > h1,:scope > h2,:scope > h3,:scope > legend');
+      if (r || h || /^(SECTION|FORM|FIELDSET|DIALOG|TABLE)$/.test(p.tagName)) out.push({ tag, role: r, name: h ? norm(h.textContent).slice(0, 60) : norm(p.getAttribute('aria-label') || '') });
       p = p.parentElement;
     }
     return out;

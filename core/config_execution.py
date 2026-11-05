@@ -63,6 +63,22 @@ def prepare(request: dict, user_id: int, **session_kw) -> dict:
     if conn["tier"] not in fe.WRITE_TIERS:
         raise cc.ChangeError("writes are refused outside DEV and TEST environments")
     request = cc.transition(request, "PREPARING", user_id, "preparing through FSCR")
+    try:
+        return _prepare_after_transition(request, conn, user_id, **session_kw)
+    except Exception as e:
+        # PREPARING has no manual way out (it cannot be cancelled or re-prepared), so an
+        # unexpected failure must not leave the request there. Preparation never runs a
+        # Fusion side effect (the tool boundary only records it), so going back to
+        # PLAN_APPROVED is always safe.
+        logger.exception("preparation crashed")
+        current = store.get_change_request(request["project_id"], request["id"])
+        if current and current["state"] == "PREPARING":
+            return cc.transition(current, "PLAN_APPROVED", user_id,
+                                 f"preparation failed unexpectedly ({type(e).__name__}); nothing was run")
+        raise
+
+
+def _prepare_after_transition(request: dict, conn: dict, user_id: int, **session_kw) -> dict:
     base = _baseline(request, conn, user_id, **session_kw)
     if not base.get("ok"):
         return cc.transition(request, "PLAN_APPROVED", user_id, "baseline read failed: " + str(base.get("reason")))
@@ -140,6 +156,22 @@ def execute(request: dict, user_id: int, runner=None, **session_kw) -> dict:
     request = cc.transition(request, "EXECUTING", user_id, "running the approved command",
                             {"approval_id": approval["id"]})
     try:
+        return _run_and_record(request, cmd, ctx, session_id, user_id)
+    except Exception:
+        # The write was claimed and may have run. If anything after that fails (database
+        # error, lock) the request must not stay EXECUTING: nothing in the UI can move it
+        # out of that state until the next restart. OUTCOME_UNKNOWN is the honest state:
+        # reconcile from Fusion. (A no-op when the handlers below already moved it on.)
+        logger.exception("execution bookkeeping failed after the write was claimed")
+        if store.compare_and_set_state(request["id"], "EXECUTING", "OUTCOME_UNKNOWN"):
+            store.add_change_event(request["id"], "EXECUTING", "OUTCOME_UNKNOWN", user_id,
+                                   "the command may have run but its result could not be recorded; reconcile "
+                                   "before anything else")
+        raise
+
+
+def _run_and_record(request: dict, cmd: dict, ctx: st.SessionContext, session_id: int, user_id: int) -> dict:
+    try:
         result = st.run_approved_command(ctx, st.PendingCommand(**cmd))
     except st.ToolRefused as e:
         store.finish_session(session_id, "BLOCKED", {"refused": str(e)})
@@ -148,6 +180,10 @@ def execute(request: dict, user_id: int, runner=None, **session_kw) -> dict:
         logger.exception("approved command crashed")
         store.finish_session(session_id, "FAILED", {"error": type(e).__name__})
         return cc.transition(request, "OUTCOME_UNKNOWN", user_id, f"execution interrupted: {type(e).__name__}")
+    return _record_execution_result(request, cmd, result, session_id, user_id)
+
+
+def _record_execution_result(request: dict, cmd: dict, result: dict, session_id: int, user_id: int) -> dict:
     store.finish_session(session_id, "COMPLETED" if result.get("exit_code") == 0 else "FAILED",
                          {k: result.get(k) for k in ("exit_code", "timed_out", "elapsed_s")})
     output = (result.get("stdout") or "") + "\n" + (result.get("stderr") or "")
@@ -228,11 +264,21 @@ def verify(request: dict, user_id: int, **session_kw) -> dict:
 
 def recover_interrupted_executions() -> int:
     """On app start, a request still EXECUTING was interrupted mid-write.
-    It is never resumed: it becomes OUTCOME_UNKNOWN for reconciliation."""
+    It is never resumed: it becomes OUTCOME_UNKNOWN for reconciliation.
+
+    A request still PREPARING was interrupted before any approval existed and before
+    anything could have run (preparation only records side effects), and PREPARING has
+    no manual way out; it goes back to PLAN_APPROVED so it can be prepared again. The
+    return value counts only the EXECUTING recoveries."""
     n = 0
     for r in store.requests_in_state("EXECUTING"):
         if store.compare_and_set_state(r["id"], "EXECUTING", "OUTCOME_UNKNOWN"):
             store.add_change_event(r["id"], "EXECUTING", "OUTCOME_UNKNOWN", None,
                                    "application restarted during execution; reconcile before anything else")
             n += 1
+    for r in store.requests_in_state("PREPARING"):
+        if store.compare_and_set_state(r["id"], "PREPARING", "PLAN_APPROVED"):
+            store.add_change_event(r["id"], "PREPARING", "PLAN_APPROVED", None,
+                                   "application restarted during preparation; nothing had been run; prepare again")
+            logger.warning("change request %s was mid-preparation at shutdown; back to PLAN_APPROVED", r["id"])
     return n

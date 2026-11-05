@@ -174,6 +174,19 @@ own modules instead: `ENABLE_QUERY_REWRITING` (`hybrid_retriever.py`... actually
 `ENABLE_RERANKING` (`reranker.py`). Functionally identical to the others —
 just don't assume every flag lives in `settings.py` when grepping for one.
 
+**Operational tunables (2026-11-04 review; all optional, all in `.env`):**
+
+| Variable | Default | What it does |
+|---|---|---|
+| `IMPACT_MAX_CHUNKS` / `IMPACT_CHUNK_CONCURRENCY` / `IMPACT_FAILED_CHUNK_COOLOFF` / `IMPACT_TIGHT_TPM_CEILING` | see `core/impact_chunking.py` | Impact analysis splits release text over ~32K chars (or over a low-TPM provider's ceiling) into excerpts and merges the results; no flag — unchanged behaviour at or below 32K chars |
+| `JOB_STALL_SECONDS` / `UPLOAD_RETENTION_HOURS` | 3600 / 24 | Stall reaper window; age at which orphaned temp uploads are deleted |
+| `MAX_UPLOAD_BODY_MB` / `MAX_JSON_BODY_MB` / `MAX_ANON_BODY_KB` | 1024 / 32 / 256 | Request-guard body ceilings (see Security Controls) |
+| `ENABLE_API_DOCS` | on in dev, off if `ENV=production` | Swagger / ReDoc / `openapi.json` |
+| `KNOWLEDGE_SOURCE_TIMEOUT_SECONDS` / `COPILOT_LLM_TIMEOUT_SECONDS` | 60 / 90 | Per-source timeout inside `get_context()`; copilot answer timeout |
+| `FDD_MAX_FILES` | 15 | Files accepted per FDD generation upload |
+| `POSTGRES_CONNECT_TIMEOUT` | 10 | Seconds before an IDENTITY-on-Postgres connect fails (was 60) |
+| `WATCHDOG_MIN_BACKOFF` / `WATCHDOG_MAX_BACKOFF` / `WATCHDOG_HEALTHY_SECONDS` | 3 / 60 / 60 | `start_server.sh` restart back-off |
+
 **Currently active (develop branch):** most P0/P1 flags ON, plus `ENABLE_EVIDENCE_ENGINE` (defaults true), `ENABLE_ASSURANCE_STATE_MACHINE`, `ENABLE_RELEASE_CYCLE` (pilot, project 685 only). Verify against `.env` for the exact current set rather than trusting this line — it drifts.
 
 ---
@@ -279,6 +292,40 @@ Rules to keep when touching auth, routes or the SPA. Tests: `tests/test_security
   2026-10-25 that without it the browser throws `EvalError` and the animation never
   renders. Never extend `'unsafe-eval'` to any other route; every other page keeps the
   strict `script-src 'self' 'unsafe-inline'`.
+- **Request guard** (`core/request_guard.py`, outermost ASGI middleware, 2026-11-04) — FastAPI parses a
+  body before it resolves auth, so an anonymous multipart upload used to be spooled to disk before the
+  401. The guard refuses `multipart/form-data` unless the caller presents a valid portal session JWT (or
+  is on a Studio own-token prefix — `OWN_AUTH_PREFIXES`, **hard-coded**: a new token-authenticated upload
+  route elsewhere must be added there or it gets a 401) and caps bodies: `MAX_UPLOAD_BODY_MB` (1024)
+  authenticated multipart, `MAX_JSON_BODY_MB` (32) other authenticated, `MAX_ANON_BODY_KB` (256)
+  anonymous (login, lead form, execution webhook). Route-level limits (e.g. 150 MB documents) still apply.
+- **Route matrix** — `tests/test_api_authz_matrix.py` introspects `app.routes`, pins the intentionally
+  public allow-list (health, login/logout/register, event-booth catalogue + lead POST,
+  `/api/copilot/roles`, the HMAC-signed execution webhook, static/marketing/SPA pages, Studio token
+  routes) and requires every other route to reject anonymous and garbage tokens and every
+  `{project_id}` route to run a visibility check. A new public route must be added to that list on
+  purpose. `/api/docs`, `/api/redoc` and `/openapi.json` are off when `ENV=production` unless
+  `ENABLE_API_DOCS=true`.
+- **Seeded accounts** — with `ENV=production`, a `core/seed_accounts.py::CORE_ACCOUNTS` entry whose
+  `*_PASSWORD` env var is unset is **not provisioned** (the committed default passwords never become live
+  production credentials; an existing account keeps whatever password it has). Development is unchanged.
+  Login lockout (`core/auth_store.py`) is atomic: concurrent guesses cannot exceed the 3 attempts.
+- **Workbooks** — every generated `.xlsx` passes through `core/excel_safety.py::harden_workbook(wb)`
+  immediately before `wb.save(...)` (all builders and the five `app.py` sites). openpyxl turns any string
+  starting with `=` into a live formula; the guard keeps only allow-listed pure functions and converts
+  the rest to inert text. New builders must call it (`tests/test_excel_hardening_wiring.py` guards the
+  builders). CSV sinks use `neutralize_text()`.
+- **Jobs and uploads** — the stall reaper (`app.py::cleanup_old_jobs`) fails any unfinished job with no
+  log activity for `JOB_STALL_SECONDS` (default 3600; it used to compare against a status that does not
+  exist and never fired) and sets `job.cancelled` so a merely slow worker stops at its next checkpoint;
+  `UPLOAD_RETENTION_HOURS` (24) sweeps orphaned temp uploads. `GET /agent/activity` returns a non-admin
+  only their own jobs (plus KB events of their visible projects). Prompt-store writes
+  (`POST /api/prompts/*`) are platform-admin actions, and approving an environment for an L4 Fusion
+  **write** needs a platform admin plus a valid expiry of at most 365 days (`write_approval_problem`).
+  `GET /api/telemetry/dashboard?project_id=` runs `resolve_scope`; without `project_id` it is still the
+  platform-wide aggregate for any signed-in user (known gap).
+- **Compression** — `core/http_compression.py::SelectiveGZipMiddleware` gzips text-like responses only
+  (SPA js/css, JSON, CSV); binary downloads, 206 and already-encoded responses pass through untouched.
 
 ---
 
@@ -322,9 +369,9 @@ deep-linkable routes today): [`docs/architecture/sitemap.md`](docs/architecture/
 | Config platform | `/api/config-platform/fscr`, `/connections` (admin), `/projects/{id}/connections/{env}/approve|connect|status|preflight|disconnect` (admin), `/projects/{id}/design-documents`, `/design-requirements`, `/design-decisions`, `/integrations` (+`/check-connectivity`, `/transaction-result`), `/environments`, `/snapshots`, `/sessions`, `/assistant/chat`, `/change-requests` (+`/propose`, `/approve-plan`, `/prepare`, `/approve-execution`, `/execute`, `/reconcile`, `/resolve-reconciliation`, `/verify`, `/tests/select`, `/tests/collect`, `/close/{reject|cancel}`), `/readiness` (+`.md`, `.xlsx`) |
 | Health | `GET /health` (no `/api/health`) |
 
-Known trap: Automation Operations' top-level "View Failures" modal (`_categorizeFailure()`)
-categorizes by a hash of the test-case id, not the real `failure_classification`; the
-per-suite Failure Triage tab is the honest one.
+Failure reasons shown in the Automation page and the Project Dashboard attention queue come from
+the execution record's real `failure_type` / notes, or read "Not yet classified" — the old
+hash-of-test-id `_categorizeFailure()` (which invented root causes) was removed 2026-11-04.
 
 ---
 
@@ -414,11 +461,11 @@ knowledge_architecture_assessment.md`, `analysis/portal_knowledge_schema.md`.
   This is evidence toward closing the knowledge-layer gap — **not** a claim about the
   separate ">80% Oracle Fusion benchmark" question, which needs a full generation-quality run.
 
-**Known limitation carried forward, not fixed this pass:** `list_release_features_sync`'s
-exact-match path caps at 10 rows — a module with more than 10 real feature rows can still
-miss a specific `change_id` in the structured lookup (2 of 56 benchmark misses were this,
-not a vocabulary mismatch). Raising the cap or adding feature_name-aware ranking is future
-work, not done here to avoid scope creep beyond this pass's Must-Have-Now gaps.
+**Resolved 2026-11-04:** `list_release_features_sync`'s exact-match path used to cap at 10 rows,
+so a module with more than 10 real feature rows could miss a specific `change_id`. The lookup is now
+ranked by the query (feature-name aware) before the cap, so the right row surfaces. (Not re-run
+against the 56-feature benchmark in that pass — re-run `scripts/run_release_knowledge_benchmark.py`
+before quoting the 96.4% / 100.0% figures again.)
 
 ### Follow-on correctness fix (2026-10-04, same day): `_query_knowledge_graph`'s module resolution
 
@@ -574,12 +621,10 @@ Fixed by separating two concepts that were previously conflated under `active_re
   26C job; the stray auto-fired 26D `project_release_cycles` row (id 1, the broken 0-finding
   job) is left in place as inert history — nothing reads it by default any more, since
   `get_or_create_cycle()`'s default is now 26C.
-- **Known limitation, not fixed this pass**: the underlying payload-size problem
-  (`analyze_release_impact`'s per-pillar-group prompt exceeding Groq's 8,000 TPM limit against a
-  643-feature catalogue) is still real and would recur if a user manually ran a full Impact
-  Analysis against 26D today via the standalone Impact Analysis form (not gated by Release
-  Cycle). Chunking/truncating the rendered release text for large catalogues is a separate fix,
-  not addressed here since the project-level auto-fire path that triggered it is now closed off.
+- **Resolved 2026-11-04**: the payload-size problem (`analyze_release_impact`'s per-pillar-group
+  prompt exceeding Groq's 8,000 TPM limit against the 643-feature catalogue) is fixed by
+  `core/impact_chunking.py` — see "Multi-agent review pass" below. A failed analysis can no longer
+  finish as a "completed" job with 0 findings.
 - 3 new tests in `tests/test_release_calendar.py` for `current_verified_release()`; one stale
   test in `tests/test_release_cycle_setup.py` (which had used 26D as its "no catalogue" example)
   updated to use a placeholder release code instead, since 26D now legitimately has one; 2
@@ -647,6 +692,51 @@ Cross-tenant isolation for customer KB/test-case data, implemented in two steps:
 
 ---
 
+## Multi-agent review pass (2026-11-04)
+
+Eight parallel reviews (generation, impact/release, KB/RAG/KG, config/FDD/video/estimation, security/API,
+portal UI, page modules + event booth, data layer/platform) merged into `develop`. The **recorder
+(Automation Studio, `fusion_test_studio/`, `automation/`) was deliberately not touched.** Findings that were
+reported but not fixed, with severity and file:line, are in
+[`docs/REVIEW_2026-11-04.md`](docs/REVIEW_2026-11-04.md) — read it before assuming an area is clean.
+Contract changes worth knowing (additive unless stated):
+
+- **Honest failure instead of "completed, nothing found"** — impact analysis raises `ImpactAnalysisError` when
+  every model call fails; a partial run carries `analysis_status`, `analysis_complete`, `failed_groups`,
+  `groups_*`, `text_coverage` and is never linked as a project's assessment or saved to the KB. Release
+  sign-off carries an (overridable) `analysis_incomplete` blocker; `POST /api/copilot/projects/{id}/release-cycles/{release}/reanalyze`
+  re-runs a failed cycle. New result fields: `summary_lines`, `next_steps`, `severity_basis`, `detection_source`,
+  `ai_detection_note`, `source_excerpts`. Modules: `core/impact_chunking.py`, `core/impact_result_utils.py`.
+- **Test generation** — `Job.cancelled` / `Job.no_retry`; `/status/{id}` gains `error_message`;
+  `generation_stats.warnings`; batch upload returns `skipped` and batch status/download are owner-only;
+  `DocumentParseError` + `validate_upload` (zip-bomb guard, 422 for unreadable files); `/enterprise/generate`
+  passes `project_id`; `core/testgen_support.py`. Truncated model JSON is salvaged per element and only the unmet
+  slots are re-requested (no whole-chunk regeneration).
+- **Knowledge layer** — copilot chat responses add `grounded` / `grounding_status`; `sources` may be `[]` (with `n`)
+  and a zero-source answer shows an explicit banner instead of a fabricated "Knowledge Base" citation; 404/502 are
+  now returned instead of ungrounded text. KB/KG listings are tenant-scoped inside the SQL/Chroma query (not after
+  `LIMIT`); `get_context(project_id)` adds `source_status` and a per-source timeout; retrieved text is fenced
+  against prompt injection; `retrieve_relevant_test_cases` fails closed without a project; JSON KB import
+  quarantines instead of letting an entry declare itself global. New: `core/kb_index.py`, `core/kb_scoped_queries.py`,
+  `core/copilot/ingestion/client_docs.py`. KG: `seed_from_kb_entry` used `tc_id[:8]`, which collapsed 3,219 test
+  cases into 498 entities — fixed (re-seed to repair existing graphs).
+- **Readiness, estimation, video, FDD** — readiness `overall` may be `null` and each dimension carries `assessed`
+  ("Not assessed" instead of invented 50/70/80 defaults); estimation returns 422 for unknown input and an
+  `assumptions` block; video analysis never invents steps for failed batches and adds `analysis_warnings`;
+  `core/export_helpers.py`, `generators/fdd_normalize.py`; environment exceptions accept `expires_on`;
+  integration defects are keyed `<project>:<id>`.
+- **Platform** — `EvaluationResult.overall` may be `None` (unscored; the engine no longer invents 0.70/0.5);
+  workflow status `not_implemented` and sub-agent status `incomplete` exist; `PromptStoreError`; 9 new indexes
+  (suite rollup 441 → 0.04 ms, webhook lookup 8.6 → <0.01 ms on a synthetic 300k-row DB); `tests/conftest.py`
+  carries a pytest ≥ 9 shim for sync tests that depend on async autouse fixtures.
+- **UI** — `static/ui-kit.js` loads **before** `portal.js` and provides `showToast`, `uiConfirm`, `uiPrompt`
+  (no native `alert/confirm/prompt`); page modules share `window.F2UI` (`product-shell.js`) whose toast delegates to
+  `showToast`. Demo pacing/"Simulated" handling applies to demo accounts only. The event booth keeps its state in
+  `sessionStorage` key `evt26d.v2`; `opt_in_ends_26d` now means *exactly* "ends with 26D"; the catalogue is served
+  gzip + ETag (`core.event_catalogue.http_parts`).
+
+---
+
 ## Design System (InfoBeans)
 
 | Token | Value | Usage |
@@ -678,7 +768,7 @@ docker compose up -d            # all three
 
 ## Key Architectural Decisions
 
-**SQLite today for most domains; IDENTITY on PostgreSQL, staged by-domain per ADR-039/049/055.** `core/database.py` routes every connection through `core/repository.py`'s `RepositoryRouter`, keyed by `DatabaseDomain` (IDENTITY/JOBS/AUTOMATION/KNOWLEDGE/SYSTEM). No `DATABASE_URL` swap exists — backend selection is `settings.database_backend_map` (per-domain). As of Packet 1.4 (2026-08-18, ADR-055), `DATABASE_BACKEND_IDENTITY=postgres` in this environment's `.env` — users/organizations/copilot_projects/api_keys read and write PostgreSQL for real, through a thin aiosqlite-compatible shim (`core/repository.py`'s `PostgresConnectionProvider`) so the 15 IDENTITY functions in `core/database.py` needed zero changes. JOBS/AUTOMATION/KNOWLEDGE/SYSTEM remain `"sqlite"`. The shim provides SQL-dialect translation ONLY for the IDENTITY domain's specific query shapes (placeholder translation, `RETURNING id` in place of `lastrowid`) — it is not a general-purpose dialect layer; JOBS/AUTOMATION/KNOWLEDGE would each need their own translation work before cutting over.
+**SQLite today for most domains; IDENTITY on PostgreSQL, staged by-domain per ADR-039/049/055.** `core/database.py` routes every connection through `core/repository.py`'s `RepositoryRouter`, keyed by `DatabaseDomain` (IDENTITY/JOBS/AUTOMATION/KNOWLEDGE/SYSTEM). No `DATABASE_URL` swap exists — backend selection is `settings.database_backend_map` (per-domain). As of Packet 1.4 (2026-08-18, ADR-055), `DATABASE_BACKEND_IDENTITY=postgres` in this environment's `.env` — users/organizations/copilot_projects/api_keys read and write PostgreSQL for real, through a thin aiosqlite-compatible shim (`core/repository.py`'s `PostgresConnectionProvider`) so the 15 IDENTITY functions in `core/database.py` needed zero changes. JOBS/AUTOMATION/KNOWLEDGE/SYSTEM remain `"sqlite"`. The shim provides SQL-dialect translation ONLY for the IDENTITY domain's specific query shapes (placeholder translation, `RETURNING id` in place of `lastrowid`) — it is not a general-purpose dialect layer; JOBS/AUTOMATION/KNOWLEDGE would each need their own translation work before cutting over. **Rule (2026-11-04):** never `JOIN`/`SELECT` an IDENTITY table (`users`, `organizations`, `copilot_projects`, `api_keys`) through a non-IDENTITY connection — with `DATABASE_BACKEND_IDENTITY=postgres` that reads a stale SQLite copy (this silently dropped post-cutover users from `/agent/activity` and rejected webhooks for new projects). Fetch the IDENTITY rows with their own call and join in Python.
 
 **JSON KB files** — short, structured, <1000 entries. Fast full-text search. ChromaDB added for semantic search via `core/copilot/`.
 

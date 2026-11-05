@@ -23,7 +23,7 @@ const CS_STATE_TONE = {
   MISSING_ENDPOINT: 'bad', DESIGN_INFORMATION_MISSING: 'warn', MAPPING_INCOMPLETE: 'bad',
 };
 
-const cs = { projects: [], projectId: null, tab: 'documents', chat: [], changeId: null, poll: null, envs: [] };
+const cs = { projects: [], projectId: null, tab: 'documents', chat: [], changeId: null, poll: null, envs: [], renderSeq: 0, leaveBound: false, lastDetail: null };
 
 function _csEl(id) { return document.getElementById(id); }
 function _csBadge(s) {
@@ -31,25 +31,66 @@ function _csBadge(s) {
 }
 function _csTime(t) { return t ? new Date(t * 1000).toLocaleString() : ''; }
 async function _csJson(url, opts) {
-  const res = await _apiFetch(url, opts);
+  let res;
+  try { res = await _apiFetch(url, opts); } catch (e) { throw new Error(window.F2UI ? F2UI.friendlyError(e) : e.message); }
   let body = null;
   try { body = await res.json(); } catch (e) { /* non-JSON body */ }
-  if (!res.ok) throw new Error((body && (body.detail || body.error)) || `Request failed (${res.status})`);
+  if (!res.ok) {
+    // FastAPI's detail may be a string, a validation list or {blockers: [...]}: always readable text.
+    const raw = body && (body.detail !== undefined ? body.detail : body.error);
+    const text = window.F2UI ? F2UI.formatDetail(raw, '') : (typeof raw === 'string' ? raw : '');
+    const err = new Error(text || `Request failed (${res.status})`);
+    err.status = res.status;
+    throw err;
+  }
   return body;
 }
 function _csBase() { return `/api/config-platform/projects/${cs.projectId}`; }
+// Modal dialog (labelled fields, a real list of choices, required-field checks, Esc to cancel,
+// focus returned) in place of window.prompt()/confirm(). Falls back to the native ones only if
+// the shared helper failed to load. Resolves to the entered values, `true` for a plain
+// confirmation, or null when cancelled.
+async function _csAsk(cfg) {
+  if (window.F2UI) return F2UI.dialog(cfg);
+  const fields = cfg.fields || [];
+  if (!fields.length) return window.confirm([cfg.title, cfg.message, cfg.detail].filter(Boolean).join('\n\n')) ? true : null;
+  const out = {};
+  for (const f of fields) {
+    const v = window.prompt(f.label, f.value || '');
+    if (v === null) return null;
+    out[f.name] = v.trim();
+  }
+  return out;
+}
+// While an approval or execution request is in flight, its buttons stay disabled so a double
+// click cannot send it twice.
+function _csBusy(on) {
+  cs.busy = on;
+  document.querySelectorAll('#cs-body .cs-actions button, #cs-body .cs-row button').forEach((b) => { b.disabled = on; });
+}
 function _csMsg(text, tone) {
   const el = _csEl('cs-msg');
   if (!el) return;
   el.className = `cs-msg ${tone ? 'cs-' + tone : ''}`;
+  el.setAttribute('role', tone === 'bad' ? 'alert' : 'status');
   el.textContent = text || '';
+  // The message line sits above a long page: an error the user cannot see is an error that
+  // did not happen, so the outcome is also raised as a toast that is visible wherever they are.
+  if (text && tone === 'bad' && window.F2UI) F2UI.toast(text, 'error');
+  else if (text && tone === 'ok' && window.F2UI) F2UI.toast(text, 'ok');
 }
 
 async function csInit() {
+  if (!cs.leaveBound && window.F2UI) {
+    cs.leaveBound = true;
+    // Polling a hidden page wastes requests and keeps repainting a page nobody is looking at.
+    F2UI.onPageLeave('config-studio', () => clearTimeout(cs.poll));
+  }
   try {
     cs.projects = await _csJson('/api/copilot/projects');
   } catch (e) {
-    _csEl('cs-body').innerHTML = `<div class="cs-empty">Projects could not be loaded: ${escapeHtml(e.message)}</div>`;
+    _csEl('cs-body').innerHTML = `<div class="cs-empty" role="alert">Projects could not be loaded: ${escapeHtml(e.message)}
+      <div><button class="btn-outline" onclick="csInit()">Try again</button></div></div>`;
     return;
   }
   if (!cs.projects.length) {
@@ -60,33 +101,57 @@ async function csInit() {
   _csEl('cs-project').innerHTML = cs.projects
     .map((p) => `<option value="${p.id}" ${p.id === cs.projectId ? 'selected' : ''}>${escapeHtml(p.name)}</option>`).join('');
   _csEl('cs-tabs').innerHTML = CS_TABS
-    .map(([k, l]) => `<button class="cs-tab ${k === cs.tab ? 'active' : ''}" onclick="csTab(${jsArg(k)})">${l}</button>`).join('');
+    .map(([k, l]) => `<button type="button" class="cs-tab ${k === cs.tab ? 'active' : ''}" data-f2-key="${k}" onclick="csTab(${jsArg(k)})">${l}</button>`).join('');
+  _csTabsA11y();
   csRender();
+}
+function _csTabsA11y() {
+  if (window.F2UI) F2UI.enhanceTabs(_csEl('cs-tabs'), { isSelected: (b) => b.classList.contains('active') });
+  const body = _csEl('cs-body');
+  if (body) body.setAttribute('role', 'tabpanel');
 }
 function csSelectProject(id) { cs.projectId = Number(id); cs.chat = []; cs.changeId = null; csRender(); }
 function csTab(t) {
   cs.tab = t;
   document.querySelectorAll('#cs-tabs .cs-tab').forEach((b, i) => b.classList.toggle('active', CS_TABS[i][0] === t));
+  _csTabsA11y();
   csRender();
 }
-async function csRender() {
+// opts.keepMsg: keep the message line (an action just set it and then re-renders: before this,
+// every success message and every error, including a refused self-approval, was wiped before
+// anyone could read it).
+// opts.silent: refresh in place with no "Loading…" blank, used by the status polls; the panel is
+// only replaced when its content changed, so scroll position and anything half-typed survive.
+async function csRender(opts) {
+  opts = opts || {};
   clearTimeout(cs.poll);
-  _csMsg('');
+  if (!opts.keepMsg) _csMsg('');
   const body = _csEl('cs-body');
-  body.innerHTML = '<div class="cs-empty">Loading…</div>';
+  if (!opts.silent) body.innerHTML = '<div class="cs-empty" role="status">Loading…</div>';
+  const seq = ++cs.renderSeq;
+  let html;
   try {
     const fn = { documents: _csDocuments, requirements: _csRequirements, integrations: _csIntegrations,
       environments: _csEnvironments, assistant: _csAssistant, changes: _csChanges, readiness: _csReadiness }[cs.tab];
-    body.innerHTML = await fn();
+    html = await fn();
   } catch (e) {
-    body.innerHTML = `<div class="cs-empty">${escapeHtml(e.message)}</div>`;
+    if (seq !== cs.renderSeq) return;
+    if (opts.silent) return;   // a failed background refresh keeps what is on screen
+    body.innerHTML = `<div class="cs-empty" role="alert">${escapeHtml(window.F2UI ? F2UI.friendlyError(e) : e.message)}
+      <div><button class="btn-outline" onclick="csRender()">Try again</button></div></div>`;
+    return;
   }
+  if (seq !== cs.renderSeq) return;       // a newer render (tab or project change) won
+  if (opts.silent && body.__csHtml === html) return;
+  body.innerHTML = html;
+  body.__csHtml = html;
 }
+function _csPollSoon(ms) { cs.poll = setTimeout(() => csRender({ silent: true, keepMsg: true }), ms); }
 
 // ── Documents ──────────────────────────────────────────────────────────────────
 async function _csDocuments() {
   const { documents } = await _csJson(`${_csBase()}/design-documents`);
-  if (documents.some((d) => d.extraction_state === 'PENDING')) cs.poll = setTimeout(csRender, 5000);
+  if (documents.some((d) => d.extraction_state === 'PENDING')) _csPollSoon(5000);
   return `
   <div class="card cs-card">
     <h3>Add a design document</h3>
@@ -100,7 +165,7 @@ async function _csDocuments() {
     </form>
   </div>
   <div class="card cs-card"><h3>Documents</h3>${documents.length ? `
-    <table class="cs-table"><tr><th>Type</th><th>Title</th><th>Version</th><th>Pages</th><th>Extraction</th><th>Uploaded</th></tr>
+    <table class="cs-table"><tr><th scope="col">Type</th><th scope="col">Title</th><th scope="col">Version</th><th scope="col">Pages</th><th scope="col">Extraction</th><th scope="col">Uploaded</th></tr>
     ${documents.map((d) => `<tr><td>${escapeHtml(d.doc_type)}</td><td>${escapeHtml(d.title)}</td><td>${escapeHtml(d.version)}</td>
       <td>${d.page_count}</td><td>${_csBadge(d.extraction_state)} <span class="cs-note">${escapeHtml(d.extraction_note)}</span></td>
       <td>${_csTime(d.uploaded_at)}</td></tr>`).join('')}</table>` : '<div class="cs-empty">No design documents yet.</div>'}</div>`;
@@ -109,6 +174,8 @@ async function csUpload(ev) {
   ev.preventDefault();
   const f = _csEl('cs-doc-file').files[0];
   if (!f) return;
+  const submit = ev.target && ev.target.querySelector ? ev.target.querySelector('button[type=submit]') : null;
+  if (submit) { submit.disabled = true; submit.textContent = 'Uploading…'; }
   const fd = new FormData();
   fd.append('file', f);
   fd.append('doc_type', _csEl('cs-doc-type').value);
@@ -117,8 +184,11 @@ async function csUpload(ev) {
   try {
     await _csJson(`${_csBase()}/design-documents`, { method: 'POST', body: fd });
     _csMsg('Uploaded. Extraction is running; this list refreshes on its own.', 'ok');
-    csRender();
-  } catch (e) { _csMsg(e.message, 'bad'); }
+    csRender({ keepMsg: true });
+  } catch (e) {
+    _csMsg(e.message, 'bad');
+    if (submit) { submit.disabled = false; submit.textContent = 'Upload and extract'; }
+  }
 }
 
 // ── Requirements ───────────────────────────────────────────────────────────────
@@ -131,7 +201,7 @@ async function _csRequirements() {
     <div class="cs-row"><h3>Design requirements</h3>
       <select onchange="cs.reqFilter=this.value;csRender()">${filters.map((f) => `<option value="${f}" ${f === cs.reqFilter ? 'selected' : ''}>${f ? f.replace('_', ' ') : 'All statuses'}</option>`).join('')}</select></div>
     <p class="cs-note">Conflicts, assumptions and open questions cannot drive a configuration change until an authorised decision is recorded.</p>
-    ${requirements.length ? `<table class="cs-table"><tr><th>Status</th><th>Requirement</th><th>Configures</th><th>Source</th><th></th></tr>
+    ${requirements.length ? `<table class="cs-table"><tr><th scope="col">Status</th><th scope="col">Requirement</th><th scope="col">Configures</th><th scope="col">Source</th><th scope="col"></th></tr>
     ${requirements.map((r) => `<tr>
       <td>${_csBadge(r.status)}${r.status_note ? `<div class="cs-note">${escapeHtml(r.status_note)}</div>` : ''}</td>
       <td>${escapeHtml(r.text)}<details><summary>Quote</summary><blockquote>${escapeHtml(r.quote)}</blockquote></details></td>
@@ -141,14 +211,20 @@ async function _csRequirements() {
     </tr>`).join('')}</table>` : '<div class="cs-empty">No requirements match.</div>'}</div>`;
 }
 async function csDecide(reqId, current) {
-  const value = window.prompt('Value the project will use (authorised decision):', current);
-  if (value === null) return;
-  const reason = window.prompt('Reason and authority for this decision (recorded with your name):', '');
-  if (reason === null) return;
+  const got = await _csAsk({
+    title: 'Record a decision',
+    message: 'The project will use this value for the requirement. Your name and the reason are recorded with it.',
+    confirmLabel: 'Record decision',
+    fields: [
+      { name: 'value', label: 'Value the project will use', value: current, required: true, maxlength: 400 },
+      { name: 'reason', label: 'Reason and authority for this decision', type: 'textarea', required: true, maxlength: 1000 },
+    ],
+  });
+  if (!got) return;
   try {
-    await _csJson(`${_csBase()}/design-decisions`, { method: 'POST', body: JSON.stringify({ requirement_id: reqId, chosen_value: value, reason }) });
+    await _csJson(`${_csBase()}/design-decisions`, { method: 'POST', body: JSON.stringify({ requirement_id: reqId, chosen_value: got.value, reason: got.reason }) });
     _csMsg('Decision recorded.', 'ok');
-    csRender();
+    csRender({ keepMsg: true });
   } catch (e) { _csMsg(e.message, 'bad'); }
 }
 
@@ -169,16 +245,28 @@ async function _csIntegrations() {
     </div>`).join('') : '<div class="cs-empty">No integrations found in the design documents.</div>'}</div>`;
 }
 async function csConnectivity() {
-  try { await _csJson(`${_csBase()}/integrations/check-connectivity`, { method: 'POST' }); csRender(); } catch (e) { _csMsg(e.message, 'bad'); }
+  try {
+    await _csJson(`${_csBase()}/integrations/check-connectivity`, { method: 'POST' });
+    _csMsg('Connectivity check finished.', 'ok');
+    csRender({ keepMsg: true });
+  } catch (e) { _csMsg(e.message, 'bad'); }
 }
 async function csTxn(subject) {
-  const status = window.prompt('Result of the real end-to-end test: PASS, FAIL, BLOCKED or NEEDS_MANUAL_VALIDATION', 'PASS');
-  if (!status) return;
-  const evidence = window.prompt('Evidence (run id, ticket, file name):', '');
-  if (evidence === null) return;
+  const got = await _csAsk({
+    title: 'Record the result of a real end-to-end test',
+    message: subject ? `Integration: ${subject}` : '',
+    confirmLabel: 'Record result',
+    fields: [
+      { name: 'status', label: 'Result', type: 'select', value: 'PASS',
+        options: [['PASS', 'Pass'], ['FAIL', 'Fail'], ['BLOCKED', 'Blocked'], ['NEEDS_MANUAL_VALIDATION', 'Needs manual validation']] },
+      { name: 'evidence', label: 'Evidence', maxlength: 400, help: 'A run id, ticket or file name that shows the result.' },
+    ],
+  });
+  if (!got) return;
   try {
-    await _csJson(`${_csBase()}/integrations/transaction-result`, { method: 'POST', body: JSON.stringify({ subject, status: status.trim().toUpperCase(), evidence }) });
-    csRender();
+    await _csJson(`${_csBase()}/integrations/transaction-result`, { method: 'POST', body: JSON.stringify({ subject, status: got.status, evidence: got.evidence }) });
+    _csMsg('Test result recorded.', 'ok');
+    csRender({ keepMsg: true });
   } catch (e) { _csMsg(e.message, 'bad'); }
 }
 
@@ -193,7 +281,8 @@ async function _csEnvironments() {
       <button class="btn-outline" onclick="csSnapshot(${e.environment_profile_id})" ${e.preflight_passed ? '' : 'disabled'}>Read current Departments</button></div>
       <div class="cs-note">${escapeHtml(e.pod_url)} · release ${escapeHtml(e.fusion_release || 'unknown')} · maintenance pack ${escapeHtml(e.maintenance_pack || 'unknown')}</div>
       ${snapshot ? `<div class="cs-note">Snapshot ${_csTime(snapshot.captured_at)} · ${snapshot.rows.length} department(s) · sha ${escapeHtml(snapshot.sha256.slice(0, 12))}</div>
-        <table class="cs-table">${snapshot.rows.slice(0, 50).map((r) => `<tr><td>${escapeHtml(JSON.stringify(r))}</td></tr>`).join('')}</table>`
+        <table class="cs-table">${snapshot.rows.slice(0, 50).map((r) => `<tr><td>${escapeHtml(Object.entries(r).map(([k, v]) => `${k}: ${v}`).join(' · '))}</td></tr>`).join('')}</table>
+        ${snapshot.rows.length > 50 ? `<div class="cs-note">Showing the first 50 of ${snapshot.rows.length} departments.</div>` : ''}`
         : '<div class="cs-note">Nothing read from this environment yet.</div>'}</div>`;
   }));
   return `<div class="card cs-card"><h3>Fusion environments</h3>
@@ -211,8 +300,8 @@ async function csSnapshot(envId) {
 async function _csAssistant() {
   return `<div class="card cs-card"><h3>Configuration assistant</h3>
     <p class="cs-note">Describe the change. The assistant uses your design documents and the latest Fusion read, says what is automatable and what is manual, and can save a draft change request. It cannot change Fusion.</p>
-    <div id="cs-chat" class="cs-chat">${cs.chat.map(_csChatLine).join('') || '<div class="cs-note">Example: “Create the Finance Shared Services department for the India legal employer as per the approved design.”</div>'}</div>
-    <form class="cs-chatform" onsubmit="csSend(event)"><textarea id="cs-chat-input" rows="2" maxlength="4000" required></textarea>
+    <div id="cs-chat" class="cs-chat" role="log" aria-live="polite" aria-label="Conversation">${cs.chat.map(_csChatLine).join('') || '<div class="cs-note">Example: “Create the Finance Shared Services department for the India legal employer as per the approved design.”</div>'}</div>
+    <form class="cs-chatform" onsubmit="csSend(event)"><textarea id="cs-chat-input" rows="2" maxlength="4000" required aria-label="Describe the change" placeholder="Describe the change. Ctrl+Enter sends." onkeydown="if((event.ctrlKey||event.metaKey)&&event.key==='Enter'){event.preventDefault();csSend({preventDefault(){}})}"></textarea>
       <button class="btn-primary" id="cs-send" type="submit">Send</button></form></div>`;
 }
 function _csChatLine(m) {
@@ -244,7 +333,7 @@ async function _csChanges() {
   if (cs.changeId) return _csChangeDetail(cs.changeId);
   const { change_requests } = await _csJson(`${_csBase()}/change-requests`);
   return `<div class="card cs-card"><h3>Change requests</h3>${change_requests.length ? `
-    <table class="cs-table"><tr><th>#</th><th>Title</th><th>Operation</th><th>State</th><th>Updated</th></tr>
+    <table class="cs-table"><tr><th scope="col">#</th><th scope="col">Title</th><th scope="col">Operation</th><th scope="col">State</th><th scope="col">Updated</th></tr>
     ${change_requests.map((r) => `<tr class="cs-click" onclick="csOpenChange(${r.id})"><td>${r.id}</td><td>${escapeHtml(r.title)}</td>
       <td>${escapeHtml(r.task_code)} ${escapeHtml(r.operation)}</td><td>${_csBadge(r.state)}</td><td>${_csTime(r.updated_at)}</td></tr>`).join('')}</table>`
     : '<div class="cs-empty">No change requests. Use the assistant to draft one.</div>'}</div>`;
@@ -266,13 +355,14 @@ async function _csChangeDetail(id) {
   const d = await _csJson(`${_csBase()}/change-requests/${id}`);
   const r = d.change_request;
   const plan = r.plan || {};
-  if (CS_ACTIVE_STATES.has(r.state) || d.sessions.some((s) => s.status === 'RUNNING')) cs.poll = setTimeout(csRender, 4000);
+  cs.lastDetail = d;
+  if (CS_ACTIVE_STATES.has(r.state) || d.sessions.some((s) => s.status === 'RUNNING')) _csPollSoon(4000);
   const ap = d.execution_approval;
   const pc = r.pending_command;
   return `<div class="card cs-card"><a href="#" onclick="cs.changeId=null;csRender();return false;">← All change requests</a>
     <div class="cs-row"><h3>#${r.id} ${escapeHtml(r.title)}</h3>${_csBadge(r.state)}</div>
     <div class="cs-actions">${(CS_ACTIONS[r.state] || []).map(([a, l]) => `<button class="${a.includes('reject') || a.includes('cancel') ? 'btn-ghost' : 'btn-primary'}" onclick="csAct(${r.id}, ${jsArg(a)})">${l}</button>`).join('')}</div>
-    <h4>Plan</h4><table class="cs-table"><tr><th>Field</th><th>Value</th><th>Source</th></tr>
+    <h4>Plan</h4><table class="cs-table"><tr><th scope="col">Field</th><th scope="col">Value</th><th scope="col">Source</th></tr>
     ${Object.entries(plan.target || {}).map(([f, v]) => `<tr><td>${escapeHtml(f)}</td><td><b>${escapeHtml(v)}</b></td><td class="cs-note">${escapeHtml(JSON.stringify((plan.field_sources || {})[f] || 'none'))}</td></tr>`).join('')}</table>
     ${(plan.manual_items || []).length ? `<h4>Manual items</h4><ul class="cs-list">${plan.manual_items.map((m) => `<li>${escapeHtml(m.text)} <span class="cs-note">${escapeHtml(m.reason || '')}</span></li>`).join('')}</ul>` : ''}
     ${d.validation ? `<h4>Validation</h4>${d.validation.blockers.length ? `<ul class="cs-list cs-bad">${d.validation.blockers.map((b) => `<li>${escapeHtml(b)}</li>`).join('')}</ul>` : '<div class="cs-ok">No blockers.</div>'}` : ''}
@@ -284,30 +374,45 @@ async function _csChangeDetail(id) {
     <h4>Timeline</h4><ol class="cs-timeline">${d.events.map((e) => `<li>${_csBadge(e.to_state)} <span class="cs-note">${_csTime(e.at)}${e.actor_id ? ' · user ' + e.actor_id : ''}</span><div>${escapeHtml(e.note)}</div></li>`).join('')}</ol>
     <h4>FSCR sessions</h4>${d.sessions.length ? d.sessions.map((s) => `<div><a href="#" onclick="csSession(${s.id});return false;">Session ${s.id}</a> ${escapeHtml(s.purpose)} ${_csBadge(s.status)}</div>`).join('') : '<div class="cs-note">None yet.</div>'}
     <div id="cs-session-log"></div>
-    <h4>Checks</h4>${d.checks.length ? `<table class="cs-table"><tr><th>Type</th><th>Subject</th><th>Status</th><th>Expected / actual</th><th>Evidence</th></tr>
+    <h4>Checks</h4>${d.checks.length ? `<table class="cs-table"><tr><th scope="col">Type</th><th scope="col">Subject</th><th scope="col">Status</th><th scope="col">Expected / actual</th><th scope="col">Evidence</th></tr>
       ${d.checks.map((c) => `<tr><td>${escapeHtml(c.check_type)}</td><td>${escapeHtml(c.subject)}</td><td>${_csBadge(c.status)}${c.executed ? '' : '<div class="cs-note">not executed</div>'}</td>
       <td class="cs-note">${escapeHtml(JSON.stringify(c.expected))} / ${escapeHtml(JSON.stringify(c.actual))}</td><td class="cs-note">${escapeHtml(c.evidence_ref)} ${escapeHtml(c.note)}</td></tr>`).join('')}</table>
       <p class="cs-note">A configuration readback PASS shows the setup exists as approved. It is not proof that the business process works.</p>` : '<div class="cs-note">No checks yet.</div>'}
   </div>`;
 }
 async function csAct(id, action) {
+  if (cs.busy) return;
   let body;
-  if (action === 'approve-execution' && !window.confirm('Approve running exactly this command against this DEV/TEST environment? The approval expires if anything changes.')) return;
-  if (action === 'execute' && !window.confirm('Run the approved execution now? It runs once and is never retried automatically.')) return;
-  if (action === 'resolve') {
-    const outcome = window.prompt('Outcome after checking Fusion: APPLIED_UNVERIFIED or FAILED', 'FAILED');
-    if (!outcome) return;
-    const note = window.prompt('What did you check? (recorded)', '');
-    if (note === null) return;
-    action = 'resolve-reconciliation';
-    body = JSON.stringify({ outcome: outcome.trim().toUpperCase(), note });
+  if (action === 'approve-execution' || action === 'execute') {
+    // The exact command is shown in the dialog, so what is being approved is what is on screen.
+    const pc = cs.lastDetail && cs.lastDetail.change_request ? cs.lastDetail.change_request.pending_command : null;
+    const detail = pc ? `${pc.script} ${(pc.args || []).join(' ')}` : '';
+    const ok = await _csAsk(action === 'execute'
+      ? { title: 'Run the approved execution now?', message: 'It runs once and is never retried automatically.', detail, confirmLabel: 'Run now' }
+      : { title: 'Approve this exact execution?', message: 'You are approving running exactly this command against this DEV/TEST environment. The approval expires if anything changes.', detail, confirmLabel: 'Approve' });
+    if (!ok) return;
   }
+  if (action === 'resolve') {
+    const got = await _csAsk({
+      title: 'Record the outcome after checking Fusion',
+      confirmLabel: 'Record outcome',
+      fields: [
+        { name: 'outcome', label: 'Outcome', type: 'select', value: 'FAILED', options: [['APPLIED_UNVERIFIED', 'Applied, not yet verified'], ['FAILED', 'Failed']] },
+        { name: 'note', label: 'What did you check?', type: 'textarea', required: true, maxlength: 1000, help: 'Recorded with the change request.' },
+      ],
+    });
+    if (!got) return;
+    action = 'resolve-reconciliation';
+    body = JSON.stringify({ outcome: got.outcome, note: got.note });
+  }
+  _csBusy(true);
   try {
     const out = await _csJson(`${_csBase()}/change-requests/${id}/${action}`, { method: 'POST', body });
     if (out && out.blockers && out.blockers.length) _csMsg('Blocked: ' + out.blockers.join('; '), 'bad');
     else _csMsg(out && out.started ? 'Started on the server; the timeline updates as it runs.' : 'Done.', 'ok');
   } catch (e) { _csMsg(e.message, 'bad'); }
-  csRender();
+  _csBusy(false);
+  csRender({ keepMsg: true });    // the message above must survive this re-render
 }
 async function csSession(id) {
   try {
@@ -348,7 +453,8 @@ async function fcInit() {
     [conns, fscr, projects] = await Promise.all([_csJson('/api/config-platform/connections'),
       _csJson('/api/config-platform/fscr'), _csJson('/api/copilot/projects')]);
   } catch (e) {
-    body.innerHTML = `<div class="cs-empty">${escapeHtml(e.message)}</div>`;
+    body.innerHTML = `<div class="cs-empty" role="alert">${escapeHtml(window.F2UI ? F2UI.friendlyError(e) : e.message)}
+      <div><button class="btn-outline" onclick="fcInit()">Try again</button></div></div>`;
     return;
   }
   body.innerHTML = `
@@ -391,16 +497,17 @@ async function fcRegister(ev) {
       tier: _csEl('fc-tier').value, pod_url: _csEl('fc-url').value.trim(), oauth_client_id: _csEl('fc-client').value.trim(),
       iam_domain_url: _csEl('fc-iam').value.trim(), scopes: scope ? { scope } : {} }) });
     fcInit();
-  } catch (e) { alert(e.message); }
+  } catch (e) { if (window.F2UI) F2UI.toast(e.message, 'error'); else alert(e.message); }
 }
 async function fcAct(projectId, envId, action) {
   const base = `/api/config-platform/projects/${projectId}/connections/${envId}`;
   try {
     const out = action === 'status' ? await _csJson(`${base}/status`)
       : await _csJson(`${base}/${action}`, { method: 'POST', body: action === 'approve' ? JSON.stringify({ days: 90 }) : undefined });
-    const msg = action === 'connect' ? (out.note || out.error || out.output || JSON.stringify(out))
+    const msg = action === 'connect' ? (out.note || out.error || out.output || 'Done.')
       : action === 'preflight' ? 'Preflight started through FSCR; refresh status in a few minutes.' : 'Done.';
     await fcInit();
-    _csEl('fc-msg').textContent = msg;
-  } catch (e) { alert(e.message); }
+    const box = _csEl('fc-msg');
+    if (box) { box.setAttribute('role', 'status'); box.textContent = msg; }
+  } catch (e) { if (window.F2UI) F2UI.toast(e.message, 'error'); else alert(e.message); }
 }

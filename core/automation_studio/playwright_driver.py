@@ -150,6 +150,13 @@ class PlaywrightDriver(Driver):
             if not _ATTR_KEY_RE.match(k) or not idx.isdigit():
                 raise RuntimeError("invalid row locator")
             return scope.locator(f"[{k}={json.dumps(row_val)}]").locator(":scope > *").nth(int(idx))
+        if s == "landmark":
+            land, _, inner = v.partition("::")
+            land_role, _, land_name = land.partition(":")
+            role, _, name = inner.partition(":")
+            container = (scope.get_by_role(land_role, name=land_name, exact=True) if land_name
+                        else scope.get_by_role(land_role))
+            return container.get_by_role(normalize_role(role), name=name, exact=True) if name else container.get_by_role(normalize_role(role))
         if s in ("css", "xpath"):
             return scope.locator(v if s == "css" else f"xpath={v}")
         raise RuntimeError(f"locator strategy {s!r} is not executable")

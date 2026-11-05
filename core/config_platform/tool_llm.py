@@ -28,6 +28,7 @@ from typing import Dict, List, Optional
 logger = logging.getLogger(__name__)
 
 ANTHROPIC_MODEL = os.environ.get("CONFIG_AGENT_ANTHROPIC_MODEL", "claude-opus-5-5")
+TURN_TIMEOUT_S = float(os.environ.get("CONFIG_AGENT_TURN_TIMEOUT_S", "150"))
 _OPENAI_COMPATIBLE = ("groq", "openrouter", "togetherai", "cerebras")
 
 
@@ -48,7 +49,9 @@ def _candidates(state: Dict) -> List[tuple]:
 def _anthropic_turn(key: str, model: str, system: str, tools: list, messages: list, max_tokens: int) -> Dict:
     import anthropic
 
-    client = anthropic.Anthropic(api_key=key)
+    # The SDK default is a 10-minute timeout with 2 retries: a stalled provider would hold a
+    # worker thread (and the user's request) for up to half an hour per turn.
+    client = anthropic.Anthropic(api_key=key, timeout=TURN_TIMEOUT_S, max_retries=1)
     resp = client.messages.create(model=model, max_tokens=max_tokens, system=system, tools=tools, messages=messages)
     content = []
     for b in resp.content:
@@ -92,7 +95,8 @@ def _openai_turn(provider: str, key: str, model: str, system: str, tools: list, 
     fn_tools = [{"type": "function", "function": {"name": t["name"], "description": t.get("description", ""),
                                                    "parameters": t["input_schema"]}} for t in tools]
     resp = client.chat.completions.create(model=model, messages=_to_openai(system, messages), tools=fn_tools,
-                                          tool_choice="auto", max_tokens=max_tokens, temperature=0)
+                                          tool_choice="auto", max_tokens=max_tokens, temperature=0,
+                                          timeout=TURN_TIMEOUT_S)
     choice = resp.choices[0]
     content = []
     if choice.message.content:

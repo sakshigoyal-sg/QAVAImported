@@ -77,19 +77,53 @@ def _norm(s: str) -> str:
     return re.sub(r"\s+", " ", (s or "")).strip().lower()
 
 
+def _as_str(value) -> str:
+    if isinstance(value, (list, tuple)):
+        return " ".join(_as_str(v) for v in value)
+    return "" if value is None else str(value)
+
+
 def number_blocks(units: List[dict]) -> List[dict]:
     return [dict(u, block_id=i) for i, u in enumerate(units, 1)]
+
+
+def _render_block(b: dict) -> str:
+    return f"[block {b['block_id']}] page={b.get('page')} section={b.get('section_path') or '-'}\n{b['text']}\n"
 
 
 def render_blocks(blocks: List[dict], limit_chars: int = 60000) -> str:
     out, used = [], 0
     for b in blocks:
-        chunk = f"[block {b['block_id']}] page={b.get('page')} section={b.get('section_path') or '-'}\n{b['text']}\n"
+        chunk = _render_block(b)
         if used + len(chunk) > limit_chars:
             break
         out.append(chunk)
         used += len(chunk)
     return "\n".join(out)
+
+
+# A long design document used to be cut at the first 60,000 characters with no sign of it:
+# everything after (often the interface and security chapters) was never analysed, yet the
+# document showed as extracted. It is now analysed in consecutive windows (one LLM call
+# each, up to this many) and anything still not covered is stated in the extraction note.
+MAX_EXTRACTION_WINDOWS = 6
+
+
+def split_blocks(blocks: List[dict], limit_chars: int = 60000) -> List[List[dict]]:
+    """Consecutive groups of blocks that each render within ``limit_chars``."""
+    windows: List[List[dict]] = []
+    current: List[dict] = []
+    used = 0
+    for b in blocks:
+        size = len(_render_block(b)) + 1
+        if current and used + size > limit_chars:
+            windows.append(current)
+            current, used = [], 0
+        current.append(b)
+        used += size
+    if current:
+        windows.append(current)
+    return windows
 
 
 def _check_status(label: str, quote: str) -> Tuple[str, str]:
@@ -112,6 +146,9 @@ def validate_rows(raw_rows: List[dict], blocks: List[dict], doc_type: str) -> Tu
     for raw in raw_rows or []:
         if not isinstance(raw, dict):
             continue
+        # The model sometimes returns a number or a list where the schema promised text.
+        raw = {k: (v if k in ("block_id", "integration") or v is None or isinstance(v, str) else _as_str(v))
+               for k, v in raw.items()}
         block = by_id.get(raw.get("block_id")) if isinstance(raw.get("block_id"), int) else None
         quote = (raw.get("quote") or "").strip()
         if block is None:
@@ -142,7 +179,8 @@ def validate_rows(raw_rows: List[dict], blocks: List[dict], doc_type: str) -> Tu
             "section_path": block.get("section_path") or "",
         }
         if kind == "integration":
-            row["integration"] = _integration_fields(raw.get("integration") or {}, quote, block)
+            integ = raw.get("integration")
+            row["integration"] = _integration_fields(integ if isinstance(integ, dict) else {}, quote, block)
         kept.append(row)
     return kept, rejected
 
@@ -282,26 +320,41 @@ def extract_document(project_id: int, document_id: int, units: List[dict], doc_t
     if not blocks:
         store.set_document_extraction(project_id, document_id, "FAILED", "no text found in the document")
         return {"kept": 0, "rejected": 0}
-    try:
-        data = llm.complete_json(SYSTEM_PROMPT, f"Document type: {doc_type}\n\n" + render_blocks(blocks),
-                                 purpose="design_extraction", fn=fn)
-    except Exception as e:
-        logger.exception("design extraction failed")
-        store.set_document_extraction(project_id, document_id, "FAILED", f"{type(e).__name__}: extraction did not run")
-        return {"kept": 0, "rejected": 0, "error": type(e).__name__}
-    raw_rows = data.get("requirements") if isinstance(data, dict) else data
-    kept, rejected = validate_rows(raw_rows or [], blocks, doc_type)
+    windows = split_blocks(blocks)
+    used_windows = windows[:MAX_EXTRACTION_WINDOWS]
+    not_covered = sum(len(w) for w in windows[MAX_EXTRACTION_WINDOWS:])
+    raw_rows: list = []
+    failed_windows: List[int] = []
+    for n, window in enumerate(used_windows, 1):
+        try:
+            data = llm.complete_json(SYSTEM_PROMPT, f"Document type: {doc_type}\n\n" + render_blocks(window),
+                                     purpose="design_extraction", fn=fn)
+        except Exception as e:
+            logger.exception("design extraction failed (part %d of %d)", n, len(used_windows))
+            if n == 1:
+                store.set_document_extraction(project_id, document_id, "FAILED",
+                                              f"{type(e).__name__}: extraction did not run")
+                return {"kept": 0, "rejected": 0, "error": type(e).__name__}
+            failed_windows.append(n)
+            continue
+        raw_rows.extend((data.get("requirements") if isinstance(data, dict) else data) or [])
+    kept, rejected = validate_rows(raw_rows, blocks, doc_type)
     ids = store.replace_requirements(project_id, document_id, kept)
     for rid, row in zip(ids, kept):
         if row["kind"] == "integration":
             store.create_integration(project_id, document_id, dict(row["integration"], requirement_id=rid))
     groups = recompute_project_conflicts(project_id)
     note = f"{len(kept)} kept, {len(rejected)} rejected (quote not verbatim or no block)"
+    unanalysed = not_covered + sum(len(used_windows[n - 1]) for n in failed_windows)
+    if unanalysed:
+        note += (f". PARTIAL: {unanalysed} of {len(blocks)} text blocks were not analysed "
+                 f"({'document longer than the extraction limit' if not_covered else 'extraction failed for part of it'}); "
+                 "requirements in that part of the document are missing.")
     store.set_document_extraction(project_id, document_id, "DONE", note)
     from core.config_platform.kg_sync import sync_design
     sync_design(project_id)
     return {"kept": len(kept), "rejected": len(rejected), "rejected_rows": rejected[:20],
-            "conflict_groups": len(groups)}
+            "conflict_groups": len(groups), "blocks_total": len(blocks), "blocks_not_analysed": unanalysed}
 
 
 _INTERFACE_CANON = (("hdl", ("hdl", "hcm data loader")), ("fbdi", ("fbdi", "file-based data import")),

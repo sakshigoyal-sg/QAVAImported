@@ -8,6 +8,7 @@
   --ib-red:         #ea1b3d;
   --ib-red-dark:    #c4162f;
   --ib-red-soft:    #ffd0d8;
+  --ib-red-text:    #d61433;      /* brand red for TEXT on light surfaces: 5.2:1 on white (#ea1b3d is 4.45:1) */
   --ib-red-bg:      #fff0f3;
   --ib-charcoal:    #2f2f39;
   --ib-text:        #373742;
@@ -182,7 +183,7 @@
   margin: 4px 0 0;
 }
 .assurance-section-index {
-  color: var(--ib-red);
+  color: var(--ib-red-text); /* red text on white/cream needs the darker token (AA) */
   font-size: 10px;
   font-weight: 800;
   letter-spacing: .08em;
@@ -483,6 +484,12 @@ body {
   z-index: 100;
 }
 
+/* Automation Studio renders its own full-height left nav rail (.st-rail,
+   studio.css) — showing the global sidebar alongside it doubled up on the
+   same "vertical nav" idea, so collapse the global one for this one page. */
+body.studio-fullwidth { --sidebar-w: 0px; }
+body.studio-fullwidth .sidebar { display: none; }
+
 .sidebar-logo {
   display: flex;
   align-items: center;
@@ -543,14 +550,14 @@ body {
   font-family: inherit;
   border: none;
   border-radius: var(--radius);
-  cursor: pointer;
   color: rgba(255,255,255,0.45);
   background: transparent;
   transition: background 0.15s, color 0.15s;
   letter-spacing: 0.01em;
   white-space: nowrap;
+  text-align: center;
+  display: block;
 }
-.mode-btn:hover { color: rgba(255,255,255,0.75); background: rgba(255,255,255,0.07); }
 .mode-btn.active {
   background: var(--ib-red);
   color: #fff;
@@ -855,7 +862,7 @@ textarea.field-input { border-radius: var(--radius); }
 .drop-icon svg { width: 22px; height: 22px; }
 .drop-text     { font-weight: 500; font-size: 13.5px; color: var(--ib-text); }
 .drop-sub      { font-size: 12px; color: var(--ib-text-2); font-weight: 300; }
-.drop-link     { color: var(--ib-red); font-weight: 500; }
+.drop-link     { color: var(--ib-red-text); font-weight: 500; }
 
 .file-info-bar {
   display: flex;
@@ -1481,26 +1488,52 @@ textarea.field-input { border-radius: var(--radius); }
   .main-content  { padding: 28px; }
 }
 
+/* Slide-in navigation toggle + scrim (static/ui-kit.js): hidden by default,
+   shown only by the 820px block below. Declared before it so the media query wins. */
+.ui-nav-toggle, .ui-nav-scrim { display: none; }
+
 @media (max-width: 820px) {
   body { flex-direction: column; }
+  /* The sidebar is a slide-in drawer on small screens (the toggle button and
+     scrim are added by static/ui-kit.js). It used to stack every nav link
+     above the page, so the content started a screen or two down. */
   .sidebar {
-    width: 100%; height: auto;
-    position: relative;
-    flex-direction: row;
-    flex-wrap: wrap;
-    align-items: center;
-    padding: 10px 14px;
-    gap: 4px;
+    width: min(86vw, 300px); height: 100vh;
+    position: fixed; top: 0; left: 0;
+    transform: translateX(-100%);
+    visibility: hidden;
+    transition: transform .2s ease, visibility 0s linear .2s;
+    z-index: 1100;
   }
-  .sidebar-logo, .sidebar-footer, .sidebar-divider, .sidebar-section-label { display: none; }
-  .nav-item { border-left: none; border-radius: var(--radius-md); border-bottom: 2px solid transparent; padding: 8px 14px; }
-  .nav-item.active { border-bottom-color: var(--ib-red); }
+  body.nav-open .sidebar { transform: none; visibility: visible; transition: transform .2s ease; box-shadow: 8px 0 28px rgba(0,0,0,.3); }
+  .ui-nav-toggle {
+    display: inline-flex; align-items: center; justify-content: center;
+    position: fixed; top: 12px; left: 10px; z-index: 90;
+    width: 44px; height: 44px;
+    border: 1px solid var(--border); border-radius: 8px;
+    background: #fff; color: var(--ib-charcoal); cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0,0,0,.12);
+  }
+  body.nav-open .ui-nav-toggle {
+    z-index: 1200; left: calc(min(86vw, 300px) - 54px); top: 12px;
+    background: transparent; border-color: rgba(255,255,255,.35); color: #fff; box-shadow: none;
+  }
+  body.nav-open .ui-nav-scrim { display: block; position: fixed; inset: 0; background: rgba(30,29,36,.5); z-index: 1090; }
   .main-content  { margin-left: 0; padding: 18px; }
   .portal-layout { grid-template-columns: 1fr; }
   .config-panel  { order: 2; }
   .work-panel    { order: 1; }
   .provider-tabs { grid-template-columns: 1fr 1fr; }
   .page-title    { font-size: 22px; }
+  /* Headers with an action row, and inline two-column grids, must wrap/stack
+     rather than push the page wider than the screen. */
+  .page-header { flex-wrap: wrap; gap: 12px 16px; }
+  .page-header > div[style*="display:flex"] { flex-wrap: wrap; }
+  .page [style*="grid-template-columns:1fr 1fr"], .page [style*="grid-template-columns: 1fr 1fr"] { grid-template-columns: 1fr !important; }
+  .page [style*="grid-template-columns:repeat(4,1fr)"], .page [style*="grid-template-columns:repeat(3,1fr)"] { grid-template-columns: 1fr 1fr !important; }
+}
+@media (max-width: 520px) {
+  .page [style*="grid-template-columns:repeat(4,1fr)"], .page [style*="grid-template-columns:repeat(3,1fr)"] { grid-template-columns: 1fr !important; }
 }
 
 /* ── Sample Output Table ──────────────────────────────────────────────── */
@@ -2485,6 +2518,107 @@ details[open] .notify-summary::before { transform: rotate(90deg); }
   to   { transform: translateX(0);    opacity: 1; }
 }
 
+/* ── Shared notifications, states and field errors (static/ui-kit.js) ──── */
+.ui-toasts {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 10000;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: min(420px, calc(100vw - 32px));
+  pointer-events: none;
+}
+.ui-toast-group { display: flex; flex-direction: column; gap: 8px; }
+.ui-toast {
+  pointer-events: auto;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--ib-charcoal);
+  border-radius: var(--radius-md);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.14);
+  padding: 11px 12px 11px 12px;
+  animation: toastSlideIn 0.2s ease;
+}
+.ui-toast-success { border-left-color: var(--green); }
+.ui-toast-info    { border-left-color: #1d4ed8; }
+.ui-toast-warning { border-left-color: var(--amber); }
+.ui-toast-error   { border-left-color: var(--danger); }
+.ui-toast-icon {
+  flex: 0 0 auto;
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  color: #fff;
+  font-size: 12px; font-weight: 700; line-height: 20px; text-align: center;
+  background: var(--ib-charcoal);
+}
+.ui-toast-success .ui-toast-icon { background: var(--green); }
+.ui-toast-info .ui-toast-icon    { background: #1d4ed8; }
+.ui-toast-warning .ui-toast-icon { background: var(--amber); }
+.ui-toast-error .ui-toast-icon   { background: var(--danger); }
+.ui-toast-body { flex: 1; min-width: 0; }
+.ui-toast-title { font-weight: 700; font-size: 13px; color: var(--ib-text); }
+.ui-toast-msg { font-size: 13px; color: var(--ib-text); line-height: 1.45; white-space: pre-line; overflow-wrap: anywhere; }
+.ui-toast-action {
+  flex: 0 0 auto;
+  background: none; border: 0; cursor: pointer;
+  color: var(--ib-red-dark); font: inherit; font-size: 12.5px; font-weight: 700;
+  padding: 2px 4px;
+}
+.ui-toast-close {
+  flex: 0 0 auto;
+  background: none; border: 0; cursor: pointer;
+  color: var(--ib-text-2); font-size: 18px; line-height: 1;
+  padding: 0 4px;
+}
+.ui-toast-close:hover, .ui-toast-action:hover { text-decoration: underline; }
+
+.ui-dialog-msg p { margin: 0 0 8px; line-height: 1.55; color: var(--ib-text); }
+.ui-dialog-msg p:last-child { margin-bottom: 0; }
+
+.field-error {
+  color: #b91c1c;
+  font-size: 12.5px;
+  line-height: 1.4;
+  margin-top: 5px;
+}
+.field-error.hidden { display: none; }
+.field-input[aria-invalid="true"], select[aria-invalid="true"], textarea[aria-invalid="true"] {
+  border-color: #b91c1c;
+  box-shadow: 0 0 0 3px rgba(185,28,28,.12);
+}
+
+.ui-state {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--gray-bg);
+  font-size: 13px;
+  color: var(--ib-text-2);
+}
+.ui-state-title { font-weight: 700; color: var(--ib-text); }
+.ui-state-msg { line-height: 1.5; overflow-wrap: anywhere; }
+.ui-state-error { background: #fef2f2; border-color: #fecaca; }
+.ui-state-error .ui-state-title { color: #991b1b; }
+.ui-state-loading { flex-direction: row; align-items: center; gap: 10px; }
+.ui-state .ui-retry { margin-top: 4px; }
+.ui-spinner {
+  flex: 0 0 auto;
+  width: 16px; height: 16px;
+  border: 2px solid var(--ib-red-bg);
+  border-top-color: var(--ib-red);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
 /* ── Abort Button ────────────────────────────────────────────────── */
 .btn-abort {
   background: transparent;
@@ -2526,7 +2660,7 @@ details[open] .notify-summary::before { transform: rotate(90deg); }
 /* ── KB Delete Button ────────────────────────────────────────────── */
 .kb-delete-btn {
   background: none; border: none; cursor: pointer;
-  color: #ef4444; font-size: 12px; padding: 2px 8px;
+  color: #dc2626; font-size: 12px; padding: 2px 8px;
   border-radius: 4px; white-space: nowrap; font-family: inherit;
 }
 .kb-delete-btn:hover { background: #fee2e2; }
@@ -5342,7 +5476,7 @@ body[data-portal-mode="enterprise"] #ng-key-panel {
 /* Release Readiness verdict, moved into the header chip row from the
    now-removed hero band (see portal.js's _pdRenderHealthDashboard). */
 .pd-chip-pass    { background: var(--hd-green-bg, var(--green-soft));  border-color: transparent; color: var(--hd-green, var(--green)); }
-.pd-chip-blocked { background: var(--hd-amber-bg, var(--amber-soft));  border-color: transparent; color: var(--hd-amber, var(--amber)); }
+.pd-chip-blocked { background: var(--hd-amber-bg, var(--amber-soft));  border-color: transparent; color: var(--amber); } /* --hd-amber (#d97706) is only 3.2:1 as text */
 .pd-chip-fail    { background: var(--hd-red-bg, var(--danger-bg));     border-color: transparent; color: var(--hd-red, var(--danger)); }
 /* Zero-data state — must not borrow the pass tone; an empty project is not a healthy one. */
 .pd-chip-neutral { background: var(--gray-bg, #f6f0e6); border-color: transparent; color: var(--ib-text-2); }
@@ -5524,6 +5658,20 @@ body { background: #fdf8f0; color: var(--ib-text); }
   outline: 2px solid var(--ib-red);
   outline-offset: 2px;
 }
+/* One visible keyboard-focus ring for everything interactive that has no ring of
+   its own (links, icon buttons, clickable rows/cards, toggles, summaries). */
+a:focus-visible, button:focus-visible, summary:focus-visible, select:focus-visible,
+input:focus-visible, textarea:focus-visible, [role="button"]:focus-visible,
+[role="link"]:focus-visible, [tabindex]:not([tabindex="-1"]):focus-visible {
+  outline: 2px solid var(--ib-red);
+  outline-offset: 2px;
+}
+/* On the charcoal sidebar the red ring is only ~3:1; use white there. */
+.sidebar a:focus-visible, .sidebar button:focus-visible, .sidebar [role="link"]:focus-visible,
+body.nav-open .ui-nav-toggle:focus-visible {
+  outline-color: #fff;
+  outline-offset: -2px;
+}
 .sidebar { box-shadow: 8px 0 28px rgba(31,30,38,.08); }
 .nav-item { margin: 1px 9px; width: calc(100% - 18px); }
 .nav-item.active { border-radius: 3px; }
@@ -5613,12 +5761,18 @@ body { background: #fdf8f0; color: var(--ib-text); }
 }
 
 @media (max-width: 820px) {
-  .product-topbar { left: 0; position: relative; }
+  .product-topbar { left: 0; position: relative; padding-left: 64px; flex-wrap: wrap; height: auto; min-height: 68px; padding-top: 8px; padding-bottom: 8px; }
   .main-content { padding-top: 22px; width: 100%; }
   .product-contexts { width: 100%; }
   .product-context-control { flex: 1; }
-  .product-command-trigger { min-width: 42px; width: 42px; }
-  .product-command-trigger span { display: none; }
+  .product-command-trigger { min-width: 42px; width: 42px; justify-content: center; padding: 0; }
+  /* the label is hidden here, so the button gets a magnifier instead of showing an empty box */
+  .product-command-trigger::before { content: ""; width: 18px; height: 18px; background: center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232f2f39' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M21 21l-4.5-4.5'/%3E%3C/svg%3E"); }
+  .product-command-trigger span, .product-command-trigger kbd { display: none; }
+  .product-contexts { flex-wrap: wrap; }
+  /* basis 150px: two selectors wrap onto two rows instead of squeezing the second to an empty box */
+  .product-context-control { min-width: 0; flex: 1 1 150px; }
+  .product-context-control select { max-width: 100%; min-width: 0; }
 }
 
 /* ── AI provider selection removed portal-wide ──────────────────────────────
@@ -6134,7 +6288,7 @@ body {
 .mode-btn { border-radius: 7px; font-size: 12px; color: rgba(255,255,255,.62); }
 .sidebar-footer { border-top-color: rgba(255,255,255,.08); }
 .sidebar-version { color: rgba(255,255,255,.55); }
-.sidebar-copy    { color: rgba(255,255,255,.45); }
+.sidebar-copy    { color: rgba(255,255,255,.62); }
 .brand-sub       { color: rgba(255,255,255,.6) !important; font-size: 12px !important; }
 .sidebar-signout-btn { border-radius: 8px; }
 

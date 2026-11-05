@@ -27,13 +27,24 @@ logger = logging.getLogger(__name__)
 _DEFAULT_AGENT_URL_ALLOWLIST = ("oracle.com",)
 
 
+def _agent_url_allowlist() -> tuple:
+    return tuple(s.strip().lower().lstrip(".") for s in
+                 os.environ.get("AGENT_URL_ALLOWLIST", "").split(",") if s.strip()) \
+        or _DEFAULT_AGENT_URL_ALLOWLIST
+
+
+def agent_host_allowed(url: str) -> bool:
+    """True when the URL's host is one of the approved documentation sources."""
+    from urllib.parse import urlparse
+    host = (urlparse(str(url or "")).hostname or "").lower().rstrip(".")
+    return any(host == s or host.endswith("." + s) for s in _agent_url_allowlist())
+
+
 def _check_agent_url(url: str) -> Optional[str]:
     """None if allowed, else the refusal message returned to the model."""
     from urllib.parse import urlparse
     from core.url_safety import validate_outbound_url, UnsafeURLError
-    allow = tuple(s.strip().lower().lstrip(".") for s in
-                  os.environ.get("AGENT_URL_ALLOWLIST", "").split(",") if s.strip()) \
-        or _DEFAULT_AGENT_URL_ALLOWLIST
+    allow = _agent_url_allowlist()
     host = (urlparse(str(url or "")).hostname or "").lower().rstrip(".")
     if not any(host == s or host.endswith("." + s) for s in allow):
         return f"URL host '{host or '?'}' is not an approved documentation source ({', '.join(allow)})."

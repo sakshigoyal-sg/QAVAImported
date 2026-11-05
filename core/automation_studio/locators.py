@@ -23,12 +23,17 @@ _BASE = {
     "attribute":   (0.90, 0.92, 0.80),
     "role":        (0.94, 0.90, 0.98),
     "label":       (0.91, 0.86, 0.97),
+    "landmark":    (0.87, 0.88, 0.80),
     "row_cell":    (0.80, 0.85, 0.65),
     "placeholder": (0.70, 0.72, 0.88),
     "text":        (0.55, 0.55, 0.90),
     "css":         (0.50, 0.60, 0.40),
     "xpath":       (0.35, 0.60, 0.20),
 }
+
+# landmark roles worth scoping a locator to, nearest-ancestor first; anything else in the
+# captured ancestor chain (a bare SECTION/FORM/etc. with no role/heading) is not used here.
+_LANDMARK_ROLES = {"navigation", "banner", "contentinfo", "complementary", "main"}
 
 HTML_TAG_TO_ROLE = {"a": "link", "button": "button", "select": "combobox", "textarea": "textbox"}
 
@@ -64,7 +69,8 @@ def score(candidate: dict) -> float:
 def build_candidates(role: str, name: str, label: str, attributes: Dict[str, str],
                      row_context: Optional[dict] = None,
                      preferred_attributes: Iterable[str] = (),
-                     excluded_attributes: Iterable[str] = ()) -> List[dict]:
+                     excluded_attributes: Iterable[str] = (),
+                     ancestors: Optional[List[dict]] = None) -> List[dict]:
     """Ordered candidate list from a captured element description."""
     excluded = set(excluded_attributes)
     out: List[dict] = []
@@ -84,11 +90,17 @@ def build_candidates(role: str, name: str, label: str, attributes: Dict[str, str
         out.append({"strategy": "attribute", "value": f"id={eid}"})
     if attributes.get("name") and not is_dynamic_id(attributes["name"]):
         out.append({"strategy": "attribute", "value": f"name={attributes['name']}"})
+    if attributes.get("href") and "href" not in excluded:
+        out.append({"strategy": "attribute", "value": f"href={attributes['href']}"})
     if attributes.get("placeholder"):
         out.append({"strategy": "placeholder", "value": attributes["placeholder"]})
     if row_context and row_context.get("attribute") and row_context.get("value") is not None:
         out.append({"strategy": "row_cell",
                     "value": f"{row_context['attribute']}={row_context['value']}::{int(row_context.get('cell_index', 0))}"})
+    landmark = next((a for a in (ancestors or []) if (a.get("role") or "") in _LANDMARK_ROLES), None)
+    if landmark and role and name:
+        scope = landmark["role"] + (f":{landmark['name']}" if landmark.get("name") else "")
+        out.append({"strategy": "landmark", "value": f"{scope}::{role}:{name}"})
     if name and len(name) <= 80:
         out.append({"strategy": "text", "value": name})
     seen, ranked = set(), []

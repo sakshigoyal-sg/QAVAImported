@@ -1097,6 +1097,34 @@ async def init_db() -> None:
         """)
         await conn.commit()
 
+        # Indexes for query shapes that were scanning whole tables (found by tracing every
+        # SQL statement the test-suite issues and reading EXPLAIN QUERY PLAN for each; median
+        # timings on a synthetic DB of 300k telemetry / 200k execution-record / 200k audit /
+        # 100k webhook / 30k job rows: suite rollup 441 ms -> 0.04 ms, webhook lookup
+        # 8.6 ms -> <0.01 ms, audit tail 25 ms -> 0.2 ms, job-window dashboard query
+        # 20 ms -> 1.4 ms, whole telemetry dashboard 258 ms -> 45 ms). All additive; building
+        # them once on an existing large DB took ~1 s.
+        #  - job_history/telemetry_events had only (user|project|type, created_at) indexes, so
+        #    every global time-window or "newest N" query (dashboard, get_all_activity) scanned.
+        #  - test_execution_records had no run_id index: the suite rollup joins on it, which
+        #    scanned the whole table (all projects) once per suite on every suites listing.
+        #  - idx_ewe_source_delivery is a PARTIAL unique index (delivery_id != ''); SQLite can
+        #    not prove a bound `delivery_id = ?` implies that predicate, so every webhook
+        #    claim/mark call fell back to a table scan — a plain index serves the lookups.
+        #  - audit_log: tail and resource_id queries sorted the whole (never pruned) table.
+        #  - kg_entities: "entities of a type for a project, newest first" used the type index
+        #    only and sorted every entity of that type.
+        await conn.executescript("""
+            CREATE INDEX IF NOT EXISTS idx_jh_created ON job_history(created_at);
+            CREATE INDEX IF NOT EXISTS idx_te_created ON telemetry_events(created_at);
+            CREATE INDEX IF NOT EXISTS idx_ewe_source_delivery_lookup
+                ON execution_webhook_events(source_id, delivery_id);
+            CREATE INDEX IF NOT EXISTS idx_al_created ON audit_log(created_at);
+            CREATE INDEX IF NOT EXISTS idx_al_resource ON audit_log(resource_id, created_at);
+            CREATE INDEX IF NOT EXISTS idx_kg_type_project ON kg_entities(type, project_id, created_at);
+        """)
+        await conn.commit()
+
         # Safe migration: add role column to users if not present
         try:
             await conn.execute("ALTER TABLE users ADD COLUMN role TEXT NOT NULL DEFAULT 'user'")
@@ -1193,6 +1221,16 @@ async def init_db() -> None:
             pass
         try:
             await conn.execute("ALTER TABLE test_execution_records ADD COLUMN run_id TEXT")
+            await conn.commit()
+        except Exception:
+            pass
+        # run_id is joined on by the suite rollup (get_automation_suites) and the
+        # execution-history LEFT JOIN; without this index each suite listing scanned the
+        # whole table across all projects (389 ms at 200k rows -> 0.03 ms). Created after
+        # the ALTER above because the column does not exist yet on a fresh database when
+        # the main CREATE TABLE batch runs.
+        try:
+            await conn.execute("CREATE INDEX IF NOT EXISTS idx_ter_run ON test_execution_records(run_id)")
             await conn.commit()
         except Exception:
             pass
@@ -2223,15 +2261,17 @@ async def ensure_organization(name: str) -> int:
     name = name.strip()
     async with _repo.connection(DatabaseDomain.IDENTITY) as conn:
         conn.row_factory = aiosqlite.Row
-        async with conn.execute("SELECT id FROM organizations WHERE name=?", (name,)) as cur:
-            row = await cur.fetchone()
-            if row:
-                return row["id"]
-        cur = await conn.execute(
-            "INSERT INTO organizations (name, created_at) VALUES (?,?)", (name, time.time())
+        # Insert-if-absent then read: the old SELECT-then-INSERT let two processes starting
+        # together (several workers seeding accounts at boot) both miss the row and the
+        # loser crashed on organizations.name's UNIQUE constraint.
+        await conn.execute(
+            "INSERT INTO organizations (name, created_at) VALUES (?,?) ON CONFLICT(name) DO NOTHING",
+            (name, time.time()),
         )
         await conn.commit()
-        return cur.lastrowid
+        async with conn.execute("SELECT id FROM organizations WHERE name=?", (name,)) as cur:
+            row = await cur.fetchone()
+        return row["id"]
 
 
 # ── User operations ───────────────────────────────────────────────────────────
@@ -2463,27 +2503,52 @@ async def get_job_by_id(job_id: str) -> Optional[dict]:
     return dict(row) if row else None
 
 
+async def _user_labels_by_id(user_ids) -> dict:
+    """{user_id: (email, username)} for the given ids, read through the IDENTITY
+    domain. Ids that no longer resolve are simply absent. Chunked so the IN list
+    stays far below SQLite's bound-variable limit."""
+    ids = sorted({int(i) for i in user_ids if i is not None})
+    labels: dict = {}
+    if not ids:
+        return labels
+    async with _repo.connection(DatabaseDomain.IDENTITY) as conn:
+        conn.row_factory = aiosqlite.Row
+        for start in range(0, len(ids), 500):
+            chunk = ids[start:start + 500]
+            placeholders = ",".join("?" for _ in chunk)
+            async with conn.execute(
+                f"SELECT id, email, username FROM users WHERE id IN ({placeholders})", tuple(chunk)
+            ) as cur:
+                for row in await cur.fetchall():
+                    labels[row["id"]] = (row["email"], row["username"])
+    return labels
+
+
 async def get_all_activity(limit: int = 200, job_type: str = "") -> list:
     """Return job history across ALL users — for agent/admin use."""
     import os as _os
     type_filter = "WHERE jh.job_type = ?" if job_type else ""
     params = (job_type, limit) if job_type else (limit,)
+    # users live in the IDENTITY domain (PostgreSQL once DATABASE_BACKEND_IDENTITY=postgres),
+    # job_history in JOBS (SQLite) — a SQL JOIN across them would read the stale local
+    # users copy and silently drop every job whose user exists only in PostgreSQL.
+    # Resolve the user labels through the IDENTITY domain instead.
     async with _repo.connection(DatabaseDomain.JOBS) as conn:
         conn.row_factory = aiosqlite.Row
         async with conn.execute(f"""
-            SELECT jh.job_id, jh.job_type, jh.status, jh.progress, jh.message, jh.error,
+            SELECT jh.job_id, jh.user_id, jh.job_type, jh.status, jh.progress, jh.message, jh.error,
                    jh.created_at, jh.completed_at, jh.params_json, jh.stats_json,
-                   jh.output_excel_path, jh.output_json_path, jh.output_word_path, jh.output_pdf_path,
-                   u.email AS user_email, u.username AS user_name
+                   jh.output_excel_path, jh.output_json_path, jh.output_word_path, jh.output_pdf_path
             FROM job_history jh
-            JOIN users u ON u.id = jh.user_id
             {type_filter}
             ORDER BY jh.created_at DESC
             LIMIT ?
         """, params) as cur:
             rows = await cur.fetchall()
+    user_labels = await _user_labels_by_id({r["user_id"] for r in rows})
     result = []
     for r in rows:
+        user_email, user_name = user_labels.get(r["user_id"], (None, None))
         params_d = json.loads(r["params_json"] or "{}")
         stats_d  = json.loads(r["stats_json"]  or "{}")
         completed_at = r["completed_at"] or time.time()
@@ -2500,8 +2565,8 @@ async def get_all_activity(limit: int = 200, job_type: str = "") -> list:
             "elapsed_seconds": elapsed,
             "stats":           stats_d,
             "params":          params_d,
-            "user_email":      r["user_email"],
-            "user_name":       r["user_name"],
+            "user_email":      user_email,
+            "user_name":       user_name,
             "has_excel": bool(r["output_excel_path"] and _os.path.exists(r["output_excel_path"])),
             "has_json":  bool(r["output_json_path"]  and _os.path.exists(r["output_json_path"])),
             "has_word":  bool(r["output_word_path"]  and _os.path.exists(r["output_word_path"])),
@@ -2571,6 +2636,10 @@ def init_kb_index() -> None:
         );
         CREATE INDEX IF NOT EXISTS idx_kbidx_module ON kb_tc_index(module);
         CREATE INDEX IF NOT EXISTS idx_kbidx_entry  ON kb_tc_index(kb_entry_id);
+        -- get_full_tc_by_name_sync() looks a hit up by tc_name once per semantic result
+        -- (33 ms -> <0.01 ms at 25k rows); the "newest N" retrievals ORDER BY created_at.
+        CREATE INDEX IF NOT EXISTS idx_kbidx_tc_name ON kb_tc_index(tc_name);
+        CREATE INDEX IF NOT EXISTS idx_kbidx_created ON kb_tc_index(created_at);
     """)
     conn.commit()
     # Safe migration: add feature_tags column (JSON array of taxonomy feature_ids)
@@ -3560,6 +3629,13 @@ async def create_executable_test_definition(project_id: int, tc_entity_id: str, 
     now = time.time()
     async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
         conn.row_factory = aiosqlite.Row
+        # Take the write lock BEFORE reading the prior ACTIVE row. With the default
+        # deferred transaction two concurrent approvals of the same test case both
+        # read the same prior version, then the loser's INSERT of a second ACTIVE
+        # row violated the one-ACTIVE-per-test-case unique index (an IntegrityError
+        # surfaced to the user) or, where that index could not be created, left two
+        # ACTIVE rows. Same BEGIN IMMEDIATE pattern as create_regression_suite_with_lineage.
+        await conn.execute("BEGIN IMMEDIATE")
         prior = await conn.execute(
             "SELECT id, version FROM executable_test_definitions "
             "WHERE project_id=? AND tc_entity_id=? AND status='ACTIVE'",
@@ -3655,10 +3731,13 @@ async def create_webhook_source(source_id: str, project_id: int, provider: str,
     something to silently paper over in one function; flagged in
     docs/DECISIONS.md (ADR-047) as a real, separate finding."""
     now = time.time()
+    # copilot_projects is an IDENTITY-domain table (PostgreSQL once
+    # DATABASE_BACKEND_IDENTITY=postgres); the AUTOMATION connection below can
+    # only see the stale local SQLite copy, which would reject every project
+    # created after the cutover. Check existence through the IDENTITY domain.
+    if not await get_project_by_id(project_id):
+        raise ValueError(f"project_id {project_id} does not exist")
     async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
-        exists = await (await conn.execute("SELECT 1 FROM copilot_projects WHERE id=?", (project_id,))).fetchone()
-        if not exists:
-            raise ValueError(f"project_id {project_id} does not exist")
         cur = await conn.execute(
             "INSERT INTO webhook_sources (source_id, project_id, provider, secret_encrypted, status, created_by, created_at) "
             "VALUES (?, ?, ?, ?, 'active', ?, ?)",
@@ -3675,29 +3754,33 @@ async def get_webhook_source(source_id: str) -> Optional[dict]:
     current secret first, then the previous one if not expired — never
     trusts anything from the request itself for authorization.
 
-    Joins against copilot_projects explicitly rather than relying on the
+    Checks the project's existence explicitly rather than relying on the
     schema's ON DELETE CASCADE: as create_webhook_source's docstring
     explains, FK enforcement isn't actually active on this connection (or
     any other in this module) since the pragma is per-connection and only
-    ever set inside init_db(). Without this join, a deleted project would
-    leave its webhook_sources row still 'active' and still authenticating."""
+    ever set inside init_db(). Without this check, a deleted project would
+    leave its webhook_sources row still 'active' and still authenticating.
+    The check goes through the IDENTITY domain (get_project_by_id) rather
+    than a SQL JOIN: copilot_projects lives in PostgreSQL once
+    DATABASE_BACKEND_IDENTITY=postgres, so a JOIN on this SQLite connection
+    only sees a stale local copy and rejected every post-cutover project."""
     async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
         conn.row_factory = aiosqlite.Row
         cur = await conn.execute(
-            "SELECT ws.* FROM webhook_sources ws "
-            "JOIN copilot_projects p ON p.id = ws.project_id "
-            "WHERE ws.source_id=? AND ws.status='active'", (source_id,)
+            "SELECT * FROM webhook_sources WHERE source_id=? AND status='active'", (source_id,)
         )
         row = await cur.fetchone()
-        if not row:
-            return None
-        d = dict(row)
-        d["secret"] = decrypt_api_key(d["secret_encrypted"])
-        d["previous_secret"] = (
-            decrypt_api_key(d["previous_secret_encrypted"])
-            if d.get("previous_secret_encrypted") else None
-        )
-        return d
+    if not row:
+        return None
+    if not await get_project_by_id(row["project_id"]):
+        return None
+    d = dict(row)
+    d["secret"] = decrypt_api_key(d["secret_encrypted"])
+    d["previous_secret"] = (
+        decrypt_api_key(d["previous_secret_encrypted"])
+        if d.get("previous_secret_encrypted") else None
+    )
+    return d
 
 
 async def rotate_webhook_source_secret(source_id: str, new_secret: str, grace_period_seconds: int) -> bool:
@@ -5581,10 +5664,20 @@ async def save_chat_message(session_id: int, role: str, content: str,
         return {"id": cur.lastrowid, "role": role, "content": content, "payload": payload, "created_at": now}
 
 
-async def update_message_feedback(message_id: int, feedback: str) -> None:
+async def update_message_feedback(message_id: int, feedback: str, user_id: Optional[int] = None) -> bool:
+    """Set thumbs-up/down feedback on a copilot message. With ``user_id``, only a message in one of
+    that user's own chat sessions is updated. Returns whether a row was updated."""
     async with _repo.connection(DatabaseDomain.KNOWLEDGE) as conn:
-        await conn.execute("UPDATE copilot_chat_messages SET feedback=? WHERE id=?", (feedback, message_id))
+        if user_id is None:
+            cur = await conn.execute("UPDATE copilot_chat_messages SET feedback=? WHERE id=?", (feedback, message_id))
+        else:
+            cur = await conn.execute(
+                "UPDATE copilot_chat_messages SET feedback=? WHERE id=? AND session_id IN "
+                "(SELECT id FROM copilot_chat_sessions WHERE user_id=?)",
+                (feedback, message_id, user_id),
+            )
         await conn.commit()
+        return (cur.rowcount or 0) > 0
 
 
 # ── Copilot: knowledge source tracking ───────────────────────────────────────
