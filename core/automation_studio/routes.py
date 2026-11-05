@@ -134,7 +134,66 @@ async def overview(project_id: int, user: dict = Depends(get_current_user)):
         "recommendations": adv["recommendations"][:6], "process_coverage": adv["process_coverage"],
         "runners_online": len(online), "runners": [{"name": w["name"], "kind": w["kind"], "status": w["status"],
                                                     "last_seen_at": w.get("last_seen_at")} for w in workers],
-        "queued": sum(1 for r in runs if r["status"] == "QUEUED" and r["kind"] == "test")}
+        "queued": sum(1 for r in runs if r["status"] == "QUEUED" and r["kind"] == "test"),
+        "running": sum(1 for r in runs if r["status"] == "RUNNING" and r["kind"] == "test"),
+        "attention": _attention(project_id, runs, tests, len(online)),
+        "activity": [{"event": e["event"], "test_id": e["test_id"], "test_key": e["test_key"], "test_name": e["test_name"],
+                      "kind": e["test_kind"], "detail": {k: v for k, v in (e.get("detail") or {}).items()
+                                                         if k in ("version", "note", "action", "format", "state")},
+                      "user_id": e["user_id"], "created_at": e["created_at"]}
+                     for e in store.recent_test_events(project_id, 12)]}
+
+
+def _attention(project_id: int, runs: List[dict], tests: List[dict], runners_online: int) -> List[dict]:
+    """What needs a person, derived only from recorded state (newest first per test)."""
+    out: List[dict] = []
+    latest: Dict[int, dict] = {}
+    for r in runs:                                     # list_runs is newest first
+        if r["kind"] == "test" and r["status"] in store.TERMINAL_RUN_STATES and r["test_id"] not in latest:
+            latest[r["test_id"]] = r
+    names = {t["id"]: t for t in tests}
+    for tid, r in latest.items():
+        t = names.get(tid)
+        if not t or t["state"] == "RETIRED":
+            continue
+        if r["status"] in ("FAILED", "BLOCKED"):
+            out.append({"severity": "high", "kind": "last_run_" + r["status"].lower(),
+                        "title": f"{t['test_key']} {t['name']}: last run {r['status'].replace('_', ' ').lower()}",
+                        "detail": (r.get("verdict_reason") or "")[:200], "area": "runs", "arg": r["id"]})
+        elif r["status"] == "NOT_VERIFIED":
+            out.append({"severity": "medium", "kind": "not_verified",
+                        "title": f"{t['test_key']} {t['name']}: last run verified nothing",
+                        "detail": "Add a verification so a run can pass.", "area": "builder", "arg": tid})
+    queued = sum(1 for r in runs if r["status"] == "QUEUED" and r["kind"] == "test")
+    if queued and not runners_online:
+        out.insert(0, {"severity": "high", "kind": "no_runner", "title": f"{queued} run{'s' if queued != 1 else ''} waiting: no runner is online",
+                       "detail": "Start a QAVA runner or connect the customer agent for this environment.", "area": "environments", "arg": None})
+    heal = store.count("studio_healing", project_id, "status='PROPOSED'")
+    if heal:
+        out.append({"severity": "medium", "kind": "healing", "title": f"{heal} locator healing suggestion{'s' if heal != 1 else ''} to review",
+                    "detail": "Nothing changes until a person accepts a suggestion.", "area": "objects", "arg": None})
+    for e in store.list_environments(project_id):
+        chk = e.get("last_check") or {}
+        if chk.get("status") == "UNREACHABLE" or e.get("status") == "UNREACHABLE":
+            out.append({"severity": "high", "kind": "env_unreachable", "title": f"Environment {e['name']} did not answer its last check",
+                        "detail": (chk.get("note") or "")[:160], "area": "environments", "arg": None})
+    rank = {"high": 0, "medium": 1, "low": 2}
+    return sorted(out, key=lambda x: rank.get(x["severity"], 3))[:20]
+
+
+@router.get(_P + "/pulse")
+async def pulse(project_id: int, user: dict = Depends(get_current_user)):
+    """Small, frequent status for the Studio header: runners, active runs, badges."""
+    await _project(project_id, user)
+    now = time.time()
+    online = [w for w in store.list_workers(project_id) if w.get("last_seen_at") and now - w["last_seen_at"] < 30]
+    runs = store.list_runs(project_id, limit=400, top_level_only=False)
+    tests = store.list_tests(project_id, kind="test")
+    return {"runners_online": len(online), "runner_names": [w["name"] for w in online],
+            "active_runs": sum(1 for r in runs if r["status"] == "RUNNING" and r["kind"] == "test"),
+            "queued": sum(1 for r in runs if r["status"] == "QUEUED" and r["kind"] == "test"),
+            "open_healing": store.count("studio_healing", project_id, "status='PROPOSED'"),
+            "attention": len(_attention(project_id, runs, tests, len(online)))}
 
 
 # ── environments ─────────────────────────────────────────────────────────────
@@ -368,8 +427,12 @@ async def list_tests(project_id: int, kind: str = "test", q: str = "", state: st
             last[r["test_id"]] = {"id": r["id"], "status": r["status"], "finished_at": r["finished_at"]}
     for t in rows:
         t["last_run"] = last.get(t["id"])
-    folders = sorted({t["folder"] for t in store.list_tests(project_id, kind or None) if t["folder"]})
-    return {"tests": rows, "folders": folders}
+        if t["kind"] == "component":
+            t["used_by_count"] = len(store.tests_using_component(project_id, t["id"]))
+    every = store.list_tests(project_id, kind or None)
+    folders = sorted({t["folder"] for t in every if t["folder"]})
+    counts = {f: sum(1 for t in every if t["folder"] == f and not (t["is_system"] and t["kind"] == "test")) for f in folders}
+    return {"tests": rows, "folders": folders, "folder_counts": counts, "total": sum(1 for t in every if not (t["is_system"] and t["kind"] == "test"))}
 
 
 @router.post(_P + "/tests", status_code=201)
@@ -1035,7 +1098,23 @@ async def reports(project_id: int, days: int = 30, user: dict = Depends(get_curr
         if c:
             causes[c] = causes.get(c, 0) + 1
     durations = [(r["finished_at"] - r["started_at"]) for r in runs if r.get("started_at") and r.get("finished_at")]
-    return {"days": days, "total_runs": len(runs),
+    # trend: daily buckets up to 31 days, weekly beyond (so the chart stays readable)
+    span = max(1, min(days, 365))
+    bucket = 86400 if span <= 31 else 7 * 86400
+    n = int((span * 86400) // bucket)
+    now = time.time()
+    trend = []
+    for i in range(n - 1, -1, -1):
+        lo, hi = now - (i + 1) * bucket, now - i * bucket
+        b = [r for r in runs if lo <= (r["finished_at"] or 0) < hi]
+        trend.append({"start": lo, "label": time.strftime("%m-%d", time.localtime(hi if bucket == 86400 else lo)),
+                      "runs": len(b), **{s: sum(1 for r in b if r["status"] == s) for s in store.TERMINAL_RUN_STATES}})
+    by_browser: Dict[str, Dict[str, int]] = {}
+    for r in runs:
+        by_browser.setdefault(r.get("browser") or "chromium", {}).setdefault(r["status"], 0)
+        by_browser[r.get("browser") or "chromium"][r["status"]] += 1
+    return {"days": days, "total_runs": len(runs), "trend": trend, "bucket": "day" if bucket == 86400 else "week",
+            "by_browser": by_browser,
             "status_counts": {s: sum(1 for r in runs if r["status"] == s) for s in store.TERMINAL_RUN_STATES},
             "fixture_runs": sum(1 for r in runs if r.get("is_fixture_environment")),
             "per_test": per_test, "by_application": by_app, "failure_causes": causes,

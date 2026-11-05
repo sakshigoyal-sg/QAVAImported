@@ -1,62 +1,94 @@
-# Automation Studio — completion mandate progress record
+# Automation Studio — progress record
 
-Baseline: branch `feature/automation-studio`, commit `e85bae2` (same commit as `origin/develop` and
-`origin/develop-demo-reconcile`). Working tree clean at start. No commit/push authorised.
+Two briefs are tracked here: the **Completion Mandate** (six workstreams) and the later
+**Enterprise UI/UX Polish** brief.
+
+Branch `feature/automation-studio`. Pushed so far:
+
+- `e85bae2`: core.
+- `25f6c81`: WS1–WS3 and part of WS4.
+
+`develop` has since received `316cc4b` and `7c3f0dc` from another workstream. Nothing after
+`7c3f0dc` is committed. Every commit or push needs explicit approval.
+
+## Completion Mandate
 
 | WS | Title | Status |
 |----|-------|--------|
-| 1 | Studio UI and functional validation | **done** |
-| 2 | QAVA Recorder extension | **done** |
-| 3 | Customer-hosted execution agent | in progress |
-| 4 | Browser compat, security tests, legacy migration | not started |
-| 5 | Documentation | not started |
+| 1 | Studio UI and functional validation | **done** (in 25f6c81) |
+| 2 | QAVA Recorder extension | **done** (in 25f6c81) |
+| 3 | Customer-hosted execution agent | **done** (in 25f6c81) |
+| 4 | Browser compat, security tests, legacy migration | **mostly done**: see below |
+| 5 | Documentation (09 capability matrix, 10 Opkey mapping, 11 Fusion guide, 12 test report, 13 agent guide) | not started |
 | 6 | Final validation and report | not started |
 
-## WS1 — done
-- All 13 areas walked in a real browser; no script errors.
-- New `tests/test_automation_studio_ui.py` (3 tests, real Chromium through the SPA):
-  - full authoring journey: environment, data set, secret, object, Flow Builder drag and drop / decision / loop / reorder / save / reopen / versions / approve, run, suite, reports, governance, 375 px;
-  - permissions (analyst, viewer, non-member org admin);
-  - error states.
-- Defects fixed:
-  - horizontal page scroll at 375 px on Data, Environments, Governance, Reports and others (bare `1fr` grid tracks, unwrapped wide tables);
-  - Flow Builder canvas squeezed on 1440 px, so decision branches were clipped (now slimmer side panels plus a container query that stacks branches);
-  - the "Changes business data" checkbox wrapped (`label.st-row` no-wrap).
-- Screenshots: `docs/architecture/automation-studio/screenshots/` (26).
+**WS4, done:**
 
-## WS2 — done
-- `extension/qava-recorder/` (MV3):
-  - side panel, optional host permissions, memory-only session token;
-  - capture with redaction at source, Add check picker and highlight;
-  - IndexedDB outbox, serialized sequence numbers;
-  - step editing (description, action, value, match, mutating, locators, reorder, remove);
-  - pause/resume, stop & save. No playback.
-- Server:
-  - recording-time step ids `r<seq>`;
-  - session edits (`edits_json`, `paused` columns, additive migration);
-  - token endpoints `GET /api/studio/recorder/steps`, `PUT /edits`, `POST /pause`, `POST /finish`;
-  - name-based secret redaction on ingest;
-  - author permission rechecked on every recorder call.
-- Bug found by tests and fixed: the order merge read the list while it was being sorted.
-- Bug found by tests and fixed: the panel redrew every poll under the pointer.
-- `tests/test_automation_studio_recorder.py` (5 tests) includes a real-extension e2e: record → edit in panel → save → run PASSED.
+- Browser runs:
+  - Chromium, WebKit, installed Edge and installed Chrome pass.
+  - Firefox is blocked by the workstation OS (`spawn EPERM`). It is reported, not worked around.
+- Legacy-path revocation tests.
+- Cross-project isolation and post-revocation tests.
+- Foreign-reference refusal.
+- Legacy importer (`migration.py`) with its tests.
 
-## Tests executed (this mandate)
-- `test_automation_studio_ui.py` 3/3, `test_automation_studio_recorder.py` 5/5.
-- `test_automation_studio_engine.py` + `test_automation_studio_e2e.py` 25/25 (re-run after recorder changes).
+**WS4, remaining:**
+
+- Functional tests still missing:
+  - CSV import, parameterise, variants, extract-component;
+  - schedules firing, regression-pack creation;
+  - retention purge, members add and remove;
+  - re-run;
+  - AI discovery with a mocked model;
+  - hover, URL / count / hidden / enabled checks, variables, generated values, times-loop.
+- Full-suite regression run, done cleanly. The first attempt ran from 21:35 into the next morning with stale code, and was stopped. See "Data incident" below.
+
+## Enterprise UI/UX Polish
+
+**Status: implemented and validated.** Report:
+[`14-ui-ux-polish-report.md`](14-ui-ux-polish-report.md).
+
+| Step | Status |
+|---|---|
+| 1 Inspect, list gaps | done |
+| 2 Design system (`static/studio.css`, Studio-scoped tokens) | done |
+| 3 Shell: grouped and collapsible rail, compact header, project sync, user menu, badges | done |
+| 4 All 13 screens and Flow Builder | done |
+| 5 Cross-screen journeys (empty-state actions, alerts that lead somewhere, Record → Builder → Run) | done |
+| 6 Responsive and functional validation | done (see report) |
+| 7 Screenshots and report | done: `screenshots/ui-polish/{before,after}/` |
+
+## Data incident (2026-11-05), resolved
+
+My full-suite run started on 11-04 at 21:35. It still had the **old** version of
+`tests/test_impact_job_authorization.py` and `tests/test_impact_scope_provenance.py` loaded.
+The fix for those two tests arrived in `316cc4b` while the run was still going.
+
+At 10:42 on 11-05 those old tests wrote 16 stub `kb_*_All_26C.json` files into the real
+`knowledge_base/impact_analysis/` and rewrote `data/project_presentation/1.json`.
+
+Resolution:
+
+1. The stale run was stopped.
+2. All 16 files were verified as test stubs and moved, not deleted, to the session scratchpad (`leaked_kb_quarantine/`).
+3. `1.json` was restored from git. The tree is clean.
+4. The demo server script now disables the copilot ingestion scheduler, so a long-running demo cannot write to the real `chroma_db/` or `knowledge_base/`.
 
 ## Known blockers
-- No live Oracle Fusion DEV/TEST pod: all execution is against the local fixture app.
-- Branded Chrome/Edge no longer accept `--load-extension`, so the automated extension test uses Playwright Chromium; Edge/Chrome install is manual or by policy.
 
-## Files changed in this mandate
-- `static/studio.css`, `static/pages/studio.js`, `static/index.html` (cache version)
-- `core/automation_studio/normalizer.py`, `store.py`, `routes.py`
-- new: `extension/qava-recorder/*`, `tests/test_automation_studio_ui.py`, `tests/test_automation_studio_recorder.py`,
-  `docs/architecture/automation-studio/PROGRESS.md`, `docs/architecture/automation-studio/screenshots/*`
+- No live Oracle Fusion DEV/TEST pod: all execution is against the local fixture app.
+- Branded Chrome and Edge refuse `--load-extension`, so the automated extension test uses Playwright Chromium.
+- Firefox cannot start on this workstation (OS policy).
 
 ## Continuation
-- Demo server: `scratchpad/run_studio_demo.py` (isolated temp DB, QAVA on :8010, fixture on :8766, embedded worker).
-- Seed the demo with `scratchpad/seed_demo.py`.
-- Screenshots: `scratchpad/shots.py <outdir>`.
-- Next action: WS3, `core/automation_studio/agent_cli.py`.
+
+- **Demo server:** `scratchpad/run_studio_demo.py`. It uses an isolated temp DB, QAVA on :8010, the fixture app on :8766, the embedded worker, and has the ingestion scheduler disabled.
+- **Screenshot scripts:**
+  - `scratchpad/shots.py <outdir>`: every screen.
+  - `scratchpad/shot_states.py <outdir>`: key interaction states.
+  - `scratchpad/shot1.py <area> <png> [width] [arg]`: one screen.
+- **Next action:**
+  1. Finish the remaining WS4 tests.
+  2. Run the full suite again, without leaving it running overnight.
+  3. WS5 docs 09–13.
+  4. WS6 report.
