@@ -93,7 +93,10 @@ async def test_agent_executes_with_credentials_that_never_leave_it(qava, fixture
     assert await asyncio.to_thread(worker.work_once, "qava-runner") is None
     agent = Agent(qava, reg["token"], name="acme-dc1", work_dir=str(tmp_path),
                   env=dict(LOOP, **{f"QAVA_ENV_PASSWORD_{env['id']}": "Fixture-Pass-1"}))
-    hello = await asyncio.to_thread(agent.heartbeat)
+    # the agent's start-up (run_forever / --once): a real browser self-test first
+    health = await asyncio.to_thread(agent.ensure_health)
+    assert health["ok"] is True and health["browser"] == "chromium", health
+    hello = await asyncio.to_thread(agent.heartbeat, agent._status())
     assert [e["id"] for e in hello["environments"]] == [env["id"]]
     status = await asyncio.to_thread(agent.run_once)
     assert status == "PASSED", [(s["path"], s["status"], s["message"]) for s in store.list_run_steps(proj["id"], run["id"])]
@@ -110,6 +113,7 @@ async def test_agent_executes_with_credentials_that_never_leave_it(qava, fixture
         assert "acme-dc1" in logs and "FIXTURE" in logs
         w = next(x for x in c.get(P + "/workers").json()["workers"] if x["name"] == "acme-dc1")
         assert w["online"] and w["capabilities"]["reported"]["version"] == "1.0.0"
+        assert w["state"] in ("ONLINE", "BUSY") and w["health"]["ok"] is True
         assert w["capabilities"]["environment_ids"] == [env["id"]]
         # the claim payload of an agent_local environment carries no password or secret
         run2 = c.post(P + f"/tests/{t['id']}/run", json={"environment_id": env["id"]}).json()["run"]

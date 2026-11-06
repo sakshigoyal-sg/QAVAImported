@@ -52,6 +52,7 @@ from urllib.parse import urlparse
 import httpx
 
 from core.automation_studio.engine import Engine, EngineContext
+from core.automation_studio.playwright_driver import browser_self_test
 
 AGENT_VERSION = "1.0.0"
 logger = logging.getLogger("qava.agent")
@@ -84,7 +85,8 @@ def _check_url(url: str, env: Dict[str, str]) -> str:
 class Agent:
     def __init__(self, url: str, token: str, *, name: str = "", work_dir: Optional[str] = None,
                  transport: Optional[httpx.BaseTransport] = None, driver_factory: Optional[Callable[..., Any]] = None,
-                 env: Optional[Dict[str, str]] = None, headless: bool = True):
+                 env: Optional[Dict[str, str]] = None, headless: bool = True,
+                 self_test: Optional[Callable[[], dict]] = None):
         if not token or not token.startswith("qwa_"):
             raise AgentConfigError("QAVA_AGENT_TOKEN is missing or is not an agent token (it starts with qwa_)")
         self.env = env if env is not None else dict(os.environ)
@@ -97,6 +99,10 @@ class Agent:
         self.work_dir = Path(work_dir or self.env.get("QAVA_AGENT_WORK_DIR") or tempfile.gettempdir()) / "qava-agent"
         self.driver_factory = driver_factory or self._playwright_factory
         self.headless = headless
+        # Real browser launch/close on this machine; reported to QAVA as the
+        # agent's health. An agent whose self-test fails takes no runs.
+        self.self_test = self_test or (lambda: browser_self_test(headless=self.headless))
+        self.health: Optional[dict] = None
         self.stop = threading.Event()
         self.current_run: Optional[int] = None
 
@@ -115,17 +121,48 @@ class Agent:
         raise ConnectionError(f"QAVA could not be reached ({type(last).__name__})")
 
     def heartbeat(self, status: str = "IDLE") -> dict:
+        caps = {"version": AGENT_VERSION, "hostname": socket.gethostname(), "platform": platform.platform(),
+                "python": platform.python_version(), "browsers": self._browsers(), "concurrency": 1}
+        if self.health is not None:
+            caps["health"] = self.health
         r = self._post("/api/studio/agent/heartbeat", json={
-            "status": status, "current_run_id": self.current_run,
-            "capabilities": {"version": AGENT_VERSION, "hostname": socket.gethostname(), "platform": platform.platform(),
-                             "python": platform.python_version(), "browsers": self._browsers(), "concurrency": 1}})
+            "status": status, "current_run_id": self.current_run, "capabilities": caps})
         if r.status_code == 401:
             raise AgentConfigError("QAVA rejected the agent token (unknown or revoked)")
         r.raise_for_status()
         return r.json()
 
-    @staticmethod
-    def _browsers() -> List[str]:
+    def ensure_health(self, force: bool = False) -> dict:
+        """Run the browser self-test at start, when QAVA asks, and every 60 s while failing."""
+        h = self.health
+        if force or h is None or (not h.get("ok") and time.time() - (h.get("checked_at") or 0) > 60):
+            # a re-check can take longer than QAVA's offline threshold: keep reporting in meanwhile
+            done = threading.Event()
+
+            def _alive():
+                while h is not None and not done.wait(10):
+                    try:
+                        self.heartbeat(self._status())
+                    except Exception:
+                        pass
+            threading.Thread(target=_alive, daemon=True).start()
+            try:
+                self.health = self.self_test()
+            finally:
+                done.set()
+            if self.health.get("ok"):
+                logger.info("browser self-test passed: %s %s", self.health.get("browser"), self.health.get("version"))
+            else:
+                logger.error("browser self-test FAILED: %s", self.health.get("error"))
+        return self.health
+
+    def _status(self) -> str:
+        return "IDLE" if (self.health or {}).get("ok") else "ERROR"
+
+    def _browsers(self) -> List[str]:
+        installed = (self.health or {}).get("installed")
+        if isinstance(installed, dict):
+            return [k for k, v in installed.items() if v]
         out = ["chromium", "firefox", "webkit"]
         if shutil.which("msedge") or Path(r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe").exists():
             out.append("msedge")
@@ -295,14 +332,21 @@ class Agent:
 
     # ── loop ────────────────────────────────────────────────────────────────
     def run_forever(self, poll: float = 5.0) -> None:
-        hello = self.heartbeat()
+        self.ensure_health()
+        hello = self.heartbeat(self._status())
         logger.info("QAVA agent %s connected to %s as '%s' (project %s); environments: %s", AGENT_VERSION, self.url,
                     hello["worker"]["name"], hello["worker"]["project_id"],
                     ", ".join(f"{e['name']} ({e['tier']})" for e in hello["environments"]) or "none assigned yet")
         backoff = poll
         while not self.stop.is_set():
             try:
-                self.heartbeat("IDLE")
+                hb = self.heartbeat(self._status())
+                self.ensure_health(force=bool(hb.get("health_check_requested")))
+                if hb.get("health_check_requested"):
+                    self.heartbeat(self._status())
+                if not self.health.get("ok"):
+                    self.stop.wait(poll)
+                    continue
                 status = self.run_once()
                 backoff = poll
                 if status is not None:
@@ -339,7 +383,11 @@ def main(argv: Optional[List[str]] = None) -> int:
         signal.signal(signal.SIGTERM, lambda *a: agent.stop.set())
     try:
         if args.once:
-            agent.heartbeat()
+            health = agent.ensure_health()
+            agent.heartbeat(agent._status())
+            if not health.get("ok"):
+                print(f"qava-agent: browser self-test failed: {health.get('error')}", file=sys.stderr)
+                return 4
             st = agent.run_once()
             print(st or "no run waiting")
             return 0

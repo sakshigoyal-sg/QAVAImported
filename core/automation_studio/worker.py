@@ -28,6 +28,7 @@ from typing import Callable, Optional
 
 from core.automation_studio import adapters, agents, service, store
 from core.automation_studio.engine import Engine, EngineContext
+from core.automation_studio.playwright_driver import browser_self_test
 
 logger = logging.getLogger(__name__)
 LEASE_SECONDS = 90
@@ -96,6 +97,9 @@ def execute_run(run: dict, worker_id: str, driver_factory=None) -> str:
     env = store.get_environment(pid, run["environment_id"]) if run.get("environment_id") else None
     if not test or not ver or not env:
         store.finish_run(rid, "BLOCKED", "The test, version or environment no longer exists", {})
+        return "BLOCKED"
+    if env.get("enabled") is False:
+        store.finish_run(rid, "BLOCKED", f"The environment '{env['name']}' was deactivated after this run was queued", {})
         return "BLOCKED"
     defn = ver["definition"] or {}
     ad = adapters.get(env["application_type"])
@@ -222,22 +226,60 @@ def work_once(worker_id: str, providers=("local",), driver_factory=None, project
     return execute_run(run, worker_id, driver_factory)
 
 
-def run_forever(name: str, concurrency: int = 1, poll: float = 2.0, stop: Optional[threading.Event] = None) -> None:
+SELF_TEST_RETRY_SECONDS = 60
+
+
+def _self_test(worker_rec_id: int, self_test: Callable[[], dict]) -> dict:
+    # a cold browser launch can take longer than the offline threshold: keep the
+    # runner's heartbeat alive while it runs (its state does not change)
+    done = threading.Event()
+
+    def _alive():
+        while not done.wait(5):
+            store.touch_worker_seen(worker_rec_id)
+    threading.Thread(target=_alive, daemon=True).start()
+    try:
+        health = self_test()
+    finally:
+        done.set()
+    store.set_worker_health(worker_rec_id, health)
+    store.touch_worker(worker_rec_id, "IDLE" if health.get("ok") else "ERROR")
+    if health.get("ok"):
+        logger.info("Studio runner self-test passed: %s %s in %s ms", health.get("browser"), health.get("version"),
+                    health.get("launch_ms"))
+    else:
+        logger.warning("Studio runner self-test FAILED: %s", health.get("error"))
+    return health
+
+
+def run_forever(name: str, concurrency: int = 1, poll: float = 2.0, stop: Optional[threading.Event] = None,
+                self_test: Optional[Callable[[], dict]] = None) -> None:
     worker_id = f"{name}@{socket.gethostname()}"
     stop = stop or threading.Event()
-    rec = store.upsert_local_worker(worker_id, {"browsers": ["chromium", "firefox", "webkit"], "concurrency": concurrency,
+    self_test = self_test or browser_self_test
+    rec = store.upsert_local_worker(worker_id, {"browsers": [], "concurrency": concurrency,
                                                 "applications": [k for k, a in adapters.ADAPTERS.items()
                                                                  if a.runtime == "playwright"]})
     logger.info("Studio worker %s started (concurrency %s)", worker_id, concurrency)
+    # A runner that cannot start a browser is in ERROR and claims nothing; it
+    # retries the self-test every SELF_TEST_RETRY_SECONDS and on request.
+    health = _self_test(rec["id"], self_test)
     pool = ThreadPoolExecutor(max_workers=concurrency)
     active = set()
     last_sched = 0.0
     while not stop.is_set():
         try:
+            active = {f for f in active if not f.done()}
+            if not active and (store.worker_health_requested(rec["id"]) or
+                               (not health.get("ok") and time.time() - health["checked_at"] > SELF_TEST_RETRY_SECONDS)):
+                health = _self_test(rec["id"], self_test)
+            if not health.get("ok"):
+                store.touch_worker(rec["id"], "ERROR")
+                stop.wait(poll)
+                continue
             if time.time() - last_sched > 30:
                 service.run_due_schedules()
                 last_sched = time.time()
-            active = {f for f in active if not f.done()}
             store.touch_worker(rec["id"], "BUSY" if active else "IDLE")
             if len(active) < concurrency:
                 store.expire_stale_leases()
@@ -249,6 +291,10 @@ def run_forever(name: str, concurrency: int = 1, poll: float = 2.0, stop: Option
             logger.exception("worker loop error")
         stop.wait(poll)
     pool.shutdown(wait=True)
+    try:
+        store.touch_worker(rec["id"], "STOPPED")
+    except Exception:
+        pass
 
 
 def start_embedded(stop: threading.Event) -> threading.Thread:

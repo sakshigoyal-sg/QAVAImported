@@ -115,6 +115,122 @@ checks two cases:
 - **Non-member account:** clicks nine modules, then asserts that "No projects yet" stays on screen and that no `/api/studio/projects/` request is sent.
 - **Click during a slow project-list load:** opens Execution Centre with no 4xx response.
 
+## Phase 1 (2026-11-06): environment management and Playwright runner
+
+I reused rather than duplicated: the environment store and encrypted password, the one engine and
+`PlaywrightDriver`, `worker.py` and `agent_cli.py`, the step model, evidence, and the Execution Centre.
+
+### Environments
+
+- **Activate/deactivate:**
+  - New `enabled` column (additive migration) and `PUT /environments/{id}/state`.
+  - Run preflight, recording start and run claim (QAVA runner and agent) all refuse a deactivated environment.
+- **Removal:**
+  - `DELETE` returns 409, naming what blocks it: queued or running runs, suites, enabled schedules, open recordings, assigned agents.
+  - `GET /environments/{id}/dependencies` returns the same list.
+- **Read:** `GET /environments/{id}`.
+- **Connection check:** it reports a `category` and `reason`:
+  - connection failures are classified from the exception chain (Windows' "All connection attempts failed" hides the cause);
+  - it detects sign-in: 401/403 → `required`, a password field → `form`;
+  - it follows redirects only to approved HTTPS hosts.
+- **Authentication** stays the sign-in check, which is a real browser run.
+
+### Runner health
+
+- `playwright_driver.browser_self_test()` launches the browser, renders a page, runs script in it, closes it, and reports the installed engines.
+- **QAVA runner** (`worker.run_forever`):
+  - runs the self-test at start, on request (`POST /workers/{id}/health-check`), and every 60 s while failing;
+  - claims nothing while its self-test fails;
+  - reports STOPPED on exit.
+- **Customer agent** (`agent_cli`): does the same and reports `capabilities.health`. The server refuses work to an agent whose self-test failed.
+- **States:** `routes.runner_state()` gives STARTING, ONLINE, BUSY, OFFLINE and ERROR.
+  - It is used by the header pulse, overview, run list and Environments.
+  - A runner is ONLINE only after its own self-test passed.
+  - **Fixed:** the runner used to read "online" as soon as it registered.
+- The installed-browser list now comes from the self-test (it was hard-coded).
+- There is an attention item for a runner in ERROR.
+
+### Run diagnostics
+
+`PlaywrightDriver._goto()` turns `net::ERR_*` into BLOCKED "Connection problem: …" (RCA category `CONNECTION`), kept apart from sign-in problems.
+
+### UI (Environments)
+
+- active/deactivated chip and Activate/Deactivate;
+- "Check connection" with the reason, timing and sign-in hint;
+- Remove shows the blocking reason;
+- runner table with State and "Browser check" result, and a "Check browser" button that refreshes until the runner reports;
+- deactivated environments are left out of the run, suite, schedule and record pickers.
+
+### Tests
+
+`tests/test_automation_studio_env_runner.py`:
+
+- environment lifecycle and dependencies;
+- connection classification (REFUSED, DNS, 401, 500, form);
+- real-Chromium runner online → on-request re-check → end-to-end run (sign-in, navigate, wait, fill, select, click, verify visible, verify text, screenshot) PASSED with JPEG evidence, Execution Centre row and report;
+- a wrong expectation FAILS with the rest NOT_RUN;
+- an unreachable app is BLOCKED as CONNECTION;
+- a runner in ERROR claims nothing and recovers;
+- an agent with a failed self-test is refused work.
+
+## Phase 2 (2026-11-06): Record & Create, Test Repository, Flow Builder
+
+### Reused
+
+These were already built and tested, so I left them alone:
+
+- the QAVA Recorder (MV3 extension) and the recorder token API;
+- the normalizer: canonical `qava.flow/1`, the Fusion list-of-values fold, passwords stored as secret references, and objects created on save;
+- the extension's edit model;
+- versions and compare;
+- duplicate, extract-component and parameterise;
+- the React Flow canvas with its palette, inspector, stages, decisions, loops, try blocks, components, data sets, variables and parameters;
+- validation, undo/redo, save and reopen;
+- the Object Repository with versions and fragility scoring;
+- one engine and driver, plus evidence and the Execution Centre.
+
+### Added
+
+**Studio-side recording preview edits**
+
+- `PUT /recorder/sessions/{id}/edits` uses the extension's edit document.
+- The Record & Create live view shows ↑ ↓ ✎ ✕ on each captured step.
+- The ✎ dialog edits the description, the value or expected value, the match mode and the changes-data flag. A secret field cannot get a typed value.
+
+**Unidentified and weak elements**
+
+- Elements are flagged in the preview as "not identified" or "weak locator", with a warning naming the step.
+- Nothing is guessed at run time: a locator that matches nothing FAILS the step as NOT_FOUND, and the rest of the run is NOT_RUN.
+
+**Repository**
+
+- sorting (UI select and the `sort` / `order` parameters);
+- guarded soft delete (`deleted_at`). A test with history, an approval or dependants returns 409, and the user is told to retire it instead;
+- the test detail lists the suites it belongs to, its recent runs and any delete blockers. The Flow Builder's test overview shows the suites and recent runs, with links to each run;
+- More… › Delete in the Flow Builder.
+
+**Object Repository**
+
+- "Save to Object Repository" on a step's inline locators replaces them with an `object_id`.
+- `POST /objects` reuses an identical stored object instead of duplicating it.
+
+### Tests
+
+`tests/test_automation_studio_authoring.py` covers:
+
+- **The full journey:**
+  - real extension recording in the fixture app (sign in, navigator, list-of-values supplier, amount, business unit, Submit, OK);
+  - the Studio preview: remove OK, reorder down and back up, describe Submit as changing data;
+  - Stop & save, then repository search and sort, then open in the Flow Builder;
+  - add Verify text and promote its locator to an object;
+  - save v2, reopen, then ▶ Run on the Playwright runtime;
+  - a PASSED run with the check's actual value, JPEG evidence, and the Execution Centre page showing steps and screenshots;
+  - the repository showing the run and refusing deletion.
+- versions, sort, folders and duplicate; delete blocked by run, suite, approval and system component; the delete permission roles (viewer 403, other project 404, analyst allowed); history kept and keys never reused;
+- preview edits, an unidentified element, bad edits, the author requirement, and a closed session;
+- an invalid repository locator (FAILED NOT_FOUND, rest NOT_RUN), and a wrong expectation (FAILED with the real actual value, screenshot kept, the data-changing Submit run once).
+
 ## Known blockers
 
 - No live Oracle Fusion DEV/TEST pod: all execution is against the local fixture app.

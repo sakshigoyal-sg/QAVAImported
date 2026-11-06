@@ -196,12 +196,12 @@ label.st-row { flex-wrap: nowrap; align-items: flex-start; } label.st-row > inpu
 .st-chip { display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 600; line-height: 1; padding: 4px 8px; border-radius: 99px; background: #eef0f3; color: #4b4f5c; white-space: nowrap; vertical-align: middle; }
 .st-chip::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: .75; }
 .st-chip.plain::before, .st-chip.fixture::before { display: none; }
-.st-chip.PASSED, .st-chip.APPROVED, .st-chip.STABLE, .st-chip.IMPLEMENTED_TESTED, .st-chip.REACHABLE, .st-chip.ok, .st-chip.FINISHED, .st-chip.ACCEPTED { background: var(--st-ok-50); color: #146c35; }
-.st-chip.FAILED, .st-chip.FRAGILE, .st-chip.BROKEN, .st-chip.UNREACHABLE, .st-chip.REJECTED, .st-chip.bad, .st-chip.REVOKED { background: var(--st-bad-50); color: #a91b1b; }
-.st-chip.NOT_VERIFIED, .st-chip.NEEDS_REVIEW, .st-chip.WATCH, .st-chip.AWAITING_LIVE_VALIDATION, .st-chip.IN_REVIEW, .st-chip.warn, .st-chip.PROPOSED, .st-chip.PAUSED, .st-chip.WAITING_FOR_EXTENSION { background: var(--st-warn-50); color: #92400e; }
+.st-chip.PASSED, .st-chip.APPROVED, .st-chip.STABLE, .st-chip.IMPLEMENTED_TESTED, .st-chip.REACHABLE, .st-chip.ONLINE, .st-chip.ACTIVE, .st-chip.ok, .st-chip.FINISHED, .st-chip.ACCEPTED { background: var(--st-ok-50); color: #146c35; }
+.st-chip.FAILED, .st-chip.FRAGILE, .st-chip.BROKEN, .st-chip.UNREACHABLE, .st-chip.ERROR, .st-chip.REJECTED, .st-chip.bad, .st-chip.REVOKED { background: var(--st-bad-50); color: #a91b1b; }
+.st-chip.NOT_VERIFIED, .st-chip.STARTING, .st-chip.NEEDS_REVIEW, .st-chip.WATCH, .st-chip.AWAITING_LIVE_VALIDATION, .st-chip.IN_REVIEW, .st-chip.warn, .st-chip.PROPOSED, .st-chip.PAUSED, .st-chip.WAITING_FOR_EXTENSION { background: var(--st-warn-50); color: #92400e; }
 .st-chip.BLOCKED, .st-chip.SEPARATE_RUNTIME { background: var(--st-orange-50); color: #9a3412; }
-.st-chip.RUNNING, .st-chip.RECORDING, .st-chip.info { background: var(--st-info-50); color: #1d4ed8; } .st-chip.QUEUED { background: var(--st-violet-50); color: #5b21b6; }
-.st-chip.NOT_RUN, .st-chip.SKIPPED, .st-chip.CANCELLED, .st-chip.RETIRED, .st-chip.DRAFT, .st-chip.NOT_CHECKED, .st-chip.DONE, .st-chip.NOT_SUPPORTED, .st-chip.DISCARDED, .st-chip.HUMAN_AUTHORED { background: #f0f1f4; color: #565a66; }
+.st-chip.RUNNING, .st-chip.RECORDING, .st-chip.BUSY, .st-chip.info { background: var(--st-info-50); color: #1d4ed8; } .st-chip.QUEUED { background: var(--st-violet-50); color: #5b21b6; }
+.st-chip.NOT_RUN, .st-chip.SKIPPED, .st-chip.CANCELLED, .st-chip.RETIRED, .st-chip.DRAFT, .st-chip.NOT_CHECKED, .st-chip.OFFLINE, .st-chip.DEACTIVATED, .st-chip.DONE, .st-chip.NOT_SUPPORTED, .st-chip.DISCARDED, .st-chip.HUMAN_AUTHORED { background: #f0f1f4; color: #565a66; }
 .st-chip.fixture { background: #fff6ed; color: #9a3412; border: 1px dashed #f8b07a; padding: 3px 7px; }
 .st-chip.tier-PROD { background: var(--st-bad-50); color: #a91b1b; } .st-chip.tier-UAT { background: var(--st-violet-50); color: #5b21b6; }
 .st-chip.tier-TEST { background: var(--st-info-50); color: #1d4ed8; } .st-chip.tier-DEV, .st-chip.tier-SANDBOX { background: #eef6f6; color: #0f6a63; }
@@ -441,3 +441,11 @@ label.st-row { flex-wrap: nowrap; align-items: flex-start; } label.st-row > inpu
 .st-chart { width: 100%; height: auto; display: block; overflow: visible; }
 .st-chart text { font-family: inherit; }
 @media print { .st-rail, .st-context, .st-msg { display: none !important; } .st-shell { display: block; } }
+/* Environments: a deactivated environment stays visible but reads as switched off */
+.st-card.st-env-off { opacity: .72; border-style: dashed; }
+.st-conn { margin-top: 4px; font-size: 12.5px; color: var(--st-text-2); }
+.st-conn b { color: var(--st-text); font-weight: 600; }
+.st-dot.bad { background: var(--st-bad, #dc2626); box-shadow: 0 0 0 3px rgba(220,38,38,.16); }
+.st-msg.warn { background: #fffaeb; color: #7a3d06; border-color: #f6d58a; }
+.st-steps-live li .st-rec-ctl { display: inline-flex; gap: 2px; margin-left: 6px; flex: none; }
+.st-rec-ctl .st-btn.sm { padding: 2px 7px; min-height: 0; }

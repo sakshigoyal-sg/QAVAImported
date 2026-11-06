@@ -114,6 +114,8 @@ def preflight(project_id: int, test: dict, version: int, env: dict) -> List[str]
         problems.append("The environment has no approved hosts")
     if env.get("tier") == "PROD":
         problems.append("Automated runs against a PROD environment are not allowed")
+    if env.get("enabled") is False:
+        problems.append(f"The environment '{env.get('name', '')}' is deactivated; activate it in Environments to run here")
     from core.automation_studio.model import referenced_secrets
     known = {s["name"] for s in store.list_secrets(project_id)}
     for name in referenced_secrets(defn):

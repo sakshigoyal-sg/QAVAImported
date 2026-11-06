@@ -54,7 +54,10 @@ const ST_STATUS_TEXT = {
   NOT_CHECKED: 'Not checked', REACHABLE: 'Reachable', UNREACHABLE: 'Unreachable', STABLE: 'Stable', WATCH: 'Watch',
   FRAGILE: 'Fragile', BROKEN: 'Broken', WAITING_FOR_EXTENSION: 'Waiting for extension', RECORDING: 'Recording',
   FINISHED: 'Saved', DISCARDED: 'Discarded', REVOKED: 'Revoked', PAUSED: 'Paused',
+  STARTING: 'Starting', ONLINE: 'Online', BUSY: 'Busy', OFFLINE: 'Offline', ERROR: 'Error', ACTIVE: 'Active', DEACTIVATED: 'Deactivated',
 };
+// Usable for a new recording or run: active and never PROD (the server enforces both too).
+function stUsableEnvs() { return st.envs.filter((e) => e.enabled !== false && e.tier !== 'PROD'); }
 const ST_ACTIVE = new Set(['QUEUED', 'RUNNING']);
 const ST_ICON = {
   navigate: ['↗', '#2563eb'], click: ['⊙', '#334155'], double_click: ['⊙', '#334155'], fill: ['✎', '#0f766e'],
@@ -234,8 +237,8 @@ function stNoProjectHtml() {
 async function stLoadEnvs() {
   if (!stValidPid(st.pid)) { st.envs = []; st.envId = null; stEnvBadge(); return; }
   try { st.envs = (await stJson(`${_stBase()}/environments`)).environments; } catch (e) { st.envs = []; }
-  if (!st.envs.some((e) => e.id === st.envId)) st.envId = st.envs.length ? st.envs[0].id : null;
-  _stEl('st-env').innerHTML = st.envs.length ? st.envs.map((e) => `<option value="${e.id}" ${e.id === st.envId ? 'selected' : ''}>${esc(e.name)} · ${esc(e.tier)}</option>`).join('')
+  if (!st.envs.some((e) => e.id === st.envId)) { const first = stUsableEnvs()[0] || st.envs[0]; st.envId = first ? first.id : null; }
+  _stEl('st-env').innerHTML = st.envs.length ? st.envs.map((e) => `<option value="${e.id}" ${e.id === st.envId ? 'selected' : ''}>${esc(e.name)} · ${esc(e.tier)}${e.enabled === false ? ' (deactivated)' : ''}</option>`).join('')
     : '<option value="">No environment yet</option>';
   stEnvBadge();
 }
@@ -530,7 +533,7 @@ async function stDoGenerate(id) {
 async function stRecord(arg) {
   const sessions = (await stJson(`${_stBase()}/recorder/sessions`)).sessions;
   const can = stCan('author_automation');
-  const recEnvs = st.envs.filter((e) => e.tier !== 'PROD');
+  const recEnvs = stUsableEnvs();
   const live = sessions.find((s) => ['RECORDING', 'WAITING_FOR_EXTENSION'].includes(s.status));
   _stEl('st-body').innerHTML = `
     <div class="st-head"><div><h1 class="st-h1">Record &amp; Create</h1><p class="st-sub">Record a business process in the browser with the QAVA Recorder extension, build a test step by step, generate one from a discovered process, or import an older test.</p></div></div>
@@ -577,15 +580,56 @@ async function stWatchRecording(id, code) {
       ${s.status === 'WAITING_FOR_EXTENSION' ? `<div class="st-grid st-g2" style="margin-top:4px"><div><p style="font-size:13px;margin:0 0 6px;font-weight:500">Pairing code</p><div class="st-pair">${esc(code || s.pairing_code || '')}</div><p class="st-help">Works once, for this recording only, and expires with the session. QAVA never asks for your password in the extension.</p></div>
         <ol style="font-size:13px;line-height:1.85;margin:0;padding-left:18px"><li>Open the environment in Chrome or Edge with the QAVA Recorder extension installed (<a href="#" onclick="stRecorderHelp();return false">install guide</a>).</li>
         <li>Click the QAVA Recorder toolbar icon to open its side panel.</li><li>Enter your QAVA address and this code, then choose <b>Connect</b> and <b>Start recording</b>.</li><li>Work through the process. Use <b>Add check</b> in the panel to verify a value or a message.</li></ol></div>` : ''}
-      <div class="st-grid st-g2" style="margin-top:12px"><div><b style="font-size:13px">Captured steps <span class="st-muted">${r.steps.length}</span></b><ol class="st-steps-live" style="margin-top:6px">${r.steps.map((x) => `<li><span style="flex:1">${esc(x.label)}</span>${x.is_assertion ? '<span class="fb2-badge check">check</span>' : ''}${x.mutating ? '<span class="fb2-badge commit">changes data</span>' : ''}${x.secret ? '<span class="fb2-badge var">secret</span>' : ''}</li>`).join('') || `<li class="st-muted">${s.status === 'WAITING_FOR_EXTENSION' ? 'Steps appear here as soon as the extension sends them.' : 'Waiting for the first action…'}</li>`}</ol></div>
+      <div class="st-grid st-g2" style="margin-top:12px"><div><b style="font-size:13px">Captured steps <span class="st-muted">${r.steps.length}</span></b><ol class="st-steps-live" id="st-rec-steps" style="margin-top:6px">${r.steps.map((x, i) => stRecStepRow(s.id, x, i, r.steps.length, open && stCan('author_automation'))).join('') || `<li class="st-muted">${s.status === 'WAITING_FOR_EXTENSION' ? 'Steps appear here as soon as the extension sends them.' : 'Waiting for the first action…'}</li>`}</ol></div>
       <div>${r.warnings.map((w) => `<div class="st-rec-item st-sev-medium">${esc(w)}</div>`).join('')}
         ${open ? `<div class="st-field" style="margin-top:8px"><label for="st-rec-save-name">Save as test named</label><input id="st-rec-save-name" type="text" value="${esc(s.name)}"></div>
         <div class="st-row"><button class="st-btn primary" onclick="stFinishRecording(${s.id})" ${r.events ? '' : 'disabled title="Nothing has been recorded yet"'}>■ Stop &amp; save test</button><button class="st-btn ghost danger" onclick="stDiscardRecording(${s.id})">Discard</button></div>
         <p class="st-help">You can also save from the extension's side panel. Either way the test opens in the Flow Builder.</p>` : s.test_id ? `<button class="st-btn" onclick="stGo('builder', ${s.test_id})">Open the saved test</button>` : ''}</div></div></div>`;
+    st.recView = { id: s.id, steps: r.steps, edits: r.edits || {} };
     if (!['RECORDING', 'WAITING_FOR_EXTENSION'].includes(s.status)) { clearInterval(st.recPoll); st.recPoll = null; }
   };
+  st.recDraw = draw;
   await draw();
   st.recPoll = setInterval(() => { const n = _stEl('st-rec-save-name'); if (n && document.activeElement === n) return; draw(); }, 2000);
+}
+// One captured step in the Studio preview: edit, remove and reorder before saving.
+// Edits use the extension's own edit document (order / removed / overrides).
+function stRecStepRow(sid, x, i, n, can) {
+  const f = x.element && x.element.fragility;
+  const weak = f && (f.level === 'BROKEN' || f.level === 'FRAGILE');
+  const val = x.takes_value && !x.secret && typeof x.value === 'string' ? ` <span class="st-muted">“${esc(x.value)}”</span>` : '';
+  return `<li data-step="${esc(x.id)}"><span style="flex:1">${esc(x.description || x.label)}${x.description ? ` <span class="st-muted">(${esc(x.label)})</span>` : ''}${x.description ? '' : val}</span>${x.is_assertion ? '<span class="fb2-badge check">check</span>' : ''}${x.mutating ? '<span class="fb2-badge commit">changes data</span>' : ''}${x.secret ? '<span class="fb2-badge var">secret</span>' : ''}${weak ? `<span class="st-chip ${f.level === 'BROKEN' ? 'bad' : 'warn'}" title="${esc(f.reasons.join('; '))}">${f.level === 'BROKEN' ? 'not identified' : 'weak locator'}</span>` : ''}
+    ${can ? `<span class="st-rec-ctl"><button class="st-btn sm ghost" aria-label="Move up" title="Move up" ${i ? '' : 'disabled'} onclick="stRecEdit('up', ${jsArg(x.id)})">↑</button><button class="st-btn sm ghost" aria-label="Move down" title="Move down" ${i < n - 1 ? '' : 'disabled'} onclick="stRecEdit('down', ${jsArg(x.id)})">↓</button><button class="st-btn sm ghost" aria-label="Edit step" title="Edit" onclick="stRecEditDialog(${jsArg(x.id)})">✎</button><button class="st-btn sm ghost danger" aria-label="Remove step" title="Remove" onclick="stRecEdit('remove', ${jsArg(x.id)})">✕</button></span>` : ''}</li>`;
+}
+async function stRecSaveEdits(edits) {
+  const v = st.recView; if (!v) return;
+  try { await stJson(`${_stBase()}/recorder/sessions/${v.id}/edits`, { method: 'PUT', json: { edits } }); if (st.recDraw) await st.recDraw(); }
+  catch (e) { stMsg(e.message, 'bad'); }
+}
+function stRecEdit(op, stepId) {
+  const v = st.recView; if (!v) return;
+  const e = { order: v.steps.map((x) => x.id), removed: [...(v.edits.removed || [])], overrides: Object.assign({}, v.edits.overrides || {}) };
+  const i = e.order.indexOf(stepId);
+  if (op === 'remove') { e.removed.push(stepId); e.order.splice(i, 1); }
+  else { const j = op === 'up' ? i - 1 : i + 1; if (j < 0 || j >= e.order.length) return; [e.order[i], e.order[j]] = [e.order[j], e.order[i]]; }
+  stRecSaveEdits(e);
+}
+function stRecEditDialog(stepId) {
+  const v = st.recView; const x = v && v.steps.find((y) => y.id === stepId); if (!x) return;
+  stModal(`<h3>Edit recorded step</h3><p class="st-sub">${esc(x.label)}</p>
+    <div class="st-field"><label for="rec-ed-desc">Description (shown in reports)</label><input id="rec-ed-desc" type="text" value="${esc(x.description || '')}" placeholder="e.g. Submit the invoice"></div>
+    ${x.takes_value ? (x.secret ? '<div class="st-help">This value is a secret reference and cannot be replaced by typed text.</div>' : `<div class="st-field"><label for="rec-ed-val">${x.is_assertion ? 'Expected value' : 'Value'}</label><input id="rec-ed-val" type="text" value="${esc(typeof x.value === 'string' ? x.value : '')}"></div>`) : ''}
+    ${x.is_assertion && x.takes_value ? `<div class="st-field"><label for="rec-ed-match">Match</label><select id="rec-ed-match">${['equals', 'contains', 'regex'].map((m) => `<option ${m === (x.match || 'contains') ? 'selected' : ''}>${m}</option>`).join('')}</select></div>` : ''}
+    <label class="st-row" style="font-size:13px"><input type="checkbox" id="rec-ed-mut" ${x.mutating ? 'checked' : ''}> This step changes business data (it is never retried automatically)</label>
+    <div class="st-row" style="margin-top:10px"><button class="st-btn primary" onclick="stRecEditApply(${jsArg(stepId)})">Apply</button><button class="st-btn ghost" onclick="stCloseModal()">Cancel</button></div>`);
+}
+function stRecEditApply(stepId) {
+  const v = st.recView; if (!v) return;
+  const o = { description: _stEl('rec-ed-desc').value.trim(), mutating: _stEl('rec-ed-mut').checked };
+  if (_stEl('rec-ed-val')) o.value = _stEl('rec-ed-val').value;
+  if (_stEl('rec-ed-match')) o.match = _stEl('rec-ed-match').value;
+  const e = { order: v.steps.map((x) => x.id), removed: [...(v.edits.removed || [])], overrides: Object.assign({}, v.edits.overrides || {}, { [stepId]: Object.assign({}, (v.edits.overrides || {})[stepId] || {}, o) }) };
+  stCloseModal(); stRecSaveEdits(e);
 }
 function stRecorderHelp() {
   stModal(`<h3>Install the QAVA Recorder</h3><p class="st-sub">The recorder is a Chrome and Edge extension. It records only the hosts of the environment you choose, and only while a recording is open.</p>
@@ -627,7 +671,7 @@ async function stCreateTest(kind) {
 // ── Test Repository / Components ────────────────────────────────────────────
 async function stRepository(kind, q) {
   st.repoKind = kind;
-  const params = new URLSearchParams({ kind, q: q || '', state: st.repoState || '', folder: st.repoFolder || '' });
+  const params = new URLSearchParams({ kind, q: q || '', state: st.repoState || '', folder: st.repoFolder || '', sort: st.repoSort || 'updated' });
   const r = await stJson(`${_stBase()}/tests?${params}`);
   const isComp = kind === 'component';
   _stEl('st-body').innerHTML = `
@@ -640,6 +684,7 @@ async function stRepository(kind, q) {
       ${r.folders.length ? '' : '<div class="st-muted" style="padding:6px 2px">No folders yet. Set a folder when you create or import a test.</div>'}</div></div>
     <div class="st-card"><div class="st-card-head"><div class="st-seg" aria-label="Filter by state">${[['', 'Any state'], ['DRAFT', 'Draft'], ['IN_REVIEW', 'In review'], ['APPROVED', 'Approved'], ['RETIRED', 'Retired']].map(([s, l]) => `<button class="${(st.repoState || '') === s ? 'active' : ''}" onclick="st.repoState=${jsArg(s)};stRepository(${jsArg(kind)}, (_stEl('st-repo-q')||{}).value)">${esc(l)}</button>`).join('')}</div>
       <div class="st-row"><div class="st-search" style="width:300px;max-width:100%">${stSvg('search')}<input id="st-repo-q" type="search" placeholder="Search by name, ID or tag (Enter)" aria-label="Search" value="${esc(q || '')}" onkeydown="if(event.key==='Enter')stRepository(${jsArg(kind)}, this.value)"></div>
+      <select id="st-repo-sort" aria-label="Sort by" title="Sort by" onchange="st.repoSort=this.value;stRepository(${jsArg(kind)}, _stEl('st-repo-q').value)">${[['updated', 'Recently updated'], ['created', 'Recently created'], ['name', 'Name A–Z'], ['key', 'ID'], ['state', 'State'], ['last_run', 'Last run']].map(([k, l]) => `<option value="${k}" ${(st.repoSort || 'updated') === k ? 'selected' : ''}>${l}</option>`).join('')}</select>
       <span class="st-muted">${r.tests.length} ${isComp ? 'component' : 'test'}${r.tests.length === 1 ? '' : 's'}</span></div></div>
       ${r.tests.length ? `<div class="st-scroll"><table class="st-table"><tr><th>ID</th><th>Name</th><th>Application</th><th>State</th><th>Version</th><th>Steps</th><th>${isComp ? 'Used by' : 'Checks'}</th>${isComp ? '' : '<th>Last run</th>'}<th>Updated</th></tr>
         ${r.tests.map((t) => `<tr class="click ${t.last_run && (t.last_run.status === 'FAILED' || t.last_run.status === 'BLOCKED') ? 'st-row-bad' : ''}" tabindex="0" onclick="stGo('builder', ${t.id})" onkeydown="if(event.key==='Enter')this.click()"><td class="st-mono">${esc(t.test_key)}</td><td><b>${esc(t.name)}</b>${t.is_system ? ' <span class="st-chip plain">Built-in</span>' : ''}${t.review_status === 'NEEDS_REVIEW' ? ' ' + stChip('NEEDS_REVIEW') : ''}
@@ -799,6 +844,7 @@ function fbRender() {
           ${!ro ? '<option value="params">Parameters</option><option value="extract">Make component from steps</option><option value="parameterise">Turn typed values into test data</option>' : ''}
           ${!ro && t.kind === 'test' ? '<option value="variants">Draft negative &amp; boundary variants</option>' : ''}
           ${stCan('author_automation') ? '<option value="duplicate">Duplicate</option>' : ''}${!ro ? '<option value="retire">Retire</option>' : t.state === 'RETIRED' && stCan('author_automation') ? '<option value="restore">Restore</option>' : ''}
+          ${stCan('author_automation') && !t.is_system ? `<option value="delete" ${(t.delete_blockers || []).length ? `title="${esc('Cannot delete: ' + t.delete_blockers.join('; '))}"` : ''}>Delete…</option>` : ''}
         </select></div></div>
     ${ro && t.is_system ? '<div class="st-msg show info">This built-in component is maintained by QAVA. Credentials come from the selected environment at run time and are never stored in it.</div>' : ''}
     ${(e.errors || []).length ? `<div class="st-msg show bad"><b>${e.errors.length} issue${e.errors.length > 1 ? 's' : ''} to fix before review:</b> ${e.errors.slice(0, 4).map(esc).join(' · ')}</div>` : ''}
@@ -998,9 +1044,24 @@ function fbInspTarget(label, path, tgt) {
         <input type="text" id="fbc-${i}" value="${esc(c.value)}" oninput="fbSet(${jsArg(path + '.candidates.' + i + '.value')}, this.value)"><button class="st-btn sm ghost" onclick="fbCand(${jsArg(path)}, ${i}, 'del')" aria-label="Remove locator">✕</button></div>`;
     });
     html += `<div class="st-row"><button class="st-btn sm" onclick="fbCand(${jsArg(path)}, -1, 'add')">+ Locator</button><span class="st-help">Tried in order. A locator is used only if it finds exactly one visible element.</span></div>
-      <div class="st-field" style="margin-top:8px"><label>Element name (shown in reports)</label><input type="text" id="fbt-desc" value="${esc(tgt.description || '')}" oninput="fbSet(${jsArg(path + '.description')}, this.value)"></div>`;
+      <div class="st-field" style="margin-top:8px"><label>Element name (shown in reports)</label><input type="text" id="fbt-desc" value="${esc(tgt.description || '')}" oninput="fbSet(${jsArg(path + '.description')}, this.value)"></div>
+      ${st.ed.ro ? '' : `<button class="st-btn sm" id="fb-save-object" onclick="fbSaveAsObject(${jsArg(path)})" title="Store these locators as a reusable object; this step then refers to it">Save to Object Repository</button>`}`;
   }
   return html;
+}
+// Promote this step's own locators to a repository object (or reuse an identical one).
+async function fbSaveAsObject(path) {
+  const f = fbFind(st.ed.sel); if (!f) return;
+  let tgt = f.node; for (const p of path.split('.')) tgt = (tgt || {})[p];
+  const cands = ((tgt || {}).candidates || []).filter((c) => c.strategy && String(c.value || '').trim());
+  if (!cands.length) { stMsg('Add at least one locator first: QAVA does not guess an element.', 'bad'); return; }
+  const name = ((tgt.description || '').trim()) || `${cands[0].strategy} ${cands[0].value}`.slice(0, 120);
+  try {
+    const o = await stJson(`${_stBase()}/objects`, { json: { name, candidates: cands, application_type: st.ed.defn.application || st.ed.test.application_type || 'generic_web' } });
+    if (!st.ed.objects.some((x) => x.id === o.id)) st.ed.objects.push(o);
+    fbSet(path, { object_id: o.id, description: o.name }); fbRender();
+    stMsg(o.existing ? `This step now uses the existing object "${o.name}".` : `Saved "${o.name}" to the Object Repository; this step now uses it.`, 'ok');
+  } catch (e) { stMsg(e.message, 'bad'); }
 }
 function fbSetTargetMode(path, mode) {
   if (mode === 'object') { if (!st.ed.objects.length) { alert('The object repository is empty. Record a process or add objects first.'); fbRender(); return; } fbSet(path, { object_id: st.ed.objects[0].id }); }
@@ -1045,6 +1106,9 @@ function fbInspector() {
       ${li('Variables', varsSet.size || varsUsed.size ? [...new Set([...varsSet, ...varsUsed])].map(esc).join(', ') : '—')}</ul>
     <h5>Parameters</h5>${params.length ? `<ul class="fb2-summary">${params.map((p) => li(p.label || p.name, p.sensitive ? 'sensitive' : esc(p.default || '—'))).join('')}</ul>` : '<div class="st-muted">None. Parameters make a test or component reusable with different data.</div>'}
     ${e.ro ? '' : '<div class="st-row" style="margin-top:8px"><button class="st-btn sm" onclick="fbParams()">Edit parameters</button><button class="st-btn sm ghost" onclick="fbMore(\'parameterise\')">Turn typed values into test data</button></div>'}
+    <h5>In suites</h5>${(e.test.suites || []).length ? `<ul class="fb2-summary">${e.test.suites.map((x) => `<li><span><a href="#" onclick="stGo('suites');return false">${esc(x.name)}</a></span><span></span></li>`).join('')}</ul>` : '<div class="st-muted">Not in any suite yet.</div>'}
+    <h5>Recent runs</h5>${(e.test.recent_runs || []).length ? `<ul class="fb2-summary" id="fb-recent-runs">${e.test.recent_runs.slice(0, 6).map((x) => `<li><span><a href="#" onclick="stGo('runs', ${x.id});return false">#${x.id}</a> <span class="st-muted">v${x.test_version} · ${esc(x.environment_name || '')}</span></span><span>${stChip(x.status)}</span></li>`).join('')}</ul>
+      <a href="#" class="st-muted" onclick="fbMore('history');return false">All runs of this test</a>` : '<div class="st-muted">Never run. Use ▶ Run to execute it on a runner.</div>'}
     <h5>Application</h5><div class="st-field"><label class="st-sr" for="fb-app">Application</label><select id="fb-app" ${e.ro ? 'disabled' : ''} onchange="st.ed.defn.application=this.value;fbDirty();fbRender()">${st.meta.adapters.map((a) => `<option value="${a.key}" ${a.key === (e.defn.application || e.test.application_type) ? 'selected' : ''}>${esc(a.name)}</option>`).join('')}</select></div>
     ${e.test.kind === 'component' && e.test.used_by ? `<h5>Used by</h5>${e.test.used_by.map((u) => `<div class="st-muted"><a href="#" onclick="stGo('builder', ${u.id});return false">${esc(u.test_key)} ${esc(u.name)}</a></div>`).join('') || '<div class="st-muted">No tests call it yet.</div>'}` : ''}
     ${e.test.source_refs && e.test.source_refs.length ? `<h5>Source requirements</h5>${e.test.source_refs.slice(0, 8).map((r) => `<div class="st-quote">L${r.line}: ${esc(r.quote)}</div>`).join('')}` : ''}`;
@@ -1134,6 +1198,13 @@ async function fbMore(v) {
   else if (v === 'params') fbParams();
   else if (v === 'extract') fbExtract();
   else if (v === 'duplicate') { const n = await stJson(`${_stBase()}/tests/${t.id}/duplicate`, { method: 'POST' }); stGo('builder', n.id); }
+  else if (v === 'delete') {
+    if ((t.delete_blockers || []).length) { stMsg(`${t.test_key} cannot be deleted because ${t.delete_blockers.join('; ')}. Retire it instead.`, 'bad'); return; }
+    const ok = typeof uiConfirm === 'function' ? await uiConfirm(`Delete ${t.test_key} "${t.name}"? It has never run and nothing uses it. Its version history is kept for audit.`, { title: 'Delete test', confirmLabel: 'Delete', danger: true }) : confirm(`Delete ${t.test_key}?`);
+    if (!ok) return;
+    try { await stJson(`${_stBase()}/tests/${t.id}`, { method: 'DELETE' }); st.ed = null; stGo(t.kind === 'component' ? 'components' : 'tests'); stMsg(`${t.test_key} deleted.`, 'ok'); }
+    catch (e) { stMsg(e.message, 'bad'); }
+  }
   else if (v === 'parameterise') {
     if (st.ed.dirty) { stMsg('Save your changes first', 'bad'); return; }
     try { const r = await stJson(`${_stBase()}/tests/${t.id}/parameterise`, { method: 'POST' }); await stBuilder(t.id); stMsg(`Created data set "${r.dataset.name}" with columns ${r.columns.join(', ')}; the test now reads them as variables (v${r.version}).`, 'ok'); }
@@ -1187,7 +1258,7 @@ function fbRunDialog() {
   if (st.ed.dirty) { stMsg('Save your changes before running', 'bad'); return; }
   const t = st.ed.test;
   stModal(`<h3>Run ${esc(t.test_key)} ${esc(t.name)}</h3><p class="st-sub">Runs in a fresh browser session on the environment's runner. ${t.approved_version && t.approved_version !== t.latest_version ? `Choose the approved version for official results; the latest draft is for trying changes.` : ''}</p>
-    <div class="st-field"><label>Environment</label><select id="fbr-env">${st.envs.filter((e) => e.tier !== 'PROD').map((e) => `<option value="${e.id}" ${e.id === st.envId ? 'selected' : ''}>${esc(e.name)} · ${esc(e.tier)}${e.is_fixture ? ' · fixture' : ''}</option>`).join('')}</select></div>
+    <div class="st-field"><label>Environment</label><select id="fbr-env">${stUsableEnvs().map((e) => `<option value="${e.id}" ${e.id === st.envId ? 'selected' : ''}>${esc(e.name)} · ${esc(e.tier)}${e.is_fixture ? ' · fixture' : ''}</option>`).join('')}</select></div>
     <div class="st-field"><label>Version</label><select id="fbr-ver"><option value="${t.latest_version}">v${t.latest_version} (latest${t.state === 'APPROVED' ? ', approved' : ', draft'})</option>${t.approved_version && t.approved_version !== t.latest_version ? `<option value="${t.approved_version}" selected>v${t.approved_version} (approved)</option>` : ''}</select></div>
     <div class="st-field"><label>Browser</label><select id="fbr-br">${st.meta.browsers.map((b) => `<option>${b}</option>`).join('')}</select></div>
     <div class="st-field"><label>Test data</label><select id="fbr-ds"><option value="">Test defaults (one run)</option>${st.ed.datasets.map((d) => `<option value="${d.id}">${esc(d.name)} — ${d.rows.length} row${d.rows.length === 1 ? '' : 's'}</option>`).join('')}</select></div>
@@ -1359,7 +1430,7 @@ async function stSuiteSave(id) {
 }
 async function stSuiteDelete(id) { if (!confirm('Delete this suite? Its past runs stay in the Execution Centre.')) return; await stJson(`${_stBase()}/suites/${id}`, { method: 'DELETE' }); stCloseModal(); stSuites(); }
 async function stSuiteRun(id) {
-  stModal(`<h3>Run suite</h3><div class="st-field"><label>Environment</label><select id="sr-env">${st.envs.filter((e) => e.tier !== 'PROD').map((e) => `<option value="${e.id}" ${e.id === st.envId ? 'selected' : ''}>${esc(e.name)}</option>`).join('')}</select></div>
+  stModal(`<h3>Run suite</h3><div class="st-field"><label>Environment</label><select id="sr-env">${stUsableEnvs().map((e) => `<option value="${e.id}" ${e.id === st.envId ? 'selected' : ''}>${esc(e.name)}</option>`).join('')}</select></div>
     <div class="st-row"><button class="st-btn primary" onclick="stSuiteRunGo(${id})">▶ Run</button><button class="st-btn ghost" onclick="stCloseModal()">Cancel</button></div>`);
 }
 async function stSuiteRunGo(id) {
@@ -1367,7 +1438,7 @@ async function stSuiteRunGo(id) {
 }
 function stScheduleDialog(suiteId) {
   stModal(`<h3>Schedule suite</h3><div class="st-field"><label>Name</label><input id="sc-name" type="text" value="Nightly regression"></div>
-    <div class="st-field"><label>Environment</label><select id="sc-env">${st.envs.filter((e) => e.tier !== 'PROD').map((e) => `<option value="${e.id}">${esc(e.name)}</option>`).join('')}</select></div>
+    <div class="st-field"><label>Environment</label><select id="sc-env">${stUsableEnvs().map((e) => `<option value="${e.id}">${esc(e.name)}</option>`).join('')}</select></div>
     <div class="st-grid st-g2"><div class="st-field"><label>Daily at (HH:MM, server time)</label><input id="sc-daily" type="text" value="02:00"></div><div class="st-field"><label>…or every N minutes</label><input id="sc-int" type="number" min="15" placeholder="e.g. 240"></div></div>
     <div class="st-row"><button class="st-btn primary" onclick="stScheduleSave(${suiteId})">Create schedule</button><button class="st-btn ghost" onclick="stCloseModal()">Cancel</button></div>`);
 }
@@ -1416,8 +1487,11 @@ function stRunnerList(workers) {
   if (!workers.length) return '<span class="st-muted">No runner has connected yet. Start a QAVA runner, or register a customer-hosted agent in Environments.</span>';
   return workers.map((x) => {
     const kind = x.kind === 'local' ? 'QAVA runner' : x.kind === 'agent' ? 'Customer agent' : 'Cloud runner';
-    const state = !x.online ? 'offline' : x.status === 'BUSY' ? `busy${x.current_run_id ? ` · run #${x.current_run_id}` : ''}` : 'idle';
-    return `<span class="st-chip plain" style="background:var(--st-surface-2);border:1px solid var(--st-line);color:var(--st-text);padding:5px 10px;gap:7px" title="${esc(kind)} · last seen ${stAgo(x.last_seen_at)}"><span class="st-dot ${!x.online ? '' : x.status === 'BUSY' ? 'run' : 'on'}"></span>${esc(x.name)} <span class="st-muted" style="font-weight:400">${esc(kind)} · ${esc(state)}</span></span>`;
+    const stt = x.state || (x.online ? (x.status === 'BUSY' ? 'BUSY' : 'ONLINE') : 'OFFLINE');
+    const label = { STARTING: 'starting: checking its browser', ONLINE: 'online', BUSY: `busy${x.current_run_id ? ` · run #${x.current_run_id}` : ''}`, OFFLINE: 'offline', ERROR: 'error: cannot start a browser' }[stt] || stt.toLowerCase();
+    const dot = { ONLINE: 'on', BUSY: 'run', ERROR: 'bad' }[stt] || '';
+    const tip = `${kind} · last seen ${stAgo(x.last_seen_at)}${x.health && x.health.error ? ' · ' + x.health.error : ''}`;
+    return `<span class="st-chip plain" style="background:var(--st-surface-2);border:1px solid var(--st-line);color:var(--st-text);padding:5px 10px;gap:7px" title="${esc(tip)}"><span class="st-dot ${dot}"></span>${esc(x.name)} <span class="st-muted" style="font-weight:400">${esc(kind)} · ${esc(label)}</span></span>`;
   }).join('');
 }
 const ST_RUN_FILTERS = [['all', 'All'], ['active', 'Running & queued'], ['PASSED', 'Passed'], ['FAILED', 'Failed'], ['NOT_VERIFIED', 'Not verified'], ['BLOCKED', 'Blocked'], ['CANCELLED', 'Cancelled']];
@@ -1543,30 +1617,55 @@ async function stEnvironments() {
   const w = await stJson(`${_stBase()}/workers`);
   await stLoadEnvs();
   const can = stCan('manage_automation_environments');
+  const canRun = stCan('run_automation');
   _stEl('st-body').innerHTML = `
     <div class="st-head"><div><h1 class="st-h1">Environments</h1><p class="st-sub">The applications QAVA records and runs against, how it signs in, and which runner executes. Credentials are encrypted and only used by the runner; customers who cannot share credentials run a QAVA agent inside their network and keep them there.</p></div>
       ${can ? '<button class="st-btn dark" onclick="stEnvEdit()">Register environment</button>' : ''}</div>
     ${st.envs.length ? `<div class="st-grid st-g2">${st.envs.map((e) => {
       const chk = e.last_check || {};
+      const off = e.enabled === false;
       const reach = e.status === 'REACHABLE' ? stChip('REACHABLE') : e.status === 'UNREACHABLE' ? stChip('UNREACHABLE') : stChip('NOT_CHECKED');
       const signin = e.last_run ? stChip(e.last_run.status) : '<span class="st-muted">not run yet</span>';
       const cred = e.credential_mode === 'agent_local' ? 'credentials stay on the agent' : e.has_password ? 'password stored (encrypted)' : 'no password';
-      return `<div class="st-card"><div class="st-card-head"><h3>${esc(e.name)} <span class="st-chip plain tier-${esc(e.tier)}">${esc(e.tier)}</span>${e.is_fixture ? ' <span class="st-chip fixture">Fixture app</span>' : ''}</h3></div>
+      const conn = chk.checked_at ? stEnvConnHtml(chk) : '';
+      return `<div class="st-card${off ? ' st-env-off' : ''}" data-env="${e.id}"><div class="st-card-head"><h3>${esc(e.name)} <span class="st-chip plain tier-${esc(e.tier)}">${esc(e.tier)}</span>${e.is_fixture ? ' <span class="st-chip fixture">Fixture app</span>' : ''} ${stChip(off ? 'DEACTIVATED' : 'ACTIVE')}</h3></div>
       <p class="st-muted" style="margin:-6px 0 12px">${esc(e.adapter.name)} · ${stChip(e.adapter.status)}</p>
+      ${off ? '<div class="st-msg show warn" style="position:static;margin:0 0 10px">Deactivated: no new recording or run can use this environment until it is activated again. Its settings and history are kept.</div>' : ''}
       <dl class="st-kv"><dt>URL</dt><dd class="st-mono">${esc(e.base_url)}</dd><dt>Approved hosts</dt><dd class="st-mono">${esc(e.allowed_hosts.join(', '))}</dd>
         <dt>Sign-in</dt><dd>${esc({ form_login: 'Sign-in form', none: 'No sign-in', sso_oidc: 'SSO (OIDC)', manual_session: 'Manual session' }[e.auth_type] || e.auth_type)} · ${e.credential_username ? esc(e.credential_username) : 'no user'} · ${cred}</dd>
         <dt>Runner</dt><dd>${e.runner_provider === 'agent' ? 'Customer-hosted agent' : 'QAVA runner'}</dd>
-        <dt>Reachability</dt><dd>${reach}${chk.checked_at ? ` <span class="st-muted">${stAgo(chk.checked_at)}${chk.http_status ? ' · HTTP ' + chk.http_status : ''}</span>` : ''}${chk.note ? `<div class="st-muted">${esc(chk.note)}</div>` : ''}</dd>
+        <dt>Connection</dt><dd>${reach}${conn}</dd>
         <dt>Last run here</dt><dd>${signin}</dd></dl>
-      <div class="st-row" style="margin-top:14px">${can ? `<button class="st-btn" onclick="stEnvCheck(${e.id})">Check reachability</button>` : ''}${stCan('run_automation') ? `<button class="st-btn" onclick="stEnvSignIn(${e.id})">Run sign-in check</button>` : ''}
-        <span class="st-spacer" style="flex:1"></span>${can ? `<button class="st-btn ghost" onclick="stEnvEdit(${e.id})">Edit</button><button class="st-btn ghost danger" onclick="stEnvDelete(${e.id})">Remove</button>` : ''}</div></div>`; }).join('')}</div>`
+      <div class="st-row" style="margin-top:14px">${can ? `<button class="st-btn" onclick="stEnvCheck(${e.id})">Check connection</button>` : ''}${canRun && !off ? `<button class="st-btn" onclick="stEnvSignIn(${e.id})">Run sign-in check</button>` : ''}
+        <span class="st-spacer" style="flex:1"></span>${can ? `<button class="st-btn ghost" onclick="stEnvEdit(${e.id})">Edit</button><button class="st-btn ghost" onclick="stEnvToggle(${e.id}, ${off ? 'true' : 'false'})">${off ? 'Activate' : 'Deactivate'}</button><button class="st-btn ghost danger" onclick="stEnvDelete(${e.id})">Remove</button>` : ''}</div></div>`; }).join('')}</div>`
       : stEmpty('No environments', 'Register the DEV or TEST instance you want to record and run against. Recording and runs are never allowed on PROD.', can ? '<button class="st-btn dark" onclick="stEnvEdit()">Register environment</button>' : '', 'env')}
-    <div class="st-card"><div class="st-card-head"><h3>Runners</h3>${can ? '<button class="st-btn" onclick="stWorkerAdd()">Register a customer agent</button>' : ''}</div><p class="st-muted" style="margin:-4px 0 12px">QAVA runners pick up runs for environments that use the QAVA runner. Customer agents run inside the customer's network, pull only their project's runs, and report results back.</p>
-      ${w.workers.length ? `<table class="st-table"><tr><th>Name</th><th>Kind</th><th>Status</th><th>Environments</th><th>Last seen</th><th></th></tr>${w.workers.map((x) => { const envIds = (x.capabilities || {}).environment_ids; const rep = (x.capabilities || {}).reported || {};
-        return `<tr><td><b>${esc(x.name)}</b>${rep.version ? `<div class="st-muted">agent ${esc(rep.version)}${rep.hostname ? ' · ' + esc(rep.hostname) : ''}</div>` : ''}</td><td>${esc(x.kind === 'local' ? 'QAVA runner' : x.kind === 'agent' ? 'Customer agent' : 'Cloud runner')}</td><td><span class="st-dot ${x.online ? (x.status === 'BUSY' ? 'run' : 'on') : ''}"></span> ${esc(x.online ? x.status.toLowerCase() : 'offline')}</td>
-        <td class="st-muted">${x.kind === 'local' ? 'all QAVA-runner environments' : envIds && envIds.length ? envIds.map((id) => esc((st.envs.find((e) => e.id === id) || { name: '#' + id }).name)).join(', ') : 'all agent environments'}</td><td class="st-muted">${stAgo(x.last_seen_at)}</td><td style="text-align:right">${can && x.project_id ? `<button class="st-btn sm ghost danger" onclick="stWorkerRevoke(${x.id})">Revoke</button>` : ''}</td></tr>`; }).join('')}</table>`
+    <div class="st-card"><div class="st-card-head"><h3>Runners</h3>${can ? '<button class="st-btn" onclick="stWorkerAdd()">Register a customer agent</button>' : ''}</div><p class="st-muted" style="margin:-4px 0 12px">A runner is online only while it is reporting in, and healthy only when its own browser self-test passes: it launches a real browser, renders a page and closes it. A runner in Error takes no runs.</p>
+      ${w.workers.length ? `<table class="st-table" id="st-runners"><tr><th>Name</th><th>Kind</th><th>State</th><th>Browser check</th><th>Environments</th><th>Last seen</th><th></th></tr>${w.workers.map((x) => { const envIds = (x.capabilities || {}).environment_ids; const rep = (x.capabilities || {}).reported || {};
+        return `<tr data-runner="${x.id}"><td><b>${esc(x.name)}</b>${rep.version ? `<div class="st-muted">agent ${esc(rep.version)}${rep.hostname ? ' · ' + esc(rep.hostname) : ''}</div>` : ''}</td><td>${esc(x.kind === 'local' ? 'QAVA runner' : x.kind === 'agent' ? 'Customer agent' : 'Cloud runner')}</td>
+        <td>${stChip(x.state)}${x.state === 'BUSY' && x.current_run_id ? ` <a href="#" onclick="stGo('runs', ${x.current_run_id});return false" class="st-muted">run #${x.current_run_id}</a>` : ''}</td>
+        <td>${stRunnerHealth(x)}</td>
+        <td class="st-muted">${x.kind === 'local' ? 'all QAVA-runner environments' : envIds && envIds.length ? envIds.map((id) => esc((st.envs.find((e) => e.id === id) || { name: '#' + id }).name)).join(', ') : 'all agent environments'}</td><td class="st-muted">${stAgo(x.last_seen_at)}</td>
+        <td style="text-align:right;white-space:nowrap">${canRun && x.state !== 'OFFLINE' ? `<button class="st-btn sm ghost" onclick="stWorkerCheck(${x.id})" ${x.health_check_pending ? 'disabled' : ''}>${x.health_check_pending ? 'Checking…' : 'Check browser'}</button>` : ''}${can && x.project_id ? `<button class="st-btn sm ghost danger" onclick="stWorkerRevoke(${x.id})">Revoke</button>` : ''}</td></tr>`; }).join('')}</table>`
         : stEmpty('No runner has connected yet', 'Start a QAVA runner with <span class="st-mono">python -m core.automation_studio.worker</span>, or register a customer-hosted agent.', '', 'runner')}</div>
     <div class="st-card"><h3>Application support</h3><p class="st-muted">What QAVA can honestly claim for each application today.</p><table class="st-table"><tr><th>Application</th><th>Status</th><th>Capabilities</th></tr>${st.meta.adapters.map((a) => `<tr><td><b>${esc(a.name)}</b><div class="st-muted">${esc(a.summary)}</div></td><td>${stChip(a.status)}</td><td><div class="st-caps">${Object.entries(a.capabilities).map(([k, v]) => `<span>${esc(k.replace(/_/g, ' ').replace(/^./, (x) => x.toUpperCase()))} ${stChip(v)}</span>`).join('')}</div></td></tr>`).join('')}</table></div>`;
+  // A requested browser check is done by the runner on its next poll: refresh until it reports.
+  if (w.workers.some((x) => x.health_check_pending)) st.poll = setTimeout(() => { st.poll = null; if (st.area === 'environments') stEnvironments(); }, 3000);
+}
+// The last connection check: what failed (connection) or what the app asked for (sign-in).
+function stEnvConnHtml(chk) {
+  const reason = chk.reason ? ' <span class="st-muted">(' + esc(String(chk.reason).split('_').join(' ').toLowerCase()) + ')</span>' : '';
+  const meta = [stAgo(chk.checked_at), chk.http_status ? 'HTTP ' + chk.http_status : '', chk.elapsed_ms != null ? chk.elapsed_ms + ' ms' : '',
+    chk.from ? 'from ' + chk.from : ''].filter(Boolean).map(esc).join(' · ');
+  return '<div class="st-conn">' + esc(chk.message || '') + reason + '<div class="st-muted">' + meta + '</div>'
+    + (chk.note ? '<div class="st-muted">' + esc(chk.note) + '</div>' : '') + '</div>';
+}
+// What the runner itself reported from its last browser self-test.
+function stRunnerHealth(x) {
+  const h = x.health;
+  if (!h) return '<span class="st-muted">not reported yet</span>';
+  const b = `${esc(h.browser || 'browser')}${h.version ? ' ' + esc(h.version) : ''}`;
+  return h.ok ? `<span class="st-chip ok">Passed</span> <span class="st-muted">${b} launched and closed in ${((h.launch_ms || 0) / 1000).toFixed(1)} s · ${stAgo(h.checked_at)}</span>`
+    : `<span class="st-chip bad">Failed</span> <span class="st-muted">${esc(h.error || 'the browser did not start')} · ${stAgo(h.checked_at)}</span>`;
 }
 function stEnvEdit(id) {
   const e = id ? st.envs.find((x) => x.id === id) : { name: '', application_type: 'oracle_fusion', tier: 'TEST', base_url: '', tenant: '', allowed_hosts: [], auth_type: 'form_login', credential_mode: 'stored', credential_username: '', runner_provider: 'local', login_profile: {} };
@@ -1601,9 +1700,29 @@ async function stEnvSave(id) {
   try { const r = await stJson(`${_stBase()}/environments${id ? '/' + id : ''}`, { method: id ? 'PUT' : 'POST', json: body }); st.envId = r.id; stCloseModal(); stEnvironments(); stMsg('Environment saved. Run a sign-in check to confirm the test user works.', 'ok'); }
   catch (e) { alert(e.message); }
 }
-async function stEnvCheck(id) { stMsg('Checking…', 'info'); try { const r = await stJson(`${_stBase()}/environments/${id}/check`, { method: 'POST' }); await stEnvironments(); stMsg(`${ST_STATUS_TEXT[r.status]}${r.check.http_status ? ' (HTTP ' + r.check.http_status + ')' : ''}. This only proves the URL answers; the sign-in check proves a browser can sign in.`, r.status === 'REACHABLE' ? 'ok' : 'bad'); } catch (e) { stMsg(e.message, 'bad'); } }
+async function stEnvCheck(id) {
+  stMsg('Checking the connection…', 'info');
+  try {
+    const r = await stJson(`${_stBase()}/environments/${id}/check`, { method: 'POST' });
+    await stEnvironments();
+    stMsg(`${r.check.message || ST_STATUS_TEXT[r.status]}${r.status === 'REACHABLE' ? ' This proves the URL answers; the sign-in check proves a browser can sign in.' : ''}`, r.status === 'REACHABLE' ? 'ok' : 'bad');
+  } catch (e) { stMsg(e.message, 'bad'); }
+}
+async function stEnvToggle(id, enable) {
+  if (!enable && !confirm('Deactivate this environment? No new recording or run can use it; runs already queued for it are blocked. Its settings and history are kept.')) return;
+  try { await stJson(`${_stBase()}/environments/${id}/state`, { method: 'PUT', json: { enabled: !!enable } }); await stEnvironments(); stMsg(enable ? 'Environment activated.' : 'Environment deactivated.', 'ok'); }
+  catch (e) { stMsg(e.message, 'bad'); }
+}
 async function stEnvSignIn(id) { try { const r = await stJson(`${_stBase()}/environments/${id}/sign-in-check`, { method: 'POST' }); stGo('runs', r.run.id); } catch (e) { stMsg(e.message, 'bad'); } }
-async function stEnvDelete(id) { if (!confirm('Remove this environment? Its stored password is deleted. Past runs are kept.')) return; await stJson(`${_stBase()}/environments/${id}`, { method: 'DELETE' }); st.envId = null; stEnvironments(); }
+async function stEnvDelete(id) {
+  if (!confirm('Remove this environment? Its stored password is deleted. Past runs and evidence are kept.')) return;
+  try { await stJson(`${_stBase()}/environments/${id}`, { method: 'DELETE' }); if (st.envId === id) st.envId = null; await stEnvironments(); stMsg('Environment removed.', 'ok'); }
+  catch (e) { stMsg(e.message, 'bad'); }
+}
+async function stWorkerCheck(id) {
+  try { const r = await stJson(`${_stBase()}/workers/${id}/health-check`, { method: 'POST' }); stMsg(r.note, 'info'); await stEnvironments(); }
+  catch (e) { stMsg(e.message, 'bad'); }
+}
 function stWorkerAdd() {
   stModal(`<h3>Register a customer agent</h3><p class="st-sub">The agent runs inside the customer's network, pulls this project's runs over HTTPS and reports results. Credentials can stay on the agent.</p>
     <div class="st-field"><label>Agent name</label><input id="wa-name" type="text" placeholder="e.g. acme-dc1-agent"></div>

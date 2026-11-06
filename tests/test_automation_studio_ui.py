@@ -201,7 +201,7 @@ def _journey(base, fixture_url, token, pid):
         assert len(envs) == 1 and envs[0]["has_password"] and envs[0]["login_profile"]["start_path"] == "login.html"
         env_id = envs[0]["id"]
         # PROD is refused at registration time? No: PROD can be registered but never recorded/run. Check the run dialog later.
-        page.click("#st-body button:has-text('Check reachability')")
+        page.click("#st-body button:has-text('Check connection')")
         page.wait_for_function("() => /Reachable/.test(document.getElementById('st-msg').innerText)", timeout=15000)
 
         # ── Test Data: data set through the grid editor, then a secret ──

@@ -30,7 +30,7 @@ from typing import Any, Dict, List, Optional
 from urllib.parse import urlparse
 
 from fastapi import APIRouter, Depends, File, Form, Header, HTTPException, UploadFile
-from fastapi.responses import FileResponse, HTMLResponse, Response
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, Response
 from pydantic import BaseModel, Field
 
 import core.database as _db
@@ -74,6 +74,57 @@ def _audit(event: AuditEvent, user: dict, pid: int, rid: Any = "", meta: Optiona
     audit_log(event, user.get("id", 0), project_id=str(pid), resource_id=str(rid), metadata=meta or {})
 
 
+# ── runner state ─────────────────────────────────────────────────────────────
+# A runner's state comes only from what it reported: its heartbeat (alive?), its
+# own status (busy?) and its own browser self-test (can it start a browser?).
+RUNNER_OFFLINE_AFTER = 30.0
+RUNNER_STATES = ("STARTING", "ONLINE", "BUSY", "OFFLINE", "ERROR")
+
+
+def runner_state(w: dict, now: Optional[float] = None) -> str:
+    now = now or time.time()
+    seen = w.get("last_seen_at")
+    if not seen or now - seen >= RUNNER_OFFLINE_AFTER or w.get("status") in ("NEVER_SEEN", "STOPPED", "STOPPING", "REVOKED"):
+        return "OFFLINE"
+    health = (w.get("capabilities") or {}).get("health") or {}
+    if w.get("status") == "ERROR" or health.get("ok") is False:
+        return "ERROR"
+    if health.get("ok") is not True:
+        return "STARTING"            # alive, but has not yet shown it can start a browser
+    return "BUSY" if w.get("status") == "BUSY" else "ONLINE"
+
+
+def _runners(project_id: int) -> List[dict]:
+    now = time.time()
+    out = []
+    for w in store.list_workers(project_id):
+        caps = w.get("capabilities") or {}
+        w["state"] = runner_state(w, now)
+        w["online"] = w["state"] in ("ONLINE", "BUSY")      # alive and able to start a browser
+        w["health"] = caps.get("health")
+        w["health_check_pending"] = bool(caps.get("health_requested_at")) and (
+            caps.get("health_requested_at") or 0) > ((caps.get("health") or {}).get("checked_at") or 0)
+        out.append(w)
+    return out
+
+
+def _clean_health(h: dict) -> dict:
+    """An agent's self-reported self-test: keep only known, typed fields."""
+    out: Dict[str, Any] = {"ok": bool(h.get("ok"))}
+    for k, typ, cap in (("browser", str, 40), ("version", str, 60), ("error", str, 300)):
+        if isinstance(h.get(k), typ):
+            out[k] = h[k][:cap]
+    for k in ("launch_ms", "checked_at"):
+        if isinstance(h.get(k), (int, float)):
+            out[k] = float(h[k]) if k == "checked_at" else int(h[k])
+    out.setdefault("checked_at", time.time())
+    if isinstance(h.get("headless"), bool):
+        out["headless"] = h["headless"]
+    if isinstance(h.get("installed"), dict):
+        out["installed"] = {k: bool(v) for k, v in h["installed"].items() if k in ("chromium", "firefox", "webkit")}
+    return out
+
+
 # ── meta ─────────────────────────────────────────────────────────────────────
 
 @router.get("/api/studio/meta")
@@ -113,8 +164,8 @@ async def overview(project_id: int, user: dict = Depends(get_current_user)):
                      **{s: sum(1 for r in bucket if r["status"] == s) for s in store.TERMINAL_RUN_STATES}})
     tests = store.list_tests(project_id, kind="test")
     adv = agents.coverage_advisor(project_id)
-    workers = store.list_workers(project_id)
-    online = [w for w in workers if w.get("last_seen_at") and now - w["last_seen_at"] < 30]
+    workers = _runners(project_id)
+    online = [w for w in workers if w["online"]]
     recent = [service.run_detail(project_id, r["id"]) for r in store.list_runs(project_id, limit=8, top_level_only=True)]
     for r in recent:
         if r:
@@ -122,7 +173,7 @@ async def overview(project_id: int, user: dict = Depends(get_current_user)):
     return {
         "counts": {"tests": len(tests), "approved": sum(1 for t in tests if t["state"] == "APPROVED"),
                    "drafts": sum(1 for t in tests if t["state"] in ("DRAFT", "IN_REVIEW")),
-                   "components": store.count("studio_tests", project_id, "kind='component'"),
+                   "components": store.count("studio_tests", project_id, "kind='component' AND deleted_at IS NULL"),
                    "objects": store.count("studio_objects", project_id),
                    "suites": store.count("studio_suites", project_id),
                    "environments": store.count("studio_environments", project_id, "active=1"),
@@ -132,11 +183,11 @@ async def overview(project_id: int, user: dict = Depends(get_current_user)):
         "trend": days, "recent_runs": [r for r in recent if r],
         "status_mix": {s: sum(1 for r in test_runs[:200] if r["status"] == s) for s in store.TERMINAL_RUN_STATES},
         "recommendations": adv["recommendations"][:6], "process_coverage": adv["process_coverage"],
-        "runners_online": len(online), "runners": [{"name": w["name"], "kind": w["kind"], "status": w["status"],
+        "runners_online": len(online), "runners": [{"name": w["name"], "kind": w["kind"], "status": w["status"], "state": w["state"],
                                                     "last_seen_at": w.get("last_seen_at")} for w in workers],
         "queued": sum(1 for r in runs if r["status"] == "QUEUED" and r["kind"] == "test"),
         "running": sum(1 for r in runs if r["status"] == "RUNNING" and r["kind"] == "test"),
-        "attention": _attention(project_id, runs, tests, len(online)),
+        "attention": _attention(project_id, runs, tests, len(online), [w for w in workers if w["state"] == "ERROR"]),
         "activity": [{"event": e["event"], "test_id": e["test_id"], "test_key": e["test_key"], "test_name": e["test_name"],
                       "kind": e["test_kind"], "detail": {k: v for k, v in (e.get("detail") or {}).items()
                                                          if k in ("version", "note", "action", "format", "state")},
@@ -144,7 +195,8 @@ async def overview(project_id: int, user: dict = Depends(get_current_user)):
                      for e in store.recent_test_events(project_id, 12)]}
 
 
-def _attention(project_id: int, runs: List[dict], tests: List[dict], runners_online: int) -> List[dict]:
+def _attention(project_id: int, runs: List[dict], tests: List[dict], runners_online: int,
+               runners_error: Optional[List[dict]] = None) -> List[dict]:
     """What needs a person, derived only from recorded state (newest first per test)."""
     out: List[dict] = []
     latest: Dict[int, dict] = {}
@@ -168,6 +220,10 @@ def _attention(project_id: int, runs: List[dict], tests: List[dict], runners_onl
     if queued and not runners_online:
         out.insert(0, {"severity": "high", "kind": "no_runner", "title": f"{queued} run{'s' if queued != 1 else ''} waiting: no runner is online",
                        "detail": "Start a QAVA runner or connect the customer agent for this environment.", "area": "environments", "arg": None})
+    for w in runners_error or []:
+        out.insert(0, {"severity": "high", "kind": "runner_error", "title": f"Runner {w['name']} cannot start a browser",
+                       "detail": ((w.get("health") or {}).get("error") or "Its last browser self-test failed.")[:200]
+                       + " It takes no runs until a self-test passes.", "area": "environments", "arg": None})
     heal = store.count("studio_healing", project_id, "status='PROPOSED'")
     if heal:
         out.append({"severity": "medium", "kind": "healing", "title": f"{heal} locator healing suggestion{'s' if heal != 1 else ''} to review",
@@ -186,14 +242,17 @@ async def pulse(project_id: int, user: dict = Depends(get_current_user)):
     """Small, frequent status for the Studio header: runners, active runs, badges."""
     await _project(project_id, user)
     now = time.time()
-    online = [w for w in store.list_workers(project_id) if w.get("last_seen_at") and now - w["last_seen_at"] < 30]
+    workers = _runners(project_id)
+    online = [w for w in workers if w["online"]]
     runs = store.list_runs(project_id, limit=400, top_level_only=False)
     tests = store.list_tests(project_id, kind="test")
     return {"runners_online": len(online), "runner_names": [w["name"] for w in online],
+            "runners_error": [{"name": w["name"], "error": (w["health"] or {}).get("error", "")} for w in workers
+                              if w["state"] == "ERROR"],
             "active_runs": sum(1 for r in runs if r["status"] == "RUNNING" and r["kind"] == "test"),
             "queued": sum(1 for r in runs if r["status"] == "QUEUED" and r["kind"] == "test"),
             "open_healing": store.count("studio_healing", project_id, "status='PROPOSED'"),
-            "attention": len(_attention(project_id, runs, tests, len(online)))}
+            "attention": len(_attention(project_id, runs, tests, len(online), [w for w in workers if w["state"] == "ERROR"]))}
 
 
 # ── environments ─────────────────────────────────────────────────────────────
@@ -277,37 +336,176 @@ async def update_env(project_id: int, env_id: int, body: EnvIn, user: dict = Dep
     return _env_out(project_id, env)
 
 
+@router.get(_P + "/environments/{env_id}")
+async def get_env(project_id: int, env_id: int, user: dict = Depends(get_current_user)):
+    await _project(project_id, user)
+    return _env_out(project_id, _need(store.get_environment(project_id, env_id), "Environment"))
+
+
+class EnvStateIn(BaseModel):
+    enabled: bool
+
+
+@router.put(_P + "/environments/{env_id}/state")
+async def set_env_state(project_id: int, env_id: int, body: EnvStateIn, user: dict = Depends(get_current_user)):
+    """Activate or deactivate. A deactivated environment keeps its configuration,
+    password and history, but no new recording or run may use it, and runs still
+    queued for it are BLOCKED when a runner picks them up."""
+    await _project(project_id, user, Permission.MANAGE_AUTOMATION_ENVIRONMENTS)
+    _need(store.get_environment(project_id, env_id), "Environment")
+    store.set_environment_enabled(project_id, env_id, body.enabled)
+    _audit(AuditEvent.STUDIO_ENVIRONMENT_SAVED, user, project_id, env_id,
+           {"change": "activated" if body.enabled else "deactivated"})
+    return _env_out(project_id, store.get_environment(project_id, env_id))
+
+
+@router.get(_P + "/environments/{env_id}/dependencies")
+async def env_dependencies(project_id: int, env_id: int, user: dict = Depends(get_current_user)):
+    await _project(project_id, user)
+    _need(store.get_environment(project_id, env_id), "Environment")
+    deps = store.environment_dependencies(project_id, env_id)
+    return {"dependencies": deps, "blocking": _dependency_text(deps)}
+
+
+def _dependency_text(deps: Dict[str, List[dict]]) -> List[str]:
+    out = []
+    if deps["active_runs"]:
+        out.append(f"{len(deps['active_runs'])} run(s) queued or running ("
+                   + ", ".join(f"#{r['id']}" for r in deps["active_runs"][:5]) + ")")
+    if deps["recordings"]:
+        out.append(f"{len(deps['recordings'])} recording(s) in progress")
+    if deps["suites"]:
+        out.append("suite(s) that run here: " + ", ".join(x["name"] for x in deps["suites"][:5]))
+    if deps["schedules"]:
+        out.append("enabled schedule(s): " + ", ".join(x["name"] for x in deps["schedules"][:5]))
+    if deps["agents"]:
+        out.append("customer agent(s) assigned to it: " + ", ".join(x["name"] for x in deps["agents"][:5]))
+    return out
+
+
 @router.delete(_P + "/environments/{env_id}")
 async def delete_env(project_id: int, env_id: int, user: dict = Depends(get_current_user)):
+    """Remove, only when nothing still uses it. Past runs and their evidence are
+    kept; the stored password is erased."""
     await _project(project_id, user, Permission.MANAGE_AUTOMATION_ENVIRONMENTS)
+    _need(store.get_environment(project_id, env_id), "Environment")
+    deps = store.environment_dependencies(project_id, env_id)
+    blocking = _dependency_text(deps)
+    if blocking:
+        return JSONResponse(status_code=409, content={
+            "detail": "This environment is still in use: " + "; ".join(blocking)
+                      + ". Finish or move these first, or deactivate the environment instead.",
+            "dependencies": deps})
     _need(store.deactivate_environment(project_id, env_id), "Environment")
     _audit(AuditEvent.STUDIO_ENVIRONMENT_REMOVED, user, project_id, env_id)
     return {"removed": True}
 
 
+_CONN_REASONS = {
+    "DNS": "The host name could not be resolved (DNS). Check the URL's spelling, or that this server can see the host.",
+    "REFUSED": "The host refused the connection: nothing is listening on that address and port.",
+    "TIMEOUT": "The host did not answer within 10 seconds (down, or a firewall is dropping the connection).",
+    "TLS": "The secure connection failed: the certificate is not trusted or does not match the host.",
+    "NETWORK": "The network path to the host failed.",
+    "PROTOCOL": "The host answered, but not with a valid HTTP response.",
+    "SERVER_ERROR": "The application answered with a server error.",
+}
+
+
+def _connection_reason(e: Exception) -> str:
+    import socket as _socket
+    import ssl as _ssl
+    import httpx
+    # httpx often says only "All connection attempts failed": the real cause is
+    # further down the chain (ConnectionRefusedError, socket.gaierror, SSLError...)
+    chain, x = [], e
+    while x is not None and len(chain) < 10:
+        chain.append(x)
+        x = x.__cause__ or x.__context__
+    if any(isinstance(x, (httpx.TimeoutException, TimeoutError, _socket.timeout)) for x in chain):
+        return "TIMEOUT"
+    if any(isinstance(x, _socket.gaierror) for x in chain):
+        return "DNS"
+    if any(isinstance(x, ConnectionRefusedError) for x in chain):
+        return "REFUSED"
+    if any(isinstance(x, _ssl.SSLError) for x in chain):
+        return "TLS"
+    text = " ".join(str(x) for x in chain).casefold()
+    if isinstance(e, httpx.TimeoutException):
+        return "TIMEOUT"
+    if "ssl" in text or "certificate" in text or "tls" in text:
+        return "TLS"
+    if any(k in text for k in ("getaddrinfo", "name or service", "nodename", "no address associated", "11001",
+                               "name resolution", "errno -2", "errno -3", "errno 8")):
+        return "DNS"
+    if "refused" in text or "10061" in text or "errno 111" in text:
+        return "REFUSED"
+    if isinstance(e, httpx.ProtocolError):
+        return "PROTOCOL"
+    return "NETWORK"
+
+
+def _redirect_ok(url: str, env: dict) -> bool:
+    host = urlparse(url).hostname or ""
+    secure = url.startswith("https://") or (_loopback_ok() and url.startswith("http://")
+                                            and host in ("127.0.0.1", "localhost", "::1"))
+    return secure and host_allowed(url, env["allowed_hosts"])
+
+
 @router.post(_P + "/environments/{env_id}/check")
 async def check_env(project_id: int, env_id: int, user: dict = Depends(get_current_user)):
-    """Reachability only: HTTPS response from the base URL, from this server.
-    It does not prove that sign-in or recording works (see sign-in-check)."""
+    """Connection check from this server: can the base URL be reached, and does
+    the application ask for sign-in? It never signs in, so a connection failure
+    (category ``connection``) is kept apart from an authentication problem,
+    which only the sign-in check (a real browser run) can show."""
     await _project(project_id, user, Permission.MANAGE_AUTOMATION_ENVIRONMENTS)
     env = _need(store.get_environment(project_id, env_id), "Environment")
     import httpx
-    result: Dict[str, Any] = {"checked_at": time.time(), "kind": "reachability", "from": "QAVA server"}
+    result: Dict[str, Any] = {"checked_at": time.time(), "kind": "connection", "from": "QAVA server",
+                              "url": env["base_url"]}
+    t0 = time.monotonic()
     try:
         async with httpx.AsyncClient(timeout=10, follow_redirects=False, verify=True) as c:
             r = await c.get(env["base_url"])
-        loc = r.headers.get("location", "")
-        result.update(http_status=r.status_code, ok=r.status_code < 500,
-                      redirect_host=urlparse(loc).hostname if loc else None)
-        if loc and urlparse(loc).hostname and not host_allowed(loc if "://" in loc else env["base_url"], env["allowed_hosts"]):
-            result["note"] = (f"The application redirects to {urlparse(loc).hostname}, which is not an approved host. "
-                              "Add it (for example your identity provider) or recording and runs will stop there.")
+            hops: List[str] = []
+            # follow redirects only to HTTPS hosts on the environment's approved list
+            while r.is_redirect and len(hops) < 5:
+                loc = r.headers.get("location", "")
+                nxt = str(r.url.join(loc)) if loc else ""
+                if not nxt or not _redirect_ok(nxt, env):
+                    result["redirect_host"] = urlparse(nxt).hostname if nxt else None
+                    result["note"] = (f"The application redirects to {urlparse(nxt).hostname}, which is not an approved "
+                                      "host. Add it (for example your identity provider) or recording and runs will "
+                                      "stop there.")
+                    break
+                hops.append(urlparse(nxt).path or "/")
+                r = await c.get(nxt)
+            body = r.text[:200000] if "html" in r.headers.get("content-type", "") else ""
+        result.update(http_status=r.status_code, elapsed_ms=int((time.monotonic() - t0) * 1000), redirects=hops)
+        if r.status_code >= 500:
+            result.update(ok=False, category="connection", reason="SERVER_ERROR",
+                          message=f"{_CONN_REASONS['SERVER_ERROR']} (HTTP {r.status_code})")
+        else:
+            result.update(ok=True, category="ok")
+            if r.status_code in (401, 403):
+                result.update(sign_in="required",
+                              message=f"Reachable. The application requires sign-in (HTTP {r.status_code}); run the "
+                                      "sign-in check to verify the test user.")
+            elif re.search(r"<input[^>]+type=[\"']?password", body, re.I):
+                result.update(sign_in="form", message="Reachable. A sign-in form is shown; run the sign-in check to "
+                                                      "verify the test user.")
+            elif r.status_code == 404:
+                result.update(sign_in="unknown", message="Reachable, but the URL returned HTTP 404: check its path.")
+            else:
+                result.update(sign_in="not_seen", message=f"Reachable (HTTP {r.status_code}).")
     except Exception as e:
-        result.update(ok=False, error=type(e).__name__)
+        reason = _connection_reason(e)
+        result.update(ok=False, category="connection", reason=reason, message=_CONN_REASONS[reason],
+                      error=type(e).__name__, elapsed_ms=int((time.monotonic() - t0) * 1000))
     status = "REACHABLE" if result.get("ok") else "UNREACHABLE"
     if env.get("runner_provider") == "agent":
-        result["note"] = (result.get("note", "") + " This environment runs on a customer agent; the agent's own network "
-                          "path is what matters, and is checked by the sign-in check.").strip()
+        result["note"] = (result.get("note", "") + " This environment runs on a customer agent; the agent's own "
+                          "network path is what matters, and is checked by the sign-in check.").strip()
     store.set_environment_status(project_id, env_id, status, result)
     return {"status": status, "check": result}
 
@@ -411,12 +609,23 @@ def _test_out(project_id: int, t: dict, with_definition: bool = True) -> dict:
         t["health"] = service.test_health(project_id, t["id"])
         if t["kind"] == "component":
             t["used_by"] = store.tests_using_component(project_id, t["id"])
+        # Repository <-> suites and Execution Centre
+        t["suites"] = store.suites_containing(project_id, t["id"])
+        envs = {e["id"]: e["name"] for e in store.list_environments(project_id)}
+        t["recent_runs"] = [{"id": r["id"], "status": r["status"], "test_version": r["test_version"],
+                             "environment_name": envs.get(r.get("environment_id")), "browser": r["browser"],
+                             "trigger": r["trigger"], "finished_at": r["finished_at"], "created_at": r["created_at"]}
+                            for r in store.list_runs(project_id, limit=10, test_id=t["id"])]
+        t["delete_blockers"] = store.test_delete_blockers(project_id, t["id"])
     return t
+
+
+_TEST_SORTS = ("updated", "created", "name", "key", "state", "last_run")
 
 
 @router.get(_P + "/tests")
 async def list_tests(project_id: int, kind: str = "test", q: str = "", state: str = "", folder: str = "",
-                     application: str = "", user: dict = Depends(get_current_user)):
+                     application: str = "", sort: str = "updated", order: str = "", user: dict = Depends(get_current_user)):
     await _project(project_id, user)
     service.ensure_system_components(project_id, user["id"])
     rows = [_test_out(project_id, t, False) for t in store.list_tests(project_id, kind or None, q, state, folder, application)
@@ -429,6 +638,15 @@ async def list_tests(project_id: int, kind: str = "test", q: str = "", state: st
         t["last_run"] = last.get(t["id"])
         if t["kind"] == "component":
             t["used_by_count"] = len(store.tests_using_component(project_id, t["id"]))
+    if sort not in _TEST_SORTS:
+        raise HTTPException(422, "sort must be one of " + ", ".join(_TEST_SORTS))
+    # names and keys read A→Z by default; dates and last run newest first
+    desc = (order or ("asc" if sort in ("name", "key", "state") else "desc")) == "desc"
+    keyfn = {"updated": lambda t: t["updated_at"] or 0, "created": lambda t: t["created_at"] or 0,
+             "name": lambda t: (t["name"] or "").casefold(), "key": lambda t: (len(t["test_key"]), t["test_key"]),
+             "state": lambda t: t["state"],
+             "last_run": lambda t: ((t.get("last_run") or {}).get("finished_at") or 0)}[sort]
+    rows.sort(key=keyfn, reverse=desc)
     every = store.list_tests(project_id, kind or None)
     folders = sorted({t["folder"] for t in every if t["folder"]})
     counts = {f: sum(1 for t in every if t["folder"] == f and not (t["is_system"] and t["kind"] == "test")) for f in folders}
@@ -466,6 +684,24 @@ async def update_test(project_id: int, test_id: int, body: TestMetaIn, user: dic
     if t["is_system"]:
         raise HTTPException(409, "Built-in components cannot be edited")
     return _test_out(project_id, store.update_test_meta(project_id, test_id, body.model_dump(exclude_none=True)))
+
+
+@router.delete(_P + "/tests/{test_id}")
+async def delete_test(project_id: int, test_id: int, user: dict = Depends(get_current_user)):
+    """Delete a draft that never ran and that nothing uses. Anything with history,
+    an approval or dependants is retired instead (POST /state {"action": "retire"}),
+    so evidence and audit stay intact. Versions and events are never removed."""
+    await _project(project_id, user, Permission.AUTHOR_AUTOMATION)
+    t = _need(store.get_test(project_id, test_id), "Test")
+    blockers = store.test_delete_blockers(project_id, test_id)
+    if blockers:
+        return JSONResponse(status_code=409, content={
+            "detail": f"{t['test_key']} cannot be deleted because " + "; ".join(blockers)
+                      + ". Retire it instead: it stays in the history but can no longer run.",
+            "blockers": blockers})
+    store.delete_test(project_id, test_id, user["id"])
+    _audit(AuditEvent.STUDIO_TEST_STATE, user, project_id, test_id, {"action": "delete", "test_key": t["test_key"]})
+    return {"deleted": True, "test_key": t["test_key"]}
 
 
 @router.post(_P + "/tests/{test_id}/versions", status_code=201)
@@ -719,6 +955,12 @@ async def create_object(project_id: int, body: ObjectIn, user: dict = Depends(ge
                                                              "target": {"candidates": body.candidates}}]})
     if errs:
         raise HTTPException(422, errs[0])
+    # the same element (same application, page and locators) is reused, never duplicated
+    existing = store.find_object(project_id, body.application_type, body.page, body.candidates)
+    if existing:
+        out = _obj_out(existing, store.objects_used_by(project_id))
+        out["existing"] = True
+        return out
     o = store.create_object(project_id, user["id"], body.name, body.candidates, page=body.page, object_type=body.object_type,
                             application_type=body.application_type, frame_path=body.frame_path, sensitive=body.sensitive)
     return _obj_out(o, {})
@@ -971,8 +1213,7 @@ async def list_runs(project_id: int, test_id: Optional[int] = None, suite_id: Op
         r["test_name"], r["test_key"] = (t or {}).get("name"), (t or {}).get("test_key")
         r["suite_name"] = suites.get(r.get("suite_id"))
         r["environment_name"] = envs.get(r.get("environment_id"))
-    return {"runs": runs, "runners_online": sum(1 for w in store.list_workers(project_id)
-                                                if w.get("last_seen_at") and time.time() - w["last_seen_at"] < 30)}
+    return {"runs": runs, "runners_online": sum(1 for w in _runners(project_id) if w["online"])}
 
 
 @router.get(_P + "/runs/{run_id}")
@@ -1135,6 +1376,8 @@ async def start_recording(project_id: int, body: RecSessionIn, user: dict = Depe
     env = _need(store.get_environment(project_id, body.environment_id), "Environment")
     if env["tier"] == "PROD":
         raise HTTPException(422, "Recording against PROD is not allowed")
+    if env.get("enabled") is False:
+        raise HTTPException(422, "This environment is deactivated; activate it in Environments to record here")
     if body.test_id:
         _need(store.get_test(project_id, body.test_id), "Test")
     s = store.create_recorder_session(project_id, env["id"], user["id"], body.name or "New recording",
@@ -1158,6 +1401,18 @@ def _recording(project_id: int, s: dict):
     env = store.get_environment(project_id, s["environment_id"]) or {}
     defn, elements, warnings = normalizer.normalize(events, s["application_type"], env.get("base_url", ""))
     defn, elements, notes = normalizer.apply_edits(defn, elements, s.get("edits") or {})
+    # an element QAVA could not identify reliably is flagged, never guessed at run time
+    for i, n in enumerate(defn["nodes"], 1):
+        el = elements[n["_el"]] if "_el" in n else None
+        if el is not None:
+            f = fragility(el.get("candidates") or [])
+            el["fragility"] = f
+            if f["level"] == "BROKEN":
+                notes.append(f"Step {i}: '{el.get('name') or 'an element'}' could not be identified (no usable locator). "
+                             "Remove the step or give it a locator in the Flow Builder before running.")
+            elif f["level"] == "FRAGILE":
+                notes.append(f"Step {i}: '{el.get('name') or 'an element'}' has only weak locators "
+                             f"({'; '.join(f['reasons'][:2]) or 'position or generated ids'}); review it before running.")
     return defn, elements, warnings + notes, len(events)
 
 
@@ -1168,13 +1423,37 @@ async def recording_status(project_id: int, session_id: int, user: dict = Depend
     defn, elements, warnings, n_events = _recording(project_id, s)
     if s["pairing_code"].startswith("USED-"):
         s["pairing_code"] = None
-    s.pop("edits", None)
-    return {"session": s, "events": n_events, "steps": normalizer.preview(defn, elements), "warnings": warnings}
+    edits = s.pop("edits", None) or {}
+    steps = normalizer.preview(defn, elements)
+    for st_, n in zip(steps, defn["nodes"]):
+        if "_el" in n and st_.get("element") is not None:
+            st_["element"]["fragility"] = elements[n["_el"]].get("fragility")
+    return {"session": s, "events": n_events, "steps": steps, "warnings": warnings, "edits": edits}
 
 
 class RecFinishIn(BaseModel):
     name: str = Field(min_length=1, max_length=160)
     folder: str = Field(default="", max_length=120)
+
+
+class RecEditsIn(BaseModel):
+    edits: Dict[str, Any]
+
+
+@router.put(_P + "/recorder/sessions/{session_id}/edits")
+async def recording_edits(project_id: int, session_id: int, body: RecEditsIn, user: dict = Depends(get_current_user)):
+    """Edit, remove and reorder recorded steps from the Studio before saving. The
+    same edit document and safety rules as the extension's side panel
+    (normalizer.validate_edits / apply_edits); the raw events are never changed."""
+    await _project(project_id, user, Permission.AUTHOR_AUTOMATION)
+    s = _need(store.get_recorder_session(project_id, session_id), "Recording")
+    if s["status"] in ("FINISHED", "DISCARDED", "REVOKED"):
+        raise HTTPException(409, "This recording was already closed")
+    clean, problems = normalizer.validate_edits(body.edits)
+    if problems:
+        raise HTTPException(422, "; ".join(problems[:6]))
+    store.set_recorder_edits(project_id, session_id, clean)
+    return await recording_status(project_id, session_id, user)
 
 
 @router.post(_P + "/recorder/sessions/{session_id}/finish")
@@ -1578,11 +1857,21 @@ def _check_env_ids(project_id: int, ids: List[int]) -> List[int]:
 @router.get(_P + "/workers")
 async def list_workers(project_id: int, user: dict = Depends(get_current_user)):
     await _project(project_id, user)
-    now = time.time()
-    out = store.list_workers(project_id)
-    for w in out:
-        w["online"] = bool(w.get("last_seen_at") and now - w["last_seen_at"] < 30)
-    return {"workers": out}
+    return {"workers": _runners(project_id)}
+
+
+@router.post(_P + "/workers/{worker_id}/health-check")
+async def runner_health_check(project_id: int, worker_id: int, user: dict = Depends(get_current_user)):
+    """Ask the runner to launch and close a real browser now. The runner does it
+    on its next poll (a few seconds) and reports the result itself."""
+    await _project(project_id, user, Permission.RUN_AUTOMATION)
+    w = next((x for x in _runners(project_id) if x["id"] == worker_id), None)
+    _need(w, "Runner")
+    if w["state"] == "OFFLINE":
+        raise HTTPException(409, f"{w['name']} is offline: it cannot check a browser until it reconnects")
+    _need(store.request_worker_health_check(project_id, worker_id), "Runner")
+    return {"requested": True, "worker_id": worker_id,
+            "note": "The runner launches a browser on its next poll and reports the result here."}
 
 
 @router.post(_P + "/workers", status_code=201)
@@ -1651,7 +1940,7 @@ async def _agent_run(w: dict, run_id: int, check_scope: bool = True) -> dict:
 
 
 class AgentHeartbeatIn(BaseModel):
-    status: str = Field(default="IDLE", pattern="^(IDLE|BUSY|STOPPING)$")
+    status: str = Field(default="IDLE", pattern="^(IDLE|BUSY|STOPPING|ERROR)$")
     current_run_id: Optional[int] = None
     capabilities: Dict[str, Any] = Field(default_factory=dict)
 
@@ -1662,12 +1951,16 @@ async def agent_heartbeat(body: AgentHeartbeatIn, authorization: Optional[str] =
     it serves; the assignment itself is set by an admin, never by the agent."""
     w = _agent(authorization)
     store.touch_worker(w["id"], body.status, body.current_run_id, reported=body.capabilities)
+    h = body.capabilities.get("health")
+    if isinstance(h, dict) and isinstance(h.get("ok"), bool):
+        store.set_worker_health(w["id"], _clean_health(h))
     envs = store.list_environments(w["project_id"])
     allowed = (w.get("capabilities") or {}).get("environment_ids")
     envs = [e for e in envs if e.get("runner_provider") == "agent" and (allowed is None or e["id"] in allowed)]
     return {"ok": True, "worker": {"id": w["id"], "name": w["name"], "project_id": w["project_id"]},
+            "health_check_requested": store.worker_health_requested(w["id"]),
             "environments": [{"id": e["id"], "name": e["name"], "tier": e["tier"], "base_url": e["base_url"],
-                              "credential_mode": e["credential_mode"]} for e in envs]}
+                              "credential_mode": e["credential_mode"]} for e in envs if e.get("enabled") is not False]}
 
 
 @router.post("/api/studio/agent/runs/{run_id}/check")
@@ -1683,6 +1976,10 @@ async def agent_check(run_id: int, authorization: Optional[str] = Header(None)):
 @router.post("/api/studio/agent/claim")
 async def agent_claim(authorization: Optional[str] = Header(None)):
     w = _agent(authorization)
+    if ((w.get("capabilities") or {}).get("health") or {}).get("ok") is False:
+        # the agent's own last browser self-test failed: it gets no work until one passes
+        store.touch_worker(w["id"], "ERROR")
+        return {"run": None, "health_check_failed": True}
     store.touch_worker(w["id"], "IDLE")
     store.expire_stale_leases()
     run = store.claim_next_run(f"agent:{w['id']}", ("agent",), AGENT_LEASE_SECONDS, project_id=w["project_id"],
@@ -1694,9 +1991,13 @@ async def agent_claim(authorization: Optional[str] = Header(None)):
     if not user or not await _db.get_project_for_user(pid, user):
         store.finish_run(run["id"], "BLOCKED", "The user who started this run no longer has access to the project", {})
         return {"run": None}
-    store.touch_worker(w["id"], "BUSY", run["id"])
     ver = store.get_version(pid, run["test_id"], run["test_version"])
     env = store.get_environment(pid, run["environment_id"])
+    if not ver or not env or env.get("enabled") is False:
+        store.finish_run(run["id"], "BLOCKED", "The environment was deactivated or removed after this run was queued"
+                         if ver else "The test version no longer exists", {})
+        return {"run": None}
+    store.touch_worker(w["id"], "BUSY", run["id"])
     defn = ver["definition"]
     comps, objs = {}, {}
     todo = list(referenced_components(defn))

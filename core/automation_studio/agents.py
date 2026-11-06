@@ -35,6 +35,10 @@ _CATEGORIES = [
     ("ACCESS_REVOKED", r"no longer has access|access was revoked", "Project access changed",
      "The run stopped because the person who started it lost access to the project.",
      "Ask a project owner to restore access, then run again."),
+    ("CONNECTION", r"connection problem|net::err_", "The application could not be reached",
+     "The runner could not connect to the environment, so the test never got as far as its own steps. This is a "
+     "network or availability problem, not a sign-in or test failure.",
+     "Run the connection check in Environments; check the URL, that the application is up, and the runner's network path."),
     ("SIGN_IN", r"sign-in problem|no stored test credentials|sign-in field", "Sign-in problem",
      "QAVA could not sign in to the environment.",
      "Check the environment's test user and password in Environments, and that the account has no MFA prompt."),

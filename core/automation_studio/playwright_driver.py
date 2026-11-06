@@ -19,6 +19,7 @@ Ported from fusion_test_studio/browser_agent.py's _ManagedBrowserPlaybackDriver:
 from __future__ import annotations
 
 import json
+import os
 import re
 import time
 from pathlib import Path
@@ -45,6 +46,23 @@ _REDISCOVER_JS = r"""() => Array.from(document.querySelectorAll(
             testid: el.getAttribute('data-testid') || '', name: el.getAttribute('name') || '',
             placeholder: el.getAttribute('placeholder') || '', title: el.getAttribute('title') || ''};
   })"""
+
+
+_NET_ERR = re.compile(r"net::(ERR_[A-Z_]+)")
+_NET_ERR_TEXT = {
+    "ERR_NAME_NOT_RESOLVED": "the host name could not be resolved (DNS)",
+    "ERR_NAME_RESOLUTION_FAILED": "the host name could not be resolved (DNS)",
+    "ERR_CONNECTION_REFUSED": "the host refused the connection",
+    "ERR_CONNECTION_TIMED_OUT": "the connection timed out",
+    "ERR_TIMED_OUT": "the connection timed out",
+    "ERR_ADDRESS_UNREACHABLE": "the address is unreachable from this runner",
+    "ERR_INTERNET_DISCONNECTED": "this runner has no network",
+    "ERR_CONNECTION_RESET": "the connection was reset",
+    "ERR_CONNECTION_CLOSED": "the connection was closed",
+    "ERR_CERT_": "the server's certificate is not trusted",
+    "ERR_SSL_": "the secure connection failed",
+    "ERR_PROXY_": "the proxy failed",
+}
 
 
 class PlaywrightDriver(Driver):
@@ -220,7 +238,7 @@ class PlaywrightDriver(Driver):
                 url = urljoin(self.base_url + "/", step.value or "")
                 if not host_allowed(url, self.allowed_hosts):
                     raise RunBlocked(f"'{urlparse(url).hostname}' is not an approved host for this environment")
-                self.page.goto(url, wait_until="domcontentloaded", timeout=int(step.timeout_seconds * 2000))
+                self._goto(url, int(step.timeout_seconds * 2000))
                 self._check_policy()
                 self._idle()
                 return self._ok(step, actual=self.page.url)
@@ -252,6 +270,20 @@ class PlaywrightDriver(Driver):
             return StepOutcome(ok=False, message=_clean(e), screenshot=self.screenshot("error"))
 
     # ── helpers ──
+    def _goto(self, url: str, timeout_ms: int) -> None:
+        """Navigate; a network failure is the environment's problem, not the
+        test's: it BLOCKs the run with a "Connection problem" reason that stays
+        distinct from a sign-in problem."""
+        try:
+            self.page.goto(url, wait_until="domcontentloaded", timeout=timeout_ms)
+        except Exception as e:
+            m = _NET_ERR.search(str(e))
+            if m and m.group(1) != "ERR_BLOCKED_BY_CLIENT":     # BLOCKED_BY_CLIENT = our own host policy
+                code = m.group(1)
+                why = next((t for k, t in _NET_ERR_TEXT.items() if code.startswith(k)), "the network request failed")
+                raise RunBlocked(f"Connection problem: could not reach {urlparse(url).hostname}: {why} ({code})")
+            raise
+
     def _ok(self, step: ResolvedStep, message: str = "Done", actual: str = "") -> StepOutcome:
         return StepOutcome(ok=True, message=message, actual=actual,
                            screenshot=self.screenshot(step.action) if step.capture else "")
@@ -378,7 +410,7 @@ class PlaywrightDriver(Driver):
         if not self.username or not password:
             raise RunBlocked("Sign-in problem: the environment has no stored test credentials for this runner")
         start = prof.get("start_path") or ""
-        self.page.goto(urljoin(self.base_url + "/", start), wait_until="domcontentloaded", timeout=45000)
+        self._goto(urljoin(self.base_url + "/", start), 45000)
         self._check_policy()
         self._idle()
         try:
@@ -489,3 +521,48 @@ def _mverb(mode: str) -> str:
 def _clean(e: Exception) -> str:
     msg = str(e).split("\n")[0]
     return f"{type(e).__name__}: {msg}"[:400]
+
+
+def browser_self_test(browser: str = "chromium", headless: Optional[bool] = None) -> dict:
+    """Launch a real browser on this machine, render a page, run script in it and
+    close it. This is the runner's health: nothing here is inferred from the
+    runner merely being up. Also reports which browser engines are installed."""
+    t0 = time.monotonic()
+    hl = headless if headless is not None else os.environ.get("STUDIO_HEADLESS", "true").lower() != "false"
+    out: dict = {"browser": browser, "headless": hl, "ok": False, "installed": {}}
+    pw = br = None
+    try:
+        from playwright.sync_api import sync_playwright
+        pw = sync_playwright().start()
+        for engine in ("chromium", "firefox", "webkit"):
+            try:
+                out["installed"][engine] = os.path.exists(getattr(pw, engine).executable_path)
+            except Exception:
+                out["installed"][engine] = False
+        br = getattr(pw, browser).launch(headless=hl)
+        out["version"] = br.version
+        page = br.new_page()
+        page.set_content("<title>QAVA runner check</title><p id='qava'>ready</p>")
+        if page.evaluate("document.getElementById('qava').textContent") != "ready":
+            raise RuntimeError("the browser did not render the test page")
+        page.close()
+        out["ok"] = True
+    except ImportError:
+        out["error"] = "Playwright is not installed on this runner (pip install -r requirements-worker.txt)"
+    except Exception as e:
+        msg = (str(e).strip().splitlines() or [type(e).__name__])[0][:300]
+        if "Executable doesn't exist" in str(e):
+            msg = f"{browser} is not installed on this runner (python -m playwright install {browser})"
+        out["error"] = msg
+    finally:
+        for fn in ((br.close if br else None), (pw.stop if pw else None)):
+            try:
+                if fn:
+                    fn()
+            except Exception:
+                pass
+    out["launch_ms"] = int((time.monotonic() - t0) * 1000)
+    out["checked_at"] = time.time()
+    return out
+
+

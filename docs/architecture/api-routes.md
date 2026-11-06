@@ -95,3 +95,31 @@ are owner-only (404 for others); `POST /api/copilot/messages/{id}/feedback` is o
 copilot chat gains `grounded`/`grounding_status` and may return `sources: []`; `GET /agent/activity` is
 per-owner for non-admins; estimation answers 422 on unknown input; `GET /api/telemetry/dashboard?project_id=`
 is scope-checked. Anonymous multipart is refused with 401 and bodies are capped (413) by `core/request_guard.py`.
+
+## Automation Studio: environments and runners (2026-11-06, Phase 1)
+
+All under `/api/studio/projects/{project_id}` (router in `core/automation_studio/routes.py`). Every route checks project visibility; writes need `MANAGE_AUTOMATION_ENVIRONMENTS` unless noted. No response ever carries a password: `has_password` only.
+
+| Route | Contract |
+|---|---|
+| `GET /environments`, `GET /environments/{id}` | List and retrieve. Each environment has `enabled` (activated or not), `status` (`NOT_CHECKED`, `REACHABLE` or `UNREACHABLE`), `last_check`, `last_run` and `adapter`. |
+| `POST /environments`, `PUT /environments/{id}` | Register and edit. `tier` is `DEV`, `TEST`, `UAT`, `SANDBOX` or `PROD`. A `PUT` without `password` keeps the stored one. |
+| `PUT /environments/{id}/state` `{enabled}` | Activate or deactivate. A deactivated environment is kept and listed, but recording, test, suite and sign-in-check runs are refused with 422. Runs already queued for it are BLOCKED when a runner claims them. |
+| `GET /environments/{id}/dependencies` | Lists what still uses the environment: `active_runs`, `suites`, `schedules`, `recordings` and `agents`, plus a `blocking` list in plain language. |
+| `DELETE /environments/{id}` | Refused with **409** `{detail, dependencies}` while anything above is non-empty. Otherwise it is soft-removed: the password is erased and past runs and evidence are kept. |
+| `POST /environments/{id}/check` | A connection check from the QAVA server. It follows redirects only to approved HTTPS hosts. The `check` result has `category` (`ok` or `connection`), `reason` (`DNS`, `REFUSED`, `TIMEOUT`, `TLS`, `NETWORK`, `PROTOCOL` or `SERVER_ERROR`), `message`, `http_status`, `elapsed_ms` and `sign_in` (`required` for 401/403, `form` when a password field is present, `not_seen` or `unknown`). It never signs in: authentication is checked only by `POST /environments/{id}/sign-in-check`, which is a real browser run. |
+| `GET /workers` | Lists runners. `state` is one of `STARTING`, `ONLINE`, `BUSY`, `OFFLINE` or `ERROR`, and `online` is true for ONLINE or BUSY. The response also carries `health` (the runner's own browser self-test: `ok`, `browser`, `version`, `launch_ms`, `installed`, `error`, `checked_at`) and `health_check_pending`. |
+| `POST /workers/{id}/health-check` (`RUN_AUTOMATION`) | Asks the runner to launch and close a real browser on its next poll. Returns 409 if the runner is offline. |
+| `GET /pulse` | Adds `runners_error`. `runners_online` counts only runners whose self-test passed. |
+| Agent API | `POST /api/studio/agent/heartbeat` accepts `status: ERROR` and `capabilities.health`, and returns `health_check_requested`. `POST /api/studio/agent/claim` returns `{run: null, health_check_failed: true}` to an agent whose last self-test failed. |
+
+## Automation Studio: authoring (2026-11-06, Phase 2)
+
+| Route | Contract |
+|---|---|
+| `PUT /recorder/sessions/{id}/edits` `{edits}` (`AUTHOR_AUTOMATION`) | Edit, remove and reorder the steps of an open recording from the Studio before saving. It uses the same edit document (`order`, `removed`, `overrides`) and safety rules as the extension's side panel (`normalizer.validate_edits` / `apply_edits`); raw events are never changed. Bad edits return 422; a closed recording returns 409. It returns the same body as `GET /recorder/sessions/{id}`. |
+| `GET /recorder/sessions/{id}` | Each step's `element` carries `fragility` (`STABLE`, `WATCH`, `FRAGILE` or `BROKEN`), and `warnings` names any element QAVA could not identify (BROKEN) or found only weak locators for (FRAGILE). Nothing is guessed at run time. `edits` returns the current edit document. |
+| `GET /tests?sort=&order=` | `sort` is one of `updated` (default), `created`, `name`, `key`, `state` or `last_run`; anything else returns 422. `order` is `asc` or `desc`: names, keys and states default to ascending, dates and last run to newest first. |
+| `GET /tests/{id}` | Adds `suites` (the suites the test belongs to), `recent_runs` (the last 10, with version, environment and status) and `delete_blockers`. |
+| `DELETE /tests/{id}` (`AUTHOR_AUTOMATION`) | Soft delete (`studio_tests.deleted_at`), allowed only for a test that has never run, was never submitted or approved, is in no suite, and is not used as a component. Otherwise it returns **409** `{detail, blockers}` and the test should be retired instead. Versions and events are kept: they are append-only by trigger. A deleted test is hidden everywhere, and its key is never reused. |
+| `POST /objects` | Returns the existing object, with `existing: true`, when one with the same application, page and best locator already exists, so the Flow Builder's "Save to Object Repository" reuses objects rather than duplicating them. |

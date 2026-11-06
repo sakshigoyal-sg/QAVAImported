@@ -386,6 +386,12 @@ _ADDED_COLUMNS = [
     # recorder side-panel edits (reorder/remove/override), applied after normalisation
     ("studio_recorder_sessions", "edits_json", "TEXT NOT NULL DEFAULT '{}'"),
     ("studio_recorder_sessions", "paused", "INTEGER NOT NULL DEFAULT 0"),
+    # environment switched off by an admin: kept, listed, editable, but no new
+    # recording or run may use it (``active`` stays the removed/not-removed flag)
+    ("studio_environments", "enabled", "INTEGER NOT NULL DEFAULT 1"),
+    # a deleted test: hidden everywhere, its versions and events kept (both are
+    # append-only by trigger), its key never reused (keys count every row)
+    ("studio_tests", "deleted_at", "REAL"),
 ]
 
 
@@ -538,6 +544,33 @@ def deactivate_environment(project_id: int, env_id: int) -> bool:
                    {"active": 0, "credential_secret_enc": "", "updated_at": time.time()}) > 0
 
 
+def set_environment_enabled(project_id: int, env_id: int, enabled: bool) -> bool:
+    return _update("studio_environments", "project_id=? AND id=? AND active=1", (project_id, env_id),
+                   {"enabled": 1 if enabled else 0, "updated_at": time.time()}) > 0
+
+
+def environment_dependencies(project_id: int, env_id: int) -> Dict[str, List[dict]]:
+    """What still uses this environment. Removal is refused while anything here
+    is non-empty; finished runs are history and never block it."""
+    with _conn() as c:
+        runs = [dict(r) for r in c.execute(
+            "SELECT id, status FROM studio_runs WHERE project_id=? AND environment_id=? AND status IN ('QUEUED','RUNNING') "
+            "ORDER BY id", (project_id, env_id)).fetchall()]
+        suites = [dict(r) for r in c.execute(
+            "SELECT id, name FROM studio_suites WHERE project_id=? AND environment_id=? ORDER BY name",
+            (project_id, env_id)).fetchall()]
+        schedules = [dict(r) for r in c.execute(
+            "SELECT id, name FROM studio_schedules WHERE project_id=? AND environment_id=? AND enabled=1 ORDER BY name",
+            (project_id, env_id)).fetchall()]
+        recordings = [dict(r) for r in c.execute(
+            "SELECT id, status FROM studio_recorder_sessions WHERE project_id=? AND environment_id=? "
+            "AND status IN ('WAITING_FOR_EXTENSION','RECORDING') AND expires_at > ? ORDER BY id",
+            (project_id, env_id, time.time())).fetchall()]
+    agents = [{"id": w["id"], "name": w["name"]} for w in list_workers(project_id)
+              if w.get("kind") != "local" and env_id in ((w.get("capabilities") or {}).get("environment_ids") or [])]
+    return {"active_runs": runs, "suites": suites, "schedules": schedules, "recordings": recordings, "agents": agents}
+
+
 def set_environment_status(project_id: int, env_id: int, status: str, check: dict) -> None:
     _update("studio_environments", "project_id=? AND id=?", (project_id, env_id),
             {"status": status, "last_check_json": _j(check), "updated_at": time.time()})
@@ -631,12 +664,12 @@ def add_version(project_id: int, test_id: int, user_id: int, definition: dict, c
 
 
 def get_test(project_id: int, test_id: int) -> Optional[dict]:
-    return _one("SELECT * FROM studio_tests WHERE project_id=? AND id=?", (project_id, test_id))
+    return _one("SELECT * FROM studio_tests WHERE project_id=? AND id=? AND deleted_at IS NULL", (project_id, test_id))
 
 
 def list_tests(project_id: int, kind: Optional[str] = None, q: str = "", state: str = "", folder: str = "",
                application: str = "") -> List[dict]:
-    sql, p = "SELECT * FROM studio_tests WHERE project_id=?", [project_id]
+    sql, p = "SELECT * FROM studio_tests WHERE project_id=? AND deleted_at IS NULL", [project_id]
     if kind:
         sql += " AND kind=?"; p.append(kind)
     if q:
@@ -678,6 +711,45 @@ def get_version(project_id: int, test_id: int, version: Optional[int] = None) ->
         version = t["latest_version"]
     return _one("SELECT * FROM studio_test_versions WHERE project_id=? AND test_id=? AND version=?",
                 (project_id, test_id, version))
+
+
+def test_delete_blockers(project_id: int, test_id: int) -> List[str]:
+    """Why a test may not be deleted (empty = it may). A test with history, an
+    approval, or anything that depends on it is retired instead, never deleted."""
+    t = get_test(project_id, test_id)
+    if not t:
+        return []
+    out = []
+    if t["is_system"]:
+        out.append("it is a built-in component")
+    if t["approved_version"] or t["state"] in ("APPROVED", "IN_REVIEW"):
+        out.append("it has been submitted for review or approved")
+    with _conn() as c:
+        n_runs = c.execute("SELECT COUNT(*) FROM studio_runs WHERE project_id=? AND test_id=?",
+                           (project_id, test_id)).fetchone()[0]
+    if n_runs:
+        out.append(f"it has execution history ({n_runs} run{'s' if n_runs != 1 else ''})")
+    suites = suites_containing(project_id, test_id)
+    if suites:
+        out.append("it is a member of suite(s) " + ", ".join(s["name"] for s in suites[:5]))
+    users = tests_using_component(project_id, test_id) if t["kind"] == "component" else []
+    if users:
+        out.append("it is used by " + ", ".join(u["test_key"] for u in users[:5]))
+    return out
+
+
+def delete_test(project_id: int, test_id: int, user_id: int) -> bool:
+    """Soft delete (see test_delete_blockers, which the caller checks first)."""
+    n = _update("studio_tests", "project_id=? AND id=? AND deleted_at IS NULL", (project_id, test_id),
+                {"deleted_at": time.time(), "updated_at": time.time()})
+    if n:
+        log_test_event(project_id, test_id, user_id, "DELETED")
+    return n > 0
+
+
+def suites_containing(project_id: int, test_id: int) -> List[dict]:
+    return [{"id": s["id"], "name": s["name"]} for s in list_suites(project_id)
+            if any(int(m.get("test_id", 0)) == test_id for m in (s.get("members") or []))]
 
 
 def list_versions(project_id: int, test_id: int) -> List[dict]:
@@ -1120,6 +1192,43 @@ def touch_worker(worker_id: int, status: str, current_run_id: Optional[int] = No
     _update("studio_workers", "id=?", (worker_id,), vals)
 
 
+def touch_worker_seen(worker_id: int) -> None:
+    """Liveness only (status untouched): used while a long browser self-test runs."""
+    _update("studio_workers", "id=?", (worker_id,), {"last_seen_at": time.time()})
+
+
+def set_worker_health(worker_id: int, health: dict) -> None:
+    """The runner's own browser self-test result (see worker.browser_self_test)."""
+    w = _one("SELECT capabilities_json FROM studio_workers WHERE id=?", (worker_id,)) or {}
+    caps = dict(w.get("capabilities") or {})
+    caps["health"] = health
+    if isinstance(health.get("installed"), dict):
+        # report the engines actually installed, not a hard-coded list
+        caps["browsers"] = [k for k, v in health["installed"].items() if v]
+    if (health.get("checked_at") or 0) >= (caps.get("health_requested_at") or 0):
+        caps.pop("health_requested_at", None)
+    _update("studio_workers", "id=?", (worker_id,), {"capabilities_json": _j(caps)})
+
+
+def request_worker_health_check(project_id: int, worker_id: int) -> Optional[dict]:
+    """Ask a runner this project can see to launch and close a browser now. The
+    runner does it on its next poll and reports the result; QAVA never infers it."""
+    w = _one("SELECT * FROM studio_workers WHERE id=? AND (project_id IS NULL OR project_id=?) AND revoked=0",
+             (worker_id, project_id))
+    if not w:
+        return None
+    caps = dict(w.get("capabilities") or {})
+    caps["health_requested_at"] = time.time()
+    _update("studio_workers", "id=?", (worker_id,), {"capabilities_json": _j(caps)})
+    return _one("SELECT * FROM studio_workers WHERE id=?", (worker_id,))
+
+
+def worker_health_requested(worker_id: int) -> bool:
+    w = _one("SELECT capabilities_json FROM studio_workers WHERE id=?", (worker_id,)) or {}
+    caps = w.get("capabilities") or {}
+    return bool(caps.get("health_requested_at")) and (caps.get("health_requested_at") or 0) > ((caps.get("health") or {}).get("checked_at") or 0)
+
+
 def set_worker_environments(project_id: int, worker_id: int, environment_ids: List[int]) -> bool:
     w = _one("SELECT capabilities_json FROM studio_workers WHERE id=? AND project_id=?", (worker_id, project_id))
     if not w:
@@ -1132,11 +1241,12 @@ def set_worker_environments(project_id: int, worker_id: int, environment_ids: Li
 def upsert_local_worker(name: str, capabilities: dict) -> dict:
     w = _one("SELECT * FROM studio_workers WHERE kind='local' AND name=?", (name,))
     if w:
+        # STARTING until its browser self-test reports (see worker.run_forever)
         _update("studio_workers", "id=?", (w["id"],), {"capabilities_json": _j(capabilities), "last_seen_at": time.time(),
-                                                      "status": "IDLE"})
+                                                      "status": "STARTING"})
         return _one("SELECT * FROM studio_workers WHERE id=?", (w["id"],))
     wid = _insert("studio_workers", {"project_id": None, "name": name, "kind": "local", "capabilities_json": _j(capabilities),
-                                     "status": "IDLE", "last_seen_at": time.time(), "created_at": time.time()})
+                                     "status": "STARTING", "last_seen_at": time.time(), "created_at": time.time()})
     return _one("SELECT * FROM studio_workers WHERE id=?", (wid,))
 
 
