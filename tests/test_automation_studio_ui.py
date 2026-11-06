@@ -468,6 +468,34 @@ def _perm_checks(base, atoken, vtoken, xtoken, tid, env_id):
         page.goto(base + "/app/automation-studio")
         page.wait_for_selector("#st-body .st-empty", timeout=20000)
         assert "No projects yet" in page.inner_text("#st-body")
+        # Every module in the rail must keep saying so, never call the API with
+        # a missing project id ("Input should be a valid integer" regression)
+        studio_calls = []
+        page.on("request", lambda r: "/api/studio/projects/" in r.url and studio_calls.append(r.url))
+        for area in ("tests", "components", "objects", "data", "suites", "runs", "reports", "environments", "governance"):
+            page.click(f".st-rail a[data-area='{area}']")
+            page.wait_for_timeout(150)
+            body = page.inner_text("#st-body")
+            assert "No projects yet" in body and "valid integer" not in body, (area, body)
+        assert not studio_calls, studio_calls
+        assert not ui.errors, ui.errors
+        page.close()
+        # A module clicked while the project list is still loading opens once it
+        # arrives, instead of failing with a request for project "null"
+        page = br.new_page(viewport={"width": 1280, "height": 900})
+        ui = Studio(page, base)
+        bad = []
+        page.on("response", lambda r: "/api/studio/" in r.url and r.status >= 400 and bad.append((r.status, r.url)))
+        # Delay only the project list, in the page, so the click lands mid-load
+        page.add_init_script("""(() => { const f = window.fetch; window.fetch = async (u, o) => {
+            if (String(u).endsWith('/api/copilot/projects')) await new Promise((r) => setTimeout(r, 1500));
+            return f(u, o); }; })();""")
+        page.add_init_script(f"sessionStorage.setItem('portal_token', {atoken!r});")
+        page.goto(base + "/app/automation-studio")
+        page.wait_for_selector(".st-rail a[data-area='runs']", timeout=20000)
+        page.click(".st-rail a[data-area='runs']")
+        page.wait_for_function("() => { const h = document.querySelector('#st-body h1'); return h && h.innerText.includes('Execution Centre'); }", timeout=20000)
+        assert not bad, bad
         assert not ui.errors, ui.errors
         br.close()
 

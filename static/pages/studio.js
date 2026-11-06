@@ -67,7 +67,7 @@ const ST_ICON = {
 };
 
 const st = {
-  projects: [], pid: null, envs: [], envId: null, area: 'overview', meta: null, poll: null, imgs: {},
+  projects: [], pid: null, status: 'loading', loadError: '', envs: [], envId: null, area: 'overview', meta: null, poll: null, imgs: {},
   ed: null, runId: null, recSession: null, recPoll: null, repoKind: 'test', dataTab: 'datasets', objTab: 'objects',
 };
 
@@ -82,7 +82,16 @@ function stAgo(t) {
   if (s < 86400) return `${Math.round(s / 3600)} h ago`; return `${Math.round(s / 86400)} d ago`;
 }
 function stDur(a, b) { if (!a || !b) return '—'; const s = b - a; return s < 60 ? `${s.toFixed(1)} s` : `${Math.floor(s / 60)} m ${Math.round(s % 60)} s`; }
-function _stBase() { return `/api/studio/projects/${st.pid}`; }
+// Every Studio API path carries the project id, and the server types it as an
+// integer. Never build a URL without a real one: "null", "undefined" or "NaN"
+// in the path is what made every module fail with "Input should be a valid
+// integer" when the project list was empty, failed to load, or was still loading.
+function stValidPid(v) { const n = Number(v); return Number.isInteger(n) && n > 0 ? n : null; }
+function _stBase() {
+  const pid = stValidPid(st.pid);
+  if (!pid) throw new Error('No project is selected. Choose a project to continue.');
+  return `/api/studio/projects/${pid}`;
+}
 async function stJson(url, opts) {
   const o = Object.assign({}, opts || {});
   if (o.json !== undefined) { o.method = o.method || 'POST'; o.body = JSON.stringify(o.json); delete o.json; }
@@ -179,25 +188,51 @@ async function stInit(area, arg) {
     stUserChip();
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { const m = _stEl('st-usermenu'); if (m) m.remove(); } });
   }
+  // The rail is clickable before the project list arrives: until a project is
+  // resolved, stGo shows this state instead of calling the API (see stValidPid).
+  if (!stValidPid(st.pid)) st.status = 'loading';
+  if (area) st.area = area;
   try {
     if (!st.meta) st.meta = await stJson('/api/studio/meta');
-    st.projects = await stJson('/api/copilot/projects');
-  } catch (e) { _stEl('st-body').innerHTML = `<div class="st-empty"><b>Automation Studio could not load</b>${esc(e.message)}</div>`; return; }
-  if (!st.projects.length) { _stEl('st-body').innerHTML = stEmpty('No projects yet', 'Create a project in QAVA first, or ask a project owner to add you as a member.', '<button class="st-btn" onclick="navigateTo(\'projects\');pdInit()">Go to Projects</button>', 'grid'); return; }
+    const list = await stJson('/api/copilot/projects');
+    // Ids are compared with === below and sent as a path integer: normalise once.
+    st.projects = (Array.isArray(list) ? list : []).map((p) => Object.assign({}, p, { id: stValidPid(p.id) })).filter((p) => p.id);
+  } catch (e) { stNoProject('error', e.message); return; }
+  if (!st.projects.length) { stNoProject('empty'); return; }
   // One project context for the whole portal: follow the topbar's project when
   // it names one this user can see, else the Studio's last choice, else the first.
-  const top = Number((_stEl('product-project-context') || {}).value) || null;
+  const top = stValidPid((_stEl('product-project-context') || {}).value);
   if (top && st.projects.some((p) => p.id === top)) st.pid = top;
   if (!st.projects.some((p) => p.id === st.pid)) {
-    let saved = null; try { saved = Number(localStorage.getItem('st.pid')); } catch (e) { /* storage blocked */ }
+    let saved = null; try { saved = stValidPid(localStorage.getItem('st.pid')); } catch (e) { /* storage blocked */ }
     st.pid = st.projects.some((p) => p.id === saved) ? saved : st.projects[0].id;
   }
+  st.status = 'ready'; st.loadError = '';
   stSyncTopbarProject();
-  _stEl('st-project').innerHTML = st.projects.map((p) => `<option value="${p.id}" ${p.id === st.pid ? 'selected' : ''}>${esc(p.name)}</option>`).join('');
+  const ps = _stEl('st-project'); ps.disabled = false;
+  ps.innerHTML = st.projects.map((p) => `<option value="${p.id}" ${p.id === st.pid ? 'selected' : ''}>${esc(p.name)}</option>`).join('');
   await stLoadEnvs();
-  stGo(area || st.area || 'overview', arg);
+  // st.area is the area asked for, or the one the user clicked while this loaded.
+  stGo(st.area || 'overview', st.area === area ? arg : undefined);
+}
+// No usable project: the list is empty (no ownership or membership) or could
+// not be loaded. Clear any id left from an earlier account so nothing is sent
+// for a project this user cannot see, and show why instead of an API error.
+function stNoProject(status, message) {
+  st.status = status; st.loadError = message || ''; st.pid = null; st.envs = []; st.envId = null; st.ed = null;
+  stStopPolls();
+  const ps = _stEl('st-project'); if (ps) { ps.innerHTML = '<option value="">No project</option>'; ps.disabled = true; }
+  const es = _stEl('st-env'); if (es) es.innerHTML = '<option value="">No environment yet</option>';
+  stEnvBadge();
+  const r = _stEl('st-runner'); if (r) r.textContent = '';
+  const body = _stEl('st-body'); if (body) body.innerHTML = stNoProjectHtml();
+}
+function stNoProjectHtml() {
+  if (st.status === 'error') return stEmpty('Automation Studio could not load', esc(st.loadError || 'The project list could not be loaded.'), '<button class="st-btn" onclick="stInit()">Try again</button>', 'alert');
+  return stEmpty('No projects yet', 'Create a project in QAVA first, or ask a project owner to add you as a member.', '<button class="st-btn" onclick="navigateTo(\'projects\');pdInit()">Go to Projects</button>', 'grid');
 }
 async function stLoadEnvs() {
+  if (!stValidPid(st.pid)) { st.envs = []; st.envId = null; stEnvBadge(); return; }
   try { st.envs = (await stJson(`${_stBase()}/environments`)).environments; } catch (e) { st.envs = []; }
   if (!st.envs.some((e) => e.id === st.envId)) st.envId = st.envs.length ? st.envs[0].id : null;
   _stEl('st-env').innerHTML = st.envs.length ? st.envs.map((e) => `<option value="${e.id}" ${e.id === st.envId ? 'selected' : ''}>${esc(e.name)} · ${esc(e.tier)}</option>`).join('')
@@ -219,7 +254,9 @@ function stSyncTopbarProject() {
   if (sel && [...sel.options].some((o) => o.value === String(st.pid))) sel.value = String(st.pid);
 }
 async function stSetProject(v) {
-  st.pid = Number(v); st.envId = null; st.ed = null;
+  const pid = stValidPid(v);
+  if (!pid || (st.projects.length && !st.projects.some((p) => p.id === pid))) return;
+  st.pid = pid; st.status = 'ready'; st.envId = null; st.ed = null;
   try { localStorage.setItem('st.pid', String(st.pid)); } catch (e) { /* ignore */ }
   stSyncTopbarProject();
   await stLoadEnvs(); stGo(st.area === 'builder' ? 'tests' : st.area);
@@ -254,6 +291,7 @@ function stUserMenu() {
 }
 const ST_AREA_LABEL = Object.fromEntries(ST_AREAS.map(([k, l]) => [k, l]));
 async function stRunnerStatus() {
+  if (!stValidPid(st.pid)) return;
   try {
     const p = await stJson(`${_stBase()}/pulse`);
     const r = _stEl('st-runner');
@@ -277,6 +315,9 @@ function stGo(area, arg) {
   const body = _stEl('st-body');
   body.innerHTML = ST_SKELETON;
   window.scrollTo(0, 0);
+  // Still loading: keep the skeleton, stInit opens st.area when the project is
+  // known. No project at all: say so, rather than sending a request that fails.
+  if (!stValidPid(st.pid)) { if (st.status !== 'loading') body.innerHTML = stNoProjectHtml(); return; }
   stRunnerStatus();
   const fn = {
     overview: stOverview, discovery: stDiscovery, record: stRecord, builder: stBuilder, tests: () => stRepository('test'),

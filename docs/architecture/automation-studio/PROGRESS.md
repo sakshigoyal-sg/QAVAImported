@@ -74,6 +74,47 @@ Resolution:
 3. `1.json` was restored from git. The tree is clean.
 4. The demo server script now disables the copilot ingestion scheduler, so a long-running demo cannot write to the real `chroma_db/` or `knowledge_base/`.
 
+## Fix (2026-11-06): modules failing with "Input should be a valid integer"
+
+**Symptom.** Test Repository, Components, Object Repository, Test Data, Test Suites, Execution Centre
+and Reports & Analytics all showed "Input should be a valid integer, unable to parse string as an
+integer".
+
+**Root cause.** It is one shared front-end defect in `static/pages/studio.js`:
+
+- Every Studio API path is built by `_stBase()` as `/api/studio/projects/${st.pid}`, and the server types `project_id` as `int`.
+- `stInit` draws the rail before it loads the project list.
+- `stInit` then returned early, leaving `st.pid` as `null`, when:
+  - the list was empty, for example an account that is neither owner nor member since project-membership enforcement (Step 3); or
+  - the list failed to load.
+- A rail click in that state, or during a slow load, sent `/api/studio/projects/null/...`. FastAPI answers that with exactly this 422 (`int_parsing`, `loc: ["path","project_id"]`).
+- Reproduced in the browser:
+  - An empty project list gave `422 /api/studio/projects/null/tests` and `/null/runs`.
+  - A 2.5 s project-list load followed by a click gave `422 /null/objects`.
+- With a numeric id, all the routes return 200. Routing was also checked: each path matches its own Studio route first.
+
+**Fix, in the shared layer only. No backend, API or permission change.**
+
+- `stValidPid()` accepts only a positive integer.
+- `_stBase()` refuses to build a URL without one.
+- `stInit`:
+  - records `st.status`;
+  - normalises project ids to numbers;
+  - on an empty or failed list, clears any project id left from an earlier account (`stNoProject`).
+- `stGo`:
+  - shows the loading skeleton while the list is loading;
+  - shows "No projects yet" or "Could not load / Try again" when there is no project;
+  - never calls the API without a project.
+- A module clicked mid-load opens once the list arrives.
+- `stLoadEnvs`, `stRunnerStatus` and `stSetProject` skip or ignore invalid ids.
+- The `studio.js` cache version in `index.html` was bumped.
+
+**Tests.** `tests/test_automation_studio_ui.py::test_permissions_hide_and_refuse_privileged_controls` now
+checks two cases:
+
+- **Non-member account:** clicks nine modules, then asserts that "No projects yet" stays on screen and that no `/api/studio/projects/` request is sent.
+- **Click during a slow project-list load:** opens Execution Centre with no 4xx response.
+
 ## Known blockers
 
 - No live Oracle Fusion DEV/TEST pod: all execution is against the local fixture app.
