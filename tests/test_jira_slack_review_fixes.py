@@ -17,10 +17,14 @@ TOKEN = "SECRET-API-TOKEN-123"
 
 @pytest.fixture(autouse=True)
 def _public_urls(monkeypatch):
-    """Resolve nothing over the network: treat every https URL as public unless a test says otherwise."""
+    """Resolve nothing over the network: treat every https URL as public unless a test says otherwise.
+    Also disables resolve_pinned_target's own DNS-pinning lookup, so it returns the URL unpinned
+    (same shape as before pinning existed) rather than resolving real hostnames in tests."""
     import core.url_safety as us
-    real = us.validate_outbound_url
-    monkeypatch.setattr(us, "validate_outbound_url", lambda url, **kw: real(url, resolve=False, **kw))
+    real_validate = us.validate_outbound_url
+    real_pin = us.resolve_pinned_target
+    monkeypatch.setattr(us, "validate_outbound_url", lambda url, **kw: real_validate(url, resolve=False, **kw))
+    monkeypatch.setattr(us, "resolve_pinned_target", lambda url, **kw: real_pin(url, resolve=False, **kw))
 
 
 def _mock(monkeypatch, handler):

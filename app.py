@@ -637,12 +637,15 @@ async def _send_notifications(job: "Job", params: dict):
     )
     try:
         # Re-checked at send time too: covers jobs queued before validation
-        # existed and hostnames whose DNS changed since submission.
-        from core.url_safety import validate_outbound_url
-        await asyncio.to_thread(validate_outbound_url, webhook_url, label="Webhook URL")
+        # existed and hostnames whose DNS changed since submission. Pinned to
+        # the validated IP so a DNS record that changes between this check
+        # and the connect can't retarget the request (DNS rebinding).
+        from core.url_safety import resolve_pinned_target
+        pinned = await asyncio.to_thread(resolve_pinned_target, webhook_url, label="Webhook URL")
         import httpx as _httpx
         async with _httpx.AsyncClient(timeout=10.0, follow_redirects=False) as client:
-            await client.post(webhook_url, json={"text": text})
+            await client.post(pinned.request_url, json={"text": text},
+                               headers=pinned.extra_headers, extensions=pinned.extensions)
         logger.info(f"[Job {job.job_id[:8]}] Slack notification sent.")
     except Exception as e:
         logger.warning(f"[Job {job.job_id[:8]}] Notification failed: {e}")

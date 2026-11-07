@@ -275,8 +275,21 @@ Rules to keep when touching auth, routes or the SPA. Tests: `tests/test_security
   handler runs. Data-built links use `safeHref(url)` (http/https only).
 - **Outbound URLs** — anything the server requests on a user's behalf (webhooks, plugin config, Jira)
   goes through `core/url_safety.py::validate_outbound_url` (resolves DNS, rejects private/loopback/
-  link-local/metadata). Form webhooks: `_clean_webhook()`. Known gap: DNS rebinding between check and
-  connect.
+  link-local/metadata). Form webhooks: `_clean_webhook()`. **DNS rebinding gap closed (2026-11-05,
+  ahead of an external VAPT scan)**: `core/url_safety.py::resolve_pinned_target()` does the same
+  validation, then hands the caller a `PinnedTarget` whose `request_url` has the hostname already
+  substituted for the specific IP that was just checked — the HTTP client physically cannot connect
+  anywhere else, closing the window where the hostname could re-resolve between check and connect.
+  The original hostname is preserved via `extra_headers={"Host": ...}` and
+  `extensions={"sni_hostname": ...}` (httpcore's documented mechanism for TLS SNI + cert-hostname
+  verification against a different host than the connection target), so this is transparent to the
+  remote server and to TLS. Wired into the 4 real outbound-request call sites: `app.py::_send_notifications`
+  (job-completion webhook), `plugins/slack/__init__.py` (Slack webhook), `core/jira_exporter.py`
+  (pinned once per export, reused for every issue POST), `core/integration_readiness.py::_probe`
+  (connectivity check). `core/url_safety.py::validate_outbound_url` itself is unchanged and still used
+  everywhere a URL is validated at config/submit time without an immediate outbound call (e.g. the
+  plugin-config and webhook-form routes) — pinning only matters where the request actually happens.
+  Tests: `tests/test_url_safety_pinning.py`.
 - **Cost/rate gate** — `cost_and_rate_gate` middleware covers every POST in `_LLM_ROUTE_PATTERNS`
   (global `RATE_LIMIT_RPM`/`MAX_DAILY_COST_USD` + per-user `RATE_LIMIT_RPM_PER_USER`, default 20).
   Add new LLM-backed routes to that list.
@@ -353,11 +366,9 @@ Rules to keep when touching auth, routes or the SPA. Tests: `tests/test_security
   with an explicit `pypdf` pin — both PDF extraction call sites already preferred `pypdf` and only fell
   back to `PyPDF2`, which was riding along as pdfplumber's undeclared transitive dependency; the five
   previously-`>=` Copilot ingestion deps and the test suite's `pytest`/`anyio` are now pinned too, per
-  this file's own stated policy. **Not fixed, left as a documented, accepted limitation** (too invasive/
-  infra-sensitive for this pass): `core/url_safety.py`'s DNS-rebinding gap (hostname re-resolves between
-  the pre-flight check and the actual connect) — closing it means pinning every outbound HTTP client
-  (webhooks, Jira, Slack, CRM, agent tools) to the validated IP while still presenting the correct TLS
-  SNI/Host header, across ~8 call sites. **Deferred as a product decision, not a code bug**:
+  this file's own stated policy. `core/url_safety.py`'s DNS-rebinding gap (previously left as a
+  documented, accepted limitation) is now closed — see the Security Controls "Outbound URLs" entry
+  above for `resolve_pinned_target()`. **Deferred as a product decision, not a code bug**:
   `core/scenario_retrieval.py` serving unowned legacy/starter-library rows is deliberate (TENANT mode,
   not STRICT) — flipping it would turn every Scenario-to-Flow action into a GAP; see the module's own
   docstring.

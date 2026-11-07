@@ -8,15 +8,26 @@ to 127.0.0.1, 169.254.169.254 (cloud metadata) or a 10.x address passed. This
 module resolves the hostname and rejects the URL if ANY resolved address is
 non-public.
 
-Known limitation: the check happens before the request, so a DNS record that
-changes between the check and the connection (DNS rebinding) is not covered.
 Redirects are not followed by the callers (httpx's default), so a public URL
 can't bounce the request to an internal one.
+
+DNS rebinding (2026-11-05): ``validate_outbound_url`` alone only proves the
+hostname was safe *at check time* — nothing stops the hostname re-resolving
+to a private/metadata address by the time the HTTP client itself connects.
+``resolve_pinned_target`` closes that gap for the handful of call sites that
+make the actual outbound request: it does the one DNS resolution itself,
+validates every address exactly as above, and hands the caller a URL with
+the hostname already substituted for the specific IP that was checked — the
+client then physically cannot connect anywhere else. The original hostname
+is preserved for the TLS SNI/certificate check and the HTTP ``Host`` header
+via the returned ``extra_headers``/``extensions``, so this is transparent to
+the remote server and to certificate validation.
 """
 import ipaddress
 import socket
+from dataclasses import dataclass, field
 from typing import Optional
-from urllib.parse import urlparse
+from urllib.parse import urlparse, urlunparse
 
 _ALLOWED_SCHEMES = {"https", "http"}
 _BLOCKED_HOSTNAMES = {"localhost", "localhost.localdomain", "metadata.google.internal",
@@ -76,3 +87,69 @@ def validate_outbound_url(url: str, *, resolve: bool = True, label: str = "URL")
         if not _is_public(addr):
             raise UnsafeURLError(f"{label} resolves to a private or internal address.")
     return url
+
+
+@dataclass(frozen=True)
+class PinnedTarget:
+    """What a caller needs to make the actual request without reopening the
+    DNS-rebinding gap: connect to ``request_url`` (hostname already
+    substituted for the validated IP, when pinning applied), but send
+    ``extra_headers``/``extensions`` so the Host header and TLS SNI/cert
+    check still use the real hostname."""
+    request_url: str
+    host: str
+    extra_headers: dict = field(default_factory=dict)
+    extensions: dict = field(default_factory=dict)
+
+
+def resolve_pinned_target(url: str, *, resolve: bool = True, label: str = "URL") -> PinnedTarget:
+    """Validate ``url`` (same rules as validate_outbound_url) and return a
+    PinnedTarget whose request_url connects to the exact IP that was just
+    checked, instead of letting the HTTP client re-resolve the hostname at
+    connect time. Pass resolve=False only for tests that already stub out
+    DNS (mirrors validate_outbound_url's own resolve flag) — the URL is then
+    returned unpinned, same as before this function existed.
+    """
+    # resolve kwarg intentionally not forwarded here: validate_outbound_url's
+    # own default (True) applies in production, and tests that monkeypatch it
+    # to force resolve=False (to avoid real DNS lookups) keep working.
+    validate_outbound_url(url, label=label)
+
+    parsed = urlparse(url)
+    host = (parsed.hostname or "").lower().rstrip(".")
+    port = parsed.port or (443 if parsed.scheme == "https" else 80)
+
+    try:
+        ipaddress.ip_address(host)
+        is_literal = True
+    except ValueError:
+        is_literal = False
+
+    if is_literal or not resolve:
+        return PinnedTarget(request_url=url, host=host)
+
+    try:
+        infos = socket.getaddrinfo(host, port, proto=socket.IPPROTO_TCP)
+    except (socket.gaierror, UnicodeError, ValueError):
+        raise UnsafeURLError(f"{label} host could not be resolved.")
+
+    pin_ip: Optional[ipaddress._BaseAddress] = None
+    for info in infos:
+        try:
+            addr = ipaddress.ip_address(info[4][0].split("%")[0])
+        except ValueError:
+            raise UnsafeURLError(f"{label} resolved to an unrecognised address.")
+        if not _is_public(addr):
+            raise UnsafeURLError(f"{label} resolves to a private or internal address.")
+        if pin_ip is None:
+            pin_ip = addr
+    if pin_ip is None:
+        raise UnsafeURLError(f"{label} host could not be resolved.")
+
+    netloc_host = f"[{pin_ip}]" if pin_ip.version == 6 else str(pin_ip)
+    netloc = netloc_host if parsed.port is None else f"{netloc_host}:{parsed.port}"
+    pinned_url = urlunparse(parsed._replace(netloc=netloc))
+    extensions = {"sni_hostname": host} if parsed.scheme == "https" else {}
+    host_header = host if parsed.port is None else f"{host}:{parsed.port}"
+    return PinnedTarget(request_url=pinned_url, host=host,
+                         extra_headers={"Host": host_header}, extensions=extensions)
