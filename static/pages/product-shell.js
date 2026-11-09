@@ -374,6 +374,13 @@ async function productShellSetEnvironment(name, projectId) {
   }
 }
 
+// Programmatic topbar selection: through the project-context contract when it
+// is loaded, else the original direct .value write (never fires 'change').
+function _productShellSelectProject(select, projectId, source) {
+  if (window.QavaProjectContext) { window.QavaProjectContext.set(projectId, { source }); return; }
+  select.value = projectId === null || projectId === undefined ? "" : String(projectId);
+}
+
 async function productShellInit(user) {
   productShellPageChanged(typeof _currentPage === "string" ? _currentPage : "testgen");
   const select = document.getElementById("product-project-context");
@@ -410,15 +417,20 @@ async function productShellInit(user) {
     // already scoped to it. Pre-select it so the topbar reflects that.
     // Setting .value programmatically does not fire 'change', so this never
     // triggers the navigation the listener below performs for a real user pick.
+    // Writes go through window.QavaProjectContext (static/project-context.js,
+    // the Stage A project-context contract — doc 07), which sets the same
+    // .value without firing 'change', remembers it and notifies subscribers.
     if (projects.length === 1) {
-      select.value = String(projects[0].id);
+      _productShellSelectProject(select, projects[0].id, "init");
     }
+    // A real user pick: project-context.js has its own 'change' listener that
+    // remembers + notifies; this one keeps the existing navigation side effects.
     select.addEventListener("change", () => {
       if (!select.value) return;
       if (select.value === "__new__") {
         navigateTo("projects");
         if (typeof pdManageProjects === "function") pdManageProjects();
-        select.value = projects.length === 1 ? String(projects[0].id) : "";
+        _productShellSelectProject(select, projects.length === 1 ? projects[0].id : null, "topbar");
         return;
       }
       navigateTo("projects");

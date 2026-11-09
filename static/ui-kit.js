@@ -188,6 +188,102 @@
       '<span>' + esc(label || 'Loading…') + '</span></div>';
   }
 
+  // ── breadcrumb ─────────────────────────────────────────────────────────────
+  // The one shared "where am I" component (docs/architecture/navigation/
+  // 04-navigation-standards.md §2). Pure: returns an HTML string, the caller
+  // inserts it, same contract as errorState/emptyState above.
+  //
+  //   QavaUI.renderBreadcrumb(segments, opts) -> HTML string ('' if < 2 segments)
+  //
+  //   segment = {
+  //     label:          string, required, plain text (escaped here)
+  //     onclick?:       raw inline JS, written by the CALLER (never from data);
+  //                     any string argument inside it must be built with
+  //                     jsArg(x) (portal.js), never '${escapeHtml(x)}'.
+  //                     The kit appends nothing, so end with `return false`
+  //                     yourself when the link is href="#".
+  //     href?:          link target; only relative or http(s) URLs are kept
+  //     disabled?:      true = rendered visible but inert (gate, don't hide:
+  //                     a scoped account still sees the step, it just can't use it)
+  //     disabledReason?: tooltip + screen-reader description for a disabled segment
+  //     current?:       marks the current location. Trail: defaults to the last
+  //                     segment and is always plain text. Steps: any segment.
+  //     id?:            id for the segment's element (e.g. Studio's #st-crumb)
+  //   }
+  //   opts = {
+  //     ariaLabel?: nav label, default 'Breadcrumb'
+  //     variant?:   'trail' (default; "A / B / C" text trail)
+  //                 'steps' (numbered step bar of buttons, e.g. the Release
+  //                 assurance journey; current step gets aria-current="step")
+  //     className?: extra classes on <nav> (e.g. 'st-crumbs', 'assurance-journey')
+  //     id?:        id on <nav>, so a caller can re-render it in place
+  //   }
+  //
+  // Trail markup keeps the `<a>` / `<i>/</i>` / `<b>` shape Studio's
+  // .st-crumbs CSS already styles; steps markup keeps the `<button><span>N</span>`
+  // shape .assurance-journey CSS already styles. Shared rules: .qv-crumbs /
+  // .qv-steps in style.css.
+  var crumbSeq = 0;
+  function safeCrumbHref(url) {
+    var u = String(url == null ? '' : url).trim();
+    if (/^(https?:)?\/\//i.test(u) || /^[\/#?.]/.test(u) || !/^[a-z][a-z0-9+.\-]*:/i.test(u)) return u;
+    return '#';
+  }
+  // onclick is caller-authored JS that already follows the jsArg() convention
+  // (string args arrive attribute-escaped), so it is NOT run through esc() —
+  // that would double-escape jsArg's &quot; and break the handler. Only a raw
+  // double quote, which would end the attribute early, is neutralised.
+  function crumbJs(js) { return String(js).replace(/"/g, '&quot;'); }
+  function crumbReason(seg) {
+    if (!seg.disabled || !seg.disabledReason) return { attrs: '', html: '' };
+    var rid = 'qv-crumb-why-' + (++crumbSeq);
+    return {
+      attrs: ' title="' + esc(seg.disabledReason) + '" aria-describedby="' + rid + '"',
+      html: '<span class="qv-sr-only" id="' + rid + '">' + esc(seg.disabledReason) + '</span>'
+    };
+  }
+  function renderBreadcrumb(segments, opts) {
+    opts = opts || {};
+    var segs = (segments || []).filter(function (s) { return s && s.label != null && s.label !== ''; });
+    if (segs.length < 2) return '';
+    var steps = opts.variant === 'steps';
+    var cls = (steps ? 'qv-steps' : 'qv-crumbs') + (opts.className ? ' ' + opts.className : '');
+    var hasCurrent = segs.some(function (s) { return s.current; });
+    var items = segs.map(function (seg, i) {
+      var isLast = i === segs.length - 1;
+      var isCurrent = seg.current || (!steps && !hasCurrent && isLast);
+      var idAttr = seg.id ? ' id="' + esc(seg.id) + '"' : '';
+      var label = esc(seg.label);
+      var why = crumbReason(seg);
+      var inner;
+      if (steps) {
+        var num = '<span aria-hidden="true">' + (i + 1) + '</span> ';
+        if (isCurrent) {
+          inner = '<button type="button" class="active" aria-current="step"' + idAttr + '>' + num + label + '</button>';
+        } else if (seg.disabled) {
+          inner = '<button type="button" disabled' + why.attrs + idAttr + '>' + num + label + '</button>' + why.html;
+        } else {
+          inner = '<button type="button"' + (seg.onclick ? ' onclick="' + crumbJs(seg.onclick) + '"' : '') + idAttr + '>' +
+            num + label + '</button>';
+        }
+        return '<li>' + inner + '</li>';
+      }
+      if (isCurrent) {
+        inner = '<b aria-current="page"' + idAttr + '>' + label + '</b>';
+      } else if (seg.disabled) {
+        inner = '<span class="qv-crumb-disabled" aria-disabled="true"' + why.attrs + idAttr + '>' + label + '</span>' + why.html;
+      } else if (seg.onclick || seg.href) {
+        inner = '<a href="' + esc(seg.href ? safeCrumbHref(seg.href) : '#') + '"' +
+          (seg.onclick ? ' onclick="' + crumbJs(seg.onclick) + '"' : '') + idAttr + '>' + label + '</a>';
+      } else {
+        inner = '<span' + idAttr + '>' + label + '</span>';
+      }
+      return '<li>' + inner + (isLast ? '' : '<i aria-hidden="true">/</i>') + '</li>';
+    });
+    return '<nav class="' + esc(cls) + '"' + (opts.id ? ' id="' + esc(opts.id) + '"' : '') +
+      ' aria-label="' + esc(opts.ariaLabel || 'Breadcrumb') + '"><ol>' + items.join('') + '</ol></nav>';
+  }
+
   var api = {
     esc: esc,
     detailToText: detailToText,
@@ -199,7 +295,8 @@
     emptyState: emptyState,
     loadingState: loadingState,
     retryButton: retryButton,
-    retry: retry
+    retry: retry,
+    renderBreadcrumb: renderBreadcrumb
   };
 
   var doc = root.document;

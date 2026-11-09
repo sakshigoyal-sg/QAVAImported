@@ -128,8 +128,31 @@
       var graph = FlowCanvasAdapter.treeToGraph(props.defn);
       var nodesWithSel = graph.nodes.map(function (n) {
         var isSel = props.selectedId && n.data && n.data.node && n.data.node.id === props.selectedId;
-        return Object.assign({}, n, { selected: !!isSel });
+        // A11Y-020: every focusable node gets an accessible name (React Flow's ariaLabel),
+        // so a keyboard / screen-reader user hears "Step 3: Click Submit" rather than nothing.
+        var dn = n.data && n.data.node;
+        var aria = n.type === 'qavaTerminal' ? (n.data.label || '') + ' of flow'
+          : n.type === 'qavaJoin' ? 'Branches join'
+          : dn ? ((dn.type === 'step' ? 'Step' : dn.type.charAt(0).toUpperCase() + dn.type.slice(1)) + ': ' +
+                  (typeof fbDescribe === 'function' ? fbDescribe(dn) : (dn.description || dn.action || dn.name || '')) +
+                  (dn.mutating ? ' (changes data)' : '') + (dn.disabled ? ' (disabled)' : '') + (isSel ? ' (selected)' : ''))
+          : '';
+        return Object.assign({}, n, { selected: !!isSel, ariaLabel: aria, focusable: n.type !== 'qavaJoin' });
       });
+      var selectable = {};
+      graph.nodes.forEach(function (n) { selectable[n.id] = n.type !== 'qavaTerminal' && n.type !== 'qavaJoin'; });
+      // A11Y-020: Enter or Space on a focused node selects it, exactly like a click,
+      // so the inspector (edit / move up / move down / duplicate / delete) is reachable
+      // without a pointer. React Flow's own keyboard selection does not call onNodeClick.
+      var onKeyDown = function (evt) {
+        if (evt.key !== 'Enter' && evt.key !== ' ') return;
+        var el = evt.target && evt.target.closest ? evt.target.closest('.react-flow__node') : null;
+        if (!el) return;
+        var id = el.getAttribute('data-id');
+        if (!selectable[id]) return;
+        evt.preventDefault();
+        if (props.onSelect) props.onSelect(id);
+      };
       var onNodeClick = function (_evt, node) {
         if (node.type === 'qavaTerminal' || node.type === 'qavaJoin') return;
         if (props.onSelect) props.onSelect(node.id);
@@ -142,7 +165,11 @@
         if (data.indexOf('new:') === 0 && props.onPaletteDrop) props.onPaletteDrop(data.slice(4));
       };
 
-      return h('div', { className: 'qfc-wrap', onDragOver: onDragOver, onDrop: onDrop, style: { width: '100%', height: '100%' } },
+      return h('div', {
+        className: 'qfc-wrap', onDragOver: onDragOver, onDrop: onDrop, onKeyDown: onKeyDown,
+        role: 'group', 'aria-label': 'Flow canvas. Tab to a step and press Enter to select it, then edit, move or delete it in the inspector. The Step list tab shows the same flow as a table.',
+        style: { width: '100%', height: '100%' },
+      },
         h(lib.ReactFlow, {
           nodes: nodesWithSel,
           edges: graph.edges,

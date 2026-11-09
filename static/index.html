@@ -7,14 +7,19 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="/style.css?v=20261105c" />
-<link rel="stylesheet" href="/studio.css?v=20261106c" />
+<link rel="stylesheet" href="/style.css?v=20261108a11y" />
+<link rel="stylesheet" href="/studio.css?v=20261108a11y" />
 <!-- Flow Builder canvas engine (React + @xyflow/react, self-hosted — see
      static/vendor/flow-canvas/README.md). Scoped to the Automation Studio
      page only; no other part of the app uses React. -->
 <link rel="stylesheet" href="/vendor/flow-canvas/qava-flow-canvas.css?v=20261105a" />
 </head>
 <body>
+
+<!-- A11Y-006 (WCAG 2.4.1 Bypass Blocks): first focusable element in the document,
+     visible only while focused (see .skip-link in style.css). Every page swap keeps
+     #main-content in place, so this one link works for the whole SPA. -->
+<a class="skip-link" href="#main-content">Skip to main content</a>
 
 <!-- ═══════════════════════════ SIDEBAR ═══════════════════════════ -->
 <nav class="sidebar">
@@ -313,7 +318,7 @@
 </div>
 
 <!-- ═══════════════════════════ MAIN CONTENT ═══════════════════════════ -->
-<main class="main-content">
+<main class="main-content" id="main-content" tabindex="-1">
 
   <!-- Persistent "go back to where I came from" control, shown on any page
        that doesn't already have its own dedicated back button. -->
@@ -654,7 +659,7 @@
         <div class="card-title" style="margin:0">Output Template</div>
         <span style="font-size:11px;background:#f6f0e6;padding:3px 10px;border-radius:10px;color:#625e5c;letter-spacing:0.04em">SAMPLE</span>
       </div>
-      <div style="overflow-x:auto;border:1px solid #ebe1d1;border-radius:6px">
+      <div style="overflow-x:auto;border:1px solid #ebe1d1;border-radius:6px" tabindex="0" role="region" aria-label="Sample output template (scrolls horizontally)">
         <table class="sample-table">
           <thead>
             <tr>
@@ -685,7 +690,7 @@
               <td class="tc-cell-steps">1. Navigate to Manage POs &nbsp;2. Click Create &rarr; Standard PO &nbsp;3. Enter Supplier: ACME Corp &nbsp;4. Add line item &nbsp;5. Submit for Approval</td>
               <td class="tc-cell-trunc" title="PO-2026-0042 created, routed to approver">PO-2026-0042 created, routed to approver</td>
               <td class="tc-cell-fixed"><span class="status-badge not-exec">Not Run</span></td>
-              <td class="tc-cell-fixed" style="color:#7a7572;font-size:11px">2026-03-14</td>
+              <td class="tc-cell-fixed" style="color:#6b6762;font-size:11px">2026-03-14</td>
             </tr>
             <tr>
               <td class="tc-cell-fixed">2</td>
@@ -699,7 +704,7 @@
               <td class="tc-cell-steps">1. Open Create PO &nbsp;2. Leave Supplier blank &nbsp;3. Click Save</td>
               <td class="tc-cell-trunc" title='"Supplier is required" validation shown'>"Supplier is required" validation shown</td>
               <td class="tc-cell-fixed"><span class="status-badge not-exec">Not Run</span></td>
-              <td class="tc-cell-fixed" style="color:#7a7572;font-size:11px">2026-03-14</td>
+              <td class="tc-cell-fixed" style="color:#6b6762;font-size:11px">2026-03-14</td>
             </tr>
             <tr>
               <td class="tc-cell-fixed">3</td>
@@ -713,12 +718,12 @@
               <td class="tc-cell-steps">1. Login as Requester &nbsp;2. Create &amp; submit PO &nbsp;3. Attempt self-approve via worklist</td>
               <td class="tc-cell-trunc" title="Approve action hidden — access denied for Requester role">Approve action hidden — access denied for Requester role</td>
               <td class="tc-cell-fixed"><span class="status-badge not-exec">Not Run</span></td>
-              <td class="tc-cell-fixed" style="color:#7a7572;font-size:11px">2026-03-14</td>
+              <td class="tc-cell-fixed" style="color:#6b6762;font-size:11px">2026-03-14</td>
             </tr>
           </tbody>
         </table>
       </div>
-      <div style="font-size:11px;color:#7a7572;margin-top:10px">&#9432; Hover cells to see full text &middot; Download produces Excel with all columns + separate Steps sheet</div>
+      <div style="font-size:11px;color:#6b6762;margin-top:10px">&#9432; Hover cells to see full text &middot; Download produces Excel with all columns + separate Steps sheet</div>
     </div>
 
   </div><!-- /page-testgen -->
@@ -858,7 +863,7 @@
             </select>
           </div>
           <div class="field-group mt-3" id="ia-active-modules-group">
-            <label class="field-label">Your Active Modules <span style="color:#7a7572;font-weight:400">(optional)</span></label>
+            <label class="field-label">Your Active Modules <span style="color:#6b6762;font-weight:400">(optional)</span></label>
             <input type="text" id="ia-active-modules" class="field-input" placeholder="e.g. Payables, General Ledger, Backflush, Cycle Counting">
             <div class="field-hint">Comma-separated — module names or plain descriptions (e.g. "Backflush", "Cycle Counting", "3PL") are resolved automatically, you don't need to know exact Oracle naming. Flags which findings actually affect your environment vs. modules you don't use. Leave blank to use your Knowledge Base's test coverage as a rough proxy.</div>
           </div>
@@ -1017,7 +1022,7 @@
         <div style="display:flex;gap:10px;align-items:center">
           <span id="kb-storage-badge" class="kb-storage-badge" style="margin-right:4px"></span>
           <button class="btn-outline" onclick="kbReviewToggle()" id="kb-review-toggle-btn" style="position:relative">
-            &#9998; Review Queue <span id="kb-review-badge" style="display:none;background:#ea1b3d;color:#fff;border-radius:8px;padding:1px 7px;font-size:11px;font-weight:600;margin-left:4px"></span>
+            &#9998; Review Queue <span id="kb-review-badge" style="display:none;background:var(--ib-action);color:#fff;border-radius:8px;padding:1px 7px;font-size:11px;font-weight:600;margin-left:4px"></span>
           </button>
           <button class="btn-outline" onclick="kbLoad()">&#8635; Refresh</button>
           <button class="btn-primary" onclick="kbToggleImport()" id="kb-import-toggle-btn">&#8593; Import JSON</button>
@@ -2099,7 +2104,7 @@
           <div class="card-title">Step 1 &mdash; Module Scope</div>
           <div style="font-size:12px;color:#625e5c;margin-bottom:10px;">Select L0 processes, then pick which L1s are in scope. Calculations are based on L3 process count.</div>
           <div id="est-module-selector">
-            <div style="display:flex;align-items:center;gap:6px;color:#7a7572;font-size:12px;">
+            <div style="display:flex;align-items:center;gap:6px;color:#6b6762;font-size:12px;">
               <div class="loading" style="width:12px;height:12px;border-width:2px;"></div>
               Loading taxonomy&hellip;
             </div>
@@ -2213,7 +2218,7 @@
             <button class="btn-primary" id="est-calculate-btn" onclick="estCalculate()" disabled>
               &#128202; Calculate Estimation
             </button>
-            <span style="font-size:12px;color:#7a7572;margin-left:10px;" id="est-calc-hint">Select at least one L1 process to begin</span>
+            <span style="font-size:12px;color:#6b6762;margin-left:10px;" id="est-calc-hint">Select at least one L1 process to begin</span>
           </div>
 
         </div><!-- /est-state-idle -->
@@ -2303,7 +2308,7 @@
     <div class="copilot-sidebar">
 
       <div class="copilot-role-wrap">
-        <div class="copilot-label">Your Role</div>
+        <label class="copilot-label" for="cp-role-select">Your Role</label>
         <select id="cp-role-select" class="copilot-role-select">
           <option value="functional_consultant">Functional Consultant</option>
           <option value="finance_user">Finance User</option>
@@ -2539,11 +2544,8 @@
      (AutomationDataProvider — mock data, no backend endpoints exist yet).
      ═══════════════════════════════════════════════════════════════════════ -->
 <div id="page-automation" class="page hidden assurance-page">
-  <nav class="assurance-journey" aria-label="Release assurance journey">
-    <button onclick="navigateTo('platform-intel');platformIntelInit()"><span>1</span> Release decision</button>
-    <button onclick="navigateTo('taxonomy-coverage');platformTaxonomyCoverageInit()"><span>2</span> Business process coverage</button>
-    <button class="active" aria-current="step"><span>3</span> Automation operations</button>
-  </nav>
+  <!-- Release assurance journey: rendered by _renderAssuranceJourneys() (portal.js) via QavaUI.renderBreadcrumb -->
+  <div class="assurance-journey-mount" data-assurance-step="automation"></div>
   <div class="page-header">
     <div>
       <h1 class="page-title">Test Automation &amp; Regression Control Centre</h1>
@@ -3522,7 +3524,7 @@
       <div class="card" style="margin-top:14px">
         <div style="display:flex;align-items:center;justify-content:space-between">
           <div class="card-title">Recent Activity</div>
-          <a href="javascript:void(0)" onclick="pdShowTab('runhistory')" style="font-size:12px;color:var(--ib-red);font-weight:600">View all &rarr;</a>
+          <a href="javascript:void(0)" onclick="pdShowTab('runhistory')" style="font-size:12px;color:var(--ib-action);font-weight:600">View all &rarr;</a>
         </div>
         <div id="pd-executions-list"><div style="color:var(--ib-text-2);font-size:13px;padding:8px">Loading executions…</div></div>
       </div>
@@ -3670,11 +3672,8 @@
 
 <!-- ─────────────── PAGE: TAXONOMY COVERAGE ─────────────── -->
 <div id="page-taxonomy-coverage" class="page hidden assurance-page">
-  <nav class="assurance-journey" aria-label="Release assurance journey">
-    <button onclick="navigateTo('platform-intel');platformIntelInit()"><span>1</span> Release decision</button>
-    <button class="active" aria-current="step"><span>2</span> Business process coverage</button>
-    <button onclick="navigateTo('automation');automationInit()"><span>3</span> Automation operations</button>
-  </nav>
+  <!-- Release assurance journey: rendered by _renderAssuranceJourneys() (portal.js) via QavaUI.renderBreadcrumb -->
+  <div class="assurance-journey-mount" data-assurance-step="taxonomy-coverage"></div>
   <div class="page-header">
     <div>
       <h1 class="page-title">Where release changes land, and what protects them</h1>
@@ -3727,11 +3726,8 @@
 
 <!-- ─────────────── PAGE: RELEASE INTELLIGENCE ─────────────── -->
 <div id="page-platform-intel" class="page hidden assurance-page">
-  <nav class="assurance-journey" aria-label="Release assurance journey">
-    <button class="active" aria-current="step"><span>1</span> Release decision</button>
-    <button onclick="navigateTo('taxonomy-coverage');platformTaxonomyCoverageInit()"><span>2</span> Business process coverage</button>
-    <button onclick="navigateTo('automation');automationInit()"><span>3</span> Automation operations</button>
-  </nav>
+  <!-- Release assurance journey: rendered by _renderAssuranceJourneys() (portal.js) via QavaUI.renderBreadcrumb -->
+  <div class="assurance-journey-mount" data-assurance-step="platform-intel"></div>
   <div class="page-header">
     <div>
       <h1 class="page-title">Understand the release. Decide what to test.</h1>
@@ -3776,7 +3772,7 @@
     <!-- Summary stats bar + download -->
     <div style="display:flex;align-items:center;justify-content:space-between;margin-top:16px;gap:12px;flex-wrap:wrap">
       <div class="stats-row" id="intel-summary-stats" style="grid-template-columns:repeat(auto-fill,minmax(140px,1fr));flex:1"></div>
-      <button id="intel-download-btn" style="display:none;background:#ea1b3d;color:#fff;border:none;border-radius:3px;padding:8px 16px;font-size:12px;font-weight:700;cursor:pointer;flex-shrink:0;white-space:nowrap">
+      <button id="intel-download-btn" style="display:none;background:var(--ib-action);color:#fff;border:none;border-radius:3px;padding:8px 16px;font-size:12px;font-weight:700;cursor:pointer;flex-shrink:0;white-space:nowrap">
         ↓ Download Report
       </button>
     </div>
@@ -3917,14 +3913,15 @@
 
 </main>
 
-<script src="/ui-kit.js?v=20261104a"></script>
+<script src="/ui-kit.js?v=20261107bc"></script>
 <script src="/automation_data.js?v=20260731a"></script>
-<script src="/portal.js?v=20261105b"></script>
-<script src="/pages/flow-builder.js?v=20260826b"></script>
+<script src="/project-context.js?v=20261107a"></script>
+<script src="/portal.js?v=20261108a11y"></script>
+<script src="/pages/flow-builder.js?v=20261108a11y"></script>
 <script src="/vendor/flow-canvas/qava-flow-canvas.bundle.js?v=20261105a"></script>
 <script src="/pages/flow-canvas-adapter.js?v=20261105a"></script>
-<script src="/pages/flow-canvas-react.js?v=20261105a"></script>
-<script src="/pages/studio.js?v=20261106c"></script>
+<script src="/pages/flow-canvas-react.js?v=20261108a11y"></script>
+<script src="/pages/studio.js?v=20261108a11y"></script>
 <script src="/pages/automation-pricing.js?v=20261105b"></script>
 <script src="/pages/impact-detail.js?v=20261105b"></script>
 <script src="/pages/regression-suite-review.js?v=20261105b"></script>
@@ -3934,7 +3931,7 @@
 <script src="/pages/release-explorer.js?v=20261105b"></script>
 <script src="/pages/config-studio.js?v=20261105b"></script>
 <script src="/pages/platform-settings.js?v=20261105d"></script>
-<script src="/pages/product-shell.js?v=20261105b"></script>
+<script src="/pages/product-shell.js?v=20261107pc"></script>
 
 <!-- ─── Navigation Warning Modal ─────────────────────────────────── -->
 <div id="nav-warn-modal" class="modal-overlay hidden">

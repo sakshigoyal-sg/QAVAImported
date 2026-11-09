@@ -345,6 +345,10 @@ function _onAuthSuccess(user, savedProviders) {
     topbarProjectSelect.innerHTML = '<option value="">All projects</option>';
     delete topbarProjectSelect.dataset.loaded;
   }
+  // Project-context contract (static/project-context.js, doc 07): key its
+  // remembered project to THIS account and drop the previous account's
+  // in-memory selection, notifying subscribers it is now "All projects".
+  if (window.QavaProjectContext) window.QavaProjectContext.reset({ userId: user.id });
   // Wave 3 Packet 1G — client-side ONLY UX hint (never the security
   // boundary; every regression-suite route re-checks APPROVE_AUTOMATION
   // server-side regardless of this value) for disabling the "Approve"
@@ -405,27 +409,56 @@ function _hasApproveAutomationRole() {
 // disables (never removes) a step whose target isn't in the account's own
 // allowed_features, leaving it visible as an inert progress marker instead.
 // Full-access accounts (allowed.length === 0) are completely unaffected.
-function _gateAssuranceJourneySteps(allowed) {
-  if (!allowed || !allowed.length) return;
-  document.querySelectorAll('.assurance-journey button[onclick]').forEach(btn => {
-    const m = btn.getAttribute('onclick').match(/navigateTo\('([^']+)'\)/);
-    const targetPage = m && m[1];
-    if (targetPage && !allowed.includes(targetPage)) {
-      btn.removeAttribute('onclick');
-      btn.disabled = true;
-      btn.title = 'Not part of this account\'s current toolkit';
-    }
-  });
+//
+// Since navigation Stage A the bar is rendered by the shared
+// QavaUI.renderBreadcrumb (ui-kit.js, 'steps' variant) into each
+// .assurance-journey-mount in index.html, and the gate feeds `disabled` into
+// the component instead of patching buttons after the fact.
+const _ASSURANCE_JOURNEY_STEPS = [
+  { page: 'platform-intel', label: 'Release decision', onclick: "navigateTo('platform-intel');platformIntelInit()" },
+  { page: 'taxonomy-coverage', label: 'Business process coverage', onclick: "navigateTo('taxonomy-coverage');platformTaxonomyCoverageInit()" },
+  { page: 'automation', label: 'Automation operations', onclick: "navigateTo('automation');automationInit()" },
+];
+const _ASSURANCE_JOURNEY_GATED_REASON = 'Not part of this account\'s current toolkit';
 
-  // A journey with only one reachable stop isn't a journey — for demo1/demo2,
-  // whose toolkit is 'automation' alone, this left a numbered 3-step bar with
-  // steps 1 and 2 permanently greyed out on every page: pure furniture that
-  // reads as broken. Drop the whole bar unless at least two steps are live.
-  document.querySelectorAll('.assurance-journey').forEach(nav => {
-    const live = nav.querySelectorAll('button:not([disabled])').length;
-    nav.classList.toggle('hidden', live < 2);
+// Pure: the segments for one page's journey bar given the account's
+// allowed_features. The current step is never disabled; any other step whose
+// target page isn't allowed is disabled (still rendered, never dropped).
+function _assuranceJourneySegments(currentPage, allowed) {
+  const scoped = !!(allowed && allowed.length);
+  return _ASSURANCE_JOURNEY_STEPS.map(s => {
+    if (s.page === currentPage) return { label: s.label, current: true };
+    if (scoped && !allowed.includes(s.page)) {
+      return { label: s.label, disabled: true, disabledReason: _ASSURANCE_JOURNEY_GATED_REASON };
+    }
+    return { label: s.label, onclick: s.onclick };
   });
 }
+
+function _renderAssuranceJourneys(allowed) {
+  if (!window.QavaUI || !QavaUI.renderBreadcrumb) return;
+  document.querySelectorAll('.assurance-journey-mount').forEach(mount => {
+    const segs = _assuranceJourneySegments(mount.dataset.assuranceStep, allowed);
+    // A journey with only one reachable stop isn't a journey — for demo1/demo2,
+    // whose toolkit is 'automation' alone, this left a numbered 3-step bar with
+    // steps 1 and 2 permanently greyed out on every page: pure furniture that
+    // reads as broken. Drop the whole bar unless at least two steps are live
+    // (the current step counts as live, as it always did).
+    const live = segs.filter(s => !s.disabled).length;
+    mount.innerHTML = QavaUI.renderBreadcrumb(segs, {
+      variant: 'steps',
+      className: 'assurance-journey' + (live < 2 ? ' hidden' : ''),
+      ariaLabel: 'Release assurance journey',
+    });
+  });
+}
+
+function _gateAssuranceJourneySteps(allowed) {
+  // Re-rendering for every account (not only scoped ones) also restores the
+  // full bar if a full-access user signs in after a scoped one in the same tab.
+  _renderAssuranceJourneys(allowed || []);
+}
+_renderAssuranceJourneys([]);
 
 // Client-scoped demo accounts (e.g. DEMO) carry an `allowed_features` list of
 // nav data-page values. Empty/absent list = full access (every existing user).
@@ -1770,7 +1803,7 @@ function tgLogToggle() {
 function _tgRenderLog(log) {
   const panel = document.getElementById('tg-log-panel');
   if (!panel || !_tgLogVisible) return;
-  const levelColor = { info: '#7a7572', warning: '#fbbf24', error: '#f87171' };
+  const levelColor = { info: '#6b6762', warning: '#fbbf24', error: '#f87171' };
   panel.innerHTML = log.map(l => {
     const t = new Date(l.ts * 1000).toLocaleTimeString();
     const c = levelColor[l.level] || levelColor.info;
@@ -1970,7 +2003,7 @@ function tgResetToIdle() {
 let pmData = null;
 let pmSelected = new Set();
 let pmSourceIsProject = false;   // true when the modal is showing a project-level (cross-job) map, not one job's own map
-const _PM_COLORS = { green: '#16a34a', amber: '#d97706', red: '#dc2626', gray: '#7a7572' };
+const _PM_COLORS = { green: '#16a34a', amber: '#d97706', red: '#dc2626', gray: '#6b6762' };
 // Phase 4: execution_status is a second, orthogonal signal to coverage_bucket
 // (designed coverage vs. real execution result) — NOT_EXECUTED renders no
 // badge at all so nodes without any run history don't get visually noisier
@@ -2044,7 +2077,7 @@ function pmRender() {
     const y2 = padY + toIdx * (nodeH + gapY);
     const dash = e.style === 'dependency' ? '' : 'stroke-dasharray="4,4"';
     const marker = e.style === 'dependency' ? 'marker-end="url(#pm-arrow)"' : '';
-    edgesSvg += `<line x1="${cx}" y1="${y1}" x2="${cx}" y2="${y2}" stroke="#7a7572" stroke-width="1.5" ${dash} ${marker}/>`;
+    edgesSvg += `<line x1="${cx}" y1="${y1}" x2="${cx}" y2="${y2}" stroke="#6b6762" stroke-width="1.5" ${dash} ${marker}/>`;
   });
 
   let nodesSvg = '';
@@ -2065,7 +2098,7 @@ function pmRender() {
       <g class="pm-node" data-id="${escapeHtml(n.id)}" style="cursor:pointer" onclick="pmNodeClick(${jsArg(n.id)})">
         <rect x="${x}" y="${y}" width="${nodeW}" height="${nodeH}" rx="8" fill="${fill}"
               stroke="${selected ? '#EA1B3D' : color}" stroke-width="${selected ? 3 : 2}"/>
-        <rect x="${x + 12}" y="${y + 12}" width="16" height="16" rx="3" fill="${selected ? '#EA1B3D' : '#fff'}" stroke="${selected ? '#EA1B3D' : '#7a7572'}" stroke-width="1.5"/>
+        <rect x="${x + 12}" y="${y + 12}" width="16" height="16" rx="3" fill="${selected ? '#EA1B3D' : '#fff'}" stroke="${selected ? '#EA1B3D' : '#6b6762'}" stroke-width="1.5"/>
         ${selected ? `<text x="${x + 20}" y="${y + 24}" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">&#10003;</text>` : ''}
         <circle cx="${x + nodeW - 20}" cy="${y + nodeH / 2}" r="6" fill="${color}"/>
         ${execBadge}
@@ -2079,7 +2112,7 @@ function pmRender() {
   wrap.innerHTML = `<svg viewBox="0 0 ${svgW} ${svgH}" width="${svgW}" height="${svgH}" style="display:block;margin:0 auto">
     <defs>
       <marker id="pm-arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
-        <path d="M0,0 L8,4 L0,8 z" fill="#7a7572"/>
+        <path d="M0,0 L8,4 L0,8 z" fill="#6b6762"/>
       </marker>
     </defs>
     ${edgesSvg}
@@ -3555,7 +3588,7 @@ async function tcModalOpenForEntity(tcEntityId) {
     _tcDetail = null;
     if (titleEl) titleEl.textContent = 'Could not load this test case';
     if (tbody) {
-      tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:var(--ib-red);padding:24px">' +
+      tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:var(--ib-action);padding:24px">' +
         escapeHtml(err.message) + '</td></tr>';
     }
   }
@@ -3962,7 +3995,7 @@ function vcRenderStepPreview(tc) {
     const bg = i % 2 === 0 ? '#fff' : '#f8f8fc';
     html += `<tr style="background:${bg};">
       <td style="padding:8px 10px;border-bottom:1px solid #f0f0f5;color:#ea1b3d;font-weight:700;">${step.step_no || i+1}</td>
-      <td style="padding:8px 10px;border-bottom:1px solid #f0f0f5;color:#7a7572;font-size:11px;">${escapeHtml(step.timestamp || '')}</td>
+      <td style="padding:8px 10px;border-bottom:1px solid #f0f0f5;color:#6b6762;font-size:11px;">${escapeHtml(step.timestamp || '')}</td>
       <td style="padding:8px 10px;border-bottom:1px solid #f0f0f5;">${escapeHtml(step.action || '')}</td>
       <td style="padding:8px 10px;border-bottom:1px solid #f0f0f5;color:#1E3C78;font-size:11px;">${escapeHtml(step.ui_element || '')}</td>
       <td style="padding:8px 10px;border-bottom:1px solid #f0f0f5;font-family:monospace;font-size:11px;color:#15803d;">${escapeHtml(String(step.test_data || ''))}</td>
@@ -4060,6 +4093,7 @@ async function kbLoad() {
     const entriesData = await entriesRes.json();
     const statsData = await statsRes.json();
     kbAllEntries = entriesData.entries || [];
+    kbEnsureProjectSelect();   // SEC-082 upload project selector
     kbRenderStats(statsData, kbAllEntries);
     kbApplyFilters();
   } catch (e) {
@@ -4138,7 +4172,7 @@ function releaseDiffRender(d, out) {
       <table class="data-table" style="margin-bottom:10px"><thead><tr><th>Release</th><th>Total Features</th><th>Opt-in</th><th>Mandatory</th><th>AI-related</th></tr></thead><tbody>${countRows}</tbody></table>
       <div style="font-size:12px;margin-bottom:14px">
         ${moduleMismatch
-          ? `<div style="color:#7a7572">Module-level new/dropped comparison skipped — ${escapeHtml(d.release_a)} and ${escapeHtml(d.release_b)} catalogs use different module granularity (see note above).</div>`
+          ? `<div style="color:#6b6762">Module-level new/dropped comparison skipped — ${escapeHtml(d.release_a)} and ${escapeHtml(d.release_b)} catalogs use different module granularity (see note above).</div>`
           : `<div><strong>New modules in ${escapeHtml(d.release_b)}:</strong> ${modsPreview(newMods)}</div>
              ${droppedMods.length ? `<div style="margin-top:4px"><strong>Modules dropped from ${escapeHtml(d.release_a)}:</strong> ${modsPreview(droppedMods)}</div>` : ''}`}
         <div style="margin-top:4px"><strong>${escapeHtml(d.release_b)} change types:</strong> ${ctRow}</div>
@@ -4168,13 +4202,13 @@ function releaseDiffRender(d, out) {
     <div style="font-size:12px;margin-bottom:6px">
       <div><strong>New in ${escapeHtml(d.release_b)}:</strong> ${newAgents.length ? escapeHtml(newAgents.map(a => a.agent_name).join(', ')) : 'None'}</div>
       ${removedAgents.length ? `<div style="margin-top:4px"><strong>Removed from ${escapeHtml(d.release_a)}:</strong> ${escapeHtml(removedAgents.join(', '))}</div>` : ''}
-      ${ai.curated_registry_note ? `<div style="margin-top:4px;color:#7a7572">${escapeHtml(ai.curated_registry_note)}</div>` : ''}
+      ${ai.curated_registry_note ? `<div style="margin-top:4px;color:#6b6762">${escapeHtml(ai.curated_registry_note)}</div>` : ''}
     </div>
 
     <div class="field-label">Discovered Agent Mentions (rough signal)</div>
     <div style="font-size:12px;margin-bottom:6px">
       ${escapeHtml(d.release_a)}: ${disc[d.release_a] ?? 0} &nbsp;&middot;&nbsp; ${escapeHtml(d.release_b)}: ${disc[d.release_b] ?? 0}
-      <div style="color:#7a7572;margin-top:2px">${escapeHtml(disc.caveat || '')}</div>
+      <div style="color:#6b6762;margin-top:2px">${escapeHtml(disc.caveat || '')}</div>
     </div>
 
     <div class="field-label">Deprecation Signal</div>
@@ -4245,7 +4279,7 @@ function kbReviewRender() {
           <span style="font-size:12px;color:#625e5c"> &middot; ${escapeHtml(e.release || '')} &middot; ${e.tc_count} cases
           ${e.duplicates_skipped ? ` &middot; ${e.duplicates_skipped} duplicates auto-skipped` : ''}
           ${e.source_filename ? ` &middot; ${escapeHtml(e.source_filename)}` : ''}</span>
-          <div style="font-size:11px;color:#7a7572">${escapeHtml((e.created_at || '').slice(0, 16).replace('T', ' '))}</div>
+          <div style="font-size:11px;color:#6b6762">${escapeHtml((e.created_at || '').slice(0, 16).replace('T', ' '))}</div>
         </div>
         <div style="display:flex;gap:8px">
           <button class="btn-outline" style="font-size:12px" onclick="kbReviewExpand(${idx})">&#9662; Cases</button>
@@ -4522,7 +4556,65 @@ const KB_TYPE_CONFIG = {
   impact_analysis:  { accept: '.json', hint: 'Export from a previous impact analysis job (JSON format)', label: 'JSON Export File' },
 };
 
+// SEC-082: every KB upload is stored for one project (or, for platform
+// administrators only, as an explicit global entry). The selector is built here
+// so the upload form needs no markup change; it defaults to the project chosen
+// in the top bar (window.QavaProjectContext). The server re-checks membership.
+let _kbProjectSelectLoaded = false;
+async function kbEnsureProjectSelect() {
+  if (_kbProjectSelectLoaded) return;
+  const moduleSel = document.getElementById('kb-upload-module');
+  const moduleGroup = moduleSel && moduleSel.closest('.field-group');
+  if (!moduleGroup || document.getElementById('kb-upload-project')) return;
+  _kbProjectSelectLoaded = true;
+  const group = document.createElement('div');
+  group.className = 'field-group';
+  const label = document.createElement('label');
+  label.className = 'field-label';
+  label.htmlFor = 'kb-upload-project';
+  label.textContent = 'Project';
+  const select = document.createElement('select');
+  select.id = 'kb-upload-project';
+  select.className = 'field-input';
+  select.setAttribute('aria-describedby', 'kb-upload-project-hint');
+  const hint = document.createElement('div');
+  hint.id = 'kb-upload-project-hint';
+  hint.className = 'field-hint';
+  hint.textContent = 'The entry is used only for this project’s generation.';
+  group.append(label, select, hint);
+  moduleGroup.after(group);
+  let projects = [];
+  try {
+    const res = await _apiFetch('/api/copilot/projects');
+    if (res.ok) projects = await res.json();
+  } catch (e) { projects = []; }
+  (Array.isArray(projects) ? projects : []).forEach(p => {
+    const opt = document.createElement('option');
+    opt.value = String(p.id);
+    opt.textContent = p.name || `Project ${p.id}`;
+    select.appendChild(opt);
+  });
+  if (window._currentUserRole === 'super_admin') {
+    const opt = document.createElement('option');
+    opt.value = '';
+    opt.textContent = 'All projects (global entry)';
+    select.appendChild(opt);
+  }
+  if (!select.options.length) {
+    const opt = document.createElement('option');
+    opt.value = '';
+    opt.textContent = 'No project available';
+    select.appendChild(opt);
+    select.disabled = true;
+  }
+  const current = window.QavaProjectContext && window.QavaProjectContext.get();
+  if (current != null && [...select.options].some(o => o.value === String(current))) {
+    select.value = String(current);
+  }
+}
+
 function kbUploadTypeChanged() {
+  kbEnsureProjectSelect();
   const type = document.getElementById('kb-upload-type').value;
   const cfg = KB_TYPE_CONFIG[type] || KB_TYPE_CONFIG.test_cases;
   const input = document.getElementById('kb-file-input');
@@ -4568,6 +4660,13 @@ async function kbUpload() {
   const formData = new FormData();
   formData.append('file', kbUploadFile);
   formData.append('module', module);
+  // SEC-082: the project the entry belongs to. Empty = global (accepted by the
+  // server for platform administrators only; anyone else gets a 422).
+  await kbEnsureProjectSelect();
+  const projectSel = document.getElementById('kb-upload-project');
+  const projectId = projectSel ? projectSel.value
+    : (window.QavaProjectContext && window.QavaProjectContext.get() != null ? String(window.QavaProjectContext.get()) : '');
+  if (projectId) formData.append('project_id', projectId);
 
   try {
     let res, data;
@@ -5126,7 +5225,7 @@ function ngShowImpactResult(data) {
   ].filter(Boolean).join('\n');
   if (bodyEl) {
     if (summary) bodyEl.innerHTML = `<div class="ng-result-summary">${escapeHtml(summary)}</div>`;
-    else bodyEl.innerHTML = `<p class="ng-result-empty-text">Impact analysis complete.${data.job_id ? ` <a href="#" data-dl="/download/${data.job_id}?format=excel" style="color:var(--ib-red)">Download full report</a>.` : ''}</p>`;
+    else bodyEl.innerHTML = `<p class="ng-result-empty-text">Impact analysis complete.${data.job_id ? ` <a href="#" data-dl="/download/${data.job_id}?format=excel" style="color:var(--ib-action)">Download full report</a>.` : ''}</p>`;
   }
 }
 
@@ -5220,7 +5319,7 @@ function ngShowTestResult(data) {
   const summary = stats.executive_summary || stats.summary || '';
   if (bodyEl) {
     if (summary) bodyEl.innerHTML = `<div class="ng-result-summary">${escapeHtml(summary)}</div>`;
-    else bodyEl.innerHTML = `<p class="ng-result-empty-text">Test cases generated.${data.job_id ? ` <a href="#" data-dl="/download/${data.job_id}?format=excel" style="color:var(--ib-red)">Download test suite</a>.` : ''}</p>`;
+    else bodyEl.innerHTML = `<p class="ng-result-empty-text">Test cases generated.${data.job_id ? ` <a href="#" data-dl="/download/${data.job_id}?format=excel" style="color:var(--ib-action)">Download test suite</a>.` : ''}</p>`;
   }
 }
 
@@ -5556,7 +5655,7 @@ function _crShowResults(data, elapsedSecs) {
           html += `<div style="background:#fef2f2;border:1px solid #fca5a5;border-radius:6px;padding:8px 10px;min-width:0">
             <div style="font-weight:600;font-size:11px;color:#991b1b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${escapeHtml(a.area)}</div>
             <div style="font-size:10px;color:#625e5c;margin-top:3px;line-height:1.4">${escapeHtml(a.test_focus)}</div>
-            ${a.driven_by&&a.driven_by.length ? `<div style="font-size:10px;color:#7a7572;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Driven by: ${a.driven_by.map(escapeHtml).join(', ')}</div>` : ''}
+            ${a.driven_by&&a.driven_by.length ? `<div style="font-size:10px;color:#6b6762;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Driven by: ${a.driven_by.map(escapeHtml).join(', ')}</div>` : ''}
           </div>`;
         });
         html += `</div>`;
@@ -5693,7 +5792,7 @@ function _crRenderFeaturesAndAI(rwn) {
             </div>
           </div>
           ${f.description ? `<div style="font-size:11.5px;color:var(--ib-text-2);margin-top:4px;line-height:1.4">${escapeHtml(f.description)}</div>` : ''}
-          <div style="font-size:11px;color:#7a7572;margin-top:4px">
+          <div style="font-size:11px;color:#6b6762;margin-top:4px">
             Effort to enable: ${escapeHtml(f.effort || '—')}${f.how_to_enable ? ` &middot; ${escapeHtml(f.how_to_enable)}` : ''}
           </div>
         </div>`;
@@ -5722,7 +5821,7 @@ function _crRenderFeaturesAndAI(rwn) {
           ${a.risk_level ? `<span style="font-size:10px;color:${riskColor};font-weight:600;flex-shrink:0">${escapeHtml(a.risk_level)} risk</span>` : ''}
         </div>
         ${a.description ? `<div style="font-size:11.5px;color:var(--ib-text-2);margin-top:4px;line-height:1.4">${escapeHtml(a.description)}</div>` : ''}
-        ${a.enablement ? `<div style="font-size:11px;color:#7a7572;margin-top:4px">Enablement: ${escapeHtml(a.enablement)}</div>` : ''}
+        ${a.enablement ? `<div style="font-size:11px;color:#6b6762;margin-top:4px">Enablement: ${escapeHtml(a.enablement)}</div>` : ''}
       </div>`;
     });
     aiHtml += `</div>`;
@@ -6564,7 +6663,7 @@ function estBuildModuleSelector() {
   const specialist = Object.entries(_estTaxonomy).filter(([, v]) => !v.standard);
   standard.forEach(([name, data]) => container.appendChild(_estBuildL0Card(name, data, true)));
   const specLabel = document.createElement('div');
-  specLabel.style.cssText = 'font-size:11px;font-weight:600;color:#7a7572;text-transform:uppercase;letter-spacing:0.05em;padding:10px 0 4px;';
+  specLabel.style.cssText = 'font-size:11px;font-weight:600;color:#6b6762;text-transform:uppercase;letter-spacing:0.05em;padding:10px 0 4px;';
   specLabel.textContent = 'SPECIALIST — expand to include';
   container.appendChild(specLabel);
   specialist.forEach(([name, data]) => container.appendChild(_estBuildL0Card(name, data, false)));
@@ -6589,11 +6688,11 @@ function _estBuildL0Card(l0Name, l0Data, expanded) {
   badge.style.cssText = 'font-size:10px;font-weight:600;color:#625e5c;background:#f6f0e6;padding:1px 5px;border-radius:3px;';
   badge.textContent = l0Data.code;
   const l3info = document.createElement('span');
-  l3info.style.cssText = 'font-size:10px;color:#7a7572;';
+  l3info.style.cssText = 'font-size:10px;color:#6b6762;';
   l3info.textContent = `${l0Data.l3_count} L3s`;
   const arrow = document.createElement('span');
   arrow.className = 'est-arrow';
-  arrow.style.cssText = 'font-size:10px;color:#7a7572;';
+  arrow.style.cssText = 'font-size:10px;color:#6b6762;';
   arrow.textContent = expanded ? '▲' : '▼';
   hdr.append(cb, lbl, badge, l3info, arrow);
   hdr.addEventListener('click', (e) => {
@@ -6609,21 +6708,23 @@ function _estBuildL0Card(l0Name, l0Data, expanded) {
   body.style.cssText = `display:${expanded ? 'block' : 'none'};margin-top:8px;padding-top:8px;border-top:1px solid #f6f0e6;`;
   (l0Data.l1s || []).forEach(l1 => {
     const row = document.createElement('div');
-    row.style.cssText = 'display:flex;align-items:center;gap:6px;padding:3px 0;';
+    // min-height 24px + a 16px box keeps each checkbox's 24px target clear of its
+    // neighbours (WCAG 2.5.8 Target Size); the label stays clickable too.
+    row.style.cssText = 'display:flex;align-items:center;gap:6px;padding:2px 0;min-height:24px;';
     const l1cb   = document.createElement('input');
     const safeId = `est-l1-${l0Data.code}-${l1.name.replace(/[^a-zA-Z0-9]/g, '_')}`;
     l1cb.type = 'checkbox';
     l1cb.id   = safeId;
     l1cb.dataset.l0 = l0Name;
     l1cb.dataset.l1 = l1.name;
-    l1cb.style.cssText = 'width:13px;height:13px;cursor:pointer;accent-color:#EA1B3D;flex-shrink:0;';
+    l1cb.style.cssText = 'width:16px;height:16px;cursor:pointer;accent-color:#c4162f;flex-shrink:0;';
     l1cb.addEventListener('change', estUpdateEstimateButton);
     const l1lbl = document.createElement('label');
     l1lbl.htmlFor = safeId;
     l1lbl.style.cssText = 'font-size:12px;color:#3a3842;cursor:pointer;flex:1;';
     l1lbl.textContent = l1.name;
     const l3badge = document.createElement('span');
-    l3badge.style.cssText = 'font-size:10px;color:#7a7572;white-space:nowrap;';
+    l3badge.style.cssText = 'font-size:10px;color:#6b6762;white-space:nowrap;';
     l3badge.textContent = `${l1.l3_count} L3s`;
     row.append(l1cb, l1lbl, l3badge);
     body.appendChild(row);
@@ -7221,9 +7322,9 @@ function _cpAppendErrorMsg(text) {
   const div = document.createElement('div');
   div.className = 'cp-msg assistant';
   div.innerHTML = `
-    <div class="cp-msg-avatar" style="background:var(--ib-red-bg);color:var(--ib-red)">!</div>
+    <div class="cp-msg-avatar" style="background:var(--ib-red-bg);color:var(--ib-action)">!</div>
     <div class="cp-msg-body">
-      <div class="cp-msg-bubble" style="border-color:var(--ib-red-soft);background:var(--ib-red-bg);color:var(--ib-red)">${_cpEsc(text)}</div>
+      <div class="cp-msg-bubble" style="border-color:var(--ib-red-soft);background:var(--ib-red-bg);color:var(--ib-action)">${_cpEsc(text)}</div>
     </div>`;
   container.appendChild(div);
   container.scrollTop = container.scrollHeight;
@@ -7591,9 +7692,9 @@ function _tcAppendErrorMsg(text) {
   const div = document.createElement('div');
   div.className = 'cp-msg assistant';
   div.innerHTML = `
-    <div class="cp-msg-avatar" style="background:var(--ib-red-bg);color:var(--ib-red)">!</div>
+    <div class="cp-msg-avatar" style="background:var(--ib-red-bg);color:var(--ib-action)">!</div>
     <div class="cp-msg-body">
-      <div class="cp-msg-bubble" style="border-color:var(--ib-red-soft);background:var(--ib-red-bg);color:var(--ib-red)">${_cpEsc(text)}</div>
+      <div class="cp-msg-bubble" style="border-color:var(--ib-red-soft);background:var(--ib-red-bg);color:var(--ib-action)">${_cpEsc(text)}</div>
     </div>`;
   container.appendChild(div);
   container.scrollTop = container.scrollHeight;
@@ -7745,7 +7846,7 @@ async function copilotAdminLoadSources() {
       <tbody>${sources.map(s => `<tr>
         <td style="max-width:300px;white-space:normal;line-height:1.4">
           ${s.url
-            ? `<a href="${safeHref(s.url)}" target="_blank" rel="noopener" style="color:var(--ib-red)">${_cpEsc(s.title || s.url)}</a>`
+            ? `<a href="${safeHref(s.url)}" target="_blank" rel="noopener" style="color:var(--ib-action)">${_cpEsc(s.title || s.url)}</a>`
             : _cpEsc(s.title || '—')}
         </td>
         <td>${_cpEsc(s.source_type || '—')}</td>
@@ -8290,7 +8391,7 @@ function automationRefresh() {
   if (summaryBar) {
     const field = (label, value) => `
       <div>
-        <div style="font-size:10px;font-weight:700;color:#7a7572;text-transform:uppercase;letter-spacing:.05em">${_esc(label)}</div>
+        <div style="font-size:10px;font-weight:700;color:#6b6762;text-transform:uppercase;letter-spacing:.05em">${_esc(label)}</div>
         <div style="font-size:14px;font-weight:600;color:var(--ib-text);margin-top:2px">${_esc(String(value))}</div>
       </div>`;
     const lastRunFailures = typeof _automationData.getLastRunFailures === 'function' ? _automationData.getLastRunFailures() : [];
@@ -8298,7 +8399,7 @@ function automationRefresh() {
       if (lastRunFailures.length > 0) {
         return `
         <div>
-          <div style="font-size:10px;font-weight:700;color:#7a7572;text-transform:uppercase;letter-spacing:.05em">Status</div>
+          <div style="font-size:10px;font-weight:700;color:#6b6762;text-transform:uppercase;letter-spacing:.05em">Status</div>
           <div style="margin-top:4px;display:flex;align-items:center;gap:8px;flex-wrap:wrap">
             <span class="pd-pill pd-pill-fail">${lastRunFailures.length} Failure${lastRunFailures.length === 1 ? '' : 's'}</span>
             <button class="btn-outline-danger" onclick="automationFailuresModalOpen()">View Failures</button>
@@ -8309,7 +8410,7 @@ function automationRefresh() {
         : summary.health === 'No runs yet' ? 'pd-pill-neutral' : 'pd-pill-blocked';
       return `
       <div>
-        <div style="font-size:10px;font-weight:700;color:#7a7572;text-transform:uppercase;letter-spacing:.05em">Status</div>
+        <div style="font-size:10px;font-weight:700;color:#6b6762;text-transform:uppercase;letter-spacing:.05em">Status</div>
         <div style="margin-top:4px"><span class="pd-pill ${healthPill}">${_esc(summary.health)}</span></div>
       </div>`;
     };
@@ -8978,7 +9079,7 @@ function _automationRenderRepository() {
   const moreHtml = rows.length > shown.length
     ? `<tr><td colspan="9" style="text-align:center;padding:12px"><button type="button" class="btn-outline" onclick="_automationRepoShowMore()">Show ${Math.min(_AUTOMATION_REPO_PAGE, rows.length - shown.length).toLocaleString()} more (${(rows.length - shown.length).toLocaleString()} not shown)</button></td></tr>`
     : '';
-  tbody.innerHTML = (rowHtml + moreHtml) || '<tr><td colspan="9" style="color:#7a7572">No tests match the selected filters.</td></tr>';
+  tbody.innerHTML = (rowHtml + moreHtml) || '<tr><td colspan="9" style="color:#6b6762">No tests match the selected filters.</td></tr>';
 }
 
 const _AUTOMATION_REPO_PAGE = 200;
@@ -9184,7 +9285,7 @@ function automationRunDetailOpen(runId) {
   barEl.innerHTML = `
     <div style="width:${passPct}%;background:#16a34a" title="Passed ${passPct}%"></div>
     <div style="width:${failPct}%;background:#dc2626" title="Failed ${failPct}%"></div>
-    <div style="width:${blockPct}%;background:#7a7572" title="Blocked ${blockPct}%"></div>`;
+    <div style="width:${blockPct}%;background:#6b6762" title="Blocked ${blockPct}%"></div>`;
 
   metaEl.innerHTML = `
     <div><strong>Start:</strong> ${_esc(run.start_time)}</div>
@@ -10231,9 +10332,9 @@ function _renderTaxCovTree(pillars) {
       <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 14px;cursor:pointer"
            onclick="_taxCovToggle('p${pi}')">
         <div style="display:flex;align-items:center;gap:8px">
-          <span id="p${pi}-arrow" style="font-size:10px;color:#7a7572">&#9656;</span>
+          <span id="p${pi}-arrow" style="font-size:10px;color:#6b6762">&#9656;</span>
           <span style="font-weight:600;font-size:13px">${_esc(pillarName)}</span>
-          ${p.code ? `<span style="font-size:10px;color:#7a7572">(${_esc(p.code)})</span>` : ''}
+          ${p.code ? `<span style="font-size:10px;color:#6b6762">(${_esc(p.code)})</span>` : ''}
         </div>
         <div style="display:flex;align-items:center;gap:10px">
           <span style="font-size:11px;color:#625e5c">${p.covered_l3}/${p.total_l3} L3 covered</span>
@@ -10261,7 +10362,7 @@ function _renderTaxCovL1s(l1s, pi) {
     return `<div style="border-top:1px solid #f1f1f4;padding:8px 0">
       <div style="display:flex;align-items:center;justify-content:space-between;cursor:pointer" onclick="_taxCovToggle(${jsArg(id)})">
         <div style="display:flex;align-items:center;gap:6px">
-          <span id="${id}-arrow" style="font-size:9px;color:#7a7572">&#9656;</span>
+          <span id="${id}-arrow" style="font-size:9px;color:#6b6762">&#9656;</span>
           <span style="font-size:12px;font-weight:500">${_esc(l1Name)}</span>
         </div>
         <span style="font-size:11px;color:#625e5c">${l1.covered_l3}/${l1.total_l3}</span>
@@ -10397,10 +10498,10 @@ function _renderKgComposition(stats) {
               <span style="color:${n.color};font-size:14px;width:16px;text-align:center">${n.icon}</span>
               <div style="flex:1;min-width:0">
                 <div style="display:flex;align-items:center;gap:6px">
-                  <span style="font-size:12px;font-weight:600;color:${n.color}">${_esc(n.label)}</span>
+                  <span style="font-size:12px;font-weight:600;color:var(--ib-text)">${_esc(n.label)}</span>
                   <span style="font-size:12px;font-weight:700;color:var(--ib-text);margin-left:auto">${n.count.toLocaleString()}</span>
                 </div>
-                <div style="font-size:10px;color:#7a7572;margin-top:1px">${_esc(n.desc)}</div>
+                <div style="font-size:10px;color:#6b6762;margin-top:1px">${_esc(n.desc)}</div>
               </div>
             </div>`).join('')}
         </div>
@@ -10412,7 +10513,7 @@ function _renderKgComposition(stats) {
           ${edges.map(e => `
             <div style="display:flex;align-items:center;gap:8px;padding:7px 10px;
                 border:1px solid ${e.color}22;border-radius:4px;background:${e.color}06">
-              <span style="font-size:10px;font-weight:700;color:${e.color};font-family:monospace;
+              <span style="font-size:10px;font-weight:700;color:var(--ib-text);font-family:monospace;
                   background:${e.color}18;padding:2px 6px;border-radius:3px;white-space:nowrap">${_esc(e.rel)}</span>
               <span style="font-size:11px;color:#625e5c">${_esc(e.desc)}</span>
             </div>`).join('')}
@@ -10424,7 +10525,7 @@ function _renderKgComposition(stats) {
             <span style="font-size:28px;font-weight:800;color:${covPct>=80?'#16a34a':covPct>=50?'#d97706':'#dc2626'}">${covPct}%</span>
             <div>
               <div style="font-size:12px;font-weight:600;color:var(--ib-text)">${cov.covered_modules||0} of ${cov.total_modules||0} modules have test cases</div>
-              <div style="font-size:11px;color:#7a7572">${cov.gap_modules||0} modules still need coverage</div>
+              <div style="font-size:11px;color:#6b6762">${cov.gap_modules||0} modules still need coverage</div>
             </div>
           </div>
           <div style="height:6px;background:#ebe1d1;border-radius:3px">
@@ -10490,10 +10591,10 @@ async function platformKgRefresh() {
             onclick="kgFilterByPillar(this,${jsArg(p)})">
             <div style="display:flex;align-items:center;gap:5px">
               <span style="width:8px;height:8px;border-radius:2px;background:${color};flex-shrink:0"></span>
-              <span style="font-size:11px;font-weight:700;color:${color}">${_esc(p)}</span>
+              <span style="font-size:11px;font-weight:700;color:var(--ib-text)">${_esc(p)}</span>
             </div>
             <div style="font-size:10px;color:#625e5c">${c.covered||0}/${modsByPillar[p]} covered</div>
-            <div style="font-size:10px;color:#7a7572">${tcs.toLocaleString()} TCs</div>
+            <div style="font-size:10px;color:#6b6762">${tcs.toLocaleString()} TCs</div>
             <div style="height:3px;background:#ebe1d1;border-radius:2px;margin-top:2px">
               <div style="height:3px;background:${color};border-radius:2px;width:${pct}%"></div>
             </div>
@@ -10833,7 +10934,7 @@ async function igLoad() {
     igApplyFilter();
   } catch (e) {
     console.error('[integration-status]', e);
-    if (tbody) tbody.innerHTML = '<tr><td colspan="6" style="padding:10px;color:var(--ib-red)">Failed to load integration status.</td></tr>';
+    if (tbody) tbody.innerHTML = '<tr><td colspan="6" style="padding:10px;color:var(--ib-action)">Failed to load integration status.</td></tr>';
   }
 }
 
@@ -11032,7 +11133,12 @@ function _buildDonutSvg(segments, opts) {
     ? `<text x="${cx}" y="${cy - 4}" text-anchor="middle" class="pd-donut-center-value">${escapeHtml(String(opts.center.value))}</text>
        <text x="${cx}" y="${cy + 14}" text-anchor="middle" class="pd-donut-center-caption">${escapeHtml(opts.center.caption || '')}</text>`
     : '';
-  return `<svg class="pd-donut-svg" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" role="img">${track}${arcs}${center}</svg>`;
+  // Text alternative (WCAG 1.1.1): role="img" needs a name. Summarise the same
+  // numbers the visible legend shows, so a screen-reader user gets the chart's data.
+  const parts = segments.filter(s => s && s.label).map(s => `${s.label} ${s.value || 0}`);
+  const head = opts.center ? `${opts.center.value} ${opts.center.caption || ''}`.trim() : '';
+  const alt = [opts.title, head, parts.join(', ')].filter(Boolean).join('. ') || 'Chart: no data recorded yet';
+  return `<svg class="pd-donut-svg" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" role="img" aria-label="${escapeHtml(alt)}">${track}${arcs}${center}</svg>`;
 }
 
 function _pdKpiCard(o) {
@@ -11069,7 +11175,7 @@ function _pdDonutCard(o) {
   }).join('');
   const body = total
     ? `<div class="pd-dc-body">
-         ${_buildDonutSvg(o.segments, { center: o.center })}
+         ${_buildDonutSvg(o.segments, { center: o.center, title: o.title })}
          <div class="pd-legend">${legend}</div>
        </div>`
     : `<div class="pd-dc-empty">${escapeHtml(o.empty || 'No data recorded yet.')}</div>`;
@@ -11535,7 +11641,7 @@ async function _pdLoadAttentionQueue(projectId) {
         }).join('');
 
         const more = hidden > 0 || expanded
-          ? `<div style="padding:6px 8px"><a href="javascript:void(0)" onclick="pdAttentionToggleGroup(${jsArg(status)})" style="font-size:11.5px;color:var(--ib-red);font-weight:700">${expanded ? 'Show fewer' : `Show all ${rows.length}`}</a></div>`
+          ? `<div style="padding:6px 8px"><a href="javascript:void(0)" onclick="pdAttentionToggleGroup(${jsArg(status)})" style="font-size:11.5px;color:var(--ib-action);font-weight:700">${expanded ? 'Show fewer' : `Show all ${rows.length}`}</a></div>`
           : '';
 
         blocks.push(`
@@ -11981,9 +12087,9 @@ async function kgSearch() {
           <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;padding-bottom:6px;border-bottom:2px solid ${color}33">
             <span style="width:10px;height:10px;border-radius:2px;background:${color};display:inline-block"></span>
             <span style="font-weight:700;font-size:13px;color:${color}">${_esc(pillar)}</span>
-            <span style="font-size:11px;color:#7a7572">${mods.length} modules</span>
+            <span style="font-size:11px;color:#6b6762">${mods.length} modules</span>
             <span style="margin-left:auto;font-size:11px;font-weight:600;color:${pct>=80?'#16a34a':pct>=50?'#d97706':'#dc2626'}">${pct}% covered</span>
-            <span style="font-size:11px;color:#7a7572">${(pc.tcs||0).toLocaleString()} TCs</span>
+            <span style="font-size:11px;color:#6b6762">${(pc.tcs||0).toLocaleString()} TCs</span>
           </div>
           <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px">
             ${mods.map(e => {
@@ -12026,7 +12132,7 @@ async function kgSearch() {
           <div style="background:var(--ib-charcoal);padding:12px 16px;display:flex;align-items:center;gap:12px">
             <div style="flex:1">
               <div style="font-size:14px;font-weight:700;color:#fff">${_esc(f.name)}</div>
-              <div style="font-size:11px;color:#7a7572;margin-top:2px">${_esc(f.description)}</div>
+              <div style="font-size:11px;color:#6b6762;margin-top:2px">${_esc(f.description)}</div>
             </div>
             <div style="display:flex;gap:6px;flex-shrink:0">
               <span style="background:#ea1b3d22;color:#ea1b3d;border:1px solid #ea1b3d44;border-radius:3px;font-size:10px;font-weight:700;padding:2px 8px">${f.scenario_type}</span>
@@ -12042,7 +12148,7 @@ async function kgSearch() {
             <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px">
               ${f.modules.map((m,i) => `
                 <span style="display:inline-flex;align-items:center;gap:4px;font-size:11px;background:#f6f0e6;border:1px solid #ebe1d1;border-radius:3px;padding:2px 8px;color:#3a3842">
-                  ${i > 0 ? '<span style="color:#7a7572;font-size:10px">→</span>' : ''}${_esc(m)}
+                  ${i > 0 ? '<span style="color:#6b6762;font-size:10px">→</span>' : ''}${_esc(m)}
                 </span>`).join('')}
             </div>
             <div style="display:grid;gap:6px">
@@ -12050,7 +12156,7 @@ async function kgSearch() {
                 <div style="display:flex;gap:0;border:1px solid #ebe1d1;border-radius:3px;overflow:hidden">
                   <div style="background:#2f2f39;color:#fff;font-size:10px;font-weight:700;padding:6px 10px;min-width:72px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center">
                     <div>Phase ${p.phase_no}</div>
-                    <div style="font-size:9px;color:#7a7572;margin-top:2px">${p.steps.length} steps</div>
+                    <div style="font-size:9px;color:#6b6762;margin-top:2px">${p.steps.length} steps</div>
                   </div>
                   <div style="padding:6px 12px;flex:1;background:#fafafa">
                     <div style="font-size:12px;font-weight:600;color:#111827">${_esc(p.phase_name)}</div>
@@ -12061,7 +12167,7 @@ async function kgSearch() {
                           <span style="background:#ea1b3d;color:#fff;border-radius:2px;padding:0 4px;font-size:9px;font-weight:700;flex-shrink:0">S${s.step_no}</span>
                           <span>${_esc(s.action.substring(0,100))}${s.action.length>100?'…':''}</span>
                         </div>`).join('')}
-                      ${p.steps.length > 3 ? `<div style="font-size:10px;color:#7a7572">+ ${p.steps.length-3} more steps…</div>` : ''}
+                      ${p.steps.length > 3 ? `<div style="font-size:10px;color:#6b6762">+ ${p.steps.length-3} more steps…</div>` : ''}
                     </div>
                     <div style="margin-top:6px;font-size:10px;color:#065f46;background:#d1fae5;border-radius:2px;padding:2px 6px;display:inline-block">✓ ${_esc(p.expected_outcome.substring(0,90))}</div>
                   </div>
@@ -12375,7 +12481,7 @@ function _renderIntelModuleList(sevFilter) {
       ).join('');
 
       const deprItems = deprs.map(d =>
-        `<li style="margin-bottom:3px;color:#7a7572;text-decoration:line-through">${_esc(d)}</li>`
+        `<li style="margin-bottom:3px;color:#6b6762;text-decoration:line-through">${_esc(d)}</li>`
       ).join('');
 
       return `<div style="border:1px solid ${sc}44;border-radius:4px;margin-bottom:10px;overflow:hidden;background:#fff">
@@ -12401,7 +12507,7 @@ function _renderIntelModuleList(sevFilter) {
             </div>` : ''}
           ${deprs.length ? `
             <div style="margin-bottom:8px">
-              <div style="font-size:10px;font-weight:700;color:#7a7572;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:4px">Deprecations (${deprs.length})</div>
+              <div style="font-size:10px;font-weight:700;color:#6b6762;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:4px">Deprecations (${deprs.length})</div>
               <ul style="margin:0;padding-left:16px;font-size:12px;line-height:1.6">${deprItems}</ul>
             </div>` : ''}
           ${testingNote ? `<div style="background:#f0f9ff;border:1px solid #bae6fd;border-radius:3px;padding:6px 10px;font-size:11px;color:#0c4a6e;margin-top:4px">
@@ -12608,7 +12714,7 @@ async function platformReviewRefresh() {
             </div>
           </div>
           <div class="review-entry-actions">
-            <button class="btn-outline" style="font-size:12px;padding:5px 12px;color:#16a34a;border-color:#16a34a" onclick="reviewApprove(${jsArg(e.kb_id)})">&#10003; Approve</button>
+            <button class="btn-outline" style="font-size:12px;padding:5px 12px;color:#15803d;border-color:#15803d" onclick="reviewApprove(${jsArg(e.kb_id)})">&#10003; Approve</button>
             <button class="btn-outline" style="font-size:12px;padding:5px 12px;color:#dc2626;border-color:#dc2626" onclick="reviewRejectOpen(${jsArg(e.kb_id)})">&#10007; Reject</button>
           </div>
         </div>`;
@@ -12714,7 +12820,7 @@ async function platformMeshRefresh() {
             <span class="mesh-agent-dot"></span>
             ${_esc(_humanAgentName(a.name || a))}
           </div>
-          <div style="font-size:11px;color:var(--ib-text-2);margin-bottom:6px">Status: <span style="color:#22c55e;font-weight:600">Active</span></div>
+          <div style="font-size:11px;color:var(--ib-text-2);margin-bottom:6px">Status: <span style="color:#15803d;font-weight:600">Active</span></div>
           <div class="mesh-cap-list">
             ${(a.capabilities || []).map(c => `<span class="mesh-cap-tag">${_esc(_humanCap(c))}</span>`).join('')}
           </div>
