@@ -106,6 +106,23 @@ MODULE_KEYWORDS = {
 }
 
 
+
+def _upload_scope(project_id, scope_level: str) -> tuple:
+    """(project_id, scope_level, knowledge_tier, provenance_status) for a
+    training upload (SEC-082). "global" drops any project id (an explicit
+    platform-wide entry — the HTTP route allows it for privileged users only).
+    A project entry with a project_id is resolved. A project entry WITHOUT one
+    used to be saved as "resolved" yet readable by no tenant; it is now stored
+    quarantined (held for review, like a JSON import) — the HTTP routes reject
+    that case with 422, this only covers internal callers such as the CLI
+    agent's ingest tool (agent/tools.py)."""
+    if scope_level == "global":
+        return None, "global", "shared", "resolved"
+    pid = str(project_id).strip() if project_id not in (None, "") else ""
+    if not pid:
+        return None, "project", "private", "quarantined"
+    return pid, "project", "private", "resolved"
+
 class KnowledgeBase:
 
     def ensure_dirs(self):
@@ -1107,8 +1124,13 @@ class KnowledgeBase:
 
     def save_training_upload(self, training_type: str, module: str, filename: str,
                               test_cases: list, process_text: str, keywords: list,
-                              project_id: Optional[str] = None) -> str:
-        """Save an uploaded training file (test cases or business process doc) to KB."""
+                              project_id: Optional[str] = None, scope_level: str = "project") -> str:
+        """Save an uploaded training file (test cases or business process doc) to KB.
+
+        SEC-082: `project_id` scopes the entry to one project (the route verifies
+        membership first). `scope_level="global"` is the explicit, privileged-only
+        platform-wide upload; it carries no project_id."""
+        project_id, scope_level, tier, provenance = _upload_scope(project_id, scope_level)
         kb_id = str(uuid.uuid4())
         safe_module = module.replace(" ", "_")[:20]
         self._tag_feature_ids(test_cases, module)
@@ -1120,9 +1142,9 @@ class KnowledgeBase:
             "source": "user_upload",
             # G1-1 Step 1 tenant-scope fields
             "project_id": project_id,
-            "scope_level": "project",
-            "knowledge_tier": "private",
-            "provenance_status": "resolved",
+            "scope_level": scope_level,
+            "knowledge_tier": tier,
+            "provenance_status": provenance,
             "meta": {
                 "module": module,
                 "source_filename": filename,
@@ -1148,7 +1170,7 @@ class KnowledgeBase:
                 import core.database as _db
                 indexed = _db.index_test_cases_sync(
                     kb_id, module, "", "", test_cases, filename,
-                    project_id=project_id, scope_level="project", provenance_status="resolved",
+                    project_id=project_id, scope_level=scope_level, provenance_status=provenance,
                 )
                 logger.info(f"KB indexed {indexed} individual test cases for {kb_id[:8]}")
             except Exception as _idx_err:
@@ -1156,8 +1178,11 @@ class KnowledgeBase:
         logger.info(f"KB saved training/{training_type} {kb_id[:8]} ({module}, {len(test_cases)} TCs)")
         return kb_id
 
-    def save_smart_upload(self, analysis: dict, project_id: Optional[str] = None) -> str:
-        """Save the result of DocumentMemoryAgent.analyze_document() to the training KB."""
+    def save_smart_upload(self, analysis: dict, project_id: Optional[str] = None,
+                          scope_level: str = "project") -> str:
+        """Save the result of DocumentMemoryAgent.analyze_document() to the training KB.
+        Scope arguments as in save_training_upload (SEC-082)."""
+        project_id, scope_level, tier, provenance = _upload_scope(project_id, scope_level)
         kb_id = str(uuid.uuid4())
         module = analysis.get("module", "General")
         safe_module = module.replace(" ", "_")[:20]
@@ -1176,9 +1201,9 @@ class KnowledgeBase:
             "verified_by_human": False,
             # G1-1 Step 1 tenant-scope fields
             "project_id": project_id,
-            "scope_level": "project",
-            "knowledge_tier": "private",
-            "provenance_status": "resolved",
+            "scope_level": scope_level,
+            "knowledge_tier": tier,
+            "provenance_status": provenance,
             "meta": {
                 "module": module,
                 "oracle_release": oracle_release,
@@ -1218,7 +1243,7 @@ class KnowledgeBase:
                 import core.database as _db
                 indexed = _db.index_test_cases_sync(
                     kb_id, module, oracle_release, "", test_cases, analysis.get("filename", ""),
-                    project_id=project_id, scope_level="project", provenance_status="resolved",
+                    project_id=project_id, scope_level=scope_level, provenance_status=provenance,
                 )
                 logger.info(f"KB smart-upload indexed {indexed} TCs for {kb_id[:8]}")
             except Exception as _idx_err:

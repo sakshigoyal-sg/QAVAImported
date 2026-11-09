@@ -106,6 +106,7 @@ class ManagerAgent:
         model: str = "claude-opus-4-6",
         provider: str = "anthropic",
         memory_dir: str = "agent_memory",
+        memory_scope=None,
     ):
         self.portal_url = portal_url
         self.portal_email = portal_email
@@ -125,6 +126,7 @@ class ManagerAgent:
             model=model,
             provider=provider,
             memory_dir=memory_dir,
+            memory_scope=memory_scope,
         )
 
     # ── Main entry points ──────────────────────────────────────────────────────

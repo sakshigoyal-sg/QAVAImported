@@ -36,6 +36,9 @@ except ImportError:
 logger = logging.getLogger(__name__)
 
 
+from .cost_tracker import CostLimitError  # noqa: E402  (SEC-080: re-raised untouched by retry/fallback)
+
+
 class GenerationCancelled(Exception):
     """Raised inside extraction/generation when the owning job was cancelled
     (DELETE /jobs/{id}). Cooperative: workers only check at chunk/section
@@ -198,6 +201,8 @@ def _call_with_provider_fallback(call_fn: Callable, client, provider: str, model
     if not _oversized_for_primary and not is_provider_circuit_broken(provider):
         try:
             return _call_with_retry(lambda: call_fn(client, provider, model, system_prompt, user_prompt, max_tokens=max_tokens, call_purpose=call_purpose))
+        except CostLimitError:
+            raise       # platform budget / per-call cap: not a provider fault, never fail over or circuit-break
         except Exception as primary_err:
             mark_provider_failure(provider, str(primary_err))
             last_err = primary_err
@@ -232,6 +237,8 @@ def _call_with_provider_fallback(call_fn: Callable, client, provider: str, model
         )
         try:
             return _call_with_retry(lambda: call_fn(fb_client, fb_provider, fb_model, system_prompt, user_prompt, max_tokens=max_tokens, call_purpose=call_purpose))
+        except CostLimitError:
+            raise
         except Exception as fb_err:
             mark_provider_failure(fb_provider, str(fb_err))
             last_err = fb_err
@@ -645,6 +652,19 @@ def call_ai(client, provider: str, model: str, system_prompt: str, user_prompt: 
     call_ai's behavior differs from before; the actual provider dispatch
     logic is unchanged, just moved into _call_ai_impl below."""
     from . import call_trace
+    # SEC-080: enforce the per-call token cap and the platform daily cost cap
+    # HERE, before every model call — the request middleware only checks once
+    # at job start. Raises a CostLimitError subclass; the retry/fallback
+    # helpers below re-raise it untouched (never retried on another provider).
+    from .cost_tracker import cost_tracker as _ct, CostLimitError as _CLE
+    try:
+        _ct.check_call_budget(provider, _ct.estimate_call_tokens(system_prompt, user_prompt, max_tokens))
+    except _CLE as _budget_err:
+        call_trace.record_call(
+            ts=time.time(), event="budget_refused", provider=provider, model=model,
+            call_purpose=call_purpose, error=str(_budget_err), error_type=type(_budget_err).__name__,
+        )
+        raise
     _t0 = time.time()
     try:
         result = _call_ai_impl(client, provider, model, system_prompt, user_prompt,
@@ -1092,6 +1112,8 @@ def _call_with_retry(fn: Callable, retries: int = 3, backoff: list = None) -> st
     for attempt in range(retries):
         try:
             return fn()
+        except CostLimitError:
+            raise       # SEC-080: a budget refusal is final, never retried
         except Exception as e:
             last_error = e
             err_str = str(e).lower()

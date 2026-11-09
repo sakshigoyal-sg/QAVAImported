@@ -73,6 +73,8 @@ logs/
 # agent_state.json persists agent learning — commit it to preserve knowledge across deploys.
 # Exclude only the runtime log:
 agent_memory/*.log
+agent_memory/global/
+agent_memory/projects/
 # agent_memory/agent_state.json  ← uncomment to exclude from git entirely
 
 # Server watchdog runtime log

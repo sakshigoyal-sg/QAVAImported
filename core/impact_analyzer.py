@@ -2885,15 +2885,34 @@ def _merge_pillar_group_results(chunk_results: list, oracle_release: str) -> dic
     return _ic.merge_pass_results(chunk_results, oracle_release, dedupe=False, tag_excerpts=False)
 
 
+class ImpactPassStopped(RuntimeError):
+    """A pass that was never started because the job's stop check fired
+    (cancelled, or the platform daily AI cost limit was reached — SEC-080)."""
+
+
+def _stop_requested(stop_check) -> bool:
+    try:
+        return bool(stop_check and stop_check())
+    except Exception:  # noqa: BLE001 — a broken check must not crash the analysis
+        return False
+
+
 def _dispatch_passes(specs: list, run_one, workers: int, cooloff_seconds: int,
-                     retry_failed: bool = True) -> tuple:
+                     retry_failed: bool = True, stop_check=None) -> tuple:
     """Run analysis passes with bounded concurrency and ONE cool-off retry of the
     passes whose failure could plausibly clear (rate limit / transient / bad JSON —
     never an oversized request or a bad key). Results come back in spec order
     regardless of completion order, so the downstream merge is deterministic.
 
     Returns (results, errors, attempts, elapsed_ms): ``results[i]`` is the pass's
-    dict or None when it failed, ``errors[i]`` the final exception (or None)."""
+    dict or None when it failed, ``errors[i]`` the final exception (or None).
+
+    ``stop_check`` (optional zero-arg callable, SEC-080): polled before every
+    pass; once truthy no further pass starts (its error is ImpactPassStopped)
+    and the cool-off retry is skipped. A budget refusal raised by the call site
+    (core.cost_tracker.CostLimitError) is never retried either. Missing passes
+    make the caller's result PARTIAL (analysis_complete=False), never complete."""
+    from .cost_tracker import CostLimitError as _CostLimitError
     import time as _time
     from concurrent.futures import ThreadPoolExecutor
 
@@ -2905,6 +2924,11 @@ def _dispatch_passes(specs: list, run_one, workers: int, cooloff_seconds: int,
     t0 = _time.time()
 
     def _attempt(i: int) -> None:
+        if _stop_requested(stop_check):
+            results[i] = None
+            errors[i] = ImpactPassStopped(
+                "Analysis stopped before this pass started (job cancelled or the daily AI cost limit was reached)")
+            return
         attempts[i] += 1
         try:
             results[i] = run_one(specs[i])
@@ -2928,7 +2952,11 @@ def _dispatch_passes(specs: list, run_one, workers: int, cooloff_seconds: int,
     _run_batch(list(range(n)))
 
     if retry_failed:
-        retryable = [i for i in range(n) if errors[i] is not None and _iru.is_retryable_error(errors[i])]
+        retryable = [i for i in range(n) if errors[i] is not None
+                     and not isinstance(errors[i], (ImpactPassStopped, _CostLimitError))
+                     and _iru.is_retryable_error(errors[i])]
+        if _stop_requested(stop_check):
+            retryable = []
         if retryable:
             logger.warning("[ImpactAnalyzer] %d of %d analysis pass(es) failed with a retryable error — "
                            "cooling off %ds, then retrying once.", len(retryable), n, cooloff_seconds)
@@ -3005,6 +3033,7 @@ def analyze_release_impact(
     kb_examples=None,
     scope_provenance: Optional[dict] = None,
     project_integration_rows: Optional[list] = None,
+    stop_check=None,
 ) -> dict:
     """Enterprise-grade Oracle Fusion release impact analysis (public entry).
 
@@ -3018,12 +3047,16 @@ def analyze_release_impact(
     Raises ImpactAnalysisError when no analysis pass produced usable output.
     A result with ``analysis_complete`` False (some passes failed, or the model
     returned nothing) is a PARTIAL / NOT-ASSESSED result, never an all-clear —
-    callers must not publish it as the project's assessment."""
+    callers must not publish it as the project's assessment.
+
+    ``stop_check`` (optional, default None = unchanged behaviour): zero-arg
+    callable polled between analysis passes / excerpts; see _dispatch_passes."""
     from . import call_trace as _call_trace_mod
     try:
         return _analyze_release_impact_inner(
             client, provider, model, release_text, params, kb_examples=kb_examples,
             scope_provenance=scope_provenance, project_integration_rows=project_integration_rows,
+            stop_check=stop_check,
         )
     finally:
         _call_trace_mod.unbind_trace()
@@ -3038,6 +3071,7 @@ def _analyze_release_impact_inner(
     kb_examples=None,
     scope_provenance: Optional[dict] = None,
     project_integration_rows: Optional[list] = None,
+    stop_check=None,
 ) -> dict:
     """
     Enterprise-grade Oracle Fusion release impact analysis.
@@ -3294,7 +3328,8 @@ def _analyze_release_impact_inner(
         )
 
     pass_results, pass_errors, pass_attempts, pass_elapsed_ms = _dispatch_passes(
-        specs, _run_spec, workers, _ic.failed_chunk_cooloff_seconds(), retry_failed=True)
+        specs, _run_spec, workers, _ic.failed_chunk_cooloff_seconds(), retry_failed=True,
+        stop_check=stop_check)
 
     failed_idx = [i for i, r in enumerate(pass_results) if r is None]
     failed_groups = []

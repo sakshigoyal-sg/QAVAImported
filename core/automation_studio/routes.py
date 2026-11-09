@@ -64,6 +64,19 @@ async def _project(project_id: int, user: dict, perm: Optional[Permission] = Non
     return project
 
 
+async def _project_scope(project_id: int, user: dict, perm: Optional[Permission] = None):
+    """(ScopeContext, project) for a project the user may see (owner, explicit
+    member, or super_admin). The ScopeContext is what core/database.py's
+    ``scope=`` arguments require (SEC-040). Used by the membership routes."""
+    from core.scope_context import ScopeDeniedError, resolve_scope
+    project = await _project(project_id, user, perm)
+    try:
+        scope = await resolve_scope(user, project_id)
+    except ScopeDeniedError:
+        raise HTTPException(404, "Project not found")
+    return scope, project
+
+
 def _need(obj, what: str):
     if not obj:
         raise HTTPException(404, f"{what} not found")
@@ -2157,10 +2170,10 @@ ROLE_MATRIX = ["viewer", "analyst", "project_admin", "org_admin", "super_admin"]
 
 @router.get(_P + "/governance")
 async def governance(project_id: int, user: dict = Depends(get_current_user)):
-    project = await _project(project_id, user)
+    scope, project = await _project_scope(project_id, user)
     perms = ["author_automation", "run_automation", "approve_automation", "manage_automation_environments"]
     matrix = {r: {p: has_permission({"role": r}, Permission(p)) for p in perms} for r in ROLE_MATRIX}
-    members = await _db.list_project_members(project_id)
+    members = await _db.list_project_members(project_id, scope=scope)
     users = {}
     for m in members:
         u = await _db.get_user_by_id(m["user_id"])
@@ -2186,27 +2199,28 @@ async def governance(project_id: int, user: dict = Depends(get_current_user)):
 
 
 class MemberIn(BaseModel):
-    email: str
-    role: str = "analyst"
+    email: str = Field(min_length=3, max_length=254)
+    # SEC-042: the stored membership role was free text (e.g. "super_admin" was accepted).
+    role: str = Field(default="analyst", pattern="^(viewer|analyst|project_admin)$")
 
 
 @router.post(_P + "/members", status_code=201)
 async def add_member(project_id: int, body: MemberIn, user: dict = Depends(get_current_user)):
-    project = await _project(project_id, user)
+    scope, project = await _project_scope(project_id, user)
     if project["user_id"] != user["id"] and user.get("role") != "super_admin":
         raise HTTPException(403, "Only the project owner can add members")
     u = await _db.get_user_by_email(body.email.strip().lower())
     if not u:
         raise HTTPException(404, "No QAVA user with that email")
-    return await _db.add_project_member(project_id, u["id"], body.role, user["id"])
+    return await _db.add_project_member(project_id, u["id"], body.role, user["id"], scope=scope)
 
 
 @router.delete(_P + "/members/{member_user_id}")
 async def remove_member(project_id: int, member_user_id: int, user: dict = Depends(get_current_user)):
-    project = await _project(project_id, user)
+    scope, project = await _project_scope(project_id, user)
     if project["user_id"] != user["id"] and user.get("role") != "super_admin":
         raise HTTPException(403, "Only the project owner can remove members")
-    return {"removed": await _db.remove_project_member(project_id, member_user_id, user["id"])}
+    return {"removed": await _db.remove_project_member(project_id, member_user_id, user["id"], scope=scope)}
 
 
 @router.post(_P + "/retention/purge")

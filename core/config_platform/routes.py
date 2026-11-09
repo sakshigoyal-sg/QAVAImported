@@ -159,7 +159,13 @@ async def fscr_status(user: dict = Depends(get_current_user)):
 @router.get("/api/config-platform/connections")
 async def list_all_connections(user: dict = Depends(require_privileged())):
     out = []
+    # SEC-041: a privileged account that is not super_admin (the demo accounts)
+    # sees only connections of projects it can see, like every other route.
+    visible = None if user.get("role") == "super_admin" else \
+        {int(p["id"]) for p in await _db.get_visible_projects(user)}
     for c in store.list_connections():
+        if visible is not None and int(c["project_id"]) not in visible:
+            continue
         c.pop("last_preflight_json", None)
         c["login_state"] = fe.login_status(c)
         out.append(c)
@@ -204,6 +210,7 @@ async def approve_connection(project_id: int, env_id: int, body: dict, user: dic
     days = _int_field(body, "days", 90)
     if not 1 <= days <= MAX_WRITE_APPROVAL_DAYS:
         raise HTTPException(422, f"approval must be 1 to {MAX_WRITE_APPROVAL_DAYS} days")
+    await _project(project_id, user)  # SEC-041: a platform admin still needs to see the project
     _conn_or_404(project_id, env_id)
     profile = await _db.approve_environment_profile(project_id=project_id, profile_id=env_id,
                                                     approval_owner_id=user["id"],
@@ -215,6 +222,7 @@ async def approve_connection(project_id: int, env_id: int, body: dict, user: dic
 
 @router.post(_P + "/connections/{env_id}/connect")
 async def connect(project_id: int, env_id: int, user: dict = Depends(require_privileged())):
+    await _project(project_id, user)  # SEC-041
     c = _conn_or_404(project_id, env_id)
     enrolled = await asyncio.to_thread(fe.enroll_trust, c)
     if not enrolled.get("ok") and "already" not in (enrolled.get("output") or "").lower():
@@ -228,6 +236,7 @@ async def connect(project_id: int, env_id: int, user: dict = Depends(require_pri
 
 @router.get(_P + "/connections/{env_id}/status")
 async def connection_status(project_id: int, env_id: int, user: dict = Depends(require_privileged())):
+    await _project(project_id, user)  # SEC-041
     c = _conn_or_404(project_id, env_id)
     state = fe.login_status(c)
     if state != c["connection_state"]:
@@ -241,6 +250,7 @@ async def connection_status(project_id: int, env_id: int, user: dict = Depends(r
 
 @router.post(_P + "/connections/{env_id}/preflight")
 async def preflight(project_id: int, env_id: int, bg: BackgroundTasks, user: dict = Depends(require_privileged())):
+    await _project(project_id, user)  # SEC-041
     c = await _gate(project_id, env_id, "config_read", user)
     bg.add_task(_bg, fe.run_preflight, project_id, c, user["id"])
     audit_log(AuditEvent.FUSION_PREFLIGHT, user_id=user["id"], project_id=str(project_id), resource_id=str(env_id))
@@ -249,6 +259,7 @@ async def preflight(project_id: int, env_id: int, bg: BackgroundTasks, user: dic
 
 @router.post(_P + "/connections/{env_id}/disconnect")
 async def disconnect(project_id: int, env_id: int, user: dict = Depends(require_privileged())):
+    await _project(project_id, user)  # SEC-041
     c = _conn_or_404(project_id, env_id)
     fe.disconnect(c)
     store.update_connection(project_id, env_id, connection_state="NOT_CONNECTED", disconnected_by=user["id"],
