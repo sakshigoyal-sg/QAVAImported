@@ -130,10 +130,12 @@ webhook URL in `tests/test_jira_slack_review_fixes.py`. They are allow-listed by
 placeholder hint with no key body. No AWS, GitHub, Slack, Groq, Google, OpenAI, OpenRouter or
 Cerebras credential was found in any blob.
 
-Both remotes carry the exposed commits: `origin` (`git.creatingwow.in/inb-client-demo/erp-ai-testing`)
-on `main`, `develop`, `demo`, `config-execution-platform`, `develop-demo-reconcile`,
-`revert-7fa76634`; and `github` (`github.com/Shaileshgoyal-ai/Projectone`) on `develop`.
-Whether the GitHub repository is public was not checked.
+`origin` (`git.creatingwow.in/inb-client-demo/erp-ai-testing`) carries the exposed commits on
+`main`, `develop`, `demo`, `config-execution-platform`, `develop-demo-reconcile`,
+`revert-7fa76634`. The `github` remote (`github.com/Shaileshgoyal-ai/Projectone`) also carried them
+on its own `develop` as of the original scan, but is no longer in scope (2026-11-09 decision: `origin`
+only; see "Approval packages" below). Unauthenticated checks of both `api.github.com` and the HTML
+page returned 404 — consistent with the repo being private, not a confirmed proof.
 
 ## 6. Repeatable checks
 
@@ -159,7 +161,7 @@ above, replaced with `***REMOVED***`. Optional: item 3, if the default PostgreSQ
 also being changed.
 
 ```bash
-# 0. Freeze: announce a push freeze on both remotes; merge or park open branches/MRs.
+# 0. Freeze: announce a push freeze on origin; merge or park open branches/MRs.
 # 1. Mirror backup (the rollback point), kept offline, never pushed anywhere:
 git clone --mirror https://git.creatingwow.in/inb-client-demo/erp-ai-testing.git erp-ai-testing-backup-$(date +%Y%m%d).git
 tar czf erp-ai-testing-backup-$(date +%Y%m%d).tgz erp-ai-testing-backup-*.git
@@ -173,12 +175,20 @@ git filter-repo --invert-paths --path data/.fernet_key --replace-text ../replace
 shred -u ../replacements.txt       # or rm -P on macOS
 # 4. Verify, from the repository root of a normal clone of purge.git:
 #      .venv/bin/python3 scripts/scan_secrets.py --history    -> no HIGH history findings
-# 5. Force-push every ref to both remotes (filter-repo removes the 'origin' remote; re-add it):
+# 5. Force-push every ref to origin (filter-repo removes the 'origin' remote; re-add it).
+#    Push refs/heads/* and refs/tags/* explicitly, not --mirror: the GitLab host also carries
+#    internal refs/merge-requests/* and refs/environments/* that a plain --mirror would try to
+#    overwrite.
 git remote add origin https://git.creatingwow.in/inb-client-demo/erp-ai-testing.git
-git push --force --mirror origin
-git remote add github https://github.com/Shaileshgoyal-ai/Projectone.git
-git push --force --all github && git push --force --tags github
+git push --force origin 'refs/heads/*:refs/heads/*'
+git push --force --tags origin
 ```
+
+**2026-11-09 decision: this repo pushes to `origin` (git.creatingwow.in) only.** The `github`
+remote (`github.com/Shaileshgoyal-ai/Projectone`) is no longer used — its local remote entry was
+removed, and `github/develop` had diverged into a separate, unmerged ~60-commit history (last
+shared commit `e85bae22`, 2026-11-04) that was never reconciled. Nothing in that remote's history
+is touched by this purge; it is simply out of scope now.
 
 Impact:
 - Every commit hash from `dfd15466` (2026-03-18) onward changes. All 22 local/remote branches,

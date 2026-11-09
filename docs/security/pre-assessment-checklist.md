@@ -5,8 +5,8 @@
 
 ## Must happen before the assessment starts
 
-- [ ] **Decide and act on the Anthropic key found in history** (SEC-001). Revoke it in the Anthropic
-      console. This is yours to do — no session has credentials to do it for you.
+- [x] **Decide and act on the Anthropic key found in history** (SEC-001). **Revoked by Shailesh,
+      confirmed 2026-11-09.**
 - [x] **Check whether the GitHub repo is public** (SEC-012) — `gh` still isn't installed, but
       unauthenticated `curl` to the repo API and HTML page both returned 404 on 2026-11-09, which is
       what GitHub shows for a private repo (same as nonexistent, to an anonymous caller) — consistent

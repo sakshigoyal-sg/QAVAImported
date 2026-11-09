@@ -79,7 +79,7 @@ builders default to `portal`) and document `portal_test`.
 
 | ID | Summary | Severity | Status |
 |---|---|---|---|
-| SEC-001 | Real Anthropic key found in `.env.example` history (`dfd15466`, `bde7de7c`; already removed in `16e669cc`) — **not** the three commits originally suspected | High | Open — needs your revoke |
+| SEC-001 | Real Anthropic key found in `.env.example` history (`dfd15466`, `bde7de7c`; already removed in `16e669cc`) — **not** the three commits originally suspected | High | **Revoked by Shailesh (confirmed 2026-11-09).** Purged from history — see "Git history purge" below. |
 | SEC-002 | Old committed Fernet key (`98a60144`/`1661988f`) decrypts nothing live today | Medium | Tested |
 | SEC-003 | Live Postgres password is still the committed default, also hard-coded as a fallback in 5 files | High | Open — needs your password change + a code hand-off |
 | SEC-004 | Seeded demo account default passwords confirmed already rotated | Low | Tested (no action needed) |
@@ -94,7 +94,8 @@ New tooling: `scripts/scan_secrets.py` (fingerprint-only scanner, re-runnable), 
 
 **Approvals needed (Shailesh) — see `docs/security/secrets-and-key-management.md` for exact commands:**
 - Revoke the Anthropic key found in `.env.example` history.
-- **Package A** — git history purge (`git filter-repo`) + force-push to `origin` and `github`, after revocation.
+- **Package A** — git history purge (`git filter-repo`) + force-push to `origin` only, after
+  revocation (2026-11-09: `github` remote removed from this checkout, no longer pushed to).
 - Re-encrypt (or re-enter) the one Automation Studio credential (env id 1) still tied to the retired Fernet key, once SEC-006's rotation-script fix lands.
 - **Package B** — delete the retired Fernet key file, only after SEC-006 is fixed and a fresh backup exists.
 - Change the local/live Postgres password away from the committed default.
