@@ -1,6 +1,7 @@
 {
   "_meta": {
     "project_id": 685,
+    "binding": {"project_name": "Oracle Multi-Pillar Fusion Rollout", "instances": []},
     "title": "Multi-BU configuration baseline",
     "extension_policy": "Project-scoped implementation data for project 685. Country rules are simplified product rules, not a statement of every Oracle localization requirement. Add new items or business units here; the engine reads whatever this file contains."
   },
