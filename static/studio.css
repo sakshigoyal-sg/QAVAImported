@@ -9,8 +9,9 @@
 #page-automation-studio, .st-modal-back, .st-lightbox {
   --st-bg: #f4f5f7; --st-surface: #fff; --st-surface-2: #f9fafb; --st-hover: #f3f4f6;
   --st-line: #e3e5ea; --st-line-2: #eef0f3;
-  --st-text: #1f2129; --st-text-2: #5b5f6b; --st-text-3: #8a8e99;
-  --st-primary: var(--ib-red, #ea1b3d); --st-primary-600: var(--ib-red-dark, #c4162f); --st-primary-50: var(--ib-red-bg, #fff0f3);
+  --st-text: #1f2129; --st-text-2: #5b5f6b; --st-text-3: #6b6f7b; /* A11Y-003: was #8a8e99 (3.3:1); now 5.0:1 on white */
+  /* A11Y-001: primary = the AA-safe action red (6.0:1 with white text); brand #ea1b3d is 4.45:1 */
+  --st-primary: var(--ib-action, #c4162f); --st-primary-600: var(--ib-action-hover, #a81228); --st-primary-50: var(--ib-red-bg, #fff0f3);
   --st-ink: var(--ib-charcoal, #2f2f39);
   --st-info: #2563eb; --st-info-50: #eff4ff; --st-ok: #15803d; --st-ok-50: #ecfdf3; --st-warn: #b45309; --st-warn-50: #fff8eb;
   --st-bad: #c81e1e; --st-bad-50: #fef2f2; --st-violet: #6d28d9; --st-violet-50: #f5f3ff; --st-orange: #c2410c; --st-orange-50: #fff4ed;
@@ -40,13 +41,13 @@ body.studio-fullwidth .main-content { padding: 0 !important; margin-left: 0 !imp
 .st-rail-collapse:hover { background: rgba(255,255,255,.08); color: #fff; } .st-rail-collapse:focus-visible { outline: 2px solid #fff; outline-offset: 1px; }
 .st-rail-collapse svg { width: 16px; height: 16px; transition: transform .15s; }
 .st-shell.collapsed .st-rail-collapse svg { transform: rotate(180deg); }
-.st-rail-title { font-size: 10.5px; letter-spacing: .01em; color: #8f91a0; padding: 2px 18px 6px; font-weight: 600; }
-.st-rail-group { font-size: 10px; letter-spacing: .01em; color: #7c7e8c; padding: 14px 18px 4px; font-weight: 600; }
+.st-rail-title { font-size: 10.5px; letter-spacing: .01em; color: #a8aab6; padding: 2px 18px 6px; font-weight: 600; }
+.st-rail-group { font-size: 10px; letter-spacing: .01em; color: #a3a5b3; padding: 14px 18px 4px; font-weight: 600; }
 .st-rail a { position: relative; display: flex; align-items: center; gap: 11px; margin: 1px 8px; padding: 8px 10px; border-radius: var(--st-r-sm); font-size: 13px; color: #cfd0d8; cursor: pointer; text-decoration: none; white-space: nowrap; }
 .st-rail a:hover { background: rgba(255,255,255,.07); color: #fff; }
 .st-rail a:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
 .st-rail a.active { background: rgba(255,255,255,.1); color: #fff; font-weight: 500; }
-.st-rail a.active::before { content: ""; position: absolute; left: -8px; top: 7px; bottom: 7px; width: 3px; border-radius: 0 3px 3px 0; background: var(--st-primary); }
+.st-rail a.active::before { content: ""; position: absolute; left: -8px; top: 7px; bottom: 7px; width: 3px; border-radius: 0 3px 3px 0; background: var(--ib-red, #ea1b3d); /* brand red reads better than the action red on the charcoal rail */ }
 .st-rail svg { width: 17px; height: 17px; flex: none; opacity: .92; }
 .st-rail .st-rail-badge { margin-left: auto; font-size: 10.5px; font-weight: 600; min-width: 18px; text-align: center; padding: 1px 6px; border-radius: 99px; background: rgba(255,255,255,.12); color: #fff; }
 .st-rail .st-rail-badge.hot { background: var(--st-primary); }
@@ -173,7 +174,11 @@ select.st-btn { padding-right: 26px; }
 .st-help { font-size: 12px; color: var(--st-text-2); margin-top: 4px; line-height: 1.45; }
 .st-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 /* A checkbox and its sentence stay on one line; the sentence wraps beside the box. */
-label.st-row { flex-wrap: nowrap; align-items: flex-start; } label.st-row > input { flex: none; margin-top: 2px; }
+label.st-row { flex-wrap: nowrap; align-items: flex-start; min-height: 24px; padding: 3px 0; }
+/* A11Y-012: checkbox targets were 15x15 with no clear space (WCAG 2.5.8 Target Size).
+   The label's own padding above gives each row 24px of vertical clearance from its
+   neighbour; the box itself grows slightly too. */
+label.st-row > input[type=checkbox], label.st-row > input[type=radio] { flex: none; margin-top: 1px; width: 16px; height: 16px; }
 .st-search { position: relative; } .st-search svg { position: absolute; left: 10px; top: 50%; width: 15px; height: 15px; transform: translateY(-50%); color: var(--st-text-3); pointer-events: none; }
 .st-body .st-search input { padding-left: 32px; }
 
