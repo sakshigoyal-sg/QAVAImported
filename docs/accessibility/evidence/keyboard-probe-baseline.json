@@ -1,0 +1,7449 @@
+{
+  "portal:testgen": {
+    "stops": [
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Projects",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Oracle Release Analysis",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Release Explorer",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Feature Adoption",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Configuration Review",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "FDD Generator",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Automation Operations",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Release Command Centre",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Business Process Coverage",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Automation Studio",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Configuration Studio",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Generate Test Cases",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Test Chat",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Vision Plus",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Test Estimation",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Automation Pricing",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Implementation Copilot",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Copilot Admin",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Knowledge Base",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Knowledge Graph",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Settings: Platform Keys",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Setup: Fusion connections",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Platform Dashboard",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "SME Review Queue 16",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Agent Mesh",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Job History",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "→",
+        "ring": false,
+        "outline": "solid 0px rgba(255, 255, 255, 0.6)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "SELECT",
+        "role": "",
+        "name": "Current project",
+        "ring": false,
+        "outline": "none 0px rgb(55, 55, 66)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "Search and navigate",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "SELECT",
+        "role": "",
+        "name": "Project optional",
+        "ring": true,
+        "outline": "none 0px rgb(55, 55, 66)",
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "visible": true
+      },
+      {
+        "tag": "INPUT",
+        "role": "",
+        "name": "e.g. Acme Corp",
+        "ring": true,
+        "outline": "none 0px rgb(55, 55, 66)",
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "visible": true
+      },
+      {
+        "tag": "SELECT",
+        "role": "",
+        "name": "Document Type",
+        "ring": true,
+        "outline": "none 0px rgb(55, 55, 66)",
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "📋 Test Data Catalog",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "Upload Document",
+        "ring": true,
+        "outline": "solid 0px rgb(47, 47, 57)",
+        "shadow": "rgba(0, 0, 0, 0.08) 0px 1px 3px 0px",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "Build Scenario",
+        "ring": false,
+        "outline": "solid 0px rgb(94, 90, 90)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "SUMMARY",
+        "role": "",
+        "name": "🔔 Notification Settings optional",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "DIV",
+        "role": "",
+        "name": "# TC ID Pillar Module Sub-Module Summary Pri. Type",
+        "ring": true,
+        "outline": "auto 1px rgb(0, 95, 204)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BODY"
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Projects",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Oracle Release Analysis",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Release Explorer",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Feature Adoption",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Configuration Review",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "FDD Generator",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Automation Operations",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Release Command Centre",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Business Process Coverage",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Automation Studio",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Configuration Studio",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Generate Test Cases",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Test Chat",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Vision Plus",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Test Estimation",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Automation Pricing",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Implementation Copilot",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Copilot Admin",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Knowledge Base",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Knowledge Graph",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Settings: Platform Keys",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Setup: Fusion connections",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      }
+    ],
+    "h1": 1,
+    "heads": [
+      "H1:Generate Test Cases"
+    ],
+    "landmarks": [
+      "NAV",
+      "HEADER",
+      "MAIN"
+    ],
+    "skip": false,
+    "unnamed": [],
+    "tablists": []
+  },
+  "portal:projects": {
+    "stops": [
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Projects",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Oracle Release Analysis",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Release Explorer",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Feature Adoption",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Configuration Review",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "FDD Generator",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Automation Operations",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Release Command Centre",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Business Process Coverage",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Automation Studio",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Configuration Studio",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Generate Test Cases",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Test Chat",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Vision Plus",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Test Estimation",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Automation Pricing",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Implementation Copilot",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Copilot Admin",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Knowledge Base",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Knowledge Graph",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Settings: Platform Keys",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Setup: Fusion connections",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Platform Dashboard",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "SME Review Queue 16",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Agent Mesh",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Job History",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "→",
+        "ring": false,
+        "outline": "solid 0px rgba(255, 255, 255, 0.6)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "SELECT",
+        "role": "",
+        "name": "Current project",
+        "ring": false,
+        "outline": "none 0px rgb(55, 55, 66)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "Search and navigate",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "+ New Project",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "rgba(234, 27, 61, 0.2) 0px 2px 10px 0px",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "↻ Refresh",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "DIV",
+        "role": "button",
+        "name": "Project A Acme active",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "DIV",
+        "role": "button",
+        "name": "Project A Acme active",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "DIV",
+        "role": "button",
+        "name": "Project A Acme active",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "DIV",
+        "role": "button",
+        "name": "Project A Acme active",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "DIV",
+        "role": "button",
+        "name": "Project A Acme active",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "DIV",
+        "role": "button",
+        "name": "Project A Acme active",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "DIV",
+        "role": "button",
+        "name": "Project A Acme active",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "DIV",
+        "role": "button",
+        "name": "Project A Acme active",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "DIV",
+        "role": "button",
+        "name": "Project A Acme active",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "DIV",
+        "role": "button",
+        "name": "Project A Acme active",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "DIV",
+        "role": "button",
+        "name": "Project A Acme active",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "DIV",
+        "role": "button",
+        "name": "Project A Acme active",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "DIV",
+        "role": "button",
+        "name": "Project A Acme active",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "DIV",
+        "role": "button",
+        "name": "Project B Widgets Inc active",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "DIV",
+        "role": "button",
+        "name": "Project A Acme active",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "DIV",
+        "role": "button",
+        "name": "Project B Widgets Inc active",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "DIV",
+        "role": "button",
+        "name": "Project A Acme active",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "DIV",
+        "role": "button",
+        "name": "Project B Widgets Inc active",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "DIV",
+        "role": "button",
+        "name": "Project A Acme active",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "DIV",
+        "role": "button",
+        "name": "Project A Acme active",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "DIV",
+        "role": "button",
+        "name": "Project A Acme active",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "DIV",
+        "role": "button",
+        "name": "Project A Acme active",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "DIV",
+        "role": "button",
+        "name": "Project A Acme active",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "DIV",
+        "role": "button",
+        "name": "Project A Acme active",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "DIV",
+        "role": "button",
+        "name": "Project A Acme active",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "DIV",
+        "role": "button",
+        "name": "Project A Acme active",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "DIV",
+        "role": "button",
+        "name": "Project A Acme active",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "DIV",
+        "role": "button",
+        "name": "Project A Acme active",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "DIV",
+        "role": "button",
+        "name": "Project A Acme active",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      }
+    ],
+    "h1": 1,
+    "heads": [
+      "H1:Projects"
+    ],
+    "landmarks": [
+      "NAV",
+      "HEADER",
+      "MAIN"
+    ],
+    "skip": false,
+    "unnamed": [],
+    "tablists": []
+  },
+  "portal:impact": {
+    "stops": [
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Projects",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Oracle Release Analysis",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Release Explorer",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Feature Adoption",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Configuration Review",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "FDD Generator",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Automation Operations",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Release Command Centre",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Business Process Coverage",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Automation Studio",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Configuration Studio",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Generate Test Cases",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Test Chat",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Vision Plus",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Test Estimation",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Automation Pricing",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Implementation Copilot",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Copilot Admin",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Knowledge Base",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Knowledge Graph",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Settings: Platform Keys",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Setup: Fusion connections",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Platform Dashboard",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "SME Review Queue 16",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Agent Mesh",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Job History",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "→",
+        "ring": false,
+        "outline": "solid 0px rgba(255, 255, 255, 0.6)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "SELECT",
+        "role": "",
+        "name": "Current project",
+        "ring": false,
+        "outline": "none 0px rgb(55, 55, 66)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "Search and navigate",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "✨ What's New",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "⇆ Release Diff",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "SELECT",
+        "role": "",
+        "name": "Oracle Release",
+        "ring": true,
+        "outline": "none 0px rgb(55, 55, 66)",
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "visible": true
+      },
+      {
+        "tag": "SELECT",
+        "role": "",
+        "name": "Scope",
+        "ring": true,
+        "outline": "none 0px rgb(55, 55, 66)",
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "visible": true
+      },
+      {
+        "tag": "INPUT",
+        "role": "",
+        "name": "e.g. Payables, General Ledger, Backflush, Cycle Co",
+        "ring": true,
+        "outline": "none 0px rgb(55, 55, 66)",
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "Paste Text",
+        "ring": false,
+        "outline": "solid 0px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "Upload File",
+        "ring": false,
+        "outline": "solid 0px rgb(94, 90, 90)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "TEXTAREA",
+        "role": "",
+        "name": "Optional: paste release notes, or leave blank — th",
+        "ring": true,
+        "outline": "none 0px rgb(55, 55, 66)",
+        "shadow": "rgb(255, 241, 243) 0px 0px 0px 3px",
+        "visible": true
+      },
+      {
+        "tag": "SUMMARY",
+        "role": "",
+        "name": "🔔 Notification Settings optional",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "Analyze Impact",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "rgba(234, 27, 61, 0.2) 0px 2px 10px 0px",
+        "visible": true
+      },
+      {
+        "tag": "BODY"
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Projects",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Oracle Release Analysis",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Release Explorer",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Feature Adoption",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Configuration Review",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "FDD Generator",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Automation Operations",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Release Command Centre",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Business Process Coverage",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Automation Studio",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Configuration Studio",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Generate Test Cases",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Test Chat",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Vision Plus",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Test Estimation",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Automation Pricing",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Implementation Copilot",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Copilot Admin",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Knowledge Base",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Knowledge Graph",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      }
+    ],
+    "h1": 1,
+    "heads": [
+      "H1:Oracle Release Analysis"
+    ],
+    "landmarks": [
+      "NAV",
+      "HEADER",
+      "MAIN"
+    ],
+    "skip": false,
+    "unnamed": [],
+    "tablists": []
+  },
+  "portal:release-explorer": {
+    "stops": [
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Projects",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Oracle Release Analysis",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Release Explorer",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Feature Adoption",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Configuration Review",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "FDD Generator",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Automation Operations",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Release Command Centre",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Business Process Coverage",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Automation Studio",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Configuration Studio",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Generate Test Cases",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Test Chat",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Vision Plus",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Test Estimation",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Automation Pricing",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Implementation Copilot",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Copilot Admin",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Knowledge Base",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Knowledge Graph",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Settings: Platform Keys",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Setup: Fusion connections",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Platform Dashboard",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "SME Review Queue 16",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Agent Mesh",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Job History",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "→",
+        "ring": false,
+        "outline": "solid 0px rgba(255, 255, 255, 0.6)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "SELECT",
+        "role": "",
+        "name": "Current project",
+        "ring": false,
+        "outline": "none 0px rgb(55, 55, 66)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "Search and navigate",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "All pillars 726",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "ERP 162",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "SCM 325",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "HCM 321",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "Industries 51",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "tab",
+        "name": "Overview",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "Total changes726169 modules affected",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "Switched on for you170Nothing to do · 23%",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "Needs action473Setup, opt in or a decision · 65%",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "Opt in85Off until turned on · 19 stop being option",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "AI and agents11595 are agents or agentic apps",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "Regression first35A failure stops a core process o",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "Cover the changed flow313New or changed flow that ",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "Watch295Informational or cosmetic. Tracked, not sc",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "Larger scale53Major process changes · 7%",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "Small scale263Minor process changes · 36%",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "None408No process impact · 56%",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "Report2Other Oracle classification · 0%",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "New166",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "Enhanced374",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "Behaviour change76",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "Removed or deprecated9",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "Unclear17",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "Technical1",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "Not yet classified83",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "Decide: opt in100",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "Configure272",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "Act before Production11",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "Review48",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "No action stated156",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "Unclear139",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      }
+    ],
+    "h1": 1,
+    "heads": [
+      "H1:Release Explorer",
+      "H3:Where to point the testing",
+      "H3:Oracle’s own scale of impact",
+      "H3:By change type",
+      "H3:What your team has to do",
+      "H3:How each change reaches you (Oracle’s en",
+      "H3:Cross-cutting lenses",
+      "H3:Impact by module top 18 of 169, stacked "
+    ],
+    "landmarks": [
+      "NAV",
+      "HEADER",
+      "MAIN"
+    ],
+    "skip": false,
+    "unnamed": [],
+    "tablists": [
+      {
+        "tabs": 7,
+        "controls": 0,
+        "rovingStops": 1
+      }
+    ]
+  },
+  "portal:automation": {
+    "stops": [
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Projects",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Oracle Release Analysis",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Release Explorer",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Feature Adoption",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Configuration Review",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "FDD Generator",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Automation Operations",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Release Command Centre",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Business Process Coverage",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Automation Studio",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Configuration Studio",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Generate Test Cases",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Test Chat",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Vision Plus",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Test Estimation",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Automation Pricing",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Implementation Copilot",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Copilot Admin",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Knowledge Base",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Knowledge Graph",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Settings: Platform Keys",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Setup: Fusion connections",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Platform Dashboard",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "SME Review Queue 16",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Agent Mesh",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Job History",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "→",
+        "ring": false,
+        "outline": "solid 0px rgba(255, 255, 255, 0.6)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "SELECT",
+        "role": "",
+        "name": "Current project",
+        "ring": false,
+        "outline": "none 0px rgb(55, 55, 66)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "Search and navigate",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "1 Release decision",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "2 Business process coverage",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "3 Automation operations",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "SELECT",
+        "role": "",
+        "name": "Show a project: Choose… Project AProject AProject ",
+        "ring": true,
+        "outline": "none 0px rgb(55, 55, 66)",
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "visible": true
+      },
+      {
+        "tag": "TR",
+        "role": "",
+        "name": "REG-26C-0728 26C Test Full Regression Suite 1,248 ",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "TR",
+        "role": "",
+        "name": "REG-26C-0708 26C Test Full Regression Suite 1,235 ",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "TR",
+        "role": "",
+        "name": "REG-26B-0602 26B Production Full Regression Suite ",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "Automation Coverage",
+        "ring": false,
+        "outline": "solid 0px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "Test Repository",
+        "ring": false,
+        "outline": "solid 0px rgb(94, 90, 90)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "Release Comparison (26B vs 26C)",
+        "ring": false,
+        "outline": "solid 0px rgb(94, 90, 90)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "Failed & Impacted Tests",
+        "ring": false,
+        "outline": "solid 0px rgb(94, 90, 90)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BODY"
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Projects",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Oracle Release Analysis",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Release Explorer",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Feature Adoption",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Configuration Review",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "FDD Generator",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Automation Operations",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Release Command Centre",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Business Process Coverage",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Automation Studio",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Configuration Studio",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Generate Test Cases",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Test Chat",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Vision Plus",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Test Estimation",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Automation Pricing",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Implementation Copilot",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Copilot Admin",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Knowledge Base",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      }
+    ],
+    "h1": 1,
+    "heads": [
+      "H1:Test Automation & Regression Control Cen"
+    ],
+    "landmarks": [
+      "NAV",
+      "HEADER",
+      "MAIN"
+    ],
+    "skip": false,
+    "unnamed": [],
+    "tablists": []
+  },
+  "portal:copilot": {
+    "stops": [
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Projects",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Oracle Release Analysis",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Release Explorer",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Feature Adoption",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Configuration Review",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "FDD Generator",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Automation Operations",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Release Command Centre",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Business Process Coverage",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Automation Studio",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Configuration Studio",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Generate Test Cases",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Test Chat",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Vision Plus",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Test Estimation",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Automation Pricing",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Implementation Copilot",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Copilot Admin",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Knowledge Base",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Knowledge Graph",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Settings: Platform Keys",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Setup: Fusion connections",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Platform Dashboard",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "SME Review Queue 16",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Agent Mesh",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Job History",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "→",
+        "ring": false,
+        "outline": "solid 0px rgba(255, 255, 255, 0.6)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "SELECT",
+        "role": "",
+        "name": "Current project",
+        "ring": false,
+        "outline": "none 0px rgb(55, 55, 66)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "Search and navigate",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "SELECT",
+        "role": "",
+        "name": "Functional Consultant Finance User Technical Consu",
+        "ring": false,
+        "outline": "none 0px rgb(55, 55, 66)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "+ New Chat",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "How do I navigate to Payables in Redwood UI?",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "What are the steps to close a GL period?",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "Best practices for Oracle HCM implementation?",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "How to configure payment terms in AP?",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "TEXTAREA",
+        "role": "",
+        "name": "Ask about Oracle Fusion implementation, navigation",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "Send (Enter)",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BODY"
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Projects",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Oracle Release Analysis",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Release Explorer",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Feature Adoption",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Configuration Review",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "FDD Generator",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Automation Operations",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Release Command Centre",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Business Process Coverage",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Automation Studio",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Configuration Studio",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Generate Test Cases",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Test Chat",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Vision Plus",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Test Estimation",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Automation Pricing",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Implementation Copilot",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Copilot Admin",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Knowledge Base",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Knowledge Graph",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Settings: Platform Keys",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Setup: Fusion connections",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      }
+    ],
+    "h1": 1,
+    "heads": [
+      "H1:Oracle Fusion Implementation Copilot"
+    ],
+    "landmarks": [
+      "NAV",
+      "HEADER",
+      "MAIN"
+    ],
+    "skip": false,
+    "unnamed": [],
+    "tablists": []
+  },
+  "portal:kb": {
+    "stops": [
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Projects",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Oracle Release Analysis",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Release Explorer",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Feature Adoption",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Configuration Review",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "FDD Generator",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Automation Operations",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Release Command Centre",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Business Process Coverage",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Automation Studio",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Configuration Studio",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Generate Test Cases",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Test Chat",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Vision Plus",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Test Estimation",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Automation Pricing",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Implementation Copilot",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Copilot Admin",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Knowledge Base",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Knowledge Graph",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Settings: Platform Keys",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Setup: Fusion connections",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Platform Dashboard",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "SME Review Queue 16",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Agent Mesh",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Job History",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "→",
+        "ring": false,
+        "outline": "solid 0px rgba(255, 255, 255, 0.6)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "SELECT",
+        "role": "",
+        "name": "Current project",
+        "ring": false,
+        "outline": "none 0px rgb(55, 55, 66)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "Search and navigate",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "✎ Review Queue 16",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "↻ Refresh",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "↑ Import JSON",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "rgba(234, 27, 61, 0.2) 0px 2px 10px 0px",
+        "visible": true
+      },
+      {
+        "tag": "SELECT",
+        "role": "",
+        "name": "Type",
+        "ring": true,
+        "outline": "none 0px rgb(55, 55, 66)",
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "visible": true
+      },
+      {
+        "tag": "SELECT",
+        "role": "",
+        "name": "Module",
+        "ring": true,
+        "outline": "none 0px rgb(55, 55, 66)",
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "🗑",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "🗑",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "🗑",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "🗑",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "🗑",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "🗑",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "🗑",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "🗑",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "🗑",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "🗑",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "🗑",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "🗑",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "🗑",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "🗑",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "🗑",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "🗑",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "🗑",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "🗑",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "🗑",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "🗑",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "🗑",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "🗑",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "🗑",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "🗑",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "Show 24 more · 24 of 1432 shown",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BODY"
+      }
+    ],
+    "h1": 1,
+    "heads": [
+      "H1:Knowledge Base"
+    ],
+    "landmarks": [
+      "NAV",
+      "HEADER",
+      "MAIN"
+    ],
+    "skip": false,
+    "unnamed": [],
+    "tablists": []
+  },
+  "portal:history": {
+    "stops": [
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Projects",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Oracle Release Analysis",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Release Explorer",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Feature Adoption",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Configuration Review",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "FDD Generator",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Automation Operations",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Release Command Centre",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Business Process Coverage",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Automation Studio",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Configuration Studio",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Generate Test Cases",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Test Chat",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Vision Plus",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Test Estimation",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Automation Pricing",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Implementation Copilot",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Copilot Admin",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Knowledge Base",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Knowledge Graph",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Settings: Platform Keys",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Setup: Fusion connections",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Platform Dashboard",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "SME Review Queue 16",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Agent Mesh",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "link",
+        "name": "Job History",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "→",
+        "ring": false,
+        "outline": "solid 0px rgba(255, 255, 255, 0.6)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "SELECT",
+        "role": "",
+        "name": "Current project",
+        "ring": false,
+        "outline": "none 0px rgb(55, 55, 66)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "Search and navigate",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "↻ Refresh",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "Download Excel",
+        "ring": false,
+        "outline": "solid 0px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "Download Word",
+        "ring": false,
+        "outline": "solid 0px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "Download JSON",
+        "ring": false,
+        "outline": "solid 0px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "View Test Cases",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "View Details",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "View Details",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "View Test Cases",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "View Test Cases",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "View Test Cases",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "View Test Cases",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "View Test Cases",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "View Test Cases",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "View Test Cases",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "View Test Cases",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "View Test Cases",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "View Test Cases",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "View Test Cases",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "View Test Cases",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "View Test Cases",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "View Details",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "View Details",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "View Test Cases",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "View Test Cases",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "View Test Cases",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "View Test Cases",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "View Test Cases",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "View Test Cases",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "View Details",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "View Test Cases",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "View Details",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      }
+    ],
+    "h1": 1,
+    "heads": [
+      "H1:Job History"
+    ],
+    "landmarks": [
+      "NAV",
+      "HEADER",
+      "MAIN"
+    ],
+    "skip": false,
+    "unnamed": [],
+    "tablists": []
+  },
+  "dialog:command-palette": {
+    "focusOnOpen": "product-command-input",
+    "focusAfterEscape": "product-command-trigger"
+  },
+  "studio:overview": {
+    "stops": [
+      {
+        "tag": "A",
+        "role": "",
+        "name": "",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "Collapse menu",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "Overview",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "Test Discovery",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "Record & Create",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "Flow Builder",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "Test Repository",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "Components",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "Object Repository",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "Test Data",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "Test Suites",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "Execution Centre",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "Reports & Analytics",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "Environments",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "Settings & Governance",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "All QAVA modules",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "SELECT",
+        "role": "",
+        "name": "Project",
+        "ring": true,
+        "outline": "none 0px rgb(31, 33, 41)",
+        "shadow": "color(srgb 0.917647 0.105882 0.239216 / 0.4) 0px 0px 0px 2px",
+        "visible": true
+      },
+      {
+        "tag": "SELECT",
+        "role": "",
+        "name": "Environment",
+        "ring": true,
+        "outline": "none 0px rgb(31, 33, 41)",
+        "shadow": "color(srgb 0.917647 0.105882 0.239216 / 0.4) 0px 0px 0px 2px",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "No runner online",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "Search pages and actions",
+        "ring": true,
+        "outline": "none 0px rgb(91, 95, 107)",
+        "shadow": "color(srgb 0.917647 0.105882 0.239216 / 0.28) 0px 0px 0px 3p",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "Needs attention",
+        "ring": true,
+        "outline": "none 0px rgb(91, 95, 107)",
+        "shadow": "color(srgb 0.917647 0.105882 0.239216 / 0.28) 0px 0px 0px 3p",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "Record",
+        "ring": true,
+        "outline": "none 0px rgb(255, 255, 255)",
+        "shadow": "oklab(0.209894 -0.00389072 -0.0339106 / 0.0392157) 0px 1px 1",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "Account",
+        "ring": true,
+        "outline": "none 0px rgb(255, 255, 255)",
+        "shadow": "color(srgb 0.917647 0.105882 0.239216 / 0.28) 0px 0px 0px 3p",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "Discover tests",
+        "ring": true,
+        "outline": "none 0px rgb(31, 33, 41)",
+        "shadow": "oklab(0.209894 -0.00389072 -0.0339106 / 0.0392157) 0px 1px 1",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "New test",
+        "ring": true,
+        "outline": "none 0px rgb(255, 255, 255)",
+        "shadow": "oklab(0.209894 -0.00389072 -0.0339106 / 0.0392157) 0px 1px 1",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "Register an environment",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "Record or build a test",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "Approve a test with a verification",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "Run it and review the evidence",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "DIV",
+        "role": "button",
+        "name": "Tests30 approved · 3 in progress",
+        "ring": true,
+        "outline": "none 0px rgb(31, 33, 41)",
+        "shadow": "color(srgb 0.917647 0.105882 0.239216 / 0.28) 0px 0px 0px 3p",
+        "visible": true
+      },
+      {
+        "tag": "DIV",
+        "role": "button",
+        "name": "Test suites00 environments",
+        "ring": true,
+        "outline": "none 0px rgb(31, 33, 41)",
+        "shadow": "color(srgb 0.917647 0.105882 0.239216 / 0.28) 0px 0px 0px 3p",
+        "visible": true
+      },
+      {
+        "tag": "DIV",
+        "role": "button",
+        "name": "Runs · 14 days00 running · 0 queued",
+        "ring": true,
+        "outline": "none 0px rgb(31, 33, 41)",
+        "shadow": "color(srgb 0.917647 0.105882 0.239216 / 0.28) 0px 0px 0px 3p",
+        "visible": true
+      },
+      {
+        "tag": "DIV",
+        "role": "button",
+        "name": "Pass rate—No finished runs yet",
+        "ring": true,
+        "outline": "none 0px rgb(31, 33, 41)",
+        "shadow": "color(srgb 0.917647 0.105882 0.239216 / 0.28) 0px 0px 0px 3p",
+        "visible": true
+      },
+      {
+        "tag": "DIV",
+        "role": "button",
+        "name": "Components & objects1 · 0Reusable steps · elements",
+        "ring": true,
+        "outline": "none 0px rgb(31, 33, 41)",
+        "shadow": "color(srgb 0.917647 0.105882 0.239216 / 0.28) 0px 0px 0px 3p",
+        "visible": true
+      },
+      {
+        "tag": "DIV",
+        "role": "button",
+        "name": "Needs attention0Nothing waiting",
+        "ring": true,
+        "outline": "none 0px rgb(31, 33, 41)",
+        "shadow": "color(srgb 0.917647 0.105882 0.239216 / 0.28) 0px 0px 0px 3p",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "Reports",
+        "ring": false,
+        "outline": "none 0px rgb(31, 33, 41)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "Execution Centre",
+        "ring": false,
+        "outline": "none 0px rgb(31, 33, 41)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "Open Test Repository",
+        "ring": true,
+        "outline": "none 0px rgb(31, 33, 41)",
+        "shadow": "oklab(0.209894 -0.00389072 -0.0339106 / 0.0392157) 0px 1px 1",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "Open Test Discovery",
+        "ring": true,
+        "outline": "none 0px rgb(31, 33, 41)",
+        "shadow": "oklab(0.209894 -0.00389072 -0.0339106 / 0.0392157) 0px 1px 1",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "TC-0003 Playwright smoke — canvas round trip",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "TC-0003 Playwright smoke — canvas round trip",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "TC-0002 Playwright smoke — canvas round trip",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "TC-0001 Create and validate supplier invoice",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "TC-0001 Create and validate supplier invoice",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "TC-0001 Create and validate supplier invoice",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "CMP-0001 Sign in & open task",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BODY"
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "Collapse menu",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "Overview",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      }
+    ],
+    "h1": 1,
+    "heads": [
+      "H1:Oracle Multi-Pillar Fusion Rollout · Aut",
+      "H3:Get started",
+      "H3:Execution activity test runs per day, la",
+      "H3:Result mix last 0 runs",
+      "H3:Needs attention",
+      "H3:Recent runs",
+      "H3:Automation coverage discovered processes",
+      "H3:Recommendations Coverage and quality adv",
+      "H3:Recent activity"
+    ],
+    "landmarks": [
+      "NAV",
+      "HEADER",
+      "MAIN"
+    ],
+    "skip": false,
+    "unnamed": [],
+    "tablists": []
+  },
+  "studio:tests": {
+    "stops": [
+      {
+        "tag": "A",
+        "role": "",
+        "name": "",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "Collapse menu",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "Overview",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "Test Discovery",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "Record & Create",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "Flow Builder",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "Test Repository",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "Components",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "Object Repository",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "Test Data",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "Test Suites",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "Execution Centre",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "Reports & Analytics",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "Environments",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "Settings & Governance",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "All QAVA modules",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "SELECT",
+        "role": "",
+        "name": "Project",
+        "ring": true,
+        "outline": "none 0px rgb(31, 33, 41)",
+        "shadow": "color(srgb 0.917647 0.105882 0.239216 / 0.4) 0px 0px 0px 2px",
+        "visible": true
+      },
+      {
+        "tag": "SELECT",
+        "role": "",
+        "name": "Environment",
+        "ring": true,
+        "outline": "none 0px rgb(31, 33, 41)",
+        "shadow": "color(srgb 0.917647 0.105882 0.239216 / 0.4) 0px 0px 0px 2px",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "No runner online",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "Search pages and actions",
+        "ring": true,
+        "outline": "none 0px rgb(91, 95, 107)",
+        "shadow": "color(srgb 0.917647 0.105882 0.239216 / 0.28) 0px 0px 0px 3p",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "Needs attention",
+        "ring": true,
+        "outline": "none 0px rgb(91, 95, 107)",
+        "shadow": "color(srgb 0.917647 0.105882 0.239216 / 0.28) 0px 0px 0px 3p",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "Record",
+        "ring": true,
+        "outline": "none 0px rgb(255, 255, 255)",
+        "shadow": "oklab(0.209894 -0.00389072 -0.0339106 / 0.0392157) 0px 1px 1",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "Account",
+        "ring": true,
+        "outline": "none 0px rgb(255, 255, 255)",
+        "shadow": "color(srgb 0.917647 0.105882 0.239216 / 0.28) 0px 0px 0px 3p",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "Import older tests",
+        "ring": true,
+        "outline": "none 0px rgb(31, 33, 41)",
+        "shadow": "oklab(0.209894 -0.00389072 -0.0339106 / 0.0392157) 0px 1px 1",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "New test",
+        "ring": true,
+        "outline": "none 0px rgb(255, 255, 255)",
+        "shadow": "oklab(0.209894 -0.00389072 -0.0339106 / 0.0392157) 0px 1px 1",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "All tests3",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "Any state",
+        "ring": true,
+        "outline": "none 0px rgb(255, 255, 255)",
+        "shadow": "color(srgb 0.917647 0.105882 0.239216 / 0.28) 0px 0px 0px 3p",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "Draft",
+        "ring": true,
+        "outline": "none 0px rgb(91, 95, 107)",
+        "shadow": "color(srgb 0.917647 0.105882 0.239216 / 0.28) 0px 0px 0px 3p",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "In review",
+        "ring": true,
+        "outline": "none 0px rgb(91, 95, 107)",
+        "shadow": "color(srgb 0.917647 0.105882 0.239216 / 0.28) 0px 0px 0px 3p",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "Approved",
+        "ring": true,
+        "outline": "none 0px rgb(91, 95, 107)",
+        "shadow": "color(srgb 0.917647 0.105882 0.239216 / 0.28) 0px 0px 0px 3p",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "Retired",
+        "ring": true,
+        "outline": "none 0px rgb(91, 95, 107)",
+        "shadow": "color(srgb 0.917647 0.105882 0.239216 / 0.28) 0px 0px 0px 3p",
+        "visible": true
+      },
+      {
+        "tag": "INPUT",
+        "role": "",
+        "name": "Search",
+        "ring": true,
+        "outline": "none 0px rgb(31, 33, 41)",
+        "shadow": "oklab(0 0 0 / 0) 0px 0px 0px 0px",
+        "visible": true
+      },
+      {
+        "tag": "SELECT",
+        "role": "",
+        "name": "Sort by",
+        "ring": true,
+        "outline": "none 0px rgb(31, 33, 41)",
+        "shadow": "oklab(0 0 0 / 0) 0px 0px 0px 0px",
+        "visible": true
+      },
+      {
+        "tag": "TR",
+        "role": "",
+        "name": "TC-0003Playwright smoke — canvas round trip 1 issu",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "TR",
+        "role": "",
+        "name": "TC-0002Playwright smoke — canvas round trip Generi",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "TR",
+        "role": "",
+        "name": "TC-0001Create and validate supplier invoice 5 issu",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BODY"
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "Collapse menu",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "Overview",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "Test Discovery",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "Record & Create",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "Flow Builder",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "Test Repository",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "Components",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "Object Repository",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "Test Data",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "Test Suites",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "Execution Centre",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "Reports & Analytics",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      }
+    ],
+    "h1": 1,
+    "heads": [
+      "H1:Test Repository",
+      "H3:Folders"
+    ],
+    "landmarks": [
+      "NAV",
+      "HEADER",
+      "MAIN"
+    ],
+    "skip": false,
+    "unnamed": [],
+    "tablists": []
+  },
+  "studio:runs": {
+    "stops": [
+      {
+        "tag": "A",
+        "role": "",
+        "name": "",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "Collapse menu",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "Overview",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "Test Discovery",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "Record & Create",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "Flow Builder",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "Test Repository",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "Components",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "Object Repository",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "Test Data",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "Test Suites",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "Execution Centre",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "Reports & Analytics",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "Environments",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "Settings & Governance",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "All QAVA modules",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "SELECT",
+        "role": "",
+        "name": "Project",
+        "ring": true,
+        "outline": "none 0px rgb(31, 33, 41)",
+        "shadow": "color(srgb 0.917647 0.105882 0.239216 / 0.4) 0px 0px 0px 2px",
+        "visible": true
+      },
+      {
+        "tag": "SELECT",
+        "role": "",
+        "name": "Environment",
+        "ring": true,
+        "outline": "none 0px rgb(31, 33, 41)",
+        "shadow": "color(srgb 0.917647 0.105882 0.239216 / 0.4) 0px 0px 0px 2px",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "No runner online",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "Search pages and actions",
+        "ring": true,
+        "outline": "none 0px rgb(91, 95, 107)",
+        "shadow": "color(srgb 0.917647 0.105882 0.239216 / 0.28) 0px 0px 0px 3p",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "Needs attention",
+        "ring": true,
+        "outline": "none 0px rgb(91, 95, 107)",
+        "shadow": "color(srgb 0.917647 0.105882 0.239216 / 0.28) 0px 0px 0px 3p",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "Record",
+        "ring": true,
+        "outline": "none 0px rgb(255, 255, 255)",
+        "shadow": "oklab(0.209894 -0.00389072 -0.0339106 / 0.0392157) 0px 1px 1",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "Account",
+        "ring": true,
+        "outline": "none 0px rgb(255, 255, 255)",
+        "shadow": "color(srgb 0.917647 0.105882 0.239216 / 0.28) 0px 0px 0px 3p",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "Run a suite",
+        "ring": true,
+        "outline": "none 0px rgb(31, 33, 41)",
+        "shadow": "oklab(0.209894 -0.00389072 -0.0339106 / 0.0392157) 0px 1px 1",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "Manage runners",
+        "ring": false,
+        "outline": "none 0px rgb(31, 33, 41)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "tab",
+        "name": "All 0",
+        "ring": true,
+        "outline": "none 0px rgb(255, 255, 255)",
+        "shadow": "color(srgb 0.917647 0.105882 0.239216 / 0.28) 0px 0px 0px 3p",
+        "visible": true
+      },
+      {
+        "tag": "INPUT",
+        "role": "",
+        "name": "Search runs",
+        "ring": true,
+        "outline": "none 0px rgb(31, 33, 41)",
+        "shadow": "oklab(0 0 0 / 0) 0px 0px 0px 0px",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "Open Test Repository",
+        "ring": true,
+        "outline": "none 0px rgb(31, 33, 41)",
+        "shadow": "oklab(0.209894 -0.00389072 -0.0339106 / 0.0392157) 0px 1px 1",
+        "visible": true
+      },
+      {
+        "tag": "BODY"
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "Collapse menu",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "Overview",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "Test Discovery",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "Record & Create",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "Flow Builder",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "Test Repository",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "Components",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "Object Repository",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "Test Data",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "Test Suites",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "Execution Centre",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "Reports & Analytics",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "Environments",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "Settings & Governance",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "All QAVA modules",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "SELECT",
+        "role": "",
+        "name": "Project",
+        "ring": true,
+        "outline": "none 0px rgb(31, 33, 41)",
+        "shadow": "color(srgb 0.917647 0.105882 0.239216 / 0.4) 0px 0px 0px 2px",
+        "visible": true
+      },
+      {
+        "tag": "SELECT",
+        "role": "",
+        "name": "Environment",
+        "ring": true,
+        "outline": "none 0px rgb(31, 33, 41)",
+        "shadow": "color(srgb 0.917647 0.105882 0.239216 / 0.4) 0px 0px 0px 2px",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "No runner online",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "Search pages and actions",
+        "ring": true,
+        "outline": "none 0px rgb(91, 95, 107)",
+        "shadow": "color(srgb 0.917647 0.105882 0.239216 / 0.28) 0px 0px 0px 3p",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "Needs attention",
+        "ring": true,
+        "outline": "none 0px rgb(91, 95, 107)",
+        "shadow": "color(srgb 0.917647 0.105882 0.239216 / 0.28) 0px 0px 0px 3p",
+        "visible": true
+      }
+    ],
+    "h1": 1,
+    "heads": [
+      "H1:Execution Centre"
+    ],
+    "landmarks": [
+      "NAV",
+      "HEADER",
+      "MAIN"
+    ],
+    "skip": false,
+    "unnamed": [],
+    "tablists": [
+      {
+        "tabs": 1,
+        "controls": 0,
+        "rovingStops": 1
+      }
+    ]
+  },
+  "studio:environments": {
+    "stops": [
+      {
+        "tag": "A",
+        "role": "",
+        "name": "",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "Collapse menu",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "Overview",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "Test Discovery",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "Record & Create",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "Flow Builder",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "Test Repository",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "Components",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "Object Repository",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "Test Data",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "Test Suites",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "Execution Centre",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "Reports & Analytics",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "Environments",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "Settings & Governance",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "All QAVA modules",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "SELECT",
+        "role": "",
+        "name": "Project",
+        "ring": true,
+        "outline": "none 0px rgb(31, 33, 41)",
+        "shadow": "color(srgb 0.917647 0.105882 0.239216 / 0.4) 0px 0px 0px 2px",
+        "visible": true
+      },
+      {
+        "tag": "SELECT",
+        "role": "",
+        "name": "Environment",
+        "ring": true,
+        "outline": "none 0px rgb(31, 33, 41)",
+        "shadow": "color(srgb 0.917647 0.105882 0.239216 / 0.4) 0px 0px 0px 2px",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "No runner online",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "Search pages and actions",
+        "ring": true,
+        "outline": "none 0px rgb(91, 95, 107)",
+        "shadow": "color(srgb 0.917647 0.105882 0.239216 / 0.28) 0px 0px 0px 3p",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "Needs attention",
+        "ring": true,
+        "outline": "none 0px rgb(91, 95, 107)",
+        "shadow": "color(srgb 0.917647 0.105882 0.239216 / 0.28) 0px 0px 0px 3p",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "Record",
+        "ring": true,
+        "outline": "none 0px rgb(255, 255, 255)",
+        "shadow": "oklab(0.209894 -0.00389072 -0.0339106 / 0.0392157) 0px 1px 1",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "Account",
+        "ring": true,
+        "outline": "none 0px rgb(255, 255, 255)",
+        "shadow": "color(srgb 0.917647 0.105882 0.239216 / 0.28) 0px 0px 0px 3p",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "Register environment",
+        "ring": true,
+        "outline": "none 0px rgb(255, 255, 255)",
+        "shadow": "oklab(0.209894 -0.00389072 -0.0339106 / 0.0392157) 0px 1px 1",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "Register environment",
+        "ring": true,
+        "outline": "none 0px rgb(255, 255, 255)",
+        "shadow": "oklab(0.209894 -0.00389072 -0.0339106 / 0.0392157) 0px 1px 1",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "Register a customer agent",
+        "ring": true,
+        "outline": "none 0px rgb(31, 33, 41)",
+        "shadow": "oklab(0.209894 -0.00389072 -0.0339106 / 0.0392157) 0px 1px 1",
+        "visible": true
+      },
+      {
+        "tag": "BODY"
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "Collapse menu",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "Overview",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "Test Discovery",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "Record & Create",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "Flow Builder",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "Test Repository",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "Components",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "Object Repository",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "Test Data",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "Test Suites",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "Execution Centre",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "Reports & Analytics",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "Environments",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "Settings & Governance",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "All QAVA modules",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "SELECT",
+        "role": "",
+        "name": "Project",
+        "ring": true,
+        "outline": "none 0px rgb(31, 33, 41)",
+        "shadow": "color(srgb 0.917647 0.105882 0.239216 / 0.4) 0px 0px 0px 2px",
+        "visible": true
+      },
+      {
+        "tag": "SELECT",
+        "role": "",
+        "name": "Environment",
+        "ring": true,
+        "outline": "none 0px rgb(31, 33, 41)",
+        "shadow": "color(srgb 0.917647 0.105882 0.239216 / 0.4) 0px 0px 0px 2px",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "No runner online",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "Search pages and actions",
+        "ring": true,
+        "outline": "none 0px rgb(91, 95, 107)",
+        "shadow": "color(srgb 0.917647 0.105882 0.239216 / 0.28) 0px 0px 0px 3p",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "Needs attention",
+        "ring": true,
+        "outline": "none 0px rgb(91, 95, 107)",
+        "shadow": "color(srgb 0.917647 0.105882 0.239216 / 0.28) 0px 0px 0px 3p",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "Record",
+        "ring": true,
+        "outline": "none 0px rgb(255, 255, 255)",
+        "shadow": "oklab(0.209894 -0.00389072 -0.0339106 / 0.0392157) 0px 1px 1",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "Account",
+        "ring": true,
+        "outline": "none 0px rgb(255, 255, 255)",
+        "shadow": "color(srgb 0.917647 0.105882 0.239216 / 0.28) 0px 0px 0px 3p",
+        "visible": true
+      }
+    ],
+    "h1": 1,
+    "heads": [
+      "H1:Environments",
+      "H3:Runners",
+      "H3:Application support"
+    ],
+    "landmarks": [
+      "NAV",
+      "HEADER",
+      "MAIN"
+    ],
+    "skip": false,
+    "unnamed": [],
+    "tablists": []
+  },
+  "studio:governance": {
+    "stops": [
+      {
+        "tag": "A",
+        "role": "",
+        "name": "",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "Collapse menu",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "Overview",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "Test Discovery",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "Record & Create",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "Flow Builder",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "Test Repository",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "Components",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "Object Repository",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "Test Data",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "Test Suites",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "Execution Centre",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "Reports & Analytics",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "Environments",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "Settings & Governance",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "All QAVA modules",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "SELECT",
+        "role": "",
+        "name": "Project",
+        "ring": true,
+        "outline": "none 0px rgb(31, 33, 41)",
+        "shadow": "color(srgb 0.917647 0.105882 0.239216 / 0.4) 0px 0px 0px 2px",
+        "visible": true
+      },
+      {
+        "tag": "SELECT",
+        "role": "",
+        "name": "Environment",
+        "ring": true,
+        "outline": "none 0px rgb(31, 33, 41)",
+        "shadow": "color(srgb 0.917647 0.105882 0.239216 / 0.4) 0px 0px 0px 2px",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "No runner online",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "Search pages and actions",
+        "ring": true,
+        "outline": "none 0px rgb(91, 95, 107)",
+        "shadow": "color(srgb 0.917647 0.105882 0.239216 / 0.28) 0px 0px 0px 3p",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "Needs attention",
+        "ring": true,
+        "outline": "none 0px rgb(91, 95, 107)",
+        "shadow": "color(srgb 0.917647 0.105882 0.239216 / 0.28) 0px 0px 0px 3p",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "Record",
+        "ring": true,
+        "outline": "none 0px rgb(255, 255, 255)",
+        "shadow": "oklab(0.209894 -0.00389072 -0.0339106 / 0.0392157) 0px 1px 1",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "Account",
+        "ring": true,
+        "outline": "none 0px rgb(255, 255, 255)",
+        "shadow": "color(srgb 0.917647 0.105882 0.239216 / 0.28) 0px 0px 0px 3p",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "tab",
+        "name": "Access & roles 1",
+        "ring": true,
+        "outline": "none 0px rgb(31, 33, 41)",
+        "shadow": "color(srgb 0.917647 0.105882 0.239216 / 0.28) 0px 0px 0px 3p",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "tab",
+        "name": "Rules 7",
+        "ring": true,
+        "outline": "none 0px rgb(91, 95, 107)",
+        "shadow": "color(srgb 0.917647 0.105882 0.239216 / 0.28) 0px 0px 0px 3p",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "tab",
+        "name": "Audit trail 0",
+        "ring": true,
+        "outline": "none 0px rgb(91, 95, 107)",
+        "shadow": "color(srgb 0.917647 0.105882 0.239216 / 0.28) 0px 0px 0px 3p",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "tab",
+        "name": "Recorder & retention",
+        "ring": true,
+        "outline": "none 0px rgb(91, 95, 107)",
+        "shadow": "color(srgb 0.917647 0.105882 0.239216 / 0.28) 0px 0px 0px 3p",
+        "visible": true
+      },
+      {
+        "tag": "INPUT",
+        "role": "",
+        "name": "Email of the person to add",
+        "ring": true,
+        "outline": "none 0px rgb(31, 33, 41)",
+        "shadow": "oklab(0 0 0 / 0) 0px 0px 0px 0px",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "Add member",
+        "ring": true,
+        "outline": "none 0px rgb(31, 33, 41)",
+        "shadow": "oklab(0.209894 -0.00389072 -0.0339106 / 0.0392157) 0px 1px 1",
+        "visible": true
+      },
+      {
+        "tag": "BODY"
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "Collapse menu",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "Overview",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "Test Discovery",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "Record & Create",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "Flow Builder",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "Test Repository",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "Components",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "Object Repository",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "Test Data",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "Test Suites",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "Execution Centre",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "Reports & Analytics",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "Environments",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "Settings & Governance",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "All QAVA modules",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "SELECT",
+        "role": "",
+        "name": "Project",
+        "ring": true,
+        "outline": "none 0px rgb(31, 33, 41)",
+        "shadow": "color(srgb 0.917647 0.105882 0.239216 / 0.4) 0px 0px 0px 2px",
+        "visible": true
+      },
+      {
+        "tag": "SELECT",
+        "role": "",
+        "name": "Environment",
+        "ring": true,
+        "outline": "none 0px rgb(31, 33, 41)",
+        "shadow": "color(srgb 0.917647 0.105882 0.239216 / 0.4) 0px 0px 0px 2px",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "No runner online",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "Search pages and actions",
+        "ring": true,
+        "outline": "none 0px rgb(91, 95, 107)",
+        "shadow": "color(srgb 0.917647 0.105882 0.239216 / 0.28) 0px 0px 0px 3p",
+        "visible": true
+      }
+    ],
+    "h1": 1,
+    "heads": [
+      "H1:Settings & Governance",
+      "H3:Project access",
+      "H3:Permissions by role"
+    ],
+    "landmarks": [
+      "NAV",
+      "HEADER",
+      "MAIN"
+    ],
+    "skip": false,
+    "unnamed": [],
+    "tablists": [
+      {
+        "tabs": 4,
+        "controls": 0,
+        "rovingStops": 4
+      }
+    ]
+  },
+  "studio:builder": {
+    "stops": [
+      {
+        "tag": "A",
+        "role": "",
+        "name": "",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "Collapse menu",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "Overview",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "Test Discovery",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "Record & Create",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "Flow Builder",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "Test Repository",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "Components",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "Object Repository",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "Test Data",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "Test Suites",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "Execution Centre",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "Reports & Analytics",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "Environments",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "Settings & Governance",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "A",
+        "role": "",
+        "name": "All QAVA modules",
+        "ring": true,
+        "outline": "solid 2px rgb(255, 255, 255)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "SELECT",
+        "role": "",
+        "name": "Project",
+        "ring": true,
+        "outline": "none 0px rgb(31, 33, 41)",
+        "shadow": "color(srgb 0.917647 0.105882 0.239216 / 0.4) 0px 0px 0px 2px",
+        "visible": true
+      },
+      {
+        "tag": "SELECT",
+        "role": "",
+        "name": "Environment",
+        "ring": true,
+        "outline": "none 0px rgb(31, 33, 41)",
+        "shadow": "color(srgb 0.917647 0.105882 0.239216 / 0.4) 0px 0px 0px 2px",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "No runner online",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "Search pages and actions",
+        "ring": true,
+        "outline": "none 0px rgb(91, 95, 107)",
+        "shadow": "color(srgb 0.917647 0.105882 0.239216 / 0.28) 0px 0px 0px 3p",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "Needs attention",
+        "ring": true,
+        "outline": "none 0px rgb(91, 95, 107)",
+        "shadow": "color(srgb 0.917647 0.105882 0.239216 / 0.28) 0px 0px 0px 3p",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "Record",
+        "ring": true,
+        "outline": "none 0px rgb(255, 255, 255)",
+        "shadow": "oklab(0.209894 -0.00389072 -0.0339106 / 0.0392157) 0px 1px 1",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "Account",
+        "ring": true,
+        "outline": "none 0px rgb(255, 255, 255)",
+        "shadow": "color(srgb 0.917647 0.105882 0.239216 / 0.28) 0px 0px 0px 3p",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "▶ Run",
+        "ring": true,
+        "outline": "none 0px rgb(255, 255, 255)",
+        "shadow": "oklab(0.209894 -0.00389072 -0.0339106 / 0.0392157) 0px 1px 1",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "",
+        "name": "Save version",
+        "ring": true,
+        "outline": "none 0px rgb(255, 255, 255)",
+        "shadow": "oklab(0.209894 -0.00389072 -0.0339106 / 0.0392157) 0px 1px 1",
+        "visible": true
+      },
+      {
+        "tag": "SELECT",
+        "role": "",
+        "name": "More actions",
+        "ring": true,
+        "outline": "none 0px rgb(31, 33, 41)",
+        "shadow": "oklab(0.209894 -0.00389072 -0.0339106 / 0.0392157) 0px 1px 1",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "tab",
+        "name": "Canvas",
+        "ring": true,
+        "outline": "none 0px rgb(31, 33, 41)",
+        "shadow": "color(srgb 0.917647 0.105882 0.239216 / 0.28) 0px 0px 0px 3p",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "tab",
+        "name": "Step list",
+        "ring": true,
+        "outline": "none 0px rgb(91, 95, 107)",
+        "shadow": "color(srgb 0.917647 0.105882 0.239216 / 0.28) 0px 0px 0px 3p",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "role": "tab",
+        "name": "Technical view",
+        "ring": true,
+        "outline": "none 0px rgb(91, 95, 107)",
+        "shadow": "color(srgb 0.917647 0.105882 0.239216 / 0.28) 0px 0px 0px 3p",
+        "visible": true
+      },
+      {
+        "tag": "INPUT",
+        "role": "",
+        "name": "Find an action",
+        "ring": true,
+        "outline": "none 0px rgb(31, 33, 41)",
+        "shadow": "oklab(0 0 0 / 0) 0px 0px 0px 0px",
+        "visible": true
+      },
+      {
+        "tag": "SUMMARY",
+        "role": "",
+        "name": "Navigation",
+        "ring": true,
+        "outline": "none 0px rgb(138, 142, 153)",
+        "shadow": "color(srgb 0.917647 0.105882 0.239216 / 0.28) 0px 0px 0px 3p",
+        "visible": true
+      },
+      {
+        "tag": "DIV",
+        "role": "",
+        "name": "↗Open page",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "oklab(0 0 0 / 0) 0px 0px 0px 0px",
+        "visible": true
+      },
+      {
+        "tag": "DIV",
+        "role": "",
+        "name": "🔑Sign in (environment user)",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "oklab(0 0 0 / 0) 0px 0px 0px 0px",
+        "visible": true
+      },
+      {
+        "tag": "DIV",
+        "role": "",
+        "name": "⊙Click",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "oklab(0 0 0 / 0) 0px 0px 0px 0px",
+        "visible": true
+      },
+      {
+        "tag": "DIV",
+        "role": "",
+        "name": "⊙Double-click",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "oklab(0 0 0 / 0) 0px 0px 0px 0px",
+        "visible": true
+      },
+      {
+        "tag": "DIV",
+        "role": "",
+        "name": "◌Hover",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "oklab(0 0 0 / 0) 0px 0px 0px 0px",
+        "visible": true
+      },
+      {
+        "tag": "DIV",
+        "role": "",
+        "name": "⌨Press key",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "oklab(0 0 0 / 0) 0px 0px 0px 0px",
+        "visible": true
+      },
+      {
+        "tag": "SUMMARY",
+        "role": "",
+        "name": "Enter data",
+        "ring": true,
+        "outline": "none 0px rgb(138, 142, 153)",
+        "shadow": "color(srgb 0.917647 0.105882 0.239216 / 0.28) 0px 0px 0px 3p",
+        "visible": true
+      },
+      {
+        "tag": "DIV",
+        "role": "",
+        "name": "✎Enter text",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "oklab(0 0 0 / 0) 0px 0px 0px 0px",
+        "visible": true
+      },
+      {
+        "tag": "DIV",
+        "role": "",
+        "name": "▾Select option",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "oklab(0 0 0 / 0) 0px 0px 0px 0px",
+        "visible": true
+      },
+      {
+        "tag": "DIV",
+        "role": "",
+        "name": "☑Tick checkbox",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "oklab(0 0 0 / 0) 0px 0px 0px 0px",
+        "visible": true
+      },
+      {
+        "tag": "DIV",
+        "role": "",
+        "name": "☐Untick checkbox",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "oklab(0 0 0 / 0) 0px 0px 0px 0px",
+        "visible": true
+      },
+      {
+        "tag": "DIV",
+        "role": "",
+        "name": "⌫Clear field",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "oklab(0 0 0 / 0) 0px 0px 0px 0px",
+        "visible": true
+      },
+      {
+        "tag": "DIV",
+        "role": "",
+        "name": "⇪Upload file",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "oklab(0 0 0 / 0) 0px 0px 0px 0px",
+        "visible": true
+      },
+      {
+        "tag": "SUMMARY",
+        "role": "",
+        "name": "Verify",
+        "ring": true,
+        "outline": "none 0px rgb(138, 142, 153)",
+        "shadow": "color(srgb 0.917647 0.105882 0.239216 / 0.28) 0px 0px 0px 3p",
+        "visible": true
+      },
+      {
+        "tag": "DIV",
+        "role": "",
+        "name": "✓Verify visible",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "oklab(0 0 0 / 0) 0px 0px 0px 0px",
+        "visible": true
+      },
+      {
+        "tag": "DIV",
+        "role": "",
+        "name": "✓Verify text / status",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "oklab(0 0 0 / 0) 0px 0px 0px 0px",
+        "visible": true
+      },
+      {
+        "tag": "DIV",
+        "role": "",
+        "name": "✓Verify field value",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "oklab(0 0 0 / 0) 0px 0px 0px 0px",
+        "visible": true
+      },
+      {
+        "tag": "DIV",
+        "role": "",
+        "name": "✓Verify not shown",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "oklab(0 0 0 / 0) 0px 0px 0px 0px",
+        "visible": true
+      },
+      {
+        "tag": "DIV",
+        "role": "",
+        "name": "✓Verify enabled",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "oklab(0 0 0 / 0) 0px 0px 0px 0px",
+        "visible": true
+      },
+      {
+        "tag": "DIV",
+        "role": "",
+        "name": "✓Verify page URL",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "oklab(0 0 0 / 0) 0px 0px 0px 0px",
+        "visible": true
+      },
+      {
+        "tag": "DIV",
+        "role": "",
+        "name": "✓Verify number of rows",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "oklab(0 0 0 / 0) 0px 0px 0px 0px",
+        "visible": true
+      },
+      {
+        "tag": "DIV",
+        "role": "",
+        "name": "✓Verify saved value",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "oklab(0 0 0 / 0) 0px 0px 0px 0px",
+        "visible": true
+      },
+      {
+        "tag": "SUMMARY",
+        "role": "",
+        "name": "Wait & capture",
+        "ring": true,
+        "outline": "none 0px rgb(138, 142, 153)",
+        "shadow": "color(srgb 0.917647 0.105882 0.239216 / 0.28) 0px 0px 0px 3p",
+        "visible": true
+      },
+      {
+        "tag": "DIV",
+        "role": "",
+        "name": "⏱Wait until visible",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "oklab(0 0 0 / 0) 0px 0px 0px 0px",
+        "visible": true
+      },
+      {
+        "tag": "DIV",
+        "role": "",
+        "name": "⏱Wait until gone",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "oklab(0 0 0 / 0) 0px 0px 0px 0px",
+        "visible": true
+      },
+      {
+        "tag": "DIV",
+        "role": "",
+        "name": "⏱Wait for page to settle",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "oklab(0 0 0 / 0) 0px 0px 0px 0px",
+        "visible": true
+      },
+      {
+        "tag": "DIV",
+        "role": "",
+        "name": "⏱Pause",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "oklab(0 0 0 / 0) 0px 0px 0px 0px",
+        "visible": true
+      },
+      {
+        "tag": "DIV",
+        "role": "",
+        "name": "▣Capture screenshot",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "oklab(0 0 0 / 0) 0px 0px 0px 0px",
+        "visible": true
+      },
+      {
+        "tag": "DIV",
+        "role": "",
+        "name": "⇲Save text to variable",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "oklab(0 0 0 / 0) 0px 0px 0px 0px",
+        "visible": true
+      },
+      {
+        "tag": "DIV",
+        "role": "",
+        "name": "xSet variable",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "oklab(0 0 0 / 0) 0px 0px 0px 0px",
+        "visible": true
+      },
+      {
+        "tag": "SUMMARY",
+        "role": "",
+        "name": "Flow control",
+        "ring": true,
+        "outline": "none 0px rgb(138, 142, 153)",
+        "shadow": "color(srgb 0.917647 0.105882 0.239216 / 0.28) 0px 0px 0px 3p",
+        "visible": true
+      },
+      {
+        "tag": "DIV",
+        "role": "",
+        "name": "▭Stage",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "oklab(0 0 0 / 0) 0px 0px 0px 0px",
+        "visible": true
+      },
+      {
+        "tag": "DIV",
+        "role": "",
+        "name": "◇Decision (if / else)",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "oklab(0 0 0 / 0) 0px 0px 0px 0px",
+        "visible": true
+      },
+      {
+        "tag": "DIV",
+        "role": "",
+        "name": "↻Repeat (loop)",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "oklab(0 0 0 / 0) 0px 0px 0px 0px",
+        "visible": true
+      },
+      {
+        "tag": "DIV",
+        "role": "",
+        "name": "⚑Try with recovery",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "oklab(0 0 0 / 0) 0px 0px 0px 0px",
+        "visible": true
+      },
+      {
+        "tag": "DIV",
+        "role": "",
+        "name": "✎Comment",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "oklab(0 0 0 / 0) 0px 0px 0px 0px",
+        "visible": true
+      },
+      {
+        "tag": "SUMMARY",
+        "role": "",
+        "name": "Components",
+        "ring": true,
+        "outline": "none 0px rgb(138, 142, 153)",
+        "shadow": "color(srgb 0.917647 0.105882 0.239216 / 0.28) 0px 0px 0px 3p",
+        "visible": true
+      },
+      {
+        "tag": "DIV",
+        "role": "",
+        "name": "▣Sign in & open task",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "oklab(0 0 0 / 0) 0px 0px 0px 0px",
+        "visible": true
+      },
+      {
+        "tag": "g",
+        "role": "group",
+        "name": "Edge from __start__ to n_d8f4035394",
+        "ring": true,
+        "outline": "solid 2px rgb(234, 27, 61)",
+        "shadow": "none",
+        "visible": true
+      }
+    ],
+    "h1": 1,
+    "heads": [
+      "H1:TC-0003 Playwright smoke — canvas round ",
+      "H4:Test overview",
+      "H5:Parameters",
+      "H5:In suites",
+      "H5:Recent runs",
+      "H5:Application"
+    ],
+    "landmarks": [
+      "NAV",
+      "HEADER",
+      "MAIN"
+    ],
+    "skip": false,
+    "unnamed": [],
+    "tablists": [
+      {
+        "tabs": 3,
+        "controls": 0,
+        "rovingStops": 3
+      }
+    ]
+  },
+  "reflow320": {
+    "testgen": {
+      "scrollWidth": 370,
+      "clientWidth": 320
+    },
+    "projects": {
+      "scrollWidth": 320,
+      "clientWidth": 320
+    },
+    "impact": {
+      "scrollWidth": 320,
+      "clientWidth": 320
+    },
+    "automation": {
+      "scrollWidth": 500,
+      "clientWidth": 320
+    },
+    "kb": {
+      "scrollWidth": 320,
+      "clientWidth": 320
+    },
+    "automation-studio": {
+      "scrollWidth": 320,
+      "clientWidth": 320
+    }
+  },
+  "textZoom200": {
+    "clippedTextLeaves": 9,
+    "scrollWidth": 1280
+  }
+}
