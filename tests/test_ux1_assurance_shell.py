@@ -15,7 +15,9 @@ SHELL = (ROOT / "static" / "pages" / "product-shell.js").read_text(encoding="utf
 
 
 def test_three_assurance_surfaces_share_the_journey_shell():
-    assert INDEX.count('class="assurance-journey"') == 3
+    # Since navigation Stage A the bar is rendered by QavaUI.renderBreadcrumb
+    # into one mount per surface (see tests/test_shared_breadcrumb.py).
+    assert INDEX.count('class="assurance-journey-mount"') == 3
     assert 'id="page-platform-intel" class="page hidden assurance-page"' in INDEX
     assert 'id="page-taxonomy-coverage" class="page hidden assurance-page"' in INDEX
     assert 'id="page-automation" class="page hidden assurance-page"' in INDEX

@@ -208,9 +208,17 @@ async def test_kb_writes_restricted_to_privileged_users():
         assert (await c.delete("/kb/entries/does-not-exist", headers=_h(user_token))).status_code == 403
         assert (await c.delete("/kb/entries/does-not-exist", headers=_h(pa_token))).status_code == 403
         assert (await c.post("/api/kb/x/approve", headers=_h(pa_token), json={})).status_code == 403
+        # SEC-082: /kb/upload is no longer privileged-only — a project member may
+        # upload into their OWN project's KB. A non-privileged caller with no
+        # project_id (as here) is rejected 422, not 403 (see test_kb_upload_scope.py
+        # for the full project-scoped matrix: member/non-member/viewer/admin-global).
         assert (await c.post("/kb/upload", headers=_h(user_token),
                              data={"entry_type": "test_cases"},
-                             files={"file": ("a.csv", b"a,b\n", "text/csv")})).status_code == 403
+                             files={"file": ("a.csv", b"a,b\n", "text/csv")})).status_code == 422
+        # JSON import (quarantined pending review) stays a platform-admin action.
+        assert (await c.post("/kb/upload", headers=_h(user_token),
+                             data={"entry_type": "test_generation"},
+                             files={"file": ("a.json", b"{}", "application/json")})).status_code == 403
         # Privileged: passes the gate, then a normal 404 for the missing entry.
         assert (await c.delete("/kb/entries/does-not-exist", headers=_h(admin_token))).status_code == 404
 

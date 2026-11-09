@@ -9,7 +9,7 @@ ENABLE_ASSURANCE_STATE_MACHINE=true against a reachable POSTGRES_* instance.
 
 Run explicitly with:
     RUN_LIVE_POSTGRES_TESTS=true ENABLE_ASSURANCE_STATE_MACHINE=true \\
-    POSTGRES_USER=oracle POSTGRES_PASSWORD=oracledev POSTGRES_DB=portal \\
+    POSTGRES_USER=oracle POSTGRES_PASSWORD=oracledev POSTGRES_DB=portal_test \\
     POSTGRES_HOST=localhost POSTGRES_PORT=5432 \\
     .venv/bin/python3 -m pytest tests/live/test_assurance_engine_postgres.py -v
 """
@@ -31,11 +31,25 @@ from core.assurance_engine import (  # noqa: E402
 _LIVE_ENABLED = os.environ.get("RUN_LIVE_POSTGRES_TESTS", "false").lower() in ("1", "true", "yes")
 _SERVICE_ENABLED = os.environ.get("ENABLE_ASSURANCE_STATE_MACHINE", "false").lower() in ("1", "true", "yes")
 
-pytestmark = pytest.mark.skipif(
-    not (_LIVE_ENABLED and _SERVICE_ENABLED),
-    reason="Live assurance-engine tests require RUN_LIVE_POSTGRES_TESTS=true, "
-           "ENABLE_ASSURANCE_STATE_MACHINE=true, and a reachable POSTGRES_* instance.",
+# Refuse to touch the live app's database: IDENTITY (users/organizations/
+# copilot_projects) lives in POSTGRES_DB=portal, and an unset POSTGRES_DB falls
+# back to 'portal' in core/*'s DSN builders. A hard crash mid-test there could
+# leave rows in real tables. Use the dedicated portal_test database instead.
+_NOT_LIVE_APP_DB = pytest.mark.skipif(
+    os.environ.get("POSTGRES_DB", "portal").strip().lower() == "portal",
+    reason="Refusing to run live PostgreSQL tests against POSTGRES_DB=portal (the live app's "
+           "database, also the default when unset). Set POSTGRES_DB=portal_test — create it once "
+           "with: docker compose exec postgres createdb -U oracle portal_test",
 )
+
+pytestmark = [
+    pytest.mark.skipif(
+        not (_LIVE_ENABLED and _SERVICE_ENABLED),
+        reason="Live assurance-engine tests require RUN_LIVE_POSTGRES_TESTS=true, "
+               "ENABLE_ASSURANCE_STATE_MACHINE=true, and a reachable POSTGRES_* instance.",
+    ),
+    _NOT_LIVE_APP_DB,
+]
 
 
 @pytest.fixture

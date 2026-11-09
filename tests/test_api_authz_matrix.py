@@ -113,8 +113,6 @@ REQUIRE_PRIVILEGED = PRIVILEGED_PROJECT_ROUTES | {
     ("GET", "/api/config-platform/connections"),
     ("POST", "/api/config-platform/connections"),
     ("DELETE", "/kb/entries/{kb_id}"),
-    ("POST", "/kb/upload"),
-    ("POST", "/api/kb/smart-ingest"),
     ("GET", "/api/event/26d-impact/leads/export"),
     ("POST", "/api/knowledge-graph/reindex"),
     ("POST", "/api/agents/mesh/dispatch"),
