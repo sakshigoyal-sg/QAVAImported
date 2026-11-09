@@ -45,6 +45,11 @@ def isolated_db(monkeypatch, tmp_path):
     monkeypatch.setitem(_settings.settings.database_backend_map, "identity", "sqlite")
     monkeypatch.setenv("FSCR_TOKEN_ROOT", str(tmp_path / "tokens"))
     asyncio.run(init_db())
+    # SEC-114's per-IP login limiter is a module-level dict shared by every
+    # test in the process; the ASGI test transport presents every request as
+    # 127.0.0.1, so reset it per test (same pattern as _user_request_times
+    # elsewhere) rather than let unrelated tests' /auth/login calls accumulate.
+    monkeypatch.setattr(app_module, "_login_ip_attempt_times", {})
 
 
 def _client():
@@ -73,6 +78,10 @@ async def test_concurrent_wrong_guesses_get_at_most_three_password_checks(isolat
         return real(plain, hashed)
 
     monkeypatch.setattr(app_module, "verify_password", counting)
+    # This test is about the per-account lockout under concurrency, not
+    # SEC-114's per-IP throttle (which would otherwise also trip on 15 rapid
+    # requests from the test transport's single fake IP).
+    monkeypatch.setattr(app_module, "_LOGIN_IP_RATE_LIMIT_PER_MIN", 1000)
     async with _client() as c:
         rs = await asyncio.gather(*[c.post("/auth/login", json={"email": u["email"], "password": f"wrong-{i}"})
                                     for i in range(15)])

@@ -87,8 +87,8 @@ builders default to `portal`) and document `portal_test`.
 | SEC-006 | Key-rotation script misses Automation Studio's encrypted columns (`studio_environments`, `studio_secrets`) — one fixture row only decrypts with the retired key | Medium | Open — blocks deleting the retired key |
 | SEC-009 | Unused `SECRET_KEY` left in `.env` | Low | Open — cleanup |
 | SEC-011 | No TLS termination exists anywhere in the repo (expected — a reverse proxy's job) | Medium | Open — Ops decision |
-| SEC-012 | GitHub repo visibility (public/private) not verified — `gh` not installed on this machine | High | Open — needs your check |
-| SEC-013 | Whether any of 2,220 real users still uses the leaked historical password — not verified | High | Open — needs a privileged query |
+| SEC-012 | GitHub repo visibility — `gh` still isn't installed, but unauthenticated `curl` to both `api.github.com/repos/Shaileshgoyal-ai/Projectone` and the HTML page returned 404 (2026-11-09), which is what GitHub returns for a private repo (it does not distinguish private from nonexistent to an anonymous caller). Consistent with private, not a confirmed proof — verify with an authenticated `gh repo view` or the GitHub UI when convenient. | High | Partially checked — no evidence of public exposure found |
+| SEC-013 | Checked: all 2,411 live users' `hashed_pw` (bcrypt) against the 3 known historical/default plaintexts (both seeded demo-account defaults, the removed `AGENT_PORTAL_PASSWORD`) — **0 matches** (2026-11-09, scratchpad script, read-only, no password or hash printed). User count differs from the 2,220 cited when this finding was written; re-checked against the live count. | High | **Verified — no live account uses a known historical/default password** |
 
 New tooling: `scripts/scan_secrets.py` (fingerprint-only scanner, re-runnable), `tests/test_secret_hygiene.py` (30 tests), `docs/security/secrets-and-key-management.md` (full detail, including Approval Packages A and B below).
 
@@ -216,15 +216,24 @@ fixed (`/api/batch/*` registers a batch but never runs it — a product decision
   `test_security_surface_sweep.py` (9 passed, 1 expected xfail) + `test_api_authz_matrix.py` +
   `test_security_hardening.py`: 138 passed, 1 expected failure (its own tracked hand-off).
 
-**Hand-offs for `app.py` (not editable by this agent) — real gaps, your approval needed for SEC-114:**
-- **SEC-111 (Medium)**: the CSP's `'unsafe-eval'` exemption for `/assets/videos/*.html` is matched by
-  a loose substring test, not an exact path — confirmed exploitable on the live server
-  (`/app/assets/videos/x.html` returned the full portal page under the weaker policy). Exact regex
-  fix provided.
-- **SEC-114 (Medium, needs your approval)**: login has no per-IP rate limit — **today, anyone can
-  lock any known account for 24 hours with 3 requests.** The agent's fix (a per-IP limit, same
-  pattern as the existing lead-form limiter) is purely additive and doesn't itself need approval;
-  **changing the 24-hour lockout policy itself would**, and is a separate question for you.
+**Hand-offs for `app.py` closed 2026-11-09:**
+- **SEC-111 (Medium) — Fixed.** The CSP/X-Frame `'unsafe-eval'`/SAMEORIGIN exemption for
+  `/assets/videos/*.html` used a substring test (`"/assets/videos/" in path`), so any path
+  merely containing that string anywhere (e.g. `/app/assets/videos/x.html`, confirmed live)
+  got the weaker policy. Replaced with `_is_video_bundle_path()` (`app.py`), an exact-prefix
+  check against the two real bundle directories, also rejecting any nested path under them.
+  Tests: `test_video_bundle_path_exact_prefix_not_substring`,
+  `test_unsafe_eval_csp_not_granted_outside_the_real_bundle_path` (`tests/test_security_hardening.py`).
+- **SEC-114 (Medium) — Fixed, additive only (no lockout-policy change).** Added a per-IP sliding-window
+  limit on `/auth/login` (`_check_login_ip_rate_limit`, `LOGIN_RATE_LIMIT_PER_IP_PER_MIN`, default 10/min),
+  same pattern as the existing event-lead limiter (`core/event_catalogue.LeadRateLimiter`), including
+  trusted-proxy-aware `client_ip()` resolution. The existing 3-failed-attempts/24h per-account lockout
+  (`core/auth_store.py`) is completely unchanged — this is an orthogonal control, so an attacker can no
+  longer lock an unbounded number of known accounts from one IP. Test:
+  `test_login_is_throttled_per_ip_independent_of_account_lockout`. Test files that exercise real
+  `/auth/login` traffic now reset the new module-level dict per test (same convention as
+  `_user_request_times`): `tests/test_security_hardening.py`, `tests/test_security_review_fixes.py`,
+  `tests/test_api_authz_matrix.py`'s `no_rate_limit` fixture.
 - **SEC-116**: the 5-minute download token isn't bound to the one path it was issued for — it
   currently opens any GET route.
 - **SEC-117/118/119**: minor hardening (hide the server header, silence a legacy XSS-protection

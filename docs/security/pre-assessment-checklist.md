@@ -7,11 +7,14 @@
 
 - [ ] **Decide and act on the Anthropic key found in history** (SEC-001). Revoke it in the Anthropic
       console. This is yours to do — no session has credentials to do it for you.
-- [ ] **Check whether the GitHub repo is public** (SEC-012) — `gh` isn't installed on the dev machine,
-      so this wasn't verified. If public, the key exposure above is more urgent, and the history-purge
-      decision below becomes higher priority.
-- [ ] **Check whether any real user still has the historical leaked password** (SEC-013) — needs a
-      privileged query against the live user table; no session ran this.
+- [x] **Check whether the GitHub repo is public** (SEC-012) — `gh` still isn't installed, but
+      unauthenticated `curl` to the repo API and HTML page both returned 404 on 2026-11-09, which is
+      what GitHub shows for a private repo (same as nonexistent, to an anonymous caller) — consistent
+      with private, not a certainty. Confirm with `gh repo view` or the UI once convenient; if it
+      turns out to be public, treat the history-purge decision below as urgent.
+- [x] **Check whether any real user still has the historical leaked password** (SEC-013) — **done,
+      2026-11-09**: all 2,411 live users checked (bcrypt verify, read-only, no value printed) against
+      the 3 known historical/default plaintexts. **0 matches.**
 - [ ] **Decide on the git-history purge** (Approval Package A, `docs/security/secrets-and-key-management.md`).
       If the repo is private and the key is already revoked, this can reasonably wait; if public,
       treat as urgent. Rewriting history breaks every existing clone/fork — plan the coordination
@@ -24,18 +27,15 @@
 - [ ] **`.venv/bin/pip install -r requirements.txt`** has already been applied and the full suite
       re-verified clean (2226 passed). If you deploy from a different environment than this dev
       machine, re-apply there before the assessment.
-- [ ] **Run `npm install`/`npm ci` in `tests/playwright/`** to actually pick up the Playwright version
-      bump already made in `package.json`/`package-lock.json` (fixes GHSA-7mvr-c777-76hp). Metadata
-      changed; the install itself was deferred to avoid disrupting another agent's in-flight test run.
-- [ ] **Decide the login rate-limiting question (SEC-114)** — right now, 3 wrong-password attempts
-      lock any known account for 24 hours, with no limit on how often an attacker can trigger that
-      from a single IP. A per-IP limit is ready and is purely additive (no approval needed); changing
-      the lockout policy itself is a separate decision.
+- [x] **Run `npm install`/`npm ci` in `tests/playwright/`** — done 2026-11-09, picks up the Playwright
+      version bump (fixes GHSA-7mvr-c777-76hp): 6 packages added, 0 vulnerabilities.
+- [x] **Login rate-limiting (SEC-114)** — the purely-additive per-IP limit is applied (10/min default,
+      `LOGIN_RATE_LIMIT_PER_IP_PER_MIN`); the 24-hour per-account lockout policy itself is unchanged,
+      exactly as scoped. See `security-remediation-tracker.md`.
 
 ## Should happen before the assessment, lower urgency
 
-- [ ] Fix SEC-111 (the CSP video-exemption path-matching bug — confirmed exploitable on the live
-      server today, exact regex fix is ready, just needs applying to `app.py`).
+- [x] Fix SEC-111 (the CSP video-exemption path-matching bug) — fixed 2026-11-09.
 - [ ] Fix SEC-044 (a removed project member keeps a live chat session grounded against that project's
       KB) and SEC-045 (an artifact-read ownership rule that may or may not be intentional) — both are
       real, both need `app.py` changes no current agent made, both have exact fix sketches recorded.

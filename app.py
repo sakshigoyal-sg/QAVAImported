@@ -2452,6 +2452,26 @@ app.add_middleware(
 )
 
 
+_VIDEO_BUNDLE_PREFIXES = ("/assets/videos/", "/marketing/oracle-ai-site/assets/videos/")
+
+
+def _is_video_bundle_path(path: str) -> bool:
+    """SEC-111: exact-prefix match for the 4 self-contained marketing-site
+    animation bundles. The previous `"/assets/videos/" in path` substring test
+    matched ANY path containing that string anywhere, including
+    "/app/assets/videos/x.html" (confirmed live, returns the SPA's catch-all
+    page) — handing the CSP's 'unsafe-eval'/blob: exemption and SAMEORIGIN
+    framing to a path the attacker chooses, not just the 4 real bundle files.
+    Also rejects a nested path under the prefix (no legitimate bundle is
+    nested), closing a theoretical traversal variant too."""
+    if not path.endswith(".html"):
+        return False
+    for prefix in _VIDEO_BUNDLE_PREFIXES:
+        if path.startswith(prefix) and "/" not in path[len(prefix):]:
+            return True
+    return False
+
+
 @app.middleware("http")
 async def add_security_headers(request: Request, call_next):
     response = await call_next(request)
@@ -2466,7 +2486,7 @@ async def add_security_headers(request: Request, call_next):
     # A blanket DENY blocks the browser from framing them at all, even
     # same-origin -- SAMEORIGIN keeps every other route (and any
     # cross-origin framing of these files) exactly as locked down as before.
-    if request.url.path.endswith(".html") and "/assets/videos/" in request.url.path:
+    if _is_video_bundle_path(request.url.path):
         response.headers["X-Frame-Options"] = "SAMEORIGIN"
     else:
         response.headers["X-Frame-Options"] = "DENY"
@@ -2498,7 +2518,7 @@ async def add_security_headers(request: Request, call_next):
         # are static, self-contained decorative animations with no user input
         # or data, already isolated by SAMEORIGIN framing and their own CSP,
         # and never loosened for the rest of the site.
-        is_video_bundle = request.url.path.endswith(".html") and "/assets/videos/" in request.url.path
+        is_video_bundle = _is_video_bundle_path(request.url.path)
         script_src = (
             "script-src 'self' 'unsafe-inline' 'unsafe-eval' blob:; " if is_video_bundle
             else "script-src 'self' 'unsafe-inline'; "
@@ -2785,8 +2805,36 @@ def _lockout_message(locked_until: float) -> str:
             f"It will unlock in 24 hours (at {until}). Contact your administrator if you need access sooner.")
 
 
+_LOGIN_IP_RATE_LIMIT_PER_MIN = int(os.environ.get("LOGIN_RATE_LIMIT_PER_IP_PER_MIN", "10") or 10)
+_login_ip_attempt_times: dict = {}
+_LOGIN_IP_RATE_LIMIT_MAX_KEYS = 5000
+
+
+def _check_login_ip_rate_limit(ip: str) -> bool:
+    """SEC-114: a per-IP ceiling on /auth/login, independent of the existing
+    per-account 24h lockout (core/auth_store.py) — that policy is unchanged.
+    Without this, one IP could lock an unlimited number of known accounts for
+    24 hours each, 3 requests at a time. Purely additive; same sliding-window
+    pattern as core.event_catalogue.LeadRateLimiter."""
+    now = time.time()
+    store = _login_ip_attempt_times
+    if len(store) > _LOGIN_IP_RATE_LIMIT_MAX_KEYS:
+        for k in [k for k, v in store.items() if not v or v[-1] < now - 300]:
+            store.pop(k, None)
+    hits = [t for t in store.get(ip, []) if t > now - 60]
+    hits.append(now)
+    store[ip] = hits
+    return len(hits) <= _LOGIN_IP_RATE_LIMIT_PER_MIN
+
+
 @app.post("/auth/login")
-async def auth_login(req: LoginRequest):
+async def auth_login(req: LoginRequest, request: Request):
+    from core.event_catalogue import client_ip, trusted_proxy_networks
+    ip = client_ip(request.client.host if request.client else None,
+                    request.headers.get("x-forwarded-for"), trusted_proxy_networks())
+    if not _check_login_ip_rate_limit(ip):
+        raise HTTPException(429, f"Too many login attempts from this address. "
+                                 f"Limit is {_LOGIN_IP_RATE_LIMIT_PER_MIN} per minute; please wait.")
     # 3 failed attempts → 24-hour lock (core/auth_store.py). A locked account is
     # refused before the password is even checked, so guessing can't continue.
     # The attempt is counted atomically BEFORE the password is checked

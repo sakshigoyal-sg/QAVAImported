@@ -38,6 +38,11 @@ def _isolated_env(monkeypatch, tmp_path):
     # with asyncio.run() serves both kinds.
     monkeypatch.setattr(_database, "DB_PATH", tmp_path / "test_security_hardening.db")
     monkeypatch.setitem(_settings.settings.database_backend_map, "identity", "sqlite")
+    # SEC-114's per-IP login limiter is a module-level dict; the ASGI test
+    # transport presents every request as 127.0.0.1, so reset it per test
+    # (same pattern as _user_request_times below) rather than let this
+    # module's own repeated /auth/login calls accumulate.
+    monkeypatch.setattr(app_module, "_login_ip_attempt_times", {})
     asyncio.run(init_db())
     yield
 
@@ -348,3 +353,42 @@ async def test_config_download_only_for_the_owner(monkeypatch, tmp_path):
         no = await c.get(f"/api/config-download?filename={f.name}&token={dl_other}")
     assert ok.status_code == 200
     assert no.status_code == 404
+
+
+# ── SEC-111: CSP/X-Frame video-bundle path must be exact-prefix, not substring ─
+
+def test_video_bundle_path_exact_prefix_not_substring():
+    is_video = app_module._is_video_bundle_path
+    assert is_video("/assets/videos/erp.html")
+    assert is_video("/marketing/oracle-ai-site/assets/videos/scm.html")
+    # The bug: a path merely CONTAINING "/assets/videos/" used to match too.
+    assert not is_video("/app/assets/videos/x.html")
+    assert not is_video("/anything/assets/videos/x.html")
+    assert not is_video("/assets/videos/nested/x.html")
+    assert not is_video("/assets/videos/x.htm")
+    assert not is_video("/assets/other/x.html")
+
+
+@pytest.mark.anyio
+async def test_unsafe_eval_csp_not_granted_outside_the_real_bundle_path():
+    async with _client() as c:
+        spoofed = await c.get("/app/assets/videos/x.html")
+    csp = spoofed.headers.get("content-security-policy", "")
+    assert "unsafe-eval" not in csp
+    assert spoofed.headers.get("x-frame-options") != "SAMEORIGIN"
+
+
+# ── SEC-114: per-IP login rate limit ──────────────────────────────────────────
+
+@pytest.mark.anyio
+async def test_login_is_throttled_per_ip_independent_of_account_lockout(monkeypatch):
+    monkeypatch.setattr(app_module, "_login_ip_attempt_times", {})
+    monkeypatch.setattr(app_module, "_LOGIN_IP_RATE_LIMIT_PER_MIN", 3)
+    async with _client() as c:
+        # Three different, unknown accounts from the "same" IP (the test
+        # transport always presents 127.0.0.1) — the point is this is NOT
+        # the per-account lockout, which only counts failures against one email.
+        rs = [await c.post("/auth/login", json={"email": _uniq("ip"), "password": "x"}) for _ in range(4)]
+    assert [r.status_code for r in rs[:3]] == [401, 401, 401]
+    assert rs[3].status_code == 429
+    assert "Too many login attempts" in rs[3].json()["detail"]

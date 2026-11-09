@@ -256,6 +256,8 @@ def no_rate_limit(monkeypatch):
     from core.cost_tracker import cost_tracker
     monkeypatch.setattr(app_module, "_PER_USER_RPM", 100000)
     monkeypatch.setattr(app_module, "_user_request_times", {})
+    monkeypatch.setattr(app_module, "_LOGIN_IP_RATE_LIMIT_PER_MIN", 100000)
+    monkeypatch.setattr(app_module, "_login_ip_attempt_times", {})
     monkeypatch.setattr(cost_tracker, "pre_flight", lambda *a, **k: None)
 
 
