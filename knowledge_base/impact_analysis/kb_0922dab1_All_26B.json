@@ -551,5 +551,9 @@
       "citation_confidence": 0.69
     }
   ],
-  "executive_summary": "The Oracle Fusion Cloud 26B release introduces significant changes to Financials, Procurement, and Projects pillars, posing a high overall risk due to potential impacts on business operations. Key risk areas include changes to invoice processing, procurement workflows, and project management. Critical actions include reviewing and updating profile options for Redwood enablement, testing integrations and workflows, and verifying error handling and warning messages. The estimated testing effort is medium to high, and a go/no-go recommendation will depend on the outcome of regression testing and risk mitigation efforts."
+  "executive_summary": "The Oracle Fusion Cloud 26B release introduces significant changes to Financials, Procurement, and Projects pillars, posing a high overall risk due to potential impacts on business operations. Key risk areas include changes to invoice processing, procurement workflows, and project management. Critical actions include reviewing and updating profile options for Redwood enablement, testing integrations and workflows, and verifying error handling and warning messages. The estimated testing effort is medium to high, and a go/no-go recommendation will depend on the outcome of regression testing and risk mitigation efforts.",
+  "project_id": null,
+  "scope_level": "project",
+  "knowledge_tier": "private",
+  "provenance_status": "quarantined"
 }

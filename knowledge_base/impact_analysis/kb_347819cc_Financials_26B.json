@@ -614,5 +614,9 @@
       "citation_confidence": 0.57
     }
   ],
-  "executive_summary": "The Oracle Fusion Cloud 26B release introduces significant changes to the Financials pillar, including the introduction of an AI-powered invoice matching agent and a new REST API endpoint for automated payment batch submission. These changes may impact financial reporting, accounting processes, and payment processing. It is recommended that customers update their configurations and test the new features to ensure a smooth transition. The overall risk of this release is High, and it is recommended that customers take immediate action to address the impacted areas."
+  "executive_summary": "The Oracle Fusion Cloud 26B release introduces significant changes to the Financials pillar, including the introduction of an AI-powered invoice matching agent and a new REST API endpoint for automated payment batch submission. These changes may impact financial reporting, accounting processes, and payment processing. It is recommended that customers update their configurations and test the new features to ensure a smooth transition. The overall risk of this release is High, and it is recommended that customers take immediate action to address the impacted areas.",
+  "project_id": null,
+  "scope_level": "project",
+  "knowledge_tier": "private",
+  "provenance_status": "quarantined"
 }

@@ -1471,5 +1471,9 @@
       "citation_tier": "SUPPORTED"
     }
   ],
-  "executive_summary": "Oracle Fusion Cloud 26B delivers significant enhancements across Financials, Procurement, and Projects pillars, with a strong emphasis on AI-assisted automation, Redwood UI modernisation, and process efficiency improvements. Key themes include Generative AI integration into invoice processing and procurement workflows, expanded Redwood experience coverage across Payables, Receivables, and Purchasing workspaces, and enhanced period-close and subledger reconciliation capabilities in General Ledger. Procurement sees AI-driven requisition and supplier recommendations alongside strengthened contract lifecycle and supplier qualification workflows. Projects pillar gains improvements in project costing accuracy, billing automation, and grants management compliance. This analysis is scoped exclusively to Financials, Procurement, and Projects pillars; HCM, SCM, and Platform findings are excluded to avoid duplication."
+  "executive_summary": "Oracle Fusion Cloud 26B delivers significant enhancements across Financials, Procurement, and Projects pillars, with a strong emphasis on AI-assisted automation, Redwood UI modernisation, and process efficiency improvements. Key themes include Generative AI integration into invoice processing and procurement workflows, expanded Redwood experience coverage across Payables, Receivables, and Purchasing workspaces, and enhanced period-close and subledger reconciliation capabilities in General Ledger. Procurement sees AI-driven requisition and supplier recommendations alongside strengthened contract lifecycle and supplier qualification workflows. Projects pillar gains improvements in project costing accuracy, billing automation, and grants management compliance. This analysis is scoped exclusively to Financials, Procurement, and Projects pillars; HCM, SCM, and Platform findings are excluded to avoid duplication.",
+  "project_id": null,
+  "scope_level": "project",
+  "knowledge_tier": "private",
+  "provenance_status": "quarantined"
 }

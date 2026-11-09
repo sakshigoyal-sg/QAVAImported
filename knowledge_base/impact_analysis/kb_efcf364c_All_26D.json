@@ -207,5 +207,9 @@
     }
   ],
   "recommended_actions": [],
-  "executive_summary": ""
+  "executive_summary": "",
+  "project_id": null,
+  "scope_level": "project",
+  "knowledge_tier": "private",
+  "provenance_status": "quarantined"
 }

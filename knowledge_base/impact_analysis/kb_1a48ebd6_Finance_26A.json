@@ -118,5 +118,9 @@
       "summary": "Oracle 26A What's New for Finance \u2014 see release_notes_text for details",
       "oracle_release": "26A"
     }
-  ]
+  ],
+  "project_id": null,
+  "scope_level": "project",
+  "knowledge_tier": "private",
+  "provenance_status": "quarantined"
 }
