@@ -168,6 +168,11 @@ In rough priority order (full detail and exact commands in each tracker):
    remaining privacy action, since it's both the highest-severity open privacy finding and something
    only you can decide (which providers are acceptable for customer content).
 
-No code was committed to git during this programme except the DNS-rebinding fix (`4b6c218c`), which
-was reviewed and pushed to `develop` directly. Everything else described above exists in the working
-tree, ready for your review, and nothing further will be committed without your go-ahead.
+**Update, 2026-11-09:** everything described in this report is now committed and pushed to
+`origin/develop`. **It is not yet on `main`, which is what `oracleai.creatingwow.in` — the named
+VAPT target — actually deploys from.** `main` is ~96,000 lines behind `develop` (entire modules
+these fixes depend on don't exist there), so a narrow hotfix isn't practical; the merge is
+deliberately deferred per the repo owner's own timing. **Every "Verified"/"Fixed" status above
+describes `develop`, not the live production site**, until that merge happens. Full detail,
+exactly which findings this leaves exposed on the live target, and the two real options:
+[`production-deployment-gap.md`](production-deployment-gap.md).

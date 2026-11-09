@@ -3,6 +3,13 @@
 > Written 2026-11-08. What to do, in order, before the external security assessment starts. Each
 > item links to its full detail in `security-remediation-tracker.md` or the named agent doc.
 
+> **Read [`production-deployment-gap.md`](production-deployment-gap.md) first.** The VAPT target
+> (`oracleai.creatingwow.in`) deploys from `main`, which is ~96,000 lines behind `develop` — every
+> fix below exists and is tested on `develop`, but is **not live** until that merge happens
+> (deliberately deferred, as of 2026-11-09). Everything in this checklist is still worth doing —
+> it governs what's true of the codebase and of your accounts/keys regardless of which commit is
+> deployed — but don't read a checked box here as "closed on the live site."
+
 ## Must happen before the assessment starts
 
 - [x] **Decide and act on the Anthropic key found in history** (SEC-001). **Revoked by Shailesh,
