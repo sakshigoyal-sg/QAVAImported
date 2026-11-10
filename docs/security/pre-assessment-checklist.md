@@ -19,9 +19,10 @@
       what GitHub shows for a private repo (same as nonexistent, to an anonymous caller) — consistent
       with private, not a certainty. Confirm with `gh repo view` or the UI once convenient; if it
       turns out to be public, treat the history-purge decision below as urgent.
-- [x] **Check whether any real user still has the historical leaked password** (SEC-013) — **done,
-      2026-11-09**: all 2,411 live users checked (bcrypt verify, read-only, no value printed) against
-      the 3 known historical/default plaintexts. **0 matches.**
+- [ ] **Check whether any real user still has the historical leaked password** (SEC-013) — local
+      development database done 2026-11-09 (2,411 users, 0 matches). **Production's user table is not yet
+      checked** (corrected 2026-11-10: the local `.env` points at localhost, not the production server).
+      Needs someone with production DB access to run the same read-only check there.
 - [ ] **Decide on the git-history purge** (Approval Package A, `docs/security/secrets-and-key-management.md`).
       If the repo is private and the key is already revoked, this can reasonably wait; if public,
       treat as urgent. Rewriting history breaks every existing clone/fork — plan the coordination
