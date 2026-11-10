@@ -1874,13 +1874,21 @@ async def run_batch_job(batch_id: str, file_entries: list, params: dict):
 
 # ─── Enterprise: cascade wrapper helper ───────────────────────────────────────
 
-async def _write_temp_file(filename: str, data: bytes) -> str:
-    """Write *data* to a uniquely-named temp file under UPLOAD_DIR and return its path."""
+async def _reject_zip_bomb(data: bytes) -> None:
+    """422 if *data* is a ZIP container (.docx/.xlsx/.xlsm/.pptx/.zip) that would
+    expand to an unsafe size. Call it on every upload before anything parses
+    it (VAPT-007); _write_temp_file already does."""
     from core.security_utils import UnsafeUploadError, check_zip_bomb
-    try:  # .docx/.xlsx/.zip are ZIP containers: refuse decompression bombs before any parser opens them
+    try:
         await asyncio.to_thread(check_zip_bomb, data)
     except UnsafeUploadError as _e:
         raise HTTPException(status_code=422, detail=str(_e))
+
+
+async def _write_temp_file(filename: str, data: bytes) -> str:
+    """Write *data* to a uniquely-named temp file under UPLOAD_DIR and return its path."""
+    # .docx/.xlsx/.zip are ZIP containers: refuse decompression bombs before any parser opens them
+    await _reject_zip_bomb(data)
     safe_name = f"{uuid.uuid4()}_{Path(filename).name}"
     file_path = str(UPLOAD_DIR / safe_name)
     async with aiofiles.open(file_path, "wb") as fh:
@@ -2566,7 +2574,7 @@ _LLM_ROUTE_PATTERNS = [_re_gate.compile(p) for p in (
     r"^/upload$", r"^/impact/analyze$", r"^/video/upload$", r"^/fdd/generate$",
     r"^/enterprise/(generate|impact|video|fdd/generate|scenario/generate|nextgen/generate-from-release)$",
     r"^/scenario/generate$", r"^/nextgen/generate-from-release$",
-    r"^/batch/upload$", r"^/api/batch/upload$",
+    r"^/batch/upload$",
     r"^/kb/upload$", r"^/api/kb/smart-ingest$",
     r"^/api/review-config$",
     r"^/api/copilot/chat$", r"^/api/test-chat/(message|upload)$",
@@ -3112,7 +3120,7 @@ async def analyze_impact(
             ext = Path(uploaded.filename).suffix.lower()
             if ext not in ALLOWED_EXTENSIONS:
                 raise HTTPException(status_code=422, detail=f"Unsupported file type '{ext}'.")
-            contents = await uploaded.read()
+            contents = await _read_upload_limited(uploaded, MAX_FILE_SIZE_MB)
             size_mb = len(contents) / (1024 * 1024)
             if size_mb > MAX_FILE_SIZE_MB:
                 raise HTTPException(status_code=413, detail=f"File too large ({size_mb:.1f}MB).")
@@ -3244,7 +3252,7 @@ async def upload_video(
     if provider.lower() not in {"anthropic", "openai", "openrouter", "gemini"}:
         raise HTTPException(status_code=422, detail="Video analysis requires Anthropic, OpenAI, OpenRouter, or Google Gemini. Groq and OCI do not support vision.")
 
-    contents = await file.read()
+    contents = await _read_upload_limited(file, VIDEO_MAX_FILE_SIZE_MB)
     size_mb = len(contents) / (1024 * 1024)
     if size_mb > VIDEO_MAX_FILE_SIZE_MB:
         raise HTTPException(status_code=413, detail=f"File too large ({size_mb:.0f}MB). Maximum: {VIDEO_MAX_FILE_SIZE_MB}MB.")
@@ -3391,7 +3399,7 @@ async def enterprise_impact(
             ext = Path(uploaded.filename).suffix.lower()
             if ext not in ALLOWED_EXTENSIONS:
                 raise HTTPException(422, f"Unsupported file type '{ext}'.")
-            contents = await uploaded.read()
+            contents = await _read_upload_limited(uploaded, MAX_FILE_SIZE_MB)
             size_mb = len(contents) / (1024 * 1024)
             if size_mb > MAX_FILE_SIZE_MB:
                 raise HTTPException(413, f"File too large ({size_mb:.1f}MB).")
@@ -3490,7 +3498,7 @@ async def enterprise_video(
         if not project:
             raise HTTPException(404, "Project not found")
 
-    contents = await file.read()
+    contents = await _read_upload_limited(file, VIDEO_MAX_FILE_SIZE_MB)
     size_mb = len(contents) / (1024 * 1024)
     if size_mb > VIDEO_MAX_FILE_SIZE_MB:
         raise HTTPException(413, f"File too large ({size_mb:.0f}MB). Maximum: {VIDEO_MAX_FILE_SIZE_MB}MB.")
@@ -3548,7 +3556,7 @@ async def fdd_generate(
                 raise HTTPException(422,
                     f"Unsupported file type '{ext}' in {uploaded.filename}. "
                     f"Supported: {', '.join(sorted(FDD_ALL_EXT))}")
-            contents = await uploaded.read()
+            contents = await _read_upload_limited(uploaded, FDD_MAX_FILE_SIZE_MB)
             size_mb = len(contents) / (1024 * 1024)
             if size_mb > FDD_MAX_FILE_SIZE_MB:
                 raise HTTPException(413, f"{uploaded.filename} too large ({size_mb:.1f}MB). Max: {FDD_MAX_FILE_SIZE_MB}MB.")
@@ -3606,12 +3614,13 @@ async def enterprise_fdd_generate(
         ext = Path(uploaded.filename).suffix.lower()
         if ext not in FDD_ALL_EXT:
             raise HTTPException(422, f"Unsupported file type '{ext}' in {uploaded.filename}.")
-        contents = await uploaded.read()
+        contents = await _read_upload_limited(uploaded, FDD_MAX_FILE_SIZE_MB)
         size_mb = len(contents) / (1024 * 1024)
         if size_mb > FDD_MAX_FILE_SIZE_MB:
             raise HTTPException(413, f"{uploaded.filename} too large ({size_mb:.1f}MB).")
         if len(contents) == 0:
             raise HTTPException(422, f"{uploaded.filename} is empty.")
+        await _reject_zip_bomb(contents)  # VAPT-007: 422 now, not a failed background job later
         file_bytes_list.append((uploaded.filename, contents))
 
     job_id = str(uuid.uuid4())
@@ -4582,6 +4591,7 @@ async def kb_upload(
     _scope_note = ("for this project only" if kb_scope_level == "project" else "as a global entry for all projects")
 
     contents = await _read_upload_limited(file, MAX_FILE_SIZE_MB)
+    await _reject_zip_bomb(contents)  # VAPT-007: before openpyxl / python-docx inflate it
 
     # ── Excel / CSV: parse as test cases ──────────────────────────────────
     if ext in (".xlsx", ".xls", ".csv") or entry_type == "test_cases":
@@ -4660,6 +4670,7 @@ async def kb_smart_ingest(
     kb_project_id, kb_scope_level = await _resolve_kb_upload_scope(current_user, project_id)
 
     contents = await _read_upload_limited(file, MAX_FILE_SIZE_MB)
+    await _reject_zip_bomb(contents)  # VAPT-007
     suffix = ext if ext else ".tmp"
     tmp_path = None
     try:
@@ -5112,6 +5123,16 @@ async def batch_upload(
                     _cleanup_file(dest_path)
                     skipped.append(f"{filename}: {exc}")
                     continue
+            # VAPT-007: a .docx/.xlsx inside the batch ZIP is itself a ZIP — the
+            # outer caps above bound its compressed bytes, not what openpyxl /
+            # python-docx would inflate it to, so check its own central directory.
+            try:
+                from core.security_utils import UnsafeUploadError, check_zip_bomb_file
+                check_zip_bomb_file(dest_path)
+            except UnsafeUploadError as exc:
+                _cleanup_file(dest_path)
+                skipped.append(f"{filename}: {exc}")
+                continue
             file_entries.append((filename, dest_path))
         except Exception as e:
             logger.warning(f"Could not extract {member_name} from ZIP: {e}")
@@ -5440,12 +5461,11 @@ async def review_config_workbook(
     if project_id is not None and not await _db.get_project_for_user(project_id, current_user):
         raise HTTPException(404, "Project not found")
 
-    contents = await file.read()
-    size_mb = len(contents) / (1024 * 1024)
-    if size_mb > MAX_FILE_SIZE_MB:
-        raise HTTPException(413, f"File too large ({size_mb:.1f} MB). Maximum: {MAX_FILE_SIZE_MB} MB.")
+    # VAPT-025: chunked read that stops at the limit instead of buffering the whole body first.
+    contents = await _read_upload_limited(file, MAX_FILE_SIZE_MB)
     if len(contents) == 0:
         raise HTTPException(422, "File is empty.")
+    await _reject_zip_bomb(contents)  # VAPT-007: before openpyxl inflates it
 
     # Write to temp path so openpyxl can open it
     import tempfile, json as _json_lib
@@ -5457,8 +5477,9 @@ async def review_config_workbook(
     if previous_file is not None and previous_file.filename:
         prev_ext = Path(previous_file.filename).suffix.lower()
         if prev_ext in (".xlsx", ".xls", ".xlsm"):
-            prev_contents = await previous_file.read()
-            if prev_contents and len(prev_contents) / (1024 * 1024) <= MAX_FILE_SIZE_MB:
+            prev_contents = await _read_upload_limited(previous_file, MAX_FILE_SIZE_MB)
+            await _reject_zip_bomb(prev_contents)
+            if prev_contents:
                 with tempfile.NamedTemporaryFile(delete=False, suffix=prev_ext) as ptmp:
                     ptmp.write(prev_contents)
                     prev_tmp_path = ptmp.name
@@ -9414,9 +9435,10 @@ async def copilot_upload_client_doc(
     # Save to upload dir
     safe_name = f"cp_{project_id}_{uuid.uuid4().hex[:8]}{suffix}"
     save_path = UPLOAD_DIR / safe_name
-    content   = await file.read()
-    if len(content) > 20 * 1024 * 1024:   # 20 MB hard cap
-        raise HTTPException(413, "File too large (max 20 MB)")
+    # VAPT-025: stop reading at the 20 MB cap; VAPT-007: refuse a .docx/.xlsx
+    # decompression bomb before the background ingester parses it.
+    content   = await _read_upload_limited(file, 20)
+    await _reject_zip_bomb(content)
     async with aiofiles.open(save_path, "wb") as fh:
         await fh.write(content)
 
@@ -12869,48 +12891,11 @@ async def taxonomy_coverage_close_gaps(
 
 # ── Phase 3: Batch Document Processing ───────────────────────────────────────
 
-@app.post("/api/batch/upload")
-async def batch_upload(
-    request: Request,
-    job_type: str = "test_generation",
-    current_user: dict = Depends(get_current_user),
-):
-    """
-    Accept multiple documents for batch processing.
-    Files can be sent as multipart form data (up to 20 files).
-    Returns batch_id for status polling.
-    """
-    from core.batch_processor import BatchProcessor
-
-    form   = await request.form()
-    files  = []
-    params = {}
-
-    for key, value in form.items():
-        if hasattr(value, "filename"):          # UploadFile
-            content = await value.read()
-            files.append({"filename": value.filename, "content_bytes": content})
-        else:
-            params[key] = value
-
-    if not files:
-        raise HTTPException(status_code=400, detail="No files provided")
-    if len(files) > 20:
-        raise HTTPException(status_code=400, detail="Maximum 20 files per batch")
-
-    params["user_id"]  = current_user["id"]
-    params["provider"] = params.get("provider", "")
-    params["api_key"]  = params.get("api_key", "")
-
-    processor = BatchProcessor()
-    batch_id  = processor.create_batch(
-        files=files,
-        job_type=job_type,
-        params=params,
-        user_id=current_user["id"],
-        project_id=params.get("project_id", ""),
-    )
-    return {"batch_id": batch_id, "file_count": len(files), "job_type": job_type}
+# VAPT-025 (2026-11-10): the old ``POST /api/batch/upload`` (BatchProcessor
+# multipart intake) was removed. Nothing in static/ or tests/ called it, it read
+# every part fully into memory with no type allow-list, per-file cap, zip-bomb
+# check or project verification, and core/batch_processor.py never ran the
+# batches it created. ``POST /batch/upload`` is the supported batch route.
 
 
 @app.get("/api/batch/{batch_id}/status")

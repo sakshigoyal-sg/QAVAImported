@@ -39,6 +39,28 @@ def check_zip_bomb(data: bytes) -> None:
         infos = zipfile.ZipFile(io.BytesIO(data)).infolist()
     except (zipfile.BadZipFile, OSError, ValueError):
         return
+    _check_zip_infos(infos)
+
+
+def check_zip_bomb_file(path: str) -> None:
+    """Same check as check_zip_bomb() for a file already on disk (VAPT-007).
+    Reads only the 4-byte signature and the ZIP central directory, never the
+    member data, so it is cheap to call before any Office/ZIP parser opens the
+    file."""
+    try:
+        with open(path, "rb") as fh:
+            if fh.read(4) not in _ZIP_MAGIC:
+                return
+            try:
+                infos = zipfile.ZipFile(fh).infolist()
+            except (zipfile.BadZipFile, OSError, ValueError):
+                return
+    except OSError:
+        return
+    _check_zip_infos(infos)
+
+
+def _check_zip_infos(infos: list) -> None:
     if len(infos) > MAX_ZIP_ENTRIES:
         raise UnsafeUploadError("This archive contains too many files to process safely.")
     total = 0

@@ -1,0 +1,188 @@
+"""Regression tests for VAPT batch 2 (file handling, CSV injection, SSRF, path
+traversal): VAPT-007, -015, -025, -026, -031, -034.
+
+Isolated: temp SQLite DB, temp UPLOAD_DIR, httpx ASGITransport, background jobs
+stubbed. No network, no real DB, nothing written in the repo.
+"""
+import asyncio
+import io
+import uuid
+import zipfile
+
+import httpx
+import pytest
+
+import app as app_module
+import core.database as _database
+import core.settings as _settings
+from app import app
+from core.auth import create_access_token, hash_password
+from core.database import create_project, create_user_with_role, init_db
+
+
+# ── fixtures ──────────────────────────────────────────────────────────────────
+
+@pytest.fixture()
+def env(monkeypatch, tmp_path):
+    monkeypatch.setattr(_database, "DB_PATH", tmp_path / "vapt_batch2.db")
+    monkeypatch.setitem(_settings.settings.database_backend_map, "identity", "sqlite")
+    up = tmp_path / "uploads"
+    up.mkdir()
+    monkeypatch.setattr(app_module, "UPLOAD_DIR", up)
+    from core.cost_tracker import cost_tracker
+    monkeypatch.setattr(app_module, "_PER_USER_RPM", 100000)
+    monkeypatch.setattr(app_module, "_user_request_times", {})
+    monkeypatch.setattr(cost_tracker, "pre_flight", lambda *a, **k: None)
+    asyncio.run(init_db())
+    return tmp_path
+
+
+def _client():
+    return httpx.AsyncClient(transport=httpx.ASGITransport(app=app, raise_app_exceptions=False),
+                             base_url="http://test")
+
+
+async def _user(role="super_admin"):
+    email = f"{role}-{uuid.uuid4().hex[:8]}@test.local"
+    u = await create_user_with_role(email, email.split("@")[0], hash_password("pw-not-used-1"), role)
+    return u, {"Authorization": f"Bearer {create_access_token(u['id'], u['email'])}"}
+
+
+# ── VAPT-007: zip-bomb guard on every Office/ZIP upload route ────────────────
+
+@pytest.fixture()
+def small_zip_limits(monkeypatch):
+    """Shrink the guard's limits so a ~2 MiB-declared member counts as a bomb:
+    keeps the test payload tiny and fast while exercising the real code path."""
+    from core import security_utils as su
+    monkeypatch.setattr(su, "MAX_ZIP_ENTRY_UNCOMPRESSED", 1024 * 1024)
+
+
+def _bomb(entry="word/document.xml") -> bytes:
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
+        z.writestr("[Content_Types].xml", "<Types/>")
+        z.writestr(entry, b"\0" * (2 * 1024 * 1024))
+    return buf.getvalue()
+
+
+def test_check_zip_bomb_file_matches_bytes_check(tmp_path, small_zip_limits):
+    from core.security_utils import UnsafeUploadError, check_zip_bomb_file
+    p = tmp_path / "x.docx"
+    p.write_bytes(_bomb())
+    with pytest.raises(UnsafeUploadError):
+        check_zip_bomb_file(str(p))
+    ok = tmp_path / "ok.pdf"
+    ok.write_bytes(b"%PDF-1.4 hello")
+    check_zip_bomb_file(str(ok))                    # non-zip: untouched
+    check_zip_bomb_file(str(tmp_path / "missing"))  # unreadable: the parser reports it
+
+
+def test_parsers_refuse_a_bomb_before_inflating(tmp_path, small_zip_limits):
+    from core.document_parser import DocumentParseError, parse_document, parse_document_units, validate_upload
+    from core.automation_studio import discovery
+    data = _bomb()
+    p = tmp_path / "fdd.docx"
+    p.write_bytes(data)
+    with pytest.raises(DocumentParseError, match="unsafe"):
+        parse_document(str(p))
+    with pytest.raises(DocumentParseError, match="unsafe"):
+        parse_document_units(str(p))
+    with pytest.raises(DocumentParseError, match="unsafe"):
+        validate_upload("fdd.docx", data)
+    with pytest.raises(ValueError, match="unsafe"):
+        discovery.extract_text("fdd.docx", data)
+
+
+def test_copilot_upload_rejects_bomb(env, monkeypatch, small_zip_limits):
+    calls = []
+    monkeypatch.setattr(app_module, "_ingest_client_doc_bg", lambda *a, **k: calls.append(a))
+
+    async def go():
+        u, h = await _user("analyst")
+        p = await create_project(u["id"], "P", "C", ["Payables"])
+        async with _client() as c:
+            return await c.post(f"/api/copilot/projects/{p['id']}/upload", headers=h,
+                                files={"file": ("fdd.docx", _bomb(), "application/octet-stream")})
+    r = asyncio.run(go())
+    assert r.status_code == 422 and "unsafe" in r.json()["detail"]
+    assert calls == []
+
+
+def test_batch_upload_skips_inner_bomb(env, monkeypatch, small_zip_limits):
+    calls = []
+    monkeypatch.setattr(app_module, "run_batch_job", lambda *a, **k: calls.append(a))
+    outer = io.BytesIO()
+    with zipfile.ZipFile(outer, "w", zipfile.ZIP_STORED) as z:
+        z.writestr("inner.docx", _bomb())
+
+    async def go():
+        _u, h = await _user("analyst")
+        async with _client() as c:
+            return await c.post("/batch/upload", headers=h,
+                                files={"file": ("b.zip", outer.getvalue(), "application/zip")},
+                                data={"api_key": "k", "provider": "anthropic"})
+    r = asyncio.run(go())
+    assert r.status_code == 422, r.text
+    assert "unsafe" in r.json()["detail"]
+    assert calls == []
+
+
+@pytest.mark.parametrize("path,name,extra", [
+    ("/kb/upload", "tc.xlsx", {"entry_type": "test_cases"}),
+    ("/kb/upload", "bp.docx", {"entry_type": "business_process"}),
+    ("/api/kb/smart-ingest", "doc.docx", {}),
+    ("/api/review-config", "cfg.xlsx", {"generate_tests": "false"}),
+])
+def test_kb_and_config_review_uploads_reject_bomb(env, small_zip_limits, path, name, extra):
+    async def go():
+        _u, h = await _user("super_admin")
+        async with _client() as c:
+            return await c.post(path, headers=h, data=extra,
+                                files={"file": (name, _bomb("xl/worksheets/sheet1.xml"), "application/octet-stream")})
+    r = asyncio.run(go())
+    assert r.status_code == 422, r.text
+    assert "unsafe" in r.json()["detail"]
+
+
+def test_studio_sources_rejects_bomb(env, small_zip_limits):
+    async def go():
+        u, h = await _user("super_admin")
+        p = await create_project(u["id"], "P", "C", ["Payables"])
+        async with _client() as c:
+            return await c.post(f"/api/studio/projects/{p['id']}/sources", headers=h,
+                                data={"title": "t", "kind": "OTHER"},
+                                files={"file": ("fdd.docx", _bomb(), "application/octet-stream")})
+    r = asyncio.run(go())
+    assert r.status_code == 422, r.text
+    assert "unsafe" in r.json()["detail"]
+
+
+# ── VAPT-025: unused /api/batch/upload removed; reads stop at the size cap ────
+
+def test_api_batch_upload_route_removed():
+    paths = {(getattr(r, "path", ""), m) for r in app.routes for m in (getattr(r, "methods", None) or ())}
+    assert ("/api/batch/upload", "POST") not in paths
+    assert ("/batch/upload", "POST") in paths
+
+
+def test_review_config_rejects_oversize_before_buffering(env, monkeypatch):
+    monkeypatch.setattr(app_module, "MAX_FILE_SIZE_MB", 1)
+    reads = []
+    from starlette.datastructures import UploadFile as _SUF
+    orig = _SUF.read
+
+    async def counting_read(self, size=-1):
+        reads.append(size)
+        return await orig(self, size)
+    monkeypatch.setattr(_SUF, "read", counting_read)
+
+    async def go():
+        _u, h = await _user("super_admin")
+        async with _client() as c:
+            return await c.post("/api/review-config", headers=h,
+                                files={"file": ("cfg.xlsx", b"PK\x03\x04" + b"x" * (3 * 1024 * 1024),
+                                                "application/octet-stream")})
+    r = asyncio.run(go())
+    assert r.status_code == 413
+    assert -1 not in reads                          # never an unbounded read()
