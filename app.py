@@ -2460,96 +2460,12 @@ app.add_middleware(
 )
 
 
-_VIDEO_BUNDLE_PREFIXES = ("/assets/videos/", "/marketing/oracle-ai-site/assets/videos/")
-
-
-def _is_video_bundle_path(path: str) -> bool:
-    """SEC-111: exact-prefix match for the 4 self-contained marketing-site
-    animation bundles. The previous `"/assets/videos/" in path` substring test
-    matched ANY path containing that string anywhere, including
-    "/app/assets/videos/x.html" (confirmed live, returns the SPA's catch-all
-    page) — handing the CSP's 'unsafe-eval'/blob: exemption and SAMEORIGIN
-    framing to a path the attacker chooses, not just the 4 real bundle files.
-    Also rejects a nested path under the prefix (no legitimate bundle is
-    nested), closing a theoretical traversal variant too."""
-    if not path.endswith(".html"):
-        return False
-    for prefix in _VIDEO_BUNDLE_PREFIXES:
-        if path.startswith(prefix) and "/" not in path[len(prefix):]:
-            return True
-    return False
-
-
-@app.middleware("http")
-async def add_security_headers(request: Request, call_next):
-    response = await call_next(request)
-    response.headers["X-Content-Type-Options"] = "nosniff"
-    if request.url.path.startswith("/auth/"):
-        # Sign-in / token / key responses must never be stored by a browser or proxy cache.
-        response.headers.setdefault("Cache-Control", "no-store")
-    # assets/videos/*.html (both at /assets/videos/... and the older
-    # /marketing/oracle-ai-site/assets/videos/... path) are self-contained
-    # animation bundles embedded via <iframe> inside the marketing site's
-    # own pages (product_tabs() in static/marketing/oracle-ai-site/pages.py).
-    # A blanket DENY blocks the browser from framing them at all, even
-    # same-origin -- SAMEORIGIN keeps every other route (and any
-    # cross-origin framing of these files) exactly as locked down as before.
-    if _is_video_bundle_path(request.url.path):
-        response.headers["X-Frame-Options"] = "SAMEORIGIN"
-    else:
-        response.headers["X-Frame-Options"] = "DENY"
-    response.headers["X-XSS-Protection"] = "1; mode=block"
-    response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
-    response.headers["Permissions-Policy"] = "geolocation=(), microphone=(), camera=()"
-    # CSP. 'unsafe-inline' for scripts is still required by the SPA's inline
-    # on*= handlers, so this does not stop inline script by itself; what it
-    # does stop is loading script from any other origin, and sending data out
-    # via fetch/XHR, images or forms to anywhere except the origins below
-    # (the only external ones the pages use: Google Fonts, plus infobeans.ai
-    # for the footer logo and the contact form). Swagger/ReDoc pull their UI
-    # from a CDN, so the API docs pages are left without a CSP.
-    if not request.url.path.startswith(("/api/docs", "/api/redoc")):
-        frame_ancestors = "'self'" if response.headers.get("X-Frame-Options") == "SAMEORIGIN" else "'none'"
-        # The assets/videos/*.html animation bundles (same files flagged above
-        # for X-Frame-Options) build their own React-based player by decoding
-        # an embedded payload into a blob: URL and loading it as a <script> —
-        # that's the whole point of a self-contained bundle with no external
-        # requests. A bare "script-src 'self'" blocks blob: script loads
-        # outright (confirmed live: every one silently failed with a CSP
-        # console error, leaving the player's custom element never defined
-        # and the iframe visibly blank) — scoped to just these bundle pages,
-        # never loosened for the rest of the site. Their JSX runtime also
-        # compiles JSX to JS at load time via `new Function(...)` (confirmed
-        # live, 2026-10-25: "EvalError: ... violates ... 'unsafe-eval' is not
-        # an allowed source"), so 'unsafe-eval' is required too — scoped the
-        # same way. Accepted risk, decided with the repo owner: these 4 pages
-        # are static, self-contained decorative animations with no user input
-        # or data, already isolated by SAMEORIGIN framing and their own CSP,
-        # and never loosened for the rest of the site.
-        is_video_bundle = _is_video_bundle_path(request.url.path)
-        script_src = (
-            "script-src 'self' 'unsafe-inline' 'unsafe-eval' blob:; " if is_video_bundle
-            else "script-src 'self' 'unsafe-inline'; "
-        )
-        response.headers["Content-Security-Policy"] = (
-            "default-src 'self'; "
-            + script_src +
-            "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
-            "font-src 'self' https://fonts.gstatic.com data:; "
-            "img-src 'self' data: blob: https://infobeans.ai; "
-            "media-src 'self' data: blob:; "
-            "connect-src 'self'; "
-            "frame-src 'self' blob:; "
-            "object-src 'none'; "
-            "base-uri 'self'; "
-            "form-action 'self' https://infobeans.ai; "
-            f"frame-ancestors {frame_ancestors}"
-        )
-    # HSTS only when the request actually arrived over HTTPS (directly or via
-    # a TLS-terminating proxy) — sending it on plain-HTTP localhost is useless.
-    if request.url.scheme == "https" or request.headers.get("x-forwarded-proto", "").lower() == "https":
-        response.headers["Strict-Transport-Security"] = "max-age=31536000; includeSubDomains"
-    return response
+# Security headers: core/security_headers.py's SecurityHeadersMiddleware, added
+# below as the OUTERMOST middleware (VAPT-033) so request-guard 401/413, cost-gate
+# 429 and unhandled 500 responses carry CSP / framing headers too.
+from core.security_headers import (  # noqa: E402
+    SecurityHeadersMiddleware, _VIDEO_BUNDLE_PREFIXES, _is_video_bundle_path,  # noqa: F401
+)
 
 
 # P0: Rate-limit + cost-gate middleware.
@@ -2656,6 +2572,8 @@ app.add_middleware(SelectiveGZipMiddleware, minimum_size=1024, compresslevel=5)
 
 from core.request_guard import RequestGuardMiddleware  # noqa: E402
 app.add_middleware(RequestGuardMiddleware)
+# Must stay the LAST add_middleware call: last added = outermost (VAPT-033).
+app.add_middleware(SecurityHeadersMiddleware)
 
 
 # ─── Health ───────────────────────────────────────────────────────────────────
@@ -13095,6 +13013,36 @@ async def serve_app(full_path: str = ""):
     return FileResponse(str(static_dir / "index.html"), media_type="text/html", headers=_NO_CACHE_HEADERS)
 
 
+# VAPT-018 (2026-11-10): build scripts and other source/config files that live
+# beside the served assets (static/marketing/oracle-ai-site/{pages,build_site,
+# build_variant_c}.py, vendor README.md, ...) were downloadable without login.
+# Neither the marketing routes nor the catch-all StaticFiles mount serve these
+# suffixes or dotfiles any more — a 404, as if the file were not there.
+_NON_SERVABLE_STATIC_SUFFIXES = frozenset({
+    ".py", ".pyc", ".pyo", ".md", ".sh", ".bash", ".zsh", ".ps1", ".bat",
+    ".sql", ".db", ".sqlite", ".sqlite3", ".env", ".key", ".pem", ".toml", ".cfg", ".ini",
+    ".yml", ".yaml", ".lock", ".log", ".bak", ".orig", ".swp",
+})
+
+
+def _is_non_servable_static(path: str) -> bool:
+    name = path.replace("\\", "/").rstrip("/").rsplit("/", 1)[-1].lower()
+    if not name:
+        return False
+    if name.startswith("."):
+        return True
+    return any(name.endswith(sfx) for sfx in _NON_SERVABLE_STATIC_SUFFIXES)
+
+
+class _SafeStaticFiles(StaticFiles):
+    """StaticFiles that refuses _NON_SERVABLE_STATIC_SUFFIXES and dotfiles."""
+
+    async def get_response(self, path: str, scope):
+        if _is_non_servable_static(path):
+            return Response(status_code=404)
+        return await super().get_response(path, scope)
+
+
 @app.get("/marketing/oracle-ai-site", include_in_schema=False)
 @app.get("/marketing/oracle-ai-site/{full_path:path}", include_in_schema=False)
 async def serve_oracle_ai_site(full_path: str = ""):
@@ -13131,7 +13079,7 @@ async def serve_oracle_ai_site(full_path: str = ""):
     if target != root and root not in target.parents:
         return Response(status_code=404)
 
-    if not target.exists() or not target.is_file():
+    if not target.exists() or not target.is_file() or _is_non_servable_static(str(target)):
         return Response(status_code=404)
 
     if target.suffix == ".html":
@@ -13179,7 +13127,7 @@ async def serve_event_26d_impact_assets(full_path: str):
 
 
 if static_dir.exists():
-    app.mount("/", StaticFiles(directory=str(static_dir), html=True), name="static")
+    app.mount("/", _SafeStaticFiles(directory=str(static_dir), html=True), name="static")
 
 
 # ─── Entry Point ──────────────────────────────────────────────────────────────
