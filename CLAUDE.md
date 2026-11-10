@@ -356,7 +356,13 @@ Rules to keep when touching auth, routes or the SPA. Tests: `tests/test_security
 - **Governance/GDPR follow-ups (2026-11-05, code-fixable items from `docs/REVIEW_2026-11-04.md`)** —
   `/api/project-config/test-data-catalog` (GET/POST/DELETE) is keyed by free-text `client_name` with no
   project_id column; it now requires the caller to be privileged or to own/be a member of a visible
-  project with that `client_name` (`app.py::_require_client_name_access`). KB `expires_at` (written at
+  project with that `client_name` (`app.py::_require_client_name_access`). **VAPT-009 (2026-11-10)**: that
+  alone let a stranger in by creating a same-named project, so a catalog is now bound to its creator and
+  the creator's org (sidecar `<name>.owner.json`, `core/project_config.py::get_test_data_catalog_owner`):
+  access = privileged, the creator, or a same-org user with a visible project of that `client_name`
+  (`app.py::_catalog_access_allowed`); a legacy catalog with no owner record is privileged-only. `/upload` and
+  `/enterprise/generate` set `params["test_data_catalog_allowed"]` with the same check and
+  `build_client_config(include_test_data_catalog=...)` skips the catalog otherwise. KB `expires_at` (written at
   save time per the P1 schema) is now honoured on read — `core/knowledge_base.py::_entry_expired()` gates
   both `_entry_in_scope` and `_entry_visible_to`; fails open on a missing/unparseable value so pre-field
   entries are unaffected. Deleting a KB entry (`KnowledgeBase.delete_entry`) now cascades to its

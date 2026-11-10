@@ -168,6 +168,7 @@ def build_client_config(
     module: str,
     context_block: str = "",
     custom_keywords: list[str] = None,
+    include_test_data_catalog: bool = False,
 ) -> ProjectConfig:
     """
     Build a ProjectConfig for a specific client + module combination.
@@ -188,7 +189,11 @@ def build_client_config(
         cfg.context_block = context_block
     if custom_keywords:
         cfg.custom_keywords = custom_keywords
-    if client_name:
+    # VAPT-009: fail closed — the catalog is loaded only when the caller passes
+    # include_test_data_catalog=True after checking that the
+    # requesting user is authorised for this client_name's catalog
+    # (app.py::_catalog_access_allowed); client_name alone is a free-text claim.
+    if client_name and include_test_data_catalog:
         catalog = load_test_data_catalog(client_name)
         if catalog:
             cfg.test_data_catalog = catalog
@@ -208,11 +213,48 @@ def _catalog_path(client_name: str) -> Path:
     return _CATALOG_DIR / f"{safe or 'default'}.json"
 
 
-def save_test_data_catalog(client_name: str, catalog: dict[str, list[str]]) -> None:
-    """Persist a client's reference-value catalog. Overwrites any existing one."""
+def _catalog_owner_path(client_name: str) -> Path:
+    return _catalog_path(client_name).with_suffix(".owner.json")
+
+
+def get_test_data_catalog_owner(client_name: str) -> Optional[dict]:
+    """VAPT-009: the ownership record written when the catalog was first
+    created — {"creator_user_id", "org_id", "client_name", "created_at"} — or
+    None (no catalog yet, or a legacy catalog saved before ownership existed).
+    Shares _catalog_path's storage key, so names that normalise to the same
+    file share one owner record (a collision cannot bypass ownership)."""
+    path = _catalog_owner_path(client_name)
+    if not path.exists():
+        return None
+    try:
+        data = json.loads(path.read_text())
+        return data if isinstance(data, dict) else None
+    except Exception as e:
+        logger.warning("Unreadable test data catalog owner record for '%s': %s", client_name, e)
+        return {"creator_user_id": None, "org_id": None, "unreadable": True}   # fail closed
+
+
+def test_data_catalog_exists(client_name: str) -> bool:
+    return _catalog_path(client_name).exists()
+
+
+def save_test_data_catalog(client_name: str, catalog: dict[str, list[str]],
+                           owner: Optional[dict] = None) -> None:
+    """Persist a client's reference-value catalog. Overwrites any existing one.
+
+    `owner` ({"creator_user_id", "org_id"}) is recorded only when no ownership
+    record exists yet, i.e. on first creation; later writes never change it."""
     if not client_name.strip():
         raise ValueError("client_name is required to save a test data catalog")
     _CATALOG_DIR.mkdir(parents=True, exist_ok=True)
+    if owner is not None and get_test_data_catalog_owner(client_name) is None:
+        from datetime import datetime, timezone
+        _catalog_owner_path(client_name).write_text(json.dumps({
+            "creator_user_id": owner.get("creator_user_id"),
+            "org_id": owner.get("org_id"),
+            "client_name": client_name.strip(),
+            "created_at": datetime.now(timezone.utc).isoformat(),
+        }, indent=2))
     clean = {
         str(field).strip(): [str(v).strip() for v in values if str(v).strip()]
         for field, values in (catalog or {}).items()
@@ -236,6 +278,9 @@ def load_test_data_catalog(client_name: str) -> dict[str, list[str]]:
 
 def delete_test_data_catalog(client_name: str) -> bool:
     path = _catalog_path(client_name)
+    owner_path = _catalog_owner_path(client_name)
+    if owner_path.exists():
+        owner_path.unlink()
     if path.exists():
         path.unlink()
         return True

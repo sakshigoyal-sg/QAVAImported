@@ -832,6 +832,7 @@ async def run_generation_job(job_id: str, file_path: str, params: dict, user_id:
             client_name=client_name,
             module=detected_module_for_cfg,
             context_block=project_context,
+            include_test_data_catalog=bool(params.get("test_data_catalog_allowed")),   # VAPT-009
         )
 
         # ── Step 4: Extract requirements ──
@@ -3030,6 +3031,9 @@ async def upload_document(
         "notify_webhook": webhook,
         "user_id": current_user["id"],
         "client_name": client_name.strip(),
+        # VAPT-009: the job loads this client_name's test-data catalog only if
+        # the caller may read it (run_generation_job fails closed without it).
+        "test_data_catalog_allowed": await _catalog_access_allowed(current_user, client_name),
         "project_context": project_context.strip(),
         # G1-1 Step 1 — lets core/test_generator.py's KB match engine scope
         # few-shot retrieval to this project instead of seeing every tenant's
@@ -3328,6 +3332,7 @@ async def enterprise_generate(
         "oracle_release": oracle_release,
         "module": module,
         "client_name": client_name.strip(),
+        "test_data_catalog_allowed": await _catalog_access_allowed(current_user, client_name),   # VAPT-009
         "project_context": project_context.strip(),
         "original_filename": file.filename,
         "user_id": current_user["id"],
@@ -5305,19 +5310,47 @@ async def test_oci_connection(body: OCITestRequest, current_user: dict = Depends
 # placeholders like "ABC Corp". Stored per client_name, auto-loaded by
 # build_client_config() wherever test generation already resolves a project config.
 
-async def _require_client_name_access(current_user: dict, client_name: str) -> None:
-    """The catalog is keyed by the free-text client_name alone, with no
-    project_id column to scope on - previously ANY signed-in user could
-    read/write/delete ANY other tenant's reference-value catalog just by
-    knowing (or guessing) its client_name string. Require that the caller
-    is privileged, or owns/is a member of at least one visible project
-    using that client_name."""
+async def _catalog_access_allowed(current_user: dict, client_name: str) -> bool:
+    """VAPT-009: who may read/write/delete (or have a job load) the test-data
+    catalog for a free-text client_name.
+
+    The catalog is keyed by client_name alone, and any user may create a
+    project carrying any client_name, so "has a visible project with that
+    client_name" (the 2026-11-05 rule) let a stranger in by creating a
+    same-named project. The catalog is now bound to the user who first created
+    it and that user's organization (sidecar ownership record,
+    core/project_config.py::get_test_data_catalog_owner). Allowed:
+      (a) privileged users (core/rbac.py::is_privileged_user);
+      (b) the catalog's creator;
+      (c) a user in the creator's organization who also has a visible project
+          with exactly this client_name.
+    No ownership record yet: a NEW catalog may be created (and an empty one
+    read/deleted) by anyone with a visible project of that client_name, who
+    becomes its owner. A legacy catalog file with no ownership record is
+    privileged-only until an admin re-saves it (fail closed — the first
+    non-privileged writer must not be able to claim it)."""
+    from core.project_config import get_test_data_catalog_owner, test_data_catalog_exists
     if is_privileged_user(current_user):
-        return
+        return True
+    client_name = (client_name or "").strip()
+    if not client_name:
+        return False
+    owner = get_test_data_catalog_owner(client_name)
+    if owner is not None:
+        if owner.get("creator_user_id") is not None and owner.get("creator_user_id") == current_user.get("id"):
+            return True
+        org_id = owner.get("org_id")
+        if org_id is None or org_id != current_user.get("org_id"):
+            return False
+    elif test_data_catalog_exists(client_name):
+        return False
     projects = await _db.get_visible_projects(current_user)
-    if any((p.get("client_name") or "") == client_name for p in projects):
-        return
-    raise HTTPException(status_code=404, detail="No accessible project found for this client_name.")
+    return any((p.get("client_name") or "").strip() == client_name for p in projects)
+
+
+async def _require_client_name_access(current_user: dict, client_name: str) -> None:
+    if not await _catalog_access_allowed(current_user, client_name):
+        raise HTTPException(status_code=404, detail="No accessible project found for this client_name.")
 
 
 @app.get("/api/project-config/test-data-catalog")
@@ -5344,7 +5377,9 @@ async def set_test_data_catalog(body: dict, current_user: dict = Depends(get_cur
         raise HTTPException(422, "catalog must be an object of {field_name: [values]}")
     await _require_client_name_access(current_user, client_name)
     try:
-        save_test_data_catalog(client_name, catalog)
+        # First creation records the owner (VAPT-009); later saves keep it.
+        save_test_data_catalog(client_name, catalog, owner={
+            "creator_user_id": current_user.get("id"), "org_id": current_user.get("org_id")})
     except Exception as e:
         raise _server_error(400, 'Could not save the test data catalog.')
     return {"success": True, "client_name": client_name,
