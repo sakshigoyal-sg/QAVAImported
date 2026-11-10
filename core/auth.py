@@ -108,6 +108,13 @@ _401 = HTTPException(
 )
 
 
+def _safe_int(v) -> int:
+    try:
+        return int(v)
+    except (TypeError, ValueError):
+        return 0
+
+
 async def get_current_user(
     request: Request,
     credentials: Optional[HTTPAuthorizationCredentials] = Depends(bearer_scheme),
@@ -135,26 +142,35 @@ async def get_current_user(
     if not token:
         raise _401
 
+    def _reject(reason: str, user_id: int = 0):
+        # VAPT-027: a presented-but-rejected token is a security event. The token
+        # itself is never logged — only the reason, route, IP and subject id.
+        from core.audit import AuditEvent
+        from core.security_events import log_security_event
+        log_security_event("token_rejected", request, audit_event=AuditEvent.TOKEN_REJECTED,
+                           user_id=user_id, detail=reason)
+        return _401
+
     payload = _decode_token(token)
     if not payload:
-        raise _401
+        raise _reject("invalid_or_expired")
 
     is_download = payload.get("scope") == SCOPE_DOWNLOAD
     if from_query and (not is_download or request.method != "GET"):
-        raise _401
+        raise _reject("session_token_in_url" if not is_download else "download_token_non_get")
     if is_download and not from_query:
-        raise _401  # download tokens are not general-purpose session tokens
+        raise _reject("download_token_as_bearer")
 
     if await is_token_revoked(payload.get("jti")):
-        raise _401
+        raise _reject("revoked", _safe_int(payload.get("sub")))
 
     try:
         user_id = int(payload["sub"])
     except (KeyError, ValueError):
-        raise _401
+        raise _reject("bad_subject")
 
     user = await get_user_by_id(user_id)
     if not user:
-        raise _401
+        raise _reject("unknown_subject", user_id)
 
     return user

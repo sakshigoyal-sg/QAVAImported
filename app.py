@@ -2771,7 +2771,13 @@ async def auth_login(req: LoginRequest, request: Request):
     from core.event_catalogue import client_ip, trusted_proxy_networks
     ip = client_ip(request.client.host if request.client else None,
                     request.headers.get("x-forwarded-for"), trusted_proxy_networks())
+    from core.audit import AuditEvent as _AE
+    from core.security_events import log_security_event
     if not _check_login_ip_rate_limit(ip):
+        # VAPT-027: throttling, lockouts and failed sign-ins are security events
+        # (WARNING line on qava.security + audit row). Never the password.
+        log_security_event("login_throttled", request, audit_event=_AE.LOGIN_THROTTLED,
+                           email=req.email, detail=f"limit={_LOGIN_IP_RATE_LIMIT_PER_MIN}/min")
         raise HTTPException(429, f"Too many login attempts from this address. "
                                  f"Limit is {_LOGIN_IP_RATE_LIMIT_PER_MIN} per minute; please wait.")
     # 3 failed attempts → 24-hour lock (core/auth_store.py). A locked account is
@@ -2781,6 +2787,8 @@ async def auth_login(req: LoginRequest, request: Request):
     # the "not locked yet" check and each get a free password verification.
     attempt = await _auth_store.reserve_login_attempt(req.email)
     if not attempt["allowed"]:
+        log_security_event("login_locked_attempt", request, audit_event=_AE.LOGIN_LOCKED_ATTEMPT,
+                           email=req.email, detail="account locked")
         raise HTTPException(423, _lockout_message(attempt["locked_until"]))
     user = await _db.get_user_by_email(req.email)
     # verify_password is CPU-bound — run off the event loop. An unknown email
@@ -2792,10 +2800,13 @@ async def auth_login(req: LoginRequest, request: Request):
         pw_ok = False
     if not pw_ok:
         state = attempt  # already counted by reserve_login_attempt()
-        from core.audit import audit_log, AuditEvent
-        audit_log(AuditEvent.LOGIN_FAILED, user_id=(user or {}).get("id") or 0,
-                  metadata={"email": req.email, "locked": state["locked"]})
+        _uid = (user or {}).get("id") or 0
+        log_security_event("login_failed", request, audit_event=_AE.LOGIN_FAILED, user_id=_uid,
+                           email=req.email, detail="bad credentials",
+                           extra={"locked": state["locked"], "known_account": bool(user)})
         if state["locked"]:
+            log_security_event("account_locked", request, audit_event=_AE.ACCOUNT_LOCKED, user_id=_uid,
+                               email=req.email, detail="failed-attempt threshold reached; locked 24h")
             raise HTTPException(423, _lockout_message(state["locked_until"]))
         n = state["remaining"]
         raise HTTPException(401, f"Invalid email or password. {n} attempt{'s' if n != 1 else ''} "

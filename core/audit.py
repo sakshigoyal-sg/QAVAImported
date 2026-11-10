@@ -47,6 +47,11 @@ class AuditEvent(str, Enum):
     LOGOUT           = "logout"
     LOGIN_FAILED     = "login_failed"
     PERMISSION_DENIED = "permission_denied"
+    # VAPT-027 (2026-11-10): security events, written by core/security_events.py
+    ACCOUNT_LOCKED       = "account_locked"        # this failed attempt triggered the 24h lock
+    LOGIN_LOCKED_ATTEMPT = "login_locked_attempt"  # sign-in tried on an already-locked account
+    LOGIN_THROTTLED      = "login_throttled"       # per-IP /auth/login ceiling hit
+    TOKEN_REJECTED       = "token_rejected"        # invalid / expired / revoked / misused bearer token
     # Jobs
     JOB_START        = "job_start"
     JOB_COMPLETE     = "job_complete"
