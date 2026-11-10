@@ -3285,13 +3285,13 @@ async function loadHistory() {
       if (isComplete && job.stats) {
         const s = job.stats;
         if (job.job_type === 'test_generation') {
-          statsHtml = `<div class="history-stats"><span>${s.test_cases_count || 0} test cases</span><span>${s.scenarios_count || 0} scenarios</span><span>${s.requirements_covered || 0} req. covered</span></div>`;
+          statsHtml = `<div class="history-stats"><span>${escapeHtml(String(s.test_cases_count || 0))} test cases</span><span>${escapeHtml(String(s.scenarios_count || 0))} scenarios</span><span>${escapeHtml(String(s.requirements_covered || 0))} req. covered</span></div>`;
         } else if (job.job_type === 'video_analysis') {
-          statsHtml = `<div class="history-stats"><span>${s.steps_count || 0} steps</span><span>${s.frames_analyzed || 0} frames</span><span>${s.oracle_module || ''}</span></div>`;
+          statsHtml = `<div class="history-stats"><span>${escapeHtml(String(s.steps_count || 0))} steps</span><span>${escapeHtml(String(s.frames_analyzed || 0))} frames</span><span>${escapeHtml(String(s.oracle_module || ''))}</span></div>`;
         } else if (job.job_type === 'fdd_generation') {
-          statsHtml = `<div class="history-stats"><span>${s.functional_requirements_count || 0} requirements</span><span>${s.business_processes_count || 0} processes</span><span>${s.test_cases_count || 0} test cases</span></div>`;
+          statsHtml = `<div class="history-stats"><span>${escapeHtml(String(s.functional_requirements_count || 0))} requirements</span><span>${escapeHtml(String(s.business_processes_count || 0))} processes</span><span>${escapeHtml(String(s.test_cases_count || 0))} test cases</span></div>`;
         } else if (job.job_type === 'impact_analysis') {
-          statsHtml = `<div class="history-stats"><span>${s.total_impacted_modules || 0} modules</span><span>${s.high_severity_count || 0} high severity</span><span>Risk: ${s.overall_risk || '?'}</span></div>`;
+          statsHtml = `<div class="history-stats"><span>${escapeHtml(String(s.total_impacted_modules || 0))} modules</span><span>${escapeHtml(String(s.high_severity_count || 0))} high severity</span><span>Risk: ${escapeHtml(String(s.overall_risk || '?'))}</span></div>`;
         }
       }
 
@@ -5314,7 +5314,7 @@ function ngShowTestResult(data) {
   const module = stats.module || stats.detected_module || '—';
   const dlLink = data.job_id ? `<a class="ng-dl-inline" href="#" data-dl="/download/${data.job_id}?format=excel">&#8659; Download</a>` : '';
   const statsEl = document.getElementById('ng-tests-stats');
-  if (statsEl) statsEl.innerHTML = `<div class="ng-stat-row"><span class="ng-stat-item"><strong>${ngTestCaseCount || '—'}</strong> test cases</span><span class="ng-stat-dot">·</span><span class="ng-stat-item">Module: <strong>${module}</strong></span><span class="ng-stat-dot">·</span><span class="ng-stat-item">${elapsed}s</span>${dlLink ? '<span class="ng-stat-dot">·</span>' + dlLink : ''}</div>`;
+  if (statsEl) statsEl.innerHTML = `<div class="ng-stat-row"><span class="ng-stat-item"><strong>${escapeHtml(String(ngTestCaseCount || '—'))}</strong> test cases</span><span class="ng-stat-dot">·</span><span class="ng-stat-item">Module: <strong>${escapeHtml(String(module || '—'))}</strong></span><span class="ng-stat-dot">·</span><span class="ng-stat-item">${elapsed}s</span>${dlLink ? '<span class="ng-stat-dot">·</span>' + dlLink : ''}</div>`;
   const bodyEl = document.getElementById('ng-tests-body');
   const summary = stats.executive_summary || stats.summary || '';
   if (bodyEl) {

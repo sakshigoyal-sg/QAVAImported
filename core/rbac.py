@@ -14,7 +14,7 @@ Legacy "user" role maps to analyst permissions for backward compatibility.
 from enum import Enum
 from typing import Set
 
-from fastapi import Depends, HTTPException, status
+from fastapi import Depends, HTTPException, Request, status
 
 
 class Permission(str, Enum):
@@ -27,7 +27,7 @@ class Permission(str, Enum):
     VIEW_AUDIT        = "view_audit"
     MANAGE_USERS      = "manage_users"
     MANAGE_PLUGINS    = "manage_plugins"
-    MANAGE_INGESTION  = "manage_ingestion"  # trigger/view ingestion runs, view ingested sources
+    MANAGE_INGESTION  = "manage_ingestion"  # tenant-scoped KB governance views (quarantine, eligibility audit/health). VAPT-012: platform-global ingestion triggers/logs/sources and OTM library register/rollback are require_super_admin(), not this
     APPROVE_AUTOMATION = "approve_automation"  # map generated steps into the executable-step vocabulary (Phase 4)
     EXECUTE_AUTOMATION = "execute_automation"  # trigger a real automated run against Oracle Fusion (Phase 4)
     PLAN_CONFIG_CHANGE    = "plan_config_change"     # draft/propose a Fusion configuration change (config platform)
@@ -90,12 +90,22 @@ def is_privileged_user(user: dict) -> bool:
     return bool(email) and email in {a["email"].lower() for a in CORE_ACCOUNTS}
 
 
+def _log_denial(request, user: dict, gate: str) -> None:
+    """VAPT-027: every RBAC 403 is a security event (WARNING line + audit row)."""
+    from core.audit import AuditEvent
+    from core.security_events import log_security_event
+    log_security_event("permission_denied", request, audit_event=AuditEvent.PERMISSION_DENIED,
+                       user_id=(user or {}).get("id") or 0, email=(user or {}).get("email") or "",
+                       detail=gate, extra={"role": (user or {}).get("role", "user")})
+
+
 def require_privileged():
     """FastAPI dependency: 403 unless is_privileged_user()."""
     from core.auth import get_current_user
 
-    async def _dep(user: dict = Depends(get_current_user)) -> dict:
+    async def _dep(request: Request, user: dict = Depends(get_current_user)) -> dict:
         if not is_privileged_user(user):
+            _log_denial(request, user, "require_privileged")
             raise HTTPException(
                 status_code=status.HTTP_403_FORBIDDEN,
                 detail="This action is restricted to platform administrators.",
@@ -122,8 +132,9 @@ def require_super_admin():
     curation); they must not hold these."""
     from core.auth import get_current_user
 
-    async def _dep(user: dict = Depends(get_current_user)) -> dict:
+    async def _dep(request: Request, user: dict = Depends(get_current_user)) -> dict:
         if not is_super_admin(user):
+            _log_denial(request, user, "require_super_admin")
             raise HTTPException(
                 status_code=status.HTTP_403_FORBIDDEN,
                 detail="This action is restricted to super administrators.",
@@ -142,8 +153,9 @@ def require_permission(permission: Permission):
     """
     from core.auth import get_current_user  # deferred — avoids startup circular import
 
-    async def _dep(user: dict = Depends(get_current_user)) -> dict:
+    async def _dep(request: Request, user: dict = Depends(get_current_user)) -> dict:
         if not has_permission(user, permission):
+            _log_denial(request, user, f"require_permission:{permission.value}")
             raise HTTPException(
                 status_code=status.HTTP_403_FORBIDDEN,
                 detail=f"Insufficient permissions — '{permission.value}' required for your role '{user.get('role', 'user')}'",

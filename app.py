@@ -43,6 +43,14 @@ import core.database as _db
 from core.auth import get_current_user, hash_password, verify_password, create_access_token, burn_password_check
 import core.auth_store as _auth_store
 from core.rbac import Permission, require_permission, require_privileged, is_privileged_user, require_super_admin, is_super_admin
+
+# VAPT-013 (2026-11-10): the viewer role is read-only. Every route that starts an
+# LLM job / spends the shared provider budget, and project creation (owning a
+# project opens owner-only job routes), requires CREATE_JOB — analyst,
+# project_admin, org_admin, super_admin and the legacy "user" role hold it.
+# Attached via the decorator's dependencies=[...] so FastAPI reuses the cached
+# get_current_user result. tests/test_vapt_batch2_roles_config.py pins the set.
+_REQUIRE_CREATE_JOB = Depends(require_permission(Permission.CREATE_JOB))
 from core.scope_context import ScopeDeniedError, resolve_scope, visible_project_ids
 from core.excel_safety import harden_workbook
 from core.settings import settings
@@ -2461,96 +2469,12 @@ app.add_middleware(
 )
 
 
-_VIDEO_BUNDLE_PREFIXES = ("/assets/videos/", "/marketing/oracle-ai-site/assets/videos/")
-
-
-def _is_video_bundle_path(path: str) -> bool:
-    """SEC-111: exact-prefix match for the 4 self-contained marketing-site
-    animation bundles. The previous `"/assets/videos/" in path` substring test
-    matched ANY path containing that string anywhere, including
-    "/app/assets/videos/x.html" (confirmed live, returns the SPA's catch-all
-    page) — handing the CSP's 'unsafe-eval'/blob: exemption and SAMEORIGIN
-    framing to a path the attacker chooses, not just the 4 real bundle files.
-    Also rejects a nested path under the prefix (no legitimate bundle is
-    nested), closing a theoretical traversal variant too."""
-    if not path.endswith(".html"):
-        return False
-    for prefix in _VIDEO_BUNDLE_PREFIXES:
-        if path.startswith(prefix) and "/" not in path[len(prefix):]:
-            return True
-    return False
-
-
-@app.middleware("http")
-async def add_security_headers(request: Request, call_next):
-    response = await call_next(request)
-    response.headers["X-Content-Type-Options"] = "nosniff"
-    if request.url.path.startswith("/auth/"):
-        # Sign-in / token / key responses must never be stored by a browser or proxy cache.
-        response.headers.setdefault("Cache-Control", "no-store")
-    # assets/videos/*.html (both at /assets/videos/... and the older
-    # /marketing/oracle-ai-site/assets/videos/... path) are self-contained
-    # animation bundles embedded via <iframe> inside the marketing site's
-    # own pages (product_tabs() in static/marketing/oracle-ai-site/pages.py).
-    # A blanket DENY blocks the browser from framing them at all, even
-    # same-origin -- SAMEORIGIN keeps every other route (and any
-    # cross-origin framing of these files) exactly as locked down as before.
-    if _is_video_bundle_path(request.url.path):
-        response.headers["X-Frame-Options"] = "SAMEORIGIN"
-    else:
-        response.headers["X-Frame-Options"] = "DENY"
-    response.headers["X-XSS-Protection"] = "1; mode=block"
-    response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
-    response.headers["Permissions-Policy"] = "geolocation=(), microphone=(), camera=()"
-    # CSP. 'unsafe-inline' for scripts is still required by the SPA's inline
-    # on*= handlers, so this does not stop inline script by itself; what it
-    # does stop is loading script from any other origin, and sending data out
-    # via fetch/XHR, images or forms to anywhere except the origins below
-    # (the only external ones the pages use: Google Fonts, plus infobeans.ai
-    # for the footer logo and the contact form). Swagger/ReDoc pull their UI
-    # from a CDN, so the API docs pages are left without a CSP.
-    if not request.url.path.startswith(("/api/docs", "/api/redoc")):
-        frame_ancestors = "'self'" if response.headers.get("X-Frame-Options") == "SAMEORIGIN" else "'none'"
-        # The assets/videos/*.html animation bundles (same files flagged above
-        # for X-Frame-Options) build their own React-based player by decoding
-        # an embedded payload into a blob: URL and loading it as a <script> —
-        # that's the whole point of a self-contained bundle with no external
-        # requests. A bare "script-src 'self'" blocks blob: script loads
-        # outright (confirmed live: every one silently failed with a CSP
-        # console error, leaving the player's custom element never defined
-        # and the iframe visibly blank) — scoped to just these bundle pages,
-        # never loosened for the rest of the site. Their JSX runtime also
-        # compiles JSX to JS at load time via `new Function(...)` (confirmed
-        # live, 2026-10-25: "EvalError: ... violates ... 'unsafe-eval' is not
-        # an allowed source"), so 'unsafe-eval' is required too — scoped the
-        # same way. Accepted risk, decided with the repo owner: these 4 pages
-        # are static, self-contained decorative animations with no user input
-        # or data, already isolated by SAMEORIGIN framing and their own CSP,
-        # and never loosened for the rest of the site.
-        is_video_bundle = _is_video_bundle_path(request.url.path)
-        script_src = (
-            "script-src 'self' 'unsafe-inline' 'unsafe-eval' blob:; " if is_video_bundle
-            else "script-src 'self' 'unsafe-inline'; "
-        )
-        response.headers["Content-Security-Policy"] = (
-            "default-src 'self'; "
-            + script_src +
-            "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
-            "font-src 'self' https://fonts.gstatic.com data:; "
-            "img-src 'self' data: blob: https://infobeans.ai; "
-            "media-src 'self' data: blob:; "
-            "connect-src 'self'; "
-            "frame-src 'self' blob:; "
-            "object-src 'none'; "
-            "base-uri 'self'; "
-            "form-action 'self' https://infobeans.ai; "
-            f"frame-ancestors {frame_ancestors}"
-        )
-    # HSTS only when the request actually arrived over HTTPS (directly or via
-    # a TLS-terminating proxy) — sending it on plain-HTTP localhost is useless.
-    if request.url.scheme == "https" or request.headers.get("x-forwarded-proto", "").lower() == "https":
-        response.headers["Strict-Transport-Security"] = "max-age=31536000; includeSubDomains"
-    return response
+# Security headers: core/security_headers.py's SecurityHeadersMiddleware, added
+# below as the OUTERMOST middleware (VAPT-033) so request-guard 401/413, cost-gate
+# 429 and unhandled 500 responses carry CSP / framing headers too.
+from core.security_headers import (  # noqa: E402
+    SecurityHeadersMiddleware, _VIDEO_BUNDLE_PREFIXES, _is_video_bundle_path,  # noqa: F401
+)
 
 
 # P0: Rate-limit + cost-gate middleware.
@@ -2657,6 +2581,8 @@ app.add_middleware(SelectiveGZipMiddleware, minimum_size=1024, compresslevel=5)
 
 from core.request_guard import RequestGuardMiddleware  # noqa: E402
 app.add_middleware(RequestGuardMiddleware)
+# Must stay the LAST add_middleware call: last added = outermost (VAPT-033).
+app.add_middleware(SecurityHeadersMiddleware)
 
 
 # ─── Health ───────────────────────────────────────────────────────────────────
@@ -2672,10 +2598,23 @@ async def health():
     in this file uses. A basic infra check doesn't need that detail anyway:
     lifespan() already refuses to boot the process at all (see below) if
     enforcement is on for an unready scope, so a 200 here already implies
-    eligibility was fine at startup."""
+    eligibility was fine at startup.
+
+    VAPT-017 (2026-11-10): liveness only. The provider list, accepted upload
+    formats and a (stale) version string were fingerprinting data for any
+    anonymous caller; they now live behind GET /api/admin/platform-info
+    (super_admin). Every consumer (scripts/ops_healthcheck.py,
+    agent/portal_client.py, orchestration/workflow_loader.py) reads only
+    the HTTP status / "status" field."""
+    return {"status": "ok"}
+
+
+@app.get("/api/admin/platform-info")
+async def admin_platform_info(current_user: dict = Depends(require_super_admin())):
+    """Super-admin-only: the platform detail GET /health used to disclose to
+    anonymous callers (VAPT-017). Used by the Platform Settings page to list
+    the configurable LLM providers."""
     return {
-        "status": "ok",
-        "version": "1.3.0",
         "current_release": CURRENT_RELEASE,
         "supported_providers": list(ALLOWED_PROVIDERS),
         "supported_formats": list(ALLOWED_EXTENSIONS),
@@ -2728,7 +2667,7 @@ class WorkflowRunRequest(BaseModel):
     workflow: str
     context: dict = Field(default_factory=dict)
 
-@app.post("/api/v1/workflows/run")
+@app.post("/api/v1/workflows/run", dependencies=[_REQUIRE_CREATE_JOB])
 async def run_workflow(req: WorkflowRunRequest, _user=Depends(get_current_user)):
     """Execute a named workflow. Existing APIs unchanged. Auth required."""
     # G1-1 Step 2 — req.context is a fully client-supplied dict merged
@@ -2841,7 +2780,13 @@ async def auth_login(req: LoginRequest, request: Request):
     from core.event_catalogue import client_ip, trusted_proxy_networks
     ip = client_ip(request.client.host if request.client else None,
                     request.headers.get("x-forwarded-for"), trusted_proxy_networks())
+    from core.audit import AuditEvent as _AE
+    from core.security_events import log_security_event
     if not _check_login_ip_rate_limit(ip):
+        # VAPT-027: throttling, lockouts and failed sign-ins are security events
+        # (WARNING line on qava.security + audit row). Never the password.
+        log_security_event("login_throttled", request, audit_event=_AE.LOGIN_THROTTLED,
+                           email=req.email, detail=f"limit={_LOGIN_IP_RATE_LIMIT_PER_MIN}/min")
         raise HTTPException(429, f"Too many login attempts from this address. "
                                  f"Limit is {_LOGIN_IP_RATE_LIMIT_PER_MIN} per minute; please wait.")
     # 3 failed attempts → 24-hour lock (core/auth_store.py). A locked account is
@@ -2851,6 +2796,8 @@ async def auth_login(req: LoginRequest, request: Request):
     # the "not locked yet" check and each get a free password verification.
     attempt = await _auth_store.reserve_login_attempt(req.email)
     if not attempt["allowed"]:
+        log_security_event("login_locked_attempt", request, audit_event=_AE.LOGIN_LOCKED_ATTEMPT,
+                           email=req.email, detail="account locked")
         raise HTTPException(423, _lockout_message(attempt["locked_until"]))
     user = await _db.get_user_by_email(req.email)
     # verify_password is CPU-bound — run off the event loop. An unknown email
@@ -2862,10 +2809,13 @@ async def auth_login(req: LoginRequest, request: Request):
         pw_ok = False
     if not pw_ok:
         state = attempt  # already counted by reserve_login_attempt()
-        from core.audit import audit_log, AuditEvent
-        audit_log(AuditEvent.LOGIN_FAILED, user_id=(user or {}).get("id") or 0,
-                  metadata={"email": req.email, "locked": state["locked"]})
+        _uid = (user or {}).get("id") or 0
+        log_security_event("login_failed", request, audit_event=_AE.LOGIN_FAILED, user_id=_uid,
+                           email=req.email, detail="bad credentials",
+                           extra={"locked": state["locked"], "known_account": bool(user)})
         if state["locked"]:
+            log_security_event("account_locked", request, audit_event=_AE.ACCOUNT_LOCKED, user_id=_uid,
+                               email=req.email, detail="failed-attempt threshold reached; locked 24h")
             raise HTTPException(423, _lockout_message(state["locked_until"]))
         n = state["remaining"]
         raise HTTPException(401, f"Invalid email or password. {n} attempt{'s' if n != 1 else ''} "
@@ -2976,7 +2926,7 @@ async def auth_download_token(current_user: dict = Depends(get_current_user)):
 
 # ─── Test Generation ──────────────────────────────────────────────────────────
 
-@app.post("/upload")
+@app.post("/upload", dependencies=[_REQUIRE_CREATE_JOB])
 async def upload_document(
     background_tasks: BackgroundTasks,
     file: UploadFile = File(...),
@@ -3067,7 +3017,7 @@ async def upload_document(
 
 # ─── Impact Analysis ──────────────────────────────────────────────────────────
 
-@app.post("/impact/analyze")
+@app.post("/impact/analyze", dependencies=[_REQUIRE_CREATE_JOB])
 async def analyze_impact(
     background_tasks: BackgroundTasks,
     provider: str = Form(default="anthropic"),
@@ -3228,7 +3178,7 @@ async def analyze_impact(
 
 # ─── Video Test Capture ───────────────────────────────────────────────────────
 
-@app.post("/video/upload")
+@app.post("/video/upload", dependencies=[_REQUIRE_CREATE_JOB])
 async def upload_video(
     background_tasks: BackgroundTasks,
     file: UploadFile = File(...),
@@ -3302,7 +3252,7 @@ async def enterprise_status(current_user: dict = Depends(get_current_user)):
     }
 
 
-@app.post("/enterprise/generate")
+@app.post("/enterprise/generate", dependencies=[_REQUIRE_CREATE_JOB])
 async def enterprise_generate(
     background_tasks: BackgroundTasks,
     file: UploadFile = File(...),
@@ -3363,7 +3313,7 @@ async def enterprise_generate(
     return JSONResponse(status_code=202, content={"job_id": job_id, "status": "queued", "message": "Enterprise generation started."})
 
 
-@app.post("/enterprise/impact")
+@app.post("/enterprise/impact", dependencies=[_REQUIRE_CREATE_JOB])
 async def enterprise_impact(
     background_tasks: BackgroundTasks,
     oracle_release: str = Form(default=CURRENT_RELEASE),
@@ -3482,7 +3432,7 @@ async def enterprise_impact(
     return JSONResponse(status_code=202, content={"job_id": job_id, "status": "queued", "message": "Enterprise impact analysis started."})
 
 
-@app.post("/enterprise/video")
+@app.post("/enterprise/video", dependencies=[_REQUIRE_CREATE_JOB])
 async def enterprise_video(
     background_tasks: BackgroundTasks,
     file: UploadFile = File(...),
@@ -3530,7 +3480,7 @@ async def enterprise_video(
 
 # ─── FDD Generation ───────────────────────────────────────────────────────────
 
-@app.post("/fdd/generate")
+@app.post("/fdd/generate", dependencies=[_REQUIRE_CREATE_JOB])
 async def fdd_generate(
     background_tasks: BackgroundTasks,
     files: list[UploadFile] = File(...),
@@ -3597,7 +3547,7 @@ async def fdd_generate(
     })
 
 
-@app.post("/enterprise/fdd/generate")
+@app.post("/enterprise/fdd/generate", dependencies=[_REQUIRE_CREATE_JOB])
 async def enterprise_fdd_generate(
     background_tasks: BackgroundTasks,
     files: list[UploadFile] = File(...),
@@ -3796,7 +3746,7 @@ async def cancel_job(job_id: str, current_user: dict = Depends(get_current_user)
     return JSONResponse({"cancelled": True})
 
 
-@app.post("/api/jobs/{job_id}/retry-failed")
+@app.post("/api/jobs/{job_id}/retry-failed", dependencies=[_REQUIRE_CREATE_JOB])
 async def retry_failed_chunks(
     job_id: str,
     background_tasks: BackgroundTasks,
@@ -4029,7 +3979,7 @@ async def get_process_map(job_id: str, current_user: dict = Depends(get_current_
     return await asyncio.to_thread(_load)
 
 
-@app.post("/api/jobs/{job_id}/process-map/generate")
+@app.post("/api/jobs/{job_id}/process-map/generate", dependencies=[_REQUIRE_CREATE_JOB])
 async def generate_from_process_map(
     job_id: str,
     background_tasks: BackgroundTasks,
@@ -5045,7 +4995,7 @@ def _assert_batch_owner(batch: "BatchJob", current_user: dict) -> None:
     if batch.params.get("user_id") != current_user["id"]:
         raise HTTPException(status_code=403, detail="Access denied: this batch belongs to another user.")
 
-@app.post("/batch/upload")
+@app.post("/batch/upload", dependencies=[_REQUIRE_CREATE_JOB])
 async def batch_upload(
     background_tasks: BackgroundTasks,
     file: UploadFile = File(...),
@@ -5461,7 +5411,7 @@ def _build_config_diff_section(version_diff: dict, test_impact: dict) -> str:
     return "".join(lines)
 
 
-@app.post("/api/review-config")
+@app.post("/api/review-config", dependencies=[_REQUIRE_CREATE_JOB])
 async def review_config_workbook(
     file: UploadFile = File(...),
     previous_file: Optional[UploadFile] = File(None),
@@ -6142,7 +6092,7 @@ async def run_enterprise_generation_from_release_job(job_id: str, params: dict, 
 
 # ─── Scenario endpoints ────────────────────────────────────────────────────────
 
-@app.post("/scenario/generate")
+@app.post("/scenario/generate", dependencies=[_REQUIRE_CREATE_JOB])
 async def scenario_generate(
     background_tasks: BackgroundTasks,
     api_key: str = Form(default=""),
@@ -6184,7 +6134,7 @@ async def scenario_generate(
     return JSONResponse(status_code=202, content={"job_id": job_id, "status": "queued"})
 
 
-@app.post("/enterprise/scenario/generate")
+@app.post("/enterprise/scenario/generate", dependencies=[_REQUIRE_CREATE_JOB])
 async def enterprise_scenario_generate(
     background_tasks: BackgroundTasks,
     module: str = Form(default=""), oracle_release: str = Form(default=""),
@@ -6219,7 +6169,7 @@ async def enterprise_scenario_generate(
 
 # ─── Next Gen: release-knowledge test generation endpoints ────────────────────
 
-@app.post("/nextgen/generate-from-release")
+@app.post("/nextgen/generate-from-release", dependencies=[_REQUIRE_CREATE_JOB])
 async def nextgen_generate_from_release(
     background_tasks: BackgroundTasks,
     api_key: str = Form(default=""), provider: str = Form(default="anthropic"),
@@ -6246,7 +6196,7 @@ async def nextgen_generate_from_release(
     return JSONResponse(status_code=202, content={"job_id": job_id, "status": "queued"})
 
 
-@app.post("/enterprise/nextgen/generate-from-release")
+@app.post("/enterprise/nextgen/generate-from-release", dependencies=[_REQUIRE_CREATE_JOB])
 async def enterprise_nextgen_generate_from_release(
     background_tasks: BackgroundTasks,
     oracle_release: str = Form(default=CURRENT_RELEASE), module: str = Form(default="All"),
@@ -6412,7 +6362,7 @@ async def copilot_list_projects(current_user: dict = Depends(get_current_user)):
     return await _db.get_visible_projects(current_user)
 
 
-@app.post("/api/copilot/projects", status_code=201)
+@app.post("/api/copilot/projects", status_code=201, dependencies=[_REQUIRE_CREATE_JOB])
 async def copilot_create_project(
     body: CopilotProjectCreate,
     current_user: dict = Depends(get_current_user),
@@ -7159,7 +7109,7 @@ async def release_cycle_update_dates(
     )
 
 
-@app.post("/api/copilot/projects/{project_id}/release-cycles/{release}/reanalyze")
+@app.post("/api/copilot/projects/{project_id}/release-cycles/{release}/reanalyze", dependencies=[_REQUIRE_CREATE_JOB])
 async def release_cycle_reanalyze(
     project_id: int,
     release: str,
@@ -8862,7 +8812,7 @@ async def copilot_delete_session(
 
 # ── Chat (RAG query) endpoint ─────────────────────────────────────────────────
 
-@app.post("/api/copilot/chat")
+@app.post("/api/copilot/chat", dependencies=[_REQUIRE_CREATE_JOB])
 async def copilot_chat(
     body: CopilotChatRequest,
     current_user: dict = Depends(get_current_user),
@@ -9111,7 +9061,7 @@ async def _test_chat_get_working_set(session_id: int) -> list:
     return list(by_key.values())
 
 
-@app.post("/api/test-chat/upload")
+@app.post("/api/test-chat/upload", dependencies=[_REQUIRE_CREATE_JOB])
 async def test_chat_upload(
     file: UploadFile = File(...),
     session_id: Optional[int] = Form(default=None),
@@ -9197,7 +9147,7 @@ async def test_chat_upload(
     }
 
 
-@app.post("/api/test-chat/message")
+@app.post("/api/test-chat/message", dependencies=[_REQUIRE_CREATE_JOB])
 async def test_chat_message(
     body: TestChatMessageRequest,
     current_user: dict = Depends(get_current_user),
@@ -9469,7 +9419,7 @@ async def copilot_list_roles():
 
 # ── Client document upload ────────────────────────────────────────────────────
 
-@app.post("/api/copilot/projects/{project_id}/upload")
+@app.post("/api/copilot/projects/{project_id}/upload", dependencies=[_REQUIRE_CREATE_JOB])
 async def copilot_upload_client_doc(
     project_id: int,
     background_tasks: BackgroundTasks,
@@ -9584,7 +9534,7 @@ async def copilot_admin_stats(current_user: dict = Depends(get_current_user)):
 @app.post("/api/copilot/admin/ingest/trigger")
 async def copilot_admin_trigger_ingestion(
     run_type: str = "full",
-    current_user: dict = Depends(require_permission(Permission.MANAGE_INGESTION)),
+    current_user: dict = Depends(require_super_admin()),  # VAPT-012: platform-global, not a tenant (org_admin) action
 ):
     """
     Manually trigger YouTube + Oracle docs ingestion.
@@ -9609,7 +9559,7 @@ async def copilot_admin_trigger_ingestion(
 async def copilot_ingest_product_docs(
     pillar: str = "",
     guide: str = "",
-    current_user: dict = Depends(require_permission(Permission.MANAGE_INGESTION)),
+    current_user: dict = Depends(require_super_admin()),  # VAPT-012: platform-global, not a tenant (org_admin) action
 ):
     """
     Trigger Oracle product documentation ingestion in the background.
@@ -9670,7 +9620,7 @@ async def copilot_admin_ingest_status(current_user: dict = Depends(get_current_u
 @app.get("/api/copilot/admin/ingest/logs")
 async def copilot_admin_ingest_logs(
     limit: int = 20,
-    current_user: dict = Depends(require_permission(Permission.MANAGE_INGESTION)),
+    current_user: dict = Depends(require_super_admin()),  # VAPT-012: platform-global, not a tenant (org_admin) action
 ):
     """Return recent ingestion run logs."""
     return await _db.get_ingestion_logs(limit=min(limit, 100))
@@ -9680,7 +9630,7 @@ async def copilot_admin_ingest_logs(
 async def release_ingestion_trigger(
     oracle_release: str = Form(default="26B"),
     force: bool = Form(default=False),
-    current_user: dict = Depends(require_permission(Permission.MANAGE_INGESTION)),
+    current_user: dict = Depends(require_super_admin()),  # VAPT-012: platform-global, not a tenant (org_admin) action
 ):
     """
     Trigger background ingestion of Oracle Cloud Readiness pages for a release.
@@ -9804,7 +9754,7 @@ async def copilot_admin_sources(
     limit: int = 100,
     module: Optional[str] = None,
     status: Optional[str] = None,
-    current_user: dict = Depends(require_permission(Permission.MANAGE_INGESTION)),
+    current_user: dict = Depends(require_super_admin()),  # VAPT-012: platform-global, not a tenant (org_admin) action
 ):
     """List ingested knowledge sources with optional filters."""
     return await _db.get_knowledge_sources(limit=min(limit, 500), module=module, status=status)
@@ -9897,7 +9847,7 @@ async def get_kb_design_references_admin(
     module: str = "",
     page: int = 1,
     page_size: int = 25,
-    current_user: dict = Depends(require_permission(Permission.MANAGE_INGESTION)),
+    current_user: dict = Depends(require_super_admin()),  # VAPT-012: platform-global, not a tenant (org_admin) action
 ):
     """Dedicated, read-only admin view for the OTM 500-Case Source-Grounded
     Design Library (and any future design-reference source) — deliberately
@@ -9956,7 +9906,7 @@ async def get_kb_design_references_search(
 
 @app.post("/api/admin/otm-scenario-library/register")
 async def register_otm_scenario_library(
-    current_user: dict = Depends(require_permission(Permission.MANAGE_INGESTION)),
+    current_user: dict = Depends(require_super_admin()),  # VAPT-012: platform-global, not a tenant (org_admin) action
 ):
     """Idempotent, concurrency-safe registration of the frozen 28-scenario
     OTM Scenario Library content baseline (core/otm_scenario_library.py). Admin-
@@ -9978,7 +9928,7 @@ async def register_otm_scenario_library(
 async def inspect_otm_scenario_library_dependents(
     collection_key: str,
     content_hash: str,
-    current_user: dict = Depends(require_permission(Permission.MANAGE_INGESTION)),
+    current_user: dict = Depends(require_super_admin()),  # VAPT-012: platform-global, not a tenant (org_admin) action
 ):
     """Read-only: what a rollback of this exact generation would remove.
     Call before /rollback so the admin reviews the blast radius first."""
@@ -9998,7 +9948,7 @@ class OtmScenarioLibraryRollbackRequest(BaseModel):
 @app.post("/api/admin/otm-scenario-library/rollback")
 async def rollback_otm_scenario_library(
     body: OtmScenarioLibraryRollbackRequest,
-    current_user: dict = Depends(require_permission(Permission.MANAGE_INGESTION)),
+    current_user: dict = Depends(require_super_admin()),  # VAPT-012: platform-global, not a tenant (org_admin) action
 ):
     """Controlled, admin-only, confirmed rollback of one EXACT
     (collection_key, content_hash) generation — never a casual frontend
@@ -11068,7 +11018,7 @@ async def kg_impact(
 
 # ── Phase 1: Evaluation Engine routes ─────────────────────────────────────────
 
-@app.post("/api/evaluation/score")
+@app.post("/api/evaluation/score", dependencies=[_REQUIRE_CREATE_JOB])
 async def evaluate_output(
     body: dict,
     current_user: dict = Depends(get_current_user),
@@ -11739,7 +11689,7 @@ async def scenario_types(current_user: dict = Depends(get_current_user)):
     }
 
 
-@app.post("/api/scenarios/build")
+@app.post("/api/scenarios/build", dependencies=[_REQUIRE_CREATE_JOB])
 async def build_scenario(
     body: dict,
     current_user: dict = Depends(get_current_user),
@@ -12926,7 +12876,7 @@ async def run_taxonomy_gap_job(job_id: str, mode: str, l0: str, count: int, para
     await _run_enterprise_cascade(job_id, _runner, providers, user_id, label="TaxonomyGap")
 
 
-@app.post("/api/taxonomy/coverage/close-gaps")
+@app.post("/api/taxonomy/coverage/close-gaps", dependencies=[_REQUIRE_CREATE_JOB])
 async def taxonomy_coverage_close_gaps(
     background_tasks: BackgroundTasks,
     body: dict = {},
@@ -13137,6 +13087,36 @@ async def serve_app(full_path: str = ""):
     return FileResponse(str(static_dir / "index.html"), media_type="text/html", headers=_NO_CACHE_HEADERS)
 
 
+# VAPT-018 (2026-11-10): build scripts and other source/config files that live
+# beside the served assets (static/marketing/oracle-ai-site/{pages,build_site,
+# build_variant_c}.py, vendor README.md, ...) were downloadable without login.
+# Neither the marketing routes nor the catch-all StaticFiles mount serve these
+# suffixes or dotfiles any more — a 404, as if the file were not there.
+_NON_SERVABLE_STATIC_SUFFIXES = frozenset({
+    ".py", ".pyc", ".pyo", ".md", ".sh", ".bash", ".zsh", ".ps1", ".bat",
+    ".sql", ".db", ".sqlite", ".sqlite3", ".env", ".key", ".pem", ".toml", ".cfg", ".ini",
+    ".yml", ".yaml", ".lock", ".log", ".bak", ".orig", ".swp",
+})
+
+
+def _is_non_servable_static(path: str) -> bool:
+    name = path.replace("\\", "/").rstrip("/").rsplit("/", 1)[-1].lower()
+    if not name:
+        return False
+    if name.startswith("."):
+        return True
+    return any(name.endswith(sfx) for sfx in _NON_SERVABLE_STATIC_SUFFIXES)
+
+
+class _SafeStaticFiles(StaticFiles):
+    """StaticFiles that refuses _NON_SERVABLE_STATIC_SUFFIXES and dotfiles."""
+
+    async def get_response(self, path: str, scope):
+        if _is_non_servable_static(path):
+            return Response(status_code=404)
+        return await super().get_response(path, scope)
+
+
 @app.get("/marketing/oracle-ai-site", include_in_schema=False)
 @app.get("/marketing/oracle-ai-site/{full_path:path}", include_in_schema=False)
 async def serve_oracle_ai_site(full_path: str = ""):
@@ -13173,7 +13153,7 @@ async def serve_oracle_ai_site(full_path: str = ""):
     if target != root and root not in target.parents:
         return Response(status_code=404)
 
-    if not target.exists() or not target.is_file():
+    if not target.exists() or not target.is_file() or _is_non_servable_static(str(target)):
         return Response(status_code=404)
 
     if target.suffix == ".html":
@@ -13221,7 +13201,7 @@ async def serve_event_26d_impact_assets(full_path: str):
 
 
 if static_dir.exists():
-    app.mount("/", StaticFiles(directory=str(static_dir), html=True), name="static")
+    app.mount("/", _SafeStaticFiles(directory=str(static_dir), html=True), name="static")
 
 
 # ─── Entry Point ──────────────────────────────────────────────────────────────

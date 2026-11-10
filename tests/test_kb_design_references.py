@@ -655,8 +655,17 @@ async def test_admin_design_references_route_forbidden_for_analyst(_app_db):
     assert resp.status_code == 403
 
 
-async def test_admin_design_references_route_allowed_for_org_admin(_app_db):
+async def test_admin_design_references_route_forbidden_for_org_admin(_app_db):
+    """VAPT-012: the design-reference library is platform-global (no tenant
+    filter), so this admin view is super_admin-only, not a tenant org_admin's."""
     _as_role("org_admin")
+    async with _client() as c:
+        resp = await c.get("/api/admin/kb/design-references", headers={"Authorization": "Bearer x"})
+    assert resp.status_code == 403
+
+
+async def test_admin_design_references_route_allowed_for_super_admin(_app_db):
+    _as_role("super_admin")
     _index_one(_sample_tc())
     async with _client() as c:
         resp = await c.get(
