@@ -36,7 +36,7 @@ from pydantic import BaseModel, Field
 import core.database as _db
 from core.audit import AuditEvent, audit_log
 from core.auth import get_current_user
-from core.automation_studio import adapters, agents, discovery, normalizer, service, store
+from core.automation_studio import adapters, agents, discovery, intelligence, normalizer, service, store
 from core.automation_studio.locators import fragility
 from core.automation_studio.model import (ACTIONS, LOCATOR_STRATEGIES, SCHEMA, assertion_count, empty_definition,
                                           ensure_ids, iter_nodes, referenced_components, referenced_objects,
@@ -1222,6 +1222,31 @@ async def get_run(project_id: int, run_id: int, user: dict = Depends(get_current
     return _need(service.run_detail(project_id, run_id), "Run")
 
 
+@router.get(_P + "/runs/{run_id}/analysis")
+async def run_analysis(project_id: int, run_id: int, user: dict = Depends(get_current_user)):
+    """Failure analysis from this run's recorded evidence (steps, messages,
+    locators tried, screenshots, logs, environment, data). A possible cause,
+    never a confirmed one."""
+    await _project(project_id, user)
+    run = _need(store.get_run(project_id, run_id), "Run")
+    return await asyncio.to_thread(intelligence.failure_analysis, project_id, run)
+
+
+@router.post(_P + "/runs/{run_id}/analysis/ai")
+async def run_analysis_ai(project_id: int, run_id: int, user: dict = Depends(get_current_user)):
+    """Optional AI hypotheses over the same evidence. Each must cite evidence
+    ids; uncited ones are dropped. 503 when no AI provider is available."""
+    await _project(project_id, user, Permission.RUN_AUTOMATION)
+    run = _need(store.get_run(project_id, run_id), "Run")
+    analysis = await asyncio.to_thread(intelligence.failure_analysis, project_id, run)
+    if not analysis.get("applicable"):
+        raise HTTPException(409, analysis.get("note") or "This run did not fail")
+    try:
+        return await asyncio.to_thread(intelligence.failure_analysis_ai, analysis, intelligence.get_llm())
+    except intelligence.AIUnavailable as e:
+        raise HTTPException(503, f"AI failure analysis is not available: {e}")
+
+
 @router.post(_P + "/runs/{run_id}/cancel")
 async def cancel_run(project_id: int, run_id: int, user: dict = Depends(get_current_user)):
     await _project(project_id, user, Permission.RUN_AUTOMATION)
@@ -1674,25 +1699,440 @@ class DiscoverIn(BaseModel):
     mode: str = "rules"
 
 
+def _ai_reason(e: Exception) -> str:
+    if isinstance(e, intelligence.AIUnavailable):
+        return str(e)
+    return intelligence.ai_status()["reason"] or f"The AI provider did not answer ({type(e).__name__})."
+
+
+def _process_fp(p: dict) -> str:
+    return intelligence._sha("process", intelligence._norm(p.get("name", "")),
+                             [intelligence._norm(s.get("name", "")) for s in p.get("steps") or []])
+
+
 @router.post(_P + "/discovery/run")
 async def run_discovery(project_id: int, body: DiscoverIn, user: dict = Depends(get_current_user)):
+    """Processes (existing rules/AI paths) plus the Phase 3 analysis: modules,
+    requirements and business rules, roles, integrations, reports, extensions,
+    dependencies and unclear information, all citing source lines. Nothing is
+    approved here; everything starts as NEEDS_REVIEW."""
     await _project(project_id, user, Permission.AUTHOR_AUTOMATION)
+    if body.mode not in ("rules", "ai"):
+        raise HTTPException(422, "mode must be rules or ai")
     sources = [store.get_source(project_id, i) for i in body.source_ids]
     if not sources or not all(sources):
         raise HTTPException(404, "Document not found")
     stats: Dict[str, Any] = {"mode": body.mode}
+    ai_reqs: List[dict] = []
+    ai_unclear: List[dict] = []
     if body.mode == "ai":
         try:
-            procs, st = await asyncio.to_thread(discovery.extract_processes_ai, sources)
+            procs, st = await asyncio.to_thread(discovery.extract_processes_ai, sources, intelligence.get_llm())
             stats.update(st)
+            stats["ai_status"] = "used"
         except Exception as e:
             logger.warning("AI discovery unavailable: %s", type(e).__name__)
             procs = discovery.extract_processes_rules(sources)
-            stats.update(mode="rules", note="AI discovery was not available, so rule-based extraction was used instead.")
+            stats.update(mode="rules", ai_status="unavailable", ai_reason=_ai_reason(e),
+                         note="AI discovery was not available, so rule-based extraction was used instead.")
+        if stats.get("ai_status") == "used":
+            try:
+                ai_reqs, ai_unclear, st2 = await asyncio.to_thread(intelligence.extract_requirements_ai, sources,
+                                                                   intelligence.get_llm())
+                stats["requirements_ai"] = st2
+            except Exception as e:
+                stats["requirements_ai"] = {"status": "unavailable", "reason": _ai_reason(e)}
     else:
         procs = discovery.extract_processes_rules(sources)
-    saved = [store.save_process(project_id, user["id"], p) for p in procs]
-    return {"processes": saved, "stats": stats}
+    intelligence.enrich_processes(procs)
+    analysis = intelligence.analyse_documents(sources, procs)
+    if ai_reqs or ai_unclear:
+        stats["ai_added_requirements"] = intelligence.merge_ai_requirements(analysis, ai_reqs, ai_unclear, procs)
+    disc = store.add_discovery(project_id, user["id"], body.source_ids, stats["mode"], analysis["summary"], stats)
+    existing = {_process_fp(p): p for p in store.list_processes(project_id)}
+    saved, reused = [], 0
+    for p in procs:
+        hit = existing.get(_process_fp(p))
+        if hit:          # same process found again: keep the reviewed record
+            saved.append(hit)
+            reused += 1
+            continue
+        p["discovery_id"] = disc["id"]
+        saved.append(store.save_process(project_id, user["id"], p))
+    new_reqs = old_reqs = 0
+    for r in analysis["requirements"]:
+        idx = r.pop("process_index", None)
+        r["process_id"] = saved[idx]["id"] if idx is not None else None
+        r["discovery_id"] = disc["id"]
+        row = store.upsert_requirement(project_id, user["id"], r)
+        old_reqs += 1 if row.get("existing") else 0
+        new_reqs += 0 if row.get("existing") else 1
+    stats.update(processes_reused=reused, requirements_new=new_reqs, requirements_existing=old_reqs)
+    _audit(AuditEvent.STUDIO_DISCOVERY_RUN, user, project_id, disc["id"],
+           {"mode": stats["mode"], "sources": body.source_ids, "processes": len(saved), "requirements": new_reqs})
+    return {"processes": saved, "stats": stats, "discovery": disc}
+
+
+@router.get(_P + "/discoveries")
+async def list_discoveries(project_id: int, user: dict = Depends(get_current_user)):
+    await _project(project_id, user)
+    return {"discoveries": store.list_discoveries(project_id)}
+
+
+@router.get(_P + "/discoveries/{discovery_id}")
+async def get_discovery(project_id: int, discovery_id: int, user: dict = Depends(get_current_user)):
+    await _project(project_id, user)
+    return _need(store.get_discovery(project_id, discovery_id), "Discovery")
+
+
+@router.get(_P + "/ai/status")
+async def ai_status(project_id: int, user: dict = Depends(get_current_user)):
+    """Whether an AI provider is configured (names only, never keys)."""
+    await _project(project_id, user)
+    return intelligence.ai_status()
+
+
+# ── requirements and traceability ────────────────────────────────────────────
+
+def _req_out(project_id: int, r: dict, links: Optional[List[dict]] = None) -> dict:
+    links = links if links is not None else store.list_links(project_id, requirement_id=r["id"])
+    tests = []
+    for l in links:
+        t = store.get_test(project_id, l["test_id"])
+        if t:
+            tests.append({"test_id": t["id"], "test_key": t["test_key"], "name": t["name"], "state": t["state"],
+                          "approved": bool(t.get("approved_version")), "origin": l["origin"],
+                          "linked_at_version": l.get("test_version"), "current_version": t.get("latest_version")})
+    r["tests"] = tests
+    return r
+
+
+@router.get(_P + "/requirements")
+async def list_requirements(project_id: int, kind: str = "", process_id: Optional[int] = None, status: str = "",
+                            user: dict = Depends(get_current_user)):
+    await _project(project_id, user)
+    links: Dict[int, List[dict]] = {}
+    for l in store.list_links(project_id):
+        links.setdefault(l["requirement_id"], []).append(l)
+    reqs = [_req_out(project_id, r, links.get(r["id"], []))
+            for r in store.list_requirements(project_id, kind, process_id, status)]
+    return {"requirements": reqs, "kinds": list(intelligence.REQ_KINDS)}
+
+
+@router.get(_P + "/requirements/{requirement_id}")
+async def get_requirement(project_id: int, requirement_id: int, user: dict = Depends(get_current_user)):
+    await _project(project_id, user)
+    r = _req_out(project_id, _need(store.get_requirement(project_id, requirement_id), "Requirement"))
+    r["test_cases"] = [{"id": d["id"], "design_key": d["design_key"], "name": d["name"], "status": d["status"],
+                        "test_type": d["test_type"]} for d in store.list_designs(project_id)
+                       if requirement_id in (d.get("requirement_ids") or [])]
+    r["removed_links"] = [l for l in store.list_links(project_id, requirement_id=requirement_id, include_removed=True)
+                          if l.get("removed_at")]
+    return r
+
+
+class RequirementIn(BaseModel):
+    text: Optional[str] = Field(None, min_length=3, max_length=2000)
+    kind: Optional[str] = None
+    module: Optional[str] = Field(None, max_length=80)
+    process_id: Optional[int] = None
+
+
+@router.put(_P + "/requirements/{requirement_id}")
+async def update_requirement(project_id: int, requirement_id: int, body: RequirementIn,
+                             user: dict = Depends(get_current_user)):
+    await _project(project_id, user, Permission.AUTHOR_AUTOMATION)
+    _need(store.get_requirement(project_id, requirement_id), "Requirement")
+    if body.kind is not None and body.kind not in intelligence.REQ_KINDS:
+        raise HTTPException(422, "Unknown requirement type")
+    vals = body.model_dump(exclude_unset=True)
+    if vals.get("process_id"):
+        _need(store.get_process(project_id, vals["process_id"]), "Process")
+    return _req_out(project_id, store.update_requirement(project_id, requirement_id, vals))
+
+
+class ReviewIn(BaseModel):
+    status: str
+
+
+@router.post(_P + "/requirements/{requirement_id}/review")
+async def review_requirement(project_id: int, requirement_id: int, body: ReviewIn,
+                             user: dict = Depends(get_current_user)):
+    await _project(project_id, user, Permission.AUTHOR_AUTOMATION)
+    _need(store.get_requirement(project_id, requirement_id), "Requirement")
+    if body.status not in ("APPROVED", "REJECTED", "NEEDS_REVIEW"):
+        raise HTTPException(422, "status must be APPROVED, REJECTED or NEEDS_REVIEW")
+    store.set_requirement_review(project_id, requirement_id, body.status, user["id"])
+    _audit(AuditEvent.STUDIO_REQUIREMENT_REVIEWED, user, project_id, requirement_id, {"status": body.status})
+    return _req_out(project_id, store.get_requirement(project_id, requirement_id))
+
+
+class LinkIn(BaseModel):
+    test_id: int
+
+
+@router.post(_P + "/requirements/{requirement_id}/links", status_code=201)
+async def link_requirement(project_id: int, requirement_id: int, body: LinkIn, user: dict = Depends(get_current_user)):
+    await _project(project_id, user, Permission.AUTHOR_AUTOMATION)
+    _need(store.get_requirement(project_id, requirement_id), "Requirement")
+    t = _need(store.get_test(project_id, body.test_id), "Test")
+    if t["kind"] != "test":
+        raise HTTPException(422, "Only tests can be linked to a requirement")
+    link = store.link_requirement(project_id, requirement_id, t["id"], user["id"], "manual", t.get("latest_version"))
+    if not link.get("existing"):
+        _audit(AuditEvent.STUDIO_TRACE_LINKED, user, project_id, requirement_id, {"test_id": t["id"]})
+    return _req_out(project_id, store.get_requirement(project_id, requirement_id))
+
+
+@router.delete(_P + "/requirements/{requirement_id}/links/{test_id}")
+async def unlink_requirement(project_id: int, requirement_id: int, test_id: int, user: dict = Depends(get_current_user)):
+    await _project(project_id, user, Permission.AUTHOR_AUTOMATION)
+    _need(store.get_requirement(project_id, requirement_id), "Requirement")
+    _need(store.unlink_requirement(project_id, requirement_id, test_id, user["id"]), "Link")
+    _audit(AuditEvent.STUDIO_TRACE_UNLINKED, user, project_id, requirement_id, {"test_id": test_id})
+    return _req_out(project_id, store.get_requirement(project_id, requirement_id))
+
+
+@router.get(_P + "/coverage")
+async def coverage(project_id: int, user: dict = Depends(get_current_user)):
+    await _project(project_id, user)
+    return intelligence.coverage(project_id)
+
+
+# ── business process flows ───────────────────────────────────────────────────
+
+_FLOW_NODE_KEYS = {"id", "type", "label", "actor", "inputs", "outputs", "validations", "conditions", "requirements",
+                   "source_ref", "step_id", "kind", "path", "depends_on", "exception_note", "added_by_user"}
+
+
+def _clean_flow(flow: dict, old: dict, user_id: int) -> dict:
+    nodes = []
+    for n in flow.get("nodes") or []:
+        c = {k: v for k, v in n.items() if k in _FLOW_NODE_KEYS}
+        c["label"] = str(c.get("label") or "")[:300]
+        c["validations"] = [{"text": str((v or {}).get("text") if isinstance(v, dict) else v)[:300],
+                             "source_ref": (v or {}).get("source_ref") if isinstance(v, dict) else None,
+                             "requirements": (v or {}).get("requirements") or [] if isinstance(v, dict) else []}
+                            for v in (c.get("validations") or [])][:20]
+        if not c.get("source_ref") and c.get("type") not in ("start", "end"):
+            c["added_by_user"] = True
+        nodes.append(c)
+    edges = [{"id": str(e.get("id") or f"e{i + 1}")[:40], "from": e["from"], "to": e["to"],
+              "label": str(e.get("label") or "")[:120], "path": e.get("path") or "main"}
+             for i, e in enumerate(flow.get("edges") or [])]
+    return {"version": int((old or {}).get("version") or 1) + 1, "process_id": (old or {}).get("process_id"),
+            "nodes": nodes, "edges": edges, "edited": True, "edited_by": user_id, "edited_at": time.time(),
+            "generated_at": (old or {}).get("generated_at"), "generated_by": (old or {}).get("generated_by", "rules"),
+            "note": (old or {}).get("note", "")}
+
+
+@router.get(_P + "/processes/{process_id}/process-flow")
+async def get_process_flow(project_id: int, process_id: int, user: dict = Depends(get_current_user)):
+    await _project(project_id, user)
+    p = _need(store.get_process(project_id, process_id), "Process")
+    return {"process": {"id": p["id"], "name": p["name"], "review_status": p["review_status"],
+                        "module": p.get("module"), "functional_area": p.get("functional_area")},
+            "flow": p.get("flow") or {}, "exists": bool((p.get("flow") or {}).get("nodes"))}
+
+
+class FlowGenIn(BaseModel):
+    force: bool = False
+
+
+@router.post(_P + "/processes/{process_id}/process-flow", status_code=201)
+async def generate_process_flow(project_id: int, process_id: int, body: FlowGenIn,
+                                user: dict = Depends(get_current_user)):
+    await _project(project_id, user, Permission.AUTHOR_AUTOMATION)
+    p = _need(store.get_process(project_id, process_id), "Process")
+    if (p.get("flow") or {}).get("edited") and not body.force:
+        raise HTTPException(409, "This process flow has been edited. Regenerating replaces your edits; confirm to continue.")
+    flow = intelligence.build_process_flow(p, store.list_requirements(project_id, process_id=process_id))
+    p = store.set_process_flow(project_id, process_id, flow)
+    _audit(AuditEvent.STUDIO_PROCESS_FLOW_SAVED, user, project_id, process_id, {"action": "generate"})
+    return {"flow": p["flow"], "exists": True}
+
+
+class FlowIn(BaseModel):
+    flow: Dict[str, Any]
+
+
+@router.put(_P + "/processes/{process_id}/process-flow")
+async def save_process_flow(project_id: int, process_id: int, body: FlowIn, user: dict = Depends(get_current_user)):
+    await _project(project_id, user, Permission.AUTHOR_AUTOMATION)
+    p = _need(store.get_process(project_id, process_id), "Process")
+    problems = intelligence.validate_process_flow(body.flow)
+    if problems:
+        raise HTTPException(422, "; ".join(problems[:6]))
+    flow = _clean_flow(body.flow, p.get("flow") or {"process_id": process_id}, user["id"])
+    p = store.set_process_flow(project_id, process_id, flow)
+    _audit(AuditEvent.STUDIO_PROCESS_FLOW_SAVED, user, project_id, process_id, {"action": "edit", "version": flow["version"]})
+    return {"flow": p["flow"], "exists": True}
+
+
+# ── generated test cases ─────────────────────────────────────────────────────
+
+class GenCasesIn(BaseModel):
+    process_id: Optional[int] = None
+    mode: str = "rules"
+
+
+@router.post(_P + "/test-cases/generate", status_code=201)
+async def generate_test_cases(project_id: int, body: GenCasesIn, user: dict = Depends(get_current_user)):
+    """Generated test cases are PROPOSED: a person reviews, edits and approves
+    them before they can be saved to the repository (as drafts)."""
+    await _project(project_id, user, Permission.AUTHOR_AUTOMATION)
+    if body.mode not in ("rules", "ai"):
+        raise HTTPException(422, "mode must be rules or ai")
+    if body.process_id:
+        p = _need(store.get_process(project_id, body.process_id), "Process")
+        if p["review_status"] != "APPROVED":
+            raise HTTPException(409, "Approve the discovered process before generating test cases from it")
+        reqs = store.list_requirements(project_id, process_id=p["id"])
+    else:
+        reqs = [r for r in store.list_requirements(project_id, status="APPROVED") if not r.get("process_id")]
+        if not reqs:
+            raise HTTPException(422, "Choose a process, or approve requirements that are not part of a process")
+        p = {"id": None, "name": "Requirements without a process", "steps": [], "module": ""}
+    stats: Dict[str, Any] = {"mode": body.mode}
+    if body.mode == "ai":
+        if not p.get("id"):
+            raise HTTPException(422, "AI generation works on one process at a time")
+        srcs = [s for s in (store.get_source(project_id, i) for i in p.get("source_ids") or []) if s]
+        try:
+            designs, st = await asyncio.to_thread(intelligence.generate_test_designs_ai, p, reqs, srcs,
+                                                  intelligence.get_llm())
+        except intelligence.AIUnavailable as e:
+            raise HTTPException(503, f"AI test case generation is not available: {e} Use rule-based generation instead.")
+        stats.update(st)
+    else:
+        designs = intelligence.generate_test_designs(p, reqs)
+    existing = store.list_designs(project_id)
+    tests, ttext = await asyncio.to_thread(intelligence.test_text_index, project_id)
+    intelligence.annotate_overlaps(designs, existing, tests, ttext)
+    saved = [store.add_design(project_id, user["id"], d) for d in designs]
+    stats.update(generated=len(saved), new=sum(1 for d in saved if not d.get("existing")),
+                 already_generated=sum(1 for d in saved if d.get("existing")),
+                 duplicates=sum(1 for d in saved if d.get("duplicate_of")))
+    _audit(AuditEvent.STUDIO_TEST_CASES_GENERATED, user, project_id, p.get("id") or "",
+           {"mode": body.mode, "new": stats["new"]})
+    return {"test_cases": saved, "stats": stats}
+
+
+@router.get(_P + "/test-cases")
+async def list_test_cases(project_id: int, process_id: Optional[int] = None, status: str = "",
+                          user: dict = Depends(get_current_user)):
+    await _project(project_id, user)
+    reqs = {r["id"]: r["req_key"] for r in store.list_requirements(project_id)}
+    out = store.list_designs(project_id, process_id, status)
+    keys = {d["id"]: d["design_key"] for d in store.list_designs(project_id)}
+    for d in out:
+        d["requirement_keys"] = [reqs[i] for i in d.get("requirement_ids") or [] if i in reqs]
+        d["duplicate_of_key"] = keys.get(d.get("duplicate_of"))
+        if d.get("test_id"):
+            t = store.get_test(project_id, d["test_id"])
+            d["test"] = {"id": t["id"], "test_key": t["test_key"], "state": t["state"]} if t else None
+    return {"test_cases": out, "types": list(intelligence.TEST_TYPES), "priorities": list(intelligence.PRIORITIES)}
+
+
+@router.get(_P + "/test-cases/{design_id}")
+async def get_test_case(project_id: int, design_id: int, user: dict = Depends(get_current_user)):
+    await _project(project_id, user)
+    return _need(store.get_design(project_id, design_id), "Test case")
+
+
+class CaseStepIn(BaseModel):
+    action: str = Field(min_length=1, max_length=500)
+    expected: str = Field("", max_length=600)
+    source_ref: Optional[Dict[str, Any]] = None
+    expected_refs: List[Dict[str, Any]] = Field(default_factory=list, max_length=10)
+    actor: str = Field("", max_length=80)
+
+
+class CaseIn(BaseModel):
+    name: Optional[str] = Field(None, min_length=3, max_length=200)
+    test_type: Optional[str] = None
+    priority: Optional[str] = None
+    module: Optional[str] = Field(None, max_length=80)
+    preconditions: Optional[List[str]] = Field(None, max_length=20)
+    test_data: Optional[List[Dict[str, Any]]] = Field(None, max_length=40)
+    steps: Optional[List[CaseStepIn]] = Field(None, min_length=1, max_length=60)
+    requirement_ids: Optional[List[int]] = Field(None, max_length=60)
+    assumptions: Optional[List[str]] = Field(None, max_length=20)
+    missing_info: Optional[List[str]] = Field(None, max_length=20)
+
+
+@router.put(_P + "/test-cases/{design_id}")
+async def update_test_case(project_id: int, design_id: int, body: CaseIn, user: dict = Depends(get_current_user)):
+    await _project(project_id, user, Permission.AUTHOR_AUTOMATION)
+    d = _need(store.get_design(project_id, design_id), "Test case")
+    if d["status"] == "SAVED":
+        raise HTTPException(409, "This test case is already in the Test Repository; edit the test there")
+    if body.test_type is not None and body.test_type not in intelligence.TEST_TYPES:
+        raise HTTPException(422, "Unknown test type")
+    if body.priority is not None and body.priority not in intelligence.PRIORITIES:
+        raise HTTPException(422, "Priority must be HIGH, MEDIUM or LOW")
+    vals = body.model_dump(exclude_unset=True)
+    for rid in vals.get("requirement_ids") or []:
+        _need(store.get_requirement(project_id, rid), "Requirement")
+    if "steps" in vals:
+        vals["steps"] = [dict(s, n=i + 1, step_ids=[]) for i, s in enumerate(vals["steps"])]
+    if "preconditions" in vals:
+        vals["preconditions"] = [str(x)[:300] for x in vals["preconditions"]]
+    return store.update_design(project_id, design_id, vals)
+
+
+@router.post(_P + "/test-cases/{design_id}/review")
+async def review_test_case(project_id: int, design_id: int, body: ReviewIn, user: dict = Depends(get_current_user)):
+    await _project(project_id, user, Permission.AUTHOR_AUTOMATION)
+    d = _need(store.get_design(project_id, design_id), "Test case")
+    if d["status"] == "SAVED":
+        raise HTTPException(409, "This test case is already in the Test Repository")
+    if body.status not in ("APPROVED", "REJECTED", "PROPOSED"):
+        raise HTTPException(422, "status must be APPROVED, REJECTED or PROPOSED")
+    store.set_design_status(project_id, design_id, body.status, user["id"])
+    _audit(AuditEvent.STUDIO_TEST_CASE_REVIEWED, user, project_id, design_id, {"status": body.status})
+    return store.get_design(project_id, design_id)
+
+
+class SaveCasesIn(BaseModel):
+    ids: List[int] = Field(min_length=1, max_length=100)
+    application: str = "oracle_fusion"
+
+
+@router.post(_P + "/test-cases/save", status_code=201)
+async def save_test_cases(project_id: int, body: SaveCasesIn, user: dict = Depends(get_current_user)):
+    """Approved test cases become DRAFT tests (review status NEEDS_REVIEW) with a
+    placeholder per step. They cannot be approved or pass until each step is
+    recorded and each expected result is a real check."""
+    await _project(project_id, user, Permission.AUTHOR_AUTOMATION)
+    if body.application not in adapters.ADAPTERS:
+        raise HTTPException(422, "Unknown application type")
+    designs = [_need(store.get_design(project_id, i), "Test case") for i in body.ids]
+    not_ready = [d["design_key"] for d in designs if d["status"] != "APPROVED"]
+    if not_ready:
+        raise HTTPException(409, f"Only approved test cases can be saved: {', '.join(not_ready[:10])} "
+                                 "are not approved (or already saved)")
+    out = []
+    for d in designs:
+        defn = intelligence.design_to_definition(d, body.application)
+        desc = f"Generated test case {d['design_key']} ({d['test_type'].replace('_', ' ')})."
+        if d.get("missing_info"):
+            desc += " Missing information: " + " ".join(d["missing_info"][:3])
+        t = store.create_test(project_id, user["id"], d["name"], defn, description=desc[:1900],
+                              folder=d.get("module") or "Generated",
+                              tags=["generated", d.get("generated_by", "rules"), "type:" + d["test_type"]]
+                              + [x for x in d.get("tags") or [] if x != "generated"],
+                              priority=d.get("priority") or "MEDIUM", origin="generated", review_status="NEEDS_REVIEW",
+                              source_refs=d.get("source_refs") or [], process_id=d.get("process_id"),
+                              change_note=f"Created from generated test case {d['design_key']}")
+        for rid in d.get("requirement_ids") or []:
+            if store.get_requirement(project_id, rid):
+                store.link_requirement(project_id, rid, t["id"], user["id"], "generated", t.get("latest_version"))
+        store.set_design_status(project_id, d["id"], "SAVED", user["id"], test_id=t["id"])
+        out.append({"design_id": d["id"], "design_key": d["design_key"], "test_id": t["id"], "test_key": t["test_key"],
+                    "state": t["state"], "review_status": t["review_status"]})
+    _audit(AuditEvent.STUDIO_TEST_CASES_SAVED, user, project_id, "", {"tests": [o["test_id"] for o in out]})
+    return {"saved": out}
 
 
 @router.get(_P + "/processes")
@@ -1750,13 +2190,24 @@ async def generate_flow(project_id: int, process_id: int, body: GenFlowIn, user:
         raise HTTPException(422, "Unknown application type")
     sign_in = service.ensure_system_components(project_id, user["id"]) if body.include_sign_in else None
     comps = store.list_tests(project_id, kind="component")
-    defn = discovery.process_to_flow(p, comps, body.application, sign_in["id"] if sign_in else None)
+    flow = p.get("flow") or {}
+    if flow.get("nodes"):
+        # the reviewed (possibly edited) business process flow drives the stages
+        defn = intelligence.flow_to_definition(flow, p, comps, body.application, sign_in["id"] if sign_in else None)
+    else:
+        defn = discovery.process_to_flow(p, comps, body.application, sign_in["id"] if sign_in else None)
     refs = [s.get("source_ref") for s in p["steps"] if s.get("source_ref")]
     t = store.create_test(project_id, user["id"], body.name or f"{p['name']} (end to end)", defn,
                           description=p.get("description", ""), folder=p.get("domain") or "Discovered",
-                          tags=["discovered", p.get("generated_by", "rules")], origin="discovery",
+                          tags=["discovered", p.get("generated_by", "rules"), "type:end_to_end"], origin="discovery",
                           review_status="NEEDS_REVIEW", source_refs=refs, process_id=process_id,
-                          change_note=f"Generated from discovered process '{p['name']}'")
+                          change_note=f"Generated from discovered process '{p['name']}'"
+                                      + (" (business flow v%s)" % flow.get("version", 1) if flow.get("nodes") else ""))
+    step_lines = {(r.get("source_id"), r.get("line")) for r in refs}
+    for r in store.list_requirements(project_id, process_id=process_id):
+        ref = r.get("source_ref") or {}
+        if r["review_status"] != "REJECTED" and (ref.get("source_id"), ref.get("line")) in step_lines:
+            store.link_requirement(project_id, r["id"], t["id"], user["id"], "process_flow", t.get("latest_version"))
     return _test_out(project_id, t)
 
 
@@ -1772,9 +2223,11 @@ class ImpactIn(BaseModel):
     object_ids: List[int] = Field(default_factory=list)
     component_ids: List[int] = Field(default_factory=list)
     pages: List[str] = Field(default_factory=list)
-    change_text: str = ""
+    change_text: str = Field("", max_length=200_000)
+    source_id: Optional[int] = None          # a release / change document already added in Test Discovery
     create_suite: bool = False
     suite_name: str = ""
+    test_ids: List[int] = Field(default_factory=list, max_length=500)   # the reviewer's selection
 
 
 @router.post(_P + "/impact")
@@ -1787,17 +2240,34 @@ async def impact(project_id: int, body: ImpactIn, user: dict = Depends(get_curre
 
 @router.post(_P + "/regression-selection")
 async def regression(project_id: int, body: ImpactIn, user: dict = Depends(get_current_user)):
+    """Recommends tests for a change; never runs them and never edits a test.
+    With create_suite, the reviewer's selection (test_ids, or every recommended
+    test) becomes a suite they can run when they choose."""
     await _project(project_id, user)
-    res = agents.regression_selection(project_id, body.change_text, body.object_ids, body.component_ids)
+    source = _need(store.get_source(project_id, body.source_id), "Document") if body.source_id else None
+    for oid in body.object_ids:
+        _need(store.get_object(project_id, oid), "Object")
+    res = await asyncio.to_thread(intelligence.regression_from_change, project_id, body.change_text, source,
+                                  body.object_ids, body.component_ids)
     if body.create_suite:
         if not has_permission(user, Permission.AUTHOR_AUTOMATION):
             raise HTTPException(403, "'author_automation' is required to create a suite")
-        if not res["recommended"]:
+        if body.test_ids:
+            chosen = []
+            for tid in dict.fromkeys(body.test_ids):
+                t = _need(store.get_test(project_id, tid), "Test")
+                if t["kind"] != "test":
+                    raise HTTPException(422, f"{t['test_key']} is not a test")
+                chosen.append(tid)
+        else:
+            chosen = [r["test_id"] for r in res["recommended"]]
+        if not chosen:
             raise HTTPException(422, "No tests were recommended for this change")
+        what = body.change_text[:160] or (source or {}).get("title") or "changed objects"
         s = store.save_suite(project_id, user["id"], {
             "name": body.suite_name or f"Regression {time.strftime('%Y-%m-%d %H:%M')}",
-            "description": "Selected by the Regression Selection agent: " + (body.change_text[:200] or "changed objects"),
-            "members": [{"test_id": r["test_id"], "order": i + 1} for i, r in enumerate(res["recommended"])],
+            "description": "Reviewed regression selection for: " + what,
+            "members": [{"test_id": tid, "order": i + 1} for i, tid in enumerate(chosen)],
             "tags": ["regression", "ai-selected"]})
         res["suite"] = s
     return res
@@ -1809,21 +2279,37 @@ async def list_healing(project_id: int, status: str = "", user: dict = Depends(g
     out = store.list_healing(project_id, status)
     objs = {o["id"]: o["name"] for o in store.list_objects(project_id)}
     tests = {t["id"]: t["test_key"] for t in store.list_tests(project_id)}
-    for h in out:
+    for h in out[:100]:
         h["object_name"] = objs.get(h.get("object_id"))
         h["test_key"] = tests.get(h.get("test_id"))
+        h["review"] = intelligence.explain_healing(project_id, h)
     return {"proposals": out}
 
 
+class HealDecisionIn(BaseModel):
+    confirm_approved_tests: bool = False
+
+
 @router.post(_P + "/healing/{healing_id}/{decision}")
-async def decide_healing(project_id: int, healing_id: int, decision: str, user: dict = Depends(get_current_user)):
+async def decide_healing(project_id: int, healing_id: int, decision: str, body: Optional[HealDecisionIn] = None,
+                         user: dict = Depends(get_current_user)):
     await _project(project_id, user, Permission.AUTHOR_AUTOMATION)
-    _need(store.get_healing(project_id, healing_id), "Suggestion")
+    h = _need(store.get_healing(project_id, healing_id), "Suggestion")
     if decision == "accept":
+        if not h.get("proposed"):
+            raise HTTPException(409, "This suggestion has no alternative locator to accept")
+        rev = intelligence.explain_healing(project_id, h)
+        if h.get("object_id") and rev["approved_tests_affected"] and not (body and body.confirm_approved_tests):
+            # an object version reaches approved tests directly: never without an explicit yes
+            raise HTTPException(409, f"This object is used by {rev['approved_tests_affected']} approved test(s) "
+                                     f"({', '.join(a['test_key'] for a in rev['affected_tests'] if a['approved'])}). "
+                                     "Confirm to create the new object version.")
         try:
             res = agents.apply_healing(project_id, healing_id, user["id"])
         except ValueError as e:
             raise HTTPException(409, str(e))
+        res["verification"] = {"status": "NOT_YET_VERIFIED",
+                               "note": "Accepted, not yet verified. Run a test that uses this element to confirm the repair."}
     elif decision == "reject":
         store.decide_healing(project_id, healing_id, "REJECTED", user["id"])
         res = {"healing_id": healing_id}

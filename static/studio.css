@@ -203,6 +203,23 @@ label.st-row { flex-wrap: nowrap; align-items: flex-start; } label.st-row > inpu
 .st-chip.RUNNING, .st-chip.RECORDING, .st-chip.BUSY, .st-chip.info { background: var(--st-info-50); color: #1d4ed8; } .st-chip.QUEUED { background: var(--st-violet-50); color: #5b21b6; }
 .st-chip.NOT_RUN, .st-chip.SKIPPED, .st-chip.CANCELLED, .st-chip.RETIRED, .st-chip.DRAFT, .st-chip.NOT_CHECKED, .st-chip.OFFLINE, .st-chip.DEACTIVATED, .st-chip.DONE, .st-chip.NOT_SUPPORTED, .st-chip.DISCARDED, .st-chip.HUMAN_AUTHORED { background: #f0f1f4; color: #565a66; }
 .st-chip.fixture { background: #fff6ed; color: #9a3412; border: 1px dashed #f8b07a; padding: 3px 7px; }
+/* Phase 3: coverage, generated test cases, healing verification */
+.st-chip.COVERED, .st-chip.VERIFIED { background: var(--st-ok-50); color: #146c35; }
+.st-chip.PARTIAL, .st-chip.NOT_YET_VERIFIED { background: var(--st-warn-50); color: #92400e; }
+.st-chip.PLANNED, .st-chip.SAVED { background: var(--st-info-50); color: #1d4ed8; }
+.st-chip.NOT_COVERED, .st-chip.FAILED_AFTER_CHANGE { background: var(--st-bad-50); color: #a91b1b; }
+/* business process flow (Test Discovery) */
+.st-pf { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 0; }
+.st-pf-term { padding: 6px 18px; border-radius: 99px; background: var(--st-surface-2); border: 1px solid var(--st-line); font-size: 12.5px; font-weight: 600; }
+.st-pf-node { width: min(640px, 100%); border: 1px solid var(--st-line); border-radius: var(--st-r-sm); background: var(--st-surface); padding: 10px 12px; font-size: 13px; }
+.st-pf-node.decision { border-left: 4px solid #d97706; }
+.st-pf-node.validation { border-left: 4px solid #16a34a; }
+.st-pf-node.gap { border-left: 4px dashed #d97706; }
+.st-pf-node.activity { border-left: 4px solid #2563eb; }
+.st-pf-label { font-weight: 600; margin: 6px 0 4px; }
+.st-pf-arrow { color: var(--st-text-2); font-size: 14px; line-height: 1; }
+.st-pf-branch { margin-top: 6px; padding: 6px 9px; border-radius: 6px; font-size: 12.5px; background: var(--st-warn-50); color: #7c3a0a; }
+.st-pf-branch.exception { background: var(--st-bad-50); color: #8b1a1a; }
 .st-chip.tier-PROD { background: var(--st-bad-50); color: #a91b1b; } .st-chip.tier-UAT { background: var(--st-violet-50); color: #5b21b6; }
 .st-chip.tier-TEST { background: var(--st-info-50); color: #1d4ed8; } .st-chip.tier-DEV, .st-chip.tier-SANDBOX { background: #eef6f6; color: #0f6a63; }
 

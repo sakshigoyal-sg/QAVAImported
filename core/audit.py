@@ -153,6 +153,14 @@ class AuditEvent(str, Enum):
     STUDIO_WORKER_REVOKED      = "studio_worker_revoked"
     STUDIO_EVIDENCE_PURGED     = "studio_evidence_purged"
     STUDIO_TEST_MIGRATED       = "studio_test_migrated"
+    STUDIO_DISCOVERY_RUN       = "studio_discovery_run"
+    STUDIO_REQUIREMENT_REVIEWED = "studio_requirement_reviewed"
+    STUDIO_PROCESS_FLOW_SAVED  = "studio_process_flow_saved"
+    STUDIO_TEST_CASES_GENERATED = "studio_test_cases_generated"
+    STUDIO_TEST_CASE_REVIEWED  = "studio_test_case_reviewed"
+    STUDIO_TEST_CASES_SAVED    = "studio_test_cases_saved"
+    STUDIO_TRACE_LINKED        = "studio_trace_linked"
+    STUDIO_TRACE_UNLINKED      = "studio_trace_unlinked"
 
 
 def audit_log(
