@@ -341,7 +341,12 @@ Rules to keep when touching auth, routes or the SPA. Tests: `tests/test_security
   immediately before `wb.save(...)` (all builders and the five `app.py` sites). openpyxl turns any string
   starting with `=` into a live formula; the guard keeps only allow-listed pure functions and converts
   the rest to inert text. New builders must call it (`tests/test_excel_hardening_wiring.py` guards the
-  builders). CSV sinks use `neutralize_text()`.
+  builders). CSV sinks call `core/excel_safety.py::neutralize_text()` (or `neutralize_row()` per row;
+  `core/security_utils.py::csv_safe()` delegates to it): every CSV download route in `app.py` (KG
+  module test-case export, event-leads export) neutralises each cell. It covers the OWASP set — a
+  string starting with `=` `+` `-` `@` TAB CR or `|`, and bare DDE forms like `cmd|'/C calc'!A0` —
+  and leaves purely numeric strings (`-5`) as is (VAPT-015). A new `csv.writer`/`DictWriter` in
+  `app.py`/`core/` must call it (`tests/test_vapt_batch2_files.py` has a static guard).
 - **Jobs and uploads** — the stall reaper (`app.py::cleanup_old_jobs`) fails any unfinished job with no
   log activity for `JOB_STALL_SECONDS` (default 3600; it used to compare against a status that does not
   exist and never fired) and sets `job.cancelled` so a merely slow worker stops at its next checkpoint;

@@ -10798,11 +10798,12 @@ async def kg_module_tc_download(
     if fmt == "json":
         return _JR(content={"module": module_name, "test_cases": records, "total": len(records)})
 
+    from core.excel_safety import neutralize_row
     if fmt == "csv":
         buf = io.StringIO()
         writer = csv.DictWriter(buf, fieldnames=COLS)
         writer.writeheader()
-        writer.writerows(records)
+        writer.writerows(neutralize_row(r) for r in records)  # VAPT-015: no live formulas in the CSV
         buf.seek(0)
         return StreamingResponse(
             iter([buf.getvalue()]),
@@ -10820,7 +10821,7 @@ async def kg_module_tc_download(
         buf = io.StringIO()
         writer = csv.DictWriter(buf, fieldnames=COLS)
         writer.writeheader()
-        writer.writerows(records)
+        writer.writerows(neutralize_row(r) for r in records)  # VAPT-015: no live formulas in the CSV
         buf.seek(0)
         return StreamingResponse(iter([buf.getvalue()]), media_type="text/csv",
                                  headers={"Content-Disposition": f'attachment; filename="{safe_name}_test_cases.csv"'})

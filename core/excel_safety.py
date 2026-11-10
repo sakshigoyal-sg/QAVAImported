@@ -66,16 +66,40 @@ def is_safe_formula(formula: str) -> bool:
     return True
 
 
+# A cell that is purely a number ("-5", "+3.2", "1e-3") is not a formula and is
+# left exactly as written so numeric exports stay numeric.
+_PLAIN_NUMBER = re.compile(r"^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$")
+# DDE without a leading "=": cmd|' /C calc'!A0, MSEXCEL|'\..\cmd'!''
+_DDE_FORM = re.compile(r"^[\w.\\-]+\|.*!")
+_FORMULA_PREFIXES = ("=", "+", "-", "@", "\t", "\r", "|")
+
+
 def neutralize_text(value: Any) -> Any:
-    """For CSV / plain-text sinks (not .xlsx — use ``harden_workbook`` there):
-    return ``value`` unchanged unless a spreadsheet would read it as a formula
-    (starts with ``=``, or ``+`` / ``-`` / ``@`` not followed by a digit), in
-    which case prefix a single quote so it is displayed as text."""
+    """The one CSV / plain-text cell guard (not .xlsx — use ``harden_workbook``
+    there; ``core.security_utils.csv_safe`` delegates here). Returns ``value``
+    unchanged unless a spreadsheet could read it as a formula, in which case a
+    single quote is prefixed so it is displayed as text.
+
+    Neutralised (OWASP CSV-injection set, VAPT-015): any string starting with
+    ``=`` ``+`` ``-`` ``@`` TAB CR or ``|``, and a bare DDE form such as
+    ``cmd|' /C calc'!A0``. A string that is purely a number (``-5``, ``+3.2``)
+    is left as is. Non-strings are returned unchanged."""
     if isinstance(value, str) and value:
-        first = value[0]
-        if first == "=" or (first in ("+", "-", "@") and len(value) > 1 and not value[1].isdigit()):
+        if value[0] in _FORMULA_PREFIXES:
+            if value == "-" or _PLAIN_NUMBER.match(value):  # a lone dash is a common "n/a" placeholder
+                return value
+            return "'" + value
+        if _DDE_FORM.match(value):
             return "'" + value
     return value
+
+
+def neutralize_row(row: Any) -> Any:
+    """neutralize_text over every cell of a csv.writer row (list/tuple) or a
+    csv.DictWriter row (dict)."""
+    if isinstance(row, dict):
+        return {k: neutralize_text(v) for k, v in row.items()}
+    return [neutralize_text(v) for v in row]
 
 
 def harden_workbook(wb: Any) -> int:

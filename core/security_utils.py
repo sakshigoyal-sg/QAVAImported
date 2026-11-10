@@ -6,9 +6,8 @@ Small input/output safety helpers shared by routes (2026-11-04 security review).
   try to hold all of it in memory. The declared sizes in the ZIP central directory
   are reliable for Python consumers (zipfile stops at the declared size and raises
   BadZipFile on a mismatch), so rejecting on them before parsing is sound.
-* csv_safe()        - CSV / spreadsheet formula injection: a cell that starts with
-  = + - @ TAB or CR is evaluated by Excel / LibreOffice when someone opens the
-  export. Used for exports that contain text typed by anonymous visitors.
+* csv_safe()        - CSV / spreadsheet formula injection; delegates to
+  core.excel_safety.neutralize_text (the one CSV cell guard).
 """
 from __future__ import annotations
 
@@ -76,9 +75,8 @@ def _check_zip_infos(infos: list) -> None:
 
 
 def csv_safe(value: Any) -> Any:
-    """Neutralise spreadsheet formula injection in one CSV cell. Strings that start
-    with = + - @ TAB or CR get a leading apostrophe, so they display as text.
-    Non-strings are returned unchanged."""
-    if isinstance(value, str) and value and value[0] in "=+-@\t\r":
-        return "'" + value
-    return value
+    """Neutralise spreadsheet formula injection in one CSV cell. Delegates to
+    core.excel_safety.neutralize_text, the single CSV cell guard (VAPT-015), so
+    the two helpers can never disagree again."""
+    from core.excel_safety import neutralize_text
+    return neutralize_text(value)
