@@ -42,7 +42,10 @@ from core.automation_studio.model import (ACTIONS, LOCATOR_STRATEGIES, SCHEMA, a
                                           ensure_ids, iter_nodes, referenced_components, referenced_objects,
                                           referenced_secrets, validate_definition)
 from core.automation_studio.redaction import PolicyError, host_allowed, is_sensitive, normalize_base_url
-from core.rbac import Permission, has_permission
+from core.rbac import Permission, has_permission, require_permission
+
+# VAPT-013: AI-backed Studio routes also need CREATE_JOB, so a viewer cannot start model calls.
+_REQUIRE_CREATE_JOB = Depends(require_permission(Permission.CREATE_JOB))
 
 logger = logging.getLogger(__name__)
 router = APIRouter()
@@ -1307,7 +1310,7 @@ async def run_analysis(project_id: int, run_id: int, user: dict = Depends(get_cu
     return await asyncio.to_thread(intelligence.failure_analysis, project_id, run)
 
 
-@router.post(_P + "/runs/{run_id}/analysis/ai")
+@router.post(_P + "/runs/{run_id}/analysis/ai", dependencies=[_REQUIRE_CREATE_JOB])
 async def run_analysis_ai(project_id: int, run_id: int, user: dict = Depends(get_current_user)):
     """Optional AI hypotheses over the same evidence. Each must cite evidence
     ids; uncited ones are dropped. 503 when no AI provider is available."""
@@ -1785,7 +1788,7 @@ def _process_fp(p: dict) -> str:
                              [intelligence._norm(s.get("name", "")) for s in p.get("steps") or []])
 
 
-@router.post(_P + "/discovery/run")
+@router.post(_P + "/discovery/run", dependencies=[_REQUIRE_CREATE_JOB])
 async def run_discovery(project_id: int, body: DiscoverIn, user: dict = Depends(get_current_user)):
     """Processes (existing rules/AI paths) plus the Phase 3 analysis: modules,
     requirements and business rules, roles, integrations, reports, extensions,
@@ -2051,7 +2054,7 @@ class GenCasesIn(BaseModel):
     mode: str = "rules"
 
 
-@router.post(_P + "/test-cases/generate", status_code=201)
+@router.post(_P + "/test-cases/generate", status_code=201, dependencies=[_REQUIRE_CREATE_JOB])
 async def generate_test_cases(project_id: int, body: GenCasesIn, user: dict = Depends(get_current_user)):
     """Generated test cases are PROPOSED: a person reviews, edits and approves
     them before they can be saved to the repository (as drafts)."""
