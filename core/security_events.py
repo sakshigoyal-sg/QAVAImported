@@ -10,7 +10,8 @@ written twice:
   ``security_event kind=... user_id=... email=... ip=... method=... path=... detail=...``
   (CR/LF in any value is escaped by core/logging_config.py's formatter);
 * a row in the append-only ``audit_log`` (core/audit.py) with the same fields
-  in ``metadata``.
+  in ``metadata`` — written off the event loop (executor) when called from
+  async code, so a burst of denials cannot stall request handling.
 
 Never logs passwords or tokens: callers pass only user id / email / role /
 route / a short reason. Never raises.
@@ -20,6 +21,7 @@ Per (kind, ip) the events are capped at ``SECURITY_EVENT_MAX_PER_MINUTE``
 a flood of synchronous audit-log writes. The first event after a suppressed
 burst reports how many were suppressed.
 """
+import asyncio
 import logging
 import os
 import time
@@ -30,6 +32,33 @@ logger = logging.getLogger("qava.security")
 _MAX_PER_MINUTE = int(os.environ.get("SECURITY_EVENT_MAX_PER_MINUTE", "30") or 30)
 _MAX_KEYS = 5000
 _window: Dict[str, list] = {}   # key -> [window_start, count, suppressed]
+_pending: set = set()           # in-flight off-loop audit writes (see _write_audit)
+
+
+def _write_audit(audit_event: Any, user_id: int, path: str, meta: dict) -> None:
+    """core.audit.audit_log is a synchronous SQLite write. On the event loop it
+    blocks every other request for up to the busy timeout when the DB is busy
+    (confirmed: concurrent wrong-password guesses hit "database is locked"), so
+    inside a running loop it runs in the default executor, fire-and-forget."""
+    from core import audit as _audit
+
+    def _do():
+        _audit.audit_log(audit_event, user_id=user_id or 0, resource_id=path, metadata=meta)
+
+    try:
+        loop = asyncio.get_running_loop()
+    except RuntimeError:
+        _do()
+        return
+    fut = loop.run_in_executor(None, _do)
+    _pending.add(fut)
+    fut.add_done_callback(_pending.discard)
+
+
+async def flush_pending() -> None:
+    """Wait for in-flight audit writes (tests, graceful shutdown)."""
+    while _pending:
+        await asyncio.gather(*list(_pending), return_exceptions=True)
 
 
 def request_ip(request: Any) -> str:
@@ -101,7 +130,6 @@ def log_security_event(
             (" suppressed_since_last=%d" % suppressed) if suppressed else "",
         )
         if audit_event is not None:
-            from core.audit import audit_log
-            audit_log(audit_event, user_id=user_id or 0, resource_id=path, metadata=meta)
+            _write_audit(audit_event, user_id, path, meta)
     except Exception as exc:  # never let logging break a request
         logger.debug("log_security_event failed: %s", exc)
