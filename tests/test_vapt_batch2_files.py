@@ -291,3 +291,33 @@ def test_hostname_resolving_to_cgnat_rejected(monkeypatch, ip):
 def test_public_literals_still_allowed(ip):
     from core.url_safety import validate_outbound_url
     assert validate_outbound_url(f"https://{ip}/x") == f"https://{ip}/x"
+
+
+# ── VAPT-034: release code never reaches a filesystem path unvalidated ───────
+
+@pytest.mark.parametrize("bad", ["../../x", "..", "26E", "2026C", "26C/../../x", "26c.json", "", "../data/26C"])
+def test_release_engine_rejects_malformed_codes(bad):
+    from core.oracle_intelligence.release_engine import OracleReleaseIntelligence, validate_release_code
+    with pytest.raises(ValueError):
+        validate_release_code(bad)
+    eng = OracleReleaseIntelligence.__new__(OracleReleaseIntelligence)  # loader needs no KG
+    assert eng._load_structural_features(bad) == {}
+    with pytest.raises(ValueError):
+        OracleReleaseIntelligence().compare_releases(bad, "26D")
+
+
+def test_release_engine_accepts_real_codes():
+    from core.oracle_intelligence.release_engine import validate_release_code
+    assert validate_release_code("26c") == "26C"
+    assert validate_release_code(" 26D ") == "26D"
+
+
+@pytest.mark.parametrize("path", ["/api/intelligence/compare", "/api/intelligence/download",
+                                  "/api/intelligence/complexity"])
+def test_intelligence_routes_422_on_traversal(env, path):
+    async def go():
+        _u, h = await _user("analyst")
+        async with _client() as c:
+            return await c.get(path, headers=h, params={"from_release": "../../x", "to_release": "26D"})
+    r = asyncio.run(go())
+    assert r.status_code == 422, r.text

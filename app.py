@@ -11063,7 +11063,10 @@ async def intelligence_compare(
     Returns per-module changes, new AI agents, deprecations, breaking changes.
     """
     from core.oracle_intelligence import OracleReleaseIntelligence
-    delta = OracleReleaseIntelligence().compare_releases(from_release, to_release)
+    try:
+        delta = OracleReleaseIntelligence().compare_releases(from_release, to_release)
+    except ValueError as exc:  # malformed release code (VAPT-034)
+        raise HTTPException(status_code=422, detail=str(exc))
     return delta.to_dict()
 
 
@@ -11079,7 +11082,10 @@ async def intelligence_download(
     from fastapi.responses import StreamingResponse, JSONResponse as _JR
     from core.oracle_intelligence import OracleReleaseIntelligence
 
-    delta = OracleReleaseIntelligence().compare_releases(from_release, to_release)
+    try:
+        delta = OracleReleaseIntelligence().compare_releases(from_release, to_release)
+    except ValueError as exc:  # malformed release code (VAPT-034)
+        raise HTTPException(status_code=422, detail=str(exc))
     data  = delta.to_dict()
 
     if fmt == "json":
@@ -11270,7 +11276,10 @@ async def intelligence_complexity(
     """
     from core.oracle_intelligence import OracleReleaseIntelligence
     active = [m.strip() for m in modules.split(",") if m.strip()] if modules else []
-    return OracleReleaseIntelligence().score_upgrade_complexity(from_release, to_release, active)
+    try:
+        return OracleReleaseIntelligence().score_upgrade_complexity(from_release, to_release, active)
+    except ValueError as exc:  # malformed release code (VAPT-034)
+        raise HTTPException(status_code=422, detail=str(exc))
 
 
 # ── Phase 2: Release Readiness Score routes ───────────────────────────────────
