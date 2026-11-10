@@ -453,40 +453,315 @@ async function stOverview(arg) {
 }
 
 // ── Test Discovery ──────────────────────────────────────────────────────────
-async function stDiscovery() {
-  const [src, pr] = await Promise.all([stJson(`${_stBase()}/sources`), stJson(`${_stBase()}/processes`)]);
-  const can = stCan('author_automation');
-  const nSteps = pr.processes.reduce((a, p) => a + p.steps.length, 0);
-  const nGaps = pr.processes.reduce((a, p) => a + ((p.coverage || {}).gaps || []).length, 0);
-  const nApproved = pr.processes.filter((p) => p.review_status === 'APPROVED').length;
+// Four tabs over one project's discovery data: documents and processes,
+// requirements and rules, generated test cases, and coverage. Every item shows
+// the document line it came from; AI output is labelled as AI; nothing here
+// approves a test (saved test cases are drafts with placeholders).
+const ST_DISC_TABS = [['docs', 'Documents & processes'], ['reqs', 'Requirements & rules'], ['cases', 'Test cases'], ['coverage', 'Coverage & traceability']];
+const ST_REQ_KIND = { requirement: 'Requirement', business_rule: 'Business rule', validation: 'Validation', integration: 'Integration', report: 'Report', extension: 'Extension' };
+const ST_TT = { positive: 'Positive', negative: 'Negative', boundary: 'Boundary', validation: 'Validation', exception: 'Exception', integration: 'Integration', end_to_end: 'End to end', regression: 'Regression' };
+Object.assign(ST_STATUS_TEXT, { COVERED: 'Covered', PARTIAL: 'Partly covered', PLANNED: 'Planned (drafts only)', NOT_COVERED: 'Not covered', SAVED: 'In repository', VERIFIED: 'Verified', NOT_YET_VERIFIED: 'Not yet verified', FAILED_AFTER_CHANGE: 'Failed after change' });
+function stRef(ref, srcNames) {
+  if (!ref || !ref.line) return '<span class="st-muted">—</span>';
+  const t = srcNames && srcNames[ref.source_id] ? `${srcNames[ref.source_id]} · ` : '';
+  return `<div class="st-quote" title="${esc(t)}line ${ref.line}"><span class="st-muted">${esc(t)}L${ref.line}:</span> ${esc(ref.quote || '')}</div>`;
+}
+async function stDiscovery(arg) {
+  if (arg && typeof arg === 'object' && arg.flow) return stProcessFlow(arg.flow);
+  if (typeof arg === 'string' && ST_DISC_TABS.some(([k]) => k === arg)) st.discTab = arg;
+  st.discTab = st.discTab || 'docs';
+  const [src, pr, rq, tc, dl, ai] = await Promise.all([stJson(`${_stBase()}/sources`), stJson(`${_stBase()}/processes`), stJson(`${_stBase()}/requirements`),
+    stJson(`${_stBase()}/test-cases`), stJson(`${_stBase()}/discoveries`), stJson(`${_stBase()}/ai/status`).catch(() => ({ available: false, reason: '' }))]);
+  st.disc = { sources: src.sources, processes: pr.processes, reqs: rq.requirements, cases: tc.test_cases, latest: (dl.discoveries || [])[0] || null, ai,
+    srcNames: Object.fromEntries(src.sources.map((s) => [s.id, s.title])) };
+  const d = st.disc;
+  const nUnclear = d.latest ? ((d.latest.summary || {}).unclear || []).length : 0;
+  const counts = { docs: d.processes.length, reqs: d.reqs.length, cases: d.cases.filter((c) => c.status !== 'REJECTED').length, coverage: '' };
   _stEl('st-body').innerHTML = `
-    <div class="st-head"><div><h1 class="st-h1">Test Discovery</h1><p class="st-sub">Find business processes, scenarios and coverage gaps in functional documents (FDDs, BRDs, SOPs, process maps, manual tests, release notes). Every discovered step links back to the line it came from; nothing is invented. Review a process, then generate an editable end-to-end flow from it.</p>
-      ${src.sources.length ? `<div class="st-stat-strip"><span>Documents <b class="st-num">${src.sources.length}</b></span><span>Processes <b class="st-num">${pr.processes.length}</b></span><span>Reviewed <b class="st-num">${nApproved}</b></span><span>Steps <b class="st-num">${nSteps}</b></span><span ${nGaps ? 'style="border-color:#f4c0c0"' : ''}>Steps with no test <b class="st-num" ${nGaps ? 'style="color:var(--st-bad)"' : ''}>${nGaps}</b></span></div>` : ''}</div></div>
-    <div class="st-split"><div>
+    <div class="st-head"><div><h1 class="st-h1">Test Discovery</h1><p class="st-sub">Understand functional documents (FDD, BRD, SOP, process maps, existing tests, release notes): business processes, requirements and rules, roles, integrations, reports and extensions, and what the documents leave unclear. Then build process flows and test cases, review them, and save approved ones to the Test Repository as drafts. Every item links to the line it came from; nothing is invented and nothing is approved for you.</p>
+      ${src.sources.length ? `<div class="st-stat-strip"><span>Documents <b class="st-num">${src.sources.length}</b></span><span>Processes <b class="st-num">${d.processes.length}</b></span><span>Requirements <b class="st-num">${d.reqs.length}</b></span><span>Test cases <b class="st-num">${counts.cases}</b></span><span ${nUnclear ? 'style="border-color:#f4d48a"' : ''}>Unclear or missing <b class="st-num" ${nUnclear ? 'style="color:#92400e"' : ''}>${nUnclear}</b></span></div>` : ''}</div></div>
+    <div class="st-tabs" role="tablist" aria-label="Test Discovery sections">${ST_DISC_TABS.map(([k, l]) => `<button role="tab" aria-selected="${st.discTab === k}" class="${st.discTab === k ? 'active' : ''}" onclick="st.discTab=${jsArg(k)};stDiscTab()">${esc(l)}${counts[k] !== '' ? ` <span class="st-count">${counts[k]}</span>` : ''}</button>`).join('')}</div>
+    <div id="st-disc-tab"></div>`;
+  await stDiscTab();
+}
+async function stDiscTab() {
+  document.querySelectorAll('.st-tabs [role=tab]').forEach((b, i) => { const on = ST_DISC_TABS[i] && ST_DISC_TABS[i][0] === st.discTab; b.classList.toggle('active', on); b.setAttribute('aria-selected', on); });
+  const el = _stEl('st-disc-tab'); if (!el) return;
+  if (st.discTab === 'reqs') el.innerHTML = stDiscReqs();
+  else if (st.discTab === 'cases') el.innerHTML = stDiscCases();
+  else if (st.discTab === 'coverage') { el.innerHTML = ST_SKELETON; try { el.innerHTML = stDiscCoverage(await stJson(`${_stBase()}/coverage`)); } catch (e) { el.innerHTML = `<div class="st-msg show bad st-notice">${esc(e.message)}</div>`; } }
+  else el.innerHTML = stDiscDocs();
+}
+function stDiscDocs() {
+  const d = st.disc; const can = stCan('author_automation');
+  return `<div class="st-split"><div>
       <div class="st-card"><h3>Documents</h3>
-        ${src.sources.length ? `<table class="st-table">${src.sources.map((s) => `<tr><td><input type="checkbox" class="st-src" value="${s.id}" checked aria-label="Use ${esc(s.title)}"></td><td><b>${esc(s.title)}</b><div class="st-muted">${esc(s.kind)} · ${(s.chars / 1000).toFixed(1)}k chars</div></td><td><button class="st-btn sm ghost" onclick="stShowSource(${s.id})">View</button></td></tr>`).join('')}</table>` : '<div class="st-muted">No documents yet.</div>'}
+        ${d.sources.length ? `<table class="st-table">${d.sources.map((s) => `<tr><td><input type="checkbox" class="st-src" value="${s.id}" checked aria-label="Use ${esc(s.title)}"></td><td><b>${esc(s.title)}</b><div class="st-muted">${esc(s.kind)} · ${(s.chars / 1000).toFixed(1)}k chars</div></td><td><button class="st-btn sm ghost" onclick="stShowSource(${s.id})">View</button></td></tr>`).join('')}</table>` : '<div class="st-muted">No documents yet.</div>'}
         ${can ? `<div class="st-row" style="margin-top:10px"><button class="st-btn" onclick="stAddSource()">Add document</button>
-          <select id="st-disc-mode" style="width:auto" aria-label="Extraction mode"><option value="rules">Rule-based extraction</option><option value="ai">AI-assisted (verified quotes)</option></select>
-          <button class="st-btn primary" onclick="stDiscover()" ${src.sources.length ? '' : 'disabled'}>Discover</button></div>` : ''}
-      </div></div>
-      <div id="st-procs">${pr.processes.length ? pr.processes.map(stProcessCard).join('') : stEmpty('No processes discovered yet', 'Add a functional document (FDD, BRD, SOP, process map or manual tests) on the left and choose Discover. Every discovered step links back to the line it came from.', '', 'doc')}</div>
+          <select id="st-disc-mode" style="width:auto" aria-label="Extraction mode"><option value="rules">Rule-based extraction</option><option value="ai" ${d.ai.available ? '' : 'disabled'}>AI-assisted (verified quotes)${d.ai.available ? '' : ' — not configured'}</option></select>
+          <button class="st-btn primary" onclick="stDiscover()" ${d.sources.length ? '' : 'disabled'}>Discover</button></div>
+          ${d.ai.available ? '' : `<p class="st-help">${esc(d.ai.reason || 'No AI provider is configured.')}</p>`}` : ''}
+      </div>
+      ${d.latest ? stDiscSummary(d.latest) : ''}</div>
+      <div id="st-procs">${d.processes.length ? d.processes.map(stProcessCard).join('') : stEmpty('No processes discovered yet', 'Add a functional document (FDD, BRD, SOP, process map or existing tests) on the left and choose Discover. Every discovered step links back to the line it came from.', '', 'doc')}</div>
     </div>`;
 }
+function stDiscSummary(disc) {
+  const s = disc.summary || {}; const names = st.disc.srcNames;
+  const list = (title, items, render, empty) => `<details ${items.length ? 'open' : ''} style="margin-top:8px"><summary style="cursor:pointer;font-size:13px;font-weight:600">${esc(title)} <span class="st-muted">${items.length}</span></summary>${items.length ? items.map(render).join('') : `<div class="st-muted" style="margin:4px 0">${esc(empty)}</div>`}</details>`;
+  return `<div class="st-card"><h3>What the documents describe <span class="st-muted">discovery #${disc.id} · ${disc.mode === 'ai' ? 'AI-assisted, quotes verified' : 'rule-based'} · ${stAgo(disc.created_at)}</span></h3>
+    <div class="st-muted" style="font-size:12px">Modules</div><div class="st-row" style="gap:6px;margin:4px 0 8px">${(s.modules || []).map((m) => `<span class="st-chip info plain" title="Terms found: ${esc(m.terms.join(', '))}">${esc(m.name)} · ${m.score}</span>`).join('') || '<span class="st-muted">None recognised</span>'}</div>
+    ${(s.functional_areas || []).length ? `<div class="st-muted" style="font-size:12px">Oracle business process areas (classification from the Oracle process taxonomy)</div>${s.functional_areas.map((f) => `<div style="font-size:13px;margin:3px 0"><b>${esc(f.family)}</b> › ${f.areas.slice(0, 3).map((a) => `${esc(a.name)} <span class="st-muted">(${esc(a.matched.slice(0, 2).join(', '))})</span>`).join(' · ')}</div>`).join('')}` : ''}
+    ${list('Roles', s.roles || [], (r) => `<span class="st-chip plain" style="margin:2px" title="line ${r.source_ref.line}">${esc(r.name)}</span>`, 'No roles named')}
+    ${list('Integrations', s.integrations || [], (x) => `${stRef(x.source_ref, names)}${x.missing && x.missing.length ? `<div class="st-muted" style="margin:-2px 0 6px 12px;color:#92400e">Not stated: ${esc(x.missing.join(', '))}</div>` : ''}`, 'No integrations mentioned')}
+    ${list('Reports', s.reports || [], (x) => stRef(x.source_ref, names), 'No reports mentioned')}
+    ${list('Extensions', s.extensions || [], (x) => stRef(x.source_ref, names), 'No extensions mentioned')}
+    ${list('Dependencies', s.dependencies || [], (x) => stRef(x.source_ref, names), 'No dependencies stated')}
+    ${list('Unclear or missing information', s.unclear || [], (u) => `<div class="st-rec-item" style="border-left:3px solid #f4d48a"><b style="font-size:12.5px">${esc(u.issue)}</b>${u.process ? ` <span class="st-muted">· ${esc(u.process)}</span>` : ''}${u.generated_by === 'ai' ? ' <span class="st-chip info plain">AI</span>' : ''}${u.source_ref ? stRef(u.source_ref, names) : ''}</div>`, 'Nothing flagged')}
+    <p class="st-help" style="margin-top:8px">${esc(s.knowledge_basis || '')}</p></div>`;
+}
 function stProcessCard(p) {
-  const cov = p.coverage || { coverage: 0, gaps: [] };
-  return `<div class="st-card"><div class="st-row" style="justify-content:space-between"><h3 style="margin:0">${esc(p.name)} ${p.domain ? `<span class="st-chip">${esc(p.domain)}</span>` : ''}</h3>
+  const reqs = st.disc ? st.disc.reqs.filter((r) => r.process_id === p.id) : [];
+  const linked = new Set(); reqs.forEach((r) => (r.tests || []).forEach((t) => linked.add(t.test_id)));
+  const gaps = ((p.meta || {}).gaps || []);
+  const can = stCan('author_automation');
+  return `<div class="st-card" data-process="${p.id}"><div class="st-row" style="justify-content:space-between"><h3 style="margin:0">${esc(p.name)} ${p.domain ? `<span class="st-chip">${esc(p.domain)}</span>` : ''}${p.module ? ` <span class="st-chip info plain">${esc(p.module)}</span>` : ''}${p.functional_area ? ` <span class="st-chip plain" title="Oracle business process area">${esc(p.functional_area)}</span>` : ''}</h3>
     <span>${stChip(p.review_status)} <span class="st-muted">${p.generated_by === 'ai' ? 'AI' : 'Rules'} · confidence ${Math.round(p.confidence * 100)}%</span></span></div>
-    <p class="st-muted" style="margin:6px 0">${esc(p.description)}${p.actors.length ? ' · Actors: ' + esc(p.actors.join(', ')) : ''}</p>
-    <div class="st-row" style="margin:6px 0"><div class="st-bar" style="flex:1"><i style="width:${Math.round(cov.coverage * 100)}%"></i></div><span class="st-muted">${Math.round(cov.coverage * 100)}% covered by tests</span></div>
+    <p class="st-muted" style="margin:6px 0">${esc(p.description)}${p.actors.length ? ' · Roles: ' + esc(p.actors.join(', ')) : ''}</p>
+    <div class="st-stat-strip" style="margin:6px 0"><span>Requirements <b class="st-num">${reqs.length}</b></span><span>Linked tests <b class="st-num">${linked.size}</b></span><span>Process flow <b>${(p.flow || {}).nodes ? ((p.flow || {}).edited ? `edited v${p.flow.version}` : 'generated') : 'not yet'}</b></span></div>
     <table class="st-table"><tr><th>#</th><th>Step</th><th>Kind</th><th>Source</th></tr>${p.steps.map((s, i) => `<tr><td>${i + 1}</td><td>${esc(s.name)}
-      ${s.negative ? ' <span class="st-chip warn">negative</span>' : ''}${s.boundary ? ' <span class="st-chip warn">boundary</span>' : ''}
-      ${cov.gaps.some((g) => g.step_id === s.id) ? ' <span class="st-chip bad">no test</span>' : ''}</td><td class="st-muted">${esc(s.kind)}</td>
-      <td><div class="st-quote">L${s.source_ref.line}: ${esc(s.source_ref.quote)}</div></td></tr>`).join('')}</table>
+      ${s.negative ? ' <span class="st-chip warn">negative</span>' : ''}${s.boundary ? ' <span class="st-chip warn">boundary</span>' : ''}</td><td class="st-muted">${esc(s.kind)}</td>
+      <td>${stRef(s.source_ref, st.disc && st.disc.srcNames)}</td></tr>`).join('')}</table>
+    ${gaps.length ? `<div class="st-msg show warn" style="position:static;margin:8px 0 0">${gaps.map((g) => esc(g.issue)).join('<br>')}</div>` : ''}
     <details style="margin-top:8px"><summary class="st-muted">Scenarios (${p.scenarios.length})</summary>${p.scenarios.map((s) => `<div class="st-rec-item">${stChip(s.type === 'positive' ? 'PASSED' : 'NOT_VERIFIED').replace(/>[^<]+</, `>${esc(s.type)}<`)} ${esc(s.name)}<div class="st-muted">${esc(s.basis)}</div></div>`).join('')}</details>
-    ${stCan('author_automation') ? `<div class="st-row" style="margin-top:10px">
-      ${p.review_status !== 'APPROVED' ? `<button class="st-btn" onclick="stReviewProcess(${p.id},'APPROVED')">Approve process</button><button class="st-btn ghost" onclick="stReviewProcess(${p.id},'REJECTED')">Reject</button>`
-        : `<button class="st-btn primary" onclick="stGenerateFlow(${p.id})">Generate end-to-end flow</button>`}
-      <button class="st-btn ghost danger" onclick="stDeleteProcess(${p.id})">Delete</button></div>` : ''}</div>`;
+    <div class="st-row" style="margin-top:10px"><button class="st-btn" onclick="stProcessFlow(${p.id})">Process flow</button>
+      ${can ? (p.review_status !== 'APPROVED' ? `<button class="st-btn" onclick="stReviewProcess(${p.id},'APPROVED')">Approve process</button><button class="st-btn ghost" onclick="stReviewProcess(${p.id},'REJECTED')">Reject</button>`
+        : `<button class="st-btn" onclick="stGenCases(${p.id})">Generate test cases</button><button class="st-btn primary" onclick="stGenerateFlow(${p.id})">Send to Flow Builder</button>`)
+      + `<button class="st-btn ghost danger" onclick="stDeleteProcess(${p.id})">Delete</button>` : ''}</div></div>`;
+}
+
+// ── Requirements & rules ────────────────────────────────────────────────────
+function stDiscReqs() {
+  const d = st.disc; const f = st.reqFilter || {}; const can = stCan('author_automation');
+  const procs = Object.fromEntries(d.processes.map((p) => [p.id, p.name]));
+  const rows = d.reqs.filter((r) => (!f.kind || r.kind === f.kind) && (!f.status || r.review_status === f.status) && (!f.q || (r.req_key + ' ' + r.text).toLowerCase().includes(f.q.toLowerCase())));
+  const unassignedApproved = d.reqs.filter((r) => !r.process_id && r.review_status === 'APPROVED').length;
+  return `<div class="st-card"><div class="st-card-head"><div class="st-row"><select aria-label="Type" onchange="st.reqFilter=Object.assign(st.reqFilter||{},{kind:this.value});stDiscTab()"><option value="">All types</option>${Object.entries(ST_REQ_KIND).map(([k, l]) => `<option value="${k}" ${f.kind === k ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select>
+      <select aria-label="Review status" onchange="st.reqFilter=Object.assign(st.reqFilter||{},{status:this.value});stDiscTab()"><option value="">Any review status</option>${['NEEDS_REVIEW', 'APPROVED', 'REJECTED'].map((k) => `<option value="${k}" ${f.status === k ? 'selected' : ''}>${esc(ST_STATUS_TEXT[k])}</option>`).join('')}</select></div>
+      <div class="st-search" style="width:260px;max-width:100%">${stSvg('search')}<input type="search" placeholder="Search requirements" aria-label="Search requirements" value="${esc(f.q || '')}" onchange="st.reqFilter=Object.assign(st.reqFilter||{},{q:this.value});stDiscTab()"></div></div>
+    <p class="st-muted" style="margin:0 0 8px">Requirements, business rules, validations, integrations, reports and extensions stated in the documents. Review each one; approved requirements without a process can still get test cases${can && unassignedApproved ? ` (<a href="#" onclick="stGenCases(null);return false">generate for ${unassignedApproved}</a>)` : ''}.</p>
+    ${rows.length ? `<div class="st-scroll"><table class="st-table" id="st-req-table"><tr><th>ID</th><th>Type</th><th>Requirement</th><th>Module / process</th><th>Source</th><th>Tests</th><th>Review</th><th></th></tr>
+      ${rows.map((r) => `<tr data-req="${r.id}"><td class="st-mono">${esc(r.req_key)}</td><td><span class="st-chip plain">${esc(ST_REQ_KIND[r.kind] || r.kind)}</span>${r.generated_by === 'ai' ? ' <span class="st-chip info plain">AI</span>' : ''}</td>
+        <td style="min-width:240px">${esc(r.text)}${(r.conditions || []).length ? `<div class="st-muted">Condition: ${esc(r.conditions.map((c) => c.text).join('; '))}</div>` : ''}</td>
+        <td class="st-muted">${esc(r.module || '—')}<div>${esc(procs[r.process_id] || 'No process')}</div></td><td style="min-width:200px">${stRef(r.source_ref, d.srcNames)}</td>
+        <td>${(r.tests || []).length ? r.tests.map((t) => `<a href="#" onclick="stGo('builder', ${t.test_id});return false" class="st-mono">${esc(t.test_key)}</a>${t.approved ? '' : '<span class="st-muted"> draft</span>'}`).join('<br>') : '<span class="st-muted">none</span>'}</td>
+        <td>${stChip(r.review_status)}</td>
+        <td><div class="st-row" style="gap:4px;flex-wrap:nowrap"><button class="st-btn sm ghost" onclick="stReqDetail(${r.id})">Open</button>${can && r.review_status !== 'APPROVED' ? `<button class="st-btn sm" onclick="stReqReview(${r.id},'APPROVED')">Approve</button>` : ''}${can && r.review_status !== 'REJECTED' ? `<button class="st-btn sm ghost" onclick="stReqReview(${r.id},'REJECTED')">Reject</button>` : ''}</div></td></tr>`).join('')}</table></div>`
+      : stEmpty(d.reqs.length ? 'No requirements match' : 'No requirements yet', d.reqs.length ? 'Change the filters.' : 'Run Discover on a document. Sentences that state a requirement, rule, validation, integration, report or extension are listed here with their source line.', '', 'doc')}</div>`;
+}
+async function stReqReview(id, status) {
+  try { await stJson(`${_stBase()}/requirements/${id}/review`, { json: { status } }); await stDiscovery(); stMsg(`Requirement ${status === 'APPROVED' ? 'approved' : status === 'REJECTED' ? 'rejected' : 'returned for review'}.`, 'ok'); }
+  catch (e) { stMsg(e.message, 'bad'); }
+}
+async function stReqDetail(id) {
+  const [r, tl] = await Promise.all([stJson(`${_stBase()}/requirements/${id}`), stJson(`${_stBase()}/tests?kind=test`).catch(() => ({ tests: [] }))]);
+  const can = stCan('author_automation'); const linked = new Set(r.tests.map((t) => t.test_id));
+  stModal(`<h3>${esc(r.req_key)} · ${esc(ST_REQ_KIND[r.kind] || r.kind)} ${stChip(r.review_status)}</h3>
+    ${can ? `<div class="st-field"><label for="rq-text">Requirement (edit sends it back for review; the source quote is kept)</label><textarea id="rq-text">${esc(r.text)}</textarea></div>
+      <div class="st-grid st-g2"><div class="st-field"><label for="rq-kind">Type</label><select id="rq-kind">${Object.entries(ST_REQ_KIND).map(([k, l]) => `<option value="${k}" ${r.kind === k ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select></div>
+      <div class="st-field"><label for="rq-proc">Process</label><select id="rq-proc"><option value="">No process</option>${st.disc.processes.map((p) => `<option value="${p.id}" ${r.process_id === p.id ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}</select></div></div>`
+      : `<p>${esc(r.text)}</p>`}
+    <div class="st-muted" style="font-size:12px">Source</div>${stRef(r.source_ref, st.disc.srcNames)}
+    <h3 style="margin-top:14px">Linked tests <span class="st-muted">${r.tests.length}</span></h3>
+    ${r.tests.length ? `<table class="st-table">${r.tests.map((t) => `<tr><td><a href="#" onclick="stCloseModal();stGo('builder', ${t.test_id});return false" class="st-mono">${esc(t.test_key)}</a> ${esc(t.name)}</td><td>${stChip(t.state)}</td><td class="st-muted">linked at v${t.linked_at_version || '?'} · now v${t.current_version}</td><td class="st-muted">${esc(t.origin)}</td>${can ? `<td><button class="st-btn sm ghost" onclick="stReqUnlink(${r.id}, ${t.test_id})">Unlink</button></td>` : ''}</tr>`).join('')}</table>` : '<p class="st-muted">No test is linked yet, so this requirement is not covered.</p>'}
+    ${can ? `<div class="st-row" style="margin-top:8px"><select id="rq-link" aria-label="Test to link"><option value="">Link an existing test…</option>${(tl.tests || []).filter((t) => !linked.has(t.id)).map((t) => `<option value="${t.id}">${esc(t.test_key)} ${esc(t.name)}</option>`).join('')}</select><button class="st-btn sm" onclick="stReqLink(${r.id})">Link</button></div>` : ''}
+    ${r.test_cases.length ? `<h3 style="margin-top:14px">Generated test cases</h3>${r.test_cases.map((c) => `<div class="st-muted">${esc(c.design_key)} · ${esc(ST_TT[c.test_type] || c.test_type)} · ${esc(c.name)} · ${esc(ST_STATUS_TEXT[c.status] || c.status)}</div>`).join('')}` : ''}
+    ${r.removed_links.length ? `<p class="st-muted" style="margin-top:10px">History: ${r.removed_links.length} link(s) removed earlier (kept for audit).</p>` : ''}
+    <div class="st-row" style="margin-top:14px">${can ? `<button class="st-btn primary" onclick="stReqSave(${r.id})">Save</button>` : ''}<button class="st-btn ghost" onclick="stCloseModal()">Close</button></div>`);
+}
+async function stReqSave(id) {
+  const proc = _stEl('rq-proc').value;
+  try { await stJson(`${_stBase()}/requirements/${id}`, { method: 'PUT', json: { text: _stEl('rq-text').value.trim(), kind: _stEl('rq-kind').value, process_id: proc ? Number(proc) : null } }); stCloseModal(); await stDiscovery(); stMsg('Requirement saved; it needs review again.', 'ok'); }
+  catch (e) { stMsg(e.message, 'bad'); }
+}
+async function stReqLink(id) {
+  const t = Number(_stEl('rq-link').value); if (!t) return;
+  try { await stJson(`${_stBase()}/requirements/${id}/links`, { json: { test_id: t } }); await stReqDetail(id); stMsg('Test linked.', 'ok'); } catch (e) { stMsg(e.message, 'bad'); }
+}
+async function stReqUnlink(id, testId) {
+  try { await stJson(`${_stBase()}/requirements/${id}/links/${testId}`, { method: 'DELETE' }); await stReqDetail(id); stMsg('Link removed (kept in history).', 'ok'); } catch (e) { stMsg(e.message, 'bad'); }
+}
+
+// ── Generated test cases ────────────────────────────────────────────────────
+function stDiscCases() {
+  const d = st.disc; const can = stCan('author_automation'); const f = st.caseFilter || {};
+  const procs = Object.fromEntries(d.processes.map((p) => [p.id, p.name]));
+  const approvedProcs = d.processes.filter((p) => p.review_status === 'APPROVED');
+  const rows = d.cases.filter((c) => (!f.status || c.status === f.status) && (!f.process || String(c.process_id || '') === f.process));
+  const ready = rows.filter((c) => c.status === 'APPROVED');
+  const env = stEnv();
+  return `${can ? `<div class="st-card"><h3>Generate test cases</h3><p class="st-muted" style="margin:-4px 0 10px">Built from an approved process's steps and its requirements: end to end, alternate and negative paths, boundaries, validations, integrations and exceptions the documents state. Expected results are quoted from the source or left empty and listed as missing; nothing is approved or made executable automatically.</p>
+      <div class="st-row"><select id="tc-proc" aria-label="Process">${approvedProcs.map((p) => `<option value="${p.id}">${esc(p.name)}</option>`).join('')}<option value="">Approved requirements without a process</option></select>
+      <select id="tc-mode" aria-label="Method"><option value="rules">Rule-based</option><option value="ai" ${d.ai.available ? '' : 'disabled'}>AI-assisted (quotes verified)${d.ai.available ? '' : ' — not configured'}</option></select>
+      <button class="st-btn primary" onclick="stGenCases()">Generate</button></div>${approvedProcs.length ? '' : '<p class="st-help">Approve a discovered process first (Documents &amp; processes tab).</p>'}</div>` : ''}
+    <div class="st-card"><div class="st-card-head"><div class="st-row"><select aria-label="Status" onchange="st.caseFilter=Object.assign(st.caseFilter||{},{status:this.value});stDiscTab()"><option value="">All statuses</option>${['PROPOSED', 'APPROVED', 'REJECTED', 'SAVED'].map((k) => `<option value="${k}" ${f.status === k ? 'selected' : ''}>${esc(ST_STATUS_TEXT[k])}</option>`).join('')}</select>
+        <select aria-label="Process filter" onchange="st.caseFilter=Object.assign(st.caseFilter||{},{process:this.value});stDiscTab()"><option value="">All processes</option>${d.processes.map((p) => `<option value="${p.id}" ${f.process === String(p.id) ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}</select></div>
+      ${can && ready.length ? `<div class="st-row"><select id="tc-app" aria-label="Application">${st.meta.adapters.filter((a) => a.runtime === 'playwright').map((a) => `<option value="${a.key}" ${(env ? env.application_type === a.key : a.key === 'oracle_fusion') ? 'selected' : ''}>${esc(a.name)}</option>`).join('')}</select><button class="st-btn primary" id="tc-save" onclick="stSaveCases()">Save ${ready.length} approved to Test Repository</button></div>` : ''}</div>
+      ${rows.length ? rows.map((c) => stCaseCard(c, procs, can)).join('') : stEmpty(d.cases.length ? 'No test cases match' : 'No test cases yet', d.cases.length ? 'Change the filters.' : 'Approve a process, then choose Generate.', '', 'tests')}</div>`;
+}
+function stCaseCard(c, procs, can) {
+  const names = st.disc.srcNames;
+  return `<div class="st-rec-item" data-case="${c.id}" style="${c.status === 'REJECTED' ? 'opacity:.6' : ''}"><div class="st-row" style="justify-content:space-between"><b><span class="st-mono">${esc(c.design_key)}</span> ${esc(c.name)}</b>
+      <span>${stChip(c.status)} <span class="st-chip plain">${esc(ST_TT[c.test_type] || c.test_type)}</span> <span class="st-chip plain">${esc(c.priority)}</span>${c.generated_by === 'ai' ? ' <span class="st-chip info plain">AI</span>' : ''}${c.edited ? ' <span class="st-chip plain">edited</span>' : ''}</span></div>
+    <div class="st-muted" style="margin:3px 0">${esc(c.module || '')}${c.process_id ? ' · ' + esc(procs[c.process_id] || '') : ''}${(c.requirement_keys || []).length ? ' · Requirements: ' + esc(c.requirement_keys.join(', ')) : ''}${(c.tags || []).length ? ' · ' + esc(c.tags.join(', ')) : ''}</div>
+    ${c.duplicate_of ? `<div class="st-chip warn" style="margin:3px 0">Possible duplicate of ${esc(c.duplicate_of_key || '#' + c.duplicate_of)}</div>` : ''}${(c.overlaps || []).filter((o) => o.kind === 'overlap').length ? `<div class="st-muted">Overlaps: ${c.overlaps.filter((o) => o.kind === 'overlap').map((o) => `${esc(o.key)} (${Math.round(o.similarity * 100)}%)`).join(', ')}</div>` : ''}
+    <details style="margin-top:6px"><summary class="st-muted" style="cursor:pointer">Steps (${c.steps.length})${c.preconditions.length ? ` · ${c.preconditions.length} precondition(s)` : ''}${c.test_data.length ? ` · ${c.test_data.length} data item(s)` : ''}${c.missing_info.length ? ` · <span style="color:#92400e">${c.missing_info.length} missing</span>` : ''}</summary>
+      ${c.preconditions.length ? `<div style="margin:6px 0"><b style="font-size:12px">Preconditions</b>${c.preconditions.map((p) => `<div class="st-muted">• ${esc(p)}</div>`).join('')}</div>` : ''}
+      <table class="st-table"><tr><th>#</th><th>Action</th><th>Expected result</th><th>Source</th></tr>${c.steps.map((s) => `<tr><td>${s.n}</td><td>${esc(s.action)}</td><td>${s.expected ? esc(s.expected) : '<span class="st-muted">Not stated in the source</span>'}</td><td style="min-width:180px">${stRef(s.source_ref, names)}</td></tr>`).join('')}</table>
+      ${c.test_data.length ? `<div style="margin:6px 0"><b style="font-size:12px">Test data</b>${c.test_data.map((t) => `<div class="st-muted">• ${esc(t.name)}${t.value ? ': ' + esc(t.value) : ''} <i>(${esc(t.basis || '')})</i></div>`).join('')}</div>` : ''}
+      ${c.dependencies.length ? `<div class="st-muted">Depends on: ${esc(c.dependencies.join('; '))}</div>` : ''}
+      ${c.assumptions.length ? `<div class="st-msg show info" style="position:static;margin:6px 0">Assumptions to confirm: ${c.assumptions.map(esc).join(' ')}</div>` : ''}
+      ${c.missing_info.length ? `<div class="st-msg show warn" style="position:static;margin:6px 0">Missing information: ${c.missing_info.map(esc).join(' ')}</div>` : ''}</details>
+    <div class="st-row" style="margin-top:6px">${c.status === 'SAVED' && c.test ? `<button class="st-btn sm primary" onclick="stGo('builder', ${c.test.id})">Open ${esc(c.test.test_key)} in Flow Builder</button>` : ''}
+      ${can && c.status !== 'SAVED' ? `<button class="st-btn sm ghost" onclick="stCaseEdit(${c.id})">Edit</button>${c.status !== 'APPROVED' ? `<button class="st-btn sm" onclick="stCaseReview(${c.id},'APPROVED')">Approve</button>` : `<button class="st-btn sm ghost" onclick="stCaseReview(${c.id},'PROPOSED')">Return to review</button>`}${c.status !== 'REJECTED' ? `<button class="st-btn sm ghost" onclick="stCaseReview(${c.id},'REJECTED')">Reject</button>` : ''}` : ''}</div></div>`;
+}
+async function stGenCases(pid) {
+  if (pid !== undefined) { st.discTab = 'cases'; await stDiscovery(); const sel = _stEl('tc-proc'); if (sel) sel.value = pid === null ? '' : String(pid); }
+  const sel = _stEl('tc-proc'); const mode = (_stEl('tc-mode') || {}).value || 'rules';
+  if (!sel) return;
+  stMsg(mode === 'ai' ? 'Asking the AI provider for test cases (quotes are verified)…' : 'Generating test cases…', 'info');
+  try {
+    const r = await stJson(`${_stBase()}/test-cases/generate`, { json: { process_id: sel.value ? Number(sel.value) : null, mode } });
+    await stDiscovery();
+    const s = r.stats;
+    stMsg(`${s.new} new test case${s.new === 1 ? '' : 's'}${s.already_generated ? `, ${s.already_generated} already generated earlier` : ''}${s.duplicates ? `, ${s.duplicates} flagged as possible duplicates` : ''}${s.dropped_unsupported_steps ? `. ${s.dropped_unsupported_steps} AI step(s) dropped: their quote was not in the document` : ''}. Review each one before saving.`, 'ok');
+  } catch (e) { stMsg(e.message, 'bad'); }
+}
+async function stCaseReview(id, status) {
+  try { await stJson(`${_stBase()}/test-cases/${id}/review`, { json: { status } }); await stDiscovery(); } catch (e) { stMsg(e.message, 'bad'); }
+}
+function stCaseEdit(id) {
+  const c = st.disc.cases.find((x) => x.id === id); if (!c) return;
+  st.caseEd = JSON.parse(JSON.stringify(c.steps));
+  stModal(`<h3>Edit ${esc(c.design_key)}</h3><p class="st-help">Edits send the test case back for review. Keep expected results to what the business documents state.</p>
+    <div class="st-field"><label for="ce-name">Name</label><input id="ce-name" type="text" value="${esc(c.name)}"></div>
+    <div class="st-grid st-g2"><div class="st-field"><label for="ce-type">Test type</label><select id="ce-type">${Object.entries(ST_TT).map(([k, l]) => `<option value="${k}" ${c.test_type === k ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select></div>
+      <div class="st-field"><label for="ce-pri">Priority</label><select id="ce-pri">${['HIGH', 'MEDIUM', 'LOW'].map((k) => `<option ${c.priority === k ? 'selected' : ''}>${k}</option>`).join('')}</select></div></div>
+    <div class="st-field"><label for="ce-pre">Preconditions (one per line)</label><textarea id="ce-pre">${esc(c.preconditions.join('\n'))}</textarea></div>
+    <div class="st-field"><label>Steps</label><div id="ce-steps"></div><button class="st-btn sm" onclick="st.caseEd.push({action:'',expected:''});stCaseSteps()">+ Step</button></div>
+    <div class="st-field"><label for="ce-data">Test data (one per line, name: value)</label><textarea id="ce-data">${esc(c.test_data.map((t) => `${t.name}: ${t.value || ''}`).join('\n'))}</textarea></div>
+    <div class="st-row"><button class="st-btn primary" onclick="stCaseSave(${c.id})">Save</button><button class="st-btn ghost" onclick="stCloseModal()">Cancel</button></div>`);
+  stCaseSteps();
+}
+function stCaseSteps() {
+  _stEl('ce-steps').innerHTML = st.caseEd.map((s, i) => `<div class="st-grid st-g2" style="margin-bottom:6px;align-items:start"><textarea aria-label="Step ${i + 1} action" oninput="st.caseEd[${i}].action=this.value" rows="2">${esc(s.action)}</textarea>
+    <div><textarea aria-label="Step ${i + 1} expected result" oninput="st.caseEd[${i}].expected=this.value" rows="2" placeholder="Expected result (leave empty if the source does not state it)">${esc(s.expected || '')}</textarea><button class="st-btn sm ghost" aria-label="Remove step ${i + 1}" onclick="st.caseEd.splice(${i},1);stCaseSteps()">Remove</button></div></div>`).join('');
+}
+async function stCaseSave(id) {
+  const steps = st.caseEd.filter((s) => (s.action || '').trim()).map((s) => ({ action: s.action.trim(), expected: (s.expected || '').trim(), source_ref: s.source_ref || null, expected_refs: s.expected_refs || [], actor: s.actor || '' }));
+  const data = _stEl('ce-data').value.split('\n').map((l) => l.trim()).filter(Boolean).map((l) => { const i = l.indexOf(':'); return i > 0 ? { name: l.slice(0, i).trim(), value: l.slice(i + 1).trim(), basis: 'entered by reviewer' } : { name: l, value: '', basis: 'entered by reviewer' }; });
+  try {
+    await stJson(`${_stBase()}/test-cases/${id}`, { method: 'PUT', json: { name: _stEl('ce-name').value.trim(), test_type: _stEl('ce-type').value, priority: _stEl('ce-pri').value, preconditions: _stEl('ce-pre').value.split('\n').map((x) => x.trim()).filter(Boolean), steps, test_data: data } });
+    stCloseModal(); await stDiscovery(); stMsg('Saved. The test case needs review again.', 'ok');
+  } catch (e) { stMsg(e.message, 'bad'); }
+}
+async function stSaveCases() {
+  const f = st.caseFilter || {};
+  const ids = st.disc.cases.filter((c) => c.status === 'APPROVED' && (!f.process || String(c.process_id || '') === f.process)).map((c) => c.id);
+  if (!ids.length) return;
+  try {
+    const r = await stJson(`${_stBase()}/test-cases/save`, { json: { ids, application: (_stEl('tc-app') || {}).value || 'oracle_fusion' } });
+    await stDiscovery();
+    stMsg(`${r.saved.length} draft test${r.saved.length === 1 ? '' : 's'} created (${r.saved.map((x) => x.test_key).join(', ')}). Record each step in the Flow Builder before approval.`, 'ok');
+  } catch (e) { stMsg(e.message, 'bad'); }
+}
+
+// ── Coverage & traceability ─────────────────────────────────────────────────
+function stDiscCoverage(c) {
+  const t = c.totals;
+  const tbl = (rows) => rows.length ? `<table class="st-table"><tr><th>Name</th><th>Requirements</th><th>Covered</th><th>Partly</th><th>Planned</th><th>Not covered</th></tr>${rows.map((r) => `<tr><td>${esc(r.name)}</td><td class="st-num">${r.total}</td><td class="st-num">${r.COVERED}</td><td class="st-num">${r.PARTIAL}</td><td class="st-num">${r.PLANNED}</td><td class="st-num" ${r.NOT_COVERED ? 'style="color:var(--st-bad)"' : ''}>${r.NOT_COVERED}</td></tr>`).join('')}</table>` : '<div class="st-muted">—</div>';
+  const f = st.covFilter || '';
+  const rows = c.requirements.filter((r) => !f || r.status === f);
+  return `<div class="st-grid st-g5">${stKpi('doc', 'Requirements', t.requirements, 'not rejected')}${stKpi('check', 'Covered', t.COVERED, 'an approved test is linked', `st.covFilter='COVERED';stDiscTab()`, t.COVERED ? 'ok' : '')}${stKpi('alert', 'Partly covered', t.PARTIAL, 'an expected test type is missing', `st.covFilter='PARTIAL';stDiscTab()`, t.PARTIAL ? 'warn' : '')}${stKpi('tests', 'Planned', t.PLANNED, 'only draft tests linked', `st.covFilter='PLANNED';stDiscTab()`)}${stKpi('alert', 'Not covered', t.NOT_COVERED, 'no test linked', `st.covFilter='NOT_COVERED';stDiscTab()`, t.NOT_COVERED ? 'bad' : '')}</div>
+    <p class="st-help" style="margin:8px 0 14px">${esc(c.basis)}${t.requirements ? ` Covered: ${t.COVERED} of ${t.requirements}.` : ''}</p>
+    <div class="st-grid st-g2"><div class="st-card"><h3>By module</h3>${tbl(c.by_module)}</div><div class="st-card"><h3>By process</h3>${tbl(c.by_process)}</div></div>
+    <div class="st-card"><div class="st-card-head"><h3>Requirement traceability ${f ? `<span class="st-chip plain">${esc(ST_STATUS_TEXT[f] || f)}</span> <a href="#" onclick="st.covFilter='';stDiscTab();return false" class="st-muted">show all</a>` : ''}</h3></div>
+      ${rows.length ? `<div class="st-scroll"><table class="st-table" id="st-cov-table"><tr><th>ID</th><th>Requirement</th><th>Process</th><th>Coverage</th><th>Linked tests</th><th>Last result</th></tr>${rows.map((r) => `<tr data-req="${r.id}"><td class="st-mono"><a href="#" onclick="stReqDetail(${r.id});return false">${esc(r.req_key)}</a></td><td style="min-width:240px">${esc(r.text)}<div class="st-muted">${esc(ST_REQ_KIND[r.kind] || r.kind)}${r.module ? ' · ' + esc(r.module) : ''}</div></td><td class="st-muted">${esc(r.process || '—')}</td>
+        <td>${stChip(r.status)}${r.missing_types.length ? `<div class="st-muted">Missing: ${esc(r.missing_types.join(', '))}</div>` : ''}</td>
+        <td>${r.tests.length ? r.tests.map((x) => `<a href="#" onclick="stGo('builder', ${x.test_id});return false" class="st-mono">${esc(x.test_key)}</a> <span class="st-muted">${x.approved ? 'approved' : 'draft'} · v${x.current_version}</span>`).join('<br>') : '<span class="st-muted">none</span>'}</td>
+        <td>${r.last_result ? `<a href="#" onclick="stGo('runs', ${r.last_result.run_id});return false">${stChip(r.last_result.status)}</a>` : '<span class="st-muted">not run</span>'}</td></tr>`).join('')}</table></div>` : stEmpty('No requirements to show', 'Discover requirements from a document first.', '', 'doc')}</div>
+    <div class="st-grid st-g2"><div class="st-card"><h3>Processes without tests <span class="st-muted">${c.processes_without_tests.length}</span></h3>${c.processes_without_tests.length ? c.processes_without_tests.map((p) => `<div class="st-rec-item"><b>${esc(p.name)}</b> ${stChip(p.review_status)} <span class="st-muted">${esc(p.module || '')}</span></div>`).join('') : '<div class="st-muted">Every process has at least one test.</div>'}</div>
+      <div class="st-card"><h3>Duplicate coverage</h3>${c.duplicate_coverage.length || c.duplicate_designs.length ? c.duplicate_coverage.map((x) => `<div class="st-rec-item">${esc(x.requirement)}: ${x.tests.length} ${esc(ST_TT[x.test_type] || x.test_type)} tests (${esc(x.tests.join(', '))})</div>`).join('') + c.duplicate_designs.map((x) => `<div class="st-rec-item">Test case ${esc(x.design)} may duplicate ${esc(x.duplicate_of || '')}: ${esc(x.name)}</div>`).join('') : '<div class="st-muted">No duplicates found.</div>'}</div></div>`;
+}
+
+// ── Business process flow ───────────────────────────────────────────────────
+// A reviewed picture of the business process, separate from any test. Editing
+// works on the main path (rename, reorder, add, remove, inputs/outputs);
+// alternate and exception paths stay attached to their decision.
+async function stProcessFlow(pid) {
+  st.area = 'discovery';
+  const r = await stJson(`${_stBase()}/processes/${pid}/process-flow`);
+  st.pf = { pid, process: r.process, flow: r.flow, edit: null };
+  stProcessFlowRender();
+}
+function stPfModel(flow) {
+  const byId = Object.fromEntries((flow.nodes || []).map((n) => [n.id, n]));
+  const out = {}; (flow.edges || []).forEach((e) => { (out[e.from] = out[e.from] || []).push(e); });
+  const main = []; let cur = (flow.nodes || []).find((n) => n.type === 'start'); const seen = new Set();
+  while (cur && !seen.has(cur.id)) { seen.add(cur.id); main.push(cur); const nx = (out[cur.id] || []).find((e) => (e.path || 'main') === 'main') || (out[cur.id] || [])[0]; cur = nx ? byId[nx.to] : null; }
+  const branches = {}; (flow.edges || []).filter((e) => e.path === 'alternate' || e.path === 'exception').forEach((e) => { (branches[e.from] = branches[e.from] || []).push({ edge: e, node: byId[e.to] }); });
+  return { main, branches };
+}
+function stProcessFlowRender() {
+  const pf = st.pf; const can = stCan('author_automation'); const names = st.disc ? st.disc.srcNames : {};
+  const has = pf.flow && pf.flow.nodes && pf.flow.nodes.length;
+  const m = has ? (pf.edit ? pf.edit : stPfModel(pf.flow)) : null;
+  const typeChip = { start: 'Start', end: 'End', activity: 'Activity', decision: 'Decision', validation: 'Check', gap: 'Not described' };
+  const node = (n, i) => {
+    if (n.type === 'start' || n.type === 'end') return `<div class="st-pf-term">${esc(n.label)}</div>`;
+    const br = (m.branches[n.id] || []);
+    const ed = pf.edit && n.type !== 'start' && n.type !== 'end';
+    return `<div class="st-pf-node ${esc(n.type)}" data-node="${esc(n.id)}"><div class="st-row" style="justify-content:space-between"><span class="st-chip plain">${esc(typeChip[n.type] || n.type)}</span>${n.actor ? `<span class="st-muted">${esc(n.actor)}</span>` : ''}${n.added_by_user ? '<span class="st-chip plain">added by reviewer</span>' : ''}</div>
+      ${ed ? `<input type="text" aria-label="Step name" value="${esc(n.label)}" oninput="st.pf.edit.main[${i}].label=this.value" style="margin-top:6px">` : `<div class="st-pf-label">${esc(n.label)}</div>`}
+      ${ed ? `<div class="st-grid st-g2" style="margin-top:6px"><input type="text" aria-label="Inputs" placeholder="Inputs (comma separated)" value="${esc((n.inputs || []).join(', '))}" oninput="st.pf.edit.main[${i}].inputs=this.value.split(',').map((x)=>x.trim()).filter(Boolean)"><input type="text" aria-label="Expected outputs" placeholder="Expected outputs (comma separated)" value="${esc((n.outputs || []).join(', '))}" oninput="st.pf.edit.main[${i}].outputs=this.value.split(',').map((x)=>x.trim()).filter(Boolean)"></div>`
+        : `${(n.inputs || []).length ? `<div class="st-muted">Inputs: ${esc(n.inputs.join(', '))}</div>` : ''}${(n.outputs || []).length ? `<div class="st-muted">Expected outputs: ${esc(n.outputs.join(', '))}</div>` : ''}`}
+      ${(n.validations || []).length ? `<div class="st-muted">Validations: ${n.validations.map((v) => esc(v.text)).join('; ')}</div>` : ''}
+      ${(n.conditions || []).length ? `<div class="st-muted">Condition: ${esc(n.conditions.map((c) => c.text).join('; '))}</div>` : ''}
+      ${(n.requirements || []).length ? `<div class="st-muted">Requirements: ${esc(n.requirements.map((x) => x.key).filter(Boolean).join(', '))}</div>` : ''}
+      ${n.source_ref ? stRef(n.source_ref, names) : ''}
+      ${br.map((b) => `<div class="st-pf-branch ${esc(b.edge.path)}"><b>${b.edge.path === 'exception' ? 'Exception path' : 'Alternate path'}</b>${b.edge.label ? `: ${esc(b.edge.label)}` : ''} → ${esc((b.node || {}).label || '')}${(b.node || {}).type === 'gap' ? ' <span class="st-chip warn">not described</span>' : ''}</div>`).join('')}
+      ${ed ? `<div class="st-row" style="margin-top:6px;gap:4px"><button class="st-btn sm ghost" aria-label="Move up" onclick="stPfMove(${i},-1)" ${i <= 1 ? 'disabled' : ''}>↑</button><button class="st-btn sm ghost" aria-label="Move down" onclick="stPfMove(${i},1)" ${i >= m.main.length - 2 ? 'disabled' : ''}>↓</button><button class="st-btn sm ghost" onclick="stPfAdd(${i})">+ Activity after</button><button class="st-btn sm ghost danger" onclick="stPfRemove(${i})">Remove</button></div>` : ''}</div>`;
+  };
+  _stEl('st-body').innerHTML = `<div class="st-row" style="margin-bottom:12px"><button class="st-btn ghost" onclick="st.pf=null;stGo('discovery')">← Test Discovery</button></div>
+    <div class="st-head"><div><h1 class="st-h1">Process flow: ${esc(pf.process.name)}</h1><p class="st-sub">${esc((pf.flow || {}).note || 'A business process flow shows what the documents describe: activities, decisions, alternate and exception paths, inputs, expected outputs and validations. It is not an automated test.')}</p>
+      <div class="st-row" style="gap:6px">${stChip(pf.process.review_status)}${pf.process.module ? `<span class="st-chip info plain">${esc(pf.process.module)}</span>` : ''}${pf.process.functional_area ? `<span class="st-chip plain">${esc(pf.process.functional_area)}</span>` : ''}${has ? `<span class="st-muted">${pf.flow.edited ? `edited · version ${pf.flow.version}` : 'generated from the process steps'}</span>` : ''}</div></div>
+      <div class="st-row">${can && has && !pf.edit ? `<button class="st-btn" onclick="stPfEdit()">Edit</button>` : ''}${can && pf.edit ? `<button class="st-btn primary" onclick="stPfSave()">Save flow</button><button class="st-btn ghost" onclick="st.pf.edit=null;stProcessFlowRender()">Cancel</button>` : ''}
+        ${can && !pf.edit ? `<button class="st-btn" onclick="stPfGenerate()">${has ? 'Regenerate' : 'Generate process flow'}</button>` : ''}${can && has && !pf.edit && pf.process.review_status === 'APPROVED' ? `<button class="st-btn primary" onclick="stGenerateFlow(${pf.pid})">Send to Flow Builder</button>` : ''}</div></div>
+    ${has && !pf.edit && pf.process.review_status !== 'APPROVED' ? '<div class="st-msg show info st-notice">Approve the process in Test Discovery before sending it to the Flow Builder.</div>' : ''}
+    ${has ? `<div class="st-card"><div class="st-pf">${m.main.map((n, i) => node(n, i)).join('<div class="st-pf-arrow" aria-hidden="true">↓</div>')}</div></div>`
+      : stEmpty('No process flow yet', 'Generate a flow from the discovered steps. Decisions get an alternate path; steps the documents do not finish describing are marked "not described".', can ? '<button class="st-btn primary" onclick="stPfGenerate()">Generate process flow</button>' : '', 'grid')}`;
+}
+function stPfEdit() { const m = stPfModel(st.pf.flow); st.pf.edit = { main: m.main.map((n) => Object.assign({}, n)), branches: m.branches }; stProcessFlowRender(); }
+function stPfMove(i, d) { const a = st.pf.edit.main; const j = i + d; if (j < 1 || j > a.length - 2) return; [a[i], a[j]] = [a[j], a[i]]; stProcessFlowRender(); }
+function stPfAdd(i) { st.pf.edit.main.splice(i + 1, 0, { id: 'u' + Date.now().toString(36), type: 'activity', label: 'New activity', inputs: [], outputs: [], validations: [], added_by_user: true }); stProcessFlowRender(); }
+async function stPfRemove(i) {
+  const n = st.pf.edit.main[i];
+  if ((st.pf.edit.branches[n.id] || []).length && !await uiConfirm('Remove this step and its alternate or exception path?', { danger: true })) return;
+  st.pf.edit.main.splice(i, 1); delete st.pf.edit.branches[n.id]; stProcessFlowRender();
+}
+async function stPfSave() {
+  const ed = st.pf.edit; const nodes = []; const edges = [];
+  ed.main.forEach((n, i) => { nodes.push(n); if (i > 0) edges.push({ id: 'e' + (edges.length + 1), from: ed.main[i - 1].id, to: n.id, label: ed.main[i - 1].type === 'decision' ? 'Approved' : '', path: 'main' }); });
+  Object.entries(ed.branches).forEach(([from, list]) => { if (!ed.main.some((n) => n.id === from)) return; list.forEach((b) => { if (b.node) { nodes.push(b.node); edges.push({ id: 'e' + (edges.length + 1), from, to: b.node.id, label: b.edge.label, path: b.edge.path }); } }); });
+  try { const r = await stJson(`${_stBase()}/processes/${st.pf.pid}/process-flow`, { method: 'PUT', json: { flow: { nodes, edges } } }); st.pf.flow = r.flow; st.pf.edit = null; stProcessFlowRender(); stMsg(`Process flow saved (version ${r.flow.version}).`, 'ok'); }
+  catch (e) { stMsg(e.message, 'bad'); }
+}
+async function stPfGenerate(force) {
+  try { const r = await stJson(`${_stBase()}/processes/${st.pf.pid}/process-flow`, { json: { force: !!force } }); st.pf.flow = r.flow; stProcessFlowRender(); stMsg('Process flow generated from the discovered steps.', 'ok'); }
+  catch (e) {
+    if (/edited/.test(e.message) && !force && await uiConfirm('This process flow has been edited. Regenerating replaces your edits. Continue?', { title: 'Regenerate process flow', confirmLabel: 'Regenerate', danger: true })) return stPfGenerate(true);
+    stMsg(e.message, 'bad');
+  }
 }
 function stAddSource() {
   stModal(`<h3>Add a document</h3><div class="st-field"><label>Title</label><input id="st-src-title" type="text" placeholder="e.g. P2P Functional Design v3"></div>
@@ -514,8 +789,10 @@ async function stDiscover() {
   stMsg('Discovering processes…', 'info');
   try {
     const r = await stJson(`${_stBase()}/discovery/run`, { json: { source_ids: ids, mode: _stEl('st-disc-mode').value } });
+    st.discTab = 'docs';
     await stGo('discovery');
-    stMsg(`${r.processes.length} process${r.processes.length === 1 ? '' : 'es'} found (${r.stats.mode})${r.stats.note ? '. ' + r.stats.note : ''}${r.stats.dropped_unsupported_steps ? `. ${r.stats.dropped_unsupported_steps} AI step(s) dropped because their quote was not in the document.` : ''}`, 'ok');
+    const s = r.stats;
+    stMsg(`${r.processes.length} process${r.processes.length === 1 ? '' : 'es'}${s.processes_reused ? ` (${s.processes_reused} already known)` : ''} and ${s.requirements_new || 0} new requirement${s.requirements_new === 1 ? '' : 's'} found (${s.mode === 'ai' ? 'AI-assisted' : 'rule-based'})${s.ai_status === 'unavailable' ? `. AI was not available: ${s.ai_reason || ''} Rule-based extraction was used instead.` : ''}${s.dropped_unsupported_steps ? `. ${s.dropped_unsupported_steps} AI step(s) dropped because their quote was not in the document.` : ''}`, s.ai_status === 'unavailable' ? 'warn' : 'ok');
   } catch (e) { stMsg(e.message, 'bad'); }
 }
 async function stReviewProcess(id, status) {
@@ -1283,13 +1560,16 @@ async function fbRun() {
 
 // ── Object Repository ───────────────────────────────────────────────────────
 async function stObjects() {
-  const [o, h] = await Promise.all([stJson(`${_stBase()}/objects`), stJson(`${_stBase()}/healing?status=PROPOSED`)]);
+  const [o, h, acc] = await Promise.all([stJson(`${_stBase()}/objects`), stJson(`${_stBase()}/healing?status=PROPOSED`), stJson(`${_stBase()}/healing?status=ACCEPTED`).catch(() => ({ proposals: [] }))]);
+  st.healing = Object.fromEntries(h.proposals.map((p) => [p.id, p]));
+  const accepted = acc.proposals.slice(0, 10);
   const byPage = {};
   o.objects.forEach((x) => { (byPage[x.page || 'Unassigned page'] = byPage[x.page || 'Unassigned page'] || []).push(x); });
   _stEl('st-body').innerHTML = `
     <div class="st-head"><div><h1 class="st-h1">Object Repository</h1><p class="st-sub">Every application element your tests use, with all the ways QAVA can find it. Locators are versioned: a change creates a new version and every test using the object picks it up. Self-healing only suggests changes; a person accepts them.</p></div>
       ${stCan('author_automation') && o.objects.length ? '<button class="st-btn" onclick="stObjectEdit()">Add object</button>' : ''}</div>
-    ${h.proposals.length ? `<div class="st-card" style="border-left:3px solid var(--amber)"><h3>Healing suggestions (${h.proposals.length})</h3>${h.proposals.map(stHealingRow).join('')}</div>` : ''}
+    ${h.proposals.length ? `<div class="st-card" style="border-left:3px solid var(--amber)" id="st-healing"><h3>Locator suggestions to review (${h.proposals.length})</h3><p class="st-muted" style="margin:-4px 0 10px">QAVA never changes a locator on its own. Each suggestion comes from a recorded run; accepting it creates a new version (the previous one is kept), and it counts as repaired only after a later run uses it successfully.</p>${h.proposals.map(stHealingRow).join('')}</div>` : ''}
+    ${accepted.length ? `<div class="st-card"><h3>Accepted suggestions <span class="st-muted">verification by later runs</span></h3><table class="st-table"><tr><th>#</th><th>Element</th><th>Accepted</th><th>Verification</th></tr>${accepted.map((p) => { const v = (p.review || {}).verification || {}; return `<tr><td class="st-num">${p.id}</td><td>${esc(p.object_name || p.test_key || '')}</td><td class="st-muted">${stAgo(p.decided_at)}</td><td>${stChip(v.status || 'NOT_YET_VERIFIED')} <span class="st-muted">${esc(v.note || '')}</span>${v.run_id ? ` <a href="#" onclick="stGo('runs', ${v.run_id});return false">run #${v.run_id}</a>` : ''}</td></tr>`; }).join('')}</table></div>` : ''}
     ${o.objects.length ? Object.entries(byPage).map(([page, list]) => `<div class="st-card"><h3>${esc(page)} <span class="st-muted">${list.length}</span></h3><div class="st-scroll"><table class="st-table"><tr><th>Name</th><th>Type</th><th>Best locator</th><th>Health</th><th>Used by</th><th>Version</th></tr>
       ${list.map((x) => `<tr class="click" onclick="stObjectEdit(${x.id})"><td><b>${esc(x.name)}</b>${x.needs_review ? ' <span class="st-chip warn">review</span>' : ''}${x.sensitive ? ' <span class="st-chip">sensitive</span>' : ''}</td><td class="st-muted">${esc(x.object_type)}</td>
         <td class="st-mono">${x.candidates[0] ? esc(x.candidates[0].strategy + ': ' + x.candidates[0].value) : '—'}<div class="st-muted">+${Math.max(0, x.candidates.length - 1)} fallback</div></td>
@@ -1297,15 +1577,25 @@ async function stObjects() {
       : stEmpty('No objects yet', 'Objects are created automatically when you record. You can also add one by hand.', stCan('author_automation') ? '<button class="st-btn" onclick="stObjectEdit()">Add object</button>' : '', 'obj')}`;
 }
 function stHealingRow(p) {
-  return `<div class="st-rec-item"><div class="st-row" style="justify-content:space-between"><b>${esc(p.kind === 'promote_fallback' ? 'Primary locator stopped working; a fallback matched' : 'Element not found; a similar element was found')}</b>
+  const rv = p.review || {}; const aff = rv.affected_tests || [];
+  return `<div class="st-rec-item" data-heal="${p.id}"><div class="st-row" style="justify-content:space-between"><b>${esc(p.kind === 'promote_fallback' ? 'Primary locator stopped working; a fallback matched' : 'Element not found; a similar element was found')}</b>
     <span class="st-muted">${esc(p.object_name || p.test_key || '')} · run #${p.run_id} · confidence ${Math.round(p.confidence * 100)}%</span></div>
-    <div class="st-grid st-g2" style="margin-top:6px"><div><div class="st-muted">Current</div>${(p.current || []).slice(0, 3).map((c) => `<div class="st-mono">${esc(c.strategy + ': ' + c.value)}</div>`).join('')}</div>
-    <div><div class="st-muted">Suggested</div>${(p.proposed || []).slice(0, 3).map((c) => `<div class="st-mono">${esc(c.strategy + ': ' + c.value)}</div>`).join('')}</div></div>
+    ${rv.explanation ? `<p style="font-size:13px;margin:6px 0">${esc(rv.explanation)}</p>` : ''}
+    <div class="st-grid st-g2" style="margin-top:6px"><div><div class="st-muted">Current ${rv.current_health ? stChip(rv.current_health.level) : ''}</div>${(p.current || []).slice(0, 3).map((c) => `<div class="st-mono">${esc(c.strategy + ': ' + c.value)}</div>`).join('')}</div>
+    <div><div class="st-muted">Suggested ${rv.proposed_health ? stChip(rv.proposed_health.level) : ''}</div>${(p.proposed || []).slice(0, 3).map((c) => `<div class="st-mono">${esc(c.strategy + ': ' + c.value)}</div>`).join('') || '<div class="st-muted">No alternative: not enough evidence</div>'}</div></div>
     <div class="st-muted">${esc((p.evidence || {}).message || '')}</div>
-    ${stCan('author_automation') ? `<div class="st-row" style="margin-top:6px"><button class="st-btn sm primary" onclick="stHeal(${p.id},'accept')">Accept (new version)</button><button class="st-btn sm ghost" onclick="stHeal(${p.id},'reject')">Reject</button>${p.run_id ? `<button class="st-btn sm ghost" onclick="stGo('runs', ${p.run_id})">View run</button>` : ''}</div>` : ''}</div>`;
+    ${aff.length ? `<div class="st-muted" style="margin-top:4px">Affects ${aff.length} test${aff.length === 1 ? '' : 's'}: ${aff.map((a) => `${esc(a.test_key)}${a.approved ? ' <b style="color:#92400e">(approved)</b>' : ''}`).join(', ')}. ${esc(rv.change_mode || '')}</div>` : ''}
+    ${stCan('author_automation') ? `<div class="st-row" style="margin-top:6px"><button class="st-btn sm primary" onclick="stHeal(${p.id},'accept')" ${(p.proposed || []).length ? '' : 'disabled'}>Accept (new version)</button><button class="st-btn sm ghost" onclick="stHeal(${p.id},'reject')">Reject</button>${p.run_id ? `<button class="st-btn sm ghost" onclick="stGo('runs', ${p.run_id})">View run</button>` : ''}</div>` : ''}</div>`;
 }
 async function stHeal(id, d) {
-  try { await stJson(`${_stBase()}/healing/${id}/${d}`, { method: 'POST' }); stGo(st.area); stMsg(d === 'accept' ? 'Accepted. A new version was created; nothing else changed.' : 'Suggestion rejected', 'ok'); }
+  const p = (st.healing || {})[id] || {}; const rv = p.review || {};
+  let body;
+  if (d === 'accept' && p.object_id && rv.approved_tests_affected) {
+    const keys = (rv.affected_tests || []).filter((a) => a.approved).map((a) => a.test_key).join(', ');
+    if (!await uiConfirm(`This element is used by ${rv.approved_tests_affected} approved test(s): ${keys}. Accepting creates a new object version that these tests will use on their next run. The previous version is kept. Continue?`, { title: 'Change a locator used by approved tests', confirmLabel: 'Accept suggestion' })) return;
+    body = { confirm_approved_tests: true };
+  }
+  try { await stJson(`${_stBase()}/healing/${id}/${d}`, body ? { json: body } : { method: 'POST' }); stGo(st.area); stMsg(d === 'accept' ? 'Accepted: a new version was created and the previous one kept. It is not verified until a run uses it successfully.' : 'Suggestion rejected', 'ok'); }
   catch (e) { stMsg(e.message, 'bad'); }
 }
 async function stObjectEdit(id) {
@@ -1459,18 +1749,29 @@ async function stScheduleSave(suiteId) {
 }
 async function stScheduleToggle(id, on) { await stJson(`${_stBase()}/schedules/${id}`, { method: 'PATCH', json: { enabled: on } }); stSuites(); }
 async function stScheduleDelete(id) { if (!confirm('Delete this schedule?')) return; await stJson(`${_stBase()}/schedules/${id}`, { method: 'DELETE' }); stSuites(); }
-function stRegressionDialog() {
-  stModal(`<h3>Recommend a regression pack</h3><p class="st-sub">Describe what changed (an Oracle update, a configuration change, a defect fix). The Regression Selection agent ranks tests by the objects and components they use, their wording, recent failures and priority, and explains each choice.</p>
-    <div class="st-field"><label>What changed</label><textarea id="rg-text" placeholder="e.g. Supplier invoice approval workflow and the Payables invoice header page"></textarea></div>
+async function stRegressionDialog() {
+  const src = await stJson(`${_stBase()}/sources`).catch(() => ({ sources: [] }));
+  stModal(`<h3>Recommend a regression pack</h3><p class="st-sub">Describe what changed (an Oracle update, a configuration change, a defect fix), or pick a release or change document from Test Discovery. QAVA finds the requirements, processes and modules the change touches, follows their links to tests, adds tests that use changed objects or components, and explains every choice. Nothing runs until you run the suite.</p>
+    <div class="st-field"><label for="rg-text">What changed</label><textarea id="rg-text" placeholder="e.g. Supplier invoice approval workflow and the Payables invoice header page"></textarea></div>
+    <div class="st-field"><label for="rg-src">…or a release / change document</label><select id="rg-src"><option value="">None</option>${src.sources.map((s) => `<option value="${s.id}">${esc(s.title)} (${esc(s.kind)})</option>`).join('')}</select></div>
     <div class="st-row"><button class="st-btn" onclick="stRegression(false)">Recommend</button><button class="st-btn ghost" onclick="stCloseModal()">Close</button></div><div id="rg-out"></div>`);
 }
 async function stRegression(create) {
+  const sid = Number((_stEl('rg-src') || {}).value) || null;
+  const picked = [...document.querySelectorAll('.rg-pick:checked')].map((x) => Number(x.value));
+  if (create && !picked.length) return stMsg('Select at least one test for the suite', 'bad');
   try {
-    const r = await stJson(`${_stBase()}/regression-selection`, { json: { change_text: _stEl('rg-text').value, create_suite: create } });
-    if (create) { stCloseModal(); stSuites(); stMsg(`Created suite "${r.suite.name}" with ${r.recommended.length} tests.`, 'ok'); return; }
-    _stEl('rg-out').innerHTML = r.recommended.length ? `<p class="st-muted" style="margin-top:10px">${r.recommended.length} of ${r.considered} tests recommended</p>${r.recommended.map((x) => `<div class="st-rec-item"><b>${esc(x.test_key)} ${esc(x.name)}</b> <span class="st-muted">score ${x.score}${x.approved ? '' : ' · not approved'}</span><div class="st-muted">${esc(x.reasons.join('; '))}</div></div>`).join('')}
-      <button class="st-btn primary" onclick="stRegression(true)">Create suite from these</button>` : '<p class="st-muted">No tests matched this change.</p>';
-  } catch (e) { alert(e.message); }
+    const r = await stJson(`${_stBase()}/regression-selection`, { json: { change_text: _stEl('rg-text').value, source_id: sid, create_suite: create, test_ids: create ? picked : [] } });
+    if (create) { stCloseModal(); stSuites(); stMsg(`Created suite "${r.suite.name}" with ${picked.length} test${picked.length === 1 ? '' : 's'}. It has not been run.`, 'ok'); return; }
+    const ref = (c) => c ? `${c.origin === 'document' ? esc(c.title || 'document') + ' ' : ''}line ${c.line}` : '';
+    _stEl('rg-out').innerHTML = `<div style="margin-top:12px">
+      ${r.impacted_modules.length ? `<p class="st-muted">Modules mentioned: ${r.impacted_modules.map((m) => esc(m.name)).join(', ')}</p>` : ''}
+      ${r.impacted_processes.length ? `<p class="st-muted">Processes affected: ${r.impacted_processes.map((p) => `${esc(p.name)} <i>(${esc(p.shared_terms.join(', '))})</i>`).join('; ')}</p>` : ''}
+      ${r.impacted_requirements.length ? `<details><summary class="st-muted" style="cursor:pointer">${r.impacted_requirements.length} requirement(s) affected</summary>${r.impacted_requirements.map((q) => `<div class="st-rec-item"><b class="st-mono">${esc(q.req_key)}</b> ${esc(q.text)}<div class="st-muted">Shares ${esc(q.shared_terms.join(', '))} with ${ref(q.change_ref)}: "${esc(q.change_ref.quote)}"</div></div>`).join('')}</details>` : ''}
+      ${r.recommended.length ? `<p class="st-muted">${r.recommended.length} of ${r.considered} tests recommended. Untick any you do not want.</p>${r.recommended.map((x) => `<label class="st-rec-item" style="display:block;cursor:pointer"><input type="checkbox" class="rg-pick" value="${x.test_id}" checked> <b>${esc(x.test_key)} ${esc(x.name)}</b> <span class="st-muted">score ${x.score}${x.approved ? '' : ' · not approved yet'}</span><div class="st-muted">${esc(x.reasons.join('; '))}</div></label>`).join('')}
+      <button class="st-btn primary" onclick="stRegression(true)">Create suite from selected</button>` : '<p class="st-muted">No tests matched this change.</p>'}
+      <p class="st-help">${esc(r.basis || '')}</p></div>`;
+  } catch (e) { stMsg(e.message, 'bad'); }
 }
 
 // ── Execution Centre ────────────────────────────────────────────────────────
@@ -1550,10 +1851,10 @@ async function stRunDetail(id) {
         ${!ST_ACTIVE.has(r.status) ? `<button class="st-btn dark" onclick="_openDownload(${jsArg(`${_stBase()}/runs/${r.id}/report.html`)}, ${jsArg(`qava-run-${r.id}.html`)})">Evidence report</button>` : ''}
         ${r.kind === 'test' && r.status === 'PASSED' ? `<button class="st-btn ghost" onclick="stGo('guide', ${r.test_id})">Training guide</button>` : ''}</div></div>
     ${r.is_fixture_environment ? '<div class="st-msg show info">This run used the local fixture application. It proves the product mechanics, not compatibility with a customer system.</div>' : ''}
-    ${rca.title ? `<div class="st-card" style="border-left:3px solid ${r.status === 'NOT_VERIFIED' ? 'var(--amber)' : 'var(--danger)'}"><h3>Why: ${esc(rca.title)} <span class="st-muted">Failure analysis · ${rca.generated_by === 'rules' ? 'evidence rules' : 'AI'} · confidence ${Math.round((rca.confidence || 0) * 100)}%</span></h3>
+    <div id="st-run-analysis">${rca.title ? `<div class="st-card" style="border-left:3px solid ${r.status === 'NOT_VERIFIED' ? 'var(--amber)' : 'var(--danger)'}"><h3>Why: ${esc(rca.title)} <span class="st-muted">Failure analysis · ${rca.generated_by === 'rules' ? 'evidence rules' : 'AI'} · confidence ${Math.round((rca.confidence || 0) * 100)}%</span></h3>
       <p style="font-size:13px;margin:0 0 6px">${esc(rca.explanation)}</p><p style="font-size:13px;margin:0"><b>What to do:</b> ${esc(rca.recommendation)}</p>
       ${rca.history && rca.history.note ? `<p class="st-muted" style="margin:6px 0 0">${esc(rca.history.note)}</p>` : ''}${rca.mutating_step ? '<p class="st-muted" style="margin:6px 0 0">The failed step changes business data, so it was not retried. Check the application for a partial transaction before running again.</p>' : ''}
-      ${(rca.healing_proposals || []).length ? `<p style="margin:6px 0 0"><a href="#" onclick="stGo('objects');return false">Review ${rca.healing_proposals.length} healing suggestion${rca.healing_proposals.length > 1 ? 's' : ''}</a></p>` : ''}</div>` : ''}
+      ${(rca.healing_proposals || []).length ? `<p style="margin:6px 0 0"><a href="#" onclick="stGo('objects');return false">Review ${rca.healing_proposals.length} healing suggestion${rca.healing_proposals.length > 1 ? 's' : ''}</a></p>` : ''}</div>` : ''}</div>
     ${r.kind === 'suite' ? `<div class="st-card"><h3>Tests in this run <span class="st-muted">${(r.children || []).length}</span></h3><table class="st-table"><tr><th>Run</th><th>Test</th><th>Browser</th><th>Result</th><th>Detail</th></tr>${(r.children || []).map((c) => `<tr class="click ${c.status === 'FAILED' || c.status === 'BLOCKED' ? 'st-row-bad' : ''}" onclick="stGo('runs', ${c.id})"><td class="st-num">#${c.id}</td><td>${esc(c.test_name)}</td><td class="st-muted">${esc(c.browser)}</td><td>${stChip(c.status)}</td><td class="st-muted">${esc(c.verdict_reason)}</td></tr>`).join('')}</table></div>`
       : `<div class="st-card"><div class="st-card-head"><h3>Steps <span class="st-muted">${steps.length}</span></h3>${steps.length ? `<div class="st-seg" aria-label="Filter steps">${[['all', 'All steps'], ['problems', 'Problems only'], ['checks', 'Checks only']].map(([k, l]) => `<button class="${st.runStepFilter === k ? 'active' : ''}" onclick="st.runStepFilter=${jsArg(k)};stRunDetail(${r.id})">${esc(l)}</button>`).join('')}</div>` : ''}</div>
         ${steps.length ? `<div class="st-timeline">${steps.filter((s) => st.runStepFilter === 'all' || (st.runStepFilter === 'checks' ? s.is_assertion : !['PASSED', 'DONE', 'SKIPPED'].includes(s.status))).map((s) => `<div class="st-timeline-item ${esc(s.status)}">
@@ -1570,6 +1871,37 @@ async function stRunDetail(id) {
   stHydrateImages(_stEl('st-body'));
   stStopPolls();
   if (ST_ACTIVE.has(r.status)) st.poll = setInterval(() => { if (st.area === 'runs' && st.runId === id) stRunDetail(id); }, 2500);
+  else if (r.kind === 'test' && ['FAILED', 'BLOCKED', 'NOT_VERIFIED', 'CANCELLED'].includes(r.status)) stRunAnalysis(r.id);
+}
+// Failure analysis from the run's own recorded evidence. Always labelled as a
+// possible cause; the optional AI hypotheses must cite evidence ids.
+async function stRunAnalysis(id) {
+  let a; try { a = await stJson(`${_stBase()}/runs/${id}/analysis`); } catch (e) { return; }
+  const el = _stEl('st-run-analysis'); if (!el || st.runId !== id || !a.applicable) return;
+  const ai = st.aiStatus || await stJson(`${_stBase()}/ai/status`).catch(() => ({ available: false })); st.aiStatus = ai;
+  const tone = a.status === 'NOT_VERIFIED' ? 'var(--amber)' : 'var(--danger)';
+  el.innerHTML = `<div class="st-card" style="border-left:3px solid ${tone}" id="st-fa"><div class="st-card-head"><h3>Failure analysis: ${esc(a.failure_class_label)} <span class="st-muted">${esc(a.generated_by === 'rules' ? 'evidence rules' : 'AI')} · confidence ${esc(a.confidence_level.toLowerCase())} (${Math.round(a.confidence * 100)}%)</span></h3>
+      ${stCan('run_automation') ? `<button class="st-btn sm" onclick="stRunAnalysisAi(${id})" ${ai.available ? '' : `disabled title="${esc(ai.reason || 'No AI provider configured')}"`}>Ask AI for hypotheses</button>` : ''}</div>
+    <p style="font-size:13px;margin:0 0 6px"><b>${esc(a.summary)}</b></p>
+    <p style="font-size:13px;margin:0 0 6px"><b>Possible cause (not confirmed):</b> ${esc(a.possible_cause)}</p>
+    <p style="font-size:13px;margin:0 0 6px"><b>Suggested action:</b> ${esc(a.suggested_action)}</p>
+    ${a.failed_step ? `<p class="st-muted" style="margin:0 0 4px">Failed step ${esc(a.failed_step.path)} (${esc(a.failed_step.action)}): ${esc(a.failed_step.description || '')}${a.failed_step.mutating ? ' · changes data, so it was not retried' : ''}${a.previous_step ? ` · last passed step ${esc(a.previous_step.path)}: ${esc(a.previous_step.description || '')}` : ''}</p>` : ''}
+    ${a.uncertainty.length ? `<p class="st-muted" style="margin:0 0 4px">Uncertainty: ${a.uncertainty.map(esc).join(' ')}</p>` : ''}
+    ${a.alternatives.length ? `<p class="st-muted" style="margin:0 0 4px">Also consider: ${a.alternatives.map(esc).join(' ')}</p>` : ''}
+    ${a.history && a.history.note ? `<p class="st-muted" style="margin:0 0 4px">${esc(a.history.note)}</p>` : ''}
+    ${(a.healing_proposals || []).length ? `<p style="margin:4px 0"><a href="#" onclick="stGo('objects');return false">Review ${a.healing_proposals.length} locator suggestion${a.healing_proposals.length > 1 ? 's' : ''}</a></p>` : ''}
+    <details style="margin-top:6px"><summary style="cursor:pointer;font-size:13px">Evidence (${a.evidence.length})</summary><table class="st-table">${a.evidence.map((e) => `<tr><td class="st-mono">${esc(e.id)}</td><td><b>${esc(e.title)}</b><div class="st-muted">${esc(e.detail)}</div>${e.fragility ? `<div class="st-muted">Locator health: ${esc(e.fragility)}${(e.fragility_reasons || []).length ? ' · ' + esc(e.fragility_reasons.join('; ')) : ''}</div>` : ''}</td></tr>`).join('')}</table></details>
+    <p class="st-help" style="margin:6px 0 0">${esc(a.label)}</p><div id="st-fa-ai"></div></div>`;
+}
+async function stRunAnalysisAi(id) {
+  const out = _stEl('st-fa-ai'); if (!out) return;
+  out.innerHTML = '<p class="st-muted">Asking the AI provider…</p>';
+  try {
+    const r = await stJson(`${_stBase()}/runs/${id}/analysis/ai`, { method: 'POST' });
+    out.innerHTML = `<div class="st-rec-item" style="margin-top:8px;border-left:3px solid var(--st-info, #2563eb)"><b>AI hypotheses</b> <span class="st-chip info plain">AI · not confirmed</span>${r.summary ? `<p style="font-size:13px;margin:4px 0">${esc(r.summary)}</p>` : ''}
+      ${r.hypotheses.length ? r.hypotheses.map((h) => `<div style="margin:6px 0"><b style="font-size:13px">${esc(h.category_label)}</b> <span class="st-muted">${esc(h.confidence)} confidence · evidence ${esc(h.evidence_ids.join(', '))}</span><div style="font-size:13px">${esc(h.cause)}</div>${h.how_to_confirm ? `<div class="st-muted">To confirm: ${esc(h.how_to_confirm)}</div>` : ''}</div>`).join('') : '<p class="st-muted">The AI did not offer a hypothesis tied to the recorded evidence.</p>'}
+      ${r.dropped_uncited ? `<p class="st-muted">${r.dropped_uncited} hypothesis(es) dropped because they cited no recorded evidence.</p>` : ''}<p class="st-help">${esc(r.label)}</p></div>`;
+  } catch (e) { out.innerHTML = `<div class="st-msg show warn" style="position:static;margin-top:8px">${esc(e.message)}</div>`; }
 }
 async function stRunCancel(id) { try { await stJson(`${_stBase()}/runs/${id}/cancel`, { method: 'POST' }); stRunDetail(id); } catch (e) { stMsg(e.message, 'bad'); } }
 async function stRerun(id) { try { const r = await stJson(`${_stBase()}/runs/${id}/rerun`, { method: 'POST' }); stGo('runs', r.run.id); } catch (e) { stMsg(e.message, 'bad'); } }

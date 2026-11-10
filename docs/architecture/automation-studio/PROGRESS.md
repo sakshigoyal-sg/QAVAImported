@@ -231,6 +231,42 @@ These were already built and tested, so I left them alone:
 - preview edits, an unidentified element, bad edits, the author requirement, and a closed session;
 - an invalid repository locator (FAILED NOT_FOUND, rest NOT_RUN), and a wrong expectation (FAILED with the real actual value, screenshot kept, the data-changing Submit run once).
 
+## Phase 3: test intelligence (2026-11-10)
+
+New module `core/automation_studio/intelligence.py` extends `discovery.py` and `agents.py`; there is no second pipeline. Routes are listed in `docs/architecture/api-routes.md` (Phase 3).
+
+**Tables:**
+- new: `studio_discoveries`, `studio_requirements`, `studio_test_designs`, `studio_trace_links`;
+- new columns on `studio_processes`: `module`, `functional_area`, `discovery_id`, `flow_json`, `meta_json`.
+
+**Capabilities:**
+1. **AI Test Discovery.** Documents produce modules (Oracle Fusion module terms), Oracle process areas (`data/oracle_taxonomy.json`, read-only, classification only), requirements and business rules, roles, integrations (with missing details), reports, extensions, dependencies and unclear or missing items.
+   - Every item cites its source line.
+   - Re-runs add no duplicates.
+   - Rule and question sections are no longer read as processes.
+2. **Process Flow Generation.** Each process gets an editable business flow: decisions with alternate paths, exception paths, gaps the source leaves undescribed, and inputs, outputs and validations.
+   - Edits are versioned.
+   - "Send to Flow Builder" uses the edited flow, and decisions keep a record placeholder.
+3. **Test Case Generation.** Built from an approved process and its rules: end to end (tagged regression), alternate, negative, exception, boundary and requirement-level cases.
+   - Expected results are quoted from the source or listed as missing.
+   - Duplicates and overlaps are flagged.
+   - Cases are reviewed, edited and approved, then saved as DRAFT tests with placeholders and requirement links.
+4. **Coverage.** Computed from stored links only (covered, partial, planned, not covered), by module and by process, plus processes without tests and duplicate coverage. Links survive new test versions.
+5. **Regression selection.** Works from change text or a release document, through requirements, processes, modules, objects and components, and gives reasons. The reviewer selects the suite; nothing is run.
+6. **Failure analysis.** Uses the run's recorded evidence, is classified, and is always marked as not confirmed. Optional AI hypotheses must cite evidence ids.
+7. **Self-healing review.** Each suggestion has an explanation, a health comparison and the affected tests.
+   - Explicit confirmation is required when approved tests are affected.
+   - It counts as verified only by a later run.
+
+**AI provider:** the existing `tool_llm` providers. With none configured, the UI and API say so; discovery falls back to rules and labels it.
+
+**Tests:** `tests/test_automation_studio_intelligence.py` (7 tests: API workflow, regression, real failed-run analysis, healing confirm and verify, AI quote and evidence checks plus unavailability, isolation and permissions, and the UI in a real browser).
+
+**Limits:**
+- Rule-based extraction depends on document structure: headings, numbered or bulleted steps, and modal wording.
+- AI paths were tested only with a scripted stand-in, not against a live provider.
+- No validation against real Oracle Fusion documents or a pod.
+
 ## Known blockers
 
 - No live Oracle Fusion DEV/TEST pod: all execution is against the local fixture app.

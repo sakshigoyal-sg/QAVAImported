@@ -56,6 +56,13 @@ _DECISION_RE = re.compile(r"\b(if|when|otherwise|else|approv\w*|reject\w*|exceed
 _NEGATIVE_RE = re.compile(r"\b(must not|cannot|can't|should not|error|invalid|reject\w*|blocked|duplicate|exceeds?|missing)\b", re.I)
 _BOUNDARY_RE = re.compile(r"\b(limit|threshold|maximum|minimum|max|min|up to|at least|at most|more than|less than|"
                           r"tolerance|exceeds?|exceeding|above|below|over|under)\b[^.]{0,40}\d", re.I)
+# Whole-heading match only, so "Approve Expense Reports" stays a process.
+_NP = (r"business rules?|rules|requirements?|validations?|integrations?|interfaces?|reports?|reporting|extensions?|"
+       r"customi[sz]ations?|assumptions?|open (?:questions?|issues?|points?)|questions?|dependenc(?:y|ies)|roles?|"
+       r"glossary|scope|out of scope|revision history|document control|references?|sign-?off")
+NON_PROCESS_SECTIONS = re.compile(
+    rf"^\s*(?:key |additional |general |functional |non-functional |system |business )?(?:{_NP})"
+    rf"(?:\s*(?:and|&|/)\s*(?:{_NP}))?\s*:?\s*$", re.I)
 _TXN_RE = re.compile(r"\b(create|submit|approve|enter|post|validate|pay|receive|cancel|update|search|record|hire|book|close)\b", re.I)
 
 
@@ -128,6 +135,7 @@ def extract_processes_rules(sources: List[dict]) -> List[dict]:
     for src in sources:
         lines = (src.get("text") or "").splitlines()
         current: Optional[dict] = None
+        skip = False
 
         def close():
             if current and len(current["steps"]) >= 2:
@@ -142,8 +150,14 @@ def extract_processes_rules(sources: List[dict]) -> List[dict]:
             if m_head and len(line.split()) <= 12 and not line.strip().endswith("."):
                 close()
                 title = m_head.group(1).strip()
-                current = {"name": title, "steps": [], "source_ids": [src["id"]],
-                           "heading_ref": {"source_id": src["id"], "line": ln, "quote": line.strip()[:200]}}
+                # Lists under "Business Rules", "Integrations", "Open questions" and
+                # similar are requirements, not the steps of a process.
+                skip = bool(NON_PROCESS_SECTIONS.search(title))
+                current = None if skip else {
+                    "name": title, "steps": [], "source_ids": [src["id"]],
+                    "heading_ref": {"source_id": src["id"], "line": ln, "quote": line.strip()[:200]}}
+                continue
+            if m_step and skip:
                 continue
             if m_step:
                 if current is None:

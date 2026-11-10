@@ -2512,6 +2512,8 @@ _LLM_ROUTE_PATTERNS = [_re_gate.compile(p) for p in (
     # Configuration execution platform: design-document extraction and the planning assistant
     r"^/api/config-platform/projects/[^/]+/design-documents$",
     r"^/api/config-platform/projects/[^/]+/assistant/chat$",
+    # Automation Studio test intelligence (optional AI paths; the rules paths share the route)
+    r"^/api/studio/projects/[^/]+/(discovery/run|test-cases/generate|runs/[^/]+/analysis/ai)$",
 )]
 _PER_USER_RPM = int(os.environ.get("RATE_LIMIT_RPM_PER_USER", "20") or 20)
 _user_request_times: dict = {}

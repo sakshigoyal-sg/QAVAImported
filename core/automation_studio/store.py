@@ -354,6 +354,103 @@ CREATE TABLE IF NOT EXISTS studio_healing (
     decided_at REAL,
     created_at REAL NOT NULL
 );
+
+-- Phase 3 test intelligence (2026-11-10). One row per discovery run: what was
+-- found across the selected documents (modules, roles, integrations, reports,
+-- extensions, dependencies, unclear or missing information), each item citing
+-- its source line.
+CREATE TABLE IF NOT EXISTS studio_discoveries (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    project_id INTEGER NOT NULL,
+    source_ids_json TEXT NOT NULL DEFAULT '[]',
+    mode TEXT NOT NULL DEFAULT 'rules',
+    summary_json TEXT NOT NULL DEFAULT '{}',
+    stats_json TEXT NOT NULL DEFAULT '{}',
+    created_by INTEGER NOT NULL,
+    created_at REAL NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_sdisc_project ON studio_discoveries(project_id, id);
+
+-- Requirements and business rules found in a document. The original quote is
+-- kept even after a person edits the wording.
+CREATE TABLE IF NOT EXISTS studio_requirements (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    project_id INTEGER NOT NULL,
+    req_key TEXT NOT NULL,
+    source_id INTEGER,
+    process_id INTEGER,
+    discovery_id INTEGER,
+    kind TEXT NOT NULL DEFAULT 'requirement',
+    text TEXT NOT NULL,
+    module TEXT NOT NULL DEFAULT '',
+    functional_area TEXT NOT NULL DEFAULT '',
+    conditions_json TEXT NOT NULL DEFAULT '[]',
+    source_ref_json TEXT NOT NULL DEFAULT '{}',
+    meta_json TEXT NOT NULL DEFAULT '{}',
+    fingerprint TEXT NOT NULL,
+    generated_by TEXT NOT NULL DEFAULT 'rules',
+    review_status TEXT NOT NULL DEFAULT 'NEEDS_REVIEW',
+    reviewed_by INTEGER,
+    created_by INTEGER NOT NULL,
+    created_at REAL NOT NULL,
+    updated_at REAL NOT NULL,
+    UNIQUE(project_id, fingerprint),
+    UNIQUE(project_id, req_key)
+);
+CREATE INDEX IF NOT EXISTS idx_sreq_project ON studio_requirements(project_id, process_id);
+
+-- Generated test cases awaiting review. Saving an approved one creates a DRAFT
+-- test in the repository (test_id); the design row is kept as the record of
+-- what was generated and from which source lines.
+CREATE TABLE IF NOT EXISTS studio_test_designs (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    project_id INTEGER NOT NULL,
+    design_key TEXT NOT NULL,
+    process_id INTEGER,
+    name TEXT NOT NULL,
+    module TEXT NOT NULL DEFAULT '',
+    test_type TEXT NOT NULL,
+    priority TEXT NOT NULL DEFAULT 'MEDIUM',
+    requirement_ids_json TEXT NOT NULL DEFAULT '[]',
+    preconditions_json TEXT NOT NULL DEFAULT '[]',
+    test_data_json TEXT NOT NULL DEFAULT '[]',
+    steps_json TEXT NOT NULL DEFAULT '[]',
+    dependencies_json TEXT NOT NULL DEFAULT '[]',
+    source_refs_json TEXT NOT NULL DEFAULT '[]',
+    assumptions_json TEXT NOT NULL DEFAULT '[]',
+    missing_info_json TEXT NOT NULL DEFAULT '[]',
+    overlaps_json TEXT NOT NULL DEFAULT '[]',
+    tags_json TEXT NOT NULL DEFAULT '[]',
+    duplicate_of INTEGER,
+    fingerprint TEXT NOT NULL,
+    generated_by TEXT NOT NULL DEFAULT 'rules',
+    status TEXT NOT NULL DEFAULT 'PROPOSED',
+    edited INTEGER NOT NULL DEFAULT 0,
+    test_id INTEGER,
+    reviewed_by INTEGER,
+    created_by INTEGER NOT NULL,
+    created_at REAL NOT NULL,
+    updated_at REAL NOT NULL,
+    UNIQUE(project_id, fingerprint),
+    UNIQUE(project_id, design_key)
+);
+CREATE INDEX IF NOT EXISTS idx_std_project ON studio_test_designs(project_id, process_id);
+
+-- Requirement <-> test traceability. Links are by test id, so they survive new
+-- versions of the test; removing a link keeps the row (removed_at) for history.
+CREATE TABLE IF NOT EXISTS studio_trace_links (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    project_id INTEGER NOT NULL,
+    requirement_id INTEGER NOT NULL,
+    test_id INTEGER NOT NULL,
+    origin TEXT NOT NULL DEFAULT 'manual',
+    test_version INTEGER,
+    created_by INTEGER NOT NULL,
+    created_at REAL NOT NULL,
+    removed_by INTEGER,
+    removed_at REAL
+);
+CREATE INDEX IF NOT EXISTS idx_stl_project ON studio_trace_links(project_id, requirement_id);
 """
 
 _TRIGGERS = [
@@ -392,6 +489,13 @@ _ADDED_COLUMNS = [
     # a deleted test: hidden everywhere, its versions and events kept (both are
     # append-only by trigger), its key never reused (keys count every row)
     ("studio_tests", "deleted_at", "REAL"),
+    # Phase 3: a process's Oracle/business module, the discovery run that found
+    # it, and its editable business process flow (separate from any test)
+    ("studio_processes", "module", "TEXT NOT NULL DEFAULT ''"),
+    ("studio_processes", "functional_area", "TEXT NOT NULL DEFAULT ''"),
+    ("studio_processes", "discovery_id", "INTEGER"),
+    ("studio_processes", "flow_json", "TEXT NOT NULL DEFAULT '{}'"),
+    ("studio_processes", "meta_json", "TEXT NOT NULL DEFAULT '{}'"),
 ]
 
 
@@ -411,10 +515,13 @@ _JSON_COLS = {"allowed_hosts_json", "login_profile_json", "last_check_json", "oi
               "columns_json", "rows_json", "members_json", "browsers_json", "summary_json", "rca_json",
               "depends_on_run_ids_json", "candidates_report_json", "capabilities_json", "steps_json",
               "scenarios_json", "actors_json", "source_ids_json", "current_json", "proposed_json", "evidence_json",
-              "edits_json"}
+              "edits_json", "stats_json", "flow_json", "meta_json", "conditions_json", "source_ref_json",
+              "requirement_ids_json", "preconditions_json", "test_data_json", "dependencies_json", "assumptions_json",
+              "missing_info_json", "overlaps_json"}
 _HIDDEN_COLS = {"credential_secret_enc", "value_enc", "token_hash"}
 _BOOL_COLS = {"is_fixture", "active", "is_system", "needs_review", "sensitive", "enabled", "revoked",
-              "cancel_requested", "is_assertion", "mutating", "is_fixture_environment", "stop_on_failure", "paused"}
+              "cancel_requested", "is_assertion", "mutating", "is_fixture_environment", "stop_on_failure", "paused",
+              "edited"}
 
 
 def _row(r) -> Optional[dict]:
@@ -1373,7 +1480,11 @@ def save_process(project_id: int, user_id: int, data: dict, process_id: Optional
             "steps_json": _j(data.get("steps") or []), "scenarios_json": _j(data.get("scenarios") or []),
             "actors_json": _j(data.get("actors") or []), "source_ids_json": _j(data.get("source_ids") or []),
             "confidence": float(data.get("confidence") or 0), "generated_by": data.get("generated_by", "rules"),
-            "review_status": data.get("review_status", "NEEDS_REVIEW"), "updated_at": now}
+            "review_status": data.get("review_status", "NEEDS_REVIEW"), "updated_at": now,
+            "module": data.get("module") or "", "functional_area": data.get("functional_area") or "",
+            "meta_json": _j(data.get("meta") or {})}
+    if data.get("discovery_id"):
+        vals["discovery_id"] = int(data["discovery_id"])
     if process_id:
         _update("studio_processes", "project_id=? AND id=?", (project_id, process_id), vals)
         return get_process(project_id, process_id)
@@ -1426,9 +1537,219 @@ def decide_healing(project_id: int, healing_id: int, status: str, user_id: int) 
             {"status": status, "decided_by": user_id, "decided_at": time.time()})
 
 
+# ── Phase 3: discovery runs, requirements, generated test cases, traceability ─
+
+def set_process_flow(project_id: int, process_id: int, flow: dict) -> Optional[dict]:
+    _update("studio_processes", "project_id=? AND id=?", (project_id, process_id),
+            {"flow_json": _j(flow or {}), "updated_at": time.time()})
+    return get_process(project_id, process_id)
+
+
+def add_discovery(project_id: int, user_id: int, source_ids: list, mode: str, summary: dict, stats: dict) -> dict:
+    did = _insert("studio_discoveries", {"project_id": project_id, "source_ids_json": _j(source_ids), "mode": mode,
+                                         "summary_json": _j(summary), "stats_json": _j(stats),
+                                         "created_by": user_id, "created_at": time.time()})
+    return get_discovery(project_id, did)
+
+
+def get_discovery(project_id: int, discovery_id: int) -> Optional[dict]:
+    return _one("SELECT * FROM studio_discoveries WHERE project_id=? AND id=?", (project_id, discovery_id))
+
+
+def list_discoveries(project_id: int, limit: int = 20) -> List[dict]:
+    return _select("SELECT * FROM studio_discoveries WHERE project_id=? ORDER BY id DESC LIMIT ?", (project_id, int(limit)))
+
+
+def _next_seq_key(table: str, col: str, project_id: int, prefix: str) -> str:
+    with _conn() as c:
+        n = c.execute(f"SELECT COUNT(*) FROM {table} WHERE project_id=?", (project_id,)).fetchone()[0]
+    return f"{prefix}-{n + 1:04d}"
+
+
+def upsert_requirement(project_id: int, user_id: int, data: dict) -> dict:
+    """Insert a discovered requirement, or return the existing one with the same
+    fingerprint (re-running discovery never duplicates or resets a reviewed one)."""
+    fp = data["fingerprint"]
+    existing = _one("SELECT * FROM studio_requirements WHERE project_id=? AND fingerprint=?", (project_id, fp))
+    if existing:
+        existing["existing"] = True
+        return existing
+    now = time.time()
+    for _ in range(5):
+        try:
+            rid = _insert("studio_requirements", {
+                "project_id": project_id, "req_key": _next_seq_key("studio_requirements", "req_key", project_id, "REQ"),
+                "source_id": data.get("source_id"), "process_id": data.get("process_id"),
+                "discovery_id": data.get("discovery_id"), "kind": data.get("kind", "requirement"),
+                "text": data["text"][:2000], "module": data.get("module") or "",
+                "functional_area": data.get("functional_area") or "", "conditions_json": _j(data.get("conditions") or []),
+                "source_ref_json": _j(data.get("source_ref") or {}), "meta_json": _j(data.get("meta") or {}),
+                "fingerprint": fp, "generated_by": data.get("generated_by", "rules"),
+                "created_by": user_id, "created_at": now, "updated_at": now})
+            return get_requirement(project_id, rid)
+        except sqlite3.IntegrityError:
+            existing = _one("SELECT * FROM studio_requirements WHERE project_id=? AND fingerprint=?", (project_id, fp))
+            if existing:
+                existing["existing"] = True
+                return existing
+            time.sleep(0.01)
+    raise RuntimeError("could not allocate a requirement key")
+
+
+def get_requirement(project_id: int, requirement_id: int) -> Optional[dict]:
+    return _one("SELECT * FROM studio_requirements WHERE project_id=? AND id=?", (project_id, requirement_id))
+
+
+def list_requirements(project_id: int, kind: str = "", process_id: Optional[int] = None, status: str = "") -> List[dict]:
+    sql, p = "SELECT * FROM studio_requirements WHERE project_id=?", [project_id]
+    if kind:
+        sql += " AND kind=?"; p.append(kind)
+    if process_id:
+        sql += " AND process_id=?"; p.append(int(process_id))
+    if status:
+        sql += " AND review_status=?"; p.append(status)
+    return _select(sql + " ORDER BY id", p)
+
+
+def update_requirement(project_id: int, requirement_id: int, values: dict) -> Optional[dict]:
+    vals: Dict[str, Any] = {}
+    for k in ("text", "kind", "module", "functional_area"):
+        if k in values and values[k] is not None:
+            vals[k] = str(values[k])[:2000]
+    if "process_id" in values:
+        vals["process_id"] = values["process_id"]
+    if vals:
+        vals.update({"review_status": "NEEDS_REVIEW", "updated_at": time.time()})
+        _update("studio_requirements", "project_id=? AND id=?", (project_id, requirement_id), vals)
+    return get_requirement(project_id, requirement_id)
+
+
+def set_requirement_review(project_id: int, requirement_id: int, status: str, user_id: int) -> None:
+    _update("studio_requirements", "project_id=? AND id=?", (project_id, requirement_id),
+            {"review_status": status, "reviewed_by": user_id, "updated_at": time.time()})
+
+
+def add_design(project_id: int, user_id: int, data: dict) -> dict:
+    """A generated test case. Same fingerprint already generated -> the existing
+    row is returned (marked ``existing``), never a second copy."""
+    fp = data["fingerprint"]
+    existing = _one("SELECT * FROM studio_test_designs WHERE project_id=? AND fingerprint=?", (project_id, fp))
+    if existing:
+        existing["existing"] = True
+        return existing
+    now = time.time()
+    for _ in range(5):
+        try:
+            did = _insert("studio_test_designs", {
+                "project_id": project_id, "design_key": _next_seq_key("studio_test_designs", "design_key", project_id, "TD"),
+                "process_id": data.get("process_id"), "name": data["name"][:200], "module": data.get("module") or "",
+                "test_type": data["test_type"], "priority": data.get("priority", "MEDIUM"),
+                "requirement_ids_json": _j(data.get("requirement_ids") or []),
+                "preconditions_json": _j(data.get("preconditions") or []), "test_data_json": _j(data.get("test_data") or []),
+                "steps_json": _j(data.get("steps") or []), "dependencies_json": _j(data.get("dependencies") or []),
+                "source_refs_json": _j(data.get("source_refs") or []), "assumptions_json": _j(data.get("assumptions") or []),
+                "missing_info_json": _j(data.get("missing_info") or []), "overlaps_json": _j(data.get("overlaps") or []),
+                "tags_json": _j(data.get("tags") or []), "duplicate_of": data.get("duplicate_of"), "fingerprint": fp,
+                "generated_by": data.get("generated_by", "rules"), "created_by": user_id, "created_at": now,
+                "updated_at": now})
+            return get_design(project_id, did)
+        except sqlite3.IntegrityError:
+            existing = _one("SELECT * FROM studio_test_designs WHERE project_id=? AND fingerprint=?", (project_id, fp))
+            if existing:
+                existing["existing"] = True
+                return existing
+            time.sleep(0.01)
+    raise RuntimeError("could not allocate a test case key")
+
+
+def get_design(project_id: int, design_id: int) -> Optional[dict]:
+    return _one("SELECT * FROM studio_test_designs WHERE project_id=? AND id=?", (project_id, design_id))
+
+
+def list_designs(project_id: int, process_id: Optional[int] = None, status: str = "") -> List[dict]:
+    sql, p = "SELECT * FROM studio_test_designs WHERE project_id=?", [project_id]
+    if process_id:
+        sql += " AND process_id=?"; p.append(int(process_id))
+    if status:
+        sql += " AND status=?"; p.append(status)
+    return _select(sql + " ORDER BY id", p)
+
+
+_DESIGN_EDITABLE = {"name": None, "module": None, "test_type": None, "priority": None, "requirement_ids": "requirement_ids_json",
+                    "preconditions": "preconditions_json", "test_data": "test_data_json", "steps": "steps_json",
+                    "dependencies": "dependencies_json", "assumptions": "assumptions_json",
+                    "missing_info": "missing_info_json"}
+
+
+def update_design(project_id: int, design_id: int, values: dict) -> Optional[dict]:
+    vals: Dict[str, Any] = {}
+    for k, col in _DESIGN_EDITABLE.items():
+        if k in values and values[k] is not None:
+            vals[col or k] = _j(values[k]) if col else values[k]
+    if vals:
+        # an edit sends the case back for review
+        vals.update({"edited": 1, "status": "PROPOSED", "updated_at": time.time()})
+        _update("studio_test_designs", "project_id=? AND id=? AND status!='SAVED'", (project_id, design_id), vals)
+    return get_design(project_id, design_id)
+
+
+def set_design_status(project_id: int, design_id: int, status: str, user_id: int, test_id: Optional[int] = None) -> None:
+    vals: Dict[str, Any] = {"status": status, "reviewed_by": user_id, "updated_at": time.time()}
+    if test_id:
+        vals["test_id"] = test_id
+    _update("studio_test_designs", "project_id=? AND id=?", (project_id, design_id), vals)
+
+
+def link_requirement(project_id: int, requirement_id: int, test_id: int, user_id: int, origin: str = "manual",
+                     test_version: Optional[int] = None) -> dict:
+    existing = _one("SELECT * FROM studio_trace_links WHERE project_id=? AND requirement_id=? AND test_id=? "
+                    "AND removed_at IS NULL", (project_id, requirement_id, test_id))
+    if existing:
+        existing["existing"] = True
+        return existing
+    lid = _insert("studio_trace_links", {"project_id": project_id, "requirement_id": requirement_id, "test_id": test_id,
+                                         "origin": origin, "test_version": test_version, "created_by": user_id,
+                                         "created_at": time.time()})
+    return _one("SELECT * FROM studio_trace_links WHERE id=?", (lid,))
+
+
+def unlink_requirement(project_id: int, requirement_id: int, test_id: int, user_id: int) -> bool:
+    return _update("studio_trace_links", "project_id=? AND requirement_id=? AND test_id=? AND removed_at IS NULL",
+                   (project_id, requirement_id, test_id), {"removed_by": user_id, "removed_at": time.time()}) > 0
+
+
+def list_links(project_id: int, requirement_id: Optional[int] = None, test_id: Optional[int] = None,
+               include_removed: bool = False) -> List[dict]:
+    sql, p = "SELECT * FROM studio_trace_links WHERE project_id=?", [project_id]
+    if requirement_id:
+        sql += " AND requirement_id=?"; p.append(int(requirement_id))
+    if test_id:
+        sql += " AND test_id=?"; p.append(int(test_id))
+    if not include_removed:
+        sql += " AND removed_at IS NULL"
+    return _select(sql + " ORDER BY id", p)
+
+
+def run_steps_since(project_id: int, since: float, object_id: Optional[int] = None, node_id: str = "") -> List[dict]:
+    """Step results recorded after ``since`` for one object or one inline step
+    (healing verification). Joined to finished runs only."""
+    sql = ("SELECT s.*, r.test_id AS run_test_id, r.status AS run_status, r.finished_at AS run_finished_at "
+           "FROM studio_run_steps s JOIN studio_runs r ON r.id=s.run_id "
+           "WHERE s.project_id=? AND r.project_id=? AND r.finished_at IS NOT NULL AND r.created_at > ?")
+    p: List[Any] = [project_id, project_id, since]
+    if object_id:
+        sql += " AND s.object_id=?"; p.append(int(object_id))
+    elif node_id:
+        sql += " AND s.node_id=?"; p.append(node_id)
+    else:
+        return []
+    return _select(sql + " ORDER BY s.run_id DESC, s.seq", p)
+
+
 def count(table: str, project_id: int, where: str = "", params: Iterable = ()) -> int:
     if table not in {"studio_tests", "studio_runs", "studio_objects", "studio_suites", "studio_datasets",
-                     "studio_processes", "studio_healing", "studio_environments", "studio_sources"}:
+                     "studio_processes", "studio_healing", "studio_environments", "studio_sources",
+                     "studio_requirements", "studio_test_designs", "studio_trace_links", "studio_discoveries"}:
         raise ValueError(table)
     with _conn() as c:
         return int(c.execute(f"SELECT COUNT(*) FROM {table} WHERE project_id=?{(' AND ' + where) if where else ''}",
