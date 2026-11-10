@@ -6,9 +6,8 @@ Small input/output safety helpers shared by routes (2026-11-04 security review).
   try to hold all of it in memory. The declared sizes in the ZIP central directory
   are reliable for Python consumers (zipfile stops at the declared size and raises
   BadZipFile on a mismatch), so rejecting on them before parsing is sound.
-* csv_safe()        - CSV / spreadsheet formula injection: a cell that starts with
-  = + - @ TAB or CR is evaluated by Excel / LibreOffice when someone opens the
-  export. Used for exports that contain text typed by anonymous visitors.
+* csv_safe()        - CSV / spreadsheet formula injection; delegates to
+  core.excel_safety.neutralize_text (the one CSV cell guard).
 """
 from __future__ import annotations
 
@@ -39,6 +38,28 @@ def check_zip_bomb(data: bytes) -> None:
         infos = zipfile.ZipFile(io.BytesIO(data)).infolist()
     except (zipfile.BadZipFile, OSError, ValueError):
         return
+    _check_zip_infos(infos)
+
+
+def check_zip_bomb_file(path: str) -> None:
+    """Same check as check_zip_bomb() for a file already on disk (VAPT-007).
+    Reads only the 4-byte signature and the ZIP central directory, never the
+    member data, so it is cheap to call before any Office/ZIP parser opens the
+    file."""
+    try:
+        with open(path, "rb") as fh:
+            if fh.read(4) not in _ZIP_MAGIC:
+                return
+            try:
+                infos = zipfile.ZipFile(fh).infolist()
+            except (zipfile.BadZipFile, OSError, ValueError):
+                return
+    except OSError:
+        return
+    _check_zip_infos(infos)
+
+
+def _check_zip_infos(infos: list) -> None:
     if len(infos) > MAX_ZIP_ENTRIES:
         raise UnsafeUploadError("This archive contains too many files to process safely.")
     total = 0
@@ -54,9 +75,8 @@ def check_zip_bomb(data: bytes) -> None:
 
 
 def csv_safe(value: Any) -> Any:
-    """Neutralise spreadsheet formula injection in one CSV cell. Strings that start
-    with = + - @ TAB or CR get a leading apostrophe, so they display as text.
-    Non-strings are returned unchanged."""
-    if isinstance(value, str) and value and value[0] in "=+-@\t\r":
-        return "'" + value
-    return value
+    """Neutralise spreadsheet formula injection in one CSV cell. Delegates to
+    core.excel_safety.neutralize_text, the single CSV cell guard (VAPT-015), so
+    the two helpers can never disagree again."""
+    from core.excel_safety import neutralize_text
+    return neutralize_text(value)

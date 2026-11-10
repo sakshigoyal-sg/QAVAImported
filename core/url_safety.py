@@ -38,11 +38,33 @@ class UnsafeURLError(ValueError):
     pass
 
 
+# NAT64 prefixes embed an IPv4 target (64:ff9b::a9fe:a9fe is 169.254.169.254 on a
+# NAT64 network); Python 3.9 reports 64:ff9b::/96 as global, so refuse them outright.
+_NAT64_NETS = (ipaddress.ip_network("64:ff9b::/96"), ipaddress.ip_network("64:ff9b:1::/48"))
+
+
 def _is_public(addr: ipaddress._BaseAddress) -> bool:
-    if isinstance(addr, ipaddress.IPv6Address) and addr.ipv4_mapped:
-        addr = addr.ipv4_mapped
-    return not (addr.is_private or addr.is_loopback or addr.is_link_local
-                or addr.is_multicast or addr.is_reserved or addr.is_unspecified)
+    """True only for a globally routable unicast address (VAPT-031).
+
+    An allow-list (``is_global``) rather than the old deny-list of address
+    classes: on Python 3.9 100.64.0.0/10 (carrier-grade NAT, which includes the
+    100.100.100.200 metadata endpoint some clouds use) is neither private nor
+    reserved, so the deny-list let it through. IPv6 forms that embed an IPv4
+    address (v4-mapped, 6to4, Teredo) are judged by the embedded address too,
+    and NAT64 prefixes are refused."""
+    if isinstance(addr, ipaddress.IPv6Address):
+        if addr.ipv4_mapped is not None:
+            return _is_public(addr.ipv4_mapped)
+        if any(addr in net for net in _NAT64_NETS):
+            return False
+        if addr.sixtofour is not None and not _is_public(addr.sixtofour):
+            return False
+        if addr.teredo is not None and not all(_is_public(a) for a in addr.teredo):
+            return False
+    if (addr.is_private or addr.is_loopback or addr.is_link_local
+            or addr.is_multicast or addr.is_reserved or addr.is_unspecified):
+        return False
+    return addr.is_global
 
 
 def validate_outbound_url(url: str, *, resolve: bool = True, label: str = "URL") -> str:

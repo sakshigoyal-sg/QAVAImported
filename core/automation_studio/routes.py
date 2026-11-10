@@ -55,6 +55,45 @@ def _loopback_ok() -> bool:
     return os.environ.get("STUDIO_ALLOW_LOOPBACK_HTTP", "false").lower() == "true"
 
 
+def _private_targets_ok() -> bool:
+    """VAPT-026 escape hatch, default OFF: a deployment whose Studio
+    environments legitimately live on a private network (an on-premises test
+    pod reached by this server) can set STUDIO_ALLOW_PRIVATE_TARGETS=true. With
+    it off, environment URLs, approved hosts and the server-side connection
+    check may only reach globally routable addresses."""
+    return os.environ.get("STUDIO_ALLOW_PRIVATE_TARGETS", "false").lower() == "true"
+
+
+_LOOPBACK = ("127.0.0.1", "localhost", "::1")
+
+
+def _target_exempt(host: str) -> bool:
+    """Loopback stays usable for local fixture apps only when the existing
+    STUDIO_ALLOW_LOOPBACK_HTTP development flag is on."""
+    return _private_targets_ok() or (_loopback_ok() and (host or "").casefold() in _LOOPBACK)
+
+
+def _check_studio_target(url: str, label: str = "The application URL") -> None:
+    """422 unless *url* is a public target (VAPT-026). A host that does not
+    resolve right now is accepted (the connection check reports it as DNS);
+    one that resolves to a private, loopback, link-local, CGNAT or metadata
+    address is refused."""
+    import socket as _socket
+    from core.url_safety import UnsafeURLError, validate_outbound_url
+    host = urlparse(url).hostname or ""
+    if _target_exempt(host):
+        return
+    try:
+        validate_outbound_url(url, resolve=False, label=label)
+        try:
+            _socket.getaddrinfo(host, None)
+        except (_socket.gaierror, UnicodeError, ValueError):
+            return
+        validate_outbound_url(url, resolve=True, label=label)
+    except UnsafeURLError as e:
+        raise HTTPException(422, str(e))
+
+
 async def _project(project_id: int, user: dict, perm: Optional[Permission] = None) -> dict:
     project = await _db.get_project_for_user(project_id, user)
     if not project:
@@ -302,10 +341,15 @@ def _clean_env(body: EnvIn) -> dict:
         base = normalize_base_url(body.base_url, allow_loopback_http=_loopback_ok())
     except PolicyError as e:
         raise HTTPException(422, str(e))
+    _check_studio_target(base)
     hosts = []
     for h in [urlparse(base).hostname] + list(body.allowed_hosts):
         h = (h or "").strip().casefold()
         if h and re.fullmatch(r"(\*\.)?[a-z0-9.-]+|[0-9.:]+", h) and h not in hosts:
+            if h != urlparse(base).hostname:
+                bare = h[2:] if h.startswith("*.") else h
+                _check_studio_target(f"https://{'[' + bare + ']' if ':' in bare else bare}/",
+                                     label=f"Approved host {h}")
             hosts.append(h)
     is_fixture = body.is_fixture or (urlparse(base).hostname in ("127.0.0.1", "localhost", "::1"))
     for k, v in (body.login_profile or {}).items():
@@ -422,6 +466,8 @@ _CONN_REASONS = {
     "NETWORK": "The network path to the host failed.",
     "PROTOCOL": "The host answered, but not with a valid HTTP response.",
     "SERVER_ERROR": "The application answered with a server error.",
+    "BLOCKED": ("The host resolves to a private or internal address, which this server will not contact. "
+                "Ask a platform administrator if this environment really lives on a private network."),
 }
 
 
@@ -477,14 +523,25 @@ async def check_env(project_id: int, env_id: int, user: dict = Depends(get_curre
     result: Dict[str, Any] = {"checked_at": time.time(), "kind": "connection", "from": "QAVA server",
                               "url": env["base_url"]}
     t0 = time.monotonic()
+    from core.url_safety import UnsafeURLError, resolve_pinned_target
+
+    async def _pinned_get(c, url: str):
+        """VAPT-026: connect only to the exact public IP that was just
+        validated (no DNS-rebinding window), unless the target is exempt."""
+        if _target_exempt(urlparse(url).hostname or ""):
+            return await c.get(url)
+        pinned = resolve_pinned_target(url, label="The application URL")
+        return await c.get(pinned.request_url, headers=pinned.extra_headers, extensions=pinned.extensions)
+
     try:
         async with httpx.AsyncClient(timeout=10, follow_redirects=False, verify=True) as c:
-            r = await c.get(env["base_url"])
+            cur = env["base_url"]
+            r = await _pinned_get(c, cur)
             hops: List[str] = []
             # follow redirects only to HTTPS hosts on the environment's approved list
             while r.is_redirect and len(hops) < 5:
                 loc = r.headers.get("location", "")
-                nxt = str(r.url.join(loc)) if loc else ""
+                nxt = str(httpx.URL(cur).join(loc)) if loc else ""
                 if not nxt or not _redirect_ok(nxt, env):
                     result["redirect_host"] = urlparse(nxt).hostname if nxt else None
                     result["note"] = (f"The application redirects to {urlparse(nxt).hostname}, which is not an approved "
@@ -492,7 +549,8 @@ async def check_env(project_id: int, env_id: int, user: dict = Depends(get_curre
                                       "stop there.")
                     break
                 hops.append(urlparse(nxt).path or "/")
-                r = await c.get(nxt)
+                cur = nxt
+                r = await _pinned_get(c, nxt)
             body = r.text[:200000] if "html" in r.headers.get("content-type", "") else ""
         result.update(http_status=r.status_code, elapsed_ms=int((time.monotonic() - t0) * 1000), redirects=hops)
         if r.status_code >= 500:
@@ -511,6 +569,10 @@ async def check_env(project_id: int, env_id: int, user: dict = Depends(get_curre
                 result.update(sign_in="unknown", message="Reachable, but the URL returned HTTP 404: check its path.")
             else:
                 result.update(sign_in="not_seen", message=f"Reachable (HTTP {r.status_code}).")
+    except UnsafeURLError as e:
+        reason = "DNS" if "could not be resolved" in str(e) else "BLOCKED"
+        result.update(ok=False, category="connection", reason=reason, message=_CONN_REASONS[reason],
+                      error=type(e).__name__, elapsed_ms=int((time.monotonic() - t0) * 1000))
     except Exception as e:
         reason = _connection_reason(e)
         result.update(ok=False, category="connection", reason=reason, message=_CONN_REASONS[reason],

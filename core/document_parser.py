@@ -12,6 +12,7 @@ import os
 import re
 from dataclasses import dataclass, field
 from pathlib import Path
+from typing import Optional
 
 logger = logging.getLogger(__name__)
 
@@ -87,8 +88,24 @@ def _check_signature(ext: str, head: bytes) -> None:
 def validate_upload(filename: str, data: bytes) -> None:
     """Cheap pre-queue check for /upload and /batch/upload: rejects an
     unreadable file with an immediate, actionable 422 instead of queueing a job
-    that fails a minute later. Looks only at the first bytes — no parsing."""
+    that fails a minute later. Looks only at the first bytes — no parsing —
+    plus the ZIP central directory of an Office/ZIP upload (VAPT-007: a
+    decompression bomb is refused here, before any parser inflates it)."""
     _check_signature(Path(filename or "").suffix.lower(), bytes(data[:2048]))
+    _refuse_zip_bomb(bytes_data=data)
+
+
+def _refuse_zip_bomb(bytes_data: Optional[bytes] = None, path: Optional[str] = None) -> None:
+    """Re-raise core.security_utils' zip-bomb verdict as a DocumentParseError so
+    every caller that already maps DocumentParseError to a 422 keeps working."""
+    from core.security_utils import UnsafeUploadError, check_zip_bomb, check_zip_bomb_file
+    try:
+        if path is not None:
+            check_zip_bomb_file(path)
+        elif bytes_data is not None:
+            check_zip_bomb(bytes_data)
+    except UnsafeUploadError as exc:
+        raise DocumentParseError(str(exc))
 
 
 def _translate_parse_error(exc: Exception, ext: str) -> DocumentParseError:
@@ -124,6 +141,7 @@ def parse_document(file_path: str, doc_type_hint: str = "AUTO") -> ParsedDocumen
     try:
         with open(file_path, "rb") as fh:
             _check_signature(ext, fh.read(2048))
+        _refuse_zip_bomb(path=file_path)
         if ext == ".pdf":
             parsed = _parse_pdf(file_path)
         elif ext in (".docx", ".doc"):
@@ -668,6 +686,7 @@ def parse_document_units(file_path: str) -> list:
     None and provenance relies on section_path. Markdown/TXT honour explicit
     `--- Page N ---` markers (the format the PDF parser itself emits)."""
     ext = Path(file_path).suffix.lower()
+    _refuse_zip_bomb(path=file_path)
     if ext == ".pdf":
         import pdfplumber
 

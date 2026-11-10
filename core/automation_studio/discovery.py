@@ -63,6 +63,11 @@ _TXN_RE = re.compile(r"\b(create|submit|approve|enter|post|validate|pay|receive|
 
 def extract_text(filename: str, data: bytes) -> str:
     name = (filename or "").lower()
+    # VAPT-007: a .docx is a ZIP — refuse a decompression bomb before python-docx
+    # inflates it. UnsafeUploadError is a ValueError, which the /sources route
+    # already turns into a 422 with this message.
+    from core.security_utils import check_zip_bomb
+    check_zip_bomb(data)
     if name.endswith(".docx"):
         try:
             import docx  # python-docx

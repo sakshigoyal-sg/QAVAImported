@@ -162,7 +162,7 @@ def _multipart_routes():
 
 def test_multipart_route_detection_finds_the_known_upload_routes():
     found = {r.path for r in _multipart_routes()}
-    for p in ("/upload", "/kb/upload", "/api/batch/upload", "/api/studio/agent/runs/{run_id}/evidence"):
+    for p in ("/upload", "/kb/upload", "/batch/upload", "/api/studio/agent/runs/{run_id}/evidence"):
         assert p in found, f"detector missed {p}"
 
 

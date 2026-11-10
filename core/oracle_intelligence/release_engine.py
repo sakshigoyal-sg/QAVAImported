@@ -12,6 +12,8 @@ Uses:
   - Shared Services: ModelRouter, PromptStore, Telemetry (no direct LLM calls)
 """
 import logging
+import re
+from pathlib import Path
 from typing import List, Optional, Dict
 
 from core.knowledge_graph import KnowledgeGraph, EntityType, Relation
@@ -28,6 +30,21 @@ RELEASE_ORDER = [
     "25A", "25B", "25C", "25D",
     "26A", "26B", "26C", "26D",
 ]
+
+
+# VAPT-034: a release code reaches a file name (data/release_features/<code>.json)
+# straight from a query string. Only YY + quarter letter is ever valid.
+_RELEASE_CODE_RE = re.compile(r"^\d{2}[A-D]$")
+_RELEASE_FEATURES_DIR = Path(__file__).resolve().parent.parent.parent / "data" / "release_features"
+
+
+def validate_release_code(code: str) -> str:
+    """Normalised Oracle release code (e.g. "26c" -> "26C"); ValueError for
+    anything else, so a caller can never build a path from untrusted text."""
+    normalised = (code or "").strip().upper()
+    if not _RELEASE_CODE_RE.match(normalised):
+        raise ValueError(f"Not a recognised Oracle release code: {code!r} (expected e.g. 26C)")
+    return normalised
 
 
 class OracleReleaseIntelligence:
@@ -62,7 +79,11 @@ class OracleReleaseIntelligence:
         and precise enough to map straight to existing test cases. Falls back
         to the original KB impact_analysis text-diff for any module/release
         pair where structural data hasn't been ingested yet.
+
+        Raises ValueError for a malformed release code (VAPT-034).
         """
+        from_release = validate_release_code(from_release)
+        to_release = validate_release_code(to_release)
         from_data = self._load_release_data(from_release)
         to_data   = self._load_release_data(to_release)
         struct_from = self._load_structural_features(from_release)
@@ -321,10 +342,16 @@ class OracleReleaseIntelligence:
         dict if that release hasn't gone through structured extraction yet
         (older releases, or ingestion ran without an ANTHROPIC_API_KEY)."""
         import json
-        from pathlib import Path
 
-        path = (Path(__file__).parent.parent.parent / "data" / "release_features"
-                / f"{release.upper()}.json")
+        try:
+            code = validate_release_code(release)
+        except ValueError:
+            logger.warning("Refusing structural-features lookup for malformed release %r", release)
+            return {}
+        base = _RELEASE_FEATURES_DIR.resolve()
+        path = (base / f"{code}.json").resolve()
+        if path.parent != base:  # belt and braces: never read outside data/release_features/
+            return {}
         if not path.exists():
             return {}
         try:
