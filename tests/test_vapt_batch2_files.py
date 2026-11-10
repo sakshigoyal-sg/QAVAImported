@@ -259,3 +259,35 @@ def test_kg_module_csv_export_is_neutralised(env, monkeypatch):
     rows = list(csv.DictReader(io.StringIO(r.text)))
     assert rows[0]["Test Case"] == "'" + payload
     assert rows[0]["Test Data"].startswith("'-2+3+cmd|")
+
+
+# ── VAPT-031: outbound URL validator accepts only globally routable addresses ─
+
+@pytest.mark.parametrize("ip", [
+    "100.64.0.1", "100.100.100.200", "192.0.0.1", "198.18.0.1", "10.0.0.5", "127.0.0.1",
+    "169.254.169.254", "0.0.0.0", "224.0.0.1", "[::1]", "[fc00::1]", "[fe80::1]",
+    "[::ffff:10.0.0.1]", "[64:ff9b::a9fe:a9fe]", "[2002:a9fe:a9fe::1]", "[2002:0a00:0001::1]",
+    "[2001:0:4136:e378:8000:63bf:3fff:fdd2]",
+])
+def test_non_global_literals_rejected(ip):
+    from core.url_safety import UnsafeURLError, validate_outbound_url
+    with pytest.raises(UnsafeURLError):
+        validate_outbound_url(f"https://{ip}/hook")
+
+
+@pytest.mark.parametrize("ip", ["100.100.100.200", "100.64.0.1", "198.18.0.1"])
+def test_hostname_resolving_to_cgnat_rejected(monkeypatch, ip):
+    import socket
+    from core import url_safety
+    monkeypatch.setattr(url_safety.socket, "getaddrinfo",
+                        lambda *a, **k: [(socket.AF_INET, socket.SOCK_STREAM, 6, "", (ip, 443))])
+    with pytest.raises(url_safety.UnsafeURLError):
+        url_safety.validate_outbound_url("https://hooks.example.com/x")
+    with pytest.raises(url_safety.UnsafeURLError):
+        url_safety.resolve_pinned_target("https://hooks.example.com/x")
+
+
+@pytest.mark.parametrize("ip", ["8.8.8.8", "[2606:4700::1111]"])
+def test_public_literals_still_allowed(ip):
+    from core.url_safety import validate_outbound_url
+    assert validate_outbound_url(f"https://{ip}/x") == f"https://{ip}/x"
