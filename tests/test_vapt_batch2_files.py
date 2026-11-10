@@ -321,3 +321,102 @@ def test_intelligence_routes_422_on_traversal(env, path):
             return await c.get(path, headers=h, params={"from_release": "../../x", "to_release": "26D"})
     r = asyncio.run(go())
     assert r.status_code == 422, r.text
+
+
+# ── VAPT-026: Automation Studio environment URLs cannot target internal hosts ─
+
+def _fake_dns(monkeypatch, ip):
+    import socket
+    fam = socket.AF_INET6 if ":" in ip else socket.AF_INET
+    monkeypatch.setattr(socket, "getaddrinfo",
+                        lambda host, port=None, *a, **k: [(fam, socket.SOCK_STREAM, 6, "", (ip, port or 443))])
+
+
+def _env_body(url, **kw):
+    b = {"name": f"E{uuid.uuid4().hex[:6]}", "application_type": "oracle_fusion", "tier": "DEV", "base_url": url,
+         "credential_username": "tester", "password": "Fixture-Pass-1", "login_profile": {"start_path": "login.html"}}
+    b.update(kw)
+    return b
+
+
+async def _studio_project():
+    u, h = await _user("super_admin")
+    p = await create_project(u["id"], "Studio", "C", ["AP"])
+    return h, f"/api/studio/projects/{p['id']}"
+
+
+@pytest.mark.parametrize("body", [
+    _env_body("https://10.0.0.5"),
+    _env_body("https://100.100.100.200"),
+    _env_body("https://169.254.169.254/latest"),
+    _env_body("https://metadata.google.internal"),
+    _env_body("https://pod.example.com", allowed_hosts=["169.254.169.254"]),
+    _env_body("https://pod.example.com", allowed_hosts=["localhost"]),
+])
+def test_studio_environment_rejects_internal_targets(env, monkeypatch, body):
+    monkeypatch.delenv("STUDIO_ALLOW_PRIVATE_TARGETS", raising=False)
+    monkeypatch.delenv("STUDIO_ALLOW_LOOPBACK_HTTP", raising=False)
+    _fake_dns(monkeypatch, "93.184.216.34")
+
+    async def go():
+        h, P = await _studio_project()
+        async with _client() as c:
+            return await c.post(P + "/environments", headers=h, json=body)
+    r = asyncio.run(go())
+    assert r.status_code == 422, r.text
+
+
+def test_studio_environment_rejects_hostname_resolving_private(env, monkeypatch):
+    monkeypatch.delenv("STUDIO_ALLOW_PRIVATE_TARGETS", raising=False)
+    _fake_dns(monkeypatch, "10.1.2.3")
+
+    async def go():
+        h, P = await _studio_project()
+        async with _client() as c:
+            return await c.post(P + "/environments", headers=h, json=_env_body("https://pod.example.com"))
+    r = asyncio.run(go())
+    assert r.status_code == 422 and "private" in r.json()["detail"]
+
+
+def test_studio_private_targets_flag_allows_internal(env, monkeypatch):
+    monkeypatch.setenv("STUDIO_ALLOW_PRIVATE_TARGETS", "true")
+
+    async def go():
+        h, P = await _studio_project()
+        async with _client() as c:
+            return await c.post(P + "/environments", headers=h, json=_env_body("https://10.0.0.5"))
+    r = asyncio.run(go())
+    assert r.status_code in (200, 201), r.text
+
+
+def test_studio_check_env_pins_and_refuses_rebinding(env, monkeypatch):
+    """Created against a public address; at check time the name re-resolves to
+    a 10/8 address: the probe makes no request and reports BLOCKED. A public
+    answer is requested via the pinned IP with the real Host header."""
+    import httpx as _httpx
+    monkeypatch.delenv("STUDIO_ALLOW_PRIVATE_TARGETS", raising=False)
+    sent = []
+
+    async def fake_get(self, url, **kw):
+        sent.append((str(url), kw))
+        return _httpx.Response(200, headers={"content-type": "text/plain"}, text="ok",
+                               request=_httpx.Request("GET", str(url)))
+    monkeypatch.setattr(_httpx.AsyncClient, "get", fake_get)
+
+    async def go():
+        h, P = await _studio_project()
+        async with _client() as c:
+            _fake_dns(monkeypatch, "93.184.216.34")
+            e = (await c.post(P + "/environments", headers=h, json=_env_body("https://pod.example.com"))).json()
+            ok = (await c.post(P + f"/environments/{e['id']}/check", headers=h)).json()
+            _fake_dns(monkeypatch, "10.0.0.5")
+            blocked = (await c.post(P + f"/environments/{e['id']}/check", headers=h)).json()
+        return ok, blocked
+    ok, blocked = asyncio.run(go())
+    assert ok["status"] == "REACHABLE", ok
+    assert len(sent) == 1
+    url, kw = sent[0]
+    assert url.startswith("https://93.184.216.34") and kw["headers"]["Host"] == "pod.example.com"
+    assert kw["extensions"]["sni_hostname"] == "pod.example.com"
+    assert blocked["status"] == "UNREACHABLE" and blocked["check"]["reason"] == "BLOCKED"
+    assert len(sent) == 1                                 # no request to the private address

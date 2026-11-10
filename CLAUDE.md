@@ -292,7 +292,16 @@ Rules to keep when touching auth, routes or the SPA. Tests: `tests/test_security
   (connectivity check). `core/url_safety.py::validate_outbound_url` itself is unchanged and still used
   everywhere a URL is validated at config/submit time without an immediate outbound call (e.g. the
   plugin-config and webhook-form routes) — pinning only matters where the request actually happens.
-  Tests: `tests/test_url_safety_pinning.py`.
+  Tests: `tests/test_url_safety_pinning.py`. **`_is_public` is an allow-list (VAPT-031, 2026-11-10)**:
+  only `is_global` addresses pass — CGNAT 100.64/10 (incl. 100.100.100.200), 192.0.0/24, 198.18/15 are
+  refused; v4-mapped/6to4/Teredo IPv6 are judged by the embedded IPv4, NAT64 prefixes are refused.
+  **Automation Studio environments (VAPT-026)**: `core/automation_studio/routes.py::_clean_env` runs
+  `_check_studio_target()` on the base URL and every `allowed_hosts` entry (422 for a literal or resolved
+  private/internal address; a name that does not resolve yet is accepted and the check reports DNS), and
+  `check_env` fetches every hop through `resolve_pinned_target()` (reason `BLOCKED`, no request made, if
+  the name now resolves privately). Escape hatches, both default off: `STUDIO_ALLOW_PRIVATE_TARGETS=true`
+  (an environment really on a private network) and the existing `STUDIO_ALLOW_LOOPBACK_HTTP=true`
+  (loopback fixture apps in tests). The Playwright runner's own navigation is not yet IP-checked.
 - **Cost/rate gate** — `cost_and_rate_gate` middleware covers every POST in `_LLM_ROUTE_PATTERNS`
   (global `RATE_LIMIT_RPM`/`MAX_DAILY_COST_USD` + per-user `RATE_LIMIT_RPM_PER_USER`, default 20).
   Add new LLM-backed routes to that list.
