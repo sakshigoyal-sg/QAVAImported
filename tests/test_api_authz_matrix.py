@@ -124,6 +124,29 @@ REQUIRE_SUPER_ADMIN = {
     ("GET", "/api/admin/platform-keys"),
     ("POST", "/api/admin/platform-keys"),
     ("DELETE", "/api/admin/platform-keys/{provider}"),
+    # VAPT-017: the platform detail /health used to disclose anonymously.
+    ("GET", "/api/admin/platform-info"),
+    # VAPT-012: platform-global ingestion and the shared OTM scenario library
+    # (rollback wipes every tenant's overlays) - not an org_admin (tenant) action.
+    ("POST", "/api/copilot/admin/ingest/trigger"),
+    ("POST", "/api/copilot/admin/ingest/product-docs"),
+    ("GET", "/api/copilot/admin/ingest/logs"),
+    ("POST", "/api/release-ingestion/trigger"),
+    ("GET", "/api/copilot/admin/sources"),
+    ("GET", "/api/admin/kb/design-references"),
+    ("POST", "/api/admin/otm-scenario-library/register"),
+    ("GET", "/api/admin/otm-scenario-library/inspect-dependents"),
+    ("POST", "/api/admin/otm-scenario-library/rollback"),
+}
+
+# VAPT-013: POST routes in app._LLM_ROUTE_PATTERNS that are gated by something
+# other than require_permission(CREATE_JOB) - every other one must carry CREATE_JOB.
+LLM_ROUTES_OTHER_GATE = {
+    ("POST", "/kb/upload"): "CREATE_KB (or privileged) inside _resolve_kb_upload_scope",
+    ("POST", "/api/kb/smart-ingest"): "CREATE_KB (or privileged) inside _resolve_kb_upload_scope",
+    ("POST", "/api/agents/mesh/dispatch"): "require_privileged",
+    ("POST", "/api/config-platform/projects/{project_id}/design-documents"): "PLAN_CONFIG_CHANGE in _project()",
+    ("POST", "/api/config-platform/projects/{project_id}/assistant/chat"): "PLAN_CONFIG_CHANGE in _project()",
 }
 
 # POST handlers that reach LLM-provider code but are deliberately outside the cost gate.
@@ -400,6 +423,20 @@ def test_every_post_route_that_can_reach_an_llm_is_inside_the_cost_gate():
     assert missing == [], (
         f"POST route(s) that can start model calls but are not in app._LLM_ROUTE_PATTERNS "
         f"(no per-user / global rate or cost limit applies): {missing}")
+
+
+def test_every_llm_post_route_requires_create_job():
+    """VAPT-013: the viewer role is read-only - every POST the cost gate treats as an
+    LLM route carries require_permission(CREATE_JOB) unless listed in LLM_ROUTES_OTHER_GATE."""
+    missing = []
+    for r in MATRIX:
+        if r.method != "POST" or not r.llm_gated or (r.method, r.path) in LLM_ROUTES_OTHER_GATE:
+            continue
+        if "require_create_job" not in r.rbac:
+            missing.append(r.path)
+    assert missing == [], f"LLM POST route(s) a viewer can call (no CREATE_JOB): {missing}"
+    assert "require_create_job" in next(r.rbac for r in MATRIX
+                                        if (r.method, r.path) == ("POST", "/api/copilot/projects"))
 
 
 # ── 6. error text ─────────────────────────────────────────────────────────────

@@ -267,6 +267,19 @@ Rules to keep when touching auth, routes or the SPA. Tests: `tests/test_security
   `KnowledgeGraph(visible_project_ids=[…])`, whose read methods run on a connection with TEMP views
   shadowing `kg_entities`/`kg_edges` (`graph.py::_scoped_read_conn`). Default constructor = full graph,
   unchanged for every internal caller.
+- **Roles and security events (VAPT batch 2, 2026-11-10)** — `viewer` is read-only: project creation
+  and every LLM/job POST in `_LLM_ROUTE_PATTERNS` carry `_REQUIRE_CREATE_JOB` (`app.py`; pinned by
+  `tests/test_api_authz_matrix.py::test_every_llm_post_route_requires_create_job` — a new LLM route needs
+  it or an `LLM_ROUTES_OTHER_GATE` entry). Platform-global ingestion (ingest trigger/product-docs/logs,
+  release-ingestion trigger, admin sources, admin design-references) and the OTM scenario library
+  register/inspect/rollback are `require_super_admin()`; `org_admin` keeps `MANAGE_INGESTION` only for
+  the tenant-scoped quarantine / eligibility views. `core/security_events.py::log_security_event` writes a
+  `qava.security` WARNING plus an `audit_log` row (rate-capped per kind+IP) for RBAC 403s
+  (`PERMISSION_DENIED`), rejected tokens (`TOKEN_REJECTED`), failed logins, lockouts, locked-account
+  attempts and the per-IP login throttle — never passwords or tokens. Security headers are applied by
+  the outermost ASGI middleware, so request-guard 401/413, cost-gate 429 and unhandled 500s carry them.
+  `.py`/`.md`/config files and dotfiles under `static/` are never served (`_SafeStaticFiles`). The dev
+  log formatter escapes CR/LF in messages and both formatters mask JWTs (`core/logging_config.py`).
 - **Login** — `core/auth_store.py` (SYSTEM domain, SQLite): 3 failed attempts → 24h lock, counted the
   same for unknown emails; unknown emails also pay the bcrypt cost (`burn_password_check`).
   `scripts/unlock_account.py <email>` / `--list`.
@@ -311,7 +324,7 @@ Rules to keep when touching auth, routes or the SPA. Tests: `tests/test_security
   request (never persisted) first, else the platform key, else that provider's env var
   (`core/enterprise_provider.py::_API_KEY_ENVS`). The legacy per-user `api_keys` table is retired —
   `scripts/remove_legacy_user_api_keys.py` wipes and drops it on an existing DB.
-- **CSP `'unsafe-eval'`** (`add_security_headers` in `app.py`) is granted only on
+- **CSP `'unsafe-eval'`** (`core/security_headers.py`, the outermost `SecurityHeadersMiddleware`) is granted only on
   `/assets/videos/*.html` (the 4 self-contained marketing-site product-tab animation
   bundles, which compile JSX to JS at load time via `new Function(...)`) — confirmed live
   2026-10-25 that without it the browser throws `EvalError` and the animation never
@@ -419,7 +432,7 @@ deep-linkable routes today): [`docs/architecture/sitemap.md`](docs/architecture/
 | Event booth (public, no login) | `/api/event/26d-impact/catalogue`, `/industry-relevance`, `POST /leads`; `/leads/export` is privileged-only |
 | Platform | `/api/knowledge-graph/*`, `/api/scenarios/*`, `/api/taxonomy/*`, `/api/agents/mesh*`, `/api/prompts/*`, `/api/model-router/*`, `/api/plugins/*`, `/api/readiness/*`, `/api/regression/*`, `/api/audit`, `/api/telemetry/*`, `/api/cost-stats`, `/api/v1/workflows*` |
 | Config platform | `/api/config-platform/fscr`, `/connections` (admin), `/projects/{id}/connections/{env}/approve|connect|status|preflight|disconnect` (admin), `/projects/{id}/design-documents`, `/design-requirements`, `/design-decisions`, `/integrations` (+`/check-connectivity`, `/transaction-result`), `/environments`, `/snapshots`, `/sessions`, `/assistant/chat`, `/change-requests` (+`/propose`, `/approve-plan`, `/prepare`, `/approve-execution`, `/execute`, `/reconcile`, `/resolve-reconciliation`, `/verify`, `/tests/select`, `/tests/collect`, `/close/{reject|cancel}`), `/readiness` (+`.md`, `.xlsx`) |
-| Health | `GET /health` (no `/api/health`) |
+| Health | `GET /health` → `{"status": "ok"}` only (no `/api/health`; provider/format detail is super_admin-only `GET /api/admin/platform-info`, VAPT-017) |
 | Automation Studio | `/api/studio/projects/{id}/...` (`core/automation_studio/routes.py`); environments, runner health and the agent API are listed in [`api-routes.md`](docs/architecture/api-routes.md#automation-studio-environments-and-runners-2026-11-06-phase-1) |
 
 Failure reasons shown in the Automation page and the Project Dashboard attention queue come from
