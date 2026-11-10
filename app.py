@@ -2671,10 +2671,23 @@ async def health():
     in this file uses. A basic infra check doesn't need that detail anyway:
     lifespan() already refuses to boot the process at all (see below) if
     enforcement is on for an unready scope, so a 200 here already implies
-    eligibility was fine at startup."""
+    eligibility was fine at startup.
+
+    VAPT-017 (2026-11-10): liveness only. The provider list, accepted upload
+    formats and a (stale) version string were fingerprinting data for any
+    anonymous caller; they now live behind GET /api/admin/platform-info
+    (super_admin). Every consumer (scripts/ops_healthcheck.py,
+    agent/portal_client.py, orchestration/workflow_loader.py) reads only
+    the HTTP status / "status" field."""
+    return {"status": "ok"}
+
+
+@app.get("/api/admin/platform-info")
+async def admin_platform_info(current_user: dict = Depends(require_super_admin())):
+    """Super-admin-only: the platform detail GET /health used to disclose to
+    anonymous callers (VAPT-017). Used by the Platform Settings page to list
+    the configurable LLM providers."""
     return {
-        "status": "ok",
-        "version": "1.3.0",
         "current_release": CURRENT_RELEASE,
         "supported_providers": list(ALLOWED_PROVIDERS),
         "supported_formats": list(ALLOWED_EXTENSIONS),

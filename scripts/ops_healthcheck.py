@@ -54,7 +54,7 @@ def check_http_health(url: str, timeout: float) -> Dict:
             body = json.loads(r.read().decode("utf-8") or "{}")
             ms = round((time.monotonic() - t) * 1000)
             if r.status == 200 and body.get("status") == "ok":
-                return _result("http_health", PASS, "200 ok in %d ms (version %s)" % (ms, body.get("version")), latency_ms=ms)
+                return _result("http_health", PASS, "200 ok in %d ms" % ms, latency_ms=ms)
             return _result("http_health", FAIL, "HTTP %s body status=%r" % (r.status, body.get("status")), latency_ms=ms)
     except urllib.error.HTTPError as e:
         return _result("http_health", FAIL, "HTTP %s" % e.code)

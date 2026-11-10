@@ -16,8 +16,9 @@ async function platformSettingsInit() {
   }
   if (!_psProviders.length) {
     try {
-      const health = await (await fetch('/health')).json();
-      _psProviders = health.supported_providers || [];
+      // VAPT-017: /health is liveness-only now; the provider list is super_admin-only.
+      const info = await (await _apiFetch('/api/admin/platform-info')).json();
+      _psProviders = info.supported_providers || [];
     } catch (_) { /* falls back to whatever _psRender has already shown */ }
   }
   await _psRender();
