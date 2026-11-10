@@ -1098,3 +1098,9 @@ should be confirmed by someone with server access, with secrets redacted.
 - **Status mapping:** reviewer "WEAKNESS" items became Confirmed (when the behaviour was shown in code),
   Config weakness (when they depend on deployment settings) or were merged; "DESIGN" items became
   Confirmed with a design note.
+
+---
+
+## Addendum (2026-11-10): local re-verification
+
+The findings above were written against the static review of 2026-11-10 and are unchanged. A later local re-run of VAPT-001 to VAPT-015 (regression tests, the original PoCs and the Chromium XSS PoCs, all in-process) is recorded in [09-local-reverification-2026-11-10.md](09-local-reverification-2026-11-10.md): VAPT-001, 002 and 003 are fixed locally, VAPT-004 is partly fixed locally, and VAPT-005 to 015 still reproduce. It also adds VAPT-042. None of this has been verified on a deployed system.
