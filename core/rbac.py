@@ -27,7 +27,7 @@ class Permission(str, Enum):
     VIEW_AUDIT        = "view_audit"
     MANAGE_USERS      = "manage_users"
     MANAGE_PLUGINS    = "manage_plugins"
-    MANAGE_INGESTION  = "manage_ingestion"  # trigger/view ingestion runs, view ingested sources
+    MANAGE_INGESTION  = "manage_ingestion"  # tenant-scoped KB governance views (quarantine, eligibility audit/health). VAPT-012: platform-global ingestion triggers/logs/sources and OTM library register/rollback are require_super_admin(), not this
     APPROVE_AUTOMATION = "approve_automation"  # map generated steps into the executable-step vocabulary (Phase 4)
     EXECUTE_AUTOMATION = "execute_automation"  # trigger a real automated run against Oracle Fusion (Phase 4)
     PLAN_CONFIG_CHANGE    = "plan_config_change"     # draft/propose a Fusion configuration change (config platform)

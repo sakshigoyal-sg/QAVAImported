@@ -43,6 +43,14 @@ import core.database as _db
 from core.auth import get_current_user, hash_password, verify_password, create_access_token, burn_password_check
 import core.auth_store as _auth_store
 from core.rbac import Permission, require_permission, require_privileged, is_privileged_user, require_super_admin, is_super_admin
+
+# VAPT-013 (2026-11-10): the viewer role is read-only. Every route that starts an
+# LLM job / spends the shared provider budget, and project creation (owning a
+# project opens owner-only job routes), requires CREATE_JOB — analyst,
+# project_admin, org_admin, super_admin and the legacy "user" role hold it.
+# Attached via the decorator's dependencies=[...] so FastAPI reuses the cached
+# get_current_user result. tests/test_vapt_batch2_roles_config.py pins the set.
+_REQUIRE_CREATE_JOB = Depends(require_permission(Permission.CREATE_JOB))
 from core.scope_context import ScopeDeniedError, resolve_scope, visible_project_ids
 from core.excel_safety import harden_workbook
 from core.settings import settings
@@ -2719,7 +2727,7 @@ class WorkflowRunRequest(BaseModel):
     workflow: str
     context: dict = Field(default_factory=dict)
 
-@app.post("/api/v1/workflows/run")
+@app.post("/api/v1/workflows/run", dependencies=[_REQUIRE_CREATE_JOB])
 async def run_workflow(req: WorkflowRunRequest, _user=Depends(get_current_user)):
     """Execute a named workflow. Existing APIs unchanged. Auth required."""
     # G1-1 Step 2 — req.context is a fully client-supplied dict merged
@@ -2967,7 +2975,7 @@ async def auth_download_token(current_user: dict = Depends(get_current_user)):
 
 # ─── Test Generation ──────────────────────────────────────────────────────────
 
-@app.post("/upload")
+@app.post("/upload", dependencies=[_REQUIRE_CREATE_JOB])
 async def upload_document(
     background_tasks: BackgroundTasks,
     file: UploadFile = File(...),
@@ -3055,7 +3063,7 @@ async def upload_document(
 
 # ─── Impact Analysis ──────────────────────────────────────────────────────────
 
-@app.post("/impact/analyze")
+@app.post("/impact/analyze", dependencies=[_REQUIRE_CREATE_JOB])
 async def analyze_impact(
     background_tasks: BackgroundTasks,
     provider: str = Form(default="anthropic"),
@@ -3216,7 +3224,7 @@ async def analyze_impact(
 
 # ─── Video Test Capture ───────────────────────────────────────────────────────
 
-@app.post("/video/upload")
+@app.post("/video/upload", dependencies=[_REQUIRE_CREATE_JOB])
 async def upload_video(
     background_tasks: BackgroundTasks,
     file: UploadFile = File(...),
@@ -3290,7 +3298,7 @@ async def enterprise_status(current_user: dict = Depends(get_current_user)):
     }
 
 
-@app.post("/enterprise/generate")
+@app.post("/enterprise/generate", dependencies=[_REQUIRE_CREATE_JOB])
 async def enterprise_generate(
     background_tasks: BackgroundTasks,
     file: UploadFile = File(...),
@@ -3350,7 +3358,7 @@ async def enterprise_generate(
     return JSONResponse(status_code=202, content={"job_id": job_id, "status": "queued", "message": "Enterprise generation started."})
 
 
-@app.post("/enterprise/impact")
+@app.post("/enterprise/impact", dependencies=[_REQUIRE_CREATE_JOB])
 async def enterprise_impact(
     background_tasks: BackgroundTasks,
     oracle_release: str = Form(default=CURRENT_RELEASE),
@@ -3469,7 +3477,7 @@ async def enterprise_impact(
     return JSONResponse(status_code=202, content={"job_id": job_id, "status": "queued", "message": "Enterprise impact analysis started."})
 
 
-@app.post("/enterprise/video")
+@app.post("/enterprise/video", dependencies=[_REQUIRE_CREATE_JOB])
 async def enterprise_video(
     background_tasks: BackgroundTasks,
     file: UploadFile = File(...),
@@ -3517,7 +3525,7 @@ async def enterprise_video(
 
 # ─── FDD Generation ───────────────────────────────────────────────────────────
 
-@app.post("/fdd/generate")
+@app.post("/fdd/generate", dependencies=[_REQUIRE_CREATE_JOB])
 async def fdd_generate(
     background_tasks: BackgroundTasks,
     files: list[UploadFile] = File(...),
@@ -3584,7 +3592,7 @@ async def fdd_generate(
     })
 
 
-@app.post("/enterprise/fdd/generate")
+@app.post("/enterprise/fdd/generate", dependencies=[_REQUIRE_CREATE_JOB])
 async def enterprise_fdd_generate(
     background_tasks: BackgroundTasks,
     files: list[UploadFile] = File(...),
@@ -3782,7 +3790,7 @@ async def cancel_job(job_id: str, current_user: dict = Depends(get_current_user)
     return JSONResponse({"cancelled": True})
 
 
-@app.post("/api/jobs/{job_id}/retry-failed")
+@app.post("/api/jobs/{job_id}/retry-failed", dependencies=[_REQUIRE_CREATE_JOB])
 async def retry_failed_chunks(
     job_id: str,
     background_tasks: BackgroundTasks,
@@ -4015,7 +4023,7 @@ async def get_process_map(job_id: str, current_user: dict = Depends(get_current_
     return await asyncio.to_thread(_load)
 
 
-@app.post("/api/jobs/{job_id}/process-map/generate")
+@app.post("/api/jobs/{job_id}/process-map/generate", dependencies=[_REQUIRE_CREATE_JOB])
 async def generate_from_process_map(
     job_id: str,
     background_tasks: BackgroundTasks,
@@ -5029,7 +5037,7 @@ def _assert_batch_owner(batch: "BatchJob", current_user: dict) -> None:
     if batch.params.get("user_id") != current_user["id"]:
         raise HTTPException(status_code=403, detail="Access denied: this batch belongs to another user.")
 
-@app.post("/batch/upload")
+@app.post("/batch/upload", dependencies=[_REQUIRE_CREATE_JOB])
 async def batch_upload(
     background_tasks: BackgroundTasks,
     file: UploadFile = File(...),
@@ -5405,7 +5413,7 @@ def _build_config_diff_section(version_diff: dict, test_impact: dict) -> str:
     return "".join(lines)
 
 
-@app.post("/api/review-config")
+@app.post("/api/review-config", dependencies=[_REQUIRE_CREATE_JOB])
 async def review_config_workbook(
     file: UploadFile = File(...),
     previous_file: Optional[UploadFile] = File(None),
@@ -6086,7 +6094,7 @@ async def run_enterprise_generation_from_release_job(job_id: str, params: dict, 
 
 # ─── Scenario endpoints ────────────────────────────────────────────────────────
 
-@app.post("/scenario/generate")
+@app.post("/scenario/generate", dependencies=[_REQUIRE_CREATE_JOB])
 async def scenario_generate(
     background_tasks: BackgroundTasks,
     api_key: str = Form(default=""),
@@ -6128,7 +6136,7 @@ async def scenario_generate(
     return JSONResponse(status_code=202, content={"job_id": job_id, "status": "queued"})
 
 
-@app.post("/enterprise/scenario/generate")
+@app.post("/enterprise/scenario/generate", dependencies=[_REQUIRE_CREATE_JOB])
 async def enterprise_scenario_generate(
     background_tasks: BackgroundTasks,
     module: str = Form(default=""), oracle_release: str = Form(default=""),
@@ -6163,7 +6171,7 @@ async def enterprise_scenario_generate(
 
 # ─── Next Gen: release-knowledge test generation endpoints ────────────────────
 
-@app.post("/nextgen/generate-from-release")
+@app.post("/nextgen/generate-from-release", dependencies=[_REQUIRE_CREATE_JOB])
 async def nextgen_generate_from_release(
     background_tasks: BackgroundTasks,
     api_key: str = Form(default=""), provider: str = Form(default="anthropic"),
@@ -6190,7 +6198,7 @@ async def nextgen_generate_from_release(
     return JSONResponse(status_code=202, content={"job_id": job_id, "status": "queued"})
 
 
-@app.post("/enterprise/nextgen/generate-from-release")
+@app.post("/enterprise/nextgen/generate-from-release", dependencies=[_REQUIRE_CREATE_JOB])
 async def enterprise_nextgen_generate_from_release(
     background_tasks: BackgroundTasks,
     oracle_release: str = Form(default=CURRENT_RELEASE), module: str = Form(default="All"),
@@ -6356,7 +6364,7 @@ async def copilot_list_projects(current_user: dict = Depends(get_current_user)):
     return await _db.get_visible_projects(current_user)
 
 
-@app.post("/api/copilot/projects", status_code=201)
+@app.post("/api/copilot/projects", status_code=201, dependencies=[_REQUIRE_CREATE_JOB])
 async def copilot_create_project(
     body: CopilotProjectCreate,
     current_user: dict = Depends(get_current_user),
@@ -7103,7 +7111,7 @@ async def release_cycle_update_dates(
     )
 
 
-@app.post("/api/copilot/projects/{project_id}/release-cycles/{release}/reanalyze")
+@app.post("/api/copilot/projects/{project_id}/release-cycles/{release}/reanalyze", dependencies=[_REQUIRE_CREATE_JOB])
 async def release_cycle_reanalyze(
     project_id: int,
     release: str,
@@ -8805,7 +8813,7 @@ async def copilot_delete_session(
 
 # ── Chat (RAG query) endpoint ─────────────────────────────────────────────────
 
-@app.post("/api/copilot/chat")
+@app.post("/api/copilot/chat", dependencies=[_REQUIRE_CREATE_JOB])
 async def copilot_chat(
     body: CopilotChatRequest,
     current_user: dict = Depends(get_current_user),
@@ -9054,7 +9062,7 @@ async def _test_chat_get_working_set(session_id: int) -> list:
     return list(by_key.values())
 
 
-@app.post("/api/test-chat/upload")
+@app.post("/api/test-chat/upload", dependencies=[_REQUIRE_CREATE_JOB])
 async def test_chat_upload(
     file: UploadFile = File(...),
     session_id: Optional[int] = Form(default=None),
@@ -9125,7 +9133,7 @@ async def test_chat_upload(
     }
 
 
-@app.post("/api/test-chat/message")
+@app.post("/api/test-chat/message", dependencies=[_REQUIRE_CREATE_JOB])
 async def test_chat_message(
     body: TestChatMessageRequest,
     current_user: dict = Depends(get_current_user),
@@ -9389,7 +9397,7 @@ async def copilot_list_roles():
 
 # ── Client document upload ────────────────────────────────────────────────────
 
-@app.post("/api/copilot/projects/{project_id}/upload")
+@app.post("/api/copilot/projects/{project_id}/upload", dependencies=[_REQUIRE_CREATE_JOB])
 async def copilot_upload_client_doc(
     project_id: int,
     background_tasks: BackgroundTasks,
@@ -9503,7 +9511,7 @@ async def copilot_admin_stats(current_user: dict = Depends(get_current_user)):
 @app.post("/api/copilot/admin/ingest/trigger")
 async def copilot_admin_trigger_ingestion(
     run_type: str = "full",
-    current_user: dict = Depends(require_permission(Permission.MANAGE_INGESTION)),
+    current_user: dict = Depends(require_super_admin()),  # VAPT-012: platform-global, not a tenant (org_admin) action
 ):
     """
     Manually trigger YouTube + Oracle docs ingestion.
@@ -9528,7 +9536,7 @@ async def copilot_admin_trigger_ingestion(
 async def copilot_ingest_product_docs(
     pillar: str = "",
     guide: str = "",
-    current_user: dict = Depends(require_permission(Permission.MANAGE_INGESTION)),
+    current_user: dict = Depends(require_super_admin()),  # VAPT-012: platform-global, not a tenant (org_admin) action
 ):
     """
     Trigger Oracle product documentation ingestion in the background.
@@ -9589,7 +9597,7 @@ async def copilot_admin_ingest_status(current_user: dict = Depends(get_current_u
 @app.get("/api/copilot/admin/ingest/logs")
 async def copilot_admin_ingest_logs(
     limit: int = 20,
-    current_user: dict = Depends(require_permission(Permission.MANAGE_INGESTION)),
+    current_user: dict = Depends(require_super_admin()),  # VAPT-012: platform-global, not a tenant (org_admin) action
 ):
     """Return recent ingestion run logs."""
     return await _db.get_ingestion_logs(limit=min(limit, 100))
@@ -9599,7 +9607,7 @@ async def copilot_admin_ingest_logs(
 async def release_ingestion_trigger(
     oracle_release: str = Form(default="26B"),
     force: bool = Form(default=False),
-    current_user: dict = Depends(require_permission(Permission.MANAGE_INGESTION)),
+    current_user: dict = Depends(require_super_admin()),  # VAPT-012: platform-global, not a tenant (org_admin) action
 ):
     """
     Trigger background ingestion of Oracle Cloud Readiness pages for a release.
@@ -9723,7 +9731,7 @@ async def copilot_admin_sources(
     limit: int = 100,
     module: Optional[str] = None,
     status: Optional[str] = None,
-    current_user: dict = Depends(require_permission(Permission.MANAGE_INGESTION)),
+    current_user: dict = Depends(require_super_admin()),  # VAPT-012: platform-global, not a tenant (org_admin) action
 ):
     """List ingested knowledge sources with optional filters."""
     return await _db.get_knowledge_sources(limit=min(limit, 500), module=module, status=status)
@@ -9816,7 +9824,7 @@ async def get_kb_design_references_admin(
     module: str = "",
     page: int = 1,
     page_size: int = 25,
-    current_user: dict = Depends(require_permission(Permission.MANAGE_INGESTION)),
+    current_user: dict = Depends(require_super_admin()),  # VAPT-012: platform-global, not a tenant (org_admin) action
 ):
     """Dedicated, read-only admin view for the OTM 500-Case Source-Grounded
     Design Library (and any future design-reference source) — deliberately
@@ -9875,7 +9883,7 @@ async def get_kb_design_references_search(
 
 @app.post("/api/admin/otm-scenario-library/register")
 async def register_otm_scenario_library(
-    current_user: dict = Depends(require_permission(Permission.MANAGE_INGESTION)),
+    current_user: dict = Depends(require_super_admin()),  # VAPT-012: platform-global, not a tenant (org_admin) action
 ):
     """Idempotent, concurrency-safe registration of the frozen 28-scenario
     OTM Scenario Library content baseline (core/otm_scenario_library.py). Admin-
@@ -9897,7 +9905,7 @@ async def register_otm_scenario_library(
 async def inspect_otm_scenario_library_dependents(
     collection_key: str,
     content_hash: str,
-    current_user: dict = Depends(require_permission(Permission.MANAGE_INGESTION)),
+    current_user: dict = Depends(require_super_admin()),  # VAPT-012: platform-global, not a tenant (org_admin) action
 ):
     """Read-only: what a rollback of this exact generation would remove.
     Call before /rollback so the admin reviews the blast radius first."""
@@ -9917,7 +9925,7 @@ class OtmScenarioLibraryRollbackRequest(BaseModel):
 @app.post("/api/admin/otm-scenario-library/rollback")
 async def rollback_otm_scenario_library(
     body: OtmScenarioLibraryRollbackRequest,
-    current_user: dict = Depends(require_permission(Permission.MANAGE_INGESTION)),
+    current_user: dict = Depends(require_super_admin()),  # VAPT-012: platform-global, not a tenant (org_admin) action
 ):
     """Controlled, admin-only, confirmed rollback of one EXACT
     (collection_key, content_hash) generation — never a casual frontend
@@ -10986,7 +10994,7 @@ async def kg_impact(
 
 # ── Phase 1: Evaluation Engine routes ─────────────────────────────────────────
 
-@app.post("/api/evaluation/score")
+@app.post("/api/evaluation/score", dependencies=[_REQUIRE_CREATE_JOB])
 async def evaluate_output(
     body: dict,
     current_user: dict = Depends(get_current_user),
@@ -11639,7 +11647,7 @@ async def scenario_types(current_user: dict = Depends(get_current_user)):
     }
 
 
-@app.post("/api/scenarios/build")
+@app.post("/api/scenarios/build", dependencies=[_REQUIRE_CREATE_JOB])
 async def build_scenario(
     body: dict,
     current_user: dict = Depends(get_current_user),
@@ -12826,7 +12834,7 @@ async def run_taxonomy_gap_job(job_id: str, mode: str, l0: str, count: int, para
     await _run_enterprise_cascade(job_id, _runner, providers, user_id, label="TaxonomyGap")
 
 
-@app.post("/api/taxonomy/coverage/close-gaps")
+@app.post("/api/taxonomy/coverage/close-gaps", dependencies=[_REQUIRE_CREATE_JOB])
 async def taxonomy_coverage_close_gaps(
     background_tasks: BackgroundTasks,
     body: dict = {},
@@ -12869,7 +12877,7 @@ async def taxonomy_coverage_close_gaps(
 
 # ── Phase 3: Batch Document Processing ───────────────────────────────────────
 
-@app.post("/api/batch/upload")
+@app.post("/api/batch/upload", dependencies=[_REQUIRE_CREATE_JOB])
 async def batch_upload(
     request: Request,
     job_type: str = "test_generation",
