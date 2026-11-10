@@ -83,7 +83,6 @@ async def test_foreign_origin_gets_no_cors_grant():
 
 
 @pytest.mark.anyio
-@pytest.mark.xfail(strict=False, reason="SEC-111 hand-off: 'unsafe-eval' keyed on a substring, not the bundle paths")
 async def test_unsafe_eval_is_not_granted_to_the_spa_shell_via_a_lookalike_path():
     """/app/{full_path} serves the authenticated SPA shell for ANY sub-path, so
     /app/assets/videos/x.html returned the SPA with 'unsafe-eval' + blob: script and
