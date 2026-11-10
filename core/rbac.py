@@ -106,6 +106,34 @@ def require_privileged():
     return _dep
 
 
+def is_super_admin(user: dict) -> bool:
+    """True only for the super_admin ROLE. Unlike is_privileged_user(), the
+    demo accounts (project_admin by role) are not included."""
+    return (user or {}).get("role") == "super_admin"
+
+
+def require_super_admin():
+    """FastAPI dependency: 403 unless the caller's role is super_admin.
+
+    VAPT-004 (2026-11-10): use this, not require_privileged(), for actions with
+    platform-wide effect on every tenant — the platform LLM provider keys, the
+    shared system-prompt store, and the export of every event-booth lead. The
+    demo accounts pass require_privileged() by design (for demo views and KB
+    curation); they must not hold these."""
+    from core.auth import get_current_user
+
+    async def _dep(user: dict = Depends(get_current_user)) -> dict:
+        if not is_super_admin(user):
+            raise HTTPException(
+                status_code=status.HTTP_403_FORBIDDEN,
+                detail="This action is restricted to super administrators.",
+            )
+        return user
+
+    _dep.__name__ = "require_super_admin"
+    return _dep
+
+
 def require_permission(permission: Permission):
     """
     FastAPI dependency factory.

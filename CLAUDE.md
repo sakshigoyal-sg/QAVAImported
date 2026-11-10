@@ -258,7 +258,10 @@ Rules to keep when touching auth, routes or the SPA. Tests: `tests/test_security
 - **Privileged users** — `core/rbac.py::is_privileged_user()`: any `super_admin` plus the exact
   `CORE_ACCOUNTS` emails in `core/seed_accounts.py` (demo1/demo2 are `project_admin` by role but
   treated as admins). Gate with `Depends(require_privileged())`. Used for KB writes, KG reindex,
-  mesh dispatch, and the unscoped knowledge-graph view.
+  mesh dispatch, and the unscoped knowledge-graph view. Actions with platform-wide effect on every
+  tenant use `Depends(require_super_admin())` / `is_super_admin()` (role only, demo accounts excluded):
+  platform LLM keys, prompt-store writes, event-lead export (VAPT-004, 2026-11-10;
+  `tests/test_api_authz_matrix.py::REQUIRE_SUPER_ADMIN`).
 - **Knowledge graph tenancy** — `/api/knowledge-graph/*`, `/api/coverage/heatmap` and scenario
   coverage use `_kg_for_user()` / `_kg_visible_project_ids()` in `app.py`. Non-privileged users get
   `KnowledgeGraph(visible_project_ids=[…])`, whose read methods run on a connection with TEMP views
@@ -301,7 +304,8 @@ Rules to keep when touching auth, routes or the SPA. Tests: `tests/test_security
   (default `oracle.com`) and only ingest files under the upload/temp dirs.
 - **LLM provider API keys are admin-managed platform-wide, never per-user** (2026-11-05). There is no
   self-service key storage any more — `/auth/save-key` was removed. `GET/POST /api/admin/platform-keys`
-  and `DELETE /api/admin/platform-keys/{provider}` (`require_privileged()`, super_admin only) manage
+  and `DELETE /api/admin/platform-keys/{provider}` (`require_super_admin()` — the super_admin role only;
+  the demo accounts pass `require_privileged()` and must not, VAPT-004) manage
   `core/database.py`'s `platform_api_keys` table (Fernet-encrypted, same key as above); every LLM call
   resolves a provider's key via `app.py::_resolve_api_key` — an explicit one-off value typed for a single
   request (never persisted) first, else the platform key, else that provider's env var
@@ -327,9 +331,11 @@ Rules to keep when touching auth, routes or the SPA. Tests: `tests/test_security
   `{project_id}` route to run a visibility check. A new public route must be added to that list on
   purpose. `/api/docs`, `/api/redoc` and `/openapi.json` are off when `ENV=production` unless
   `ENABLE_API_DOCS=true`.
-- **Seeded accounts** — with `ENV=production`, a `core/seed_accounts.py::CORE_ACCOUNTS` entry whose
-  `*_PASSWORD` env var is unset is **not provisioned** (the committed default passwords never become live
-  production credentials; an existing account keeps whatever password it has). Development is unchanged.
+- **Seeded accounts** — the committed default passwords in `core/seed_accounts.py::CORE_ACCOUNTS` are
+  used **only when `ENV` is explicitly `development`/`dev`/`test`** (VAPT-001, 2026-11-10; before, `ENV`
+  unset meant development). Otherwise an account whose `*_PASSWORD` env var is unset is **not provisioned**.
+  A restart never resets an existing account's password unless its variable is set
+  (`create_user_with_role(update_password=False)`). A fresh dev database needs `ENV=development` in `.env`.
   Login lockout (`core/auth_store.py`) is atomic: concurrent guesses cannot exceed the 3 attempts.
 - **Workbooks** — every generated `.xlsx` passes through `core/excel_safety.py::harden_workbook(wb)`
   immediately before `wb.save(...)` (all builders and the five `app.py` sites). openpyxl turns any string

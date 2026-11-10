@@ -42,7 +42,7 @@ from typing import Literal
 import core.database as _db
 from core.auth import get_current_user, hash_password, verify_password, create_access_token, burn_password_check
 import core.auth_store as _auth_store
-from core.rbac import Permission, require_permission, require_privileged, is_privileged_user
+from core.rbac import Permission, require_permission, require_privileged, is_privileged_user, require_super_admin, is_super_admin
 from core.scope_context import ScopeDeniedError, resolve_scope, visible_project_ids
 from core.excel_safety import harden_workbook
 from core.settings import settings
@@ -2900,7 +2900,7 @@ async def auth_me(current_user: dict = Depends(get_current_user)):
 
 
 @app.get("/api/admin/platform-keys")
-async def list_platform_keys(current_user: dict = Depends(require_privileged())):
+async def list_platform_keys(current_user: dict = Depends(require_super_admin())):
     """Super-admin-only: which providers have a platform-wide key configured.
     Shows a masked (last-4-chars) preview, never the full secret."""
     status = await _db.list_platform_api_key_status()
@@ -2914,7 +2914,7 @@ async def list_platform_keys(current_user: dict = Depends(require_privileged()))
 async def set_platform_key(
     provider: str = Form(...),
     api_key: str = Form(...),
-    current_user: dict = Depends(require_privileged()),
+    current_user: dict = Depends(require_super_admin()),
 ):
     """Super-admin-only: set the platform-wide key used for every LLM call
     against this provider, for every user. Replaces per-user self-service key
@@ -2930,7 +2930,7 @@ async def set_platform_key(
 
 
 @app.delete("/api/admin/platform-keys/{provider}")
-async def delete_platform_key(provider: str, current_user: dict = Depends(require_privileged())):
+async def delete_platform_key(provider: str, current_user: dict = Depends(require_super_admin())):
     """Super-admin-only: remove the platform-wide key for a provider (calls
     then fall back to that provider's env var, if any)."""
     await _db.delete_platform_api_key(provider)
@@ -6642,7 +6642,7 @@ async def event_lead_capture(body: EventLeadRequest, request: Request):
 
 
 @app.get("/api/event/26d-impact/leads/export")
-async def event_leads_export(current_user: dict = Depends(require_privileged())):
+async def event_leads_export(current_user: dict = Depends(require_super_admin())):
     """CSV of every captured event lead, for manual import into whatever CRM
     InfoBeans uses — no real CRM is wired up yet, see plugins/crm/__init__.py."""
     import csv, io
@@ -10382,8 +10382,9 @@ async def create_prompt_version(
     # system prompt), so changing them is a platform-administrator action - a
     # tenant's project_admin could otherwise rewrite what every other tenant's
     # generations are told to do.
-    if not is_privileged_user(current_user):
-        raise HTTPException(status_code=403, detail="This action is restricted to platform administrators.")
+    # VAPT-004: super_admin role only — the demo accounts pass is_privileged_user().
+    if not is_super_admin(current_user):
+        raise HTTPException(status_code=403, detail="This action is restricted to super administrators.")
 
     template = body.get("template", "")
     template = template.strip() if isinstance(template, str) else ""
@@ -10408,8 +10409,8 @@ async def activate_prompt_version(
     from core.audit import audit_log, AuditEvent
     from core.prompt_store import PromptStore
 
-    if not is_privileged_user(current_user):  # platform-wide asset, see create_prompt_version
-        raise HTTPException(status_code=403, detail="This action is restricted to platform administrators.")
+    if not is_super_admin(current_user):  # platform-wide asset, see create_prompt_version
+        raise HTTPException(status_code=403, detail="This action is restricted to super administrators.")
 
     ok = PromptStore().activate(name, version_id)
     if not ok:
@@ -10426,8 +10427,8 @@ async def rollback_prompt(name: str, current_user: dict = Depends(get_current_us
     from core.audit import audit_log, AuditEvent
     from core.prompt_store import PromptStore
 
-    if not is_privileged_user(current_user):  # platform-wide asset, see create_prompt_version
-        raise HTTPException(status_code=403, detail="This action is restricted to platform administrators.")
+    if not is_super_admin(current_user):  # platform-wide asset, see create_prompt_version
+        raise HTTPException(status_code=403, detail="This action is restricted to super administrators.")
 
     ok = PromptStore().rollback(name)
     if not ok:

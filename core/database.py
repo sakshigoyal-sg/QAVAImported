@@ -2327,19 +2327,31 @@ async def create_user(email: str, username: str, hashed_pw: str,
 
 async def create_user_with_role(email: str, username: str, hashed_pw: str, role: str,
                                  allowed_features: str = "", theme_variant: str = "",
-                                 org_id: Optional[int] = None) -> dict:
+                                 org_id: Optional[int] = None, update_password: bool = True) -> dict:
     """Internal-only account provisioning — deliberately a separate function
     from create_user() rather than an optional `role` param there, so the
     public /auth/register path (which calls create_user()) has no code path
     that can ever set a role, even in theory. Used only by
     scripts/seed_users.py. Upserts on email: re-running the seed script is
-    always safe and idempotent."""
+    always safe and idempotent.
+
+    ``update_password=False`` keeps an existing account's password hash
+    untouched (the hash is used only when the account is created). Startup
+    seeding passes False unless an explicit ``*_PASSWORD`` variable asks for
+    a rotation, so a restart can never revert a changed password (VAPT-001)."""
     now = time.time()
     async with _repo.connection(DatabaseDomain.IDENTITY) as conn:
         conn.row_factory = aiosqlite.Row
         existing = await conn.execute("SELECT id FROM users WHERE email=?", (email.lower().strip(),))
         row = await existing.fetchone()
-        if row:
+        if row and not update_password:
+            await conn.execute(
+                "UPDATE users SET username=?, role=?, allowed_features=?, theme_variant=?, org_id=? WHERE id=?",
+                (username.strip(), role, allowed_features.strip(), theme_variant.strip(), org_id, row["id"]),
+            )
+            await conn.commit()
+            user_id = row["id"]
+        elif row:
             await conn.execute(
                 "UPDATE users SET username=?, hashed_pw=?, role=?, allowed_features=?, theme_variant=?, org_id=? WHERE id=?",
                 (username.strip(), hashed_pw, role, allowed_features.strip(), theme_variant.strip(), org_id, row["id"]),

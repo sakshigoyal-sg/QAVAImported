@@ -4459,7 +4459,7 @@ function kbRenderList(entries) {
         <div class="kb-actions-section">
           <div class="kb-actions-title">Recommended Actions</div>
           ${actions.map(a => `<div class="kb-action-item">
-            <span class="kb-action-priority kb-priority-${(a.priority||'').replace(/\s+/g,'-')}">${escapeHtml(a.priority||'')}</span>
+            <span class="kb-action-priority kb-priority-${String(a.priority||'').replace(/[^A-Za-z0-9_-]+/g,'-')}">${escapeHtml(a.priority||'')}</span>
             <span>${escapeHtml(a.title||'')}</span>
             <span class="kb-action-cat">${escapeHtml(a.category||'')}</span>
           </div>`).join('')}
@@ -4468,7 +4468,7 @@ function kbRenderList(entries) {
         <div class="kb-actions-section">
           <div class="kb-actions-title">Regression Test Areas</div>
           ${regAreas.map(r => `<div class="kb-action-item">
-            <span class="kb-action-priority kb-priority-${escapeHtml(r.priority||'')}">${escapeHtml(r.priority||'')}</span>
+            <span class="kb-action-priority kb-priority-${String(r.priority||'').replace(/[^A-Za-z0-9_-]+/g,'-')}">${escapeHtml(r.priority||'')}</span>
             <span>${escapeHtml(r.area||'')}</span>
           </div>`).join('')}
         </div>` : '';
@@ -7737,6 +7737,24 @@ function _cpRenderMarkdown(text) {
 
   let t = _cpEsc(text);
 
+  // Links become finished <a> elements stored aside and are put back only at the very end,
+  // so no later pass can rewrite text inside an href. VAPT-002 (2026-11-10): the plain-URL
+  // auto-linker used to run over already-built markdown links and re-link a second URL
+  // inside the href, closing the attribute and letting model output inject an on* handler.
+  // URLs may not contain whitespace or quotes, and every href goes through safeHref().
+  const links = [];
+  const keepLink = (rawUrl, labelHtml) => {
+    const idx = links.length;
+    links.push(`<a href="${safeHref(_cpUnesc(rawUrl))}" target="_blank" rel="noopener">${labelHtml}</a>`);
+    return `\x00LINK${idx}\x00`;
+  };
+  // Markdown links [text](url)  — run after _cpEsc so brackets are literal chars
+  t = t.replace(/\[([^\]\x00]+)\]\((https?:\/\/[^\s)"'<>\x00]+)\)/g,
+    (_, label, url) => keepLink(url, label));
+  // Plain URLs auto-link
+  t = t.replace(/(^|[\s(])(https?:\/\/[^\s<)"'\x00]+)/g,
+    (_, pre, url) => `${pre}${keepLink(url, url)}`);
+
   // Restore code blocks (already escaped inside)
   t = t.replace(/\x00CODE(\d+)\x00/g, (_, i) => codeBlocks[+i]);
 
@@ -7754,12 +7772,6 @@ function _cpRenderMarkdown(text) {
   t = t.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
   // Italic
   t = t.replace(/\*([^*\n]+?)\*/g, '<em>$1</em>');
-  // Markdown links [text](url)  — rendered after _cpEsc so brackets are literal chars
-  t = t.replace(/\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g,
-    (_, label, url) => `<a href="${url}" target="_blank" rel="noopener">${label}</a>`);
-  // Plain URLs auto-link
-  t = t.replace(/(^|[\s(])((https?:\/\/)[^\s<)"]+)/g,
-    (_, pre, url) => `${pre}<a href="${url}" target="_blank" rel="noopener">${url}</a>`);
   // Bullet lists (-, •, *)
   t = t.replace(/^[-•*]\s+(.+)$/gm, '<li>$1</li>');
   // Numbered lists
@@ -7772,7 +7784,16 @@ function _cpRenderMarkdown(text) {
   if (!['<h','<ul','<ol','<pre','<li','<hr'].some(tag => t.startsWith(tag))) {
     t = `<p>${t}</p>`;
   }
+  // Put the finished links back last (see keepLink above).
+  t = t.replace(/\x00LINK(\d+)\x00/g, (_, i) => links[+i]);
   return t;
+}
+
+// Reverses _cpEsc for a URL, so safeHref() parses the real URL and re-escapes it once.
+function _cpUnesc(s) {
+  return String(s || '')
+    .replace(/&quot;/g, '"').replace(/&#39;/g, "'")
+    .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
 }
 
 // ═══════════════════════════════════════════════════════════════════════════

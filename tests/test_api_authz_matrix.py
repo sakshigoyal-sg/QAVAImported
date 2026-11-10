@@ -113,9 +113,14 @@ REQUIRE_PRIVILEGED = PRIVILEGED_PROJECT_ROUTES | {
     ("GET", "/api/config-platform/connections"),
     ("POST", "/api/config-platform/connections"),
     ("DELETE", "/kb/entries/{kb_id}"),
-    ("GET", "/api/event/26d-impact/leads/export"),
     ("POST", "/api/knowledge-graph/reindex"),
     ("POST", "/api/agents/mesh/dispatch"),
+}
+
+# Routes with platform-wide effect on every tenant: super_admin ROLE only, so the demo
+# accounts (which pass require_privileged()) cannot reach them. VAPT-004, 2026-11-10.
+REQUIRE_SUPER_ADMIN = {
+    ("GET", "/api/event/26d-impact/leads/export"),
     ("GET", "/api/admin/platform-keys"),
     ("POST", "/api/admin/platform-keys"),
     ("DELETE", "/api/admin/platform-keys/{provider}"),
@@ -350,6 +355,13 @@ def test_sensitive_routes_require_a_platform_administrator():
     assert have <= REQUIRE_PRIVILEGED, (
         f"new platform-admin-only route(s) - add to REQUIRE_PRIVILEGED so a later edit cannot drop the gate: "
         f"{sorted(have - REQUIRE_PRIVILEGED)}")
+
+
+def test_platform_wide_routes_require_the_super_admin_role():
+    have = {(r.method, r.path) for r in MATRIX if "require_super_admin" in r.rbac}
+    assert REQUIRE_SUPER_ADMIN <= have, f"lost require_super_admin(): {sorted(REQUIRE_SUPER_ADMIN - have)}"
+    assert have <= REQUIRE_SUPER_ADMIN, (
+        f"new super_admin-only route(s) - add to REQUIRE_SUPER_ADMIN: {sorted(have - REQUIRE_SUPER_ADMIN)}")
 
 
 @pytest.mark.anyio
