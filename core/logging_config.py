@@ -42,8 +42,19 @@ _AUTH_HEADER_RE = re.compile(
 )
 
 
+# A JWT (portal session / download token) quoted into a log line by mistake.
+_JWT_RE = re.compile(r"\beyJ[A-Za-z0-9_-]{5,}\.eyJ[A-Za-z0-9_-]{5,}\.[A-Za-z0-9_-]+")
+
+
 def _redact_text(text: str) -> str:
+    text = _JWT_RE.sub("[REDACTED_JWT]", text)
     return _AUTH_HEADER_RE.sub(r"\1\2 [REDACTED]", _API_KEY_RE.sub("[REDACTED]", text))
+
+
+def _escape_crlf(text: str) -> str:
+    """VAPT-024: a CR/LF inside a logged value (email, filename, release code)
+    must not start a new, forged log line in the plain-text format."""
+    return text.replace("\r", "\\r").replace("\n", "\\n")
 
 
 def _redact(value: Any) -> Any:
@@ -98,6 +109,16 @@ class _DevFormatter(logging.Formatter):
     """The development format, with provider keys / Authorization headers masked.
     Only the JSON (production) formatter redacted before, but start_server.sh runs
     the portal in development mode and appends everything to app.log on disk."""
+
+    def formatMessage(self, record: logging.LogRecord) -> str:
+        # VAPT-024: escape CR/LF in the message text only; the traceback that
+        # logging.Formatter.format() appends afterwards keeps its real newlines.
+        original = record.message
+        record.message = _escape_crlf(original)
+        try:
+            return super().formatMessage(record)
+        finally:
+            record.message = original
 
     def format(self, record: logging.LogRecord) -> str:
         return _redact_text(super().format(record))
