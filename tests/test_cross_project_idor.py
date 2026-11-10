@@ -331,11 +331,59 @@ async def test_studio_runners_healing_members_and_migration_are_bound_to_their_p
     assert any(x["id"] == w["id"] for x in studio_store.list_workers(pB["id"]))
 
 
+# ── VAPT-005: /api/test-chat/upload verifies the form's project_id ────────────
+
+def _fake_extract(monkeypatch):
+    async def fake_extract(parsed):          # no LLM
+        return {"business_processes": [{"id": "BP1", "name": "Procure to Pay"}], "functional_requirements": []}
+    monkeypatch.setattr(app_module, "_test_chat_extract_with_fallback", fake_extract)
+
+
+_CSV = {"file": ("reqs.csv", b"Requirement,Detail\nR1,Pay invoices\n", "text/csv")}
+
+
+async def test_vapt005_upload_with_foreign_project_id_is_refused(monkeypatch):
+    _fake_extract(monkeypatch)
+    (a, ha, pa), (b, hb, pb) = await _two_projects()
+    async with _client() as c:
+        r = await c.post("/api/test-chat/upload", headers=ha, data={"project_id": str(pb["id"])}, files=_CSV)
+    assert r.status_code == 404, r.text
+    assert not [s for s in await _database.get_chat_sessions(a["id"]) if s.get("project_id") == pb["id"]]
+
+
+async def test_vapt005_upload_with_own_or_member_project_still_works(monkeypatch):
+    _fake_extract(monkeypatch)
+    (a, ha, pa), (b, hb, pb) = await _two_projects()
+    member, hm = await _user("analyst")
+    await add_project_member(pb["id"], member["id"], "analyst", b["id"])
+    async with _client() as c:
+        r_own = await c.post("/api/test-chat/upload", headers=ha, data={"project_id": str(pa["id"])}, files=_CSV)
+        r_mem = await c.post("/api/test-chat/upload", headers=hm, data={"project_id": str(pb["id"])}, files=_CSV)
+        r_none = await c.post("/api/test-chat/upload", headers=ha, files=_CSV)
+    assert r_own.status_code == 200, r_own.text
+    assert r_mem.status_code == 200, r_mem.text
+    assert r_none.status_code == 200, r_none.text
+    sess = {s["id"]: s for s in await _database.get_chat_sessions(member["id"])}
+    assert sess[r_mem.json()["session_id"]]["project_id"] == pb["id"]
+
+
+async def test_vapt005_upload_into_stored_session_after_revocation_is_refused(monkeypatch):
+    _fake_extract(monkeypatch)
+    owner, _ = await _user("project_admin")
+    member, hm = await _user("analyst")
+    p = await create_project(owner["id"], "P", "C", ["AP"])
+    await add_project_member(p["id"], member["id"], "analyst", owner["id"])
+    session = await _database.create_chat_session(member["id"], p["id"], "chat", session_type="test_gen")
+    await remove_project_member(p["id"], member["id"], owner["id"])
+    async with _client() as c:
+        r = await c.post("/api/test-chat/upload", headers=hm, data={"session_id": str(session["id"])}, files=_CSV)
+    assert r.status_code == 404, r.text
+
+
 # ── recorded app.py gaps (hand-offs) ─────────────────────────────────────────
 
-@pytest.mark.xfail(strict=True, reason="SEC-044 hand-off: /api/test-chat/message reuses a session's stored "
-                                       "project_id without re-checking visibility after membership is revoked")
 async def test_revoked_member_cannot_keep_using_a_project_chat_session(monkeypatch):
+    """SEC-044 (fixed with VAPT-005): /message re-checks a stored session's project."""
     owner, _ = await _user("project_admin")
     member, hm = await _user("analyst")
     p = await create_project(owner["id"], "P", "C", ["AP"])

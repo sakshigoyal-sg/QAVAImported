@@ -9078,11 +9078,26 @@ async def test_chat_upload(
     if len(contents) == 0:
         raise HTTPException(422, "File is empty.")
 
+    if session_id:
+        _existing = await _get_session_or_404(session_id, current_user["id"])
+        # VAPT-005 / SEC-044: a stored session's project_id is re-checked on
+        # every reuse — membership may have been revoked since it was created.
+        if _existing.get("project_id"):
+            try:
+                await resolve_scope(current_user, _existing["project_id"])
+            except ScopeDeniedError:
+                raise HTTPException(status_code=404, detail="Project not found.")
+    elif project_id:
+        # VAPT-005: the form's project_id is a client-supplied claim; verify it
+        # exactly as /api/test-chat/message does before a session carries it.
+        try:
+            await resolve_scope(current_user, project_id)
+        except ScopeDeniedError:
+            raise HTTPException(status_code=404, detail="Project not found.")
+
     file_path = await _write_temp_file(file.filename, contents)
 
-    if session_id:
-        await _get_session_or_404(session_id, current_user["id"])
-    else:
+    if not session_id:
         session = await _db.create_chat_session(
             user_id=current_user["id"], project_id=project_id,
             title=file.filename, session_type="test_gen",
@@ -9136,6 +9151,14 @@ async def test_chat_message(
     if body.session_id:
         session = await _get_session_or_404(body.session_id, current_user["id"])
         session_id = body.session_id
+        # VAPT-005 / SEC-044: re-verify the stored project claim on every
+        # reuse (sessions created before the upload-route check, or after a
+        # membership revocation, must not keep scoping KB reads to it).
+        if session.get("project_id"):
+            try:
+                await resolve_scope(current_user, session["project_id"])
+            except ScopeDeniedError:
+                raise HTTPException(status_code=404, detail="Project not found.")
     else:
         # G1-1 Step 2 — body.project_id is a client-supplied claim; verify it
         # against this user's actual DB-recorded project visibility before a
