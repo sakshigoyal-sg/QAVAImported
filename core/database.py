@@ -3085,7 +3085,12 @@ _DESIGN_REF_EXCLUSION = " AND (content_class IS NULL OR content_class <> 'DESIGN
 
 
 def search_test_cases_sync(query_text: str, module: str = "", limit: int = 10) -> list:
-    """Score and return top-N test cases matching query_text. Pure Python scoring — no FTS quirks."""
+    """Score and return top-N test cases matching query_text. Pure Python scoring — no FTS quirks.
+
+    UNSCOPED (VAPT-006): ignores tenant scope and quarantine. Production code
+    must use the core/kb_scoped_queries.py sibling with the caller's verified
+    scope; tests/test_vapt_batch2_isolation.py forbids calling this outside
+    core/database.py, core/kb_scoped_queries.py, scripts/ and tests/."""
     if not query_text or not query_text.strip():
         return []
 
@@ -3156,7 +3161,12 @@ def get_full_tc_by_name_sync(tc_name: str, module: str = "") -> Optional[dict]:
     """Resolve a semantic-search hit (tc_name + module) back to its full-detail
     record in kb_tc_index (steps_text, preconditions, expected_result, test_data_raw).
     Returns None if not indexed with full detail (e.g. never went through
-    index_test_cases_sync / the backfill script)."""
+    index_test_cases_sync / the backfill script).
+
+    UNSCOPED (VAPT-006): ignores tenant scope and quarantine. Production code
+    must use the core/kb_scoped_queries.py sibling with the caller's verified
+    scope; tests/test_vapt_batch2_isolation.py forbids calling this outside
+    core/database.py, core/kb_scoped_queries.py, scripts/ and tests/."""
     if not tc_name:
         return None
     # Wave 3 Packet 1A (ADR-076): same gated eligibility filter as
@@ -3194,7 +3204,12 @@ def find_tests_by_feature_tags_sync(module: str, feature_ids: list, limit: int =
     used by release impact analysis to map a change directly to the tests
     that cover it, instead of a semantic-similarity guess. Returns
     [] if no feature_ids given or none match (an empty result IS the signal
-    that this is a coverage gap, not a bug)."""
+    that this is a coverage gap, not a bug).
+
+    UNSCOPED (VAPT-006): ignores tenant scope and quarantine. Production code
+    must use the core/kb_scoped_queries.py sibling with the caller's verified
+    scope; tests/test_vapt_batch2_isolation.py forbids calling this outside
+    core/database.py, core/kb_scoped_queries.py, scripts/ and tests/."""
     feature_ids = [f for f in (feature_ids or []) if f]
     if not feature_ids:
         return []

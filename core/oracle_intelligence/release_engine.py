@@ -36,8 +36,19 @@ class OracleReleaseIntelligence:
     Zero LLM calls — analysis is deterministic and instant.
     """
 
-    def __init__(self):
-        self._kg = KnowledgeGraph()
+    def __init__(self, visible_project_ids: Optional[list] = ()):
+        """VAPT-006: `visible_project_ids` follows
+        core.scope_context.visible_project_ids(current_user) — a list for a
+        tenant user (only that user's projects' KB entries/test cases plus
+        shared global/infobeans content), None for a privileged caller
+        (unrestricted, the app.py::_kg_for_user convention). The default, an
+        empty tuple, fails closed to shared content only."""
+        self._visible_project_ids = (
+            None if visible_project_ids is None
+            else [str(p).strip() for p in visible_project_ids if str(p).strip()]
+        )
+        self._kg = (KnowledgeGraph() if self._visible_project_ids is None
+                    else KnowledgeGraph(visible_project_ids=self._visible_project_ids))
 
     # ── Public API ─────────────────────────────────────────────────────────────
 
@@ -253,12 +264,17 @@ class OracleReleaseIntelligence:
         Load impact_analysis KB entry for a given release.
         Merges data from multiple KB entries if multiple exist for that release.
         """
-        import json
-        from pathlib import Path
-
-        kb_dir = Path(__file__).parent.parent.parent / "knowledge_base" / "impact_analysis"
-        if not kb_dir.exists():
+        # VAPT-006: read through KnowledgeBase.iter_entries() so the caller's
+        # scope applies (quarantined entries and other tenants' entries are
+        # hidden). This used to glob every tenant's impact_analysis file.
+        from core.knowledge_base import KnowledgeBase
+        try:
+            entries = list(KnowledgeBase().iter_entries(
+                "impact_analysis", scope_project_ids=self._visible_project_ids))
+        except Exception as exc:
+            logger.debug("Could not load impact_analysis KB entries: %s", exc)
             return {}
+        entries.sort(key=lambda e: (str(e.get("created_at", "")), str(e.get("kb_id", ""))))
 
         def _mod_key(m: dict) -> str:
             return (m.get("module_name") or m.get("module") or "").strip()
@@ -266,9 +282,8 @@ class OracleReleaseIntelligence:
         merged: dict = {"impacted_modules": [], "ai_capabilities": [], "regression_test_areas": []}
         seen_modules: set = set()
         found = 0
-        for fpath in sorted(kb_dir.glob("*.json")):
+        for entry in entries:
             try:
-                entry = json.loads(fpath.read_text())
                 entry_release = (entry.get("oracle_version") or
                                  entry.get("meta", {}).get("oracle_release") or "")
                 if entry_release.upper() != release.upper():
@@ -293,7 +308,7 @@ class OracleReleaseIntelligence:
                 # per finding, this engine just wasn't reading it.
                 merged["regression_test_areas"].extend(entry.get("regression_test_areas", []))
             except Exception as exc:
-                logger.debug("Skipping KB file %s: %s", fpath.name, exc)
+                logger.debug("Skipping KB entry %s: %s", entry.get("kb_id", "?"), exc)
                 continue
 
         if not found:
@@ -365,8 +380,9 @@ class OracleReleaseIntelligence:
         if not feature_ids:
             return {"existing_tests_affected": [], "test_gap": False}
         try:
-            import core.database as _db
-            rows = _db.find_tests_by_feature_tags_sync(module, feature_ids)
+            from core.kb_scoped_queries import find_tests_by_feature_tags
+            rows = find_tests_by_feature_tags(module, feature_ids,
+                                              project_ids=self._visible_project_ids)
         except Exception as exc:
             logger.debug("Existing-test lookup failed for %s: %s", module, exc)
             return {"existing_tests_affected": [], "test_gap": False}

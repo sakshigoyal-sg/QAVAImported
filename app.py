@@ -8135,7 +8135,8 @@ async def copilot_generate_flow_draft_steps_from_kb(
 
     import core.automation_flow_engine as flow_engine
     from core.flow_kb_draft import generate_flow_steps_from_kb
-    draft = await asyncio.to_thread(generate_flow_steps_from_kb, body.query, body.module)
+    # VAPT-006: scoped to this (owner-verified) project's KB rows + shared rows.
+    draft = await asyncio.to_thread(generate_flow_steps_from_kb, body.query, body.module, project_id)
     if not draft:
         raise HTTPException(404, "No matching KB test case found for that description.")
 
@@ -11049,7 +11050,7 @@ async def kg_entity_types(current_user: dict = Depends(get_current_user)):
 async def intelligence_releases(current_user: dict = Depends(get_current_user)):
     """Ordered list of Oracle releases found in the Knowledge Graph."""
     from core.oracle_intelligence import OracleReleaseIntelligence
-    return OracleReleaseIntelligence().get_release_timeline()
+    return OracleReleaseIntelligence(visible_project_ids=await visible_project_ids(current_user)).get_release_timeline()
 
 
 @app.get("/api/intelligence/compare")
@@ -11063,7 +11064,11 @@ async def intelligence_compare(
     Returns per-module changes, new AI agents, deprecations, breaking changes.
     """
     from core.oracle_intelligence import OracleReleaseIntelligence
-    delta = OracleReleaseIntelligence().compare_releases(from_release, to_release)
+    # VAPT-006: only the caller's visible projects' impact-analysis KB entries
+    # and tagged test cases (None = privileged, unrestricted — _kg_for_user rule).
+    _visible = await visible_project_ids(current_user)
+    delta = await asyncio.to_thread(
+        OracleReleaseIntelligence(visible_project_ids=_visible).compare_releases, from_release, to_release)
     return delta.to_dict()
 
 
@@ -11079,7 +11084,9 @@ async def intelligence_download(
     from fastapi.responses import StreamingResponse, JSONResponse as _JR
     from core.oracle_intelligence import OracleReleaseIntelligence
 
-    delta = OracleReleaseIntelligence().compare_releases(from_release, to_release)
+    _visible = await visible_project_ids(current_user)   # VAPT-006, as /api/intelligence/compare
+    delta = await asyncio.to_thread(
+        OracleReleaseIntelligence(visible_project_ids=_visible).compare_releases, from_release, to_release)
     data  = delta.to_dict()
 
     if fmt == "json":
@@ -11270,7 +11277,10 @@ async def intelligence_complexity(
     """
     from core.oracle_intelligence import OracleReleaseIntelligence
     active = [m.strip() for m in modules.split(",") if m.strip()] if modules else []
-    return OracleReleaseIntelligence().score_upgrade_complexity(from_release, to_release, active)
+    _visible = await visible_project_ids(current_user)   # VAPT-006, as /api/intelligence/compare
+    return await asyncio.to_thread(
+        OracleReleaseIntelligence(visible_project_ids=_visible).score_upgrade_complexity,
+        from_release, to_release, active)
 
 
 # ── Phase 2: Release Readiness Score routes ───────────────────────────────────

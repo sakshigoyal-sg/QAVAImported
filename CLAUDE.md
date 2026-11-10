@@ -735,6 +735,13 @@ Cross-tenant isolation for customer KB/test-case data, implemented in two steps:
   binary (exists = access) — `project_members.role` is stored but not yet interpreted for
   graduated permissions. No membership-management UI/routes exist yet (`list_project_members` is
   for testability only) — a deliberate, separate follow-up, not part of this step.
+- **VAPT-006 (2026-11-10)** — `core/database.py`'s `search_test_cases_sync`/`get_full_tc_by_name_sync`/
+  `find_tests_by_feature_tags_sync` are UNSCOPED internals; production code must use the
+  `core/kb_scoped_queries.py` siblings (new: `find_tests_by_feature_tags(..., project_ids=)`), enforced by
+  `tests/test_vapt_batch2_isolation.py`. `generate_flow_steps_from_kb(query, module, project_id)` and
+  `chat_test_generator._hydrate_kb_hits(hits, project_id)` return nothing without a project;
+  `OracleReleaseIntelligence(visible_project_ids=...)` (None = privileged) reads impact KB entries via
+  `KnowledgeBase.iter_entries`, default = shared content only — `/api/intelligence/*` pass `visible_project_ids(user)`.
 - **Known gap, stated not fixed**: `agent/memory.py`/`agent/redis_memory.py`'s AgentMemory
   state has zero tenant scoping — confirmed no end-user-reachable route exposes it today (the
   whole ManagerAgent/ReportAgent pipeline is CLI-only, `run_agent.py`), but any future mesh
