@@ -169,8 +169,11 @@ def _record_with_extension(qava, fx, code, ext, profile, out):
             app.click("#pt1\\:r1\\:0\\:cb1")
             app.wait_for_selector("#dlg[open]")
             app.click("#dlg button:has-text('OK')")
-            # wait until the extension's outbox has delivered everything
-            panel.wait_for_function("() => document.querySelectorAll('#steps li.step').length >= 9", timeout=20000)
+            # wait until the extension's outbox has delivered everything, including the
+            # last action (the dialog's OK click): a step count alone can be reached first
+            panel.wait_for_function("() => { const ls = [...document.querySelectorAll('#steps li.step .label')]; "
+                                    "return ls.length >= 9 && ls.some((l) => /\\bOK\\b/.test(l.textContent)); }",
+                                    timeout=20000)
             ctx.close()
     except Exception:
         import traceback

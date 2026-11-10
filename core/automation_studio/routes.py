@@ -2244,9 +2244,9 @@ async def regression(project_id: int, body: ImpactIn, user: dict = Depends(get_c
     With create_suite, the reviewer's selection (test_ids, or every recommended
     test) becomes a suite they can run when they choose."""
     await _project(project_id, user)
+    # object/component ids are only ever resolved inside this project (another
+    # project's ids simply match nothing), as before Phase 3
     source = _need(store.get_source(project_id, body.source_id), "Document") if body.source_id else None
-    for oid in body.object_ids:
-        _need(store.get_object(project_id, oid), "Object")
     res = await asyncio.to_thread(intelligence.regression_from_change, project_id, body.change_text, source,
                                   body.object_ids, body.component_ids)
     if body.create_suite:
