@@ -205,3 +205,83 @@ def test_validation_refuses_typed_password_and_unknown_actions():
     assert any("secret reference" in e for e in errs) and any("unknown action" in e for e in errs)
     ok = _flow([step("a", "fill", "Password", spec={"kind": "secret", "name": "pw"})])
     assert validate_definition(ok, adapters.all_action_meta()) == []
+
+
+# ── WS4: hover / assert_url / assert_count / assert_hidden / assert_enabled ──
+
+def test_hover_is_not_an_assertion_and_the_assert_variants_count_as_checks():
+    recs = []
+    nodes = [
+        step("h", "hover", "Menu"),
+        step("u", "assert_url", value="/orders/123"),
+        step("c", "assert_count", "Row", "3"),
+        step("hd", "assert_hidden", "Spinner"),
+        step("en", "assert_enabled", "Submit"),
+    ]
+    v = Engine(ScriptedDriver(), _ctx(recs)).run(_flow(nodes))
+    assert v.status == "PASSED" and v.assertions_passed == 4
+    by_id = {r["node_id"]: r for r in recs}
+    assert by_id["h"]["status"] == "PASSED" and by_id["h"]["is_assertion"] is False
+    for nid in ("u", "c", "hd", "en"):
+        assert by_id[nid]["status"] == "PASSED" and by_id[nid]["is_assertion"] is True
+
+
+def test_hover_failure_is_recorded_but_not_a_check_failure():
+    recs = []
+    v = Engine(ScriptedDriver(fail_on={"h": "menu not found"}), _ctx(recs)).run(
+        _flow([step("h", "hover", "Menu"), step("z", "assert_visible", "Done")]))
+    assert v.status == "FAILED"
+    by_id = {r["node_id"]: r for r in recs}
+    assert by_id["h"]["status"] == "FAILED" and by_id["h"]["is_assertion"] is False
+    assert by_id["z"]["status"] == "NOT_RUN"
+
+
+# ── WS4: generated values and variable resolution ────────────────────────────
+
+def test_generated_value_matches_its_pattern():
+    recs = []
+    d = ScriptedDriver()
+    nodes = [{"id": "a", "type": "step", "action": "set_variable", "variable": "order_ref",
+              "value": {"kind": "generated", "pattern": "ORD-{rand4}-{date}"}},
+             step("b", "assert_variable", variable="order_ref",
+                  spec={"kind": "literal", "value": r"ORD-\d{4}-\d{4}-\d{2}-\d{2}"}, match="regex")]
+    v = Engine(d, _ctx(recs)).run(_flow(nodes))
+    assert v.status == "PASSED" and v.assertions_passed == 1
+
+
+def test_variable_value_resolves_from_a_previously_set_variable():
+    recs = []
+    d = ScriptedDriver()
+    nodes = [{"id": "a", "type": "step", "action": "set_variable", "variable": "supplier_name",
+              "value": {"kind": "literal", "value": "Acme Corp"}},
+             step("b", "fill", "Supplier", spec={"kind": "variable", "name": "supplier_name"}),
+             step("c", "assert_variable", variable="supplier_name",
+                  spec={"kind": "literal", "value": "Acme Corp"})]
+    v = Engine(d, _ctx(recs)).run(_flow(nodes))
+    assert v.status == "PASSED"
+    assert ("b", "fill", "Acme Corp", True) in d.calls
+
+
+# ── WS4: times-loop ───────────────────────────────────────────────────────────
+
+def test_times_loop_runs_the_body_the_exact_number_of_times():
+    # NOTE: the existing test_loop_times_and_while_visible_cap (above) is
+    # misleadingly named — it only exercises a while_visible loop. This is the
+    # first real coverage of the "times" loop mode.
+    recs = []
+    d = ScriptedDriver()
+    nodes = [{"id": "l", "type": "loop", "mode": "times", "count": 3,
+              "children": [step("c", "click", "Repeat")]}]
+    v = Engine(d, _ctx(recs)).run(_flow(nodes))
+    assert v.status == "NOT_VERIFIED"
+    assert len([c for c in d.calls if c[0] == "c"]) == 3
+    assert [r["iteration"] for r in recs] == ["#1", "#2", "#3"]
+
+
+def test_times_loop_is_capped_by_max_iterations():
+    recs = []
+    d = ScriptedDriver()
+    nodes = [{"id": "l", "type": "loop", "mode": "times", "count": 10, "max_iterations": 2,
+              "children": [step("c", "click", "Repeat")]}]
+    Engine(d, _ctx(recs)).run(_flow(nodes))
+    assert len([c for c in d.calls if c[0] == "c"]) == 2

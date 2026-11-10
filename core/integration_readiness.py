@@ -31,15 +31,17 @@ from core.verification_status import BLOCKED, FAIL, NEEDS_MANUAL_VALIDATION, NOT
 def _probe(url: str, timeout: float = 8.0) -> Dict:
     import httpx
 
-    from core.url_safety import UnsafeURLError, validate_outbound_url
+    from core.url_safety import UnsafeURLError, resolve_pinned_target
 
+    # Pinned to the validated IP so a DNS record that changes between this
+    # check and the connect below can't retarget the request (DNS rebinding).
     try:
-        validate_outbound_url(url, label="Integration endpoint")
+        pinned = resolve_pinned_target(url, label="Integration endpoint")
     except UnsafeURLError as e:
         return {"status": BLOCKED, "executed": False, "note": str(e)}
     try:
         with httpx.Client(timeout=timeout, follow_redirects=False) as c:
-            r = c.head(url)
+            r = c.head(pinned.request_url, headers=pinned.extra_headers, extensions=pinned.extensions)
         return {"status": PASS, "executed": True, "note": f"HTTP {r.status_code} (reachability only)"}
     except Exception as e:
         return {"status": FAIL, "executed": True, "note": f"unreachable: {type(e).__name__}"}

@@ -14,7 +14,12 @@ byte-for-byte untouched:
   ``application/javascript``, ``application/xml`` and ``*+xml`` (incl. SVG), NDJSON
 * never:        event streams (Starlette already skips these), responses that already carry
   a ``Content-Encoding`` (e.g. the booth catalogue is pre-gzipped), 206 / ``Content-Range``
-  responses, and every binary type (xlsx, docx, pdf, zip, png/webp, video, fonts ...)
+  responses, every binary type (xlsx, docx, pdf, zip, png/webp, video, fonts ...), and
+  anything under ``/auth/`` (``NEVER_COMPRESS_PREFIXES``): those bodies carry session and
+  download tokens, and keeping secrets out of compressed responses closes the
+  BREACH-style length side channel by construction (defence in depth: today the
+  bearer-token model already denies an attacker the authenticated cross-site requests
+  that attack needs)
 
 It subclasses Starlette's responder and only flips the existing "excluded" flag, so the
 streaming and size-threshold behaviour is Starlette's own. tests/test_http_compression.py
@@ -54,12 +59,19 @@ class _SelectiveGZipResponder(GZipResponder):
                 self.content_type_is_excluded = True
 
 
+# Responses on these paths carry credentials (session / download tokens) in the body.
+NEVER_COMPRESS_PREFIXES = ("/auth/",)
+
+
 class SelectiveGZipMiddleware(GZipMiddleware):
     """Drop-in for ``GZipMiddleware`` that only compresses compressible content types."""
 
     async def __call__(self, scope, receive, send):
         if scope["type"] != "http":
             await self.app(scope, receive, send)
+            return
+        if scope.get("path", "").startswith(NEVER_COMPRESS_PREFIXES):
+            await IdentityResponder(self.app, self.minimum_size)(scope, receive, send)
             return
         if "gzip" in Headers(scope=scope).get("Accept-Encoding", ""):
             responder = _SelectiveGZipResponder(self.app, self.minimum_size, compresslevel=self.compresslevel)

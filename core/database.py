@@ -4,7 +4,7 @@ SQLite persistence for users, API keys, and job history.
 import asyncio, aiosqlite, json, logging, os, re, time, uuid
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Optional
+from typing import List, Optional
 from cryptography.fernet import Fernet
 
 from core.repository import DatabaseDomain, router as _repo
@@ -68,6 +68,29 @@ def decrypt_api_key(enc: str) -> str:
         # silently: a wrong/rotated key would otherwise look like missing data.
         logger.warning("Could not decrypt a stored secret — wrong or rotated Fernet key?")
         return ""
+
+
+# SEC-040 (2026-11-08): functions in this module that fetch or change a
+# project-scoped record by its own id alone (run id, suite id, cycle id, job
+# id, membership) accept a keyword-only `scope=`. When a request handler
+# passes the ScopeContext it got from core.scope_context.resolve_scope(),
+# the query is bound to that verified project, so a
+# record id from another project returns None/False (the route's 404). The
+# raw, scope-less form is kept for internal callers (background workers,
+# release-cycle orchestration) that already hold a server-derived id.
+# tests/test_repository_scope_enforcement.py is the ratchet: request-path
+# callers in the route modules must pass scope= unless they are on its frozen
+# legacy allow-list. See docs/security/database-isolation-review.md.
+SCOPED_BY_ID_FUNCTIONS = (
+    "get_job_by_id", "get_execution_run", "get_execution_steps", "get_suite_member_definitions",
+    "set_suite_last_run", "get_release_cycle_by_id", "update_release_cycle", "get_opt_in_decisions",
+    "add_project_member", "remove_project_member", "is_project_member", "list_project_members",
+)
+
+
+def _scope_pid(scope, project_id=None, operation: str = "") -> int:
+    from core.repository_scope import require_project_scope
+    return require_project_scope(scope, project_id, operation=operation)
 
 
 async def init_db() -> None:
@@ -2304,19 +2327,31 @@ async def create_user(email: str, username: str, hashed_pw: str,
 
 async def create_user_with_role(email: str, username: str, hashed_pw: str, role: str,
                                  allowed_features: str = "", theme_variant: str = "",
-                                 org_id: Optional[int] = None) -> dict:
+                                 org_id: Optional[int] = None, update_password: bool = True) -> dict:
     """Internal-only account provisioning — deliberately a separate function
     from create_user() rather than an optional `role` param there, so the
     public /auth/register path (which calls create_user()) has no code path
     that can ever set a role, even in theory. Used only by
     scripts/seed_users.py. Upserts on email: re-running the seed script is
-    always safe and idempotent."""
+    always safe and idempotent.
+
+    ``update_password=False`` keeps an existing account's password hash
+    untouched (the hash is used only when the account is created). Startup
+    seeding passes False unless an explicit ``*_PASSWORD`` variable asks for
+    a rotation, so a restart can never revert a changed password (VAPT-001)."""
     now = time.time()
     async with _repo.connection(DatabaseDomain.IDENTITY) as conn:
         conn.row_factory = aiosqlite.Row
         existing = await conn.execute("SELECT id FROM users WHERE email=?", (email.lower().strip(),))
         row = await existing.fetchone()
-        if row:
+        if row and not update_password:
+            await conn.execute(
+                "UPDATE users SET username=?, role=?, allowed_features=?, theme_variant=?, org_id=? WHERE id=?",
+                (username.strip(), role, allowed_features.strip(), theme_variant.strip(), org_id, row["id"]),
+            )
+            await conn.commit()
+            user_id = row["id"]
+        elif row:
             await conn.execute(
                 "UPDATE users SET username=?, hashed_pw=?, role=?, allowed_features=?, theme_variant=?, org_id=? WHERE id=?",
                 (username.strip(), hashed_pw, role, allowed_features.strip(), theme_variant.strip(), org_id, row["id"]),
@@ -2494,7 +2529,12 @@ async def insert_orphaned_job_history(job_id: str, user_id: int, job_type: str,
     ran for it) — called only from app.py's startup orphan-recovery pass,
     using the durable envelope's payload_json (core/job_queue.py) as the
     only source of truth for what this job even was. Without this, such a
-    job has zero rows anywhere and silently vanishes from /history."""
+    job has zero rows anywhere and silently vanishes from /history.
+
+    ADR-091: a row that already exists in a non-terminal state (routes such
+    as /scenario/generate upsert a 'queued' row at creation) is upgraded to
+    'failed'; before, ON CONFLICT DO NOTHING left it 'queued' in /history
+    forever. A real terminal row ('complete'/'failed') is never overwritten."""
     try:
         now = time.time()
         async with _repo.connection(DatabaseDomain.JOBS) as conn:
@@ -2503,7 +2543,12 @@ async def insert_orphaned_job_history(job_id: str, user_id: int, job_type: str,
                     (job_id, user_id, job_type, status, progress, message, error,
                      created_at, completed_at, params_json, stats_json)
                 VALUES (?,?,?,'failed',0,?,?,?,?,?,'{}')
-                ON CONFLICT(job_id) DO NOTHING
+                ON CONFLICT(job_id) DO UPDATE SET
+                    status       = 'failed',
+                    message      = excluded.message,
+                    error        = excluded.error,
+                    completed_at = excluded.completed_at
+                WHERE job_history.status NOT IN ('complete', 'failed')
             """, (
                 job_id, user_id, job_type, error_message, error_message,
                 now, now, json.dumps(params, default=str),
@@ -2513,21 +2558,84 @@ async def insert_orphaned_job_history(job_id: str, user_id: int, job_type: str,
         logger.warning("insert_orphaned_job_history failed for %s: %s", job_id, e)
 
 
-async def get_job_by_id(job_id: str) -> Optional[dict]:
+# ADR-091: params_json key marking a job whose durable PostgreSQL envelope
+# could not be written (app.py::_track_job). upsert_job() never updates
+# params_json, so the marker survives every later status update.
+ENVELOPE_FALLBACK_MARKER = "_durable_envelope_fallback"
+
+
+async def insert_job_history_recovery_marker(job, user_id: int) -> bool:
+    """ADR-091: SQLite fallback for a job whose durable envelope write failed.
+    Inserts a non-terminal job_history row tagged with ENVELOPE_FALLBACK_MARKER
+    so fail_marked_orphaned_job_history() can mark it 'failed' at the next
+    startup if the process dies mid-job. Leaves any existing row alone.
+    Returns True once the row is committed (or already existed)."""
+    try:
+        params = dict(getattr(job, "params", {}) or {})
+        params.pop("api_key", None)
+        params[ENVELOPE_FALLBACK_MARKER] = True
+        job_type = job.job_type.value if hasattr(job.job_type, "value") else str(job.job_type)
+        status = job.status.value if hasattr(job.status, "value") else str(job.status)
+        async with _repo.connection(DatabaseDomain.JOBS) as conn:
+            await conn.execute("""
+                INSERT INTO job_history
+                    (job_id, user_id, job_type, status, progress, message, error,
+                     created_at, completed_at, params_json, stats_json, project_id)
+                VALUES (?,?,?,?,0,'',NULL,?,NULL,?,'{}',?)
+                ON CONFLICT(job_id) DO NOTHING
+            """, (job.job_id, user_id, job_type, status, getattr(job, "created_at", time.time()),
+                  json.dumps(params, default=str), getattr(job, "project_id", None)))
+            await conn.commit()
+        return True
+    except Exception as e:
+        logger.error("insert_job_history_recovery_marker failed for %s: %s", getattr(job, "job_id", "?"), e)
+        return False
+
+
+async def fail_marked_orphaned_job_history(error_message: str) -> List[str]:
+    """ADR-091: startup-only. Marks 'failed' every still-non-terminal
+    job_history row carrying ENVELOPE_FALLBACK_MARKER. At startup nothing can
+    be running yet, so each one was killed with its previous process. Rows
+    without the marker are never touched. Returns the job_ids it failed."""
+    async with _repo.connection(DatabaseDomain.JOBS) as conn:
+        async with conn.execute(
+            "SELECT job_id FROM job_history WHERE status NOT IN ('complete', 'failed') "
+            "AND json_extract(params_json, '$." + ENVELOPE_FALLBACK_MARKER + "') = 1"
+        ) as cur:
+            ids = [r[0] for r in await cur.fetchall()]
+        now = time.time()
+        for jid in ids:
+            await conn.execute(
+                "UPDATE job_history SET status='failed', message=?, error=?, completed_at=? "
+                "WHERE job_id=? AND status NOT IN ('complete', 'failed')",
+                (error_message, error_message, now, jid),
+            )
+        await conn.commit()
+    return ids
+
+
+async def get_job_by_id(job_id: str, *, scope=None) -> Optional[dict]:
     """Look up a single persisted job by ID — the durable counterpart to the
     in-memory JOB_STORE (app.py). Needed because JOB_STORE is wiped on every
     server restart, but a completed job's output paths are already durably
     stored here via upsert_job() and the actual files still exist on disk;
     without this, /download/{job_id} 404s on any job older than the current
-    process even though nothing about the job or file actually changed."""
-    async with _repo.connection(DatabaseDomain.JOBS) as conn:
-        conn.row_factory = aiosqlite.Row
-        async with conn.execute("""
+    process even though nothing about the job or file actually changed.
+
+    With ``scope`` (SEC-040), only a job of the scope's verified project is
+    returned; a job of another project, or with no project, reads as None."""
+    sql = """
             SELECT job_id, user_id, job_type, status, output_excel_path,
                    output_json_path, output_word_path, output_pdf_path,
                    params_json, stats_json, project_id
-            FROM job_history WHERE job_id = ?
-        """, (job_id,)) as cur:
+            FROM job_history WHERE job_id = ?"""
+    params: tuple = (job_id,)
+    if scope is not None:
+        sql += " AND project_id = ?"
+        params = (job_id, _scope_pid(scope, operation="get_job_by_id"))
+    async with _repo.connection(DatabaseDomain.JOBS) as conn:
+        conn.row_factory = aiosqlite.Row
+        async with conn.execute(sql, params) as cur:
             row = await cur.fetchone()
     return dict(row) if row else None
 
@@ -3416,12 +3524,25 @@ async def get_visible_projects(current_user: dict) -> list:
             return result
 
 
+PROJECT_MEMBER_ROLES = ("viewer", "analyst", "project_admin")
+
+
 async def add_project_member(
-    project_id: int, user_id: int, role: str = "analyst", invited_by: Optional[int] = None
+    project_id: int, user_id: int, role: str = "analyst", invited_by: Optional[int] = None, *, scope=None
 ) -> dict:
     """G1-1 Step 3 — grant explicit project access. Idempotent: re-adding an
     existing member updates role/invited_by/joined_at rather than erroring,
-    via the table's UNIQUE(project_id, user_id) constraint."""
+    via the table's UNIQUE(project_id, user_id) constraint.
+
+    With ``scope`` (SEC-040; every request handler must pass it), the scope's
+    verified project must be ``project_id`` and ``role`` must be one of
+    PROJECT_MEMBER_ROLES — the stored role is not interpreted yet, but a
+    free-text value such as "super_admin" must never be recorded from a
+    request."""
+    if scope is not None:
+        _scope_pid(scope, project_id, operation="add_project_member")
+        if role not in PROJECT_MEMBER_ROLES:
+            raise ValueError(f"role must be one of {PROJECT_MEMBER_ROLES}")
     joined_at = time.time()
     async with _repo.connection(DatabaseDomain.IDENTITY) as conn:
         await conn.execute(
@@ -3440,9 +3561,13 @@ async def add_project_member(
     return {"project_id": project_id, "user_id": user_id, "role": role, "invited_by": invited_by, "joined_at": joined_at}
 
 
-async def remove_project_member(project_id: int, user_id: int, removed_by: Optional[int] = None) -> bool:
+async def remove_project_member(project_id: int, user_id: int, removed_by: Optional[int] = None, *,
+                                scope=None) -> bool:
     """G1-1 Step 3 — revoke explicit project access. Returns whether a row
-    was actually removed."""
+    was actually removed. With ``scope`` (SEC-040), the scope's verified
+    project must be ``project_id``."""
+    if scope is not None:
+        _scope_pid(scope, project_id, operation="remove_project_member")
     async with _repo.connection(DatabaseDomain.IDENTITY) as conn:
         cur = await conn.execute(
             "DELETE FROM project_members WHERE project_id=? AND user_id=?", (project_id, user_id)
@@ -3458,10 +3583,13 @@ async def remove_project_member(project_id: int, user_id: int, removed_by: Optio
     return removed
 
 
-async def is_project_member(project_id: int, user_id: int) -> bool:
+async def is_project_member(project_id: int, user_id: int, *, scope=None) -> bool:
     """G1-1 Step 3 — existence check for a project_members row. Used by
     tests/callers that need a direct answer rather than the full
-    owner-or-member query inlined in get_project_for_user/get_visible_projects."""
+    owner-or-member query inlined in get_project_for_user/get_visible_projects.
+    With ``scope`` (SEC-040), the scope's verified project must be ``project_id``."""
+    if scope is not None:
+        _scope_pid(scope, project_id, operation="is_project_member")
     async with _repo.connection(DatabaseDomain.IDENTITY) as conn:
         async with conn.execute(
             "SELECT 1 FROM project_members WHERE project_id=? AND user_id=?", (project_id, user_id)
@@ -3469,10 +3597,12 @@ async def is_project_member(project_id: int, user_id: int) -> bool:
             return await cur.fetchone() is not None
 
 
-async def list_project_members(project_id: int) -> list:
-    """G1-1 Step 3 — list a project's explicit members. Not wired into any
-    route yet (no membership-management UI exists); exists for testability
-    and future use."""
+async def list_project_members(project_id: int, *, scope=None) -> list:
+    """G1-1 Step 3 — list a project's explicit members. Used by the Automation
+    Studio governance page (core/automation_studio/routes.py), which passes
+    ``scope`` (SEC-040): the scope's verified project must be ``project_id``."""
+    if scope is not None:
+        _scope_pid(scope, project_id, operation="list_project_members")
     async with _repo.connection(DatabaseDomain.IDENTITY) as conn:
         conn.row_factory = aiosqlite.Row
         async with conn.execute(
@@ -4063,10 +4193,15 @@ async def complete_execution_run(run_id: str, overall_status: str, page_url: str
         await conn.commit()
 
 
-async def get_execution_run(run_id: str) -> Optional[dict]:
+async def get_execution_run(run_id: str, *, scope=None) -> Optional[dict]:
+    """With ``scope`` (SEC-040), a run of another project reads as None."""
+    sql, params = "SELECT * FROM execution_runs WHERE run_id=?", (run_id,)
+    if scope is not None:
+        sql += " AND project_id=?"
+        params = (run_id, _scope_pid(scope, operation="get_execution_run"))
     async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
         conn.row_factory = aiosqlite.Row
-        async with conn.execute("SELECT * FROM execution_runs WHERE run_id=?", (run_id,)) as cur:
+        async with conn.execute(sql, params) as cur:
             row = await cur.fetchone()
             if not row:
                 return None
@@ -4090,12 +4225,16 @@ async def create_execution_step(run_id: str, step_no: int, action: str, target_d
         await conn.commit()
 
 
-async def get_execution_steps(run_id: str) -> list:
+async def get_execution_steps(run_id: str, *, scope=None) -> list:
+    """With ``scope`` (SEC-040), steps of a run in another project read as []."""
+    sql, params = "SELECT * FROM execution_steps WHERE run_id=? ORDER BY step_no", (run_id,)
+    if scope is not None:
+        sql = ("SELECT s.* FROM execution_steps s JOIN execution_runs r ON r.run_id = s.run_id "
+               "WHERE s.run_id=? AND r.project_id=? ORDER BY s.step_no")
+        params = (run_id, _scope_pid(scope, operation="get_execution_steps"))
     async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
         conn.row_factory = aiosqlite.Row
-        async with conn.execute(
-            "SELECT * FROM execution_steps WHERE run_id=? ORDER BY step_no", (run_id,)
-        ) as cur:
+        async with conn.execute(sql, params) as cur:
             rows = await cur.fetchall()
             return [dict(r) for r in rows]
 
@@ -4473,17 +4612,25 @@ async def get_suite_pass_rate_trend(project_id: int, suite_id: int, limit: int =
     return {"points": points, "has_sufficient_history": len(points) >= 2}
 
 
-async def get_suite_member_definitions(suite_id: int) -> list:
+async def get_suite_member_definitions(suite_id: int, *, scope=None) -> list:
     """Each member's full executable_test_definitions row (steps_json parsed) —
     the caller iterates this to fire one real /execute per member, same as a
-    single-test run today."""
-    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
-        conn.row_factory = aiosqlite.Row
-        async with conn.execute("""
+    single-test run today.
+
+    With ``scope`` (SEC-040), both the suite and each member definition must
+    belong to the scope's verified project; anything else reads as []."""
+    sql = """
             SELECT d.* FROM executable_test_definitions d
             JOIN automation_suite_members m ON m.test_definition_id = d.id
-            WHERE m.suite_id = ? AND d.status='ACTIVE'
-        """, (suite_id,)) as cur:
+            WHERE m.suite_id = ? AND d.status='ACTIVE'"""
+    params: tuple = (suite_id,)
+    if scope is not None:
+        pid = _scope_pid(scope, operation="get_suite_member_definitions")
+        sql += " AND d.project_id = ? AND m.suite_id IN (SELECT id FROM automation_suites WHERE project_id = ?)"
+        params = (suite_id, pid, pid)
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
+        conn.row_factory = aiosqlite.Row
+        async with conn.execute(sql, params) as cur:
             rows = [dict(r) for r in await cur.fetchall()]
             for r in rows:
                 r["steps"] = json.loads(r.pop("steps_json"))
@@ -4506,12 +4653,17 @@ async def sync_suite_members(suite_id: int, test_definition_ids: list) -> None:
         await conn.commit()
 
 
-async def set_suite_last_run(suite_id: int, suite_run_id: str) -> None:
+async def set_suite_last_run(suite_id: int, suite_run_id: str, *, scope=None) -> bool:
+    """Returns whether a suite row was updated. With ``scope`` (SEC-040), only a
+    suite of the scope's verified project is touched."""
+    sql, params = "UPDATE automation_suites SET last_run_id=? WHERE id=?", (suite_run_id, suite_id)
+    if scope is not None:
+        sql += " AND project_id=?"
+        params = (suite_run_id, suite_id, _scope_pid(scope, operation="set_suite_last_run"))
     async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
-        await conn.execute(
-            "UPDATE automation_suites SET last_run_id=? WHERE id=?", (suite_run_id, suite_id)
-        )
+        cur = await conn.execute(sql, params)
         await conn.commit()
+        return (cur.rowcount or 0) > 0
 
 
 async def set_run_release_cycle_id(run_id: str, release_cycle_id: int) -> None:
@@ -4558,12 +4710,15 @@ async def get_release_cycle(project_id: int, release: str) -> Optional[dict]:
             return dict(row) if row else None
 
 
-async def get_release_cycle_by_id(cycle_id: int) -> Optional[dict]:
+async def get_release_cycle_by_id(cycle_id: int, *, scope=None) -> Optional[dict]:
+    """With ``scope`` (SEC-040), a cycle of another project reads as None."""
+    sql, params = "SELECT * FROM project_release_cycles WHERE id=?", (cycle_id,)
+    if scope is not None:
+        sql += " AND project_id=?"
+        params = (cycle_id, _scope_pid(scope, operation="get_release_cycle_by_id"))
     async with _repo.connection(DatabaseDomain.SYSTEM) as conn:
         conn.row_factory = aiosqlite.Row
-        async with conn.execute(
-            "SELECT * FROM project_release_cycles WHERE id=?", (cycle_id,)
-        ) as cur:
+        async with conn.execute(sql, params) as cur:
             row = await cur.fetchone()
             return dict(row) if row else None
 
@@ -4592,12 +4747,16 @@ _RELEASE_CYCLE_UPDATABLE_FIELDS = {
 }
 
 
-async def update_release_cycle(cycle_id: int, **fields) -> Optional[dict]:
+async def update_release_cycle(cycle_id: int, *, scope=None, **fields) -> Optional[dict]:
+    """With ``scope`` (SEC-040), only a cycle of the scope's verified project is
+    updated; for any other cycle id nothing is written and None is returned."""
     unknown = set(fields) - _RELEASE_CYCLE_UPDATABLE_FIELDS
     if unknown:
         raise ValueError(f"Not an updatable project_release_cycles column: {sorted(unknown)}")
+    if scope is not None and not await get_release_cycle_by_id(cycle_id, scope=scope):
+        return None
     if not fields:
-        return await get_release_cycle_by_id(cycle_id)
+        return await get_release_cycle_by_id(cycle_id, scope=scope)
     fields["updated_at"] = time.time()
     set_clause = ", ".join(f"{k}=?" for k in fields)
     async with _repo.connection(DatabaseDomain.SYSTEM) as conn:
@@ -4606,7 +4765,7 @@ async def update_release_cycle(cycle_id: int, **fields) -> Optional[dict]:
             (*fields.values(), cycle_id),
         )
         await conn.commit()
-    return await get_release_cycle_by_id(cycle_id)
+    return await get_release_cycle_by_id(cycle_id, scope=scope)
 
 
 _OPT_IN_DECISIONS = {"Adopt", "Defer", "Not applicable"}
@@ -4636,16 +4795,19 @@ async def create_opt_in_decision(release_cycle_id: int, project_id: int, feature
             return dict(await cur2.fetchone())
 
 
-async def get_opt_in_decisions(release_cycle_id: int) -> list:
+async def get_opt_in_decisions(release_cycle_id: int, *, scope=None) -> list:
     """The EFFECTIVE decision per feature_id — the most recent row for each,
     never averaged or merged across a changed mind. Use
-    get_opt_in_decision_history() for the full append-only audit trail."""
+    get_opt_in_decision_history() for the full append-only audit trail.
+    With ``scope`` (SEC-040), only decisions of the scope's verified project."""
+    sql = "SELECT * FROM release_opt_in_decisions WHERE release_cycle_id=?"
+    params: tuple = (release_cycle_id,)
+    if scope is not None:
+        sql += " AND project_id=?"
+        params = (release_cycle_id, _scope_pid(scope, operation="get_opt_in_decisions"))
     async with _repo.connection(DatabaseDomain.SYSTEM) as conn:
         conn.row_factory = aiosqlite.Row
-        async with conn.execute(
-            "SELECT * FROM release_opt_in_decisions WHERE release_cycle_id=? ORDER BY decided_at",
-            (release_cycle_id,),
-        ) as cur:
+        async with conn.execute(sql + " ORDER BY decided_at", params) as cur:
             rows = [dict(r) for r in await cur.fetchall()]
     latest_by_feature: dict = {}
     for row in rows:

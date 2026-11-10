@@ -233,7 +233,7 @@ def _fake_create_ai_client(provider, api_key):
 
 
 def _fake_analyze_release_impact(client, provider, model, release_text, params, kb_examples=None,
-                                  scope_provenance=None, project_integration_rows=None):
+                                  scope_provenance=None, project_integration_rows=None, stop_check=None):
     active_modules_source = "explicit" if (params.get("active_modules") or "").strip() else "kg_test_coverage (proxy)"
     return {
         "impacted_modules": [],
@@ -336,10 +336,10 @@ class TestRouteToPersistedProvenance:
         real_analyze = _fake_analyze_release_impact
 
         def _capturing_analyze(client, provider, model, release_text, params, kb_examples=None,
-                                scope_provenance=None, project_integration_rows=None):
+                                scope_provenance=None, project_integration_rows=None, stop_check=None):
             captured_runtime_params.update(params)
             return real_analyze(client, provider, model, release_text, params, kb_examples,
-                                 scope_provenance, project_integration_rows)
+                                 scope_provenance, project_integration_rows, stop_check)
 
         import app as _app_mod
         import unittest.mock as _mock

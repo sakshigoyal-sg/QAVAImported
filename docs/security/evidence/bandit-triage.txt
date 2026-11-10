@@ -1,0 +1,76 @@
+Bandit -ll (medium+) triage, 2026-11-08 (SEC-039), against core app.py agent plugins
+validation orchestration generators. Baseline run: outputs/security_scan/2026-11-08_002037/,
+also mirrored in bandit-full.txt in this directory. 80 findings total (5 HIGH, 75 MEDIUM).
+
+== B324 hashlib (5 HIGH) — ALL FALSE POSITIVE
+Bandit flags any hashlib.sha1/md5 call as "weak hash used for security". None of these 5
+uses are for a security purpose (password hashing, signing, token generation) — all are
+stable, non-secret identifier derivation:
+  - core/event_catalogue.py:61        sha1(raw)[:20]       -> HTTP ETag for a public JSON file
+  - core/integration_status.py:128    sha1(name)[:12]       -> stable defect id from a name string
+  - core/knowledge_graph/graph.py:947 sha1(raw)[:12]        -> entity-id suffix when a readable name is too long
+  - core/knowledge_graph/graph.py:949 sha1(tc_name)[:12]    -> entity-id suffix fallback
+  - core/tc_semantic_index.py:160     sha1(project|module|n)[:20] -> ChromaDB document id
+None protect secrets or authenticate data; collision resistance at this level is adequate
+for "stable short id", not a cryptographic guarantee. No action needed. (Real password/
+token hashing in this repo uses bcrypt/passlib and jose/HS256 — unaffected.)
+
+== B310 urllib.request.urlopen (1 MEDIUM) — LOW RISK, HYGIENE GAP, NOT FIXED (hand-off)
+core/source_catalog.py:192, SourceCatalog.verify_url() — opens src["root_url"] with
+urllib.request.urlopen directly, not through core/url_safety.py's validate_outbound_url/
+resolve_pinned_target (the pattern CLAUDE.md requires for every outbound request made on
+a user's behalf).
+Reachability: grepped every caller. verify_url()/verify_all() are called only from
+core/copilot/ingestion/scheduler.py's internal cron sweep, iterating the curated,
+committed data/oracle_source_catalog.json. No HTTP route exposes add_source() (the one
+method that can introduce a new root_url) to any user — grep confirms zero
+`app.*source_catalog|add_source` route wiring. Not exploitable today: the URL is always
+one of this repo's own hard-coded Oracle reference URLs, never request-supplied.
+Severity: Low (defence-in-depth gap, no practical exploit path given current callers —
+per the brief's rubric, needs a route that doesn't exist today to become reachable).
+Fix (recommended, not made — core/source_catalog.py not in this agent's file ownership
+for app routes but is reachable to edit; left as a hand-off since it's a design change,
+not a dependency pin): route verify_url()/verify_all() through
+core.url_safety.resolve_pinned_target() the same way app.py::_send_notifications,
+plugins/slack, core/jira_exporter.py and core/integration_readiness.py already do, so a
+future route that lets an admin add/edit a catalog source for immediate verification
+doesn't silently reopen SSRF.
+
+== B104 hardcoded_bind_all_interfaces (1 MEDIUM) — FALSE POSITIVE / INTENTIONAL, documented
+app.py:13080 — uvicorn.run(..., host=os.environ.get("HOST", "0.0.0.0"), ...). The code
+comment immediately above it already states the intent: default 0.0.0.0 so the app is
+reachable through a reverse proxy or container network; set HOST=127.0.0.1 to restrict.
+This is the __main__ dev-run entrypoint, not how the supervised production process is
+started (start_server.sh's watchdog). No action needed.
+
+== B608 hardcoded_sql_expressions (73 MEDIUM: 61 HIGH-confidence + 12 LOW-confidence) — ALL FALSE POSITIVE
+Bandit flags every f-string that builds SQL text, regardless of whether the interpolated
+parts are attacker-reachable. Manually inspected every file bandit flagged
+(core/database.py, core/automation_studio/store.py, core/config_platform/store.py,
+core/kb_*.py, core/knowledge_graph/graph.py, core/otm_scenario_library.py,
+core/release_knowledge.py, core/telemetry/client.py, core/data_retention.py, core/audit.py,
+app.py's two KG test-case lookups). In every case the interpolated text is one of:
+  (a) a table/column name from a hard-coded Python literal or an allow-list checked with
+      `in {...}` / `not in {...}` before use (e.g. automation_studio/store.py's
+      `_insert`/`_update`/`count()`, config_platform/store.py's `_insert`/`_update`,
+      kb_eligibility.py, kb_design_references.py — every `where`/`clauses` list is built
+      from fixed column-name strings chosen by an `if` branch in code, never from a
+      request body key),
+  (b) a `?`-placeholder count derived from `len(some_list)` (IN-clause placeholder
+      generation — the values themselves are always passed as bound parameters, never
+      interpolated), or
+  (c) a fixed DDL/migration string (core/data_retention.py's trigger-migration SQL,
+      core/database.py's schema-repair helpers).
+Spot-checked call sites that pass a `table`/`values` argument through from a route body
+(core/automation_studio/routes.py's update_test_meta/update_object_meta/update_schedule,
+core/config_platform's compare_and_set_state via core/config_change.py::transition) and
+confirmed every one filters the field set through an explicit `allowed = {...}` set or
+builds the `values` dict itself in code before calling `_update()` — request bodies never
+reach a column name, only bound values. No actual SQL injection path found. No action
+needed; no code changed.
+
+== Net result
+0 real, unfixed findings from this bandit run. 1 Low-severity hygiene item handed off
+(source_catalog.py SSRF pinning) for whoever next touches that file's routes. Tracked as
+SEC-039 below (Fixed = triage complete and documented; Status reflects "no code change
+needed" except the one hand-off).

@@ -164,10 +164,12 @@ async def export_to_jira(
         import httpx
     except ImportError:
         raise ImportError("httpx is required for Jira export. Run: pip install httpx")
-    from core.url_safety import validate_outbound_url
+    from core.url_safety import resolve_pinned_target
 
-    # DNS resolution blocks, so it runs off the event loop.
-    await asyncio.to_thread(validate_outbound_url, jira_url, label="Jira URL")
+    # DNS resolution blocks, so it runs off the event loop. Pinned to the
+    # validated IP (all requests below reuse the same pin) so a DNS record
+    # that changes mid-export can't retarget later issue-creation calls.
+    pinned = await asyncio.to_thread(resolve_pinned_target, jira_url, label="Jira URL")
 
     project_key = (project_key or "").strip().upper()
     if not _PROJECT_KEY_RE.match(project_key):
@@ -178,14 +180,15 @@ async def export_to_jira(
     skipped = max(0, len(test_cases) - MAX_ISSUES_PER_EXPORT)
     test_cases = test_cases[:MAX_ISSUES_PER_EXPORT]
 
-    base_url = jira_url.strip().rstrip("/")
-    api_base = f"{base_url}/rest/api/3"
+    base_url = jira_url.strip().rstrip("/")  # display links only, e.g. "created" issue URLs
+    api_base = f"{pinned.request_url.rstrip('/')}/rest/api/3"
     auth = (username, api_token)
     created = []
     errors = []
 
     timeout = httpx.Timeout(30.0, connect=10.0)
-    async with httpx.AsyncClient(auth=auth, timeout=timeout, follow_redirects=False) as client:
+    async with httpx.AsyncClient(auth=auth, timeout=timeout, follow_redirects=False,
+                                  headers=pinned.extra_headers) as client:
         for tc in test_cases:
             tc_id = clean_text(tc.get("tc_id", ""))
             payload = {
@@ -199,7 +202,7 @@ async def export_to_jira(
                 }
             }
             try:
-                resp = await _post_issue(client, f"{api_base}/issue", payload)
+                resp = await _post_issue(client, f"{api_base}/issue", payload, extensions=pinned.extensions)
                 if 300 <= resp.status_code < 400:
                     errors.append({"tc_id": tc_id, "error": f"Jira redirected the request (HTTP {resp.status_code}). "
                                                             "Use the exact https base URL of your Jira site."})
@@ -231,14 +234,14 @@ async def export_to_jira(
     }
 
 
-async def _post_issue(client, url: str, payload: dict, attempts: int = 3):
+async def _post_issue(client, url: str, payload: dict, attempts: int = 3, extensions: Optional[dict] = None):
     """POST one issue. A 429/503 waits for Jira's Retry-After (bounded) and tries again; a 400 that
     complains about the priority (Jira projects can use their own priority scheme) is retried
     once without it. Anything else is returned to the caller unchanged."""
     resp = None
     dropped_priority = False
     for attempt in range(attempts):
-        resp = await client.post(url, json=payload)
+        resp = await client.post(url, json=payload, extensions=extensions or {})
         if resp.status_code in (429, 503) and attempt < attempts - 1:
             await asyncio.sleep(_retry_after(resp))
             continue

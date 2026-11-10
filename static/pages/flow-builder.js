@@ -480,10 +480,10 @@ function _fbLineageStatusHtml(lineage, readiness) {
       `${readiness.locator_resolution_gap_count} step(s) need locator resolution` +
       (readiness.environment_binding_present ? '' : ', no environment profile bound to this draft') + '.</div>');
     if (!readiness.project_overlay_present) {
-      parts.push('<div style="margin-top:4px;color:var(--ib-red);">No project-specific environment/config mapping recorded yet for this collection.</div>');
+      parts.push('<div style="margin-top:4px;color:var(--ib-action);">No project-specific environment/config mapping recorded yet for this collection.</div>');
     }
     if ((readiness.blocking_reasons || []).length) {
-      parts.push(`<div style="margin-top:4px;color:var(--ib-red);">Blocking submit/activate: ${readiness.blocking_reasons.map(r => `<div>&bull; ${_fbEsc(r)}</div>`).join('')}</div>`);
+      parts.push(`<div style="margin-top:4px;color:var(--ib-action);">Blocking submit/activate: ${readiness.blocking_reasons.map(r => `<div>&bull; ${_fbEsc(r)}</div>`).join('')}</div>`);
     }
   }
   return parts.join(' ');
@@ -525,7 +525,7 @@ function _fbRenderScenarioGenerateResult(result, statusElId) {
     parts.push(`<div style="margin-top:4px;">Assumptions: ${interp.assumptions.map(a => `<div>&bull; ${_fbEsc(a)}</div>`).join('')}</div>`);
   }
   if ((result.warnings || []).length) {
-    parts.push(`<div style="margin-top:4px;color:var(--ib-red);">Needs attention: ${result.warnings.map(w => `<div>&bull; ${_fbEsc(w)}</div>`).join('')}</div>`);
+    parts.push(`<div style="margin-top:4px;color:var(--ib-action);">Needs attention: ${result.warnings.map(w => `<div>&bull; ${_fbEsc(w)}</div>`).join('')}</div>`);
   }
   parts.push('<div style="margin-top:4px;">Review every step before submitting — some may need a real locator or object reference.</div>');
   parts.push(_fbLineageStatusHtml(result.lineage, result.readiness));

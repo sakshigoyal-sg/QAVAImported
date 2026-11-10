@@ -20,7 +20,7 @@ so cleans up its own row at teardown.
 
 Run explicitly with:
     RUN_LIVE_POSTGRES_TESTS=true ENABLE_DURABLE_JOB_QUEUE=true \\
-    POSTGRES_USER=oracle POSTGRES_PASSWORD=oracledev POSTGRES_DB=portal \\
+    POSTGRES_USER=oracle POSTGRES_PASSWORD=oracledev POSTGRES_DB=portal_test \\
     POSTGRES_HOST=localhost POSTGRES_PORT=5432 \\
     .venv/bin/python3 -m pytest tests/live/test_job_orphan_recovery.py -v
 """
@@ -40,11 +40,25 @@ import core.database as db  # noqa: E402
 _LIVE_ENABLED = os.environ.get("RUN_LIVE_POSTGRES_TESTS", "false").lower() in ("1", "true", "yes")
 _QUEUE_ENABLED = os.environ.get("ENABLE_DURABLE_JOB_QUEUE", "false").lower() in ("1", "true", "yes")
 
-pytestmark = pytest.mark.skipif(
-    not (_LIVE_ENABLED and _QUEUE_ENABLED),
-    reason="Live orphan-recovery test requires RUN_LIVE_POSTGRES_TESTS=true, "
-           "ENABLE_DURABLE_JOB_QUEUE=true, and a reachable POSTGRES_* instance.",
+# Refuse to touch the live app's database: IDENTITY (users/organizations/
+# copilot_projects) lives in POSTGRES_DB=portal, and an unset POSTGRES_DB falls
+# back to 'portal' in core/*'s DSN builders. A hard crash mid-test there could
+# leave rows in real tables. Use the dedicated portal_test database instead.
+_NOT_LIVE_APP_DB = pytest.mark.skipif(
+    os.environ.get("POSTGRES_DB", "portal").strip().lower() == "portal",
+    reason="Refusing to run live PostgreSQL tests against POSTGRES_DB=portal (the live app's "
+           "database, also the default when unset). Set POSTGRES_DB=portal_test — create it once "
+           "with: docker compose exec postgres createdb -U oracle portal_test",
 )
+
+pytestmark = [
+    pytest.mark.skipif(
+        not (_LIVE_ENABLED and _QUEUE_ENABLED),
+        reason="Live orphan-recovery test requires RUN_LIVE_POSTGRES_TESTS=true, "
+               "ENABLE_DURABLE_JOB_QUEUE=true, and a reachable POSTGRES_* instance.",
+    ),
+    _NOT_LIVE_APP_DB,
+]
 
 
 @pytest.fixture
@@ -95,9 +109,10 @@ async def test_orphaned_job_gets_marked_failed_in_history(cleanup_job_history):
 @pytest.mark.anyio
 async def test_insert_orphaned_job_history_does_not_overwrite_real_completion(cleanup_job_history):
     """If a real job_history row already exists for a job_id (a legitimate
-    completion), insert_orphaned_job_history must never clobber it — ON
-    CONFLICT DO NOTHING, not DO UPDATE. Guards against a pathological race
-    where a job completes in the same window the startup scan runs."""
+    completion), insert_orphaned_job_history must never clobber it — its ON
+    CONFLICT DO UPDATE only applies to a non-terminal row (ADR-091). Guards
+    against a pathological race where a job completes in the same window the
+    startup scan runs."""
     created_job_ids = cleanup_job_history
     job_id = f"pytest-orphan-{uuid.uuid4().hex[:8]}"
     created_job_ids.append(job_id)
@@ -125,3 +140,36 @@ async def test_insert_orphaned_job_history_does_not_overwrite_real_completion(cl
 
     row = await db.get_job_by_id(job_id)
     assert row["status"] == "complete"  # unchanged — the real completion wins
+
+
+@pytest.mark.anyio
+async def test_kill_between_track_job_and_run_is_recovered_end_to_end(monkeypatch, tmp_path):
+    """ADR-091, against real PostgreSQL: app.py::_track_job writes the envelope
+    (awaited), the process "dies" before the job body runs (JOB_STORE wiped,
+    body never scheduled), and app.py::_recover_orphaned_jobs — the function
+    lifespan startup calls — turns it into a 'failed' job_history row.
+    job_history goes to an isolated temp SQLite DB, not data/portal.db."""
+    import app as _app
+    from core.auth import hash_password
+    from core.settings import settings
+
+    monkeypatch.setattr(db, "DB_PATH", tmp_path / "live_orphan_recovery_portal.db")
+    monkeypatch.setitem(settings.database_backend_map, "identity", "sqlite")
+    monkeypatch.setattr(settings, "enable_durable_job_queue", True)
+    await db.init_db()
+    s = uuid.uuid4().hex[:8]
+    user = await db.create_user_with_role(f"live-orphan-{s}@test.local", f"live-orphan-{s}",
+                                          hash_password("test-password-not-real"), "analyst")
+
+    job = _app.Job(job_id=f"pytest-orphan-e2e-{s}", job_type=_app.JobType.IMPACT_ANALYSIS,
+                   params={"module": "SCM"})
+    await _app._track_job(job, user["id"])
+    assert not any(e["level"] in ("warning", "error") for e in job.log), job.log  # real envelope written
+    _app.JOB_STORE.pop(job.job_id, None)  # the kill
+
+    recovered = await _app._recover_orphaned_jobs()
+
+    assert job.job_id in recovered
+    row = await db.get_job_by_id(job.job_id)
+    assert row is not None and row["status"] == "failed"
+    assert job.job_id not in [o["job_id"] for o in await reclaim_orphaned_jobs()]  # envelope row consumed

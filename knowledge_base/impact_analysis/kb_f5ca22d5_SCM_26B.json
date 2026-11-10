@@ -536,5 +536,9 @@
       "source_citation": "Oracle Readiness URL"
     }
   ],
-  "executive_summary": "The Oracle Fusion Cloud 26B release introduces significant enhancements to the Supply Chain Management (SCM) pillar, including improved inventory tracking and management capabilities. The release also includes updates to the Financials, Procurement, and Projects pillars. The overall risk of this release is High, due to the potential impact on existing business processes and integrations. The top 3 risk areas are inventory optimization, purchasing processes, and security features. Critical actions include reviewing and updating inventory optimization rules, approval management engine rules, and security configurations. The testing effort estimate is Medium to High, and the go/no-go recommendation is to proceed with caution and thorough testing."
+  "executive_summary": "The Oracle Fusion Cloud 26B release introduces significant enhancements to the Supply Chain Management (SCM) pillar, including improved inventory tracking and management capabilities. The release also includes updates to the Financials, Procurement, and Projects pillars. The overall risk of this release is High, due to the potential impact on existing business processes and integrations. The top 3 risk areas are inventory optimization, purchasing processes, and security features. Critical actions include reviewing and updating inventory optimization rules, approval management engine rules, and security configurations. The testing effort estimate is Medium to High, and the go/no-go recommendation is to proceed with caution and thorough testing.",
+  "project_id": null,
+  "scope_level": "project",
+  "knowledge_tier": "private",
+  "provenance_status": "quarantined"
 }

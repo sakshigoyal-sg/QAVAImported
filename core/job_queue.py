@@ -89,13 +89,16 @@ async def _connect():
         return None
 
 
-async def mark_job_running(job_id: str, job_type: str, user_id: int, params: Dict[str, Any]) -> None:
-    """Best-effort: write the durable envelope at job creation. `params`
-    should already be redacted (callers pass job.params, which is built via
-    app.py's _safe_params())."""
+async def mark_job_running(job_id: str, job_type: str, user_id: int, params: Dict[str, Any]) -> bool:
+    """Write the durable envelope at job creation. `params` should already be
+    redacted (callers pass job.params, which is built via app.py's
+    _safe_params()). Never raises; returns True only once the row is
+    committed (or already existed), False if the queue is disabled or the
+    write failed — app.py::_track_job awaits this before scheduling the job
+    body and logs loudly on False (ADR-079(a))."""
     conn = await _connect()
     if conn is None:
-        return
+        return False
     try:
         payload = json.dumps({"user_id": user_id, "job_type": job_type, "params": params}, default=str)
         now = time.time()
@@ -107,8 +110,10 @@ async def mark_job_running(job_id: str, job_type: str, user_id: int, params: Dic
             """,
             job_id, job_type, f"pid-{os.getpid()}", now, payload,
         )
+        return True
     except Exception as e:
-        logger.warning("job_queue.mark_job_running failed for %s: %s", job_id, e)
+        logger.error("job_queue.mark_job_running failed for %s: %s", job_id, e)
+        return False
     finally:
         await conn.close()
 

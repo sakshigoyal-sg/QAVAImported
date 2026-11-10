@@ -548,5 +548,9 @@
       "source_citation": "Oracle Readiness URL"
     }
   ],
-  "executive_summary": "The Oracle Fusion Cloud 26A release introduces significant changes across all Oracle Fusion pillars, including Financials, Procurement, HCM, SCM, Projects, and Platform. The top 3 risk areas are the introduction of Redwood UI, enhanced reporting capabilities, and improved approval-rule attributes. Critical actions include enabling the Redwood UI, updating OTBI configurations, and updating BI Publisher configurations. The testing effort estimate is high, and the go/no-go recommendation is to proceed with caution. The overall risk is high, and the changes require significant implementation team navigation and workflow changes."
+  "executive_summary": "The Oracle Fusion Cloud 26A release introduces significant changes across all Oracle Fusion pillars, including Financials, Procurement, HCM, SCM, Projects, and Platform. The top 3 risk areas are the introduction of Redwood UI, enhanced reporting capabilities, and improved approval-rule attributes. Critical actions include enabling the Redwood UI, updating OTBI configurations, and updating BI Publisher configurations. The testing effort estimate is high, and the go/no-go recommendation is to proceed with caution. The overall risk is high, and the changes require significant implementation team navigation and workflow changes.",
+  "project_id": null,
+  "scope_level": "project",
+  "knowledge_tier": "private",
+  "provenance_status": "quarantined"
 }

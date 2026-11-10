@@ -1,0 +1,932 @@
+Run started:2026-11-07 18:51:27.115776
+
+Test results:
+>> Issue: [B608:hardcoded_sql_expressions] Possible SQL injection vector through string-based query construction.
+   Severity: Medium   Confidence: Medium
+   CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b608_hardcoded_sql_expressions.html
+   Location: ./app.py:10583:24
+10582	    conn.row_factory = _sq.Row
+10583	    rows = conn.execute(f"""
+10584	        SELECT tc.name, tc.props_json
+10585	        FROM kg_entities tc
+10586	        JOIN kg_edges e ON e.from_id = tc.id
+10587	            AND e.relation IN ('TESTS', 'belongs_to', 'BELONGS_TO')
+10588	        JOIN kg_entities m ON m.id = e.to_id
+10589	            AND m.type = 'module' AND m.name = ?
+10590	        WHERE tc.type = 'test_case'{scope_sql}
+10591	        ORDER BY tc.name
+10592	    """, (module_name, *scope_params)).fetchall()
+10593	    conn.close()
+
+--------------------------------------------------
+>> Issue: [B608:hardcoded_sql_expressions] Possible SQL injection vector through string-based query construction.
+   Severity: Medium   Confidence: Low
+   CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b608_hardcoded_sql_expressions.html
+   Location: ./app.py:11848:10
+11847	    conn.row_factory = _sq.Row
+11848	    sql = f"""
+11849	        SELECT tc.name, tc.props_json, m.name as module
+11850	        FROM kg_entities tc
+11851	        LEFT JOIN kg_edges e  ON e.from_id = tc.id AND e.relation IN ('TESTS','belongs_to','BELONGS_TO')
+11852	        LEFT JOIN kg_entities m ON m.id = e.to_id AND m.type = 'module'
+11853	        WHERE tc.type = 'test_case'{scope_sql}
+11854	    """
+11855	    rows = conn.execute(sql, scope_params).fetchall()
+
+--------------------------------------------------
+>> Issue: [B104:hardcoded_bind_all_interfaces] Possible binding to all interfaces.
+   Severity: Medium   Confidence: Medium
+   CWE: CWE-605 (https://cwe.mitre.org/data/definitions/605.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b104_hardcoded_bind_all_interfaces.html
+   Location: ./app.py:13080:55
+13079	    # reverse proxy.
+13080	    uvicorn.run("app:app", host=os.environ.get("HOST", "0.0.0.0"), port=_port, reload=False)
+
+--------------------------------------------------
+>> Issue: [B608:hardcoded_sql_expressions] Possible SQL injection vector through string-based query construction.
+   Severity: Medium   Confidence: Medium
+   CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b608_hardcoded_sql_expressions.html
+   Location: core/audit.py:248:12
+247	        async with conn.execute(
+248	            f"SELECT * FROM audit_log {where} ORDER BY created_at DESC LIMIT ?", params
+249	        ) as cur:
+
+--------------------------------------------------
+>> Issue: [B608:hardcoded_sql_expressions] Possible SQL injection vector through string-based query construction.
+   Severity: Medium   Confidence: Medium
+   CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b608_hardcoded_sql_expressions.html
+   Location: core/automation_studio/store.py:446:24
+445	    with _conn() as c:
+446	        cur = c.execute(f"INSERT INTO {table} ({cols}) VALUES ({', '.join('?' * len(values))})", list(values.values()))
+447	        return int(cur.lastrowid)
+
+--------------------------------------------------
+>> Issue: [B608:hardcoded_sql_expressions] Possible SQL injection vector through string-based query construction.
+   Severity: Medium   Confidence: Medium
+   CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b608_hardcoded_sql_expressions.html
+   Location: core/automation_studio/store.py:465:25
+464	    with _conn() as c:
+465	        return c.execute(f"UPDATE {table} SET {sets} WHERE {where}", list(values.values()) + list(params)).rowcount
+466	
+
+--------------------------------------------------
+>> Issue: [B608:hardcoded_sql_expressions] Possible SQL injection vector through string-based query construction.
+   Severity: Medium   Confidence: Low
+   CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b608_hardcoded_sql_expressions.html
+   Location: core/automation_studio/store.py:995:15
+994	        c.execute("BEGIN IMMEDIATE")
+995	        sql = ("SELECT * FROM studio_runs WHERE status='QUEUED' AND kind='test' AND runner_provider IN (%s)"
+996	               % ",".join("?" * len(providers)))
+997	        params: List[Any] = list(providers)
+
+--------------------------------------------------
+>> Issue: [B608:hardcoded_sql_expressions] Possible SQL injection vector through string-based query construction.
+   Severity: Medium   Confidence: Medium
+   CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b608_hardcoded_sql_expressions.html
+   Location: core/automation_studio/store.py:1014:20
+1013	                states = [x[0] for x in c.execute(
+1014	                    f"SELECT status FROM studio_runs WHERE id IN ({','.join('?' * len(deps))})", deps).fetchall()]
+1015	                if any(s in TERMINAL_RUN_STATES and s != "PASSED" for s in states):
+
+--------------------------------------------------
+>> Issue: [B608:hardcoded_sql_expressions] Possible SQL injection vector through string-based query construction.
+   Severity: Medium   Confidence: Medium
+   CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b608_hardcoded_sql_expressions.html
+   Location: core/automation_studio/store.py:1434:29
+1433	    with _conn() as c:
+1434	        return int(c.execute(f"SELECT COUNT(*) FROM {table} WHERE project_id=?{(' AND ' + where) if where else ''}",
+1435	                             [project_id] + list(params)).fetchone()[0])
+
+--------------------------------------------------
+>> Issue: [B608:hardcoded_sql_expressions] Possible SQL injection vector through string-based query construction.
+   Severity: Medium   Confidence: Medium
+   CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b608_hardcoded_sql_expressions.html
+   Location: core/config_platform/store.py:295:24
+294	    with _conn() as c:
+295	        cur = c.execute(f"INSERT INTO {table} ({cols}) VALUES ({marks})", tuple(values.values()))
+296	        return int(cur.lastrowid)
+
+--------------------------------------------------
+>> Issue: [B608:hardcoded_sql_expressions] Possible SQL injection vector through string-based query construction.
+   Severity: Medium   Confidence: Medium
+   CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b608_hardcoded_sql_expressions.html
+   Location: core/config_platform/store.py:312:24
+311	    with _conn() as c:
+312	        cur = c.execute(f"UPDATE {table} SET {sets} WHERE {key_sql}", (*values.values(), *key_params))
+313	        return cur.rowcount
+
+--------------------------------------------------
+>> Issue: [B608:hardcoded_sql_expressions] Possible SQL injection vector through string-based query construction.
+   Severity: Medium   Confidence: Medium
+   CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b608_hardcoded_sql_expressions.html
+   Location: core/config_platform/store.py:539:24
+538	    with _conn() as c:
+539	        cur = c.execute(f"UPDATE config_change_requests SET {sets} WHERE id=? AND state=?",
+540	                        (*values.values(), request_id, expected))
+
+--------------------------------------------------
+>> Issue: [B608:hardcoded_sql_expressions] Possible SQL injection vector through string-based query construction.
+   Severity: Medium   Confidence: Low
+   CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b608_hardcoded_sql_expressions.html
+   Location: core/data_retention.py:135:33
+134	# does not re-create the unconditional version on the next start.
+135	PROPOSED_TRIGGER_MIGRATION_SQL = "BEGIN;\n" + RETENTION_AUTHORIZATIONS_DDL + """
+136	DROP TRIGGER IF EXISTS trg_audit_log_no_delete;
+
+--------------------------------------------------
+>> Issue: [B608:hardcoded_sql_expressions] Possible SQL injection vector through string-based query construction.
+   Severity: Medium   Confidence: Low
+   CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b608_hardcoded_sql_expressions.html
+   Location: core/data_retention.py:135:77
+134	# does not re-create the unconditional version on the next start.
+135	PROPOSED_TRIGGER_MIGRATION_SQL = "BEGIN;\n" + RETENTION_AUTHORIZATIONS_DDL + """
+136	DROP TRIGGER IF EXISTS trg_audit_log_no_delete;
+137	CREATE TRIGGER trg_audit_log_no_delete
+138	BEFORE DELETE ON audit_log
+139	WHEN NOT EXISTS (
+140	    SELECT 1 FROM retention_authorizations a
+141	    WHERE a.table_name = 'audit_log' AND a.reason = 'retention'
+142	      AND a.archive_sha256 != '' AND OLD.id <= a.max_row_id
+143	)
+144	BEGIN
+145	    SELECT RAISE(ABORT, 'audit_log is append-only — rows are deleted only by an archived retention run');
+146	END;
+147	DROP TRIGGER IF EXISTS trg_event_leads_no_delete;
+148	CREATE TRIGGER trg_event_leads_no_delete
+149	BEFORE DELETE ON event_leads
+150	WHEN NOT EXISTS (
+151	    SELECT 1 FROM retention_authorizations a
+152	    WHERE a.table_name = 'event_leads'
+153	      AND ((a.reason = 'retention' AND OLD.id <= a.max_row_id)
+154	        OR (a.reason = 'erasure_request' AND a.row_id = OLD.id))
+155	)
+156	BEGIN
+157	    SELECT RAISE(ABORT, 'event_leads is append-only — rows are deleted only by retention or an erasure request');
+158	END;
+159	COMMIT;
+160	"""
+161	
+
+--------------------------------------------------
+>> Issue: [B608:hardcoded_sql_expressions] Possible SQL injection vector through string-based query construction.
+   Severity: Medium   Confidence: Medium
+   CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b608_hardcoded_sql_expressions.html
+   Location: core/data_retention.py:343:12
+342	        cur = conn.execute(
+343	            f"DELETE FROM {policy.table} WHERE {key} IN "
+344	            f"(SELECT {key} FROM {policy.table} WHERE {where} LIMIT {_BATCH})", params)
+345	        n = cur.rowcount or 0
+
+--------------------------------------------------
+>> Issue: [B608:hardcoded_sql_expressions] Possible SQL injection vector through string-based query construction.
+   Severity: Medium   Confidence: Low
+   CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b608_hardcoded_sql_expressions.html
+   Location: core/data_retention.py:379:47
+378	                continue
+379	            entry["total_rows"] = _count(conn, f"SELECT COUNT(*) FROM {policy.table}", {})
+380	            days = configured_days(policy, env)
+
+--------------------------------------------------
+>> Issue: [B608:hardcoded_sql_expressions] Possible SQL injection vector through string-based query construction.
+   Severity: Medium   Confidence: Low
+   CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b608_hardcoded_sql_expressions.html
+   Location: core/data_retention.py:388:22
+387	            entry["eligible_rows"] = _count(
+388	                conn, f"SELECT COUNT(*) FROM {policy.table} WHERE {_where(policy)}", params)
+389	            guard = delete_guard_state(conn, policy.table) if policy.protected else "none"
+
+--------------------------------------------------
+>> Issue: [B608:hardcoded_sql_expressions] Possible SQL injection vector through string-based query construction.
+   Severity: Medium   Confidence: Medium
+   CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b608_hardcoded_sql_expressions.html
+   Location: core/data_retention.py:418:16
+417	            first_young = conn.execute(
+418	                f"SELECT MIN(id) FROM {policy.table} WHERE {policy.time_column} >= :cutoff", params).fetchone()[0]
+419	            max_old = conn.execute(
+
+--------------------------------------------------
+>> Issue: [B608:hardcoded_sql_expressions] Possible SQL injection vector through string-based query construction.
+   Severity: Medium   Confidence: Medium
+   CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b608_hardcoded_sql_expressions.html
+   Location: core/data_retention.py:420:16
+419	            max_old = conn.execute(
+420	                f"SELECT MAX(id) FROM {policy.table} WHERE {policy.time_column} < :cutoff", params).fetchone()[0]
+421	            id_cap = max_old if first_young is None else min(max_old or 0, first_young - 1)
+
+--------------------------------------------------
+>> Issue: [B608:hardcoded_sql_expressions] Possible SQL injection vector through string-based query construction.
+   Severity: Medium   Confidence: Medium
+   CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b608_hardcoded_sql_expressions.html
+   Location: core/database.py:1717:57
+1716	        for table_name, create_sql, index_sqls in to_repair:
+1717	            before_count_row = await (await conn.execute(f"SELECT COUNT(*) FROM {table_name}")).fetchone()
+1718	            before_count = before_count_row[0]
+
+--------------------------------------------------
+>> Issue: [B608:hardcoded_sql_expressions] Possible SQL injection vector through string-based query construction.
+   Severity: Medium   Confidence: Medium
+   CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b608_hardcoded_sql_expressions.html
+   Location: core/database.py:1739:16
+1738	            await conn.execute(
+1739	                f"INSERT INTO {table_name}__fkfix ({col_list}) SELECT {col_list} FROM {table_name}"
+1740	            )
+
+--------------------------------------------------
+>> Issue: [B608:hardcoded_sql_expressions] Possible SQL injection vector through string-based query construction.
+   Severity: Medium   Confidence: Medium
+   CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b608_hardcoded_sql_expressions.html
+   Location: core/database.py:1742:56
+1741	
+1742	            after_count_row = await (await conn.execute(f"SELECT COUNT(*) FROM {table_name}__fkfix")).fetchone()
+1743	            after_count = after_count_row[0]
+
+--------------------------------------------------
+>> Issue: [B608:hardcoded_sql_expressions] Possible SQL injection vector through string-based query construction.
+   Severity: Medium   Confidence: Medium
+   CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b608_hardcoded_sql_expressions.html
+   Location: core/database.py:2148:40
+2147	    for table in _OTM_SCENARIO_LIBRARY_DEPENDENT_TABLES:
+2148	        row = await (await conn.execute(f"SELECT COUNT(*) FROM {table}")).fetchone()
+2149	        before_counts[table] = row[0]
+
+--------------------------------------------------
+>> Issue: [B608:hardcoded_sql_expressions] Possible SQL injection vector through string-based query construction.
+   Severity: Medium   Confidence: Medium
+   CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b608_hardcoded_sql_expressions.html
+   Location: core/database.py:2150:44
+2149	        before_counts[table] = row[0]
+2150	        id_rows = await (await conn.execute(f"SELECT DISTINCT collection_id FROM {table}")).fetchall()
+2151	        before_dependent_ids[table] = {r[0] for r in id_rows}
+
+--------------------------------------------------
+>> Issue: [B608:hardcoded_sql_expressions] Possible SQL injection vector through string-based query construction.
+   Severity: Medium   Confidence: Medium
+   CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b608_hardcoded_sql_expressions.html
+   Location: core/database.py:2212:44
+2211	        for table in _OTM_SCENARIO_LIBRARY_DEPENDENT_TABLES:
+2212	            row = await (await conn.execute(f"SELECT COUNT(*) FROM {table}")).fetchone()
+2213	            after_counts[table] = row[0]
+
+--------------------------------------------------
+>> Issue: [B608:hardcoded_sql_expressions] Possible SQL injection vector through string-based query construction.
+   Severity: Medium   Confidence: Medium
+   CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b608_hardcoded_sql_expressions.html
+   Location: core/database.py:2242:54
+2241	        for table, ids_before in before_dependent_ids.items():
+2242	            id_rows_after = await (await conn.execute(f"SELECT DISTINCT collection_id FROM {table}")).fetchall()
+2243	            ids_after = {r[0] for r in id_rows_after}
+
+--------------------------------------------------
+>> Issue: [B608:hardcoded_sql_expressions] Possible SQL injection vector through string-based query construction.
+   Severity: Medium   Confidence: Medium
+   CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b608_hardcoded_sql_expressions.html
+   Location: core/database.py:2579:16
+2578	            async with conn.execute(
+2579	                f"SELECT id, email, username FROM users WHERE id IN ({placeholders})", tuple(chunk)
+2580	            ) as cur:
+
+--------------------------------------------------
+>> Issue: [B608:hardcoded_sql_expressions] Possible SQL injection vector through string-based query construction.
+   Severity: Medium   Confidence: Medium
+   CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b608_hardcoded_sql_expressions.html
+   Location: core/database.py:2597:32
+2596	        conn.row_factory = aiosqlite.Row
+2597	        async with conn.execute(f"""
+2598	            SELECT jh.job_id, jh.user_id, jh.job_type, jh.status, jh.progress, jh.message, jh.error,
+2599	                   jh.created_at, jh.completed_at, jh.params_json, jh.stats_json,
+2600	                   jh.output_excel_path, jh.output_json_path, jh.output_word_path, jh.output_pdf_path
+2601	            FROM job_history jh
+2602	            {type_filter}
+2603	            ORDER BY jh.created_at DESC
+2604	            LIMIT ?
+2605	        """, params) as cur:
+2606	            rows = await cur.fetchall()
+
+--------------------------------------------------
+>> Issue: [B608:hardcoded_sql_expressions] Possible SQL injection vector through string-based query construction.
+   Severity: Medium   Confidence: Medium
+   CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b608_hardcoded_sql_expressions.html
+   Location: core/database.py:3038:16
+3037	            rows = conn.execute(
+3038	                f"SELECT * FROM kb_tc_index WHERE module=?{_elig}{_DESIGN_REF_EXCLUSION} "
+3039	                f"ORDER BY created_at DESC LIMIT 2000",
+3040	                [module] + _elig_params
+
+--------------------------------------------------
+>> Issue: [B608:hardcoded_sql_expressions] Possible SQL injection vector through string-based query construction.
+   Severity: Medium   Confidence: Medium
+   CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b608_hardcoded_sql_expressions.html
+   Location: core/database.py:3044:20
+3043	                rows = conn.execute(
+3044	                    f"SELECT * FROM kb_tc_index WHERE 1=1{_elig}{_DESIGN_REF_EXCLUSION} "
+3045	                    f"ORDER BY created_at DESC LIMIT 2000",
+3046	                    _elig_params
+
+--------------------------------------------------
+>> Issue: [B608:hardcoded_sql_expressions] Possible SQL injection vector through string-based query construction.
+   Severity: Medium   Confidence: Medium
+   CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b608_hardcoded_sql_expressions.html
+   Location: core/database.py:3050:16
+3049	            rows = conn.execute(
+3050	                f"SELECT * FROM kb_tc_index WHERE 1=1{_elig}{_DESIGN_REF_EXCLUSION} "
+3051	                f"ORDER BY created_at DESC LIMIT 2000",
+3052	                _elig_params
+
+--------------------------------------------------
+>> Issue: [B608:hardcoded_sql_expressions] Possible SQL injection vector through string-based query construction.
+   Severity: Medium   Confidence: Medium
+   CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b608_hardcoded_sql_expressions.html
+   Location: core/database.py:3095:16
+3094	            row = conn.execute(
+3095	                f"SELECT * FROM kb_tc_index WHERE tc_name=? AND module=?{_elig}{_DESIGN_REF_EXCLUSION} "
+3096	                f"ORDER BY created_at DESC LIMIT 1",
+3097	                [tc_name, module] + _elig_params,
+
+--------------------------------------------------
+>> Issue: [B608:hardcoded_sql_expressions] Possible SQL injection vector through string-based query construction.
+   Severity: Medium   Confidence: Medium
+   CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b608_hardcoded_sql_expressions.html
+   Location: core/database.py:3102:12
+3101	        row = conn.execute(
+3102	            f"SELECT * FROM kb_tc_index WHERE tc_name=?{_elig}{_DESIGN_REF_EXCLUSION} "
+3103	            f"ORDER BY created_at DESC LIMIT 1",
+3104	            [tc_name] + _elig_params,
+
+--------------------------------------------------
+>> Issue: [B608:hardcoded_sql_expressions] Possible SQL injection vector through string-based query construction.
+   Severity: Medium   Confidence: Low
+   CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b608_hardcoded_sql_expressions.html
+   Location: core/database.py:3133:16
+3132	        params = [f'%"{fid}"%' for fid in feature_ids] + _elig_params
+3133	        query = f"SELECT * FROM kb_tc_index WHERE ({clauses}){_elig}{_DESIGN_REF_EXCLUSION}"
+3134	        if module and module not in ("AUTO", "All", "Other", ""):
+
+--------------------------------------------------
+>> Issue: [B608:hardcoded_sql_expressions] Possible SQL injection vector through string-based query construction.
+   Severity: Medium   Confidence: Medium
+   CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b608_hardcoded_sql_expressions.html
+   Location: core/database.py:4356:8
+4355	    async with conn.execute(
+4356	        f"SELECT run_id, COUNT(*) AS c FROM execution_steps "
+4357	        f"WHERE run_id IN ({placeholders}) AND screenshot_path != '' GROUP BY run_id",
+4358	        tuple(run_ids),
+
+--------------------------------------------------
+>> Issue: [B608:hardcoded_sql_expressions] Possible SQL injection vector through string-based query construction.
+   Severity: Medium   Confidence: Medium
+   CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b608_hardcoded_sql_expressions.html
+   Location: core/database.py:4686:12
+4685	        await conn.execute(
+4686	            f"UPDATE project_release_cycles SET {set_clause} WHERE id=?",
+4687	            (*fields.values(), cycle_id),
+
+--------------------------------------------------
+>> Issue: [B608:hardcoded_sql_expressions] Possible SQL injection vector through string-based query construction.
+   Severity: Medium   Confidence: Medium
+   CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b608_hardcoded_sql_expressions.html
+   Location: core/database.py:4837:32
+4836	        placeholders = ",".join("?" for _ in tc_entity_ids)
+4837	        async with conn.execute(f"""
+4838	            SELECT id, tc_entity_id, version, tc_id, job_id
+4839	            FROM executable_test_definitions
+4840	            WHERE project_id=? AND status='ACTIVE' AND tc_entity_id IN ({placeholders})
+4841	        """, (project_id, *tc_entity_ids)) as cur:
+4842	            rows = await cur.fetchall()
+
+--------------------------------------------------
+>> Issue: [B608:hardcoded_sql_expressions] Possible SQL injection vector through string-based query construction.
+   Severity: Medium   Confidence: Medium
+   CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b608_hardcoded_sql_expressions.html
+   Location: core/database.py:4984:36
+4983	            placeholders = ",".join("?" for _ in selected_tc_entity_ids)
+4984	            async with conn.execute(f"""
+4985	                SELECT id, tc_entity_id, version FROM executable_test_definitions
+4986	                WHERE project_id=? AND status='ACTIVE' AND tc_entity_id IN ({placeholders})
+4987	            """, (project_id, *selected_tc_entity_ids)) as cur:
+4988	                resolved_rows = await cur.fetchall()
+
+--------------------------------------------------
+>> Issue: [B608:hardcoded_sql_expressions] Possible SQL injection vector through string-based query construction.
+   Severity: Medium   Confidence: Medium
+   CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b608_hardcoded_sql_expressions.html
+   Location: core/database.py:5323:12
+5322	        cur = await conn.execute(
+5323	            f"UPDATE automation_flow_versions SET {', '.join(set_clauses)} WHERE id=? AND project_id=?",
+5324	            params,
+
+--------------------------------------------------
+>> Issue: [B608:hardcoded_sql_expressions] Possible SQL injection vector through string-based query construction.
+   Severity: Medium   Confidence: Medium
+   CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b608_hardcoded_sql_expressions.html
+   Location: core/database.py:5363:12
+5362	        cur = await conn.execute(
+5363	            f"UPDATE automation_flow_versions SET {', '.join(set_clauses)} "
+5364	            f"WHERE id=? AND project_id=? AND status='DRAFT'",
+5365	            params,
+
+--------------------------------------------------
+>> Issue: [B324:hashlib] Use of weak SHA1 hash for security. Consider usedforsecurity=False
+   Severity: High   Confidence: High
+   CWE: CWE-327 (https://cwe.mitre.org/data/definitions/327.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b324_hashlib.html
+   Location: core/event_catalogue.py:61:22
+60	    json.loads(raw)  # fail loudly on a truncated or hand-broken file instead of serving it
+61	    etag = 'W/"%s"' % hashlib.sha1(raw).hexdigest()[:20]
+62	    return raw, gzip.compress(raw, 6, mtime=0), etag
+
+--------------------------------------------------
+>> Issue: [B324:hashlib] Use of weak SHA1 hash for security. Consider usedforsecurity=False
+   Severity: High   Confidence: High
+   CWE: CWE-327 (https://cwe.mitre.org/data/definitions/327.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b324_hashlib.html
+   Location: core/integration_status.py:128:11
+127	def _stable_id(name: str) -> str:
+128	    return hashlib.sha1(name.encode("utf-8")).hexdigest()[:12]
+129	
+
+--------------------------------------------------
+>> Issue: [B608:hardcoded_sql_expressions] Possible SQL injection vector through string-based query construction.
+   Severity: Medium   Confidence: Medium
+   CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b608_hardcoded_sql_expressions.html
+   Location: core/kb_design_references.py:361:29
+360	    try:
+361	        total = conn.execute(f"SELECT COUNT(*) c FROM kb_tc_index WHERE {where_sql}", params).fetchone()["c"]
+362	        rows = conn.execute(
+
+--------------------------------------------------
+>> Issue: [B608:hardcoded_sql_expressions] Possible SQL injection vector through string-based query construction.
+   Severity: Medium   Confidence: Medium
+   CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b608_hardcoded_sql_expressions.html
+   Location: core/kb_design_references.py:363:12
+362	        rows = conn.execute(
+363	            f"SELECT * FROM kb_tc_index WHERE {where_sql} ORDER BY scenario_id, case_id LIMIT ? OFFSET ?",
+364	            params + [page_size, offset],
+
+--------------------------------------------------
+>> Issue: [B608:hardcoded_sql_expressions] Possible SQL injection vector through string-based query construction.
+   Severity: Medium   Confidence: Medium
+   CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b608_hardcoded_sql_expressions.html
+   Location: core/kb_design_references.py:396:29
+395	    try:
+396	        total = conn.execute(f"SELECT COUNT(*) c FROM kb_tc_index WHERE {where_sql}", params).fetchone()["c"]
+397	        rows = conn.execute(
+
+--------------------------------------------------
+>> Issue: [B608:hardcoded_sql_expressions] Possible SQL injection vector through string-based query construction.
+   Severity: Medium   Confidence: Medium
+   CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b608_hardcoded_sql_expressions.html
+   Location: core/kb_design_references.py:398:12
+397	        rows = conn.execute(
+398	            f"SELECT id, kb_entry_id, module, tc_name, scenario_id, case_id, maturity, "
+399	            f"verification_level, source_grounding, overlap_classification, related_verified_case_id, "
+400	            f"similarity_score, source_filename, source_document_hash, ingestion_run_id, created_at "
+401	            f"FROM kb_tc_index WHERE {where_sql} ORDER BY scenario_id, case_id LIMIT ? OFFSET ?",
+402	            params + [page_size, offset],
+
+--------------------------------------------------
+>> Issue: [B608:hardcoded_sql_expressions] Possible SQL injection vector through string-based query construction.
+   Severity: Medium   Confidence: Medium
+   CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b608_hardcoded_sql_expressions.html
+   Location: core/kb_eligibility.py:320:16
+319	            conn.execute(
+320	                f"UPDATE kb_tc_index SET eligibility_status=?, eligibility_reason=?, "
+321	                f"eligibility_synced_at=datetime('now') WHERE id IN ({qmarks})",
+322	                (status, reason, *changed_ids),
+
+--------------------------------------------------
+>> Issue: [B608:hardcoded_sql_expressions] Possible SQL injection vector through string-based query construction.
+   Severity: Medium   Confidence: Medium
+   CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b608_hardcoded_sql_expressions.html
+   Location: core/kb_eligibility.py:353:16
+352	            conn.execute(
+353	                f"UPDATE kb_tc_index SET eligibility_status='QUARANTINED', eligibility_reason=?, "
+354	                f"eligibility_synced_at=datetime('now') WHERE id IN ({qmarks})",
+355	                (reason, *changed_ids),
+
+--------------------------------------------------
+>> Issue: [B608:hardcoded_sql_expressions] Possible SQL injection vector through string-based query construction.
+   Severity: Medium   Confidence: Medium
+   CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b608_hardcoded_sql_expressions.html
+   Location: core/kb_eligibility.py:534:29
+533	        )
+534	        total = conn.execute(f"SELECT COUNT(*) c FROM kb_tc_index WHERE {clause}", list(variants)).fetchone()["c"]
+535	        return {"module": canonical, "ready": total == 0, "pending_review_count": total}
+
+--------------------------------------------------
+>> Issue: [B608:hardcoded_sql_expressions] Possible SQL injection vector through string-based query construction.
+   Severity: Medium   Confidence: Medium
+   CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b608_hardcoded_sql_expressions.html
+   Location: core/kb_eligibility.py:554:29
+553	                  "AND (content_class IS NULL OR content_class <> 'DESIGN_REFERENCE')")
+554	        total = conn.execute(f"SELECT COUNT(*) c FROM kb_tc_index WHERE {clause}").fetchone()["c"]
+555	        by_module = conn.execute(
+
+--------------------------------------------------
+>> Issue: [B608:hardcoded_sql_expressions] Possible SQL injection vector through string-based query construction.
+   Severity: Medium   Confidence: Medium
+   CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b608_hardcoded_sql_expressions.html
+   Location: core/kb_eligibility.py:556:12
+555	        by_module = conn.execute(
+556	            f"SELECT module, COUNT(*) c FROM kb_tc_index WHERE {clause} GROUP BY module"
+557	        ).fetchall()
+
+--------------------------------------------------
+>> Issue: [B608:hardcoded_sql_expressions] Possible SQL injection vector through string-based query construction.
+   Severity: Medium   Confidence: Medium
+   CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b608_hardcoded_sql_expressions.html
+   Location: core/kb_eligibility.py:573:12
+572	        rows = conn.execute(
+573	            f"SELECT id, eligibility_status, eligibility_reason FROM kb_tc_index WHERE id IN ({qmarks})",
+574	            tc_index_ids,
+
+--------------------------------------------------
+>> Issue: [B608:hardcoded_sql_expressions] Possible SQL injection vector through string-based query construction.
+   Severity: Medium   Confidence: Medium
+   CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b608_hardcoded_sql_expressions.html
+   Location: core/kb_quarantine_inspection.py:57:29
+56	
+57	        total = conn.execute(f"SELECT COUNT(*) c FROM kb_tc_index {where}", params).fetchone()["c"]
+58	        rows = conn.execute(
+
+--------------------------------------------------
+>> Issue: [B608:hardcoded_sql_expressions] Possible SQL injection vector through string-based query construction.
+   Severity: Medium   Confidence: Medium
+   CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b608_hardcoded_sql_expressions.html
+   Location: core/kb_quarantine_inspection.py:59:12
+58	        rows = conn.execute(
+59	            f"SELECT id, kb_entry_id, module, release, tc_name, tc_type, "
+60	            f"eligibility_status, eligibility_reason, eligibility_synced_at, "
+61	            f"source_filename, created_at "
+62	            f"FROM kb_tc_index {where} ORDER BY created_at DESC LIMIT ? OFFSET ?",
+63	            params + [page_size, offset],
+
+--------------------------------------------------
+>> Issue: [B608:hardcoded_sql_expressions] Possible SQL injection vector through string-based query construction.
+   Severity: Medium   Confidence: Medium
+   CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b608_hardcoded_sql_expressions.html
+   Location: core/kb_scoped_queries.py:89:16
+88	            row = conn.execute(
+89	                f"SELECT * FROM kb_tc_index WHERE tc_name=? AND module=?{elig}{_db._DESIGN_REF_EXCLUSION}{scope} "
+90	                f"ORDER BY created_at DESC LIMIT 1",
+91	                [tc_name, module] + elig_params + scope_params,
+
+--------------------------------------------------
+>> Issue: [B608:hardcoded_sql_expressions] Possible SQL injection vector through string-based query construction.
+   Severity: Medium   Confidence: Medium
+   CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b608_hardcoded_sql_expressions.html
+   Location: core/kb_scoped_queries.py:96:12
+95	        row = conn.execute(
+96	            f"SELECT * FROM kb_tc_index WHERE tc_name=?{elig}{_db._DESIGN_REF_EXCLUSION}{scope} "
+97	            f"ORDER BY created_at DESC LIMIT 1",
+98	            [tc_name] + elig_params + scope_params,
+
+--------------------------------------------------
+>> Issue: [B608:hardcoded_sql_expressions] Possible SQL injection vector through string-based query construction.
+   Severity: Medium   Confidence: Medium
+   CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b608_hardcoded_sql_expressions.html
+   Location: core/kb_scoped_queries.py:131:16
+130	            rows = conn.execute(
+131	                f"SELECT * FROM kb_tc_index WHERE module=?{tail} "
+132	                f"ORDER BY created_at DESC LIMIT {_CANDIDATE_WINDOW}",
+133	                [module] + params_tail,
+
+--------------------------------------------------
+>> Issue: [B608:hardcoded_sql_expressions] Possible SQL injection vector through string-based query construction.
+   Severity: Medium   Confidence: Medium
+   CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b608_hardcoded_sql_expressions.html
+   Location: core/kb_scoped_queries.py:137:16
+136	            rows = conn.execute(
+137	                f"SELECT * FROM kb_tc_index WHERE 1=1{tail} "
+138	                f"ORDER BY created_at DESC LIMIT {_CANDIDATE_WINDOW}",
+139	                params_tail,
+
+--------------------------------------------------
+>> Issue: [B608:hardcoded_sql_expressions] Possible SQL injection vector through string-based query construction.
+   Severity: Medium   Confidence: Medium
+   CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b608_hardcoded_sql_expressions.html
+   Location: core/knowledge_graph/graph.py:124:14
+123	    # into a temp table first, then define the views over it.
+124	    c.execute("CREATE TEMP TABLE _kg_visible AS SELECT id FROM main.kg_entities "
+125	              f"WHERE project_id IN ({in_list}) "
+126	              f"OR (project_id='' AND type IN ({ref_list}))",
+127	              (*ids, *_REFERENCE_ENTITY_TYPES))
+
+--------------------------------------------------
+>> Issue: [B608:hardcoded_sql_expressions] Possible SQL injection vector through string-based query construction.
+   Severity: Medium   Confidence: Medium
+   CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b608_hardcoded_sql_expressions.html
+   Location: core/knowledge_graph/graph.py:281:16
+280	            conn.execute(
+281	                f"DELETE FROM kg_edges WHERE from_id IN ({placeholders}) OR to_id IN ({placeholders})",
+282	                (*entity_ids, *entity_ids),
+
+--------------------------------------------------
+>> Issue: [B608:hardcoded_sql_expressions] Possible SQL injection vector through string-based query construction.
+   Severity: Medium   Confidence: Medium
+   CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b608_hardcoded_sql_expressions.html
+   Location: core/knowledge_graph/graph.py:285:16
+284	            cur = conn.execute(
+285	                f"DELETE FROM kg_entities WHERE id IN ({placeholders})", tuple(entity_ids)
+286	            )
+
+--------------------------------------------------
+>> Issue: [B608:hardcoded_sql_expressions] Possible SQL injection vector through string-based query construction.
+   Severity: Medium   Confidence: Medium
+   CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b608_hardcoded_sql_expressions.html
+   Location: core/knowledge_graph/graph.py:556:32
+555	            placeholders = ",".join("?" * len(entity_ids))
+556	            rows = conn.execute(f"""
+557	                SELECT from_id, to_id, relation, weight FROM kg_edges
+558	                WHERE from_id IN ({placeholders}) OR to_id IN ({placeholders})
+559	            """, list(entity_ids) + list(entity_ids)).fetchall()
+560	            return [dict(r) for r in rows]
+
+--------------------------------------------------
+>> Issue: [B608:hardcoded_sql_expressions] Possible SQL injection vector through string-based query construction.
+   Severity: Medium   Confidence: Low
+   CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b608_hardcoded_sql_expressions.html
+   Location: core/knowledge_graph/graph.py:668:21
+667	            if direction in ("outgoing", "both"):
+668	                q = (f"SELECT e.* FROM kg_entities e JOIN kg_edges g ON e.id=g.to_id "
+669	                     f"WHERE g.from_id IN ({ph}) AND g.relation=?{scope_clause}")
+670	                out.extend(dict(r) for r in conn.execute(q, [*chunk, rel, *scope_params]).fetchall())
+
+--------------------------------------------------
+>> Issue: [B608:hardcoded_sql_expressions] Possible SQL injection vector through string-based query construction.
+   Severity: Medium   Confidence: Low
+   CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b608_hardcoded_sql_expressions.html
+   Location: core/knowledge_graph/graph.py:672:21
+671	            if direction in ("incoming", "both"):
+672	                q = (f"SELECT e.* FROM kg_entities e JOIN kg_edges g ON e.id=g.from_id "
+673	                     f"WHERE g.to_id IN ({ph}) AND g.relation=?{scope_clause}")
+674	                out.extend(dict(r) for r in conn.execute(q, [*chunk, rel, *scope_params]).fetchall())
+
+--------------------------------------------------
+>> Issue: [B608:hardcoded_sql_expressions] Possible SQL injection vector through string-based query construction.
+   Severity: Medium   Confidence: Low
+   CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b608_hardcoded_sql_expressions.html
+   Location: core/knowledge_graph/graph.py:709:16
+708	        if direction == "outgoing":
+709	            q = f"SELECT e.* FROM kg_entities e JOIN kg_edges g ON e.id=g.to_id WHERE g.from_id=? AND g.relation=?{scope_clause}"
+710	        elif direction == "incoming":
+
+--------------------------------------------------
+>> Issue: [B608:hardcoded_sql_expressions] Possible SQL injection vector through string-based query construction.
+   Severity: Medium   Confidence: Low
+   CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b608_hardcoded_sql_expressions.html
+   Location: core/knowledge_graph/graph.py:711:16
+710	        elif direction == "incoming":
+711	            q = f"SELECT e.* FROM kg_entities e JOIN kg_edges g ON e.id=g.from_id WHERE g.to_id=? AND g.relation=?{scope_clause}"
+712	        else:  # both
+
+--------------------------------------------------
+>> Issue: [B608:hardcoded_sql_expressions] Possible SQL injection vector through string-based query construction.
+   Severity: Medium   Confidence: Low
+   CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b608_hardcoded_sql_expressions.html
+   Location: core/knowledge_graph/graph.py:713:16
+712	        else:  # both
+713	            q = f"""
+714	                SELECT e.* FROM kg_entities e JOIN kg_edges g ON e.id=g.to_id WHERE g.from_id=? AND g.relation=?{scope_clause}
+715	                UNION
+716	                SELECT e.* FROM kg_entities e JOIN kg_edges g ON e.id=g.from_id WHERE g.to_id=? AND g.relation=?{scope_clause}
+717	            """
+718	            params = ((node_id, rel, project_id, project_id, node_id, rel, project_id, project_id)
+
+--------------------------------------------------
+>> Issue: [B608:hardcoded_sql_expressions] Possible SQL injection vector through string-based query construction.
+   Severity: Medium   Confidence: Medium
+   CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b608_hardcoded_sql_expressions.html
+   Location: core/knowledge_graph/graph.py:794:32
+793	            # docstring ("test case count per module").
+794	            rows = conn.execute(f"""
+795	                SELECT m.id, m.name, m.props_json,
+796	                       COUNT(DISTINCT tc.id) as tc_count
+797	                FROM kg_entities m
+798	                LEFT JOIN kg_edges e ON e.to_id=m.id AND e.relation IN ('TESTS','belongs_to','BELONGS_TO')
+799	                LEFT JOIN kg_entities tc ON tc.id=e.from_id AND tc.type='test_case'{tc_project_clause}
+800	                WHERE m.type='module'
+801	                  AND json_extract(m.props_json, '$.pillar') != 'Other'
+802	                  {filter_clause}
+803	                GROUP BY m.id
+804	                ORDER BY m.name
+805	            """, params).fetchall()
+806	
+
+--------------------------------------------------
+>> Issue: [B324:hashlib] Use of weak SHA1 hash for security. Consider usedforsecurity=False
+   Severity: High   Confidence: High
+   CWE: CWE-327 (https://cwe.mitre.org/data/definitions/327.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b324_hashlib.html
+   Location: core/knowledge_graph/graph.py:947:34
+946	        if len(safe) > 48:
+947	            safe = f"{safe[:24]}_{hashlib.sha1(raw.encode('utf-8')).hexdigest()[:12]}"
+948	        return f"tc_{kb8}_{safe}"
+
+--------------------------------------------------
+>> Issue: [B324:hashlib] Use of weak SHA1 hash for security. Consider usedforsecurity=False
+   Severity: High   Confidence: High
+   CWE: CWE-327 (https://cwe.mitre.org/data/definitions/327.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b324_hashlib.html
+   Location: core/knowledge_graph/graph.py:949:13
+948	        return f"tc_{kb8}_{safe}"
+949	    digest = hashlib.sha1((tc_name or "").strip().lower().encode("utf-8")).hexdigest()[:12]
+950	    return f"tc_{kb8}_n{digest}"
+
+--------------------------------------------------
+>> Issue: [B608:hardcoded_sql_expressions] Possible SQL injection vector through string-based query construction.
+   Severity: Medium   Confidence: Medium
+   CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b608_hardcoded_sql_expressions.html
+   Location: core/otm_scenario_library.py:762:36
+761	        async def _count(table):
+762	            async with conn.execute(f"SELECT COUNT(*) c FROM {table} WHERE collection_id=?", (collection_id,)) as c:
+763	                r = await c.fetchone()
+
+--------------------------------------------------
+>> Issue: [B608:hardcoded_sql_expressions] Possible SQL injection vector through string-based query construction.
+   Severity: Medium   Confidence: Medium
+   CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b608_hardcoded_sql_expressions.html
+   Location: core/otm_scenario_library.py:905:12
+904	        async with conn.execute(
+905	            f"SELECT * FROM otm_scenario_library_scenarios WHERE {where_sql} ORDER BY canonical_id", params
+906	        ) as cur:
+
+--------------------------------------------------
+>> Issue: [B608:hardcoded_sql_expressions] Possible SQL injection vector through string-based query construction.
+   Severity: Medium   Confidence: Medium
+   CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b608_hardcoded_sql_expressions.html
+   Location: core/otm_scenario_library.py:1486:12
+1485	        rows = conn.execute(
+1486	            f"SELECT id FROM kg_entities WHERE type='test_case' "
+1487	            f"AND json_extract(props_json, '$.kb_entry_id') IN ({placeholders})",
+1488	            tuple(quarantined_ids),
+
+--------------------------------------------------
+>> Issue: [B608:hardcoded_sql_expressions] Possible SQL injection vector through string-based query construction.
+   Severity: Medium   Confidence: Medium
+   CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b608_hardcoded_sql_expressions.html
+   Location: core/release_knowledge.py:292:12
+291	        async with conn.execute(
+292	            f"SELECT * FROM durable_oracle_patterns WHERE {clauses}", params,
+293	        ) as cur:
+
+--------------------------------------------------
+>> Issue: [B310:blacklist] Audit url open for permitted schemes. Allowing use of file:/ or custom schemes is often unexpected.
+   Severity: Medium   Confidence: High
+   CWE: CWE-22 (https://cwe.mitre.org/data/definitions/22.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/blacklists/blacklist_calls.html#b310-urllib-urlopen
+   Location: core/source_catalog.py:192:17
+191	            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+192	            with urllib.request.urlopen(req, timeout=timeout) as resp:
+193	                status_code = resp.status
+
+--------------------------------------------------
+>> Issue: [B324:hashlib] Use of weak SHA1 hash for security. Consider usedforsecurity=False
+   Severity: High   Confidence: High
+   CWE: CWE-327 (https://cwe.mitre.org/data/definitions/327.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b324_hashlib.html
+   Location: core/tc_semantic_index.py:160:40
+159	            "id":        (f"kb_{kb_entry_id[:8]}_{i}" if kb_entry_id
+160	                          else "inc_" + hashlib.sha1(
+161	                              f"{project_id}|{module}|{n}".encode("utf-8")).hexdigest()[:20]),
+162	            "embedding": e,
+
+--------------------------------------------------
+>> Issue: [B608:hardcoded_sql_expressions] Possible SQL injection vector through string-based query construction.
+   Severity: Medium   Confidence: Medium
+   CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b608_hardcoded_sql_expressions.html
+   Location: core/telemetry/client.py:196:16
+195	            async with conn.execute(
+196	                "SELECT SUM(cost_usd), SUM(input_tokens), SUM(output_tokens), AVG(duration_ms), COUNT(*), "
+197	                "       SUM(CASE WHEN error IS NOT NULL THEN 1 ELSE 0 END) "
+198	                f"FROM telemetry_events WHERE created_at > ? {project_filter}",
+199	                base_params
+
+--------------------------------------------------
+>> Issue: [B608:hardcoded_sql_expressions] Possible SQL injection vector through string-based query construction.
+   Severity: Medium   Confidence: Medium
+   CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b608_hardcoded_sql_expressions.html
+   Location: core/telemetry/client.py:210:16
+209	            async with conn.execute(
+210	                f"SELECT provider, SUM(cost_usd) as cost FROM telemetry_events WHERE created_at > ? {project_filter} GROUP BY provider ORDER BY cost DESC",
+211	                base_params
+
+--------------------------------------------------
+>> Issue: [B608:hardcoded_sql_expressions] Possible SQL injection vector through string-based query construction.
+   Severity: Medium   Confidence: Medium
+   CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b608_hardcoded_sql_expressions.html
+   Location: core/telemetry/client.py:220:16
+219	            async with conn.execute(
+220	                "SELECT job_type, SUM(cost_usd) AS cost, AVG(quality_score) AS avg_q "
+221	                f"FROM telemetry_events WHERE created_at > ? {project_filter} "
+222	                "GROUP BY job_type ORDER BY cost DESC",
+223	                base_params
+
+--------------------------------------------------
+>> Issue: [B608:hardcoded_sql_expressions] Possible SQL injection vector through string-based query construction.
+   Severity: Medium   Confidence: Medium
+   CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b608_hardcoded_sql_expressions.html
+   Location: core/telemetry/client.py:236:16
+235	            async with conn.execute(
+236	                "SELECT job_type, COUNT(*) AS cnt, "
+237	                "       SUM(CASE WHEN status='complete' THEN 1 ELSE 0 END) AS done, "
+238	                "       SUM(CASE WHEN status='failed' THEN 1 ELSE 0 END) AS fails, "
+239	                "       SUM(CASE WHEN status='failed' "
+240	                "                 AND (error LIKE '%401%' OR error LIKE '%Invalid API%' OR error LIKE '%invalid_api_key%' "
+241	                "                      OR error LIKE '%429%' OR error LIKE '%Rate limit%' OR error LIKE '%rate_limit%' "
+242	                "                      OR error LIKE '%INVALID_ARGUMENT%' OR error LIKE '%invalid key%') "
+243	                "            THEN 1 ELSE 0 END) AS cfg_fails "
+244	                f"FROM job_history WHERE created_at > ? {job_project_filter} GROUP BY job_type",
+245	                base_params
+
+--------------------------------------------------
+
+Code scanned:
+	Total lines of code: 74700
+	Total lines skipped (#nosec): 0
+	Total potential issues skipped due to specifically being disabled (e.g., #nosec BXXX): 0
+
+Run metrics:
+	Total issues (by severity):
+		Undefined: 0
+		Low: 146
+		Medium: 75
+		High: 5
+	Total issues (by confidence):
+		Undefined: 0
+		Low: 12
+		Medium: 70
+		High: 144
+Files skipped (0):

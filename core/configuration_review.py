@@ -20,7 +20,9 @@ dashboard shows (counts, comparison table, findings, action centre, export) is
 derived from the one ``analyze()`` result, so there is a single source of truth.
 
 Datasets are project-scoped files: ``data/configuration_review/project_{id}.json``.
-A project with no file has no Configuration Review.
+A project with no file has no Configuration Review. A file is served only to
+the project it is bound to (``_meta.binding``, see dataset_belongs_to), never
+to whichever project later reuses the numeric id.
 """
 from __future__ import annotations
 
@@ -91,24 +93,155 @@ def _load_aliases() -> Dict[str, int]:
         return {}
 
 
-def resolve_dataset_id(project_id: int, project_name: str = "") -> Optional[int]:
+# ── dataset ownership binding (PRIV-016, 2026-11-08) ─────────────────────────
+#
+# A dataset file is named after a numeric autoincrement project id, and ids are
+# reused (a re-import, a restored or rebuilt DB). Before this binding, any
+# project that happened to get id N saw project_N.json — another customer's
+# configuration. A dataset is now served only to the project it belongs to:
+#
+#   _meta.binding.instances   [{"project_id": N, "created_at": <epoch>}, ...]
+#       The strong check. (id, created_at) together are immutable for a
+#       copilot_projects row: created_at is set once at INSERT and never
+#       updated, so a reused id has a different created_at. Recorded per
+#       environment by bind_dataset_instance().
+#   _meta.binding.project_name
+#       The portable check, for environments with no instance record (the same
+#       committed demo dataset is id 685 in one environment and id 2 in
+#       another). Exact match against copilot_projects.name.
+#
+# Legacy files with no binding fall back to the project name _project_aliases.json
+# records for that dataset id; a dataset with neither is refused (fail closed).
+
+_CREATED_AT_TOLERANCE = 1e-3  # seconds; REAL round-tripping through JSON/Postgres
+
+
+def _dataset_meta(dataset_id: int) -> Optional[dict]:
+    path = dataset_path(dataset_id)
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None  # load_project_dataset reports the read error properly later
+    meta = data.get("_meta") if isinstance(data, dict) else None
+    return meta if isinstance(meta, dict) else {}
+
+
+def _expected_binding(dataset_id: int, meta: dict) -> dict:
+    binding = meta.get("binding") if isinstance(meta.get("binding"), dict) else {}
+    name = binding.get("project_name")
+    if not name:
+        # Legacy (pre-binding) dataset: the alias file is the only record of
+        # which project the file was exported for.
+        for alias_name, alias_id in _load_aliases().items():
+            if alias_name != "_meta" and isinstance(alias_id, int) and alias_id == int(dataset_id):
+                name = alias_name
+                break
+    instances = [i for i in (binding.get("instances") or [])
+                 if isinstance(i, dict) and "project_id" in i]
+    return {"project_name": name or "", "instances": instances}
+
+
+def dataset_belongs_to(dataset_id: int, project_id: int, project_name: str = "",
+                       project_created_at: Optional[float] = None) -> bool:
+    """True only when dataset ``project_{dataset_id}.json`` is bound to this
+    project. See the binding notes above for the rules."""
+    meta = _dataset_meta(dataset_id)
+    if meta is None:
+        # Unreadable file: let the caller hit load_project_dataset's error path
+        # (a 500 with a logged reason) only for the project whose id it carries.
+        return int(dataset_id) == int(project_id)
+    expected = _expected_binding(dataset_id, meta)
+    for inst in expected["instances"]:
+        try:
+            same_id = int(inst["project_id"]) == int(project_id)
+        except (TypeError, ValueError):
+            continue
+        if not same_id:
+            continue
+        recorded = inst.get("created_at")
+        if recorded is None or project_created_at is None:
+            break  # can't decide on the instance; fall through to the name check
+        try:
+            if abs(float(recorded) - float(project_created_at)) <= _CREATED_AT_TOLERANCE:
+                return True  # same row (renames are fine)
+        except (TypeError, ValueError):
+            break
+        logger.warning("Configuration dataset project_%s.json refused for project %s: "
+                       "id reused (created_at differs from the bound project)", dataset_id, project_id)
+        return False
+    if not expected["project_name"]:
+        logger.warning("Configuration dataset project_%s.json has no ownership binding; refusing "
+                       "(run bind_dataset_instance or add _meta.binding.project_name)", dataset_id)
+        return False
+    if expected["project_name"] != (project_name or ""):
+        logger.warning("Configuration dataset project_%s.json refused for project %s: bound to a "
+                       "different project", dataset_id, project_id)
+        return False
+    return True
+
+
+def resolve_dataset_id(project_id: int, project_name: str = "",
+                       project_created_at: Optional[float] = None) -> Optional[int]:
     """The numeric id whose project_{id}.json actually holds this project's
     Configuration Review dataset. Tries the project's own id first (the
     normal, portable case) and only consults _project_aliases.json (a
-    name -> dataset-id map) when that direct file is missing — needed
-    because autoincrement project ids are assigned per environment, not
-    carried over with the data export: the same demo project can be id 685
-    in one environment and id 2 in another, while the dataset file committed
-    to git is only ever named after one of them.
+    name -> dataset-id map) when that direct file is missing or belongs to
+    someone else — needed because autoincrement project ids are assigned per
+    environment, not carried over with the data export: the same demo project
+    can be id 685 in one environment and id 2 in another, while the dataset
+    file committed to git is only ever named after one of them.
+
+    Either way the file must be bound to this project (dataset_belongs_to);
+    a reused id never sees the previous owner's dataset. Pass
+    ``project_created_at`` (copilot_projects.created_at) to get the strong
+    (id, created_at) check where an instance binding exists.
     """
-    if has_dataset(project_id):
+    if has_dataset(project_id) and dataset_belongs_to(project_id, project_id, project_name,
+                                                      project_created_at):
         return project_id
     if not project_name:
         return None
     alias_id = _load_aliases().get(project_name)
-    if alias_id is not None and has_dataset(alias_id):
+    if (isinstance(alias_id, int) and alias_id != int(project_id) and has_dataset(alias_id)
+            and dataset_belongs_to(alias_id, project_id, project_name, project_created_at)):
         return int(alias_id)
     return None
+
+
+def bind_dataset_instance(dataset_id: int, project_id: int, project_name: str,
+                          project_created_at: float, dry_run: bool = True) -> dict:
+    """Non-destructive metadata migration: record that ``project_{dataset_id}.json``
+    belongs to the copilot_projects row (project_id, project_created_at) in this
+    environment. Only adds ``_meta.binding`` keys — every other byte of meaning
+    in the file is kept. Refuses when the file is already bound to a different
+    project name (that would be re-pointing someone's data, not migrating it).
+    Returns what it did / would do."""
+    path = dataset_path(dataset_id)
+    data = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(data, dict):
+        raise ReviewError("Configuration dataset is malformed.")
+    meta = data.setdefault("_meta", {})
+    binding = meta.setdefault("binding", {})
+    bound_name = binding.get("project_name") or _expected_binding(dataset_id, meta)["project_name"]
+    if bound_name and bound_name != project_name:
+        return {"changed": False, "refused": True,
+                "reason": "dataset is bound to a different project name"}
+    instances = binding.setdefault("instances", [])
+    for inst in instances:
+        if isinstance(inst, dict) and inst.get("project_id") == int(project_id):
+            if inst.get("created_at") is not None and \
+                    abs(float(inst["created_at"]) - float(project_created_at)) > _CREATED_AT_TOLERANCE:
+                return {"changed": False, "refused": True,
+                        "reason": "an instance with this id but a different created_at is already bound"}
+            return {"changed": False, "refused": False, "reason": "already bound"}
+    binding["project_name"] = project_name
+    instances.append({"project_id": int(project_id), "created_at": float(project_created_at)})
+    if dry_run:
+        return {"changed": True, "refused": False, "dry_run": True}
+    tmp = path.with_suffix(".json.tmp")
+    tmp.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    tmp.replace(path)
+    return {"changed": True, "refused": False, "dry_run": False}
 
 
 def load_project_dataset(project_id: int) -> Optional[dict]:

@@ -2,22 +2,33 @@
 Agent persistent memory — JSON file backed, atomic writes.
 Stores: oracle_knowledge, quality_scores, improvement_history, agent_stats.
 
-G1-1 Step 2 note (2026-11-04): this whole state (and its Redis mirror,
-agent/redis_memory.py's push_state/pull_state) is a SINGLE global blob with
-no project/tenant scoping of any kind — quality_scores (keyed by job_id) and
-config_workbooks ({filename, module, parsed_at, summary}) could in principle
-carry customer-identifying content. Confirmed, not fixed this pass: nothing
-reachable by an end user (no app.py route, no mesh capability) ever reads
-this state back — the whole ManagerAgent/ReportAgent pipeline is CLI-only
-(run_agent.py), never imported by app.py. redis_memory.py's set_key/get_key
-helpers are unused dead code (grepped: zero callers) — the real surface is
-push_state/pull_state's single whole-state blob. Stated explicitly per
-CLAUDE.md's Definition of Done rather than left implicit: if a future mesh
-capability (e.g. GENERATE_REPORT, not currently registered to any agent) is
-ever wired to read this state, that capability's dispatch must gate it with
-core.scope_context before trusting a payload project_id, the same way
-COMPUTE_READINESS/PREDICT_REGRESSION do today — otherwise it becomes a live
-cross-tenant leak the moment it's reachable.
+Project isolation (SEC-070, 2026-11-08)
+---------------------------------------
+Every AgentMemory is opened in exactly one namespace (a ``MemoryScope``):
+
+* ``MemoryScope.project("<id>")`` — ``<memory_dir>/projects/<id>/agent_state.json``,
+  Redis key ``<env>:agent:state:project:<id>``. Holds anything derived from that
+  project's jobs, files or config workbooks.
+* ``MemoryScope.global_()`` — ``<memory_dir>/global/agent_state.json``, Redis key
+  ``<env>:agent:state:global``. Platform-wide operational state only (run counters,
+  quality metrics, Oracle reference knowledge). Project data that has no
+  legitimate global meaning (config workbook summaries) is refused here.
+
+A namespace only ever reads its own file and its own Redis key; the state document
+is stamped with ``_scope`` on save and a document carrying another namespace's stamp
+is never loaded. There is no API that merges or lists namespaces.
+
+The pre-isolation single file ``<memory_dir>/agent_state.json`` is left untouched.
+On the first open of the global namespace, only its reference knowledge and run
+counters are copied into ``global/``; its facts, quality scores, improvement history
+and config workbooks carry no project attribution, so they stay in the legacy file
+only (never read by any namespace) — see ``legacy_unscoped_summary()``.
+
+HTTP / mesh callers must not construct a project namespace from an unverified id:
+use ``AgentMemory.for_scope_context()`` with a ``core.scope_context.ScopeContext``
+(or ``memory_for_user()``, which runs ``resolve_scope`` itself). As of 2026-11-08 no
+app.py route and no mesh capability reads AgentMemory; the CLI (run_agent.py)
+declares its namespace with ``--project`` / ``--platform-global``.
 """
 
 from __future__ import annotations
@@ -26,12 +37,66 @@ import copy
 import json
 import logging
 import os
+import re
 import tempfile
 import time
+from dataclasses import dataclass
 from pathlib import Path
-from typing import Any
+from typing import Any, Optional, Union
 
 logger = logging.getLogger(__name__)
+
+_STATE_FILENAME = "agent_state.json"
+_GLOBAL_NAMESPACE = "global"
+_PROJECT_ID_RE = re.compile(r"^[1-9][0-9]{0,17}$")
+
+# Keys of the legacy unscoped file that are reference knowledge / counters with no
+# project content, and therefore safe to seed the global namespace with.
+_LEGACY_GLOBAL_SAFE_KNOWLEDGE = ("fusion_modules", "best_practices", "oic_patterns", "module_info")
+
+
+class MemoryScopeError(ValueError):
+    """A memory namespace was malformed, or an operation is not allowed in it."""
+
+
+@dataclass(frozen=True)
+class MemoryScope:
+    """One AgentMemory namespace: a single project, or the platform-global one."""
+    project_id: Optional[str] = None
+
+    @classmethod
+    def global_(cls) -> "MemoryScope":
+        return cls(project_id=None)
+
+    @classmethod
+    def project(cls, project_id: Union[int, str]) -> "MemoryScope":
+        pid = str(project_id).strip() if project_id is not None else ""
+        if not _PROJECT_ID_RE.match(pid):
+            raise MemoryScopeError(f"malformed project id for agent memory: {project_id!r}")
+        return cls(project_id=pid)
+
+    @property
+    def is_global(self) -> bool:
+        return self.project_id is None
+
+    @property
+    def namespace(self) -> str:
+        return _GLOBAL_NAMESPACE if self.is_global else f"project:{self.project_id}"
+
+    @property
+    def relative_dir(self) -> Path:
+        return Path(_GLOBAL_NAMESPACE) if self.is_global else Path("projects") / str(self.project_id)
+
+
+def coerce_scope(scope: Union[None, str, int, MemoryScope]) -> MemoryScope:
+    """None / "global" -> the platform-global namespace; anything else is a project id."""
+    if isinstance(scope, MemoryScope):
+        return scope
+    if scope is None or (isinstance(scope, str) and scope.strip().lower() == _GLOBAL_NAMESPACE):
+        return MemoryScope.global_()
+    if isinstance(scope, bool):
+        raise MemoryScopeError(f"malformed agent memory scope: {scope!r}")
+    return MemoryScope.project(scope)
 
 # Retention caps applied on every save (see AgentMemory._trim).
 _MAX_FACTS = 10_000
@@ -259,13 +324,51 @@ _SEED_ORACLE_KNOWLEDGE = {
 class AgentMemory:
     """Persistent JSON memory for the Oracle Autonomous Agent."""
 
-    def __init__(self, memory_dir: str = "agent_memory"):
-        self.path = Path(memory_dir) / "agent_state.json"
+    def __init__(
+        self,
+        memory_dir: str = "agent_memory",
+        scope: Union[None, str, int, MemoryScope] = None,
+    ):
+        """Open one namespace. ``scope`` None/"global" = platform-global; a project id
+        (or MemoryScope.project) = that project only. Code handling a request must use
+        ``for_scope_context()`` instead of passing a raw, unverified project id."""
+        self.scope: MemoryScope = coerce_scope(scope)
+        self.root = Path(memory_dir)
+        self.legacy_path = self.root / _STATE_FILENAME
+        self.path = self.root / self.scope.relative_dir / _STATE_FILENAME
         self.path.parent.mkdir(parents=True, exist_ok=True)
         self._state: dict = {}
         self._load()
 
+    @classmethod
+    def for_scope_context(
+        cls,
+        ctx: Any,
+        memory_dir: str = "agent_memory",
+        platform_global: bool = False,
+    ) -> "AgentMemory":
+        """The only constructor app/mesh code should use: ``ctx`` must be a
+        ``core.scope_context.ScopeContext`` produced by ``resolve_scope``. A project
+        namespace needs a verified ctx.project_id; the global namespace needs an
+        explicit ``platform_global=True`` AND a privileged caller."""
+        from core.scope_context import ScopeContext, ScopeDeniedError
+        if not isinstance(ctx, ScopeContext):
+            raise ScopeDeniedError("agent memory requires a resolved ScopeContext")
+        if platform_global:
+            if not ctx.is_privileged:
+                raise ScopeDeniedError("the platform-global agent memory is restricted to platform admins")
+            return cls(memory_dir=memory_dir, scope=MemoryScope.global_())
+        return cls(memory_dir=memory_dir, scope=MemoryScope.project(ctx.requires_project("agent memory")))
+
     # ── Persistence ────────────────────────────────────────────────────────────
+
+    def _scope_matches(self, state: dict) -> bool:
+        """A state document stamped for another namespace is never loaded here
+        (defence in depth against a misplaced file or a mis-keyed cache entry).
+        Unstamped documents predate the stamp and are accepted from this
+        namespace's own path only."""
+        stamp = state.get("_scope")
+        return stamp is None or stamp == self.scope.namespace
 
     def _load(self):
         # Optional Redis warm-start: Redis is only a cache of the JSON file (JSON stays the
@@ -276,9 +379,12 @@ class AgentMemory:
         redis_state = None
         try:
             from .redis_memory import redis_layer
-            redis_state = redis_layer.pull_state()
+            redis_state = redis_layer.pull_state(self.scope.namespace)
         except Exception:
             redis_state = None  # Redis failure → load from JSON normally
+        if isinstance(redis_state, dict) and redis_state.get("_scope") != self.scope.namespace:
+            # Redis snapshots are always stamped by _save(); anything else is not ours.
+            redis_state = None
 
         file_state = None
         if self.path.exists():
@@ -287,6 +393,11 @@ class AgentMemory:
                     file_state = json.load(f)
                 if not isinstance(file_state, dict):
                     raise ValueError("state file does not hold a JSON object")
+                if not self._scope_matches(file_state):
+                    raise ValueError(
+                        f"state file is stamped for namespace {file_state.get('_scope')!r}, "
+                        f"not {self.scope.namespace!r}"
+                    )
             except Exception as e:
                 logger.warning("[Memory] Failed to load (%s), starting fresh", e)
                 file_state = None
@@ -297,12 +408,12 @@ class AgentMemory:
         ):
             self._state = redis_state
             self._fill_missing_defaults()
-            logger.info("[Memory] Warm-loaded from Redis")
+            logger.info("[Memory] Warm-loaded %s from Redis", self.scope.namespace)
             return
         if file_state is not None:
             self._state = file_state
             self._fill_missing_defaults()
-            logger.info("[Memory] Loaded from %s", self.path)
+            logger.info("[Memory] Loaded %s from %s", self.scope.namespace, self.path)
             return
 
         # Fresh start — seed Oracle knowledge
@@ -310,8 +421,53 @@ class AgentMemory:
         self._state["oracle_knowledge"]["fusion_modules"] = copy.deepcopy(_SEED_ORACLE_KNOWLEDGE["fusion_modules"])
         self._state["oracle_knowledge"]["best_practices"] = copy.deepcopy(_SEED_ORACLE_KNOWLEDGE["best_practices"])
         self._state["oracle_knowledge"]["oic_patterns"] = copy.deepcopy(_SEED_ORACLE_KNOWLEDGE["oic_patterns"])
+        if self.scope.is_global:
+            self._seed_global_from_legacy_file()
         self._save()
-        logger.info("[Memory] Initialized fresh memory at %s", self.path)
+        logger.info("[Memory] Initialized fresh %s memory at %s", self.scope.namespace, self.path)
+
+    def _read_legacy_state(self) -> Optional[dict]:
+        """The pre-isolation single-namespace file, read-only. Never written or moved."""
+        if not self.legacy_path.is_file():
+            return None
+        try:
+            with open(self.legacy_path) as f:
+                legacy = json.load(f)
+            return legacy if isinstance(legacy, dict) else None
+        except Exception as e:
+            logger.warning("[Memory] Legacy unscoped state file unreadable, not migrated: %s", e)
+            return None
+
+    def _seed_global_from_legacy_file(self) -> None:
+        """Non-destructive one-time migration into the global namespace: copy only
+        reference knowledge and run counters. Facts, quality scores, improvement
+        history and config workbooks have no project attribution, so they cannot be
+        assigned to a project and are not promoted to global either; they remain in
+        the legacy file, which is left exactly as it was."""
+        legacy = self._read_legacy_state()
+        if legacy is None:
+            return
+        ok = legacy.get("oracle_knowledge") or {}
+        for key in _LEGACY_GLOBAL_SAFE_KNOWLEDGE:
+            if ok.get(key):
+                self._state["oracle_knowledge"][key] = copy.deepcopy(ok[key])
+        if isinstance(legacy.get("agent_stats"), dict):
+            self._state["agent_stats"].update(copy.deepcopy(legacy["agent_stats"]))
+        self._state["_migrated_from_legacy"] = {
+            "at": _now(),
+            "source": str(self.legacy_path),
+            "copied": list(_LEGACY_GLOBAL_SAFE_KNOWLEDGE) + ["agent_stats"],
+            "left_in_legacy_file_only": _legacy_unscoped_counts(legacy),
+        }
+        logger.info("[Memory] Seeded global namespace from legacy %s (legacy file kept)", self.legacy_path)
+
+    def legacy_unscoped_summary(self) -> Optional[dict]:
+        """Counts (never content) of what the legacy unscoped file still holds that no
+        namespace reads. None when there is no legacy file."""
+        legacy = self._read_legacy_state()
+        if legacy is None:
+            return None
+        return {"path": str(self.legacy_path), **_legacy_unscoped_counts(legacy)}
 
     def _fill_missing_defaults(self) -> None:
         """Add any top-level key / Oracle seed the loaded state lacks. Deep copies: the
@@ -367,6 +523,7 @@ class AgentMemory:
         except Exception as e:  # a malformed entry must not stop the state being saved
             logger.warning("[Memory] retention trim skipped: %s", e)
         self._state["_saved_at"] = time.time()     # lets _load() tell a stale Redis snapshot from the file
+        self._state["_scope"] = self.scope.namespace
         fd, tmp_name = tempfile.mkstemp(dir=str(self.path.parent), prefix=self.path.stem + ".", suffix=".tmp")
         try:
             with os.fdopen(fd, "w") as f:
@@ -383,7 +540,7 @@ class AgentMemory:
         # P0: hybrid write to Redis (no-op when ENABLE_REDIS=false or Redis unavailable)
         try:
             from .redis_memory import redis_layer
-            redis_layer.push_state(self._state)
+            redis_layer.push_state(self._state, self.scope.namespace)
         except Exception:
             pass  # Redis failure must never affect JSON persistence
 
@@ -537,11 +694,14 @@ class AgentMemory:
 
     # ── Agent Stats ────────────────────────────────────────────────────────────
 
-    def record_run(self, jobs_analysed: int = 0, urls_ingested: int = 0):
+    def record_run(self, jobs_analysed: int = 0, urls_ingested: int = 0, kb_entries_added: int = 0):
+        # kb_entries_added: agent/tools.py::_tool_ingest_document has always passed it;
+        # without the parameter that call raised TypeError after the KB save.
         s = self._state["agent_stats"]
         s["runs_total"] += 1
         s["jobs_analysed"] += jobs_analysed
         s["urls_ingested"] += urls_ingested
+        s["kb_entries_added"] = s.get("kb_entries_added", 0) + kb_entries_added
         s["last_run_at"] = _now()
         self._save()
 
@@ -551,7 +711,14 @@ class AgentMemory:
     # ── Config Workbooks ───────────────────────────────────────────────────────
 
     def store_config_workbook(self, filename: str, module: str, summary: dict):
-        """Persist a parsed config workbook summary to memory."""
+        """Persist a parsed config workbook summary to memory. A config workbook is
+        one customer's configuration, so it is project data: refused in the
+        platform-global namespace rather than stored where no project owns it."""
+        if self.scope.is_global:
+            raise MemoryScopeError(
+                "config workbook summaries are project data; open AgentMemory with a "
+                "project scope (run_agent.py --project <id>) to store them"
+            )
         workbooks = self._state.setdefault("config_workbooks", [])
         # Replace if same filename already stored
         workbooks[:] = [w for w in workbooks if w.get("filename") != filename]
@@ -575,6 +742,30 @@ class AgentMemory:
         if not workbooks:
             return None
         return max(workbooks, key=lambda w: w.get("parsed_at", ""))
+
+
+async def memory_for_user(
+    current_user: dict,
+    project_id: Any,
+    memory_dir: str = "agent_memory",
+) -> AgentMemory:
+    """Request-path entry point: verify ``project_id`` against the caller's DB-recorded
+    visibility (core.scope_context.resolve_scope) and open only that project's
+    namespace. Raises ScopeDeniedError for a missing, malformed or invisible project;
+    never falls back to the global namespace."""
+    from core.scope_context import resolve_scope
+    ctx = await resolve_scope(current_user, project_id)
+    return AgentMemory.for_scope_context(ctx, memory_dir=memory_dir)
+
+
+def _legacy_unscoped_counts(legacy: dict) -> dict:
+    ok = legacy.get("oracle_knowledge") or {}
+    return {
+        "facts": len(ok.get("facts") or []),
+        "quality_scores": len(legacy.get("quality_scores") or {}),
+        "improvement_history": len(legacy.get("improvement_history") or []),
+        "config_workbooks": len(legacy.get("config_workbooks") or []),
+    }
 
 
 def _now() -> str:

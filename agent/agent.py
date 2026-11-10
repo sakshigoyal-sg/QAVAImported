@@ -206,6 +206,7 @@ class OracleAgent:
         provider: str = "anthropic",
         # Legacy param name kept for backward compat
         anthropic_api_key: str = "",
+        memory_scope=None,
     ):
         self.portal_url = portal_url
         self.portal_email = portal_email
@@ -215,7 +216,10 @@ class OracleAgent:
         self.model = model
         self.provider = provider.lower()
 
-        self.memory = AgentMemory(memory_dir=memory_dir)
+        # memory_scope: None/"global" = platform-global namespace, else a project id
+        # (agent/memory.py::MemoryScope). run_agent.py declares it via --project /
+        # --platform-global.
+        self.memory = AgentMemory(memory_dir=memory_dir, scope=memory_scope)
         self.evaluator = QualityEvaluator()
         self._portal: PortalClient | None = None
         self._ingester: KnowledgeIngester | None = None

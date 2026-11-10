@@ -52,7 +52,7 @@ def _fake_create_ai_client(provider, api_key):
 
 
 def _fake_analyze_release_impact(client, provider, model, release_text, params, kb_examples=None,
-                                  scope_provenance=None, project_integration_rows=None):
+                                  scope_provenance=None, project_integration_rows=None, stop_check=None):
     return {
         "impacted_modules": [], "impacted_configurations": [], "impacted_integrations": [],
         "ai_capabilities": [], "deprecated_features": [], "coverage_gaps": [],

@@ -1486,5 +1486,9 @@
       "citation_tier": "VERIFIED"
     }
   ],
-  "executive_summary": "The 26C release brings significant AI-driven capabilities to SCM and modest UI enhancements across HCM and Platform. Overall risk is assessed as Medium, driven primarily by the new Inventory Reservation and Goods Return AI agents which introduce high\u2011impact transaction changes and integration points. Critical actions include enabling AI talent recommendations, updating transfer order integration payloads, and performing performance validation of the AI assistants. Regression effort is moderate with five focused test areas covering AI recommendation accuracy, return processing, sales order error reporting, talent search behavior, and Redwood UI consistency. Provided the recommended actions are completed and regression testing passes, a go\u2011live recommendation is positive."
+  "executive_summary": "The 26C release brings significant AI-driven capabilities to SCM and modest UI enhancements across HCM and Platform. Overall risk is assessed as Medium, driven primarily by the new Inventory Reservation and Goods Return AI agents which introduce high\u2011impact transaction changes and integration points. Critical actions include enabling AI talent recommendations, updating transfer order integration payloads, and performing performance validation of the AI assistants. Regression effort is moderate with five focused test areas covering AI recommendation accuracy, return processing, sales order error reporting, talent search behavior, and Redwood UI consistency. Provided the recommended actions are completed and regression testing passes, a go\u2011live recommendation is positive.",
+  "project_id": null,
+  "scope_level": "project",
+  "knowledge_tier": "private",
+  "provenance_status": "quarantined"
 }

@@ -1,0 +1,5172 @@
+{
+  "generated": "2026-11-07T18:46:30.448Z",
+  "tool": "@axe-core/playwright 4.10.1",
+  "tags": [
+    "wcag2a",
+    "wcag2aa",
+    "wcag21a",
+    "wcag21aa",
+    "wcag22aa"
+  ],
+  "project": 685,
+  "screens": 45,
+  "by_rule": {
+    "color-contrast": {
+      "impact": "serious",
+      "help": "Elements must meet minimum color contrast ratio thresholds",
+      "screens": [
+        "login",
+        "portal:projects",
+        "portal:impact",
+        "portal:release-explorer",
+        "portal:feature-adoption",
+        "portal:config-review",
+        "portal:fdd",
+        "portal:automation",
+        "portal:platform-intel",
+        "portal:taxonomy-coverage",
+        "portal:automation-studio",
+        "portal:config-studio",
+        "portal:testgen",
+        "portal:test-chat",
+        "portal:video",
+        "portal:est",
+        "portal:automation-pricing",
+        "portal:copilot",
+        "portal:copilot-admin",
+        "portal:kb",
+        "portal:platform-kg",
+        "portal:platform-settings",
+        "portal:fusion-setup",
+        "portal:platform-dash",
+        "portal:platform-review",
+        "portal:platform-mesh",
+        "portal:history",
+        "portal:project-detail",
+        "portal:command-palette",
+        "portal:uiConfirm-dialog",
+        "studio:overview",
+        "studio:discovery",
+        "studio:record",
+        "studio:tests",
+        "studio:components",
+        "studio:objects",
+        "studio:data",
+        "studio:suites",
+        "studio:runs",
+        "studio:reports",
+        "studio:environments",
+        "studio:governance",
+        "studio:modal-new-test",
+        "studio:builder-canvas",
+        "studio:builder-inspector"
+      ],
+      "nodes": 421,
+      "tags": [
+        "cat.color",
+        "wcag2aa",
+        "wcag143"
+      ]
+    },
+    "scrollable-region-focusable": {
+      "impact": "serious",
+      "help": "Scrollable region must have keyboard access",
+      "screens": [
+        "portal:testgen"
+      ],
+      "nodes": 1,
+      "tags": [
+        "cat.keyboard",
+        "wcag2a",
+        "wcag211",
+        "wcag213"
+      ]
+    },
+    "target-size": {
+      "impact": "serious",
+      "help": "All touch targets must be 24px large, or leave sufficient space",
+      "screens": [
+        "portal:est",
+        "studio:builder-inspector"
+      ],
+      "nodes": 11,
+      "tags": [
+        "cat.sensory-and-visual-cues",
+        "wcag22aa",
+        "wcag258"
+      ]
+    },
+    "select-name": {
+      "impact": "critical",
+      "help": "Select element must have an accessible name",
+      "screens": [
+        "portal:copilot",
+        "studio:discovery",
+        "studio:reports",
+        "studio:builder-inspector"
+      ],
+      "nodes": 4,
+      "tags": [
+        "cat.forms",
+        "wcag2a",
+        "wcag412"
+      ]
+    },
+    "svg-img-alt": {
+      "impact": "serious",
+      "help": "<svg> elements with an img role must have an alternative text",
+      "screens": [
+        "portal:project-detail",
+        "portal:command-palette",
+        "portal:uiConfirm-dialog"
+      ],
+      "nodes": 6,
+      "tags": [
+        "cat.text-alternatives",
+        "wcag2a",
+        "wcag111"
+      ]
+    }
+  },
+  "per_screen": [
+    {
+      "screen": "login",
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "tags": [
+            "cat.color",
+            "wcag2aa",
+            "wcag143"
+          ],
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 1,
+          "targets": [
+            "#auth-login-btn"
+          ]
+        }
+      ],
+      "contrast": [
+        {
+          "fg": "#ffffff",
+          "bg": "#ea1b3d",
+          "ratio": 4.44,
+          "size": "10.9pt (14.5px)",
+          "weight": "normal",
+          "target": "#auth-login-btn",
+          "html": "<button type=\"submit\" class=\"btn-primary auth-submit-btn\" id=\"auth-login-btn\">Sign In</button>"
+        }
+      ]
+    },
+    {
+      "screen": "portal:projects",
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "tags": [
+            "cat.color",
+            "wcag2aa",
+            "wcag143"
+          ],
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 3,
+          "targets": [
+            "#mode-btn-enterprise",
+            "#sidebar-review-badge",
+            "button[onclick=\"pdShowCreateForm()\"]"
+          ]
+        }
+      ],
+      "contrast": [
+        {
+          "fg": "#ffffff",
+          "bg": "#ea1b3d",
+          "ratio": 4.44,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "#mode-btn-enterprise",
+          "html": "<span class=\"mode-btn active\" id=\"mode-btn-enterprise\">Enterprise User</span>"
+        },
+        {
+          "fg": "#ffffff",
+          "bg": "#ea1b3d",
+          "ratio": 4.44,
+          "size": "7.5pt (10px)",
+          "weight": "bold",
+          "target": "#sidebar-review-badge",
+          "html": "<span class=\"review-nav-badge\" id=\"sidebar-review-badge\">16</span>"
+        },
+        {
+          "fg": "#ffffff",
+          "bg": "#ea1b3d",
+          "ratio": 4.44,
+          "size": "10.1pt (13.5px)",
+          "weight": "normal",
+          "target": "button[onclick=\"pdShowCreateForm()\"]",
+          "html": "<button class=\"btn-primary\" onclick=\"pdShowCreateForm()\">+ New Project</button>"
+        }
+      ]
+    },
+    {
+      "screen": "portal:impact",
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "tags": [
+            "cat.color",
+            "wcag2aa",
+            "wcag143"
+          ],
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 3,
+          "targets": [
+            "#mode-btn-enterprise",
+            "#sidebar-review-badge",
+            "#ia-analyze-btn-text"
+          ]
+        }
+      ],
+      "contrast": [
+        {
+          "fg": "#ffffff",
+          "bg": "#ea1b3d",
+          "ratio": 4.44,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "#mode-btn-enterprise",
+          "html": "<span class=\"mode-btn active\" id=\"mode-btn-enterprise\">Enterprise User</span>"
+        },
+        {
+          "fg": "#ffffff",
+          "bg": "#ea1b3d",
+          "ratio": 4.44,
+          "size": "7.5pt (10px)",
+          "weight": "bold",
+          "target": "#sidebar-review-badge",
+          "html": "<span class=\"review-nav-badge\" id=\"sidebar-review-badge\">16</span>"
+        },
+        {
+          "fg": "#ffffff",
+          "bg": "#ea1b3d",
+          "ratio": 4.44,
+          "size": "10.1pt (13.5px)",
+          "weight": "normal",
+          "target": "#ia-analyze-btn-text",
+          "html": "<span id=\"ia-analyze-btn-text\">Analyze Impact</span>"
+        }
+      ]
+    },
+    {
+      "screen": "portal:release-explorer",
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "tags": [
+            "cat.color",
+            "wcag2aa",
+            "wcag143"
+          ],
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 8,
+          "targets": [
+            "#mode-btn-enterprise",
+            "#sidebar-review-badge",
+            "button[data-f2-key=\"tab-overview\"]",
+            "button[data-f2-key=\"tab-changes\"] > span",
+            "button[data-f2-key=\"tab-optin\"] > span",
+            "button[data-f2-key=\"tab-ai\"] > span"
+          ]
+        }
+      ],
+      "contrast": [
+        {
+          "fg": "#ffffff",
+          "bg": "#ea1b3d",
+          "ratio": 4.44,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "#mode-btn-enterprise",
+          "html": "<span class=\"mode-btn active\" id=\"mode-btn-enterprise\">Enterprise User</span>"
+        },
+        {
+          "fg": "#ffffff",
+          "bg": "#ea1b3d",
+          "ratio": 4.44,
+          "size": "7.5pt (10px)",
+          "weight": "bold",
+          "target": "#sidebar-review-badge",
+          "html": "<span class=\"review-nav-badge\" id=\"sidebar-review-badge\">16</span>"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#fdf8f0",
+          "ratio": 4.2,
+          "size": "10.5pt (14px)",
+          "weight": "normal",
+          "target": "button[data-f2-key=\"tab-overview\"]",
+          "html": "<button type=\"button\" role=\"tab\" class=\"rx-tab on\" data-f2-key=\"tab-overview\" onclick=\"rxSetTab(&quot;overview&quot;)\" aria-selected=\"true\" "
+        },
+        {
+          "fg": "#7e7a78",
+          "bg": "#fdf8f0",
+          "ratio": 4.01,
+          "size": "10.5pt (14px)",
+          "weight": "normal",
+          "target": "button[data-f2-key=\"tab-changes\"] > span",
+          "html": "<span>726</span>"
+        },
+        {
+          "fg": "#7e7a78",
+          "bg": "#fdf8f0",
+          "ratio": 4.01,
+          "size": "10.5pt (14px)",
+          "weight": "normal",
+          "target": "button[data-f2-key=\"tab-optin\"] > span",
+          "html": "<span>85</span>"
+        },
+        {
+          "fg": "#7e7a78",
+          "bg": "#fdf8f0",
+          "ratio": 4.01,
+          "size": "10.5pt (14px)",
+          "weight": "normal",
+          "target": "button[data-f2-key=\"tab-ai\"] > span",
+          "html": "<span>115</span>"
+        },
+        {
+          "fg": "#7e7a78",
+          "bg": "#fdf8f0",
+          "ratio": 4.01,
+          "size": "10.5pt (14px)",
+          "weight": "normal",
+          "target": "button[data-f2-key=\"tab-geo\"] > span",
+          "html": "<span>53</span>"
+        },
+        {
+          "fg": "#7e7a78",
+          "bg": "#fdf8f0",
+          "ratio": 4.01,
+          "size": "10.5pt (14px)",
+          "weight": "normal",
+          "target": "button[data-f2-key=\"tab-tax\"] > span",
+          "html": "<span>25</span>"
+        }
+      ]
+    },
+    {
+      "screen": "portal:feature-adoption",
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "tags": [
+            "cat.color",
+            "wcag2aa",
+            "wcag143"
+          ],
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 2,
+          "targets": [
+            "#mode-btn-enterprise",
+            "#sidebar-review-badge"
+          ]
+        }
+      ],
+      "contrast": [
+        {
+          "fg": "#ffffff",
+          "bg": "#ea1b3d",
+          "ratio": 4.44,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "#mode-btn-enterprise",
+          "html": "<span class=\"mode-btn active\" id=\"mode-btn-enterprise\">Enterprise User</span>"
+        },
+        {
+          "fg": "#ffffff",
+          "bg": "#ea1b3d",
+          "ratio": 4.44,
+          "size": "7.5pt (10px)",
+          "weight": "bold",
+          "target": "#sidebar-review-badge",
+          "html": "<span class=\"review-nav-badge\" id=\"sidebar-review-badge\">16</span>"
+        }
+      ]
+    },
+    {
+      "screen": "portal:config-review",
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "tags": [
+            "cat.color",
+            "wcag2aa",
+            "wcag143"
+          ],
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 3,
+          "targets": [
+            "#mode-btn-enterprise",
+            "#sidebar-review-badge",
+            "#crv-run-btn"
+          ]
+        }
+      ],
+      "contrast": [
+        {
+          "fg": "#ffffff",
+          "bg": "#ea1b3d",
+          "ratio": 4.44,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "#mode-btn-enterprise",
+          "html": "<span class=\"mode-btn active\" id=\"mode-btn-enterprise\">Enterprise User</span>"
+        },
+        {
+          "fg": "#ffffff",
+          "bg": "#ea1b3d",
+          "ratio": 4.44,
+          "size": "7.5pt (10px)",
+          "weight": "bold",
+          "target": "#sidebar-review-badge",
+          "html": "<span class=\"review-nav-badge\" id=\"sidebar-review-badge\">16</span>"
+        },
+        {
+          "fg": "#ffffff",
+          "bg": "#ea1b3d",
+          "ratio": 4.44,
+          "size": "10.1pt (13.5px)",
+          "weight": "normal",
+          "target": "#crv-run-btn",
+          "html": "<button class=\"btn-primary\" id=\"crv-run-btn\" onclick=\"crvRun()\">Run Configuration Review</button>"
+        }
+      ]
+    },
+    {
+      "screen": "portal:fdd",
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "tags": [
+            "cat.color",
+            "wcag2aa",
+            "wcag143"
+          ],
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 2,
+          "targets": [
+            "#mode-btn-enterprise",
+            "#sidebar-review-badge"
+          ]
+        }
+      ],
+      "contrast": [
+        {
+          "fg": "#ffffff",
+          "bg": "#ea1b3d",
+          "ratio": 4.44,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "#mode-btn-enterprise",
+          "html": "<span class=\"mode-btn active\" id=\"mode-btn-enterprise\">Enterprise User</span>"
+        },
+        {
+          "fg": "#ffffff",
+          "bg": "#ea1b3d",
+          "ratio": 4.44,
+          "size": "7.5pt (10px)",
+          "weight": "bold",
+          "target": "#sidebar-review-badge",
+          "html": "<span class=\"review-nav-badge\" id=\"sidebar-review-badge\">16</span>"
+        }
+      ]
+    },
+    {
+      "screen": "portal:automation",
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "tags": [
+            "cat.color",
+            "wcag2aa",
+            "wcag143"
+          ],
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 2,
+          "targets": [
+            "#mode-btn-enterprise",
+            "#sidebar-review-badge"
+          ]
+        }
+      ],
+      "contrast": [
+        {
+          "fg": "#ffffff",
+          "bg": "#ea1b3d",
+          "ratio": 4.44,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "#mode-btn-enterprise",
+          "html": "<span class=\"mode-btn active\" id=\"mode-btn-enterprise\">Enterprise User</span>"
+        },
+        {
+          "fg": "#ffffff",
+          "bg": "#ea1b3d",
+          "ratio": 4.44,
+          "size": "7.5pt (10px)",
+          "weight": "bold",
+          "target": "#sidebar-review-badge",
+          "html": "<span class=\"review-nav-badge\" id=\"sidebar-review-badge\">16</span>"
+        }
+      ]
+    },
+    {
+      "screen": "portal:platform-intel",
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "tags": [
+            "cat.color",
+            "wcag2aa",
+            "wcag143"
+          ],
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 3,
+          "targets": [
+            "#mode-btn-enterprise",
+            "#sidebar-review-badge",
+            "#intel-compare-btn"
+          ]
+        }
+      ],
+      "contrast": [
+        {
+          "fg": "#ffffff",
+          "bg": "#ea1b3d",
+          "ratio": 4.44,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "#mode-btn-enterprise",
+          "html": "<span class=\"mode-btn active\" id=\"mode-btn-enterprise\">Enterprise User</span>"
+        },
+        {
+          "fg": "#ffffff",
+          "bg": "#ea1b3d",
+          "ratio": 4.44,
+          "size": "7.5pt (10px)",
+          "weight": "bold",
+          "target": "#sidebar-review-badge",
+          "html": "<span class=\"review-nav-badge\" id=\"sidebar-review-badge\">16</span>"
+        },
+        {
+          "fg": "#ffffff",
+          "bg": "#ea1b3d",
+          "ratio": 4.44,
+          "size": "10.1pt (13.5px)",
+          "weight": "normal",
+          "target": "#intel-compare-btn",
+          "html": "<button class=\"btn-primary\" onclick=\"intelCompare()\" id=\"intel-compare-btn\">Compare Releases</button>"
+        }
+      ]
+    },
+    {
+      "screen": "portal:taxonomy-coverage",
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "tags": [
+            "cat.color",
+            "wcag2aa",
+            "wcag143"
+          ],
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 2,
+          "targets": [
+            "#mode-btn-enterprise",
+            "#sidebar-review-badge"
+          ]
+        }
+      ],
+      "contrast": [
+        {
+          "fg": "#ffffff",
+          "bg": "#ea1b3d",
+          "ratio": 4.44,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "#mode-btn-enterprise",
+          "html": "<span class=\"mode-btn active\" id=\"mode-btn-enterprise\">Enterprise User</span>"
+        },
+        {
+          "fg": "#ffffff",
+          "bg": "#ea1b3d",
+          "ratio": 4.44,
+          "size": "7.5pt (10px)",
+          "weight": "bold",
+          "target": "#sidebar-review-badge",
+          "html": "<span class=\"review-nav-badge\" id=\"sidebar-review-badge\">16</span>"
+        }
+      ]
+    },
+    {
+      "screen": "portal:automation-studio",
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "tags": [
+            "cat.color",
+            "wcag2aa",
+            "wcag143"
+          ],
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 6,
+          "targets": [
+            ".st-rail-title",
+            ".st-rail-group:nth-child(3)",
+            ".st-rail-group:nth-child(6)",
+            ".st-rail-group:nth-child(13)",
+            ".st-rail-group:nth-child(17)",
+            ".primary"
+          ]
+        }
+      ],
+      "contrast": [
+        {
+          "fg": "#8f91a0",
+          "bg": "#2f2f39",
+          "ratio": 4.23,
+          "size": "7.9pt (10.5px)",
+          "weight": "normal",
+          "target": ".st-rail-title",
+          "html": "<div class=\"st-rail-title\">Automation Studio</div>"
+        },
+        {
+          "fg": "#7c7e8c",
+          "bg": "#2f2f39",
+          "ratio": 3.29,
+          "size": "7.5pt (10px)",
+          "weight": "normal",
+          "target": ".st-rail-group:nth-child(3)",
+          "html": "<div class=\"st-rail-group\">Plan</div>"
+        },
+        {
+          "fg": "#7c7e8c",
+          "bg": "#2f2f39",
+          "ratio": 3.29,
+          "size": "7.5pt (10px)",
+          "weight": "normal",
+          "target": ".st-rail-group:nth-child(6)",
+          "html": "<div class=\"st-rail-group\">Build</div>"
+        },
+        {
+          "fg": "#7c7e8c",
+          "bg": "#2f2f39",
+          "ratio": 3.29,
+          "size": "7.5pt (10px)",
+          "weight": "normal",
+          "target": ".st-rail-group:nth-child(13)",
+          "html": "<div class=\"st-rail-group\">Run</div>"
+        },
+        {
+          "fg": "#7c7e8c",
+          "bg": "#2f2f39",
+          "ratio": 3.29,
+          "size": "7.5pt (10px)",
+          "weight": "normal",
+          "target": ".st-rail-group:nth-child(17)",
+          "html": "<div class=\"st-rail-group\">Configure</div>"
+        },
+        {
+          "fg": "#ffffff",
+          "bg": "#ea1b3d",
+          "ratio": 4.44,
+          "size": "9.8pt (13px)",
+          "weight": "normal",
+          "target": ".primary",
+          "html": "<button type=\"button\" class=\"st-btn primary\" onclick=\"stGo('record')\"><span class=\"st-rec\"></span>Record</button>"
+        }
+      ]
+    },
+    {
+      "screen": "portal:config-studio",
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "tags": [
+            "cat.color",
+            "wcag2aa",
+            "wcag143"
+          ],
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 3,
+          "targets": [
+            "#mode-btn-enterprise",
+            "#sidebar-review-badge",
+            ".cs-form > .btn-primary[type=\"submit\"]"
+          ]
+        }
+      ],
+      "contrast": [
+        {
+          "fg": "#ffffff",
+          "bg": "#ea1b3d",
+          "ratio": 4.44,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "#mode-btn-enterprise",
+          "html": "<span class=\"mode-btn active\" id=\"mode-btn-enterprise\">Enterprise User</span>"
+        },
+        {
+          "fg": "#ffffff",
+          "bg": "#ea1b3d",
+          "ratio": 4.44,
+          "size": "7.5pt (10px)",
+          "weight": "bold",
+          "target": "#sidebar-review-badge",
+          "html": "<span class=\"review-nav-badge\" id=\"sidebar-review-badge\">16</span>"
+        },
+        {
+          "fg": "#ffffff",
+          "bg": "#ea1b3d",
+          "ratio": 4.44,
+          "size": "10.1pt (13.5px)",
+          "weight": "normal",
+          "target": ".cs-form > .btn-primary[type=\"submit\"]",
+          "html": "<button class=\"btn-primary\" type=\"submit\">Upload and extract</button>"
+        }
+      ]
+    },
+    {
+      "screen": "portal:testgen",
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "tags": [
+            "cat.color",
+            "wcag2aa",
+            "wcag143"
+          ],
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 2,
+          "targets": [
+            "#mode-btn-enterprise",
+            "#sidebar-review-badge"
+          ]
+        },
+        {
+          "id": "scrollable-region-focusable",
+          "impact": "serious",
+          "tags": [
+            "cat.keyboard",
+            "wcag2a",
+            "wcag211",
+            "wcag213"
+          ],
+          "help": "Scrollable region must have keyboard access",
+          "nodes": 1,
+          "targets": [
+            "#tg-sample-preview > div:nth-child(2)"
+          ]
+        }
+      ],
+      "contrast": [
+        {
+          "fg": "#ffffff",
+          "bg": "#ea1b3d",
+          "ratio": 4.44,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "#mode-btn-enterprise",
+          "html": "<span class=\"mode-btn active\" id=\"mode-btn-enterprise\">Enterprise User</span>"
+        },
+        {
+          "fg": "#ffffff",
+          "bg": "#ea1b3d",
+          "ratio": 4.44,
+          "size": "7.5pt (10px)",
+          "weight": "bold",
+          "target": "#sidebar-review-badge",
+          "html": "<span class=\"review-nav-badge\" id=\"sidebar-review-badge\">16</span>"
+        }
+      ]
+    },
+    {
+      "screen": "portal:test-chat",
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "tags": [
+            "cat.color",
+            "wcag2aa",
+            "wcag143"
+          ],
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 3,
+          "targets": [
+            "#mode-btn-enterprise",
+            "#sidebar-review-badge",
+            "button[onclick=\"testChatNewSession()\"]"
+          ]
+        }
+      ],
+      "contrast": [
+        {
+          "fg": "#ffffff",
+          "bg": "#ea1b3d",
+          "ratio": 4.44,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "#mode-btn-enterprise",
+          "html": "<span class=\"mode-btn active\" id=\"mode-btn-enterprise\">Enterprise User</span>"
+        },
+        {
+          "fg": "#ffffff",
+          "bg": "#ea1b3d",
+          "ratio": 4.44,
+          "size": "7.5pt (10px)",
+          "weight": "bold",
+          "target": "#sidebar-review-badge",
+          "html": "<span class=\"review-nav-badge\" id=\"sidebar-review-badge\">16</span>"
+        },
+        {
+          "fg": "#ffffff",
+          "bg": "#ea1b3d",
+          "ratio": 4.44,
+          "size": "9.8pt (13px)",
+          "weight": "normal",
+          "target": "button[onclick=\"testChatNewSession()\"]",
+          "html": "<button class=\"cp-new-btn\" onclick=\"testChatNewSession()\">+ New Chat</button>"
+        }
+      ]
+    },
+    {
+      "screen": "portal:video",
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "tags": [
+            "cat.color",
+            "wcag2aa",
+            "wcag143"
+          ],
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 2,
+          "targets": [
+            "#mode-btn-enterprise",
+            "#sidebar-review-badge"
+          ]
+        }
+      ],
+      "contrast": [
+        {
+          "fg": "#ffffff",
+          "bg": "#ea1b3d",
+          "ratio": 4.44,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "#mode-btn-enterprise",
+          "html": "<span class=\"mode-btn active\" id=\"mode-btn-enterprise\">Enterprise User</span>"
+        },
+        {
+          "fg": "#ffffff",
+          "bg": "#ea1b3d",
+          "ratio": 4.44,
+          "size": "7.5pt (10px)",
+          "weight": "bold",
+          "target": "#sidebar-review-badge",
+          "html": "<span class=\"review-nav-badge\" id=\"sidebar-review-badge\">16</span>"
+        }
+      ]
+    },
+    {
+      "screen": "portal:est",
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "tags": [
+            "cat.color",
+            "wcag2aa",
+            "wcag143"
+          ],
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 3,
+          "targets": [
+            "#mode-btn-enterprise",
+            "#sidebar-review-badge",
+            "#est-calc-hint"
+          ]
+        },
+        {
+          "id": "target-size",
+          "impact": "serious",
+          "tags": [
+            "cat.sensory-and-visual-cues",
+            "wcag22aa",
+            "wcag258"
+          ],
+          "help": "All touch targets must be 24px large, or leave sufficient space",
+          "nodes": 9,
+          "targets": [
+            "#est-l1-APP-Applicant_Lifecycle",
+            "#est-l1-APP-Employee_Lifecycle",
+            "#est-l1-APP-Rewards_Lifecycle",
+            "#est-l1-APP-Talent_Lifecycle",
+            "#est-l1-O2C-Order_Fulfillment",
+            "#est-l1-O2C-Receivables"
+          ]
+        }
+      ],
+      "contrast": [
+        {
+          "fg": "#ffffff",
+          "bg": "#ea1b3d",
+          "ratio": 4.44,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "#mode-btn-enterprise",
+          "html": "<span class=\"mode-btn active\" id=\"mode-btn-enterprise\">Enterprise User</span>"
+        },
+        {
+          "fg": "#ffffff",
+          "bg": "#ea1b3d",
+          "ratio": 4.44,
+          "size": "7.5pt (10px)",
+          "weight": "bold",
+          "target": "#sidebar-review-badge",
+          "html": "<span class=\"review-nav-badge\" id=\"sidebar-review-badge\">16</span>"
+        },
+        {
+          "fg": "#7a7572",
+          "bg": "#fdf8f0",
+          "ratio": 4.3,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "#est-calc-hint",
+          "html": "<span style=\"font-size:12px;color:#7a7572;margin-left:10px;\" id=\"est-calc-hint\">Select at least one L1 process to begin</span>"
+        }
+      ]
+    },
+    {
+      "screen": "portal:automation-pricing",
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "tags": [
+            "cat.color",
+            "wcag2aa",
+            "wcag143"
+          ],
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 9,
+          "targets": [
+            "#mode-btn-enterprise",
+            "#sidebar-review-badge",
+            ".ap-tier-box-head > .risk-high.header-badge",
+            "div:nth-child(3) > .risk-high.header-badge",
+            "#ap-v1-body > tr:nth-child(3) > td:nth-child(1) > .risk-high.header-badge",
+            "#ap-v3-container > .data-table:nth-child(1) > tbody > tr:nth-child(3) > td:nth-child(1) > .risk-high.header-badge"
+          ]
+        }
+      ],
+      "contrast": [
+        {
+          "fg": "#ffffff",
+          "bg": "#ea1b3d",
+          "ratio": 4.44,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "#mode-btn-enterprise",
+          "html": "<span class=\"mode-btn active\" id=\"mode-btn-enterprise\">Enterprise User</span>"
+        },
+        {
+          "fg": "#ffffff",
+          "bg": "#ea1b3d",
+          "ratio": 4.44,
+          "size": "7.5pt (10px)",
+          "weight": "bold",
+          "target": "#sidebar-review-badge",
+          "html": "<span class=\"review-nav-badge\" id=\"sidebar-review-badge\">16</span>"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#fff1f3",
+          "ratio": 4.05,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": ".ap-tier-box-head > .risk-high.header-badge",
+          "html": "<span class=\"header-badge risk-high\">High</span>"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#fff1f3",
+          "ratio": 4.05,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "div:nth-child(3) > .risk-high.header-badge",
+          "html": "<span class=\"header-badge risk-high\" style=\"margin-bottom:8px;display:inline-block;\">High</span>"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#fff1f3",
+          "ratio": 4.05,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "#ap-v1-body > tr:nth-child(3) > td:nth-child(1) > .risk-high.header-badge",
+          "html": "<span class=\"header-badge risk-high\">High</span>"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#fff1f3",
+          "ratio": 4.05,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "#ap-v3-container > .data-table:nth-child(1) > tbody > tr:nth-child(3) > td:nth-child(1) > .risk-high.header-badge",
+          "html": "<span class=\"header-badge risk-high\">High</span>"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#fff1f3",
+          "ratio": 4.05,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": ".data-table:nth-child(2) > tbody > tr:nth-child(3) > td:nth-child(1) > .risk-high.header-badge",
+          "html": "<span class=\"header-badge risk-high\">High</span>"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#fff1f3",
+          "ratio": 4.05,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": ".data-table:nth-child(3) > tbody > tr:nth-child(3) > td:nth-child(1) > .risk-high.header-badge",
+          "html": "<span class=\"header-badge risk-high\">High</span>"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#fff1f3",
+          "ratio": 4.05,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "#ap-exec-body > tr:nth-child(3) > td:nth-child(1) > .risk-high.header-badge",
+          "html": "<span class=\"header-badge risk-high\">High</span>"
+        }
+      ]
+    },
+    {
+      "screen": "portal:copilot",
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "tags": [
+            "cat.color",
+            "wcag2aa",
+            "wcag143"
+          ],
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 3,
+          "targets": [
+            "#mode-btn-enterprise",
+            "#sidebar-review-badge",
+            "button[onclick=\"copilotNewSession()\"]"
+          ]
+        },
+        {
+          "id": "select-name",
+          "impact": "critical",
+          "tags": [
+            "cat.forms",
+            "wcag2a",
+            "wcag412"
+          ],
+          "help": "Select element must have an accessible name",
+          "nodes": 1,
+          "targets": [
+            "#cp-role-select"
+          ]
+        }
+      ],
+      "contrast": [
+        {
+          "fg": "#ffffff",
+          "bg": "#ea1b3d",
+          "ratio": 4.44,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "#mode-btn-enterprise",
+          "html": "<span class=\"mode-btn active\" id=\"mode-btn-enterprise\">Enterprise User</span>"
+        },
+        {
+          "fg": "#ffffff",
+          "bg": "#ea1b3d",
+          "ratio": 4.44,
+          "size": "7.5pt (10px)",
+          "weight": "bold",
+          "target": "#sidebar-review-badge",
+          "html": "<span class=\"review-nav-badge\" id=\"sidebar-review-badge\">16</span>"
+        },
+        {
+          "fg": "#ffffff",
+          "bg": "#ea1b3d",
+          "ratio": 4.44,
+          "size": "9.8pt (13px)",
+          "weight": "normal",
+          "target": "button[onclick=\"copilotNewSession()\"]",
+          "html": "<button class=\"cp-new-btn\" onclick=\"copilotNewSession()\">+ New Chat</button>"
+        }
+      ]
+    },
+    {
+      "screen": "portal:copilot-admin",
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "tags": [
+            "cat.color",
+            "wcag2aa",
+            "wcag143"
+          ],
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 105,
+          "targets": [
+            "#mode-btn-enterprise",
+            "#sidebar-review-badge",
+            "#cp-stat-last-run",
+            "#cp-btn-full-ingest",
+            ".cp-badge-fail",
+            "tr:nth-child(1) > td:nth-child(1) > a[target=\"_blank\"][rel=\"noopener\"]"
+          ]
+        }
+      ],
+      "contrast": [
+        {
+          "fg": "#ffffff",
+          "bg": "#ea1b3d",
+          "ratio": 4.44,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "#mode-btn-enterprise",
+          "html": "<span class=\"mode-btn active\" id=\"mode-btn-enterprise\">Enterprise User</span>"
+        },
+        {
+          "fg": "#ffffff",
+          "bg": "#ea1b3d",
+          "ratio": 4.44,
+          "size": "7.5pt (10px)",
+          "weight": "bold",
+          "target": "#sidebar-review-badge",
+          "html": "<span class=\"review-nav-badge\" id=\"sidebar-review-badge\">16</span>"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#ffffff",
+          "ratio": 4.44,
+          "size": "10.5pt (14px)",
+          "weight": "normal",
+          "target": "#cp-stat-last-run",
+          "html": "<div class=\"cp-stat-val\" id=\"cp-stat-last-run\" style=\"font-size:14px;padding-top:4px\">05 Nov 2026 03:00 AM</div>"
+        },
+        {
+          "fg": "#ffffff",
+          "bg": "#ea1b3d",
+          "ratio": 4.44,
+          "size": "10.1pt (13.5px)",
+          "weight": "normal",
+          "target": "#cp-btn-full-ingest",
+          "html": "<button class=\"btn-primary\" onclick=\"copilotAdminTrigger('full')\" id=\"cp-btn-full-ingest\">▶ Full Ingestion</button>"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#fff1f3",
+          "ratio": 4.05,
+          "size": "7.5pt (10px)",
+          "weight": "normal",
+          "target": ".cp-badge-fail",
+          "html": "<span class=\"cp-badge-fail\">19</span>"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#ffffff",
+          "ratio": 4.44,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "tr:nth-child(1) > td:nth-child(1) > a[target=\"_blank\"][rel=\"noopener\"]",
+          "html": "<a href=\"https://www.youtube.com/watch?v=PY5Nl8-AAMY\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--ib-red)\">Oracle Fusion Cloud SCM Fun"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#ffffff",
+          "ratio": 4.44,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "tr:nth-child(2) > td:nth-child(1) > a[target=\"_blank\"][rel=\"noopener\"]",
+          "html": "<a href=\"https://www.youtube.com/watch?v=qmw9wxrAdbs\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--ib-red)\">Oracle Fusion Accounts Rece"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#ffffff",
+          "ratio": 4.44,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "tr:nth-child(3) > td:nth-child(1) > a[target=\"_blank\"][rel=\"noopener\"]",
+          "html": "<a href=\"https://www.youtube.com/watch?v=Ozd9Pvi4rFU\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--ib-red)\">31st Session - AR Setups</a"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#ffffff",
+          "ratio": 4.44,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "tr:nth-child(4) > td:nth-child(1) > a[target=\"_blank\"][rel=\"noopener\"]",
+          "html": "<a href=\"https://www.youtube.com/watch?v=rQLt-AFMcIo\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--ib-red)\">Oracle Fusion SCM Procureme"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#ffffff",
+          "ratio": 4.44,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "tr:nth-child(5) > td:nth-child(1) > a[target=\"_blank\"][rel=\"noopener\"]",
+          "html": "<a href=\"https://www.youtube.com/watch?v=qorJH8yLjlo\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--ib-red)\">Oracle Fusion HCM Online Tr"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#ffffff",
+          "ratio": 4.44,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "tr:nth-child(6) > td:nth-child(1) > a[target=\"_blank\"][rel=\"noopener\"]",
+          "html": "<a href=\"https://www.youtube.com/watch?v=4DJ0S3eY68Y\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--ib-red)\">Adding Pending Worker in ne"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#ffffff",
+          "ratio": 4.44,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "tr:nth-child(7) > td:nth-child(1) > a[target=\"_blank\"][rel=\"noopener\"]",
+          "html": "<a href=\"https://www.youtube.com/watch?v=paYUmZqOlXs\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--ib-red)\">Oracle Fusion Cloud SCM Fun"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#ffffff",
+          "ratio": 4.44,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "tr:nth-child(8) > td:nth-child(1) > a[target=\"_blank\"][rel=\"noopener\"]",
+          "html": "<a href=\"https://www.youtube.com/watch?v=IXre6j_Xcy4\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--ib-red)\">Oracle  Fusion Receivables-"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#ffffff",
+          "ratio": 4.44,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "tr:nth-child(9) > td:nth-child(1) > a[target=\"_blank\"][rel=\"noopener\"]",
+          "html": "<a href=\"https://www.youtube.com/watch?v=OnjFwxacywM\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--ib-red)\">Oracle Fusion Financials Tr"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#ffffff",
+          "ratio": 4.44,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "tr:nth-child(10) > td:nth-child(1) > a[target=\"_blank\"][rel=\"noopener\"]",
+          "html": "<a href=\"https://docs.oracle.com/en/cloud/saas/project-management/26d/videos.html\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--ib-red)"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#ffffff",
+          "ratio": 4.44,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "tr:nth-child(11) > td:nth-child(1) > a[target=\"_blank\"][rel=\"noopener\"]",
+          "html": "<a href=\"https://docs.oracle.com/en/cloud/saas/project-management/26d/books.html\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--ib-red)\""
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#ffffff",
+          "ratio": 4.44,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "tr:nth-child(12) > td:nth-child(1) > a[target=\"_blank\"][rel=\"noopener\"]",
+          "html": "<a href=\"https://docs.oracle.com/en/cloud/saas/procurement/26d/videos.html\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--ib-red)\">Oracl"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#ffffff",
+          "ratio": 4.44,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "tr:nth-child(13) > td:nth-child(1) > a[target=\"_blank\"][rel=\"noopener\"]",
+          "html": "<a href=\"https://docs.oracle.com/en/cloud/saas/procurement/26d/books.html\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--ib-red)\">Oracle"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#ffffff",
+          "ratio": 4.44,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "tr:nth-child(14) > td:nth-child(1) > a[target=\"_blank\"][rel=\"noopener\"]",
+          "html": "<a href=\"https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26d/videos.html\" target=\"_blank\" rel=\"noopener\" style=\"color:v"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#ffffff",
+          "ratio": 4.44,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "tr:nth-child(15) > td:nth-child(1) > a[target=\"_blank\"][rel=\"noopener\"]",
+          "html": "<a href=\"https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26d/books.html\" target=\"_blank\" rel=\"noopener\" style=\"color:va"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#ffffff",
+          "ratio": 4.44,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "tr:nth-child(16) > td:nth-child(1) > a[target=\"_blank\"][rel=\"noopener\"]",
+          "html": "<a href=\"https://docs.oracle.com/en/cloud/saas/financials/26d/videos.html\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--ib-red)\">Oracle"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#ffffff",
+          "ratio": 4.44,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "tr:nth-child(17) > td:nth-child(1) > a[target=\"_blank\"][rel=\"noopener\"]",
+          "html": "<a href=\"https://docs.oracle.com/en/cloud/saas/financials/26d/books.html\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--ib-red)\">Oracle "
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#ffffff",
+          "ratio": 4.44,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "tr:nth-child(18) > td:nth-child(1) > a[target=\"_blank\"][rel=\"noopener\"]",
+          "html": "<a href=\"https://www.youtube.com/watch?v=BvQzwA0hTLA\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--ib-red)\">Navigation in Oracle Fusion"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#ffffff",
+          "ratio": 4.44,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "tr:nth-child(19) > td:nth-child(1) > a[target=\"_blank\"][rel=\"noopener\"]",
+          "html": "<a href=\"https://www.youtube.com/watch?v=KEAnVztYXEw\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--ib-red)\">Data Migration Steps/Stages"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#ffffff",
+          "ratio": 4.44,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "tr:nth-child(20) > td:nth-child(1) > a[target=\"_blank\"][rel=\"noopener\"]",
+          "html": "<a href=\"https://www.youtube.com/watch?v=ISH8T4fcAt8\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--ib-red)\">Oracle Fusion Cloud SCM Dem"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#ffffff",
+          "ratio": 4.44,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "tr:nth-child(21) > td:nth-child(1) > a[target=\"_blank\"][rel=\"noopener\"]",
+          "html": "<a href=\"https://www.youtube.com/watch?v=aeokforkSRI\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--ib-red)\">Oracle Fusion Cloud SCM Tra"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#ffffff",
+          "ratio": 4.44,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "tr:nth-child(22) > td:nth-child(1) > a[target=\"_blank\"][rel=\"noopener\"]",
+          "html": "<a href=\"https://www.youtube.com/watch?v=WPThS-82e_I\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--ib-red)\">👉 “How to Create Reporting"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#ffffff",
+          "ratio": 4.44,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "tr:nth-child(23) > td:nth-child(1) > a[target=\"_blank\"][rel=\"noopener\"]",
+          "html": "<a href=\"https://www.youtube.com/watch?v=BSOGpyRz0vE\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--ib-red)\">Oracle Fusion HCM Cloud App"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#ffffff",
+          "ratio": 4.44,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "tr:nth-child(24) > td:nth-child(1) > a[target=\"_blank\"][rel=\"noopener\"]",
+          "html": "<a href=\"https://www.youtube.com/watch?v=T1Av18X9I5U\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--ib-red)\">|| DEMO|| OCT2026|| Oracle "
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#ffffff",
+          "ratio": 4.44,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "tr:nth-child(25) > td:nth-child(1) > a[target=\"_blank\"][rel=\"noopener\"]",
+          "html": "<a href=\"https://www.youtube.com/watch?v=4c56MBRm_5w\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--ib-red)\">Oracle Fusion General Ledge"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#ffffff",
+          "ratio": 4.44,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "tr:nth-child(26) > td:nth-child(1) > a[target=\"_blank\"][rel=\"noopener\"]",
+          "html": "<a href=\"https://www.youtube.com/watch?v=Wsuvssh5oL8\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--ib-red)\">Oracle Fusion Cloud HCM Tra"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#ffffff",
+          "ratio": 4.44,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "tr:nth-child(27) > td:nth-child(1) > a[target=\"_blank\"][rel=\"noopener\"]",
+          "html": "<a href=\"https://www.youtube.com/watch?v=7cicX_lip-Q\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--ib-red)\">Oracle Fusion Getting Start"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#ffffff",
+          "ratio": 4.44,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "tr:nth-child(28) > td:nth-child(1) > a[target=\"_blank\"][rel=\"noopener\"]",
+          "html": "<a href=\"https://www.youtube.com/watch?v=RoWCBuUWxPY\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--ib-red)\">Oracle Fusion SCM Manufactu"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#ffffff",
+          "ratio": 4.44,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "tr:nth-child(29) > td:nth-child(1) > a[target=\"_blank\"][rel=\"noopener\"]",
+          "html": "<a href=\"https://www.youtube.com/watch?v=03iG-2lcel8\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--ib-red)\">Oracle E-Business Suite : G"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#ffffff",
+          "ratio": 4.44,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "tr:nth-child(30) > td:nth-child(1) > a[target=\"_blank\"][rel=\"noopener\"]",
+          "html": "<a href=\"https://www.youtube.com/watch?v=HRE1sDwr0ys\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--ib-red)\">Oracle Fusion HCM Instance "
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#ffffff",
+          "ratio": 4.44,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "tr:nth-child(31) > td:nth-child(1) > a[target=\"_blank\"][rel=\"noopener\"]",
+          "html": "<a href=\"https://www.youtube.com/watch?v=7YdM4BOnXVQ\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--ib-red)\">28th Session - SLA Subledge"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#ffffff",
+          "ratio": 4.44,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "tr:nth-child(32) > td:nth-child(1) > a[target=\"_blank\"][rel=\"noopener\"]",
+          "html": "<a href=\"https://www.youtube.com/watch?v=hSKzoSA9dj4\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--ib-red)\">Oracle Fusion Cloud SCM Dem"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#ffffff",
+          "ratio": 4.44,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "tr:nth-child(33) > td:nth-child(1) > a[target=\"_blank\"][rel=\"noopener\"]",
+          "html": "<a href=\"https://www.youtube.com/watch?v=z0wIwmtqDaE\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--ib-red)\">Oracle fusion General Ledge"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#ffffff",
+          "ratio": 4.44,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "tr:nth-child(34) > td:nth-child(1) > a[target=\"_blank\"][rel=\"noopener\"]",
+          "html": "<a href=\"https://www.youtube.com/watch?v=lfjWz9sRtcw\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--ib-red)\">🚀 Oracle Fusion Finance Co"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#ffffff",
+          "ratio": 4.44,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "tr:nth-child(35) > td:nth-child(1) > a[target=\"_blank\"][rel=\"noopener\"]",
+          "html": "<a href=\"https://www.youtube.com/watch?v=xpNlEj5BcVU\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--ib-red)\">Implementation project - OU"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#ffffff",
+          "ratio": 4.44,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "tr:nth-child(36) > td:nth-child(1) > a[target=\"_blank\"][rel=\"noopener\"]",
+          "html": "<a href=\"https://www.youtube.com/watch?v=pYPkcYIbHu4\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--ib-red)\">Oracle Fusion SCM Demo 1</a"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#ffffff",
+          "ratio": 4.44,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "tr:nth-child(37) > td:nth-child(1) > a[target=\"_blank\"][rel=\"noopener\"]",
+          "html": "<a href=\"https://www.youtube.com/watch?v=1tBiaRKW5rk\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--ib-red)\">9. 🚀 Oracle Fusion Impleme"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#ffffff",
+          "ratio": 4.44,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "tr:nth-child(38) > td:nth-child(1) > a[target=\"_blank\"][rel=\"noopener\"]",
+          "html": "<a href=\"https://www.youtube.com/watch?v=TKpVaCPmpFI\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--ib-red)\">Oracle Fusion HCM Training "
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#ffffff",
+          "ratio": 4.44,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "tr:nth-child(39) > td:nth-child(1) > a[target=\"_blank\"][rel=\"noopener\"]",
+          "html": "<a href=\"https://www.youtube.com/watch?v=hyo6_ToluYo\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--ib-red)\">👉 Oracle Fusion Financials"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#ffffff",
+          "ratio": 4.44,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "tr:nth-child(40) > td:nth-child(1) > a[target=\"_blank\"][rel=\"noopener\"]",
+          "html": "<a href=\"https://www.youtube.com/watch?v=duq0E3FTKoE\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--ib-red)\">🚀Oracle Fusion HCM Redwood"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#ffffff",
+          "ratio": 4.44,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "tr:nth-child(41) > td:nth-child(1) > a[target=\"_blank\"][rel=\"noopener\"]",
+          "html": "<a href=\"https://www.youtube.com/watch?v=qXULoa6UEyE\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--ib-red)\">Understanding the Oracle Fu"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#ffffff",
+          "ratio": 4.44,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "tr:nth-child(42) > td:nth-child(1) > a[target=\"_blank\"][rel=\"noopener\"]",
+          "html": "<a href=\"https://www.youtube.com/watch?v=XXanspO2_nw\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--ib-red)\">Introduction to Oracle Visu"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#ffffff",
+          "ratio": 4.44,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "tr:nth-child(43) > td:nth-child(1) > a[target=\"_blank\"][rel=\"noopener\"]",
+          "html": "<a href=\"https://www.youtube.com/watch?v=7BqvhTi7674\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--ib-red)\">Oracle Fusion Cloud Legal E"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#ffffff",
+          "ratio": 4.44,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "tr:nth-child(44) > td:nth-child(1) > a[target=\"_blank\"][rel=\"noopener\"]",
+          "html": "<a href=\"https://www.youtube.com/watch?v=WHih_MpLSgI\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--ib-red)\">Oracle General Ledger Overv"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#ffffff",
+          "ratio": 4.44,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "tr:nth-child(45) > td:nth-child(1) > a[target=\"_blank\"][rel=\"noopener\"]",
+          "html": "<a href=\"https://www.youtube.com/watch?v=lZ5nl8_PXEo\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--ib-red)\">Oracle Fusion Financials – "
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#ffffff",
+          "ratio": 4.44,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "tr:nth-child(46) > td:nth-child(1) > a[target=\"_blank\"][rel=\"noopener\"]",
+          "html": "<a href=\"https://www.youtube.com/watch?v=F5xTU_Nd3mQ\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--ib-red)\">Oracle Fusion Financials Tr"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#ffffff",
+          "ratio": 4.44,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "tr:nth-child(47) > td:nth-child(1) > a[target=\"_blank\"][rel=\"noopener\"]",
+          "html": "<a href=\"https://www.youtube.com/watch?v=LCbPi8l7dxo\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--ib-red)\">Oracle Analytics Cloud Begi"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#ffffff",
+          "ratio": 4.44,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "tr:nth-child(48) > td:nth-child(1) > a[target=\"_blank\"][rel=\"noopener\"]",
+          "html": "<a href=\"https://www.youtube.com/watch?v=kQm0eiPxOqU\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--ib-red)\">Oracle Fusion Application |"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#ffffff",
+          "ratio": 4.44,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "tr:nth-child(49) > td:nth-child(1) > a[target=\"_blank\"][rel=\"noopener\"]",
+          "html": "<a href=\"https://www.youtube.com/watch?v=XTGWfrai1gE\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--ib-red)\">What is Oracle Cloud ERP? ["
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#ffffff",
+          "ratio": 4.44,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "tr:nth-child(50) > td:nth-child(1) > a[target=\"_blank\"][rel=\"noopener\"]",
+          "html": "<a href=\"https://www.youtube.com/watch?v=AgYIrMG14XA\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--ib-red)\">Oracle Cloud ERP: Exponenti"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#ffffff",
+          "ratio": 4.44,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "tr:nth-child(51) > td:nth-child(1) > a[target=\"_blank\"][rel=\"noopener\"]",
+          "html": "<a href=\"https://www.youtube.com/watch?v=9rvZRwMQSqE\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--ib-red)\">Oracle Fusion Finance train"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#ffffff",
+          "ratio": 4.44,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "tr:nth-child(52) > td:nth-child(1) > a[target=\"_blank\"][rel=\"noopener\"]",
+          "html": "<a href=\"https://www.youtube.com/watch?v=tpGjPg3C2aA\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--ib-red)\">AR/AP Netting Process in Or"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#ffffff",
+          "ratio": 4.44,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "tr:nth-child(53) > td:nth-child(1) > a[target=\"_blank\"][rel=\"noopener\"]",
+          "html": "<a href=\"https://www.youtube.com/watch?v=vgL2TUorDlc\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--ib-red)\">3. 💡 Oracle Fusion Account"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#ffffff",
+          "ratio": 4.44,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "tr:nth-child(54) > td:nth-child(1) > a[target=\"_blank\"][rel=\"noopener\"]",
+          "html": "<a href=\"https://www.youtube.com/watch?v=HSjOZCxGBsI\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--ib-red)\">19. 🔥 How to Send Separate"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#ffffff",
+          "ratio": 4.44,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "tr:nth-child(55) > td:nth-child(1) > a[target=\"_blank\"][rel=\"noopener\"]",
+          "html": "<a href=\"https://www.youtube.com/watch?v=0cRHz_yVHgo\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--ib-red)\">Oracle Fusion HCM Redwood U"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#ffffff",
+          "ratio": 4.44,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "tr:nth-child(56) > td:nth-child(1) > a[target=\"_blank\"][rel=\"noopener\"]",
+          "html": "<a href=\"https://www.youtube.com/watch?v=IdWzsPzxROY\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--ib-red)\">Oracle Fusion SCM - GOP: So"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#ffffff",
+          "ratio": 4.44,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "tr:nth-child(57) > td:nth-child(1) > a[target=\"_blank\"][rel=\"noopener\"]",
+          "html": "<a href=\"https://www.youtube.com/watch?v=F-HqXEH-O1s\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--ib-red)\">Oracle Fusion HCM | Oracle "
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#ffffff",
+          "ratio": 4.44,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "tr:nth-child(58) > td:nth-child(1) > a[target=\"_blank\"][rel=\"noopener\"]",
+          "html": "<a href=\"https://www.youtube.com/watch?v=Fy2gEVwf3VA\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--ib-red)\">Oracle Fusion HCM | Oracle "
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#ffffff",
+          "ratio": 4.44,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "tr:nth-child(59) > td:nth-child(1) > a[target=\"_blank\"][rel=\"noopener\"]",
+          "html": "<a href=\"https://www.youtube.com/watch?v=_FrzEt90BiA\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--ib-red)\">Oracle Fusion HCM Online Tr"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#ffffff",
+          "ratio": 4.44,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "tr:nth-child(60) > td:nth-child(1) > a[target=\"_blank\"][rel=\"noopener\"]",
+          "html": "<a href=\"https://www.youtube.com/watch?v=98KOkud0kOE\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--ib-red)\">Oracle Fusion HCM Online Tr"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#ffffff",
+          "ratio": 4.44,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "tr:nth-child(61) > td:nth-child(1) > a[target=\"_blank\"][rel=\"noopener\"]",
+          "html": "<a href=\"https://www.youtube.com/watch?v=9gYBPmXDop8\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--ib-red)\">Oracle Fusion Finance Consu"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#ffffff",
+          "ratio": 4.44,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "tr:nth-child(62) > td:nth-child(1) > a[target=\"_blank\"][rel=\"noopener\"]",
+          "html": "<a href=\"https://www.youtube.com/watch?v=q9_6ZSYTUFM\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--ib-red)\">Oracle Fusion Cloud  How to"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#ffffff",
+          "ratio": 4.44,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "tr:nth-child(63) > td:nth-child(1) > a[target=\"_blank\"][rel=\"noopener\"]",
+          "html": "<a href=\"https://www.youtube.com/watch?v=tWTJLT5bW9M\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--ib-red)\">Oracle Fusion Financials Im"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#ffffff",
+          "ratio": 4.44,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "tr:nth-child(64) > td:nth-child(1) > a[target=\"_blank\"][rel=\"noopener\"]",
+          "html": "<a href=\"https://www.youtube.com/watch?v=Yo4Q1nROyWE\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--ib-red)\">Oracle Fusion Red Wood Them"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#ffffff",
+          "ratio": 4.44,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "tr:nth-child(65) > td:nth-child(1) > a[target=\"_blank\"][rel=\"noopener\"]",
+          "html": "<a href=\"https://www.youtube.com/watch?v=RWTb9cO3uG8\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--ib-red)\">Oracle Self Service Procure"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#ffffff",
+          "ratio": 4.44,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "tr:nth-child(66) > td:nth-child(1) > a[target=\"_blank\"][rel=\"noopener\"]",
+          "html": "<a href=\"https://www.youtube.com/watch?v=kffOgBiTRpc\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--ib-red)\">Oracle Fusion SCM Min Max P"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#ffffff",
+          "ratio": 4.44,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "tr:nth-child(67) > td:nth-child(1) > a[target=\"_blank\"][rel=\"noopener\"]",
+          "html": "<a href=\"https://www.youtube.com/watch?v=eo_tM4kmhR0\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--ib-red)\">Oracle Fusion Reporting Too"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#ffffff",
+          "ratio": 4.44,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "tr:nth-child(68) > td:nth-child(1) > a[target=\"_blank\"][rel=\"noopener\"]",
+          "html": "<a href=\"https://www.youtube.com/watch?v=yjaNtzh71gI\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--ib-red)\">Oracle Redwood | Navigate t"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#ffffff",
+          "ratio": 4.44,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "tr:nth-child(69) > td:nth-child(1) > a[target=\"_blank\"][rel=\"noopener\"]",
+          "html": "<a href=\"https://www.youtube.com/watch?v=1J6zxlDA_xk\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--ib-red)\">Oracle SCM Fusion - Procure"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#ffffff",
+          "ratio": 4.44,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "tr:nth-child(70) > td:nth-child(1) > a[target=\"_blank\"][rel=\"noopener\"]",
+          "html": "<a href=\"https://www.youtube.com/watch?v=2afM6OhZQBw\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--ib-red)\">Oracle HCM Cloud: Complete "
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#ffffff",
+          "ratio": 4.44,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "tr:nth-child(71) > td:nth-child(1) > a[target=\"_blank\"][rel=\"noopener\"]",
+          "html": "<a href=\"https://www.youtube.com/watch?v=L_RvB-I5o_8\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--ib-red)\">Convert any faces page to R"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#ffffff",
+          "ratio": 4.44,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "tr:nth-child(72) > td:nth-child(1) > a[target=\"_blank\"][rel=\"noopener\"]",
+          "html": "<a href=\"https://www.youtube.com/watch?v=iZ-GnmWMfrY\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--ib-red)\">How to enable redwood pages"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#ffffff",
+          "ratio": 4.44,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "tr:nth-child(73) > td:nth-child(1) > a[target=\"_blank\"][rel=\"noopener\"]",
+          "html": "<a href=\"https://www.youtube.com/watch?v=eXduQAPazgU\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--ib-red)\">Oracle Fusion Cloud SCM Tra"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#ffffff",
+          "ratio": 4.44,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "tr:nth-child(74) > td:nth-child(1) > a[target=\"_blank\"][rel=\"noopener\"]",
+          "html": "<a href=\"https://www.youtube.com/watch?v=Bg3a2hXEhsI\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--ib-red)\">Oracle Fusion SCM Demo | Cl"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#ffffff",
+          "ratio": 4.44,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "tr:nth-child(75) > td:nth-child(1) > a[target=\"_blank\"][rel=\"noopener\"]",
+          "html": "<a href=\"https://www.youtube.com/watch?v=Rbs6xhUeieM\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--ib-red)\">Custom Orchestration Creati"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#ffffff",
+          "ratio": 4.44,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "tr:nth-child(76) > td:nth-child(1) > a[target=\"_blank\"][rel=\"noopener\"]",
+          "html": "<a href=\"https://www.youtube.com/watch?v=RFgNPkvJaI4\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--ib-red)\">Oracle Fusion SCM Online Tr"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#ffffff",
+          "ratio": 4.44,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "tr:nth-child(77) > td:nth-child(1) > a[target=\"_blank\"][rel=\"noopener\"]",
+          "html": "<a href=\"https://www.youtube.com/watch?v=lYEZddBrUps\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--ib-red)\">Setting up Oracle Fusion Ge"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#ffffff",
+          "ratio": 4.44,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "tr:nth-child(78) > td:nth-child(1) > a[target=\"_blank\"][rel=\"noopener\"]",
+          "html": "<a href=\"https://www.youtube.com/watch?v=JvNDH4gV2vk\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--ib-red)\">Oracle Fusion Approval Work"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#ffffff",
+          "ratio": 4.44,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "tr:nth-child(79) > td:nth-child(1) > a[target=\"_blank\"][rel=\"noopener\"]",
+          "html": "<a href=\"https://www.youtube.com/watch?v=eUCoi-VOSIU\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--ib-red)\">From Classic to Redwood: St"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#ffffff",
+          "ratio": 4.44,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "tr:nth-child(80) > td:nth-child(1) > a[target=\"_blank\"][rel=\"noopener\"]",
+          "html": "<a href=\"https://www.youtube.com/watch?v=MJpol7EyDkQ\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--ib-red)\">🚀Oracle Fusion Redwood Cus"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#ffffff",
+          "ratio": 4.44,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "tr:nth-child(81) > td:nth-child(1) > a[target=\"_blank\"][rel=\"noopener\"]",
+          "html": "<a href=\"https://www.youtube.com/watch?v=sXm2WwfsUzY\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--ib-red)\">Exploring and Understanding"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#ffffff",
+          "ratio": 4.44,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "tr:nth-child(82) > td:nth-child(1) > a[target=\"_blank\"][rel=\"noopener\"]",
+          "html": "<a href=\"https://www.youtube.com/watch?v=ehdqoJ_bYUE\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--ib-red)\">How to perform Receivable t"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#ffffff",
+          "ratio": 4.44,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "tr:nth-child(83) > td:nth-child(1) > a[target=\"_blank\"][rel=\"noopener\"]",
+          "html": "<a href=\"https://www.youtube.com/watch?v=BB5L4pygnps\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--ib-red)\">3. 🚀 Oracle Fusion AR Tuto"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#ffffff",
+          "ratio": 4.44,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "tr:nth-child(84) > td:nth-child(1) > a[target=\"_blank\"][rel=\"noopener\"]",
+          "html": "<a href=\"https://www.youtube.com/watch?v=uSClxruxQtg\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--ib-red)\">2. Oracle Fusion Accounts P"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#ffffff",
+          "ratio": 4.44,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "tr:nth-child(85) > td:nth-child(1) > a[target=\"_blank\"][rel=\"noopener\"]",
+          "html": "<a href=\"https://www.youtube.com/watch?v=2T7p7tf50f8\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--ib-red)\">Oracle CPQ Redwood Migratio"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#ffffff",
+          "ratio": 4.44,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "tr:nth-child(86) > td:nth-child(1) > a[target=\"_blank\"][rel=\"noopener\"]",
+          "html": "<a href=\"https://www.youtube.com/watch?v=UjWIgk0dl8w\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--ib-red)\">Switch to Oracle CPQ Redwoo"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#ffffff",
+          "ratio": 4.44,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "tr:nth-child(87) > td:nth-child(1) > a[target=\"_blank\"][rel=\"noopener\"]",
+          "html": "<a href=\"https://www.youtube.com/watch?v=C5dZUMBr7k4\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--ib-red)\">Training Session #12 Oracle"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#ffffff",
+          "ratio": 4.44,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "tr:nth-child(88) > td:nth-child(1) > a[target=\"_blank\"][rel=\"noopener\"]",
+          "html": "<a href=\"https://www.youtube.com/watch?v=bm_3-7AyaYA\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--ib-red)\">Oracle SCM Procurement Basi"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#ffffff",
+          "ratio": 4.44,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "tr:nth-child(89) > td:nth-child(1) > a[target=\"_blank\"][rel=\"noopener\"]",
+          "html": "<a href=\"https://www.youtube.com/watch?v=nrEvbdOc90A\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--ib-red)\">Oracle Fusion Self Service "
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#ffffff",
+          "ratio": 4.44,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "tr:nth-child(90) > td:nth-child(1) > a[target=\"_blank\"][rel=\"noopener\"]",
+          "html": "<a href=\"https://www.youtube.com/watch?v=Bb1ed62HXj4\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--ib-red)\">Oracle Fusion HCM Career Ro"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#ffffff",
+          "ratio": 4.44,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "tr:nth-child(91) > td:nth-child(1) > a[target=\"_blank\"][rel=\"noopener\"]",
+          "html": "<a href=\"https://www.youtube.com/watch?v=mZFf4tdmXmY\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--ib-red)\">Oracle Fusion Finance real "
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#ffffff",
+          "ratio": 4.44,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "tr:nth-child(92) > td:nth-child(1) > a[target=\"_blank\"][rel=\"noopener\"]",
+          "html": "<a href=\"https://www.youtube.com/watch?v=e7ecdK9zF-A\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--ib-red)\">Oracle Fusion Financials | "
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#ffffff",
+          "ratio": 4.44,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "tr:nth-child(93) > td:nth-child(1) > a[target=\"_blank\"][rel=\"noopener\"]",
+          "html": "<a href=\"https://www.youtube.com/watch?v=ty0cP0mHIhY\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--ib-red)\">Creation of Implementation "
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#ffffff",
+          "ratio": 4.44,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "tr:nth-child(94) > td:nth-child(1) > a[target=\"_blank\"][rel=\"noopener\"]",
+          "html": "<a href=\"https://www.youtube.com/watch?v=xWgRu_HjyWw\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--ib-red)\">Oracle Fusion Financials in"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#ffffff",
+          "ratio": 4.44,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "tr:nth-child(95) > td:nth-child(1) > a[target=\"_blank\"][rel=\"noopener\"]",
+          "html": "<a href=\"https://www.youtube.com/watch?v=9tAnJx_Xh4I\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--ib-red)\">Learn Oracle Fusion HCM Red"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#ffffff",
+          "ratio": 4.44,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "tr:nth-child(96) > td:nth-child(1) > a[target=\"_blank\"][rel=\"noopener\"]",
+          "html": "<a href=\"https://www.youtube.com/watch?v=w4I4TFDIO0E\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--ib-red)\">Redwood in Oracle Fusion HC"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#ffffff",
+          "ratio": 4.44,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "tr:nth-child(97) > td:nth-child(1) > a[target=\"_blank\"][rel=\"noopener\"]",
+          "html": "<a href=\"https://www.youtube.com/watch?v=ZVL-eVEe7yE\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--ib-red)\">Oracle Fusion HCM Training "
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#ffffff",
+          "ratio": 4.44,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "tr:nth-child(98) > td:nth-child(1) > a[target=\"_blank\"][rel=\"noopener\"]",
+          "html": "<a href=\"https://www.youtube.com/watch?v=aFlui7gN0EQ\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--ib-red)\">Oracle Fusion Cloud SCM Inv"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#ffffff",
+          "ratio": 4.44,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "tr:nth-child(99) > td:nth-child(1) > a[target=\"_blank\"][rel=\"noopener\"]",
+          "html": "<a href=\"https://www.youtube.com/watch?v=bKy2CcFr-dQ\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--ib-red)\">Oracle Fusion SCM Demo | Cl"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#ffffff",
+          "ratio": 4.44,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "tr:nth-child(100) > td:nth-child(1) > a[target=\"_blank\"][rel=\"noopener\"]",
+          "html": "<a href=\"https://www.youtube.com/watch?v=HjpGzFLpT2k\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--ib-red)\">Search for, Create, and Edi"
+        }
+      ]
+    },
+    {
+      "screen": "portal:kb",
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "tags": [
+            "cat.color",
+            "wcag2aa",
+            "wcag143"
+          ],
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 4,
+          "targets": [
+            "#mode-btn-enterprise",
+            "#sidebar-review-badge",
+            "#kb-review-badge",
+            "#kb-import-toggle-btn"
+          ]
+        }
+      ],
+      "contrast": [
+        {
+          "fg": "#ffffff",
+          "bg": "#ea1b3d",
+          "ratio": 4.44,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "#mode-btn-enterprise",
+          "html": "<span class=\"mode-btn active\" id=\"mode-btn-enterprise\">Enterprise User</span>"
+        },
+        {
+          "fg": "#ffffff",
+          "bg": "#ea1b3d",
+          "ratio": 4.44,
+          "size": "7.5pt (10px)",
+          "weight": "bold",
+          "target": "#sidebar-review-badge",
+          "html": "<span class=\"review-nav-badge\" id=\"sidebar-review-badge\">16</span>"
+        },
+        {
+          "fg": "#ffffff",
+          "bg": "#ea1b3d",
+          "ratio": 4.44,
+          "size": "8.3pt (11px)",
+          "weight": "normal",
+          "target": "#kb-review-badge",
+          "html": "<span id=\"kb-review-badge\" style=\"display: inline-block; background: rgb(234, 27, 61); color: rgb(255, 255, 255); border-radius: 8px; paddin"
+        },
+        {
+          "fg": "#ffffff",
+          "bg": "#ea1b3d",
+          "ratio": 4.44,
+          "size": "10.1pt (13.5px)",
+          "weight": "normal",
+          "target": "#kb-import-toggle-btn",
+          "html": "<button class=\"btn-primary\" onclick=\"kbToggleImport()\" id=\"kb-import-toggle-btn\">↑ Import JSON</button>"
+        }
+      ]
+    },
+    {
+      "screen": "portal:platform-kg",
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "tags": [
+            "cat.color",
+            "wcag2aa",
+            "wcag143"
+          ],
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 31,
+          "targets": [
+            "#mode-btn-enterprise",
+            "#sidebar-review-badge",
+            "div[onclick=\"_kgTabSelectByType(\\\"module\\\")\"] > div > div:nth-child(2)",
+            "div[role=\"button\"][data-kbd=\"1\"]:nth-child(2) > div > div:nth-child(1) > span:nth-child(1)",
+            "div[role=\"button\"][data-kbd=\"1\"]:nth-child(2) > div > div:nth-child(2)",
+            "div[onclick=\"_kgTabSelectByType(\\\"kb_entry\\\")\"] > div > div:nth-child(2)"
+          ]
+        }
+      ],
+      "contrast": [
+        {
+          "fg": "#ffffff",
+          "bg": "#ea1b3d",
+          "ratio": 4.44,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "#mode-btn-enterprise",
+          "html": "<span class=\"mode-btn active\" id=\"mode-btn-enterprise\">Enterprise User</span>"
+        },
+        {
+          "fg": "#ffffff",
+          "bg": "#ea1b3d",
+          "ratio": 4.44,
+          "size": "7.5pt (10px)",
+          "weight": "bold",
+          "target": "#sidebar-review-badge",
+          "html": "<span class=\"review-nav-badge\" id=\"sidebar-review-badge\">16</span>"
+        },
+        {
+          "fg": "#7a7572",
+          "bg": "#fafbff",
+          "ratio": 4.4,
+          "size": "7.5pt (10px)",
+          "weight": "normal",
+          "target": "div[onclick=\"_kgTabSelectByType(\\\"module\\\")\"] > div > div:nth-child(2)",
+          "html": "<div style=\"font-size:10px;color:#7a7572;margin-top:1px\">107 canonical Oracle Cloud modules across 8 pillars</div>"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#fefafa",
+          "ratio": 4.29,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "div[role=\"button\"][data-kbd=\"1\"]:nth-child(2) > div > div:nth-child(1) > span:nth-child(1)",
+          "html": "<span style=\"font-size:12px;font-weight:600;color:#ea1b3d\">Test Cases</span>"
+        },
+        {
+          "fg": "#7a7572",
+          "bg": "#fefafa",
+          "ratio": 4.39,
+          "size": "7.5pt (10px)",
+          "weight": "normal",
+          "target": "div[role=\"button\"][data-kbd=\"1\"]:nth-child(2) > div > div:nth-child(2)",
+          "html": "<div style=\"font-size:10px;color:#7a7572;margin-top:1px\">Seeded from KB and Oracle readiness data</div>"
+        },
+        {
+          "fg": "#7a7572",
+          "bg": "#fcfaff",
+          "ratio": 4.38,
+          "size": "7.5pt (10px)",
+          "weight": "normal",
+          "target": "div[onclick=\"_kgTabSelectByType(\\\"kb_entry\\\")\"] > div > div:nth-child(2)",
+          "html": "<div style=\"font-size:10px;color:#7a7572;margin-top:1px\">Knowledge base: test gen, impact analysis, docs</div>"
+        },
+        {
+          "fg": "#0891b2",
+          "bg": "#f9fcfd",
+          "ratio": 3.57,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "div[role=\"button\"][data-kbd=\"1\"]:nth-child(4) > div > div:nth-child(1) > span:nth-child(1)",
+          "html": "<span style=\"font-size:12px;font-weight:600;color:#0891b2\">E2E Scenarios</span>"
+        },
+        {
+          "fg": "#7a7572",
+          "bg": "#f9fcfd",
+          "ratio": 4.41,
+          "size": "7.5pt (10px)",
+          "weight": "normal",
+          "target": "div[role=\"button\"][data-kbd=\"1\"]:nth-child(4) > div > div:nth-child(2)",
+          "html": "<div style=\"font-size:10px;color:#7a7572;margin-top:1px\">End-to-end business process chains (P2P, H2R, O2C…)</div>"
+        },
+        {
+          "fg": "#0d9488",
+          "bg": "#f9fcfc",
+          "ratio": 3.62,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "div[onclick=\"_kgTabSelectByType(\\\"release\\\")\"] > div > div:nth-child(1) > span:nth-child(1)",
+          "html": "<span style=\"font-size:12px;font-weight:600;color:#0d9488\">Oracle Releases</span>"
+        },
+        {
+          "fg": "#7a7572",
+          "bg": "#f9fcfc",
+          "ratio": 4.41,
+          "size": "7.5pt (10px)",
+          "weight": "normal",
+          "target": "div[onclick=\"_kgTabSelectByType(\\\"release\\\")\"] > div > div:nth-child(2)",
+          "html": "<div style=\"font-size:10px;color:#7a7572;margin-top:1px\">Release versions with impacted module links</div>"
+        },
+        {
+          "fg": "#7a7572",
+          "bg": "#fbfbfb",
+          "ratio": 4.39,
+          "size": "7.5pt (10px)",
+          "weight": "normal",
+          "target": "div[onclick=\"_kgTabSelectByType(\\\"pillar\\\")\"] > div > div:nth-child(2)",
+          "html": "<div style=\"font-size:10px;color:#7a7572;margin-top:1px\">Finance, HCM, SCM, Procurement, Projects, CX…</div>"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#fce5e8",
+          "ratio": 3.7,
+          "size": "7.5pt (10px)",
+          "weight": "bold",
+          "target": "#kg-composition > div > div:nth-child(2) > div:nth-child(2) > div:nth-child(1) > span:nth-child(1)",
+          "html": "<span style=\"font-size:10px;font-weight:700;color:#ea1b3d;font-family:monospace;\n                  background:#ea1b3d18;padding:2px 6px;bord"
+        },
+        {
+          "fg": "#0d9488",
+          "bg": "#e3f2f1",
+          "ratio": 3.25,
+          "size": "7.5pt (10px)",
+          "weight": "bold",
+          "target": "#kg-composition > div > div:nth-child(2) > div:nth-child(2) > div:nth-child(2) > span:nth-child(1)",
+          "html": "<span style=\"font-size:10px;font-weight:700;color:#0d9488;font-family:monospace;\n                  background:#0d948818;padding:2px 6px;bord"
+        },
+        {
+          "fg": "#0891b2",
+          "bg": "#e2f2f6",
+          "ratio": 3.2,
+          "size": "7.5pt (10px)",
+          "weight": "bold",
+          "target": "div:nth-child(2) > div:nth-child(2) > div:nth-child(4) > span:nth-child(1)",
+          "html": "<span style=\"font-size:10px;font-weight:700;color:#0891b2;font-family:monospace;\n                  background:#0891b218;padding:2px 6px;bord"
+        },
+        {
+          "fg": "#2563eb",
+          "bg": "#e6edfd",
+          "ratio": 4.4,
+          "size": "7.5pt (10px)",
+          "weight": "bold",
+          "target": "div:nth-child(2) > div:nth-child(2) > div:nth-child(5) > span:nth-child(1)",
+          "html": "<span style=\"font-size:10px;font-weight:700;color:#2563eb;font-family:monospace;\n                  background:#2563eb18;padding:2px 6px;bord"
+        },
+        {
+          "fg": "#7a7572",
+          "bg": "#fffbeb",
+          "ratio": 4.38,
+          "size": "8.3pt (11px)",
+          "weight": "normal",
+          "target": "#kg-composition > div > div:nth-child(2) > div:nth-child(3) > div:nth-child(2) > div > div:nth-child(2)",
+          "html": "<div style=\"font-size:11px;color:#7a7572\">114 modules still need coverage</div>"
+        },
+        {
+          "fg": "#7a7572",
+          "bg": "#f6f3ef",
+          "ratio": 4.11,
+          "size": "7.5pt (10px)",
+          "weight": "normal",
+          "target": "#kg-pillar-strip > div[role=\"button\"][data-kbd=\"1\"]:nth-child(1) > div:nth-child(3)",
+          "html": "<div style=\"font-size:10px;color:#7a7572\">361 TCs</div>"
+        },
+        {
+          "fg": "#7a7572",
+          "bg": "#f9f2f0",
+          "ratio": 4.11,
+          "size": "7.5pt (10px)",
+          "weight": "normal",
+          "target": "div[onclick=\"kgFilterByPillar(this,\\\"HCM\\\")\"] > div:nth-child(3)",
+          "html": "<div style=\"font-size:10px;color:#7a7572\">184 TCs</div>"
+        },
+        {
+          "fg": "#0891b2",
+          "bg": "#f6f5ee",
+          "ratio": 3.36,
+          "size": "8.3pt (11px)",
+          "weight": "bold",
+          "target": "div[onclick=\"kgFilterByPillar(this,\\\"SCM\\\")\"] > div:nth-child(1) > span:nth-child(2)",
+          "html": "<span style=\"font-size:11px;font-weight:700;color:#0891b2\">SCM</span>"
+        },
+        {
+          "fg": "#7a7572",
+          "bg": "#f6f5ee",
+          "ratio": 4.16,
+          "size": "7.5pt (10px)",
+          "weight": "normal",
+          "target": "div[onclick=\"kgFilterByPillar(this,\\\"SCM\\\")\"] > div:nth-child(3)",
+          "html": "<div style=\"font-size:10px;color:#7a7572\">292 TCs</div>"
+        },
+        {
+          "fg": "#d97706",
+          "bg": "#fcf4e9",
+          "ratio": 2.92,
+          "size": "8.3pt (11px)",
+          "weight": "bold",
+          "target": "#kg-pillar-strip > div[role=\"button\"][data-kbd=\"1\"]:nth-child(4) > div:nth-child(1) > span:nth-child(2)",
+          "html": "<span style=\"font-size:11px;font-weight:700;color:#d97706\">Procurement</span>"
+        },
+        {
+          "fg": "#7a7572",
+          "bg": "#fcf4e9",
+          "ratio": 4.17,
+          "size": "7.5pt (10px)",
+          "weight": "normal",
+          "target": "div[role=\"button\"][data-kbd=\"1\"]:nth-child(4) > div:nth-child(3)",
+          "html": "<div style=\"font-size:10px;color:#7a7572\">41 TCs</div>"
+        },
+        {
+          "fg": "#16a34a",
+          "bg": "#f6f5eb",
+          "ratio": 3,
+          "size": "8.3pt (11px)",
+          "weight": "bold",
+          "target": "#kg-pillar-strip > div[role=\"button\"][data-kbd=\"1\"]:nth-child(5) > div:nth-child(1) > span:nth-child(2)",
+          "html": "<span style=\"font-size:11px;font-weight:700;color:#16a34a\">Projects</span>"
+        },
+        {
+          "fg": "#7a7572",
+          "bg": "#f6f5eb",
+          "ratio": 4.15,
+          "size": "7.5pt (10px)",
+          "weight": "normal",
+          "target": "div[role=\"button\"][data-kbd=\"1\"]:nth-child(5) > div:nth-child(3)",
+          "html": "<div style=\"font-size:10px;color:#7a7572\">138 TCs</div>"
+        },
+        {
+          "fg": "#dc2626",
+          "bg": "#fcf2ea",
+          "ratio": 4.37,
+          "size": "8.3pt (11px)",
+          "weight": "bold",
+          "target": "#kg-pillar-strip > div[role=\"button\"][data-kbd=\"1\"]:nth-child(6) > div:nth-child(1) > span:nth-child(2)",
+          "html": "<span style=\"font-size:11px;font-weight:700;color:#dc2626\">Manufacturing</span>"
+        },
+        {
+          "fg": "#7a7572",
+          "bg": "#fcf2ea",
+          "ratio": 4.12,
+          "size": "7.5pt (10px)",
+          "weight": "normal",
+          "target": "div[role=\"button\"][data-kbd=\"1\"]:nth-child(6) > div:nth-child(3)",
+          "html": "<div style=\"font-size:10px;color:#7a7572\">58 TCs</div>"
+        },
+        {
+          "fg": "#db2777",
+          "bg": "#fcf2ec",
+          "ratio": 4.17,
+          "size": "8.3pt (11px)",
+          "weight": "bold",
+          "target": "div[onclick=\"kgFilterByPillar(this,\\\"CX\\\")\"] > div:nth-child(1) > span:nth-child(2)",
+          "html": "<span style=\"font-size:11px;font-weight:700;color:#db2777\">CX</span>"
+        },
+        {
+          "fg": "#7a7572",
+          "bg": "#fcf2ec",
+          "ratio": 4.12,
+          "size": "7.5pt (10px)",
+          "weight": "normal",
+          "target": "div[onclick=\"kgFilterByPillar(this,\\\"CX\\\")\"] > div:nth-child(3)",
+          "html": "<div style=\"font-size:10px;color:#7a7572\">280 TCs</div>"
+        },
+        {
+          "fg": "#7a7572",
+          "bg": "#f8f3ec",
+          "ratio": 4.12,
+          "size": "7.5pt (10px)",
+          "weight": "normal",
+          "target": "div[role=\"button\"][data-kbd=\"1\"]:nth-child(8) > div:nth-child(3)",
+          "html": "<div style=\"font-size:10px;color:#7a7572\">94 TCs</div>"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#ffffff",
+          "ratio": 4.44,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "button[data-type=\"test_case\"]",
+          "html": "<button class=\"platform-type-tab active\" data-type=\"test_case\" onclick=\"kgTabSelect(this)\">Test Cases</button>"
+        },
+        {
+          "fg": "#ffffff",
+          "bg": "#ea1b3d",
+          "ratio": 4.44,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "button[onclick=\"runCoverageAnalysis()\"]",
+          "html": "<button class=\"btn-primary\" style=\"font-size:12px;padding:6px 14px\" onclick=\"runCoverageAnalysis()\">Analyze</button>"
+        }
+      ]
+    },
+    {
+      "screen": "portal:platform-settings",
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "tags": [
+            "cat.color",
+            "wcag2aa",
+            "wcag143"
+          ],
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 10,
+          "targets": [
+            "#mode-btn-enterprise",
+            "#sidebar-review-badge",
+            "tr:nth-child(1) > td:nth-child(2) > .risk-high.header-badge",
+            "tr:nth-child(2) > td:nth-child(2) > .risk-high.header-badge",
+            "tr:nth-child(3) > td:nth-child(2) > .risk-high.header-badge",
+            "tr:nth-child(4) > td:nth-child(2) > .risk-high.header-badge"
+          ]
+        }
+      ],
+      "contrast": [
+        {
+          "fg": "#ffffff",
+          "bg": "#ea1b3d",
+          "ratio": 4.44,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "#mode-btn-enterprise",
+          "html": "<span class=\"mode-btn active\" id=\"mode-btn-enterprise\">Enterprise User</span>"
+        },
+        {
+          "fg": "#ffffff",
+          "bg": "#ea1b3d",
+          "ratio": 4.44,
+          "size": "7.5pt (10px)",
+          "weight": "bold",
+          "target": "#sidebar-review-badge",
+          "html": "<span class=\"review-nav-badge\" id=\"sidebar-review-badge\">16</span>"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#fff1f3",
+          "ratio": 4.05,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "tr:nth-child(1) > td:nth-child(2) > .risk-high.header-badge",
+          "html": "<span class=\"header-badge risk-high\">Not configured</span>"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#fff1f3",
+          "ratio": 4.05,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "tr:nth-child(2) > td:nth-child(2) > .risk-high.header-badge",
+          "html": "<span class=\"header-badge risk-high\">Not configured</span>"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#fff1f3",
+          "ratio": 4.05,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "tr:nth-child(3) > td:nth-child(2) > .risk-high.header-badge",
+          "html": "<span class=\"header-badge risk-high\">Not configured</span>"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#fff1f3",
+          "ratio": 4.05,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "tr:nth-child(4) > td:nth-child(2) > .risk-high.header-badge",
+          "html": "<span class=\"header-badge risk-high\">Not configured</span>"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#fff1f3",
+          "ratio": 4.05,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "tr:nth-child(5) > td:nth-child(2) > .risk-high.header-badge",
+          "html": "<span class=\"header-badge risk-high\">Not configured</span>"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#fff1f3",
+          "ratio": 4.05,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "tr:nth-child(6) > td:nth-child(2) > .risk-high.header-badge",
+          "html": "<span class=\"header-badge risk-high\">Not configured</span>"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#fff1f3",
+          "ratio": 4.05,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "tr:nth-child(7) > td:nth-child(2) > .risk-high.header-badge",
+          "html": "<span class=\"header-badge risk-high\">Not configured</span>"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#fff1f3",
+          "ratio": 4.05,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "tr:nth-child(8) > td:nth-child(2) > .risk-high.header-badge",
+          "html": "<span class=\"header-badge risk-high\">Not configured</span>"
+        }
+      ]
+    },
+    {
+      "screen": "portal:fusion-setup",
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "tags": [
+            "cat.color",
+            "wcag2aa",
+            "wcag143"
+          ],
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 3,
+          "targets": [
+            "#mode-btn-enterprise",
+            "#sidebar-review-badge",
+            "form[onsubmit=\"fcRegister(event)\"] > .btn-primary[type=\"submit\"]"
+          ]
+        }
+      ],
+      "contrast": [
+        {
+          "fg": "#ffffff",
+          "bg": "#ea1b3d",
+          "ratio": 4.44,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "#mode-btn-enterprise",
+          "html": "<span class=\"mode-btn active\" id=\"mode-btn-enterprise\">Enterprise User</span>"
+        },
+        {
+          "fg": "#ffffff",
+          "bg": "#ea1b3d",
+          "ratio": 4.44,
+          "size": "7.5pt (10px)",
+          "weight": "bold",
+          "target": "#sidebar-review-badge",
+          "html": "<span class=\"review-nav-badge\" id=\"sidebar-review-badge\">16</span>"
+        },
+        {
+          "fg": "#ffffff",
+          "bg": "#ea1b3d",
+          "ratio": 4.44,
+          "size": "10.1pt (13.5px)",
+          "weight": "normal",
+          "target": "form[onsubmit=\"fcRegister(event)\"] > .btn-primary[type=\"submit\"]",
+          "html": "<button class=\"btn-primary\" type=\"submit\">Register</button>"
+        }
+      ]
+    },
+    {
+      "screen": "portal:platform-dash",
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "tags": [
+            "cat.color",
+            "wcag2aa",
+            "wcag143"
+          ],
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 2,
+          "targets": [
+            "#mode-btn-enterprise",
+            "#sidebar-review-badge"
+          ]
+        }
+      ],
+      "contrast": [
+        {
+          "fg": "#ffffff",
+          "bg": "#ea1b3d",
+          "ratio": 4.44,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "#mode-btn-enterprise",
+          "html": "<span class=\"mode-btn active\" id=\"mode-btn-enterprise\">Enterprise User</span>"
+        },
+        {
+          "fg": "#ffffff",
+          "bg": "#ea1b3d",
+          "ratio": 4.44,
+          "size": "7.5pt (10px)",
+          "weight": "bold",
+          "target": "#sidebar-review-badge",
+          "html": "<span class=\"review-nav-badge\" id=\"sidebar-review-badge\">16</span>"
+        }
+      ]
+    },
+    {
+      "screen": "portal:platform-review",
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "tags": [
+            "cat.color",
+            "wcag2aa",
+            "wcag143"
+          ],
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 34,
+          "targets": [
+            "#mode-btn-enterprise",
+            "#review-count-badge",
+            "#review-entry-acdcd8fe-ae1f-400f-b617-d2d365e0823a > .review-entry-info > .review-entry-meta > .review-conf-bar > span:nth-child(2)",
+            "#review-entry-acdcd8fe-ae1f-400f-b617-d2d365e0823a > .review-entry-actions > .btn-outline:nth-child(1)",
+            "#review-entry-1908288b-2f3d-4726-bf9d-4e782e7c1812 > .review-entry-info > .review-entry-meta > .review-conf-bar > span:nth-child(2)",
+            "#review-entry-1908288b-2f3d-4726-bf9d-4e782e7c1812 > .review-entry-actions > .btn-outline:nth-child(1)"
+          ]
+        }
+      ],
+      "contrast": [
+        {
+          "fg": "#ffffff",
+          "bg": "#ea1b3d",
+          "ratio": 4.44,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "#mode-btn-enterprise",
+          "html": "<span class=\"mode-btn active\" id=\"mode-btn-enterprise\">Enterprise User</span>"
+        },
+        {
+          "fg": "#ffffff",
+          "bg": "#ea1b3d",
+          "ratio": 4.44,
+          "size": "8.3pt (11px)",
+          "weight": "bold",
+          "target": "#review-count-badge",
+          "html": "<span class=\"review-count-badge\" id=\"review-count-badge\">16</span>"
+        },
+        {
+          "fg": "#16a34a",
+          "bg": "#ffffff",
+          "ratio": 3.29,
+          "size": "8.3pt (11px)",
+          "weight": "normal",
+          "target": "#review-entry-acdcd8fe-ae1f-400f-b617-d2d365e0823a > .review-entry-info > .review-entry-meta > .review-conf-bar > span:nth-child(2)",
+          "html": "<span style=\"color:#16a34a;font-weight:600\">90%</span>"
+        },
+        {
+          "fg": "#16a34a",
+          "bg": "#ffffff",
+          "ratio": 3.29,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "#review-entry-acdcd8fe-ae1f-400f-b617-d2d365e0823a > .review-entry-actions > .btn-outline:nth-child(1)",
+          "html": "<button class=\"btn-outline\" style=\"font-size:12px;padding:5px 12px;color:#16a34a;border-color:#16a34a\" onclick=\"reviewApprove(&quot;acdcd8fe"
+        },
+        {
+          "fg": "#16a34a",
+          "bg": "#ffffff",
+          "ratio": 3.29,
+          "size": "8.3pt (11px)",
+          "weight": "normal",
+          "target": "#review-entry-1908288b-2f3d-4726-bf9d-4e782e7c1812 > .review-entry-info > .review-entry-meta > .review-conf-bar > span:nth-child(2)",
+          "html": "<span style=\"color:#16a34a;font-weight:600\">90%</span>"
+        },
+        {
+          "fg": "#16a34a",
+          "bg": "#ffffff",
+          "ratio": 3.29,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "#review-entry-1908288b-2f3d-4726-bf9d-4e782e7c1812 > .review-entry-actions > .btn-outline:nth-child(1)",
+          "html": "<button class=\"btn-outline\" style=\"font-size:12px;padding:5px 12px;color:#16a34a;border-color:#16a34a\" onclick=\"reviewApprove(&quot;1908288b"
+        },
+        {
+          "fg": "#16a34a",
+          "bg": "#ffffff",
+          "ratio": 3.29,
+          "size": "8.3pt (11px)",
+          "weight": "normal",
+          "target": "#review-entry-7a5f593b-8a47-4ae9-89e7-567eaab03fe4 > .review-entry-info > .review-entry-meta > .review-conf-bar > span:nth-child(2)",
+          "html": "<span style=\"color:#16a34a;font-weight:600\">90%</span>"
+        },
+        {
+          "fg": "#16a34a",
+          "bg": "#ffffff",
+          "ratio": 3.29,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "#review-entry-7a5f593b-8a47-4ae9-89e7-567eaab03fe4 > .review-entry-actions > .btn-outline:nth-child(1)",
+          "html": "<button class=\"btn-outline\" style=\"font-size:12px;padding:5px 12px;color:#16a34a;border-color:#16a34a\" onclick=\"reviewApprove(&quot;7a5f593b"
+        },
+        {
+          "fg": "#16a34a",
+          "bg": "#ffffff",
+          "ratio": 3.29,
+          "size": "8.3pt (11px)",
+          "weight": "normal",
+          "target": "#review-entry-bdce98d8-acbc-4925-bf42-cb8dc0b54a8c > .review-entry-info > .review-entry-meta > .review-conf-bar > span:nth-child(2)",
+          "html": "<span style=\"color:#16a34a;font-weight:600\">90%</span>"
+        },
+        {
+          "fg": "#16a34a",
+          "bg": "#ffffff",
+          "ratio": 3.29,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "#review-entry-bdce98d8-acbc-4925-bf42-cb8dc0b54a8c > .review-entry-actions > .btn-outline:nth-child(1)",
+          "html": "<button class=\"btn-outline\" style=\"font-size:12px;padding:5px 12px;color:#16a34a;border-color:#16a34a\" onclick=\"reviewApprove(&quot;bdce98d8"
+        },
+        {
+          "fg": "#16a34a",
+          "bg": "#ffffff",
+          "ratio": 3.29,
+          "size": "8.3pt (11px)",
+          "weight": "normal",
+          "target": "#review-entry-3861927d-5ea2-4277-a4cd-e378fde8d48f > .review-entry-info > .review-entry-meta > .review-conf-bar > span:nth-child(2)",
+          "html": "<span style=\"color:#16a34a;font-weight:600\">90%</span>"
+        },
+        {
+          "fg": "#16a34a",
+          "bg": "#ffffff",
+          "ratio": 3.29,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "#review-entry-3861927d-5ea2-4277-a4cd-e378fde8d48f > .review-entry-actions > .btn-outline:nth-child(1)",
+          "html": "<button class=\"btn-outline\" style=\"font-size:12px;padding:5px 12px;color:#16a34a;border-color:#16a34a\" onclick=\"reviewApprove(&quot;3861927d"
+        },
+        {
+          "fg": "#16a34a",
+          "bg": "#ffffff",
+          "ratio": 3.29,
+          "size": "8.3pt (11px)",
+          "weight": "normal",
+          "target": "#review-entry-03bfd688-3a7f-4827-8740-9a8c4c8be01a > .review-entry-info > .review-entry-meta > .review-conf-bar > span:nth-child(2)",
+          "html": "<span style=\"color:#16a34a;font-weight:600\">90%</span>"
+        },
+        {
+          "fg": "#16a34a",
+          "bg": "#ffffff",
+          "ratio": 3.29,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "#review-entry-03bfd688-3a7f-4827-8740-9a8c4c8be01a > .review-entry-actions > .btn-outline:nth-child(1)",
+          "html": "<button class=\"btn-outline\" style=\"font-size:12px;padding:5px 12px;color:#16a34a;border-color:#16a34a\" onclick=\"reviewApprove(&quot;03bfd688"
+        },
+        {
+          "fg": "#16a34a",
+          "bg": "#ffffff",
+          "ratio": 3.29,
+          "size": "8.3pt (11px)",
+          "weight": "normal",
+          "target": "#review-entry-aa789406-a5ba-45d1-9249-cd805a61cf88 > .review-entry-info > .review-entry-meta > .review-conf-bar > span:nth-child(2)",
+          "html": "<span style=\"color:#16a34a;font-weight:600\">90%</span>"
+        },
+        {
+          "fg": "#16a34a",
+          "bg": "#ffffff",
+          "ratio": 3.29,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "#review-entry-aa789406-a5ba-45d1-9249-cd805a61cf88 > .review-entry-actions > .btn-outline:nth-child(1)",
+          "html": "<button class=\"btn-outline\" style=\"font-size:12px;padding:5px 12px;color:#16a34a;border-color:#16a34a\" onclick=\"reviewApprove(&quot;aa789406"
+        },
+        {
+          "fg": "#16a34a",
+          "bg": "#ffffff",
+          "ratio": 3.29,
+          "size": "8.3pt (11px)",
+          "weight": "normal",
+          "target": "#review-entry-bfe24690-778d-4824-949a-eb317e2f1dc5 > .review-entry-info > .review-entry-meta > .review-conf-bar > span:nth-child(2)",
+          "html": "<span style=\"color:#16a34a;font-weight:600\">90%</span>"
+        },
+        {
+          "fg": "#16a34a",
+          "bg": "#ffffff",
+          "ratio": 3.29,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "#review-entry-bfe24690-778d-4824-949a-eb317e2f1dc5 > .review-entry-actions > .btn-outline:nth-child(1)",
+          "html": "<button class=\"btn-outline\" style=\"font-size:12px;padding:5px 12px;color:#16a34a;border-color:#16a34a\" onclick=\"reviewApprove(&quot;bfe24690"
+        },
+        {
+          "fg": "#16a34a",
+          "bg": "#ffffff",
+          "ratio": 3.29,
+          "size": "8.3pt (11px)",
+          "weight": "normal",
+          "target": "#review-entry-0cfb5a71-5962-4e7b-9b3e-8edd6a3d4ec8 > .review-entry-info > .review-entry-meta > .review-conf-bar > span:nth-child(2)",
+          "html": "<span style=\"color:#16a34a;font-weight:600\">90%</span>"
+        },
+        {
+          "fg": "#16a34a",
+          "bg": "#ffffff",
+          "ratio": 3.29,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "#review-entry-0cfb5a71-5962-4e7b-9b3e-8edd6a3d4ec8 > .review-entry-actions > .btn-outline:nth-child(1)",
+          "html": "<button class=\"btn-outline\" style=\"font-size:12px;padding:5px 12px;color:#16a34a;border-color:#16a34a\" onclick=\"reviewApprove(&quot;0cfb5a71"
+        },
+        {
+          "fg": "#16a34a",
+          "bg": "#ffffff",
+          "ratio": 3.29,
+          "size": "8.3pt (11px)",
+          "weight": "normal",
+          "target": "#review-entry-7d0c58fd-2e19-4f11-90a6-a3b2827266af > .review-entry-info > .review-entry-meta > .review-conf-bar > span:nth-child(2)",
+          "html": "<span style=\"color:#16a34a;font-weight:600\">90%</span>"
+        },
+        {
+          "fg": "#16a34a",
+          "bg": "#ffffff",
+          "ratio": 3.29,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "#review-entry-7d0c58fd-2e19-4f11-90a6-a3b2827266af > .review-entry-actions > .btn-outline:nth-child(1)",
+          "html": "<button class=\"btn-outline\" style=\"font-size:12px;padding:5px 12px;color:#16a34a;border-color:#16a34a\" onclick=\"reviewApprove(&quot;7d0c58fd"
+        },
+        {
+          "fg": "#16a34a",
+          "bg": "#ffffff",
+          "ratio": 3.29,
+          "size": "8.3pt (11px)",
+          "weight": "normal",
+          "target": "#review-entry-8195feae-0f8e-4455-bf19-9ae37c874eb5 > .review-entry-info > .review-entry-meta > .review-conf-bar > span:nth-child(2)",
+          "html": "<span style=\"color:#16a34a;font-weight:600\">90%</span>"
+        },
+        {
+          "fg": "#16a34a",
+          "bg": "#ffffff",
+          "ratio": 3.29,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "#review-entry-8195feae-0f8e-4455-bf19-9ae37c874eb5 > .review-entry-actions > .btn-outline:nth-child(1)",
+          "html": "<button class=\"btn-outline\" style=\"font-size:12px;padding:5px 12px;color:#16a34a;border-color:#16a34a\" onclick=\"reviewApprove(&quot;8195feae"
+        },
+        {
+          "fg": "#16a34a",
+          "bg": "#ffffff",
+          "ratio": 3.29,
+          "size": "8.3pt (11px)",
+          "weight": "normal",
+          "target": "#review-entry-b5b2a2d3-5f5b-46c4-ad5f-cc644debd9b1 > .review-entry-info > .review-entry-meta > .review-conf-bar > span:nth-child(2)",
+          "html": "<span style=\"color:#16a34a;font-weight:600\">90%</span>"
+        },
+        {
+          "fg": "#16a34a",
+          "bg": "#ffffff",
+          "ratio": 3.29,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "#review-entry-b5b2a2d3-5f5b-46c4-ad5f-cc644debd9b1 > .review-entry-actions > .btn-outline:nth-child(1)",
+          "html": "<button class=\"btn-outline\" style=\"font-size:12px;padding:5px 12px;color:#16a34a;border-color:#16a34a\" onclick=\"reviewApprove(&quot;b5b2a2d3"
+        },
+        {
+          "fg": "#16a34a",
+          "bg": "#ffffff",
+          "ratio": 3.29,
+          "size": "8.3pt (11px)",
+          "weight": "normal",
+          "target": "#review-entry-4494395c-f0ad-4f1d-a5d8-f39f031a0b73 > .review-entry-info > .review-entry-meta > .review-conf-bar > span:nth-child(2)",
+          "html": "<span style=\"color:#16a34a;font-weight:600\">90%</span>"
+        },
+        {
+          "fg": "#16a34a",
+          "bg": "#ffffff",
+          "ratio": 3.29,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "#review-entry-4494395c-f0ad-4f1d-a5d8-f39f031a0b73 > .review-entry-actions > .btn-outline:nth-child(1)",
+          "html": "<button class=\"btn-outline\" style=\"font-size:12px;padding:5px 12px;color:#16a34a;border-color:#16a34a\" onclick=\"reviewApprove(&quot;4494395c"
+        },
+        {
+          "fg": "#16a34a",
+          "bg": "#ffffff",
+          "ratio": 3.29,
+          "size": "8.3pt (11px)",
+          "weight": "normal",
+          "target": "#review-entry-26acf377-a1f1-421d-bbd8-47822802c99c > .review-entry-info > .review-entry-meta > .review-conf-bar > span:nth-child(2)",
+          "html": "<span style=\"color:#16a34a;font-weight:600\">90%</span>"
+        },
+        {
+          "fg": "#16a34a",
+          "bg": "#ffffff",
+          "ratio": 3.29,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "#review-entry-26acf377-a1f1-421d-bbd8-47822802c99c > .review-entry-actions > .btn-outline:nth-child(1)",
+          "html": "<button class=\"btn-outline\" style=\"font-size:12px;padding:5px 12px;color:#16a34a;border-color:#16a34a\" onclick=\"reviewApprove(&quot;26acf377"
+        },
+        {
+          "fg": "#16a34a",
+          "bg": "#ffffff",
+          "ratio": 3.29,
+          "size": "8.3pt (11px)",
+          "weight": "normal",
+          "target": "#review-entry-1eb68ed0-6d73-4fb9-9953-8f1d6eeb536c > .review-entry-info > .review-entry-meta > .review-conf-bar > span:nth-child(2)",
+          "html": "<span style=\"color:#16a34a;font-weight:600\">90%</span>"
+        },
+        {
+          "fg": "#16a34a",
+          "bg": "#ffffff",
+          "ratio": 3.29,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "#review-entry-1eb68ed0-6d73-4fb9-9953-8f1d6eeb536c > .review-entry-actions > .btn-outline:nth-child(1)",
+          "html": "<button class=\"btn-outline\" style=\"font-size:12px;padding:5px 12px;color:#16a34a;border-color:#16a34a\" onclick=\"reviewApprove(&quot;1eb68ed0"
+        },
+        {
+          "fg": "#16a34a",
+          "bg": "#ffffff",
+          "ratio": 3.29,
+          "size": "8.3pt (11px)",
+          "weight": "normal",
+          "target": "#review-entry-4ff0cbbd-b84e-43b5-94d9-50b8f8b613e9 > .review-entry-info > .review-entry-meta > .review-conf-bar > span:nth-child(2)",
+          "html": "<span style=\"color:#16a34a;font-weight:600\">90%</span>"
+        },
+        {
+          "fg": "#16a34a",
+          "bg": "#ffffff",
+          "ratio": 3.29,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "#review-entry-4ff0cbbd-b84e-43b5-94d9-50b8f8b613e9 > .review-entry-actions > .btn-outline:nth-child(1)",
+          "html": "<button class=\"btn-outline\" style=\"font-size:12px;padding:5px 12px;color:#16a34a;border-color:#16a34a\" onclick=\"reviewApprove(&quot;4ff0cbbd"
+        }
+      ]
+    },
+    {
+      "screen": "portal:platform-mesh",
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "tags": [
+            "cat.color",
+            "wcag2aa",
+            "wcag143"
+          ],
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 6,
+          "targets": [
+            "#mode-btn-enterprise",
+            "#sidebar-review-badge",
+            ".mesh-agent-card:nth-child(1) > div:nth-child(2) > span",
+            ".mesh-agent-card:nth-child(2) > div:nth-child(2) > span",
+            ".mesh-agent-card:nth-child(3) > div:nth-child(2) > span",
+            "button[onclick=\"meshDispatch()\"]"
+          ]
+        }
+      ],
+      "contrast": [
+        {
+          "fg": "#ffffff",
+          "bg": "#ea1b3d",
+          "ratio": 4.44,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "#mode-btn-enterprise",
+          "html": "<span class=\"mode-btn active\" id=\"mode-btn-enterprise\">Enterprise User</span>"
+        },
+        {
+          "fg": "#ffffff",
+          "bg": "#ea1b3d",
+          "ratio": 4.44,
+          "size": "7.5pt (10px)",
+          "weight": "bold",
+          "target": "#sidebar-review-badge",
+          "html": "<span class=\"review-nav-badge\" id=\"sidebar-review-badge\">16</span>"
+        },
+        {
+          "fg": "#22c55e",
+          "bg": "#ffffff",
+          "ratio": 2.27,
+          "size": "8.3pt (11px)",
+          "weight": "normal",
+          "target": ".mesh-agent-card:nth-child(1) > div:nth-child(2) > span",
+          "html": "<span style=\"color:#22c55e;font-weight:600\">Active</span>"
+        },
+        {
+          "fg": "#22c55e",
+          "bg": "#ffffff",
+          "ratio": 2.27,
+          "size": "8.3pt (11px)",
+          "weight": "normal",
+          "target": ".mesh-agent-card:nth-child(2) > div:nth-child(2) > span",
+          "html": "<span style=\"color:#22c55e;font-weight:600\">Active</span>"
+        },
+        {
+          "fg": "#22c55e",
+          "bg": "#ffffff",
+          "ratio": 2.27,
+          "size": "8.3pt (11px)",
+          "weight": "normal",
+          "target": ".mesh-agent-card:nth-child(3) > div:nth-child(2) > span",
+          "html": "<span style=\"color:#22c55e;font-weight:600\">Active</span>"
+        },
+        {
+          "fg": "#ffffff",
+          "bg": "#ea1b3d",
+          "ratio": 4.44,
+          "size": "10.1pt (13.5px)",
+          "weight": "normal",
+          "target": "button[onclick=\"meshDispatch()\"]",
+          "html": "<button class=\"btn-primary\" onclick=\"meshDispatch()\">▶ Dispatch</button>"
+        }
+      ]
+    },
+    {
+      "screen": "portal:history",
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "tags": [
+            "cat.color",
+            "wcag2aa",
+            "wcag143"
+          ],
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 53,
+          "targets": [
+            "#mode-btn-enterprise",
+            "#sidebar-review-badge",
+            ".history-card:nth-child(1) > .history-card-header > .history-card-left > .badge-testgen.history-badge",
+            ".dl-link[title=\"Download JSON\"][aria-label=\"Download JSON\"]",
+            ".history-card:nth-child(3) > .history-card-header > .history-card-left > .badge-testgen.history-badge",
+            ".history-card:nth-child(5) > .history-card-header > .history-card-left > .badge-testgen.history-badge"
+          ]
+        }
+      ],
+      "contrast": [
+        {
+          "fg": "#ffffff",
+          "bg": "#ea1b3d",
+          "ratio": 4.44,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "#mode-btn-enterprise",
+          "html": "<span class=\"mode-btn active\" id=\"mode-btn-enterprise\">Enterprise User</span>"
+        },
+        {
+          "fg": "#ffffff",
+          "bg": "#ea1b3d",
+          "ratio": 4.44,
+          "size": "7.5pt (10px)",
+          "weight": "bold",
+          "target": "#sidebar-review-badge",
+          "html": "<span class=\"review-nav-badge\" id=\"sidebar-review-badge\">16</span>"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#fff1f3",
+          "ratio": 4.05,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": ".history-card:nth-child(1) > .history-card-header > .history-card-left > .badge-testgen.history-badge",
+          "html": "<span class=\"history-badge badge-testgen\">Test Generation</span>"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#ffffff",
+          "ratio": 4.44,
+          "size": "9.4pt (12.5px)",
+          "weight": "normal",
+          "target": ".dl-link[title=\"Download JSON\"][aria-label=\"Download JSON\"]",
+          "html": "<a href=\"#\" data-dl=\"/download/3193dcea-acff-455c-b6da-2f76e4b079e7?format=json\" class=\"dl-link\" title=\"Download JSON\" aria-label=\"Download "
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#fff1f3",
+          "ratio": 4.05,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": ".history-card:nth-child(3) > .history-card-header > .history-card-left > .badge-testgen.history-badge",
+          "html": "<span class=\"history-badge badge-testgen\">automated_execution</span>"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#fff1f3",
+          "ratio": 4.05,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": ".history-card:nth-child(5) > .history-card-header > .history-card-left > .badge-testgen.history-badge",
+          "html": "<span class=\"history-badge badge-testgen\">Test Generation</span>"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#fff1f3",
+          "ratio": 4.05,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": ".history-card:nth-child(6) > .history-card-header > .history-card-left > .badge-testgen.history-badge",
+          "html": "<span class=\"history-badge badge-testgen\">Test Generation</span>"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#fff1f3",
+          "ratio": 4.05,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": ".history-card:nth-child(7) > .history-card-header > .history-card-left > .badge-testgen.history-badge",
+          "html": "<span class=\"history-badge badge-testgen\">Test Generation</span>"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#fff1f3",
+          "ratio": 4.05,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": ".history-card:nth-child(8) > .history-card-header > .history-card-left > .badge-testgen.history-badge",
+          "html": "<span class=\"history-badge badge-testgen\">Test Generation</span>"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#fff1f3",
+          "ratio": 4.05,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": ".history-card:nth-child(9) > .history-card-header > .history-card-left > .badge-testgen.history-badge",
+          "html": "<span class=\"history-badge badge-testgen\">Test Generation</span>"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#fff1f3",
+          "ratio": 4.05,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": ".history-card:nth-child(10) > .history-card-header > .history-card-left > .badge-testgen.history-badge",
+          "html": "<span class=\"history-badge badge-testgen\">Test Generation</span>"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#fff1f3",
+          "ratio": 4.05,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": ".history-card:nth-child(11) > .history-card-header > .history-card-left > .badge-testgen.history-badge",
+          "html": "<span class=\"history-badge badge-testgen\">Test Generation</span>"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#fff1f3",
+          "ratio": 4.05,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": ".history-card:nth-child(12) > .history-card-header > .history-card-left > .badge-testgen.history-badge",
+          "html": "<span class=\"history-badge badge-testgen\">Test Generation</span>"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#fff1f3",
+          "ratio": 4.05,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": ".history-card:nth-child(13) > .history-card-header > .history-card-left > .badge-testgen.history-badge",
+          "html": "<span class=\"history-badge badge-testgen\">Test Generation</span>"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#fff1f3",
+          "ratio": 4.05,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": ".history-card:nth-child(14) > .history-card-header > .history-card-left > .badge-testgen.history-badge",
+          "html": "<span class=\"history-badge badge-testgen\">Test Generation</span>"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#fff1f3",
+          "ratio": 4.05,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": ".history-card:nth-child(15) > .history-card-header > .history-card-left > .badge-testgen.history-badge",
+          "html": "<span class=\"history-badge badge-testgen\">Test Generation</span>"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#fff1f3",
+          "ratio": 4.05,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": ".history-card:nth-child(16) > .history-card-header > .history-card-left > .badge-testgen.history-badge",
+          "html": "<span class=\"history-badge badge-testgen\">Test Generation</span>"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#fff1f3",
+          "ratio": 4.05,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": ".history-card:nth-child(17) > .history-card-header > .history-card-left > .badge-testgen.history-badge",
+          "html": "<span class=\"history-badge badge-testgen\">Test Generation</span>"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#fff1f3",
+          "ratio": 4.05,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": ".history-card:nth-child(20) > .history-card-header > .history-card-left > .badge-testgen.history-badge",
+          "html": "<span class=\"history-badge badge-testgen\">Test Generation</span>"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#fff1f3",
+          "ratio": 4.05,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": ".history-card:nth-child(21) > .history-card-header > .history-card-left > .badge-testgen.history-badge",
+          "html": "<span class=\"history-badge badge-testgen\">Test Generation</span>"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#fff1f3",
+          "ratio": 4.05,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": ".history-card:nth-child(22) > .history-card-header > .history-card-left > .badge-testgen.history-badge",
+          "html": "<span class=\"history-badge badge-testgen\">Test Generation</span>"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#fff1f3",
+          "ratio": 4.05,
+          "size": "8.6pt (11.5px)",
+          "weight": "normal",
+          "target": ".history-card-failed.history-card:nth-child(24) > .history-card-header > .status-failed.history-status",
+          "html": "<span class=\"history-status status-failed\">Failed</span>"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#ffffff",
+          "ratio": 4.44,
+          "size": "9.4pt (12.5px)",
+          "weight": "normal",
+          "target": ".history-card-failed.history-card:nth-child(24) > .history-card-body > .history-error",
+          "html": "<div class=\"history-error\">❌ Failed: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'You have rea"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#fff1f3",
+          "ratio": 4.05,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": ".history-card:nth-child(25) > .history-card-header > .history-card-left > .badge-testgen.history-badge",
+          "html": "<span class=\"history-badge badge-testgen\">Test Generation</span>"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#fff1f3",
+          "ratio": 4.05,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": ".history-card:nth-child(26) > .history-card-header > .history-card-left > .badge-testgen.history-badge",
+          "html": "<span class=\"history-badge badge-testgen\">Test Generation</span>"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#fff1f3",
+          "ratio": 4.05,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": ".history-card:nth-child(27) > .history-card-header > .history-card-left > .badge-testgen.history-badge",
+          "html": "<span class=\"history-badge badge-testgen\">Test Generation</span>"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#fff1f3",
+          "ratio": 4.05,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": ".history-card:nth-child(29) > .history-card-header > .history-card-left > .badge-testgen.history-badge",
+          "html": "<span class=\"history-badge badge-testgen\">Test Generation</span>"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#fff1f3",
+          "ratio": 4.05,
+          "size": "8.6pt (11.5px)",
+          "weight": "normal",
+          "target": ".history-card-failed.history-card:nth-child(33) > .history-card-header > .status-failed.history-status",
+          "html": "<span class=\"history-status status-failed\">Failed</span>"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#ffffff",
+          "ratio": 4.44,
+          "size": "9.4pt (12.5px)",
+          "weight": "normal",
+          "target": ".history-card-failed.history-card:nth-child(33) > .history-card-body > .history-error",
+          "html": "<div class=\"history-error\">❌ Failed: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'You have rea"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#fff1f3",
+          "ratio": 4.05,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": ".history-card-failed.history-card:nth-child(34) > .history-card-header > .history-card-left > .badge-testgen.history-badge",
+          "html": "<span class=\"history-badge badge-testgen\">Test Generation</span>"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#fff1f3",
+          "ratio": 4.05,
+          "size": "8.6pt (11.5px)",
+          "weight": "normal",
+          "target": ".history-card-failed.history-card:nth-child(34) > .history-card-header > .status-failed.history-status",
+          "html": "<span class=\"history-status status-failed\">Failed</span>"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#ffffff",
+          "ratio": 4.44,
+          "size": "9.4pt (12.5px)",
+          "weight": "normal",
+          "target": ".history-card-failed.history-card:nth-child(34) > .history-card-body > .history-error",
+          "html": "<div class=\"history-error\">❌ The AI provider failed on every call for this document (outage, rate-limit, or billing issue) — retrying with a"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#fff1f3",
+          "ratio": 4.05,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": ".history-card-failed.history-card:nth-child(35) > .history-card-header > .history-card-left > .badge-testgen.history-badge",
+          "html": "<span class=\"history-badge badge-testgen\">Test Generation</span>"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#fff1f3",
+          "ratio": 4.05,
+          "size": "8.6pt (11.5px)",
+          "weight": "normal",
+          "target": ".history-card-failed.history-card:nth-child(35) > .history-card-header > .status-failed.history-status",
+          "html": "<span class=\"history-status status-failed\">Failed</span>"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#ffffff",
+          "ratio": 4.44,
+          "size": "9.4pt (12.5px)",
+          "weight": "normal",
+          "target": ".history-card-failed.history-card:nth-child(35) > .history-card-body > .history-error",
+          "html": "<div class=\"history-error\">❌ Failed: Error code: 401 - {'type': 'error', 'error': {'type': 'authentication_error', 'message': 'invalid x-api"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#fff1f3",
+          "ratio": 4.05,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": ".history-card-failed.history-card:nth-child(36) > .history-card-header > .history-card-left > .badge-testgen.history-badge",
+          "html": "<span class=\"history-badge badge-testgen\">Test Generation</span>"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#fff1f3",
+          "ratio": 4.05,
+          "size": "8.6pt (11.5px)",
+          "weight": "normal",
+          "target": ".history-card-failed.history-card:nth-child(36) > .history-card-header > .status-failed.history-status",
+          "html": "<span class=\"history-status status-failed\">Failed</span>"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#ffffff",
+          "ratio": 4.44,
+          "size": "9.4pt (12.5px)",
+          "weight": "normal",
+          "target": ".history-card-failed.history-card:nth-child(36) > .history-card-body > .history-error",
+          "html": "<div class=\"history-error\">❌ Failed: Error code: 401 - {'type': 'error', 'error': {'type': 'authentication_error', 'message': 'invalid x-api"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#fff1f3",
+          "ratio": 4.05,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": ".history-card:nth-child(37) > .history-card-header > .history-card-left > .badge-testgen.history-badge",
+          "html": "<span class=\"history-badge badge-testgen\">Test Generation</span>"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#fff1f3",
+          "ratio": 4.05,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": ".history-card-failed.history-card:nth-child(38) > .history-card-header > .history-card-left > .badge-testgen.history-badge",
+          "html": "<span class=\"history-badge badge-testgen\">Test Generation</span>"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#fff1f3",
+          "ratio": 4.05,
+          "size": "8.6pt (11.5px)",
+          "weight": "normal",
+          "target": ".history-card-failed.history-card:nth-child(38) > .history-card-header > .status-failed.history-status",
+          "html": "<span class=\"history-status status-failed\">Failed</span>"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#ffffff",
+          "ratio": 4.44,
+          "size": "9.4pt (12.5px)",
+          "weight": "normal",
+          "target": ".history-card-failed.history-card:nth-child(38) > .history-card-body > .history-error",
+          "html": "<div class=\"history-error\">"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#fff1f3",
+          "ratio": 4.05,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": ".history-card-failed.history-card:nth-child(39) > .history-card-header > .history-card-left > .badge-testgen.history-badge",
+          "html": "<span class=\"history-badge badge-testgen\">Test Generation</span>"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#fff1f3",
+          "ratio": 4.05,
+          "size": "8.6pt (11.5px)",
+          "weight": "normal",
+          "target": ".history-card-failed.history-card:nth-child(39) > .history-card-header > .status-failed.history-status",
+          "html": "<span class=\"history-status status-failed\">Failed</span>"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#ffffff",
+          "ratio": 4.44,
+          "size": "9.4pt (12.5px)",
+          "weight": "normal",
+          "target": ".history-card-failed.history-card:nth-child(39) > .history-card-body > .history-error",
+          "html": "<div class=\"history-error\">"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#fff1f3",
+          "ratio": 4.05,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": ".history-card-failed.history-card:nth-child(40) > .history-card-header > .history-card-left > .badge-testgen.history-badge",
+          "html": "<span class=\"history-badge badge-testgen\">Test Generation</span>"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#fff1f3",
+          "ratio": 4.05,
+          "size": "8.6pt (11.5px)",
+          "weight": "normal",
+          "target": ".history-card-failed.history-card:nth-child(40) > .history-card-header > .status-failed.history-status",
+          "html": "<span class=\"history-status status-failed\">Failed</span>"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#ffffff",
+          "ratio": 4.44,
+          "size": "9.4pt (12.5px)",
+          "weight": "normal",
+          "target": ".history-card-failed.history-card:nth-child(40) > .history-card-body > .history-error",
+          "html": "<div class=\"history-error\">"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#fff1f3",
+          "ratio": 4.05,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": ".history-card-failed.history-card:nth-child(41) > .history-card-header > .history-card-left > .badge-testgen.history-badge",
+          "html": "<span class=\"history-badge badge-testgen\">Test Generation</span>"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#fff1f3",
+          "ratio": 4.05,
+          "size": "8.6pt (11.5px)",
+          "weight": "normal",
+          "target": ".history-card-failed.history-card:nth-child(41) > .history-card-header > .status-failed.history-status",
+          "html": "<span class=\"history-status status-failed\">Failed</span>"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#ffffff",
+          "ratio": 4.44,
+          "size": "9.4pt (12.5px)",
+          "weight": "normal",
+          "target": ".history-card-failed.history-card:nth-child(41) > .history-card-body > .history-error",
+          "html": "<div class=\"history-error\">❌ Failed: Error code: 401 - {'error': {'message': 'Invalid API Key', 'type': 'invalid_request_error', 'code': 'in"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#fff1f3",
+          "ratio": 4.05,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": ".history-card:nth-child(42) > .history-card-header > .history-card-left > .badge-testgen.history-badge",
+          "html": "<span class=\"history-badge badge-testgen\">Test Generation</span>"
+        },
+        {
+          "fg": "#ea1b3d",
+          "bg": "#fff1f3",
+          "ratio": 4.05,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": ".history-card:nth-child(43) > .history-card-header > .history-card-left > .badge-testgen.history-badge",
+          "html": "<span class=\"history-badge badge-testgen\">Test Generation</span>"
+        }
+      ]
+    },
+    {
+      "screen": "portal:project-detail",
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "tags": [
+            "cat.color",
+            "wcag2aa",
+            "wcag143"
+          ],
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 3,
+          "targets": [
+            "#mode-btn-enterprise",
+            "#sidebar-review-badge",
+            "button[onclick=\"pdShowCreateForm()\"]"
+          ]
+        },
+        {
+          "id": "svg-img-alt",
+          "impact": "serious",
+          "tags": [
+            "cat.text-alternatives",
+            "wcag2a",
+            "wcag111"
+          ],
+          "help": "<svg> elements with an img role must have an alternative text",
+          "nodes": 2,
+          "targets": [
+            ".pd-dc.pd-clickable[onclick=\"pdShowTab('testmgmt')\"] > .pd-dc-body > .pd-donut-svg[width=\"148\"][height=\"148\"]",
+            ".pd-dc.pd-clickable[onclick=\"pdShowTab('integrations')\"] > .pd-dc-body > .pd-donut-svg[width=\"148\"][height=\"148\"]"
+          ]
+        }
+      ],
+      "contrast": [
+        {
+          "fg": "#ffffff",
+          "bg": "#ea1b3d",
+          "ratio": 4.44,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "#mode-btn-enterprise",
+          "html": "<span class=\"mode-btn active\" id=\"mode-btn-enterprise\">Enterprise User</span>"
+        },
+        {
+          "fg": "#ffffff",
+          "bg": "#ea1b3d",
+          "ratio": 4.44,
+          "size": "7.5pt (10px)",
+          "weight": "bold",
+          "target": "#sidebar-review-badge",
+          "html": "<span class=\"review-nav-badge\" id=\"sidebar-review-badge\">16</span>"
+        },
+        {
+          "fg": "#ffffff",
+          "bg": "#ea1b3d",
+          "ratio": 4.44,
+          "size": "10.1pt (13.5px)",
+          "weight": "normal",
+          "target": "button[onclick=\"pdShowCreateForm()\"]",
+          "html": "<button class=\"btn-primary\" onclick=\"pdShowCreateForm()\">+ New Project</button>"
+        }
+      ]
+    },
+    {
+      "screen": "portal:command-palette",
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "tags": [
+            "cat.color",
+            "wcag2aa",
+            "wcag143"
+          ],
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 3,
+          "targets": [
+            "#mode-btn-enterprise",
+            "#sidebar-review-badge",
+            "button[onclick=\"pdShowCreateForm()\"]"
+          ]
+        },
+        {
+          "id": "svg-img-alt",
+          "impact": "serious",
+          "tags": [
+            "cat.text-alternatives",
+            "wcag2a",
+            "wcag111"
+          ],
+          "help": "<svg> elements with an img role must have an alternative text",
+          "nodes": 2,
+          "targets": [
+            ".pd-dc.pd-clickable[onclick=\"pdShowTab('testmgmt')\"] > .pd-dc-body > .pd-donut-svg[width=\"148\"][height=\"148\"]",
+            ".pd-dc.pd-clickable[onclick=\"pdShowTab('integrations')\"] > .pd-dc-body > .pd-donut-svg[width=\"148\"][height=\"148\"]"
+          ]
+        }
+      ],
+      "contrast": [
+        {
+          "fg": "#ffffff",
+          "bg": "#ea1b3d",
+          "ratio": 4.44,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "#mode-btn-enterprise",
+          "html": "<span class=\"mode-btn active\" id=\"mode-btn-enterprise\">Enterprise User</span>"
+        },
+        {
+          "fg": "#ffffff",
+          "bg": "#ea1b3d",
+          "ratio": 4.44,
+          "size": "7.5pt (10px)",
+          "weight": "bold",
+          "target": "#sidebar-review-badge",
+          "html": "<span class=\"review-nav-badge\" id=\"sidebar-review-badge\">16</span>"
+        },
+        {
+          "fg": "#ffffff",
+          "bg": "#ea1b3d",
+          "ratio": 4.44,
+          "size": "10.1pt (13.5px)",
+          "weight": "normal",
+          "target": "button[onclick=\"pdShowCreateForm()\"]",
+          "html": "<button class=\"btn-primary\" onclick=\"pdShowCreateForm()\">+ New Project</button>"
+        }
+      ]
+    },
+    {
+      "screen": "portal:uiConfirm-dialog",
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "tags": [
+            "cat.color",
+            "wcag2aa",
+            "wcag143"
+          ],
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 4,
+          "targets": [
+            "#mode-btn-enterprise",
+            "#sidebar-review-badge",
+            "button[onclick=\"pdShowCreateForm()\"]",
+            "button[data-autofocus=\"\"]"
+          ]
+        },
+        {
+          "id": "svg-img-alt",
+          "impact": "serious",
+          "tags": [
+            "cat.text-alternatives",
+            "wcag2a",
+            "wcag111"
+          ],
+          "help": "<svg> elements with an img role must have an alternative text",
+          "nodes": 2,
+          "targets": [
+            ".pd-dc.pd-clickable[onclick=\"pdShowTab('testmgmt')\"] > .pd-dc-body > .pd-donut-svg[width=\"148\"][height=\"148\"]",
+            ".pd-dc.pd-clickable[onclick=\"pdShowTab('integrations')\"] > .pd-dc-body > .pd-donut-svg[width=\"148\"][height=\"148\"]"
+          ]
+        }
+      ],
+      "contrast": [
+        {
+          "fg": "#ffffff",
+          "bg": "#ea1b3d",
+          "ratio": 4.44,
+          "size": "9.0pt (12px)",
+          "weight": "normal",
+          "target": "#mode-btn-enterprise",
+          "html": "<span class=\"mode-btn active\" id=\"mode-btn-enterprise\">Enterprise User</span>"
+        },
+        {
+          "fg": "#ffffff",
+          "bg": "#ea1b3d",
+          "ratio": 4.44,
+          "size": "7.5pt (10px)",
+          "weight": "bold",
+          "target": "#sidebar-review-badge",
+          "html": "<span class=\"review-nav-badge\" id=\"sidebar-review-badge\">16</span>"
+        },
+        {
+          "fg": "#ffffff",
+          "bg": "#ea1b3d",
+          "ratio": 4.44,
+          "size": "10.1pt (13.5px)",
+          "weight": "normal",
+          "target": "button[onclick=\"pdShowCreateForm()\"]",
+          "html": "<button class=\"btn-primary\" onclick=\"pdShowCreateForm()\">+ New Project</button>"
+        },
+        {
+          "fg": "#ffffff",
+          "bg": "#ea1b3d",
+          "ratio": 4.44,
+          "size": "10.1pt (13.5px)",
+          "weight": "normal",
+          "target": "button[data-autofocus=\"\"]",
+          "html": "<button type=\"button\" class=\"btn-primary\" data-autofocus=\"\">Confirm</button>"
+        }
+      ]
+    },
+    {
+      "screen": "studio:overview",
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "tags": [
+            "cat.color",
+            "wcag2aa",
+            "wcag143"
+          ],
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 6,
+          "targets": [
+            ".st-rail-title",
+            ".st-rail-group:nth-child(3)",
+            ".st-rail-group:nth-child(6)",
+            ".st-rail-group:nth-child(13)",
+            ".st-rail-group:nth-child(17)",
+            ".primary"
+          ]
+        }
+      ],
+      "contrast": [
+        {
+          "fg": "#8f91a0",
+          "bg": "#2f2f39",
+          "ratio": 4.23,
+          "size": "7.9pt (10.5px)",
+          "weight": "normal",
+          "target": ".st-rail-title",
+          "html": "<div class=\"st-rail-title\">Automation Studio</div>"
+        },
+        {
+          "fg": "#7c7e8c",
+          "bg": "#2f2f39",
+          "ratio": 3.29,
+          "size": "7.5pt (10px)",
+          "weight": "normal",
+          "target": ".st-rail-group:nth-child(3)",
+          "html": "<div class=\"st-rail-group\">Plan</div>"
+        },
+        {
+          "fg": "#7c7e8c",
+          "bg": "#2f2f39",
+          "ratio": 3.29,
+          "size": "7.5pt (10px)",
+          "weight": "normal",
+          "target": ".st-rail-group:nth-child(6)",
+          "html": "<div class=\"st-rail-group\">Build</div>"
+        },
+        {
+          "fg": "#7c7e8c",
+          "bg": "#2f2f39",
+          "ratio": 3.29,
+          "size": "7.5pt (10px)",
+          "weight": "normal",
+          "target": ".st-rail-group:nth-child(13)",
+          "html": "<div class=\"st-rail-group\">Run</div>"
+        },
+        {
+          "fg": "#7c7e8c",
+          "bg": "#2f2f39",
+          "ratio": 3.29,
+          "size": "7.5pt (10px)",
+          "weight": "normal",
+          "target": ".st-rail-group:nth-child(17)",
+          "html": "<div class=\"st-rail-group\">Configure</div>"
+        },
+        {
+          "fg": "#ffffff",
+          "bg": "#ea1b3d",
+          "ratio": 4.44,
+          "size": "9.8pt (13px)",
+          "weight": "normal",
+          "target": ".primary",
+          "html": "<button type=\"button\" class=\"st-btn primary\" onclick=\"stGo('record')\"><span class=\"st-rec\"></span>Record</button>"
+        }
+      ]
+    },
+    {
+      "screen": "studio:discovery",
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "tags": [
+            "cat.color",
+            "wcag2aa",
+            "wcag143"
+          ],
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 6,
+          "targets": [
+            ".st-rail-title",
+            ".st-rail-group:nth-child(3)",
+            ".st-rail-group:nth-child(6)",
+            ".st-rail-group:nth-child(13)",
+            ".st-rail-group:nth-child(17)",
+            "button[onclick=\"stGo('record')\"]"
+          ]
+        },
+        {
+          "id": "select-name",
+          "impact": "critical",
+          "tags": [
+            "cat.forms",
+            "wcag2a",
+            "wcag412"
+          ],
+          "help": "Select element must have an accessible name",
+          "nodes": 1,
+          "targets": [
+            "#st-disc-mode"
+          ]
+        }
+      ],
+      "contrast": [
+        {
+          "fg": "#8f91a0",
+          "bg": "#2f2f39",
+          "ratio": 4.23,
+          "size": "7.9pt (10.5px)",
+          "weight": "normal",
+          "target": ".st-rail-title",
+          "html": "<div class=\"st-rail-title\">Automation Studio</div>"
+        },
+        {
+          "fg": "#7c7e8c",
+          "bg": "#2f2f39",
+          "ratio": 3.29,
+          "size": "7.5pt (10px)",
+          "weight": "normal",
+          "target": ".st-rail-group:nth-child(3)",
+          "html": "<div class=\"st-rail-group\">Plan</div>"
+        },
+        {
+          "fg": "#7c7e8c",
+          "bg": "#2f2f39",
+          "ratio": 3.29,
+          "size": "7.5pt (10px)",
+          "weight": "normal",
+          "target": ".st-rail-group:nth-child(6)",
+          "html": "<div class=\"st-rail-group\">Build</div>"
+        },
+        {
+          "fg": "#7c7e8c",
+          "bg": "#2f2f39",
+          "ratio": 3.29,
+          "size": "7.5pt (10px)",
+          "weight": "normal",
+          "target": ".st-rail-group:nth-child(13)",
+          "html": "<div class=\"st-rail-group\">Run</div>"
+        },
+        {
+          "fg": "#7c7e8c",
+          "bg": "#2f2f39",
+          "ratio": 3.29,
+          "size": "7.5pt (10px)",
+          "weight": "normal",
+          "target": ".st-rail-group:nth-child(17)",
+          "html": "<div class=\"st-rail-group\">Configure</div>"
+        },
+        {
+          "fg": "#ffffff",
+          "bg": "#ea1b3d",
+          "ratio": 4.44,
+          "size": "9.8pt (13px)",
+          "weight": "normal",
+          "target": "button[onclick=\"stGo('record')\"]",
+          "html": "<button type=\"button\" class=\"st-btn primary\" onclick=\"stGo('record')\"><span class=\"st-rec\"></span>Record</button>"
+        }
+      ]
+    },
+    {
+      "screen": "studio:record",
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "tags": [
+            "cat.color",
+            "wcag2aa",
+            "wcag143"
+          ],
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 6,
+          "targets": [
+            ".st-rail-title",
+            ".st-rail-group:nth-child(3)",
+            ".st-rail-group:nth-child(6)",
+            ".st-rail-group:nth-child(13)",
+            ".st-rail-group:nth-child(17)",
+            ".primary"
+          ]
+        }
+      ],
+      "contrast": [
+        {
+          "fg": "#8f91a0",
+          "bg": "#2f2f39",
+          "ratio": 4.23,
+          "size": "7.9pt (10.5px)",
+          "weight": "normal",
+          "target": ".st-rail-title",
+          "html": "<div class=\"st-rail-title\">Automation Studio</div>"
+        },
+        {
+          "fg": "#7c7e8c",
+          "bg": "#2f2f39",
+          "ratio": 3.29,
+          "size": "7.5pt (10px)",
+          "weight": "normal",
+          "target": ".st-rail-group:nth-child(3)",
+          "html": "<div class=\"st-rail-group\">Plan</div>"
+        },
+        {
+          "fg": "#7c7e8c",
+          "bg": "#2f2f39",
+          "ratio": 3.29,
+          "size": "7.5pt (10px)",
+          "weight": "normal",
+          "target": ".st-rail-group:nth-child(6)",
+          "html": "<div class=\"st-rail-group\">Build</div>"
+        },
+        {
+          "fg": "#7c7e8c",
+          "bg": "#2f2f39",
+          "ratio": 3.29,
+          "size": "7.5pt (10px)",
+          "weight": "normal",
+          "target": ".st-rail-group:nth-child(13)",
+          "html": "<div class=\"st-rail-group\">Run</div>"
+        },
+        {
+          "fg": "#7c7e8c",
+          "bg": "#2f2f39",
+          "ratio": 3.29,
+          "size": "7.5pt (10px)",
+          "weight": "normal",
+          "target": ".st-rail-group:nth-child(17)",
+          "html": "<div class=\"st-rail-group\">Configure</div>"
+        },
+        {
+          "fg": "#ffffff",
+          "bg": "#ea1b3d",
+          "ratio": 4.44,
+          "size": "9.8pt (13px)",
+          "weight": "normal",
+          "target": ".primary",
+          "html": "<button type=\"button\" class=\"st-btn primary\" onclick=\"stGo('record')\"><span class=\"st-rec\"></span>Record</button>"
+        }
+      ]
+    },
+    {
+      "screen": "studio:tests",
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "tags": [
+            "cat.color",
+            "wcag2aa",
+            "wcag143"
+          ],
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 6,
+          "targets": [
+            ".st-rail-title",
+            ".st-rail-group:nth-child(3)",
+            ".st-rail-group:nth-child(6)",
+            ".st-rail-group:nth-child(13)",
+            ".st-rail-group:nth-child(17)",
+            ".primary"
+          ]
+        }
+      ],
+      "contrast": [
+        {
+          "fg": "#8f91a0",
+          "bg": "#2f2f39",
+          "ratio": 4.23,
+          "size": "7.9pt (10.5px)",
+          "weight": "normal",
+          "target": ".st-rail-title",
+          "html": "<div class=\"st-rail-title\">Automation Studio</div>"
+        },
+        {
+          "fg": "#7c7e8c",
+          "bg": "#2f2f39",
+          "ratio": 3.29,
+          "size": "7.5pt (10px)",
+          "weight": "normal",
+          "target": ".st-rail-group:nth-child(3)",
+          "html": "<div class=\"st-rail-group\">Plan</div>"
+        },
+        {
+          "fg": "#7c7e8c",
+          "bg": "#2f2f39",
+          "ratio": 3.29,
+          "size": "7.5pt (10px)",
+          "weight": "normal",
+          "target": ".st-rail-group:nth-child(6)",
+          "html": "<div class=\"st-rail-group\">Build</div>"
+        },
+        {
+          "fg": "#7c7e8c",
+          "bg": "#2f2f39",
+          "ratio": 3.29,
+          "size": "7.5pt (10px)",
+          "weight": "normal",
+          "target": ".st-rail-group:nth-child(13)",
+          "html": "<div class=\"st-rail-group\">Run</div>"
+        },
+        {
+          "fg": "#7c7e8c",
+          "bg": "#2f2f39",
+          "ratio": 3.29,
+          "size": "7.5pt (10px)",
+          "weight": "normal",
+          "target": ".st-rail-group:nth-child(17)",
+          "html": "<div class=\"st-rail-group\">Configure</div>"
+        },
+        {
+          "fg": "#ffffff",
+          "bg": "#ea1b3d",
+          "ratio": 4.44,
+          "size": "9.8pt (13px)",
+          "weight": "normal",
+          "target": ".primary",
+          "html": "<button type=\"button\" class=\"st-btn primary\" onclick=\"stGo('record')\"><span class=\"st-rec\"></span>Record</button>"
+        }
+      ]
+    },
+    {
+      "screen": "studio:components",
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "tags": [
+            "cat.color",
+            "wcag2aa",
+            "wcag143"
+          ],
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 6,
+          "targets": [
+            ".st-rail-title",
+            ".st-rail-group:nth-child(3)",
+            ".st-rail-group:nth-child(6)",
+            ".st-rail-group:nth-child(13)",
+            ".st-rail-group:nth-child(17)",
+            ".primary"
+          ]
+        }
+      ],
+      "contrast": [
+        {
+          "fg": "#8f91a0",
+          "bg": "#2f2f39",
+          "ratio": 4.23,
+          "size": "7.9pt (10.5px)",
+          "weight": "normal",
+          "target": ".st-rail-title",
+          "html": "<div class=\"st-rail-title\">Automation Studio</div>"
+        },
+        {
+          "fg": "#7c7e8c",
+          "bg": "#2f2f39",
+          "ratio": 3.29,
+          "size": "7.5pt (10px)",
+          "weight": "normal",
+          "target": ".st-rail-group:nth-child(3)",
+          "html": "<div class=\"st-rail-group\">Plan</div>"
+        },
+        {
+          "fg": "#7c7e8c",
+          "bg": "#2f2f39",
+          "ratio": 3.29,
+          "size": "7.5pt (10px)",
+          "weight": "normal",
+          "target": ".st-rail-group:nth-child(6)",
+          "html": "<div class=\"st-rail-group\">Build</div>"
+        },
+        {
+          "fg": "#7c7e8c",
+          "bg": "#2f2f39",
+          "ratio": 3.29,
+          "size": "7.5pt (10px)",
+          "weight": "normal",
+          "target": ".st-rail-group:nth-child(13)",
+          "html": "<div class=\"st-rail-group\">Run</div>"
+        },
+        {
+          "fg": "#7c7e8c",
+          "bg": "#2f2f39",
+          "ratio": 3.29,
+          "size": "7.5pt (10px)",
+          "weight": "normal",
+          "target": ".st-rail-group:nth-child(17)",
+          "html": "<div class=\"st-rail-group\">Configure</div>"
+        },
+        {
+          "fg": "#ffffff",
+          "bg": "#ea1b3d",
+          "ratio": 4.44,
+          "size": "9.8pt (13px)",
+          "weight": "normal",
+          "target": ".primary",
+          "html": "<button type=\"button\" class=\"st-btn primary\" onclick=\"stGo('record')\"><span class=\"st-rec\"></span>Record</button>"
+        }
+      ]
+    },
+    {
+      "screen": "studio:objects",
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "tags": [
+            "cat.color",
+            "wcag2aa",
+            "wcag143"
+          ],
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 6,
+          "targets": [
+            ".st-rail-title",
+            ".st-rail-group:nth-child(3)",
+            ".st-rail-group:nth-child(6)",
+            ".st-rail-group:nth-child(13)",
+            ".st-rail-group:nth-child(17)",
+            ".primary"
+          ]
+        }
+      ],
+      "contrast": [
+        {
+          "fg": "#8f91a0",
+          "bg": "#2f2f39",
+          "ratio": 4.23,
+          "size": "7.9pt (10.5px)",
+          "weight": "normal",
+          "target": ".st-rail-title",
+          "html": "<div class=\"st-rail-title\">Automation Studio</div>"
+        },
+        {
+          "fg": "#7c7e8c",
+          "bg": "#2f2f39",
+          "ratio": 3.29,
+          "size": "7.5pt (10px)",
+          "weight": "normal",
+          "target": ".st-rail-group:nth-child(3)",
+          "html": "<div class=\"st-rail-group\">Plan</div>"
+        },
+        {
+          "fg": "#7c7e8c",
+          "bg": "#2f2f39",
+          "ratio": 3.29,
+          "size": "7.5pt (10px)",
+          "weight": "normal",
+          "target": ".st-rail-group:nth-child(6)",
+          "html": "<div class=\"st-rail-group\">Build</div>"
+        },
+        {
+          "fg": "#7c7e8c",
+          "bg": "#2f2f39",
+          "ratio": 3.29,
+          "size": "7.5pt (10px)",
+          "weight": "normal",
+          "target": ".st-rail-group:nth-child(13)",
+          "html": "<div class=\"st-rail-group\">Run</div>"
+        },
+        {
+          "fg": "#7c7e8c",
+          "bg": "#2f2f39",
+          "ratio": 3.29,
+          "size": "7.5pt (10px)",
+          "weight": "normal",
+          "target": ".st-rail-group:nth-child(17)",
+          "html": "<div class=\"st-rail-group\">Configure</div>"
+        },
+        {
+          "fg": "#ffffff",
+          "bg": "#ea1b3d",
+          "ratio": 4.44,
+          "size": "9.8pt (13px)",
+          "weight": "normal",
+          "target": ".primary",
+          "html": "<button type=\"button\" class=\"st-btn primary\" onclick=\"stGo('record')\"><span class=\"st-rec\"></span>Record</button>"
+        }
+      ]
+    },
+    {
+      "screen": "studio:data",
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "tags": [
+            "cat.color",
+            "wcag2aa",
+            "wcag143"
+          ],
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 6,
+          "targets": [
+            ".st-rail-title",
+            ".st-rail-group:nth-child(3)",
+            ".st-rail-group:nth-child(6)",
+            ".st-rail-group:nth-child(13)",
+            ".st-rail-group:nth-child(17)",
+            ".primary"
+          ]
+        }
+      ],
+      "contrast": [
+        {
+          "fg": "#8f91a0",
+          "bg": "#2f2f39",
+          "ratio": 4.23,
+          "size": "7.9pt (10.5px)",
+          "weight": "normal",
+          "target": ".st-rail-title",
+          "html": "<div class=\"st-rail-title\">Automation Studio</div>"
+        },
+        {
+          "fg": "#7c7e8c",
+          "bg": "#2f2f39",
+          "ratio": 3.29,
+          "size": "7.5pt (10px)",
+          "weight": "normal",
+          "target": ".st-rail-group:nth-child(3)",
+          "html": "<div class=\"st-rail-group\">Plan</div>"
+        },
+        {
+          "fg": "#7c7e8c",
+          "bg": "#2f2f39",
+          "ratio": 3.29,
+          "size": "7.5pt (10px)",
+          "weight": "normal",
+          "target": ".st-rail-group:nth-child(6)",
+          "html": "<div class=\"st-rail-group\">Build</div>"
+        },
+        {
+          "fg": "#7c7e8c",
+          "bg": "#2f2f39",
+          "ratio": 3.29,
+          "size": "7.5pt (10px)",
+          "weight": "normal",
+          "target": ".st-rail-group:nth-child(13)",
+          "html": "<div class=\"st-rail-group\">Run</div>"
+        },
+        {
+          "fg": "#7c7e8c",
+          "bg": "#2f2f39",
+          "ratio": 3.29,
+          "size": "7.5pt (10px)",
+          "weight": "normal",
+          "target": ".st-rail-group:nth-child(17)",
+          "html": "<div class=\"st-rail-group\">Configure</div>"
+        },
+        {
+          "fg": "#ffffff",
+          "bg": "#ea1b3d",
+          "ratio": 4.44,
+          "size": "9.8pt (13px)",
+          "weight": "normal",
+          "target": ".primary",
+          "html": "<button type=\"button\" class=\"st-btn primary\" onclick=\"stGo('record')\"><span class=\"st-rec\"></span>Record</button>"
+        }
+      ]
+    },
+    {
+      "screen": "studio:suites",
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "tags": [
+            "cat.color",
+            "wcag2aa",
+            "wcag143"
+          ],
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 6,
+          "targets": [
+            ".st-rail-title",
+            ".st-rail-group:nth-child(3)",
+            ".st-rail-group:nth-child(6)",
+            ".st-rail-group:nth-child(13)",
+            ".st-rail-group:nth-child(17)",
+            ".primary"
+          ]
+        }
+      ],
+      "contrast": [
+        {
+          "fg": "#8f91a0",
+          "bg": "#2f2f39",
+          "ratio": 4.23,
+          "size": "7.9pt (10.5px)",
+          "weight": "normal",
+          "target": ".st-rail-title",
+          "html": "<div class=\"st-rail-title\">Automation Studio</div>"
+        },
+        {
+          "fg": "#7c7e8c",
+          "bg": "#2f2f39",
+          "ratio": 3.29,
+          "size": "7.5pt (10px)",
+          "weight": "normal",
+          "target": ".st-rail-group:nth-child(3)",
+          "html": "<div class=\"st-rail-group\">Plan</div>"
+        },
+        {
+          "fg": "#7c7e8c",
+          "bg": "#2f2f39",
+          "ratio": 3.29,
+          "size": "7.5pt (10px)",
+          "weight": "normal",
+          "target": ".st-rail-group:nth-child(6)",
+          "html": "<div class=\"st-rail-group\">Build</div>"
+        },
+        {
+          "fg": "#7c7e8c",
+          "bg": "#2f2f39",
+          "ratio": 3.29,
+          "size": "7.5pt (10px)",
+          "weight": "normal",
+          "target": ".st-rail-group:nth-child(13)",
+          "html": "<div class=\"st-rail-group\">Run</div>"
+        },
+        {
+          "fg": "#7c7e8c",
+          "bg": "#2f2f39",
+          "ratio": 3.29,
+          "size": "7.5pt (10px)",
+          "weight": "normal",
+          "target": ".st-rail-group:nth-child(17)",
+          "html": "<div class=\"st-rail-group\">Configure</div>"
+        },
+        {
+          "fg": "#ffffff",
+          "bg": "#ea1b3d",
+          "ratio": 4.44,
+          "size": "9.8pt (13px)",
+          "weight": "normal",
+          "target": ".primary",
+          "html": "<button type=\"button\" class=\"st-btn primary\" onclick=\"stGo('record')\"><span class=\"st-rec\"></span>Record</button>"
+        }
+      ]
+    },
+    {
+      "screen": "studio:runs",
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "tags": [
+            "cat.color",
+            "wcag2aa",
+            "wcag143"
+          ],
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 6,
+          "targets": [
+            ".st-rail-title",
+            ".st-rail-group:nth-child(3)",
+            ".st-rail-group:nth-child(6)",
+            ".st-rail-group:nth-child(13)",
+            ".st-rail-group:nth-child(17)",
+            ".primary"
+          ]
+        }
+      ],
+      "contrast": [
+        {
+          "fg": "#8f91a0",
+          "bg": "#2f2f39",
+          "ratio": 4.23,
+          "size": "7.9pt (10.5px)",
+          "weight": "normal",
+          "target": ".st-rail-title",
+          "html": "<div class=\"st-rail-title\">Automation Studio</div>"
+        },
+        {
+          "fg": "#7c7e8c",
+          "bg": "#2f2f39",
+          "ratio": 3.29,
+          "size": "7.5pt (10px)",
+          "weight": "normal",
+          "target": ".st-rail-group:nth-child(3)",
+          "html": "<div class=\"st-rail-group\">Plan</div>"
+        },
+        {
+          "fg": "#7c7e8c",
+          "bg": "#2f2f39",
+          "ratio": 3.29,
+          "size": "7.5pt (10px)",
+          "weight": "normal",
+          "target": ".st-rail-group:nth-child(6)",
+          "html": "<div class=\"st-rail-group\">Build</div>"
+        },
+        {
+          "fg": "#7c7e8c",
+          "bg": "#2f2f39",
+          "ratio": 3.29,
+          "size": "7.5pt (10px)",
+          "weight": "normal",
+          "target": ".st-rail-group:nth-child(13)",
+          "html": "<div class=\"st-rail-group\">Run</div>"
+        },
+        {
+          "fg": "#7c7e8c",
+          "bg": "#2f2f39",
+          "ratio": 3.29,
+          "size": "7.5pt (10px)",
+          "weight": "normal",
+          "target": ".st-rail-group:nth-child(17)",
+          "html": "<div class=\"st-rail-group\">Configure</div>"
+        },
+        {
+          "fg": "#ffffff",
+          "bg": "#ea1b3d",
+          "ratio": 4.44,
+          "size": "9.8pt (13px)",
+          "weight": "normal",
+          "target": ".primary",
+          "html": "<button type=\"button\" class=\"st-btn primary\" onclick=\"stGo('record')\"><span class=\"st-rec\"></span>Record</button>"
+        }
+      ]
+    },
+    {
+      "screen": "studio:reports",
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "tags": [
+            "cat.color",
+            "wcag2aa",
+            "wcag143"
+          ],
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 6,
+          "targets": [
+            ".st-rail-title",
+            ".st-rail-group:nth-child(3)",
+            ".st-rail-group:nth-child(6)",
+            ".st-rail-group:nth-child(13)",
+            ".st-rail-group:nth-child(17)",
+            ".primary"
+          ]
+        },
+        {
+          "id": "select-name",
+          "impact": "critical",
+          "tags": [
+            "cat.forms",
+            "wcag2a",
+            "wcag412"
+          ],
+          "help": "Select element must have an accessible name",
+          "nodes": 1,
+          "targets": [
+            "#im-obj"
+          ]
+        }
+      ],
+      "contrast": [
+        {
+          "fg": "#8f91a0",
+          "bg": "#2f2f39",
+          "ratio": 4.23,
+          "size": "7.9pt (10.5px)",
+          "weight": "normal",
+          "target": ".st-rail-title",
+          "html": "<div class=\"st-rail-title\">Automation Studio</div>"
+        },
+        {
+          "fg": "#7c7e8c",
+          "bg": "#2f2f39",
+          "ratio": 3.29,
+          "size": "7.5pt (10px)",
+          "weight": "normal",
+          "target": ".st-rail-group:nth-child(3)",
+          "html": "<div class=\"st-rail-group\">Plan</div>"
+        },
+        {
+          "fg": "#7c7e8c",
+          "bg": "#2f2f39",
+          "ratio": 3.29,
+          "size": "7.5pt (10px)",
+          "weight": "normal",
+          "target": ".st-rail-group:nth-child(6)",
+          "html": "<div class=\"st-rail-group\">Build</div>"
+        },
+        {
+          "fg": "#7c7e8c",
+          "bg": "#2f2f39",
+          "ratio": 3.29,
+          "size": "7.5pt (10px)",
+          "weight": "normal",
+          "target": ".st-rail-group:nth-child(13)",
+          "html": "<div class=\"st-rail-group\">Run</div>"
+        },
+        {
+          "fg": "#7c7e8c",
+          "bg": "#2f2f39",
+          "ratio": 3.29,
+          "size": "7.5pt (10px)",
+          "weight": "normal",
+          "target": ".st-rail-group:nth-child(17)",
+          "html": "<div class=\"st-rail-group\">Configure</div>"
+        },
+        {
+          "fg": "#ffffff",
+          "bg": "#ea1b3d",
+          "ratio": 4.44,
+          "size": "9.8pt (13px)",
+          "weight": "normal",
+          "target": ".primary",
+          "html": "<button type=\"button\" class=\"st-btn primary\" onclick=\"stGo('record')\"><span class=\"st-rec\"></span>Record</button>"
+        }
+      ]
+    },
+    {
+      "screen": "studio:environments",
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "tags": [
+            "cat.color",
+            "wcag2aa",
+            "wcag143"
+          ],
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 6,
+          "targets": [
+            ".st-rail-title",
+            ".st-rail-group:nth-child(3)",
+            ".st-rail-group:nth-child(6)",
+            ".st-rail-group:nth-child(13)",
+            ".st-rail-group:nth-child(17)",
+            ".primary"
+          ]
+        }
+      ],
+      "contrast": [
+        {
+          "fg": "#8f91a0",
+          "bg": "#2f2f39",
+          "ratio": 4.23,
+          "size": "7.9pt (10.5px)",
+          "weight": "normal",
+          "target": ".st-rail-title",
+          "html": "<div class=\"st-rail-title\">Automation Studio</div>"
+        },
+        {
+          "fg": "#7c7e8c",
+          "bg": "#2f2f39",
+          "ratio": 3.29,
+          "size": "7.5pt (10px)",
+          "weight": "normal",
+          "target": ".st-rail-group:nth-child(3)",
+          "html": "<div class=\"st-rail-group\">Plan</div>"
+        },
+        {
+          "fg": "#7c7e8c",
+          "bg": "#2f2f39",
+          "ratio": 3.29,
+          "size": "7.5pt (10px)",
+          "weight": "normal",
+          "target": ".st-rail-group:nth-child(6)",
+          "html": "<div class=\"st-rail-group\">Build</div>"
+        },
+        {
+          "fg": "#7c7e8c",
+          "bg": "#2f2f39",
+          "ratio": 3.29,
+          "size": "7.5pt (10px)",
+          "weight": "normal",
+          "target": ".st-rail-group:nth-child(13)",
+          "html": "<div class=\"st-rail-group\">Run</div>"
+        },
+        {
+          "fg": "#7c7e8c",
+          "bg": "#2f2f39",
+          "ratio": 3.29,
+          "size": "7.5pt (10px)",
+          "weight": "normal",
+          "target": ".st-rail-group:nth-child(17)",
+          "html": "<div class=\"st-rail-group\">Configure</div>"
+        },
+        {
+          "fg": "#ffffff",
+          "bg": "#ea1b3d",
+          "ratio": 4.44,
+          "size": "9.8pt (13px)",
+          "weight": "normal",
+          "target": ".primary",
+          "html": "<button type=\"button\" class=\"st-btn primary\" onclick=\"stGo('record')\"><span class=\"st-rec\"></span>Record</button>"
+        }
+      ]
+    },
+    {
+      "screen": "studio:governance",
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "tags": [
+            "cat.color",
+            "wcag2aa",
+            "wcag143"
+          ],
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 6,
+          "targets": [
+            ".st-rail-title",
+            ".st-rail-group:nth-child(3)",
+            ".st-rail-group:nth-child(6)",
+            ".st-rail-group:nth-child(13)",
+            ".st-rail-group:nth-child(17)",
+            ".primary"
+          ]
+        }
+      ],
+      "contrast": [
+        {
+          "fg": "#8f91a0",
+          "bg": "#2f2f39",
+          "ratio": 4.23,
+          "size": "7.9pt (10.5px)",
+          "weight": "normal",
+          "target": ".st-rail-title",
+          "html": "<div class=\"st-rail-title\">Automation Studio</div>"
+        },
+        {
+          "fg": "#7c7e8c",
+          "bg": "#2f2f39",
+          "ratio": 3.29,
+          "size": "7.5pt (10px)",
+          "weight": "normal",
+          "target": ".st-rail-group:nth-child(3)",
+          "html": "<div class=\"st-rail-group\">Plan</div>"
+        },
+        {
+          "fg": "#7c7e8c",
+          "bg": "#2f2f39",
+          "ratio": 3.29,
+          "size": "7.5pt (10px)",
+          "weight": "normal",
+          "target": ".st-rail-group:nth-child(6)",
+          "html": "<div class=\"st-rail-group\">Build</div>"
+        },
+        {
+          "fg": "#7c7e8c",
+          "bg": "#2f2f39",
+          "ratio": 3.29,
+          "size": "7.5pt (10px)",
+          "weight": "normal",
+          "target": ".st-rail-group:nth-child(13)",
+          "html": "<div class=\"st-rail-group\">Run</div>"
+        },
+        {
+          "fg": "#7c7e8c",
+          "bg": "#2f2f39",
+          "ratio": 3.29,
+          "size": "7.5pt (10px)",
+          "weight": "normal",
+          "target": ".st-rail-group:nth-child(17)",
+          "html": "<div class=\"st-rail-group\">Configure</div>"
+        },
+        {
+          "fg": "#ffffff",
+          "bg": "#ea1b3d",
+          "ratio": 4.44,
+          "size": "9.8pt (13px)",
+          "weight": "normal",
+          "target": ".primary",
+          "html": "<button type=\"button\" class=\"st-btn primary\" onclick=\"stGo('record')\"><span class=\"st-rec\"></span>Record</button>"
+        }
+      ]
+    },
+    {
+      "screen": "studio:modal-new-test",
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "tags": [
+            "cat.color",
+            "wcag2aa",
+            "wcag143"
+          ],
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 7,
+          "targets": [
+            ".st-rail-title",
+            ".st-rail-group:nth-child(3)",
+            ".st-rail-group:nth-child(6)",
+            ".st-rail-group:nth-child(13)",
+            ".st-rail-group:nth-child(17)",
+            "button[onclick=\"stGo('record')\"]"
+          ]
+        }
+      ],
+      "contrast": [
+        {
+          "fg": "#8f91a0",
+          "bg": "#2f2f39",
+          "ratio": 4.23,
+          "size": "7.9pt (10.5px)",
+          "weight": "normal",
+          "target": ".st-rail-title",
+          "html": "<div class=\"st-rail-title\">Automation Studio</div>"
+        },
+        {
+          "fg": "#7c7e8c",
+          "bg": "#2f2f39",
+          "ratio": 3.29,
+          "size": "7.5pt (10px)",
+          "weight": "normal",
+          "target": ".st-rail-group:nth-child(3)",
+          "html": "<div class=\"st-rail-group\">Plan</div>"
+        },
+        {
+          "fg": "#7c7e8c",
+          "bg": "#2f2f39",
+          "ratio": 3.29,
+          "size": "7.5pt (10px)",
+          "weight": "normal",
+          "target": ".st-rail-group:nth-child(6)",
+          "html": "<div class=\"st-rail-group\">Build</div>"
+        },
+        {
+          "fg": "#7c7e8c",
+          "bg": "#2f2f39",
+          "ratio": 3.29,
+          "size": "7.5pt (10px)",
+          "weight": "normal",
+          "target": ".st-rail-group:nth-child(13)",
+          "html": "<div class=\"st-rail-group\">Run</div>"
+        },
+        {
+          "fg": "#7c7e8c",
+          "bg": "#2f2f39",
+          "ratio": 3.29,
+          "size": "7.5pt (10px)",
+          "weight": "normal",
+          "target": ".st-rail-group:nth-child(17)",
+          "html": "<div class=\"st-rail-group\">Configure</div>"
+        },
+        {
+          "fg": "#ffffff",
+          "bg": "#ea1b3d",
+          "ratio": 4.44,
+          "size": "9.8pt (13px)",
+          "weight": "normal",
+          "target": "button[onclick=\"stGo('record')\"]",
+          "html": "<button type=\"button\" class=\"st-btn primary\" onclick=\"stGo('record')\"><span class=\"st-rec\"></span>Record</button>"
+        },
+        {
+          "fg": "#ffffff",
+          "bg": "#ea1b3d",
+          "ratio": 4.44,
+          "size": "9.8pt (13px)",
+          "weight": "normal",
+          "target": "button[onclick=\"stCreateTest(\\\"test\\\")\"]",
+          "html": "<button class=\"st-btn primary\" onclick=\"stCreateTest(&quot;test&quot;)\">Create</button>"
+        }
+      ]
+    },
+    {
+      "screen": "studio:builder-canvas",
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "tags": [
+            "cat.color",
+            "wcag2aa",
+            "wcag143"
+          ],
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 14,
+          "targets": [
+            ".st-rail-title",
+            ".st-rail-group:nth-child(3)",
+            ".st-rail-group:nth-child(6)",
+            ".st-rail-group:nth-child(13)",
+            ".st-rail-group:nth-child(17)",
+            "button[onclick=\"stGo('record')\"]"
+          ]
+        }
+      ],
+      "contrast": [
+        {
+          "fg": "#8f91a0",
+          "bg": "#2f2f39",
+          "ratio": 4.23,
+          "size": "7.9pt (10.5px)",
+          "weight": "normal",
+          "target": ".st-rail-title",
+          "html": "<div class=\"st-rail-title\">Automation Studio</div>"
+        },
+        {
+          "fg": "#7c7e8c",
+          "bg": "#2f2f39",
+          "ratio": 3.29,
+          "size": "7.5pt (10px)",
+          "weight": "normal",
+          "target": ".st-rail-group:nth-child(3)",
+          "html": "<div class=\"st-rail-group\">Plan</div>"
+        },
+        {
+          "fg": "#7c7e8c",
+          "bg": "#2f2f39",
+          "ratio": 3.29,
+          "size": "7.5pt (10px)",
+          "weight": "normal",
+          "target": ".st-rail-group:nth-child(6)",
+          "html": "<div class=\"st-rail-group\">Build</div>"
+        },
+        {
+          "fg": "#7c7e8c",
+          "bg": "#2f2f39",
+          "ratio": 3.29,
+          "size": "7.5pt (10px)",
+          "weight": "normal",
+          "target": ".st-rail-group:nth-child(13)",
+          "html": "<div class=\"st-rail-group\">Run</div>"
+        },
+        {
+          "fg": "#7c7e8c",
+          "bg": "#2f2f39",
+          "ratio": 3.29,
+          "size": "7.5pt (10px)",
+          "weight": "normal",
+          "target": ".st-rail-group:nth-child(17)",
+          "html": "<div class=\"st-rail-group\">Configure</div>"
+        },
+        {
+          "fg": "#ffffff",
+          "bg": "#ea1b3d",
+          "ratio": 4.44,
+          "size": "9.8pt (13px)",
+          "weight": "normal",
+          "target": "button[onclick=\"stGo('record')\"]",
+          "html": "<button type=\"button\" class=\"st-btn primary\" onclick=\"stGo('record')\"><span class=\"st-rec\"></span>Record</button>"
+        },
+        {
+          "fg": "#ffffff",
+          "bg": "#ea1b3d",
+          "ratio": 4.44,
+          "size": "9.8pt (13px)",
+          "weight": "normal",
+          "target": "button[onclick=\"fbRunDialog()\"]",
+          "html": "<button class=\"st-btn primary\" onclick=\"fbRunDialog()\">▶ Run</button>"
+        },
+        {
+          "fg": "#8a8e99",
+          "bg": "#f9fafb",
+          "ratio": 3.13,
+          "size": "7.9pt (10.5px)",
+          "weight": "normal",
+          "target": "details[open=\"\"]:nth-child(3) > summary",
+          "html": "<summary>Navigation</summary>"
+        },
+        {
+          "fg": "#8a8e99",
+          "bg": "#f9fafb",
+          "ratio": 3.13,
+          "size": "7.9pt (10.5px)",
+          "weight": "normal",
+          "target": "details[open=\"\"]:nth-child(4) > summary",
+          "html": "<summary>Enter data</summary>"
+        },
+        {
+          "fg": "#8a8e99",
+          "bg": "#f9fafb",
+          "ratio": 3.13,
+          "size": "7.9pt (10.5px)",
+          "weight": "normal",
+          "target": "details[open=\"\"]:nth-child(5) > summary",
+          "html": "<summary>Verify</summary>"
+        },
+        {
+          "fg": "#8a8e99",
+          "bg": "#ffffff",
+          "ratio": 3.27,
+          "size": "8.3pt (11px)",
+          "weight": "normal",
+          "target": "h5:nth-child(4)",
+          "html": "<h5>Parameters</h5>"
+        },
+        {
+          "fg": "#8a8e99",
+          "bg": "#ffffff",
+          "ratio": 3.27,
+          "size": "8.3pt (11px)",
+          "weight": "normal",
+          "target": "h5:nth-child(7)",
+          "html": "<h5>In suites</h5>"
+        },
+        {
+          "fg": "#8a8e99",
+          "bg": "#ffffff",
+          "ratio": 3.27,
+          "size": "8.3pt (11px)",
+          "weight": "normal",
+          "target": "h5:nth-child(9)",
+          "html": "<h5>Recent runs</h5>"
+        },
+        {
+          "fg": "#8a8e99",
+          "bg": "#ffffff",
+          "ratio": 3.27,
+          "size": "8.3pt (11px)",
+          "weight": "normal",
+          "target": "h5:nth-child(11)",
+          "html": "<h5>Application</h5>"
+        }
+      ]
+    },
+    {
+      "screen": "studio:builder-inspector",
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "tags": [
+            "cat.color",
+            "wcag2aa",
+            "wcag143"
+          ],
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 10,
+          "targets": [
+            ".st-rail-title",
+            ".st-rail-group:nth-child(3)",
+            ".st-rail-group:nth-child(6)",
+            ".st-rail-group:nth-child(13)",
+            ".st-rail-group:nth-child(17)",
+            "button[onclick=\"stGo('record')\"]"
+          ]
+        },
+        {
+          "id": "select-name",
+          "impact": "critical",
+          "tags": [
+            "cat.forms",
+            "wcag2a",
+            "wcag412"
+          ],
+          "help": "Select element must have an accessible name",
+          "nodes": 1,
+          "targets": [
+            ".st-field:nth-child(2) > .st-row > select"
+          ]
+        },
+        {
+          "id": "target-size",
+          "impact": "serious",
+          "tags": [
+            "cat.sensory-and-visual-cues",
+            "wcag22aa",
+            "wcag258"
+          ],
+          "help": "All touch targets must be 24px large, or leave sufficient space",
+          "nodes": 2,
+          "targets": [
+            ".st-row:nth-child(5) > input[type=\"checkbox\"]",
+            ".st-row:nth-child(6) > input[type=\"checkbox\"]"
+          ]
+        }
+      ],
+      "contrast": [
+        {
+          "fg": "#8f91a0",
+          "bg": "#2f2f39",
+          "ratio": 4.23,
+          "size": "7.9pt (10.5px)",
+          "weight": "normal",
+          "target": ".st-rail-title",
+          "html": "<div class=\"st-rail-title\">Automation Studio</div>"
+        },
+        {
+          "fg": "#7c7e8c",
+          "bg": "#2f2f39",
+          "ratio": 3.29,
+          "size": "7.5pt (10px)",
+          "weight": "normal",
+          "target": ".st-rail-group:nth-child(3)",
+          "html": "<div class=\"st-rail-group\">Plan</div>"
+        },
+        {
+          "fg": "#7c7e8c",
+          "bg": "#2f2f39",
+          "ratio": 3.29,
+          "size": "7.5pt (10px)",
+          "weight": "normal",
+          "target": ".st-rail-group:nth-child(6)",
+          "html": "<div class=\"st-rail-group\">Build</div>"
+        },
+        {
+          "fg": "#7c7e8c",
+          "bg": "#2f2f39",
+          "ratio": 3.29,
+          "size": "7.5pt (10px)",
+          "weight": "normal",
+          "target": ".st-rail-group:nth-child(13)",
+          "html": "<div class=\"st-rail-group\">Run</div>"
+        },
+        {
+          "fg": "#7c7e8c",
+          "bg": "#2f2f39",
+          "ratio": 3.29,
+          "size": "7.5pt (10px)",
+          "weight": "normal",
+          "target": ".st-rail-group:nth-child(17)",
+          "html": "<div class=\"st-rail-group\">Configure</div>"
+        },
+        {
+          "fg": "#ffffff",
+          "bg": "#ea1b3d",
+          "ratio": 4.44,
+          "size": "9.8pt (13px)",
+          "weight": "normal",
+          "target": "button[onclick=\"stGo('record')\"]",
+          "html": "<button type=\"button\" class=\"st-btn primary\" onclick=\"stGo('record')\"><span class=\"st-rec\"></span>Record</button>"
+        },
+        {
+          "fg": "#ffffff",
+          "bg": "#ea1b3d",
+          "ratio": 4.44,
+          "size": "9.8pt (13px)",
+          "weight": "normal",
+          "target": "button[onclick=\"fbRunDialog()\"]",
+          "html": "<button class=\"st-btn primary\" onclick=\"fbRunDialog()\">▶ Run</button>"
+        },
+        {
+          "fg": "#8a8e99",
+          "bg": "#f9fafb",
+          "ratio": 3.13,
+          "size": "7.9pt (10.5px)",
+          "weight": "normal",
+          "target": "details[open=\"\"]:nth-child(3) > summary",
+          "html": "<summary>Navigation</summary>"
+        },
+        {
+          "fg": "#8a8e99",
+          "bg": "#f9fafb",
+          "ratio": 3.13,
+          "size": "7.9pt (10.5px)",
+          "weight": "normal",
+          "target": "details[open=\"\"]:nth-child(4) > summary",
+          "html": "<summary>Enter data</summary>"
+        },
+        {
+          "fg": "#8a8e99",
+          "bg": "#f9fafb",
+          "ratio": 3.13,
+          "size": "7.9pt (10.5px)",
+          "weight": "normal",
+          "target": "details[open=\"\"]:nth-child(5) > summary",
+          "html": "<summary>Verify</summary>"
+        }
+      ]
+    }
+  ]
+}

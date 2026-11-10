@@ -10,6 +10,7 @@ from datetime import datetime
 from pathlib import Path
 
 from core.excel_safety import harden_workbook
+from core.export_helpers import strip_internal_fields
 
 # ─── Constants ────────────────────────────────────────────────────────────────
 
@@ -928,7 +929,9 @@ def build_json(requirements: dict, test_data: dict, params: dict, output_dir: st
             "business_context_type": requirements.get("business_context_type", ""),
             "business_context_values": requirements.get("business_context_values", []),
         },
-        "analysis": requirements,
+        # SEC-081: never the full source document (_raw_text / _doc_sections)
+        # or internal diagnostics in a customer-facing export.
+        "analysis": strip_internal_fields(requirements),
         "test_scenarios": test_data.get("test_scenarios", []),
         # "test_cases" stays the full combined list (backward compatible for
         # existing consumers, e.g. scripts/audit_test_suite.py). Production
@@ -941,7 +944,7 @@ def build_json(requirements: dict, test_data: dict, params: dict, output_dir: st
             tc for tc in test_data.get("test_cases", [])
             if tc.get("kb_reuse_mode") == "OPTIONAL_STANDARD_FUSION"
         ],
-        "statistics": stats,
+        "statistics": strip_internal_fields(stats),
     }
 
     os.makedirs(output_dir, exist_ok=True)

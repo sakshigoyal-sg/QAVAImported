@@ -606,5 +606,9 @@
       "citation_confidence": 0.56
     }
   ],
-  "executive_summary": "The Oracle Fusion Cloud 26B release notes cover updates to the Manufacturing, Financials, Procurement, HCM, and SCM pillars. Key themes include new features, enhancements, and bug fixes. The scope of this analysis includes all impacted modules, configurations, integrations, and regression areas."
+  "executive_summary": "The Oracle Fusion Cloud 26B release notes cover updates to the Manufacturing, Financials, Procurement, HCM, and SCM pillars. Key themes include new features, enhancements, and bug fixes. The scope of this analysis includes all impacted modules, configurations, integrations, and regression areas.",
+  "project_id": null,
+  "scope_level": "project",
+  "knowledge_tier": "private",
+  "provenance_status": "quarantined"
 }

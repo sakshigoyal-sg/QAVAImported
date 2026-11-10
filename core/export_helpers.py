@@ -173,3 +173,39 @@ def safe_sheet_title(title: str, fallback: str = "Sheet") -> str:
     """An Excel-legal sheet name (<= 31 chars, none of ``[]:*?/\\``)."""
     cleaned = re.sub(r"[\[\]:*?/\\]", " ", clean_text(title)).strip().strip("'")
     return (cleaned or fallback)[:31]
+
+
+# ─── Customer-facing export minimisation (SEC-081) ───────────────────────────
+# The test-generation requirements dict carries the full extracted source
+# document (`_raw_text`) and every section's text (`_doc_sections`); generation
+# and impact stats carry a `diagnostics` block (server hostname, git commit,
+# feature flags, local KB state, and an LLM call trace with prompt / response
+# previews that include the internal system prompts). All of that was written
+# verbatim into the downloadable JSON and returned in /status stats. None of it
+# is needed by any consumer of the export (the internal re-readers — retry
+# merge, process-map generation, release assurance — read only structured
+# fields), and the full diagnostics stay server-side in logs/diagnostics/.
+
+# Keys removed wherever they appear in a customer-facing payload.
+EXPORT_INTERNAL_KEYS = frozenset({
+    "_raw_text",          # full source document text
+    "_doc_sections",      # per-section source text
+    "diagnostics",        # env fingerprint, KB state, LLM call trace
+    "llm_call_trace",
+    "prompt_preview", "response_preview", "system_prompt",
+    "api_key", "oci_config",
+})
+
+
+def strip_internal_fields(value: Any, _depth: int = 0) -> Any:
+    """A copy of ``value`` with EXPORT_INTERNAL_KEYS removed at every depth.
+    Never mutates the input (the in-memory job/requirements objects are still
+    used by the running job and the server-side diagnostics file)."""
+    if _depth > 40:
+        return value
+    if isinstance(value, dict):
+        return {k: strip_internal_fields(v, _depth + 1) for k, v in value.items()
+                if k not in EXPORT_INTERNAL_KEYS}
+    if isinstance(value, list):
+        return [strip_internal_fields(v, _depth + 1) for v in value]
+    return value

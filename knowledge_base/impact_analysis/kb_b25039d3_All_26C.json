@@ -1374,5 +1374,9 @@
       "citation_tier": "VERIFIED"
     }
   ],
-  "executive_summary": "The 26C release introduces high\u2011impact AI assistants in SCM and new dynamic tax exemption logic for Canadian payroll, raising the overall risk to Medium. Critical areas include payroll tax calculations, AI\u2011driven inventory processes, and header\u2011level flexfield extensions that affect multiple integrations. Immediate actions focus on configuring Canadian tax exemptions, updating integration payloads, and revising FBDI templates. Regression testing will require at least five focused test suites covering payroll, AI assistants, and integration changes. With the recommended mitigations in place, the release is deemed go\u2011live ready pending successful validation."
+  "executive_summary": "The 26C release introduces high\u2011impact AI assistants in SCM and new dynamic tax exemption logic for Canadian payroll, raising the overall risk to Medium. Critical areas include payroll tax calculations, AI\u2011driven inventory processes, and header\u2011level flexfield extensions that affect multiple integrations. Immediate actions focus on configuring Canadian tax exemptions, updating integration payloads, and revising FBDI templates. Regression testing will require at least five focused test suites covering payroll, AI assistants, and integration changes. With the recommended mitigations in place, the release is deemed go\u2011live ready pending successful validation.",
+  "project_id": null,
+  "scope_level": "project",
+  "knowledge_tier": "private",
+  "provenance_status": "quarantined"
 }

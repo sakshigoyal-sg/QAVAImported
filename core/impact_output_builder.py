@@ -17,6 +17,7 @@ from .output_builder import (
     _today_str, _now_iso, _safe,
 )
 from .excel_safety import harden_workbook
+from .export_helpers import strip_internal_fields
 
 
 def _file_part(value, default: str = "All") -> str:
@@ -974,7 +975,9 @@ def build_impact_json(analysis: dict, params: dict, output_dir: str, elapsed_sec
             "elapsed_seconds": round(elapsed_seconds, 2),
             "version": "1.0.0",
         },
-        "analysis": analysis,
+        # SEC-081: the stats.diagnostics block (hostname, git commit, KB state,
+        # LLM call trace with prompt previews) stays server-side.
+        "analysis": strip_internal_fields(analysis),
     }
 
     os.makedirs(output_dir, exist_ok=True)

@@ -1,0 +1,822 @@
+portal.js:1701: ${current}
+portal.js:1810: ${c}
+portal.js:1810: ${t}
+portal.js:1940: ${s.value}
+portal.js:1940: ${s.label}
+portal.js:2080: ${cx}
+portal.js:2080: ${y1}
+portal.js:2080: ${cx}
+portal.js:2080: ${y2}
+portal.js:2080: ${dash}
+portal.js:2080: ${marker}
+portal.js:2095: ${x + nodeW - 12}
+portal.js:2095: ${y + 12}
+portal.js:2099: ${x}
+portal.js:2099: ${y}
+portal.js:2099: ${nodeW}
+portal.js:2099: ${nodeH}
+portal.js:2099: ${fill}
+portal.js:2101: ${x + 12}
+portal.js:2101: ${y + 12}
+portal.js:2103: ${x + nodeW - 20}
+portal.js:2103: ${y + nodeH / 2}
+portal.js:2105: ${x + 40}
+portal.js:2105: ${y + 30}
+portal.js:2105: ${name}
+portal.js:2106: ${x + 40}
+portal.js:2106: ${y + 38}
+portal.js:2106: ${nodeW - 90}
+portal.js:2106: ${nodeH - 40}
+portal.js:2107: ${sub}
+portal.js:2497: ${placeholder}
+portal.js:2919: ${completenessBanner}
+portal.js:2920: ${s.value}
+portal.js:2920: ${s.label}
+portal.js:2953: ${head}
+portal.js:2953: ${msgs || 'The analysis did not complete; a missing finding is not evidence that nothing is }
+portal.js:2981: ${linkOrText}
+portal.js:2988: ${(RLEVEL[level]||'#3a3842')}
+portal.js:2988: ${RLEVEL[level]||'#3a3842'}
+portal.js:2988: ${(RLEVEL[level]||'#3a3842')}
+portal.js:2988: ${level}
+portal.js:3288: ${s.requirements_covered || 0}
+portal.js:3290: ${s.frames_analyzed || 0}
+portal.js:3290: ${s.oracle_module || ''}
+portal.js:3320: ${cardClass}
+portal.js:3323: ${typeLabel}
+portal.js:3327: ${statusClass}
+portal.js:3331: ${created}
+portal.js:3332: ${elapsed}
+portal.js:3621: ${tone[s.last_result] || 'pd-pill-neutral'}
+portal.js:3631: ${lastLabel}
+portal.js:3633: ${s.executed || 0}
+portal.js:3634: ${s.passed || 0}
+portal.js:3634: ${s.failed || 0}
+portal.js:3635: ${dots}
+portal.js:3651: ${tone[r.result] || 'pd-pill-neutral'}
+portal.js:3654: ${evidence}
+portal.js:3664: ${QavaUI.loadingState('Loading…')}
+portal.js:3685: ${resultPill[r.result] || 'pd-pill-neutral'}
+portal.js:3688: ${evidence}
+portal.js:3955: ${s.label}
+portal.js:4134: ${vol[rel].pages_fetched}
+portal.js:4134: ${vol[rel].chunks_created}
+portal.js:4134: ${vol[rel].kb_entries_saved}
+portal.js:4155: ${ca.opt_in ?? 0}
+portal.js:4155: ${ca.mandatory ?? 0}
+portal.js:4156: ${cb.opt_in ?? 0}
+portal.js:4156: ${cb.mandatory ?? 0}
+portal.js:4176: ${modsPreview(newMods)}
+portal.js:4178: ${ctRow}
+portal.js:4268: ${ci}
+portal.js:4368: ${c.value}
+portal.js:4369: ${c.label}
+portal.js:4370: ${c.sub}
+portal.js:4438: ${summary.elapsed_seconds ? summary.elapsed_seconds + 's' : ''}
+portal.js:4444: ${summary.frames_analyzed || 0}
+portal.js:4462: ${(a.priority||'').replace(/\s+/g,'-')}
+portal.js:4478: ${summary.breaking_changes || 0}
+portal.js:4493: ${providerKey}
+portal.js:4493: ${providerKey}
+portal.js:4499: ${typeLabel}
+portal.js:4531: ${shown}
+portal.js:4950: ${completed}
+portal.js:4964: ${completed}
+portal.js:5212: ${data.job_id}
+portal.js:5214: ${riskLevel}
+portal.js:5214: ${elapsed}
+portal.js:5315: ${data.job_id}
+portal.js:5317: ${module}
+portal.js:5317: ${elapsed}
+portal.js:5544: ${status}
+portal.js:5814: ${carriedNote}
+portal.js:6316: ${s.val}
+portal.js:6317: ${s.lbl}
+portal.js:6451: ${val}
+portal.js:6470: ${renderKV(item)}
+portal.js:6473: ${renderList(v)}
+portal.js:6476: ${renderKV(v)}
+portal.js:6886: ${th}
+portal.js:6886: ${th}
+portal.js:6887: ${td}
+portal.js:6887: ${td}
+portal.js:6887: ${d.write_days}
+portal.js:6888: ${alt}
+portal.js:6888: ${alt}
+portal.js:6888: ${d.review_all_days}
+portal.js:6889: ${td}
+portal.js:6889: ${td}
+portal.js:6889: ${d.review_lead_days}
+portal.js:6890: ${alt}
+portal.js:6890: ${alt}
+portal.js:6890: ${d.exec_days}
+portal.js:6891: ${td}
+portal.js:6891: ${td}
+portal.js:6891: ${d.data_days}
+portal.js:6892: ${alt}
+portal.js:6892: ${alt}
+portal.js:6892: ${d.buffer_days}
+portal.js:6893: ${tot}
+portal.js:6893: ${d.scripts}
+portal.js:6893: ${tot}
+portal.js:6898: ${th}
+portal.js:6898: ${th}
+portal.js:6898: ${th}
+portal.js:6899: ${td}
+portal.js:6899: ${td}
+portal.js:6899: ${td}
+portal.js:6899: ${d.compose_days}
+portal.js:6900: ${alt}
+portal.js:6900: ${d.gap_scripts}
+portal.js:6900: ${alt}
+portal.js:6900: ${alt}
+portal.js:6900: ${d.gap_write_days}
+portal.js:6901: ${td}
+portal.js:6901: ${d.scenarios}
+portal.js:6901: ${td}
+portal.js:6901: ${td}
+portal.js:6901: ${d.exec_days}
+portal.js:6902: ${alt}
+portal.js:6902: ${alt}
+portal.js:6902: ${alt}
+portal.js:6902: ${d.data_days}
+portal.js:6903: ${td}
+portal.js:6903: ${td}
+portal.js:6903: ${td}
+portal.js:6903: ${d.buffer_days}
+portal.js:6904: ${tot}
+portal.js:6904: ${d.scenarios}
+portal.js:6904: ${d.gap_scripts}
+portal.js:6904: ${tot}
+portal.js:6910: ${th}
+portal.js:6910: ${th}
+portal.js:6910: ${th}
+portal.js:6911: ${td}
+portal.js:6911: ${td}
+portal.js:6911: ${td}
+portal.js:6911: ${d.adapt_days}
+portal.js:6912: ${alt}
+portal.js:6912: ${alt}
+portal.js:6912: ${alt}
+portal.js:6912: ${d.data_id_days}
+portal.js:6913: ${td}
+portal.js:6913: ${d.new_scripts}
+portal.js:6913: ${td}
+portal.js:6913: ${td}
+portal.js:6913: ${d.write_days}
+portal.js:6914: ${alt}
+portal.js:6914: ${alt}
+portal.js:6914: ${alt}
+portal.js:6914: ${facilit_d}
+portal.js:6915: ${td}
+portal.js:6915: ${td}
+portal.js:6915: ${td}
+portal.js:6915: ${d.signoff_days}
+portal.js:6916: ${alt}
+portal.js:6916: ${d.uat_cycles}
+portal.js:6916: ${alt}
+portal.js:6916: ${alt}
+portal.js:6916: ${d.exec_days}
+portal.js:6917: ${td}
+portal.js:6917: ${td}
+portal.js:6917: ${td}
+portal.js:6917: ${d.buffer_days}
+portal.js:6918: ${tot}
+portal.js:6918: ${d.scripts}
+portal.js:6918: ${d.sit_reused}
+portal.js:6918: ${d.e2e_reused}
+portal.js:6918: ${d.new_scripts}
+portal.js:6918: ${tot}
+portal.js:6931: ${th}
+portal.js:6931: ${th}
+portal.js:6931: ${th}
+portal.js:7292: ${_cpRenderMarkdown(text)}
+portal.js:7655: ${_cpRenderMarkdown(text)}
+portal.js:7759: ${url}
+portal.js:7759: ${label}
+portal.js:7762: ${pre}
+portal.js:7762: ${url}
+portal.js:7762: ${url}
+portal.js:7773: ${t}
+portal.js:7823: ${r.duration_seconds ? Math.round(r.duration_seconds) + 's' : '—'}
+portal.js:7824: ${r.started_at ? new Date(r.started_at * 1000).toLocaleString() : '—'}
+portal.js:8010: ${_hmClass(m.coverage_level)}
+portal.js:8208: ${daysLeft}
+portal.js:8414: ${healthPill}
+portal.js:8483: ${R}
+portal.js:8489: ${R}
+portal.js:8489: ${_AUTO_CHART_COLORS.empty}
+portal.js:8524: ${padL}
+portal.js:8524: ${W - padR}
+portal.js:8525: ${padL - 6}
+portal.js:8547: ${H - 10}
+portal.js:8547: ${anchor}
+portal.js:8550: ${W}
+portal.js:8550: ${H}
+portal.js:8552: ${areaPath}
+portal.js:8553: ${linePath}
+portal.js:8569: ${body}
+portal.js:8609: ${_chartLegend(coverage)}
+portal.js:8614: ${_chartLegend(outcome)}
+portal.js:8820: ${elementsMapped}
+portal.js:8821: ${dataBindings}
+portal.js:8850: ${new Date(p.started_at * 1000).toLocaleString()}
+portal.js:8851: ${p.passed}
+portal.js:8851: ${p.failed}
+portal.js:8851: ${p.blocked}
+portal.js:8925: ${new Date(p.started_at * 1000).toLocaleString()}
+portal.js:8925: ${p.passed}
+portal.js:8929: ${bars}
+portal.js:9113: ${tier.label}
+portal.js:9117: ${tier.bar}
+portal.js:9161: ${rel.tests_executed.toLocaleString()}
+portal.js:9162: ${rel.passed.toLocaleString()}
+portal.js:9163: ${rel.failed.toLocaleString()}
+portal.js:9164: ${rel.blocked.toLocaleString()}
+portal.js:9172: ${s.impact.behavior_changed}
+portal.js:9173: ${s.impact.needs_script_update}
+portal.js:9174: ${s.impact.needs_new_test_data}
+portal.js:9175: ${s.impact.needs_navigation_update}
+portal.js:9176: ${s.impact.needs_functional_review}
+portal.js:9286: ${passPct}
+portal.js:9286: ${passPct}
+portal.js:9287: ${failPct}
+portal.js:9287: ${failPct}
+portal.js:9288: ${blockPct}
+portal.js:9288: ${blockPct}
+portal.js:9596: ${r.go}
+portal.js:9600: ${verdict.tone}
+portal.js:9672: ${onClick}
+portal.js:9672: ${label}
+portal.js:9679: ${x.key}
+portal.js:9681: ${x.key}
+portal.js:9689: ${sev.pill}
+portal.js:9716: ${kpis}
+portal.js:9717: ${impactCard}
+portal.js:9755: ${opts}
+portal.js:9755: ${uploadOpt}
+portal.js:9756: ${cta}
+portal.js:9842: ${c.opt_in || 0}
+portal.js:9843: ${c.mandatory || 0}
+portal.js:9858: ${moduleOpts}
+portal.js:9881: ${dash(f.effort)}
+portal.js:9882: ${dash(f.how_to_enable)}
+portal.js:9883: ${dash(f.how_to_use)}
+portal.js:9884: ${dash(f.benefits)}
+portal.js:9888: ${aiTag}
+portal.js:9889: ${change}
+portal.js:9890: ${optIn}
+portal.js:10005: ${new Date(startTs * 1000).toLocaleString()}
+portal.js:10005: ${new Date(endTs * 1000).toLocaleTimeString()}
+portal.js:10009: ${value}
+portal.js:10010: ${label}
+portal.js:10025: ${passRate}
+portal.js:10026: ${passRate}
+portal.js:10071: ${_ENTITY_COLORS.test_case}
+portal.js:10073: ${_ENTITY_COLORS.test_case}
+portal.js:10084: ${barPct}
+portal.js:10089: ${leafRow}
+portal.js:10133: ${fmt$(d.cost_usd)}
+portal.js:10308: ${s.val}
+portal.js:10335: ${pi}
+portal.js:10340: ${p.covered_l3}
+portal.js:10349: ${pi}
+portal.js:10351: ${pi}
+portal.js:10368: ${l1.covered_l3}
+portal.js:10525: ${covPct}
+portal.js:10527: ${cov.covered_modules||0}
+portal.js:10528: ${cov.gap_modules||0}
+portal.js:10532: ${covPct}
+portal.js:10570: ${s.val}
+portal.js:10596: ${c.covered||0}
+portal.js:10596: ${modsByPillar[p]}
+portal.js:10597: ${tcs.toLocaleString()}
+portal.js:10908: ${QavaUI.loadingState('Loading…')}
+portal.js:10925: ${s.val}
+portal.js:11016: ${actionCell}
+portal.js:11118: ${cx}
+portal.js:11118: ${cy}
+portal.js:11118: ${r}
+portal.js:11118: ${stroke}
+portal.js:11127: ${cx}
+portal.js:11127: ${cy}
+portal.js:11127: ${r}
+portal.js:11127: ${stroke}
+portal.js:11127: ${cx}
+portal.js:11127: ${cy}
+portal.js:11127: ${s.value}
+portal.js:11133: ${cx}
+portal.js:11133: ${cy - 4}
+portal.js:11134: ${cx}
+portal.js:11134: ${cy + 14}
+portal.js:11141: ${size}
+portal.js:11141: ${size}
+portal.js:11141: ${size}
+portal.js:11141: ${size}
+portal.js:11141: ${track}
+portal.js:11141: ${arcs}
+portal.js:11141: ${center}
+portal.js:11153: ${o.tone}
+portal.js:11153: ${clickable}
+portal.js:11172: ${s.value}
+portal.js:11179: ${legend}
+portal.js:11186: ${clickable}
+portal.js:11221: ${head}
+portal.js:11232: ${seg(r.passed, 'pass')}
+portal.js:11232: ${seg(r.failed, 'fail')}
+portal.js:11232: ${seg(r.blocked, 'blocked')}
+portal.js:11236: ${r.failed}
+portal.js:11237: ${r.blocked}
+portal.js:11244: ${_pdFmtDate(s.last_run)}
+portal.js:11245: ${bar}
+portal.js:11247: ${pill}
+portal.js:11301: ${READINESS_TONE[ctx.readiness] || ''}
+portal.js:11303: ${_pdFmtDate(lastSuite.last_run)}
+portal.js:11414: ${autoPill(r)}
+portal.js:11415: ${resultPill[r.latest_result] || 'pd-pill-neutral'}
+portal.js:11452: ${QavaUI.errorState(e, { title: 'Could not load test cases', retry: () => tmLoad() })}
+portal.js:11730: ${sourceTag}
+portal.js:11730: ${nameLine}
+portal.js:11733: ${pillClass[r.result] || 'pd-pill-neutral'}
+portal.js:11769: ${QavaUI.errorState(e, { title: 'Could not load run history', retry: () => rhLoad() })}
+portal.js:11838: ${r.executed_at ? new Date(r.executed_at * 1000).toLocaleString() : '—'}
+portal.js:11842: ${pillClass[r.result] || 'pd-pill-neutral'}
+portal.js:11844: ${evidence}
+portal.js:11881: ${s.step_no}
+portal.js:12060: ${_entityLabel(type).toLowerCase()}
+portal.js:12092: ${(pc.tcs||0).toLocaleString()}
+portal.js:12105: ${tc}
+portal.js:12106: ${tc}
+portal.js:12110: ${tc}
+portal.js:12138: ${f.scenario_type}
+portal.js:12158: ${p.phase_no}
+portal.js:12167: ${s.step_no}
+portal.js:12249: ${module_filter || 'all modules'}
+portal.js:12280: ${s.covered}
+portal.js:12281: ${s.partial}
+portal.js:12282: ${s.not_covered}
+portal.js:12487: ${sc}
+portal.js:12488: ${sb}
+portal.js:12488: ${sc}
+portal.js:12489: ${sc}
+portal.js:12494: ${sc}
+portal.js:12494: ${sc}
+portal.js:12494: ${sc}
+portal.js:12501: ${changeItems}
+portal.js:12506: ${featureItems}
+portal.js:12511: ${deprItems}
+portal.js:12544: ${_sevClass(complexity)}
+portal.js:12586: ${_sevClass(m.severity)}
+portal.js:12711: ${conf}
+portal.js:12712: ${conf}
+pages/automation-pricing.js:59: ${t.label}
+pages/automation-pricing.js:60: ${apDays(t.eff)}
+pages/automation-pricing.js:61: ${apMoney(perScript)}
+pages/automation-pricing.js:82: ${v}
+pages/automation-pricing.js:83: ${nLow}
+pages/automation-pricing.js:84: ${nMed}
+pages/automation-pricing.js:85: ${nHigh}
+pages/automation-pricing.js:94: ${v}
+pages/automation-pricing.js:101: ${nLow}
+pages/automation-pricing.js:101: ${apDays(eff.low)}
+pages/automation-pricing.js:101: ${apDays(dLow)}
+pages/automation-pricing.js:101: ${apMoney(eff.low * rate)}
+pages/automation-pricing.js:101: ${apMoney(dLow * rate)}
+pages/automation-pricing.js:102: ${nMed}
+pages/automation-pricing.js:102: ${apDays(eff.med)}
+pages/automation-pricing.js:102: ${apDays(dMed)}
+pages/automation-pricing.js:102: ${apMoney(eff.med * rate)}
+pages/automation-pricing.js:102: ${apMoney(dMed * rate)}
+pages/automation-pricing.js:103: ${nHigh}
+pages/automation-pricing.js:103: ${apDays(eff.high)}
+pages/automation-pricing.js:103: ${apDays(dHigh)}
+pages/automation-pricing.js:103: ${apMoney(eff.high * rate)}
+pages/automation-pricing.js:103: ${apMoney(dHigh * rate)}
+pages/automation-pricing.js:117: ${item.name}
+pages/automation-pricing.js:118: ${item.desc}
+pages/automation-pricing.js:119: ${apMoney(item.d100 * rate)}
+pages/automation-pricing.js:119: ${apDays(item.d100)}
+pages/automation-pricing.js:120: ${apMoney(item.d200 * rate)}
+pages/automation-pricing.js:120: ${apDays(item.d200)}
+pages/automation-pricing.js:121: ${apMoney(item.d300 * rate)}
+pages/automation-pricing.js:121: ${apDays(item.d300)}
+pages/automation-pricing.js:139: ${t.label}
+pages/automation-pricing.js:140: ${apDays(t.eff)}
+pages/automation-pricing.js:141: ${apMoney(perScript)}
+pages/automation-pricing.js:150: ${apMoney(blendedExecPerScript)}
+pages/config-review.js:151: ${retryCall}
+pages/config-review.js:193: ${refOptions}
+pages/config-review.js:331: ${s.tone}
+pages/config-review.js:371: ${a.tone}
+pages/config-review.js:392: ${k.tone}
+pages/config-review.js:392: ${k.value}
+pages/config-review.js:394: ${k.value}
+pages/config-review.js:420: ${_crvComparisonTable(s.comparison)}
+pages/config-review.js:423: ${CRV_STATUS[k].tone}
+pages/config-review.js:468: ${CRV_STATUS[k].tone}
+pages/config-review.js:469: ${segs}
+pages/config-review.js:477: ${CRV_STATUS[k].tone}
+pages/config-review.js:477: ${R}
+pages/config-review.js:483: ${CRV_STATUS[k].tone}
+pages/config-review.js:486: ${aligned}
+pages/config-review.js:486: ${R}
+pages/config-review.js:486: ${arcs}
+pages/config-review.js:497: ${attention}
+pages/config-review.js:499: ${tone}
+pages/config-review.js:499: ${tone}
+pages/config-review.js:514: ${attention || '–'}
+pages/config-review.js:532: ${tone}
+pages/config-review.js:532: ${tone}
+pages/config-review.js:536: ${mark(cell)}
+pages/config-review.js:542: ${cells}
+pages/config-review.js:543: ${overallClass}
+pages/config-review.js:543: ${overallClass}
+pages/config-review.js:586: ${crv.filter === f.key}
+pages/config-review.js:643: ${CRV_STATUS[r.status].tone}
+pages/config-review.js:649: ${_crvTag(r.status)}
+pages/config-review.js:698: ${k}
+pages/config-review.js:703: ${_crvTag(r.status)}
+pages/config-review.js:724: ${_crvStateLabel[state]}
+pages/config-studio.js:30: ${CS_STATE_TONE[s] || 'info'}
+pages/config-studio.js:104: ${k}
+pages/config-studio.js:104: ${l}
+pages/config-studio.js:171: ${_csTime(d.uploaded_at)}
+pages/config-studio.js:281: ${e.environment_profile_id}
+pages/config-studio.js:283: ${_csTime(snapshot.captured_at)}
+pages/config-studio.js:308: ${m.role}
+pages/config-studio.js:338: ${_csTime(r.updated_at)}
+pages/config-studio.js:462: ${fscr.skills}
+pages/config-studio.js:480: ${c.project_id}
+pages/config-studio.js:483: ${c.project_id}
+pages/config-studio.js:483: ${c.environment_profile_id}
+pages/config-studio.js:484: ${c.project_id}
+pages/config-studio.js:484: ${c.environment_profile_id}
+pages/config-studio.js:485: ${c.project_id}
+pages/config-studio.js:485: ${c.environment_profile_id}
+pages/config-studio.js:486: ${c.project_id}
+pages/config-studio.js:486: ${c.environment_profile_id}
+pages/config-studio.js:487: ${c.project_id}
+pages/config-studio.js:487: ${c.environment_profile_id}
+pages/feature-adoption.js:60: ${s}
+pages/feature-adoption.js:60: ${s}
+pages/feature-adoption.js:60: ${FA_ICONS[name]}
+pages/feature-adoption.js:88: ${retry}
+pages/feature-adoption.js:151: ${tone}
+pages/feature-adoption.js:153: ${FA_REC_TONE[rec] || 'muted'}
+pages/feature-adoption.js:156: ${(level || 'none').toLowerCase()}
+pages/feature-adoption.js:160: ${_faMeter(level)}
+pages/feature-adoption.js:244: ${releases}
+pages/feature-adoption.js:290: ${k.tone}
+pages/feature-adoption.js:291: ${k.value}
+pages/feature-adoption.js:295: ${k.value}
+pages/feature-adoption.js:295: ${inner}
+pages/feature-adoption.js:296: ${inner}
+pages/feature-adoption.js:340: ${FA_REL[k].tone}
+pages/feature-adoption.js:340: ${R}
+pages/feature-adoption.js:344: ${FA_REL[k].tone}
+pages/feature-adoption.js:347: ${share}
+pages/feature-adoption.js:347: ${word}
+pages/feature-adoption.js:347: ${R}
+pages/feature-adoption.js:347: ${arcs}
+pages/feature-adoption.js:348: ${share}
+pages/feature-adoption.js:348: ${word}
+pages/feature-adoption.js:363: ${FA_REL[k].tone}
+pages/feature-adoption.js:363: ${c[k]}
+pages/feature-adoption.js:363: ${c[k]}
+pages/feature-adoption.js:364: ${relevant}
+pages/feature-adoption.js:366: ${segs}
+pages/feature-adoption.js:378: ${a.tone}
+pages/feature-adoption.js:401: ${_faLevel(f.impact)}
+pages/feature-adoption.js:401: ${_faEffort(f)}
+pages/feature-adoption.js:401: ${_faRecTag(f.recommendation)}
+pages/feature-adoption.js:404: ${s.relevant_to_project}
+pages/feature-adoption.js:421: ${on}
+pages/feature-adoption.js:424: ${any}
+pages/feature-adoption.js:427: ${opt(d.facets.modules, one('module'), 'All modules')}
+pages/feature-adoption.js:428: ${opt(d.facets.areas, one('area'), 'All business areas')}
+pages/feature-adoption.js:429: ${opt(['Low', 'Medium', 'High'], one('impact'), 'Any impact')}
+pages/feature-adoption.js:430: ${opt(d.facets.effort_bands, one('effort_band'), 'Any effort')}
+pages/feature-adoption.js:431: ${opt(['Adopt', 'Review First', 'Consider', 'Monitor', 'No Action'], one('recommendation'), }
+pages/feature-adoption.js:461: ${_faRelTag(f)}
+pages/feature-adoption.js:461: ${_faLevel(f.impact)}
+pages/feature-adoption.js:461: ${_faEffort(f)}
+pages/feature-adoption.js:461: ${_faRecTag(f.recommendation)}
+pages/feature-adoption.js:508: ${body}
+pages/feature-adoption.js:529: ${_faLevel(f.impact)}
+pages/feature-adoption.js:533: ${_faLevel(p.level)}
+pages/feature-adoption.js:541: ${FA_RISK_TONE[f.risk.level]}
+pages/feature-adoption.js:554: ${_faRelTag(f)}
+pages/feature-adoption.js:554: ${f.priority === 'attention' ? _faTag('red', 'flag', 'Needs attention') : ''}
+pages/feature-adoption.js:554: ${f.opt_in_required ? _faTag('grey', '', 'Opt-in required') : ''}
+pages/feature-adoption.js:558: ${_faSec('Recommendation', `<p><span class="fa-rec fa-tone-${FA_REC_TONE[f.recommendation]}"}
+pages/feature-adoption.js:559: ${prov}
+pages/feature-adoption.js:561: ${st === state}
+pages/feature-adoption.js:561: ${label}
+pages/feature-adoption.js:575: ${_faActions(fa.data.actions, fa.data.summary)}
+pages/flow-builder.js:80: ${_fbEsc(p.name)}
+pages/flow-builder.js:127: ${_fbEsc(f.name)}
+pages/flow-builder.js:128: ${_fbEsc(f.module || '—')}
+pages/flow-builder.js:339: ${ver.version_number}
+pages/flow-builder.js:339: ${ver.status}
+pages/flow-builder.js:347: ${_fbEscAttr(s.target || '')}
+pages/flow-builder.js:349: ${_fbEscAttr(s.value || '')}
+pages/flow-builder.js:359: ${_fbEsc(o.semantic_name)}
+pages/flow-builder.js:359: ${_fbEsc(o.oracle_module || 'no module')}
+pages/flow-builder.js:367: ${_fbEsc(_fbSelectedFlow.flow.name)}
+pages/flow-builder.js:368: ${_fbEsc(_fbSelectedFlow.flow.module || '')}
+pages/flow-builder.js:371: ${versionPicker}
+pages/flow-builder.js:372: ${v.status}
+pages/flow-builder.js:476: ${_fbEsc(lineage.scenario_title)}
+pages/flow-builder.js:476: ${_fbEsc(lineage.canonical_id)}
+pages/flow-builder.js:477: ${_fbEsc(lineage.generation_outcome || '')}
+pages/flow-builder.js:479: ${readiness.steps_requiring_review}
+pages/flow-builder.js:517: ${_fbEsc(result.outcome || '')}
+pages/flow-builder.js:517: ${c.safely_matched || 0}
+pages/flow-builder.js:520: ${reviewRequired}
+pages/flow-builder.js:521: ${locatorGaps}
+pages/flow-builder.js:746: ${_fbEscAttr(s.canonical_id)}
+pages/flow-builder.js:746: ${_fbEsc(s.canonical_id)}
+pages/flow-builder.js:746: ${_fbEsc(s.title)}
+pages/flow-builder.js:755: ${_fbEsc(step.step_label)}
+pages/flow-builder.js:759: ${_fbEsc(step.scenario_ref)}
+pages/flow-builder.js:764: ${_fbEscAttr(step.key)}
+pages/flow-builder.js:782: ${_fbEsc(s.canonical_id)}
+pages/flow-builder.js:783: ${_fbEsc(s.title)}
+pages/flow-builder.js:784: ${_fbEsc(s.journey_name)}
+pages/flow-builder.js:786: ${FB_OTM_BADGE_CLASS[s.source_maturity] || ''}
+pages/flow-builder.js:786: ${s.source_maturity}
+pages/flow-builder.js:787: ${FB_OTM_BADGE_CLASS[s.ai_functional_review_status] || ''}
+pages/flow-builder.js:787: ${s.ai_functional_review_status}
+pages/flow-builder.js:788: ${FB_OTM_BADGE_CLASS[s.automation_design_classification] || ''}
+pages/flow-builder.js:788: ${s.automation_design_classification}
+pages/flow-builder.js:795: ${_fbEsc(selected.canonical_id)}
+pages/flow-builder.js:795: ${_fbEsc(selected.title)}
+pages/flow-builder.js:797: ${_fbEsc(selected.journey_name)}
+pages/flow-builder.js:800: ${_fbEsc(selected.oracle_source_title || selected.oracle_source_url)}
+pages/flow-builder.js:802: ${_fbEsc(selected.source_validation_status || 'NOT_DOCUMENTED')}
+pages/flow-builder.js:804: ${_fbEsc(selected.business_outcome)}
+pages/flow-builder.js:805: ${_fbEsc(selected.otm_status_group)}
+pages/flow-builder.js:805: ${_fbEsc(selected.otm_status_code)}
+pages/flow-builder.js:806: ${_fbEsc(selected.integration_response)}
+pages/flow-builder.js:807: ${_fbEsc(selected.trigger_text)}
+pages/flow-builder.js:808: ${_fbEsc(selected.evidence_required || '—')}
+pages/flow-builder.js:810: ${_fbEsc(selected.version_dependency || '—')}
+pages/flow-builder.js:823: ${_fbEsc(f)}
+pages/flow-builder.js:824: ${_fbEscAttr(f)}
+pages/flow-builder.js:824: ${_fbEscAttr(_fbOtmLibraryOverlayDraft[f] || '')}
+pages/flow-builder.js:945: ${disabledAttr}
+pages/flow-builder.js:945: ${title}
+pages/impact-detail.js:296: ${findingLabel(finding)}
+pages/impact-detail.js:308: ${findingLabel(finding)}
+pages/impact-detail.js:542: ${s.toLowerCase()}
+pages/impact-detail.js:543: ${_IAD_TIER_COLOR[t]}
+pages/impact-detail.js:544: ${_IAD_NOT_STATED}
+pages/impact-detail.js:552: ${muted(r.pillar)}
+pages/impact-detail.js:585: ${r.scenarios}
+pages/impact-detail.js:642: ${tab}
+pages/impact-detail.js:649: ${body}
+pages/impact-detail.js:666: ${kindLine}
+pages/impact-detail.js:678: ${byPillar[p][s]}
+pages/impact-detail.js:678: ${_IAD_SEV_COLOR[s]}
+pages/impact-detail.js:678: ${s}
+pages/impact-detail.js:678: ${byPillar[p][s]}
+pages/impact-detail.js:700: ${(rp[p] / maxR) * 100}
+pages/impact-detail.js:701: ${rp[p]}
+pages/impact-detail.js:702: ${tied}
+pages/impact-detail.js:705: ${sevCard}
+pages/impact-detail.js:705: ${pillarCard}
+pages/impact-detail.js:705: ${regCard}
+pages/impact-detail.js:723: ${risk.toLowerCase()}
+pages/impact-detail.js:726: ${mods}
+pages/impact-detail.js:737: ${_IAD_ICON.excel}
+pages/impact-detail.js:738: ${_IAD_ICON.word}
+pages/impact-detail.js:799: ${o.tone}
+pages/impact-detail.js:799: ${o.attr}
+pages/impact-detail.js:802: ${o.value}
+pages/impact-detail.js:833: ${t.key}
+pages/impact-detail.js:833: ${t.key === iad.tab}
+pages/impact-detail.js:851: ${k}
+pages/impact-detail.js:855: ${k}
+pages/impact-detail.js:961: ${r.severity.toLowerCase()}
+pages/impact-detail.js:961: ${tag(r.kind)}
+pages/impact-detail.js:961: ${r.pillar !== _IAD_NOT_STATED ? tag(r.pillar) : ''}
+pages/impact-detail.js:961: ${r.change !== _IAD_NOT_STATED && r.change !== r.kind ? tag(r.change) : ''}
+pages/impact-detail.js:1008: ${r.finding}
+pages/impact-detail.js:1018: ${r.finding}
+pages/platform-settings.js:49: ${QavaUI.esc(provider)}
+pages/platform-settings.js:51: ${QavaUI.esc(info.masked_key || '')}
+pages/platform-settings.js:53: ${configured && info.updated_at ? new Date(info.updated_at * 1000).toLocaleString() : '—'}
+pages/regression-suite-review.js:163: ${covered}
+pages/regression-suite-review.js:174: ${r.project_tests || 0}
+pages/regression-suite-review.js:175: ${ready[r.module] || 0}
+pages/regression-suite-review.js:176: ${manual[r.module] || 0}
+pages/regression-suite-review.js:177: ${status(r)}
+pages/release-cycle.js:147: ${c.opt_in || 0}
+pages/release-cycle.js:197: ${label}
+pages/release-cycle.js:232: ${status.tone}
+pages/release-cycle.js:281: ${select}
+pages/release-cycle.js:364: ${options}
+pages/release-cycle.js:447: ${buttons}
+pages/release-explorer.js:117: ${_rxEsc(text)}
+pages/release-explorer.js:142: ${_rxEsc(e.message)}
+pages/release-explorer.js:183: ${p[0] || 'all'}
+pages/release-explorer.js:183: ${rx.pillar === p[0]}
+pages/release-explorer.js:183: ${_rxEsc(p[1])}
+pages/release-explorer.js:189: ${t[0]}
+pages/release-explorer.js:189: ${_rxEsc(t[1])}
+pages/release-explorer.js:210: ${tone || ''}
+pages/release-explorer.js:210: ${_rxEsc(label)}
+pages/release-explorer.js:210: ${_rxEsc(value)}
+pages/release-explorer.js:210: ${_rxEsc(sub || '')}
+pages/release-explorer.js:213: ${_rxEsc(label)}
+pages/release-explorer.js:265: ${nc}
+pages/release-explorer.js:276: ${_rxEsc(m)}
+pages/release-explorer.js:276: ${w(b.high)}
+pages/release-explorer.js:276: ${w(b.medium)}
+pages/release-explorer.js:276: ${w(b.low)}
+pages/release-explorer.js:279: ${RX_RELEASE}
+pages/release-explorer.js:297: ${_rxEsc(k)}
+pages/release-explorer.js:297: ${_rxEsc(labelFn ? labelFn(k) : k)}
+pages/release-explorer.js:297: ${c[k] || 0}
+pages/release-explorer.js:300: ${_rxEsc(label)}
+pages/release-explorer.js:300: ${_rxEsc(key)}
+pages/release-explorer.js:300: ${_rxEsc(label)}
+pages/release-explorer.js:300: ${opts}
+pages/release-explorer.js:307: ${k}
+pages/release-explorer.js:307: ${RX_LENS[k]}
+pages/release-explorer.js:308: ${_rxEsc(f.q)}
+pages/release-explorer.js:355: ${_rxEsc(scope)}
+pages/release-explorer.js:357: ${_rxEsc(r.s)}
+pages/release-explorer.js:358: ${_rxEsc(r.m)}
+pages/release-explorer.js:392: ${_rxBars(items, items[0][1], (k) => `rxFacet('geo', ${jsArg(k)})`)}
+pages/release-explorer.js:402: ${_rxBars(items, items[0][1], (k) => `rxFacet('taxterm', ${jsArg(k)})`)}
+pages/release-explorer.js:419: ${_rxEsc(e.message)}
+pages/release-explorer.js:438: ${_rxEsc(b[1])}
+pages/release-explorer.js:439: ${_rxEsc(b[1])}
+pages/release-explorer.js:445: ${_rxEsc(label)}
+pages/release-explorer.js:445: ${_rxEsc(value)}
+pages/release-explorer.js:455: ${_rxEsc(r.s)}
+pages/release-explorer.js:459: ${_rxEsc(r.u)}
+pages/release-explorer.js:462: ${_rxDetailPane(r, d, shots)}
+pages/release-explorer.js:474: ${RX_SEC_TITLE[k]}
+pages/release-explorer.js:474: ${_rxBlocks(d.sec[k])}
+pages/release-explorer.js:480: ${RX_RELEASE}
+pages/release-explorer.js:485: ${x.ty ? _rxChip('', x.ty) : ''}
+pages/release-explorer.js:485: ${x.p ? _rxChip('', x.p) : ''}
+pages/release-explorer.js:485: ${_rxChip('', `${x.s} steps`)}
+pages/release-explorer.js:485: ${x.m ? _rxChip('', x.m) : ''}
+pages/release-explorer.js:488: ${_rxEsc(r.to || 'No specific test objective was derived for this change.')}
+pages/release-explorer.js:489: ${_rxEsc(RX_PRIO[r.tp] || r.tp)}
+pages/release-explorer.js:489: ${_rxEsc(RX_COVER[r.tc] || '')}
+pages/release-explorer.js:491: ${_rxEsc(r.bp)}
+pages/studio.js:43: ${extra || ''}
+pages/studio.js:43: ${ST_I[name] || ''}
+pages/studio.js:45: ${action || ''}
+pages/studio.js:159: ${img.src}
+pages/studio.js:171: ${k}
+pages/studio.js:171: ${k}
+pages/studio.js:175: ${stSvg('chevrons')}
+pages/studio.js:186: ${stSvg('search')}
+pages/studio.js:187: ${stSvg('bell')}
+pages/studio.js:351: ${L}
+pages/studio.js:351: ${w - 4}
+pages/studio.js:351: ${y}
+pages/studio.js:351: ${y}
+pages/studio.js:351: ${L - 6}
+pages/studio.js:351: ${y + 3}
+pages/studio.js:355: ${y}
+pages/studio.js:355: ${bw * .64}
+pages/studio.js:355: ${ST_COLORS[k]}
+pages/studio.js:355: ${v}
+pages/studio.js:356: ${T + ih - 2}
+pages/studio.js:356: ${bw * .64}
+pages/studio.js:360: ${w}
+pages/studio.js:360: ${grid}
+pages/studio.js:360: ${bars}
+pages/studio.js:367: ${L}
+pages/studio.js:367: ${w - 6}
+pages/studio.js:367: ${y}
+pages/studio.js:367: ${y}
+pages/studio.js:367: ${L - 6}
+pages/studio.js:367: ${y + 3}
+pages/studio.js:371: ${q[0]}
+pages/studio.js:371: ${q[1]}
+pages/studio.js:374: ${w}
+pages/studio.js:374: ${grid}
+pages/studio.js:374: ${vols}
+pages/studio.js:374: ${path}
+pages/studio.js:374: ${dots}
+pages/studio.js:374: ${labels}
+pages/studio.js:382: ${cx}
+pages/studio.js:382: ${cy}
+pages/studio.js:382: ${r}
+pages/studio.js:382: ${ST_COLORS[k]}
+pages/studio.js:383: ${cx + r * Math.cos(a0)}
+pages/studio.js:383: ${cy + r * Math.sin(a0)}
+pages/studio.js:383: ${r}
+pages/studio.js:383: ${r}
+pages/studio.js:383: ${large}
+pages/studio.js:383: ${cx + r * Math.cos(a1)}
+pages/studio.js:383: ${cy + r * Math.sin(a1)}
+pages/studio.js:383: ${ST_COLORS[k]}
+pages/studio.js:383: ${mix[k]}
+pages/studio.js:387: ${passRate}
+pages/studio.js:387: ${segs}
+pages/studio.js:388: ${passRate}
+pages/studio.js:393: ${value}
+pages/studio.js:393: ${foot}
+pages/studio.js:414: ${stSvg('search')}
+pages/studio.js:426: ${stStacked(o.trend)}
+pages/studio.js:427: ${stDonut(mix)}
+pages/studio.js:436: ${stAgo(r.created_at)}
+pages/studio.js:441: ${p.gaps}
+pages/studio.js:448: ${e.test_id}
+pages/studio.js:449: ${stAgo(e.created_at)}
+pages/studio.js:484: ${s.source_ref.line}
+pages/studio.js:567: ${s.last_seq}
+pages/studio.js:567: ${stAgo(s.created_at)}
+pages/studio.js:597: ${s.test_id}
+pages/studio.js:696: ${stSvg('search')}
+pages/studio.js:703: ${t.latest_version}
+pages/studio.js:703: ${t.steps}
+pages/studio.js:705: ${stAgo(t.updated_at)}
+pages/studio.js:728: ${r.assertions}
+pages/studio.js:845: ${t.review_status === 'NEEDS_REVIEW' ? stChip('NEEDS_REVIEW') : ''}
+pages/studio.js:846: ${t.latest_version}
+pages/studio.js:846: ${t.assertions}
+pages/studio.js:861: ${e.view === v}
+pages/studio.js:861: ${{ canvas: 'Canvas', steps: 'Step list', code: 'Technical view' }[v]}
+pages/studio.js:864: ${fbPalette()}
+pages/studio.js:865: ${e.view === 'steps' ? fbStepsView() : ''}
+pages/studio.js:866: ${fbInspector()}
+pages/studio.js:892: ${s.steps}
+pages/studio.js:892: ${s.checks}
+pages/studio.js:906: ${inner}
+pages/studio.js:907: ${ic[1]}
+pages/studio.js:907: ${ic[0]}
+pages/studio.js:907: ${extra || ''}
+pages/studio.js:908: ${stSvg('search')}
+pages/studio.js:916: ${c.test_key}
+pages/studio.js:923: ${p}
+pages/studio.js:923: ${8 + depth * 16}
+pages/studio.js:1037: ${'{'}kind:this.value, value:'', name:'', pattern:''${'}'}
+pages/studio.js:1038: ${input}
+pages/studio.js:1108: ${v}
+pages/studio.js:1110: ${li('Steps', s.steps)}
+pages/studio.js:1110: ${li('Changes business data', s.data)}
+pages/studio.js:1110: ${li('Stages, decisions, loops', blocks)}
+pages/studio.js:1128: ${dis}
+pages/studio.js:1237: ${vs[0]}
+pages/studio.js:1237: ${vs[1]}
+pages/studio.js:1272: ${t.latest_version}
+pages/studio.js:1272: ${t.latest_version}
+pages/studio.js:1295: ${x.candidates[0] ? esc(x.candidates[0].strategy + ': ' + x.candidates[0].value) : '—'}
+pages/studio.js:1296: ${x.version}
+pages/studio.js:1301: ${p.run_id}
+pages/studio.js:1346: ${tab === 'datasets'}
+pages/studio.js:1346: ${tab === 'secrets'}
+pages/studio.js:1352: ${stTime(x.updated_at)}
+pages/studio.js:1366: ${ri}
+pages/studio.js:1402: ${x.parallelism}
+pages/studio.js:1403: ${m.state && m.state !== 'APPROVED' ? stChip(m.state) : ''}
+pages/studio.js:1408: ${stTime(x.next_run_at)}
+pages/studio.js:1418: ${s.parallelism}
+pages/studio.js:1430: ${p.test_id}
+pages/studio.js:1471: ${r.considered}
+pages/studio.js:1486: ${stSvg('suites')}
+pages/studio.js:1488: ${stRunnerList(w.workers)}
+pages/studio.js:1490: ${stSvg('search')}
+pages/studio.js:1504: ${dot}
+pages/studio.js:1513: ${sel === k}
+pages/studio.js:1517: ${100 * c[k] / t}
+pages/studio.js:1517: ${col}
+pages/studio.js:1518: ${seg}
+pages/studio.js:1525: ${stAgo(x.started_at || x.created_at)}
+pages/studio.js:1525: ${stDur(x.started_at, x.finished_at)}
+pages/studio.js:1545: ${checksOk}
+pages/studio.js:1546: ${stTime(r.started_at)}
+pages/studio.js:1546: ${stDur(r.started_at, r.finished_at)}
+pages/studio.js:1564: ${s.message ? esc(s.message) : ''}
+pages/studio.js:1601: ${stKpi('activity', 'Test runs', tot, `in the last ${days} days`)}
+pages/studio.js:1603: ${r.bucket || 'day'}
+pages/studio.js:1603: ${days}
+pages/studio.js:1604: ${stDonut(sc)}
+pages/studio.js:1609: ${t.test_id}
+pages/studio.js:1609: ${t.runs}
+pages/studio.js:1609: ${t.pass_rate * 100}
+pages/studio.js:1610: ${t.failed}
+pages/studio.js:1610: ${t.not_verified}
+pages/studio.js:1610: ${t.blocked}
+pages/studio.js:1645: ${e.credential_username ? esc(e.credential_username) : 'no user'}
+pages/studio.js:1645: ${cred}
+pages/studio.js:1647: ${reach}
+pages/studio.js:1647: ${conn}
+pages/studio.js:1648: ${signin}
+pages/studio.js:1656: ${stRunnerHealth(x)}
+pages/studio.js:1657: ${stAgo(x.last_seen_at)}
+pages/studio.js:1677: ${b}
+pages/studio.js:1677: ${stAgo(h.checked_at)}
+pages/studio.js:1678: ${stAgo(h.checked_at)}
+pages/studio.js:1773: ${stSvg('search')}
+pages/studio.js:1775: ${g.retention_days}
+pages/studio.js:1782: ${tab === k}

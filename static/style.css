@@ -1277,7 +1277,7 @@ textarea.field-input { border-radius: var(--radius); }
 }
 .stat-value { font-size: 26px; font-weight: 700; color: var(--color, var(--ib-red)); line-height: 1; letter-spacing: -0.04em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; width: 100%; display: block; }
 .stat-label { font-size: 11px; color: var(--ib-text-2); margin-top: 5px; font-weight: 300; }
-.stat-sub   { font-size: 10px; color: #7a7572; margin-top: 4px; font-weight: 300; line-height: 1.3; }
+.stat-sub   { font-size: 10px; color: #6b6762; margin-top: 4px; font-weight: 300; line-height: 1.3; }
 
 /* Breakdown */
 .breakdown-section {
@@ -2044,7 +2044,7 @@ details[open] .notify-summary::before { transform: rotate(90deg); }
   border-color: #c50034;
 }
 
-.oci-step-arrow { color: #7a7572; font-size: 14px; }
+.oci-step-arrow { color: #6b6762; font-size: 14px; }
 
 .oci-step-panel { display: none; }
 .oci-step-panel.active { display: block; }
@@ -2138,7 +2138,7 @@ details[open] .notify-summary::before { transform: rotate(90deg); }
   border: none;
   font-size: 16px;
   cursor: pointer;
-  color: #7a7572;
+  color: #6b6762;
   padding: 4px 6px;
   border-radius: 4px;
 }
@@ -2590,7 +2590,7 @@ details[open] .notify-summary::before { transform: rotate(90deg); }
 .training-toast-title { font-weight: 700; font-size: 13px; color: #065f46; margin-bottom: 3px; }
 .training-toast-sub { font-size: 12px; color: #3a3842; }
 .training-toast-close {
-  background: none; border: none; cursor: pointer; color: #7a7572;
+  background: none; border: none; cursor: pointer; color: #6b6762;
   font-size: 16px; padding: 2px 6px; flex-shrink: 0;
 }
 .training-toast-close:hover { color: #3a3842; }
@@ -2825,7 +2825,7 @@ details[open] .notify-summary::before { transform: rotate(90deg); }
 .kb-priority-Low { background: #dcfce7; color: #065f46; }
 .kb-action-cat {
   font-size: 10px;
-  color: #7a7572;
+  color: #6b6762;
   margin-left: auto;
   flex-shrink: 0;
 }
@@ -3003,7 +3003,7 @@ details[open] .notify-summary::before { transform: rotate(90deg); }
 .ent-file-chip span { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ent-file-chip button {
   background: none; border: none; cursor: pointer;
-  font-size: 16px; color: #7a7572; line-height: 1;
+  font-size: 16px; color: #6b6762; line-height: 1;
   padding: 0; margin-left: 4px;
 }
 .ent-file-chip button:hover { color: var(--ib-red); }
@@ -3261,7 +3261,7 @@ body[data-portal-mode="enterprise"] #ng-key-panel {
   white-space: nowrap;
 }
 .ng-step.active .ng-step-label { color: var(--ib-red); font-weight: 500; }
-.ng-step.done  .ng-step-label  { color: #16a34a; font-weight: 500; }
+.ng-step.done  .ng-step-label  { color: #15803d; font-weight: 500; }
 .ng-step-connector {
   flex: 1;
   height: 2px;
@@ -3508,7 +3508,7 @@ body[data-portal-mode="enterprise"] #ng-key-panel {
   color: var(--ib-charcoal);
   line-height: 1;
 }
-.ng-metric-green { color: #16a34a; }
+.ng-metric-green { color: #15803d; }
 .ng-metric-lbl { font-size: 11px; color: #166534; font-weight: 500; }
 .ng-metric-sep {
   width: 1px;
@@ -4180,6 +4180,7 @@ body[data-portal-mode="enterprise"] #ng-key-panel {
 }
 
 .copilot-label {
+  display: block;
   font-size: 10px;
   font-weight: 600;
   text-transform: uppercase;
@@ -5255,7 +5256,7 @@ body[data-portal-mode="enterprise"] #ng-key-panel {
 
 /* ── KG entity table ── */
 .kg-prop-key {
-  color: #7a7572;
+  color: #6b6762;
   font-weight: 500;
   text-transform: capitalize;
 }
@@ -5437,7 +5438,7 @@ body[data-portal-mode="enterprise"] #ng-key-panel {
   font-weight: 500;
   color: var(--ib-text-2);
 }
-.mesh-dispatch-result-ok   { color: #16a34a; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 4px; padding: 10px; white-space: pre-wrap; font-family: monospace; font-size: 12px; }
+.mesh-dispatch-result-ok   { color: #15803d; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 4px; padding: 10px; white-space: pre-wrap; font-family: monospace; font-size: 12px; }
 .mesh-dispatch-result-err  { color: #dc2626; background: #fef2f2; border: 1px solid #fecaca; border-radius: 4px; padding: 10px; white-space: pre-wrap; font-family: monospace; font-size: 12px; }
 
 /* Modal footer (re-used by review reject modal) */
@@ -7619,3 +7620,107 @@ input[type="checkbox"], input[type="radio"], input[type="range"], progress { acc
 .cs-tile { border: 1px solid var(--ib-border); border-radius: 6px; padding: 10px; }
 .cs-tile-v { font-size: 20px; font-weight: 700; }
 @media (max-width: 640px) { .cs-bubble { max-width: 100%; } .cs-table { font-size: 12px; } }
+
+/* ── Shared breadcrumb: QavaUI.renderBreadcrumb() (ui-kit.js) ──────────────
+   Stage A of the navigation roadmap. One component, two variants:
+   .qv-crumbs  "Automation Studio / Tests" text trail (Studio's .st-crumbs)
+   .qv-steps   numbered step bar (the Release assurance journey)
+   A new page adopts it with no CSS of its own. Supersedes, but does not yet
+   delete, the bespoke .assurance-journey blocks above (rollback rule: they go
+   in Stage D once nothing regresses). Values match those blocks' effective
+   cascade, so pages carrying both classes look exactly as before. */
+.qv-sr-only {
+  border: 0; clip: rect(0 0 0 0); height: 1px; margin: -1px;
+  overflow: hidden; padding: 0; position: absolute; white-space: nowrap; width: 1px;
+}
+.qv-crumbs { align-items: center; color: var(--ib-text-2); display: flex; font-size: 13px; min-width: 0; white-space: nowrap; }
+.qv-crumbs > ol, .qv-steps > ol { display: flex; list-style: none; margin: 0; min-width: 0; padding: 0; }
+.qv-crumbs > ol { align-items: center; }
+.qv-crumbs li { align-items: center; display: flex; min-width: 0; }
+.qv-crumbs a { color: var(--ib-text-2); text-decoration: none; }
+.qv-crumbs a:hover { color: var(--ib-charcoal); text-decoration: underline; }
+.qv-crumbs a:focus-visible { border-radius: 2px; outline: 2px solid var(--ib-red); outline-offset: 2px; }
+.qv-crumbs b { color: var(--ib-charcoal); font-weight: 600; overflow: hidden; text-overflow: ellipsis; }
+.qv-crumbs i { color: #b3aca2; font-style: normal; margin: 0 6px; }
+.qv-crumbs .qv-crumb-disabled { color: #b3aca2; cursor: default; }
+
+.qv-steps {
+  background: #fff; border: 1px solid var(--border); border-radius: var(--radius-card);
+  box-shadow: var(--shadow-sm); display: flex; margin: 0 0 24px; overflow: hidden;
+}
+.qv-steps > ol { flex: 1; }
+.qv-steps li { border-right: 1px solid var(--border); display: flex; flex: 1; min-width: 0; }
+.qv-steps li:last-child { border-right: 0; }
+.qv-steps button {
+  align-items: center; background: transparent; border: 0; color: var(--ib-text-2); cursor: pointer;
+  display: flex; flex: 1; font: inherit; font-size: 13px; font-weight: 500; gap: 9px;
+  justify-content: center; min-height: 48px; padding: 9px 16px;
+  transition: background .15s ease, color .15s ease;
+}
+/* The bespoke rule above draws every button's right border; inside <li>s the
+   li owns the divider, so the button's own one is switched off. */
+.qv-steps.assurance-journey button { border-right: 0; }
+.qv-steps button:hover { background: var(--gray-bg); color: var(--ib-charcoal); }
+.qv-steps button:focus-visible { outline: 2px solid var(--ib-red); outline-offset: -3px; }
+.qv-steps button span {
+  align-items: center; background: var(--gray-bg); border-radius: 50%; display: inline-flex;
+  font-size: 10px; height: 22px; justify-content: center; width: 22px;
+}
+.qv-steps button.active { background: var(--ib-red-bg); color: var(--ib-charcoal); cursor: default; }
+.qv-steps button.active span { background: var(--ib-red); color: #fff; }
+.qv-steps button[disabled] { color: #b3aca2; cursor: default; }
+.qv-steps button[disabled]:hover { background: transparent; }
+.qv-steps button[disabled] span { background: var(--gray-bg); color: #b3aca2; }
+@media (max-width: 1060px) {
+  .qv-steps button { font-size: 10px; gap: 6px; padding: 8px 6px; }
+  .qv-steps button span { display: none; }
+}
+@media (max-width: 680px) {
+  .qv-steps { position: sticky; top: 0; z-index: 12; }
+}
+@media (prefers-reduced-motion: reduce) { .qv-steps button { transition: none; } }
+
+/* ═══════════════ Accessibility remediation (Workstream C / VPAT, 2026-11-08) ═══════════════
+   Tracker: docs/accessibility/vpat-remediation-tracker.md. Working baseline WCAG 2.2 A + AA.
+   The InfoBeans brand red (--ib-red #ea1b3d) is 4.45:1 against white, just under the 4.5:1
+   AA minimum for normal text. It stays the brand colour for borders, accents and large
+   display type; anything that is TEXT, or carries white text, uses --ib-action (#c4162f,
+   6.0:1 on white, 5.0:1 on --ib-red-bg), the AA-safe variant this file already defines. */
+
+/* A11Y-001 — solid action surfaces with white text */
+.btn-primary, .cp-new-btn { background: var(--ib-action); border-color: var(--ib-action); }
+.mode-btn.active, .review-nav-badge, .review-count-badge, .dl-link:hover,
+.qv-steps button.active span { background: var(--ib-action); }
+.auth-overlay .auth-submit-btn { background: var(--auth-red-dark); border-color: var(--auth-red-dark); }
+.auth-overlay .auth-submit-btn:hover:not(:disabled) { background: var(--ib-action-hover); border-color: var(--ib-action-hover); }
+
+/* A11Y-002 — brand-red text on white and on the pale red tint */
+.risk-high, .badge-testgen, .status-failed, .history-error, .cp-badge-fail, .dl-link,
+.cp-stat-val, .platform-type-tab.active, #page-release-explorer .rx-tab.on { color: var(--ib-action); }
+#page-release-explorer .rx-tab span { opacity: 1; }
+
+/* A11Y-005 — keyboard focus indicator that no component rule can switch off (WCAG 2.4.7,
+   1.4.11). Several components set `outline: none` with a faint or no replacement (the
+   top-bar project select, sign-out, segmented toggles, Studio ghost buttons). Only the
+   outline is forced; components keep their own offsets and halos. */
+:is(a[href], button, select, input, textarea, summary, [role="button"], [role="link"], [role="tab"],
+    [role="option"], [role="menuitem"], [tabindex]:not([tabindex="-1"])):focus-visible {
+  outline: 2px solid var(--ib-action) !important;
+}
+/* Dark surfaces (charcoal sidebar, Studio rail, dark buttons): a white ring reads there. */
+:is(.sidebar, .st-rail, .ui-nav-toggle) :is(a, button, select, input, [role], [tabindex]):focus-visible,
+body.nav-open .ui-nav-toggle:focus-visible {
+  outline-color: #fff !important;
+}
+
+/* A11Y-006 — skip link (WCAG 2.4.1): first Tab stop, visible only when focused */
+.skip-link {
+  position: fixed; left: 12px; top: -60px; z-index: 10000;
+  background: var(--ib-charcoal); color: #fff; padding: 10px 16px; border-radius: 2px;
+  font-size: 14px; font-weight: 500; text-decoration: none;
+}
+.skip-link:focus, .skip-link:focus-visible { top: 12px; outline: 2px solid #fff !important; outline-offset: 2px; }
+.main-content:focus { outline: none; }
+
+/* A11Y-007 — reflow at 320 CSS px (WCAG 1.4.10): the test-generation source toggle wraps */
+.tg-source-toggle { max-width: 100%; flex-wrap: wrap; }

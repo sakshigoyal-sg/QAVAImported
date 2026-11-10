@@ -177,7 +177,7 @@ async function stInit(area, arg) {
       ${rail}
       <div class="st-rail-foot"><a href="#" onclick="navigateTo('projects'); pdInit();return false" title="All QAVA modules"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z"/></svg><span>All QAVA modules</span></a></div>
       </nav><div class="st-main"><header class="st-context">
-        <nav class="st-crumbs" aria-label="Breadcrumb"><a href="#" onclick="stGo('overview');return false">Automation Studio</a><i>/</i><b id="st-crumb">Overview</b></nav>
+        ${stCrumbsHtml('overview')}
         <span class="st-spacer"></span>
         <span class="st-ctx"><label for="st-project">Project</label><select id="st-project" aria-label="Project" title="Project" onchange="stSetProject(this.value)"></select></span>
         <span class="st-ctx"><label for="st-env">Environment</label><select id="st-env" aria-label="Environment" title="Environment" onchange="stSetEnv(this.value)"></select></span>
@@ -293,6 +293,16 @@ function stUserMenu() {
   setTimeout(() => document.addEventListener('mousedown', function off(e) { if (!m.contains(e.target) && e.target.id !== 'st-avatar') { m.remove(); } document.removeEventListener('mousedown', off); }), 0);
 }
 const ST_AREA_LABEL = Object.fromEntries(ST_AREAS.map(([k, l]) => [k, l]));
+// Context-bar breadcrumb via the shared QavaUI.renderBreadcrumb (ui-kit.js).
+// Two levels today: "Automation Studio" (back to Overview) / area label. The
+// current segment keeps id="st-crumb". Naming the open record is Stage B.
+function stCrumbsHtml(area) {
+  const label = area === 'guide' ? 'Training guide' : (ST_AREA_LABEL[area] || 'Overview');
+  return QavaUI.renderBreadcrumb([
+    { label: 'Automation Studio', onclick: `stGo(${jsArg('overview')});return false` },
+    { label, id: 'st-crumb' },
+  ], { className: 'st-crumbs', id: 'st-crumbs', ariaLabel: 'Breadcrumb' });
+}
 async function stRunnerStatus() {
   if (!stValidPid(st.pid)) return;
   try {
@@ -314,7 +324,7 @@ function stGo(area, arg) {
   st.area = area; stMsg('');
   const navArea = area === 'guide' ? 'tests' : area;
   document.querySelectorAll('.st-rail a[data-area]').forEach((a) => { const on = a.dataset.area === navArea; a.classList.toggle('active', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
-  const crumb = _stEl('st-crumb'); if (crumb) crumb.textContent = area === 'guide' ? 'Training guide' : (ST_AREA_LABEL[area] || 'Overview');
+  const crumbs = _stEl('st-crumbs'); if (crumbs) crumbs.outerHTML = stCrumbsHtml(area);
   const body = _stEl('st-body');
   body.innerHTML = ST_SKELETON;
   window.scrollTo(0, 0);
@@ -429,7 +439,7 @@ async function stOverview(arg) {
     <div class="st-grid st-g2" style="margin-top:16px">
       <div class="st-card"><div class="st-card-head"><h3>Automation coverage <span class="st-muted">discovered processes covered by tests</span></h3>${coverage != null ? `<b class="st-num">${coverage}%</b>` : ''}</div>
         ${o.process_coverage.length ? o.process_coverage.map((p) => `<div style="margin:8px 0"><div class="st-row" style="justify-content:space-between"><span style="font-size:13px">${esc(p.name)}</span><span class="st-muted">${Math.round(p.coverage * 100)}% · ${p.gaps} gap${p.gaps === 1 ? '' : 's'}</span></div><div class="st-bar"><i style="width:${Math.round(p.coverage * 100)}%"></i></div></div>`).join('')
-          : stEmpty('No processes discovered yet', 'Add a functional document in Test Discovery to see which steps have tests.', `<button class="st-btn" onclick="stGo('discovery')">Open Test Discovery</button>`, 'doc')}
+          : stEmpty('No processes discovered yet', 'Add a functional document in Test Discovery (above) to see which steps have tests.', '', 'doc')}
         ${o.recommendations.length ? `<h3 style="margin-top:16px">Recommendations <span class="st-muted">Coverage and quality advisor</span></h3>${o.recommendations.map((r) => `<div class="st-rec-item st-sev-${esc(r.severity)}"><b>${esc(r.title)}</b><div class="st-muted">${esc(r.detail)}</div></div>`).join('')}` : ''}
       </div>
       <div class="st-card"><h3>Recent activity</h3>
@@ -488,7 +498,7 @@ function stDiscDocs() {
       <div class="st-card"><h3>Documents</h3>
         ${d.sources.length ? `<table class="st-table">${d.sources.map((s) => `<tr><td><input type="checkbox" class="st-src" value="${s.id}" checked aria-label="Use ${esc(s.title)}"></td><td><b>${esc(s.title)}</b><div class="st-muted">${esc(s.kind)} · ${(s.chars / 1000).toFixed(1)}k chars</div></td><td><button class="st-btn sm ghost" onclick="stShowSource(${s.id})">View</button></td></tr>`).join('')}</table>` : '<div class="st-muted">No documents yet.</div>'}
         ${can ? `<div class="st-row" style="margin-top:10px"><button class="st-btn" onclick="stAddSource()">Add document</button>
-          <select id="st-disc-mode" style="width:auto" aria-label="Discovery method"><option value="rules">Rule-based extraction</option><option value="ai" ${d.ai.available ? '' : 'disabled'}>AI-assisted (verified quotes)${d.ai.available ? '' : ' — not configured'}</option></select>
+          <select id="st-disc-mode" style="width:auto" aria-label="Extraction mode"><option value="rules">Rule-based extraction</option><option value="ai" ${d.ai.available ? '' : 'disabled'}>AI-assisted (verified quotes)${d.ai.available ? '' : ' — not configured'}</option></select>
           <button class="st-btn primary" onclick="stDiscover()" ${d.sources.length ? '' : 'disabled'}>Discover</button></div>
           ${d.ai.available ? '' : `<p class="st-help">${esc(d.ai.reason || 'No AI provider is configured.')}</p>`}` : ''}
       </div>
@@ -953,8 +963,8 @@ async function stRepository(kind, q) {
   const isComp = kind === 'component';
   _stEl('st-body').innerHTML = `
     <div class="st-head"><div><h1 class="st-h1">${isComp ? 'Components' : 'Test Repository'}</h1><p class="st-sub">${isComp ? 'Reusable business actions and subflows. Change a component once and every test that calls it picks up the change; the impact is shown before you approve.' : 'Every versioned test in this project. Editing an approved test creates a new draft version; the approved version keeps running until the draft is approved.'}</p></div>
-      ${stCan('author_automation') && !isComp ? '<button class="st-btn" onclick="stMigrateDialog()">Import older tests</button>' : ''}
-      ${stCan('author_automation') ? `<button class="st-btn dark" onclick="stNewTest(${jsArg(kind)})">New ${isComp ? 'component' : 'test'}</button>` : ''}</div>
+      ${stCan('author_automation') && !isComp && r.total ? '<button class="st-btn" onclick="stMigrateDialog()">Import older tests</button>' : ''}
+      ${stCan('author_automation') && r.total ? `<button class="st-btn dark" onclick="stNewTest(${jsArg(kind)})">New ${isComp ? 'component' : 'test'}</button>` : ''}</div>
     <div class="st-split"><div class="st-card"><h3>Folders</h3><div class="st-folders">
       <a href="#" class="${!st.repoFolder ? 'on' : ''}" onclick="st.repoFolder='';stRepository(${jsArg(kind)});return false"><span>All ${isComp ? 'components' : 'tests'}</span><em>${r.total}</em></a>
       ${r.folders.map((f) => `<a href="#" class="${st.repoFolder === f ? 'on' : ''}" onclick="st.repoFolder=${jsArg(f)};stRepository(${jsArg(kind)});return false"><span>${esc(f)}</span><em>${(r.folder_counts || {})[f] || 0}</em></a>`).join('')}
@@ -1187,7 +1197,7 @@ function fbStepsView() {
   const rows = [];
   const walk = (nodes, prefix, depth) => nodes.forEach((n, i) => {
     const p = `${prefix}${i + 1}`;
-    rows.push(`<tr class="click" onclick="fbSelect(${jsArg(n.id)})" ${st.ed.sel === n.id ? 'style="background:#fff1f2"' : ''}><td class="st-mono">${p}</td><td style="padding-left:${8 + depth * 16}px">${esc(n.type === 'step' ? fbDescribe(n) : n.type === 'comment' ? n.text : fbDescribe(n) || n.type)}</td><td class="st-muted">${esc(n.type === 'step' ? n.action : n.type)}</td><td>${n.mutating ? '<span class="fb2-badge commit">changes data</span>' : ''}</td></tr>`);
+    rows.push(`<tr class="click" tabindex="0" data-f2-key="fb-step-${esc(n.id)}" onclick="fbSelect(${jsArg(n.id)})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}" ${st.ed.sel === n.id ? 'aria-current="true" style="background:#fff1f2"' : ''}><td class="st-mono">${p}${st.ed.sel === n.id ? '<span class="st-sr"> (selected)</span>' : ''}</td><td style="padding-left:${8 + depth * 16}px">${esc(n.type === 'step' ? fbDescribe(n) : n.type === 'comment' ? n.text : fbDescribe(n) || n.type)}</td><td class="st-muted">${esc(n.type === 'step' ? n.action : n.type)}</td><td>${n.mutating ? '<span class="fb2-badge commit">changes data</span>' : ''}</td></tr>`);
     ['children', 'then', 'else', 'recovery'].forEach((k) => { if (n[k] && n[k].length) walk(n[k], `${p}.${k === 'children' ? '' : k + '.'}`, depth + 1); });
   });
   walk(st.ed.defn.nodes, '', 0);
@@ -1301,14 +1311,14 @@ function fbInspValue(label, path, spec, opts) {
   else if (spec.kind === 'variable') input = `<input id="${id}" type="text" list="fbv-vars" value="${esc(spec.name || '')}" oninput="fbSet(${jsArg(path + '.name')}, this.value)" placeholder="Variable, data column or component input"><datalist id="fbv-vars">${params.map((p) => `<option value="${esc(p)}">`).join('')}</datalist>`;
   else if (spec.kind === 'secret') input = `<select id="${id}" onchange="fbSet(${jsArg(path + '.name')}, this.value)"><option value="">Choose a project secret…</option>${secrets.map((s) => `<option ${s === spec.name ? 'selected' : ''}>${esc(s)}</option>`).join('')}${spec.name && !secrets.includes(spec.name) ? `<option selected>${esc(spec.name)}</option>` : ''}</select>${spec.name && !secrets.includes(spec.name) ? `<div class="st-help" style="color:#b45309">Secret "${esc(spec.name)}" is not defined yet: add it in Test Data › Secrets.</div>` : ''}`;
   else if (spec.kind === 'generated') input = `<input id="${id}" type="text" value="${esc(spec.pattern || '')}" oninput="fbSet(${jsArg(path + '.pattern')}, this.value)" placeholder="e.g. INV-{timestamp}-{rand4}"><div class="st-help">Tokens: {timestamp} {date} {rand4} {rand6}</div>`;
-  return `<div class="st-field"><label>${esc(label)}</label><div class="st-row" style="flex-wrap:nowrap"><select style="width:115px;flex:none" onchange="fbSet(${jsArg(path)}, ${'{'}kind:this.value, value:'', name:'', pattern:''${'}'});fbRender()">
+  return `<div class="st-field"><label>${esc(label)}</label><div class="st-row" style="flex-wrap:nowrap"><select aria-label="${esc(label)} source" style="width:115px;flex:none" onchange="fbSet(${jsArg(path)}, ${'{'}kind:this.value, value:'', name:'', pattern:''${'}'});fbRender()">
     ${[['literal', 'Typed value'], ['variable', 'Variable / data'], ['secret', 'Secret'], ['generated', 'Generated']].map(([k, l]) => `<option value="${k}" ${spec.kind === k ? 'selected' : ''}>${l}</option>`).join('')}</select><div style="flex:1">${input}</div></div></div>`;
 }
 function fbInspTarget(label, path, tgt) {
   tgt = tgt || { candidates: [] };
   const objs = st.ed.objects;
   const mode = tgt.object_id ? 'object' : 'inline';
-  let html = `<div class="st-field"><label>${esc(label)}</label><select onchange="fbSetTargetMode(${jsArg(path)}, this.value)">
+  let html = `<div class="st-field"><label>${esc(label)}</label><select aria-label="${esc(label)} mode" onchange="fbSetTargetMode(${jsArg(path)}, this.value)">
     <option value="inline" ${mode === 'inline' ? 'selected' : ''}>Locators on this step</option><option value="object" ${mode === 'object' ? 'selected' : ''}>Object from the repository</option></select></div>`;
   if (mode === 'object') {
     const o = objs.find((x) => x.id === tgt.object_id);
@@ -1557,7 +1567,7 @@ async function stObjects() {
   o.objects.forEach((x) => { (byPage[x.page || 'Unassigned page'] = byPage[x.page || 'Unassigned page'] || []).push(x); });
   _stEl('st-body').innerHTML = `
     <div class="st-head"><div><h1 class="st-h1">Object Repository</h1><p class="st-sub">Every application element your tests use, with all the ways QAVA can find it. Locators are versioned: a change creates a new version and every test using the object picks it up. Self-healing only suggests changes; a person accepts them.</p></div>
-      ${stCan('author_automation') ? '<button class="st-btn" onclick="stObjectEdit()">Add object</button>' : ''}</div>
+      ${stCan('author_automation') && o.objects.length ? '<button class="st-btn" onclick="stObjectEdit()">Add object</button>' : ''}</div>
     ${h.proposals.length ? `<div class="st-card" style="border-left:3px solid var(--amber)" id="st-healing"><h3>Locator suggestions to review (${h.proposals.length})</h3><p class="st-muted" style="margin:-4px 0 10px">QAVA never changes a locator on its own. Each suggestion comes from a recorded run; accepting it creates a new version (the previous one is kept), and it counts as repaired only after a later run uses it successfully.</p>${h.proposals.map(stHealingRow).join('')}</div>` : ''}
     ${accepted.length ? `<div class="st-card"><h3>Accepted suggestions <span class="st-muted">verification by later runs</span></h3><table class="st-table"><tr><th>#</th><th>Element</th><th>Accepted</th><th>Verification</th></tr>${accepted.map((p) => { const v = (p.review || {}).verification || {}; return `<tr><td class="st-num">${p.id}</td><td>${esc(p.object_name || p.test_key || '')}</td><td class="st-muted">${stAgo(p.decided_at)}</td><td>${stChip(v.status || 'NOT_YET_VERIFIED')} <span class="st-muted">${esc(v.note || '')}</span>${v.run_id ? ` <a href="#" onclick="stGo('runs', ${v.run_id});return false">run #${v.run_id}</a>` : ''}</td></tr>`; }).join('')}</table></div>` : ''}
     ${o.objects.length ? Object.entries(byPage).map(([page, list]) => `<div class="st-card"><h3>${esc(page)} <span class="st-muted">${list.length}</span></h3><div class="st-scroll"><table class="st-table"><tr><th>Name</th><th>Type</th><th>Best locator</th><th>Health</th><th>Used by</th><th>Version</th></tr>
@@ -1624,10 +1634,10 @@ async function stData() {
   _stEl('st-body').innerHTML = `
     <div class="st-head"><div><h1 class="st-h1">Test Data</h1><p class="st-sub">Data sets drive data-driven runs (one iteration per row) and loops. Secrets hold passwords and keys encrypted. Tests refer to secrets by name; the value is used only by the runner and never shown again.</p></div></div>
     <div class="st-tabs" role="tablist"><button role="tab" aria-selected="${tab === 'datasets'}" class="${tab === 'datasets' ? 'active' : ''}" onclick="st.dataTab='datasets';stData()">Data sets <span class="st-count">${d.datasets.length}</span></button><button role="tab" aria-selected="${tab === 'secrets'}" class="${tab === 'secrets' ? 'active' : ''}" onclick="st.dataTab='secrets';stData()">Secrets <span class="st-count">${s.secrets.length}</span></button></div>
-    ${tab === 'datasets' ? `<div class="st-row" style="margin-bottom:10px">${stCan('author_automation') ? '<button class="st-btn dark" onclick="stDatasetEdit()">New data set</button><button class="st-btn" onclick="stDatasetImport()">Import CSV</button>' : ''}</div>
+    ${tab === 'datasets' ? `${d.datasets.length && stCan('author_automation') ? '<div class="st-row" style="margin-bottom:10px"><button class="st-btn dark" onclick="stDatasetEdit()">New data set</button><button class="st-btn" onclick="stDatasetImport()">Import CSV</button></div>' : ''}
       ${d.datasets.length ? `<div class="st-grid st-g2">${d.datasets.map((x) => `<div class="st-card"><div class="st-row" style="justify-content:space-between"><h3 style="margin:0">${esc(x.name)}</h3>${stCan('author_automation') ? `<span><button class="st-btn sm" onclick="stDatasetEdit(${x.id})">Edit</button><button class="st-btn sm ghost danger" onclick="stDatasetDelete(${x.id})">Delete</button></span>` : ''}</div>
         <p class="st-muted">${esc(x.description)} · ${x.rows.length} row${x.rows.length === 1 ? '' : 's'}</p><div class="st-scroll"><table class="st-table"><tr>${x.columns.map((c) => `<th>${esc(c)}</th>`).join('')}</tr>${x.rows.slice(0, 5).map((r) => `<tr>${x.columns.map((c) => `<td>${esc(r[c])}</td>`).join('')}</tr>`).join('')}</table></div></div>`).join('')}</div>`
-        : stEmpty('No data sets', 'Create one, import a CSV, or open a test and choose More… › Turn typed values into test data. Each row becomes one iteration of a data-driven run.', '', 'data')}`
+        : stEmpty('No data sets', 'Create one, import a CSV, or open a test and choose More… › Turn typed values into test data. Each row becomes one iteration of a data-driven run.', stCan('author_automation') ? '<button class="st-btn dark" onclick="stDatasetEdit()">New data set</button><button class="st-btn" onclick="stDatasetImport()">Import CSV</button>' : '', 'data')}`
     : `<div class="st-card">${stCan('manage_automation_environments') ? `<div class="st-row" style="margin-bottom:10px"><input id="sec-name" type="text" placeholder="Name, e.g. fusion_password" style="max-width:220px"><input id="sec-val" type="password" placeholder="Value" style="max-width:240px" autocomplete="new-password"><input id="sec-desc" type="text" placeholder="Description (optional)" style="max-width:260px"><button class="st-btn dark" onclick="stSecretSave()">Save secret</button></div>` : '<p class="st-muted">Only environment managers can set secrets.</p>'}
       ${s.secrets.length ? `<table class="st-table"><tr><th>Name</th><th>Description</th><th>Updated</th><th></th></tr>${s.secrets.map((x) => `<tr><td class="st-mono">${esc(x.name)}</td><td>${esc(x.description)}</td><td class="st-muted">${stTime(x.updated_at)}</td><td>${stCan('manage_automation_environments') ? `<button class="st-btn sm ghost danger" onclick="stSecretDelete(${jsArg(x.name)})">Delete</button>` : ''}</td></tr>`).join('')}</table>` : '<div class="st-muted">No secrets yet. A recording that captured a password field tells you which name to create.</div>'}</div>`}`;
 }
@@ -1675,7 +1685,7 @@ async function stSuites() {
   const [s, sch] = await Promise.all([stJson(`${_stBase()}/suites`), stJson(`${_stBase()}/schedules`)]);
   _stEl('st-body').innerHTML = `
     <div class="st-head"><div><h1 class="st-h1">Test Suites</h1><p class="st-sub">Group tests into regression packs, set order and dependencies, run them across browsers in parallel, and schedule them. A test that depends on another runs only if that one passed; otherwise it is reported Blocked, never skipped silently.</p></div>
-      ${stCan('author_automation') ? '<button class="st-btn" onclick="stRegressionDialog()">Recommend a regression pack</button><button class="st-btn dark" onclick="stSuiteEdit()">New suite</button>' : ''}</div>
+      ${stCan('author_automation') ? `${s.suites.length ? '<button class="st-btn" onclick="stRegressionDialog()">Recommend a regression pack</button>' : ''}${s.suites.length ? '<button class="st-btn dark" onclick="stSuiteEdit()">New suite</button>' : ''}` : ''}</div>
     ${s.suites.length ? `<div class="st-grid st-g2">${s.suites.map((x) => { const byId = Object.fromEntries(x.members.map((m) => [m.test_id, m]));
       return `<div class="st-card"><div class="st-card-head"><h3>${stSvg('suites', 'style="width:16px;height:16px;color:var(--st-text-3)"')} ${esc(x.name)}</h3><span>${x.recent_runs[0] ? `${stChip(x.recent_runs[0].status)} <span class="st-muted">${stAgo(x.recent_runs[0].created_at)}</span>` : '<span class="st-muted">never run</span>'}</span></div>
       ${x.description ? `<p class="st-muted" style="margin:-6px 0 8px">${esc(x.description)}</p>` : ''}
@@ -1932,7 +1942,7 @@ async function stReports() {
         <td>${t.failed}</td><td>${t.not_verified}</td><td>${t.blocked}</td><td>${Math.round(t.flip_rate * 100)}%</td><td>${stChip(t.last)}</td></tr>`).join('')}</table></div>` : '<div class="st-muted">No runs in this period.</div>'}</div>
     <div class="st-grid st-g2"><div class="st-card"><h3>By application</h3>${Object.keys(r.by_application).length ? `<table class="st-table"><tr><th>Application</th>${Object.keys(ST_COLORS).map((k) => `<th>${esc(ST_STATUS_TEXT[k])}</th>`).join('')}</tr>${Object.entries(r.by_application).map(([a, c]) => `<tr><td>${esc((st.meta.adapters.find((x) => x.key === a) || {}).name || a)}</td>${Object.keys(ST_COLORS).map((k) => `<td>${c[k] || 0}</td>`).join('')}</tr>`).join('')}</table>` : '<div class="st-muted">—</div>'}</div>
       <div class="st-card"><h3>Impact analysis</h3><p class="st-muted">Which tests and suites are affected if these objects change (directly, or through components that use them)?</p>
-        <select id="im-obj" multiple size="5">${loc.objects.map((o) => `<option value="${o.object_id}">${esc(o.page ? o.page + ' › ' : '')}${esc(o.name)}</option>`).join('')}</select>
+        <select id="im-obj" multiple size="5" aria-label="Objects to analyse">${loc.objects.map((o) => `<option value="${o.object_id}">${esc(o.page ? o.page + ' › ' : '')}${esc(o.name)}</option>`).join('')}</select>
         <button class="st-btn" style="margin-top:8px" onclick="stImpact()">Analyse impact</button><div id="im-out"></div></div></div>
     <div class="st-card"><h3>Locator health <span class="st-muted">Locator Intelligence</span></h3>${loc.objects.length ? `<div class="st-scroll"><table class="st-table"><tr><th>Object</th><th>Page</th><th>Health</th><th>Why</th><th>Used by</th></tr>${loc.objects.slice(0, 50).map((o) => `<tr><td>${esc(o.name)}</td><td class="st-muted">${esc(o.page)}</td><td>${stChip(o.level)}</td><td class="st-muted">${esc(o.reasons.join('; '))}</td><td>${o.used_by}</td></tr>`).join('')}</table></div>` : '<div class="st-muted">No objects.</div>'}</div>`;
 }
@@ -1952,7 +1962,7 @@ async function stEnvironments() {
   const canRun = stCan('run_automation');
   _stEl('st-body').innerHTML = `
     <div class="st-head"><div><h1 class="st-h1">Environments</h1><p class="st-sub">The applications QAVA records and runs against, how it signs in, and which runner executes. Credentials are encrypted and only used by the runner; customers who cannot share credentials run a QAVA agent inside their network and keep them there.</p></div>
-      ${can ? '<button class="st-btn dark" onclick="stEnvEdit()">Register environment</button>' : ''}</div>
+      ${can && st.envs.length ? '<button class="st-btn dark" onclick="stEnvEdit()">Register environment</button>' : ''}</div>
     ${st.envs.length ? `<div class="st-grid st-g2">${st.envs.map((e) => {
       const chk = e.last_check || {};
       const off = e.enabled === false;
@@ -1960,7 +1970,7 @@ async function stEnvironments() {
       const signin = e.last_run ? stChip(e.last_run.status) : '<span class="st-muted">not run yet</span>';
       const cred = e.credential_mode === 'agent_local' ? 'credentials stay on the agent' : e.has_password ? 'password stored (encrypted)' : 'no password';
       const conn = chk.checked_at ? stEnvConnHtml(chk) : '';
-      return `<div class="st-card${off ? ' st-env-off' : ''}" data-env="${e.id}"><div class="st-card-head"><h3>${esc(e.name)} <span class="st-chip plain tier-${esc(e.tier)}">${esc(e.tier)}</span>${e.is_fixture ? ' <span class="st-chip fixture">Fixture app</span>' : ''} ${stChip(off ? 'DEACTIVATED' : 'ACTIVE')}</h3></div>
+      return `<div class="st-card${off ? ' st-env-off' : ''}" data-env="${e.id}"><div class="st-card-head"><h3>${esc(e.name)} <span class="st-chip plain tier-${esc(e.tier)}">${esc(e.tier)}</span>${e.is_fixture ? ' <span class="st-chip fixture">Fixture app</span>' : ''}${off ? ' ' + stChip('DEACTIVATED') : ''}</h3></div>
       <p class="st-muted" style="margin:-6px 0 12px">${esc(e.adapter.name)} · ${stChip(e.adapter.status)}</p>
       ${off ? '<div class="st-msg show warn" style="position:static;margin:0 0 10px">Deactivated: no new recording or run can use this environment until it is activated again. Its settings and history are kept.</div>' : ''}
       <dl class="st-kv"><dt>URL</dt><dd class="st-mono">${esc(e.base_url)}</dd><dt>Approved hosts</dt><dd class="st-mono">${esc(e.allowed_hosts.join(', '))}</dd>
@@ -1979,7 +1989,7 @@ async function stEnvironments() {
         <td class="st-muted">${x.kind === 'local' ? 'all QAVA-runner environments' : envIds && envIds.length ? envIds.map((id) => esc((st.envs.find((e) => e.id === id) || { name: '#' + id }).name)).join(', ') : 'all agent environments'}</td><td class="st-muted">${stAgo(x.last_seen_at)}</td>
         <td style="text-align:right;white-space:nowrap">${canRun && x.state !== 'OFFLINE' ? `<button class="st-btn sm ghost" onclick="stWorkerCheck(${x.id})" ${x.health_check_pending ? 'disabled' : ''}>${x.health_check_pending ? 'Checking…' : 'Check browser'}</button>` : ''}${can && x.project_id ? `<button class="st-btn sm ghost danger" onclick="stWorkerRevoke(${x.id})">Revoke</button>` : ''}</td></tr>`; }).join('')}</table>`
         : stEmpty('No runner has connected yet', 'Start a QAVA runner with <span class="st-mono">python -m core.automation_studio.worker</span>, or register a customer-hosted agent.', '', 'runner')}</div>
-    <div class="st-card"><h3>Application support</h3><p class="st-muted">What QAVA can honestly claim for each application today.</p><table class="st-table"><tr><th>Application</th><th>Status</th><th>Capabilities</th></tr>${st.meta.adapters.map((a) => `<tr><td><b>${esc(a.name)}</b><div class="st-muted">${esc(a.summary)}</div></td><td>${stChip(a.status)}</td><td><div class="st-caps">${Object.entries(a.capabilities).map(([k, v]) => `<span>${esc(k.replace(/_/g, ' ').replace(/^./, (x) => x.toUpperCase()))} ${stChip(v)}</span>`).join('')}</div></td></tr>`).join('')}</table></div>`;
+    <details class="st-card"><summary style="cursor:pointer;font-size:14px;font-weight:600">Application support <span class="st-muted" style="font-weight:400">— what QAVA can honestly claim for each application today</span></summary><table class="st-table" style="margin-top:12px"><tr><th>Application</th><th>Status</th><th>Capabilities</th></tr>${st.meta.adapters.map((a) => `<tr><td><b>${esc(a.name)}</b><div class="st-muted">${esc(a.summary)}</div></td><td>${stChip(a.status)}</td><td><div class="st-caps">${Object.entries(a.capabilities).map(([k, v]) => `<span>${esc(k.replace(/_/g, ' ').replace(/^./, (x) => x.toUpperCase()))} ${stChip(v)}</span>`).join('')}</div></td></tr>`).join('')}</table></details>`;
   // A requested browser check is done by the runner on its next poll: refresh until it reports.
   if (w.workers.some((x) => x.health_check_pending)) st.poll = setTimeout(() => { st.poll = null; if (st.area === 'environments') stEnvironments(); }, 3000);
 }
@@ -2088,17 +2098,17 @@ async function stGovernance() {
       <table class="st-table"><tr><th>User</th><th>Role</th><th></th></tr><tr><td><b>${esc(g.owner.email || '#' + g.owner.id)}</b></td><td><span class="st-chip info plain">Owner</span></td><td></td></tr>
       ${g.members.map((m) => `<tr><td>${esc(m.email || '#' + m.user_id)}</td><td>Member <span class="st-muted">· account role ${esc(m.account_role || '')}</span></td><td style="text-align:right">${isOwner ? `<button class="st-btn sm ghost danger" onclick="stMemberRemove(${m.user_id})">Remove</button>` : ''}</td></tr>`).join('')}</table>
       ${isOwner ? `<div class="st-row" style="margin-top:12px;flex-wrap:nowrap"><label class="st-sr" for="mb-email">Email of the person to add</label><input id="mb-email" type="text" placeholder="colleague@company.com" onkeydown="if(event.key==='Enter')stMemberAdd()"><button class="st-btn" onclick="stMemberAdd()">Add member</button></div><p class="st-help">They must already have a QAVA account. Removing a member stops their running tests at the next step.</p>` : '<p class="st-help">Only the project owner can add or remove members.</p>'}</div>
-    <div class="st-card"><h3>Permissions by role</h3><p class="st-muted" style="margin:-4px 0 12px">Your account role: <b>${esc(g.your_role)}</b></p><div class="st-scroll"><table class="st-table"><tr><th>Role</th>${perms.map((p) => `<th>${esc(p.replace('_automation', '').replace(/_/g, ' ').replace(/^./, (x) => x.toUpperCase()))}</th>`).join('')}</tr>
-      ${Object.entries(g.permission_matrix).map(([r, ps]) => `<tr ${r === g.your_role ? 'style="background:var(--st-primary-50)"' : ''}><td><b>${esc(r.replace(/_/g, ' '))}</b>${r === g.your_role ? ' <span class="st-muted">(you)</span>' : ''}</td>${perms.map((p) => `<td>${ps[p] ? '<span style="color:var(--st-ok)" aria-label="yes">✓</span>' : '<span class="st-muted" aria-label="no">—</span>'}</td>`).join('')}</tr>`).join('')}</table></div></div></div>`;
+    <details class="st-card"><summary style="cursor:pointer;font-size:14px;font-weight:600">Permissions by role <span class="st-muted" style="font-weight:400">— your account role: ${esc(g.your_role)}</span></summary><div class="st-scroll" style="margin-top:12px"><table class="st-table"><tr><th>Role</th>${perms.map((p) => `<th>${esc(p.replace('_automation', '').replace(/_/g, ' ').replace(/^./, (x) => x.toUpperCase()))}</th>`).join('')}</tr>
+      ${Object.entries(g.permission_matrix).map(([r, ps]) => `<tr ${r === g.your_role ? 'style="background:var(--st-primary-50)"' : ''}><td><b>${esc(r.replace(/_/g, ' '))}</b>${r === g.your_role ? ' <span class="st-muted">(you)</span>' : ''}</td>${perms.map((p) => `<td>${ps[p] ? '<span style="color:var(--st-ok)" aria-label="yes">✓</span>' : '<span class="st-muted" aria-label="no">—</span>'}</td>`).join('')}</tr>`).join('')}</table></div></details></div>`;
   else if (tab === 'rules') panel = `<div class="st-card"><h3>Rules QAVA enforces</h3><p class="st-muted" style="margin:-4px 0 12px">These are enforced by the server for every user and every runner; they cannot be switched off from the interface.</p>
       ${g.policies.map((p) => `<div class="st-rec-item" style="display:flex;gap:10px;align-items:flex-start"><span style="color:var(--st-ok);flex:none">${stSvg('check', 'style="width:16px;height:16px"')}</span><span>${esc(p)}</span></div>`).join('')}</div>`;
   else if (tab === 'audit') panel = `<div class="st-card"><div class="st-card-head"><h3>Audit trail <span class="st-muted">latest ${g.audit.length}</span></h3><div class="st-search" style="width:280px;max-width:100%">${stSvg('search')}<input type="search" id="gov-q" placeholder="Filter events" aria-label="Filter audit events" oninput="stGovAuditFilter(this.value)"></div></div>
       ${g.audit.length ? `<div class="st-scroll"><table class="st-table" id="gov-audit"><tr><th>When</th><th>Event</th><th>User</th><th>Resource</th><th>Detail</th></tr>${g.audit.map((a) => `<tr><td class="st-muted" style="white-space:nowrap">${esc(a.created_at ? new Date((typeof a.created_at === 'number' ? a.created_at * 1000 : a.created_at)).toLocaleString() : '')}</td><td title="${esc(a.event)}"><b>${esc(pretty(a.event))}</b><div class="st-muted st-mono">${esc(a.event)}</div></td><td class="st-muted">#${esc(a.user_id)}</td><td class="st-mono">${esc(a.resource_id)}</td><td class="st-muted" style="max-width:380px;overflow-wrap:anywhere">${esc(typeof a.metadata === 'string' ? a.metadata : JSON.stringify(a.metadata || {}))}</td></tr>`).join('')}</table></div>` : stEmpty('No audit events yet', 'Changes to environments, secrets, tests, runs and members are recorded here.', '', 'clock')}</div>`;
   else panel = `<div class="st-grid st-g2"><div class="st-card"><h3>Evidence retention</h3><p style="font-size:13px;margin:0 0 12px">Screenshots of finished runs are kept for <b>${g.retention_days} days</b> (<span class="st-mono">STUDIO_EVIDENCE_RETENTION_DAYS</span>). Run results and step records are always kept.</p>
         ${stCan('manage_automation_environments') ? '<button class="st-btn" onclick="stPurge()">Purge older evidence now</button>' : '<p class="st-help">Only environment managers can purge evidence.</p>'}</div>
-      <div class="st-card"><h3>QAVA Recorder extension</h3><ol style="font-size:13px;line-height:1.85;margin:0;padding-left:18px"><li>In Chrome or Edge open <span class="st-mono">chrome://extensions</span> (Edge: <span class="st-mono">edge://extensions</span>) and turn on Developer mode.</li>
+      <details class="st-card"><summary style="cursor:pointer;font-size:14px;font-weight:600">QAVA Recorder extension <span class="st-muted" style="font-weight:400">— install and permissions</span></summary><ol style="font-size:13px;line-height:1.85;margin:12px 0 0;padding-left:18px"><li>In Chrome or Edge open <span class="st-mono">chrome://extensions</span> (Edge: <span class="st-mono">edge://extensions</span>) and turn on Developer mode.</li>
           <li>Choose <b>Load unpacked</b> and select the <span class="st-mono">extension/qava-recorder</span> folder from the QAVA distribution.</li><li>For managed devices, IT can force-install it with the ExtensionInstallForcelist policy (see extension/qava-recorder/README.md).</li>
-          <li>The extension asks for access only to the hosts of the environment you record, at the moment you start.</li></ol></div></div>`;
+          <li>The extension asks for access only to the hosts of the environment you record, at the moment you start.</li></ol></details></div>`;
   _stEl('st-body').innerHTML = `
     <div class="st-head"><div><h1 class="st-h1">Settings &amp; Governance</h1><p class="st-sub">Who can do what, the rules QAVA enforces, the audit trail, evidence retention and the recorder extension.</p></div></div>
     <div class="st-tabs" role="tablist">${tabs.map(([k, l, n]) => `<button role="tab" aria-selected="${tab === k}" class="${tab === k ? 'active' : ''}" onclick="st.govTab=${jsArg(k)};stGovernance()">${esc(l)}${n != null ? ` <span class="st-count">${n}</span>` : ''}</button>`).join('')}</div>

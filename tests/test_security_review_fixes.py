@@ -45,6 +45,11 @@ def isolated_db(monkeypatch, tmp_path):
     monkeypatch.setitem(_settings.settings.database_backend_map, "identity", "sqlite")
     monkeypatch.setenv("FSCR_TOKEN_ROOT", str(tmp_path / "tokens"))
     asyncio.run(init_db())
+    # SEC-114's per-IP login limiter is a module-level dict shared by every
+    # test in the process; the ASGI test transport presents every request as
+    # 127.0.0.1, so reset it per test (same pattern as _user_request_times
+    # elsewhere) rather than let unrelated tests' /auth/login calls accumulate.
+    monkeypatch.setattr(app_module, "_login_ip_attempt_times", {})
 
 
 def _client():
@@ -73,6 +78,10 @@ async def test_concurrent_wrong_guesses_get_at_most_three_password_checks(isolat
         return real(plain, hashed)
 
     monkeypatch.setattr(app_module, "verify_password", counting)
+    # This test is about the per-account lockout under concurrency, not
+    # SEC-114's per-IP throttle (which would otherwise also trip on 15 rapid
+    # requests from the test transport's single fake IP).
+    monkeypatch.setattr(app_module, "_LOGIN_IP_RATE_LIMIT_PER_MIN", 1000)
     async with _client() as c:
         rs = await asyncio.gather(*[c.post("/auth/login", json={"email": u["email"], "password": f"wrong-{i}"})
                                     for i in range(15)])
@@ -505,6 +514,78 @@ def test_development_still_seeds_the_default_accounts(isolated_db, monkeypatch):
     monkeypatch.setenv("ENV", "development")
     asyncio.run(seed_accounts.ensure_core_accounts())
     assert asyncio.run(_database.get_user_by_email("shailesh.goyal@infobeans.com")) is not None
+
+
+def test_unset_env_never_seeds_committed_default_passwords(isolated_db, monkeypatch):
+    """VAPT-001: ENV unset used to mean "development", so a server that forgot
+    ENV=production got super_admins with passwords committed to git."""
+    from core import seed_accounts
+    monkeypatch.delenv("ENV", raising=False)
+    for acct in seed_accounts.CORE_ACCOUNTS:
+        monkeypatch.delenv(acct["password_env"], raising=False)
+    asyncio.run(seed_accounts.ensure_core_accounts())
+    for acct in seed_accounts.CORE_ACCOUNTS:
+        assert asyncio.run(_database.get_user_by_email(acct["email"])) is None
+
+
+def test_restart_never_reverts_a_changed_password_to_the_default(isolated_db, monkeypatch):
+    """VAPT-001: ensure_core_accounts() used to re-apply the committed default on every start."""
+    from core import seed_accounts
+    from core.auth import hash_password, verify_password
+    monkeypatch.setenv("ENV", "development")
+    for acct in seed_accounts.CORE_ACCOUNTS:
+        monkeypatch.delenv(acct["password_env"], raising=False)
+    asyncio.run(seed_accounts.ensure_core_accounts())
+    email = "shailesh.goyal@infobeans.com"
+    user = asyncio.run(_database.get_user_by_email(email))
+    changed = hash_password("Changed-By-Admin-42")
+
+    async def _set_hash():
+        from core.database import _repo, DatabaseDomain
+        async with _repo.connection(DatabaseDomain.IDENTITY) as conn:
+            await conn.execute("UPDATE users SET hashed_pw=? WHERE id=?", (changed, user["id"]))
+            await conn.commit()
+    asyncio.run(_set_hash())
+
+    asyncio.run(seed_accounts.ensure_core_accounts())          # simulated restart
+    after = asyncio.run(_database.get_user_by_email(email))
+    assert verify_password("Changed-By-Admin-42", after["hashed_pw"])
+
+    # An explicitly set variable still rotates it, as documented.
+    monkeypatch.setenv("SUPERADMIN_PASSWORD", "Explicit-Rotation-77")
+    asyncio.run(seed_accounts.ensure_core_accounts())
+    rotated = asyncio.run(_database.get_user_by_email(email))
+    assert verify_password("Explicit-Rotation-77", rotated["hashed_pw"])
+
+
+@pytest.mark.anyio
+async def test_demo_accounts_cannot_change_platform_keys_prompts_or_export_leads(isolated_db):
+    """VAPT-004: demo1/demo2 are project_admin by role but pass require_privileged(),
+    so they could replace or delete every tenant's LLM provider key, rewrite the shared
+    system prompts and export every event-booth lead. These are super_admin-only now."""
+    demo = await create_user_with_role("demo1@infobeans.com", "demo1",
+                                       hash_password("Correct-Horse-1"), "project_admin")
+    hd = {"Authorization": f"Bearer {create_access_token(demo['id'], demo['email'])}"}
+    _, hs = await _user("super_admin")
+    calls = [
+        ("GET", "/api/admin/platform-keys", None),
+        ("POST", "/api/admin/platform-keys", {"provider": "groq", "api_key": "x" * 24}),
+        ("DELETE", "/api/admin/platform-keys/groq", None),
+        ("GET", "/api/event/26d-impact/leads/export", None),
+        ("POST", "/api/prompts/scenario_builder/versions", {"template": "attacker text"}),
+        ("POST", "/api/prompts/scenario_builder/activate/nope", None),
+        ("POST", "/api/prompts/scenario_builder/rollback", None),
+    ]
+    async with _client() as c:
+        for method, path, data in calls:
+            kw = {"data": data} if path.endswith("platform-keys") and data else ({"json": data} if data else {})
+            r = await c.request(method, path, headers=hd, **kw)
+            assert r.status_code == 403, (method, path, r.status_code, r.text[:200])
+        # A super_admin still reaches them (not 401/403).
+        assert (await c.get("/api/admin/platform-keys", headers=hs)).status_code == 200
+        assert (await c.get("/api/event/26d-impact/leads/export", headers=hs)).status_code == 200
+        r = await c.post("/api/prompts/scenario_builder/versions", headers=hs, json={"template": "ok"})
+        assert r.status_code == 201, r.text[:200]
 
 
 # ═════════════════════════════ config platform ═══════════════════════════════
