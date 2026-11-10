@@ -184,10 +184,10 @@ def test_vapt006_unscoped_helpers_are_not_called_from_production_code():
 
 
 def _impact_entry(kb_dir, kb_id, module, project_id, scope_level="project", provenance="resolved"):
-    entry = {"kb_id": kb_id, "entry_type": "impact_analysis", "oracle_version": "26Z",
+    entry = {"kb_id": kb_id, "entry_type": "impact_analysis", "oracle_version": "99D",
              "created_at": "2026-11-01T00:00:00+00:00",
              "project_id": project_id, "scope_level": scope_level, "provenance_status": provenance,
-             "meta": {"module": module, "oracle_release": "26Z"},
+             "meta": {"module": module, "oracle_release": "99D"},
              "impacted_modules": [{"module_name": module, "severity": "High", "summary": f"{module} changed"}]}
     (kb_dir / f"{kb_id}.json").write_text(json.dumps(entry))
 
@@ -200,7 +200,7 @@ def test_vapt006_release_engine_reads_only_visible_impact_entries():
     _impact_entry(ia, "ia-q", "Module Legacy", None, provenance="quarantined")
     _impact_entry(ia, "ia-g", "Module Shared", None, scope_level="global")
     mods = lambda vis: {m["module_name"] for m in
-                        OracleReleaseIntelligence(visible_project_ids=vis)._load_release_data("26Z")["impacted_modules"]}
+                        OracleReleaseIntelligence(visible_project_ids=vis)._load_release_data("99D")["impacted_modules"]}
     assert mods(["101"]) == {"Module A Only", "Module Shared"}
     assert mods(()) == {"Module Shared"}                                   # default: shared content only
     assert {"Module A Only", f"Module {SECRET}", "Module Shared"} <= mods(None)   # privileged
@@ -215,9 +215,9 @@ async def test_vapt006_intelligence_compare_route_is_tenant_scoped():
     _impact_entry(ia, "ia-a", "Module A Only", str(pa["id"]))
     _impact_entry(ia, "ia-b", f"Module {SECRET}", str(pb["id"]))
     async with _client() as c:
-        ra = await c.get("/api/intelligence/compare?from_release=26Y&to_release=26Z", headers=ha)
-        rb = await c.get("/api/intelligence/compare?from_release=26Y&to_release=26Z", headers=hb)
-        rd = await c.get("/api/intelligence/download?from_release=26Y&to_release=26Z&fmt=json", headers=ha)
+        ra = await c.get("/api/intelligence/compare?from_release=99C&to_release=99D", headers=ha)
+        rb = await c.get("/api/intelligence/compare?from_release=99C&to_release=99D", headers=hb)
+        rd = await c.get("/api/intelligence/download?from_release=99C&to_release=99D&fmt=json", headers=ha)
     assert ra.status_code == 200 and rb.status_code == 200 and rd.status_code == 200
     assert SECRET not in ra.text and SECRET not in rd.text
     assert "Module A Only" in ra.text

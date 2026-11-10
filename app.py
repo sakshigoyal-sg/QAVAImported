@@ -9078,10 +9078,8 @@ async def test_chat_upload(
             422,
             f"Unsupported file type '{ext}'. Allowed: {', '.join(sorted(_TEST_CHAT_ALLOWED_EXT))}",
         )
-    contents = await file.read()
-    size_mb = len(contents) / (1024 * 1024)
-    if size_mb > MAX_FILE_SIZE_MB:
-        raise HTTPException(413, f"File too large ({size_mb:.1f}MB). Maximum allowed: {MAX_FILE_SIZE_MB}MB.")
+    # VAPT-025: stop at the size cap while reading instead of buffering the whole body first.
+    contents = await _read_upload_limited(file, MAX_FILE_SIZE_MB)
     if len(contents) == 0:
         raise HTTPException(422, "File is empty.")
 

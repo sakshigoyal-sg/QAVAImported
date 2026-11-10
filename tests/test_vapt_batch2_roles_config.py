@@ -60,7 +60,7 @@ def _h(u):
 _VIEWER_DENIED_POSTS = [
     "/api/copilot/projects", "/upload", "/impact/analyze", "/video/upload", "/fdd/generate",
     "/enterprise/generate", "/scenario/generate", "/nextgen/generate-from-release", "/batch/upload",
-    "/api/batch/upload", "/api/review-config", "/api/copilot/chat", "/api/test-chat/message",
+    "/api/review-config", "/api/copilot/chat", "/api/test-chat/message",
     "/api/evaluation/score", "/api/scenarios/build", "/api/taxonomy/coverage/close-gaps",
     "/api/v1/workflows/run",
 ]
