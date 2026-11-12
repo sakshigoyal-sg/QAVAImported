@@ -438,6 +438,14 @@ def _halt_if_cost_error(job: Job, exc: BaseException) -> bool:
     return _job_should_stop(job) and job.error == COST_LIMIT_ERROR_CODE
 
 
+def _content_disposition(filename: str) -> str:
+    """VAPT-040: a download filename can come from a path parameter or stored
+    name; only plain filename characters reach the header, so a quote or
+    semicolon cannot add header parameters."""
+    safe = re.sub(r"[^A-Za-z0-9._ ()\-]", "_", str(filename or "download")).strip(" .") or "download"
+    return f'attachment; filename="{safe[:200]}"'
+
+
 DIAGNOSTICS_DIR = BASE_DIR / "logs" / "diagnostics"
 
 
@@ -2194,6 +2202,35 @@ def _sweep_stale_uploads(upload_dir: Path, now: float, max_age_seconds: float) -
     return removed
 
 
+def _diagnostics_retention_seconds() -> float:
+    """VAPT-019: per-job diagnostics files (logs/diagnostics/*.json) are kept
+    DIAGNOSTICS_RETENTION_DAYS days (default 30; 0 keeps them forever)."""
+    try:
+        return max(0.0, float(os.environ.get("DIAGNOSTICS_RETENTION_DAYS", "30") or 0)) * 86400
+    except ValueError:
+        return 30 * 86400.0
+
+
+def _sweep_old_diagnostics(diag_dir: Path, now: float, max_age_seconds: float) -> int:
+    """Delete diagnostics JSON files older than max_age_seconds. Only direct
+    child *.json files are touched."""
+    if max_age_seconds <= 0 or not diag_dir.is_dir():
+        return 0
+    removed = 0
+    try:
+        for p in diag_dir.iterdir():
+            try:
+                if (p.is_file() and not p.is_symlink() and p.suffix == ".json"
+                        and now - p.stat().st_mtime > max_age_seconds):
+                    p.unlink()
+                    removed += 1
+            except OSError as e:
+                logger.warning("[cleanup] could not remove diagnostics file %s: %s", p.name, e)
+    except OSError as e:
+        logger.warning("[cleanup] could not scan %s: %s", diag_dir, e)
+    return removed
+
+
 async def cleanup_old_jobs():
     """Remove jobs and output files older than JOB_EXPIRY_SECONDS.
     Also auto-fails jobs that have shown no activity for settings.job_stall_seconds —
@@ -2225,6 +2262,10 @@ async def cleanup_old_jobs():
             _sweep_stale_uploads, UPLOAD_DIR, now, settings.upload_retention_seconds)
         if removed_uploads:
             logger.info(f"[cleanup] Removed {removed_uploads} stale temp upload file(s).")
+        removed_diag = await asyncio.to_thread(
+            _sweep_old_diagnostics, DIAGNOSTICS_DIR, now, _diagnostics_retention_seconds())
+        if removed_diag:
+            logger.info(f"[cleanup] Removed {removed_diag} diagnostics file(s) past retention.")
 
         expired = [
             jid for jid, job in list(JOB_STORE.items())
@@ -2462,8 +2503,10 @@ app = FastAPI(
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=settings.allowed_origins,
-    allow_credentials=True,
+    # VAPT-037: authentication is a Bearer header, never a cookie, so credentialed
+    # CORS is not needed; a wildcard origin is dropped rather than honoured.
+    allow_origins=[o for o in settings.allowed_origins if o and o.strip() != "*"],
+    allow_credentials=False,
     allow_methods=["GET", "POST", "DELETE", "OPTIONS"],
     allow_headers=["Authorization", "Content-Type", "Accept"],
 )
@@ -2512,6 +2555,10 @@ _LLM_ROUTE_PATTERNS = [_re_gate.compile(p) for p in (
     # Configuration execution platform: design-document extraction and the planning assistant
     r"^/api/config-platform/projects/[^/]+/design-documents$",
     r"^/api/config-platform/projects/[^/]+/assistant/chat$",
+    # VAPT-020: each of these starts an FSCR agent session (up to FSCR_SESSION_MAX_TURNS model turns)
+    r"^/api/config-platform/projects/[^/]+/snapshots$",
+    r"^/api/config-platform/projects/[^/]+/change-requests/[^/]+/prepare$",
+    r"^/api/config-platform/projects/[^/]+/connections/[^/]+/preflight$",
     # Automation Studio test intelligence (optional AI paths; the rules paths share the route)
     r"^/api/studio/projects/[^/]+/(discovery/run|test-cases/generate|runs/[^/]+/analysis/ai)$",
 )]
@@ -2919,11 +2966,68 @@ async def auth_logout(request: Request):
 
 
 @app.post("/auth/download-token")
-async def auth_download_token(current_user: dict = Depends(get_current_user)):
+async def auth_download_token(request: Request, current_user: dict = Depends(get_current_user)):
     """Short-lived (5 min), GET-only token for browser downloads, so a full
     session token never has to be put in a URL."""
     from core.auth import create_download_token
-    return {"token": create_download_token(current_user["id"], current_user["email"])}
+    return {"token": create_download_token(current_user["id"], current_user["email"],
+                                           getattr(request.state, "token_jti", ""))}
+
+
+@app.post("/auth/logout-all")
+async def auth_logout_all(request: Request, current_user: dict = Depends(get_current_user)):
+    """VAPT-016: end every session of the signed-in user, on every device,
+    including this one and any outstanding download tokens."""
+    await _auth_store.revoke_all_user_tokens(current_user["id"])
+    from core.audit import audit_log, AuditEvent
+    audit_log(AuditEvent.LOGOUT, user_id=current_user["id"], metadata={"all_sessions": True})
+    return {"message": "ok", "all_sessions": True}
+
+
+class ChangePasswordRequest(BaseModel):
+    current_password: str
+    new_password: str
+
+
+_MIN_PASSWORD_LENGTH = 12
+
+
+@app.post("/auth/change-password")
+async def auth_change_password(req: ChangePasswordRequest, request: Request,
+                               current_user: dict = Depends(get_current_user)):
+    """PRE-008: a signed-in user changes their own password. Needs the current
+    password, ends every other session, and returns a fresh token for this one.
+    Wrong current passwords count toward the same lockout as failed sign-ins."""
+    new = req.new_password or ""
+    if len(new) < _MIN_PASSWORD_LENGTH or len(new) > 256:
+        raise HTTPException(422, f"The new password must be {_MIN_PASSWORD_LENGTH} to 256 characters.")
+    if new == req.current_password:
+        raise HTTPException(422, "The new password must differ from the current one.")
+    if new.lower() in {current_user["email"].lower(), (current_user.get("username") or "").lower()}:
+        raise HTTPException(422, "The new password must not be your email or username.")
+    attempt = await _auth_store.reserve_login_attempt(current_user["email"])
+    if not attempt["allowed"]:
+        raise HTTPException(423, _lockout_message(attempt["locked_until"]))
+    stored = await _db.get_user_password_hash(current_user["id"])
+    ok = bool(stored) and await asyncio.to_thread(verify_password, req.current_password, stored)
+    if not ok:
+        from core.audit import AuditEvent as _AE
+        from core.security_events import log_security_event
+        log_security_event("login_failed", request, audit_event=_AE.LOGIN_FAILED, user_id=current_user["id"],
+                           email=current_user["email"], detail="bad current password on change-password")
+        if attempt["locked"]:
+            raise HTTPException(423, _lockout_message(attempt["locked_until"]))
+        raise HTTPException(401, "The current password is not correct.")
+    await _auth_store.clear_failed_logins(current_user["email"])
+    from core.auth import hash_password
+    await _db.update_user_password(current_user["id"], await asyncio.to_thread(hash_password, new))
+    await _auth_store.revoke_all_user_tokens(current_user["id"])
+    from core.audit import audit_log, AuditEvent
+    audit_log(AuditEvent.PASSWORD_CHANGED, user_id=current_user["id"])
+    await asyncio.sleep(0.002)  # the new token must be issued strictly after the cut-off
+    return {"message": "Password changed. Other sessions were signed out.",
+            "access_token": create_access_token(current_user["id"], current_user["email"]),
+            "token_type": "bearer"}
 
 
 # ─── Test Generation ──────────────────────────────────────────────────────────
@@ -3612,6 +3716,22 @@ def _assert_job_owner(job: "Job", current_user: dict) -> None:
         raise HTTPException(status_code=403, detail="Access denied: this job belongs to another user.")
 
 
+async def _assert_job_project_access(project_id, current_user: dict) -> None:
+    """PRE-006 / SEC-045: owning a job is not enough once it belongs to a
+    project. The owner must still be able to see that project (owner, explicit
+    member or super_admin), so a member removed from a project loses the
+    project's job artifacts with it. Jobs with no project stay owner-only."""
+    if project_id is None or project_id == "":
+        return
+    try:
+        pid = int(project_id)
+    except (TypeError, ValueError):
+        return
+    if not await _db.get_project_for_user(pid, current_user):
+        raise HTTPException(status_code=403,
+                            detail="Access denied: you no longer have access to this job's project.")
+
+
 async def _authorize_job_artifact_read(job_id: str, current_user: dict) -> dict:
     """Packet 1E correction — the ONE shared authorization + normalization
     point for reading a persisted job's artifacts, used by BOTH
@@ -3671,12 +3791,14 @@ async def _authorize_job_artifact_read(job_id: str, current_user: dict) -> dict:
             "stats": _public_stats(json.loads(row["stats_json"] or "{}")),
         }
 
-    if owner_id == current_user["id"]:
-        return normalized
     if project_id is not None:
+        # PRE-006: for a project job, current project visibility decides, for
+        # the job's owner too (a removed member no longer reads its artifacts).
         project = await _db.get_project_for_user(project_id, current_user)
         if project:
             return normalized
+    elif owner_id == current_user["id"]:
+        return normalized
     raise HTTPException(status_code=403, detail="Access denied: you do not have permission to view this job.")
 
 
@@ -3703,6 +3825,7 @@ async def get_status(job_id: str, current_user: dict = Depends(get_current_user)
     if not job:
         raise HTTPException(status_code=404, detail=f"Job '{job_id}' not found.")
     _assert_job_owner(job, current_user)
+    await _assert_job_project_access(job.project_id, current_user)
 
     elapsed = round(time.time() - job.created_at, 1)
 
@@ -3733,6 +3856,7 @@ async def cancel_job(job_id: str, current_user: dict = Depends(get_current_user)
     if not job:
         raise HTTPException(status_code=404, detail="Job not found.")
     _assert_job_owner(job, current_user)
+    await _assert_job_project_access(job.project_id, current_user)
     if job.status in (JobStatus.COMPLETE, JobStatus.FAILED):
         return JSONResponse({"cancelled": False, "reason": "Job already finished."})
     # Cancellation is cooperative: this flag is what the running worker polls
@@ -3765,6 +3889,7 @@ async def retry_failed_chunks(
     if not orig:
         raise HTTPException(404, "Original job not found.")
     _assert_job_owner(orig, current_user)
+    await _assert_job_project_access(orig.project_id, current_user)
 
     failed_frs = (orig.stats or {}).get("failed_requirements") or []
     if not failed_frs:
@@ -3957,6 +4082,7 @@ async def get_process_map(job_id: str, current_user: dict = Depends(get_current_
     job = JOB_STORE.get(job_id)
     if job:
         _assert_job_owner(job, current_user)
+        await _assert_job_project_access(job.project_id, current_user)
         if job.status != JobStatus.COMPLETE:
             raise HTTPException(status_code=400, detail="Job is not complete yet.")
         json_path = job.output_json_path
@@ -3966,6 +4092,7 @@ async def get_process_map(job_id: str, current_user: dict = Depends(get_current_
             raise HTTPException(status_code=404, detail="Job not found.")
         if row["user_id"] != current_user["id"]:
             raise HTTPException(status_code=403, detail="Access denied: this job belongs to another user.")
+        await _assert_job_project_access(row["project_id"], current_user)
         if row["status"] != JobStatus.COMPLETE.value:
             raise HTTPException(status_code=400, detail="Job is not complete yet.")
         json_path = row["output_json_path"]
@@ -3999,6 +4126,7 @@ async def generate_from_process_map(
     orig = JOB_STORE.get(job_id)
     if orig:
         _assert_job_owner(orig, current_user)
+        await _assert_job_project_access(orig.project_id, current_user)
         if orig.status != JobStatus.COMPLETE:
             raise HTTPException(status_code=400, detail="Original job is not complete yet.")
         orig_params = orig.params or {}
@@ -4013,6 +4141,7 @@ async def generate_from_process_map(
             raise HTTPException(status_code=404, detail=f"Job '{job_id}' not found.")
         if row["user_id"] != current_user["id"]:
             raise HTTPException(status_code=403, detail="Access denied: this job belongs to another user.")
+        await _assert_job_project_access(row["project_id"], current_user)
         if row["status"] != JobStatus.COMPLETE.value:
             raise HTTPException(status_code=400, detail="Original job is not complete yet.")
         orig_params = json.loads(row["params_json"]) if row.get("params_json") else {}
@@ -4195,12 +4324,12 @@ async def download_file(job_id: str, format: str = "excel", current_user: dict =
         except (OSError, ValueError):
             raise HTTPException(status_code=404, detail="Output file not found or unreadable. It may have expired.")
         return Response(content=body, media_type="application/json",
-                        headers={"Content-Disposition": f'attachment; filename="{filename}"'})
+                        headers={"Content-Disposition": _content_disposition(filename)})
     return FileResponse(
         path=path,
         media_type=_DOWNLOAD_MEDIA_TYPES[format],
         filename=filename,
-        headers={"Content-Disposition": f'attachment; filename="{filename}"'},
+        headers={"Content-Disposition": _content_disposition(filename)},
     )
 
 
@@ -4250,6 +4379,7 @@ async def approve_fdd(
     if not job:
         raise HTTPException(status_code=404, detail="Job not found.")
     _assert_job_owner(job, current_user)
+    await _assert_job_project_access(job.project_id, current_user)
     if job.status != JobStatus.COMPLETE or not job.result:
         raise HTTPException(status_code=400, detail="FDD job is not complete yet.")
 
@@ -5186,7 +5316,7 @@ async def batch_download(batch_id: str, current_user: dict = Depends(get_current
         path=batch.output_zip_path,
         media_type="application/zip",
         filename=filename,
-        headers={"Content-Disposition": f'attachment; filename="{filename}"'},
+        headers={"Content-Disposition": _content_disposition(filename)},
     )
 
 
@@ -5706,7 +5836,7 @@ async def config_download(filename: str, current_user: dict = Depends(get_curren
         path=str(file_path),
         media_type=media_type,
         filename=safe_name,
-        headers={"Content-Disposition": f'attachment; filename="{safe_name}"'},
+        headers={"Content-Disposition": _content_disposition(safe_name)},
     )
 
 
@@ -6303,7 +6433,7 @@ async def estimation_export(
             path=out_path,
             media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
             filename=filename,
-            headers={"Content-Disposition": f'attachment; filename="{filename}"'},
+            headers={"Content-Disposition": _content_disposition(filename)},
         )
     except Exception as exc:
         logger.error("[Estimation] Excel export error: %s", exc)
@@ -7346,11 +7476,17 @@ async def release_cycle_evidence_pack(
     if not _release_cycle_enabled(project_id):
         raise _release_cycle_not_available()
 
-    from core.release_cycle import get_or_create_cycle
     from core.release_evidence_pack import build_release_evidence_pack
 
-    cycle = await get_or_create_cycle(project_id, release.strip().upper())
-    path = await build_release_evidence_pack(project, cycle, release.strip().upper(), str(OUTPUT_DIR))
+    # VAPT-041: a GET never creates release-cycle state, and the release code is
+    # validated before it is used.
+    release = release.strip().upper()
+    if not re.fullmatch(r"\d{2}[A-D]", release):
+        raise HTTPException(422, "Release must look like 26C.")
+    cycle = await _db.get_release_cycle(project_id, release)
+    if not cycle:
+        raise HTTPException(404, "No release cycle exists for this release yet.")
+    path = await build_release_evidence_pack(project, cycle, release, str(OUTPUT_DIR))
     return FileResponse(
         path, filename=Path(path).name,
         media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
@@ -7431,7 +7567,7 @@ async def configuration_review_export(
     return Response(
         content=await asyncio.to_thread(cr.build_report_xlsx, review, project.get("name", "")),
         media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-        headers={"Content-Disposition": f'attachment; filename="{filename}"'},
+        headers={"Content-Disposition": _content_disposition(filename)},
     )
 
 
@@ -7883,6 +8019,30 @@ async def copilot_create_environment_profile(
     return profile
 
 
+def _capability_rank(level) -> int:
+    """'L3' / 3 / '3' -> 3; anything unreadable -> 4 (fail safe to the strictest)."""
+    try:
+        return int(str(level).strip().upper().lstrip("L"))
+    except (TypeError, ValueError):
+        return 4
+
+
+async def _refuse_fscr_profile(project_id: int, profile_id: int) -> None:
+    """VAPT-011: an environment that backs a Fusion (FSCR) connection is approved
+    and taken offline only by a platform administrator on the Setup page
+    (/api/config-platform/.../connections/{env}/approve|disconnect), never through
+    the project owner's environment routes."""
+    from core.config_platform import store as _cfg_store
+    try:
+        has_conn = await asyncio.to_thread(_cfg_store.get_connection, project_id, profile_id)
+    except Exception:
+        logger.exception("fusion connection lookup failed")
+        raise HTTPException(503, "Could not verify this environment. Try again.")
+    if has_conn:
+        raise HTTPException(409, "This environment backs a Fusion connection. A platform administrator "
+                                 "manages its approval on the Setup page.")
+
+
 @app.post("/api/copilot/projects/{project_id}/environments/{profile_id}/approve")
 async def copilot_approve_environment_profile(
     project_id: int,
@@ -7894,6 +8054,20 @@ async def copilot_approve_environment_profile(
     if not project:
         raise HTTPException(404, "Project not found")
     expires_at = (body or {}).get("approval_expires_at")
+    await _refuse_fscr_profile(project_id, profile_id)
+    existing = await _db.get_environment_profile(project_id, profile_id)
+    if not existing:
+        raise HTTPException(404, "Environment profile not found")
+    # VAPT-011: an approval is bounded. A missing expiry is only accepted below
+    # L3 (no live Fusion access); a given expiry must be a future time within 365 days.
+    if expires_at is None:
+        if _capability_rank(existing.get("capability_level")) >= 3:
+            raise HTTPException(422, "approval_expires_at is required for this capability level")
+    else:
+        if isinstance(expires_at, bool) or not isinstance(expires_at, (int, float)):
+            raise HTTPException(422, "approval_expires_at must be a Unix timestamp")
+        if not time.time() < expires_at <= time.time() + 366 * 86400:
+            raise HTTPException(422, "approval_expires_at must be in the future and within 365 days")
     profile = await _db.approve_environment_profile(
         project_id=project_id, profile_id=profile_id,
         approval_owner_id=current_user["id"], approval_expires_at=expires_at,
@@ -7915,6 +8089,7 @@ async def copilot_deactivate_environment_profile(
     project = await _db.get_project(project_id, current_user["id"])
     if not project:
         raise HTTPException(404, "Project not found")
+    await _refuse_fscr_profile(project_id, profile_id)
     profile = await _db.set_environment_profile_active(
         project_id=project_id, profile_id=profile_id, is_active=False, updated_by=current_user["id"],
     )
@@ -8409,6 +8584,11 @@ async def copilot_approve_automation_flow_version(
     if not project:
         raise HTTPException(404, "Project not found")
     import core.automation_flow_engine as flow_engine
+    # VAPT-023: the author of a flow version cannot approve it.
+    version = await _db.get_flow_version(project_id, version_id)
+    if (version and version.get("created_by") == current_user["id"]
+            and os.environ.get("STUDIO_ALLOW_SELF_APPROVAL", "false").lower() != "true"):
+        raise HTTPException(409, "You created this version. Someone else must approve it.")
     try:
         return await flow_engine.approve_version(project_id, version_id, current_user["id"])
     except flow_engine.InvalidTransitionError as e:
@@ -8882,6 +9062,10 @@ async def copilot_chat(
             session_context=session_context,
         )
     except RuntimeError as exc:
+        from core.cost_tracker import CostLimitError as _CostLimit
+        if isinstance(exc, _CostLimit):
+            raise HTTPException(429, "The platform's daily AI cost limit has been reached. "
+                                     "Try again after it resets at 00:00 UTC.")
         # Raw provider text can carry key fragments / quota details — log it,
         # return a fixed message (CLAUDE.md "Errors" rule).
         logger.error("[Copilot] RAG pipeline error: %s", exc)
@@ -9391,7 +9575,7 @@ async def test_chat_export(
     filename = Path(path).name
     return FileResponse(
         path=path, media_type=media_type, filename=filename,
-        headers={"Content-Disposition": f'attachment; filename="{filename}"'},
+        headers={"Content-Disposition": _content_disposition(filename)},
     )
 
 
@@ -11274,7 +11458,7 @@ async def intelligence_download(
     return StreamingResponse(
         iter([buf.getvalue()]),
         media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-        headers={"Content-Disposition": f'attachment; filename="{fname}"'},
+        headers={"Content-Disposition": _content_disposition(fname)},
     )
 
 
@@ -11949,7 +12133,7 @@ async def download_e2e_flow(
     return StreamingResponse(
         iter([buf.getvalue()]),
         media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-        headers={"Content-Disposition": f'attachment; filename="{fname}"'},
+        headers={"Content-Disposition": _content_disposition(fname)},
     )
 
 
@@ -13206,6 +13390,10 @@ if static_dir.exists():
 
 # ─── Entry Point ──────────────────────────────────────────────────────────────
 
+def _bind_host() -> str:
+    return (os.environ.get("HOST") or "127.0.0.1").strip() or "127.0.0.1"
+
+
 if __name__ == "__main__":
     import uvicorn
     # PORT env var override (default 8000) — lets a demo run on port 80
@@ -13218,7 +13406,8 @@ if __name__ == "__main__":
     print(f"  Portal:    http://localhost:{_port}")
     print(f"  API Docs:  http://localhost:{_port}/docs")
     print("=" * 60 + "\n")
-    # HOST env var (default 0.0.0.0, unchanged): set HOST=127.0.0.1 on a
-    # machine where the portal should only be reachable locally or through a
-    # reverse proxy.
-    uvicorn.run("app:app", host=os.environ.get("HOST", "0.0.0.0"), port=_port, reload=False)
+    # VAPT-010: bind loopback by default. The portal is meant to be reached
+    # through the reverse proxy (TLS, HSTS); set HOST=0.0.0.0 only on a machine
+    # that must accept direct connections (a container, a LAN demo).
+    # server_header=False: do not advertise "server: uvicorn" (PRE-003).
+    uvicorn.run("app:app", host=_bind_host(), port=_port, reload=False, server_header=False)

@@ -46,7 +46,8 @@ def _scope_check(user_id: int, project_id: int) -> None:
     (G1-1 ScopeContext). Runs on its own thread: the Playwright sync API keeps
     an event loop running on the execution thread, where asyncio.run() is not
     allowed."""
-    from core.database import get_user_by_id
+    from core.database import attach_effective_role, get_project_for_user, get_user_by_id
+    from core.rbac import Permission, has_project_permission
     from core.scope_context import ScopeDeniedError, resolve_scope
 
     async def _check():
@@ -57,6 +58,13 @@ def _scope_check(user_id: int, project_id: int) -> None:
             await resolve_scope(user, project_id)
         except ScopeDeniedError as e:
             raise ScopeRevokedError(str(e))
+        # VAPT-008: still allowed to run automation with the role they hold IN this project
+        project = await get_project_for_user(project_id, user)
+        if not project:
+            raise ScopeRevokedError("project no longer visible")
+        await attach_effective_role(project, user)
+        if not has_project_permission(user, project, Permission.RUN_AUTOMATION):
+            raise ScopeRevokedError("run_automation is no longer granted in this project")
 
     _SCOPE_POOL.submit(asyncio.run, _check()).result(timeout=30)
 
@@ -69,7 +77,9 @@ def build_engine_context(run: dict, record: Callable[[dict], None], cancelled: C
         t = store.get_test(pid, cid)
         if not t or t["kind"] != "component":
             return None
-        v = version or t.get("approved_version") or t["latest_version"]
+        v = service.component_version(t, version, service.unattended(run))
+        if not v:
+            return None        # VAPT-023: an unattended run never executes an unapproved component
         ver = store.get_version(pid, cid, v)
         return {"name": t["name"], "version": v, "definition": ver["definition"]} if ver else None
 
@@ -206,7 +216,10 @@ def on_step_recorded(pid: int, test_id: int, rid: int, rec: dict) -> None:
 def _playwright_factory(**kw):
     from core.automation_studio.playwright_driver import PlaywrightDriver
     headless = os.environ.get("STUDIO_HEADLESS", "true").lower() != "false"
-    return PlaywrightDriver(headless=headless, **kw)
+    # VAPT-026: this runner lives on the QAVA host, so its browser must not be
+    # usable to reach the host's private network. The customer-hosted agent
+    # (agent_cli.py) builds its own driver without this guard, by design.
+    return PlaywrightDriver(headless=headless, block_private_network=True, **kw)
 
 
 def _audit(event: str, run: dict, meta: dict) -> None:

@@ -69,12 +69,17 @@ def burn_password_check(plain: str) -> None:
 
 # ── JWT ───────────────────────────────────────────────────────────────────────
 
-def _encode(user_id: int, email: str, ttl: timedelta, scope: str = "") -> str:
+def _encode(user_id: int, email: str, ttl: timedelta, scope: str = "", session_jti: str = "") -> str:
     now = datetime.now(timezone.utc)
-    payload = {"sub": str(user_id), "email": email, "iat": now, "exp": now + ttl,
+    # "iatf" is the issue time with sub-second precision ("iat" is whole seconds):
+    # the "log out all sessions" cut-off (VAPT-016) must separate a token issued
+    # just before it from a sign-in a moment later.
+    payload = {"sub": str(user_id), "email": email, "iat": now, "iatf": now.timestamp(), "exp": now + ttl,
                "jti": secrets.token_urlsafe(16)}
     if scope:
         payload["scope"] = scope
+    if session_jti:
+        payload["sj"] = session_jti   # the session a download token was minted from
     return jwt.encode(payload, SECRET_KEY, algorithm=ALGORITHM)
 
 
@@ -82,8 +87,10 @@ def create_access_token(user_id: int, email: str) -> str:
     return _encode(user_id, email, timedelta(hours=EXPIRE_HOURS))
 
 
-def create_download_token(user_id: int, email: str) -> str:
-    return _encode(user_id, email, timedelta(seconds=DOWNLOAD_TOKEN_SECONDS), SCOPE_DOWNLOAD)
+def create_download_token(user_id: int, email: str, session_jti: str = "") -> str:
+    """``session_jti`` binds the download token to the session that asked for it,
+    so signing out also ends its outstanding download tokens (VAPT-016)."""
+    return _encode(user_id, email, timedelta(seconds=DOWNLOAD_TOKEN_SECONDS), SCOPE_DOWNLOAD, session_jti)
 
 
 def decode_token(token: str) -> Optional[dict]:
@@ -129,7 +136,7 @@ async def get_current_user(
     Raises HTTP 401 on failure.
     """
     from core.database import get_user_by_id  # late import to avoid circular
-    from core.auth_store import is_token_revoked
+    from core.auth_store import token_rejection_reason
 
     from_query = False
     token = None
@@ -161,13 +168,20 @@ async def get_current_user(
     if is_download and not from_query:
         raise _reject("download_token_as_bearer")
 
-    if await is_token_revoked(payload.get("jti")):
-        raise _reject("revoked", _safe_int(payload.get("sub")))
-
     try:
         user_id = int(payload["sub"])
     except (KeyError, ValueError):
         raise _reject("bad_subject")
+
+    try:
+        issued_at = float(payload.get("iatf") or payload.get("iat") or 0)
+    except (TypeError, ValueError):
+        issued_at = 0.0
+    why = await token_rejection_reason(payload.get("jti"), payload.get("sj"), user_id, issued_at)
+    if why:
+        raise _reject(why, user_id)
+    request.state.token_jti = payload.get("jti") or ""
+    request.state.token_exp = payload.get("exp") or 0
 
     user = await get_user_by_id(user_id)
     if not user:

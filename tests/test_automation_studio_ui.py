@@ -127,6 +127,21 @@ def _api(base, token):
     return httpx.Client(base_url=base, headers={"Authorization": f"Bearer {token}"}, timeout=30)
 
 
+async def _reviewer(base, proj, owner):
+    """VAPT-023: an approval comes from someone other than the test's author and
+    submitter. Returns an API client for a second project_admin member."""
+    u, token = await _user("project_admin")
+    await add_project_member(proj["id"], u["id"], "project_admin", owner["id"])
+    return _api(base, token)
+
+
+def _submit_and_approve(author, reviewer, P, test_id):
+    """Author submits for review; the reviewer approves. Returns the approval response."""
+    r = author.post(P + f"/tests/{test_id}/state", json={"action": "submit"})
+    assert r.status_code == 200, r.text
+    return reviewer.post(P + f"/tests/{test_id}/state", json={"action": "approve"})
+
+
 def _drain_until_idle(max_runs=10):
     """Run the real worker on its own thread (as a separate worker process
     would): the test's own Playwright already owns this thread's event loop."""
@@ -149,10 +164,11 @@ async def test_full_authoring_journey_through_the_ui(qava, fixture_url):
     owner, token = await _user("project_admin")
     proj = await create_project(owner["id"], "UI Journey", "Client", ["AP"])
     pid = proj["id"]
-    await asyncio.to_thread(_journey, qava, fixture_url, token, pid)
+    reviewer = await _reviewer(qava, proj, owner)
+    await asyncio.to_thread(_journey, qava, fixture_url, token, pid, reviewer)
 
 
-def _journey(base, fixture_url, token, pid):
+def _journey(base, fixture_url, token, pid, reviewer):
     api = _api(base, token)
     P = f"/api/studio/projects/{pid}"
     with sync_playwright() as pw:
@@ -337,9 +353,19 @@ def _journey(base, fixture_url, token, pid):
         page.wait_for_selector("#fb-cmp .st-card")
         assert "Added" in page.inner_text("#fb-cmp")
         ui.modal_click("Close")
-        # 11) approve through the More menu
-        page.select_option("select[aria-label='More actions']", "approve")
-        page.wait_for_function("() => /Approved/.test(document.getElementById('st-msg').innerText)", timeout=15000)
+        # 11) submit for review through the More menu; the author cannot approve their
+        #     own test (VAPT-023), so the UI reports the refusal and a second person approves
+        page.select_option("select[aria-label='More actions']", "submit")
+        page.wait_for_function("() => /In review/.test(document.getElementById('st-msg').innerText)", timeout=15000)
+        assert api.get(P + f"/tests/{tid}").json()["state"] == "IN_REVIEW"
+        # the UI does not offer the author an Approve it knows will be refused: the option is
+        # disabled and the reason is on screen; the server still refuses a direct call
+        page.wait_for_selector("#fb-self-approval")
+        assert "someone else has to approve it" in page.inner_text("#fb-self-approval")
+        assert page.is_disabled("select[aria-label='More actions'] option[value='approve']")
+        refused = api.post(P + f"/tests/{tid}/state", json={"action": "approve"})
+        assert refused.status_code in (403, 409), refused.text
+        assert reviewer.post(P + f"/tests/{tid}/state", json={"action": "approve"}).status_code == 200
         assert api.get(P + f"/tests/{tid}").json()["state"] == "APPROVED"
 
         # ── Run from the builder, worker executes, result page shows real step rows ──
@@ -532,9 +558,13 @@ def _error_states(base, token, pid):
         page.wait_for_selector(".ui-dialog .field-input")
         page.click(".ui-dialog button.btn-primary")
         page.wait_for_function("() => /Saved version/.test(document.getElementById('st-msg').innerText)", timeout=15000)
-        page.select_option("select[aria-label='More actions']", "approve")
-        page.wait_for_function("() => document.getElementById('st-msg').className.includes('bad')", timeout=15000)
-        assert "verification" in ui.msg().lower() or "check" in ui.msg().lower(), ui.msg()
+        # a draft is never offered Approve (it must be submitted for review first) ...
+        assert page.query_selector("select[aria-label='More actions'] option[value='approve']") is None
+        # ... and once submitted, its own author is told why Approve is not available to them
+        # (the no-verification refusal itself is a server rule: tests/test_automation_studio_e2e.py)
+        page.select_option("select[aria-label='More actions']", "submit")
+        page.wait_for_selector("#fb-self-approval", timeout=15000)
+        assert page.is_disabled("select[aria-label='More actions'] option[value='approve']")
         # A data set with an invalid column name is rejected with the server's message
         ui.go("data")
         page.click("#st-body button:has-text('New data set')")
@@ -542,7 +572,9 @@ def _error_states(base, token, pid):
         page.fill("#ds-grid th input", "bad column!")
         page.press("#ds-grid th input", "Tab")
         ui.modal_click("Save")
-        page.wait_for_timeout(800)
-        assert alerts, "invalid data set saved without an error"
+        # shown inside the dialog (never a native alert), and the dialog stays open
+        page.wait_for_selector("#st-modal .st-modal-err", timeout=10000)
+        assert page.inner_text("#st-modal .st-modal-err").strip(), "invalid data set saved without an error"
+        assert not alerts, alerts
         assert not ui.errors, ui.errors
         br.close()

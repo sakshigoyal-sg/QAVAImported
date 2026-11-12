@@ -1514,10 +1514,62 @@
     go(1);
   }
 
+  // ── Idle reset (VAPT-038) ─────────────────────────────────────────────────
+  // On a shared booth device a visitor can walk away mid-journey with their work
+  // email typed but not yet submitted; it sits in sessionStorage for the next
+  // person. After IDLE_MS without any interaction the journey is cleared
+  // (selection, email, consent, saved state) and the welcome step is shown.
+  // The clock is a timestamp, not only a timer, so a tablet that slept is
+  // cleared as soon as it wakes.
+  var IDLE_MS = 5 * 60 * 1000;
+  var idle = { last: Date.now(), timer: 0 };
+  function hasVisitorState() {
+    return state.step > 0 || !!state.lead.work_email || state.consent || state.industries.size > 0 || state.pillars.size > 0;
+  }
+  function idleReset() {
+    state.industries = new Set();
+    state.pillars = new Set();
+    state.modulesByPillar = {};
+    state.lead = { work_email: "" };
+    state.consent = false;
+    state.fieldErrors = {};
+    state.submitState = "idle";
+    state.submitError = "";
+    state.resultsFilter = null;
+    state.detailChangeId = null;
+    state.shown = {};
+    state.modbarAll = false;
+    state.sharedNote = "";
+    memo.sig = null;
+    clearStore();
+    go(0);
+    clearStore();   // go() persists the (now empty) snapshot; leave nothing behind
+  }
+  // Returns true when it cleared the journey. `now` is injectable for tests.
+  function idleCheck(now) {
+    var t = typeof now === "number" ? now : Date.now();
+    if (t - idle.last < IDLE_MS) return false;
+    idle.last = t;
+    if (!hasVisitorState()) { clearStore(); return false; }
+    idleReset();
+    return true;
+  }
+  function idleArm() {
+    if (idle.timer) window.clearTimeout(idle.timer);
+    idle.timer = window.setTimeout(function () { idleCheck(); idleArm(); }, IDLE_MS + 1000);
+  }
+  function idleTouch() { idle.last = Date.now(); idleArm(); }
+  ["click", "input", "keydown", "touchstart", "scroll"].forEach(function (ev) {
+    document.addEventListener(ev, idleTouch, { passive: true, capture: true });
+  });
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) { idleCheck(); idleArm(); } });
+  idleArm();
+
   // Test hook, inert in production: a test harness sets window.__EVT_TEST__ = {} before this file
   // runs so it can reach the pure helpers without a browser (tests/js/booth_harness.js).
   if (window.__EVT_TEST__) {
     window.__EVT_TEST__.api = {
+      idleCheck: idleCheck, idleTouch: idleTouch, IDLE_MS: IDLE_MS, idleLast: function () { return idle.last; },
       state: state, prioritize: prioritize, needsAction: needsAction, safeUrl: safeUrl, esc: esc,
       selectionToHash: selectionToHash, parseSelectionHash: parseSelectionHash, applySelection: applySelection,
       formatApiError: formatApiError, relevanceFor: relevanceFor, modulesWithRows: modulesWithRows,

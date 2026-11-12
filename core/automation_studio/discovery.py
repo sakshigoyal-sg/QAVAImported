@@ -229,12 +229,28 @@ _AI_TOOL = {
 }
 
 
+def fenced_sources(sources: List[dict], cap: int = 60000) -> str:
+    """The documents as ``<source id=.. title=..>`` blocks for a model prompt
+    (VAPT-030). Uploaded text is data: any ``<source`` / ``</source`` inside a
+    document or its title is defused with core.prompt_safety.neutralise (the
+    same step fence() applies), so a document cannot close its own block early
+    or forge another source id. The id/title attributes are kept because the
+    model must cite the source id."""
+    from core.prompt_safety import neutralise
+    out = []
+    for s in sources:
+        title = neutralise(str(s.get("title") or ""), "source").replace('"', "'").replace("\n", " ")[:200]
+        out.append(f"<source id=\"{int(s['id'])}\" title=\"{title}\">\n"
+                   f"{neutralise((s.get('text') or '')[:cap], 'source')}\n</source>")
+    return "\n\n".join(out)
+
+
 def extract_processes_ai(sources: List[dict], llm=None) -> Tuple[List[dict], dict]:
     """Returns (processes, stats). Raises RuntimeError if no provider answered."""
     if llm is None:
         from core.config_platform.tool_llm import chat_turn
         llm = chat_turn
-    doc = "\n\n".join(f"<source id=\"{s['id']}\" title=\"{s['title']}\">\n{s['text'][:60000]}\n</source>" for s in sources)
+    doc = fenced_sources(sources, 60000)
     system = ("You analyse enterprise business documents for test discovery. Report only processes and steps the "
               "documents actually describe. Every step must include a quote copied exactly from the source. Never add "
               "navigation paths, screen names, configuration values or business rules that are not in the text.")

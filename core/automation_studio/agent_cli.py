@@ -58,6 +58,16 @@ AGENT_VERSION = "1.0.0"
 logger = logging.getLogger("qava.agent")
 
 
+def _rejected(r) -> str:
+    """Why QAVA refused the token: unknown/revoked, expired (VAPT-032: tokens
+    have a lifetime; rotate in QAVA > Runners), or its registrant lost access."""
+    try:
+        detail = str(r.json().get("detail") or "")[:300]
+    except Exception:
+        detail = ""
+    return "QAVA rejected the agent token (unknown or revoked)" + (f": {detail}" if detail else "")
+
+
 class AgentConfigError(Exception):
     pass
 
@@ -128,7 +138,7 @@ class Agent:
         r = self._post("/api/studio/agent/heartbeat", json={
             "status": status, "current_run_id": self.current_run, "capabilities": caps})
         if r.status_code == 401:
-            raise AgentConfigError("QAVA rejected the agent token (unknown or revoked)")
+            raise AgentConfigError(_rejected(r))
         r.raise_for_status()
         return r.json()
 
@@ -173,7 +183,7 @@ class Agent:
         """Claim and execute at most one run. Returns its final status, or None."""
         r = self._post("/api/studio/agent/claim")
         if r.status_code == 401:
-            raise AgentConfigError("QAVA rejected the agent token (unknown or revoked)")
+            raise AgentConfigError(_rejected(r))
         r.raise_for_status()
         run = r.json().get("run")
         if not run:
@@ -328,6 +338,10 @@ class Agent:
 
     def _playwright_factory(self, **kw):
         from core.automation_studio.playwright_driver import PlaywrightDriver
+        # VAPT-026: deliberately WITHOUT block_private_network. This agent runs
+        # inside the customer's own network precisely so it can reach private
+        # test environments; the private-address guard applies only to the
+        # QAVA-hosted runner (worker.py), which sits on QAVA's network.
         return PlaywrightDriver(headless=self.headless, **kw)
 
     # ── loop ────────────────────────────────────────────────────────────────

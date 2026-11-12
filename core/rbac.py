@@ -77,6 +77,35 @@ def has_permission(user: dict, permission: Permission) -> bool:
     return Permission.ADMIN in perms or permission in perms
 
 
+_ROLE_RANK: dict = {"viewer": 0, "analyst": 1, "user": 1, "project_admin": 2, "org_admin": 3, "super_admin": 4}
+
+
+def effective_project_role(account_role: str, member_role, is_owner: bool) -> str:
+    """VAPT-008: the role a user acts with INSIDE one project.
+
+    super_admin and the project owner keep their account role. An explicit
+    member acts with the LOWER of the account role and the role recorded on the
+    project_members row, so a project_admin account added as a "viewer" member
+    is a viewer in that project. An unknown or missing membership role fails
+    safe to viewer."""
+    account_role = account_role or "user"
+    if account_role == "super_admin" or is_owner:
+        return account_role
+    a = _ROLE_RANK.get(account_role, 0)
+    m = _ROLE_RANK.get(member_role or "", 0)
+    if a <= m:
+        return account_role if account_role in _ROLE_RANK else "viewer"
+    return member_role if member_role in _ROLE_RANK else "viewer"
+
+
+def has_project_permission(user: dict, project: dict, permission: Permission) -> bool:
+    """has_permission() evaluated with the user's effective role in ``project``.
+    ``project`` must carry ``_effective_role`` (set by
+    core.database.attach_effective_role); without it the account role is used."""
+    role = (project or {}).get("_effective_role") or (user or {}).get("role", "user")
+    return has_permission({"role": role}, permission)
+
+
 def is_privileged_user(user: dict) -> bool:
     """True for the fixed internal accounts that are treated as platform admins:
     any super_admin, plus the provisioned demo accounts in

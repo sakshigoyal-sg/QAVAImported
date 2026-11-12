@@ -91,6 +91,17 @@ async def _setup(fixture_url, password="Fixture-Pass-1", app_type="oracle_fusion
     return owner, h, p, base, env
 
 
+async def _approve(c, base, h, p, owner, test_id):
+    """VAPT-023: the author submits for review and a SECOND project_admin member
+    approves (an author can no longer approve their own test). Returns the
+    approval response."""
+    r = await c.post(base + f"/tests/{test_id}/state", headers=h, json={"action": "submit"})
+    assert r.status_code == 200, r.text
+    reviewer, hr = await _user("project_admin")
+    await add_project_member(p["id"], reviewer["id"], "project_admin", owner["id"])
+    return await c.post(base + f"/tests/{test_id}/state", headers=hr, json={"action": "approve"})
+
+
 async def _drain(max_runs=20):
     """Execute queued local runs with the real Playwright driver."""
     statuses = []
@@ -172,7 +183,7 @@ async def test_record_edit_approve_and_replay_in_fresh_browser(fixture_url, tmp_
         assert v.status_code == 201 and v.json()["errors"] == []
         assert "Fixture-Pass-1" not in v.text
         # 3. Approve, then run in a fresh browser
-        assert (await c.post(base + f"/tests/{test['id']}/state", headers=h, json={"action": "approve"})).status_code == 200
+        assert (await _approve(c, base, h, p, owner, test["id"])).status_code == 200
         run = (await c.post(base + f"/tests/{test['id']}/run", headers=h, json={"environment_id": env["id"]})).json()["run"]
         assert run["status"] == "QUEUED"
     assert await _drain() == ["PASSED"], _explain(p["id"], run["id"])
@@ -285,7 +296,8 @@ async def test_suite_dependencies_stop_on_failure_and_derived_verdict(fixture_ur
         ids = []
         for name, d in (("ok1", ok), ("bad", bad), ("ok2", ok)):
             t = (await c.post(base + "/tests", headers=h, json={"name": name, "definition": d})).json()
-            await c.post(base + f"/tests/{t['id']}/state", headers=h, json={"action": "approve"})
+            # suites run approved versions only (VAPT-023)
+            assert (await _approve(c, base, h, p, owner, t["id"])).status_code == 200
             ids.append(t["id"])
         s = await c.post(base + "/suites", headers=h, json={"name": "Smoke", "stop_on_failure": True, "parallelism": 2,
                                                              "members": [{"test_id": i} for i in ids],

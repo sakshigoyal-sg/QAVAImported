@@ -280,6 +280,26 @@ Rules to keep when touching auth, routes or the SPA. Tests: `tests/test_security
   the outermost ASGI middleware, so request-guard 401/413, cost-gate 429 and unhandled 500s carry them.
   `.py`/`.md`/config files and dotfiles under `static/` are never served (`_SafeStaticFiles`). The dev
   log formatter escapes CR/LF in messages and both formatters mask JWTs (`core/logging_config.py`).
+- **VAPT batch 3 (2026-11-12)** — tests `tests/test_vapt_batch3_core.py`, `tests/test_vapt_batch3_studio.py`.
+  *Project roles (VAPT-008)*: inside a project a member acts with the LOWER of the account role and the
+  `project_members.role` (`core/rbac.py::effective_project_role`; owner and super_admin keep the account role).
+  Project helpers call `_db.attach_effective_role(project, user)` then `has_project_permission(user, project, perm)`,
+  never bare `has_permission(user, …)`, for an in-project action. *Sessions (VAPT-016, PRE-008)*:
+  `POST /auth/logout-all` ends every session (`core/auth_store.py::revoke_all_user_tokens`, checked against the
+  token's `iatf` claim); download tokens carry the session `jti` (`sj`) and end with it; `POST /auth/change-password`
+  (12+ characters) ends other sessions. *Approvals (VAPT-011, 023)*: an environment backing an FSCR connection is
+  approved/deactivated only on the platform-admin Setup routes (owner route answers 409); owner approvals need an
+  expiry within 365 days at L3+; `_gate()` requires a platform-admin, bounded approval for Fusion reads and writes;
+  a flow version cannot be approved by its author (`STUDIO_ALLOW_SELF_APPROVAL=true` for single-person pilots).
+  *AI spend (VAPT-020, 021)*: the FSCR-session routes are in `_LLM_ROUTE_PATTERNS`; `tool_llm.chat_turn` and the
+  Copilot `_call_llm` check `cost_tracker.budget_exhausted()` first and record usage after. *Prompts (VAPT-030)*:
+  `core/prompt_safety.py` — `with_untrusted_rule()` is applied in `call_ai` and `chat_turn`; wrap document text
+  with `fence()` in new builders. *Traces (VAPT-019)*: no prompt/response previews unless `LLM_TRACE_PREVIEWS=true`
+  and `ENV` is development; `logs/diagnostics/*.json` are deleted after `DIAGNOSTICS_RETENTION_DAYS` (30).
+  *Other*: the Claude CLI provider works only when `ENV` is development/dev/test (VAPT-022); the server binds
+  `127.0.0.1` unless `HOST` is set (VAPT-010); CORS is not credentialed (VAPT-037); download filenames go through
+  `_content_disposition()` (VAPT-040); a project job's artifacts need current project visibility, for its owner
+  too (`_assert_job_project_access`, PRE-006).
 - **Login** — `core/auth_store.py` (SYSTEM domain, SQLite): 3 failed attempts → 24h lock, counted the
   same for unknown emails; unknown emails also pay the bcrypt cost (`burn_password_check`).
   `scripts/unlock_account.py <email>` / `--list`.
@@ -314,7 +334,15 @@ Rules to keep when touching auth, routes or the SPA. Tests: `tests/test_security
   `check_env` fetches every hop through `resolve_pinned_target()` (reason `BLOCKED`, no request made, if
   the name now resolves privately). Escape hatches, both default off: `STUDIO_ALLOW_PRIVATE_TARGETS=true`
   (an environment really on a private network) and the existing `STUDIO_ALLOW_LOOPBACK_HTTP=true`
-  (loopback fixture apps in tests). The Playwright runner's own navigation is not yet IP-checked.
+  (loopback fixture apps in tests). The QAVA-hosted Playwright runner blocks any request whose host resolves to a non-public address
+  (`playwright_driver.py::host_is_public`, same escape hatches; the customer-hosted agent is exempt by design). Not
+  closed: DNS rebinding at browser connect time, WebSockets and service-worker fetches.
+  **Studio (VAPT batch 3)**: add-member is same-organisation only and always answers 202 with a neutral message
+  (VAPT-014); runner tokens expire (`STUDIO_RUNNER_TOKEN_TTL_DAYS`, 90), can be rotated, and stop working when the
+  registrant loses access; failed recorder claims are limited per IP (`STUDIO_RECORDER_CLAIM_MAX_FAILURES_PER_MINUTE`, 10)
+  (VAPT-032); approval needs IN_REVIEW and a second person (`STUDIO_ALLOW_SELF_APPROVAL`), and suites and schedules run
+  approved versions only (VAPT-023); AI discovery is capped (`STUDIO_DISCOVERY_MAX_SOURCES` 10,
+  `STUDIO_DISCOVERY_MAX_CHARS` 120000).
 - **Cost/rate gate** — `cost_and_rate_gate` middleware covers every POST in `_LLM_ROUTE_PATTERNS`
   (global `RATE_LIMIT_RPM`/`MAX_DAILY_COST_USD` + per-user `RATE_LIMIT_RPM_PER_USER`, default 20).
   Add new LLM-backed routes to that list.
@@ -454,6 +482,13 @@ deep-linkable routes today): [`docs/architecture/sitemap.md`](docs/architecture/
 | Config platform | `/api/config-platform/fscr`, `/connections` (admin), `/projects/{id}/connections/{env}/approve|connect|status|preflight|disconnect` (admin), `/projects/{id}/design-documents`, `/design-requirements`, `/design-decisions`, `/integrations` (+`/check-connectivity`, `/transaction-result`), `/environments`, `/snapshots`, `/sessions`, `/assistant/chat`, `/change-requests` (+`/propose`, `/approve-plan`, `/prepare`, `/approve-execution`, `/execute`, `/reconcile`, `/resolve-reconciliation`, `/verify`, `/tests/select`, `/tests/collect`, `/close/{reject|cancel}`), `/readiness` (+`.md`, `.xlsx`) |
 | Health | `GET /health` → `{"status": "ok"}` only (no `/api/health`; provider/format detail is super_admin-only `GET /api/admin/platform-info`, VAPT-017) |
 | Automation Studio | `/api/studio/projects/{id}/...` (`core/automation_studio/routes.py`); environments, runner health and the agent API are listed in [`api-routes.md`](docs/architecture/api-routes.md#automation-studio-environments-and-runners-2026-11-06-phase-1); Phase 3 test intelligence (requirements, process flows, generated test cases, coverage, regression from a change, failure analysis, healing review; `core/automation_studio/intelligence.py`, tables `studio_discoveries`, `studio_requirements`, `studio_test_designs`, `studio_trace_links`) in the [Phase 3 section](docs/architecture/api-routes.md#automation-studio-test-intelligence-2026-11-10-phase-3) |
+
+**Navigation (Stages A–D built 2026-11-12;** as-built record: [`docs/architecture/navigation/09-implementation-status.md`](docs/architecture/navigation/09-implementation-status.md)**).**
+Automation Studio areas and records are deep-linkable under `/app/automation-studio/<area>` and
+`/tests|components|runs/<id>`; the legacy `flow-builder` page redirects to Test Discovery and stays reachable only
+as a labelled fallback; the legacy `automation` page is titled "Release coverage and comparison" (page id and
+`/app/automation` unchanged). Legacy files and routes were not deleted. Tests: `tests/test_navigation_stages.py`,
+`tests/test_navigation_studio_ui.py`.
 
 Failure reasons shown in the Automation page and the Project Dashboard attention queue come from
 the execution record's real `failure_type` / notes, or read "Not yet classified" — the old

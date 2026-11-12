@@ -230,9 +230,11 @@ def test_studio_crumbs_use_shared_component():
     assert "crumbs.outerHTML = stCrumbsHtml(area)" in STUDIO
 
 
-def test_shared_breadcrumb_css_exists_and_bespoke_blocks_are_kept_for_rollback():
+def test_shared_breadcrumb_css_exists_and_bespoke_blocks_are_gone():
     for sel in (".qv-crumbs", ".qv-steps button[disabled]", ".qv-steps button:focus-visible",
                 ".qv-crumbs a:focus-visible", ".qv-sr-only"):
         assert sel in CSS
-    # Roadmap rollback rule: superseded, not deleted, until Stage D.
-    assert ".assurance-journey button[disabled]" in CSS
+    # Stage D: the two drifted bespoke blocks were removed; .qv-steps is the
+    # only place the journey bar is styled.
+    assert ".assurance-journey button" not in CSS
+    assert ".assurance-journey {" not in CSS

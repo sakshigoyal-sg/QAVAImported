@@ -75,6 +75,43 @@ def runnable_version(test: dict, allow_draft: bool) -> Optional[int]:
     return int(test["approved_version"]) if test.get("approved_version") else None
 
 
+def unattended(run: dict) -> bool:
+    """VAPT-023: a suite child or a scheduled run executes without a person
+    choosing that exact version, so it may only use approved content."""
+    return bool(run.get("parent_run_id")) or str(run.get("trigger") or "").startswith("schedule")
+
+
+def component_version(component: dict, pinned: Optional[int], approved_only: bool) -> Optional[int]:
+    """The version of a called component to execute. A manual run may use a
+    component's latest draft; an unattended run (suite, schedule) uses only its
+    approved version, or nothing."""
+    if pinned:
+        return int(pinned)
+    if component.get("approved_version"):
+        return int(component["approved_version"])
+    return None if approved_only else int(component["latest_version"])
+
+
+def unapproved_components(project_id: int, d: dict) -> List[str]:
+    """Names of components (followed transitively) that have no approved version."""
+    from core.automation_studio.model import referenced_components
+    seen, out, todo = set(), [], list(referenced_components(d))
+    while todo:
+        cid = todo.pop()
+        if cid in seen:
+            continue
+        seen.add(cid)
+        c = store.get_test(project_id, cid)
+        if not c or c["kind"] != "component":
+            continue          # reported by reference_problems
+        if not c.get("approved_version"):
+            out.append(c["name"])
+            continue
+        v = store.get_version(project_id, cid, int(c["approved_version"]))
+        todo += list(referenced_components((v or {}).get("definition") or {}))
+    return out
+
+
 def reference_problems(project_id: int, d: dict, self_id: Optional[int] = None) -> List[str]:
     """Objects, components and data sets a definition points to must exist in
     THIS project. A reference to anything else (deleted, or another project's
@@ -154,10 +191,20 @@ def enqueue_suite(project_id: int, user_id: int, suite: dict, env: dict, trigger
         if not t:
             problems.append(f"Test #{m['test_id']} no longer exists")
             continue
-        v = runnable_version(t, allow_draft=False) or t["latest_version"]
+        # VAPT-023: suites (and the schedules that start them) run approved
+        # versions only; a draft is never executed unattended.
+        v = runnable_version(t, allow_draft=False)
+        if not v:
+            problems.append(f"{t['test_key']} has no approved version; suites and schedules run approved tests only")
+            continue
         p = preflight(project_id, t, v, env)
         if p:
             problems.append(f"{t['test_key']}: {p[0]}")
+        else:
+            ver = store.get_version(project_id, t["id"], v)
+            pending = unapproved_components(project_id, (ver or {}).get("definition") or {})
+            if pending:
+                problems.append(f"{t['test_key']} calls a component that is not approved: {', '.join(pending[:3])}")
         tests[t["id"]] = (t, v)
     if problems:
         raise ValueError("; ".join(problems[:5]))

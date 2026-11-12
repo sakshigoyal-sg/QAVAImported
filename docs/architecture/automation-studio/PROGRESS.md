@@ -18,9 +18,13 @@ Branch `feature/automation-studio`. Pushed so far:
 | 1 | Studio UI and functional validation | **done** (in 25f6c81) |
 | 2 | QAVA Recorder extension | **done** (in 25f6c81) |
 | 3 | Customer-hosted execution agent | **done** (in 25f6c81) |
-| 4 | Browser compat, security tests, legacy migration | **mostly done**: see below |
-| 5 | Documentation (09 capability matrix, 10 Opkey mapping, 11 Fusion guide, 12 test report, 13 agent guide) | not started |
-| 6 | Final validation and report | not started |
+| 4 | Browser compat, security tests, legacy migration | **done** (2026-11-07): see `12-test-report.md` |
+| 5 | Documentation (09 capability matrix, 10 Opkey mapping, 11 Fusion guide, 12 test report, 13 agent guide) | **done** (2026-11-07) |
+| 6 | Final validation and report | **done** (2026-11-07): `15-ws6-final-report.md` |
+
+> Updated 2026-11-12. The two lists below ("WS4, done" / "WS4, remaining") are the record of where
+> WS4 stood mid-mandate and are kept for history. Everything under "WS4, remaining" was finished in
+> the closing session; the as-built account is `15-ws6-final-report.md` and `12-test-report.md`.
 
 **WS4, done:**
 
@@ -280,8 +284,18 @@ New module `core/automation_studio/intelligence.py` extends `discovery.py` and `
   - `scratchpad/shots.py <outdir>`: every screen.
   - `scratchpad/shot_states.py <outdir>`: key interaction states.
   - `scratchpad/shot1.py <area> <png> [width] [arg]`: one screen.
-- **Next action:**
-  1. Finish the remaining WS4 tests.
-  2. Run the full suite again, without leaving it running overnight.
-  3. WS5 docs 09–13.
-  4. WS6 report.
+- **Next action (updated 2026-11-12):** the Completion Mandate is closed. WS4, WS5 and WS6 are
+  finished (`15-ws6-final-report.md`); the four items that used to be listed here are done. What is
+  open now:
+  1. **A live Oracle Fusion DEV/TEST pod.** Every execution result so far is against the local
+     fixture application; nothing is verified against Fusion until a pod is connected
+     (see "Known blockers" and `11-fusion-guide.md`).
+  2. **Legacy consolidation follow-through** (navigation roadmap Stage C,
+     `../navigation/09-implementation-status.md`): the earlier Flow Builder page and the earlier
+     suite-run pipeline are redirected or demoted to labelled fallbacks, not deleted. Deleting
+     `static/pages/flow-builder.js` and removing the earlier suite run needs (a) the Scenario
+     library hand-off in Test Discovery validated against a project with the governed OTM library
+     registered, (b) an observation window with no regression reports, and (c) a decision on
+     migrating existing earlier-pipeline suites into the Studio.
+  3. **Recorder extension follow-ups** that live outside `static/` (for example showing the
+     server's "Too many pairing attempts" 429 text in the extension's own pairing screen).

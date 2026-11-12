@@ -12,7 +12,7 @@ import pytest
 from core.automation_studio import service, store
 from core.database import add_project_member, create_project
 
-from test_automation_studio_ui import _api, _user, qava  # noqa: F401
+from test_automation_studio_ui import _api, _reviewer, _submit_and_approve, _user, qava  # noqa: F401
 
 pytestmark = pytest.mark.anyio
 
@@ -34,13 +34,13 @@ def _definition():
     ]}
 
 
-def _create_approved_test(c, P, name="Flow"):
+def _create_approved_test(c, P, reviewer, name="Flow"):
     r = c.post(P + "/tests", json={"name": name, "kind": "test", "application": "generic_web",
                                    "definition": _definition()})
     assert r.status_code == 201, r.text
     t = r.json()
-    assert c.post(P + f"/tests/{t['id']}/state", json={"action": "submit"}).status_code == 200
-    assert c.post(P + f"/tests/{t['id']}/state", json={"action": "approve"}).status_code == 200
+    # VAPT-023: the author submits, a second person approves
+    assert _submit_and_approve(c, reviewer, P, t["id"]).status_code == 200
     return t
 
 
@@ -55,8 +55,9 @@ def _create_env(c, P, base_url="http://127.0.0.1:9/", tier="DEV", name="Env"):
 
 async def test_due_schedule_enqueues_a_suite_run_and_advances_next_run_at(qava):
     owner, token, proj, P = await _project()
+    reviewer = await _reviewer(qava, proj, owner)
     with _api(qava, token) as c:
-        t = _create_approved_test(c, P)
+        t = _create_approved_test(c, P, reviewer)
         env = _create_env(c, P)
         s = c.post(P + "/suites", json={"name": "Nightly", "members": [{"test_id": t["id"], "order": 1}],
                                         "environment_id": env["id"]})
@@ -88,8 +89,9 @@ async def test_due_schedule_enqueues_a_suite_run_and_advances_next_run_at(qava):
 
 async def test_due_schedule_with_a_deleted_suite_is_skipped_not_crashed(qava):
     owner, token, proj, P = await _project()
+    reviewer = await _reviewer(qava, proj, owner)
     with _api(qava, token) as c:
-        t = _create_approved_test(c, P)
+        t = _create_approved_test(c, P, reviewer)
         env = _create_env(c, P)
         s = c.post(P + "/suites", json={"name": "Orphan-able", "members": [{"test_id": t["id"], "order": 1}],
                                         "environment_id": env["id"]})
@@ -110,8 +112,9 @@ async def test_due_schedule_with_a_deleted_suite_is_skipped_not_crashed(qava):
 
 async def test_regression_selection_with_create_suite_makes_a_real_usable_suite(qava):
     owner, token, proj, P = await _project()
+    reviewer = await _reviewer(qava, proj, owner)
     with _api(qava, token) as c:
-        t1 = _create_approved_test(c, P, name="High priority flow")
+        t1 = _create_approved_test(c, P, reviewer, name="High priority flow")
         r = c.put(P + f"/tests/{t1['id']}", json={"priority": "HIGH"})
         assert r.status_code == 200, r.text
 
@@ -183,13 +186,18 @@ async def test_retention_purge_refuses_non_privileged_caller(qava):
 # ── 8. Members add/remove ─────────────────────────────────────────────────────
 
 async def test_add_and_remove_member_as_owner(qava):
+    # VAPT-014: members come from the owner's organisation; the answer is a neutral 202
+    from core.database import create_user_with_role, ensure_organization
     owner, token, proj, P = await _project()
     member, member_token = await _user("analyst")
+    org = await ensure_organization("WS4 Org")
+    for u in (owner, member):
+        await create_user_with_role(u["email"], u["username"], "", u["role"], org_id=org, update_password=False)
     with _api(qava, token) as c:
         r = c.post(P + "/members", json={"email": member["email"], "role": "analyst"})
-        assert r.status_code == 201, r.text
-        added = r.json()
-        assert added["user_id"] == member["id"] and added["role"] == "analyst"
+        assert r.status_code == 202, r.text
+        added = next(m for m in c.get(P + "/governance").json()["members"] if m["user_id"] == member["id"])
+        assert added["role"] == "analyst"
 
         # the member can now see the project (delegation worked, not just a 201)
         with _api(qava, member_token) as c2:
@@ -204,11 +212,13 @@ async def test_add_and_remove_member_as_owner(qava):
             assert c3.get(P + "/tests").status_code == 404
 
 
-async def test_add_member_unknown_email_is_404(qava):
+async def test_add_member_unknown_email_gets_the_same_neutral_answer(qava):
+    # VAPT-014: an unknown email is not distinguishable from a known one (was 404: an account oracle)
     owner, token, proj, P = await _project()
     with _api(qava, token) as c:
         r = c.post(P + "/members", json={"email": "nobody-at-all@nowhere.invalid", "role": "analyst"})
-        assert r.status_code == 404
+        assert r.status_code == 202 and "role" not in r.json()
+        assert c.get(P + "/governance").json()["members"] == []
 
 
 async def test_add_member_refused_for_non_owner(qava):
@@ -225,8 +235,9 @@ async def test_add_member_refused_for_non_owner(qava):
 
 async def test_rerun_preserves_version_browser_and_dataset(qava):
     owner, token, proj, P = await _project()
+    reviewer = await _reviewer(qava, proj, owner)
     with _api(qava, token) as c:
-        t = _create_approved_test(c, P)
+        t = _create_approved_test(c, P, reviewer)
         env = _create_env(c, P)
         ds = c.post(P + "/datasets", json={"name": "DS1", "columns": ["a"], "rows": [{"a": "1"}]})
         assert ds.status_code == 201, ds.text
@@ -250,8 +261,9 @@ async def test_rerun_preserves_version_browser_and_dataset(qava):
 
 async def test_rerun_fails_cleanly_when_the_original_environment_was_deleted(qava):
     owner, token, proj, P = await _project()
+    reviewer = await _reviewer(qava, proj, owner)
     with _api(qava, token) as c:
-        t = _create_approved_test(c, P)
+        t = _create_approved_test(c, P, reviewer)
         env = _create_env(c, P)
         run = c.post(P + f"/tests/{t['id']}/run", json={"environment_id": env["id"]})
         assert run.status_code == 201, run.text

@@ -43,7 +43,7 @@ test.describe('Shared breadcrumb (navigation Stage A)', () => {
       expect(s!.tag).toBe('NAV');
       expect(s!.label).toBe('Release assurance journey');
       expect(s!.hidden).toBe(false);
-      expect(s!.steps.map((x) => x.text)).toEqual(['1 Release decision', '2 Business process coverage', '3 Automation operations']);
+      expect(s!.steps.map((x) => x.text)).toEqual(['1 Release decision', '2 Business process coverage', '3 Coverage and comparison']);
       expect(s!.steps.filter((x) => x.current === 'step')).toHaveLength(1);
       expect(s!.steps.every((x) => !x.disabled)).toBe(true);
     }

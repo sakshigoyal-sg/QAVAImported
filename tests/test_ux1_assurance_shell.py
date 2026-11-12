@@ -26,7 +26,7 @@ def test_three_assurance_surfaces_share_the_journey_shell():
 def test_navigation_uses_customer_facing_workspace_names():
     assert "Release Command Centre" in INDEX
     assert "Business Process Coverage" in INDEX
-    assert "Automation Operations" in INDEX
+    assert "Release coverage and comparison" in INDEX
 
 
 def test_release_workspace_explains_customer_impact_boundary():
@@ -41,7 +41,7 @@ def test_coverage_workspace_keeps_unassessed_distinct_from_gap():
 
 def test_shared_assurance_styles_include_responsive_and_focus_states():
     assert ".assurance-page" in CSS
-    assert ".assurance-journey button:focus-visible" in CSS
+    assert ".qv-steps button:focus-visible" in CSS
     assert "@media (max-width: 1060px)" in CSS
     assert "@media (max-width: 680px)" in CSS
     assert "width: calc(100% - var(--sidebar-w))" in CSS

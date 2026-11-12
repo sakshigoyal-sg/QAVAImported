@@ -29,7 +29,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional
 from urllib.parse import urlparse
 
-from fastapi import APIRouter, Depends, File, Form, Header, HTTPException, UploadFile
+from fastapi import APIRouter, Depends, File, Form, Header, HTTPException, Request, UploadFile
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, Response
 from pydantic import BaseModel, Field
 
@@ -42,7 +42,7 @@ from core.automation_studio.model import (ACTIONS, LOCATOR_STRATEGIES, SCHEMA, a
                                           ensure_ids, iter_nodes, referenced_components, referenced_objects,
                                           referenced_secrets, validate_definition)
 from core.automation_studio.redaction import PolicyError, host_allowed, is_sensitive, normalize_base_url
-from core.rbac import Permission, has_permission, require_permission
+from core.rbac import Permission, has_permission, has_project_permission, require_permission
 
 # VAPT-013: AI-backed Studio routes also need CREATE_JOB, so a viewer cannot start model calls.
 _REQUIRE_CREATE_JOB = Depends(require_permission(Permission.CREATE_JOB))
@@ -98,12 +98,85 @@ def _check_studio_target(url: str, label: str = "The application URL") -> None:
 
 
 async def _project(project_id: int, user: dict, perm: Optional[Permission] = None) -> dict:
+    """The project, visible to *user*, carrying ``_effective_role``: the role the
+    user acts with INSIDE this project (VAPT-008: the lower of the account role
+    and the project-membership role; owner and super_admin keep the account
+    role). ``perm`` is judged with that role, never the account role alone."""
     project = await _db.get_project_for_user(project_id, user)
     if not project:
         raise HTTPException(404, "Project not found")
-    if perm and not has_permission(user, perm):
+    await _db.attach_effective_role(project, user)
+    if perm and not has_project_permission(user, project, perm):
         raise HTTPException(403, f"'{perm.value}' is required for this action")
     return project
+
+
+async def _acting_user(user_id: int, project_id: int, perm: Permission):
+    """(user, project) when the stored user id still exists, still sees the
+    project and still holds *perm* with their effective project role; else
+    (user_or_None, None). Used wherever a token acts for a person (recorder
+    session, runner token, queued run)."""
+    user = await _db.get_user_by_id(user_id) if user_id else None
+    if not user:
+        return None, None
+    project = await _db.get_project_for_user(project_id, user)
+    if not project:
+        return user, None
+    await _db.attach_effective_role(project, user)
+    if not has_project_permission(user, project, perm):
+        return user, None
+    return user, project
+
+
+_PROJECT_PERMS = ("author_automation", "run_automation", "approve_automation", "manage_automation_environments")
+
+
+def _project_permissions(user: dict, project: dict) -> Dict[str, bool]:
+    return {p: has_project_permission(user, project, Permission(p)) for p in _PROJECT_PERMS}
+
+
+def _self_approval_ok() -> bool:
+    """VAPT-023 escape hatch for single-person pilots, default OFF (mirrors
+    CONFIG_ALLOW_SELF_APPROVAL): lets the author/submitter approve their own test."""
+    return os.environ.get("STUDIO_ALLOW_SELF_APPROVAL", "false").lower() == "true"
+
+
+class _FailureLimiter:
+    """Small in-process sliding-window counter of FAILED attempts per key
+    (VAPT-032: recorder pairing-code guessing). Successful claims are not
+    counted, so a team recording behind one address is not throttled."""
+
+    def __init__(self, env: str, default: int, window: float = 60.0):
+        self.env, self.default, self.window = env, default, window
+        self._hits: Dict[str, List[float]] = {}
+
+    def limit(self) -> int:
+        try:
+            return max(1, int(os.environ.get(self.env, "") or self.default))
+        except ValueError:
+            return self.default
+
+    def blocked(self, key: str) -> bool:
+        now = time.time()
+        hits = [t for t in self._hits.get(key, ()) if t > now - self.window]
+        if hits:
+            self._hits[key] = hits
+        else:
+            self._hits.pop(key, None)
+        return len(hits) >= self.limit()
+
+    def fail(self, key: str) -> None:
+        now = time.time()
+        if len(self._hits) > 20000:      # bound memory under a spray of addresses
+            for k in [k for k, v in self._hits.items() if not v or v[-1] < now - self.window]:
+                self._hits.pop(k, None)
+        self._hits.setdefault(key, []).append(now)
+
+    def reset(self) -> None:
+        self._hits.clear()
+
+
+_claim_limiter = _FailureLimiter("STUDIO_RECORDER_CLAIM_MAX_FAILURES_PER_MINUTE", 10)
 
 
 async def _project_scope(project_id: int, user: dict, perm: Optional[Permission] = None):
@@ -205,7 +278,7 @@ async def studio_capabilities(user: dict = Depends(get_current_user)):
 
 @router.get(_P + "/overview")
 async def overview(project_id: int, user: dict = Depends(get_current_user)):
-    await _project(project_id, user)
+    _ov_project = await _project(project_id, user)
     service.ensure_system_components(project_id, user["id"])
     runs = store.list_runs(project_id, limit=400, top_level_only=False)
     test_runs = [r for r in runs if r["kind"] == "test" and r["status"] in store.TERMINAL_RUN_STATES]
@@ -226,6 +299,9 @@ async def overview(project_id: int, user: dict = Depends(get_current_user)):
         if r:
             r.pop("steps", None); r.pop("logs", None); r.pop("children", None)
     return {
+        # VAPT-008: what THIS user may do in THIS project (effective role), for the UI
+        "your_role": _ov_project.get("_effective_role") or user.get("role"),
+        "permissions": _project_permissions(user, _ov_project),
         "counts": {"tests": len(tests), "approved": sum(1 for t in tests if t["state"] == "APPROVED"),
                    "drafts": sum(1 for t in tests if t["state"] in ("DRAFT", "IN_REVIEW")),
                    "components": store.count("studio_tests", project_id, "kind='component' AND deleted_at IS NULL"),
@@ -695,6 +771,9 @@ def _test_out(project_id: int, t: dict, with_definition: bool = True) -> dict:
                              "trigger": r["trigger"], "finished_at": r["finished_at"], "created_at": r["created_at"]}
                             for r in store.list_runs(project_id, limit=10, test_id=t["id"])]
         t["delete_blockers"] = store.test_delete_blockers(project_id, t["id"])
+        # VAPT-023: who may not approve the latest version (its last editor and its submitter)
+        t["approval"] = dict(store.approval_parties(project_id, t["id"], t["latest_version"]),
+                             self_approval_allowed=_self_approval_ok())
     return t
 
 
@@ -836,7 +915,7 @@ class StateIn(BaseModel):
 
 @router.post(_P + "/tests/{test_id}/state")
 async def change_state(project_id: int, test_id: int, body: StateIn, user: dict = Depends(get_current_user)):
-    await _project(project_id, user, Permission.AUTHOR_AUTOMATION)
+    project = await _project(project_id, user, Permission.AUTHOR_AUTOMATION)
     t = _need(store.get_test(project_id, test_id), "Test")
     if t["is_system"]:
         raise HTTPException(409, "Built-in assets are managed by QAVA")
@@ -849,7 +928,7 @@ async def change_state(project_id: int, test_id: int, body: StateIn, user: dict 
             raise HTTPException(422, "Fix these before review: " + "; ".join(errs[:3]))
         store.set_test_state(project_id, test_id, "IN_REVIEW")
     elif body.action == "approve":
-        if not has_permission(user, Permission.APPROVE_AUTOMATION):
+        if not has_project_permission(user, project, Permission.APPROVE_AUTOMATION):
             raise HTTPException(403, "'approve_automation' is required to approve")
         if errs:
             raise HTTPException(422, "Cannot approve: " + "; ".join(errs[:3]))
@@ -858,10 +937,19 @@ async def change_state(project_id: int, test_id: int, body: StateIn, user: dict 
         todo = [n for n, _, _ in iter_nodes(d.get("nodes") or []) if n.get("type") == "comment" and n.get("todo")]
         if todo:
             raise HTTPException(422, f"Cannot approve: {len(todo)} placeholder(s) still need recording or a check")
+        # VAPT-023: approval is a review step by a second person (checked after the
+        # quality gates above, so an author still learns what to fix first).
+        if t["state"] != "IN_REVIEW":
+            raise HTTPException(409, "Submit this test for review before it can be approved")
+        if not _self_approval_ok():
+            parties = store.approval_parties(project_id, test_id, t["latest_version"])
+            if user["id"] in (parties["last_edited_by"], parties["submitted_by"]):
+                raise HTTPException(409, "You last edited or submitted this test, so someone else with "
+                                         "'approve_automation' must approve it")
         store.set_test_state(project_id, test_id, "APPROVED", approved_version=t["latest_version"],
                              review_status="APPROVED" if t["review_status"] != "HUMAN_AUTHORED" else None)
     elif body.action == "reject":
-        if not has_permission(user, Permission.APPROVE_AUTOMATION):
+        if not has_project_permission(user, project, Permission.APPROVE_AUTOMATION):
             raise HTTPException(403, "'approve_automation' is required")
         store.set_test_state(project_id, test_id, "DRAFT")
     elif body.action == "retire":
@@ -1615,10 +1703,12 @@ async def _rec_session(authorization: Optional[str]) -> dict:
     if not s:
         raise HTTPException(401, "This recording session has ended or the token is not valid")
     user = await _db.get_user_by_id(s["user_id"])
-    if not user or not await _db.get_project_for_user(s["project_id"], user):
+    project = await _db.get_project_for_user(s["project_id"], user) if user else None
+    if not project:
         store.finish_recorder_session(s["project_id"], s["id"], "REVOKED")
         raise HTTPException(403, "Project access was revoked; recording stopped")
-    if not has_permission(user, Permission.AUTHOR_AUTOMATION):
+    await _db.attach_effective_role(project, user)
+    if not has_project_permission(user, project, Permission.AUTHOR_AUTOMATION):
         store.finish_recorder_session(s["project_id"], s["id"], "REVOKED")
         raise HTTPException(403, "'author_automation' is no longer granted; recording stopped")
     s["_user"] = user
@@ -1630,9 +1720,17 @@ class ClaimIn(BaseModel):
 
 
 @router.post("/api/studio/recorder/claim")
-async def recorder_claim(body: ClaimIn):
+async def recorder_claim(body: ClaimIn, request: Request):
+    # VAPT-032: anonymous endpoint; failed guesses are limited per client address.
+    from core.security_events import log_security_event, request_ip
+    ip = request_ip(request) or "unknown"
+    if _claim_limiter.blocked(ip):
+        log_security_event("STUDIO_RECORDER_CLAIM_THROTTLED", request, detail="pairing-code attempts limited")
+        raise HTTPException(429, "Too many pairing attempts. Wait a minute and try again.",
+                            headers={"Retry-After": "60"})
     got = store.claim_recorder_session(body.pairing_code)
     if not got:
+        _claim_limiter.fail(ip)
         raise HTTPException(404, "Pairing code not recognised, already used or expired")
     s, token = got
     env = store.get_environment(s["project_id"], s["environment_id"]) or {}
@@ -1777,6 +1875,14 @@ class DiscoverIn(BaseModel):
     mode: str = "rules"
 
 
+def _env_int(name: str, default: int) -> int:
+    try:
+        v = int(os.environ.get(name, "") or default)
+    except ValueError:
+        return default
+    return v if v > 0 else default
+
+
 def _ai_reason(e: Exception) -> str:
     if isinstance(e, intelligence.AIUnavailable):
         return str(e)
@@ -1797,9 +1903,20 @@ async def run_discovery(project_id: int, body: DiscoverIn, user: dict = Depends(
     await _project(project_id, user, Permission.AUTHOR_AUTOMATION)
     if body.mode not in ("rules", "ai"):
         raise HTTPException(422, "mode must be rules or ai")
+    # VAPT-020: bound what one request can send to the model.
+    max_sources = _env_int("STUDIO_DISCOVERY_MAX_SOURCES", 10)
+    if len(body.source_ids) > max_sources:
+        raise HTTPException(422, f"Too many documents selected for one discovery run (the limit is {max_sources})")
+    body.source_ids = list(dict.fromkeys(body.source_ids))
     sources = [store.get_source(project_id, i) for i in body.source_ids]
     if not sources or not all(sources):
         raise HTTPException(404, "Document not found")
+    if body.mode == "ai":
+        max_chars = _env_int("STUDIO_DISCOVERY_MAX_CHARS", 120000)
+        # each source contributes at most its first 60,000 characters to the prompt
+        if sum(min(len(s.get("text") or ""), 60000) for s in sources) > max_chars:
+            raise HTTPException(422, "The selected documents are too large for one AI discovery run. "
+                                     "Select fewer or shorter documents, or use rule-based discovery.")
     stats: Dict[str, Any] = {"mode": body.mode}
     ai_reqs: List[dict] = []
     ai_unclear: List[dict] = []
@@ -2321,14 +2438,14 @@ async def regression(project_id: int, body: ImpactIn, user: dict = Depends(get_c
     """Recommends tests for a change; never runs them and never edits a test.
     With create_suite, the reviewer's selection (test_ids, or every recommended
     test) becomes a suite they can run when they choose."""
-    await _project(project_id, user)
+    project = await _project(project_id, user)
     # object/component ids are only ever resolved inside this project (another
     # project's ids simply match nothing), as before Phase 3
     source = _need(store.get_source(project_id, body.source_id), "Document") if body.source_id else None
     res = await asyncio.to_thread(intelligence.regression_from_change, project_id, body.change_text, source,
                                   body.object_ids, body.component_ids)
     if body.create_suite:
-        if not has_permission(user, Permission.AUTHOR_AUTOMATION):
+        if not has_project_permission(user, project, Permission.AUTHOR_AUTOMATION):
             raise HTTPException(403, "'author_automation' is required to create a suite")
         if body.test_ids:
             chosen = []
@@ -2447,8 +2564,22 @@ async def register_worker(project_id: int, body: WorkerIn, user: dict = Depends(
     w, token = store.register_worker(body.name, body.kind, project_id, user["id"], caps)
     _audit(AuditEvent.STUDIO_WORKER_REGISTERED, user, project_id, w["id"], {"name": body.name, "kind": body.kind,
                                                                             "environment_ids": body.environment_ids})
-    return {"worker": w, "token": token,
-            "note": "Copy this token now; QAVA stores only its hash. Start the agent with QAVA_AGENT_TOKEN set to it."}
+    return {"worker": w, "token": token, "token_expires_at": w.get("token_expires_at"),
+            "note": "Copy this token now; QAVA stores only its hash. Start the agent with QAVA_AGENT_TOKEN set to it. "
+                    "The token expires; rotate it from Runners before then."}
+
+
+@router.post(_P + "/workers/{worker_id}/rotate-token")
+async def rotate_worker_token(project_id: int, worker_id: int, user: dict = Depends(get_current_user)):
+    """VAPT-032: issue a new token for a runner. The old token stops working
+    immediately and the new one gets a full lifetime (STUDIO_RUNNER_TOKEN_TTL_DAYS).
+    The person rotating becomes the runner's accountable registrant."""
+    await _project(project_id, user, Permission.MANAGE_AUTOMATION_ENVIRONMENTS)
+    got = _need(store.rotate_worker_token(project_id, worker_id, user["id"]), "Runner")
+    w, token = got
+    _audit(AuditEvent.STUDIO_WORKER_REGISTERED, user, project_id, worker_id, {"change": "token_rotated"})
+    return {"worker": w, "token": token, "token_expires_at": w.get("token_expires_at"),
+            "note": "Copy this token now; QAVA stores only its hash. Restart the agent with QAVA_AGENT_TOKEN set to it."}
 
 
 @router.put(_P + "/workers/{worker_id}/environments")
@@ -2473,10 +2604,21 @@ async def revoke_worker(project_id: int, worker_id: int, user: dict = Depends(ge
 AGENT_LEASE_SECONDS = 90
 
 
-def _agent(authorization: Optional[str]) -> dict:
-    w = store.worker_by_token(_bearer(authorization))
+async def _agent(authorization: Optional[str]) -> dict:
+    """The runner a token belongs to. VAPT-032: the token must not be expired,
+    and the person who registered (or last rotated) it must still see the
+    project and still hold 'manage_automation_environments' with their effective
+    project role; otherwise the token is refused until someone who does rotates it."""
+    w, status = store.worker_token_lookup(_bearer(authorization))
+    if status == "expired":
+        raise HTTPException(401, "This runner token has expired. Rotate the runner's token in QAVA (Runners) "
+                                 "or register the runner again, then restart the agent with the new token.")
     if not w or not w.get("project_id") or w.get("kind") not in ("agent", "cloud"):
         raise HTTPException(401, "Unknown or revoked runner token")
+    _, project = await _acting_user(w.get("created_by") or 0, w["project_id"], Permission.MANAGE_AUTOMATION_ENVIRONMENTS)
+    if not project:
+        raise HTTPException(401, "The person who registered this runner can no longer manage runners for the "
+                                 "project. Ask a project admin to rotate the runner's token in QAVA (Runners).")
     return w
 
 
@@ -2492,8 +2634,8 @@ async def _agent_run(w: dict, run_id: int, check_scope: bool = True) -> dict:
         if run["status"] != "RUNNING":
             raise HTTPException(409, "cancelled" if run["status"] == "CANCELLED" else "finished")
         return run
-    user = await _db.get_user_by_id(run["requested_by"])
-    if not user or not await _db.get_project_for_user(run["project_id"], user):
+    _, _proj = await _acting_user(run["requested_by"], run["project_id"], Permission.RUN_AUTOMATION)
+    if not _proj:
         store.finish_run(run_id, "BLOCKED", "Stopped: the user who started this run no longer has access to the project", {})
         _audit(AuditEvent.STUDIO_RUN_BLOCKED, {"id": run["requested_by"]}, run["project_id"], run_id,
                {"reason": "scope revoked during agent run"})
@@ -2513,7 +2655,7 @@ class AgentHeartbeatIn(BaseModel):
 async def agent_heartbeat(body: AgentHeartbeatIn, authorization: Optional[str] = Header(None)):
     """Health and status report. Tells the agent which project and environments
     it serves; the assignment itself is set by an admin, never by the agent."""
-    w = _agent(authorization)
+    w = await _agent(authorization)
     store.touch_worker(w["id"], body.status, body.current_run_id, reported=body.capabilities)
     h = body.capabilities.get("health")
     if isinstance(h, dict) and isinstance(h.get("ok"), bool):
@@ -2521,7 +2663,8 @@ async def agent_heartbeat(body: AgentHeartbeatIn, authorization: Optional[str] =
     envs = store.list_environments(w["project_id"])
     allowed = (w.get("capabilities") or {}).get("environment_ids")
     envs = [e for e in envs if e.get("runner_provider") == "agent" and (allowed is None or e["id"] in allowed)]
-    return {"ok": True, "worker": {"id": w["id"], "name": w["name"], "project_id": w["project_id"]},
+    return {"ok": True, "worker": {"id": w["id"], "name": w["name"], "project_id": w["project_id"],
+                                   "token_expires_at": w.get("token_expires_at")},
             "health_check_requested": store.worker_health_requested(w["id"]),
             "environments": [{"id": e["id"], "name": e["name"], "tier": e["tier"], "base_url": e["base_url"],
                               "credential_mode": e["credential_mode"]} for e in envs if e.get("enabled") is not False]}
@@ -2531,7 +2674,7 @@ async def agent_heartbeat(body: AgentHeartbeatIn, authorization: Optional[str] =
 async def agent_check(run_id: int, authorization: Optional[str] = Header(None)):
     """Called by the agent before every step: renews the lease and re-checks
     project access. 409 'revoked' means stop now; the run is already BLOCKED."""
-    w = _agent(authorization)
+    w = await _agent(authorization)
     run = await _agent_run(w, run_id)
     alive = store.heartbeat(run_id, f"agent:{w['id']}", AGENT_LEASE_SECONDS)
     return {"ok": True, "cancel": (not alive) or bool(store.get_run(run["project_id"], run_id)["cancel_requested"])}
@@ -2539,7 +2682,7 @@ async def agent_check(run_id: int, authorization: Optional[str] = Header(None)):
 
 @router.post("/api/studio/agent/claim")
 async def agent_claim(authorization: Optional[str] = Header(None)):
-    w = _agent(authorization)
+    w = await _agent(authorization)
     if ((w.get("capabilities") or {}).get("health") or {}).get("ok") is False:
         # the agent's own last browser self-test failed: it gets no work until one passes
         store.touch_worker(w["id"], "ERROR")
@@ -2551,8 +2694,8 @@ async def agent_claim(authorization: Optional[str] = Header(None)):
     if not run:
         return {"run": None}
     pid = run["project_id"]
-    user = await _db.get_user_by_id(run["requested_by"])
-    if not user or not await _db.get_project_for_user(pid, user):
+    _, _proj = await _acting_user(run["requested_by"], pid, Permission.RUN_AUTOMATION)
+    if not _proj:
         store.finish_run(run["id"], "BLOCKED", "The user who started this run no longer has access to the project", {})
         return {"run": None}
     ver = store.get_version(pid, run["test_id"], run["test_version"])
@@ -2570,8 +2713,10 @@ async def agent_claim(authorization: Optional[str] = Header(None)):
         if cid in comps:
             continue
         t = store.get_test(pid, cid)
-        if t:
-            v = store.get_version(pid, cid, t.get("approved_version") or t["latest_version"])
+        # VAPT-023: a suite or scheduled run only ever receives approved components
+        cv = service.component_version(t, None, service.unattended(run)) if t else None
+        if cv:
+            v = store.get_version(pid, cid, cv)
             comps[cid] = {"name": t["name"], "version": v["version"], "definition": v["definition"]}
             todo += referenced_components(v["definition"])
     for d in [defn] + [c["definition"] for c in comps.values()]:
@@ -2607,7 +2752,7 @@ _CLOSING_STATUSES = {"NOT_RUN", "BLOCKED", "SKIPPED", "CANCELLED"}
 
 @router.post("/api/studio/agent/runs/{run_id}/steps")
 async def agent_steps(run_id: int, body: Dict[str, Any], authorization: Optional[str] = Header(None)):
-    w = _agent(authorization)
+    w = await _agent(authorization)
     steps = body.get("steps") or []
     if not isinstance(steps, list):
         raise HTTPException(422, "steps must be a list")
@@ -2636,7 +2781,7 @@ async def agent_steps(run_id: int, body: Dict[str, Any], authorization: Optional
 
 @router.post("/api/studio/agent/runs/{run_id}/evidence")
 async def agent_evidence(run_id: int, file: UploadFile = File(...), authorization: Optional[str] = Header(None)):
-    w = _agent(authorization)
+    w = await _agent(authorization)
     run = await _agent_run(w, run_id)
     name = Path(file.filename or "").name
     if not _SAFE_NAME.match(name) or not name.lower().endswith((".jpg", ".jpeg", ".png")):
@@ -2652,7 +2797,7 @@ async def agent_evidence(run_id: int, file: UploadFile = File(...), authorizatio
 
 @router.post("/api/studio/agent/runs/{run_id}/finish")
 async def agent_finish(run_id: int, body: Dict[str, Any], authorization: Optional[str] = Header(None)):
-    w = _agent(authorization)
+    w = await _agent(authorization)
     run = await _agent_run(w, run_id)
     status = body.get("status")
     if status not in store.TERMINAL_RUN_STATES:
@@ -2728,7 +2873,9 @@ async def governance(project_id: int, user: dict = Depends(get_current_user)):
     users = {}
     for m in members:
         u = await _db.get_user_by_id(m["user_id"])
-        users[m["user_id"]] = {"email": (u or {}).get("email"), "account_role": (u or {}).get("role")}
+        # VAPT-014: a member's account role is not this project's business; only
+        # the role they hold in the project (m["role"]) is shown.
+        users[m["user_id"]] = {"email": (u or {}).get("email")}
     owner = await _db.get_user_by_id(project["user_id"])
     from core.audit import get_audit_log
     log = await get_audit_log(project_id=str(project_id), limit=300)
@@ -2736,11 +2883,18 @@ async def governance(project_id: int, user: dict = Depends(get_current_user)):
                   str(e.get("event", "")).startswith("project_member")][:100]
     return {"owner": {"id": project["user_id"], "email": (owner or {}).get("email")},
             "members": [dict(m, **users.get(m["user_id"], {})) for m in members],
-            "permission_matrix": matrix, "your_role": user.get("role"),
+            "permission_matrix": matrix, "your_role": project.get("_effective_role") or user.get("role"),
+            "your_permissions": _project_permissions(user, project),
+            "self_approval_allowed": _self_approval_ok(),
+            "runner_token_ttl_days": round(store.runner_token_ttl_seconds() / 86400, 2),
             "can_manage_members": project["user_id"] == user["id"] or user.get("role") == "super_admin",
             "retention_days": int(os.environ.get("STUDIO_EVIDENCE_RETENTION_DAYS", "90")),
             "audit": studio_log,
             "policies": ["Runs against PROD environments are refused.",
+                         "A test is approved from In review, by someone other than the person who last edited "
+                         "or submitted it.",
+                         "Suites and schedules run approved versions only.",
+                         "A member acts with the lower of their account role and their role in this project.",
                          "A test cannot be approved without at least one verification step.",
                          "Runs with no passed verification are reported Not verified, never Passed.",
                          "Data-changing steps are never retried automatically.",
@@ -2755,15 +2909,31 @@ class MemberIn(BaseModel):
     role: str = Field(default="analyst", pattern="^(viewer|analyst|project_admin)$")
 
 
-@router.post(_P + "/members", status_code=201)
+MEMBER_ADD_MESSAGE = "If that account exists in your organisation, it has been added to this project."
+
+
+@router.post(_P + "/members", status_code=202)
 async def add_member(project_id: int, body: MemberIn, user: dict = Depends(get_current_user)):
+    """VAPT-014: only an account in the project owner's organisation can be
+    added, and the answer is the same whether or not the email exists, belongs
+    to another organisation or was already a member, so this route cannot be
+    used to discover accounts or to enrol strangers. Both outcomes are audited."""
     scope, project = await _project_scope(project_id, user)
     if project["user_id"] != user["id"] and user.get("role") != "super_admin":
         raise HTTPException(403, "Only the project owner can add members")
+    owner = await _db.get_user_by_id(project["user_id"])
+    org_id = (owner or {}).get("org_id")
     u = await _db.get_user_by_email(body.email.strip().lower())
-    if not u:
-        raise HTTPException(404, "No QAVA user with that email")
-    return await _db.add_project_member(project_id, u["id"], body.role, user["id"], scope=scope)
+    eligible = bool(u) and org_id is not None and u.get("org_id") == org_id and u["id"] != project["user_id"]
+    if eligible:
+        # add_project_member writes the PROJECT_MEMBER_ADDED audit row itself
+        await _db.add_project_member(project_id, u["id"], body.role, user["id"], scope=scope)
+    else:
+        # the audit row deliberately carries no email and no reason a reader could use as an oracle
+        audit_log("studio_member_add_not_applied", user.get("id", 0), project_id=str(project_id),
+                  metadata={"role": body.role})
+        logger.info("studio add-member not applied: project=%s by user=%s", project_id, user.get("id"))
+    return {"status": "accepted", "message": MEMBER_ADD_MESSAGE}
 
 
 @router.delete(_P + "/members/{member_user_id}")

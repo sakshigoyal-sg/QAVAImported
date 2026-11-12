@@ -45,7 +45,7 @@ from core.auth import get_current_user
 from core.capability_gate import authorize_config_action
 from core.config_platform import store
 from core.fscr import paths, registry
-from core.rbac import Permission, has_permission, is_privileged_user, require_privileged
+from core.rbac import Permission, has_permission, has_project_permission, is_privileged_user, require_privileged
 
 logger = logging.getLogger(__name__)
 router = APIRouter()
@@ -74,7 +74,10 @@ async def _project(project_id: int, user: dict, perm: Optional[Permission] = Non
     project = await _db.get_project_for_user(project_id, user)
     if not project:
         raise HTTPException(404, "Project not found")
-    if perm and not has_permission(user, perm):
+    # VAPT-008: an explicit member acts with the lower of the account role and
+    # the membership role, never with the bare account role.
+    await _db.attach_effective_role(project, user)
+    if perm and not has_project_permission(user, project, perm):
         raise HTTPException(403, f"'{perm.value}' is required for this action")
     return project
 
@@ -99,7 +102,7 @@ async def write_approval_problem(profile: dict) -> Optional[str]:
                 "a platform administrator must approve it again on the Setup page")
     approver = await _db.get_user_by_id(profile.get("approval_owner_id") or 0)
     if not approver or not is_privileged_user(approver):
-        return ("the environment was not approved for writes by a platform administrator; approve it on the "
+        return ("the environment was not approved by a platform administrator; approve it on the "
                 "Setup page")
     return None
 
@@ -110,13 +113,20 @@ async def _gate(project_id: int, environment_id: int, action: str, user: dict) -
     if not profile:
         raise HTTPException(404, "Environment not found for this project")
     perm = Permission.APPLY_CONFIG_CHANGE if action == "config_write" else Permission.PLAN_CONFIG_CHANGE
-    r = authorize_config_action(profile, conn, action, has_permission(user, perm), _exec_enabled())
+    project = await _db.get_project_for_user(project_id, user)
+    if not project:
+        raise HTTPException(404, "Project not found")
+    await _db.attach_effective_role(project, user)
+    r = authorize_config_action(profile, conn, action, has_project_permission(user, project, perm),
+                                _exec_enabled())
     if not r.ok:
         raise HTTPException(403, r.reason)
-    if action == "config_write":
-        problem = await write_approval_problem(profile)
-        if problem:
-            raise HTTPException(403, problem)
+    # VAPT-011: reads of a live Fusion pod need the same platform-administrator,
+    # bounded approval as writes. Checked for every action class, at the one
+    # place every Fusion action passes.
+    problem = await write_approval_problem(profile)
+    if problem:
+        raise HTTPException(403, problem)
     return conn
 
 

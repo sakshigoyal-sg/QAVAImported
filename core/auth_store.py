@@ -43,6 +43,10 @@ async def _ensure_tables(conn) -> None:
             jti         TEXT PRIMARY KEY,
             expires_at  REAL NOT NULL
         );
+        CREATE TABLE IF NOT EXISTS user_token_epochs (
+            user_id      INTEGER PRIMARY KEY,
+            valid_after  REAL NOT NULL
+        );
     """)
     await conn.commit()
     _ready_paths.add(key)
@@ -186,3 +190,39 @@ async def is_token_revoked(jti: Optional[str]) -> bool:
             "SELECT 1 FROM revoked_tokens WHERE jti=?", (jti,)
         )).fetchone()
     return bool(row)
+
+
+async def revoke_all_user_tokens(user_id: int) -> float:
+    """VAPT-016: "log out all sessions". Every token of this user issued at or
+    before now stops working (checked in core.auth.get_current_user against the
+    token's issue time). Returns the cut-off time."""
+    now = time.time()
+    async with _repo.connection(DatabaseDomain.SYSTEM) as conn:
+        await _ensure_tables(conn)
+        await conn.execute(
+            "INSERT INTO user_token_epochs (user_id, valid_after) VALUES (?,?) "
+            "ON CONFLICT(user_id) DO UPDATE SET valid_after=excluded.valid_after",
+            (int(user_id), now),
+        )
+        await conn.commit()
+    return now
+
+
+async def token_rejection_reason(jti: Optional[str], session_jti: Optional[str], user_id: int,
+                                 issued_at: float) -> Optional[str]:
+    """One read for everything that can invalidate an otherwise valid token:
+    its own jti revoked, the session it was minted from revoked (download
+    tokens carry the session jti), or issued before the user's "all sessions"
+    cut-off. Returns the reason, or None when the token stands."""
+    async with _repo.connection(DatabaseDomain.SYSTEM) as conn:
+        await _ensure_tables(conn)
+        for j in (jti, session_jti):
+            if j:
+                row = await (await conn.execute("SELECT 1 FROM revoked_tokens WHERE jti=?", (j,))).fetchone()
+                if row:
+                    return "revoked"
+        row = await (await conn.execute(
+            "SELECT valid_after FROM user_token_epochs WHERE user_id=?", (int(user_id),))).fetchone()
+    if row and float(issued_at or 0) <= float(row[0]):
+        return "revoked_all_sessions"
+    return None

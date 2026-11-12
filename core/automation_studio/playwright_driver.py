@@ -65,11 +65,52 @@ _NET_ERR_TEXT = {
 }
 
 
+_LOOPBACK_HOSTS = ("127.0.0.1", "localhost", "::1")
+
+
+def host_is_public(host: str) -> bool:
+    """VAPT-026: may a QAVA-hosted browser request this host? Every address the
+    name resolves to must be globally routable (core.url_safety._is_public, the
+    same allow-list the server-side connection check uses). A name that does not
+    resolve is allowed through: the browser cannot reach it either. Escape
+    hatches (both default off, the same ones environment validation honours):
+    STUDIO_ALLOW_PRIVATE_TARGETS=true allows everything; STUDIO_ALLOW_LOOPBACK_HTTP=true
+    allows loopback only (local fixture apps).
+
+    Known limit: the browser resolves the name again when it connects, so a
+    DNS answer that changes between this check and the connection is not caught."""
+    import ipaddress
+    import os
+    import socket
+    from core.url_safety import _BLOCKED_HOSTNAMES, _is_public
+    host = (host or "").strip("[]").casefold()
+    if not host:
+        return False
+    if os.environ.get("STUDIO_ALLOW_PRIVATE_TARGETS", "false").lower() == "true":
+        return True
+    if os.environ.get("STUDIO_ALLOW_LOOPBACK_HTTP", "false").lower() == "true" and host in _LOOPBACK_HOSTS:
+        return True
+    if host in _BLOCKED_HOSTNAMES:
+        return False
+    try:
+        return _is_public(ipaddress.ip_address(host))
+    except ValueError:
+        pass
+    try:
+        infos = socket.getaddrinfo(host, None)
+    except (socket.gaierror, UnicodeError, ValueError, OSError):
+        return True
+    try:
+        return all(_is_public(ipaddress.ip_address(i[4][0].split("%")[0])) for i in infos)
+    except ValueError:
+        return False
+
+
 class PlaywrightDriver(Driver):
     def __init__(self, *, base_url: str, allowed_hosts: List[str], evidence_dir: Path, browser: str = "chromium",
                  headless: bool = True, idle_script: str = "", login_profile: Optional[Dict[str, dict]] = None,
                  username: str = "", password_provider=None, upload_root: Optional[Path] = None,
-                 viewport: Optional[Dict[str, int]] = None, log=None):
+                 viewport: Optional[Dict[str, int]] = None, log=None, block_private_network: bool = False):
         if browser not in SUPPORTED_BROWSERS:
             raise ValueError(f"unsupported browser {browser!r}")
         from playwright.sync_api import sync_playwright
@@ -84,6 +125,12 @@ class PlaywrightDriver(Driver):
         self.upload_root = Path(upload_root) if upload_root else None
         self.log = log or (lambda m: None)
         self.violations: List[str] = []
+        # VAPT-026: with block_private_network (the QAVA-hosted runner), every
+        # http(s) request the browser makes is refused when its host resolves to
+        # a non-public address. Verdicts are cached for the life of this run.
+        self.block_private_network = bool(block_private_network)
+        self._net_verdicts: Dict[str, bool] = {}
+        self.private_violations: List[str] = []
         self._masks: List[Any] = []
         self._shots = 0
         self._pw = sync_playwright().start()
@@ -110,13 +157,36 @@ class PlaywrightDriver(Driver):
         if is_main and not host_allowed(req.url, self.allowed_hosts):
             self.violations.append(urlparse(req.url).hostname or "unknown")
             return route.abort("blockedbyclient")
+        if self.block_private_network and not self._public_target(req.url):
+            self.private_violations.append(urlparse(req.url).hostname or "unknown")
+            return route.abort("blockedbyclient")
         return route.continue_()
+
+    def _public_target(self, url: str) -> bool:
+        """True when *url* may be requested by the QAVA-hosted runner (VAPT-026).
+        Only http(s) requests leave the machine; data:, blob: and about: do not."""
+        try:
+            parts = urlparse(url)
+        except ValueError:
+            return False
+        if parts.scheme not in ("http", "https"):
+            return True
+        host = (parts.hostname or "").casefold()
+        if host not in self._net_verdicts:
+            self._net_verdicts[host] = host_is_public(host)
+        return self._net_verdicts[host]
 
     def _check_policy(self) -> None:
         if self.violations:
             host = self.violations[-1]
             self.violations.clear()
             raise RunBlocked(f"Navigation to '{host}' was blocked: it is not an approved host for this environment")
+        if self.private_violations:
+            host = self.private_violations[-1]
+            self.private_violations.clear()
+            raise RunBlocked(f"A request to '{host}' was blocked: it resolves to a private or internal network "
+                             "address, which QAVA-hosted runners may not reach. Use a customer-hosted runner for "
+                             "applications on a private network.")
 
     def _idle(self, timeout: float = 10.0) -> bool:
         if not self.idle_script:
@@ -230,6 +300,12 @@ class PlaywrightDriver(Driver):
                 pass
 
     def perform(self, step: ResolvedStep, allow_retry: bool) -> StepOutcome:
+        outcome = self._perform(step, allow_retry)
+        if self.private_violations:
+            self._check_policy()      # VAPT-026: a blocked private-network request stops the run with its reason
+        return outcome
+
+    def _perform(self, step: ResolvedStep, allow_retry: bool) -> StepOutcome:
         a = step.action
         try:
             if a == "sign_in":

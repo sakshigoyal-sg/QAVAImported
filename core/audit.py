@@ -45,6 +45,7 @@ class AuditEvent(str, Enum):
     # Auth
     LOGIN            = "login"
     LOGOUT           = "logout"
+    PASSWORD_CHANGED = "password_changed"
     LOGIN_FAILED     = "login_failed"
     PERMISSION_DENIED = "permission_denied"
     # VAPT-027 (2026-11-10): security events, written by core/security_events.py

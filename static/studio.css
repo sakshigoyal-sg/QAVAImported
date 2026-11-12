@@ -471,3 +471,15 @@ label.st-row > input[type=checkbox], label.st-row > input[type=radio] { flex: no
 .st-msg.warn { background: #fffaeb; color: #7a3d06; border-color: #f6d58a; }
 .st-steps-live li .st-rec-ctl { display: inline-flex; gap: 2px; margin-left: 6px; flex: none; }
 .st-rec-ctl .st-btn.sm { padding: 2px 7px; min-height: 0; }
+
+/* Navigation (docs/architecture/navigation/08): the record view's one labelled
+   back control, and the row marked after returning to a list. */
+.st-backrow { margin-bottom: 10px; }
+.st-table tr.st-row-return td { background: #fff4f6; transition: background .6s ease; }
+.st-table tr.st-row-return td:first-child { box-shadow: inset 3px 0 0 var(--st-primary, #ea1b3d); }
+/* The context bar hides breadcrumb links below 1600px to save room; for an open
+   record the link to its own list stays (from 1200px up), since that is the
+   structural way back. */
+@media (min-width: 1200px) and (max-width: 1600px) {
+  .st-crumbs.st-crumbs-rec li:nth-last-child(2) a, .st-crumbs.st-crumbs-rec li:nth-last-child(2) i { display: inline; }
+}

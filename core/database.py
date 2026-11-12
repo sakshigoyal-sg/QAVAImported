@@ -2394,6 +2394,19 @@ async def get_user_by_id(user_id: int) -> Optional[dict]:
             return dict(row) if row else None
 
 
+async def get_user_password_hash(user_id: int) -> Optional[str]:
+    async with _repo.connection(DatabaseDomain.IDENTITY) as conn:
+        async with conn.execute("SELECT hashed_pw FROM users WHERE id=?", (user_id,)) as cur:
+            row = await cur.fetchone()
+            return row[0] if row else None
+
+
+async def update_user_password(user_id: int, hashed_pw: str) -> None:
+    async with _repo.connection(DatabaseDomain.IDENTITY) as conn:
+        await conn.execute("UPDATE users SET hashed_pw=? WHERE id=?", (hashed_pw, user_id))
+        await conn.commit()
+
+
 async def update_last_login(user_id: int) -> None:
     async with _repo.connection(DatabaseDomain.IDENTITY) as conn:
         await conn.execute("UPDATE users SET last_login=? WHERE id=?", (time.time(), user_id))
@@ -3596,6 +3609,30 @@ async def remove_project_member(project_id: int, user_id: int, removed_by: Optio
             resource_id=str(user_id),
         )
     return removed
+
+
+async def get_project_member_role(project_id: int, user_id: int) -> Optional[str]:
+    """The role on a user's project_members row, or None when there is no row."""
+    async with _repo.connection(DatabaseDomain.IDENTITY) as conn:
+        async with conn.execute(
+            "SELECT role FROM project_members WHERE project_id=? AND user_id=?", (project_id, user_id)
+        ) as cur:
+            row = await cur.fetchone()
+            return (row[0] or "") if row else None
+
+
+async def attach_effective_role(project: dict, user: dict) -> dict:
+    """VAPT-008: set ``project["_effective_role"]`` to the role ``user`` acts
+    with inside ``project`` (see core.rbac.effective_project_role) and return
+    the project. Call on a project already proven visible to the user."""
+    from core.rbac import effective_project_role
+    account_role = (user or {}).get("role", "user")
+    is_owner = project.get("user_id") == (user or {}).get("id")
+    member_role = None
+    if account_role != "super_admin" and not is_owner:
+        member_role = await get_project_member_role(project["id"], (user or {}).get("id") or 0)
+    project["_effective_role"] = effective_project_role(account_role, member_role, is_owner)
+    return project
 
 
 async def is_project_member(project_id: int, user_id: int, *, scope=None) -> bool:

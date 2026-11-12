@@ -23,7 +23,8 @@ import core.database as _database
 from core.automation_studio import normalizer, store
 from core.database import create_project
 
-from test_automation_studio_ui import HAVE_PW, _api, _drain_until_idle, _user, fixture_url, qava  # noqa: F401
+from test_automation_studio_ui import (HAVE_PW, _api, _drain_until_idle, _reviewer, _submit_and_approve, _user,  # noqa: F401
+                                       fixture_url, qava)
 
 pytestmark = pytest.mark.anyio
 EXT = Path(__file__).resolve().parent.parent / "extension" / "qava-recorder"
@@ -179,7 +180,8 @@ async def test_extension_records_edits_saves_and_the_test_runs(qava, fixture_url
         assert "Fixture-Pass-1" not in json.dumps(t)
         # make it runnable: the recorded password becomes a project secret, then approve and run
         c.put(P + "/secrets", json={"name": "password", "value": "Fixture-Pass-1"})
-        assert c.post(P + f"/tests/{t['id']}/state", json={"action": "approve"}).status_code == 200, t["errors"]
+        reviewer = await _reviewer(qava, proj, owner)                                # VAPT-023: a second approver
+        assert _submit_and_approve(c, reviewer, P, t["id"]).status_code == 200, t["errors"]
         run = c.post(P + f"/tests/{t['id']}/run", json={"environment_id": env["id"]}).json()["run"]
     statuses = await asyncio.to_thread(_drain_until_idle)
     assert statuses == ["PASSED"], [(s["path"], s["action"], s["status"], s["message"][:120])

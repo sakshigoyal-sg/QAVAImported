@@ -24,7 +24,8 @@ from core.automation_studio import store
 from core.database import add_project_member, create_project
 
 from test_automation_studio_recorder import _test_copy
-from test_automation_studio_ui import HAVE_PW, Studio, _api, _drain_until_idle, _user, fixture_url, qava  # noqa: F401
+from test_automation_studio_ui import (HAVE_PW, Studio, _api, _drain_until_idle, _reviewer, _submit_and_approve,  # noqa: F401
+                                       _user, fixture_url, qava)
 
 pytestmark = pytest.mark.anyio
 needs_browser = pytest.mark.skipif(not HAVE_PW, reason="playwright not installed (pip install -r requirements-worker.txt)")
@@ -313,6 +314,7 @@ async def test_versions_sorting_and_delete_rules(qava, fixture_url):
     analyst, atoken = await _user("analyst")
     await add_project_member(proj["id"], viewer["id"], "viewer", owner["id"])
     await add_project_member(proj["id"], analyst["id"], "analyst", owner["id"])
+    reviewer = await _reviewer(qava, proj, owner)
     nodes = [{"id": "a", "type": "step", "action": "navigate", "value": lit("login.html")},
              {"id": "b", "type": "step", "action": "assert_visible", "target": loc("label", "User ID")}]
     with _api(qava, token) as c:
@@ -354,7 +356,7 @@ async def test_versions_sorting_and_delete_rules(qava, fixture_url):
         run = c.post(P + f"/tests/{made['Charlie']['id']}/run", json={"environment_id": env["id"]}).json()["run"]
         c.post(P + f"/runs/{run['id']}/cancel")
         suite = c.post(P + "/suites", json={"name": "Smoke", "members": [{"test_id": made["Bravo"]["id"], "order": 1}]}).json()
-        assert c.post(P + f"/tests/{a['id']}/state", json={"action": "approve"}).status_code == 200
+        assert _submit_and_approve(c, reviewer, P, a["id"]).status_code == 200      # VAPT-023: a second approver
         for name, why in (("Charlie", "execution history"), ("Bravo", "suite(s) Smoke"), ("Alpha", "approved")):
             r = c.delete(P + f"/tests/{made[name]['id']}")
             assert r.status_code == 409 and why in r.json()["detail"], (name, r.text)

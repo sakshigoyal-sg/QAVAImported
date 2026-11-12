@@ -313,8 +313,28 @@ def _call_llm(system: str, user: str, provider: str, model: str, role: str = "")
             return _call_oci(system, user, m, role)
         raise ValueError(f"Unknown LLM provider: {p}")
 
+    # VAPT-021: Copilot answers count against MAX_DAILY_COST_USD like every
+    # other model call: refused when the day's spend has reached the cap, and
+    # recorded afterwards (estimated from text size).
+    from core.cost_tracker import cost_tracker, CostLimitError, DailyBudgetExhausted
+    _reason = cost_tracker.budget_exhausted()
+    if _reason:
+        raise DailyBudgetExhausted(_reason)
+
+    def _record(p: str, m: str, answer: str) -> None:
+        try:
+            cost_tracker.record_llm_call(
+                p, m or "", input_tokens=(len(system or "") + len(user or "")) // 4,
+                output_tokens=len(answer or "") // 4, call_purpose="copilot_answer", job_type="copilot")
+        except Exception:
+            logger.debug("copilot usage not recorded", exc_info=True)
+
     try:
-        return _try(provider, model)
+        _answer = _try(provider, model)
+        _record(provider, model, _answer)
+        return _answer
+    except CostLimitError:
+        raise
     except Exception as first_err:
         if not _is_billing_error(first_err):
             raise
@@ -328,6 +348,7 @@ def _call_llm(system: str, user: str, provider: str, model: str, role: str = "")
                 logger.info("Copilot: retrying with provider '%s'", fallback)
                 result = _try(fallback, _MODEL_DEFAULTS[fallback])
                 logger.info("Copilot: fallback to '%s' succeeded", fallback)
+                _record(fallback, _MODEL_DEFAULTS[fallback], result)
                 return result
             except Exception as fallback_err:
                 logger.warning("Fallback provider '%s' also failed: %s", fallback, fallback_err)
@@ -672,6 +693,9 @@ def answer_query(
     try:
         raw_answer = _call_llm(system=system_prompt, user=user_prompt, provider=provider, model=model, role=role)
     except Exception as e:
+        from core.cost_tracker import CostLimitError as _CLE
+        if isinstance(e, _CLE):
+            raise
         logger.error("LLM call failed (provider=%s, model=%s): %s", provider, model, e)
         raise RuntimeError(f"LLM call failed: {e}") from e
 

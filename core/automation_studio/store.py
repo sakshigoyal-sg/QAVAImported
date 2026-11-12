@@ -22,6 +22,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import secrets as _secrets
 import sqlite3
 import time
@@ -496,6 +497,11 @@ _ADDED_COLUMNS = [
     ("studio_processes", "discovery_id", "INTEGER"),
     ("studio_processes", "flow_json", "TEXT NOT NULL DEFAULT '{}'"),
     ("studio_processes", "meta_json", "TEXT NOT NULL DEFAULT '{}'"),
+    # VAPT-032: runner tokens expire. NULL on a row created before the column
+    # existed means "not stamped yet": worker_token_lookup() stamps it with a
+    # full TTL the first time the token is seen, so no existing runner is locked out.
+    ("studio_workers", "token_issued_at", "REAL"),
+    ("studio_workers", "token_expires_at", "REAL"),
 ]
 
 
@@ -1271,18 +1277,79 @@ def delete_schedule(project_id: int, schedule_id: int) -> bool:
 
 # ── Workers / agents ─────────────────────────────────────────────────────────
 
+RUNNER_TOKEN_TTL_DAYS_DEFAULT = 90
+
+
+def runner_token_ttl_seconds() -> float:
+    """VAPT-032: lifetime of a runner (agent) token. STUDIO_RUNNER_TOKEN_TTL_DAYS,
+    default 90; a missing, unparseable or non-positive value falls back to the default."""
+    try:
+        days = float(os.environ.get("STUDIO_RUNNER_TOKEN_TTL_DAYS", "") or RUNNER_TOKEN_TTL_DAYS_DEFAULT)
+    except ValueError:
+        days = RUNNER_TOKEN_TTL_DAYS_DEFAULT
+    if days <= 0:
+        days = RUNNER_TOKEN_TTL_DAYS_DEFAULT
+    return days * 86400.0
+
+
 def register_worker(name: str, kind: str, project_id: Optional[int], user_id: int, capabilities: dict) -> tuple:
     token = "qwa_" + _secrets.token_urlsafe(32)
+    now = time.time()
     wid = _insert("studio_workers", {"project_id": project_id, "name": name, "kind": kind,
                                      "token_hash": _hash(token), "capabilities_json": _j(capabilities),
-                                     "created_by": user_id, "created_at": time.time()})
+                                     "created_by": user_id, "created_at": now,
+                                     "token_issued_at": now, "token_expires_at": now + runner_token_ttl_seconds()})
     return _one("SELECT * FROM studio_workers WHERE id=?", (wid,)), token
 
 
-def worker_by_token(token: str) -> Optional[dict]:
+def rotate_worker_token(project_id: int, worker_id: int, user_id: int) -> Optional[tuple]:
+    """VAPT-032: replace a runner's token (the old one stops working at once)
+    and restart its lifetime. The rotating user becomes the runner's
+    accountable registrant. Returns (worker, new_token) or None."""
+    token = "qwa_" + _secrets.token_urlsafe(32)
+    now = time.time()
+    n = _update("studio_workers", "id=? AND project_id=? AND revoked=0 AND kind IN ('agent','cloud')",
+                (worker_id, project_id),
+                {"token_hash": _hash(token), "token_issued_at": now,
+                 "token_expires_at": now + runner_token_ttl_seconds(), "created_by": user_id})
+    if not n:
+        return None
+    return _one("SELECT * FROM studio_workers WHERE id=?", (worker_id,)), token
+
+
+def worker_token_lookup(token: str) -> tuple:
+    """(worker, status) for a runner token; status is "ok", "expired" or
+    "unknown" (worker is None unless "ok"). A row whose expiry was never stamped
+    (created before VAPT-032) is treated as issued now and given a full lifetime."""
+    if not token:
+        return None, "unknown"
+    now = time.time()
     with _conn() as c:
-        r = c.execute("SELECT * FROM studio_workers WHERE token_hash=? AND revoked=0", (_hash(token or ""),)).fetchone()
-    return _row(r)
+        r = c.execute("SELECT * FROM studio_workers WHERE token_hash=? AND revoked=0 AND token_hash!=''",
+                      (_hash(token),)).fetchone()
+        if r is None:
+            return None, "unknown"
+        if r["token_expires_at"] is None:
+            c.execute("UPDATE studio_workers SET token_issued_at=COALESCE(token_issued_at, ?), token_expires_at=? "
+                      "WHERE id=? AND token_expires_at IS NULL", (now, now + runner_token_ttl_seconds(), r["id"]))
+            r = c.execute("SELECT * FROM studio_workers WHERE id=?", (r["id"],)).fetchone()
+    if float(r["token_expires_at"]) <= now:
+        return None, "expired"
+    return _row(r), "ok"
+
+
+def worker_by_token(token: str) -> Optional[dict]:
+    return worker_token_lookup(token)[0]
+
+
+def approval_parties(project_id: int, test_id: int, version: int) -> Dict[str, Optional[int]]:
+    """VAPT-023: who may NOT approve this version: its author (the person who
+    saved it, i.e. the last editor) and whoever submitted it for review."""
+    v = _one("SELECT created_by FROM studio_test_versions WHERE project_id=? AND test_id=? AND version=?",
+             (project_id, test_id, version))
+    sub = _one("SELECT user_id FROM studio_test_events WHERE project_id=? AND test_id=? AND event='SUBMIT' "
+               "ORDER BY id DESC LIMIT 1", (project_id, test_id))
+    return {"last_edited_by": (v or {}).get("created_by"), "submitted_by": (sub or {}).get("user_id")}
 
 
 def touch_worker(worker_id: int, status: str, current_run_id: Optional[int] = None,

@@ -72,6 +72,12 @@ const ST_ICON = {
 const st = {
   projects: [], pid: null, status: 'loading', loadError: '', envs: [], envId: null, area: 'overview', meta: null, poll: null, imgs: {},
   ed: null, runId: null, recSession: null, recPoll: null, repoKind: 'test', dataTab: 'datasets', objTab: 'objects',
+  // Navigation (docs/architecture/navigation/08): rec = the open record view
+  // ({area, id}) or null on a list; route = this screen's URL sub-path; trail =
+  // the screens the user came through to reach the open record (session only);
+  // repo = Test Repository and Components filters, kept separately per kind.
+  rec: null, recLabel: '', route: '', trail: [], navSeq: 0, returnRec: null, shown: false,
+  repo: { test: { q: '', state: '', folder: '', sort: 'updated' }, component: { q: '', state: '', folder: '', sort: 'updated' } },
 };
 
 function esc(v) { return escapeHtml(v == null ? '' : String(v)); }
@@ -104,7 +110,9 @@ async function stJson(url, opts) {
   if (!res.ok) {
     let d = body && (body.detail || body.error);
     if (Array.isArray(d)) d = d.map((x) => x.msg || JSON.stringify(x)).join('; ');
-    throw new Error(d || `Request failed (${res.status})`);
+    const err = new Error(d || `Request failed (${res.status})`);
+    err.status = res.status; err.body = body;
+    throw err;
   }
   return body;
 }
@@ -123,7 +131,21 @@ function stMsg(text, tone) {
   }
   if (text && tone !== 'bad') setTimeout(() => { if (el.firstChild && el.firstChild.nodeValue === text) stMsg(''); }, tone === 'ok' ? 5000 : 9000);
 }
-function stCan(p) { return !!(st.meta && st.meta.permissions && st.meta.permissions[p]); }
+// Every "are you sure" in the Studio is the portal's own dialog (ui-kit.js),
+// never the browser's native one.
+function stAsk(message, confirmLabel) { return uiConfirm(message, { title: 'Please confirm', confirmLabel: confirmLabel || 'Confirm', danger: true }); }
+// What this user may do in the SELECTED project (owner, member role, platform
+// role), as the server reports it for that project on /overview and
+// /governance. Never taken from /api/studio/meta, which only knows the account
+// role. Unknown (not loaded yet, or the request failed) means "no": the server
+// enforces every action anyway, this only decides which controls are offered.
+function stCan(p) { return !!(st.perm && st.perm[p]); }
+function stSetPerms(src) { if (src && src.permissions && typeof src.permissions === 'object') { st.perm = src.permissions; st.role = src.your_role || st.role || ''; } }
+async function stLoadPerms() {
+  st.perm = null; st.role = '';
+  if (!stValidPid(st.pid)) return;
+  try { stSetPerms(await stJson(`${_stBase()}/overview`)); } catch (e) { st.perm = null; }
+}
 function stModal(html) {
   stCloseModal();
   const d = document.createElement('div');
@@ -168,7 +190,7 @@ async function stInit(area, arg) {
   if (!_stEl('st-body')) {
     let collapsed = false; try { collapsed = localStorage.getItem('st.rail') === 'collapsed'; } catch (e) { /* storage blocked */ }
     const rail = ST_GROUPS.map(([g, a, b]) => `<div class="st-rail-group">${esc(g)}</div>${ST_AREAS.slice(a, b + 1).map(([k, label, svg]) =>
-      `<a data-area="${k}" href="#" onclick="stGo(${jsArg(k)});return false" title="${esc(label)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${svg}</svg><span>${esc(label)}</span><em class="st-rail-badge" data-badge="${k}" hidden></em></a>`).join('')}`).join('');
+      `<a data-area="${k}" href="#" onclick="stRail(${jsArg(k)});return false" title="${esc(label)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${svg}</svg><span>${esc(label)}</span><em class="st-rail-badge" data-badge="${k}" hidden></em></a>`).join('')}`).join('');
     root.innerHTML = `<div class="st-shell${collapsed ? ' collapsed' : ''}" id="st-shell"><nav class="st-rail" aria-label="Automation Studio">
       <div class="st-rail-top"><a class="st-rail-brand" href="#" onclick="navigateTo('projects'); pdInit();return false" title="QAVA home">
         <img src="/marketing/oracle-ai-site/assets/qava-logo-white.svg" alt="Qava by InfoBeans" /></a>
@@ -214,9 +236,13 @@ async function stInit(area, arg) {
   stSyncTopbarProject();
   const ps = _stEl('st-project'); ps.disabled = false;
   ps.innerHTML = st.projects.map((p) => `<option value="${p.id}" ${p.id === st.pid ? 'selected' : ''}>${esc(p.name)}</option>`).join('');
-  await stLoadEnvs();
+  await Promise.all([stLoadEnvs(), stLoadPerms()]);
   // st.area is the area asked for, or the one the user clicked while this loaded.
-  stGo(st.area || 'overview', st.area === area ? arg : undefined);
+  // Coming back to Studio from another page re-shows the screen that was open
+  // (including an open record), without adding a history entry or a trail hop.
+  const a = st.area || 'overview';
+  const o = st.initOpts || { replay: true }; st.initOpts = null;
+  return stGo(a, st.area === area && arg !== undefined ? arg : (st.rec && st.rec.area === a ? st.rec.id : undefined), o);
 }
 // No usable project: the list is empty (no ownership or membership) or could
 // not be loaded. Clear any id left from an earlier account so nothing is sent
@@ -259,10 +285,15 @@ function stSyncTopbarProject() {
 async function stSetProject(v) {
   const pid = stValidPid(v);
   if (!pid || (st.projects.length && !st.projects.some((p) => p.id === pid))) return;
-  st.pid = pid; st.status = 'ready'; st.envId = null; st.ed = null;
+  if (pid !== st.pid && !await stConfirmLeave()) { const ps = _stEl('st-project'); if (ps) ps.value = String(st.pid); return; }
+  // A record belongs to one project: switching closes it and shows that area's
+  // list for the new project, replacing the record's address (never a foreign record).
+  const wasRecord = !!st.rec;
+  const list = stParentArea();
+  st.pid = pid; st.status = 'ready'; st.envId = null; st.ed = null; st.trail = []; st.returnRec = null;
   try { localStorage.setItem('st.pid', String(st.pid)); } catch (e) { /* ignore */ }
   stSyncTopbarProject();
-  await stLoadEnvs(); stGo(st.area === 'builder' ? 'tests' : st.area);
+  await Promise.all([stLoadEnvs(), stLoadPerms()]); stGo(wasRecord || st.area === 'builder' ? list : st.area, undefined, { replace: wasRecord, replay: true });
 }
 function stSetEnv(v) { st.envId = Number(v) || null; stEnvBadge(); }
 function stToggleRail() {
@@ -280,13 +311,15 @@ function stUserMenu() {
   const old = _stEl('st-usermenu'); if (old) { old.remove(); return; }
   const name = ((_stEl('sidebar-user-name') || {}).textContent || '').trim();
   const email = ((_stEl('sidebar-user-email') || {}).textContent || '').trim();
-  const role = st.meta && st.meta.permissions ? (st.meta.permissions.manage_automation_environments ? 'Can manage environments' : st.meta.permissions.author_automation ? 'Can author and run tests' : 'Read only') : '';
+  const role = st.perm ? (st.perm.manage_automation_environments ? 'Can manage environments' : st.perm.author_automation ? 'Can author and run tests' : 'Read only') : '';
   const m = document.createElement('div');
   m.className = 'st-menu'; m.id = 'st-usermenu'; m.setAttribute('role', 'menu');
   m.innerHTML = `<div class="st-menu-head"><b>${esc(name && name !== '—' ? name : 'Signed in')}</b><span>${esc(email && email !== '—' ? email : '')}</span>${role ? `<div class="st-muted" style="margin-top:4px">${esc(role)}</div>` : ''}</div>
     <button role="menuitem" onclick="_stEl('st-usermenu').remove();stGo('governance')">Settings &amp; governance</button>
     <button role="menuitem" onclick="_stEl('st-usermenu').remove();if(typeof productCommandOpen==='function')productCommandOpen()">Go to another QAVA page…</button>
     <button role="menuitem" onclick="_stEl('st-usermenu').remove();navigateTo('projects');pdInit()">QAVA home</button>
+    ${typeof authAccountOpen === 'function' ? '<button role="menuitem" onclick="_stEl(\'st-usermenu\').remove();authAccountOpen()">Change password…</button>' : ''}
+    ${typeof authLogoutAll === 'function' ? '<button role="menuitem" onclick="_stEl(\'st-usermenu\').remove();authLogoutAll()">Log out of all devices</button>' : ''}
     ${typeof authLogout === 'function' ? '<button role="menuitem" onclick="authLogout()">Sign out</button>' : ''}`;
   _stEl('st-shell').querySelector('.st-main').appendChild(m);
   m.querySelector('button').focus();
@@ -294,14 +327,179 @@ function stUserMenu() {
 }
 const ST_AREA_LABEL = Object.fromEntries(ST_AREAS.map(([k, l]) => [k, l]));
 // Context-bar breadcrumb via the shared QavaUI.renderBreadcrumb (ui-kit.js).
-// Two levels today: "Automation Studio" (back to Overview) / area label. The
-// current segment keeps id="st-crumb". Naming the open record is Stage B.
-function stCrumbsHtml(area) {
+// The breadcrumb is the structural hierarchy: "Automation Studio / area", and
+// for an open record "Automation Studio / its list / the record" (the list
+// segment is a link). The current segment keeps id="st-crumb". How the user
+// actually got here is the separate "Back to ..." control (stBackHtml).
+function stCrumbsHtml(area, recLabel) {
   const label = area === 'guide' ? 'Training guide' : (ST_AREA_LABEL[area] || 'Overview');
-  return QavaUI.renderBreadcrumb([
-    { label: 'Automation Studio', onclick: `stGo(${jsArg('overview')});return false` },
-    { label, id: 'st-crumb' },
-  ], { className: 'st-crumbs', id: 'st-crumbs', ariaLabel: 'Breadcrumb' });
+  const segs = [{ label: 'Automation Studio', onclick: `stGo(${jsArg('overview')});return false` }];
+  if (recLabel && st.rec) {
+    const parent = stParentArea();
+    segs.push({ label: ST_AREA_LABEL[parent], onclick: `stGo(${jsArg(parent)});return false` });
+    if (area === 'guide') segs.push({ label: recLabel, onclick: `stGo(${jsArg('builder')}, ${Number(st.rec.id)});return false` });
+    segs.push({ label: area === 'guide' ? label : recLabel, id: 'st-crumb' });
+  } else segs.push({ label, id: 'st-crumb' });
+  return QavaUI.renderBreadcrumb(segs, { className: 'st-crumbs' + (segs.length > 2 ? ' st-crumbs-rec' : ''), id: 'st-crumbs', ariaLabel: 'Breadcrumb' });
+}
+
+// ── navigation: routes, trail, back control, unsaved changes ────────────────
+// One rule set for the whole Studio (docs/architecture/navigation/08):
+//   - the URL holds the place: /app/automation-studio/<area>[/<integer id>];
+//     filters, search text and tabs stay in module state, never in the URL;
+//   - opening a record pushes a history entry and remembers the screen it was
+//     opened from (st.trail); a rail click is a top-level switch and clears it;
+//   - a record view shows one labelled "Back to <where you came from>" control;
+//   - every way out of a Flow Builder with unsaved edits asks first (uiConfirm).
+// The portal router (portal.js) writes the address; Studio only reports its
+// sub-path through stRoutePath().
+function stTargetRec(area, arg) {
+  const id = stValidPid(arg);
+  if (area === 'builder') { const t = id || (st.ed && st.ed.test ? st.ed.test.id : null); return t ? { area, id: t } : null; }
+  if (area === 'runs' || area === 'guide') return id ? { area, id } : null;
+  return null;
+}
+function stIsRecordView() { return !!st.rec; }
+// The list a record belongs to (its URL parent and its breadcrumb parent).
+function stParentArea() {
+  if (!st.rec) return st.area === 'builder' ? 'tests' : st.area;
+  if (st.rec.area === 'runs') return 'runs';
+  return st.recKind === 'component' ? 'components' : 'tests';
+}
+function stRoutePath() { return st.route || ''; }
+function stComputeRoute() {
+  const r = st.rec;
+  if (r && r.area === 'runs') return `runs/${r.id}`;
+  if (r && r.area === 'guide') return `tests/${r.id}/training-guide`;
+  if (r && r.area === 'builder') return `${st.recKind === 'component' ? 'components' : 'tests'}/${r.id}`;
+  return st.area === 'overview' ? '' : st.area;
+}
+function stSyncRoute(replace) {
+  st.route = stComputeRoute();
+  if (typeof _currentPage !== 'undefined' && _currentPage !== 'automation-studio') return;
+  if (typeof _syncUrl === 'function') _syncUrl(replace ? { replace: true } : undefined);
+  if (typeof _pdUpdateGlobalBackBar === 'function') _pdUpdateGlobalBackBar('automation-studio');
+}
+function stParseRoute(rest) {
+  const [a, b, c, d] = rest || [];
+  const isId = (v) => /^[1-9][0-9]{0,14}$/.test(String(v));
+  if (!a) return { area: 'overview' };
+  if (a === 'tests' || a === 'components') {
+    if (b === undefined) return { area: a };
+    if (!isId(b)) return { area: a, bad: true };
+    if (a === 'tests' && c === 'training-guide' && d === undefined) return { area: 'guide', arg: Number(b) };
+    return { area: 'builder', arg: Number(b), bad: c !== undefined, list: a };
+  }
+  if (a === 'runs') {
+    if (b === undefined) return { area: 'runs' };
+    return isId(b) ? { area: 'runs', arg: Number(b), bad: c !== undefined } : { area: 'runs', bad: true };
+  }
+  if (ST_AREA_LABEL[a]) return { area: a, bad: b !== undefined };
+  return { area: 'overview', bad: true };
+}
+// Called by the portal router for /app/automation-studio/... (load, reload,
+// Back, Forward). Never adds a history entry; a bad path is corrected in place.
+function stRouteApply(rest, o) {
+  const r = stParseRoute(rest);
+  if (o && o.isPopstate) {
+    stCloseModal();   // a modal never owns a history entry: Back closes it and navigates
+    const top = st.trail[st.trail.length - 1];
+    if (top && !top.page && top.area === r.area && (top.id || null) === (r.arg || null)) st.trail.pop();
+  }
+  const opts = { replay: true, replace: true, list: r.list };
+  if (_stEl('st-body') && st.status === 'ready' && stValidPid(st.pid)) return stGo(r.area, r.arg, opts);
+  st.initOpts = opts;
+  return stInit(r.area, r.arg);
+}
+// Entry from another portal page (hand-offs such as Business Process Coverage →
+// Test Discovery). origin = { page, label }: for a record it becomes the bottom
+// of the trail ("Back to <label>"); for a list the portal's own Back bar covers it.
+function stOpen(area, arg, origin) {
+  const rec = !!stValidPid(arg) && (area === 'builder' || area === 'runs' || area === 'guide');
+  const seed = origin && origin.page ? [{ page: String(origin.page), label: String(origin.label || 'the previous page') }] : [];
+  const opts = rec ? { seed } : { rail: true };
+  if (typeof _currentPage !== 'undefined' && _currentPage !== 'automation-studio') {
+    if (origin && origin.page && typeof _pdForceStackPush !== 'undefined') _pdForceStackPush = true;
+    // navigateTo adds the one history entry for this hop; Studio then corrects
+    // its address in place instead of adding a second one.
+    opts.replace = true;
+    st.area = area; st.initOpts = opts;
+    navigateTo('automation-studio');
+    return stInit(area, arg);
+  }
+  return stGo(area, arg, opts);
+}
+// Open the Test Repository already searched for a test id or name.
+function stOpenRepositorySearch(q, origin) {
+  st.repo.test = { q: String(q || ''), state: '', folder: '', sort: st.repo.test.sort || 'updated' };
+  return stOpen('tests', undefined, origin);
+}
+function stHasUnsavedChanges() { return st.area === 'builder' && !!(st.ed && st.ed.dirty); }
+// Resolves true when it is fine to leave (nothing unsaved, or the user chose
+// "Leave", which discards the edits). One dialog at a time.
+function stConfirmLeave() {
+  if (!stHasUnsavedChanges()) return Promise.resolve(true);
+  if (st.leaveAsk) return st.leaveAsk;
+  const key = st.ed.test.test_key;
+  st.leaveAsk = uiConfirm({ title: 'Leave without saving?', message: `You have unsaved changes in ${key}. Leave without saving?`, confirmLabel: 'Leave', cancelLabel: 'Stay', danger: true })
+    .then((ok) => { st.leaveAsk = null; if (ok && st.ed) st.ed.dirty = false; return !!ok; });
+  return st.leaveAsk;
+}
+// Reload, tab close and leaving the site cannot show an in-page dialog: the
+// browser's own prompt is the only thing available there.
+window.addEventListener('beforeunload', (e) => { if (stHasUnsavedChanges()) { e.preventDefault(); e.returnValue = ''; } });
+
+// The screen being left, as a trail entry. seq is the history entry it lives in.
+function stHere() {
+  return { area: st.area, id: st.rec ? st.rec.id : null, label: st.rec ? (st.recLabel || ST_AREA_LABEL[st.area] || 'the previous screen') : (ST_AREA_LABEL[st.area] || 'Overview'),
+    seq: typeof _routeSeqNow === 'function' ? _routeSeqNow() : null };
+}
+function stBackTarget() {
+  const top = st.trail[st.trail.length - 1];
+  if (top) return { label: top.area === 'runs' && !top.id && !top.page ? '← All runs' : `← Back to ${top.label}`, entry: top };
+  const r = st.rec;
+  if (r && r.area === 'runs') return { label: '← All runs', area: 'runs' };
+  if (r && r.area === 'guide') return { label: `← Back to ${st.recLabel || 'test'}`, area: 'builder', id: r.id };
+  const list = stParentArea();
+  return { label: `← Back to ${ST_AREA_LABEL[list]}`, area: list };
+}
+// The one back control of a record view. Its label always names where it goes.
+function stBackHtml() {
+  return `<button type="button" class="st-btn ghost st-back" id="st-back" onclick="stBack()">${esc(stBackTarget().label)}</button>`;
+}
+async function stBack() {
+  if (!await stConfirmLeave()) return;
+  const t = stBackTarget();
+  if (!t.entry) return stGo(t.area, t.id, { back: true });
+  if (t.entry.page) {
+    st.trail.pop();
+    navigateTo(t.entry.page);
+    const init = typeof _PAGE_INIT_FN !== 'undefined' ? _PAGE_INIT_FN[t.entry.page] : null;
+    if (init && typeof window[init] === 'function') window[init]();
+    return;
+  }
+  // Origin directly beneath this history entry: use the browser's own Back so
+  // the history stack and the trail stay in step (Forward returns to the record).
+  const cur = typeof _routeSeqNow === 'function' ? _routeSeqNow() : null;
+  if (t.entry.seq != null && cur != null && t.entry.seq === cur - 1) { history.back(); return; }
+  st.trail.pop();
+  return stGo(t.entry.area, t.entry.id, { back: true });
+}
+// A rail click is a top-level switch: it leaves no back trail behind.
+function stRail(area) { return stGo(area, undefined, { rail: true }); }
+function stRailHighlight(navArea) {
+  document.querySelectorAll('.st-rail a[data-area]').forEach((a) => { const on = a.dataset.area === navArea; a.classList.toggle('active', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+}
+// After returning to a list, the row of the record you came from is scrolled
+// into view and briefly marked (the list may have been re-fetched and reordered).
+function stHighlightReturn() {
+  const id = st.returnRec; st.returnRec = null;
+  if (!id) return;
+  const row = _stEl('st-body') && _stEl('st-body').querySelector(`[data-rec="${Number(id)}"]`);
+  if (!row) return;
+  row.classList.add('st-row-return');
+  try { row.scrollIntoView({ block: 'center' }); } catch (e) { /* older browsers */ }
+  setTimeout(() => row.classList.remove('st-row-return'), 4000);
 }
 async function stRunnerStatus() {
   if (!stValidPid(st.pid)) return;
@@ -317,27 +515,74 @@ async function stRunnerStatus() {
     const bell = _stEl('st-bell'); if (bell) bell.title = p.attention ? `${p.attention} item${p.attention === 1 ? '' : 's'} need attention` : 'Nothing needs attention';
   } catch (e) { const r = _stEl('st-runner'); if (r) r.textContent = ''; }
 }
-function stGo(area, arg) {
-  if (st.area === 'builder' && area !== 'builder' && st.ed && st.ed.dirty && !confirm('You have unsaved changes in the Flow Builder. Leave without saving?')) return;
+// opts: rail (rail click: clears the trail), back (the back control: no new
+// trail hop), replay (the router replaying a URL: no trail hop, address
+// corrected in place), replace (replace this history entry), seed (trail to
+// start from, used by stOpen), list ('tests' | 'components' hint for a record
+// that turns out not to exist).
+function stGo(area, arg, opts) {
+  opts = opts || {};
+  const target = stTargetRec(area, arg);
+  const same = !!(st.rec && target && st.rec.area === target.area && st.rec.id === target.id);
+  if (stHasUnsavedChanges() && !same) return stConfirmLeave().then((ok) => (ok ? stGoNow(area, arg, opts, target, same) : false));
+  return stGoNow(area, arg, opts, target, same);
+}
+function stGoNow(area, arg, opts, target, same) {
+  if (opts.seed) st.trail = opts.seed.slice();
+  else if (opts.rail) st.trail = [];
+  else if (!opts.back && !opts.replay) {
+    if (!target) st.trail = [];
+    else if (!same && st.shown) { st.trail.push(stHere()); if (st.trail.length > 30) st.trail.shift(); }
+  }
+  if (st.rec && !target) st.returnRec = st.rec.id;   // back on a list: mark the row we came from
   if (st.area === 'builder' && area !== 'builder') fbUnmountCanvas();
   stStopPolls(); if (area !== 'record' && st.recPoll) { clearInterval(st.recPoll); st.recPoll = null; }
-  st.area = area; stMsg('');
-  const navArea = area === 'guide' ? 'tests' : area;
-  document.querySelectorAll('.st-rail a[data-area]').forEach((a) => { const on = a.dataset.area === navArea; a.classList.toggle('active', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  st.area = area; st.rec = target; st.shown = true; stMsg('');
+  if (!target) { st.recLabel = ''; st.recKind = null; if (area === 'runs') st.runId = null; }
+  else if (!same) { st.recLabel = ''; st.recKind = opts.list === 'components' ? 'component' : null; }
+  // A test's training guide belongs to its list; until the record is loaded
+  // (and its kind known) no rail item is marked rather than a guessed one.
+  stRailHighlight(area === 'guide' ? null : area);
   const crumbs = _stEl('st-crumbs'); if (crumbs) crumbs.outerHTML = stCrumbsHtml(area);
   const body = _stEl('st-body');
   body.innerHTML = ST_SKELETON;
   window.scrollTo(0, 0);
   // Still loading: keep the skeleton, stInit opens st.area when the project is
   // known. No project at all: say so, rather than sending a request that fails.
-  if (!stValidPid(st.pid)) { if (st.status !== 'loading') body.innerHTML = stNoProjectHtml(); return; }
+  if (!stValidPid(st.pid)) { if (st.status !== 'loading') body.innerHTML = stNoProjectHtml(); return false; }
   stRunnerStatus();
   const fn = {
     overview: stOverview, discovery: stDiscovery, record: stRecord, builder: stBuilder, tests: () => stRepository('test'),
     components: () => stRepository('component'), objects: stObjects, data: stData, suites: stSuites, runs: stRuns,
     reports: stReports, environments: stEnvironments, governance: stGovernance, guide: stGuide,
   }[area] || stOverview;
-  Promise.resolve(fn(arg)).catch((e) => { body.innerHTML = stEmpty('Something went wrong', esc(e.message), `<button class="st-btn" onclick="stGo(${jsArg(area)})">Try again</button>`, 'alert'); });
+  const seq = ++st.navSeq;
+  const replace = !!(opts.replace || opts.replay);
+  // A list has its address as soon as it is chosen; a record gets its address
+  // once it has loaded (its kind decides tests/<id> or components/<id>).
+  if (!target) stSyncRoute(replace);
+  return Promise.resolve(fn(target ? target.id : arg)).then(() => {
+    if (seq !== st.navSeq) return true;
+    if (target) {
+      const c = _stEl('st-crumbs'); if (c) c.outerHTML = stCrumbsHtml(area, st.recLabel);
+      if (area === 'guide') stRailHighlight(stParentArea());
+      stSyncRoute(replace);
+    } else stHighlightReturn();
+    return true;
+  }).catch((e) => {
+    if (seq !== st.navSeq) return false;
+    if (target && [403, 404, 422].includes(e.status)) {
+      // The record is gone, belongs to another project, or is not visible to
+      // this user: show its list (address replaced), never an empty record shell.
+      const what = target.area === 'runs' ? 'run' : 'test';
+      const list = target.area === 'runs' ? 'runs' : (opts.list || stParentArea());
+      st.rec = null; if (target.area === 'builder') st.ed = null;
+      st.trail = [];
+      return Promise.resolve(stGoNow(list, undefined, { replay: true, replace: true }, null, false)).then(() => { stMsg(`That ${what} is not available in this project.`, 'info'); return false; });
+    }
+    body.innerHTML = stEmpty('Something went wrong', esc(e.message), `<button class="st-btn" onclick="stGo(${jsArg(area)}${target ? `, ${Number(target.id)}` : ''})">Try again</button>`, 'alert');
+    return false;
+  });
 }
 
 // ── charts (inline SVG) ─────────────────────────────────────────────────────
@@ -398,6 +643,7 @@ const ST_EVENT_TEXT = { CREATED: 'created', VERSION_SAVED: 'new version saved', 
 // ── Overview ────────────────────────────────────────────────────────────────
 async function stOverview(arg) {
   const o = await stJson(`${_stBase()}/overview`);
+  stSetPerms(o);
   const c = o.counts;
   const project = st.projects.find((p) => p.id === st.pid);
   const mix = o.status_mix; const fin = Object.values(mix).reduce((a, b) => a + b, 0);
@@ -457,7 +703,7 @@ async function stOverview(arg) {
 // requirements and rules, generated test cases, and coverage. Every item shows
 // the document line it came from; AI output is labelled as AI; nothing here
 // approves a test (saved test cases are drafts with placeholders).
-const ST_DISC_TABS = [['docs', 'Documents & processes'], ['reqs', 'Requirements & rules'], ['cases', 'Test cases'], ['coverage', 'Coverage & traceability']];
+const ST_DISC_TABS = [['docs', 'Documents & processes'], ['reqs', 'Requirements & rules'], ['cases', 'Test cases'], ['coverage', 'Coverage & traceability'], ['scenarios', 'Scenario library']];
 const ST_REQ_KIND = { requirement: 'Requirement', business_rule: 'Business rule', validation: 'Validation', integration: 'Integration', report: 'Report', extension: 'Extension' };
 const ST_TT = { positive: 'Positive', negative: 'Negative', boundary: 'Boundary', validation: 'Validation', exception: 'Exception', integration: 'Integration', end_to_end: 'End to end', regression: 'Regression' };
 Object.assign(ST_STATUS_TEXT, { COVERED: 'Covered', PARTIAL: 'Partly covered', PLANNED: 'Planned (drafts only)', NOT_COVERED: 'Not covered', SAVED: 'In repository', VERIFIED: 'Verified', NOT_YET_VERIFIED: 'Not yet verified', FAILED_AFTER_CHANGE: 'Failed after change' });
@@ -476,7 +722,7 @@ async function stDiscovery(arg) {
     srcNames: Object.fromEntries(src.sources.map((s) => [s.id, s.title])) };
   const d = st.disc;
   const nUnclear = d.latest ? ((d.latest.summary || {}).unclear || []).length : 0;
-  const counts = { docs: d.processes.length, reqs: d.reqs.length, cases: d.cases.filter((c) => c.status !== 'REJECTED').length, coverage: '' };
+  const counts = { docs: d.processes.length, reqs: d.reqs.length, cases: d.cases.filter((c) => c.status !== 'REJECTED').length, coverage: '', scenarios: '' };
   _stEl('st-body').innerHTML = `
     <div class="st-head"><div><h1 class="st-h1">Test Discovery</h1><p class="st-sub">Understand functional documents (FDD, BRD, SOP, process maps, existing tests, release notes): business processes, requirements and rules, roles, integrations, reports and extensions, and what the documents leave unclear. Then build process flows and test cases, review them, and save approved ones to the Test Repository as drafts. Every item links to the line it came from; nothing is invented and nothing is approved for you.</p>
       ${src.sources.length ? `<div class="st-stat-strip"><span>Documents <b class="st-num">${src.sources.length}</b></span><span>Processes <b class="st-num">${d.processes.length}</b></span><span>Requirements <b class="st-num">${d.reqs.length}</b></span><span>Test cases <b class="st-num">${counts.cases}</b></span><span ${nUnclear ? 'style="border-color:#f4d48a"' : ''}>Unclear or missing <b class="st-num" ${nUnclear ? 'style="color:#92400e"' : ''}>${nUnclear}</b></span></div>` : ''}</div></div>
@@ -490,7 +736,107 @@ async function stDiscTab() {
   if (st.discTab === 'reqs') el.innerHTML = stDiscReqs();
   else if (st.discTab === 'cases') el.innerHTML = stDiscCases();
   else if (st.discTab === 'coverage') { el.innerHTML = ST_SKELETON; try { el.innerHTML = stDiscCoverage(await stJson(`${_stBase()}/coverage`)); } catch (e) { el.innerHTML = `<div class="st-msg show bad st-notice">${esc(e.message)}</div>`; } }
+  else if (st.discTab === 'scenarios') { el.innerHTML = ST_SKELETON; await stScenarioLibrary(); }
   else el.innerHTML = stDiscDocs();
+}
+
+// ── Scenario library (governed OTM scenarios → a draft test) ────────────────
+// Moved here from the earlier Flow Builder page (navigation roadmap, Stage C):
+// the same governed library (/api/copilot/projects/{id}/otm-scenario-library)
+// and the same grounded step generation, but the result is imported straight
+// into the Test Repository as a draft and opened in this Flow Builder. The
+// library itself is never executable; only the draft test made from it can be
+// reviewed, completed and approved like any other test. The project journey
+// draft and the environment-mapping overlay are still edited on the earlier
+// page (the labelled link below).
+const ST_SCN_BLOCKED = new Set(['BLOCKED_NEEDS_EVIDENCE', 'NOT_A_CANDIDATE']);
+const ST_SCN_WARN = new Set(['ENVIRONMENT_MAPPING_REQUIRED', 'SPLIT_SCOPE']);
+// Mirrors core/otm_scenario_library.py::classify_scenario_readiness for the
+// disabled button only; the server checks the governed row again.
+function stScenarioReadiness(sc) {
+  const cls = sc.automation_design_classification || '', review = sc.ai_functional_review_status || '';
+  const missing = ['title', 'trigger_text', 'business_outcome'].filter((f) => !String(sc[f] || '').trim());
+  if (ST_SCN_BLOCKED.has(cls)) return { allowed: false, reason: sc.blocking_reason || `This scenario is classified ${cls.replace(/_/g, ' ').toLowerCase()}.` };
+  if (review === 'BLOCKED_NEEDS_EVIDENCE') return { allowed: false, reason: sc.blocking_reason || 'Its functional review is blocked until evidence is provided.' };
+  if (missing.length) return { allowed: false, reason: `The scenario is missing: ${missing.join(', ').replace(/_/g, ' ')}.` };
+  if (ST_SCN_WARN.has(cls)) return { allowed: true, warning: `Classified ${cls.replace(/_/g, ' ').toLowerCase()}: a draft can be created, but the scenario is not ready to run.` };
+  return { allowed: true };
+}
+function stScenarioWord(v) { const t = String(v || '').replace(/_/g, ' ').toLowerCase(); return t ? t[0].toUpperCase() + t.slice(1) : '—'; }
+async function stScenarioLibrary() {
+  const el = _stEl('st-disc-tab'); if (!el) return;
+  let lib;
+  try { lib = await stJson(`/api/copilot/projects/${stValidPid(st.pid)}/otm-scenario-library`); }
+  catch (e) {
+    if (st.discTab !== 'scenarios' || !_stEl('st-disc-tab')) return;
+    el.innerHTML = (e.status === 404
+      ? stEmpty('No scenario library is registered', 'A platform administrator registers the governed scenario library. Until then, discover tests from your own documents in the first tab.', '', 'doc')
+      : `<div class="st-msg show bad st-notice">${esc(e.message)}</div>`)
+      + '<p class="st-help" style="margin-top:12px">Flows made in the earlier Flow Builder can be copied into the Test Repository with Import older tests. To view them where they were made, <a href="#" onclick="legacyFlowBuilderOpen();return false">open the earlier Flow Builder (kept as a fallback)</a>.</p>';
+    return;
+  }
+  if (st.discTab !== 'scenarios' || !_stEl('st-disc-tab')) return;
+  st.scn = { lib, journey: (st.scn && st.scn.journey) || '', sel: (st.scn && st.scn.sel) || null, busy: false };
+  stScenarioRender();
+}
+function stScenarioRender() {
+  const el = _stEl('st-disc-tab'); if (!el || !st.scn) return;
+  const lib = st.scn.lib; const all = lib.scenarios || [];
+  const journeys = [...new Set(all.map((x) => x.journey_name).filter(Boolean))];
+  const rows = all.filter((x) => !st.scn.journey || x.journey_name === st.scn.journey);
+  const sel = all.find((x) => x.canonical_id === st.scn.sel) || null;
+  const can = stCan('author_automation');
+  let detail = '<div class="st-card">' + stEmpty('Select a scenario', 'See its business outcome, trigger, Oracle source and what it depends on, then create a draft test from it.', '', 'doc') + '</div>';
+  if (sel) {
+    const rd = stScenarioReadiness(sel);
+    const src = sel.oracle_source_url
+      ? `<a href="${safeHref(sel.oracle_source_url)}" target="_blank" rel="noopener noreferrer">${esc(sel.oracle_source_title || sel.oracle_source_url)}</a> <span class="st-muted">${esc(sel.source_release || '')} · ${esc(stScenarioWord(sel.source_validation_status || 'NOT_DOCUMENTED'))}</span>`
+      : `<span class="st-muted">No Oracle source is recorded for this scenario (${esc(stScenarioWord(sel.source_validation_status || 'NOT_DOCUMENTED'))}).</span>`;
+    const line = (k, v) => `<tr><td style="width:190px"><b>${esc(k)}</b></td><td>${v}</td></tr>`;
+    detail = `<div class="st-card" id="st-scn-detail"><h3><span class="st-mono st-muted">${esc(sel.canonical_id)}</span> ${esc(sel.title)}</h3>
+      <table class="st-table">${line('Journey', esc(sel.journey_name || '—'))}${line('Business outcome', esc(sel.business_outcome || '—'))}${line('Trigger', esc(sel.trigger_text || '—'))}
+        ${line('Oracle source', src)}${line('Evidence required', esc(sel.evidence_required || '—'))}${line('Configuration dependencies', (sel.configuration_dependencies || []).map(esc).join(', ') || '—')}
+        ${line('Version dependency', esc(sel.version_dependency || '—'))}${line('Design classification', esc(stScenarioWord(sel.automation_design_classification)))}</table>
+      ${sel.blocking_reason ? `<div class="st-msg show bad st-notice">${esc(sel.blocking_reason)}</div>` : ''}
+      ${rd.warning ? `<div class="st-msg show info st-notice">${esc(rd.warning)}</div>` : ''}
+      <p class="st-help">The library scenario itself is never run. Creating a draft generates grounded steps for it and imports them into the Test Repository as a draft test, with a report of anything that could not be mapped. Nothing is approved for you.</p>
+      <div class="st-row"><button class="st-btn primary" id="st-scn-create" onclick="stScenarioCreate(${jsArg(sel.canonical_id)})" ${can && rd.allowed && !st.scn.busy ? '' : 'disabled'} ${!rd.allowed ? `title="${esc(rd.reason)}"` : !can ? 'title="You need permission to author tests in this project."' : ''}>Create draft test</button>
+        <span id="st-scn-status" class="st-muted" role="status">${!rd.allowed ? esc(rd.reason) : ''}</span></div></div>`;
+  }
+  el.innerHTML = `
+    <div class="st-msg show info st-notice">Governed business scenarios for Oracle Transportation Management. Pick one to start a draft test from it. To edit this project's journey draft or environment mapping, <a href="#" onclick="legacyFlowBuilderOpen();return false">open the earlier Flow Builder (kept as a fallback)</a>.</div>
+    <div class="st-split"><div class="st-card"><div class="st-card-head"><h3>Scenarios <span class="st-muted">${rows.length}</span></h3>
+        <select aria-label="Filter by journey" title="Filter by journey" onchange="st.scn.journey=this.value;stScenarioRender()"><option value="">All journeys</option>${journeys.map((j) => `<option value="${esc(j)}" ${st.scn.journey === j ? 'selected' : ''}>${esc(j)}</option>`).join('')}</select></div>
+      ${rows.length ? `<div class="st-scroll" style="max-height:62vh"><table class="st-table" id="st-scn-table">${rows.map((x) => `<tr class="click ${x.canonical_id === st.scn.sel ? 'st-row-return' : ''}" tabindex="0" onclick="st.scn.sel=${jsArg(x.canonical_id)};stScenarioRender()" onkeydown="if(event.key==='Enter')this.click()">
+        <td><span class="st-mono">${esc(x.canonical_id)}</span><div><b>${esc(x.title)}</b></div><div class="st-muted">${esc(x.journey_name || '')} · ${esc(stScenarioWord(x.automation_design_classification))}</div></td></tr>`).join('')}</table></div>`
+        : stEmpty('No scenarios', 'The library has no scenarios for this filter.', '', 'doc')}</div>
+      ${detail}</div>`;
+}
+// Same pipeline as the earlier page, ending in this Studio: a holding flow for
+// the generated steps, grounded generation from the governed scenario, then the
+// existing "import older tests" conversion into a draft test.
+async function stScenarioCreate(canonicalId) {
+  const sc = st.scn && (st.scn.lib.scenarios || []).find((x) => x.canonical_id === canonicalId);
+  if (!sc || st.scn.busy) return;
+  const say = (t) => { const s2 = _stEl('st-scn-status'); if (s2) s2.textContent = t; };
+  const pid = stValidPid(st.pid);
+  st.scn.busy = true; const btn = _stEl('st-scn-create'); if (btn) btn.disabled = true;
+  try {
+    say('Preparing a draft…');
+    const made = await stJson(`/api/copilot/projects/${pid}/flows`, { json: { name: sc.title, module: 'Transportation Management', steps: [] } });
+    if (!made || !made.version) throw new Error('The draft could not be prepared.');
+    say('Generating grounded steps…');
+    const gen = await stJson(`/api/copilot/projects/${pid}/flow-versions/${made.version.id}/generate-from-otm-scenario`, { json: { canonical_id: canonicalId } });
+    say('Importing into the Test Repository…');
+    const vid = (gen && gen.version && gen.version.id) || made.version.id;
+    const r = await stJson(`${_stBase()}/migration/import`, { json: { format: 'flow_version', id: vid } });
+    st.scn.busy = false;
+    await stGo('builder', r.test.id);
+    stMsg(`Draft ${r.test.test_key} created from ${canonicalId}${r.result === 'MIGRATED' ? '' : '. Some steps need an element or a review: see the to-do items'}.`, r.result === 'MIGRATED' ? 'ok' : 'info');
+  } catch (e) {
+    st.scn.busy = false; if (_stEl('st-scn-create')) _stEl('st-scn-create').disabled = false;
+    say(''); stMsg(`Could not create a draft from ${canonicalId}: ${e.message}`, 'bad');
+  }
 }
 function stDiscDocs() {
   const d = st.disc; const can = stCan('author_automation');
@@ -777,7 +1123,7 @@ async function stSaveSource() {
   fd.append('text', _stEl('st-src-text').value);
   const f = _stEl('st-src-file').files[0]; if (f) fd.append('file', f);
   try { await stJson(`${_stBase()}/sources`, { method: 'POST', body: fd }); stCloseModal(); stGo('discovery'); stMsg('Document added', 'ok'); }
-  catch (e) { alert(e.message); }
+  catch (e) { stModalError(e.message); }
 }
 async function stShowSource(id) {
   const s = await stJson(`${_stBase()}/sources/${id}`);
@@ -799,7 +1145,7 @@ async function stReviewProcess(id, status) {
   try { await stJson(`${_stBase()}/processes/${id}/review`, { json: { status } }); stGo('discovery'); } catch (e) { stMsg(e.message, 'bad'); }
 }
 async function stDeleteProcess(id) {
-  if (!confirm('Delete this discovered process?')) return;
+  if (!await stAsk('Delete this discovered process?')) return;
   try { await stJson(`${_stBase()}/processes/${id}`, { method: 'DELETE' }); stGo('discovery'); } catch (e) { stMsg(e.message, 'bad'); }
 }
 async function stGenerateFlow(id) {
@@ -813,7 +1159,7 @@ async function stDoGenerate(id) {
   try {
     const t = await stJson(`${_stBase()}/processes/${id}/generate-flow`, { json: { application: _stEl('st-gen-app').value, include_sign_in: _stEl('st-gen-sign').checked } });
     stCloseModal(); stGo('builder', t.id); stMsg(`Draft ${t.test_key} created from the process. Record each placeholder step.`, 'ok');
-  } catch (e) { alert(e.message); }
+  } catch (e) { stModalError(e.message); }
 }
 
 // ── Record & Create ─────────────────────────────────────────────────────────
@@ -936,7 +1282,7 @@ async function stFinishRecording(id) {
   } catch (e) { stMsg(e.message, 'bad'); }
 }
 async function stDiscardRecording(id) {
-  if (!confirm('Discard this recording?')) return;
+  if (!await stAsk('Discard this recording?')) return;
   await stJson(`${_stBase()}/recorder/sessions/${id}/discard`, { method: 'POST' }); stGo('record');
 }
 function stNewTest(kind) {
@@ -948,17 +1294,29 @@ function stNewTest(kind) {
 }
 async function stCreateTest(kind) {
   const name = _stEl('st-new-name').value.trim();
-  if (!name) return alert('Enter a name');
+  if (!name) return stModalError('Enter a name');
   try {
     const t = await stJson(`${_stBase()}/tests`, { json: { name, kind, application: _stEl('st-new-app').value, folder: _stEl('st-new-folder').value.trim() } });
     stCloseModal(); stGo('builder', t.id);
-  } catch (e) { alert(e.message); }
+  } catch (e) { stModalError(e.message); }
 }
 
 // ── Test Repository / Components ────────────────────────────────────────────
+// Filters (search text, state, folder, sort) are module state kept per kind, so
+// they survive opening a record and coming back, and Components never inherits
+// the Test Repository's filters. They never go into the URL.
+function stRepoSet(kind, patch) {
+  const rs = st.repo[kind]; const qEl = _stEl('st-repo-q');
+  if (qEl) rs.q = qEl.value;
+  Object.assign(rs, patch || {});
+  return stRepository(kind);
+}
 async function stRepository(kind, q) {
   st.repoKind = kind;
-  const params = new URLSearchParams({ kind, q: q || '', state: st.repoState || '', folder: st.repoFolder || '', sort: st.repoSort || 'updated' });
+  const rs = st.repo[kind] || st.repo.test;
+  if (q !== undefined) rs.q = q || '';
+  q = rs.q;
+  const params = new URLSearchParams({ kind, q: q || '', state: rs.state || '', folder: rs.folder || '', sort: rs.sort || 'updated' });
   const r = await stJson(`${_stBase()}/tests?${params}`);
   const isComp = kind === 'component';
   _stEl('st-body').innerHTML = `
@@ -966,21 +1324,21 @@ async function stRepository(kind, q) {
       ${stCan('author_automation') && !isComp && r.total ? '<button class="st-btn" onclick="stMigrateDialog()">Import older tests</button>' : ''}
       ${stCan('author_automation') && r.total ? `<button class="st-btn dark" onclick="stNewTest(${jsArg(kind)})">New ${isComp ? 'component' : 'test'}</button>` : ''}</div>
     <div class="st-split"><div class="st-card"><h3>Folders</h3><div class="st-folders">
-      <a href="#" class="${!st.repoFolder ? 'on' : ''}" onclick="st.repoFolder='';stRepository(${jsArg(kind)});return false"><span>All ${isComp ? 'components' : 'tests'}</span><em>${r.total}</em></a>
-      ${r.folders.map((f) => `<a href="#" class="${st.repoFolder === f ? 'on' : ''}" onclick="st.repoFolder=${jsArg(f)};stRepository(${jsArg(kind)});return false"><span>${esc(f)}</span><em>${(r.folder_counts || {})[f] || 0}</em></a>`).join('')}
+      <a href="#" class="${!rs.folder ? 'on' : ''}" onclick="stRepoSet(${jsArg(kind)}, {folder: ''});return false"><span>All ${isComp ? 'components' : 'tests'}</span><em>${r.total}</em></a>
+      ${r.folders.map((f) => `<a href="#" class="${rs.folder === f ? 'on' : ''}" onclick="stRepoSet(${jsArg(kind)}, {folder: ${jsArg(f)}});return false"><span>${esc(f)}</span><em>${(r.folder_counts || {})[f] || 0}</em></a>`).join('')}
       ${r.folders.length ? '' : '<div class="st-muted" style="padding:6px 2px">No folders yet. Set a folder when you create or import a test.</div>'}</div></div>
-    <div class="st-card"><div class="st-card-head"><div class="st-seg" aria-label="Filter by state">${[['', 'Any state'], ['DRAFT', 'Draft'], ['IN_REVIEW', 'In review'], ['APPROVED', 'Approved'], ['RETIRED', 'Retired']].map(([s, l]) => `<button class="${(st.repoState || '') === s ? 'active' : ''}" onclick="st.repoState=${jsArg(s)};stRepository(${jsArg(kind)}, (_stEl('st-repo-q')||{}).value)">${esc(l)}</button>`).join('')}</div>
+    <div class="st-card"><div class="st-card-head"><div class="st-seg" aria-label="Filter by state">${[['', 'Any state'], ['DRAFT', 'Draft'], ['IN_REVIEW', 'In review'], ['APPROVED', 'Approved'], ['RETIRED', 'Retired']].map(([s, l]) => `<button class="${(rs.state || '') === s ? 'active' : ''}" onclick="stRepoSet(${jsArg(kind)}, {state: ${jsArg(s)}})">${esc(l)}</button>`).join('')}</div>
       <div class="st-row"><div class="st-search" style="width:300px;max-width:100%">${stSvg('search')}<input id="st-repo-q" type="search" placeholder="Search by name, ID or tag (Enter)" aria-label="Search" value="${esc(q || '')}" onkeydown="if(event.key==='Enter')stRepository(${jsArg(kind)}, this.value)"></div>
-      <select id="st-repo-sort" aria-label="Sort by" title="Sort by" onchange="st.repoSort=this.value;stRepository(${jsArg(kind)}, _stEl('st-repo-q').value)">${[['updated', 'Recently updated'], ['created', 'Recently created'], ['name', 'Name A–Z'], ['key', 'ID'], ['state', 'State'], ['last_run', 'Last run']].map(([k, l]) => `<option value="${k}" ${(st.repoSort || 'updated') === k ? 'selected' : ''}>${l}</option>`).join('')}</select>
+      <select id="st-repo-sort" aria-label="Sort by" title="Sort by" onchange="stRepoSet(${jsArg(kind)}, {sort: this.value})">${[['updated', 'Recently updated'], ['created', 'Recently created'], ['name', 'Name A–Z'], ['key', 'ID'], ['state', 'State'], ['last_run', 'Last run']].map(([k, l]) => `<option value="${k}" ${(rs.sort || 'updated') === k ? 'selected' : ''}>${l}</option>`).join('')}</select>
       <span class="st-muted">${r.tests.length} ${isComp ? 'component' : 'test'}${r.tests.length === 1 ? '' : 's'}</span></div></div>
       ${r.tests.length ? `<div class="st-scroll"><table class="st-table"><tr><th>ID</th><th>Name</th><th>Application</th><th>State</th><th>Version</th><th>Steps</th><th>${isComp ? 'Used by' : 'Checks'}</th>${isComp ? '' : '<th>Last run</th>'}<th>Updated</th></tr>
-        ${r.tests.map((t) => `<tr class="click ${t.last_run && (t.last_run.status === 'FAILED' || t.last_run.status === 'BLOCKED') ? 'st-row-bad' : ''}" tabindex="0" onclick="stGo('builder', ${t.id})" onkeydown="if(event.key==='Enter')this.click()"><td class="st-mono">${esc(t.test_key)}</td><td><b>${esc(t.name)}</b>${t.is_system ? ' <span class="st-chip plain">Built-in</span>' : ''}${t.review_status === 'NEEDS_REVIEW' ? ' ' + stChip('NEEDS_REVIEW') : ''}
+        ${r.tests.map((t) => `<tr class="click ${t.last_run && (t.last_run.status === 'FAILED' || t.last_run.status === 'BLOCKED') ? 'st-row-bad' : ''}" tabindex="0" data-rec="${Number(t.id)}" onclick="stGo('builder', ${t.id})" onkeydown="if(event.key==='Enter')this.click()"><td class="st-mono">${esc(t.test_key)}</td><td><b>${esc(t.name)}</b>${t.is_system ? ' <span class="st-chip plain">Built-in</span>' : ''}${t.review_status === 'NEEDS_REVIEW' ? ' ' + stChip('NEEDS_REVIEW') : ''}
           <div class="st-muted">${[t.folder, t.origin && t.origin !== 'manual' ? t.origin : ''].filter(Boolean).map(esc).join(' · ')}</div>${t.errors.length ? `<div class="st-muted" style="color:#b45309">${t.errors.length} issue${t.errors.length > 1 ? 's' : ''} to fix before review</div>` : ''}</td>
           <td class="st-muted">${esc((st.meta.adapters.find((a) => a.key === t.application_type) || {}).name || t.application_type)}</td><td>${stChip(t.state)}</td>
           <td class="st-num">v${t.latest_version}${t.approved_version && t.approved_version !== t.latest_version ? `<div class="st-muted">v${t.approved_version} approved</div>` : ''}</td><td class="st-num">${t.steps}</td>
           <td>${isComp ? `<span class="st-num">${t.used_by_count || 0}</span> <span class="st-muted">test${t.used_by_count === 1 ? '' : 's'}</span>` : t.assertions ? `<span class="st-num">${t.assertions}</span>` : '<span class="st-chip warn">none</span>'}</td>${isComp ? '' : `<td>${t.last_run ? stChip(t.last_run.status) : '<span class="st-muted">never</span>'}</td>`}
           <td class="st-muted">${stAgo(t.updated_at)}</td></tr>`).join('')}</table></div>`
-        : (q || st.repoState || st.repoFolder) ? stEmpty('Nothing matches', 'Change the search, the state filter or the folder.', `<button class="st-btn" onclick="st.repoState='';st.repoFolder='';stRepository(${jsArg(kind)})">Clear filters</button>`, 'search')
+        : (q || rs.state || rs.folder) ? stEmpty('Nothing matches', 'Change the search, the state filter or the folder.', `<button class="st-btn" onclick="stRepoSet(${jsArg(kind)}, {q: '', state: '', folder: ''})">Clear filters</button>`, 'search')
         : stEmpty(isComp ? 'No components yet' : 'No tests yet', isComp ? 'Open a test and choose More… › Make component from steps, or create one.' : 'Record a process, build a test in the Flow Builder, or import older tests.', stCan('author_automation') ? `<button class="st-btn dark" onclick="stNewTest(${jsArg(kind)})">New ${isComp ? 'component' : 'test'}</button>` : '', isComp ? 'comp' : 'tests')}</div></div>`;
 }
 
@@ -1078,6 +1436,7 @@ async function stBuilder(testId) {
   st.ed = { test: t, defn: JSON.parse(saved), sel: null, dirty: false, view: st.ed && st.ed.test.id === t.id ? st.ed.view : 'canvas',
     objects: objs.objects, components: comps.tests.filter((c) => c.id !== t.id), datasets: ds.datasets, secrets: secrets.secrets, errors: t.errors,
     hist: [saved], hi: 0, savedJson: saved };
+  st.recKind = t.kind; st.recLabel = t.test_key;
   fbRender();
 }
 // Undo / redo: a snapshot after every change; typing into one field within a
@@ -1119,13 +1478,15 @@ function fbRender() {
   e.ro = ro;
   const appName = (st.meta.adapters.find((a) => a.key === (e.defn.application || t.application_type)) || {}).name || '';
   _stEl('st-body').innerHTML = `
+    <div class="st-row st-backrow">${stBackHtml()}</div>
     <div class="st-head"><div><h1 class="st-h1"><span class="st-mono st-muted">${esc(t.test_key)}</span> ${esc(t.name)} ${stChip(t.state)} ${t.review_status === 'NEEDS_REVIEW' ? stChip('NEEDS_REVIEW') : ''}</h1>
       <p class="st-sub">${t.kind === 'component' ? 'Reusable component' : 'Test'} · ${esc(appName)} · version ${t.latest_version}${t.approved_version ? ` (v${t.approved_version} approved)` : ''} · ${t.assertions} check${t.assertions === 1 ? '' : 's'}${t.kind === 'component' && t.used_by ? ` · used by ${t.used_by.length} test${t.used_by.length === 1 ? '' : 's'}` : ''}
-      ${t.source_refs && t.source_refs.length ? ` · traced to ${t.source_refs.length} source line${t.source_refs.length === 1 ? '' : 's'}` : ''}</p></div>
+      ${t.source_refs && t.source_refs.length ? ` · traced to ${t.source_refs.length} source line${t.source_refs.length === 1 ? '' : 's'}` : ''}</p>
+      ${!ro && stCan('approve_automation') && t.state === 'IN_REVIEW' && fbSelfApprovalBlocked(t) ? '<p class="st-help" id="fb-self-approval">You edited or submitted this version, so someone else has to approve it.</p>' : ''}</div>
       <div class="st-row">${t.kind === 'test' ? `<button class="st-btn primary" onclick="fbRunDialog()" ${stCan('run_automation') ? '' : 'disabled'}>▶ Run</button>` : ''}
         ${!ro ? `<button class="st-btn dark" id="fb-save" onclick="fbSave()">Save version</button>` : ''}
         <select class="st-btn" style="width:auto" onchange="fbMore(this.value);this.value=''" aria-label="More actions"><option value="">More…</option>
-          ${!ro && t.state === 'DRAFT' ? '<option value="submit">Submit for review</option>' : ''}${!ro && stCan('approve_automation') && t.state !== 'APPROVED' ? '<option value="approve">Approve</option>' : ''}
+          ${!ro && t.state === 'DRAFT' ? '<option value="submit">Submit for review</option>' : ''}${!ro && stCan('approve_automation') && t.state === 'IN_REVIEW' ? (fbSelfApprovalBlocked(t) ? '<option value="approve" disabled>Approve (needs a different reviewer)</option>' : '<option value="approve">Approve</option>') : ''}
           ${!ro && stCan('approve_automation') && t.state === 'IN_REVIEW' ? '<option value="reject">Send back to draft</option>' : ''}
           <option value="versions">Version history &amp; compare</option>${t.kind === 'test' ? '<option value="guide">Training guide</option><option value="history">Run history</option>' : ''}
           ${!ro ? '<option value="params">Parameters</option><option value="extract">Make component from steps</option><option value="parameterise">Turn typed values into test data</option>' : ''}
@@ -1210,7 +1571,7 @@ function fbCodeView() {
 }
 function fbApplyJson() {
   try { const d = JSON.parse(_stEl('fb-json').value); if (!Array.isArray(d.nodes)) throw new Error('nodes must be a list'); st.ed.defn = d; fbDirty(); st.ed.view = 'canvas'; fbRender(); }
-  catch (e) { alert('Not valid: ' + e.message); }
+  catch (e) { stModalError('Not valid: ' + e.message); }
 }
 function fbFind(id, nodes, parent, key) {
   nodes = nodes || st.ed.defn.nodes; parent = parent || null; key = key || 'nodes';
@@ -1311,7 +1672,7 @@ function fbInspValue(label, path, spec, opts) {
   else if (spec.kind === 'variable') input = `<input id="${id}" type="text" list="fbv-vars" value="${esc(spec.name || '')}" oninput="fbSet(${jsArg(path + '.name')}, this.value)" placeholder="Variable, data column or component input"><datalist id="fbv-vars">${params.map((p) => `<option value="${esc(p)}">`).join('')}</datalist>`;
   else if (spec.kind === 'secret') input = `<select id="${id}" onchange="fbSet(${jsArg(path + '.name')}, this.value)"><option value="">Choose a project secret…</option>${secrets.map((s) => `<option ${s === spec.name ? 'selected' : ''}>${esc(s)}</option>`).join('')}${spec.name && !secrets.includes(spec.name) ? `<option selected>${esc(spec.name)}</option>` : ''}</select>${spec.name && !secrets.includes(spec.name) ? `<div class="st-help" style="color:#b45309">Secret "${esc(spec.name)}" is not defined yet: add it in Test Data › Secrets.</div>` : ''}`;
   else if (spec.kind === 'generated') input = `<input id="${id}" type="text" value="${esc(spec.pattern || '')}" oninput="fbSet(${jsArg(path + '.pattern')}, this.value)" placeholder="e.g. INV-{timestamp}-{rand4}"><div class="st-help">Tokens: {timestamp} {date} {rand4} {rand6}</div>`;
-  return `<div class="st-field"><label>${esc(label)}</label><div class="st-row" style="flex-wrap:nowrap"><select aria-label="${esc(label)} source" style="width:115px;flex:none" onchange="fbSet(${jsArg(path)}, ${'{'}kind:this.value, value:'', name:'', pattern:''${'}'});fbRender()">
+  return `<div class="st-field"><label>${esc(label)}</label><div class="st-row" style="flex-wrap:nowrap"><select aria-label="${esc(label)} source" style="width:115px;flex:none" onchange="fbSet(${jsArg(path)}, {kind:this.value, value:'', name:'', pattern:''});fbRender()">
     ${[['literal', 'Typed value'], ['variable', 'Variable / data'], ['secret', 'Secret'], ['generated', 'Generated']].map(([k, l]) => `<option value="${k}" ${spec.kind === k ? 'selected' : ''}>${l}</option>`).join('')}</select><div style="flex:1">${input}</div></div></div>`;
 }
 function fbInspTarget(label, path, tgt) {
@@ -1351,7 +1712,7 @@ async function fbSaveAsObject(path) {
   } catch (e) { stMsg(e.message, 'bad'); }
 }
 function fbSetTargetMode(path, mode) {
-  if (mode === 'object') { if (!st.ed.objects.length) { alert('The object repository is empty. Record a process or add objects first.'); fbRender(); return; } fbSet(path, { object_id: st.ed.objects[0].id }); }
+  if (mode === 'object') { if (!st.ed.objects.length) { stModalError('The object repository is empty. Record a process or add objects first.'); fbRender(); return; } fbSet(path, { object_id: st.ed.objects[0].id }); }
   else fbSet(path, { candidates: [{ strategy: 'role', value: '' }], description: '' });
   fbRender();
 }
@@ -1472,6 +1833,14 @@ async function fbSave(note) {
     stMsg(`Saved version ${t.saved_version}${t.errors.length ? ` with ${t.errors.length} issue(s) to fix before review` : ''}`, t.errors.length ? 'info' : 'ok');
   } catch (e) { stMsg(e.message, 'bad'); }
 }
+// Four-eyes rule: whoever last edited or submitted this version cannot approve
+// it, unless the server says self-approval is allowed (single-person pilots).
+function fbSelfApprovalBlocked(t) {
+  const a = t && t.approval;
+  if (!a || a.self_approval_allowed) return false;
+  const me = typeof _currentUserId !== 'undefined' ? _currentUserId : null;
+  return me != null && (me === a.last_edited_by || me === a.submitted_by);
+}
 async function fbMore(v) {
   const t = st.ed.test;
   if (!v) return;
@@ -1487,9 +1856,9 @@ async function fbMore(v) {
   else if (v === 'duplicate') { const n = await stJson(`${_stBase()}/tests/${t.id}/duplicate`, { method: 'POST' }); stGo('builder', n.id); }
   else if (v === 'delete') {
     if ((t.delete_blockers || []).length) { stMsg(`${t.test_key} cannot be deleted because ${t.delete_blockers.join('; ')}. Retire it instead.`, 'bad'); return; }
-    const ok = typeof uiConfirm === 'function' ? await uiConfirm(`Delete ${t.test_key} "${t.name}"? It has never run and nothing uses it. Its version history is kept for audit.`, { title: 'Delete test', confirmLabel: 'Delete', danger: true }) : confirm(`Delete ${t.test_key}?`);
+    const ok = await uiConfirm(`Delete ${t.test_key} "${t.name}"? It has never run and nothing uses it. Its version history is kept for audit.`, { title: 'Delete test', confirmLabel: 'Delete', danger: true });
     if (!ok) return;
-    try { await stJson(`${_stBase()}/tests/${t.id}`, { method: 'DELETE' }); st.ed = null; stGo(t.kind === 'component' ? 'components' : 'tests'); stMsg(`${t.test_key} deleted.`, 'ok'); }
+    try { await stJson(`${_stBase()}/tests/${t.id}`, { method: 'DELETE' }); st.ed = null; await stGo(t.kind === 'component' ? 'components' : 'tests', undefined, { replace: true }); stMsg(`${t.test_key} deleted.`, 'ok'); }
     catch (e) { stMsg(e.message, 'bad'); }
   }
   else if (v === 'parameterise') {
@@ -1509,7 +1878,7 @@ async function fbVersions() {
 }
 async function fbCompare() {
   const vs = [...document.querySelectorAll('.fb-vc:checked')].map((x) => Number(x.value)).sort((a, b) => a - b);
-  if (vs.length !== 2) return alert('Select exactly two versions');
+  if (vs.length !== 2) return stModalError('Select exactly two versions');
   const r = await stJson(`${_stBase()}/tests/${st.ed.test.id}/compare?a=${vs[0]}&b=${vs[1]}`);
   _stEl('fb-cmp').innerHTML = `<div class="st-card" style="margin-top:10px"><b>v${vs[0]} → v${vs[1]}</b>${[['added', 'Added', 'ok'], ['changed', 'Changed', 'warn'], ['removed', 'Removed', 'bad']].map(([k, l, c]) => r[k].map((x) => `<div><span class="st-chip ${c}">${l}</span> ${esc(x.path)} ${esc(x.label)}</div>`).join('')).join('') || '<div class="st-muted">No differences.</div>'}</div>`;
 }
@@ -1537,9 +1906,9 @@ function fbExtract() {
 async function fbDoExtract() {
   const ids = [...document.querySelectorAll('.fbx:checked')].map((x) => x.value);
   const name = _stEl('fbx-name').value.trim();
-  if (!ids.length || !name) return alert('Choose steps and a name');
+  if (!ids.length || !name) return stModalError('Choose steps and a name');
   try { const r = await stJson(`${_stBase()}/tests/${st.ed.test.id}/extract-component`, { json: { node_ids: ids, name } }); stCloseModal(); await stBuilder(st.ed.test.id); stMsg(`Created component ${r.component.test_key}. This test now calls it.`, 'ok'); }
-  catch (e) { alert(e.message); }
+  catch (e) { stModalError(e.message); }
 }
 function fbRunDialog() {
   if (st.ed.dirty) { stMsg('Save your changes before running', 'bad'); return; }
@@ -1555,7 +1924,7 @@ async function fbRun() {
   try {
     const r = await stJson(`${_stBase()}/tests/${st.ed.test.id}/run`, { json: { environment_id: Number(_stEl('fbr-env').value), version: Number(_stEl('fbr-ver').value), browser: _stEl('fbr-br').value, dataset_id: Number(_stEl('fbr-ds').value) || null } });
     stCloseModal(); stGo('runs', r.run.id);
-  } catch (e) { alert(e.message); }
+  } catch (e) { stModalError(e.message); }
 }
 
 // ── Object Repository ───────────────────────────────────────────────────────
@@ -1624,7 +1993,7 @@ async function stObjectSave(id) {
       await stJson(`${_stBase()}/objects/${id}/versions`, { json: { candidates: cands, reason: _stEl('so-reason').value.trim() || 'Edited' } });
     } else await stJson(`${_stBase()}/objects`, { json: { name: _stEl('so-name').value, page: _stEl('so-page').value, candidates: cands } });
     stCloseModal(); stGo('objects');
-  } catch (e) { alert(e.message); }
+  } catch (e) { stModalError(e.message); }
 }
 
 // ── Test Data ───────────────────────────────────────────────────────────────
@@ -1660,17 +2029,17 @@ function stDsAddRow() { const r = {}; st.dsEdit.columns.forEach((c) => { r[c] = 
 function stDsRename(i, v) { const old = st.dsEdit.columns[i]; v = v.trim(); if (!v || v === old) return; st.dsEdit.columns[i] = v; st.dsEdit.rows.forEach((r) => { r[v] = r[old]; delete r[old]; }); stDsGrid(); }
 async function stDatasetSave(id) {
   const body = { name: _stEl('ds-name').value.trim(), description: _stEl('ds-desc').value, columns: st.dsEdit.columns, rows: st.dsEdit.rows };
-  try { await stJson(`${_stBase()}/datasets${id ? '/' + id : ''}`, { method: id ? 'PUT' : 'POST', json: body }); stCloseModal(); stData(); } catch (e) { alert(e.message); }
+  try { await stJson(`${_stBase()}/datasets${id ? '/' + id : ''}`, { method: id ? 'PUT' : 'POST', json: body }); stCloseModal(); stData(); } catch (e) { stModalError(e.message); }
 }
-async function stDatasetDelete(id) { if (!confirm('Delete this data set?')) return; try { await stJson(`${_stBase()}/datasets/${id}`, { method: 'DELETE' }); stData(); } catch (e) { stMsg(e.message, 'bad'); } }
+async function stDatasetDelete(id) { if (!await stAsk('Delete this data set?')) return; try { await stJson(`${_stBase()}/datasets/${id}`, { method: 'DELETE' }); stData(); } catch (e) { stMsg(e.message, 'bad'); } }
 function stDatasetImport() {
   stModal(`<h3>Import CSV</h3><div class="st-field"><label>Name</label><input id="dsi-name" type="text"></div><div class="st-field"><label>CSV file (first row = column names)</label><input id="dsi-file" type="file" accept=".csv"></div>
     <div class="st-row"><button class="st-btn primary" onclick="stDatasetImportGo()">Import</button><button class="st-btn ghost" onclick="stCloseModal()">Cancel</button></div>`);
 }
 async function stDatasetImportGo() {
-  const f = _stEl('dsi-file').files[0]; if (!f) return alert('Choose a file');
+  const f = _stEl('dsi-file').files[0]; if (!f) return stModalError('Choose a file');
   const fd = new FormData(); fd.append('name', _stEl('dsi-name').value.trim() || f.name.replace(/\.csv$/i, '')); fd.append('file', f);
-  try { await stJson(`${_stBase()}/datasets/import`, { method: 'POST', body: fd }); stCloseModal(); stData(); } catch (e) { alert(e.message); }
+  try { await stJson(`${_stBase()}/datasets/import`, { method: 'POST', body: fd }); stCloseModal(); stData(); } catch (e) { stModalError(e.message); }
 }
 async function stSecretSave() {
   const name = _stEl('sec-name').value.trim(), value = _stEl('sec-val').value;
@@ -1678,7 +2047,7 @@ async function stSecretSave() {
   try { await stJson(`${_stBase()}/secrets`, { method: 'PUT', json: { name, value, description: _stEl('sec-desc').value } }); _stEl('sec-val').value = ''; stData(); stMsg(`Secret "${name}" saved. Its value will not be shown again.`, 'ok'); }
   catch (e) { stMsg(e.message, 'bad'); }
 }
-async function stSecretDelete(name) { if (!confirm(`Delete secret "${name}"? Tests using it will be blocked until it is set again.`)) return; await stJson(`${_stBase()}/secrets/${encodeURIComponent(name)}`, { method: 'DELETE' }); stData(); }
+async function stSecretDelete(name) { if (!await stAsk(`Delete secret "${name}"? Tests using it will be blocked until it is set again.`)) return; await stJson(`${_stBase()}/secrets/${encodeURIComponent(name)}`, { method: 'DELETE' }); stData(); }
 
 // ── Test Suites ─────────────────────────────────────────────────────────────
 async function stSuites() {
@@ -1726,15 +2095,23 @@ async function stSuiteSave(id) {
   const s = st.suiteEdit.s;
   const body = { name: _stEl('su-name').value.trim(), description: _stEl('su-desc').value, members: s.members.map((m) => ({ test_id: Number(m.test_id), depends_on: m.depends_on || [], dataset_id: m.dataset_id || null })),
     parallelism: Number(_stEl('su-par').value) || 1, stop_on_failure: _stEl('su-stop').checked, browsers: [...document.querySelectorAll('.su-br:checked')].map((x) => x.value), environment_id: Number(_stEl('su-env').value) || null };
-  try { await stJson(`${_stBase()}/suites${id ? '/' + id : ''}`, { method: id ? 'PUT' : 'POST', json: body }); stCloseModal(); stSuites(); } catch (e) { alert(e.message); }
+  try { await stJson(`${_stBase()}/suites${id ? '/' + id : ''}`, { method: id ? 'PUT' : 'POST', json: body }); stCloseModal(); stSuites(); } catch (e) { stModalError(e.message); }
 }
-async function stSuiteDelete(id) { if (!confirm('Delete this suite? Its past runs stay in the Execution Centre.')) return; await stJson(`${_stBase()}/suites/${id}`, { method: 'DELETE' }); stCloseModal(); stSuites(); }
+async function stSuiteDelete(id) { if (!await stAsk('Delete this suite? Its past runs stay in the Execution Centre.')) return; await stJson(`${_stBase()}/suites/${id}`, { method: 'DELETE' }); stCloseModal(); stSuites(); }
 async function stSuiteRun(id) {
   stModal(`<h3>Run suite</h3><div class="st-field"><label>Environment</label><select id="sr-env">${stUsableEnvs().map((e) => `<option value="${e.id}" ${e.id === st.envId ? 'selected' : ''}>${esc(e.name)}</option>`).join('')}</select></div>
     <div class="st-row"><button class="st-btn primary" onclick="stSuiteRunGo(${id})">▶ Run</button><button class="st-btn ghost" onclick="stCloseModal()">Cancel</button></div>`);
 }
 async function stSuiteRunGo(id) {
-  try { const r = await stJson(`${_stBase()}/suites/${id}/run`, { json: { environment_id: Number(_stEl('sr-env').value) } }); stCloseModal(); stGo('runs', r.run.id); } catch (e) { alert(e.message); }
+  try { const r = await stJson(`${_stBase()}/suites/${id}/run`, { json: { environment_id: Number(_stEl('sr-env').value) } }); stCloseModal(); stGo('runs', r.run.id); } catch (e) { stModalError(e.message); }
+}
+// An error for the open modal, in the modal (the page toast sits behind it).
+function stModalError(text) {
+  const m = _stEl('st-modal') && _stEl('st-modal').querySelector('.st-modal');
+  if (!m) { stMsg(text, 'bad'); return; }
+  let box = m.querySelector('.st-modal-err');
+  if (!box) { box = document.createElement('div'); box.className = 'st-msg show bad st-modal-err'; box.setAttribute('role', 'alert'); box.style.marginTop = '10px'; m.appendChild(box); }
+  box.textContent = text;
 }
 function stScheduleDialog(suiteId) {
   stModal(`<h3>Schedule suite</h3><div class="st-field"><label>Name</label><input id="sc-name" type="text" value="Nightly regression"></div>
@@ -1745,10 +2122,13 @@ function stScheduleDialog(suiteId) {
 async function stScheduleSave(suiteId) {
   const iv = Number(_stEl('sc-int').value) || 0;
   try { await stJson(`${_stBase()}/schedules`, { json: { name: _stEl('sc-name').value, suite_id: suiteId, environment_id: Number(_stEl('sc-env').value), interval_minutes: iv, daily_at: iv ? '' : _stEl('sc-daily').value } }); stCloseModal(); stSuites(); }
-  catch (e) { alert(e.message); }
+  catch (e) { stModalError(e.message); }
 }
-async function stScheduleToggle(id, on) { await stJson(`${_stBase()}/schedules/${id}`, { method: 'PATCH', json: { enabled: on } }); stSuites(); }
-async function stScheduleDelete(id) { if (!confirm('Delete this schedule?')) return; await stJson(`${_stBase()}/schedules/${id}`, { method: 'DELETE' }); stSuites(); }
+async function stScheduleToggle(id, on) {
+  try { await stJson(`${_stBase()}/schedules/${id}`, { method: 'PATCH', json: { enabled: on } }); await stSuites(); }
+  catch (e) { await stSuites(); stMsg(e.message, 'bad'); }
+}
+async function stScheduleDelete(id) { if (!await stAsk('Delete this schedule?')) return; await stJson(`${_stBase()}/schedules/${id}`, { method: 'DELETE' }); stSuites(); }
 async function stRegressionDialog() {
   const src = await stJson(`${_stBase()}/sources`).catch(() => ({ sources: [] }));
   stModal(`<h3>Recommend a regression pack</h3><p class="st-sub">Describe what changed (an Oracle update, a configuration change, a defect fix), or pick a release or change document from Test Discovery. QAVA finds the requirements, processes and modules the change touches, follows their links to tests, adds tests that use changed objects or components, and explains every choice. Nothing runs until you run the suite.</p>
@@ -1818,7 +2198,7 @@ function stRunsTable() {
     const seg = [['PASSED', '#22a55a'], ['FAILED', '#dc2626'], ['BLOCKED', '#ea580c'], ['NOT_RUN', '#c3c7cf'], ['SKIPPED', '#e3e5ea'], ['CANCELLED', '#c3c7cf']].map(([k, col]) => c[k] ? `<i style="width:${100 * c[k] / t}%;background:${col}"></i>` : '').join('');
     return `<div class="st-bar thin" style="display:flex;width:120px;margin-bottom:4px">${seg}</div>`; };
   _stEl('st-run-table').innerHTML = rows.length ? `<div class="st-scroll"><table class="st-table"><tr><th>Run</th><th>What</th><th>Environment</th><th>Result</th><th>Steps</th><th>Runner</th><th>Started</th><th>Duration</th></tr>
-      ${rows.map((x) => `<tr class="click ${x.status === 'FAILED' || x.status === 'BLOCKED' ? 'st-row-bad' : x.status === 'NOT_VERIFIED' ? 'st-row-warn' : ''}" tabindex="0" onclick="stGo('runs', ${x.id})" onkeydown="if(event.key==='Enter')this.click()"><td class="st-num">#${x.id}</td>
+      ${rows.map((x) => `<tr class="click ${x.status === 'FAILED' || x.status === 'BLOCKED' ? 'st-row-bad' : x.status === 'NOT_VERIFIED' ? 'st-row-warn' : ''}" tabindex="0" data-rec="${Number(x.id)}" onclick="stGo('runs', ${x.id})" onkeydown="if(event.key==='Enter')this.click()"><td class="st-num">#${x.id}</td>
         <td>${x.kind === 'suite' ? `<b>Suite</b> ${esc(x.suite_name || '')}` : `<b>${esc(x.test_key || '')}</b> ${esc(x.test_name || '')} <span class="st-muted">v${x.test_version}</span>`}
         ${x.is_fixture_environment ? ' <span class="st-chip fixture">Fixture</span>' : ''}<div class="st-muted">${esc(x.browser)} · ${esc(x.trigger)}</div></td><td class="st-muted">${esc(x.environment_name || '')}</td><td>${stChip(x.status)}</td>
         <td class="st-muted">${x.summary && x.summary.counts ? bar(x.summary.counts) + Object.entries(x.summary.counts).filter(([k]) => k !== 'DONE').map(([k, v]) => `${v} ${esc((ST_STATUS_TEXT[k] || k).toLowerCase())}`).join(', ') : ST_ACTIVE.has(x.status) ? (x.status === 'RUNNING' ? 'In progress…' : 'Waiting for a runner') : ''}</td>
@@ -1828,8 +2208,8 @@ function stRunsTable() {
     : stEmpty('No runs yet', 'Open a test and choose Run, or run a suite.', stCan('run_automation') ? `<button class="st-btn" onclick="stGo('tests')">Open Test Repository</button>` : '', 'play');
 }
 async function stRunDetail(id) {
-  st.runId = id;
   const r = await stJson(`${_stBase()}/runs/${id}`);
+  st.runId = id; st.recLabel = `Run #${id}`;
   const rca = r.rca || {};
   const steps = r.steps || [];
   const what = r.kind === 'suite' ? `Suite: ${r.suite_name || ''}` : `${r.test_key || ''} ${r.test_name || ''} · v${r.test_version}`;
@@ -1839,7 +2219,7 @@ async function stRunDetail(id) {
   const shots = steps.filter((s) => s.screenshot);
   st.runStepFilter = st.runStepFilterFor === id ? st.runStepFilter : 'all'; st.runStepFilterFor = id;
   _stEl('st-body').innerHTML = `
-    <div class="st-row" style="margin-bottom:12px"><button class="st-btn ghost" onclick="st.runId=null;stRuns()">← All runs</button>${r.parent_run_id ? `<button class="st-btn ghost" onclick="stGo('runs', ${r.parent_run_id})">↑ Suite run #${r.parent_run_id}</button>` : ''}
+    <div class="st-row" style="margin-bottom:12px">${stBackHtml()}${r.parent_run_id ? `<button class="st-btn ghost" onclick="stGo('runs', ${r.parent_run_id})">↑ Suite run #${r.parent_run_id}</button>` : ''}
       ${r.kind === 'test' ? `<button class="st-btn ghost" onclick="stGo('builder', ${r.test_id})">Open test</button>` : ''}</div>
     <div class="st-banner ${esc(r.status)}"><div style="flex:1;min-width:260px"><h2>${stChip(r.status)} Run #${r.id} · ${esc(what)}</h2><p>${esc(r.verdict_reason || (ST_ACTIVE.has(r.status) ? 'In progress…' : ''))}</p>
       ${r.kind === 'test' && steps.length ? `<div class="st-stat-strip">${['PASSED', 'FAILED', 'BLOCKED', 'NOT_RUN', 'SKIPPED', 'CANCELLED'].filter((k) => counts[k]).map((k) => `<span><span class="st-chip ${k}" style="padding:2px 6px">${esc(ST_STATUS_TEXT[k])}</span><b class="st-num">${counts[k]}</b></span>`).join('')}
@@ -1909,7 +2289,8 @@ async function stRerun(id) { try { const r = await stJson(`${_stBase()}/runs/${i
 // ── Training guide ──────────────────────────────────────────────────────────
 async function stGuide(testId) {
   const g = await stJson(`${_stBase()}/tests/${testId}/guide`);
-  _stEl('st-body').innerHTML = `<div class="st-row" style="margin-bottom:10px"><button class="st-btn ghost" onclick="stGo('builder', ${testId})">← Back to test</button><button class="st-btn ghost" onclick="window.print()">Print</button></div>
+  st.recLabel = g.test.test_key || 'test'; st.recKind = g.test.kind || 'test';
+  _stEl('st-body').innerHTML = `<div class="st-row" style="margin-bottom:10px">${stBackHtml()}<button class="st-btn ghost" onclick="window.print()">Print</button></div>
     <div class="st-card"><h1 class="st-h1">${esc(g.test.name)} <span class="st-muted st-mono">${esc(g.test.test_key)}</span></h1>
     <p class="st-sub">${esc(g.test.description || '')} ${g.run ? `Step-by-step guide built from the screenshots of run #${g.run.id} (${stTime(g.run.finished_at)}).` : ''}</p>
     ${g.steps.length ? g.steps.map((s) => `<div class="st-guide-step"><div><b style="font-size:13px">Step ${s.n}</b><p style="font-size:14px;margin:4px 0">${esc(s.title)}</p>${s.detail ? `<p class="st-muted">Shows: ${esc(s.detail)}</p>` : ''}</div>
@@ -1929,6 +2310,7 @@ async function stReports() {
   const flaky = r.per_test.filter((t) => t.flip_rate >= 0.4 && t.runs >= 4).length;
   _stEl('st-body').innerHTML = `
     <div class="st-head"><div><h1 class="st-h1">Reports &amp; Analytics</h1><p class="st-sub">Results, trends, flaky tests, failure causes and locator health from recorded runs. ${r.fixture_runs ? `${r.fixture_runs} of ${tot} runs in this period used the fixture application.` : ''}</p></div>
+      ${document.querySelector('.nav-item[data-page="automation"]:not(.hidden)') ? `<button class="st-btn" onclick="navigateTo('automation');automationInit()" title="Coverage by pillar, execution evidence and the release-to-release comparison">Release coverage and comparison</button>` : ''}
       <div class="st-seg" aria-label="Period">${[7, 30, 90, 365].map((d) => `<button class="${d === days ? 'active' : ''}" onclick="st.repDays=${d};stReports()">${d === 365 ? '12 months' : d + ' days'}</button>`).join('')}</div></div>
     <div class="st-grid st-g5">${stKpi('activity', 'Test runs', tot, `in the last ${days} days`)}${stKpi('check', 'Passed (verified)', tot ? Math.round(100 * sc.PASSED / tot) + '%' : '—', `${sc.PASSED} passed · ${sc.FAILED} failed`, '', tot ? (sc.PASSED / tot >= .8 ? 'ok' : sc.PASSED / tot >= .5 ? 'warn' : 'bad') : '')}
       ${stKpi('alert', 'Not verified', sc.NOT_VERIFIED, 'runs with no passed check', '', sc.NOT_VERIFIED ? 'warn' : '')}${stKpi('alert', 'Blocked', sc.BLOCKED, 'could not run or finish', '', sc.BLOCKED ? 'bad' : '')}${stKpi('clock', 'Average duration', r.avg_duration_s == null ? '—' : r.avg_duration_s + ' s', flaky ? `${flaky} flaky test${flaky === 1 ? '' : 's'}` : 'no flaky tests')}</div>
@@ -1938,7 +2320,7 @@ async function stReports() {
       <div class="st-card"><h3>Failure causes <span class="st-muted">from failure analysis of each run</span></h3>${causes.length ? causes.map(([k, v]) => `<div style="margin:8px 0"><div class="st-row" style="justify-content:space-between;font-size:13px"><span>${esc(k)}</span><span class="st-muted st-num">${v}</span></div><div class="st-bar" style="margin-top:5px"><i style="width:${100 * v / maxC}%;background:var(--st-bad)"></i></div></div>`).join('') : stEmpty('No failures in this period', '', '', 'check')}</div>
       <div class="st-card"><h3>Results by browser</h3>${Object.keys(r.by_browser || {}).length ? `<table class="st-table"><tr><th>Browser</th>${Object.keys(ST_COLORS).map((k) => `<th>${esc(ST_STATUS_TEXT[k])}</th>`).join('')}</tr>${Object.entries(r.by_browser).map(([b, c]) => `<tr><td>${esc(b)}</td>${Object.keys(ST_COLORS).map((k) => `<td class="st-num">${c[k] || 0}</td>`).join('')}</tr>`).join('')}</table>` : '<div class="st-muted">—</div>'}</div></div>
     <div class="st-card"><h3>Tests <span class="st-muted">lowest pass rate first · flip rate = how often the result changes between runs</span></h3>${r.per_test.length ? `<div class="st-scroll"><table class="st-table"><tr><th>Test</th><th>Runs</th><th>Pass rate</th><th>Failed</th><th>Not verified</th><th>Blocked</th><th>Flip rate</th><th>Last</th></tr>
-      ${r.per_test.map((t) => `<tr class="click" onclick="stGo('builder', ${t.test_id})"><td>${esc(t.test_key || '')} ${esc(t.name || '')}${t.flip_rate >= 0.4 && t.runs >= 4 ? ' <span class="st-chip warn">flaky</span>' : ''}</td><td>${t.runs}</td><td><div class="st-row"><div class="st-bar" style="width:80px"><i style="width:${t.pass_rate * 100}%"></i></div>${Math.round(t.pass_rate * 100)}%</div></td>
+      ${r.per_test.map((t) => `<tr class="click" tabindex="0" data-rec="${Number(t.test_id)}" onclick="stGo('builder', ${t.test_id})" onkeydown="if(event.key==='Enter')this.click()"><td>${esc(t.test_key || '')} ${esc(t.name || '')}${t.flip_rate >= 0.4 && t.runs >= 4 ? ' <span class="st-chip warn">flaky</span>' : ''}</td><td>${t.runs}</td><td><div class="st-row"><div class="st-bar" style="width:80px"><i style="width:${t.pass_rate * 100}%"></i></div>${Math.round(t.pass_rate * 100)}%</div></td>
         <td>${t.failed}</td><td>${t.not_verified}</td><td>${t.blocked}</td><td>${Math.round(t.flip_rate * 100)}%</td><td>${stChip(t.last)}</td></tr>`).join('')}</table></div>` : '<div class="st-muted">No runs in this period.</div>'}</div>
     <div class="st-grid st-g2"><div class="st-card"><h3>By application</h3>${Object.keys(r.by_application).length ? `<table class="st-table"><tr><th>Application</th>${Object.keys(ST_COLORS).map((k) => `<th>${esc(ST_STATUS_TEXT[k])}</th>`).join('')}</tr>${Object.entries(r.by_application).map(([a, c]) => `<tr><td>${esc((st.meta.adapters.find((x) => x.key === a) || {}).name || a)}</td>${Object.keys(ST_COLORS).map((k) => `<td>${c[k] || 0}</td>`).join('')}</tr>`).join('')}</table>` : '<div class="st-muted">—</div>'}</div>
       <div class="st-card"><h3>Impact analysis</h3><p class="st-muted">Which tests and suites are affected if these objects change (directly, or through components that use them)?</p>
@@ -1986,8 +2368,8 @@ async function stEnvironments() {
         return `<tr data-runner="${x.id}"><td><b>${esc(x.name)}</b>${rep.version ? `<div class="st-muted">agent ${esc(rep.version)}${rep.hostname ? ' · ' + esc(rep.hostname) : ''}</div>` : ''}</td><td>${esc(x.kind === 'local' ? 'QAVA runner' : x.kind === 'agent' ? 'Customer agent' : 'Cloud runner')}</td>
         <td>${stChip(x.state)}${x.state === 'BUSY' && x.current_run_id ? ` <a href="#" onclick="stGo('runs', ${x.current_run_id});return false" class="st-muted">run #${x.current_run_id}</a>` : ''}</td>
         <td>${stRunnerHealth(x)}</td>
-        <td class="st-muted">${x.kind === 'local' ? 'all QAVA-runner environments' : envIds && envIds.length ? envIds.map((id) => esc((st.envs.find((e) => e.id === id) || { name: '#' + id }).name)).join(', ') : 'all agent environments'}</td><td class="st-muted">${stAgo(x.last_seen_at)}</td>
-        <td style="text-align:right;white-space:nowrap">${canRun && x.state !== 'OFFLINE' ? `<button class="st-btn sm ghost" onclick="stWorkerCheck(${x.id})" ${x.health_check_pending ? 'disabled' : ''}>${x.health_check_pending ? 'Checking…' : 'Check browser'}</button>` : ''}${can && x.project_id ? `<button class="st-btn sm ghost danger" onclick="stWorkerRevoke(${x.id})">Revoke</button>` : ''}</td></tr>`; }).join('')}</table>`
+        <td class="st-muted">${x.kind === 'local' ? 'all QAVA-runner environments' : envIds && envIds.length ? envIds.map((id) => esc((st.envs.find((e) => e.id === id) || { name: '#' + id }).name)).join(', ') : 'all agent environments'}</td><td class="st-muted">${stAgo(x.last_seen_at)}${x.token_expires_at ? `<div ${x.token_expires_at * 1000 < Date.now() ? 'style="color:#b91c1c"' : ''}>Token ${x.token_expires_at * 1000 < Date.now() ? 'expired' : 'expires'} ${esc(new Date(x.token_expires_at * 1000).toLocaleDateString())}</div>` : ''}</td>
+        <td style="text-align:right;white-space:nowrap">${can && x.project_id ? `<button class="st-btn sm ghost" onclick="stWorkerRotate(${Number(x.id)})">Rotate token</button>` : ''}${canRun && x.state !== 'OFFLINE' ? `<button class="st-btn sm ghost" onclick="stWorkerCheck(${x.id})" ${x.health_check_pending ? 'disabled' : ''}>${x.health_check_pending ? 'Checking…' : 'Check browser'}</button>` : ''}${can && x.project_id ? `<button class="st-btn sm ghost danger" onclick="stWorkerRevoke(${x.id})">Revoke</button>` : ''}</td></tr>`; }).join('')}</table>`
         : stEmpty('No runner has connected yet', 'Start a QAVA runner with <span class="st-mono">python -m core.automation_studio.worker</span>, or register a customer-hosted agent.', '', 'runner')}</div>
     <details class="st-card"><summary style="cursor:pointer;font-size:14px;font-weight:600">Application support <span class="st-muted" style="font-weight:400">— what QAVA can honestly claim for each application today</span></summary><table class="st-table" style="margin-top:12px"><tr><th>Application</th><th>Status</th><th>Capabilities</th></tr>${st.meta.adapters.map((a) => `<tr><td><b>${esc(a.name)}</b><div class="st-muted">${esc(a.summary)}</div></td><td>${stChip(a.status)}</td><td><div class="st-caps">${Object.entries(a.capabilities).map(([k, v]) => `<span>${esc(k.replace(/_/g, ' ').replace(/^./, (x) => x.toUpperCase()))} ${stChip(v)}</span>`).join('')}</div></td></tr>`).join('')}</table></details>`;
   // A requested browser check is done by the runner on its next poll: refresh until it reports.
@@ -2040,7 +2422,7 @@ async function stEnvSave(id) {
     credential_username: _stEl('en-user').value.trim(), credential_mode: _stEl('en-agentcred').checked ? 'agent_local' : 'stored', login_profile: lp };
   if (pw || !id) body.password = _stEl('en-agentcred').checked ? '' : pw;
   try { const r = await stJson(`${_stBase()}/environments${id ? '/' + id : ''}`, { method: id ? 'PUT' : 'POST', json: body }); st.envId = r.id; stCloseModal(); stEnvironments(); stMsg('Environment saved. Run a sign-in check to confirm the test user works.', 'ok'); }
-  catch (e) { alert(e.message); }
+  catch (e) { stModalError(e.message); }
 }
 async function stEnvCheck(id) {
   stMsg('Checking the connection…', 'info');
@@ -2051,15 +2433,37 @@ async function stEnvCheck(id) {
   } catch (e) { stMsg(e.message, 'bad'); }
 }
 async function stEnvToggle(id, enable) {
-  if (!enable && !confirm('Deactivate this environment? No new recording or run can use it; runs already queued for it are blocked. Its settings and history are kept.')) return;
+  if (!enable && !await stAsk('Deactivate this environment? No new recording or run can use it; runs already queued for it are blocked. Its settings and history are kept.')) return;
   try { await stJson(`${_stBase()}/environments/${id}/state`, { method: 'PUT', json: { enabled: !!enable } }); await stEnvironments(); stMsg(enable ? 'Environment activated.' : 'Environment deactivated.', 'ok'); }
-  catch (e) { stMsg(e.message, 'bad'); }
+  catch (e) { if (!stEnvBlockedDialog(e, 'deactivated')) stMsg(e.message, 'bad'); }
 }
 async function stEnvSignIn(id) { try { const r = await stJson(`${_stBase()}/environments/${id}/sign-in-check`, { method: 'POST' }); stGo('runs', r.run.id); } catch (e) { stMsg(e.message, 'bad'); } }
 async function stEnvDelete(id) {
-  if (!confirm('Remove this environment? Its stored password is deleted. Past runs and evidence are kept.')) return;
+  if (!await stAsk('Remove this environment? Its stored password is deleted. Past runs and evidence are kept.')) return;
   try { await stJson(`${_stBase()}/environments/${id}`, { method: 'DELETE' }); if (st.envId === id) st.envId = null; await stEnvironments(); stMsg('Environment removed.', 'ok'); }
-  catch (e) { stMsg(e.message, 'bad'); }
+  catch (e) { if (!stEnvBlockedDialog(e, 'removed')) stMsg(e.message, 'bad'); }
+}
+// A blocked remove or deactivate: the server names what still uses the
+// environment (409 with a `dependencies` object). Show that as an itemised
+// list with a way to each item, not as a one-line message.
+function stEnvBlockedDialog(e, verb) {
+  const d = e && e.status === 409 && e.body && e.body.dependencies;
+  if (!d || typeof d !== 'object') return false;
+  const names = (rows) => (rows || []).slice(0, 8).map((x) => esc(x.name || `#${x.id}`)).join(', ') + ((rows || []).length > 8 ? ` and ${(rows || []).length - 8} more` : '');
+  const groups = [
+    ['Runs queued or running', d.active_runs, (rows) => rows.slice(0, 8).map((r) => `<a href="#" onclick="stCloseModal();stGo('runs', ${Number(r.id)});return false">#${Number(r.id)}</a>`).join(', '), 'runs', 'Open Execution Centre'],
+    ['Recordings in progress', d.recordings, (rows) => `${rows.length} recording${rows.length === 1 ? '' : 's'}`, 'record', 'Open Record & Create'],
+    ['Suites that run here', d.suites, names, 'suites', 'Open Test Suites'],
+    ['Enabled schedules', d.schedules, names, 'suites', 'Open Test Suites'],
+    ['Customer agents assigned to it', d.agents, names, null, ''],
+  ].filter((g) => Array.isArray(g[1]) && g[1].length);
+  if (!groups.length) return false;
+  stModal(`<h3>This environment is still in use</h3>
+    <p class="st-help">It cannot be ${esc(verb)} until these are finished or moved to another environment.</p>
+    <table class="st-table">${groups.map(([label, rows, fmt, area, go]) => `<tr><td><b>${esc(label)}</b> <span class="st-muted">${rows.length}</span></td><td>${fmt(rows)}</td>
+      <td style="text-align:right">${area ? `<button class="st-btn sm ghost" onclick="stCloseModal();stGo(${jsArg(area)})">${esc(go)}</button>` : ''}</td></tr>`).join('')}</table>
+    <div class="st-row" style="margin-top:12px;justify-content:flex-end"><button class="st-btn" onclick="stCloseModal()">Close</button></div>`);
+  return true;
 }
 async function stWorkerCheck(id) {
   try { const r = await stJson(`${_stBase()}/workers/${id}/health-check`, { method: 'POST' }); stMsg(r.note, 'info'); await stEnvironments(); }
@@ -2080,13 +2484,25 @@ async function stWorkerAddGo() {
     const local = st.envs.filter((e) => e.runner_provider === 'agent' && e.credential_mode === 'agent_local' && (!envIds.length || envIds.includes(e.id)));
     _stEl('wa-out').innerHTML = `<div class="st-msg show info" style="margin-top:10px">${esc(r.note)}</div><div class="st-field"><label>Token (shown once)</label><input type="text" readonly value="${esc(r.token)}" onclick="this.select()"></div>
       <p class="st-muted">On the agent machine (full guide: docs/architecture/automation-studio/13-customer-agent-guide.md):</p><pre class="st-mono" style="background:#f6f6f9;padding:8px;white-space:pre-wrap">pip install -r requirements-worker.txt\npython -m playwright install chromium\nset QAVA_URL=${esc(location.origin)}\nset QAVA_AGENT_TOKEN=&lt;token&gt;\n${local.map((e) => `set QAVA_ENV_PASSWORD_${e.id}=&lt;password for ${esc(e.credential_username || 'the test user')} on ${esc(e.name)}&gt;\n`).join('')}python -m core.automation_studio.agent_cli</pre>`;
-  } catch (e) { alert(e.message); }
+  } catch (e) { stModalError(e.message); }
 }
-async function stWorkerRevoke(id) { if (!confirm('Revoke this agent? It stops receiving runs immediately.')) return; await stJson(`${_stBase()}/workers/${id}`, { method: 'DELETE' }); stEnvironments(); }
+async function stWorkerRotate(id) {
+  if (!await stAsk('Rotate this runner\'s token? The current token stops working immediately; the agent must be restarted with the new one.', 'Rotate token')) return;
+  try {
+    const r = await stJson(`${_stBase()}/workers/${id}/rotate-token`, { method: 'POST' });
+    stModal(`<h3>New token for ${esc((r.worker || {}).name || 'this runner')}</h3>
+      ${r.note ? `<div class="st-msg show info">${esc(r.note)}</div>` : ''}
+      <div class="st-field"><label for="wr-token">Token (shown once)</label><input id="wr-token" type="text" readonly value="${esc(r.token)}" onclick="this.select()"></div>
+      ${r.token_expires_at ? `<p class="st-muted">Expires ${esc(new Date(r.token_expires_at * 1000).toLocaleString())}.</p>` : ''}
+      <div class="st-row"><button class="st-btn" onclick="stCloseModal();stEnvironments()">Done</button></div>`);
+  } catch (e) { stMsg(e.message, 'bad'); }
+}
+async function stWorkerRevoke(id) { if (!await stAsk('Revoke this agent? It stops receiving runs immediately.')) return; await stJson(`${_stBase()}/workers/${id}`, { method: 'DELETE' }); stEnvironments(); }
 
 // ── Settings & Governance ───────────────────────────────────────────────────
 async function stGovernance() {
   const g = await stJson(`${_stBase()}/governance`);
+  stSetPerms(g);
   const perms = Object.keys(g.permission_matrix.viewer);
   const isOwner = g.can_manage_members;
   st.gov = g;
@@ -2096,7 +2512,7 @@ async function stGovernance() {
   let panel = '';
   if (tab === 'access') panel = `<div class="st-grid st-g2"><div class="st-card"><h3>Project access</h3><p class="st-muted" style="margin:-4px 0 12px">Only the owner and explicit members can see this project's tests, objects, data, runs and evidence. Being in the same organisation is not enough.</p>
       <table class="st-table"><tr><th>User</th><th>Role</th><th></th></tr><tr><td><b>${esc(g.owner.email || '#' + g.owner.id)}</b></td><td><span class="st-chip info plain">Owner</span></td><td></td></tr>
-      ${g.members.map((m) => `<tr><td>${esc(m.email || '#' + m.user_id)}</td><td>Member <span class="st-muted">· account role ${esc(m.account_role || '')}</span></td><td style="text-align:right">${isOwner ? `<button class="st-btn sm ghost danger" onclick="stMemberRemove(${m.user_id})">Remove</button>` : ''}</td></tr>`).join('')}</table>
+      ${g.members.map((m) => `<tr><td>${esc(m.email || '#' + m.user_id)}</td><td>Member</td><td style="text-align:right">${isOwner ? `<button class="st-btn sm ghost danger" onclick="stMemberRemove(${m.user_id})">Remove</button>` : ''}</td></tr>`).join('')}</table>
       ${isOwner ? `<div class="st-row" style="margin-top:12px;flex-wrap:nowrap"><label class="st-sr" for="mb-email">Email of the person to add</label><input id="mb-email" type="text" placeholder="colleague@company.com" onkeydown="if(event.key==='Enter')stMemberAdd()"><button class="st-btn" onclick="stMemberAdd()">Add member</button></div><p class="st-help">They must already have a QAVA account. Removing a member stops their running tests at the next step.</p>` : '<p class="st-help">Only the project owner can add or remove members.</p>'}</div>
     <details class="st-card"><summary style="cursor:pointer;font-size:14px;font-weight:600">Permissions by role <span class="st-muted" style="font-weight:400">— your account role: ${esc(g.your_role)}</span></summary><div class="st-scroll" style="margin-top:12px"><table class="st-table"><tr><th>Role</th>${perms.map((p) => `<th>${esc(p.replace('_automation', '').replace(/_/g, ' ').replace(/^./, (x) => x.toUpperCase()))}</th>`).join('')}</tr>
       ${Object.entries(g.permission_matrix).map(([r, ps]) => `<tr ${r === g.your_role ? 'style="background:var(--st-primary-50)"' : ''}><td><b>${esc(r.replace(/_/g, ' '))}</b>${r === g.your_role ? ' <span class="st-muted">(you)</span>' : ''}</td>${perms.map((p) => `<td>${ps[p] ? '<span style="color:var(--st-ok)" aria-label="yes">✓</span>' : '<span class="st-muted" aria-label="no">—</span>'}</td>`).join('')}</tr>`).join('')}</table></div></details></div>`;
@@ -2118,6 +2534,15 @@ function stGovAuditFilter(q) {
   q = (q || '').toLowerCase();
   document.querySelectorAll('#gov-audit tr').forEach((tr, i) => { if (i) tr.hidden = !!q && !tr.textContent.toLowerCase().includes(q); });
 }
-async function stMemberAdd() { try { await stJson(`${_stBase()}/members`, { json: { email: _stEl('mb-email').value.trim() } }); stGovernance(); } catch (e) { stMsg(e.message, 'bad'); } }
-async function stMemberRemove(uid) { if (!confirm('Remove this member? Their running tests are stopped at the next step.')) return; await stJson(`${_stBase()}/members/${uid}`, { method: 'DELETE' }); stGovernance(); }
-async function stPurge() { if (!confirm('Delete screenshots older than the retention period?')) return; const r = await stJson(`${_stBase()}/retention/purge`, { method: 'POST' }); stMsg(`${r.files_removed} files removed`, 'ok'); }
+// The server answers the same way whether or not the email could be added (so
+// the form cannot be used to discover accounts): show its message as it is and
+// reload the member list, which is the only place the outcome is visible.
+async function stMemberAdd() {
+  try {
+    const r = await stJson(`${_stBase()}/members`, { json: { email: _stEl('mb-email').value.trim() } });
+    await stGovernance();
+    stMsg((r && r.message) || 'Request received.', 'info');
+  } catch (e) { stMsg(e.message, 'bad'); }
+}
+async function stMemberRemove(uid) { if (!await stAsk('Remove this member? Their running tests are stopped at the next step.')) return; await stJson(`${_stBase()}/members/${uid}`, { method: 'DELETE' }); stGovernance(); }
+async function stPurge() { if (!await stAsk('Delete screenshots older than the retention period?')) return; const r = await stJson(`${_stBase()}/retention/purge`, { method: 'POST' }); stMsg(`${r.files_removed} files removed`, 'ok'); }

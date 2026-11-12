@@ -323,10 +323,21 @@ async def test_studio_runners_healing_members_and_migration_are_bound_to_their_p
         r = await c.post(baseB + "/members", headers=hB, json={"email": ownerA["email"], "role": "super_admin"})
         assert r.status_code == 422
         assert not await _database.is_project_member(pB["id"], ownerA["id"])
+        # VAPT-014: only an account in the owner's organisation can be added, and the
+        # answer is the same neutral 202 either way. Across organisations nothing is added...
         ok = await c.post(baseB + "/members", headers=hB, json={"email": ownerA["email"], "role": "viewer"})
-        assert ok.status_code == 201 and ok.json()["role"] == "viewer"
+        assert ok.status_code == 202 and "role" not in ok.json()
+        assert not await _database.is_project_member(pB["id"], ownerA["id"])
+        # ...and once both accounts are in one organisation the same call adds the member.
+        org = await _database.ensure_organization(f"Org {MARK}")
+        for u in (ownerA, ownerB):
+            await create_user_with_role(u["email"], u["username"], "", u["role"], org_id=org, update_password=False)
+        ok = await c.post(baseB + "/members", headers=hB, json={"email": ownerA["email"], "role": "viewer"})
+        assert ok.status_code == 202
         gov = (await c.get(baseB + "/governance", headers=hB)).json()
         assert {m["user_id"] for m in gov["members"]} == {stranger["id"], ownerA["id"]}
+        assert next(m for m in gov["members"] if m["user_id"] == ownerA["id"])["role"] == "viewer"
+        assert all("account_role" not in m for m in gov["members"])
     assert studio_store.get_healing(pB["id"], heal["id"])["status"] == "PROPOSED"
     assert any(x["id"] == w["id"] for x in studio_store.list_workers(pB["id"]))
 
@@ -399,8 +410,7 @@ async def test_revoked_member_cannot_keep_using_a_project_chat_session(monkeypat
     assert r.status_code == 404
 
 
-@pytest.mark.xfail(strict=True, reason="SEC-045 hand-off: a job's owner keeps reading a project-scoped job's "
-                                       "artifacts after losing access to that project (_authorize_job_artifact_read rule 1)")
+# SEC-045 / PRE-006 fixed 2026-11-12 (_assert_job_project_access).
 async def test_removed_member_loses_their_project_jobs_artifacts():
     owner, _ = await _user("project_admin")
     member, hm = await _user("analyst")

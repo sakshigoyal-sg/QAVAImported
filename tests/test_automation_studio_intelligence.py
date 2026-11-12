@@ -104,6 +104,15 @@ async def _project_for(role="project_admin"):
     return owner, h, p, f"/api/studio/projects/{p['id']}"
 
 
+async def _approve(c, base, h, p, owner, test_id):
+    """VAPT-023: the author submits; a second project_admin member approves."""
+    r = await c.post(base + f"/tests/{test_id}/state", headers=h, json={"action": "submit"})
+    assert r.status_code == 200, r.text
+    reviewer, hr = await _user("project_admin")
+    await add_project_member(p["id"], reviewer["id"], "project_admin", owner["id"])
+    return await c.post(base + f"/tests/{test_id}/state", headers=hr, json={"action": "approve"})
+
+
 async def _discover(c, h, base, text=FDD, title="P2P FDD"):
     src = (await c.post(base + "/sources", headers=h, data={"title": title, "kind": "FDD", "text": text})).json()
     r = await c.post(base + "/discovery/run", headers=h, json={"source_ids": [src["id"]]})
@@ -248,7 +257,7 @@ async def test_document_to_coverage_workflow(fixture_url):
         hand = (await c.post(base + "/tests", headers=h, json={"name": "Invoice status check", "definition": {"nodes": [
             {"id": "a", "type": "step", "action": "navigate", "value": {"kind": "literal", "value": "login.html"}},
             {"id": "b", "type": "step", "action": "assert_visible", "target": {"object_id": obj["id"]}}]}})).json()
-        assert (await c.post(base + f"/tests/{hand['id']}/state", headers=h, json={"action": "approve"})).status_code == 200
+        assert (await _approve(c, base, h, p, owner, hand["id"])).status_code == 200
         val = next(r for r in reqs if r["kind"] == "validation")
         await c.post(base + f"/requirements/{val['id']}/links", headers=h, json={"test_id": hand["id"]})
         await c.post(base + f"/requirements/{rule['id']}/links", headers=h, json={"test_id": hand["id"]})
@@ -392,7 +401,7 @@ async def test_locator_suggestion_needs_confirmation_and_later_verification(fixt
         t = (await c.post(base + "/tests", headers=h, json={"name": "Heal", "definition": {"nodes": [
             {"id": "a", "type": "step", "action": "navigate", "value": {"kind": "literal", "value": "login.html"}},
             {"id": "b", "type": "step", "action": "assert_visible", "target": {"object_id": obj["id"]}}]}})).json()
-        assert (await c.post(base + f"/tests/{t['id']}/state", headers=h, json={"action": "approve"})).status_code == 200
+        assert (await _approve(c, base, h, p, owner, t["id"])).status_code == 200
         await c.post(base + f"/tests/{t['id']}/run", headers=h, json={"environment_id": env["id"]})
     assert await _drain() == ["PASSED"]
     async with _client() as c:

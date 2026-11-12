@@ -178,60 +178,11 @@
   letter-spacing: .13em;
 }
 
-.assurance-journey {
-  align-items: center;
-  background: #fff;
-  border: 1px solid var(--assurance-line);
-  border-radius: 4px;
-  display: flex;
-  gap: 0;
-  margin: 0 0 24px;
-  overflow: hidden;
-}
-
-.assurance-journey button {
-  align-items: center;
-  background: transparent;
-  border: 0;
-  border-right: 1px solid var(--assurance-line);
-  color: var(--assurance-muted);
-  cursor: pointer;
-  display: flex;
-  flex: 1;
-  font: inherit;
-  font-size: 12px;
-  font-weight: 600;
-  gap: 9px;
-  justify-content: center;
-  min-height: 48px;
-  padding: 9px 16px;
-  transition: background .15s ease, color .15s ease;
-}
-
-.assurance-journey button:last-child { border-right: 0; }
-.assurance-journey button:hover { background: var(--assurance-soft); color: var(--assurance-ink); }
-.assurance-journey button:focus-visible { outline: 2px solid var(--ib-red); outline-offset: -3px; }
-.assurance-journey button span {
-  align-items: center;
-  background: var(--assurance-soft);
-  border-radius: 50%;
-  display: inline-flex;
-  font-size: 10px;
-  height: 22px;
-  justify-content: center;
-  width: 22px;
-}
-.assurance-journey button.active {
-  background: #fff4f6;
-  color: var(--assurance-ink);
-}
-.assurance-journey button.active span { background: var(--ib-red); color: #fff; }
-/* A scoped demo account whose curated sidebar doesn't include one of these
-   three surfaces would otherwise see a live-looking step that dead-ends
-   outside its own nav — see _gateAssuranceJourneySteps() in portal.js. */
-.assurance-journey button[disabled] { color: var(--assurance-line); cursor: default; }
-.assurance-journey button[disabled]:hover { background: transparent; color: var(--assurance-line); }
-.assurance-journey button[disabled] span { background: var(--gray-bg); color: var(--assurance-line); }
+/* The release assurance journey bar is rendered by QavaUI.renderBreadcrumb
+   (ui-kit.js, 'steps' variant) and styled once, by the .qv-steps rules further
+   down. The two bespoke .assurance-journey blocks that used to live here and
+   near the end of this file had drifted apart and were removed in navigation
+   Stage D; .assurance-journey remains only as a hook class on that <nav>. */
 
 .assurance-page .card {
   border-color: var(--assurance-line);
@@ -496,14 +447,11 @@
 
 @media (max-width: 1060px) {
   .assurance-page { padding-left: 22px; padding-right: 22px; }
-  .assurance-journey button { font-size: 10px; gap: 6px; padding: 8px 6px; }
-  .assurance-journey button span { display: none; }
   .assurance-page .page-title { font-size: 27px; }
 }
 
 @media (max-width: 680px) {
   .assurance-page { padding-left: 14px; padding-right: 14px; }
-  .assurance-journey { position: sticky; top: 0; z-index: 12; }
   .assurance-decision-card { padding: 16px !important; }
   .assurance-next-action { align-items: stretch; flex-direction: column; }
   .assurance-next-actions { flex-direction: column; }
@@ -6591,16 +6539,6 @@ textarea.field-input { border-radius: var(--radius-md); }
   --assurance-canvas: var(--ib-cream);
   --assurance-soft:   var(--gray-bg);
 }
-.assurance-journey {
-  border-color: var(--border);
-  border-radius: var(--radius-card);
-  box-shadow: var(--shadow-sm);
-}
-.assurance-journey button { font-size: 13px; font-weight: 500; }
-.assurance-journey button:hover { background: var(--gray-bg); }
-.assurance-journey button.active { background: var(--ib-red-bg); }
-.assurance-journey button[disabled] { color: #b3aca2; }
-.assurance-journey button[disabled] span { color: #b3aca2; }
 .assurance-next-action { border-radius: var(--radius-card); }
 .assurance-honesty-note, .assurance-blocker-item, .assurance-ok-item { border-radius: 8px; }
 .assurance-honesty-note { background: var(--ib-cream-2); border-color: var(--border); }
@@ -7625,10 +7563,9 @@ input[type="checkbox"], input[type="radio"], input[type="range"], progress { acc
    Stage A of the navigation roadmap. One component, two variants:
    .qv-crumbs  "Automation Studio / Tests" text trail (Studio's .st-crumbs)
    .qv-steps   numbered step bar (the Release assurance journey)
-   A new page adopts it with no CSS of its own. Supersedes, but does not yet
-   delete, the bespoke .assurance-journey blocks above (rollback rule: they go
-   in Stage D once nothing regresses). Values match those blocks' effective
-   cascade, so pages carrying both classes look exactly as before. */
+   A new page adopts it with no CSS of its own. It replaced the bespoke
+   .assurance-journey blocks (removed in Stage D); the values are those blocks'
+   effective cascade, so the journey bar looks exactly as before. */
 .qv-sr-only {
   border: 0; clip: rect(0 0 0 0); height: 1px; margin: -1px;
   overflow: hidden; padding: 0; position: absolute; white-space: nowrap; width: 1px;
@@ -7657,9 +7594,6 @@ input[type="checkbox"], input[type="radio"], input[type="range"], progress { acc
   justify-content: center; min-height: 48px; padding: 9px 16px;
   transition: background .15s ease, color .15s ease;
 }
-/* The bespoke rule above draws every button's right border; inside <li>s the
-   li owns the divider, so the button's own one is switched off. */
-.qv-steps.assurance-journey button { border-right: 0; }
 .qv-steps button:hover { background: var(--gray-bg); color: var(--ib-charcoal); }
 .qv-steps button:focus-visible { outline: 2px solid var(--ib-red); outline-offset: -3px; }
 .qv-steps button span {
@@ -7724,3 +7658,22 @@ body.nav-open .ui-nav-toggle:focus-visible {
 
 /* A11Y-007 — reflow at 320 CSS px (WCAG 1.4.10): the test-generation source toggle wraps */
 .tg-source-toggle { max-width: 100%; flex-wrap: wrap; }
+
+/* Navigation Stage D: one breadcrumb for every portal page that sits under a
+   sidebar page (analysis detail, execution evidence, review results ...).
+   Rendered by portal.js::_renderPageCrumbs through QavaUI.renderBreadcrumb. */
+.qv-page-crumbs { padding: 18px 32px 0; }
+.qv-page-crumbs:empty { display: none; }
+body.studio-fullwidth .qv-page-crumbs { display: none; }
+
+/* Account menu (sidebar): change password, log out of all devices, sign out. */
+.account-menu {
+  background: #fff; border: 1px solid var(--border); border-radius: 8px; box-shadow: var(--shadow-md, 0 8px 24px rgba(47,47,57,.16));
+  min-width: 210px; padding: 6px; position: fixed; z-index: 1200;
+}
+.account-menu button {
+  background: none; border: 0; border-radius: 6px; color: var(--ib-charcoal); cursor: pointer; display: block;
+  font: inherit; font-size: 13px; padding: 8px 10px; text-align: left; width: 100%;
+}
+.account-menu button:hover, .account-menu button:focus-visible { background: var(--gray-bg); outline: none; }
+.account-menu button:focus-visible { box-shadow: inset 0 0 0 2px var(--ib-red); }

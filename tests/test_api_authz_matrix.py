@@ -147,6 +147,11 @@ LLM_ROUTES_OTHER_GATE = {
     ("POST", "/api/agents/mesh/dispatch"): "require_privileged",
     ("POST", "/api/config-platform/projects/{project_id}/design-documents"): "PLAN_CONFIG_CHANGE in _project()",
     ("POST", "/api/config-platform/projects/{project_id}/assistant/chat"): "PLAN_CONFIG_CHANGE in _project()",
+    # VAPT-020: FSCR agent sessions, now inside the cost gate
+    ("POST", "/api/config-platform/projects/{project_id}/snapshots"): "PLAN_CONFIG_CHANGE in _gate()",
+    ("POST", "/api/config-platform/projects/{project_id}/change-requests/{request_id}/prepare"):
+        "APPLY_CONFIG_CHANGE in _gate()",
+    ("POST", "/api/config-platform/projects/{project_id}/connections/{env_id}/preflight"): "require_privileged",
 }
 
 # POST handlers that reach LLM-provider code but are deliberately outside the cost gate.

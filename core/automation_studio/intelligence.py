@@ -517,7 +517,8 @@ _REQ_TOOL = {
 
 
 def extract_requirements_ai(sources: List[dict], llm: Optional[Callable] = None) -> Tuple[List[dict], List[dict], dict]:
-    doc = "\n\n".join(f"<source id=\"{s['id']}\" title=\"{s['title']}\">\n{s['text'][:60000]}\n</source>" for s in sources)
+    from core.automation_studio.discovery import fenced_sources
+    doc = fenced_sources(sources, 60000)
     system = ("You read enterprise business documents (FDD, BRD, SOP, process maps, release notes) for test design. "
               "Report only requirements, business rules, validations, integrations, reports and extensions the "
               "documents actually state, and points the documents leave unclear. Every item must include a quote "
@@ -1091,7 +1092,8 @@ def generate_test_designs_ai(process: dict, requirements: List[dict], sources: L
            "steps": [{"n": i + 1, "text": s["name"], "source_id": (s.get("source_ref") or {}).get("source_id")}
                      for i, s in enumerate(process.get("steps") or [])],
            "requirements": [{"key": r["req_key"], "kind": r["kind"], "text": r["text"]} for r in reqs[:120]]}
-    doc = "\n\n".join(f"<source id=\"{s['id']}\" title=\"{s['title']}\">\n{s['text'][:50000]}\n</source>" for s in sources)
+    from core.automation_studio.discovery import fenced_sources
+    doc = fenced_sources(sources, 50000)
     system = ("You design functional test cases for enterprise applications (Oracle Fusion first). Cover positive, "
               "negative, boundary, validation, exception, integration and end-to-end scenarios that the sources "
               "support. Every step must quote the source exactly. Give an expected result only when the source states "

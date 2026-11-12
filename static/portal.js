@@ -307,9 +307,153 @@ async function authRegister(e) {
   }
 }
 
-function authLogout() {
+// ── Account: change password, log out of all devices ────────────────────────
+// Opened from the sidebar's account button and the Automation Studio user menu.
+// Built on the same markup and classes as ui-kit's dialogs (modal-overlay
+// ui-dialog), so the global focus trap and Escape handling apply.
+function authAccountMenu(btn) {
+  const old = document.getElementById('account-menu');
+  if (old) { old.remove(); if (btn) btn.setAttribute('aria-expanded', 'false'); return; }
+  const m = document.createElement('div');
+  m.className = 'account-menu'; m.id = 'account-menu'; m.setAttribute('role', 'menu'); m.setAttribute('aria-label', 'Account');
+  m.innerHTML = `
+    <button type="button" role="menuitem" onclick="authAccountMenuClose();authAccountOpen()">Change password</button>
+    <button type="button" role="menuitem" onclick="authAccountMenuClose();authLogoutAll()">Log out of all devices</button>
+    <button type="button" role="menuitem" onclick="authAccountMenuClose();authLogout()">Sign out</button>`;
+  document.body.appendChild(m);
+  const r = btn.getBoundingClientRect();
+  m.style.left = Math.max(8, r.left) + 'px';
+  m.style.bottom = (window.innerHeight - r.top + 6) + 'px';
+  btn.setAttribute('aria-expanded', 'true');
+  m._btn = btn;
+  m.querySelector('button').focus();
+  m.addEventListener('keydown', (e) => {
+    const items = Array.from(m.querySelectorAll('button'));
+    const i = items.indexOf(document.activeElement);
+    if (e.key === 'Escape') { e.stopPropagation(); authAccountMenuClose(true); }
+    else if (e.key === 'ArrowDown') { e.preventDefault(); items[(i + 1) % items.length].focus(); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); items[(i - 1 + items.length) % items.length].focus(); }
+  });
+  setTimeout(() => document.addEventListener('mousedown', function off(e) {
+    if (!m.contains(e.target) && e.target !== btn && !btn.contains(e.target)) authAccountMenuClose();
+    document.removeEventListener('mousedown', off);
+  }), 0);
+}
+function authAccountMenuClose(refocus) {
+  const m = document.getElementById('account-menu');
+  if (!m) return;
+  const btn = m._btn;
+  m.remove();
+  if (btn) { btn.setAttribute('aria-expanded', 'false'); if (refocus) btn.focus(); }
+}
+function authAccountOpen() {
+  authAccountClose();
+  const overlay = document.createElement('div');
+  overlay.className = 'modal-overlay ui-dialog';
+  overlay.id = 'account-dialog';
+  overlay.setAttribute('role', 'dialog');
+  overlay.setAttribute('aria-modal', 'true');
+  overlay.setAttribute('aria-labelledby', 'account-dialog-title');
+  overlay.innerHTML = `
+    <div class="modal-box ui-dialog-box">
+      <div class="modal-header"><div class="modal-title" id="account-dialog-title">Change password</div></div>
+      <form id="account-password-form" autocomplete="on" novalidate>
+        <div class="modal-body">
+          <label class="field-label" for="account-current-password">Current password</label>
+          <input class="field-input" type="password" id="account-current-password" autocomplete="current-password" required data-autofocus>
+          <label class="field-label" for="account-new-password" style="margin-top:12px">New password</label>
+          <input class="field-input" type="password" id="account-new-password" autocomplete="new-password" minlength="12" required aria-describedby="account-password-hint">
+          <div id="account-password-hint" style="font-size:12px;color:var(--ib-text-2);margin-top:4px">12 or more characters.</div>
+          <label class="field-label" for="account-confirm-password" style="margin-top:12px">Confirm new password</label>
+          <input class="field-input" type="password" id="account-confirm-password" autocomplete="new-password" minlength="12" required>
+          <div class="field-error hidden" id="account-password-error" role="alert" style="margin-top:10px"></div>
+          <p style="font-size:12px;color:var(--ib-text-2);margin:12px 0 0">Changing your password signs out your other sessions.</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-outline" onclick="authAccountClose()">Cancel</button>
+          <button type="submit" class="btn-primary" id="account-password-submit">Change password</button>
+        </div>
+      </form>
+    </div>`;
+  overlay.addEventListener('mousedown', (e) => { if (e.target === overlay) authAccountClose(); });
+  overlay.addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.stopPropagation(); authAccountClose(); } });
+  overlay.querySelector('form').addEventListener('submit', authChangePassword);
+  overlay._opener = document.activeElement;
+  document.body.appendChild(overlay);
+  const first = document.getElementById('account-current-password');
+  if (first) first.focus();
+}
+function authAccountClose() {
+  const d = document.getElementById('account-dialog');
+  if (!d) return;
+  const opener = d._opener;
+  d.remove();
+  if (opener && document.body.contains(opener)) { try { opener.focus(); } catch (_) { /* ignore */ } }
+}
+async function authChangePassword(e) {
+  if (e) e.preventDefault();
+  const cur = document.getElementById('account-current-password');
+  const next = document.getElementById('account-new-password');
+  const again = document.getElementById('account-confirm-password');
+  const errEl = document.getElementById('account-password-error');
+  const btn = document.getElementById('account-password-submit');
+  if (!cur || !next || !again) return;
+  const fail = (msg, field) => { errEl.textContent = msg; errEl.classList.remove('hidden'); if (field) field.focus(); };
+  errEl.classList.add('hidden');
+  if (!cur.value) return fail('Enter your current password.', cur);
+  if (next.value.length < 12) return fail('The new password must be 12 or more characters.', next);
+  if (next.value !== again.value) return fail('The new password and its confirmation do not match.', again);
+  if (next.value === cur.value) return fail('Choose a new password that is different from the current one.', next);
+  btn.disabled = true;
+  try {
+    const res = await fetch('/auth/change-password', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${_authToken}` },
+      body: JSON.stringify({ current_password: cur.value, new_password: next.value }),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      // 401 wrong current password, 422 policy, 423 locked: the server's own wording.
+      fail(QavaUI.detailToText(data.detail) || 'The password could not be changed. Please try again.', res.status === 401 ? cur : next);
+      return;
+    }
+    // Same as sign-in: the new token replaces this session's token.
+    if (data.access_token) _setToken(data.access_token);
+    authAccountClose();
+    showToast('Password changed. Other sessions were signed out.', 'success');
+  } catch (err) {
+    fail(QavaUI.friendlyError(err, 'The password could not be changed. Please try again.'));
+  } finally {
+    btn.disabled = false;
+  }
+}
+async function authLogoutAll() {
+  const ok = await uiConfirm({
+    title: 'Log out of all devices?',
+    message: 'This signs you out everywhere, including this browser. You will need to sign in again.',
+    confirmLabel: 'Log out of all devices', cancelLabel: 'Cancel', danger: true,
+  });
+  if (!ok) return;
+  try {
+    const res = await fetch('/auth/logout-all', { method: 'POST', headers: { 'Authorization': `Bearer ${_authToken}` } });
+    if (!res.ok && res.status !== 401) {
+      const data = await res.json().catch(() => ({}));
+      showToast(QavaUI.detailToText(data.detail) || 'Could not log out of all devices. Please try again.', 'error');
+      return;
+    }
+  } catch (err) {
+    showToast(QavaUI.friendlyError(err, 'Could not log out of all devices. Please try again.'), 'error');
+    return;
+  }
+  authAccountClose();
+  authLogout({ skipServer: true });
+}
+
+function authLogout(opts) {
+  _webhookForget();   // VAPT-035: before the user id is forgotten
   // Revoke the token server-side (fire-and-forget) before forgetting it.
-  if (_authToken) {
+  // (skipServer: the caller already revoked every session, see authLogoutAll.)
+  if (_authToken && !(opts && opts.skipServer)) {
     fetch('/auth/logout', { method: 'POST', headers: { 'Authorization': `Bearer ${_authToken}` } }).catch(() => {});
   }
   _setToken(null);
@@ -332,6 +476,7 @@ function authLogout() {
 
 function _onAuthSuccess(user, savedProviders) {
   _currentUserId = user.id;
+  _webhookRestore();
   QavaUI.invalidateCache(); // a different account must never see the previous one's cached lists
   // authLogout() doesn't reload the page, so a second account signing in in
   // the same tab must not inherit the first account's cached project list —
@@ -417,7 +562,7 @@ function _hasApproveAutomationRole() {
 const _ASSURANCE_JOURNEY_STEPS = [
   { page: 'platform-intel', label: 'Release decision', onclick: "navigateTo('platform-intel');platformIntelInit()" },
   { page: 'taxonomy-coverage', label: 'Business process coverage', onclick: "navigateTo('taxonomy-coverage');platformTaxonomyCoverageInit()" },
-  { page: 'automation', label: 'Automation operations', onclick: "navigateTo('automation');automationInit()" },
+  { page: 'automation', label: 'Coverage and comparison', onclick: "navigateTo('automation');automationInit()" },
 ];
 const _ASSURANCE_JOURNEY_GATED_REASON = 'Not part of this account\'s current toolkit';
 
@@ -778,7 +923,7 @@ const _PAGE_INIT_FN = {
   projects: 'pdInit', 'feature-adoption': 'faInit', 'release-explorer': 'rxInit', 'config-review': 'crvInit',
   automation: 'automationInit', 'platform-intel': 'platformIntelInit',
   'taxonomy-coverage': 'platformTaxonomyCoverageInit', 'test-chat': 'testChatInit',
-  est: 'estInit', 'automation-pricing': 'apInit', 'flow-builder': 'fbInit', 'automation-studio': 'stInit',
+  est: 'estInit', 'automation-pricing': 'apInit', 'automation-studio': 'stInit',
   copilot: 'copilotInit', 'copilot-admin': 'copilotAdminInit',
   'platform-kg': 'platformKgInit', 'platform-dash': 'platformDashInit',
   'platform-review': 'platformReviewInit', 'platform-mesh': 'platformMeshInit',
@@ -825,14 +970,63 @@ function _buildAppPath() {
     path += '/' + _currentAutomationTab; // automation tab ids are already full words
   } else if (_currentPage === 'projects' && window._pdCurrentProjectId) {
     path += '/' + window._pdCurrentProjectId + '/' + _projectTabToUrlSegment(_currentProjectTab);
+  } else if (_currentPage === 'automation-studio' && typeof stRoutePath === 'function') {
+    // Studio owns its own sub-path (area, and an integer record id): it reports
+    // it here and never builds a URL anywhere else (navigation doc 08 §0.2).
+    const sub = stRoutePath();
+    if (sub) path += '/' + sub;
   }
   return path;
 }
 
-function _syncUrl() {
+// Every history entry this router writes carries an increasing sequence number,
+// so a "Back to ..." control can tell whether its origin is the entry directly
+// beneath the current one (then it uses history.back(), keeping the browser
+// stack and the in-app trail in step) or somewhere else (then it pushes).
+let _routeSeq = (history.state && Number.isInteger(history.state.seq)) ? history.state.seq : 0;
+function _routeSeqNow() { return (history.state && Number.isInteger(history.state.seq)) ? history.state.seq : null; }
+// The next entry sits directly above the one being left (not above the highest
+// number ever issued: after Back, a new push replaces the forward entries).
+function _routeSeqNext() { const cur = _routeSeqNow(); _routeSeq = (cur == null ? _routeSeq : cur) + 1; return _routeSeq; }
+
+/** Reflects the current page in the address bar. {replace:true} corrects the
+ *  current entry (a bad or legacy path, a deleted record) instead of adding one. */
+function _syncUrl(opts) {
   if (_routingSilent) return;
   const path = _buildAppPath();
-  if (path !== location.pathname) history.pushState(null, '', path);
+  if (path === location.pathname) return;
+  if (opts && opts.replace) history.replaceState({ seq: _routeSeqNow() == null ? _routeSeq : _routeSeqNow() }, '', path);
+  else history.pushState({ seq: _routeSeqNext() }, '', path);
+}
+
+// Unsaved editor state (today: Automation Studio's Flow Builder). Kept apart
+// from _pageHasRunningJob on purpose: a running job blocks leaving, unsaved
+// edits ask first.
+function _pageHasUnsavedChanges(page) {
+  return page === 'automation-studio' && typeof stHasUnsavedChanges === 'function' && stHasUnsavedChanges();
+}
+function _confirmLeaveUnsaved(page) {
+  return (page === 'automation-studio' && typeof stConfirmLeave === 'function') ? stConfirmLeave() : Promise.resolve(true);
+}
+
+// Legacy entry points that now resolve somewhere else. The address bar is
+// corrected with a replace, so Back never returns to the alias.
+function _legacyRedirect(route) {
+  if (!route) return route;
+  // flow-builder  -> Automation Studio, Test Discovery (scenario library tab).
+  //                  (Flow Builder page deleted 2026-11-12)
+  if (route.page === 'flow-builder') {
+    return { page: 'automation-studio', rest: ['discovery'], replaced: true };
+  }
+  if (route.page === 'test-mgmt' || route.page === 'run-history') {
+    return { page: 'projects', rest: [], replaced: true };
+  }
+  // The Test Repository tab of the release coverage page was a duplicate of
+  // Automation Studio's Test Repository and is gone: an old link to it lands there.
+  if (route.page === 'automation' && route.rest[0] === 'repository') {
+    return { page: 'automation-studio', rest: ['tests'], replaced: true };
+  }
+  return route;
 }
 
 function _routeFromPath(pathname) {
@@ -844,6 +1038,7 @@ function _routeFromPath(pathname) {
 /** Replays a /app/<page>[/...] URL into the app without re-pushing history. */
 function _applyRoute(route, { isPopstate } = {}) {
   if (!route) return;
+  route = _legacyRedirect(route);
   const pageEl = document.getElementById('page-' + route.page);
   if (!pageEl) return; // unknown page id — leave whatever is currently shown
 
@@ -858,12 +1053,18 @@ function _applyRoute(route, { isPopstate } = {}) {
     // navigation already happened in the browser itself — put the URL back
     // rather than silently leaving it out of sync with what's on screen.
     // (The sidebar's own warn-before-leaving modal still works normally.)
-    history.pushState(null, '', _buildAppPath());
+    history.pushState({ seq: _routeSeqNext() }, '', _buildAppPath());
     return;
   }
 
   _routingSilent = true;
   _doNavigate(route.page);
+  if (route.replaced) {
+    // Legacy alias: show the real destination's address without adding an entry.
+    _routingSilent = false;
+    _syncUrl({ replace: true });
+    _routingSilent = true;
+  }
   const projectId = route.page === 'projects' ? parseInt(route.rest[0], 10) : NaN;
   let initResult;
   if (route.page === 'projects' && !isNaN(projectId) && typeof pdOpenDetail === 'function') {
@@ -884,6 +1085,11 @@ function _applyRoute(route, { isPopstate } = {}) {
     initResult = pdInit(true, true).then(() =>
       pdOpenDetail(projectId, route.rest[1] ? _urlSegmentToProjectTab(route.rest[1]) : 'health')
     );
+  } else if (route.page === 'automation-studio' && typeof stRouteApply === 'function') {
+    // Studio replays its own sub-path (area / record id). It corrects a bad
+    // path itself, with a replace, once it knows what the record is.
+    _routingSilent = false;
+    initResult = stRouteApply(route.rest, { isPopstate: !!isPopstate });
   } else {
     const initFn = _PAGE_INIT_FN[route.page];
     initResult = (typeof window[initFn] === 'function') ? window[initFn]() : null;
@@ -894,7 +1100,7 @@ function _applyRoute(route, { isPopstate } = {}) {
     // call was firing while _routingSilent was still true and silently
     // dropping the URL update.
     _routingSilent = false;
-    if (route.page === 'automation' && route.rest[0]) {
+    if (route.page === 'automation' && AUTOMATION_TABS.includes(route.rest[0])) {
       automationTabSelect(route.rest[0]);
     }
   }).catch(e => console.error('[routing] failed to apply route', route, e))
@@ -902,11 +1108,33 @@ function _applyRoute(route, { isPopstate } = {}) {
 }
 
 window.addEventListener('popstate', () => {
-  _applyRoute(_routeFromPath(location.pathname), { isPopstate: true });
+  const route = _routeFromPath(location.pathname);
+  // Unsaved edits: the browser has already moved the address. Ask first; on
+  // "Stay" put the address back (same correction as a running job), on "Leave"
+  // replay the route.
+  if (_pageHasUnsavedChanges(_currentPage) && location.pathname !== _buildAppPath()) {
+    _confirmLeaveUnsaved(_currentPage).then((leave) => {
+      if (leave) _applyRoute(route, { isPopstate: true });
+      else history.pushState({ seq: _routeSeqNext() }, '', _buildAppPath());
+    });
+    return;
+  }
+  _applyRoute(route, { isPopstate: true });
 });
 
 function navigateTo(page) {
+  if (page === 'flow-builder' && !_legacyFlowBuilderAllowed) {
+    // Retired entry point: the scenario-to-flow work now starts in Automation
+    // Studio's Test Discovery. See legacyFlowBuilderOpen() for the fallback.
+    if (typeof stOpen === 'function') stOpen('discovery', 'scenarios');
+    return;
+  }
   if (page === _currentPage) return; // already here
+
+  if (_pageHasUnsavedChanges(_currentPage)) {
+    _confirmLeaveUnsaved(_currentPage).then((leave) => { if (leave) _doNavigate(page); });
+    return;
+  }
 
   // If current page has a running job, show warning before leaving
   if (_pageHasRunningJob(_currentPage)) {
@@ -956,10 +1184,48 @@ function navigateBack() {
   navigateTo(target);
 }
 
+// Pages that are not in the sidebar belong to one that is. The parent keeps
+// its sidebar highlight while the child is open (whatever way the child was
+// reached: a row click, the command palette, a deep link), and the child gets
+// a "Parent / This page" breadcrumb from the shared component.
+const _PAGE_NAV_PARENT = {
+  'impact-detail': 'impact',
+  'regression-suite-review': 'impact',
+  'automation-run-detail': 'automation',
+  'config-results': 'config',
+  'release-cycle': 'projects',
+};
+function _pageLabel(page) {
+  const meta = (typeof PRODUCT_PAGE_META !== 'undefined' && PRODUCT_PAGE_META[page]) || null;
+  return meta ? meta[1] : '';
+}
+function _pageCrumbGo(page) {
+  navigateTo(page);
+  const init = _PAGE_INIT_FN[page];
+  if (init && typeof window[init] === 'function') window[init]();
+}
+function _renderPageCrumbs(page) {
+  const mount = document.getElementById('qv-page-crumbs');
+  if (!mount) return;
+  const parent = _PAGE_NAV_PARENT[page];
+  const parentNav = parent ? document.querySelector(`.nav-item[data-page="${parent}"]`) : null;
+  if (!parent || !window.QavaUI || !QavaUI.renderBreadcrumb || !_pageLabel(page) || !_pageLabel(parent)) { mount.innerHTML = ''; return; }
+  // Gate, don't hide: a parent this account cannot open is shown but inert.
+  const gated = !parentNav || parentNav.classList.contains('hidden');
+  mount.innerHTML = QavaUI.renderBreadcrumb([
+    gated ? { label: _pageLabel(parent), disabled: true, disabledReason: _ASSURANCE_JOURNEY_GATED_REASON }
+          : { label: _pageLabel(parent), onclick: `_pageCrumbGo(${jsArg(parent)});return false` },
+    { label: _pageLabel(page) },
+  ], { id: 'qv-page-crumbs-nav', ariaLabel: 'Breadcrumb' });
+}
+
 function _pdUpdateGlobalBackBar(page) {
   const bar = document.getElementById('pd-global-back-bar');
   if (!bar) return;
-  bar.classList.toggle('hidden', _PD_PAGES_WITHOUT_GLOBAL_BACK.has(page) || !_pdNavStack.length);
+  // A Studio record view (open test, run, training guide) renders its own
+  // "Back to ..." control: never two back controls on screen.
+  const studioRecord = page === 'automation-studio' && typeof stIsRecordView === 'function' && stIsRecordView();
+  bar.classList.toggle('hidden', _PD_PAGES_WITHOUT_GLOBAL_BACK.has(page) || !_pdNavStack.length || studioRecord);
 }
 
 function navWarnStay() {
@@ -1002,6 +1268,7 @@ function _doNavigate(page) {
   }
   _pdNavigatingBack = false;
   _pdForceStackPush = false;
+  if (page !== 'flow-builder') _legacyFlowBuilderAllowed = false;
 
   document.querySelectorAll('.page').forEach(p => p.classList.add('hidden'));
   document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
@@ -1009,8 +1276,11 @@ function _doNavigate(page) {
   const pageEl = document.getElementById('page-' + page);
   if (pageEl) pageEl.classList.remove('hidden');
 
-  const navEl = document.querySelector(`.nav-item[data-page="${page}"]`);
-  if (navEl) navEl.classList.add('active');
+  document.querySelectorAll('.nav-item[aria-current]').forEach(n => n.removeAttribute('aria-current'));
+  const navEl = document.querySelector(`.nav-item[data-page="${page}"]`)
+    || (_PAGE_NAV_PARENT[page] ? document.querySelector(`.nav-item[data-page="${_PAGE_NAV_PARENT[page]}"]`) : null);
+  if (navEl) { navEl.classList.add('active'); navEl.setAttribute('aria-current', 'page'); }
+  _renderPageCrumbs(page);
 
   // Automation Studio renders its own full-height left-hand nav rail
   // (static/pages/studio.js's .st-rail) right next to the global sidebar —
@@ -4975,19 +5245,37 @@ async function batchDownload() {
 // ── Notify Webhook — localStorage persistence ─────────────────────
 // ═══════════════════════════════════════════════════════════════════
 
+// VAPT-035: the remembered webhook is kept per signed-in user and removed at
+// sign-out, so on a shared browser the next person's job notices never go to
+// the previous person's webhook. The old un-scoped key is deleted on sight.
+const _WEBHOOK_KEY_PREFIX = 'notify_webhook.u';
+function _webhookKey() { return _currentUserId != null ? _WEBHOOK_KEY_PREFIX + _currentUserId : null; }
+function _webhookFields() { return ['tg-webhook', 'ia-webhook'].map(id => document.getElementById(id)).filter(Boolean); }
+function _webhookRestore() {
+  let saved = '';
+  try {
+    localStorage.removeItem('notify_webhook');
+    const key = _webhookKey();
+    saved = (key && localStorage.getItem(key)) || '';
+  } catch (_) { /* storage blocked */ }
+  _webhookFields().forEach(el => { el.value = saved; });
+}
+function _webhookForget() {
+  try {
+    localStorage.removeItem('notify_webhook');
+    const key = _webhookKey();
+    if (key) localStorage.removeItem(key);
+  } catch (_) { /* storage blocked */ }
+  _webhookFields().forEach(el => { el.value = ''; });
+}
 document.addEventListener('DOMContentLoaded', () => {
-  const saved = localStorage.getItem('notify_webhook');
-  if (saved) {
-    const tgEl = document.getElementById('tg-webhook');
-    const iaEl = document.getElementById('ia-webhook');
-    if (tgEl) tgEl.value = saved;
-    if (iaEl) iaEl.value = saved;
-  }
-  const _saveWebhook = _debounce(val => localStorage.setItem('notify_webhook', val), 500);
-  ['tg-webhook', 'ia-webhook'].forEach(id => {
-    const el = document.getElementById(id);
-    if (el) el.addEventListener('input', () => _saveWebhook(el.value));
-  });
+  try { localStorage.removeItem('notify_webhook'); } catch (_) { /* storage blocked */ }
+  const _saveWebhook = _debounce(val => {
+    const key = _webhookKey();
+    if (!key) return;
+    try { if (val) localStorage.setItem(key, val); else localStorage.removeItem(key); } catch (_) { /* storage blocked */ }
+  }, 500);
+  _webhookFields().forEach(el => el.addEventListener('input', () => _saveWebhook(el.value)));
 });
 
 // ═══════════════════════════════════════════════════════════════════════
@@ -5875,8 +6163,8 @@ async function _crLoadSuggestedSuite() {
     if (triggerBox) {
       const count = (_crResult && (_crResult.test_cases_count || (_crResult.test_cases || []).length)) || 0;
       document.getElementById('cr-trigger-suite-desc').textContent = count
-        ? `${count} test${count === 1 ? '' : 's'} generated from this review ${count === 1 ? 'has' : 'have'} not been executed. Create a regression suite for this project from an Impact Analysis result, then run it from Automation Operations to get real results.`
-        : 'Nothing has been executed. Create a regression suite for this project, then run it from Automation Operations.';
+        ? `${count} test${count === 1 ? '' : 's'} generated from this review ${count === 1 ? 'has' : 'have'} not been executed. Create a regression suite for this project from an Impact Analysis result, then run it from Release coverage and comparison to get real results.`
+        : 'Nothing has been executed. Create a regression suite for this project, then run it from Release coverage and comparison.';
       triggerBox.classList.remove('hidden');
     }
   }
@@ -7248,7 +7536,7 @@ function _cpAppendAssistantMsg(text, sources, messageId, meta, suggestions) {
   // Sources
   const srcCount = sources?.length || 0;
   const srcLink  = srcCount
-    ? `<span class="cp-sources-link" onclick="document.getElementById('${msgId}-src').style.display=document.getElementById('${msgId}-src').style.display==='none'?'block':'none'">${srcCount} source${srcCount > 1 ? 's' : ''}</span>`
+    ? `<span class="cp-sources-link" onclick="var s=document.getElementById(${jsArg(msgId + '-src')});s.style.display=s.style.display==='none'?'block':'none'">${srcCount} source${srcCount > 1 ? 's' : ''}</span>`
     : '';
   const srcPanel = srcCount ? `
     <div id="${msgId}-src" class="cp-sources-panel" style="display:none">
@@ -8147,7 +8435,10 @@ async function automationInit() {
   // Projects or the top-bar switcher), else the account's only project. Every
   // account gets real data when a project resolves; with none the page falls
   // back to the labelled sample data below, never to unlabelled placeholders.
-  const workingProjectId = window._pdCurrentProjectId ? Number(window._pdCurrentProjectId) : null;
+  // The topbar project switcher is the one project context (navigation doc 07);
+  // the project opened in the Projects workspace is the fallback.
+  const ctxProjectId = (window.QavaProjectContext && typeof QavaProjectContext.get === 'function') ? QavaProjectContext.get() : null;
+  const workingProjectId = ctxProjectId || (window._pdCurrentProjectId ? Number(window._pdCurrentProjectId) : null);
   if (workingProjectId && workingProjectId !== window._automationProjectId) {
     window._automationProjectId = workingProjectId;
     _automationData = AutomationDataProvider; // rebuilt from this project's data just below
@@ -8660,7 +8951,7 @@ function _automationRenderSuitesList() {
   suites.forEach(s => { _automationSuitesById[s.id] = s; });
   const el = document.getElementById('automation-suites-list');
   if (!suites.length) {
-    el.innerHTML = '<div style="color:var(--ib-text-2);font-size:13px">No automation suites yet. Create a regression suite from an Impact Analysis result (Release Intelligence), then run it from here.</div>';
+    el.innerHTML = '<div style="color:var(--ib-text-2);font-size:13px">No automation suites yet. Build and run suites in <a href="#" onclick="automationOpenStudio(\'suites\');return false">Automation Studio</a>, or create a regression suite from an Impact Analysis result.</div>';
     return;
   }
   const groups = new Map();
@@ -8680,7 +8971,7 @@ function _automationRenderSuitesList() {
         <div>${nameHtml} ${_automationEvidenceBadge(s.execution_evidence)}</div>
         <div style="font-size:12px;color:var(--ib-text-2)">${s.test_count} test${s.test_count === 1 ? '' : 's'} &middot; ${escapeHtml(lastResult)}</div>
       </div>
-      <button class="btn-primary" style="flex-shrink:0" onclick="_automationRunSuiteReal(${jsArg(s.id)})">Run Suite</button>
+      <button class="btn-outline" style="flex-shrink:0" onclick="automationInspectorOpen(_automationSuitesById[${Number(s.id)}])">Suite details</button>
     </div>`;
   };
   if (groups.size <= 1) {
@@ -8883,14 +9174,45 @@ function _automationRenderInspectorActions() {
   const el = document.getElementById('automation-inspector-panel-actions');
   const s = _automationInspectorSuite;
   if (!el || !s) return;
+  // Suites are built and run in Automation Studio now. A suite listed here was
+  // created through the earlier pipeline and is not in the Studio, so its run
+  // control stays, clearly labelled, until those suites are migrated or retired
+  // (navigation roadmap Stage C: nothing is removed before a replacement exists).
   el.innerHTML = `
-    <button class="btn-primary" onclick="automationInspectorClose();_automationRunSuiteReal(${jsArg(s.id)})">&#9654; Run this suite</button>
+    <button class="btn-primary" onclick="automationInspectorClose();automationOpenStudio('suites')">Open test suites in Automation Studio</button>
+    <p style="font-size:13px;color:var(--ib-text-2);margin:10px 0 14px">New suites are created, scheduled and run in Automation Studio, and their runs appear in its Execution Centre.</p>
+    <div class="assurance-honesty-note">
+      <strong>Earlier pipeline (fallback).</strong> This suite was created before Automation Studio and is not part of it,
+      so it still runs here. Its results appear in the execution history on this page.
+      <div style="margin-top:10px"><button class="btn-outline" onclick="automationInspectorClose();_automationRunSuiteReal(${jsArg(s.id)})">Run with the earlier pipeline</button></div>
+    </div>
     <div class="assurance-honesty-note" style="margin-top:14px">
       <strong>Not available yet.</strong> Suite-level approval and unresolved-locator/mapping-gap
-      resolution have no governed workflow in this portal today — showing either here would imply
-      an action that doesn't actually do anything. Flow-level approval exists separately in
-      <a href="#" onclick="navigateTo('flow-builder');fbInit();automationInspectorClose();return false">Flow Builder</a>.
+      resolution have no governed workflow in this portal today. Test-level review and approval is in
+      <a href="#" onclick="automationInspectorClose();automationOpenStudio('tests');return false">Automation Studio's Test Repository</a>.
     </div>`;
+}
+
+// One way from this page into Automation Studio, carrying where the user came
+// from so the Back bar returns here.
+function automationOpenStudio(area, arg) {
+  if (typeof stOpen !== 'function') return;
+  stOpen(area, arg, { page: 'automation', label: 'Release coverage and comparison' });
+}
+// A failed or impacted test row: open the execution record for its release
+// when this page has one, else look the test up in the Test Repository.
+function automationImpactedOpen(testId, release) {
+  const runs = _automationExtraRuns.concat(_automationData.getRecentRuns());
+  const run = runs.find(r => r.release === release && Number(r.failed) > 0) || runs.find(r => r.release === release);
+  if (run) { automationRunDetailOpen(run.run_id); return; }
+  automationImpactedFindTest(testId);
+}
+function automationImpactedFindTest(testId) {
+  if (typeof stOpenRepositorySearch === 'function') stOpenRepositorySearch(String(testId || ''), { page: 'automation', label: 'Release coverage and comparison' });
+}
+function _pageReachable(page) {
+  const nav = document.querySelector(`.nav-item[data-page="${page}"]`);
+  return !!nav && !nav.classList.contains('hidden');
 }
 
 const _EVIDENCE_STATE_LABELS = {
@@ -9021,7 +9343,9 @@ function _automationStatusBadgeClass(status) {
   return 'not-exec';
 }
 
-const AUTOMATION_TABS = ['coverage', 'repository', 'comparison', 'impacted'];
+// 'repository' was removed with the duplicate Test Repository tab (navigation
+// roadmap Stage C); /app/automation/repository redirects to Automation Studio.
+const AUTOMATION_TABS = ['coverage', 'comparison', 'impacted'];
 
 function automationTabSelect(tab) {
   AUTOMATION_TABS.forEach(t => {
@@ -9204,12 +9528,20 @@ function _automationRenderImpacted() {
   if (!el) return;
   const rows = _automationData.getImpactedTests();
   if (!rows.length) {
-    el.innerHTML = '<tr><td colspan="8" style="color:var(--ib-text-2);padding:14px">No impacted tests are listed here. Release-impacted tests for a project are on the Release Assurance page.</td></tr>';
+    // The pointer is a real link when this account can open that page.
+    const where = _pageReachable('impact')
+      ? '<a href="#" onclick="navigateTo(\'impact\');return false">Oracle Release Analysis (release assurance)</a>'
+      : 'the release assurance view';
+    el.innerHTML = `<tr><td colspan="8" style="color:var(--ib-text-2);padding:14px">No impacted tests are listed here. Release-impacted tests for a project are on ${where}.</td></tr>`;
     return;
   }
+  // Same pattern as the execution history rows on this page: the whole row
+  // opens the execution record; the test id looks the test up in Automation Studio.
   el.innerHTML = rows.map(t => `
-    <tr>
-      <td>${_esc(t.test_id)}</td>
+    <tr style="cursor:pointer" tabindex="0" title="Open the execution record for this release"
+        onclick="automationImpactedOpen(${jsArg(t.test_id)}, ${jsArg(t.release)})"
+        onkeydown="if(event.key==='Enter'&&event.target===this)this.click()">
+      <td><a href="#" title="Find this test in Automation Studio" onclick="event.stopPropagation();automationImpactedFindTest(${jsArg(t.test_id)});return false">${_esc(t.test_id)}</a></td>
       <td>${_esc(t.name)}</td>
       <td>${_esc(t.module)}</td>
       <td>${_esc(t.release)}</td>
@@ -9219,6 +9551,7 @@ function _automationRenderImpacted() {
       <td>${_esc(t.action)}</td>
     </tr>`).join('');
 }
+
 
 function _automationRenderRuns() {
   const el = document.getElementById('automation-runs-tbody');
@@ -9603,7 +9936,7 @@ function _iaRenderCycleStages(d) {
   const OPEN_RUNS = `pdGotoAutomation()`;
   const reasons = [];
   reasons.push(ia.available
-    ? { bad: iaBad, text: `${plural(n, 'module')} impacted, ${(risk || 'unrated').toLowerCase()} overall risk`, go: jobId ? `iaDetailInit('${jobId}')` : '' }
+    ? { bad: iaBad, text: `${plural(n, 'module')} impacted, ${(risk || 'unrated').toLowerCase()} overall risk`, go: jobId ? `iaDetailInit(${jsArg(jobId)})` : '' }
     : { bad: null, text: 'Impact analysis not run yet' });
   reasons.push(cr.available
     ? { bad: crBad, text: crOpen ? `${plural(crOpen, 'high-risk configuration decision')} still open` : 'No open high-risk configuration decisions', go: OPEN_CONFIG }
@@ -9643,7 +9976,7 @@ function _iaRenderCycleStages(d) {
       sub: ia.available
         ? `${plural(n, 'module')} impacted${ia.regression_areas_count ? ` · ${ia.regression_areas_count} regression areas` : ''}`
         : 'Run an impact analysis to see how this release lands',
-      onClick: jobId ? `iaDetailInit('${jobId}')` : SCROLL_QUICKSTART,
+      onClick: jobId ? `iaDetailInit(${jsArg(jobId)})` : SCROLL_QUICKSTART,
     }),
     _pdKpiCard({
       tone: latest ? (runBad ? (latest.pass_rate_pct >= 90 ? 'amber' : 'red') : (latest.blocked ? 'amber' : 'green')) : 'neutral', icon: RA_I.play, label: 'Last run result',
@@ -9669,7 +10002,7 @@ function _iaRenderCycleStages(d) {
         : 'Shown once an impact analysis has run',
       // The count comes from the linked analysis, so the click opens that
       // analysis's opt-in list. What's New is Oracle's catalogue, a different list.
-      onClick: jobId ? `iaDetailInit('${jobId}',{tab:'optin'})` : `whatsNewOpen(${jsArg(release)})`,
+      onClick: jobId ? `iaDetailInit(${jsArg(jobId)},{tab:'optin'})` : `whatsNewOpen(${jsArg(release)})`,
     }),
   ].join('');
 
@@ -10451,6 +10784,25 @@ async function _taxCovStartJob(btn) {
   }
 }
 
+// What to do next with a finished coverage job: review what was queued, and
+// turn the scenarios into automated tests. Only links this account can open.
+function _taxCovHandoffHtml(job) {
+  const links = [];
+  if (job && job.stats && job.stats.review_queued && _pageReachable('platform-review')) {
+    links.push('<a href="#" onclick="_pdForceStackPush=true;navigateTo(\'platform-review\');platformReviewInit();return false">Review queued items</a>');
+  }
+  if (_pageReachable('automation-studio') && typeof stOpen === 'function') {
+    links.push('<a href="#" onclick="taxCovOpenStudio();return false">Build automated tests in Automation Studio</a>');
+  }
+  if (_pageReachable('history')) {
+    links.push('<a href="#" onclick="_pdForceStackPush=true;navigateTo(\'history\');return false">Open in job history</a>');
+  }
+  return links.length ? `<div class="taxcov-next" style="margin-top:4px;font-size:11.5px">Next: ${links.join(' &middot; ')}</div>` : '';
+}
+function taxCovOpenStudio() {
+  stOpen('discovery', 'scenarios', { page: 'taxonomy-coverage', label: 'Business process coverage' });
+}
+
 async function _taxCovPollJob(jobId, statusEl, siblingBtns) {
   try {
     const res = await _apiFetch(`/status/${jobId}`);
@@ -10463,7 +10815,8 @@ async function _taxCovPollJob(jobId, statusEl, siblingBtns) {
         ? ` — ${job.stats.review_queued} queued for SME review` : '';
       if (statusEl) {
         statusEl.innerHTML = `&#10003; ${n} generated${reviewNote} &middot; ` +
-          `<a href="#" data-dl="/download/${jobId}?format=excel" class="dl-link" style="font-size:11px" title="Download Excel" aria-label="Download Excel">&#128229;</a>`;
+          `<a href="#" data-dl="/download/${jobId}?format=excel" class="dl-link" style="font-size:11px" title="Download Excel" aria-label="Download Excel">&#128229;</a>` +
+          _taxCovHandoffHtml(job);
       }
       siblingBtns.forEach(b => b.disabled = false);
       return;
@@ -10607,8 +10960,8 @@ async function platformKgRefresh() {
           return `<div style="display:flex;flex-direction:column;gap:2px;padding:6px 10px;
               border:1px solid ${color}44;border-radius:4px;cursor:pointer;min-width:100px;
               background:${color}08;transition:background 0.15s"
-            onmouseover="this.style.background='${color}18'"
-            onmouseout="this.style.background='${color}08'"
+            onmouseover="this.style.background=${jsArg(color + '18')}"
+            onmouseout="this.style.background=${jsArg(color + '08')}"
             onclick="kgFilterByPillar(this,${jsArg(p)})">
             <div style="display:flex;align-items:center;gap:5px">
               <span style="width:8px;height:8px;border-radius:2px;background:${color};flex-shrink:0"></span>
@@ -11236,7 +11589,7 @@ function _pdSuiteTable(suites) {
         <div class="pd-dc-title">Automation Suites</div>
         <div class="pd-dc-subtitle">${suites.length} suite${suites.length === 1 ? '' : 's'} configured · ${executed.length} with a recorded run</div>
       </div>
-      <button class="btn-outline pd-suite-link" onclick="pdGotoAutomation()">Open Automation Operations &rarr;</button>
+      <button class="btn-outline pd-suite-link" onclick="pdGotoAutomation()">Open release coverage and comparison &rarr;</button>
     </div>`;
   if (!suites.length) {
     return `<div class="pd-dc pd-suite-card">${head}<div class="pd-dc-empty">No automation suites configured for this project yet.</div></div>`;
