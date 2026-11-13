@@ -143,6 +143,12 @@ CORE_ACCOUNTS = [
 _DEFAULT_PASSWORD_ENVS = frozenset({"development", "dev", "test"})
 
 
+def _acct_label(acct: dict) -> str:
+    """How a core account is named in a log line (PRIV-006): by the name of its
+    password variable, which identifies the account without printing an email."""
+    return "account[%s]" % acct.get("password_env", "?")
+
+
 async def ensure_core_accounts() -> None:
     """Create or repair the fixed account set. Upsert-only — never deletes or
     touches any other account, so it's safe to call unconditionally on every
@@ -157,6 +163,7 @@ async def ensure_core_accounts() -> None:
     from core.database import create_user_with_role, ensure_organization
 
     org_ids: dict = {}  # org_name -> id, resolved once, reused across accounts
+    ensured: list = []
     # VAPT-001 (2026-11-10): the committed default passwords are an explicit opt-in for
     # local development only. Before this, any environment that merely forgot
     # ENV=production (the default was "development") provisioned the two super_admin
@@ -171,7 +178,7 @@ async def ensure_core_accounts() -> None:
                 logger.error("[seed_accounts] %s is not set and ENV=%r is not development/test: NOT "
                              "provisioning %s with the committed default password. Set %s to create "
                              "or rotate it.", acct["password_env"], env_name or "(unset)",
-                             acct["email"], acct["password_env"])
+                             _acct_label(acct), acct["password_env"])
                 continue
             password = env_password or acct["default_password"]
             hashed = await asyncio.to_thread(hash_password, password)
@@ -181,12 +188,14 @@ async def ensure_core_accounts() -> None:
                 if org_name not in org_ids:
                     org_ids[org_name] = await ensure_organization(org_name)
                 org_id = org_ids[org_name]
-            await create_user_with_role(acct["email"], acct["username"], hashed, acct["role"],
+            created = await create_user_with_role(acct["email"], acct["username"], hashed, acct["role"],
                                          acct.get("allowed_features", ""), acct.get("theme_variant", ""),
                                          org_id=org_id,
                                          # Only an explicitly set variable rotates an existing
                                          # account's password; the default never overwrites one.
                                          update_password=bool(env_password))
+            ensured.append("id=%s" % (created or {}).get("id", "?"))
         except Exception as exc:
-            logger.warning("[seed_accounts] Could not provision %s: %s", acct["email"], exc)
-    logger.info("[seed_accounts] Core accounts ensured: %s", ", ".join(a["email"] for a in CORE_ACCOUNTS))
+            logger.warning("[seed_accounts] Could not provision %s: %s", _acct_label(acct), exc)
+    # PRIV-006: account ids, never email addresses, in the log.
+    logger.info("[seed_accounts] Core accounts ensured: %s", ", ".join(ensured) or "(none)")

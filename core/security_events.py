@@ -7,7 +7,7 @@ require_permission / require_privileged / require_super_admin). Each event is
 written twice:
 
 * a WARNING line on the ``qava.security`` logger —
-  ``security_event kind=... user_id=... email=... ip=... method=... path=... detail=...``
+  ``security_event kind=... user_id=... actor=... ip=... method=... path=... detail=...``
   (CR/LF in any value is escaped by core/logging_config.py's formatter);
 * a row in the append-only ``audit_log`` (core/audit.py) with the same fields
   in ``metadata`` — written off the event loop (executor) when called from
@@ -15,6 +15,14 @@ written twice:
 
 Never logs passwords or tokens: callers pass only user id / email / role /
 route / a short reason. Never raises.
+
+PRIV-022 / PRIV-006 (2026-11-13): the email a caller passes is never written,
+neither to the log line nor to the append-only audit row. The actor is the
+account id; where there is none (a failed sign-in for an unknown address, a
+throttled request) the row carries ``email_hmac`` — a keyed pseudonym
+(core/pseudonym.py) that still lets repeated attempts on one address be
+correlated. What was typed into the email field (sometimes a mistyped address,
+occasionally a password) therefore never reaches a store that cannot be erased.
 
 Per (kind, ip) the events are capped at ``SECURITY_EVENT_MAX_PER_MINUTE``
 (default 30): a flood of garbage tokens or denied requests must not turn into
@@ -116,8 +124,13 @@ def log_security_event(
         if suppressed is None:
             return
         meta = {"kind": kind, "ip": ip, "method": method, "path": path}
-        if email:
-            meta["email"] = email
+        actor = "-"
+        if user_id:
+            actor = "user:%s" % user_id
+        elif email:
+            from core.pseudonym import email_pseudonym
+            meta["email_hmac"] = email_pseudonym(email)
+            actor = "email_hmac:%s" % meta["email_hmac"]
         if detail:
             meta["detail"] = detail
         if suppressed:
@@ -125,8 +138,8 @@ def log_security_event(
         if extra:
             meta.update(extra)
         logger.warning(
-            "security_event kind=%s user_id=%s email=%s ip=%s method=%s path=%s detail=%s%s",
-            kind, user_id or 0, email or "-", ip or "-", method or "-", path or "-", detail or "-",
+            "security_event kind=%s user_id=%s actor=%s ip=%s method=%s path=%s detail=%s%s",
+            kind, user_id or 0, actor, ip or "-", method or "-", path or "-", detail or "-",
             (" suppressed_since_last=%d" % suppressed) if suppressed else "",
         )
         if audit_event is not None:
