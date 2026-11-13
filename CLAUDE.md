@@ -535,6 +535,75 @@ Rules to keep when touching auth, routes or the SPA. Tests: `tests/test_security
 
 ---
 
+## Privacy / Data Governance (PRIV tracker, 2026-11-13 pass)
+
+Tracked at `docs/security/privacy-data-governance-tracker.md`. This pass closed the engineering
+half of several PRIV items; the ones with a Legal/Shailesh dependency are unchanged.
+
+- **PRIV-021/022 — keyed pseudonyms, not reversible hashes.** `core/pseudonym.py` has the shared
+  HMAC-SHA256 helpers: `ip_pseudonym()` (event-lead `ip_hash`, keyed by `EVENT_IP_HASH_KEY`) and
+  `email_pseudonym()` (audit/security-event actor references, keyed by `AUDIT_PSEUDONYM_KEY`). Both
+  fall back to a key derived from `PORTAL_JWT_SECRET` when unset, and to the process's ephemeral
+  dev key as a last resort — set the dedicated variables in production so rotating the JWT secret
+  doesn't also silently change every pseudonym. `core/audit.py::audit_log()` now strips any raw
+  email out of `metadata`/`resource_id` before writing (keeping a pseudonym only when there is no
+  `user_id` to identify the actor by instead) — a safety net, since every in-repo caller was also
+  updated to stop passing one. `GET /api/audit` resolves `user_id → actor_email` at read time via
+  `core.audit.attach_actor_emails()` (privileged viewers see every actor; others only their own
+  organisation), so the log stays useful without storing the email. `core/security_events.py`
+  writes `email_hmac` instead of `email` for an actor with no account id. Existing rows (written
+  before this change) are untouched — the audit log's own append-only trigger forbids rewriting them.
+- **PRIV-006 (code half)** — `core/seed_accounts.py` and `agent/portal_client.py` log an account id
+  (or the account's `password_env` name) instead of an email address. `core/logging_config.py`
+  itself (log rotation) is a different agent's item and was not touched.
+- **PRIV-007** — `scripts/export_subject_data.py <email> [--out dir]`: read-only, exports one
+  person's user row (no password hash), organisation, project memberships/ownership, job history,
+  chat sessions, audit rows (by user_id, plus any legacy rows still keyed by email/resource_id) and
+  event leads with that email into one JSON file.
+- **PRIV-008** — `core/user_deletion.py::delete_user(user_id, dry_run=True)` (+
+  `scripts/delete_user.py <email> [--execute] [--reassign-to <email>]`): deletes/anonymises a user
+  across Postgres (IDENTITY) and SQLite explicitly — there is no FK cascade across that boundary.
+  Audit rows are pseudonymised, never deleted. A project the user owns with other members blocks
+  the deletion (clear message) unless `--reassign-to` is given. Sessions are revoked first
+  (`core.auth_store.revoke_all_user_tokens`). Dry run is the default; no HTTP route exists, by design.
+- **PRIV-009** — `core/knowledge_base.py::KnowledgeBase.purge_expired(grace_days, dry_run=True)`
+  deletes entries whose `expires_at` has passed (plus the grace period) via the existing
+  `delete_entry()` (so the KG/semantic-index cascade still runs). Wired into the existing
+  `app.py::cleanup_old_jobs()` loop, gated by `KB_PURGE_EXPIRED_AFTER_DAYS` — **unset by default**
+  (no purge; the retention period is a pending legal decision, same posture as PRIV-013/014).
+- **PRIV-010** — `core/data_retention.py::run_lifecycle_sweep()` sweeps `job_history`,
+  `copilot_chat_sessions` (explicitly cascading to `copilot_chat_messages` — this module's own
+  connections never set `PRAGMA foreign_keys=ON`) and `copilot_client_documents` (+ its file on
+  disk), each gated by its own `RETENTION_JOB_HISTORY_DAYS` / `RETENTION_CHAT_DAYS` /
+  `RETENTION_CLIENT_DOCS_DAYS` (unset = keep forever) and all still needing `RETENTION_ENABLED=true`,
+  same three-levels-of-safe-by-default posture as the existing `POLICIES` engine. Wired into
+  `cleanup_old_jobs()` alongside the KB purge above. **Known gap, stated not fixed**:
+  `copilot_client_documents` has no `INSERT` anywhere in this codebase today — the real per-project
+  client-document text lives in ChromaDB (`client_{project_id}`, chunks tagged `source_type=
+  client_doc` + `ingested_at`, see `app.py::_ingest_client_doc_bg`), which this sweep does not reach
+  (no document id is stored anywhere to join a DB row to its chunks). Closing that needs either a
+  document id in chunk metadata at ingest time, or a decision to sweep ChromaDB directly by
+  `ingested_at` instead of through this table — a product decision, not made here.
+- **PRIV-004/005 (engineering half)** — `ALLOWED_LLM_PROVIDERS_CUSTOMER_CONTENT` (comma-separated
+  provider ids; **unset = every configured provider, no behaviour change**). When set, it is
+  enforced at `core/enterprise_provider.py::get_enterprise_providers()` (the fallback cascade skips
+  a disallowed provider instead of calling it) and at explicit single-provider selection (refused
+  with a clear error, not silently redirected). `DEBATE_PROVIDERS` is filtered through the same
+  allow-list before `core/debate_engine.py` starts; debate mode is refused outright if fewer than 2
+  approved providers remain. A per-project override is explicitly out of scope (PRIV-004 itself
+  calls it a separate, Legal-dependent decision) — this is a single platform-wide list.
+- **PRIV-028** — not applied. The tracker still records PRIV-013 (the append-only-trigger migration)
+  as "Tested (mechanism); migration needs approval", not approved — `init_db`'s unconditional
+  triggers are unchanged, per the brief's own instruction to leave this one alone until PRIV-013 is
+  signed off.
+- **VAPT-030 remainder** — the discovery/requirement-extraction/test-generator/impact-analyzer/FDD/
+  video-analyzer/scenario-generation prompt builders that still embedded raw uploaded-document or
+  retrieved text were wrapped with `core/prompt_safety.py::fence()`; `with_untrusted_rule()` already
+  covers the two central call sites. No prompt's structural format (what its parser depends on)
+  changed — only the embedded text itself is now fenced.
+
+---
+
 ## Fusion Test Studio (`fusion_test_studio/`)
 
 Standalone record-and-playback test-management module, deliberately isolated from the portal:
