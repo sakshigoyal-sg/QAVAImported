@@ -2917,7 +2917,7 @@ async def auth_login(req: LoginRequest, request: Request):
         "theme_variant": user.get("theme_variant") or "",
     }
     from core.audit import audit_log, AuditEvent
-    audit_log(AuditEvent.LOGIN, user_id=user["id"], metadata={"email": user["email"]})
+    audit_log(AuditEvent.LOGIN, user_id=user["id"])  # PRIV-022: the id only, never the email
     return {
         "access_token": token,
         "token_type": "bearer",
@@ -3957,7 +3957,7 @@ async def cancel_job(job_id: str, current_user: dict = Depends(get_current_user)
     job.status = JobStatus.FAILED
     job.error = "Cancelled by user."
     job.message = "Cancelled by user."
-    logger.info(f"[Job {job_id[:8]}] Cancelled by user {current_user.get('email', '?')}")
+    logger.info(f"[Job {job_id[:8]}] Cancelled by user id {current_user.get('id', '?')}")
     await _db.upsert_job(job, current_user["id"])
     return JSONResponse({"cancelled": True})
 
@@ -4487,7 +4487,7 @@ async def approve_fdd(
     except Exception as e:
         logger.debug(f"[FDD {job_id[:8]}] Audit log skipped: {e}")
 
-    logger.info(f"[FDD {job_id[:8]}] Approved by {current_user.get('email', '?')}")
+    logger.info(f"[FDD {job_id[:8]}] Approved by user id {current_user.get('id', '?')}")
     return JSONResponse({"success": True, "job_id": job_id, "sme_approved": True,
                          "low_confidence_sections": job.result.get("low_confidence_sections", [])})
 
@@ -6848,8 +6848,11 @@ async def event_lead_capture(body: EventLeadRequest, request: Request):
     if refusal:
         raise HTTPException(429, refusal)
 
-    import hashlib
-    ip_hash = hashlib.sha256(ip.encode()).hexdigest()[:16]
+    # PRIV-021: keyed HMAC-SHA256, not a bare SHA-256 (which is reversible by
+    # brute force over the IPv4 space). Rows stored before this change keep
+    # their old unsalted hash until event_leads retention removes them.
+    from core.pseudonym import ip_pseudonym
+    ip_hash = ip_pseudonym(ip)
 
     from core.database import create_event_lead, find_recent_duplicate_lead
     dup = await find_recent_duplicate_lead(body.work_email, now - _EVENT_LEAD_DEDUP_WINDOW_S)
@@ -6871,8 +6874,10 @@ async def event_lead_capture(body: EventLeadRequest, request: Request):
         raise HTTPException(500, "Could not save your details — please try again")
 
     from core.audit import audit_log, AuditEvent
-    audit_log(AuditEvent.EVENT_LEAD_CAPTURED, resource_id=body.work_email,
-              metadata={"company": body.company, "pillars": body.pillars, "modules": body.modules})
+    # PRIV-022: the audit log is append-only, so it references the lead row
+    # (which can be erased) instead of carrying the email or company itself.
+    audit_log(AuditEvent.EVENT_LEAD_CAPTURED, resource_id=f"event_lead:{lead['id']}",
+              metadata={"pillars": body.pillars, "modules": body.modules})
     return {"success": True, "lead_id": lead["id"]}
 
 
@@ -10108,6 +10113,10 @@ async def get_audit_trail(
         event_type=event_type or None,
         limit=min(limit, 500),
     )
+    # PRIV-022: rows carry the actor's id only; the email is resolved here, at
+    # read time, for accounts this viewer may see.
+    from core.audit import attach_actor_emails
+    entries = await attach_actor_emails(entries, current_user)
     return {"entries": entries, "count": len(entries)}
 
 
