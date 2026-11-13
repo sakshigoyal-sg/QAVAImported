@@ -1,6 +1,7 @@
 """Studio business operations shared by routes, the worker and the scheduler."""
 from __future__ import annotations
 
+import logging
 import os
 import time
 from datetime import datetime, timedelta
@@ -9,6 +10,8 @@ from typing import Dict, List, Optional
 
 from core.automation_studio import adapters, store
 from core.automation_studio.model import SCHEMA, assertion_count, new_node_id, validate_definition
+
+logger = logging.getLogger(__name__)
 
 BASE_DIR = Path(__file__).resolve().parents[2]
 SYSTEM_SIGN_IN_NAME = "Sign in & open task"
@@ -230,6 +233,57 @@ def enqueue_suite(project_id: int, user_id: int, suite: dict, env: dict, trigger
             prev = child["id"]
     store.refresh_parent(project_id, parent["id"])
     return store.get_run(project_id, parent["id"])
+
+
+def missed_run_estimate(sched: dict, now: float) -> int:
+    """How many intervals a schedule's `next_run_at` has already fallen behind
+    `now` — i.e. runs that will never actually execute because
+    run_due_schedules() only ever advances a schedule ONE step at a time
+    (never floods a backlog of catch-up runs). Returns 0 for a schedule that
+    is not overdue, or whose cadence cannot be computed (no interval and no
+    daily_at)."""
+    next_at = sched.get("next_run_at")
+    if next_at is None or next_at > now:
+        return 0
+    interval_min = int(sched.get("interval_minutes") or 0)
+    if interval_min > 0:
+        interval_seconds = interval_min * 60
+    elif sched.get("daily_at"):
+        interval_seconds = 86400
+    else:
+        return 0
+    return int((now - next_at) // interval_seconds)
+
+
+def record_missed_schedules(now: Optional[float] = None) -> List[dict]:
+    """OPS-015: called once at worker start, BEFORE the first run_due_schedules()
+    advances each overdue schedule's next_run_at to the next real slot. Without
+    this, a worker that was down for N intervals silently loses N-1 runs — the
+    schedule looks healthy (it ran "on time" the moment the worker came back),
+    with no trace that anything was skipped. This only observes and logs/records;
+    it does not change next_run_at or enqueue anything, so it never races with
+    run_due_schedules()'s own advance-and-enqueue step.
+
+    Returns a list of {schedule_id, project_id, name, missed} for whatever was
+    found overdue (for the caller to log a summary), and persists each
+    schedule's running `missed_run_count` total via store.update_schedule."""
+    now = now if now is not None else time.time()
+    found = []
+    for sched in store.all_enabled_schedules():
+        missed = missed_run_estimate(sched, now)
+        if missed <= 0:
+            continue
+        total = int(sched.get("missed_run_count") or 0) + missed
+        store.update_schedule(sched["project_id"], sched["id"], {"missed_run_count": total})
+        entry = {"schedule_id": sched["id"], "project_id": sched["project_id"],
+                 "name": sched.get("name", ""), "missed": missed, "missed_run_count_total": total}
+        found.append(entry)
+        logger.warning(
+            "Studio schedule %s (project %s, %r) missed %d run(s) while the worker was not running "
+            "(total missed to date: %d)",
+            sched["id"], sched["project_id"], sched.get("name", ""), missed, total,
+        )
+    return found
 
 
 def next_schedule_time(sched: dict, after: float) -> Optional[float]:

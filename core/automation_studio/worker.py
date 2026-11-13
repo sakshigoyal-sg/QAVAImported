@@ -274,6 +274,13 @@ def run_forever(name: str, concurrency: int = 1, poll: float = 2.0, stop: Option
                                                 "applications": [k for k, a in adapters.ADAPTERS.items()
                                                                  if a.runtime == "playwright"]})
     logger.info("Studio worker %s started (concurrency %s)", worker_id, concurrency)
+    # OPS-015: surface any schedule that fired while no worker was running to
+    # claim it, before the first run_due_schedules() silently advances it to
+    # its next slot. Best-effort — a DB hiccup here must not stop the worker.
+    try:
+        service.record_missed_schedules()
+    except Exception:
+        logger.exception("could not check for missed schedules at worker start")
     # A runner that cannot start a browser is in ERROR and claims nothing; it
     # retries the self-test every SELF_TEST_RETRY_SECONDS and on request.
     health = _self_test(rec["id"], self_test)
@@ -319,14 +326,23 @@ def start_embedded(stop: threading.Event) -> threading.Thread:
 
 
 def main() -> None:
+    os.umask(0o077)   # OPS-032: this process also creates/writes evidence files, logs
     ap = argparse.ArgumentParser(description="QAVA Automation Studio worker")
     ap.add_argument("--name", default="local-1")
     ap.add_argument("--concurrency", type=int, default=int(os.environ.get("STUDIO_WORKER_CONCURRENCY", "1")))
     ap.add_argument("--poll", type=float, default=2.0)
     args = ap.parse_args()
-    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     from dotenv import load_dotenv
     load_dotenv()
+    # OPS-009: same size-rotating file handler as the web process when
+    # LOG_FILE is set (start_studio_worker.sh sets it to studio_worker.log);
+    # falls back to the old basicConfig-style stdout logging otherwise, e.g.
+    # when the worker is run by hand without the watchdog script.
+    if os.environ.get("LOG_FILE"):
+        from core.logging_config import configure_logging
+        configure_logging()
+    else:
+        logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     from core.database import init_db
     asyncio.run(init_db())
     run_forever(args.name, max(1, min(8, args.concurrency)), args.poll)
