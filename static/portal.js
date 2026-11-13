@@ -133,7 +133,7 @@ function _setToken(token) {
  *  delegated click handler below. */
 async function _openDownload(path, filename) {
   try {
-    const res = await _apiFetch('/auth/download-token', { method: 'POST' });
+    const res = await _apiFetch('/auth/download-token', { method: 'POST', body: JSON.stringify({ path }) });
     if (!res.ok) throw new Error('Could not start the download.');
     const { token } = await res.json();
     const url = `${path}${path.includes('?') ? '&' : '?'}token=${encodeURIComponent(token)}`;

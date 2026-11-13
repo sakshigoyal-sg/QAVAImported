@@ -137,6 +137,8 @@ REQUIRE_SUPER_ADMIN = {
     ("POST", "/api/admin/otm-scenario-library/register"),
     ("GET", "/api/admin/otm-scenario-library/inspect-dependents"),
     ("POST", "/api/admin/otm-scenario-library/rollback"),
+    # PRE-008 (2026-11-13): resetting another user's password is a platform-admin action.
+    ("POST", "/api/admin/users/{user_id}/reset-password"),
 }
 
 # VAPT-013: POST routes in app._LLM_ROUTE_PATTERNS that are gated by something

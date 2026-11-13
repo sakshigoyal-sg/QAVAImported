@@ -141,6 +141,16 @@ def _self_approval_ok() -> bool:
     return os.environ.get("STUDIO_ALLOW_SELF_APPROVAL", "false").lower() == "true"
 
 
+def _need_second_person(item: dict, user: dict, what: str) -> None:
+    """VAPT-023: a process / requirement is approved by someone other than the
+    person who created or last edited it (same escape hatch as test approval).
+    Rejecting it or sending it back for review is open to the author."""
+    if _self_approval_ok():
+        return
+    if user["id"] in (item.get("created_by"), item.get("updated_by")):
+        raise HTTPException(409, f"You created or last edited this {what}, so someone else has to approve it")
+
+
 class _FailureLimiter:
     """Small in-process sliding-window counter of FAILED attempts per key
     (VAPT-032: recorder pairing-code guessing). Successful claims are not
@@ -2043,7 +2053,7 @@ async def update_requirement(project_id: int, requirement_id: int, body: Require
     vals = body.model_dump(exclude_unset=True)
     if vals.get("process_id"):
         _need(store.get_process(project_id, vals["process_id"]), "Process")
-    return _req_out(project_id, store.update_requirement(project_id, requirement_id, vals))
+    return _req_out(project_id, store.update_requirement(project_id, requirement_id, vals, user["id"]))
 
 
 class ReviewIn(BaseModel):
@@ -2054,9 +2064,11 @@ class ReviewIn(BaseModel):
 async def review_requirement(project_id: int, requirement_id: int, body: ReviewIn,
                              user: dict = Depends(get_current_user)):
     await _project(project_id, user, Permission.AUTHOR_AUTOMATION)
-    _need(store.get_requirement(project_id, requirement_id), "Requirement")
+    r = _need(store.get_requirement(project_id, requirement_id), "Requirement")
     if body.status not in ("APPROVED", "REJECTED", "NEEDS_REVIEW"):
         raise HTTPException(422, "status must be APPROVED, REJECTED or NEEDS_REVIEW")
+    if body.status == "APPROVED":
+        _need_second_person(r, user, "requirement")
     store.set_requirement_review(project_id, requirement_id, body.status, user["id"])
     _audit(AuditEvent.STUDIO_REQUIREMENT_REVIEWED, user, project_id, requirement_id, {"status": body.status})
     return _req_out(project_id, store.get_requirement(project_id, requirement_id))
@@ -2353,10 +2365,12 @@ async def update_process(project_id: int, process_id: int, body: Dict[str, Any],
 @router.post(_P + "/processes/{process_id}/review")
 async def review_process(project_id: int, process_id: int, body: Dict[str, Any], user: dict = Depends(get_current_user)):
     await _project(project_id, user, Permission.AUTHOR_AUTOMATION)
-    _need(store.get_process(project_id, process_id), "Process")
+    p = _need(store.get_process(project_id, process_id), "Process")
     status = body.get("status")
     if status not in ("APPROVED", "REJECTED", "NEEDS_REVIEW"):
         raise HTTPException(422, "status must be APPROVED, REJECTED or NEEDS_REVIEW")
+    if status == "APPROVED":
+        _need_second_person(p, user, "process")
     store.set_process_review(project_id, process_id, status, user["id"])
     _audit(AuditEvent.STUDIO_PROCESS_REVIEWED, user, project_id, process_id, {"status": status})
     return store.get_process(project_id, process_id)

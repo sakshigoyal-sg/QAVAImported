@@ -2688,7 +2688,8 @@ async def get_all_activity(limit: int = 200, job_type: str = "") -> list:
         async with conn.execute(f"""
             SELECT jh.job_id, jh.user_id, jh.job_type, jh.status, jh.progress, jh.message, jh.error,
                    jh.created_at, jh.completed_at, jh.params_json, jh.stats_json,
-                   jh.output_excel_path, jh.output_json_path, jh.output_word_path, jh.output_pdf_path
+                   jh.output_excel_path, jh.output_json_path, jh.output_word_path, jh.output_pdf_path,
+                   jh.project_id
             FROM job_history jh
             {type_filter}
             ORDER BY jh.created_at DESC
@@ -2717,6 +2718,7 @@ async def get_all_activity(limit: int = 200, job_type: str = "") -> list:
             "params":          params_d,
             "user_email":      user_email,
             "user_name":       user_name,
+            "project_id":      r["project_id"],
             "has_excel": bool(r["output_excel_path"] and _os.path.exists(r["output_excel_path"])),
             "has_json":  bool(r["output_json_path"]  and _os.path.exists(r["output_json_path"])),
             "has_word":  bool(r["output_word_path"]  and _os.path.exists(r["output_word_path"])),
@@ -3384,7 +3386,8 @@ async def get_history_for_user(user_id: int, limit: int = 200) -> list:
         async with conn.execute("""
             SELECT job_id, job_type, status, progress, message, error,
                    created_at, completed_at, params_json, stats_json,
-                   output_excel_path, output_json_path, output_word_path, output_pdf_path
+                   output_excel_path, output_json_path, output_word_path, output_pdf_path,
+                   project_id
             FROM job_history
             WHERE user_id = ?
             ORDER BY created_at DESC
@@ -3411,6 +3414,7 @@ async def get_history_for_user(user_id: int, limit: int = 200) -> list:
             "elapsed_seconds": elapsed,
             "stats":           stats,
             "params":          params,
+            "project_id":      r["project_id"],
             "has_excel": bool(r["output_excel_path"] and _os.path.exists(r["output_excel_path"])),
             "has_json":  bool(r["output_json_path"]  and _os.path.exists(r["output_json_path"])),
             "has_word":  bool(r["output_word_path"]  and _os.path.exists(r["output_word_path"])),

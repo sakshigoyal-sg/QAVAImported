@@ -2965,13 +2965,23 @@ async def auth_logout(request: Request):
     return {"message": "ok"}
 
 
+class DownloadTokenRequest(BaseModel):
+    path: str = ""
+
+
 @app.post("/auth/download-token")
-async def auth_download_token(request: Request, current_user: dict = Depends(get_current_user)):
+async def auth_download_token(request: Request, req: Optional[DownloadTokenRequest] = None,
+                              current_user: dict = Depends(get_current_user)):
     """Short-lived (5 min), GET-only token for browser downloads, so a full
-    session token never has to be put in a URL."""
-    from core.auth import create_download_token
+    session token never has to be put in a URL. SEC-116: the body names the
+    path to download (``{"path": "/download/<id>?format=excel"}``) and the
+    token opens that path only (the query string is not part of the binding)."""
+    from core.auth import create_download_token, normalize_download_path
+    path = normalize_download_path(req.path if req else "")
+    if not path:
+        raise HTTPException(422, "path is required: the route this download token is for.")
     return {"token": create_download_token(current_user["id"], current_user["email"],
-                                           getattr(request.state, "token_jti", ""))}
+                                           getattr(request.state, "token_jti", ""), path)}
 
 
 @app.post("/auth/logout-all")
@@ -3028,6 +3038,38 @@ async def auth_change_password(req: ChangePasswordRequest, request: Request,
     return {"message": "Password changed. Other sessions were signed out.",
             "access_token": create_access_token(current_user["id"], current_user["email"]),
             "token_type": "bearer"}
+
+
+class AdminResetPasswordRequest(BaseModel):
+    new_password: str
+
+
+@app.post("/api/admin/users/{user_id}/reset-password")
+async def admin_reset_password(user_id: int, req: AdminResetPasswordRequest,
+                               current_user: dict = Depends(require_super_admin())):
+    """PRE-008: a super_admin sets a new password for another user (same length
+    rule as change-password), ends every session of that user and clears a
+    sign-in lockout. The password is never logged or written to the audit row.
+    An admin's own password goes through /auth/change-password, which needs the
+    current one."""
+    if user_id == current_user["id"]:
+        raise HTTPException(422, "Use change-password for your own account.")
+    target = await _db.get_user_by_id(user_id)
+    if not target:
+        raise HTTPException(404, "User not found.")
+    new = req.new_password or ""
+    if len(new) < _MIN_PASSWORD_LENGTH or len(new) > 256:
+        raise HTTPException(422, f"The new password must be {_MIN_PASSWORD_LENGTH} to 256 characters.")
+    if new.lower() in {(target.get("email") or "").lower(), (target.get("username") or "").lower()}:
+        raise HTTPException(422, "The new password must not be the user's email or username.")
+    from core.auth import hash_password
+    await _db.update_user_password(user_id, await asyncio.to_thread(hash_password, new))
+    await _auth_store.revoke_all_user_tokens(user_id)
+    await _auth_store.clear_failed_logins(target.get("email") or "")
+    from core.audit import audit_log, AuditEvent
+    audit_log(AuditEvent.PASSWORD_RESET_BY_ADMIN, user_id=current_user["id"], resource_id=str(user_id),
+              metadata={"target_user_id": user_id, "target_email": target.get("email") or ""})
+    return {"message": "Password reset. The user's sessions were signed out.", "user_id": user_id}
 
 
 # ─── Test Generation ──────────────────────────────────────────────────────────
@@ -3732,6 +3774,18 @@ async def _assert_job_project_access(project_id, current_user: dict) -> None:
                             detail="Access denied: you no longer have access to this job's project.")
 
 
+async def _drop_jobs_of_lost_projects(records: list, current_user: dict) -> list:
+    """SEC-045: a job LISTING follows the same rule as _assert_job_project_access.
+    Records (dicts with ``project_id``) whose project the caller can no longer
+    see are dropped, the caller's own included; records with no project stay."""
+    visible = await visible_project_ids(current_user)
+    if visible is None:   # super_admin
+        return records
+    allowed = set(visible)
+    return [r for r in records
+            if r.get("project_id") in (None, "") or str(r.get("project_id")) in allowed]
+
+
 async def _authorize_job_artifact_read(job_id: str, current_user: dict) -> dict:
     """Packet 1E correction — the ONE shared authorization + normalization
     point for reading a persisted job's artifacts, used by BOTH
@@ -4419,6 +4473,7 @@ async def get_history(
     live_jobs = {
         job.job_id: {
             "job_id": job.job_id,
+            "project_id": job.project_id,
             "job_type": job.job_type,
             "status": job.status,
             "progress": job.progress,
@@ -4446,7 +4501,9 @@ async def get_history(
     except Exception as _db_err:
         logger.warning(f"DB history fetch failed for user {user_id}: {_db_err}")
 
-    all_jobs = sorted(live_jobs.values(), key=lambda j: j.get("created_at", 0), reverse=True)
+    # SEC-045: a project job is listed only while its owner can still see the project.
+    visible_jobs = await _drop_jobs_of_lost_projects(list(live_jobs.values()), current_user)
+    all_jobs = sorted(visible_jobs, key=lambda j: j.get("created_at", 0), reverse=True)
     page = [{**j, "stats": _public_stats(j.get("stats"))} for j in all_jobs[offset: offset + limit]]
     return {"jobs": page, "total": len(all_jobs), "limit": limit, "offset": offset}
 
@@ -4478,7 +4535,7 @@ async def agent_all_activity(
     video_analysis) plus KB upload events. Used exclusively by the Oracle Autonomous Agent
     to learn from the entire team's portal usage.
 
-    Platform administrators (is_privileged_user: super_admin and the core accounts)
+    Platform administrators (is_privileged_user: the super_admin role only)
     get the cross-user view. Everyone else gets only their OWN jobs: this route used
     to return every user's jobs - e-mail, file names, project context, stats - to any
     signed-in account, i.e. across tenants.
@@ -4503,6 +4560,7 @@ async def agent_all_activity(
             continue
         live_map[job.job_id] = {
             "job_id":          job.job_id,
+            "project_id":      job.project_id,
             "job_type":        job.job_type.value if hasattr(job.job_type, "value") else str(job.job_type),
             "status":          job.status.value if hasattr(job.status, "value") else str(job.status),
             "progress":        job.progress,
@@ -4523,6 +4581,9 @@ async def agent_all_activity(
     # Merge: DB records keyed by job_id, live overrides
     merged = {r["job_id"]: {**r, "stats": _public_stats(r.get("stats"))} for r in db_jobs}
     merged.update(live_map)
+    if not privileged:
+        # SEC-045: own jobs of a project the caller can no longer see are not listed.
+        merged = {r["job_id"]: r for r in await _drop_jobs_of_lost_projects(list(merged.values()), current_user)}
 
     # KB upload events. Review fixes: (1) scoped to the caller's visible projects
     # (this fed EVERY tenant's KB entry metadata to any signed-in user); (2) KB
@@ -7072,12 +7133,27 @@ def _release_cycle_not_available() -> HTTPException:
 
 
 from core.release_cycle import InvalidReleaseError  # noqa: E402
+from fastapi.exception_handlers import http_exception_handler as _default_http_exception_handler  # noqa: E402
+from starlette.exceptions import HTTPException as _StarletteHTTPException  # noqa: E402
 
 
 @app.exception_handler(InvalidReleaseError)
 async def _invalid_release_handler(request: Request, exc: InvalidReleaseError):
     # A malformed {release} path segment is a client error, not a server fault.
     return JSONResponse(status_code=422, content={"detail": str(exc)})
+
+
+@app.exception_handler(_StarletteHTTPException)
+async def _http_exception_with_denial_event(request: Request, exc: _StarletteHTTPException):
+    """OPS-011: every 403 is a security event, not only the ones raised by the
+    core/rbac.py dependencies. Inline ``raise HTTPException(403, ...)`` checks in
+    app.py and the routers land here; a denial the dependency already recorded
+    (request.state.denial_logged) is not recorded twice. The response itself is
+    FastAPI's default one."""
+    if exc.status_code == 403 and not getattr(request.state, "denial_logged", False):
+        from core.rbac import log_denial
+        log_denial(request, getattr(request.state, "auth_user", None) or {}, "inline_check")
+    return await _default_http_exception_handler(request, exc)
 
 
 async def _release_cycle_trigger_auto_analysis(
@@ -9976,8 +10052,8 @@ async def get_audit_trail(
     scoping non-privileged callers to their DB-recorded visible projects
     (core.scope_context.visible_project_ids — the same org-visibility rule
     get_project_for_user/get_visible_projects already enforce elsewhere),
-    never a caller-supplied project filter. Privileged users (super_admin,
-    CORE_ACCOUNTS) keep the unrestricted platform-wide view.
+    never a caller-supplied project filter. Privileged users (the super_admin
+    role) keep the unrestricted platform-wide view.
 
     Known, accepted narrowing: a non-privileged org_admin now sees ONLY
     project-scoped rows (project_id in their visible set) — platform-level
@@ -10597,7 +10673,7 @@ async def create_prompt_version(
     # system prompt), so changing them is a platform-administrator action - a
     # tenant's project_admin could otherwise rewrite what every other tenant's
     # generations are told to do.
-    # VAPT-004: super_admin role only — the demo accounts pass is_privileged_user().
+    # VAPT-004: super_admin role only.
     if not is_super_admin(current_user):
         raise HTTPException(status_code=403, detail="This action is restricted to super administrators.")
 
@@ -10747,8 +10823,8 @@ async def execute_plugin(
 # ── Phase 1: Knowledge Graph routes ──────────────────────────────────────────
 
 async def _kg_visible_project_ids(current_user: dict) -> Optional[list]:
-    """None = full graph (admins and the demo accounts, see
-    core/rbac.py::is_privileged_user). Otherwise the ids of the projects this
+    """None = full graph (the super_admin role only, see
+    core/rbac.py::is_privileged_user — the demo accounts get a scoped graph). Otherwise the ids of the projects this
     user can see — the KG routes then return only that tenant's knowledge plus
     shared Oracle reference entities, never another tenant's test cases."""
     if is_privileged_user(current_user):
@@ -13108,6 +13184,16 @@ async def taxonomy_coverage_close_gaps(
 # every part fully into memory with no type allow-list, per-file cap, zip-bomb
 # check or project verification, and core/batch_processor.py never ran the
 # batches it created. ``POST /batch/upload`` is the supported batch route.
+#
+# 2026-11-13: the path now answers a fixed 501 instead of 404/405, so a caller
+# of the retired API gets a clear answer. It declares no body parameters (the
+# upload is never parsed) and creates no batch record; BATCH_STORE is therefore
+# never populated and the status route below answers 404 for every id.
+
+
+@app.post("/api/batch/upload")
+async def api_batch_upload_unavailable(current_user: dict = Depends(get_current_user)):
+    raise HTTPException(status_code=501, detail="Batch processing is not available.")
 
 
 @app.get("/api/batch/{batch_id}/status")
