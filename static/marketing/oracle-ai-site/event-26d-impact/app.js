@@ -675,7 +675,7 @@
     var submitting = state.submitState === "submitting";
     return (
       '<h1 class="evt-h1" id="evt-heading" tabindex="-1">Almost there</h1>' +
-      '<p class="evt-sub">Your personalised 26D impact view opens on the next screen. InfoBeans may follow up using this address.</p>' +
+      '<p class="evt-sub">Your personalised 26D impact view opens on the next screen.</p>' +
       '<form id="evt-lead-form" novalidate' + (submitting ? ' aria-busy="true"' : "") + ">" +
       '<div class="evt-form-field" id="evt-field-work_email">' +
       '<label for="evt-work_email">Work email</label>' +
@@ -683,7 +683,7 @@
       'autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" maxlength="255" aria-describedby="evt-err-work_email" aria-invalid="false">' +
       '<div class="evt-field-error" id="evt-err-work_email"></div></div>' +
       '<div class="evt-consent-block" id="evt-field-consent"><div class="evt-consent-row"><input type="checkbox" id="evt-consent" aria-describedby="evt-err-consent"' + (state.consent ? " checked" : "") + " />" +
-      '<label for="evt-consent">I agree to receive this summary and relevant follow-up from InfoBeans about Oracle Fusion. ' +
+      '<label for="evt-consent">I agree that InfoBeans may contact me at this email address about Oracle Fusion and QAVA. ' +
       'See our <a href="privacy.html" target="_blank" rel="noopener">privacy notice<span class="evt-sr-only"> (opens in a new tab)</span></a>.</label></div>' +
       '<div class="evt-field-error" id="evt-err-consent"></div></div>' +
       '<div class="evt-submit-error" id="evt-submit-error" role="alert"></div>' +
@@ -724,7 +724,7 @@
     var email = state.lead.work_email.trim();
     var errs = {};
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) errs.work_email = "Enter a valid work email address, for example name@company.com.";
-    if (!state.consent) errs.consent = "Tick the box so we can follow up. We only use your email for that.";
+    if (!state.consent) errs.consent = "Tick the box to continue.";
     state.fieldErrors = errs;
     setFieldError("work_email", errs.work_email || "");
     setFieldError("consent", errs.consent || "");
@@ -807,6 +807,11 @@
     var ready = state.dataStatus === "loading" ? state.dataPromise : Promise.resolve();
     ready.then(function () { return postLead(buildLeadPayload(), 20000); }).then(function () {
       state.submitState = "success";
+      // VAPT-038: the lead is saved, so the contact details are dropped from
+      // memory as well as from sessionStorage; Back on a kiosk shows an empty form.
+      state.lead = { work_email: "" };
+      state.consent = false;
+      state.fieldErrors = {};
       persist();
       go(5);
     }).catch(function (err) {
@@ -1521,7 +1526,7 @@
   // (selection, email, consent, saved state) and the welcome step is shown.
   // The clock is a timestamp, not only a timer, so a tablet that slept is
   // cleared as soon as it wakes.
-  var IDLE_MS = 5 * 60 * 1000;
+  var IDLE_MS = 3 * 60 * 1000;
   var idle = { last: Date.now(), timer: 0 };
   function hasVisitorState() {
     return state.step > 0 || !!state.lead.work_email || state.consent || state.industries.size > 0 || state.pillars.size > 0;
