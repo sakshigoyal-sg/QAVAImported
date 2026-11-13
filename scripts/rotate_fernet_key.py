@@ -2,10 +2,18 @@
 """
 Rotate the portal's Fernet key and re-encrypt every stored secret with it.
 
-Covers every column written by core/database.py's encrypt_api_key():
-  api_keys.encrypted_key                          (IDENTITY domain)
+Covers every column written by core/database.py's encrypt_api_key() (the same
+function Automation Studio's core/automation_studio/store.py::_enc() calls —
+see SEC-006, this script originally missed these two):
+  platform_api_keys.encrypted_key                 (IDENTITY domain)
   webhook_sources.secret_encrypted                (AUTOMATION domain)
   webhook_sources.previous_secret_encrypted       (AUTOMATION domain)
+  studio_environments.credential_secret_enc       (AUTOMATION domain)
+  studio_secrets.value_enc                        (AUTOMATION domain)
+
+(The legacy per-user `api_keys` table was retired and dropped 2026-11-05,
+ADR-090 — see scripts/remove_legacy_user_api_keys.py. Run that first on any
+DB that still has it; this script no longer targets it.)
 
 Safety order:
   1. Read the current key (PORTAL_FERNET_KEY or data/.fernet_key).
@@ -45,8 +53,14 @@ from core.repository import DatabaseDomain, router as repo  # noqa: E402
 
 _TARGETS = [
     # (domain, table, key column, [encrypted columns])
-    (DatabaseDomain.IDENTITY, "api_keys", "id", ["encrypted_key"]),
+    (DatabaseDomain.IDENTITY, "platform_api_keys", "provider", ["encrypted_key"]),
     (DatabaseDomain.AUTOMATION, "webhook_sources", "id", ["secret_encrypted", "previous_secret_encrypted"]),
+    # SEC-006: Automation Studio's own Fernet-encrypted columns (core/automation_
+    # studio/store.py::_enc()/_dec() call the same core.database.encrypt_api_key),
+    # previously missed by this script — the reason the retired key could not be
+    # deleted (one fixture environment row only decrypted with it).
+    (DatabaseDomain.AUTOMATION, "studio_environments", "id", ["credential_secret_enc"]),
+    (DatabaseDomain.AUTOMATION, "studio_secrets", "id", ["value_enc"]),
 ]
 
 

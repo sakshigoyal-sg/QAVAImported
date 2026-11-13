@@ -73,5 +73,9 @@
     "Archive After Months": "12",
     "Add a journey title": "Test Journey"
   },
-  "expected_final_outcome": "A new personal development journey titled 'Test New Journey' is created with an archive period of 12 months, and the user is on the 'Test New Journey' details page."
+  "expected_final_outcome": "A new personal development journey titled 'Test New Journey' is created with an archive period of 12 months, and the user is on the 'Test New Journey' details page.",
+  "project_id": null,
+  "scope_level": "project",
+  "knowledge_tier": "private",
+  "provenance_status": "quarantined"
 }

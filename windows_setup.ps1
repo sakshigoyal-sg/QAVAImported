@@ -10,7 +10,7 @@
 #      Python dependencies
 #   3. Installs Playwright's browser binaries (chromium/firefox/webkit) for
 #      fusion_test_studio's record/playback engine
-#   4. Copies .env.example -> .env and generates a SECRET_KEY (you still
+#   4. Copies .env.example -> .env and generates a PORTAL_JWT_SECRET (you still
 #      paste in your own AI provider key + FUSION_STUDIO_API_KEYS by hand --
 #      see the printed instructions at the end)
 #   5. Creates the outputs/uploads folders the server expects
@@ -97,8 +97,17 @@ Write-Step "Setting up .env"
 if (-not (Test-Path ".env")) {
     Copy-Item ".env.example" ".env"
     $secret = & $venvPython -c "import secrets; print(secrets.token_hex(32))"
-    (Get-Content ".env") -replace 'SECRET_KEY=.*', "SECRET_KEY=$secret" | Set-Content ".env"
-    Write-Ok "Created .env with a generated SECRET_KEY"
+    # core/auth.py reads PORTAL_JWT_SECRET (this used to write SECRET_KEY,
+    # which nothing reads, so Windows installs ran on a throwaway JWT key).
+    # .env.example ships it commented out, so uncomment-and-set, or append.
+    $envLines = Get-Content ".env"
+    if ($envLines -match '^#?\s*PORTAL_JWT_SECRET=') {
+        $envLines = $envLines -replace '^#?\s*PORTAL_JWT_SECRET=.*', "PORTAL_JWT_SECRET=$secret"
+    } else {
+        $envLines += "PORTAL_JWT_SECRET=$secret"
+    }
+    $envLines | Set-Content ".env"
+    Write-Ok "Created .env with a generated PORTAL_JWT_SECRET"
     Write-Warn "You still need to open .env and paste in at least one AI provider key (ANTHROPIC_API_KEY, GROQ_API_KEY, etc.)"
 } else {
     Write-Ok ".env already exists -- left untouched"

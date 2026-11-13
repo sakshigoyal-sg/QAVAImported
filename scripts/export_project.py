@@ -28,6 +28,7 @@ from dotenv import load_dotenv
 load_dotenv(Path(__file__).parent.parent / ".env")  # must precede core.settings' first import
 
 from core.database import init_db, get_project_by_id, get_user_by_id, DB_PATH
+import core.database as _core_db  # late-bound DB_PATH lookups below (see the KG read)
 from core.repository import DatabaseDomain, router as _repo
 import aiosqlite
 
@@ -210,7 +211,11 @@ async def export_project(project_id: int) -> dict:
     # entirely, same as core/knowledge_graph/graph.py itself — always SQLite). ──
     kg_entities = []
     kg_edges = []
-    async with aiosqlite.connect(str(DB_PATH)) as conn:
+    # Read core.database.DB_PATH at call time, not the value captured at import:
+    # the import-time copy ignored a redirected DB (tests, alternate data dirs)
+    # and silently read — or created — data/portal.db instead of the database
+    # the rest of this export just read from.
+    async with aiosqlite.connect(str(_core_db.DB_PATH)) as conn:
         conn.row_factory = aiosqlite.Row
         async with conn.execute(
             "SELECT * FROM kg_entities WHERE project_id=?", (str(project_id),)

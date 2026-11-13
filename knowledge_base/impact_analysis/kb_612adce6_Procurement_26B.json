@@ -336,5 +336,9 @@
       "source_citation": "Oracle Fusion 26B Procurement What's New"
     }
   ],
-  "executive_summary": "The Oracle Fusion Cloud 26B release introduces significant changes to the Procurement pillar, including AI-powered enhancements to purchasing, sourcing, and contract management. The release also includes updates to the Human Capital Management, Financials, and Platform pillars. The overall risk of this release is High due to the introduction of AI-powered features and breaking changes to existing APIs. It is recommended that organizations prioritize the configuration of Redwood setup pages, update AME rules, and perform regression testing to ensure correct functionality."
+  "executive_summary": "The Oracle Fusion Cloud 26B release introduces significant changes to the Procurement pillar, including AI-powered enhancements to purchasing, sourcing, and contract management. The release also includes updates to the Human Capital Management, Financials, and Platform pillars. The overall risk of this release is High due to the introduction of AI-powered features and breaking changes to existing APIs. It is recommended that organizations prioritize the configuration of Redwood setup pages, update AME rules, and perform regression testing to ensure correct functionality.",
+  "project_id": null,
+  "scope_level": "project",
+  "knowledge_tier": "private",
+  "provenance_status": "quarantined"
 }

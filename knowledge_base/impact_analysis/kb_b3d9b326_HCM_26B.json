@@ -382,5 +382,9 @@
       "summary": "Oracle 26B What's New for HCM \u2014 see release_notes_text for details",
       "oracle_release": "26B"
     }
-  ]
+  ],
+  "project_id": null,
+  "scope_level": "project",
+  "knowledge_tier": "private",
+  "provenance_status": "quarantined"
 }

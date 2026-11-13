@@ -20,6 +20,7 @@ This module itself is stateless — the cache lives in the caller (test_generato
 """
 from __future__ import annotations
 
+import copy
 import json
 import logging
 import re
@@ -28,10 +29,10 @@ from typing import Optional
 
 logger = logging.getLogger(__name__)
 
-_MODEL_FALLBACK = "claude-opus-4-6"
 _MIN_CHUNK_CONFIDENCE_FOR_LLM = 0.35  # below this, evidence is too weak to synthesize from
 
 _VALID_NAV_INTENTS = {"CREATE", "VIEW", "EDIT", "SEARCH", "APPROVE", "SUBMIT", "RUN", "CONFIGURE", "OTHER"}
+_VALID_REDWOOD_STATUS = {"VERIFIED", "PARTIAL", "NON_REDWOOD", "CLASSIC", "RELEASE_DEPENDENT", "NOT_VERIFIED"}
 
 _UNVERIFIED_RESULT = {
     "functional_resolution": {},
@@ -90,6 +91,57 @@ Return ONLY a JSON object, no prose, no markdown fences, matching this shape:
 Every element in primary_navigation/alternative_navigation/role_security/prerequisites must
 be traceable to the evidence text supplied below — if you cannot trace it, omit it and add
 a note to unverified_items instead."""
+
+
+def _unverified_result(navigation_intent: str, functional_resolution: Optional[dict] = None) -> dict:
+    """A fresh UNVERIFIED resolution. ``dict(_UNVERIFIED_RESULT)`` was a SHALLOW
+    copy: primary_navigation / downstream_instructions / unverified_items / ...
+    are lists and dicts, so every caller received the SAME nested objects as the
+    module constant (and each other). One caller appending to
+    ``result["unverified_items"]`` permanently changed what every later
+    resolution — in every concurrent chunk — returned."""
+    result = copy.deepcopy(_UNVERIFIED_RESULT)
+    result["navigation_intent"] = navigation_intent
+    if functional_resolution is not None:
+        result["functional_resolution"] = functional_resolution
+    return result
+
+
+_TOKEN_RE = re.compile(r"[a-z0-9]{3,}")
+# Universal UI anchors the model may legitimately name even when a retrieved
+# excerpt never spells them out.
+_ALWAYS_OK_STEP_WORDS = {"navigator", "home"}
+
+
+def _evidence_tokens(chunks: list, candidates: list) -> set:
+    """Words of the evidence the model was actually shown (each chunk was cut
+    at 1200 characters in the prompt) plus the extracted candidate paths."""
+    tokens: set = set()
+    for c in chunks[:6]:
+        tokens |= set(_TOKEN_RE.findall(str(c.get("text", ""))[:1200].lower()))
+    for steps in candidates[:5]:
+        for s in steps:
+            tokens |= set(_TOKEN_RE.findall(str(s).lower()))
+    return tokens
+
+
+def _is_traceable(text: str, evidence_tokens: set) -> bool:
+    """True when every word of `text` occurs in the retrieved evidence. This is
+    the mechanical check behind the prompt's own rule ("every element must be
+    traceable to the evidence text"): a page / task / role name the model wrote
+    from general knowledge carries at least one word the evidence never used."""
+    words = _TOKEN_RE.findall(str(text).lower())
+    return all(w in evidence_tokens or w in _ALWAYS_OK_STEP_WORDS for w in words)
+
+
+def _str_list(value) -> list:
+    """Coerce an LLM field to a list of non-empty strings (it may be null, a
+    bare string, or contain non-strings)."""
+    if isinstance(value, str):
+        value = [value]
+    if not isinstance(value, list):
+        return []
+    return [str(v).strip() for v in value if isinstance(v, (str, int, float)) and str(v).strip()]
 
 
 def _bucket_confidence(has_redwood_chunk: bool, best_chunk_confidence: float, nav_steps_found: bool) -> str:
@@ -168,9 +220,7 @@ def resolve_navigation(
 
     query = " ".join(p for p in [business_process, scenario, submodule] if p).strip() or module
     if not query:
-        result = dict(_UNVERIFIED_RESULT)
-        result["navigation_intent"] = navigation_intent
-        return result
+        return _unverified_result(navigation_intent)
 
     try:
         from core.knowledge_service import get_context
@@ -183,14 +233,11 @@ def resolve_navigation(
     candidates, evidence, has_redwood_chunk, best_confidence = _extract_candidates(chunks)
 
     if not candidates:
-        result = dict(_UNVERIFIED_RESULT)
-        result["navigation_intent"] = navigation_intent
-        result["functional_resolution"] = {
+        return _unverified_result(navigation_intent, {
             "pillar": pillar, "module": module, "submodule": submodule,
             "business_process": business_process, "business_object": "",
             "functional_area": "", "task": "", "work_area": "", "redwood_page": "",
-        }
-        return result
+        })
 
     # Qualifying evidence exists — make the one grounded synthesis call.
     return _synthesize_with_evidence(
@@ -252,14 +299,18 @@ Oracle evidence chunks:
 {evidence_block}"""
 
     try:
+        from core.test_generator import _parse_json_text, _strip_json_fences
         client = create_ai_client(provider, api_key)
         raw = _call_with_provider_fallback(
             call_ai, client, provider, model, _SYSTEM_PROMPT, user_prompt,
             max_tokens=2000, allow_tight_tpm=True, call_purpose="nav_resolution",
         )
-        raw = raw.strip()
-        raw = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw)
-        parsed = json.loads(raw)
+        parsed, _truncated = _parse_json_text(_strip_json_fences(raw or ""))
+        if not isinstance(parsed, dict):
+            # json.loads happily returns a list/str; the .get() calls below
+            # sat OUTSIDE this try and raised AttributeError straight through
+            # the resolver into test generation.
+            raise ValueError(f"expected a JSON object, got {type(parsed).__name__}")
     except Exception as exc:
         logger.warning("[NavResolver] Synthesis call failed for module=%s: %s", module, exc)
         return _fallback_without_synthesis(
@@ -267,31 +318,79 @@ Oracle evidence chunks:
             candidates, evidence, has_redwood_chunk, best_confidence,
         )
 
-    nav_steps_found = bool(parsed.get("primary_navigation"))
+    # ── Normalise types, then mechanically verify against the evidence ──────
+    evidence_tokens = _evidence_tokens(chunks, candidates)
+    primary_raw = _str_list(parsed.get("primary_navigation"))
+    untraceable = [s for s in primary_raw if not _is_traceable(s, evidence_tokens)]
+    unverified_items = _str_list(parsed.get("unverified_items"))
+    if untraceable:
+        # The model wrote page/task names the retrieved evidence never
+        # mentions — exactly what the system prompt forbids. Do not present a
+        # navigation path with invented steps (or a path with gaps where they
+        # were removed): fall back to the evidence's own extracted candidate,
+        # at most LOW confidence, and say what was discarded.
+        logger.warning("[NavResolver] Discarded synthesized navigation with steps not in the evidence: %s", untraceable)
+        fallback = _fallback_without_synthesis(
+            pillar, module, submodule, business_process, navigation_intent,
+            candidates, evidence, has_redwood_chunk, best_confidence,
+        )
+        fallback["unverified_items"] = unverified_items + [
+            "Model-proposed navigation step(s) not found in the retrieved Oracle evidence were discarded: "
+            + "; ".join(untraceable)
+        ]
+        fallback["confidence"] = "LOW"
+        fallback["downstream_instructions"] = _downstream_instructions_for("LOW")
+        return fallback
+
+    nav_steps_found = bool(primary_raw)
     confidence = _bucket_confidence(has_redwood_chunk, best_confidence, nav_steps_found)
 
-    functional_resolution = parsed.get("functional_resolution", {}) or {
+    default_resolution = {
         "pillar": pillar, "module": module, "submodule": submodule,
         "business_process": business_process, "business_object": "",
         "functional_area": "", "task": "", "work_area": "", "redwood_page": "",
     }
-    primary_navigation = parsed.get("primary_navigation") or ["[NOT VERIFIED]"]
+    fr_raw = parsed.get("functional_resolution")
+    functional_resolution = (
+        {k: (str(v) if v is not None else "") for k, v in fr_raw.items()}
+        if isinstance(fr_raw, dict) and fr_raw else default_resolution
+    )
+    primary_navigation = primary_raw or ["[NOT VERIFIED]"]
+
+    alternatives = []
+    for alt in parsed.get("alternative_navigation") or []:
+        steps = _str_list(alt)
+        if steps and all(_is_traceable(s, evidence_tokens) for s in steps):
+            alternatives.append(steps)
+
+    roles, dropped_roles = [], []
+    for role_item in _str_list(parsed.get("role_security")):
+        (roles if _is_traceable(role_item, evidence_tokens) else dropped_roles).append(role_item)
+    if dropped_roles:
+        unverified_items.append(
+            "Role/privilege name(s) not found in the retrieved Oracle evidence were discarded: "
+            + "; ".join(dropped_roles)
+        )
+
+    redwood_status = str(parsed.get("redwood_status") or "NOT_VERIFIED").strip().upper()
+    if redwood_status not in _VALID_REDWOOD_STATUS:
+        redwood_status = "NOT_VERIFIED"
 
     if confidence in ("HIGH", "MEDIUM"):
         _persist_verified_path(module, functional_resolution, primary_navigation, evidence, confidence, release)
 
     return {
         "functional_resolution": functional_resolution,
-        "redwood_status": parsed.get("redwood_status", "NOT_VERIFIED"),
+        "redwood_status": redwood_status,
         "primary_navigation": primary_navigation,
-        "alternative_navigation": parsed.get("alternative_navigation", []),
+        "alternative_navigation": alternatives,
         "navigation_intent": navigation_intent,
-        "role_security": parsed.get("role_security", []),
-        "prerequisites": parsed.get("prerequisites", []),
-        "release_considerations": parsed.get("release_considerations", []),
+        "role_security": roles,
+        "prerequisites": _str_list(parsed.get("prerequisites")),
+        "release_considerations": _str_list(parsed.get("release_considerations")),
         "evidence": evidence,
         "confidence": confidence,
-        "unverified_items": parsed.get("unverified_items", []),
+        "unverified_items": unverified_items,
         "document_navigation_hint": "",
         "navigation_conflict": False,
         "downstream_instructions": _downstream_instructions_for(confidence),
@@ -344,8 +443,8 @@ def _fallback_without_synthesis(
             "functional_area": "", "task": "", "work_area": "", "redwood_page": "",
         },
         "redwood_status": "PARTIAL",
-        "primary_navigation": candidates[0] if candidates else ["[NOT VERIFIED]"],
-        "alternative_navigation": candidates[1:3],
+        "primary_navigation": list(candidates[0]) if candidates else ["[NOT VERIFIED]"],
+        "alternative_navigation": [list(c) for c in candidates[1:3]],
         "navigation_intent": navigation_intent,
         "role_security": [],
         "prerequisites": [],

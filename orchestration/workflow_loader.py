@@ -22,19 +22,28 @@ from .workflow_engine import (
 # ── Shared task helpers ────────────────────────────────────────────────────────
 
 async def _noop(ctx: Context) -> dict:
-    return {"status": "ok", "note": "placeholder"}
+    """Placeholder for a step nobody has wired an implementation to. Reports itself as
+    NOT implemented — it used to answer {"status": "ok"}, so a run made of nothing
+    but placeholders came back as a "complete" workflow although nothing had run."""
+    return {"status": "not_implemented", "note": "placeholder — no implementation is attached to this step"}
 
 
 async def _health_check(ctx: Context) -> dict:
-    """Ping portal health endpoint."""
-    import aiohttp
-    url = ctx.get("portal_url", os.environ.get("PORTAL_URL", "http://localhost:8000"))
+    """Ping the portal's own health endpoint.
+
+    The URL comes from the server's PORTAL_URL setting only. It used to be read from
+    the request-supplied workflow context first, which made POST /api/v1/workflows/run
+    a server-side request forger (any logged-in user could point it at an internal
+    address and read the status code back). httpx replaces aiohttp, which was imported
+    here but is not a declared dependency."""
+    import httpx
+    url = os.environ.get("PORTAL_URL", "http://localhost:8000").rstrip("/")
     try:
-        async with aiohttp.ClientSession() as session:
-            async with session.get(f"{url}/health", timeout=aiohttp.ClientTimeout(total=5)) as r:
-                return {"status": "ok" if r.status == 200 else "degraded", "http_status": r.status}
+        async with httpx.AsyncClient(timeout=5.0) as client:
+            r = await client.get(f"{url}/health")
+        return {"status": "ok" if r.status_code == 200 else "degraded", "http_status": r.status_code}
     except Exception as exc:
-        return {"status": "error", "error": str(exc)}
+        return {"status": "error", "error": type(exc).__name__}
 
 
 async def _validate_context_keys(ctx: Context) -> dict:

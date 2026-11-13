@@ -39,17 +39,20 @@ def detect_hallucinations(data: dict, context: str = "") -> list[tuple[str, str]
     ctx = context.lower()
 
     # ── 1. Release version sanity ──────────────────────────────────────────
+    meta = data.get("meta") if isinstance(data.get("meta"), dict) else {}
     release = (
         data.get("release_version")
         or data.get("oracle_release")
-        or data.get("meta", {}).get("oracle_release", "")
+        or meta.get("oracle_release", "")
     )
     if release and not _RELEASE_PATTERN.match(str(release).strip()):
         if not any(c.isdigit() for c in str(release)):
             issues.append(("release_version", f"Unrecognised release format: {release!r}"))
 
     # ── 2. Module name sanity ──────────────────────────────────────────────
-    modules = data.get("impacted_modules") or []
+    # (isinstance guards: one non-dict entry from the model used to raise
+    # AttributeError out of this "never raises" detector.)
+    modules = [m for m in (data.get("impacted_modules") or []) if isinstance(m, dict)]
     for i, mod in enumerate(modules[:20]):
         name = (mod.get("module_name") or "").lower()
         if name and len(name) > 3:
@@ -57,7 +60,7 @@ def detect_hallucinations(data: dict, context: str = "") -> list[tuple[str, str]
                 issues.append((f"impacted_modules[{i}].module_name", f"Unknown module: {name!r}"))
 
     # ── 3. Test case step depth ────────────────────────────────────────────
-    test_cases = data.get("test_cases") or []
+    test_cases = [tc for tc in (data.get("test_cases") or []) if isinstance(tc, dict)]
     shallow = [
         i for i, tc in enumerate(test_cases[:50])
         if len(tc.get("steps") or []) < 2
@@ -70,5 +73,19 @@ def detect_hallucinations(data: dict, context: str = "") -> list[tuple[str, str]
         for path in (mod.get("navigator_paths") or []):
             if path and ">" not in path:
                 issues.append((f"impacted_modules[{i}].navigator_paths", f"Missing '>' in nav path: {path!r}"))
+
+    # ── 5. Test-step navigation paths in "A > B > C" form ──────────────────
+    # The generation prompt requires Navigator-style paths; a set of paths that
+    # are mostly bare words signals the model improvised the navigation rather
+    # than using the module reference. Aggregate only — one odd path is noise.
+    nav_paths = [
+        str(s.get("navigation_path")).strip()
+        for tc in test_cases[:50] for s in (tc.get("steps") or []) if isinstance(s, dict) and s.get("navigation_path")
+    ]
+    if len(nav_paths) >= 3:
+        bare = [p for p in nav_paths if not any(sep in p for sep in (">", "→", "▶"))]
+        if len(bare) * 2 > len(nav_paths):
+            issues.append(("test_cases.steps.navigation_path",
+                           f"{len(bare)}/{len(nav_paths)} step navigation paths are not in 'A > B > C' form"))
 
     return issues

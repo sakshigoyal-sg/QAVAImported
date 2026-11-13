@@ -531,5 +531,9 @@
       "source_citation": "Oracle Readiness URL"
     }
   ],
-  "executive_summary": "The Oracle Fusion Cloud 26A release introduces significant changes across various modules, including Human Capital Management (HCM), Financials, Procurement, and Supply Chain Management (SCM). The overall risk of this release is High, with key risk areas including changes to Core HR, Financials, and Procurement. Critical actions include updating profile options, AME rules, and integrations to reflect new capabilities. The estimated testing effort is Medium, and the go/no-go recommendation is to proceed with caution."
+  "executive_summary": "The Oracle Fusion Cloud 26A release introduces significant changes across various modules, including Human Capital Management (HCM), Financials, Procurement, and Supply Chain Management (SCM). The overall risk of this release is High, with key risk areas including changes to Core HR, Financials, and Procurement. Critical actions include updating profile options, AME rules, and integrations to reflect new capabilities. The estimated testing effort is Medium, and the go/no-go recommendation is to proceed with caution.",
+  "project_id": null,
+  "scope_level": "project",
+  "knowledge_tier": "private",
+  "provenance_status": "quarantined"
 }

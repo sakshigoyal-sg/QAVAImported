@@ -110,6 +110,13 @@ class FusionPlaywrightAdapter(AutomationAdapter):
                     page_url=page.url if page else "",
                 ))
                 break
+        # Automation Studio Phase 0 defect G2: steps after a failure stay visible.
+        done = {r.step_no for r in results}
+        now = time.time()
+        for step in steps:
+            if step.step_no not in done:
+                results.append(StepResult(step_no=step.step_no, status="SKIPPED", started_at=now, completed_at=now,
+                                          error_message="Not run: an earlier step failed"))
         return results
 
     def _run_step(self, page, step: ExecutableStep) -> None:

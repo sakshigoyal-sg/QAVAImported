@@ -12,98 +12,189 @@ Architecture:
 External interface:
     retrieve(query_embedding, query_text, n_results) → list[dict]
     (same shape as vector_store.search_multi output — drop-in replacement)
+
+Review fixes (2026-11):
+  * Tenant scope. The BM25 corpus was built from EVERY tenant's KB entries,
+    quarantined legacy ones included, with no scope check, and BM25-only hits
+    were returned to the caller. Each indexed document now carries the entry's
+    scope fields and a hit is returned only if
+    core.knowledge_base.KnowledgeBase._entry_in_scope allows it for the
+    caller's project. With no project, only global/infobeans non-quarantined
+    entries qualify (fail-closed, same rule as every other KB read).
+  * BM25-only hits used a "document" key while every consumer reads "text", so
+    they contributed an empty string to the prompt yet still counted as grounding
+    ("chunks=N"). They now carry their text under "text" and honest metadata.
+  * The index was built once per process and never refreshed, so KB entries
+    saved afterwards were invisible until a restart; it is now rebuilt when the
+    directory signature changes (checked at most every 60 s), under a lock.
 """
 from __future__ import annotations
 
-import json
 import logging
 import math
 import os
+import threading
+import time
 from pathlib import Path
-from typing import Any, Optional
+from typing import Optional
 
 logger = logging.getLogger(__name__)
 
 _ENABLED = os.environ.get("ENABLE_HYBRID_RETRIEVAL", "false").lower() in ("1", "true", "yes")
 _RRF_K = 60  # standard RRF constant
 
-_KB_ROOT = Path(__file__).parent.parent.parent.parent.parent / "knowledge_base"
+_KB_ROOT = Path(__file__).parent.parent.parent.parent / "knowledge_base"
+_SUBDIRS = ["impact_analysis", "test_generation", "video_analysis"]
+_REFRESH_CHECK_SECONDS = 60.0
 
 
-# ── BM25 index (lazy, built once from KB JSON files) ──────────────────────────
+def _entry_visible(scope: dict, caller_project_id: Optional[str]) -> bool:
+    """Same rule as KnowledgeBase._entry_in_scope, on the stored scope fields."""
+    from core.knowledge_base import KnowledgeBase
+    return KnowledgeBase()._entry_in_scope(scope, caller_project_id)
+
+
+# ── BM25 index (lazy, rebuilt when the KB directories change) ────────────────
 
 class _BM25Index:
     """Minimal BM25 over KB JSON files. No external library required."""
 
     def __init__(self) -> None:
-        self._corpus: list[dict] = []  # {id, text, meta}
+        self._corpus: list[dict] = []  # {id, text, scope, release, module}
+        self._by_id: dict[str, dict] = {}
+        self._tf: list[dict[str, float]] = []
+        self._df: dict[str, int] = {}
+        self._avgdl = 1.0
         self._built = False
+        self._signature: tuple = ()
+        self._checked_at = 0.0
+        self._lock = threading.Lock()
 
     def _tokenize(self, text: str) -> list[str]:
         return text.lower().split()
 
-    def build(self) -> None:
-        if self._built:
-            return
-        docs: list[dict] = []
-        for subdir in ["impact_analysis", "test_generation", "video_analysis"]:
-            p = _KB_ROOT / subdir
-            if not p.exists():
+    @staticmethod
+    def _dir_signature() -> tuple:
+        """(file count, newest mtime) across the indexed directories — cheap
+        (one scandir per dir) and changes whenever an entry is added, removed or
+        rewritten."""
+        count, newest = 0, 0
+        for sub in _SUBDIRS:
+            try:
+                with os.scandir(_KB_ROOT / sub) as it:
+                    for e in it:
+                        if e.name.endswith(".json"):
+                            count += 1
+                            try:
+                                newest = max(newest, e.stat().st_mtime_ns)
+                            except OSError:
+                                pass
+            except (FileNotFoundError, NotADirectoryError):
                 continue
-            for f in p.glob("*.json"):
+        return (count, newest)
+
+    def ensure_fresh(self) -> None:
+        now = time.monotonic()
+        if self._built and now - self._checked_at < _REFRESH_CHECK_SECONDS:
+            return
+        with self._lock:
+            now = time.monotonic()
+            if self._built and now - self._checked_at < _REFRESH_CHECK_SECONDS:
+                return
+            sig = self._dir_signature()
+            self._checked_at = now
+            if self._built and sig == self._signature:
+                return
+            self._build(sig)
+
+    def build(self) -> None:
+        """Kept for API compatibility: build if never built, else refresh if stale."""
+        self.ensure_fresh()
+
+    def _build(self, signature: tuple) -> None:
+        from core.kb_index import CACHE
+        docs: list[dict] = []
+        for subdir in _SUBDIRS:
+            for path, d in CACHE.entries(_KB_ROOT / subdir):
                 try:
-                    d = json.loads(f.read_text())
+                    meta = d.get("meta", {}) or {}
                     text_parts = [
-                        d.get("meta", {}).get("module", ""),
-                        d.get("meta", {}).get("oracle_release", ""),
-                        d.get("requirements", {}).get("process_name", ""),
+                        meta.get("module", ""),
+                        meta.get("oracle_release", ""),
+                        (d.get("requirements", {}) or {}).get("process_name", ""),
                         d.get("executive_summary", ""),
-                        json.dumps(d.get("regression_test_areas", [])),
+                        str(d.get("regression_test_areas", [])) if d.get("regression_test_areas") else "",
                     ]
-                    text = " ".join(filter(None, text_parts))
-                    docs.append({"id": d.get("kb_id", f.stem), "text": text, "raw": d})
+                    text = " ".join(str(p) for p in text_parts if p)
+                    docs.append({
+                        "id": d.get("kb_id", path.stem),
+                        "text": text,
+                        "release": meta.get("oracle_release"),
+                        "module": meta.get("module", ""),
+                        "scope": {
+                            "provenance_status": d.get("provenance_status", "quarantined"),
+                            "scope_level": d.get("scope_level", "project"),
+                            "project_id": d.get("project_id"),
+                        },
+                    })
                 except Exception:
                     continue
-        self._corpus = docs
-        # Pre-compute term frequencies
-        self._tf: list[dict[str, float]] = []
-        self._df: dict[str, int] = {}
+        tf_list: list[dict[str, float]] = []
+        df: dict[str, int] = {}
         for doc in docs:
             tokens = self._tokenize(doc["text"])
             tf: dict[str, float] = {}
             for t in tokens:
                 tf[t] = tf.get(t, 0) + 1
-            self._tf.append(tf)
+            tf_list.append(tf)
             for t in set(tokens):
-                self._df[t] = self._df.get(t, 0) + 1
-        self._avgdl = sum(len(self._tokenize(d["text"])) for d in docs) / max(len(docs), 1)
+                df[t] = df.get(t, 0) + 1
+        # Publish the new index in one step so a concurrent search never sees a
+        # corpus/tf mismatch.
+        self._corpus = docs
+        self._by_id = {d["id"]: d for d in docs}
+        self._tf = tf_list
+        self._df = df
+        self._avgdl = (sum(len(self._tokenize(d["text"])) for d in docs) / max(len(docs), 1)) or 1.0
+        self._signature = signature
         self._built = True
         logger.debug("[BM25] Built index: %d documents", len(docs))
 
-    def search(self, query: str, n: int = 6) -> list[tuple[str, float]]:
-        """Returns list of (doc_id, bm25_score) sorted descending."""
-        if not self._built:
-            self.build()
-        if not self._corpus:
+    def doc(self, doc_id: str) -> Optional[dict]:
+        return self._by_id.get(doc_id)
+
+    def search(self, query: str, n: int = 6, caller_project_id: Optional[str] = None,
+               release_filter: Optional[str] = None) -> list[tuple[str, float]]:
+        """Returns list of (doc_id, bm25_score) sorted descending, restricted to
+        entries `caller_project_id` may read (and, optionally, one release)."""
+        self.ensure_fresh()
+        corpus, tf_list, df_map, avgdl = self._corpus, self._tf, self._df, self._avgdl
+        if not corpus:
             return []
         k1, b = 1.5, 0.75
-        N = len(self._corpus)
+        N = len(corpus)
         q_tokens = self._tokenize(query)
-        scores: list[float] = []
-        for i, doc in enumerate(self._corpus):
-            dl = sum(self._tf[i].values())
+        scores: list[tuple[int, float]] = []
+        for i, doc in enumerate(corpus):
+            if release_filter and doc.get("release") != release_filter:
+                continue
+            if not _entry_visible(doc["scope"], caller_project_id):
+                continue
+            tf = tf_list[i]
+            dl = sum(tf.values())
             score = 0.0
             for t in q_tokens:
-                if t not in self._tf[i]:
+                if t not in tf:
                     continue
-                tf_val = self._tf[i][t]
-                df_val = self._df.get(t, 0)
+                tf_val = tf[t]
+                df_val = df_map.get(t, 0)
                 idf = math.log((N - df_val + 0.5) / (df_val + 0.5) + 1)
-                norm_tf = tf_val * (k1 + 1) / (tf_val + k1 * (1 - b + b * dl / self._avgdl))
+                norm_tf = tf_val * (k1 + 1) / (tf_val + k1 * (1 - b + b * dl / avgdl))
                 score += idf * norm_tf
-            scores.append(score)
-        ranked = sorted(enumerate(scores), key=lambda x: x[1], reverse=True)
-        return [(self._corpus[i]["id"], s) for i, s in ranked[:n] if s > 0]
+            if score > 0:
+                scores.append((i, score))
+        scores.sort(key=lambda x: x[1], reverse=True)
+        return [(corpus[i]["id"], s) for i, s in scores[:n]]
 
 
 _bm25 = _BM25Index()
@@ -126,12 +217,25 @@ def _rrf_fuse(
 
     for rank, (doc_id, _) in enumerate(bm25_hits, 1):
         scores[doc_id] = scores.get(doc_id, 0) + 1 / (_RRF_K + rank)
-        # BM25-only hits won't have vector doc — create minimal wrapper
+        # BM25-only hits have no vector doc — wrap the indexed KB entry. The text
+        # goes under "text" (what every consumer reads; it used to be "document",
+        # which silently rendered as an empty excerpt) with metadata that says
+        # plainly this is an internal KB entry, not an Oracle document.
         if doc_id not in id_to_doc:
-            for entry in _bm25._corpus:
-                if entry["id"] == doc_id:
-                    id_to_doc[doc_id] = {"id": doc_id, "document": entry["text"][:500], "metadata": {}}
-                    break
+            entry = _bm25.doc(doc_id)
+            if entry:
+                module = entry.get("module") or ""
+                release = entry.get("release") or ""
+                id_to_doc[doc_id] = {
+                    "id": doc_id,
+                    "text": entry["text"][:500],
+                    "distance": 1.0,
+                    "metadata": {
+                        "source_type": "kb_entry",
+                        "title": f"Knowledge Base entry ({module} {release})".replace("  ", " ").replace(" )", ")"),
+                        "module": module,
+                    },
+                }
 
     fused = sorted(scores.keys(), key=lambda k: scores[k], reverse=True)
     return [id_to_doc[k] for k in fused if k in id_to_doc]
@@ -144,6 +248,7 @@ def retrieve(
     query_text: str,
     n_results: int = 6,
     release_filter: Optional[str] = None,
+    caller_project_id: Optional[str] = None,
 ) -> list[dict]:
     """
     Hybrid retrieval. Drop-in replacement for vector_store.search_multi().
@@ -156,6 +261,10 @@ def retrieve(
                           (passed straight through to search_multi's ChromaDB
                           where-clause) — opt-in, omitting it preserves today's
                           release-agnostic behavior.
+        caller_project_id: the caller's verified project, if any. Scopes the BM25
+                          (KB entry) side; the vector side searches shared Oracle
+                          reference collections only. With none, only global KB
+                          entries can surface.
 
     Returns:
         List of chunk dicts (same shape as vector_store.search_multi output)
@@ -173,15 +282,8 @@ def retrieve(
 
     # BM25 search
     try:
-        _bm25.build()
-        bm25_hits = _bm25.search(query_text, n=n_results * 2)
-        if release_filter:
-            _release_by_id = {
-                entry["id"]: (entry.get("raw", {}).get("meta", {}) or {}).get("oracle_release")
-                for entry in _bm25._corpus
-            }
-            bm25_hits = [(doc_id, score) for doc_id, score in bm25_hits
-                         if _release_by_id.get(doc_id) == release_filter]
+        bm25_hits = _bm25.search(query_text, n=n_results * 2, caller_project_id=caller_project_id,
+                                 release_filter=release_filter)
     except Exception as exc:
         logger.warning("[HybridRetriever] BM25 search failed: %s — falling back to vector only", exc)
         return vector_hits[:n_results]

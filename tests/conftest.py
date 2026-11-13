@@ -2,7 +2,71 @@
 test files don't each need their own sys.path.insert(0, os.path.dirname(...))
 boilerplate, and `pytest tests/` works as a single command across all of them.
 """
+import asyncio
+import functools
+import inspect
 import os
 import sys
 
+import pytest
+
 sys.path.insert(0, os.path.dirname(os.path.dirname(__file__)))
+
+
+# ── async fixtures requested by *sync* tests ──────────────────────────────────
+# Several test modules (test_security_hardening.py, test_fscr_session.py, ...) declare
+# an `async def` autouse isolation fixture (temp DB, env vars) and mix async tests
+# with plain sync ones. The anyio plugin runs that fixture for the async tests; for a
+# sync test nothing handled it. pytest < 8.4 silently never ran the coroutine,
+# pytest 8.4 deprecated that, and pytest >= 9 turns it into a hard error ("requested an
+# async fixture ... with no plugin or hook that handled it") — 16 errors on a fresh
+# `pip install pytest`. This hook runs such a fixture to completion on a private event
+# loop for sync tests only, using the same `fixturedef.func` swap the anyio and
+# pytest-asyncio plugins use; async tests are left to those plugins untouched.
+
+def _run_async_fixture_in_private_loop(func):
+    if inspect.isasyncgenfunction(func):
+        @functools.wraps(func)
+        def _gen(*args, **kwargs):
+            loop = asyncio.new_event_loop()
+            agen = func(*args, **kwargs)
+            try:
+                value = loop.run_until_complete(agen.__anext__())
+                try:
+                    yield value
+                finally:
+                    try:
+                        loop.run_until_complete(agen.__anext__())      # fixture teardown
+                    except StopAsyncIteration:
+                        pass
+            finally:
+                try:
+                    loop.run_until_complete(loop.shutdown_asyncgens())
+                finally:
+                    loop.close()
+        return _gen
+
+    @functools.wraps(func)
+    def _call(*args, **kwargs):
+        loop = asyncio.new_event_loop()
+        try:
+            return loop.run_until_complete(func(*args, **kwargs))
+        finally:
+            loop.close()
+    return _call
+
+
+@pytest.hookimpl(hookwrapper=True, tryfirst=True)
+def pytest_fixture_setup(fixturedef, request):
+    func = fixturedef.func
+    patched = False
+    if (inspect.isasyncgenfunction(func) or inspect.iscoroutinefunction(func)) and request.scope == "function":
+        test_function = getattr(request.node, "function", None)
+        if test_function is not None and not inspect.iscoroutinefunction(test_function):
+            fixturedef.func = _run_async_fixture_in_private_loop(func)
+            patched = True
+    try:
+        yield
+    finally:
+        if patched:
+            fixturedef.func = func

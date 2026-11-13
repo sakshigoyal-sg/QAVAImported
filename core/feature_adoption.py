@@ -21,9 +21,12 @@ the feature facts are Oracle's, the guidance (steps, tests, effort, impact) is
 implementation knowledge and is labelled that way.
 """
 import json
+import logging
 import re
 from pathlib import Path
 from typing import Dict, List, Optional
+
+logger = logging.getLogger(__name__)
 
 DATA_DIR = Path(__file__).resolve().parent.parent / "data" / "feature_adoption"
 
@@ -83,7 +86,9 @@ def _read(path: Path) -> dict:
     try:
         return json.loads(path.read_text(encoding="utf-8"))
     except (OSError, ValueError) as exc:
-        raise FeatureAdoptionError(f"Could not read {path.name}: {exc}")
+        # The detail (a server path, a JSON position) belongs in the log, not in an API response.
+        logger.error("Feature Adoption could not read %s: %s", path.name, exc)
+        raise FeatureAdoptionError(f"Could not read {path.name}. Check the server log.")
 
 
 def _release_path(release: str) -> Path:
@@ -158,11 +163,18 @@ def load_project_profile(project_id: int, project_name: Optional[str] = None) ->
     imported demo project gets a new id in another environment, so the name is
     the portable key (exact match, case-insensitive)."""
     path = DATA_DIR / f"project_{int(project_id)}.json"
+    wanted = (project_name or "").strip().lower()
     if path.exists():
         profile = _read(path)
         validate_profile(profile)
-        return profile
-    wanted = (project_name or "").strip().lower()
+        declared = str(profile.get("project_name") or "").strip().lower()
+        if not declared or not wanted or declared == wanted:
+            return profile
+        # Same numeric id, different project. Ids are assigned per environment, so in this one the
+        # file describes somebody else's project; applying it would present that project's mapped
+        # areas, integrations and extensions as this project's facts.
+        logger.info("Feature Adoption profile %s names project %r, not %r; not applying it",
+                    path.name, profile.get("project_name"), project_name)
     if wanted:
         for other in sorted(DATA_DIR.glob("project_*.json")):
             profile = _read(other)
@@ -606,11 +618,17 @@ def analyze(release: str, scope_modules: List[str], profile: Optional[dict] = No
         scope = sorted({f["module"] for f in data["features"]})
     profile = profile or {}
     features = sorted((assess_feature(f, scope, profile, playbooks, provisional) for f in data["features"]), key=_sort_key)
+    summary = summarize(features, provisional)
+    if scope_assumed:
+        # A project-level effort total built on a scope we assumed (every module) is not a plan:
+        # it came out as "118–294 days" for a project that had said nothing about its scope.
+        summary["effort"] = None
+        summary["effort_note"] = "Not estimated: no modules are in scope for this project."
     return {
         "release": {"code": meta["release"], "label": meta.get("label") or f"Oracle {meta['release']}", "status": meta.get("status", "published"),
                     "source": meta.get("source", "")},
         "scope_modules": scope, "scope_assumed": scope_assumed, "has_profile": bool(profile),
-        "features": features, "summary": summarize(features, provisional),
+        "features": features, "summary": summary,
         "actions": build_actions(features, provisional),
         "facets": _facets(features, playbooks),
     }

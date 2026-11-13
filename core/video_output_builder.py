@@ -1,10 +1,21 @@
 """
 Video output builder — generates Excel and JSON from video-analyzed test case.
+
+The test case comes from a language model, so every field is treated as untrusted
+shape: lists may arrive as strings, dicts as lists, text may carry control characters
+or start with "=" (a spreadsheet formula). Nothing here assumes the schema was obeyed.
 """
 import json
 import logging
+import uuid
 from datetime import datetime
 from pathlib import Path
+
+from core.excel_safety import harden_workbook
+from core.export_helpers import (
+    apply_print_setup, as_list, as_text, clean_cell, dict_items, est_row_height,
+    strip_internal_fields,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -14,6 +25,7 @@ _IB_WHITE = "FFFFFF"
 _IB_GRAY  = "F8F8FC"
 _IB_DARK  = "373742"
 _BORDER   = "E5E7EB"
+_IB_AMBER = "FEF3C7"
 
 
 def _hdr(ws, cell, value, bg=_IB_RED, fg=_IB_WHITE, bold=True, size=10):
@@ -26,7 +38,7 @@ def _hdr(ws, cell, value, bg=_IB_RED, fg=_IB_WHITE, bold=True, size=10):
 
 def _cell(ws, cell, value, bg=None, bold=False, wrap=True, align="left"):
     from openpyxl.styles import PatternFill, Font, Alignment, Border, Side
-    ws[cell] = value
+    ws[cell] = clean_cell(value)
     if bg:
         ws[cell].fill = PatternFill("solid", fgColor=bg)
     ws[cell].font = Font(name="Calibri", bold=bold, color=_IB_DARK, size=9)
@@ -41,6 +53,7 @@ def build_video_excel(test_case: dict, params: dict, job_id: str, output_dir: st
     from openpyxl.styles import PatternFill, Font, Alignment
     from openpyxl.utils import get_column_letter
 
+    test_case = test_case if isinstance(test_case, dict) else {}
     wb = Workbook()
 
     # ── Sheet 1: Test Case Summary ──────────────────────────────────────────
@@ -64,6 +77,7 @@ def build_video_excel(test_case: dict, params: dict, job_id: str, output_dir: st
     ws1["A2"].alignment = Alignment(horizontal="center")
     ws1.row_dimensions[2].height = 16
 
+    coverage = test_case.get("video_coverage") if isinstance(test_case.get("video_coverage"), dict) else {}
     fields = [
         ("Test Case Name", test_case.get("test_case_name", "")),
         ("Oracle Module", test_case.get("oracle_module", "")),
@@ -73,6 +87,8 @@ def build_video_excel(test_case: dict, params: dict, job_id: str, output_dir: st
         ("Automation Feasibility", test_case.get("automation_feasibility", "")),
         ("Video Duration", test_case.get("video_duration", "")),
         ("Frames Analyzed", str(test_case.get("frames_analyzed", ""))),
+        ("Frame Sampling", (f"about every {coverage['sample_interval_secs']:g}s"
+                            if coverage.get("sample_interval_secs") else "")),
         ("Total Steps", str(test_case.get("total_steps", ""))),
         ("Actual Result", test_case.get("actual_result_from_video", "")),
         ("Expected Final Outcome", test_case.get("expected_final_outcome", "")),
@@ -80,16 +96,32 @@ def build_video_excel(test_case: dict, params: dict, job_id: str, output_dir: st
         ("Notes", test_case.get("notes", "")),
         ("Generated", datetime.now().strftime("%Y-%m-%d %H:%M")),
     ]
+    fields = [(label, value) for label, value in fields if label != "Frame Sampling" or value]
 
-    for i, (label, value) in enumerate(fields, start=3):
-        row = i
+    row = 2
+    for label, value in fields:
+        row += 1
+        text = as_text(value)
         _cell(ws1, f"A{row}", label, bg=_IB_GRAY, bold=True)
-        _cell(ws1, f"B{row}", str(value) if value else "")
-        ws1.row_dimensions[row].height = 18
+        _cell(ws1, f"B{row}", text)
+        ws1.row_dimensions[row].height = est_row_height([label, text], [28, 65], font_pt=9, min_height=18)
+
+    # Analysis notes - what the pipeline could NOT cover. Shown, never hidden.
+    warnings = [as_text(w) for w in as_list(test_case.get("analysis_warnings")) if as_text(w)]
+    if warnings:
+        row += 2
+        ws1.merge_cells(f"A{row}:B{row}")
+        _hdr(ws1, f"A{row}", "ANALYSIS NOTES — READ BEFORE USING THIS TEST CASE", bg="B45309")
+        ws1.row_dimensions[row].height = 22
+        for w in warnings:
+            row += 1
+            ws1.merge_cells(f"A{row}:B{row}")
+            _cell(ws1, f"A{row}", f"• {w}", bg=_IB_AMBER)
+            ws1.row_dimensions[row].height = est_row_height([w], [93], font_pt=9, min_height=18)
 
     # Preconditions
-    preconds = test_case.get("preconditions", [])
-    row = len(fields) + 3
+    preconds = [as_text(p) for p in as_list(test_case.get("preconditions")) if as_text(p)]
+    row += 2
     ws1.merge_cells(f"A{row}:B{row}")
     _hdr(ws1, f"A{row}", "PRECONDITIONS", bg=_IB_BLUE)
     ws1.row_dimensions[row].height = 22
@@ -97,7 +129,12 @@ def build_video_excel(test_case: dict, params: dict, job_id: str, output_dir: st
         row += 1
         ws1.merge_cells(f"A{row}:B{row}")
         _cell(ws1, f"A{row}", f"• {pc}")
-        ws1.row_dimensions[row].height = 18
+        ws1.row_dimensions[row].height = est_row_height([pc], [93], font_pt=9, min_height=18)
+    if not preconds:
+        row += 1
+        ws1.merge_cells(f"A{row}:B{row}")
+        _cell(ws1, f"A{row}", "None identified from the recording.")
+    apply_print_setup(ws1, header_rows=None, landscape=False)
 
     # ── Sheet 2: Test Steps ──────────────────────────────────────────────────
     ws2 = wb.create_sheet("Test Steps")
@@ -111,22 +148,26 @@ def build_video_excel(test_case: dict, params: dict, job_id: str, output_dir: st
         _hdr(ws2, f"{col}1", n, bg=_IB_RED)
     ws2.row_dimensions[1].height = 24
 
-    steps = test_case.get("steps", [])
+    steps = dict_items(test_case.get("steps"))
     for r_idx, step in enumerate(steps, start=2):
         row_bg = _IB_GRAY if r_idx % 2 == 0 else _IB_WHITE
         vals = [
             step.get("step_no", r_idx - 1),
-            step.get("timestamp", ""),
-            step.get("action", ""),
-            step.get("navigation_path", ""),
-            step.get("ui_element", ""),
-            step.get("test_data") or "",
-            step.get("expected_result", ""),
+            as_text(step.get("timestamp", "")),
+            as_text(step.get("action", "")),
+            as_text(step.get("navigation_path", "")),
+            as_text(step.get("ui_element", "")),
+            as_text(step.get("test_data")),
+            as_text(step.get("expected_result", "")),
         ]
         for c_idx, val in enumerate(vals, start=1):
             col = get_column_letter(c_idx)
             _cell(ws2, f"{col}{r_idx}", val, bg=row_bg)
-        ws2.row_dimensions[r_idx].height = 30
+        ws2.row_dimensions[r_idx].height = est_row_height(vals, col_widths, font_pt=9, min_height=24)
+    if not steps:
+        _cell(ws2, "A2", "No steps were extracted.")
+    ws2.freeze_panes = "A2"
+    apply_print_setup(ws2, header_rows=1)
 
     # ── Sheet 3: Test Data ───────────────────────────────────────────────────
     ws3 = wb.create_sheet("Test Data")
@@ -137,12 +178,26 @@ def build_video_excel(test_case: dict, params: dict, job_id: str, output_dir: st
     _hdr(ws3, "B1", "Test Value Used", bg=_IB_RED)
     ws3.row_dimensions[1].height = 24
 
-    td = test_case.get("test_data_summary", {})
+    td = test_case.get("test_data_summary")
+    if isinstance(td, list):       # a list of {"field": ..., "value": ...} / single-pair dicts
+        merged = {}
+        for entry in dict_items(td):
+            if "field" in entry:
+                merged[as_text(entry.get("field"))] = entry.get("value", "")
+            else:
+                merged.update(entry)
+        td = merged
+    td = td if isinstance(td, dict) else {}
     for r_idx, (field, val) in enumerate(td.items(), start=2):
         row_bg = _IB_GRAY if r_idx % 2 == 0 else _IB_WHITE
-        _cell(ws3, f"A{r_idx}", field, bg=row_bg, bold=True)
-        _cell(ws3, f"B{r_idx}", str(val), bg=row_bg)
-        ws3.row_dimensions[r_idx].height = 18
+        text = as_text(val)
+        _cell(ws3, f"A{r_idx}", as_text(field), bg=row_bg, bold=True)
+        _cell(ws3, f"B{r_idx}", text, bg=row_bg)
+        ws3.row_dimensions[r_idx].height = est_row_height([field, text], [35, 55], font_pt=9, min_height=18)
+    if not td:
+        _cell(ws3, "A2", "No test data was identified in the recording.")
+    ws3.freeze_panes = "A2"
+    apply_print_setup(ws3, header_rows=1, landscape=False)
 
     # ── Sheet 4: Raw Vision Steps ────────────────────────────────────────────
     ws4 = wb.create_sheet("Raw Vision Steps")
@@ -155,26 +210,30 @@ def build_video_excel(test_case: dict, params: dict, job_id: str, output_dir: st
         _hdr(ws4, f"{col}1", n, bg="555566", fg=_IB_WHITE)
     ws4.row_dimensions[1].height = 24
 
-    raw_steps = test_case.get("raw_steps", [])
+    raw_steps = dict_items(test_case.get("raw_steps"))
     for r_idx, step in enumerate(raw_steps, start=2):
         row_bg = _IB_GRAY if r_idx % 2 == 0 else _IB_WHITE
         vals = [
             step.get("step_no", r_idx - 1),
-            step.get("timestamp", ""),
-            step.get("screen_name", ""),
-            step.get("action", ""),
-            step.get("navigation_path", ""),
-            step.get("ui_element", ""),
-            step.get("test_data_entered") or "",
-            step.get("observed_state", ""),
+            as_text(step.get("timestamp", "")),
+            as_text(step.get("screen_name", "")),
+            as_text(step.get("action", "")),
+            as_text(step.get("navigation_path", "")),
+            as_text(step.get("ui_element", "")),
+            as_text(step.get("test_data_entered")),
+            as_text(step.get("observed_state", "")),
         ]
         for c_idx, val in enumerate(vals, start=1):
             col = get_column_letter(c_idx)
             _cell(ws4, f"{col}{r_idx}", val, bg=row_bg)
-        ws4.row_dimensions[r_idx].height = 24
+        ws4.row_dimensions[r_idx].height = est_row_height(vals, raw_widths, font_pt=9, min_height=24)
+    ws4.freeze_panes = "A2"
+    apply_print_setup(ws4, header_rows=1)
 
+    Path(output_dir).mkdir(parents=True, exist_ok=True)
     filename = f"video_tc_{job_id[:8]}_{datetime.now().strftime('%Y%m%d_%H%M%S')}.xlsx"
     path = str(Path(output_dir) / filename)
+    harden_workbook(wb)
     wb.save(path)
     logger.info(f"Video Excel saved: {path}")
     return path
@@ -182,6 +241,7 @@ def build_video_excel(test_case: dict, params: dict, job_id: str, output_dir: st
 
 def build_video_json(test_case: dict, params: dict, output_dir: str, elapsed: float) -> str:
     """Save structured JSON output."""
+    test_case = test_case if isinstance(test_case, dict) else {}
     output = {
         "meta": {
             "tool": "InfoBeans QAVA — Video Test Capture",
@@ -190,13 +250,17 @@ def build_video_json(test_case: dict, params: dict, output_dir: str, elapsed: fl
             "provider": params.get("provider", ""),
             "model": params.get("model", ""),
             "source_file": params.get("filename", ""),
+            "analysis_warnings": as_list(test_case.get("analysis_warnings")),
         },
-        "test_case": {k: v for k, v in test_case.items() if k != "raw_steps"},
-        "raw_vision_steps": test_case.get("raw_steps", []),
+        "test_case": strip_internal_fields({k: v for k, v in test_case.items() if k != "raw_steps"}),
+        "raw_vision_steps": strip_internal_fields(test_case.get("raw_steps", [])),
     }
-    filename = f"video_tc_{datetime.now().strftime('%Y%m%d_%H%M%S')}.json"
+    Path(output_dir).mkdir(parents=True, exist_ok=True)
+    # The random suffix keeps two jobs finishing in the same second from overwriting each
+    # other's file (the name used to be the timestamp alone).
+    filename = f"video_tc_{datetime.now().strftime('%Y%m%d_%H%M%S')}_{uuid.uuid4().hex[:6]}.json"
     path = str(Path(output_dir) / filename)
     with open(path, "w", encoding="utf-8") as f:
-        json.dump(output, f, indent=2, ensure_ascii=False)
+        json.dump(output, f, indent=2, ensure_ascii=False, default=str)
     logger.info(f"Video JSON saved: {path}")
     return path

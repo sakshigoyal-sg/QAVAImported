@@ -20,7 +20,7 @@ import re
 # load, including a brand-new tab, because the browser's shared cache (not
 # per-tab) had the old assets/site.css cached from earlier in the session.
 # Bump this string any time site.css changes.
-CSS_VERSION = "20261025a"
+CSS_VERSION = "20261027b"
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
@@ -145,9 +145,7 @@ def head(title, desc, depth):
   <meta name="robots" content="noindex, nofollow">
   <title>{title}</title>
   <meta name="description" content="{desc}" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@200;300;400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{r}assets/fonts/fonts.css" />
   <link rel="stylesheet" href="{r}assets/site.css?v={CSS_VERSION}" />
 </head>
 <body>
@@ -222,7 +220,7 @@ def footer(depth):
         <div class="footer-col-title">Resources</div>
         <div class="footer-links">
           <a href="{r}case-studies/">Case Studies</a>
-          <a href="{r}release-advisory/">26C Release Advisory</a>
+          <a href="{r}release-advisory-26d/">26D Release Advisory</a>
           <a href="{r}security/">Security &amp; Architecture</a>
         </div>
       </div>

@@ -31,26 +31,36 @@ logger = logging.getLogger(__name__)
 
 @dataclass
 class EvaluationResult:
-    overall:    float                    # 0.0–1.0 composite score
+    # 0.0–1.0 composite score, or None when the output was NOT scored (no evaluator
+    # exists for the job type, or the evaluator itself failed). None means
+    # "unknown" — it is never stood in for by a made-up neutral number, so nothing
+    # downstream (KB confidence, telemetry quality trends) can mistake it for a
+    # real measurement.
+    overall:    Optional[float]
     dimensions: Dict[str, float]         # per-dimension scores
     notes:      List[str]                # actionable feedback strings
     job_type:   str = ""
     elapsed_ms: int = 0
-    method:     str = "rule_based"       # "rule_based" | "llm_judge" | "human"
+    method:     str = "rule_based"       # "rule_based" | "llm_judge" | "human" | "not_evaluated" | "failed"
+
+    @property
+    def scored(self) -> bool:
+        return self.overall is not None
 
 
 class EvaluationEngine:
     """
     Platform-wide evaluation service. Extensible via _evaluators registry.
-    All evaluators must return EvaluationResult. Never raises — failures return
-    a default result with a warning note.
+    All evaluators must return EvaluationResult. Never raises — a failing
+    evaluator, or a job type with no evaluator, returns an UNSCORED result
+    (overall=None, method "failed" / "not_evaluated") with an explanatory note.
     """
 
     def evaluate(self, job_type: str, output: Any,
                  reference: Optional[Any] = None) -> EvaluationResult:
         """
         Main entry point. Dispatches to the appropriate evaluator by job_type.
-        Falls back to a default heuristic evaluator for unknown job types.
+        Unknown job types come back unscored (overall=None), never with an invented score.
         """
         start = time.time()
         try:
@@ -61,15 +71,22 @@ class EvaluationEngine:
             return result
         except Exception as e:
             logger.warning("EvaluationEngine.evaluate failed for %s: %s", job_type, e)
+            # Not scored (None), not a fabricated mid-scale 0.5: a failed evaluation
+            # must not be written into KB confidence or telemetry as if it were a result.
             return EvaluationResult(
-                overall=0.5,
+                overall=None,
                 dimensions={},
-                notes=[f"Evaluation failed: {str(e)[:100]}"],
+                notes=["Evaluation failed — see the server log; this output was not scored."],
                 job_type=job_type,
+                method="failed",
             )
 
     def update_kb_confidence(self, kb_entry_id: str, eval_result: EvaluationResult) -> None:
-        """Update a KB entry's confidence score based on evaluation result."""
+        """Update a KB entry's confidence score based on evaluation result.
+        Does nothing for an unscored result (no evaluator / evaluator failed)."""
+        if eval_result.overall is None:
+            logger.debug("Not updating KB confidence for %s: output was not scored", kb_entry_id)
+            return
         try:
             from core.knowledge_base import KnowledgeBase
             kb = KnowledgeBase()
@@ -261,12 +278,14 @@ def _evaluate_impact_analysis(output: dict, reference: Optional[dict]) -> Evalua
 
 
 def _default_evaluator(output: Any, reference: Optional[Any]) -> EvaluationResult:
-    """Fallback for unknown job types — returns a neutral score."""
+    """Fallback for job types with no evaluator. Returns NO score: this used to
+    return a flat 0.70, which then flowed into KB confidence and the telemetry
+    quality averages looking like a measured result."""
     return EvaluationResult(
-        overall=0.70,
-        dimensions={"default": 0.70},
-        notes=["No specific evaluator for this job type — using default score"],
-        method="rule_based",
+        overall=None,
+        dimensions={},
+        notes=["No evaluator exists for this job type — the output was not scored."],
+        method="not_evaluated",
     )
 
 

@@ -13,6 +13,7 @@ Design notes:
     so exact-token matches still rank highly (best of both retrieval worlds).
 """
 
+import hashlib
 import json
 import logging
 import re
@@ -51,7 +52,7 @@ def _load_all_kg_test_cases(db_path: str) -> List[Dict]:
     conn.row_factory = sqlite3.Row
     try:
         rows = conn.execute("""
-            SELECT tc.id, tc.name, tc.props_json, m.name AS module
+            SELECT tc.id, tc.name, tc.props_json, tc.project_id AS project_id, m.name AS module
             FROM kg_entities tc
             LEFT JOIN kg_edges e   ON e.from_id = tc.id
                 AND e.relation IN ('TESTS','belongs_to','BELONGS_TO')
@@ -83,6 +84,11 @@ def _load_all_kg_test_cases(db_path: str) -> List[Dict]:
             "type":     props.get("type", props.get("test_type", "")),
             "release":  props.get("release", props.get("oracle_release", "")),
             "ai_based": is_ai_based(name),
+            # G1-1 Step 2 — carries the KG entity's own project_id through to
+            # the vector-store metadata so semantic_tc_search can scope
+            # results (closes the Step 1 known gap: this collection
+            # previously had no project/scope field at all).
+            "project_id": r["project_id"] or "",
         })
     return out
 
@@ -110,10 +116,11 @@ def reindex_kg_test_cases(db_path: str, batch_size: int = 256) -> int:
             "embedding": e,
             "text":      t["name"],
             "metadata":  {
-                "module":   t["module"],
-                "type":     t["type"] or "",
-                "release":  t["release"] or "",
-                "ai_based": "yes" if t["ai_based"] else "no",
+                "module":     t["module"],
+                "type":       t["type"] or "",
+                "release":    t["release"] or "",
+                "ai_based":   "yes" if t["ai_based"] else "no",
+                "project_id": t["project_id"] or "",
             },
         } for t, e in zip(batch, embeddings)]
         total += upsert_chunks(COLLECTION_KG_TC, items)
@@ -123,10 +130,17 @@ def reindex_kg_test_cases(db_path: str, batch_size: int = 256) -> int:
 
 
 def upsert_tc_embeddings(test_cases: List[Dict], module: str, release: str = "",
-                          kb_entry_id: str = "") -> int:
+                          kb_entry_id: str = "", project_id: str = "") -> int:
     """Incrementally embed newly generated test cases into the semantic index
     so the match engine can find them immediately — no full reindex needed.
-    Safe no-op on any failure (embeddings unavailable, empty input)."""
+    Safe no-op on any failure (embeddings unavailable, empty input).
+
+    `project_id` (G1-1 Step 2): the KB entry's own project_id, so these
+    incrementally-indexed test cases carry the same tenant-scope metadata
+    reindex_kg_test_cases() writes for the full rebuild. Blank/omitted
+    (the default) marks the row as unattributed — semantic_tc_search excludes
+    unattributed rows for any caller that passes its own caller_project_id,
+    same fail-closed rule Step 1 established for the JSON/SQL KB stores."""
     names = [tc.get("tc_name", "") for tc in test_cases
              if tc.get("tc_name") and len(tc.get("tc_name", "")) >= 8]
     if not names:
@@ -136,14 +150,24 @@ def upsert_tc_embeddings(test_cases: List[Dict], module: str, release: str = "",
         from core.copilot.vector_store import upsert_chunks, COLLECTION_KG_TC
         embeddings = embed_texts(names)
         items = [{
-            "id":        f"kb_{kb_entry_id[:8]}_{i}" if kb_entry_id else f"inc_{abs(hash(n)) % 10**10}",
+            # Review fix: the no-kb_entry id used Python's per-process-salted
+            # hash(), so the same name got a NEW id after every restart
+            # (duplicate vectors piling up), and two tenants embedding the
+            # same name shared one id — the second tenant's upsert silently
+            # overwrote the first's project_id metadata. Now stable across
+            # restarts and distinct per project/module.
+            "id":        (f"kb_{kb_entry_id[:8]}_{i}" if kb_entry_id
+                          else "inc_" + hashlib.sha1(
+                              f"{project_id}|{module}|{n}".encode("utf-8")).hexdigest()[:20]),
             "embedding": e,
             "text":      n,
             "metadata":  {
-                "module":   module or "",
-                "type":     "",
-                "release":  release or "",
-                "ai_based": "yes" if is_ai_based(n) else "no",
+                "module":     module or "",
+                "type":       "",
+                "release":    release or "",
+                "ai_based":   "yes" if is_ai_based(n) else "no",
+                "project_id": project_id or "",
+                "kb_entry_id": kb_entry_id or "",
             },
         } for i, (n, e) in enumerate(zip(names, embeddings))]
         count = upsert_chunks(COLLECTION_KG_TC, items)
@@ -154,16 +178,65 @@ def upsert_tc_embeddings(test_cases: List[Dict], module: str, release: str = "",
         return 0
 
 
+def delete_tc_embeddings(kb_entry_id: str) -> int:
+    """Remove the incrementally-embedded vectors of one KB entry.
+
+    Review fix: KnowledgeBase.delete_entry() removed the JSON file and the SQL
+    index rows but left these vectors behind, so a deleted entry's test-case
+    names kept coming back from semantic search as "reference examples" (and a
+    deleted tenant entry stayed retrievable). Vectors written since this fix
+    carry kb_entry_id metadata; older ones are addressed by their deterministic
+    id (kb_<first 8 chars>_<n>). Best effort — returns the number of id slots
+    addressed, never raises."""
+    if not kb_entry_id:
+        return 0
+    try:
+        from core.copilot.vector_store import get_collection, COLLECTION_KG_TC
+        col = get_collection(COLLECTION_KG_TC)
+        try:
+            col.delete(where={"kb_entry_id": kb_entry_id})
+        except Exception as e:
+            logger.debug("delete_tc_embeddings: metadata delete skipped: %s", e)
+        prefix = kb_entry_id[:8]
+        legacy_ids = [f"kb_{prefix}_{i}" for i in range(0, 300)]
+        col.delete(ids=legacy_ids)
+        return len(legacy_ids)
+    except Exception as e:
+        logger.debug("delete_tc_embeddings skipped: %s", e)
+        return 0
+
+
 def semantic_tc_search(query: str, limit: int = 10,
                        module: Optional[str] = None,
-                       min_similarity: float = 0.0) -> List[Dict]:
+                       min_similarity: float = 0.0,
+                       caller_project_id: Optional[object] = None) -> List[Dict]:
     """
     Hybrid semantic + keyword search over the KG test-case collection.
 
     Returns ranked list of {tc_name, module, type, ai_based, score} where score
     is a 0–1 relevance (1 = perfect). Falls back to empty list if the collection
     is unbuilt or embeddings unavailable.
+
+    `caller_project_id` (G1-1 Step 2): a single project_id string, or a list/
+    set of project_ids (the caller's full DB-recorded visible set — e.g. an
+    org_admin visible across several projects). When provided, excludes any
+    indexed test case whose stored project_id metadata doesn't match one of
+    them — including rows with no project_id at all (pre-Step-2 indexed
+    content, or content from a caller that didn't pass project_id),
+    fail-closed per the same rule Step 1 applied to the JSON/SQL KB stores.
+    Omitted (None, the default) preserves the prior unscoped behavior for
+    existing callers that haven't been threaded through yet (KG-internal/
+    global callers).
     """
+    allowed_project_ids = None
+    if caller_project_id is not None:
+        allowed_project_ids = (
+            {str(p) for p in caller_project_id}
+            if isinstance(caller_project_id, (list, set, tuple))
+            else {str(caller_project_id)}
+        )
+        if not allowed_project_ids:
+            return []          # a caller who may see no project sees nothing (fail-closed)
     if not query or not query.strip():
         return []
 
@@ -175,8 +248,21 @@ def semantic_tc_search(query: str, limit: int = 10,
         return []
 
     qvec = embed_single(query)
+    # Tenant filter is pushed INTO the vector query (review fix). It used to be
+    # applied only after the global top-K came back, so a tenant whose cases
+    # were not among the K nearest vectors of ALL tenants got an empty result
+    # even though it had relevant cases — silently disabling reuse for small
+    # projects. The post-filter below stays as defence in depth.
+    where = None
+    # A blank id means "unattributed vectors" — and older vectors have NO
+    # project_id key at all, which a Chroma `where` cannot match. Callers that
+    # include "" (library-level dedup, Scenario-to-Flow) therefore keep the
+    # post-filter below as their only filter; real project ids are pushed down.
+    if allowed_project_ids is not None and "" not in allowed_project_ids:
+        ids = sorted(allowed_project_ids)
+        where = {"project_id": ids[0]} if len(ids) == 1 else {"project_id": {"$in": ids}}
     # Over-fetch, then re-rank with keyword overlap and optional module filter
-    raw = search(COLLECTION_KG_TC, qvec, n_results=max(limit * 4, 40))
+    raw = search(COLLECTION_KG_TC, qvec, n_results=max(limit * 4, 40), filters=where)
     if not raw:
         return []
 
@@ -195,6 +281,8 @@ def semantic_tc_search(query: str, limit: int = 10,
         if score < min_similarity:
             continue
         if module and module.lower() not in (meta.get("module", "") or "").lower():
+            continue
+        if allowed_project_ids is not None and meta.get("project_id", "") not in allowed_project_ids:
             continue
         scored.append({
             "tc_name":  name,

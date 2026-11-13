@@ -90,7 +90,18 @@ def validate_test_output(result: dict) -> ValidationResult:
     """Gate test generation output. Returns ValidationResult (never raises)."""
     if not _enabled():
         return ValidationResult(valid=True, confidence=1.0)
+    try:
+        return _validate_test_output(result)
+    except Exception as exc:   # the module contract: validation never crashes the job
+        # It used to: _score_test_output / detect_hallucinations call .get() on
+        # every test case and impact module, so one malformed entry raised an
+        # AttributeError out of generate_test_cases() AFTER all the LLM spend.
+        logger.warning("[Validator] test_output check could not run (%s) — passing output through", exc)
+        return ValidationResult(valid=True, confidence=0.0,
+                                warnings=[f"Validation could not be completed: {type(exc).__name__}"])
 
+
+def _validate_test_output(result: dict) -> ValidationResult:
     errors: list[str] = []
     warnings: list[str] = []
 
@@ -122,7 +133,15 @@ def validate_impact_output(result: dict) -> ValidationResult:
     """Gate impact analysis output. Returns ValidationResult (never raises)."""
     if not _enabled():
         return ValidationResult(valid=True, confidence=1.0)
+    try:
+        return _validate_impact_output(result)
+    except Exception as exc:
+        logger.warning("[Validator] impact_output check could not run (%s) — passing output through", exc)
+        return ValidationResult(valid=True, confidence=0.0,
+                                warnings=[f"Validation could not be completed: {type(exc).__name__}"])
 
+
+def _validate_impact_output(result: dict) -> ValidationResult:
     errors: list[str] = []
     warnings: list[str] = []
 

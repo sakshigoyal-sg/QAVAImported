@@ -9,8 +9,8 @@ teardown.
 
 Covers, end to end, every one of the 15 IDENTITY-domain functions in
 core/database.py: ensure_organization, create_user, create_user_with_role,
-get_user_by_email, get_user_by_id, update_last_login, upsert_api_key,
-get_api_keys_for_user, create_project, get_projects, get_project,
+get_user_by_email, get_user_by_id, update_last_login, upsert_platform_api_key,
+get_platform_api_keys, create_project, get_projects, get_project,
 get_project_for_user, get_visible_projects, get_all_users, update_user_role.
 
 Same isolation pattern as the other tests/live/*_postgres.py modules:
@@ -22,7 +22,7 @@ separate, explicit step.
 
 Run explicitly with:
     RUN_LIVE_POSTGRES_TESTS=true POSTGRES_USER=oracle POSTGRES_PASSWORD=oracledev \\
-    POSTGRES_DB=portal POSTGRES_HOST=localhost POSTGRES_PORT=5432 \\
+    POSTGRES_DB=portal_test POSTGRES_HOST=localhost POSTGRES_PORT=5432 \\
     .venv/bin/python3 -m pytest tests/live/test_identity_cutover_postgres.py -v
 """
 import os
@@ -40,11 +40,25 @@ from core.settings import settings  # noqa: E402
 
 _LIVE_ENABLED = os.environ.get("RUN_LIVE_POSTGRES_TESTS", "false").lower() in ("1", "true", "yes")
 
-pytestmark = pytest.mark.skipif(
-    not _LIVE_ENABLED,
-    reason="Live PostgreSQL identity-cutover tests require RUN_LIVE_POSTGRES_TESTS=true "
-           "and a reachable POSTGRES_* instance (see module docstring).",
+# Refuse to touch the live app's database: IDENTITY (users/organizations/
+# copilot_projects) lives in POSTGRES_DB=portal, and an unset POSTGRES_DB falls
+# back to 'portal' in core/*'s DSN builders. A hard crash mid-test there could
+# leave rows in real tables. Use the dedicated portal_test database instead.
+_NOT_LIVE_APP_DB = pytest.mark.skipif(
+    os.environ.get("POSTGRES_DB", "portal").strip().lower() == "portal",
+    reason="Refusing to run live PostgreSQL tests against POSTGRES_DB=portal (the live app's "
+           "database, also the default when unset). Set POSTGRES_DB=portal_test — create it once "
+           "with: docker compose exec postgres createdb -U oracle portal_test",
 )
+
+pytestmark = [
+    pytest.mark.skipif(
+        not _LIVE_ENABLED,
+        reason="Live PostgreSQL identity-cutover tests require RUN_LIVE_POSTGRES_TESTS=true "
+               "and a reachable POSTGRES_* instance (see module docstring).",
+    ),
+    _NOT_LIVE_APP_DB,
+]
 
 
 @pytest.fixture
@@ -77,7 +91,9 @@ async def cleanup_users():
         for pid in created_project_ids:
             await conn.execute("DELETE FROM copilot_projects WHERE id=?", (pid,))
         for uid in created_user_ids:
-            await conn.execute("DELETE FROM api_keys WHERE user_id=?", (uid,))
+            # platform_api_keys.updated_by references users(id) with no CASCADE —
+            # clear it first or the user delete below hits a FK violation.
+            await conn.execute("DELETE FROM platform_api_keys WHERE updated_by=?", (uid,))
             await conn.execute("DELETE FROM users WHERE id=?", (uid,))
         for oid in created_org_ids:
             await conn.execute("DELETE FROM organizations WHERE id=?", (oid,))
@@ -157,21 +173,23 @@ async def test_update_last_login(postgres_identity, cleanup_users):
 
 
 @pytest.mark.anyio
-async def test_api_key_upsert_and_roundtrip(postgres_identity, cleanup_users):
+async def test_platform_api_key_upsert_and_roundtrip(postgres_identity, cleanup_users):
     created_user_ids, _, _ = cleanup_users
     email = f"pytest-cutover-apikey-{uuid.uuid4().hex[:8]}@example.test"
     result = await db.create_user(email, "pytest apikey user", "h", "", "")
     created_user_ids.append(result["id"])
 
-    await db.upsert_api_key(result["id"], "anthropic", "sk-ant-first-value")
-    keys = await db.get_api_keys_for_user(result["id"])
+    await db.upsert_platform_api_key("anthropic", "sk-ant-first-value", result["id"])
+    keys = await db.get_platform_api_keys()
     assert keys["anthropic"] == "sk-ant-first-value"
 
-    # Second call with the same (user_id, provider) must UPDATE via
-    # ON CONFLICT DO UPDATE, not raise a unique-constraint violation.
-    await db.upsert_api_key(result["id"], "anthropic", "sk-ant-second-value")
-    keys = await db.get_api_keys_for_user(result["id"])
+    # Second call with the same provider must UPDATE via ON CONFLICT DO
+    # UPDATE, not raise a unique-constraint violation.
+    await db.upsert_platform_api_key("anthropic", "sk-ant-second-value", result["id"])
+    keys = await db.get_platform_api_keys()
     assert keys["anthropic"] == "sk-ant-second-value"
+
+    await db.delete_platform_api_key("anthropic")
 
 
 @pytest.mark.anyio
@@ -202,17 +220,26 @@ async def test_project_crud_and_visibility(postgres_identity, cleanup_users):
     # Owner-only get_project() must reject a non-owner even in the same org.
     assert await db.get_project(proj["id"], other["id"]) is None
 
-    # get_project_for_user() / get_visible_projects() are org-aware for
-    # org_admin — "other" is a plain analyst here, so should still be owner-only.
+    # get_project_for_user() / get_visible_projects() are owner-or-member
+    # (G1-1 Step 3) — "other" is a plain analyst here with no membership
+    # grant, so should be owner-only.
     other_user_row = await db.get_user_by_id(other["id"])
     assert await db.get_project_for_user(proj["id"], other_user_row) is None
     visible = await db.get_visible_projects(other_user_row)
     assert not any(p["id"] == proj["id"] for p in visible)
 
-    # Promote "other" to org_admin and re-check — should now see the project.
+    # Promoting "other" to org_admin must NOT grant visibility on its own
+    # (same-org org_admin access alone is no longer sufficient — see
+    # CLAUDE.md's Tenant-Scope Enforcement section).
     await db.update_user_role(other["id"], "org_admin")
     other_user_row = await db.get_user_by_id(other["id"])
     assert other_user_row["role"] == "org_admin"
+    assert await db.get_project_for_user(proj["id"], other_user_row) is None
+    visible = await db.get_visible_projects(other_user_row)
+    assert not any(p["id"] == proj["id"] for p in visible)
+
+    # Only an explicit project_members grant restores visibility.
+    await db.add_project_member(proj["id"], other["id"])
     assert await db.get_project_for_user(proj["id"], other_user_row) is not None
     visible = await db.get_visible_projects(other_user_row)
     assert any(p["id"] == proj["id"] for p in visible)

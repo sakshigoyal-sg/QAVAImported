@@ -13,3 +13,10 @@ class EntityType(str, Enum):
     KB_ENTRY     = "kb_entry"      # Knowledge base entry
     E2E_SCENARIO = "e2e_scenario"  # End-to-end test scenario
     EXECUTION_RUN = "execution_run"  # One automated test-execution run (Phase 4)
+    # Configuration execution platform (2026-11-01) — project-scoped
+    DOCUMENT        = "document"         # customer design document (FDD/TDD/KDD), one version
+    CONFIG_ITEM     = "config_item"      # one Fusion setup object/field a requirement specifies
+    CONFIG_CHANGE   = "config_change"    # one change request
+    CONFIG_SNAPSHOT = "config_snapshot"  # one Fusion configuration read
+    ENVIRONMENT     = "environment"      # one Fusion pod registered for a project
+    VERIFICATION_CHECK = "verification_check"  # one recorded check (core/verification_status.py)

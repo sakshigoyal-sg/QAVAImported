@@ -4,9 +4,8 @@
 // The analysis is deterministic and runs on the server (core/configuration_
 // review.py). This file only renders it: every number, table row, finding and
 // action count on screen is read from the one /configuration-review/run
-// response, and filtering/search operate on that same result set. The
-// 60-second progress view is driven by a real timer; the request is fired at
-// the start so a failure surfaces immediately instead of at the end.
+// response, and filtering/search operate on that same result set. The review runs in one
+// server call and the page shows it as soon as it arrives (there is no staged progress animation).
 //
 // Review state (reviewed / action created / dismissed) is UI-level only,
 // kept in localStorage per project. There is no workflow engine behind it.
@@ -20,7 +19,6 @@ const CRV_STAGES = [
   { from: 48, to: 55, name: 'Assessing findings',              line: () => 'Classifying each difference as expected, needing review, or a potential issue' },
   { from: 55, to: 60, name: 'Building review summary',         line: () => 'Preparing the comparison, findings and recommended actions' },
 ];
-const CRV_TOTAL_SECONDS = 60;
 
 const CRV_STATUS = {
   MATCH:                { label: 'Match',                tone: 'aligned',  group: 'aligned' },
@@ -64,10 +62,11 @@ function _crvEl(id) { return document.getElementById(id); }
 function _crvPlural(n, one, many) { return n === 1 ? one : many; }
 
 async function _crvJson(path, opts) {
-  const res = await _apiFetch(path, opts);
+  let res;
+  try { res = await _apiFetch(path, opts); } catch (e) { throw new Error(window.F2UI ? F2UI.friendlyError(e) : e.message); }
   if (!res.ok) {
     let detail = `Request failed (${res.status})`;
-    try { const b = await res.json(); detail = typeof b.detail === 'string' ? b.detail : detail; } catch (e) { /* non-JSON error body */ }
+    try { const b = await res.json(); detail = (window.F2UI ? F2UI.formatDetail(b.detail, detail) : (typeof b.detail === 'string' ? b.detail : detail)) || detail; } catch (e) { /* non-JSON error body */ }
     const err = new Error(detail);
     err.status = res.status;
     throw err;
@@ -93,6 +92,10 @@ async function crvInitNav() {
 
 async function crvInit() {
   _crvStopTimer();
+  if (!crv.leaveBound && window.F2UI) {
+    crv.leaveBound = true;
+    F2UI.onPageLeave('config-review', () => { _crvStopTimer(); crvCloseDrawer(); });
+  }
   if (!crv.loaded) {
     crv.loaded = true;
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && crv.openFindingId) crvCloseDrawer(); });
@@ -268,79 +271,47 @@ async function crvRun() {
   };
   _crvRenderRunning(ctx);
 
-  // Fire the analysis immediately so a failure shows up straight away; hold
-  // the results until the timed review has played out.
-  let outcome = null;
-  _crvJson(`/api/copilot/projects/${crv.projectId}/configuration-review/run`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ reference: crv.referenceCode, compare }),
-  }).then((data) => { outcome = { data }; }).catch((e) => { outcome = { error: e }; });
-
-  const duration = (typeof window.CRV_DURATION_MS === 'number' ? window.CRV_DURATION_MS : CRV_TOTAL_SECONDS * 1000);
+  // The comparison is deterministic and runs in one server call, so the page asks once and
+  // shows the result as soon as it arrives. It used to hold the answer back behind a staged
+  // 60-second progress animation whose stage names and percentages were not tied to any real
+  // work. window.CRV_DURATION_MS can still hold the spinner for a demo.
   const started = performance.now();
-  const tick = () => {
-    if (seq !== crv.runSeq) return;
-    if (outcome && outcome.error) {
-      _crvStopTimer();
-      return _crvShowError('The review could not be completed.', outcome.error.message, 'crvRun()');
-    }
-    if (!_crvEl('page-config-review') || _crvEl('page-config-review').classList.contains('hidden')) return;
-    const elapsed = performance.now() - started;
-    const done = elapsed >= duration && outcome && outcome.data;
-    _crvPaintProgress(ctx, Math.min(elapsed / duration, 1), done);
-    if (done) {
-      _crvStopTimer();
-      setTimeout(() => {
-        crv.review = outcome.data;
-        crv.filter = 'ALL'; crv.buFilter = 'ALL'; crv.query = '';
-        _crvRenderResults();
-      }, 700);
-    }
-  };
-  crv.timer = setInterval(tick, 200);
-  tick();
+  let outcome;
+  try {
+    outcome = { data: await _crvJson(`/api/copilot/projects/${crv.projectId}/configuration-review/run`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ reference: crv.referenceCode, compare }),
+    }) };
+  } catch (e) { outcome = { error: e }; }
+  if (seq !== crv.runSeq) return;                        // cancelled, or a newer run started
+  const minMs = typeof window.CRV_DURATION_MS === 'number' ? window.CRV_DURATION_MS : 500;
+  const wait = minMs - (performance.now() - started);    // a very fast answer would only flash by
+  if (wait > 0) await new Promise((resolve) => setTimeout(resolve, wait));
+  if (seq !== crv.runSeq) return;
+  if (outcome.error) return _crvShowError('The review could not be completed.', outcome.error.message, 'crvRun()');
+  crv.review = outcome.data;
+  crv.filter = 'ALL'; crv.buFilter = 'ALL'; crv.query = '';
+  _crvRenderResults();
 }
 
 function _crvRenderRunning(ctx) {
   _crvEl('crv-page-subtitle').textContent = `${ctx.reference.code} reference configuration · ${ctx.codes}`;
   _crvEl('crv-view-running').innerHTML = `
-    <div class="card crv-run">
+    <div class="card crv-run" role="status">
       <div class="crv-run-top">
         <div>
-          <div class="crv-run-pct" id="crv-run-pct">0%</div>
-          <div class="crv-run-stage" id="crv-run-stage"></div>
-          <div class="crv-run-line" id="crv-run-line" aria-live="polite"></div>
+          <div class="crv-run-stage">Running the review…</div>
+          <div class="crv-run-line">The server compares each selected business unit with ${_crvEsc(ctx.reference.code)}. Results appear as soon as it finishes.</div>
         </div>
         <button class="btn-ghost" onclick="crvNewReview()">Cancel</button>
       </div>
-      <div class="crv-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="crv-run-bar">
-        <div class="crv-bar-fill" id="crv-run-fill"></div>
-      </div>
-      <ol class="crv-stages" id="crv-run-stages">
-        ${CRV_STAGES.map((s, i) => `<li data-i="${i}"><span class="crv-stage-dot" aria-hidden="true"></span><span class="crv-stage-name">${_crvEsc(s.name)}</span><span class="crv-stage-state"></span></li>`).join('')}
-      </ol>
+      <div class="crv-hint" style="margin-top:14px;">What the review checks</div>
+      <ul style="margin:6px 0 0 18px;line-height:1.7;font-size:13px;">
+        ${CRV_STAGES.map((s) => `<li><strong>${_crvEsc(s.name)}</strong>: ${_crvEsc(s.line(ctx))}</li>`).join('')}
+      </ul>
     </div>`;
   _crvShow('running');
-}
-
-function _crvPaintProgress(ctx, fraction, finished) {
-  const seconds = fraction * CRV_TOTAL_SECONDS;
-  let idx = CRV_STAGES.findIndex((s) => seconds >= s.from && seconds < s.to);
-  if (idx < 0) idx = CRV_STAGES.length - 1;
-  const pct = finished ? 100 : Math.min(99, Math.floor(fraction * 100));
-  _crvEl('crv-run-pct').textContent = pct + '%';
-  _crvEl('crv-run-fill').style.width = pct + '%';
-  _crvEl('crv-run-bar').setAttribute('aria-valuenow', String(pct));
-  const stage = CRV_STAGES[idx];
-  _crvEl('crv-run-stage').textContent = finished ? 'Review complete' : stage.name;
-  _crvEl('crv-run-line').textContent = finished ? 'Opening the review' : stage.line(ctx);
-  document.querySelectorAll('#crv-run-stages li').forEach((li) => {
-    const i = parseInt(li.dataset.i, 10);
-    const state = finished || i < idx ? 'done' : (i === idx ? 'active' : 'pending');
-    li.className = 'is-' + state;
-    li.querySelector('.crv-stage-state').textContent = state === 'done' ? 'Done' : (state === 'active' ? 'In progress' : '');
-  });
 }
 
 // ── 3. results ───────────────────────────────────────────────────────────────
@@ -375,7 +346,7 @@ function _crvSetState(findingId, state) {
   try { localStorage.setItem(_crvLocalKey(), JSON.stringify(map)); } catch (e) { /* kept in memory only */ }
 }
 function _crvGetState(findingId) { return _crvStateMap()[findingId] || null; }
-const _crvStateLabel = { reviewed: 'Reviewed', actioned: 'Action created', dismissed: 'Dismissed' };
+const _crvStateLabel = { reviewed: 'Reviewed', actioned: 'Flagged for follow-up', dismissed: 'Dismissed' };
 
 function _crvRenderResults() {
   const rv = crv.review;
@@ -583,7 +554,11 @@ function crvApplyFilter(key) {
   document.getElementById('crv-chips')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
 }
 function crvSetBu(code) { crv.buFilter = code; _crvPaintFilters(); }
-function crvSetQuery(q) { crv.query = q.trim().toLowerCase(); _crvPaintFilters(true); }
+function crvSetQuery(q) {
+  crv.query = q.trim().toLowerCase();
+  clearTimeout(crv.queryTimer);
+  crv.queryTimer = setTimeout(() => _crvPaintFilters(true), 150);
+}
 
 function _crvFiltered() {
   const filter = CRV_FILTERS.find((f) => f.key === crv.filter) || CRV_FILTERS[0];
@@ -695,12 +670,14 @@ function crvOpenFinding(id) {
   const drawer = _crvEl('crv-drawer');
   drawer.classList.remove('hidden');
   requestAnimationFrame(() => { drawer.classList.add('is-open'); _crvEl('crv-drawer-close')?.focus(); });
+  if (window.F2UI && !crv.release) crv.release = F2UI.trapFocus(drawer.querySelector('.crv-drawer-panel') || drawer);
 }
 
 function crvCloseDrawer() {
   const drawer = _crvEl('crv-drawer');
   if (!drawer) return;
   crv.openFindingId = null;
+  if (crv.release) { crv.release(); crv.release = null; }
   drawer.classList.remove('is-open');
   drawer.classList.add('hidden');
   if (crv.lastFocus && document.contains(crv.lastFocus)) crv.lastFocus.focus();
@@ -744,10 +721,11 @@ function _crvPaintDrawer(r) {
     ${r.recommended_action ? `<div class="crv-d-section"><div class="crv-k">Recommended action</div><p>${_crvEsc(r.recommended_action)}</p></div>` : ''}`;
   _crvEl('crv-drawer-foot').innerHTML = actionable
     ? (state
-        ? `<span class="crv-hint">${_crvStateLabel[state]}</span><button class="btn-ghost" onclick="crvSetFindingState(${jsArg(r.id)}, null)">Reopen</button>`
+        ? `<span class="crv-hint">${_crvStateLabel[state]} (saved in this browser only)</span><button class="btn-ghost" onclick="crvSetFindingState(${jsArg(r.id)}, null)">Reopen</button>`
         : `<button class="btn-primary" onclick="crvSetFindingState(${jsArg(r.id)}, 'reviewed')">Mark reviewed</button>
-           <button class="btn-outline" onclick="crvSetFindingState(${jsArg(r.id)}, 'actioned')">Create action</button>
-           <button class="btn-ghost" onclick="crvSetFindingState(${jsArg(r.id)}, 'dismissed')">Dismiss</button>`)
+           <button class="btn-outline" onclick="crvSetFindingState(${jsArg(r.id)}, 'actioned')">Flag for follow-up</button>
+           <button class="btn-ghost" onclick="crvSetFindingState(${jsArg(r.id)}, 'dismissed')">Dismiss</button>
+           <span class="crv-hint">Marks are saved in this browser only.</span>`)
     : '<span class="crv-hint">No action needed.</span>';
 }
 
@@ -789,6 +767,7 @@ async function crvExport() {
     document.body.removeChild(a);
     URL.revokeObjectURL(url);
   } catch (err) {
-    alert('Could not export the review report: ' + err.message);
+    const msg = 'Could not export the review report: ' + (window.F2UI ? F2UI.friendlyError(err) : err.message);
+    if (window.F2UI) F2UI.toast(msg, 'error'); else alert(msg);
   }
 }

@@ -299,7 +299,10 @@ def test_export_is_a_workbook(seeded):
 # (same demo project can be a different autoincrement id per server) ─────────
 
 def test_resolve_dataset_id_prefers_the_direct_file(tmp_path, monkeypatch):
-    (tmp_path / "project_685.json").write_text("{}")
+    # PRIV-016: the direct file must be bound to the project (an unbound file
+    # with no alias entry fails closed — see test_configuration_review_binding.py).
+    (tmp_path / "project_685.json").write_text(
+        '{"_meta": {"binding": {"project_name": "Oracle Multi-Pillar Fusion Rollout"}}}')
     monkeypatch.setattr(cr, "DATA_DIR", tmp_path)
     monkeypatch.setattr(cr, "_ALIAS_PATH", tmp_path / "_project_aliases.json")
     assert cr.resolve_dataset_id(685, "Oracle Multi-Pillar Fusion Rollout") == 685

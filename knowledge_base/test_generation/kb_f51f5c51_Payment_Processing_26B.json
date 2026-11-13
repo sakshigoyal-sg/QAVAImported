@@ -186,5 +186,9 @@
       "tc_id": "kb_f51f5-003",
       "lifecycle_status": "Generated"
     }
-  ]
+  ],
+  "project_id": null,
+  "scope_level": "project",
+  "knowledge_tier": "private",
+  "provenance_status": "quarantined"
 }

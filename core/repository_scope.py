@@ -65,3 +65,44 @@ def require_scope(*, project_id=None, user_id=None, operation: str = "") -> None
             "user_id — refusing to run an unscoped query against "
             "tenant-scoped data"
         )
+
+
+def require_project_scope(scope, project_id=None, *, operation: str = "") -> int:
+    """SEC-040 (2026-11-08) — the enforced form of require_scope() for
+    project-scoped repository functions.
+
+    `scope` must be a core.scope_context.ScopeContext minted by
+    resolve_scope() (i.e. produced by a real
+    get_project_for_user() visibility check) and must carry a project. A raw
+    int, None, a hand-built ScopeContext, or a privileged context with no
+    project resolved is refused with UnscopedRepositoryCallError. When the
+    call also names a project (`project_id`), it must equal the scope's
+    project — a mismatch is a caller bug, never silently re-scoped.
+
+    Returns the verified project id as an int, for the caller to bind its SQL
+    with (`... AND project_id=?`). Record ids that are not in that project
+    then simply do not match, so the caller returns None / False and the
+    route answers 404.
+
+    Where this is enforced today, and the ratchet that stops new request-path
+    callers skipping it, is documented in docs/security/database-isolation-review.md
+    and tests/test_repository_scope_enforcement.py.
+    """
+    from core.scope_context import is_verified_scope  # deferred: scope_context imports core.database
+
+    suffix = f" ({operation})" if operation else ""
+    if not is_verified_scope(scope):
+        raise UnscopedRepositoryCallError(
+            f"repository call{suffix} needs a ScopeContext from resolve_scope(); "
+            f"got {type(scope).__name__}"
+        )
+    if _is_missing_scope_value(scope.project_id):
+        raise UnscopedRepositoryCallError(
+            f"repository call{suffix} needs a scope with a verified project; this scope has none"
+        )
+    if project_id is not None and str(project_id).strip() != str(scope.project_id).strip():
+        raise UnscopedRepositoryCallError(
+            f"repository call{suffix} names project {project_id!r} but the verified scope is project "
+            f"{scope.project_id!r}"
+        )
+    return int(scope.project_id)

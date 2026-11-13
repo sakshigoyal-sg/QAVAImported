@@ -17,39 +17,95 @@ and the frontend renders that as "—".
 """
 import json
 import logging
+import re
+import threading
 from pathlib import Path
-from typing import Optional
+from typing import Optional, Tuple
 
 logger = logging.getLogger(__name__)
 
 _FEATURES_DIR = Path(__file__).parent.parent / "data" / "release_features"
+_RELEASE_CODE_RE = re.compile(r"^\d{2}[A-D]$")
+
+# (path, mtime_ns, size) -> (modules, load_error). The catalogue file is read-only
+# reference data; it used to be re-read and re-parsed on EVERY call — and a
+# single get_release_catalog() read it twice (once for the features, once more
+# inside get_release_ai_summary), while release_cycle / release_diff / the
+# What's New routes each call it again per request. 26D's file is ~550 KB.
+# Callers treat the returned structures as read-only.
+_FILE_CACHE: dict = {}
+_FILE_CACHE_LOCK = threading.Lock()
+
+
+def _clean_modules(raw) -> dict:
+    """{module: [feature dict]} with anything malformed dropped, so one corrupt
+    entry cannot crash the What's New page, the release cycle or the diff."""
+    if not isinstance(raw, dict):
+        return {}
+    out: dict = {}
+    for module, feats in raw.items():
+        if not isinstance(feats, list):
+            continue
+        rows = [f for f in feats if isinstance(f, dict)]
+        if rows:
+            out[str(module)] = rows
+    return out
+
+
+def _read_release_file(release: str) -> Tuple[dict, str]:
+    """(modules, load_error). load_error is "" when the file is absent (a release
+    that simply has no catalogue yet) and a short message when the file EXISTS but
+    could not be read — those two used to be indistinguishable, so a corrupt
+    catalogue was reported as "not yet published by Oracle"."""
+    code = (release or "").strip().upper()
+    if not _RELEASE_CODE_RE.match(code):
+        return {}, ""
+    path = _FEATURES_DIR / f"{code}.json"
+    try:
+        st = path.stat()
+    except FileNotFoundError:
+        return {}, ""
+    except OSError as exc:
+        return {}, f"{path.name} is not accessible ({type(exc).__name__})"
+    stamp = (st.st_mtime_ns, st.st_size)
+    key = str(path)
+    with _FILE_CACHE_LOCK:
+        cached = _FILE_CACHE.get(key)
+        if cached and cached[0] == stamp:
+            return cached[1], cached[2]
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        raw = data.get("modules", {}) if isinstance(data, dict) and "modules" in data else data
+        modules, error = _clean_modules(raw), ""
+        if not modules:
+            error = f"{path.name} contains no usable modules"
+    except Exception as exc:
+        logger.warning("[release_whats_new] Could not read %s: %s", path.name, exc)
+        modules, error = {}, f"{path.name} could not be read ({type(exc).__name__})"
+    with _FILE_CACHE_LOCK:
+        _FILE_CACHE[key] = (stamp, modules, error)
+    return modules, error
 
 
 def _load_release_file(release: str) -> dict:
     """Load data/release_features/{release}.json's module map. Tolerant of both
     the newer {"_meta": ..., "modules": {...}} and the older flat
-    {module: [features]} shape. Returns {} if the file is absent/unreadable."""
-    path = _FEATURES_DIR / f"{release.upper()}.json"
-    if not path.exists():
-        return {}
-    try:
-        data = json.loads(path.read_text())
-    except Exception as exc:
-        logger.debug("[release_whats_new] Could not read %s: %s", path.name, exc)
-        return {}
-    if isinstance(data, dict) and "modules" in data:
-        return data.get("modules", {}) or {}
-    return data if isinstance(data, dict) else {}
+    {module: [features]} shape. Returns {} if the file is absent/unreadable
+    (use _read_release_file to tell those apart)."""
+    return _read_release_file(release)[0]
 
 
 def list_available_releases() -> list:
     """Release codes with a catalog file on disk, newest first (lexicographic —
     Oracle release codes like 26B/26C sort correctly this way). Backs the
     release picker so the What's New entry point doesn't depend on any
-    project having already run an Impact Analysis job for that release."""
+    project having already run an Impact Analysis job for that release. Only
+    well-formed codes (YY + A-D) count: any other .json that lands in this
+    directory (a backup, a failures file, an index) is not a release."""
     if not _FEATURES_DIR.exists():
         return []
-    codes = sorted((p.stem for p in _FEATURES_DIR.glob("*.json")), reverse=True)
+    codes = sorted((p.stem.upper() for p in _FEATURES_DIR.glob("*.json")
+                    if _RELEASE_CODE_RE.match(p.stem.upper())), reverse=True)
     return codes
 
 
@@ -68,7 +124,7 @@ def _step_back_release(release: str) -> Optional[str]:
     return f"{year - 1:02d}D"
 
 
-def get_release_ai_summary(release: str) -> dict:
+def get_release_ai_summary(release: str, _modules: Optional[dict] = None) -> dict:
     """AI-capability rollup for a release: the curated AI agents from
     KNOWN_AI_AGENTS_BY_RELEASE plus how many catalog features the extractor
     flagged as AI-related.
@@ -99,7 +155,7 @@ def get_release_ai_summary(release: str) -> dict:
                 break
             probe = _step_back_release(probe)
 
-    modules = _load_release_file(release)
+    modules = _modules if _modules is not None else _load_release_file(release)
     ai_related = 0
     for feats in modules.values():
         for f in feats:
@@ -128,7 +184,7 @@ def get_release_catalog(release: str, module: str = "", opt_in_only: bool = Fals
     Filters (all additive): `module` narrows to one module; `opt_in_only` keeps
     only opt-in features; `ai_only` keeps only AI-related features. Counts in
     the return reflect the FILTERED set the caller asked for."""
-    modules = _load_release_file(release)
+    modules, load_error = _read_release_file(release)
     module_filter = module.strip().upper()
 
     out_modules: dict = {}
@@ -153,7 +209,7 @@ def get_release_catalog(release: str, module: str = "", opt_in_only: bool = Fals
         if rows:
             out_modules[mod] = rows
 
-    return {
+    result = {
         "release": release.upper(),
         "available": bool(modules),
         "modules": out_modules,
@@ -162,5 +218,10 @@ def get_release_catalog(release: str, module: str = "", opt_in_only: bool = Fals
             "opt_in": opt_in_count,
             "mandatory": mandatory_count,
         },
-        "ai_summary": get_release_ai_summary(release),
+        "ai_summary": get_release_ai_summary(release, _modules=modules),
     }
+    if load_error:
+        # Additive: the file exists but is unusable — "available": false alone
+        # reads as "Oracle has not published this release yet".
+        result["load_error"] = load_error
+    return result

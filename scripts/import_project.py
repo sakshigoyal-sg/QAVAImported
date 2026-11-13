@@ -42,6 +42,7 @@ from core.database import (
     get_release_cycle, create_release_cycle, update_release_cycle,
     create_opt_in_decision, get_opt_in_decisions, set_suite_last_run,
 )
+import core.database as _core_db  # late-bound DB_PATH (see the kg_edges existence check)
 from core.repository import DatabaseDomain, router as _repo
 from core.knowledge_graph.graph import KnowledgeGraph, KGWriteError
 from core.knowledge_graph.entity_types import EntityType
@@ -508,7 +509,7 @@ async def import_project(bundle: dict, dry_run: bool) -> dict:
 
     edge_created = 0
     for ed in bundle["kg_edges"]:
-        async with aiosqlite.connect(str(DB_PATH)) as conn:
+        async with aiosqlite.connect(str(_core_db.DB_PATH)) as conn:
             async with conn.execute(
                 "SELECT 1 FROM kg_edges WHERE from_id=? AND to_id=? AND relation=?",
                 (ed["from_id"], ed["to_id"], ed["relation"]),

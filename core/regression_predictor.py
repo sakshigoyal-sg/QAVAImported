@@ -77,8 +77,11 @@ class RegressionPredictor:
             return self._empty_report(impact_result)
 
         impacted_modules = impact_result.get("impacted_modules", [])
+        # "Critical" is a severity the model (and the sample fixtures) can emit;
+        # it was missing here, so the MOST severe findings got no graph-linked
+        # tests and no severity boost below while "High" ones did.
         high_modules = [m for m in impacted_modules
-                        if m.get("severity") in ("High", "Breaking")]
+                        if m.get("severity") in ("Critical", "High", "Breaking")]
 
         candidate_tests: List[dict] = []
         lower_priority:  List[dict] = []
@@ -134,7 +137,11 @@ class RegressionPredictor:
         for mod_entry in impacted_modules:
             mod_name    = mod_entry.get("module_name") or mod_entry.get("module", "")
             severity    = mod_entry.get("severity", "Low")
-            description = (mod_entry.get("impact_description") or mod_entry.get("description") or "") + " " + " ".join(mod_entry.get("key_changes", []))
+            key_changes = mod_entry.get("key_changes") or []
+            if isinstance(key_changes, str):
+                key_changes = [key_changes]
+            description = (mod_entry.get("impact_description") or mod_entry.get("description") or "") + " " + " ".join(
+                str(k) for k in key_changes if k is not None)
 
             if not mod_name:
                 continue
@@ -162,7 +169,7 @@ class RegressionPredictor:
                     local_seen.add(tc["id"])
 
                     semantic_score = self._semantic_match(tc["name"], description)
-                    severity_boost = {"High": 0.3, "Medium": 0.15, "Low": 0.0}.get(severity, 0.0)
+                    severity_boost = {"Critical": 0.3, "High": 0.3, "Medium": 0.15, "Low": 0.0}.get(severity, 0.0)
                     risk_score = min(0.95, 0.4 + semantic_score * 0.35 + severity_boost)
 
                     entry = {

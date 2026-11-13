@@ -4,7 +4,7 @@ SQLite persistence for users, API keys, and job history.
 import asyncio, aiosqlite, json, logging, os, re, time, uuid
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Optional
+from typing import List, Optional
 from cryptography.fernet import Fernet
 
 from core.repository import DatabaseDomain, router as _repo
@@ -70,11 +70,138 @@ def decrypt_api_key(enc: str) -> str:
         return ""
 
 
+# SEC-040 (2026-11-08): functions in this module that fetch or change a
+# project-scoped record by its own id alone (run id, suite id, cycle id, job
+# id, membership) accept a keyword-only `scope=`. When a request handler
+# passes the ScopeContext it got from core.scope_context.resolve_scope(),
+# the query is bound to that verified project, so a
+# record id from another project returns None/False (the route's 404). The
+# raw, scope-less form is kept for internal callers (background workers,
+# release-cycle orchestration) that already hold a server-derived id.
+# tests/test_repository_scope_enforcement.py is the ratchet: request-path
+# callers in the route modules must pass scope= unless they are on its frozen
+# legacy allow-list. See docs/security/database-isolation-review.md.
+SCOPED_BY_ID_FUNCTIONS = (
+    "get_job_by_id", "get_execution_run", "get_execution_steps", "get_suite_member_definitions",
+    "set_suite_last_run", "get_release_cycle_by_id", "update_release_cycle", "get_opt_in_decisions",
+    "add_project_member", "remove_project_member", "is_project_member", "list_project_members",
+)
+
+
+def _scope_pid(scope, project_id=None, operation: str = "") -> int:
+    from core.repository_scope import require_project_scope
+    return require_project_scope(scope, project_id, operation=operation)
+
+
+# ── Schema migration ledger (OPS-018) ─────────────────────────────────────────
+# init_db() applies additive schema steps in place at every start. Each step used
+# to be wrapped in `except Exception: pass`, so a locked database or a full disk
+# looked the same as "column already exists" and an upgrade could half-apply with
+# no trace. _schema_step() now (a) treats only SQLite's own "already there"
+# errors as a no-op, (b) logs anything else at ERROR and raises it when
+# ENV=production, and (c) records every step it has seen succeed in the
+# schema_migrations table, so a database states which steps it carries.
+# The ledger is a record, not a gate: every step is still attempted on every
+# start, exactly as before, so a restored older database heals itself.
+
+_SCHEMA_LEDGER_DDL = """
+CREATE TABLE IF NOT EXISTS schema_migrations (
+    step_id     TEXT PRIMARY KEY,
+    checksum    TEXT NOT NULL,
+    outcome     TEXT NOT NULL,
+    applied_at  REAL NOT NULL,
+    app_version TEXT NOT NULL DEFAULT ''
+)
+"""
+_ALREADY_APPLIED_MARKERS = ("duplicate column name", "already exists")
+_SCHEMA_STEP_ID_RES = (
+    (re.compile(r"ALTER\s+TABLE\s+(\w+)\s+ADD\s+COLUMN\s+(\w+)", re.I), "add_column:{0}.{1}"),
+    (re.compile(r"CREATE\s+(?:UNIQUE\s+)?INDEX\s+(?:IF\s+NOT\s+EXISTS\s+)?(\w+)", re.I), "create_index:{0}"),
+    (re.compile(r"CREATE\s+TABLE\s+(?:IF\s+NOT\s+EXISTS\s+)?(\w+)", re.I), "create_table:{0}"),
+)
+
+
+def schema_step_id(sql: str) -> str:
+    """Stable, readable id for one schema statement (falls back to its hash)."""
+    for rx, fmt in _SCHEMA_STEP_ID_RES:
+        m = rx.search(sql)
+        if m:
+            return fmt.format(*m.groups())
+    import hashlib
+    return "sql:" + hashlib.sha256(" ".join(sql.split()).encode()).hexdigest()[:16]
+
+
+def is_already_applied_error(exc: BaseException) -> bool:
+    """True only for SQLite's 'this schema change is already in place' errors."""
+    import sqlite3
+    if not isinstance(exc, sqlite3.OperationalError):
+        return False
+    text = str(exc).lower()
+    return any(marker in text for marker in _ALREADY_APPLIED_MARKERS)
+
+
+def _schema_errors_are_fatal() -> bool:
+    return os.environ.get("ENV", "").strip().lower() == "production"
+
+
+async def _ensure_schema_ledger(conn) -> None:
+    await conn.execute(_SCHEMA_LEDGER_DDL)
+    await conn.commit()
+
+
+async def _schema_step(conn, sql: str) -> bool:
+    """Apply one additive schema statement and record it. Returns False when the
+    statement failed for a reason other than 'already applied' (logged at ERROR;
+    raised when ENV=production)."""
+    import hashlib
+    step_id = schema_step_id(sql)
+    try:
+        await conn.execute(sql)
+        await conn.commit()
+        outcome = "ensured" if "IF NOT EXISTS" in sql.upper() else "applied"
+    except Exception as exc:
+        if is_already_applied_error(exc):
+            outcome = "already_present"
+        else:
+            logger.error("Schema step %s failed: %s: %s", step_id, type(exc).__name__, exc)
+            if _schema_errors_are_fatal():
+                raise
+            return False
+    try:
+        await conn.execute(
+            "INSERT OR IGNORE INTO schema_migrations (step_id, checksum, outcome, applied_at, app_version) "
+            "VALUES (?,?,?,?,?)",
+            (step_id, hashlib.sha256(" ".join(sql.split()).encode()).hexdigest()[:16], outcome,
+             time.time(), _app_version()),
+        )
+        await conn.commit()
+    except Exception as exc:   # the ledger must never stop a start-up
+        logger.error("Could not record schema step %s in schema_migrations: %s", step_id, exc)
+    return True
+
+
+def _app_version() -> str:
+    try:
+        from core.version import APP_VERSION
+        return APP_VERSION
+    except Exception:
+        return ""
+
+
+async def list_schema_migrations() -> List[dict]:
+    async with _repo.connection(DatabaseDomain.SYSTEM) as conn:
+        cur = await conn.execute(
+            "SELECT step_id, checksum, outcome, applied_at, app_version FROM schema_migrations ORDER BY applied_at, step_id")
+        return [dict(zip(("step_id", "checksum", "outcome", "applied_at", "app_version"), r))
+                for r in await cur.fetchall()]
+
+
 async def init_db() -> None:
     """Create tables and indexes. Called at app startup."""
     DB_PATH.parent.mkdir(parents=True, exist_ok=True)
     _init_fernet()
     async with _repo.connection(DatabaseDomain.SYSTEM) as conn:
+        await _ensure_schema_ledger(conn)
         # Must run BEFORE the executescript below — that script's own
         # `CREATE TABLE IF NOT EXISTS otm_scenario_library_*` statements
         # would otherwise create empty new-named tables first and make the
@@ -208,13 +335,23 @@ async def init_db() -> None:
                 last_login   REAL
             );
 
-            CREATE TABLE IF NOT EXISTS api_keys (
+            -- Per-user self-service API key storage (retired 2026-11-05) used to
+            -- be created here. Provider LLM keys are now admin-managed
+            -- platform-wide only — see platform_api_keys below and
+            -- /api/admin/platform-keys in app.py. An existing DB's legacy
+            -- `api_keys` table/rows are removed by
+            -- scripts/remove_legacy_user_api_keys.py, not recreated here.
+            -- `id` is required even though no application code reads it: every
+            -- IDENTITY-domain table needs one because core/repository.py's
+            -- Postgres shim blindly appends `RETURNING id` to any plain
+            -- INSERT (see _needs_returning_id) — a `provider`-only PRIMARY KEY
+            -- makes that `RETURNING id` fail with UndefinedColumnError.
+            CREATE TABLE IF NOT EXISTS platform_api_keys (
                 id            INTEGER PRIMARY KEY AUTOINCREMENT,
-                user_id       INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-                provider      TEXT    NOT NULL,
+                provider      TEXT    NOT NULL UNIQUE,
                 encrypted_key TEXT    NOT NULL,
                 updated_at    REAL    NOT NULL,
-                UNIQUE(user_id, provider)
+                updated_by    INTEGER REFERENCES users(id)
             );
 
             CREATE TABLE IF NOT EXISTS job_history (
@@ -236,7 +373,6 @@ async def init_db() -> None:
             );
 
             CREATE INDEX IF NOT EXISTS idx_jh_user ON job_history(user_id, created_at DESC);
-            CREATE INDEX IF NOT EXISTS idx_ak_user ON api_keys(user_id);
 
             -- ── Copilot: projects ─────────────────────────────────────────────────────
             CREATE TABLE IF NOT EXISTS copilot_projects (
@@ -1097,27 +1233,43 @@ async def init_db() -> None:
         """)
         await conn.commit()
 
+        # Indexes for query shapes that were scanning whole tables (found by tracing every
+        # SQL statement the test-suite issues and reading EXPLAIN QUERY PLAN for each; median
+        # timings on a synthetic DB of 300k telemetry / 200k execution-record / 200k audit /
+        # 100k webhook / 30k job rows: suite rollup 441 ms -> 0.04 ms, webhook lookup
+        # 8.6 ms -> <0.01 ms, audit tail 25 ms -> 0.2 ms, job-window dashboard query
+        # 20 ms -> 1.4 ms, whole telemetry dashboard 258 ms -> 45 ms). All additive; building
+        # them once on an existing large DB took ~1 s.
+        #  - job_history/telemetry_events had only (user|project|type, created_at) indexes, so
+        #    every global time-window or "newest N" query (dashboard, get_all_activity) scanned.
+        #  - test_execution_records had no run_id index: the suite rollup joins on it, which
+        #    scanned the whole table (all projects) once per suite on every suites listing.
+        #  - idx_ewe_source_delivery is a PARTIAL unique index (delivery_id != ''); SQLite can
+        #    not prove a bound `delivery_id = ?` implies that predicate, so every webhook
+        #    claim/mark call fell back to a table scan — a plain index serves the lookups.
+        #  - audit_log: tail and resource_id queries sorted the whole (never pruned) table.
+        #  - kg_entities: "entities of a type for a project, newest first" used the type index
+        #    only and sorted every entity of that type.
+        await conn.executescript("""
+            CREATE INDEX IF NOT EXISTS idx_jh_created ON job_history(created_at);
+            CREATE INDEX IF NOT EXISTS idx_te_created ON telemetry_events(created_at);
+            CREATE INDEX IF NOT EXISTS idx_ewe_source_delivery_lookup
+                ON execution_webhook_events(source_id, delivery_id);
+            CREATE INDEX IF NOT EXISTS idx_al_created ON audit_log(created_at);
+            CREATE INDEX IF NOT EXISTS idx_al_resource ON audit_log(resource_id, created_at);
+            CREATE INDEX IF NOT EXISTS idx_kg_type_project ON kg_entities(type, project_id, created_at);
+        """)
+        await conn.commit()
+
         # Safe migration: add role column to users if not present
-        try:
-            await conn.execute("ALTER TABLE users ADD COLUMN role TEXT NOT NULL DEFAULT 'user'")
-            await conn.commit()
-        except Exception:
-            pass  # Column already exists
+        await _schema_step(conn, "ALTER TABLE users ADD COLUMN role TEXT NOT NULL DEFAULT 'user'")
 
         # Safe migration: client_name + allowed_features for scoped client demo views.
         # allowed_features is a comma-separated list of nav data-page values
         # (e.g. "testgen,impact,config"); empty string means "all features" (default,
         # preserves existing behavior for every pre-existing user).
-        try:
-            await conn.execute("ALTER TABLE users ADD COLUMN client_name TEXT NOT NULL DEFAULT ''")
-            await conn.commit()
-        except Exception:
-            pass
-        try:
-            await conn.execute("ALTER TABLE users ADD COLUMN allowed_features TEXT NOT NULL DEFAULT ''")
-            await conn.commit()
-        except Exception:
-            pass
+        await _schema_step(conn, "ALTER TABLE users ADD COLUMN client_name TEXT NOT NULL DEFAULT ''")
+        await _schema_step(conn, "ALTER TABLE users ADD COLUMN allowed_features TEXT NOT NULL DEFAULT ''")
 
         # Safe migration: theme_variant for scoped client demo views (Phase 8) —
         # "" (default) means the InfoBeans theme every account has always had;
@@ -1125,77 +1277,51 @@ async def init_db() -> None:
         # :root[data-brand="..."] token override on, client-side, via
         # _applyThemeVariant() in portal.js. Empty default preserves existing
         # behavior for every pre-existing user, same pattern as allowed_features.
-        try:
-            await conn.execute("ALTER TABLE users ADD COLUMN theme_variant TEXT NOT NULL DEFAULT ''")
-            await conn.commit()
-        except Exception:
-            pass
+        await _schema_step(conn, "ALTER TABLE users ADD COLUMN theme_variant TEXT NOT NULL DEFAULT ''")
 
         # Safe migration: job_history never tracked PDF outputs (FDD generator
         # produces a PDF export that had no column to persist to, so it silently
         # dropped out of history/downloads after any server restart).
-        try:
-            await conn.execute("ALTER TABLE job_history ADD COLUMN output_pdf_path TEXT")
-            await conn.commit()
-        except Exception:
-            pass
+        await _schema_step(conn, "ALTER TABLE job_history ADD COLUMN output_pdf_path TEXT")
 
         # Safe migration: optional link from a job to a copilot_projects row, so a
         # test-generation job's extracted knowledge can be ingested into that
         # project's graph (core/knowledge_graph/ingestion.py) instead of being a
         # disconnected one-off. NULL for the common case today (no project chosen).
-        try:
-            await conn.execute(
+        await _schema_step(conn, 
                 "ALTER TABLE job_history ADD COLUMN project_id INTEGER REFERENCES copilot_projects(id)"
             )
-            await conn.commit()
-        except Exception:
-            pass
-        try:
-            await conn.execute(
+        await _schema_step(conn, 
                 "CREATE INDEX IF NOT EXISTS idx_jh_project ON job_history(project_id, created_at DESC)"
             )
-            await conn.commit()
-        except Exception:
-            pass
 
         # Safe migration: session_type discriminator lets copilot_chat_sessions
         # host both the existing RAG Q&A copilot ('qa', the default — every
         # existing/future row from that flow is unaffected) and the new
         # conversational test-gen chat ('test_gen'), reusing the same
         # session-list/history/feedback plumbing instead of forking new tables.
-        try:
-            await conn.execute("ALTER TABLE copilot_chat_sessions ADD COLUMN session_type TEXT NOT NULL DEFAULT 'qa'")
-            await conn.commit()
-        except Exception:
-            pass
+        await _schema_step(conn, "ALTER TABLE copilot_chat_sessions ADD COLUMN session_type TEXT NOT NULL DEFAULT 'qa'")
 
         # Safe migration: payload_json is a generic structured-data column for
         # a chat message — the existing sources_json/nav_steps_json columns
         # are RAG-Q&A-specific (citations, navigation breadcrumbs). The test-gen
         # chat stores its extracted requirement inventory and generated test
         # cases here instead, keyed by a "kind" field in the JSON itself.
-        try:
-            await conn.execute("ALTER TABLE copilot_chat_messages ADD COLUMN payload_json TEXT NOT NULL DEFAULT 'null'")
-            await conn.commit()
-        except Exception:
-            pass
+        await _schema_step(conn, "ALTER TABLE copilot_chat_messages ADD COLUMN payload_json TEXT NOT NULL DEFAULT 'null'")
 
         # Safe migration: source distinguishes a human-clicked Pass/Fail/Blocked
         # (Phase 3) from a real automated run (Phase 4) — both append into this
         # SAME table so evidence rollups have one source of truth instead of two
         # parallel tables. run_id links an automated row to its execution_runs
         # detail (screenshots/steps/trace); NULL for manual rows.
-        try:
-            await conn.execute("ALTER TABLE test_execution_records ADD COLUMN source TEXT NOT NULL DEFAULT 'manual'")
-            await conn.commit()
-        except Exception:
-            pass
-        try:
-            await conn.execute("ALTER TABLE test_execution_records ADD COLUMN run_id TEXT")
-            await conn.commit()
-        except Exception:
-            pass
+        await _schema_step(conn, "ALTER TABLE test_execution_records ADD COLUMN source TEXT NOT NULL DEFAULT 'manual'")
+        await _schema_step(conn, "ALTER TABLE test_execution_records ADD COLUMN run_id TEXT")
+        # run_id is joined on by the suite rollup (get_automation_suites) and the
+        # execution-history LEFT JOIN; without this index each suite listing scanned the
+        # whole table across all projects (389 ms at 200k rows -> 0.03 ms). Created after
+        # the ALTER above because the column does not exist yet on a fresh database when
+        # the main CREATE TABLE batch runs.
+        await _schema_step(conn, "CREATE INDEX IF NOT EXISTS idx_ter_run ON test_execution_records(run_id)")
 
         # Safe migration: an approved definition can optionally carry a deliberate
         # step-level mismatch (Phase 5 §12's realistic controlled-failure scenario —
@@ -1203,16 +1329,8 @@ async def init_db() -> None:
         # for every normal definition; MockAdapter only forces a failure when
         # force_fail_step is non-zero, so this is inert everywhere except the one
         # seeded row the presentation reset script sets it on.
-        try:
-            await conn.execute("ALTER TABLE executable_test_definitions ADD COLUMN force_fail_step INTEGER NOT NULL DEFAULT 0")
-            await conn.commit()
-        except Exception:
-            pass
-        try:
-            await conn.execute("ALTER TABLE executable_test_definitions ADD COLUMN force_fail_message TEXT NOT NULL DEFAULT ''")
-            await conn.commit()
-        except Exception:
-            pass
+        await _schema_step(conn, "ALTER TABLE executable_test_definitions ADD COLUMN force_fail_step INTEGER NOT NULL DEFAULT 0")
+        await _schema_step(conn, "ALTER TABLE executable_test_definitions ADD COLUMN force_fail_message TEXT NOT NULL DEFAULT ''")
 
         # Safe migration: suite_run_id groups the individual per-test execution_runs
         # rows that were all triggered by one "Run Suite" action (Phase 5) — the
@@ -1220,18 +1338,10 @@ async def init_db() -> None:
         # column just lets the frontend re-group child runs under their parent suite
         # run for progress/results rendering. NULL for every pre-existing / single-
         # test-run row.
-        try:
-            await conn.execute("ALTER TABLE execution_runs ADD COLUMN suite_run_id TEXT")
-            await conn.commit()
-        except Exception:
-            pass
-        try:
-            await conn.execute(
+        await _schema_step(conn, "ALTER TABLE execution_runs ADD COLUMN suite_run_id TEXT")
+        await _schema_step(conn, 
                 "CREATE INDEX IF NOT EXISTS idx_er_suite_run ON execution_runs(suite_run_id)"
             )
-            await conn.commit()
-        except Exception:
-            pass
 
         # Safe migration: suite_id (Packet UX-1 Part 2, Automation Operations) — unlike
         # suite_run_id above (a random per-batch id, overwritten on the suite's next run
@@ -1243,18 +1353,10 @@ async def init_db() -> None:
         # way to backfill which suite a historical run belonged to, so trend queries only
         # ever cover runs from this migration onward, and must show an honest "not enough
         # run history yet" state rather than a fabricated backfilled trend.
-        try:
-            await conn.execute("ALTER TABLE execution_runs ADD COLUMN suite_id INTEGER")
-            await conn.commit()
-        except Exception:
-            pass
-        try:
-            await conn.execute(
+        await _schema_step(conn, "ALTER TABLE execution_runs ADD COLUMN suite_id INTEGER")
+        await _schema_step(conn, 
                 "CREATE INDEX IF NOT EXISTS idx_er_suite_id ON execution_runs(suite_id, started_at DESC)"
             )
-            await conn.commit()
-        except Exception:
-            pass
 
         # Safe migration: release_phase (Phase 9) — 'pre_release' or 'post_release',
         # resolved once at run-creation time from the project's go_live_date (never
@@ -1262,18 +1364,10 @@ async def init_db() -> None:
         # go-live passes). NULL for a run whose project has no go_live_date set,
         # or for any pre-existing row — the Release Assurance cycle view shows
         # those as "not applicable" rather than guessing.
-        try:
-            await conn.execute("ALTER TABLE execution_runs ADD COLUMN release_phase TEXT")
-            await conn.commit()
-        except Exception:
-            pass
-        try:
-            await conn.execute(
+        await _schema_step(conn, "ALTER TABLE execution_runs ADD COLUMN release_phase TEXT")
+        await _schema_step(conn, 
                 "CREATE INDEX IF NOT EXISTS idx_er_release_phase ON execution_runs(release_phase)"
             )
-            await conn.commit()
-        except Exception:
-            pass
 
         # Safe migration: release_cycle_id (Quarterly Release Cycle pilot,
         # 2026-09-27) — same additive pattern as suite_id above: NULL for
@@ -1283,55 +1377,27 @@ async def init_db() -> None:
         # that actually belong to it, and lets derive_execution_mode() and
         # get_suite_failure_triage() be filtered to one cycle later without
         # reconstructing membership from timestamps.
-        try:
-            await conn.execute("ALTER TABLE execution_runs ADD COLUMN release_cycle_id INTEGER")
-            await conn.commit()
-        except Exception:
-            pass
-        try:
-            await conn.execute(
+        await _schema_step(conn, "ALTER TABLE execution_runs ADD COLUMN release_cycle_id INTEGER")
+        await _schema_step(conn, 
                 "CREATE INDEX IF NOT EXISTS idx_er_release_cycle_id ON execution_runs(release_cycle_id)"
             )
-            await conn.commit()
-        except Exception:
-            pass
 
         # Safe migration: organizations (Part A, 2026-08-11) — org-level project
         # visibility for org_admin/super_admin, replacing the flat single-owner-only
         # rule. users.org_id and copilot_projects.org_id are both nullable: a user/
         # project with no org keeps today's owner-only behavior exactly. See
         # docs/DECISIONS.md for the org-level-grouping-over-project_members choice.
-        try:
-            await conn.execute("""
+        await _schema_step(conn, """
                 CREATE TABLE IF NOT EXISTS organizations (
                     id          INTEGER PRIMARY KEY AUTOINCREMENT,
                     name        TEXT    NOT NULL UNIQUE,
                     created_at  REAL    NOT NULL
                 )
             """)
-            await conn.commit()
-        except Exception:
-            pass
-        try:
-            await conn.execute("ALTER TABLE users ADD COLUMN org_id INTEGER REFERENCES organizations(id)")
-            await conn.commit()
-        except Exception:
-            pass
-        try:
-            await conn.execute("ALTER TABLE copilot_projects ADD COLUMN org_id INTEGER REFERENCES organizations(id)")
-            await conn.commit()
-        except Exception:
-            pass
-        try:
-            await conn.execute("CREATE INDEX IF NOT EXISTS idx_cp_org ON copilot_projects(org_id)")
-            await conn.commit()
-        except Exception:
-            pass
-        try:
-            await conn.execute("CREATE INDEX IF NOT EXISTS idx_users_org ON users(org_id)")
-            await conn.commit()
-        except Exception:
-            pass
+        await _schema_step(conn, "ALTER TABLE users ADD COLUMN org_id INTEGER REFERENCES organizations(id)")
+        await _schema_step(conn, "ALTER TABLE copilot_projects ADD COLUMN org_id INTEGER REFERENCES organizations(id)")
+        await _schema_step(conn, "CREATE INDEX IF NOT EXISTS idx_cp_org ON copilot_projects(org_id)")
+        await _schema_step(conn, "CREATE INDEX IF NOT EXISTS idx_users_org ON users(org_id)")
 
         # Safe migration: kg_applied / kb_applied (ADR-047/048 follow-up) —
         # track whether THIS delivery's KG counter mutation, and separately
@@ -1348,16 +1414,8 @@ async def init_db() -> None:
         # itself then failed) blends the already-blended value a second time,
         # silently drifting the stored confidence. See claim_webhook_event's
         # and app.py::execution_webhook's docstrings for how both flags are used.
-        try:
-            await conn.execute("ALTER TABLE execution_webhook_events ADD COLUMN kg_applied INTEGER NOT NULL DEFAULT 0")
-            await conn.commit()
-        except Exception:
-            pass
-        try:
-            await conn.execute("ALTER TABLE execution_webhook_events ADD COLUMN kb_applied INTEGER NOT NULL DEFAULT 0")
-            await conn.commit()
-        except Exception:
-            pass
+        await _schema_step(conn, "ALTER TABLE execution_webhook_events ADD COLUMN kg_applied INTEGER NOT NULL DEFAULT 0")
+        await _schema_step(conn, "ALTER TABLE execution_webhook_events ADD COLUMN kb_applied INTEGER NOT NULL DEFAULT 0")
 
         # Safe migration: OTM Scenario Library correction pass (Wave 3 Packet 1C) —
         # rollback tracking + scenario title/Oracle-source-snapshot columns, added
@@ -1376,11 +1434,7 @@ async def init_db() -> None:
             "ALTER TABLE otm_scenario_library_project_journey_drafts ADD COLUMN revision INTEGER NOT NULL DEFAULT 1",
             "ALTER TABLE otm_scenario_library_project_journey_drafts ADD COLUMN is_customized INTEGER NOT NULL DEFAULT 1",
         ):
-            try:
-                await conn.execute(_otm_alter)
-                await conn.commit()
-            except Exception:
-                pass
+            await _schema_step(conn, _otm_alter)
 
         # Structural migration (not a simple ADD COLUMN — see function docstring):
         # removes the OLD Packet 1C draft's table-level UNIQUE(collection_key,
@@ -1445,6 +1499,12 @@ async def init_db() -> None:
         # internal deployment (app.py::auth_register).
 
         await asyncio.to_thread(init_kb_index)
+    # Configuration execution platform tables (docs/architecture/config-execution.md)
+    from core.config_platform.store import init_schema_sync
+    await asyncio.to_thread(init_schema_sync)
+    # QAVA Automation Studio tables (core/automation_studio/store.py)
+    from core.automation_studio.store import init_schema_sync as _studio_schema
+    await asyncio.to_thread(_studio_schema)
     logger.info("Database initialised at %s", DB_PATH)
 
 
@@ -2055,11 +2115,7 @@ async def _migrate_otm_scenario_library_collections_schema(conn) -> None:
         "ALTER TABLE otm_scenario_library_collections ADD COLUMN rolled_back_by INTEGER",
         "ALTER TABLE otm_scenario_library_collections ADD COLUMN rolled_back_at REAL",
     ):
-        try:
-            await conn.execute(_col_alter)
-            await conn.commit()
-        except Exception:
-            pass
+        await _schema_step(conn, _col_alter)
 
     # ── Capture "before" state: exact counts + which collection_ids each
     # dependent table actually references — BEFORE touching the parent
@@ -2217,15 +2273,17 @@ async def ensure_organization(name: str) -> int:
     name = name.strip()
     async with _repo.connection(DatabaseDomain.IDENTITY) as conn:
         conn.row_factory = aiosqlite.Row
-        async with conn.execute("SELECT id FROM organizations WHERE name=?", (name,)) as cur:
-            row = await cur.fetchone()
-            if row:
-                return row["id"]
-        cur = await conn.execute(
-            "INSERT INTO organizations (name, created_at) VALUES (?,?)", (name, time.time())
+        # Insert-if-absent then read: the old SELECT-then-INSERT let two processes starting
+        # together (several workers seeding accounts at boot) both miss the row and the
+        # loser crashed on organizations.name's UNIQUE constraint.
+        await conn.execute(
+            "INSERT INTO organizations (name, created_at) VALUES (?,?) ON CONFLICT(name) DO NOTHING",
+            (name, time.time()),
         )
         await conn.commit()
-        return cur.lastrowid
+        async with conn.execute("SELECT id FROM organizations WHERE name=?", (name,)) as cur:
+            row = await cur.fetchone()
+        return row["id"]
 
 
 # ── User operations ───────────────────────────────────────────────────────────
@@ -2249,19 +2307,31 @@ async def create_user(email: str, username: str, hashed_pw: str,
 
 async def create_user_with_role(email: str, username: str, hashed_pw: str, role: str,
                                  allowed_features: str = "", theme_variant: str = "",
-                                 org_id: Optional[int] = None) -> dict:
+                                 org_id: Optional[int] = None, update_password: bool = True) -> dict:
     """Internal-only account provisioning — deliberately a separate function
     from create_user() rather than an optional `role` param there, so the
     public /auth/register path (which calls create_user()) has no code path
     that can ever set a role, even in theory. Used only by
     scripts/seed_users.py. Upserts on email: re-running the seed script is
-    always safe and idempotent."""
+    always safe and idempotent.
+
+    ``update_password=False`` keeps an existing account's password hash
+    untouched (the hash is used only when the account is created). Startup
+    seeding passes False unless an explicit ``*_PASSWORD`` variable asks for
+    a rotation, so a restart can never revert a changed password (VAPT-001)."""
     now = time.time()
     async with _repo.connection(DatabaseDomain.IDENTITY) as conn:
         conn.row_factory = aiosqlite.Row
         existing = await conn.execute("SELECT id FROM users WHERE email=?", (email.lower().strip(),))
         row = await existing.fetchone()
-        if row:
+        if row and not update_password:
+            await conn.execute(
+                "UPDATE users SET username=?, role=?, allowed_features=?, theme_variant=?, org_id=? WHERE id=?",
+                (username.strip(), role, allowed_features.strip(), theme_variant.strip(), org_id, row["id"]),
+            )
+            await conn.commit()
+            user_id = row["id"]
+        elif row:
             await conn.execute(
                 "UPDATE users SET username=?, hashed_pw=?, role=?, allowed_features=?, theme_variant=?, org_id=? WHERE id=?",
                 (username.strip(), hashed_pw, role, allowed_features.strip(), theme_variant.strip(), org_id, row["id"]),
@@ -2304,42 +2374,75 @@ async def get_user_by_id(user_id: int) -> Optional[dict]:
             return dict(row) if row else None
 
 
+async def get_user_password_hash(user_id: int) -> Optional[str]:
+    async with _repo.connection(DatabaseDomain.IDENTITY) as conn:
+        async with conn.execute("SELECT hashed_pw FROM users WHERE id=?", (user_id,)) as cur:
+            row = await cur.fetchone()
+            return row[0] if row else None
+
+
+async def update_user_password(user_id: int, hashed_pw: str) -> None:
+    async with _repo.connection(DatabaseDomain.IDENTITY) as conn:
+        await conn.execute("UPDATE users SET hashed_pw=? WHERE id=?", (hashed_pw, user_id))
+        await conn.commit()
+
+
 async def update_last_login(user_id: int) -> None:
     async with _repo.connection(DatabaseDomain.IDENTITY) as conn:
         await conn.execute("UPDATE users SET last_login=? WHERE id=?", (time.time(), user_id))
         await conn.commit()
 
 
-# ── API key operations ────────────────────────────────────────────────────────
+# ── Platform API key operations (admin-managed, not per-user) ──────────────────
+# LLM provider keys are a platform-wide setting a super_admin configures once
+# (see /api/admin/platform-keys in app.py), never a value a regular user stores.
 
-async def upsert_api_key(user_id: int, provider: str, raw_key: str) -> None:
+async def upsert_platform_api_key(provider: str, raw_key: str, updated_by: int) -> None:
     if not raw_key or not raw_key.strip():
         return
     enc = encrypt_api_key(raw_key.strip())
     now = time.time()
     async with _repo.connection(DatabaseDomain.IDENTITY) as conn:
         await conn.execute("""
-            INSERT INTO api_keys (user_id, provider, encrypted_key, updated_at)
+            INSERT INTO platform_api_keys (provider, encrypted_key, updated_at, updated_by)
             VALUES (?,?,?,?)
-            ON CONFLICT(user_id, provider) DO UPDATE SET
+            ON CONFLICT(provider) DO UPDATE SET
                 encrypted_key = excluded.encrypted_key,
-                updated_at    = excluded.updated_at
-        """, (user_id, provider, enc, now))
+                updated_at    = excluded.updated_at,
+                updated_by    = excluded.updated_by
+        """, (provider, enc, now, updated_by))
         await conn.commit()
 
 
-async def get_api_keys_for_user(user_id: int) -> dict:
-    """Returns {provider: decrypted_key} for all saved providers."""
+async def delete_platform_api_key(provider: str) -> None:
+    async with _repo.connection(DatabaseDomain.IDENTITY) as conn:
+        await conn.execute("DELETE FROM platform_api_keys WHERE provider=?", (provider,))
+        await conn.commit()
+
+
+async def get_platform_api_keys() -> dict:
+    """Returns {provider: decrypted_key} for every admin-configured provider."""
     async with _repo.connection(DatabaseDomain.IDENTITY) as conn:
         conn.row_factory = aiosqlite.Row
         async with conn.execute(
-            "SELECT provider, encrypted_key FROM api_keys WHERE user_id=?", (user_id,)
+            "SELECT provider, encrypted_key FROM platform_api_keys"
         ) as cur:
             rows = await cur.fetchall()
     result = {}
     for row in rows:
         result[row["provider"]] = decrypt_api_key(row["encrypted_key"])
     return result
+
+
+async def list_platform_api_key_status() -> dict:
+    """Returns {provider: {"configured": bool, "updated_at": float|None}} — no secret material."""
+    async with _repo.connection(DatabaseDomain.IDENTITY) as conn:
+        conn.row_factory = aiosqlite.Row
+        async with conn.execute(
+            "SELECT provider, updated_at FROM platform_api_keys"
+        ) as cur:
+            rows = await cur.fetchall()
+    return {row["provider"]: {"configured": True, "updated_at": row["updated_at"]} for row in rows}
 
 
 # ── Job history operations ────────────────────────────────────────────────────
@@ -2419,7 +2522,12 @@ async def insert_orphaned_job_history(job_id: str, user_id: int, job_type: str,
     ran for it) — called only from app.py's startup orphan-recovery pass,
     using the durable envelope's payload_json (core/job_queue.py) as the
     only source of truth for what this job even was. Without this, such a
-    job has zero rows anywhere and silently vanishes from /history."""
+    job has zero rows anywhere and silently vanishes from /history.
+
+    ADR-091: a row that already exists in a non-terminal state (routes such
+    as /scenario/generate upsert a 'queued' row at creation) is upgraded to
+    'failed'; before, ON CONFLICT DO NOTHING left it 'queued' in /history
+    forever. A real terminal row ('complete'/'failed') is never overwritten."""
     try:
         now = time.time()
         async with _repo.connection(DatabaseDomain.JOBS) as conn:
@@ -2428,7 +2536,12 @@ async def insert_orphaned_job_history(job_id: str, user_id: int, job_type: str,
                     (job_id, user_id, job_type, status, progress, message, error,
                      created_at, completed_at, params_json, stats_json)
                 VALUES (?,?,?,'failed',0,?,?,?,?,?,'{}')
-                ON CONFLICT(job_id) DO NOTHING
+                ON CONFLICT(job_id) DO UPDATE SET
+                    status       = 'failed',
+                    message      = excluded.message,
+                    error        = excluded.error,
+                    completed_at = excluded.completed_at
+                WHERE job_history.status NOT IN ('complete', 'failed')
             """, (
                 job_id, user_id, job_type, error_message, error_message,
                 now, now, json.dumps(params, default=str),
@@ -2438,23 +2551,143 @@ async def insert_orphaned_job_history(job_id: str, user_id: int, job_type: str,
         logger.warning("insert_orphaned_job_history failed for %s: %s", job_id, e)
 
 
-async def get_job_by_id(job_id: str) -> Optional[dict]:
+# ADR-091: params_json key marking a job whose durable PostgreSQL envelope
+# could not be written (app.py::_track_job). upsert_job() never updates
+# params_json, so the marker survives every later status update.
+ENVELOPE_FALLBACK_MARKER = "_durable_envelope_fallback"
+
+
+async def insert_job_history_recovery_marker(job, user_id: int) -> bool:
+    """ADR-091: SQLite fallback for a job whose durable envelope write failed.
+    Inserts a non-terminal job_history row tagged with ENVELOPE_FALLBACK_MARKER
+    so fail_marked_orphaned_job_history() can mark it 'failed' at the next
+    startup if the process dies mid-job. Leaves any existing row alone.
+    Returns True once the row is committed (or already existed)."""
+    try:
+        params = dict(getattr(job, "params", {}) or {})
+        params.pop("api_key", None)
+        params[ENVELOPE_FALLBACK_MARKER] = True
+        job_type = job.job_type.value if hasattr(job.job_type, "value") else str(job.job_type)
+        status = job.status.value if hasattr(job.status, "value") else str(job.status)
+        async with _repo.connection(DatabaseDomain.JOBS) as conn:
+            await conn.execute("""
+                INSERT INTO job_history
+                    (job_id, user_id, job_type, status, progress, message, error,
+                     created_at, completed_at, params_json, stats_json, project_id)
+                VALUES (?,?,?,?,0,'',NULL,?,NULL,?,'{}',?)
+                ON CONFLICT(job_id) DO NOTHING
+            """, (job.job_id, user_id, job_type, status, getattr(job, "created_at", time.time()),
+                  json.dumps(params, default=str), getattr(job, "project_id", None)))
+            await conn.commit()
+        return True
+    except Exception as e:
+        logger.error("insert_job_history_recovery_marker failed for %s: %s", getattr(job, "job_id", "?"), e)
+        return False
+
+
+async def fail_marked_orphaned_job_history(error_message: str) -> List[str]:
+    """ADR-091: startup-only. Marks 'failed' every still-non-terminal
+    job_history row carrying ENVELOPE_FALLBACK_MARKER. At startup nothing can
+    be running yet, so each one was killed with its previous process. Rows
+    without the marker are never touched. Returns the job_ids it failed."""
+    async with _repo.connection(DatabaseDomain.JOBS) as conn:
+        async with conn.execute(
+            "SELECT job_id FROM job_history WHERE status NOT IN ('complete', 'failed') "
+            "AND json_extract(params_json, '$." + ENVELOPE_FALLBACK_MARKER + "') = 1"
+        ) as cur:
+            ids = [r[0] for r in await cur.fetchall()]
+        now = time.time()
+        for jid in ids:
+            await conn.execute(
+                "UPDATE job_history SET status='failed', message=?, error=?, completed_at=? "
+                "WHERE job_id=? AND status NOT IN ('complete', 'failed')",
+                (error_message, error_message, now, jid),
+            )
+        await conn.commit()
+    return ids
+
+
+async def fail_unmarked_orphaned_job_history(error_message: str) -> List[str]:
+    """OPS-006: catch-all startup reconciliation.
+
+    fail_marked_orphaned_job_history() above only ever catches a job whose
+    row carries ENVELOPE_FALLBACK_MARKER — set at job-start time by
+    insert_job_history_recovery_marker(), which itself only exists since
+    ADR-091. Any job_history row left 'queued'/'running' by a process that
+    died BEFORE ADR-091 shipped (or by any other path that upserts a
+    non-terminal row without going through _track_job — e.g. a bug, or code
+    added later that forgets to) carries no marker and was never reclaimed by
+    either that function or the durable-envelope path: it sits there forever.
+    That gap is exactly how `job_history` row `e56c5a42…` stayed 'queued'
+    since 2026-07-02 (about 3,064 hours observed) — it predates ADR-091.
+
+    Since JOB_STORE is an in-memory dict wiped on every process start, EVERY
+    job_history row still non-terminal at startup (this runs before any job
+    can be created this process) is categorically orphaned, marker or not —
+    there is no other process it could still belong to. This widens the
+    startup sweep to all of them, not just marked ones. Returns the job_ids
+    it failed."""
+    async with _repo.connection(DatabaseDomain.JOBS) as conn:
+        async with conn.execute(
+            "SELECT job_id FROM job_history WHERE status NOT IN ('complete', 'failed')"
+        ) as cur:
+            ids = [r[0] for r in await cur.fetchall()]
+        now = time.time()
+        for jid in ids:
+            await conn.execute(
+                "UPDATE job_history SET status='failed', message=?, error=?, completed_at=? "
+                "WHERE job_id=? AND status NOT IN ('complete', 'failed')",
+                (error_message, error_message, now, jid),
+            )
+        await conn.commit()
+    return ids
+
+
+async def get_job_by_id(job_id: str, *, scope=None) -> Optional[dict]:
     """Look up a single persisted job by ID — the durable counterpart to the
     in-memory JOB_STORE (app.py). Needed because JOB_STORE is wiped on every
     server restart, but a completed job's output paths are already durably
     stored here via upsert_job() and the actual files still exist on disk;
     without this, /download/{job_id} 404s on any job older than the current
-    process even though nothing about the job or file actually changed."""
-    async with _repo.connection(DatabaseDomain.JOBS) as conn:
-        conn.row_factory = aiosqlite.Row
-        async with conn.execute("""
+    process even though nothing about the job or file actually changed.
+
+    With ``scope`` (SEC-040), only a job of the scope's verified project is
+    returned; a job of another project, or with no project, reads as None."""
+    sql = """
             SELECT job_id, user_id, job_type, status, output_excel_path,
                    output_json_path, output_word_path, output_pdf_path,
                    params_json, stats_json, project_id
-            FROM job_history WHERE job_id = ?
-        """, (job_id,)) as cur:
+            FROM job_history WHERE job_id = ?"""
+    params: tuple = (job_id,)
+    if scope is not None:
+        sql += " AND project_id = ?"
+        params = (job_id, _scope_pid(scope, operation="get_job_by_id"))
+    async with _repo.connection(DatabaseDomain.JOBS) as conn:
+        conn.row_factory = aiosqlite.Row
+        async with conn.execute(sql, params) as cur:
             row = await cur.fetchone()
     return dict(row) if row else None
+
+
+async def _user_labels_by_id(user_ids) -> dict:
+    """{user_id: (email, username)} for the given ids, read through the IDENTITY
+    domain. Ids that no longer resolve are simply absent. Chunked so the IN list
+    stays far below SQLite's bound-variable limit."""
+    ids = sorted({int(i) for i in user_ids if i is not None})
+    labels: dict = {}
+    if not ids:
+        return labels
+    async with _repo.connection(DatabaseDomain.IDENTITY) as conn:
+        conn.row_factory = aiosqlite.Row
+        for start in range(0, len(ids), 500):
+            chunk = ids[start:start + 500]
+            placeholders = ",".join("?" for _ in chunk)
+            async with conn.execute(
+                f"SELECT id, email, username FROM users WHERE id IN ({placeholders})", tuple(chunk)
+            ) as cur:
+                for row in await cur.fetchall():
+                    labels[row["id"]] = (row["email"], row["username"])
+    return labels
 
 
 async def get_all_activity(limit: int = 200, job_type: str = "") -> list:
@@ -2462,22 +2695,27 @@ async def get_all_activity(limit: int = 200, job_type: str = "") -> list:
     import os as _os
     type_filter = "WHERE jh.job_type = ?" if job_type else ""
     params = (job_type, limit) if job_type else (limit,)
+    # users live in the IDENTITY domain (PostgreSQL once DATABASE_BACKEND_IDENTITY=postgres),
+    # job_history in JOBS (SQLite) — a SQL JOIN across them would read the stale local
+    # users copy and silently drop every job whose user exists only in PostgreSQL.
+    # Resolve the user labels through the IDENTITY domain instead.
     async with _repo.connection(DatabaseDomain.JOBS) as conn:
         conn.row_factory = aiosqlite.Row
         async with conn.execute(f"""
-            SELECT jh.job_id, jh.job_type, jh.status, jh.progress, jh.message, jh.error,
+            SELECT jh.job_id, jh.user_id, jh.job_type, jh.status, jh.progress, jh.message, jh.error,
                    jh.created_at, jh.completed_at, jh.params_json, jh.stats_json,
                    jh.output_excel_path, jh.output_json_path, jh.output_word_path, jh.output_pdf_path,
-                   u.email AS user_email, u.username AS user_name
+                   jh.project_id
             FROM job_history jh
-            JOIN users u ON u.id = jh.user_id
             {type_filter}
             ORDER BY jh.created_at DESC
             LIMIT ?
         """, params) as cur:
             rows = await cur.fetchall()
+    user_labels = await _user_labels_by_id({r["user_id"] for r in rows})
     result = []
     for r in rows:
+        user_email, user_name = user_labels.get(r["user_id"], (None, None))
         params_d = json.loads(r["params_json"] or "{}")
         stats_d  = json.loads(r["stats_json"]  or "{}")
         completed_at = r["completed_at"] or time.time()
@@ -2494,8 +2732,9 @@ async def get_all_activity(limit: int = 200, job_type: str = "") -> list:
             "elapsed_seconds": elapsed,
             "stats":           stats_d,
             "params":          params_d,
-            "user_email":      r["user_email"],
-            "user_name":       r["user_name"],
+            "user_email":      user_email,
+            "user_name":       user_name,
+            "project_id":      r["project_id"],
             "has_excel": bool(r["output_excel_path"] and _os.path.exists(r["output_excel_path"])),
             "has_json":  bool(r["output_json_path"]  and _os.path.exists(r["output_json_path"])),
             "has_word":  bool(r["output_word_path"]  and _os.path.exists(r["output_word_path"])),
@@ -2565,6 +2804,10 @@ def init_kb_index() -> None:
         );
         CREATE INDEX IF NOT EXISTS idx_kbidx_module ON kb_tc_index(module);
         CREATE INDEX IF NOT EXISTS idx_kbidx_entry  ON kb_tc_index(kb_entry_id);
+        -- get_full_tc_by_name_sync() looks a hit up by tc_name once per semantic result
+        -- (33 ms -> <0.01 ms at 25k rows); the "newest N" retrievals ORDER BY created_at.
+        CREATE INDEX IF NOT EXISTS idx_kbidx_tc_name ON kb_tc_index(tc_name);
+        CREATE INDEX IF NOT EXISTS idx_kbidx_created ON kb_tc_index(created_at);
     """)
     conn.commit()
     # Safe migration: add feature_tags column (JSON array of taxonomy feature_ids)
@@ -2618,6 +2861,33 @@ def init_kb_index() -> None:
         pass
     try:
         conn.execute("ALTER TABLE kb_tc_index ADD COLUMN eligibility_synced_at TEXT")
+        conn.commit()
+    except Exception:
+        pass
+    # G1-1 Step 1 — tenant-scope columns, additive and orthogonal to
+    # eligibility_status above (same relationship as content_class below:
+    # eligibility governs review-approval state, these columns govern WHICH
+    # project/customer/global tier the row belongs to). DEFAULT
+    # 'quarantined' is deliberate fail-closed: every row indexed before this
+    # migration has no real project provenance (confirmed in the G1-1 audit
+    # — zero existing KB entries carry project_id), so it must never surface
+    # as project/customer-scoped content for ANY caller until a human
+    # migration explicitly reclassifies it. New rows (post Step 1) are
+    # stamped explicitly by index_test_cases_sync's own parameters instead
+    # of relying on this column default. Columns are prefixed kb_ to stay
+    # unambiguous next to any other project-shaped column added later.
+    try:
+        conn.execute("ALTER TABLE kb_tc_index ADD COLUMN kb_project_id TEXT")
+        conn.commit()
+    except Exception:
+        pass
+    try:
+        conn.execute("ALTER TABLE kb_tc_index ADD COLUMN kb_scope_level TEXT NOT NULL DEFAULT 'project'")
+        conn.commit()
+    except Exception:
+        pass
+    try:
+        conn.execute("ALTER TABLE kb_tc_index ADD COLUMN kb_provenance_status TEXT NOT NULL DEFAULT 'quarantined'")
         conn.commit()
     except Exception:
         pass
@@ -2761,14 +3031,23 @@ def _is_quality_tc(tc: dict) -> bool:
 
 
 def index_test_cases_sync(kb_entry_id: str, module: str, release: str,
-                           process_name: str, test_cases: list, source_filename: str) -> int:
+                           process_name: str, test_cases: list, source_filename: str,
+                           project_id: Optional[str] = None, scope_level: str = "project",
+                           provenance_status: str = "quarantined") -> int:
     """Index individual test cases for retrieval. Quality-filtered. Returns count indexed.
     Each tc dict may carry a "feature_tags" list (taxonomy feature_ids) assigned
     at generation time — persisted so impact analysis can find it by exact tag.
     Each tc dict may also carry "business_context_value" (Implementation-Aware
     Test Case Generation, Phase 1) — persisted so the KB match engine can later
     check implementation-context compatibility before reusing this case verbatim
-    (Phase 2)."""
+    (Phase 2).
+
+    G1-1 Step 1: project_id/scope_level/provenance_status are stamped
+    explicitly here at write time (not left to the column's fail-closed
+    default, which exists only to quarantine pre-Step-1 legacy rows) — the
+    caller (core/knowledge_base.py) already knows these from the KB entry
+    it just built. core/knowledge_base.py::_row_in_scope() is the read-side
+    gate that checks them; nothing in this function filters on read."""
     import time
     now = time.time()
     conn = _kb_sync_conn()
@@ -2807,12 +3086,13 @@ def index_test_cases_sync(kb_entry_id: str, module: str, release: str,
             INSERT INTO kb_tc_index
             (kb_entry_id, module, release, process_name, tc_name, tc_type, priority,
              preconditions, steps_text, expected_result, test_data_raw, source_filename,
-             search_blob, created_at, feature_tags, business_context_values, execution_system)
-            VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+             search_blob, created_at, feature_tags, business_context_values, execution_system,
+             kb_project_id, kb_scope_level, kb_provenance_status)
+            VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
         """, (kb_entry_id, module, release, proc, tc_name, tc_type, priority,
               preconditions, steps_text, expected, test_data, source_filename,
               search_blob, now, json.dumps(feature_tags), json.dumps(business_context_values),
-              execution_system))
+              execution_system, project_id, scope_level, provenance_status))
         count += 1
     conn.commit()
     conn.close()
@@ -2836,7 +3116,12 @@ _DESIGN_REF_EXCLUSION = " AND (content_class IS NULL OR content_class <> 'DESIGN
 
 
 def search_test_cases_sync(query_text: str, module: str = "", limit: int = 10) -> list:
-    """Score and return top-N test cases matching query_text. Pure Python scoring — no FTS quirks."""
+    """Score and return top-N test cases matching query_text. Pure Python scoring — no FTS quirks.
+
+    UNSCOPED (VAPT-006): ignores tenant scope and quarantine. Production code
+    must use the core/kb_scoped_queries.py sibling with the caller's verified
+    scope; tests/test_vapt_batch2_isolation.py forbids calling this outside
+    core/database.py, core/kb_scoped_queries.py, scripts/ and tests/."""
     if not query_text or not query_text.strip():
         return []
 
@@ -2907,7 +3192,12 @@ def get_full_tc_by_name_sync(tc_name: str, module: str = "") -> Optional[dict]:
     """Resolve a semantic-search hit (tc_name + module) back to its full-detail
     record in kb_tc_index (steps_text, preconditions, expected_result, test_data_raw).
     Returns None if not indexed with full detail (e.g. never went through
-    index_test_cases_sync / the backfill script)."""
+    index_test_cases_sync / the backfill script).
+
+    UNSCOPED (VAPT-006): ignores tenant scope and quarantine. Production code
+    must use the core/kb_scoped_queries.py sibling with the caller's verified
+    scope; tests/test_vapt_batch2_isolation.py forbids calling this outside
+    core/database.py, core/kb_scoped_queries.py, scripts/ and tests/."""
     if not tc_name:
         return None
     # Wave 3 Packet 1A (ADR-076): same gated eligibility filter as
@@ -2945,7 +3235,12 @@ def find_tests_by_feature_tags_sync(module: str, feature_ids: list, limit: int =
     used by release impact analysis to map a change directly to the tests
     that cover it, instead of a semantic-similarity guess. Returns
     [] if no feature_ids given or none match (an empty result IS the signal
-    that this is a coverage gap, not a bug)."""
+    that this is a coverage gap, not a bug).
+
+    UNSCOPED (VAPT-006): ignores tenant scope and quarantine. Production code
+    must use the core/kb_scoped_queries.py sibling with the caller's verified
+    scope; tests/test_vapt_batch2_isolation.py forbids calling this outside
+    core/database.py, core/kb_scoped_queries.py, scripts/ and tests/."""
     feature_ids = [f for f in (feature_ids or []) if f]
     if not feature_ids:
         return []
@@ -3107,7 +3402,8 @@ async def get_history_for_user(user_id: int, limit: int = 200) -> list:
         async with conn.execute("""
             SELECT job_id, job_type, status, progress, message, error,
                    created_at, completed_at, params_json, stats_json,
-                   output_excel_path, output_json_path, output_word_path, output_pdf_path
+                   output_excel_path, output_json_path, output_word_path, output_pdf_path,
+                   project_id
             FROM job_history
             WHERE user_id = ?
             ORDER BY created_at DESC
@@ -3134,6 +3430,7 @@ async def get_history_for_user(user_id: int, limit: int = 200) -> list:
             "elapsed_seconds": elapsed,
             "stats":           stats,
             "params":          params,
+            "project_id":      r["project_id"],
             "has_excel": bool(r["output_excel_path"] and _os.path.exists(r["output_excel_path"])),
             "has_json":  bool(r["output_json_path"]  and _os.path.exists(r["output_json_path"])),
             "has_word":  bool(r["output_word_path"]  and _os.path.exists(r["output_word_path"])),
@@ -3209,23 +3506,22 @@ async def get_project_by_id(project_id: int) -> Optional[dict]:
 
 def _project_visibility_where(current_user: dict):
     """Shared visibility rule for get_project_for_user / get_visible_projects,
-    so the two never drift. Returns (extra_where_sql, params_tuple) to append
-    after a base WHERE, or ('', ()) meaning owner-only via user_id.
+    so the two never drift. Returns (mode, params_tuple).
 
     - super_admin: everything, org-independent.
-    - org_admin WITH a real org_id: owner OR same-org.
-    - everyone else (incl. org_admin whose org_id IS NULL): owner-only.
-
-    The org_id-is-None check happens here in Python, before any SQL runs, so
-    two NULL-org rows can never match each other by accident (no COALESCE)."""
+    - everyone else (including org_admin): owner OR explicit project_members
+      row for that (project, user). Same-org admin access alone is NOT
+      sufficient — closed in G1-1 Step 3 (2026-11-04): org-level visibility
+      previously granted here (ADR-034) let any org_admin read another
+      project's private KB/chat/job/embedding data just by org_id matching,
+      contradicting the approved v3 access model. See CLAUDE.md's
+      Tenant-Scope Enforcement section and docs/DECISIONS.md's ADR-034 for
+      the superseded rule and why this reverses it."""
     role = current_user.get("role", "user")
     user_id = current_user["id"]
-    org_id = current_user.get("org_id")
     if role == "super_admin":
         return "super_admin", ()
-    if role == "org_admin" and org_id is not None:
-        return "org", (user_id, org_id)
-    return "owner", (user_id,)
+    return "owner_or_member", (user_id, user_id)
 
 
 async def get_project_for_user(project_id: int, current_user: dict) -> Optional[dict]:
@@ -3235,11 +3531,12 @@ async def get_project_for_user(project_id: int, current_user: dict) -> Optional[
     mode, extra = _project_visibility_where(current_user)
     if mode == "super_admin":
         query, params = "SELECT * FROM copilot_projects WHERE id=?", (project_id,)
-    elif mode == "org":
-        query = "SELECT * FROM copilot_projects WHERE id=? AND (user_id=? OR org_id=?)"
+    else:  # owner_or_member
+        query = (
+            "SELECT * FROM copilot_projects WHERE id=? AND (user_id=? OR EXISTS ("
+            "SELECT 1 FROM project_members WHERE project_id=copilot_projects.id AND user_id=?))"
+        )
         params = (project_id, extra[0], extra[1])
-    else:  # owner
-        query, params = "SELECT * FROM copilot_projects WHERE id=? AND user_id=?", (project_id, extra[0])
     async with _repo.connection(DatabaseDomain.IDENTITY) as conn:
         conn.row_factory = aiosqlite.Row
         async with conn.execute(query, params) as cur:
@@ -3256,13 +3553,13 @@ async def get_visible_projects(current_user: dict) -> list:
     mode, extra = _project_visibility_where(current_user)
     if mode == "super_admin":
         query, params = "SELECT * FROM copilot_projects ORDER BY created_at DESC", ()
-    elif mode == "org":
-        query = ("SELECT * FROM copilot_projects WHERE (user_id=? OR org_id=?) "
-                 "ORDER BY created_at DESC")
+    else:  # owner_or_member
+        query = (
+            "SELECT * FROM copilot_projects WHERE (user_id=? OR EXISTS ("
+            "SELECT 1 FROM project_members WHERE project_id=copilot_projects.id AND user_id=?)) "
+            "ORDER BY created_at DESC"
+        )
         params = (extra[0], extra[1])
-    else:  # owner
-        query, params = ("SELECT * FROM copilot_projects WHERE user_id=? ORDER BY created_at DESC",
-                         (extra[0],))
     async with _repo.connection(DatabaseDomain.IDENTITY) as conn:
         conn.row_factory = aiosqlite.Row
         async with conn.execute(query, params) as cur:
@@ -3273,6 +3570,118 @@ async def get_visible_projects(current_user: dict) -> list:
                 d["modules_scope"] = json.loads(d.get("modules_scope") or "[]")
                 result.append(d)
             return result
+
+
+PROJECT_MEMBER_ROLES = ("viewer", "analyst", "project_admin")
+
+
+async def add_project_member(
+    project_id: int, user_id: int, role: str = "analyst", invited_by: Optional[int] = None, *, scope=None
+) -> dict:
+    """G1-1 Step 3 — grant explicit project access. Idempotent: re-adding an
+    existing member updates role/invited_by/joined_at rather than erroring,
+    via the table's UNIQUE(project_id, user_id) constraint.
+
+    With ``scope`` (SEC-040; every request handler must pass it), the scope's
+    verified project must be ``project_id`` and ``role`` must be one of
+    PROJECT_MEMBER_ROLES — the stored role is not interpreted yet, but a
+    free-text value such as "super_admin" must never be recorded from a
+    request."""
+    if scope is not None:
+        _scope_pid(scope, project_id, operation="add_project_member")
+        if role not in PROJECT_MEMBER_ROLES:
+            raise ValueError(f"role must be one of {PROJECT_MEMBER_ROLES}")
+    joined_at = time.time()
+    async with _repo.connection(DatabaseDomain.IDENTITY) as conn:
+        await conn.execute(
+            "INSERT INTO project_members (project_id, user_id, role, invited_by, joined_at) "
+            "VALUES (?, ?, ?, ?, ?) "
+            "ON CONFLICT(project_id, user_id) DO UPDATE SET "
+            "role=excluded.role, invited_by=excluded.invited_by, joined_at=excluded.joined_at",
+            (project_id, user_id, role, invited_by, joined_at),
+        )
+        await conn.commit()
+    from core.audit import AuditEvent, audit_log
+    audit_log(
+        AuditEvent.PROJECT_MEMBER_ADDED, invited_by or 0, project_id=str(project_id),
+        resource_id=str(user_id), metadata={"role": role},
+    )
+    return {"project_id": project_id, "user_id": user_id, "role": role, "invited_by": invited_by, "joined_at": joined_at}
+
+
+async def remove_project_member(project_id: int, user_id: int, removed_by: Optional[int] = None, *,
+                                scope=None) -> bool:
+    """G1-1 Step 3 — revoke explicit project access. Returns whether a row
+    was actually removed. With ``scope`` (SEC-040), the scope's verified
+    project must be ``project_id``."""
+    if scope is not None:
+        _scope_pid(scope, project_id, operation="remove_project_member")
+    async with _repo.connection(DatabaseDomain.IDENTITY) as conn:
+        cur = await conn.execute(
+            "DELETE FROM project_members WHERE project_id=? AND user_id=?", (project_id, user_id)
+        )
+        await conn.commit()
+        removed = cur.rowcount > 0
+    if removed:
+        from core.audit import AuditEvent, audit_log
+        audit_log(
+            AuditEvent.PROJECT_MEMBER_REMOVED, removed_by or 0, project_id=str(project_id),
+            resource_id=str(user_id),
+        )
+    return removed
+
+
+async def get_project_member_role(project_id: int, user_id: int) -> Optional[str]:
+    """The role on a user's project_members row, or None when there is no row."""
+    async with _repo.connection(DatabaseDomain.IDENTITY) as conn:
+        async with conn.execute(
+            "SELECT role FROM project_members WHERE project_id=? AND user_id=?", (project_id, user_id)
+        ) as cur:
+            row = await cur.fetchone()
+            return (row[0] or "") if row else None
+
+
+async def attach_effective_role(project: dict, user: dict) -> dict:
+    """VAPT-008: set ``project["_effective_role"]`` to the role ``user`` acts
+    with inside ``project`` (see core.rbac.effective_project_role) and return
+    the project. Call on a project already proven visible to the user."""
+    from core.rbac import effective_project_role
+    account_role = (user or {}).get("role", "user")
+    is_owner = project.get("user_id") == (user or {}).get("id")
+    member_role = None
+    if account_role != "super_admin" and not is_owner:
+        member_role = await get_project_member_role(project["id"], (user or {}).get("id") or 0)
+    project["_effective_role"] = effective_project_role(account_role, member_role, is_owner)
+    return project
+
+
+async def is_project_member(project_id: int, user_id: int, *, scope=None) -> bool:
+    """G1-1 Step 3 — existence check for a project_members row. Used by
+    tests/callers that need a direct answer rather than the full
+    owner-or-member query inlined in get_project_for_user/get_visible_projects.
+    With ``scope`` (SEC-040), the scope's verified project must be ``project_id``."""
+    if scope is not None:
+        _scope_pid(scope, project_id, operation="is_project_member")
+    async with _repo.connection(DatabaseDomain.IDENTITY) as conn:
+        async with conn.execute(
+            "SELECT 1 FROM project_members WHERE project_id=? AND user_id=?", (project_id, user_id)
+        ) as cur:
+            return await cur.fetchone() is not None
+
+
+async def list_project_members(project_id: int, *, scope=None) -> list:
+    """G1-1 Step 3 — list a project's explicit members. Used by the Automation
+    Studio governance page (core/automation_studio/routes.py), which passes
+    ``scope`` (SEC-040): the scope's verified project must be ``project_id``."""
+    if scope is not None:
+        _scope_pid(scope, project_id, operation="list_project_members")
+    async with _repo.connection(DatabaseDomain.IDENTITY) as conn:
+        conn.row_factory = aiosqlite.Row
+        async with conn.execute(
+            "SELECT * FROM project_members WHERE project_id=? ORDER BY joined_at", (project_id,)
+        ) as cur:
+            rows = await cur.fetchall()
+            return [dict(r) for r in rows]
 
 
 # ── Manual test execution records ───────────────────────────────────────────
@@ -3451,6 +3860,13 @@ async def create_executable_test_definition(project_id: int, tc_entity_id: str, 
     now = time.time()
     async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
         conn.row_factory = aiosqlite.Row
+        # Take the write lock BEFORE reading the prior ACTIVE row. With the default
+        # deferred transaction two concurrent approvals of the same test case both
+        # read the same prior version, then the loser's INSERT of a second ACTIVE
+        # row violated the one-ACTIVE-per-test-case unique index (an IntegrityError
+        # surfaced to the user) or, where that index could not be created, left two
+        # ACTIVE rows. Same BEGIN IMMEDIATE pattern as create_regression_suite_with_lineage.
+        await conn.execute("BEGIN IMMEDIATE")
         prior = await conn.execute(
             "SELECT id, version FROM executable_test_definitions "
             "WHERE project_id=? AND tc_entity_id=? AND status='ACTIVE'",
@@ -3546,10 +3962,13 @@ async def create_webhook_source(source_id: str, project_id: int, provider: str,
     something to silently paper over in one function; flagged in
     docs/DECISIONS.md (ADR-047) as a real, separate finding."""
     now = time.time()
+    # copilot_projects is an IDENTITY-domain table (PostgreSQL once
+    # DATABASE_BACKEND_IDENTITY=postgres); the AUTOMATION connection below can
+    # only see the stale local SQLite copy, which would reject every project
+    # created after the cutover. Check existence through the IDENTITY domain.
+    if not await get_project_by_id(project_id):
+        raise ValueError(f"project_id {project_id} does not exist")
     async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
-        exists = await (await conn.execute("SELECT 1 FROM copilot_projects WHERE id=?", (project_id,))).fetchone()
-        if not exists:
-            raise ValueError(f"project_id {project_id} does not exist")
         cur = await conn.execute(
             "INSERT INTO webhook_sources (source_id, project_id, provider, secret_encrypted, status, created_by, created_at) "
             "VALUES (?, ?, ?, ?, 'active', ?, ?)",
@@ -3566,29 +3985,33 @@ async def get_webhook_source(source_id: str) -> Optional[dict]:
     current secret first, then the previous one if not expired — never
     trusts anything from the request itself for authorization.
 
-    Joins against copilot_projects explicitly rather than relying on the
+    Checks the project's existence explicitly rather than relying on the
     schema's ON DELETE CASCADE: as create_webhook_source's docstring
     explains, FK enforcement isn't actually active on this connection (or
     any other in this module) since the pragma is per-connection and only
-    ever set inside init_db(). Without this join, a deleted project would
-    leave its webhook_sources row still 'active' and still authenticating."""
+    ever set inside init_db(). Without this check, a deleted project would
+    leave its webhook_sources row still 'active' and still authenticating.
+    The check goes through the IDENTITY domain (get_project_by_id) rather
+    than a SQL JOIN: copilot_projects lives in PostgreSQL once
+    DATABASE_BACKEND_IDENTITY=postgres, so a JOIN on this SQLite connection
+    only sees a stale local copy and rejected every post-cutover project."""
     async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
         conn.row_factory = aiosqlite.Row
         cur = await conn.execute(
-            "SELECT ws.* FROM webhook_sources ws "
-            "JOIN copilot_projects p ON p.id = ws.project_id "
-            "WHERE ws.source_id=? AND ws.status='active'", (source_id,)
+            "SELECT * FROM webhook_sources WHERE source_id=? AND status='active'", (source_id,)
         )
         row = await cur.fetchone()
-        if not row:
-            return None
-        d = dict(row)
-        d["secret"] = decrypt_api_key(d["secret_encrypted"])
-        d["previous_secret"] = (
-            decrypt_api_key(d["previous_secret_encrypted"])
-            if d.get("previous_secret_encrypted") else None
-        )
-        return d
+    if not row:
+        return None
+    if not await get_project_by_id(row["project_id"]):
+        return None
+    d = dict(row)
+    d["secret"] = decrypt_api_key(d["secret_encrypted"])
+    d["previous_secret"] = (
+        decrypt_api_key(d["previous_secret_encrypted"])
+        if d.get("previous_secret_encrypted") else None
+    )
+    return d
 
 
 async def rotate_webhook_source_secret(source_id: str, new_secret: str, grace_period_seconds: int) -> bool:
@@ -3842,10 +4265,15 @@ async def complete_execution_run(run_id: str, overall_status: str, page_url: str
         await conn.commit()
 
 
-async def get_execution_run(run_id: str) -> Optional[dict]:
+async def get_execution_run(run_id: str, *, scope=None) -> Optional[dict]:
+    """With ``scope`` (SEC-040), a run of another project reads as None."""
+    sql, params = "SELECT * FROM execution_runs WHERE run_id=?", (run_id,)
+    if scope is not None:
+        sql += " AND project_id=?"
+        params = (run_id, _scope_pid(scope, operation="get_execution_run"))
     async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
         conn.row_factory = aiosqlite.Row
-        async with conn.execute("SELECT * FROM execution_runs WHERE run_id=?", (run_id,)) as cur:
+        async with conn.execute(sql, params) as cur:
             row = await cur.fetchone()
             if not row:
                 return None
@@ -3869,12 +4297,16 @@ async def create_execution_step(run_id: str, step_no: int, action: str, target_d
         await conn.commit()
 
 
-async def get_execution_steps(run_id: str) -> list:
+async def get_execution_steps(run_id: str, *, scope=None) -> list:
+    """With ``scope`` (SEC-040), steps of a run in another project read as []."""
+    sql, params = "SELECT * FROM execution_steps WHERE run_id=? ORDER BY step_no", (run_id,)
+    if scope is not None:
+        sql = ("SELECT s.* FROM execution_steps s JOIN execution_runs r ON r.run_id = s.run_id "
+               "WHERE s.run_id=? AND r.project_id=? ORDER BY s.step_no")
+        params = (run_id, _scope_pid(scope, operation="get_execution_steps"))
     async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
         conn.row_factory = aiosqlite.Row
-        async with conn.execute(
-            "SELECT * FROM execution_steps WHERE run_id=? ORDER BY step_no", (run_id,)
-        ) as cur:
+        async with conn.execute(sql, params) as cur:
             rows = await cur.fetchall()
             return [dict(r) for r in rows]
 
@@ -4252,17 +4684,25 @@ async def get_suite_pass_rate_trend(project_id: int, suite_id: int, limit: int =
     return {"points": points, "has_sufficient_history": len(points) >= 2}
 
 
-async def get_suite_member_definitions(suite_id: int) -> list:
+async def get_suite_member_definitions(suite_id: int, *, scope=None) -> list:
     """Each member's full executable_test_definitions row (steps_json parsed) —
     the caller iterates this to fire one real /execute per member, same as a
-    single-test run today."""
-    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
-        conn.row_factory = aiosqlite.Row
-        async with conn.execute("""
+    single-test run today.
+
+    With ``scope`` (SEC-040), both the suite and each member definition must
+    belong to the scope's verified project; anything else reads as []."""
+    sql = """
             SELECT d.* FROM executable_test_definitions d
             JOIN automation_suite_members m ON m.test_definition_id = d.id
-            WHERE m.suite_id = ? AND d.status='ACTIVE'
-        """, (suite_id,)) as cur:
+            WHERE m.suite_id = ? AND d.status='ACTIVE'"""
+    params: tuple = (suite_id,)
+    if scope is not None:
+        pid = _scope_pid(scope, operation="get_suite_member_definitions")
+        sql += " AND d.project_id = ? AND m.suite_id IN (SELECT id FROM automation_suites WHERE project_id = ?)"
+        params = (suite_id, pid, pid)
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
+        conn.row_factory = aiosqlite.Row
+        async with conn.execute(sql, params) as cur:
             rows = [dict(r) for r in await cur.fetchall()]
             for r in rows:
                 r["steps"] = json.loads(r.pop("steps_json"))
@@ -4285,12 +4725,17 @@ async def sync_suite_members(suite_id: int, test_definition_ids: list) -> None:
         await conn.commit()
 
 
-async def set_suite_last_run(suite_id: int, suite_run_id: str) -> None:
+async def set_suite_last_run(suite_id: int, suite_run_id: str, *, scope=None) -> bool:
+    """Returns whether a suite row was updated. With ``scope`` (SEC-040), only a
+    suite of the scope's verified project is touched."""
+    sql, params = "UPDATE automation_suites SET last_run_id=? WHERE id=?", (suite_run_id, suite_id)
+    if scope is not None:
+        sql += " AND project_id=?"
+        params = (suite_run_id, suite_id, _scope_pid(scope, operation="set_suite_last_run"))
     async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
-        await conn.execute(
-            "UPDATE automation_suites SET last_run_id=? WHERE id=?", (suite_run_id, suite_id)
-        )
+        cur = await conn.execute(sql, params)
         await conn.commit()
+        return (cur.rowcount or 0) > 0
 
 
 async def set_run_release_cycle_id(run_id: str, release_cycle_id: int) -> None:
@@ -4337,12 +4782,15 @@ async def get_release_cycle(project_id: int, release: str) -> Optional[dict]:
             return dict(row) if row else None
 
 
-async def get_release_cycle_by_id(cycle_id: int) -> Optional[dict]:
+async def get_release_cycle_by_id(cycle_id: int, *, scope=None) -> Optional[dict]:
+    """With ``scope`` (SEC-040), a cycle of another project reads as None."""
+    sql, params = "SELECT * FROM project_release_cycles WHERE id=?", (cycle_id,)
+    if scope is not None:
+        sql += " AND project_id=?"
+        params = (cycle_id, _scope_pid(scope, operation="get_release_cycle_by_id"))
     async with _repo.connection(DatabaseDomain.SYSTEM) as conn:
         conn.row_factory = aiosqlite.Row
-        async with conn.execute(
-            "SELECT * FROM project_release_cycles WHERE id=?", (cycle_id,)
-        ) as cur:
+        async with conn.execute(sql, params) as cur:
             row = await cur.fetchone()
             return dict(row) if row else None
 
@@ -4371,12 +4819,16 @@ _RELEASE_CYCLE_UPDATABLE_FIELDS = {
 }
 
 
-async def update_release_cycle(cycle_id: int, **fields) -> Optional[dict]:
+async def update_release_cycle(cycle_id: int, *, scope=None, **fields) -> Optional[dict]:
+    """With ``scope`` (SEC-040), only a cycle of the scope's verified project is
+    updated; for any other cycle id nothing is written and None is returned."""
     unknown = set(fields) - _RELEASE_CYCLE_UPDATABLE_FIELDS
     if unknown:
         raise ValueError(f"Not an updatable project_release_cycles column: {sorted(unknown)}")
+    if scope is not None and not await get_release_cycle_by_id(cycle_id, scope=scope):
+        return None
     if not fields:
-        return await get_release_cycle_by_id(cycle_id)
+        return await get_release_cycle_by_id(cycle_id, scope=scope)
     fields["updated_at"] = time.time()
     set_clause = ", ".join(f"{k}=?" for k in fields)
     async with _repo.connection(DatabaseDomain.SYSTEM) as conn:
@@ -4385,7 +4837,7 @@ async def update_release_cycle(cycle_id: int, **fields) -> Optional[dict]:
             (*fields.values(), cycle_id),
         )
         await conn.commit()
-    return await get_release_cycle_by_id(cycle_id)
+    return await get_release_cycle_by_id(cycle_id, scope=scope)
 
 
 _OPT_IN_DECISIONS = {"Adopt", "Defer", "Not applicable"}
@@ -4415,16 +4867,19 @@ async def create_opt_in_decision(release_cycle_id: int, project_id: int, feature
             return dict(await cur2.fetchone())
 
 
-async def get_opt_in_decisions(release_cycle_id: int) -> list:
+async def get_opt_in_decisions(release_cycle_id: int, *, scope=None) -> list:
     """The EFFECTIVE decision per feature_id — the most recent row for each,
     never averaged or merged across a changed mind. Use
-    get_opt_in_decision_history() for the full append-only audit trail."""
+    get_opt_in_decision_history() for the full append-only audit trail.
+    With ``scope`` (SEC-040), only decisions of the scope's verified project."""
+    sql = "SELECT * FROM release_opt_in_decisions WHERE release_cycle_id=?"
+    params: tuple = (release_cycle_id,)
+    if scope is not None:
+        sql += " AND project_id=?"
+        params = (release_cycle_id, _scope_pid(scope, operation="get_opt_in_decisions"))
     async with _repo.connection(DatabaseDomain.SYSTEM) as conn:
         conn.row_factory = aiosqlite.Row
-        async with conn.execute(
-            "SELECT * FROM release_opt_in_decisions WHERE release_cycle_id=? ORDER BY decided_at",
-            (release_cycle_id,),
-        ) as cur:
+        async with conn.execute(sql + " ORDER BY decided_at", params) as cur:
             rows = [dict(r) for r in await cur.fetchall()]
     latest_by_feature: dict = {}
     for row in rows:
@@ -5413,7 +5868,11 @@ async def create_chat_session(user_id: int, project_id: Optional[int], title: st
             (user_id, project_id, title, session_type, now, now)
         )
         await conn.commit()
-        return {"id": cur.lastrowid, "title": title, "session_type": session_type, "created_at": now}
+        # project_id included so callers (e.g. G1-1 Step 1's KB tenant-scope
+        # gate in app.py's /api/test-chat/message) don't have to re-fetch the
+        # row just to learn what they themselves just inserted.
+        return {"id": cur.lastrowid, "project_id": project_id, "title": title,
+                "session_type": session_type, "created_at": now}
 
 
 async def get_chat_sessions(user_id: int, limit: int = 50, session_type: Optional[str] = None) -> list:
@@ -5468,10 +5927,20 @@ async def save_chat_message(session_id: int, role: str, content: str,
         return {"id": cur.lastrowid, "role": role, "content": content, "payload": payload, "created_at": now}
 
 
-async def update_message_feedback(message_id: int, feedback: str) -> None:
+async def update_message_feedback(message_id: int, feedback: str, user_id: Optional[int] = None) -> bool:
+    """Set thumbs-up/down feedback on a copilot message. With ``user_id``, only a message in one of
+    that user's own chat sessions is updated. Returns whether a row was updated."""
     async with _repo.connection(DatabaseDomain.KNOWLEDGE) as conn:
-        await conn.execute("UPDATE copilot_chat_messages SET feedback=? WHERE id=?", (feedback, message_id))
+        if user_id is None:
+            cur = await conn.execute("UPDATE copilot_chat_messages SET feedback=? WHERE id=?", (feedback, message_id))
+        else:
+            cur = await conn.execute(
+                "UPDATE copilot_chat_messages SET feedback=? WHERE id=? AND session_id IN "
+                "(SELECT id FROM copilot_chat_sessions WHERE user_id=?)",
+                (feedback, message_id, user_id),
+            )
         await conn.commit()
+        return (cur.rowcount or 0) > 0
 
 
 # ── Copilot: knowledge source tracking ───────────────────────────────────────

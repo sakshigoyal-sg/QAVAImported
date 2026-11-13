@@ -27,6 +27,16 @@ from typing import List, Optional
 from dotenv import load_dotenv
 load_dotenv(Path(__file__).parent / ".env")
 
+# OPS-032: as early as possible, before anything (chromadb, sqlite, the Fernet
+# key writer) creates a single file — every store file this process creates
+# (data/portal.db, chroma_db/chroma.sqlite3, data/fscr_tokens/*, log files)
+# should default to owner-only. core/database.py::write_secret_file() already
+# chmods its own files explicitly regardless, but chromadb and sqlite3 create
+# files with the process umask, which defaulted to 022 (world-readable 0644)
+# unless the OS/shell set something stricter. Existing files are unaffected —
+# see scripts/fix_store_permissions.py for those.
+os.umask(0o077)
+
 # Configure structured logging as early as possible (before any other imports
 # that create module-level loggers).
 from core.logging_config import configure_logging
@@ -42,19 +52,33 @@ from typing import Literal
 import core.database as _db
 from core.auth import get_current_user, hash_password, verify_password, create_access_token, burn_password_check
 import core.auth_store as _auth_store
-from core.rbac import Permission, require_permission, require_privileged, is_privileged_user
+from core.rbac import Permission, require_permission, require_privileged, is_privileged_user, require_super_admin, is_super_admin
+
+# VAPT-013 (2026-11-10): the viewer role is read-only. Every route that starts an
+# LLM job / spends the shared provider budget, and project creation (owning a
+# project opens owner-only job routes), requires CREATE_JOB — analyst,
+# project_admin, org_admin, super_admin and the legacy "user" role hold it.
+# Attached via the decorator's dependencies=[...] so FastAPI reuses the cached
+# get_current_user result. tests/test_vapt_batch2_roles_config.py pins the set.
+_REQUIRE_CREATE_JOB = Depends(require_permission(Permission.CREATE_JOB))
+from core.scope_context import ScopeDeniedError, resolve_scope, visible_project_ids
+from core.excel_safety import harden_workbook
 from core.settings import settings
 
 from core.document_parser import parse_document
 from core.output_builder import build_excel, build_excel_chat, build_json, build_word
 from core.impact_analyzer import analyze_release_impact
+from core.impact_result_utils import describe_impact_outcome
 from core.impact_output_builder import build_impact_excel, build_impact_json, build_impact_word
 from core.test_generator import (
     create_ai_client,
     extract_requirements,
     generate_test_cases,
     get_default_model,
+    GenerationCancelled,
 )
+from core.document_parser import DocumentParseError, validate_upload as _validate_upload
+from core.testgen_support import friendly_generation_error, reviewable_cases, relevant_starter_cases
 from core.video_analyzer import analyze_video
 from core.video_output_builder import build_video_excel, build_video_json
 from core.config_output_builder import build_config_excel, build_config_word
@@ -75,6 +99,7 @@ VIDEO_ALLOWED_EXTENSIONS = settings.video_allowed_extensions
 VIDEO_MAX_FILE_SIZE_MB = settings.video_max_file_size_mb
 FDD_ALL_EXT            = settings.fdd_all_extensions
 FDD_MAX_FILE_SIZE_MB   = settings.fdd_max_file_size_mb
+FDD_MAX_FILES          = int(os.environ.get("FDD_MAX_FILES", 15))
 JOB_EXPIRY_SECONDS     = settings.job_expiry_seconds
 MAX_JOB_STORE_SIZE     = settings.max_job_store_size
 
@@ -185,26 +210,117 @@ class Job:
     result: Optional[dict] = None
     log: list = field(default_factory=list)  # timestamped step log — polled live by the UI
     project_id: Optional[int] = None  # optional copilot_projects link — see core/knowledge_graph/ingestion.py
+    cancelled: bool = False  # set by DELETE /jobs/{id} or the stall reaper; running workers poll it and stop spending
+    no_retry: bool = False   # failure caused by the user's input (unreadable document): another AI provider cannot help
 
 
 JOB_STORE: dict[str, Job] = {}
 
 
-def _track_job(job: "Job", user_id: int) -> None:
+async def _track_job(job: "Job", user_id: int) -> None:
     """Wave 1 Packet 1.5 (ADR-056): the one place a new job gets registered.
     Adds JOB_STORE (unchanged — still the live source of truth for progress/
-    log/results) and, best-effort, a durable envelope row (core/job_queue.py)
-    so a process killed mid-job can be recovered as a clean 'failed' entry
-    on next startup instead of silently vanishing from /history. Every
-    _track_job(job, current_user["id"]) write site in this file should go through this
-    function instead of assigning directly."""
+    log/results) and, when ENABLE_DURABLE_JOB_QUEUE is on, a durable envelope
+    row (core/job_queue.py) so a process killed mid-job can be recovered as a
+    clean 'failed' entry on next startup instead of silently vanishing from
+    /history. Every job-creating route in this file must
+    `await _track_job(job, user_id)` BEFORE scheduling the job body
+    (background_tasks.add_task), never assign JOB_STORE directly.
+
+    ADR-091 fix (2026-11-07): the envelope write is awaited here, not
+    fire-and-forget via asyncio.create_task — so by the time this returns the
+    row is committed (or the failure has been logged), and a process kill
+    after scheduling can no longer drop the orphan-recovery row. If the
+    PostgreSQL write fails, a marked non-terminal job_history row (SQLite) is
+    written instead, which _recover_orphaned_jobs() fails at next startup. If
+    that also fails, the job is logged CRITICAL as unrecoverable. The job still
+    runs in every case: the durable queue is a recovery aid layered on top of
+    JOB_STORE/job_history, not a precondition for doing the work."""
     JOB_STORE[job.job_id] = job
+    if not settings.enable_durable_job_queue:
+        return
+    from core.job_queue import mark_job_running
+    job_type_str = job.job_type.value if hasattr(job.job_type, "value") else str(job.job_type)
+    try:
+        written = await mark_job_running(job.job_id, job_type_str, user_id, job.params)
+    except Exception:
+        logger.exception(
+            "DURABLE JOB QUEUE: envelope write raised for job %s (%s) — this job will NOT be "
+            "recovered as 'failed' if the process dies before it finishes", job.job_id, job_type_str,
+        )
+        written = False
+    if written:
+        return
+    logger.error(
+        "DURABLE JOB QUEUE: envelope row NOT written for job %s (%s) — falling back to a "
+        "SQLite job_history recovery marker; check PostgreSQL connectivity", job.job_id, job_type_str,
+    )
+    if await _db.insert_job_history_recovery_marker(job, user_id):
+        _job_log(job, "Durable job envelope unavailable; crash recovery falls back to job history", "warning")
+        return
+    logger.critical(
+        "DURABLE JOB QUEUE: job %s (%s) has NO crash-recovery record (envelope and SQLite "
+        "fallback both failed) — if this process dies before the job finishes it will not "
+        "appear in /history", job.job_id, job_type_str,
+    )
+    _job_log(job, "No crash-recovery record could be written for this job", "error")
+
+
+_ORPHAN_ERROR_MESSAGE = "Interrupted by server restart"
+
+
+async def _recover_orphaned_jobs() -> List[str]:
+    """Startup-only (called from lifespan before any job can be created):
+    marks 'failed' in job_history every job the previous process was killed
+    in the middle of. Never raises. Returns the recovered job ids.
+
+    Three sources, in order:
+      1. The durable PostgreSQL envelope (ADR-056, only when
+         ENABLE_DURABLE_JOB_QUEUE is on) — backfills a job_history row for a
+         job that has none yet.
+      2. The SQLite fallback marker _track_job writes when the envelope write
+         failed (ADR-091) — narrow, only rows carrying ENVELOPE_FALLBACK_MARKER.
+      3. OPS-006: a catch-all sweep of every job_history row STILL
+         non-terminal after 1 and 2. JOB_STORE is an in-memory dict wiped on
+         every restart, so by the time this runs (before any job can be
+         created this process) any row still 'queued'/'running' belongs to
+         no live process, marker or not — (2) alone missed any such row
+         written before ADR-091 existed, which is exactly how one job_history
+         row stayed 'queued' for about 3,064 hours (OPS-006) despite (1)/(2)
+         both already existing. (3) is deliberately run last and is a strict
+         superset of what (2) already caught, so nothing is double-counted
+         in the returned list."""
+    recovered: List[str] = []
     if settings.enable_durable_job_queue:
-        async def _mark():
-            from core.job_queue import mark_job_running
-            job_type_str = job.job_type.value if hasattr(job.job_type, "value") else str(job.job_type)
-            await mark_job_running(job.job_id, job_type_str, user_id, job.params)
-        asyncio.create_task(_mark())
+        try:
+            from core.job_queue import reclaim_orphaned_jobs
+            for _o in await reclaim_orphaned_jobs():
+                await _db.insert_orphaned_job_history(
+                    job_id=_o["job_id"], user_id=_o["user_id"], job_type=_o["job_type"],
+                    params=_o["params"], error_message=_ORPHAN_ERROR_MESSAGE,
+                )
+                recovered.append(_o["job_id"])
+        except Exception as _orphan_err:
+            logger.error("Orphaned-job recovery from the durable envelope failed: %s", _orphan_err)
+    try:
+        recovered.extend(await _db.fail_marked_orphaned_job_history(_ORPHAN_ERROR_MESSAGE))
+    except Exception as _orphan_err:
+        logger.error("Orphaned-job recovery from job_history fallback markers failed: %s", _orphan_err)
+    try:
+        catch_all = await _db.fail_unmarked_orphaned_job_history(_ORPHAN_ERROR_MESSAGE)
+        new_ids = [jid for jid in catch_all if jid not in recovered]
+        if new_ids:
+            logger.warning(
+                "OPS-006: %d job_history row(s) reclaimed by the catch-all sweep that neither the "
+                "durable envelope nor the fallback marker caught (likely pre-dates ADR-091): %s",
+                len(new_ids), new_ids,
+            )
+        recovered.extend(new_ids)
+    except Exception as _orphan_err:
+        logger.error("Orphaned-job catch-all recovery sweep failed: %s", _orphan_err)
+    if recovered:
+        logger.warning("Reclaimed %d job(s) orphaned by a prior process kill: %s", len(recovered), recovered)
+    return recovered
 
 
 @dataclass
@@ -242,7 +358,42 @@ def _job_log(job: Job, message: str, level: str = "info"):
         del job.log[: len(job.log) - _JOB_LOG_CAP]
 
 
+async def _revalidate_job_scope(job: Job, user_id: int) -> None:
+    """G1-1 Step 2 — re-check, right before a background job's next
+    sensitive KB/DB read-or-write phase, that the job's owning user can
+    still see its project. Catches revocation that happened mid-job (e.g.
+    project membership/org changed after the job started) — job creation
+    alone only proves scope held at that instant. No-op if the job carries
+    no project_id (nothing project-scoped to re-check). Raises
+    ScopeDeniedError to abort the job on failure; callers must let this
+    propagate into the job's own try/except (which marks it FAILED), never
+    log-and-continue past it."""
+    if not job.project_id:
+        return
+    user = await _db.get_user_by_id(user_id)
+    if user is None:
+        raise ScopeDeniedError(f"job owner user_id={user_id} no longer exists")
+    await resolve_scope(user, job.project_id)
+
+
+async def _revalidate_execution_scope(project_id, user_id: int) -> None:
+    """G1-1 for execution jobs (Automation Studio Phase 0 defect G3): the same
+    check as _revalidate_job_scope, for jobs whose project is a function
+    argument rather than job.project_id. Raises ScopeDeniedError."""
+    if not project_id:
+        return
+    user = await _db.get_user_by_id(user_id)
+    if user is None:
+        raise ScopeDeniedError(f"job owner user_id={user_id} no longer exists")
+    await resolve_scope(user, project_id)
+
+
 def _update_job(job: Job, status: JobStatus, progress: int, message: str):
+    if job.cancelled:
+        # A cancelled job's FAILED/"Cancelled by user." state is final. The
+        # worker is still running (cancel is cooperative) and used to flip the
+        # job back to ANALYZING/GENERATING/COMPLETE on its next update.
+        return
     job.status = status
     # Never let progress regress on an existing job. A provider-cascade retry
     # (see _call_with_provider_fallback) re-runs this exact phase sequence
@@ -256,6 +407,79 @@ def _update_job(job: Job, status: JobStatus, progress: int, message: str):
     job.message = message
     _job_log(job, message)
     logger.info(f"[Job {job.job_id[:8]}] {job.progress}% — {message}")
+
+
+# ─── SEC-080: in-job cost checkpoints ────────────────────────────────────────
+# cost_and_rate_gate checks MAX_DAILY_COST_USD once, when the job is submitted.
+# Long jobs then made dozens of model calls unchecked. Every LLM call is now
+# guarded at the call site (core/test_generator.py::call_ai →
+# cost_tracker.check_call_budget), and the job workers below poll
+# _job_should_stop() at the same checkpoints DELETE /jobs/{id} already uses
+# (cancel_check / progress callbacks / between phases). On exhaustion the job is
+# stopped, marked FAILED with a clear message, flagged cancelled + no_retry so
+# neither _update_job nor the enterprise provider cascade can resurrect or
+# retry it, and it is never marked complete.
+
+COST_LIMIT_ERROR_CODE = "cost_limit"
+
+
+def _halt_job_for_budget(job: Job, reason: str) -> None:
+    """Stop *job* for a cost limit. Idempotent; never overrides a user cancel."""
+    if job.cancelled:
+        return
+    job.cancelled = True
+    job.no_retry = True
+    job.status = JobStatus.FAILED
+    job.progress = 0
+    job.error = COST_LIMIT_ERROR_CODE
+    job.message = f"Failed: {reason}"
+    job.completed_at = time.time()
+    _job_log(job, reason, level="error")
+    logger.warning(f"[Job {job.job_id[:8]}] stopped at a checkpoint: {reason}")
+
+
+def _job_should_stop(job: Job) -> bool:
+    """Checkpoint: True when the job was cancelled or the platform's daily AI
+    cost limit is exhausted (the job is then halted as above)."""
+    if job.cancelled:
+        return True
+    try:
+        from core.cost_tracker import cost_tracker as _ct
+        reason = _ct.budget_exhausted()
+    except Exception:  # noqa: BLE001 — a broken tracker must not kill a job
+        reason = None
+    if reason:
+        _halt_job_for_budget(job, reason)
+        return True
+    return False
+
+
+def _halt_if_cost_error(job: Job, exc: BaseException) -> bool:
+    """For a worker's catch-all: if *exc* is (or was caused by) a cost-limit
+    refusal from the call site, halt the job with the right message and return
+    True. Also halts when the daily budget is exhausted by now (a refusal
+    wrapped by an analyzer into its own error type)."""
+    from core.cost_tracker import CostLimitError, CallTooLarge
+    cur, seen = exc, 0
+    while cur is not None and seen < 5:
+        if isinstance(cur, CallTooLarge):
+            _halt_job_for_budget(job, (
+                "An AI request for this job was larger than the platform's per-call token limit "
+                "(MAX_TOKENS_PER_CALL), so it was not sent. Split the input into smaller parts or ask an "
+                "administrator to review the limit."))
+            return True
+        if isinstance(cur, CostLimitError):
+            break
+        cur, seen = (cur.__cause__ or cur.__context__), seen + 1
+    return _job_should_stop(job) and job.error == COST_LIMIT_ERROR_CODE
+
+
+def _content_disposition(filename: str) -> str:
+    """VAPT-040: a download filename can come from a path parameter or stored
+    name; only plain filename characters reach the header, so a quote or
+    semicolon cannot add header parameters."""
+    safe = re.sub(r"[^A-Za-z0-9._ ()\-]", "_", str(filename or "download")).strip(" .") or "download"
+    return f'attachment; filename="{safe[:200]}"'
 
 
 DIAGNOSTICS_DIR = BASE_DIR / "logs" / "diagnostics"
@@ -593,12 +817,15 @@ async def _send_notifications(job: "Job", params: dict):
     )
     try:
         # Re-checked at send time too: covers jobs queued before validation
-        # existed and hostnames whose DNS changed since submission.
-        from core.url_safety import validate_outbound_url
-        await asyncio.to_thread(validate_outbound_url, webhook_url, label="Webhook URL")
+        # existed and hostnames whose DNS changed since submission. Pinned to
+        # the validated IP so a DNS record that changes between this check
+        # and the connect can't retarget the request (DNS rebinding).
+        from core.url_safety import resolve_pinned_target
+        pinned = await asyncio.to_thread(resolve_pinned_target, webhook_url, label="Webhook URL")
         import httpx as _httpx
         async with _httpx.AsyncClient(timeout=10.0, follow_redirects=False) as client:
-            await client.post(webhook_url, json={"text": text})
+            await client.post(pinned.request_url, json={"text": text},
+                               headers=pinned.extra_headers, extensions=pinned.extensions)
         logger.info(f"[Job {job.job_id[:8]}] Slack notification sent.")
     except Exception as e:
         logger.warning(f"[Job {job.job_id[:8]}] Notification failed: {e}")
@@ -618,10 +845,18 @@ async def run_generation_job(job_id: str, file_path: str, params: dict, user_id:
         )
 
         if not parsed.raw_text.strip():
-            raise ValueError(
-                "Document appears to be empty or could not be parsed. "
-                "Please check the file is not password-protected or corrupted."
+            raise DocumentParseError(
+                "No readable text was found in this document. If it is a scan or an image-only file, "
+                "run OCR or export a text version; if it is password-protected, remove the password; "
+                "then upload it again."
             )
+        for _parse_warning in parsed.warnings:
+            _job_log(job, _parse_warning, level="warning")
+        if parsed.char_count > 400_000:
+            _job_log(job, (
+                f"Large document ({parsed.char_count:,} characters): expect roughly "
+                f"{parsed.char_count // 28_000 + 1} extraction calls followed by generation — this can take "
+                f"a long time and use a lot of API quota. Consider uploading it in smaller parts."), level="warning")
 
         params["filename"] = parsed.filename
         if params.get("doc_type") == "AUTO":
@@ -649,6 +884,7 @@ async def run_generation_job(job_id: str, file_path: str, params: dict, user_id:
             client_name=client_name,
             module=detected_module_for_cfg,
             context_block=project_context,
+            include_test_data_catalog=bool(params.get("test_data_catalog_allowed")),   # VAPT-009
         )
 
         # ── Step 4: Extract requirements ──
@@ -667,6 +903,8 @@ async def run_generation_job(job_id: str, file_path: str, params: dict, user_id:
             # percentage band based on job.status, which _update_job already
             # set correctly before each of these calls (ANALYZING before
             # extract_requirements, GENERATING before generate_test_cases).
+            if job.cancelled:
+                return      # cancelled: workers are winding down, don't touch the job's final state
             _job_log(job, msg)
             if frac is None:
                 return
@@ -682,8 +920,11 @@ async def run_generation_job(job_id: str, file_path: str, params: dict, user_id:
 
         requirements = await asyncio.to_thread(
             extract_requirements, client, provider, model, parsed, params,
-            project_config=project_cfg, progress_cb=_progress_cb
+            project_config=project_cfg, progress_cb=_progress_cb,
+            cancel_check=lambda: _job_should_stop(job),
         )
+        if _job_should_stop(job):
+            raise GenerationCancelled()
 
         req_count = len(requirements.get("functional_requirements", []))
         bp_count = len(requirements.get("business_processes", []))
@@ -696,6 +937,10 @@ async def run_generation_job(job_id: str, file_path: str, params: dict, user_id:
         _update_job(job, JobStatus.ANALYZING, 55, msg)
 
         # ── Step 5: Generate test cases (KB-first approach) ──
+        # G1-1 Step 2 — revalidate scope right before the job's main KB
+        # read/write phase (KB retrieval below, KB save at job completion),
+        # not just at job creation.
+        await _revalidate_job_scope(job, user_id)
         _update_job(job, JobStatus.GENERATING, 58, "Checking internal knowledge base for existing test cases...")
         kb_examples = []
         similar_tcs = []
@@ -705,7 +950,8 @@ async def run_generation_job(job_id: str, file_path: str, params: dict, user_id:
         detected_release = requirements.get("release", params.get("oracle_release", "AUTO"))
         try:
             kb_examples = await asyncio.to_thread(
-                kb.retrieve_test_examples, detected_module, detected_release, params.get("doc_type", "")
+                kb.retrieve_test_examples, detected_module, detected_release, params.get("doc_type", ""),
+                caller_project_id=params.get("project_id"),
             )
             if kb_examples:
                 logger.info(f"[Job {job_id[:8]}] Injecting {len(kb_examples)} KB examples into prompt")
@@ -863,7 +1109,8 @@ async def run_generation_job(job_id: str, file_path: str, params: dict, user_id:
                 fr_query = requirements.get("process_name", "") or params.get("module", "")
             if fr_query.strip():
                 similar_tcs = await asyncio.to_thread(
-                    kb.retrieve_relevant_test_cases, fr_query, detected_module, 10
+                    kb.retrieve_relevant_test_cases, fr_query, detected_module, 10,
+                    caller_project_id=params.get("project_id"),
                 )
                 if similar_tcs:
                     logger.info(f"[Job {job_id[:8]}] Found {len(similar_tcs)} similar TCs from library")
@@ -875,10 +1122,14 @@ async def run_generation_job(job_id: str, file_path: str, params: dict, user_id:
             test_data = await asyncio.to_thread(
                 generate_test_cases, client, provider, model, requirements, params,
                 kb_examples=kb_examples, similar_tcs=similar_tcs, project_config=project_cfg,
-                progress_cb=_progress_cb
+                progress_cb=_progress_cb, cancel_check=lambda: _job_should_stop(job),
             )
             ai_degraded = False
+        except GenerationCancelled:
+            raise       # not a provider failure: don't degrade to KB-only output, stop the job
         except Exception as _gen_err:
+            if _halt_if_cost_error(job, _gen_err):
+                raise GenerationCancelled()     # cost limit: stop honestly, never degrade to a "complete" KB-only result
             # Graceful degradation: when all AI providers are exhausted but we have
             # KB-validated test cases, return those rather than failing the whole job.
             if kb_sourced_tcs:
@@ -891,6 +1142,9 @@ async def run_generation_job(job_id: str, file_path: str, params: dict, user_id:
                 ai_degraded = True
             else:
                 raise
+
+        if _job_should_stop(job):
+            raise GenerationCancelled()
 
         # ── Merge KB-sourced TCs at the front of the output ──────────────────
         if kb_sourced_tcs:
@@ -946,8 +1200,8 @@ async def run_generation_job(job_id: str, file_path: str, params: dict, user_id:
                 "char_count": parsed.char_count,
                 "detected_module": requirements.get("module", ""),
             }
-            _save_diagnostics_file(job_id, params.get("filename", ""), job.job_type, job.stats,
-                                    test_cases=test_data.get("test_cases", []))
+            await asyncio.to_thread(_save_diagnostics_file, job_id, params.get("filename", ""), job.job_type,
+                                    job.stats, test_cases=test_data.get("test_cases", []))
             await _db.upsert_job(job, user_id)
             logger.warning(f"[Job {job_id[:8]}] 0 test cases generated — marking as failed")
             return
@@ -972,9 +1226,14 @@ async def run_generation_job(job_id: str, file_path: str, params: dict, user_id:
         gen_stats = test_data.get("generation_stats", {})
         chunks_failed = gen_stats.get("chunks_failed", 0)
         chunks_attempted = gen_stats.get("chunks_attempted", 0)
+        _gen_warnings = [w for w in (gen_stats.get("warnings") or []) if w]
 
+        if job.cancelled:
+            raise GenerationCancelled()      # cancelled while the files were building: don't resurrect the job
         job.status = JobStatus.COMPLETE
         job.progress = 100
+        for _w in _gen_warnings:
+            _job_log(job, _w, level="warning")
         if chunks_failed and chunks_attempted:
             # Some requirement groups never got a successful AI call (provider
             # rate-limit, token-size cap, transient error) — tc_count is still
@@ -988,6 +1247,11 @@ async def run_generation_job(job_id: str, file_path: str, params: dict, user_id:
                 f"re-running to fill the gaps."
             )
             _job_log(job, job.message, level="warning")
+        elif _gen_warnings:
+            # e.g. document sections that could not be analysed, or a section
+            # longer than the generation window — previously a clean "Complete!".
+            job.message = (f"Complete with warnings: {sc_count} scenarios, {tc_count} test cases generated. "
+                           + " ".join(_gen_warnings[:2]))
         else:
             job.message = f"Complete! {sc_count} scenarios, {tc_count} test cases generated."
         job.completed_at = time.time()
@@ -1028,7 +1292,14 @@ async def run_generation_job(job_id: str, file_path: str, params: dict, user_id:
         # the live KB. Dedup runs inside queue_for_review — cases matching an
         # existing KB case are dropped. KB entry/KG/index happen on approval.
         try:
-            rq = await asyncio.to_thread(kb.queue_for_review, requirements, test_data, params, job.stats)
+            # Cases the quality gate found unusable (no steps / expected results,
+            # unadapted other-customer data, literal template text) stay in the
+            # job's files but are not queued for SME approval.
+            _queue_data, _unreviewable = reviewable_cases(test_data)
+            if _unreviewable:
+                job.stats["review_excluded"] = _unreviewable
+            rq = await asyncio.to_thread(kb.queue_for_review, requirements, _queue_data, params, job.stats,
+                                          project_id=params.get("project_id"))
             if rq.get("queued"):
                 job.stats["review_queued"] = rq["queued"]
                 job.stats["duplicates_skipped"] = rq.get("duplicates_skipped", 0)
@@ -1053,8 +1324,10 @@ async def run_generation_job(job_id: str, file_path: str, params: dict, user_id:
                             + (f", {len(_ing.errors)} errors" if _ing.errors else ""))
             except Exception as _kg_err:
                 logger.warning(f"[Job {job_id[:8]}] KG ingestion skipped: {_kg_err}")
-        _save_diagnostics_file(job_id, params.get("filename", ""), job.job_type, job.stats,
-                                test_cases=_final_tcs)
+        # (file write off the event loop: the diagnostics payload carries the
+        # whole LLM call trace and can be large)
+        await asyncio.to_thread(_save_diagnostics_file, job_id, params.get("filename", ""), job.job_type,
+                                job.stats, test_cases=_final_tcs)
         await _db.upsert_job(job, user_id)
         await _send_notifications(job, params)
         logger.info(
@@ -1062,14 +1335,30 @@ async def run_generation_job(job_id: str, file_path: str, params: dict, user_id:
             f"{tc_count} test cases, {sc_count} scenarios"
         )
 
-    except Exception as e:
-        job.status = JobStatus.FAILED
-        job.error = _sanitize_error(str(e))
-        job.progress = 0
-        job.message = f"Failed: {_sanitize_error(str(e))}"
+    except GenerationCancelled:
+        # DELETE /jobs/{id} (or a SEC-080 cost checkpoint) already set FAILED and
+        # the reason; nothing more is spent and no output is built. Persist so
+        # history shows it.
         await _db.upsert_job(job, user_id)
-        await _send_notifications(job, params)
-        logger.exception(f"[Job {job_id[:8]}] ❌ Failed: {e}")
+        logger.info(f"[Job {job_id[:8]}] stopped ({job.error or 'cancelled'})")
+
+    except Exception as e:
+        _halt_if_cost_error(job, e)
+        if job.cancelled:
+            await _db.upsert_job(job, user_id)      # a late error in a job the user already cancelled
+            logger.info(f"[Job {job_id[:8]}] error after cancellation ignored: {e}")
+        else:
+            job.status = JobStatus.FAILED
+            # job.error keeps the sanitized raw text on purpose: the enterprise
+            # cascade matches provider-failure signatures in it (circuit breaker).
+            job.error = _sanitize_error(str(e))[:500]
+            job.progress = 0
+            job.no_retry = isinstance(e, DocumentParseError)
+            # What the user reads: what failed + what to try (core/testgen_support.py).
+            job.message = f"Failed: {friendly_generation_error(e)}"
+            await _db.upsert_job(job, user_id)
+            await _send_notifications(job, params)
+            logger.exception(f"[Job {job_id[:8]}] ❌ Failed: {e}")
 
     finally:
         _cleanup_file(file_path)
@@ -1089,11 +1378,16 @@ async def run_impact_job(job_id: str, release_text: str, params: dict, user_id: 
         client = await asyncio.to_thread(create_ai_client, provider, api_key)
 
         # ── Step 2: Analyze release impact ──
+        # G1-1 Step 2 — revalidate scope right before the job's main KB
+        # read/write phase (KB retrieval below, KB save at job completion),
+        # not just at job creation.
+        await _revalidate_job_scope(job, user_id)
         _update_job(job, JobStatus.ANALYZING, 30, "Analyzing release notes...")
         kb_impact_examples = []
         try:
             kb_impact_examples = await asyncio.to_thread(
-                kb.retrieve_impact_examples, params.get("module", "All"), params.get("oracle_release", "AUTO")
+                kb.retrieve_impact_examples, params.get("module", "All"), params.get("oracle_release", "AUTO"),
+                caller_project_id=params.get("project_id"),
             )
             if kb_impact_examples:
                 logger.info(f"[Job {job_id[:8]}] Injecting {len(kb_impact_examples)} KB impact examples")
@@ -1115,12 +1409,22 @@ async def run_impact_job(job_id: str, release_text: str, params: dict, user_id: 
         except Exception as _integ_err:
             logger.debug("[Job %s] Integration catalog fetch skipped: %s", job_id[:8], _integ_err)
 
+        if _job_should_stop(job):       # SEC-080 checkpoint before the analysis passes
+            await _db.upsert_job(job, user_id)
+            return
         impact_data = await asyncio.to_thread(
             analyze_release_impact, client, provider, model, release_text, params,
             kb_examples=kb_impact_examples,
             scope_provenance=params.get("scope_provenance"),
             project_integration_rows=project_integration_rows,
+            stop_check=lambda: _job_should_stop(job),    # polled between passes / excerpts
         )
+        if job.cancelled:
+            # Cancelled, or a cost checkpoint fired mid-run: the job is already
+            # FAILED with its reason. Remaining passes were never started; the
+            # partial result is not built, linked or saved to the KB.
+            await _db.upsert_job(job, user_id)
+            return
 
         stats = impact_data.get("stats", {})
         _update_job(
@@ -1147,12 +1451,10 @@ async def run_impact_job(job_id: str, release_text: str, params: dict, user_id: 
 
         job.status = JobStatus.COMPLETE
         job.progress = 100
-        job.message = (
-            f"Complete! {stats.get('total_impacted_modules', 0)} modules, "
-            f"{stats.get('high_severity_count', 0)} high-severity, "
-            f"{stats.get('ai_capabilities_count', 0)} AI capabilities, "
-            f"{stats.get('breaking_changes', 0)} breaking changes identified."
-        )
+        # Honest about incomplete analyses: a partial / empty result never reads
+        # "Complete! 0 modules" (core.impact_result_utils.describe_impact_outcome).
+        job.message = describe_impact_outcome(impact_data)
+        _analysis_complete = impact_data.get("analysis_complete", True) is not False
         job.completed_at = time.time()
         job.output_excel_path = excel_path
         job.output_json_path = json_path
@@ -1169,7 +1471,11 @@ async def run_impact_job(job_id: str, release_text: str, params: dict, user_id: 
             "redwood_changes_count": stats.get("redwood_changes_count", 0),
             "coverage_gaps": len(impact_data.get("coverage_gaps", [])),
         }
-        if job.project_id is not None:
+        # A partial / not-assessed analysis is NEVER published as the project's
+        # release assessment (it overwrote a real 26C result with a 0-finding 26D
+        # one in the 2026-10-05 incident) and never saved to the KB as a future
+        # few-shot example; it stays reachable from job history only.
+        if job.project_id is not None and _analysis_complete:
             try:
                 from core.project_config import save_presentation_config
                 await asyncio.to_thread(
@@ -1178,10 +1484,15 @@ async def run_impact_job(job_id: str, release_text: str, params: dict, user_id: 
                 )
             except Exception as _link_err:
                 logger.warning(f"[Job {job_id[:8]}] Release-assurance linkage skipped: {_link_err}")
-        try:
-            await asyncio.to_thread(kb.save_impact_analysis, impact_data, params, job.stats)
-        except Exception as _kb_err:
-            logger.warning(f"[Job {job_id[:8]}] KB save skipped: {_kb_err}")
+        elif job.project_id is not None:
+            logger.warning(f"[Job {job_id[:8]}] Incomplete analysis ({impact_data.get('analysis_status')}) — "
+                           f"not linked as the project's release assessment")
+        if _analysis_complete:
+            try:
+                await asyncio.to_thread(kb.save_impact_analysis, impact_data, params, job.stats,
+                                         project_id=params.get("project_id"))
+            except Exception as _kb_err:
+                logger.warning(f"[Job {job_id[:8]}] KB save skipped: {_kb_err}")
         # 2026-07-30 — same cross-machine diagnostics file the test-generation
         # job already writes (logs/diagnostics/{job_id}.json); impact-analysis
         # jobs previously never wrote one at all. job.stats already carries
@@ -1196,6 +1507,11 @@ async def run_impact_job(job_id: str, release_text: str, params: dict, user_id: 
         )
 
     except Exception as e:
+        _halt_if_cost_error(job, e)
+        if job.cancelled:       # cancelled / cost limit: keep the reason already recorded
+            await _db.upsert_job(job, user_id)
+            logger.info(f"[Job {job_id[:8]}] impact job stopped ({job.error}): {e}")
+            return
         job.status = JobStatus.FAILED
         job.error = _sanitize_error(str(e))
         job.progress = 0
@@ -1217,6 +1533,10 @@ async def run_video_job(job_id: str, file_path: str, params: dict, user_id: int 
         client = await asyncio.to_thread(create_ai_client, provider, api_key)
 
         def progress_fn(stage: str, pct: int, message: str):
+            # Called before each frame batch and before consolidation, outside the
+            # analyzer's per-batch try: raising here stops further vision calls (SEC-080).
+            if _job_should_stop(job):
+                raise GenerationCancelled()
             status_map = {
                 "extracting": JobStatus.PARSING,
                 "analyzing": JobStatus.ANALYZING,
@@ -1237,14 +1557,20 @@ async def run_video_job(job_id: str, file_path: str, params: dict, user_id: int 
             asyncio.to_thread(build_video_json, test_case, params, str(OUTPUT_DIR), elapsed),
         )
 
+        if job.cancelled:
+            raise GenerationCancelled()
         steps_count = len(test_case.get("steps", []))
+        _video_warnings = list(test_case.get("analysis_warnings") or [])
         job.status = JobStatus.COMPLETE
         job.progress = 100
-        job.message = f"Complete! {steps_count} test steps extracted from video."
+        job.message = (f"Complete! {steps_count} test steps extracted from video."
+                       + (f" {len(_video_warnings)} note(s) on what could not be covered — see the Excel summary."
+                          if _video_warnings else ""))
         job.completed_at = time.time()
         job.output_excel_path = excel_path
         job.output_json_path = json_path
         job.stats = {
+            "analysis_warnings": _video_warnings,
             "steps_count": steps_count,
             "raw_steps_count": len(test_case.get("raw_steps", [])),
             "frames_analyzed": test_case.get("frames_analyzed", 0),
@@ -1255,7 +1581,8 @@ async def run_video_job(job_id: str, file_path: str, params: dict, user_id: int 
             "elapsed_seconds": round(elapsed, 1),
         }
         try:
-            await asyncio.to_thread(kb.save_video_analysis, test_case, params, job.stats)
+            await asyncio.to_thread(kb.save_video_analysis, test_case, params, job.stats,
+                                     project_id=params.get("project_id"))
         except Exception as _kb_err:
             logger.warning(f"[Job {job_id[:8]}] Video KB save skipped: {_kb_err}")
         # Knowledge-graph ingestion: additive, best-effort — same posture as the
@@ -1277,6 +1604,11 @@ async def run_video_job(job_id: str, file_path: str, params: dict, user_id: int 
         logger.info(f"[Job {job_id[:8]}] Video analysis complete in {elapsed:.1f}s — {steps_count} steps")
 
     except Exception as e:
+        _halt_if_cost_error(job, e)
+        if job.cancelled:       # cancelled / cost limit: keep the reason already recorded
+            await _db.upsert_job(job, user_id)
+            logger.info(f"[Job {job_id[:8]}] video job stopped ({job.error})")
+            return
         job.status = JobStatus.FAILED
         job.error = _sanitize_error(str(e))
         job.progress = 0
@@ -1367,8 +1699,10 @@ async def run_execution_job(job_id: str, run_id: str, project_id: int, tc_entity
                 return
 
         _update_job(job, JobStatus.ANALYZING, 30, "Running automated test steps...")
+        await _revalidate_execution_scope(project_id, user_id)
         result = await asyncio.to_thread(run_execution, run_id, executable_test, adapter, artifact_dir,
                                           None, str(project_id))
+        await _revalidate_execution_scope(project_id, user_id)
         # Pre-push hardening: automation/runner.py can set observed_message
         # from a raw caught exception (str(e)) or a step's error_message,
         # either of which may embed request/auth details. Sanitize once
@@ -1479,10 +1813,12 @@ async def run_flow_execution_job(job_id: str, run_id: str, project_id: int, vers
     try:
         _update_job(job, JobStatus.ANALYZING, 20, "Authorizing and running flow version...")
         from core.flow_execution_engine import execute_flow_version
+        await _revalidate_execution_scope(project_id, user_id)
         result = await execute_flow_version(
             project_id=project_id, version_id=version_id, run_id=run_id,
             triggered_by=user_id, environment=environment,
         )
+        await _revalidate_execution_scope(project_id, user_id)
         # Pre-push hardening: same rationale as run_execution_job above —
         # sanitize once here so every downstream use of observed_message
         # gets the redacted value.
@@ -1538,47 +1874,74 @@ async def run_batch_job(batch_id: str, file_entries: list, params: dict):
 
         file_params = {**params, "original_filename": filename}
         sub_job = Job(job_id=job_id, job_type=JobType.TEST_GENERATION, params=_safe_params(file_params))
-        _track_job(sub_job, params.get("user_id", 0))
+        await _track_job(sub_job, params.get("user_id", 0))
 
         result = SubJobResult(filename=filename, job_id=job_id)
         batch.sub_jobs.append(result)
 
+        if _job_should_stop(sub_job):
+            # SEC-080: daily AI cost limit reached — don't start the remaining files.
+            _cleanup_file(file_path)
+            await _db.upsert_job(sub_job, params.get("user_id", 0))
+            result.status = str(sub_job.status)
+            result.error = sub_job.error
+            continue
+
         try:
-            await run_generation_job(job_id, file_path, file_params)
+            # user_id was not passed, so every sub-job was persisted to history
+            # under user 0 — invisible to the person who uploaded the batch.
+            await run_generation_job(job_id, file_path, file_params, params.get("user_id", 0))
         except Exception as e:
             logger.warning(f"Batch sub-job {job_id[:8]} ({filename}) failed: {e}")
 
         result.status = str(sub_job.status)
         result.error = sub_job.error
 
-    # Build ZIP of all Excel outputs
-    zip_buffer = io.BytesIO()
-    with _zipfile.ZipFile(zip_buffer, "w", _zipfile.ZIP_DEFLATED) as zzip:
-        for sub in batch.sub_jobs:
-            j = JOB_STORE.get(sub.job_id)
-            if j and j.output_excel_path and os.path.exists(j.output_excel_path):
-                zzip.write(j.output_excel_path, Path(j.output_excel_path).name)
-            if j and j.output_json_path and os.path.exists(j.output_json_path):
-                zzip.write(j.output_json_path, Path(j.output_json_path).name)
-
-    zip_buffer.seek(0)
+    # Build ZIP of all Excel outputs — in a worker thread, straight to disk (it
+    # was built in an in-memory buffer on the event loop), and guarded: an
+    # exception here used to leave the batch "processing" forever.
     timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
     zip_path = str(OUTPUT_DIR / f"batch_{batch_id[:8]}_{timestamp}.zip")
-    async with aiofiles.open(zip_path, "wb") as fh:
-        await fh.write(zip_buffer.getvalue())
+
+    def _build_batch_zip() -> None:
+        with _zipfile.ZipFile(zip_path, "w", _zipfile.ZIP_DEFLATED) as zzip:
+            for sub in batch.sub_jobs:
+                j = JOB_STORE.get(sub.job_id)
+                if j and j.output_excel_path and os.path.exists(j.output_excel_path):
+                    zzip.write(j.output_excel_path, Path(j.output_excel_path).name)
+                if j and j.output_json_path and os.path.exists(j.output_json_path):
+                    zzip.write(j.output_json_path, Path(j.output_json_path).name)
 
     succeeded = sum(1 for s in batch.sub_jobs if s.status == "complete")
     failed = len(batch.sub_jobs) - succeeded
-    batch.output_zip_path = zip_path
+    try:
+        await asyncio.to_thread(_build_batch_zip)
+        batch.output_zip_path = zip_path
+    except Exception as e:
+        logger.exception(f"Batch {batch_id[:8]}: could not build the result ZIP: {e}")
+        succeeded = 0       # nothing downloadable as a batch; per-file results are still in each job
     batch.completed_at = time.time()
-    batch.status = "complete" if failed == 0 else ("failed" if succeeded == 0 else "partial")
+    batch.status = "complete" if failed == 0 and batch.output_zip_path else ("failed" if succeeded == 0 else "partial")
     logger.info(f"Batch {batch_id[:8]} complete: {succeeded} succeeded, {failed} failed.")
 
 
 # ─── Enterprise: cascade wrapper helper ───────────────────────────────────────
 
+async def _reject_zip_bomb(data: bytes) -> None:
+    """422 if *data* is a ZIP container (.docx/.xlsx/.xlsm/.pptx/.zip) that would
+    expand to an unsafe size. Call it on every upload before anything parses
+    it (VAPT-007); _write_temp_file already does."""
+    from core.security_utils import UnsafeUploadError, check_zip_bomb
+    try:
+        await asyncio.to_thread(check_zip_bomb, data)
+    except UnsafeUploadError as _e:
+        raise HTTPException(status_code=422, detail=str(_e))
+
+
 async def _write_temp_file(filename: str, data: bytes) -> str:
     """Write *data* to a uniquely-named temp file under UPLOAD_DIR and return its path."""
+    # .docx/.xlsx/.zip are ZIP containers: refuse decompression bombs before any parser opens them
+    await _reject_zip_bomb(data)
     safe_name = f"{uuid.uuid4()}_{Path(filename).name}"
     file_path = str(UPLOAD_DIR / safe_name)
     async with aiofiles.open(file_path, "wb") as fh:
@@ -1626,9 +1989,14 @@ async def _run_enterprise_cascade(
         job = JOB_STORE.get(job_id)
         if not job:
             return
+        if job.cancelled:
+            return          # user cancelled: never resurrect the job on the next provider
         if job.status == JobStatus.COMPLETE:
             _job_log(job, f"Succeeded with provider: {provider}")
             logger.info(f"[{label} {job_id[:8]}] Success with: {provider}")
+            return
+        if job.no_retry:
+            logger.info(f"[{label} {job_id[:8]}] failed on the input document, not the provider — not retrying")
             return
         if job.error == "no_cases":
             _job_log(job, f"{provider} found no extractable content — not retrying other providers.", level="warning")
@@ -1706,6 +2074,10 @@ async def run_fdd_job(job_id: str, file_entries: list, params: dict, user_id: in
         client = await asyncio.to_thread(create_ai_client, provider, api_key)
 
         def progress_fn(stage: str, pct: int, message: str):
+            # Called between generate_fdd's LLM stages, outside its try blocks:
+            # raising here stops further calls (SEC-080 cost checkpoint / cancel).
+            if _job_should_stop(job):
+                raise GenerationCancelled()
             status_map = {
                 "extracting":    JobStatus.PARSING,
                 "synthesizing":  JobStatus.ANALYZING,
@@ -1739,10 +2111,13 @@ async def run_fdd_job(job_id: str, file_entries: list, params: dict, user_id: in
         for _name, _result in zip(_export_names, _export_results):
             if isinstance(_result, Exception):
                 logger.warning(f"[FDD {job_id[:8]}] {_name} export failed (continuing without it): {_result}")
+        _failed_exports = [_n for _n, _r in zip(_export_names, _export_results) if isinstance(_r, Exception)]
         word_path  = None if isinstance(word_path, Exception) else word_path
         pdf_path   = None if isinstance(pdf_path, Exception) else pdf_path
         excel_path = None if isinstance(excel_path, Exception) else excel_path
 
+        if job.cancelled:
+            raise GenerationCancelled()
         stats = fdd_data.get("stats", {})
 
         # SME approval gate: surface which sections the model itself flagged
@@ -1765,6 +2140,8 @@ async def run_fdd_job(job_id: str, file_entries: list, params: dict, user_id: in
             f"{stats.get('source_files_count', 0)} source files."
             + (f" — {len(low_conf_sections)} section(s) need SME review before finalizing."
                if low_conf_sections else "")
+            + (f" {len(fdd_data.get('warnings') or [])} generation note(s) — see the title page." if fdd_data.get("warnings") else "")
+            + (f" {' and '.join(_failed_exports)} export failed; the other formats are available." if _failed_exports else "")
         )
         job.completed_at       = time.time()
         job.output_word_path   = word_path
@@ -1772,6 +2149,7 @@ async def run_fdd_job(job_id: str, file_entries: list, params: dict, user_id: in
         job.output_excel_path  = excel_path
         job.stats              = {**stats, "elapsed_seconds": round(elapsed, 1),
                                   "low_confidence_sections": low_conf_sections,
+                                  "failed_exports": _failed_exports,
                                   "sme_approved": False}
         job.result             = fdd_data
         await _db.upsert_job(job, user_id)
@@ -1779,6 +2157,11 @@ async def run_fdd_job(job_id: str, file_entries: list, params: dict, user_id: in
                     f"{len(low_conf_sections)} low-confidence section(s)")
 
     except Exception as exc:
+        _halt_if_cost_error(job, exc)
+        if job.cancelled:       # cancelled / cost limit: keep the reason already recorded
+            await _db.upsert_job(job, user_id)
+            logger.info(f"[FDD {job_id[:8]}] stopped ({job.error})")
+            return
         job.status  = JobStatus.FAILED
         job.error   = _sanitize_error(str(exc))
         job.progress = 0
@@ -1811,28 +2194,138 @@ async def run_enterprise_fdd_job(
 
 # ─── Periodic Cleanup ─────────────────────────────────────────────────────────
 
+def _job_last_activity(job: "Job") -> float:
+    """When the job last showed any sign of life: its newest log line, else its creation."""
+    if job.log:
+        try:
+            return float(job.log[-1].get("ts") or job.created_at)
+        except (TypeError, ValueError, AttributeError):
+            pass
+    return job.created_at
+
+
+def _stalled_job_ids(jobs: dict, now: float, stall_seconds: float) -> list:
+    """Ids of jobs that are not finished and have logged nothing for stall_seconds.
+    (The previous check compared job.status to "processing", which JobStatus does
+    not have, so it never matched and a job whose background task died was polled
+    forever. Inactivity, not total age, is the signal: long documents legitimately
+    run for a long time but keep logging.)"""
+    return [jid for jid, job in list(jobs.items())
+            if job.status not in (JobStatus.COMPLETE, JobStatus.FAILED)
+            and now - _job_last_activity(job) > stall_seconds]
+
+
+_UPLOAD_TEMP_NAME = re.compile(r"^(?:[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}|cp_\d+)_")
+
+
+def _sweep_stale_uploads(upload_dir: Path, now: float, max_age_seconds: float) -> int:
+    """Delete temp upload files (uuid_<name> / cp_<project>_<name>) older than
+    max_age_seconds. A crash or restart skips the job's own finally-cleanup, which
+    left customer documents on disk indefinitely. Only direct child FILES with the
+    temp-name pattern are touched, so uploads/studio/<project>/ is never affected."""
+    removed = 0
+    try:
+        for p in upload_dir.iterdir():
+            try:
+                if (p.is_file() and not p.is_symlink() and _UPLOAD_TEMP_NAME.match(p.name)
+                        and now - p.stat().st_mtime > max_age_seconds):
+                    p.unlink()
+                    removed += 1
+            except OSError as e:
+                logger.warning("[cleanup] could not remove stale upload %s: %s", p.name, e)
+    except OSError as e:
+        logger.warning("[cleanup] could not scan %s: %s", upload_dir, e)
+    return removed
+
+
+def _diagnostics_retention_seconds() -> float:
+    """VAPT-019: per-job diagnostics files (logs/diagnostics/*.json) are kept
+    DIAGNOSTICS_RETENTION_DAYS days (default 30; 0 keeps them forever)."""
+    try:
+        return max(0.0, float(os.environ.get("DIAGNOSTICS_RETENTION_DAYS", "30") or 0)) * 86400
+    except ValueError:
+        return 30 * 86400.0
+
+
+def _sweep_old_diagnostics(diag_dir: Path, now: float, max_age_seconds: float) -> int:
+    """Delete diagnostics JSON files older than max_age_seconds. Only direct
+    child *.json files are touched."""
+    if max_age_seconds <= 0 or not diag_dir.is_dir():
+        return 0
+    removed = 0
+    try:
+        for p in diag_dir.iterdir():
+            try:
+                if (p.is_file() and not p.is_symlink() and p.suffix == ".json"
+                        and now - p.stat().st_mtime > max_age_seconds):
+                    p.unlink()
+                    removed += 1
+            except OSError as e:
+                logger.warning("[cleanup] could not remove diagnostics file %s: %s", p.name, e)
+    except OSError as e:
+        logger.warning("[cleanup] could not scan %s: %s", diag_dir, e)
+    return removed
+
+
 async def cleanup_old_jobs():
     """Remove jobs and output files older than JOB_EXPIRY_SECONDS.
-    Also auto-fails jobs stuck in processing state beyond the stall threshold —
-    prevents users from polling indefinitely when a background task silently dies.
+    Also auto-fails jobs that have shown no activity for settings.job_stall_seconds —
+    prevents users from polling indefinitely when a background task silently dies —
+    and removes stale temp upload files.
     """
-    JOB_STALL_SECONDS = 600  # 10 minutes — any processing job older than this is stalled
+    JOB_STALL_SECONDS = settings.job_stall_seconds
     while True:
         await asyncio.sleep(settings.cleanup_interval_seconds)
         now = time.time()
 
-        # Auto-fail stalled jobs (processing but never completed within stall window)
-        stalled = [
-            jid for jid, job in list(JOB_STORE.items())
-            if job.status == "processing" and now - job.created_at > JOB_STALL_SECONDS
-        ]
+        # Auto-fail stalled jobs (no log activity within the stall window)
+        stalled = _stalled_job_ids(JOB_STORE, now, JOB_STALL_SECONDS)
         for jid in stalled:
             job = JOB_STORE.get(jid)
             if job:
-                job.status  = "failed"
-                job.error   = "Job exceeded maximum processing time and was automatically cancelled."
-                job.message = "Timed out"
-                logger.warning(f"[cleanup] Auto-failed stalled job {jid[:8]} (>{JOB_STALL_SECONDS}s in processing)")
+                job.cancelled = True        # a worker that is merely slow stops at its next checkpoint
+                job.status  = JobStatus.FAILED
+                job.error   = "Job stopped responding and was automatically cancelled. Please run it again."
+                job.message = (f"Failed: this job made no progress for {int(JOB_STALL_SECONDS // 60)} minutes and was stopped. "
+                               "Retry it; if it happens again, try a different AI provider or a smaller document.")
+                logger.warning(f"[cleanup] Auto-failed stalled job {jid[:8]} (no activity for >{JOB_STALL_SECONDS}s)")
+                try:
+                    await _db.upsert_job(job, job.params.get("user_id") or 0)
+                except Exception as _e:
+                    logger.warning(f"[cleanup] could not persist stalled job {jid[:8]}: {_e}")
+
+        removed_uploads = await asyncio.to_thread(
+            _sweep_stale_uploads, UPLOAD_DIR, now, settings.upload_retention_seconds)
+        if removed_uploads:
+            logger.info(f"[cleanup] Removed {removed_uploads} stale temp upload file(s).")
+        removed_diag = await asyncio.to_thread(
+            _sweep_old_diagnostics, DIAGNOSTICS_DIR, now, _diagnostics_retention_seconds())
+        if removed_diag:
+            logger.info(f"[cleanup] Removed {removed_diag} diagnostics file(s) past retention.")
+
+        # PRIV-009: purge KB entries past their expires_at. UNSET by default
+        # (the retention period is a pending legal decision) — see CLAUDE.md.
+        kb_purge_days = os.environ.get("KB_PURGE_EXPIRED_AFTER_DAYS", "").strip()
+        if kb_purge_days:
+            try:
+                result = await asyncio.to_thread(
+                    kb.purge_expired, float(kb_purge_days), dry_run=False)
+                if result["deleted"]:
+                    logger.info(f"[cleanup] Purged {result['deleted']} expired KB entr(y/ies).")
+            except Exception as e:
+                logger.warning(f"[cleanup] KB expired-entry purge failed: {e}")
+
+        # PRIV-010: job history / chat / client-document sweeps. Each needs its
+        # own RETENTION_*_DAYS var AND RETENTION_ENABLED=true (core/data_retention.py);
+        # both unset by default = keep everything, same as the policies above.
+        try:
+            from core.data_retention import run_lifecycle_sweep
+            lifecycle_report = await asyncio.to_thread(run_lifecycle_sweep, dry_run=False)
+            for table, entry in lifecycle_report.get("tables", {}).items():
+                if entry.get("status") == "purged" and entry.get("deleted_rows"):
+                    logger.info(f"[cleanup] Retention sweep: {table} removed {entry['deleted_rows']} row(s).")
+        except Exception as e:
+            logger.warning(f"[cleanup] Lifecycle retention sweep failed: {e}")
 
         expired = [
             jid for jid, job in list(JOB_STORE.items())
@@ -1868,7 +2361,9 @@ async def cleanup_old_jobs():
                     logger.warning(f"Failed to delete batch zip {batch.output_zip_path}: {e}")
 
         if len(JOB_STORE) > MAX_JOB_STORE_SIZE:
-            oldest = sorted(JOB_STORE.items(), key=lambda x: x[1].created_at)
+            # Finished jobs go first: evicting a still-running job makes its /status 404.
+            oldest = sorted(JOB_STORE.items(),
+                            key=lambda x: (x[1].status not in (JobStatus.COMPLETE, JobStatus.FAILED), x[1].created_at))
             evict_count = len(JOB_STORE) - MAX_JOB_STORE_SIZE
             for jid, old_job in oldest[:evict_count]:
                 for path in [old_job.output_excel_path, old_job.output_json_path, old_job.output_word_path]:
@@ -1908,9 +2403,33 @@ async def _daily_retrain_loop():
 
 # ─── FastAPI App ──────────────────────────────────────────────────────────────
 
+# asyncio keeps only a weak reference to tasks: a fire-and-forget create_task() can be
+# garbage-collected mid-flight, and an exception in it is only logged at GC time. The
+# long-lived maintenance loops are therefore held here and restarted if they crash.
+_BG_TASKS: set = set()
+
+
+async def _supervise(factory, name: str, restart_delay: float = 30.0):
+    while True:
+        try:
+            await factory()
+            return
+        except asyncio.CancelledError:
+            raise
+        except Exception:
+            logger.exception("[%s] background loop crashed; restarting in %.0fs", name, restart_delay)
+            await asyncio.sleep(restart_delay)
+
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     await _db.init_db()
+    # A configuration write interrupted by a restart is never resumed: it
+    # becomes OUTCOME_UNKNOWN and must be reconciled (core/config_execution.py).
+    from core.config_execution import recover_interrupted_executions
+    _recovered = await asyncio.to_thread(recover_interrupted_executions)
+    if _recovered:
+        logger.warning("%d configuration change(s) were mid-execution at shutdown; marked OUTCOME_UNKNOWN", _recovered)
     # Wave 3 Packet 1A (ADR-076): fail CLOSED, not open. If enforcement is
     # requested (ENFORCE_KB_ELIGIBILITY=true) but legacy kb_tc_index content
     # hasn't been classified yet, refuse to start rather than silently
@@ -1965,22 +2484,19 @@ async def lifespan(app: FastAPI):
     # every such row belongs to the previous process. Best-effort: a no-op
     # (empty list) if the durable job queue is disabled or PostgreSQL is
     # unreachable.
-    try:
-        if settings.enable_durable_job_queue:
-            from core.job_queue import reclaim_orphaned_jobs
-            orphaned = await reclaim_orphaned_jobs()
-            for _o in orphaned:
-                await _db.insert_orphaned_job_history(
-                    job_id=_o["job_id"], user_id=_o["user_id"], job_type=_o["job_type"],
-                    params=_o["params"], error_message="Interrupted by server restart",
-                )
-            if orphaned:
-                logger.warning("Reclaimed %d job(s) orphaned by a prior process kill: %s",
-                                len(orphaned), [o["job_id"] for o in orphaned])
-    except Exception as _orphan_err:
-        logger.warning("Orphaned-job recovery failed (non-fatal): %s", _orphan_err)
-    asyncio.create_task(cleanup_old_jobs())
-    asyncio.create_task(_daily_retrain_loop())
+    await _recover_orphaned_jobs()
+    for _bg_name, _bg_factory in (("cleanup_old_jobs", cleanup_old_jobs), ("daily_retrain", _daily_retrain_loop)):
+        _bg_task = asyncio.create_task(_supervise(_bg_factory, _bg_name), name=_bg_name)
+        _BG_TASKS.add(_bg_task)
+        _bg_task.add_done_callback(_BG_TASKS.discard)
+    # Automation Studio: execution runs in its own worker process
+    # (python -m core.automation_studio.worker). STUDIO_EMBEDDED_WORKER=true starts
+    # one inside this process for local development only.
+    if os.environ.get("STUDIO_EMBEDDED_WORKER", "false").lower() == "true":
+        import threading as _threading
+        from core.automation_studio.worker import start_embedded as _studio_worker
+        _studio_worker(_threading.Event())
+        logger.warning("Automation Studio embedded worker started (development mode)")
     logger.info("InfoBeans QAVA started.")
     kb.ensure_dirs()
     # Seed default prompts into the prompt store (idempotent)
@@ -2040,86 +2556,28 @@ app = FastAPI(
     description=settings.app_description,
     version=settings.app_version,
     lifespan=lifespan,
-    docs_url="/api/docs",
-    redoc_url="/api/redoc",
+    docs_url="/api/docs" if settings.api_docs_enabled else None,
+    redoc_url="/api/redoc" if settings.api_docs_enabled else None,
+    openapi_url="/openapi.json" if settings.api_docs_enabled else None,
 )
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=settings.allowed_origins,
-    allow_credentials=True,
+    # VAPT-037: authentication is a Bearer header, never a cookie, so credentialed
+    # CORS is not needed; a wildcard origin is dropped rather than honoured.
+    allow_origins=[o for o in settings.allowed_origins if o and o.strip() != "*"],
+    allow_credentials=False,
     allow_methods=["GET", "POST", "DELETE", "OPTIONS"],
     allow_headers=["Authorization", "Content-Type", "Accept"],
 )
 
 
-@app.middleware("http")
-async def add_security_headers(request: Request, call_next):
-    response = await call_next(request)
-    response.headers["X-Content-Type-Options"] = "nosniff"
-    # assets/videos/*.html (both at /assets/videos/... and the older
-    # /marketing/oracle-ai-site/assets/videos/... path) are self-contained
-    # animation bundles embedded via <iframe> inside the marketing site's
-    # own pages (product_tabs() in static/marketing/oracle-ai-site/pages.py).
-    # A blanket DENY blocks the browser from framing them at all, even
-    # same-origin -- SAMEORIGIN keeps every other route (and any
-    # cross-origin framing of these files) exactly as locked down as before.
-    if request.url.path.endswith(".html") and "/assets/videos/" in request.url.path:
-        response.headers["X-Frame-Options"] = "SAMEORIGIN"
-    else:
-        response.headers["X-Frame-Options"] = "DENY"
-    response.headers["X-XSS-Protection"] = "1; mode=block"
-    response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
-    response.headers["Permissions-Policy"] = "geolocation=(), microphone=(), camera=()"
-    # CSP. 'unsafe-inline' for scripts is still required by the SPA's inline
-    # on*= handlers, so this does not stop inline script by itself; what it
-    # does stop is loading script from any other origin, and sending data out
-    # via fetch/XHR, images or forms to anywhere except the origins below
-    # (the only external ones the pages use: Google Fonts, plus infobeans.ai
-    # for the footer logo and the contact form). Swagger/ReDoc pull their UI
-    # from a CDN, so the API docs pages are left without a CSP.
-    if not request.url.path.startswith(("/api/docs", "/api/redoc")):
-        frame_ancestors = "'self'" if response.headers.get("X-Frame-Options") == "SAMEORIGIN" else "'none'"
-        # The assets/videos/*.html animation bundles (same files flagged above
-        # for X-Frame-Options) build their own React-based player by decoding
-        # an embedded payload into a blob: URL and loading it as a <script> —
-        # that's the whole point of a self-contained bundle with no external
-        # requests. A bare "script-src 'self'" blocks blob: script loads
-        # outright (confirmed live: every one silently failed with a CSP
-        # console error, leaving the player's custom element never defined
-        # and the iframe visibly blank) — scoped to just these bundle pages,
-        # never loosened for the rest of the site. Their JSX runtime also
-        # compiles JSX to JS at load time via `new Function(...)` (confirmed
-        # live, 2026-10-25: "EvalError: ... violates ... 'unsafe-eval' is not
-        # an allowed source"), so 'unsafe-eval' is required too — scoped the
-        # same way. Accepted risk, decided with the repo owner: these 4 pages
-        # are static, self-contained decorative animations with no user input
-        # or data, already isolated by SAMEORIGIN framing and their own CSP,
-        # and never loosened for the rest of the site.
-        is_video_bundle = request.url.path.endswith(".html") and "/assets/videos/" in request.url.path
-        script_src = (
-            "script-src 'self' 'unsafe-inline' 'unsafe-eval' blob:; " if is_video_bundle
-            else "script-src 'self' 'unsafe-inline'; "
-        )
-        response.headers["Content-Security-Policy"] = (
-            "default-src 'self'; "
-            + script_src +
-            "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
-            "font-src 'self' https://fonts.gstatic.com data:; "
-            "img-src 'self' data: blob: https://infobeans.ai; "
-            "media-src 'self' data: blob:; "
-            "connect-src 'self'; "
-            "frame-src 'self' blob:; "
-            "object-src 'none'; "
-            "base-uri 'self'; "
-            "form-action 'self' https://infobeans.ai; "
-            f"frame-ancestors {frame_ancestors}"
-        )
-    # HSTS only when the request actually arrived over HTTPS (directly or via
-    # a TLS-terminating proxy) — sending it on plain-HTTP localhost is useless.
-    if request.url.scheme == "https" or request.headers.get("x-forwarded-proto", "").lower() == "https":
-        response.headers["Strict-Transport-Security"] = "max-age=31536000; includeSubDomains"
-    return response
+# Security headers: core/security_headers.py's SecurityHeadersMiddleware, added
+# below as the OUTERMOST middleware (VAPT-033) so request-guard 401/413, cost-gate
+# 429 and unhandled 500 responses carry CSP / framing headers too.
+from core.security_headers import (  # noqa: E402
+    SecurityHeadersMiddleware, _VIDEO_BUNDLE_PREFIXES, _is_video_bundle_path,  # noqa: F401
+)
 
 
 # P0: Rate-limit + cost-gate middleware.
@@ -2131,12 +2589,20 @@ async def add_security_headers(request: Request, call_next):
 # (RATE_LIMIT_RPM_PER_USER, default 20) so one account can't use up the
 # whole shared budget.
 import re as _re_gate
+# Configuration execution platform routes (core/config_platform/routes.py)
+from core.config_platform.routes import router as _config_platform_router  # noqa: E402
+app.include_router(_config_platform_router)
+
+# QAVA Automation Studio routes (core/automation_studio/routes.py)
+from core.automation_studio.routes import router as _studio_router  # noqa: E402
+app.include_router(_studio_router)
+
 _LLM_ROUTE_PATTERNS = [_re_gate.compile(p) for p in (
     r"^/api/jobs/",
     r"^/upload$", r"^/impact/analyze$", r"^/video/upload$", r"^/fdd/generate$",
     r"^/enterprise/(generate|impact|video|fdd/generate|scenario/generate|nextgen/generate-from-release)$",
     r"^/scenario/generate$", r"^/nextgen/generate-from-release$",
-    r"^/batch/upload$", r"^/api/batch/upload$",
+    r"^/batch/upload$",
     r"^/kb/upload$", r"^/api/kb/smart-ingest$",
     r"^/api/review-config$",
     r"^/api/copilot/chat$", r"^/api/test-chat/(message|upload)$",
@@ -2144,6 +2610,17 @@ _LLM_ROUTE_PATTERNS = [_re_gate.compile(p) for p in (
     r"^/api/copilot/projects/[^/]+/flow-versions/[^/]+/generate-",
     r"^/api/scenarios/build$", r"^/api/evaluation/score$",
     r"^/api/agents/mesh/dispatch$", r"^/api/v1/workflows/run$",
+    # Starts up to 10 sequential generations with the SERVER's enterprise provider keys.
+    r"^/api/taxonomy/coverage/close-gaps$",
+    # Configuration execution platform: design-document extraction and the planning assistant
+    r"^/api/config-platform/projects/[^/]+/design-documents$",
+    r"^/api/config-platform/projects/[^/]+/assistant/chat$",
+    # VAPT-020: each of these starts an FSCR agent session (up to FSCR_SESSION_MAX_TURNS model turns)
+    r"^/api/config-platform/projects/[^/]+/snapshots$",
+    r"^/api/config-platform/projects/[^/]+/change-requests/[^/]+/prepare$",
+    r"^/api/config-platform/projects/[^/]+/connections/[^/]+/preflight$",
+    # Automation Studio test intelligence (optional AI paths; the rules paths share the route)
+    r"^/api/studio/projects/[^/]+/(discovery/run|test-cases/generate|runs/[^/]+/analysis/ai)$",
 )]
 _PER_USER_RPM = int(os.environ.get("RATE_LIMIT_RPM_PER_USER", "20") or 20)
 _user_request_times: dict = {}
@@ -2160,7 +2637,7 @@ def _gate_user_key(request: Request) -> str:
     authz = request.headers.get("authorization", "")
     tok = authz[7:].strip() if authz.lower().startswith("bearer ") else request.query_params.get("token", "")
     payload = decode_token(tok) if tok else None
-    if payload and payload.get("sub"):
+    if payload and payload.get("sub") and payload.get("scope") != "download":
         return f"user:{payload['sub']}"
     return f"ip:{request.client.host if request.client else '?'}"
 
@@ -2169,6 +2646,12 @@ def _gate_user_key(request: Request) -> str:
 async def cost_and_rate_gate(request: Request, call_next):
     if request.method == "POST" and _is_llm_route(request.url.path):
         key = _gate_user_key(request)
+        if key.startswith("ip:"):
+            # No valid session token: the route will answer 401. Such requests must
+            # not consume the shared RATE_LIMIT_RPM / MAX_DAILY_COST_USD budget, or an
+            # anonymous caller could starve every signed-in user (confirmed: 18
+            # anonymous POSTs took 18 of the 60 global slots).
+            return await call_next(request)
         now = time.time()
         recent = [t for t in _user_request_times.get(key, []) if t > now - 60]
         if len(recent) >= _PER_USER_RPM:
@@ -2177,10 +2660,17 @@ async def cost_and_rate_gate(request: Request, call_next):
                 "detail": f"Too many requests: limit is {_PER_USER_RPM} per minute per user. Please wait a moment and try again."})
         try:
             from core.cost_tracker import cost_tracker, CostLimitError
-            # Estimate tokens conservatively (actual count unknown at middleware level)
-            cost_tracker.pre_flight(provider="anthropic", estimated_tokens=4000)
-        except Exception as _ce:  # CostLimitError or any import error
-            if "CostLimitError" in type(_ce).__name__ or "limit" in str(_ce).lower():
+        except Exception:
+            cost_tracker, CostLimitError = None, None
+        if cost_tracker is not None:
+            try:
+                # Estimate tokens conservatively (actual count unknown at middleware level)
+                cost_tracker.pre_flight(provider="anthropic", estimated_tokens=4000)
+            except CostLimitError as _ce:
+                # Only this specific, controlled-message exception reaches the client -
+                # the old broad `except Exception` + "limit" in str(e) heuristic could
+                # leak an unrelated internal exception's raw text whenever its message
+                # happened to contain the word "limit".
                 return JSONResponse(status_code=429, content={"detail": str(_ce)})
         recent.append(now)
         _user_request_times[key] = recent
@@ -2188,6 +2678,20 @@ async def cost_and_rate_gate(request: Request, call_next):
             for k in [k for k, v in _user_request_times.items() if not v or v[-1] < now - 60]:
                 _user_request_times.pop(k, None)
     return await call_next(request)
+
+
+# Pre-authentication body guard (core/request_guard.py). Added last = outermost, so
+# anonymous multipart uploads and oversized bodies are refused before FastAPI parses
+# (and spools to disk) anything - it parses bodies before it resolves auth.
+# Text-like responses (SPA js/css, JSON, CSV) are gzipped; binary downloads and partial content are
+# not touched (core/http_compression.py). Registered before the guard below so the guard stays outermost.
+from core.http_compression import SelectiveGZipMiddleware  # noqa: E402
+app.add_middleware(SelectiveGZipMiddleware, minimum_size=1024, compresslevel=5)
+
+from core.request_guard import RequestGuardMiddleware  # noqa: E402
+app.add_middleware(RequestGuardMiddleware)
+# Must stay the LAST add_middleware call: last added = outermost (VAPT-033).
+app.add_middleware(SecurityHeadersMiddleware)
 
 
 # ─── Health ───────────────────────────────────────────────────────────────────
@@ -2203,10 +2707,23 @@ async def health():
     in this file uses. A basic infra check doesn't need that detail anyway:
     lifespan() already refuses to boot the process at all (see below) if
     enforcement is on for an unready scope, so a 200 here already implies
-    eligibility was fine at startup."""
+    eligibility was fine at startup.
+
+    VAPT-017 (2026-11-10): liveness only. The provider list, accepted upload
+    formats and a (stale) version string were fingerprinting data for any
+    anonymous caller; they now live behind GET /api/admin/platform-info
+    (super_admin). Every consumer (scripts/ops_healthcheck.py,
+    agent/portal_client.py, orchestration/workflow_loader.py) reads only
+    the HTTP status / "status" field."""
+    return {"status": "ok"}
+
+
+@app.get("/api/admin/platform-info")
+async def admin_platform_info(current_user: dict = Depends(require_super_admin())):
+    """Super-admin-only: the platform detail GET /health used to disclose to
+    anonymous callers (VAPT-017). Used by the Platform Settings page to list
+    the configurable LLM providers."""
     return {
-        "status": "ok",
-        "version": "1.3.0",
         "current_release": CURRENT_RELEASE,
         "supported_providers": list(ALLOWED_PROVIDERS),
         "supported_formats": list(ALLOWED_EXTENSIONS),
@@ -2231,7 +2748,10 @@ async def get_release_diff(
     Never fabricates a comparison for a release with no ingested content.
     """
     from core.release_diff import compare_releases
-    return await asyncio.to_thread(compare_releases, from_release, to_release)
+    try:
+        return await asyncio.to_thread(compare_releases, from_release, to_release)
+    except ValueError as exc:  # malformed release code (core.release_diff._validate_release)
+        raise HTTPException(status_code=422, detail=str(exc))
 
 
 # P0: Cost & rate telemetry endpoint
@@ -2256,9 +2776,19 @@ class WorkflowRunRequest(BaseModel):
     workflow: str
     context: dict = Field(default_factory=dict)
 
-@app.post("/api/v1/workflows/run")
+@app.post("/api/v1/workflows/run", dependencies=[_REQUIRE_CREATE_JOB])
 async def run_workflow(req: WorkflowRunRequest, _user=Depends(get_current_user)):
     """Execute a named workflow. Existing APIs unchanged. Auth required."""
+    # G1-1 Step 2 — req.context is a fully client-supplied dict merged
+    # straight into the workflow's execution context with no validation;
+    # any task node reading a project_id out of it today would be trusting
+    # an unverified claim. Verify it up front, before any task runs, rather
+    # than leaving each task author to remember to check it themselves.
+    if req.context.get("project_id"):
+        try:
+            await resolve_scope(_user, req.context["project_id"])
+        except ScopeDeniedError:
+            raise HTTPException(status_code=404, detail="Project not found.")
     try:
         from orchestration.workflow_engine import WorkflowEngine
         from orchestration.workflow_loader import load_workflow
@@ -2310,17 +2840,31 @@ def _mask_api_key(raw: str) -> str:
     return f"{'*' * (len(raw) - 4)}{raw[-4:]}"
 
 
-def _mask_saved_keys(keys: dict) -> dict:
-    """Mask all key values so full secrets are never sent to the client."""
-    return {provider: _mask_api_key(key) for provider, key in keys.items()}
-
-
 async def _resolve_api_key(api_key: str, provider: str, user_id: int) -> str:
-    """Return the API key: uses the provided value, or falls back to the DB-stored key."""
+    """Return the API key to use: an explicit one-off value typed for this single
+    request (never persisted), else the admin-configured platform key for this
+    provider, else that provider's env var. No key is ever stored per user —
+    see /api/admin/platform-keys and core/database.py's platform_api_keys table.
+
+    PRIV-004: every caller of this function sends customer content. When
+    ALLOWED_LLM_PROVIDERS_CUSTOMER_CONTENT is set, a provider explicitly
+    chosen outside that list is refused here with a clear error, rather than
+    being silently used (unset = every provider, no behaviour change)."""
+    from core.enterprise_provider import is_provider_allowed_for_customer_content
+    if not is_provider_allowed_for_customer_content(provider):
+        raise HTTPException(
+            422,
+            f"Provider '{provider}' is not on the approved list for customer content "
+            f"(ALLOWED_LLM_PROVIDERS_CUSTOMER_CONTENT). Choose an approved provider."
+        )
     if api_key and api_key.strip():
         return api_key.strip()
-    saved = await _db.get_api_keys_for_user(user_id)
-    return saved.get(provider.lower(), "").strip()
+    platform_keys = await _db.get_platform_api_keys()
+    key = platform_keys.get(provider.lower(), "").strip()
+    if key:
+        return key
+    from core.enterprise_provider import _API_KEY_ENVS
+    return os.environ.get(_API_KEY_ENVS.get(provider.lower(), ""), "").strip()
 
 
 def _lockout_message(locked_until: float) -> str:
@@ -2330,13 +2874,52 @@ def _lockout_message(locked_until: float) -> str:
             f"It will unlock in 24 hours (at {until}). Contact your administrator if you need access sooner.")
 
 
+_LOGIN_IP_RATE_LIMIT_PER_MIN = int(os.environ.get("LOGIN_RATE_LIMIT_PER_IP_PER_MIN", "10") or 10)
+_login_ip_attempt_times: dict = {}
+_LOGIN_IP_RATE_LIMIT_MAX_KEYS = 5000
+
+
+def _check_login_ip_rate_limit(ip: str) -> bool:
+    """SEC-114: a per-IP ceiling on /auth/login, independent of the existing
+    per-account 24h lockout (core/auth_store.py) — that policy is unchanged.
+    Without this, one IP could lock an unlimited number of known accounts for
+    24 hours each, 3 requests at a time. Purely additive; same sliding-window
+    pattern as core.event_catalogue.LeadRateLimiter."""
+    now = time.time()
+    store = _login_ip_attempt_times
+    if len(store) > _LOGIN_IP_RATE_LIMIT_MAX_KEYS:
+        for k in [k for k, v in store.items() if not v or v[-1] < now - 300]:
+            store.pop(k, None)
+    hits = [t for t in store.get(ip, []) if t > now - 60]
+    hits.append(now)
+    store[ip] = hits
+    return len(hits) <= _LOGIN_IP_RATE_LIMIT_PER_MIN
+
+
 @app.post("/auth/login")
-async def auth_login(req: LoginRequest):
+async def auth_login(req: LoginRequest, request: Request):
+    from core.event_catalogue import client_ip, trusted_proxy_networks
+    ip = client_ip(request.client.host if request.client else None,
+                    request.headers.get("x-forwarded-for"), trusted_proxy_networks())
+    from core.audit import AuditEvent as _AE
+    from core.security_events import log_security_event
+    if not _check_login_ip_rate_limit(ip):
+        # VAPT-027: throttling, lockouts and failed sign-ins are security events
+        # (WARNING line on qava.security + audit row). Never the password.
+        log_security_event("login_throttled", request, audit_event=_AE.LOGIN_THROTTLED,
+                           email=req.email, detail=f"limit={_LOGIN_IP_RATE_LIMIT_PER_MIN}/min")
+        raise HTTPException(429, f"Too many login attempts from this address. "
+                                 f"Limit is {_LOGIN_IP_RATE_LIMIT_PER_MIN} per minute; please wait.")
     # 3 failed attempts → 24-hour lock (core/auth_store.py). A locked account is
     # refused before the password is even checked, so guessing can't continue.
-    lock = await _auth_store.get_lock_state(req.email)
-    if lock["locked"]:
-        raise HTTPException(423, _lockout_message(lock["locked_until"]))
+    # The attempt is counted atomically BEFORE the password is checked
+    # (reserve_login_attempt): concurrent guesses can no longer all slip past
+    # the "not locked yet" check and each get a free password verification.
+    attempt = await _auth_store.reserve_login_attempt(req.email)
+    if not attempt["allowed"]:
+        log_security_event("login_locked_attempt", request, audit_event=_AE.LOGIN_LOCKED_ATTEMPT,
+                           email=req.email, detail="account locked")
+        raise HTTPException(423, _lockout_message(attempt["locked_until"]))
     user = await _db.get_user_by_email(req.email)
     # verify_password is CPU-bound — run off the event loop. An unknown email
     # still pays the bcrypt cost, so timing doesn't reveal which emails exist.
@@ -2346,11 +2929,14 @@ async def auth_login(req: LoginRequest):
         await asyncio.to_thread(burn_password_check, req.password)
         pw_ok = False
     if not pw_ok:
-        state = await _auth_store.record_failed_login(req.email)
-        from core.audit import audit_log, AuditEvent
-        audit_log(AuditEvent.LOGIN_FAILED, user_id=(user or {}).get("id") or 0,
-                  metadata={"email": req.email, "locked": state["locked"]})
+        state = attempt  # already counted by reserve_login_attempt()
+        _uid = (user or {}).get("id") or 0
+        log_security_event("login_failed", request, audit_event=_AE.LOGIN_FAILED, user_id=_uid,
+                           email=req.email, detail="bad credentials",
+                           extra={"locked": state["locked"], "known_account": bool(user)})
         if state["locked"]:
+            log_security_event("account_locked", request, audit_event=_AE.ACCOUNT_LOCKED, user_id=_uid,
+                               email=req.email, detail="failed-attempt threshold reached; locked 24h")
             raise HTTPException(423, _lockout_message(state["locked_until"]))
         n = state["remaining"]
         raise HTTPException(401, f"Invalid email or password. {n} attempt{'s' if n != 1 else ''} "
@@ -2358,7 +2944,7 @@ async def auth_login(req: LoginRequest):
     await _auth_store.clear_failed_logins(req.email)
     await _db.update_last_login(user["id"])
     token = create_access_token(user["id"], user["email"])
-    saved_keys = await _db.get_api_keys_for_user(user["id"])
+    platform_providers = list((await _db.list_platform_api_key_status()).keys())
     public_user = {
         "id": user["id"], "email": user["email"], "username": user["username"],
         "role": user.get("role", "user"),
@@ -2367,19 +2953,20 @@ async def auth_login(req: LoginRequest):
         "theme_variant": user.get("theme_variant") or "",
     }
     from core.audit import audit_log, AuditEvent
-    audit_log(AuditEvent.LOGIN, user_id=user["id"], metadata={"email": user["email"]})
+    audit_log(AuditEvent.LOGIN, user_id=user["id"])  # PRIV-022: the id only, never the email
     return {
         "access_token": token,
         "token_type": "bearer",
         "user": public_user,
-        "saved_keys": _mask_saved_keys(saved_keys),
-        "saved_providers": list(saved_keys.keys()),  # provider list for UI hints
+        # Providers with an admin-configured platform key — no secret material,
+        # and no per-user key exists any more (see /api/admin/platform-keys).
+        "saved_providers": platform_providers,
     }
 
 
 @app.get("/auth/me")
 async def auth_me(current_user: dict = Depends(get_current_user)):
-    saved_keys = await _db.get_api_keys_for_user(current_user["id"])
+    platform_providers = list((await _db.list_platform_api_key_status()).keys())
     return {
         "id":              current_user["id"],
         "email":           current_user["email"],
@@ -2388,24 +2975,48 @@ async def auth_me(current_user: dict = Depends(get_current_user)):
         "client_name":     current_user.get("client_name", ""),
         "allowed_features": [f for f in (current_user.get("allowed_features") or "").split(",") if f],
         "theme_variant":   current_user.get("theme_variant") or "",
-        "saved_keys":      _mask_saved_keys(saved_keys),
-        "saved_providers": list(saved_keys.keys()),
+        "saved_providers": platform_providers,
     }
 
 
-@app.post("/auth/save-key")
-async def auth_save_key(
+@app.get("/api/admin/platform-keys")
+async def list_platform_keys(current_user: dict = Depends(require_super_admin())):
+    """Super-admin-only: which providers have a platform-wide key configured.
+    Shows a masked (last-4-chars) preview, never the full secret."""
+    status = await _db.list_platform_api_key_status()
+    keys = await _db.get_platform_api_keys()
+    for provider, info in status.items():
+        info["masked_key"] = _mask_api_key(keys.get(provider, ""))
+    return status
+
+
+@app.post("/api/admin/platform-keys")
+async def set_platform_key(
     provider: str = Form(...),
     api_key: str = Form(...),
-    current_user: dict = Depends(get_current_user),
+    current_user: dict = Depends(require_super_admin()),
 ):
-    """Save (encrypt + store) a user's API key for a provider."""
+    """Super-admin-only: set the platform-wide key used for every LLM call
+    against this provider, for every user. Replaces per-user self-service key
+    storage entirely — see CLAUDE.md's Security Controls."""
     if provider not in ALLOWED_PROVIDERS:
         raise HTTPException(400, f"Unknown provider: {provider}")
     if not api_key.strip():
         raise HTTPException(400, "API key cannot be empty.")
-    await _db.upsert_api_key(current_user["id"], provider, api_key.strip())
+    await _db.upsert_platform_api_key(provider, api_key.strip(), current_user["id"])
+    from core.audit import audit_log, AuditEvent
+    audit_log(AuditEvent.PLATFORM_API_KEY_SET, user_id=current_user["id"], metadata={"provider": provider})
     return {"saved": True, "provider": provider}
+
+
+@app.delete("/api/admin/platform-keys/{provider}")
+async def delete_platform_key(provider: str, current_user: dict = Depends(require_super_admin())):
+    """Super-admin-only: remove the platform-wide key for a provider (calls
+    then fall back to that provider's env var, if any)."""
+    await _db.delete_platform_api_key(provider)
+    from core.audit import audit_log, AuditEvent
+    audit_log(AuditEvent.PLATFORM_API_KEY_REMOVED, user_id=current_user["id"], metadata={"provider": provider})
+    return {"deleted": True, "provider": provider}
 
 
 @app.post("/auth/logout")
@@ -2418,20 +3029,124 @@ async def auth_logout(request: Request):
         payload = decode_token(authz[7:].strip())
         if payload and payload.get("jti"):
             await _auth_store.revoke_token(payload["jti"], float(payload.get("exp") or 0))
+            from core.audit import audit_log, AuditEvent
+            try:
+                audit_log(AuditEvent.LOGOUT, user_id=int(payload.get("sub") or 0))
+            except (TypeError, ValueError):
+                pass
     return {"message": "ok"}
 
 
+class DownloadTokenRequest(BaseModel):
+    path: str = ""
+
+
 @app.post("/auth/download-token")
-async def auth_download_token(current_user: dict = Depends(get_current_user)):
+async def auth_download_token(request: Request, req: Optional[DownloadTokenRequest] = None,
+                              current_user: dict = Depends(get_current_user)):
     """Short-lived (5 min), GET-only token for browser downloads, so a full
-    session token never has to be put in a URL."""
-    from core.auth import create_download_token
-    return {"token": create_download_token(current_user["id"], current_user["email"])}
+    session token never has to be put in a URL. SEC-116: the body names the
+    path to download (``{"path": "/download/<id>?format=excel"}``) and the
+    token opens that path only (the query string is not part of the binding)."""
+    from core.auth import create_download_token, normalize_download_path
+    path = normalize_download_path(req.path if req else "")
+    if not path:
+        raise HTTPException(422, "path is required: the route this download token is for.")
+    return {"token": create_download_token(current_user["id"], current_user["email"],
+                                           getattr(request.state, "token_jti", ""), path)}
+
+
+@app.post("/auth/logout-all")
+async def auth_logout_all(request: Request, current_user: dict = Depends(get_current_user)):
+    """VAPT-016: end every session of the signed-in user, on every device,
+    including this one and any outstanding download tokens."""
+    await _auth_store.revoke_all_user_tokens(current_user["id"])
+    from core.audit import audit_log, AuditEvent
+    audit_log(AuditEvent.LOGOUT, user_id=current_user["id"], metadata={"all_sessions": True})
+    return {"message": "ok", "all_sessions": True}
+
+
+class ChangePasswordRequest(BaseModel):
+    current_password: str
+    new_password: str
+
+
+_MIN_PASSWORD_LENGTH = 12
+
+
+@app.post("/auth/change-password")
+async def auth_change_password(req: ChangePasswordRequest, request: Request,
+                               current_user: dict = Depends(get_current_user)):
+    """PRE-008: a signed-in user changes their own password. Needs the current
+    password, ends every other session, and returns a fresh token for this one.
+    Wrong current passwords count toward the same lockout as failed sign-ins."""
+    new = req.new_password or ""
+    if len(new) < _MIN_PASSWORD_LENGTH or len(new) > 256:
+        raise HTTPException(422, f"The new password must be {_MIN_PASSWORD_LENGTH} to 256 characters.")
+    if new == req.current_password:
+        raise HTTPException(422, "The new password must differ from the current one.")
+    if new.lower() in {current_user["email"].lower(), (current_user.get("username") or "").lower()}:
+        raise HTTPException(422, "The new password must not be your email or username.")
+    attempt = await _auth_store.reserve_login_attempt(current_user["email"])
+    if not attempt["allowed"]:
+        raise HTTPException(423, _lockout_message(attempt["locked_until"]))
+    stored = await _db.get_user_password_hash(current_user["id"])
+    ok = bool(stored) and await asyncio.to_thread(verify_password, req.current_password, stored)
+    if not ok:
+        from core.audit import AuditEvent as _AE
+        from core.security_events import log_security_event
+        log_security_event("login_failed", request, audit_event=_AE.LOGIN_FAILED, user_id=current_user["id"],
+                           email=current_user["email"], detail="bad current password on change-password")
+        if attempt["locked"]:
+            raise HTTPException(423, _lockout_message(attempt["locked_until"]))
+        raise HTTPException(401, "The current password is not correct.")
+    await _auth_store.clear_failed_logins(current_user["email"])
+    from core.auth import hash_password
+    await _db.update_user_password(current_user["id"], await asyncio.to_thread(hash_password, new))
+    await _auth_store.revoke_all_user_tokens(current_user["id"])
+    from core.audit import audit_log, AuditEvent
+    audit_log(AuditEvent.PASSWORD_CHANGED, user_id=current_user["id"])
+    await asyncio.sleep(0.002)  # the new token must be issued strictly after the cut-off
+    return {"message": "Password changed. Other sessions were signed out.",
+            "access_token": create_access_token(current_user["id"], current_user["email"]),
+            "token_type": "bearer"}
+
+
+class AdminResetPasswordRequest(BaseModel):
+    new_password: str
+
+
+@app.post("/api/admin/users/{user_id}/reset-password")
+async def admin_reset_password(user_id: int, req: AdminResetPasswordRequest,
+                               current_user: dict = Depends(require_super_admin())):
+    """PRE-008: a super_admin sets a new password for another user (same length
+    rule as change-password), ends every session of that user and clears a
+    sign-in lockout. The password is never logged or written to the audit row.
+    An admin's own password goes through /auth/change-password, which needs the
+    current one."""
+    if user_id == current_user["id"]:
+        raise HTTPException(422, "Use change-password for your own account.")
+    target = await _db.get_user_by_id(user_id)
+    if not target:
+        raise HTTPException(404, "User not found.")
+    new = req.new_password or ""
+    if len(new) < _MIN_PASSWORD_LENGTH or len(new) > 256:
+        raise HTTPException(422, f"The new password must be {_MIN_PASSWORD_LENGTH} to 256 characters.")
+    if new.lower() in {(target.get("email") or "").lower(), (target.get("username") or "").lower()}:
+        raise HTTPException(422, "The new password must not be the user's email or username.")
+    from core.auth import hash_password
+    await _db.update_user_password(user_id, await asyncio.to_thread(hash_password, new))
+    await _auth_store.revoke_all_user_tokens(user_id)
+    await _auth_store.clear_failed_logins(target.get("email") or "")
+    from core.audit import audit_log, AuditEvent
+    audit_log(AuditEvent.PASSWORD_RESET_BY_ADMIN, user_id=current_user["id"], resource_id=str(user_id),
+              metadata={"target_user_id": user_id, "target_email": target.get("email") or ""})
+    return {"message": "Password reset. The user's sessions were signed out.", "user_id": user_id}
 
 
 # ─── Test Generation ──────────────────────────────────────────────────────────
 
-@app.post("/upload")
+@app.post("/upload", dependencies=[_REQUIRE_CREATE_JOB])
 async def upload_document(
     background_tasks: BackgroundTasks,
     file: UploadFile = File(...),
@@ -2466,15 +3181,17 @@ async def upload_document(
     if provider.lower() not in ALLOWED_PROVIDERS:
         raise HTTPException(status_code=422, detail=f"Provider must be one of: {', '.join(ALLOWED_PROVIDERS)}.")
 
-    contents = await file.read()
-    size_mb = len(contents) / (1024 * 1024)
-    if size_mb > MAX_FILE_SIZE_MB:
-        raise HTTPException(
-            status_code=413,
-            detail=f"File too large ({size_mb:.1f}MB). Maximum allowed: {MAX_FILE_SIZE_MB}MB.",
-        )
+    # Chunked read that stops at the limit: file.read() buffered the entire body
+    # (however large) before the size check ever ran.
+    contents = await _read_upload_limited(file, MAX_FILE_SIZE_MB)
     if len(contents) == 0:
         raise HTTPException(status_code=422, detail="File is empty.")
+    # Fail an unreadable file (scan, password-protected, legacy .doc/.xls, wrong
+    # extension) NOW with what to do about it, not a minute later as a queued job.
+    try:
+        _validate_upload(file.filename, contents)
+    except DocumentParseError as exc:
+        raise HTTPException(status_code=422, detail=str(exc))
 
     job_id = str(uuid.uuid4())
     file_path = await _write_temp_file(file.filename, contents)
@@ -2492,11 +3209,18 @@ async def upload_document(
         "notify_webhook": webhook,
         "user_id": current_user["id"],
         "client_name": client_name.strip(),
+        # VAPT-009: the job loads this client_name's test-data catalog only if
+        # the caller may read it (run_generation_job fails closed without it).
+        "test_data_catalog_allowed": await _catalog_access_allowed(current_user, client_name),
         "project_context": project_context.strip(),
+        # G1-1 Step 1 — lets core/test_generator.py's KB match engine scope
+        # few-shot retrieval to this project instead of seeing every tenant's
+        # KB content (see core/knowledge_base.py::find_matches_for_requirements).
+        "project_id": project_id,
     }
 
     job = Job(job_id=job_id, job_type=JobType.TEST_GENERATION, params=_safe_params(params), project_id=project_id)
-    _track_job(job, current_user["id"])
+    await _track_job(job, current_user["id"])
 
     background_tasks.add_task(run_generation_job, job_id, file_path, params, current_user["id"])
 
@@ -2513,7 +3237,7 @@ async def upload_document(
 
 # ─── Impact Analysis ──────────────────────────────────────────────────────────
 
-@app.post("/impact/analyze")
+@app.post("/impact/analyze", dependencies=[_REQUIRE_CREATE_JOB])
 async def analyze_impact(
     background_tasks: BackgroundTasks,
     provider: str = Form(default="anthropic"),
@@ -2534,6 +3258,9 @@ async def analyze_impact(
 
     if provider.lower() not in ALLOWED_PROVIDERS:
         raise HTTPException(status_code=422, detail=f"Provider must be one of: {', '.join(ALLOWED_PROVIDERS)}.")
+    # Free-text form fields that are echoed into every LLM prompt and the output file names.
+    if len(oracle_release.strip()) > 20 or len(module.strip()) > 60:
+        raise HTTPException(status_code=422, detail="oracle_release / module value is too long.")
 
     _authorized_project = None
     if project_id is not None:
@@ -2567,7 +3294,7 @@ async def analyze_impact(
             ext = Path(uploaded.filename).suffix.lower()
             if ext not in ALLOWED_EXTENSIONS:
                 raise HTTPException(status_code=422, detail=f"Unsupported file type '{ext}'.")
-            contents = await uploaded.read()
+            contents = await _read_upload_limited(uploaded, MAX_FILE_SIZE_MB)
             size_mb = len(contents) / (1024 * 1024)
             if size_mb > MAX_FILE_SIZE_MB:
                 raise HTTPException(status_code=413, detail=f"File too large ({size_mb:.1f}MB).")
@@ -2654,7 +3381,7 @@ async def analyze_impact(
 
     persisted_params = _build_persisted_job_params(params, scope_provenance)
     job = Job(job_id=job_id, job_type=JobType.IMPACT_ANALYSIS, params=_safe_params(persisted_params), project_id=project_id)
-    _track_job(job, current_user["id"])
+    await _track_job(job, current_user["id"])
 
     background_tasks.add_task(run_impact_job, job_id, text_content, params, current_user["id"])
 
@@ -2671,15 +3398,15 @@ async def analyze_impact(
 
 # ─── Video Test Capture ───────────────────────────────────────────────────────
 
-@app.post("/video/upload")
+@app.post("/video/upload", dependencies=[_REQUIRE_CREATE_JOB])
 async def upload_video(
     background_tasks: BackgroundTasks,
     file: UploadFile = File(...),
     provider: str = Form(default="anthropic"),
     api_key: str = Form(default=""),
     model: str = Form(default=""),
-    frame_interval: float = Form(default=2.0),
-    max_frames: int = Form(default=60),
+    frame_interval: float = Form(default=2.0, ge=0.5, le=60.0),
+    max_frames: int = Form(default=60, ge=1, le=120),
     project_id: Optional[int] = Form(default=None),
     current_user: dict = Depends(get_current_user),
 ):
@@ -2699,7 +3426,7 @@ async def upload_video(
     if provider.lower() not in {"anthropic", "openai", "openrouter", "gemini"}:
         raise HTTPException(status_code=422, detail="Video analysis requires Anthropic, OpenAI, OpenRouter, or Google Gemini. Groq and OCI do not support vision.")
 
-    contents = await file.read()
+    contents = await _read_upload_limited(file, VIDEO_MAX_FILE_SIZE_MB)
     size_mb = len(contents) / (1024 * 1024)
     if size_mb > VIDEO_MAX_FILE_SIZE_MB:
         raise HTTPException(status_code=413, detail=f"File too large ({size_mb:.0f}MB). Maximum: {VIDEO_MAX_FILE_SIZE_MB}MB.")
@@ -2717,10 +3444,12 @@ async def upload_video(
         "max_frames": max_frames,
         "filename": file.filename,
         "user_id": current_user["id"],
+        # G1-1 Step 1 — see /upload's identical params["project_id"] comment.
+        "project_id": project_id,
     }
 
     job = Job(job_id=job_id, job_type=JobType.VIDEO_ANALYSIS, params=_safe_params(params), project_id=project_id)
-    _track_job(job, current_user["id"])
+    await _track_job(job, current_user["id"])
     background_tasks.add_task(run_video_job, job_id, file_path, params, current_user["id"])
 
     logger.info(f"[Job {job_id[:8]}] VIDEO — file={file.filename}, provider={provider}, size={size_mb:.1f}MB")
@@ -2743,7 +3472,7 @@ async def enterprise_status(current_user: dict = Depends(get_current_user)):
     }
 
 
-@app.post("/enterprise/generate")
+@app.post("/enterprise/generate", dependencies=[_REQUIRE_CREATE_JOB])
 async def enterprise_generate(
     background_tasks: BackgroundTasks,
     file: UploadFile = File(...),
@@ -2767,12 +3496,13 @@ async def enterprise_generate(
         if not project:
             raise HTTPException(status_code=404, detail="Project not found.")
 
-    contents = await file.read()
-    size_mb = len(contents) / (1024 * 1024)
-    if size_mb > MAX_FILE_SIZE_MB:
-        raise HTTPException(413, f"File too large ({size_mb:.1f}MB). Maximum: {MAX_FILE_SIZE_MB}MB.")
+    contents = await _read_upload_limited(file, MAX_FILE_SIZE_MB)
     if len(contents) == 0:
         raise HTTPException(422, "File is empty.")
+    try:
+        _validate_upload(file.filename, contents)
+    except DocumentParseError as exc:
+        raise HTTPException(422, str(exc))
 
     job_id = str(uuid.uuid4())
     params = {
@@ -2780,14 +3510,20 @@ async def enterprise_generate(
         "oracle_release": oracle_release,
         "module": module,
         "client_name": client_name.strip(),
+        "test_data_catalog_allowed": await _catalog_access_allowed(current_user, client_name),   # VAPT-009
         "project_context": project_context.strip(),
         "original_filename": file.filename,
         "user_id": current_user["id"],
         "enterprise": True,
+        # Same as /upload: the generator's KB match engine and the review queue
+        # scope by params["project_id"]. It was missing here, so an enterprise
+        # job attached to a project never saw (or contributed to) that
+        # project's own knowledge base.
+        "project_id": project_id,
     }
 
     job = Job(job_id=job_id, job_type=JobType.TEST_GENERATION, params=_safe_params(params), project_id=project_id)
-    _track_job(job, current_user["id"])
+    await _track_job(job, current_user["id"])
 
     background_tasks.add_task(
         run_enterprise_generation_job, job_id, contents, file.filename, params, current_user["id"]
@@ -2797,7 +3533,7 @@ async def enterprise_generate(
     return JSONResponse(status_code=202, content={"job_id": job_id, "status": "queued", "message": "Enterprise generation started."})
 
 
-@app.post("/enterprise/impact")
+@app.post("/enterprise/impact", dependencies=[_REQUIRE_CREATE_JOB])
 async def enterprise_impact(
     background_tasks: BackgroundTasks,
     oracle_release: str = Form(default=CURRENT_RELEASE),
@@ -2810,6 +3546,8 @@ async def enterprise_impact(
 ):
     if not is_enterprise_available():
         raise HTTPException(503, "No enterprise AI providers are configured on this server.")
+    if len(oracle_release.strip()) > 20 or len(module.strip()) > 60:
+        raise HTTPException(status_code=422, detail="oracle_release / module value is too long.")
 
     # Wave 3 Packet 1F correction — the enterprise entry point must support
     # project-derived scope on the same terms as /impact/analyze: the SAME
@@ -2836,7 +3574,7 @@ async def enterprise_impact(
             ext = Path(uploaded.filename).suffix.lower()
             if ext not in ALLOWED_EXTENSIONS:
                 raise HTTPException(422, f"Unsupported file type '{ext}'.")
-            contents = await uploaded.read()
+            contents = await _read_upload_limited(uploaded, MAX_FILE_SIZE_MB)
             size_mb = len(contents) / (1024 * 1024)
             if size_mb > MAX_FILE_SIZE_MB:
                 raise HTTPException(413, f"File too large ({size_mb:.1f}MB).")
@@ -2906,7 +3644,7 @@ async def enterprise_impact(
 
     persisted_params = _build_persisted_job_params(params, scope_provenance)
     job = Job(job_id=job_id, job_type=JobType.IMPACT_ANALYSIS, params=_safe_params(persisted_params), project_id=project_id)
-    _track_job(job, current_user["id"])
+    await _track_job(job, current_user["id"])
 
     background_tasks.add_task(run_enterprise_impact_job, job_id, text_content, params, current_user["id"])
 
@@ -2914,12 +3652,12 @@ async def enterprise_impact(
     return JSONResponse(status_code=202, content={"job_id": job_id, "status": "queued", "message": "Enterprise impact analysis started."})
 
 
-@app.post("/enterprise/video")
+@app.post("/enterprise/video", dependencies=[_REQUIRE_CREATE_JOB])
 async def enterprise_video(
     background_tasks: BackgroundTasks,
     file: UploadFile = File(...),
-    frame_interval: float = Form(default=2.0),
-    max_frames: int = Form(default=60),
+    frame_interval: float = Form(default=2.0, ge=0.5, le=60.0),
+    max_frames: int = Form(default=60, ge=1, le=120),
     project_id: Optional[int] = Form(default=None),
     current_user: dict = Depends(get_current_user),
 ):
@@ -2935,7 +3673,7 @@ async def enterprise_video(
         if not project:
             raise HTTPException(404, "Project not found")
 
-    contents = await file.read()
+    contents = await _read_upload_limited(file, VIDEO_MAX_FILE_SIZE_MB)
     size_mb = len(contents) / (1024 * 1024)
     if size_mb > VIDEO_MAX_FILE_SIZE_MB:
         raise HTTPException(413, f"File too large ({size_mb:.0f}MB). Maximum: {VIDEO_MAX_FILE_SIZE_MB}MB.")
@@ -2952,7 +3690,7 @@ async def enterprise_video(
     }
 
     job = Job(job_id=job_id, job_type=JobType.VIDEO_ANALYSIS, params=_safe_params(params), project_id=project_id)
-    _track_job(job, current_user["id"])
+    await _track_job(job, current_user["id"])
 
     background_tasks.add_task(run_enterprise_video_job, job_id, contents, file.filename, params, current_user["id"])
 
@@ -2962,7 +3700,7 @@ async def enterprise_video(
 
 # ─── FDD Generation ───────────────────────────────────────────────────────────
 
-@app.post("/fdd/generate")
+@app.post("/fdd/generate", dependencies=[_REQUIRE_CREATE_JOB])
 async def fdd_generate(
     background_tasks: BackgroundTasks,
     files: list[UploadFile] = File(...),
@@ -2982,23 +3720,32 @@ async def fdd_generate(
     upload_files = [f for f in (files or []) if f and f.filename]
     if not upload_files:
         raise HTTPException(422, "At least one file is required.")
+    if len(upload_files) > FDD_MAX_FILES:
+        raise HTTPException(422, f"Too many files ({len(upload_files)}). Maximum: {FDD_MAX_FILES} per FDD.")
 
     file_entries = []
-    for uploaded in upload_files:
-        ext = Path(uploaded.filename).suffix.lower()
-        if ext not in FDD_ALL_EXT:
-            raise HTTPException(422,
-                f"Unsupported file type '{ext}' in {uploaded.filename}. "
-                f"Supported: {', '.join(sorted(FDD_ALL_EXT))}")
-        contents = await uploaded.read()
-        size_mb = len(contents) / (1024 * 1024)
-        if size_mb > FDD_MAX_FILE_SIZE_MB:
-            raise HTTPException(413, f"{uploaded.filename} too large ({size_mb:.1f}MB). Max: {FDD_MAX_FILE_SIZE_MB}MB.")
-        if len(contents) == 0:
-            raise HTTPException(422, f"{uploaded.filename} is empty.")
+    try:
+        for uploaded in upload_files:
+            ext = Path(uploaded.filename).suffix.lower()
+            if ext not in FDD_ALL_EXT:
+                raise HTTPException(422,
+                    f"Unsupported file type '{ext}' in {uploaded.filename}. "
+                    f"Supported: {', '.join(sorted(FDD_ALL_EXT))}")
+            contents = await _read_upload_limited(uploaded, FDD_MAX_FILE_SIZE_MB)
+            size_mb = len(contents) / (1024 * 1024)
+            if size_mb > FDD_MAX_FILE_SIZE_MB:
+                raise HTTPException(413, f"{uploaded.filename} too large ({size_mb:.1f}MB). Max: {FDD_MAX_FILE_SIZE_MB}MB.")
+            if len(contents) == 0:
+                raise HTTPException(422, f"{uploaded.filename} is empty.")
 
-        fpath = await _write_temp_file(uploaded.filename, contents)
-        file_entries.append({"filename": uploaded.filename, "path": fpath})
+            fpath = await _write_temp_file(uploaded.filename, contents)
+            file_entries.append({"filename": uploaded.filename, "path": fpath})
+    except BaseException:
+        # A later file was rejected: the earlier ones were already written to disk and nothing
+        # else would ever delete them.
+        for entry in file_entries:
+            _cleanup_file(entry["path"])
+        raise
 
     job_id = str(uuid.uuid4())
     params = {
@@ -3010,7 +3757,7 @@ async def fdd_generate(
     }
 
     job = Job(job_id=job_id, job_type=JobType.FDD_GENERATION, params=_safe_params(params))
-    _track_job(job, current_user["id"])
+    await _track_job(job, current_user["id"])
     background_tasks.add_task(run_fdd_job, job_id, file_entries, params, current_user["id"])
 
     logger.info(f"[FDD {job_id[:8]}] Started — {len(file_entries)} files, provider={provider}")
@@ -3020,7 +3767,7 @@ async def fdd_generate(
     })
 
 
-@app.post("/enterprise/fdd/generate")
+@app.post("/enterprise/fdd/generate", dependencies=[_REQUIRE_CREATE_JOB])
 async def enterprise_fdd_generate(
     background_tasks: BackgroundTasks,
     files: list[UploadFile] = File(...),
@@ -3034,18 +3781,21 @@ async def enterprise_fdd_generate(
     upload_files = [f for f in (files or []) if f and f.filename]
     if not upload_files:
         raise HTTPException(422, "At least one file is required.")
+    if len(upload_files) > FDD_MAX_FILES:
+        raise HTTPException(422, f"Too many files ({len(upload_files)}). Maximum: {FDD_MAX_FILES} per FDD.")
 
     file_bytes_list = []
     for uploaded in upload_files:
         ext = Path(uploaded.filename).suffix.lower()
         if ext not in FDD_ALL_EXT:
             raise HTTPException(422, f"Unsupported file type '{ext}' in {uploaded.filename}.")
-        contents = await uploaded.read()
+        contents = await _read_upload_limited(uploaded, FDD_MAX_FILE_SIZE_MB)
         size_mb = len(contents) / (1024 * 1024)
         if size_mb > FDD_MAX_FILE_SIZE_MB:
             raise HTTPException(413, f"{uploaded.filename} too large ({size_mb:.1f}MB).")
         if len(contents) == 0:
             raise HTTPException(422, f"{uploaded.filename} is empty.")
+        await _reject_zip_bomb(contents)  # VAPT-007: 422 now, not a failed background job later
         file_bytes_list.append((uploaded.filename, contents))
 
     job_id = str(uuid.uuid4())
@@ -3056,7 +3806,7 @@ async def enterprise_fdd_generate(
     }
 
     job = Job(job_id=job_id, job_type=JobType.FDD_GENERATION, params=_safe_params(params))
-    _track_job(job, current_user["id"])
+    await _track_job(job, current_user["id"])
     background_tasks.add_task(
         run_enterprise_fdd_job, job_id, file_bytes_list, params, current_user["id"]
     )
@@ -3078,6 +3828,34 @@ def _assert_job_owner(job: "Job", current_user: dict) -> None:
     Widening mutation authorization is out of scope for that correction."""
     if job.params.get("user_id") != current_user["id"]:
         raise HTTPException(status_code=403, detail="Access denied: this job belongs to another user.")
+
+
+async def _assert_job_project_access(project_id, current_user: dict) -> None:
+    """PRE-006 / SEC-045: owning a job is not enough once it belongs to a
+    project. The owner must still be able to see that project (owner, explicit
+    member or super_admin), so a member removed from a project loses the
+    project's job artifacts with it. Jobs with no project stay owner-only."""
+    if project_id is None or project_id == "":
+        return
+    try:
+        pid = int(project_id)
+    except (TypeError, ValueError):
+        return
+    if not await _db.get_project_for_user(pid, current_user):
+        raise HTTPException(status_code=403,
+                            detail="Access denied: you no longer have access to this job's project.")
+
+
+async def _drop_jobs_of_lost_projects(records: list, current_user: dict) -> list:
+    """SEC-045: a job LISTING follows the same rule as _assert_job_project_access.
+    Records (dicts with ``project_id``) whose project the caller can no longer
+    see are dropped, the caller's own included; records with no project stay."""
+    visible = await visible_project_ids(current_user)
+    if visible is None:   # super_admin
+        return records
+    allowed = set(visible)
+    return [r for r in records
+            if r.get("project_id") in (None, "") or str(r.get("project_id")) in allowed]
 
 
 async def _authorize_job_artifact_read(job_id: str, current_user: dict) -> dict:
@@ -3123,7 +3901,7 @@ async def _authorize_job_artifact_read(job_id: str, current_user: dict) -> dict:
             "project_id": project_id,
             "output_excel_path": job.output_excel_path, "output_json_path": job.output_json_path,
             "output_word_path": job.output_word_path, "output_pdf_path": job.output_pdf_path,
-            "stats": job.stats if job.status == JobStatus.COMPLETE else {},
+            "stats": _public_stats(job.stats) if job.status == JobStatus.COMPLETE else {},
         }
     else:
         row = await _db.get_job_by_id(job_id)
@@ -3136,16 +3914,35 @@ async def _authorize_job_artifact_read(job_id: str, current_user: dict) -> dict:
             "project_id": project_id,
             "output_excel_path": row["output_excel_path"], "output_json_path": row["output_json_path"],
             "output_word_path": row["output_word_path"], "output_pdf_path": row["output_pdf_path"],
-            "stats": json.loads(row["stats_json"] or "{}"),
+            "stats": _public_stats(json.loads(row["stats_json"] or "{}")),
         }
 
-    if owner_id == current_user["id"]:
-        return normalized
     if project_id is not None:
+        # PRE-006: for a project job, current project visibility decides, for
+        # the job's owner too (a removed member no longer reads its artifacts).
         project = await _db.get_project_for_user(project_id, current_user)
         if project:
             return normalized
+    elif owner_id == current_user["id"]:
+        return normalized
     raise HTTPException(status_code=403, detail="Access denied: you do not have permission to view this job.")
+
+
+def _public_stats(stats) -> dict:
+    """SEC-081: job stats as returned to a browser — without the server-side
+    `diagnostics` block (hostname, git commit, KB state, LLM call trace with
+    prompt previews) or any source-text field. The full stats still go to
+    logs/diagnostics/ and job_history."""
+    from core.export_helpers import strip_internal_fields
+    return strip_internal_fields(stats) if isinstance(stats, dict) else (stats or {})
+
+
+def _failed_message(job: "Job") -> Optional[str]:
+    """The human-readable reason for a FAILED job (None otherwise)."""
+    if job.status != JobStatus.FAILED:
+        return None
+    msg = job.message or ""
+    return msg[len("Failed: "):] if msg.startswith("Failed: ") else msg
 
 
 @app.get("/status/{job_id}")
@@ -3154,6 +3951,7 @@ async def get_status(job_id: str, current_user: dict = Depends(get_current_user)
     if not job:
         raise HTTPException(status_code=404, detail=f"Job '{job_id}' not found.")
     _assert_job_owner(job, current_user)
+    await _assert_job_project_access(job.project_id, current_user)
 
     elapsed = round(time.time() - job.created_at, 1)
 
@@ -3165,8 +3963,12 @@ async def get_status(job_id: str, current_user: dict = Depends(get_current_user)
         "message": job.message,
         "error": job.error,
         "elapsed_seconds": elapsed,
-        "stats": job.stats if job.status == JobStatus.COMPLETE else {},
+        "stats": _public_stats(job.stats) if job.status == JobStatus.COMPLETE else {},
         "log": job.log[-_JOB_LOG_CAP:],
+        # What a person should read when the job failed: what went wrong + what
+        # to try. `error` stays the machine value ("no_cases", "provider_error",
+        # sanitized provider text) that the portal and the provider cascade key on.
+        "error_message": _failed_message(job),
     }
     if job.status == JobStatus.COMPLETE and job.result is not None:
         resp["result"] = job.result
@@ -3180,16 +3982,23 @@ async def cancel_job(job_id: str, current_user: dict = Depends(get_current_user)
     if not job:
         raise HTTPException(status_code=404, detail="Job not found.")
     _assert_job_owner(job, current_user)
+    await _assert_job_project_access(job.project_id, current_user)
     if job.status in (JobStatus.COMPLETE, JobStatus.FAILED):
         return JSONResponse({"cancelled": False, "reason": "Job already finished."})
+    # Cancellation is cooperative: this flag is what the running worker polls
+    # (between chunks / sections / provider calls) to stop spending. Before it
+    # existed the background task ran on regardless — spending the full LLM budget —
+    # and its final `job.status = COMPLETE` silently overwrote "Cancelled".
+    job.cancelled = True
     job.status = JobStatus.FAILED
     job.error = "Cancelled by user."
     job.message = "Cancelled by user."
-    logger.info(f"[Job {job_id[:8]}] Cancelled by user {current_user.get('email', '?')}")
+    logger.info(f"[Job {job_id[:8]}] Cancelled by user id {current_user.get('id', '?')}")
+    await _db.upsert_job(job, current_user["id"])
     return JSONResponse({"cancelled": True})
 
 
-@app.post("/api/jobs/{job_id}/retry-failed")
+@app.post("/api/jobs/{job_id}/retry-failed", dependencies=[_REQUIRE_CREATE_JOB])
 async def retry_failed_chunks(
     job_id: str,
     background_tasks: BackgroundTasks,
@@ -3206,6 +4015,7 @@ async def retry_failed_chunks(
     if not orig:
         raise HTTPException(404, "Original job not found.")
     _assert_job_owner(orig, current_user)
+    await _assert_job_project_access(orig.project_id, current_user)
 
     failed_frs = (orig.stats or {}).get("failed_requirements") or []
     if not failed_frs:
@@ -3219,7 +4029,7 @@ async def retry_failed_chunks(
         "retry_of": job_id,
     }
     job = Job(job_id=new_job_id, job_type=JobType.TEST_GENERATION, params=_safe_params(retry_params))
-    _track_job(job, current_user["id"])
+    await _track_job(job, current_user["id"])
 
     background_tasks.add_task(run_retry_failed_job, new_job_id, failed_frs, retry_params, current_user["id"])
 
@@ -3367,7 +4177,8 @@ async def run_retry_failed_job(job_id: str, failed_frs: list, params: dict, user
                 "merged_into_original": bool(merged_paths),
             }
             try:
-                rq = await asyncio.to_thread(kb.queue_for_review, requirements, test_data, attempt_params, job.stats)
+                rq = await asyncio.to_thread(kb.queue_for_review, requirements, test_data, attempt_params, job.stats,
+                                              project_id=attempt_params.get("project_id"))
                 if rq.get("queued"):
                     job.stats["review_queued"] = rq["queued"]
             except Exception as _kb_err:
@@ -3397,6 +4208,7 @@ async def get_process_map(job_id: str, current_user: dict = Depends(get_current_
     job = JOB_STORE.get(job_id)
     if job:
         _assert_job_owner(job, current_user)
+        await _assert_job_project_access(job.project_id, current_user)
         if job.status != JobStatus.COMPLETE:
             raise HTTPException(status_code=400, detail="Job is not complete yet.")
         json_path = job.output_json_path
@@ -3406,6 +4218,7 @@ async def get_process_map(job_id: str, current_user: dict = Depends(get_current_
             raise HTTPException(status_code=404, detail="Job not found.")
         if row["user_id"] != current_user["id"]:
             raise HTTPException(status_code=403, detail="Access denied: this job belongs to another user.")
+        await _assert_job_project_access(row["project_id"], current_user)
         if row["status"] != JobStatus.COMPLETE.value:
             raise HTTPException(status_code=400, detail="Job is not complete yet.")
         json_path = row["output_json_path"]
@@ -3421,7 +4234,7 @@ async def get_process_map(job_id: str, current_user: dict = Depends(get_current_
     return await asyncio.to_thread(_load)
 
 
-@app.post("/api/jobs/{job_id}/process-map/generate")
+@app.post("/api/jobs/{job_id}/process-map/generate", dependencies=[_REQUIRE_CREATE_JOB])
 async def generate_from_process_map(
     job_id: str,
     background_tasks: BackgroundTasks,
@@ -3439,6 +4252,7 @@ async def generate_from_process_map(
     orig = JOB_STORE.get(job_id)
     if orig:
         _assert_job_owner(orig, current_user)
+        await _assert_job_project_access(orig.project_id, current_user)
         if orig.status != JobStatus.COMPLETE:
             raise HTTPException(status_code=400, detail="Original job is not complete yet.")
         orig_params = orig.params or {}
@@ -3453,6 +4267,7 @@ async def generate_from_process_map(
             raise HTTPException(status_code=404, detail=f"Job '{job_id}' not found.")
         if row["user_id"] != current_user["id"]:
             raise HTTPException(status_code=403, detail="Access denied: this job belongs to another user.")
+        await _assert_job_project_access(row["project_id"], current_user)
         if row["status"] != JobStatus.COMPLETE.value:
             raise HTTPException(status_code=400, detail="Original job is not complete yet.")
         orig_params = json.loads(row["params_json"]) if row.get("params_json") else {}
@@ -3475,7 +4290,7 @@ async def generate_from_process_map(
         "user_id": current_user["id"],
     }
     job = Job(job_id=new_job_id, job_type=JobType.TEST_GENERATION, params=_safe_params(gen_params), project_id=orig_project_id)
-    _track_job(job, current_user["id"])
+    await _track_job(job, current_user["id"])
 
     background_tasks.add_task(run_process_map_generate_job, new_job_id, job_id, fr_ids, gen_params, current_user["id"])
 
@@ -3507,7 +4322,8 @@ async def run_process_map_generate_job(job_id: str, source_job_id: str, fr_ids: 
 
         if not source_json_path or not Path(source_json_path).exists():
             raise RuntimeError("Source job's output is no longer available on disk.")
-        source_doc = json.loads(Path(source_json_path).read_text())
+        # (the job JSON embeds the whole source text: several MB — read off the event loop)
+        source_doc = await asyncio.to_thread(lambda: json.loads(Path(source_json_path).read_text()))
         requirements = source_doc.get("analysis") or {}
         if not requirements.get("functional_requirements"):
             raise RuntimeError("Source job has no extracted requirements to generate from.")
@@ -3562,7 +4378,8 @@ async def run_process_map_generate_job(job_id: str, source_job_id: str, fr_ids: 
                 "fr_ids": fr_ids,
             }
             try:
-                rq = await asyncio.to_thread(kb.queue_for_review, scoped_requirements, test_data, attempt_params, job.stats)
+                rq = await asyncio.to_thread(kb.queue_for_review, scoped_requirements, test_data, attempt_params, job.stats,
+                                              project_id=attempt_params.get("project_id"))
                 if rq.get("queued"):
                     job.stats["review_queued"] = rq["queued"]
                     job.stats["duplicates_skipped"] = rq.get("duplicates_skipped", 0)
@@ -3618,11 +4435,27 @@ async def download_file(job_id: str, format: str = "excel", current_user: dict =
         raise HTTPException(status_code=404, detail="Output file not found. It may have expired.")
 
     filename = Path(path).name
+    if format == "json":
+        # SEC-081: files written before the export builders were minimised still
+        # embed the full source document (_raw_text) and internal diagnostics —
+        # serve every JSON download through the same field filter.
+        from core.export_helpers import strip_internal_fields
+
+        def _load_minimised() -> bytes:
+            with open(path, "r", encoding="utf-8") as fh:
+                doc = json.load(fh)
+            return json.dumps(strip_internal_fields(doc), indent=2, ensure_ascii=False, default=str).encode("utf-8")
+        try:
+            body = await asyncio.to_thread(_load_minimised)
+        except (OSError, ValueError):
+            raise HTTPException(status_code=404, detail="Output file not found or unreadable. It may have expired.")
+        return Response(content=body, media_type="application/json",
+                        headers={"Content-Disposition": _content_disposition(filename)})
     return FileResponse(
         path=path,
         media_type=_DOWNLOAD_MEDIA_TYPES[format],
         filename=filename,
-        headers={"Content-Disposition": f'attachment; filename="{filename}"'},
+        headers={"Content-Disposition": _content_disposition(filename)},
     )
 
 
@@ -3672,6 +4505,7 @@ async def approve_fdd(
     if not job:
         raise HTTPException(status_code=404, detail="Job not found.")
     _assert_job_owner(job, current_user)
+    await _assert_job_project_access(job.project_id, current_user)
     if job.status != JobStatus.COMPLETE or not job.result:
         raise HTTPException(status_code=400, detail="FDD job is not complete yet.")
 
@@ -3689,7 +4523,7 @@ async def approve_fdd(
     except Exception as e:
         logger.debug(f"[FDD {job_id[:8]}] Audit log skipped: {e}")
 
-    logger.info(f"[FDD {job_id[:8]}] Approved by {current_user.get('email', '?')}")
+    logger.info(f"[FDD {job_id[:8]}] Approved by user id {current_user.get('id', '?')}")
     return JSONResponse({"success": True, "job_id": job_id, "sme_approved": True,
                          "low_confidence_sections": job.result.get("low_confidence_sections", [])})
 
@@ -3711,6 +4545,7 @@ async def get_history(
     live_jobs = {
         job.job_id: {
             "job_id": job.job_id,
+            "project_id": job.project_id,
             "job_type": job.job_type,
             "status": job.status,
             "progress": job.progress,
@@ -3718,7 +4553,7 @@ async def get_history(
             "created_at": job.created_at,
             "completed_at": job.completed_at,
             "elapsed_seconds": round((job.completed_at or time.time()) - job.created_at, 1),
-            "stats": job.stats,
+            "stats": _public_stats(job.stats),
             "params": job.params,
             "has_excel": bool(job.output_excel_path and os.path.exists(job.output_excel_path)),
             "has_json":  bool(job.output_json_path  and os.path.exists(job.output_json_path)),
@@ -3738,12 +4573,28 @@ async def get_history(
     except Exception as _db_err:
         logger.warning(f"DB history fetch failed for user {user_id}: {_db_err}")
 
-    all_jobs = sorted(live_jobs.values(), key=lambda j: j.get("created_at", 0), reverse=True)
-    page = all_jobs[offset: offset + limit]
+    # SEC-045: a project job is listed only while its owner can still see the project.
+    visible_jobs = await _drop_jobs_of_lost_projects(list(live_jobs.values()), current_user)
+    all_jobs = sorted(visible_jobs, key=lambda j: j.get("created_at", 0), reverse=True)
+    page = [{**j, "stats": _public_stats(j.get("stats"))} for j in all_jobs[offset: offset + limit]]
     return {"jobs": page, "total": len(all_jobs), "limit": limit, "offset": offset}
 
 
 # ─── Agent API ────────────────────────────────────────────────────────────────
+
+def _activity_ts(value) -> float:
+    """Epoch seconds for a job's float timestamp or a KB entry's ISO-8601 string. The
+    two were sorted together directly, so the first job next to a KB entry raised
+    TypeError and /agent/activity answered 500."""
+    if isinstance(value, (int, float)):
+        return float(value)
+    if isinstance(value, str) and value:
+        try:
+            return datetime.fromisoformat(value.replace("Z", "+00:00")).timestamp()
+        except ValueError:
+            return 0.0
+    return 0.0
+
 
 @app.get("/agent/activity")
 async def agent_all_activity(
@@ -3755,21 +4606,33 @@ async def agent_all_activity(
     Return ALL users' activity across every job type (test_generation, impact_analysis,
     video_analysis) plus KB upload events. Used exclusively by the Oracle Autonomous Agent
     to learn from the entire team's portal usage.
+
+    Platform administrators (is_privileged_user: the super_admin role only)
+    get the cross-user view. Everyone else gets only their OWN jobs: this route used
+    to return every user's jobs - e-mail, file names, project context, stats - to any
+    signed-in account, i.e. across tenants.
     """
+    privileged = is_privileged_user(current_user)
+    limit = max(1, min(limit, 1000))
     # Pull completed jobs from DB across all users
     try:
         db_jobs = await _db.get_all_activity(limit=limit, job_type=job_type)
     except Exception as e:
         logger.warning("agent_all_activity DB fetch failed: %s", e)
         db_jobs = []
+    if not privileged:
+        db_jobs = [r for r in db_jobs if r.get("user_email") == current_user.get("email")]
 
     # Overlay with live in-memory jobs not yet persisted (all users)
     live_map = {}
     for job in JOB_STORE.values():
         if job_type and job.job_type.value != job_type:
             continue
+        if not privileged and job.params.get("user_id") != current_user["id"]:
+            continue
         live_map[job.job_id] = {
             "job_id":          job.job_id,
+            "project_id":      job.project_id,
             "job_type":        job.job_type.value if hasattr(job.job_type, "value") else str(job.job_type),
             "status":          job.status.value if hasattr(job.status, "value") else str(job.status),
             "progress":        job.progress,
@@ -3777,7 +4640,7 @@ async def agent_all_activity(
             "created_at":      job.created_at,
             "completed_at":    job.completed_at,
             "elapsed_seconds": round((job.completed_at or time.time()) - job.created_at, 1),
-            "stats":           job.stats,
+            "stats":           _public_stats(job.stats),
             "params":          job.params,
             "user_email":      "live",
             "user_name":       "live",
@@ -3788,23 +4651,36 @@ async def agent_all_activity(
         }
 
     # Merge: DB records keyed by job_id, live overrides
-    merged = {r["job_id"]: r for r in db_jobs}
+    merged = {r["job_id"]: {**r, "stats": _public_stats(r.get("stats"))} for r in db_jobs}
     merged.update(live_map)
+    if not privileged:
+        # SEC-045: own jobs of a project the caller can no longer see are not listed.
+        merged = {r["job_id"]: r for r in await _drop_jobs_of_lost_projects(list(merged.values()), current_user)}
 
-    # KB upload events (all entries across all types)
-    kb_entries = kb.list_entries()
+    # KB upload events. Review fixes: (1) scoped to the caller's visible projects
+    # (this fed EVERY tenant's KB entry metadata to any signed-in user); (2) KB
+    # entries carry ISO-string timestamps while jobs carry epoch floats — sorting
+    # the two together below raised TypeError, so convert; (3) list_entries()
+    # rows are keyed kb_id/entry_type, not id/type, so these events were blank.
+    def _kb_epoch(value) -> float:
+        try:
+            return datetime.fromisoformat(str(value)).timestamp()
+        except (TypeError, ValueError):
+            return 0.0
+
+    kb_entries = await asyncio.to_thread(kb.list_entries, None, await visible_project_ids(current_user))
     kb_events = [
         {
-            "job_id":        e.get("id", ""),
+            "job_id":        e.get("kb_id", ""),
             "job_type":      "kb_upload",
             "status":        "complete",
             "progress":      100,
-            "message":       f"KB entry: {e.get('type','?')} — {e.get('meta', {}).get('module', '')}",
-            "created_at":    e.get("created_at", 0),
-            "completed_at":  e.get("created_at", 0),
+            "message":       f"KB entry: {e.get('entry_type','?')} — {(e.get('meta') or {}).get('module', '')}",
+            "created_at":    _kb_epoch(e.get("created_at")),
+            "completed_at":  _kb_epoch(e.get("created_at")),
             "elapsed_seconds": 0,
-            "stats":         e.get("summary", {}),
-            "params":        {"module": e.get("meta", {}).get("module", ""), "kb_type": e.get("type", "")},
+            "stats":         e.get("summary") or {},
+            "params":        {"module": (e.get("meta") or {}).get("module", ""), "kb_type": e.get("entry_type", "")},
             "user_email":    "portal",
             "user_name":     "portal",
             "has_excel": False,
@@ -3816,7 +4692,7 @@ async def agent_all_activity(
 
     all_activity = sorted(
         list(merged.values()) + kb_events,
-        key=lambda x: x.get("created_at", 0),
+        key=lambda x: _activity_ts(x.get("created_at")),  # jobs: epoch floats; KB entries: ISO strings
         reverse=True,
     )[:limit]
 
@@ -3841,7 +4717,11 @@ async def kb_get_stats(current_user: dict = Depends(get_current_user)):
 
 @app.get("/kb/entries")
 async def kb_list(entry_type: Optional[str] = None, module: Optional[str] = None, release: Optional[str] = None, current_user: dict = Depends(get_current_user)):
-    entries = kb.list_entries(entry_type)
+    # Tenant scope: platform admins see everything (None); everyone else only
+    # entries their own projects (or shared global entries) may read — this
+    # listing used to return every tenant's entries to any signed-in user.
+    # Off the event loop: it scans the whole KB directory.
+    entries = await asyncio.to_thread(kb.list_entries, entry_type, await visible_project_ids(current_user))
     if module:
         entries = [e for e in entries if (e.get("meta") or {}).get("module", "").lower() == module.lower()]
     if release:
@@ -3854,30 +4734,84 @@ async def kb_list(entry_type: Optional[str] = None, module: Optional[str] = None
 @app.delete("/kb/entries/{kb_id}")
 async def kb_delete(kb_id: str, current_user: dict = Depends(require_privileged())):
     if await asyncio.to_thread(kb.delete_entry, kb_id):
+        from core.audit import audit_log, AuditEvent
+        audit_log(AuditEvent.KB_DELETE, user_id=current_user.get("id", 0), resource_id=kb_id)
         return JSONResponse({"deleted": True})
     raise HTTPException(status_code=404, detail="KB entry not found")
+
+async def _resolve_kb_upload_scope(current_user: dict, project_id: Optional[str]) -> tuple:
+    """SEC-082 — where a KB upload is stored. Returns (project_id, scope_level).
+
+    Uploads used to be saved with no project, so under tenant scoping no tenant
+    could ever retrieve them. Now:
+      * project_id given → it must resolve via resolve_scope (owner / member /
+        super_admin; 403 otherwise) and the caller needs CREATE_KB (viewers
+        cannot write). The entry is stored for that project only.
+      * no project_id → allowed only for a privileged user (is_privileged_user),
+        stored explicitly as a global entry; anyone else gets 422.
+    """
+    from core.rbac import has_permission
+    pid = str(project_id).strip() if project_id not in (None, "") else ""
+    if pid:
+        try:
+            scope = await resolve_scope(current_user, pid)
+        except ScopeDeniedError:
+            raise HTTPException(status_code=403, detail="You are not a member of that project.")
+        if not (is_privileged_user(current_user) or has_permission(current_user, Permission.CREATE_KB)):
+            raise HTTPException(status_code=403, detail="Your role cannot add Knowledge Base entries.")
+        return scope.project_id or pid, "project"
+    if is_privileged_user(current_user):
+        return None, "global"
+    raise HTTPException(status_code=422, detail=(
+        "Choose a project for this upload. Only platform administrators can add global (all-projects) "
+        "Knowledge Base entries."))
+
 
 @app.post("/kb/upload")
 async def kb_upload(
     file: UploadFile = File(...),
     entry_type: str = Form(...),
     module: str = Form(default="All"),
-    current_user: dict = Depends(require_privileged()),
+    project_id: Optional[str] = Form(default=None),
+    current_user: dict = Depends(get_current_user),
 ):
     VALID_TYPES = ("test_generation", "impact_analysis", "test_cases", "business_process")
     if entry_type not in VALID_TYPES:
         raise HTTPException(status_code=422, detail=f"entry_type must be one of: {', '.join(VALID_TYPES)}")
 
     ext = Path(file.filename).suffix.lower()
-    contents = await _read_upload_limited(file, MAX_FILE_SIZE_MB)
 
     # ── JSON: existing import path ─────────────────────────────────────────
     if ext == ".json" and entry_type in ("test_generation", "impact_analysis"):
+        # Unchanged: a JSON import is always quarantined pending review, and stays
+        # a platform-admin action — checked before SEC-082's scope resolution so a
+        # non-privileged caller gets the same 403 regardless of project_id.
+        if not is_privileged_user(current_user):
+            raise HTTPException(status_code=403, detail="Importing Knowledge Base JSON files is limited to platform administrators.")
+        contents = await _read_upload_limited(file, MAX_FILE_SIZE_MB)
         try:
             kb_id = await asyncio.to_thread(kb.import_from_json, contents, entry_type)
-            return JSONResponse({"kb_id": kb_id, "message": "Entry added to Knowledge Base."})
+            from core.audit import audit_log, AuditEvent
+            audit_log(AuditEvent.KB_CREATE, user_id=current_user.get("id", 0), resource_id=kb_id,
+                      metadata={"entry_type": entry_type, "filename": file.filename})
+            # Honest about the outcome: scope fields inside an uploaded file are
+            # ignored, so the entry is held out of retrieval until reviewed.
+            return JSONResponse({
+                "kb_id": kb_id,
+                "provenance_status": "quarantined",
+                "message": "Entry imported and held in quarantine: it is not used for retrieval "
+                           "until it has been reviewed and given a project scope.",
+            })
         except Exception as e:
             raise _server_error(422, 'Import failed: the file could not be read as a Knowledge Base entry.')
+
+    # SEC-082: decide (and authorize) the entry's scope before reading the body,
+    # for every remaining (non-JSON-import) upload kind.
+    kb_project_id, kb_scope_level = await _resolve_kb_upload_scope(current_user, project_id)
+    _scope_note = ("for this project only" if kb_scope_level == "project" else "as a global entry for all projects")
+
+    contents = await _read_upload_limited(file, MAX_FILE_SIZE_MB)
+    await _reject_zip_bomb(contents)  # VAPT-007: before openpyxl / python-docx inflate it
 
     # ── Excel / CSV: parse as test cases ──────────────────────────────────
     if ext in (".xlsx", ".xls", ".csv") or entry_type == "test_cases":
@@ -3886,12 +4820,19 @@ async def kb_upload(
         except Exception as e:
             raise _server_error(422, 'Could not parse the file.')
         kb_id = await asyncio.to_thread(
-            kb.save_training_upload, "test_cases", module, file.filename, test_cases, "", keywords
+            kb.save_training_upload, "test_cases", module, file.filename, test_cases, "", keywords,
+            project_id=kb_project_id, scope_level=kb_scope_level,
         )
+        from core.audit import audit_log, AuditEvent
+        audit_log(AuditEvent.KB_CREATE, user_id=current_user.get("id", 0), resource_id=kb_id,
+                  project_id=kb_project_id or "",
+                  metadata={"entry_type": "test_cases", "filename": file.filename, "scope_level": kb_scope_level})
         return JSONResponse({
             "kb_id": kb_id,
-            "message": f"Imported {len(test_cases)} test cases into Knowledge Base.",
+            "message": f"Imported {len(test_cases)} test cases into Knowledge Base {_scope_note}.",
             "test_case_count": len(test_cases),
+            "project_id": kb_project_id,
+            "scope_level": kb_scope_level,
         })
 
     # ── PDF / DOCX / TXT: parse as business process context ───────────────
@@ -3911,11 +4852,18 @@ async def kb_upload(
         # Extract keywords from text
         keywords = list({w.lower() for w in process_text.split() if len(w) > 5})[:30]
         kb_id = await asyncio.to_thread(
-            kb.save_training_upload, "business_process", module, file.filename, [], process_text, keywords
+            kb.save_training_upload, "business_process", module, file.filename, [], process_text, keywords,
+            project_id=kb_project_id, scope_level=kb_scope_level,
         )
+        from core.audit import audit_log, AuditEvent
+        audit_log(AuditEvent.KB_CREATE, user_id=current_user.get("id", 0), resource_id=kb_id,
+                  project_id=kb_project_id or "",
+                  metadata={"entry_type": "business_process", "filename": file.filename, "scope_level": kb_scope_level})
         return JSONResponse({
             "kb_id": kb_id,
-            "message": f"Business process document added to Knowledge Base ({len(process_text)} chars).",
+            "message": f"Business process document added to Knowledge Base {_scope_note} ({len(process_text)} chars).",
+            "project_id": kb_project_id,
+            "scope_level": kb_scope_level,
         })
 
     raise HTTPException(status_code=422, detail=f"Unsupported file type '{ext}' for entry type '{entry_type}'.")
@@ -3926,7 +4874,8 @@ async def kb_smart_ingest(
     file: UploadFile = File(...),
     module: str = Form(default=""),
     oracle_release: str = Form(default=""),
-    current_user: dict = Depends(require_privileged()),
+    project_id: Optional[str] = Form(default=None),
+    current_user: dict = Depends(get_current_user),
 ):
     """
     AI-powered document ingestion. Accepts PDF, DOCX, XLSX, CSV, TXT.
@@ -3937,8 +4886,11 @@ async def kb_smart_ingest(
     ext = Path(file.filename).suffix.lower()
     if ext not in SUPPORTED_EXT:
         raise HTTPException(status_code=422, detail=f"Unsupported file type '{ext}'. Use: {', '.join(sorted(SUPPORTED_EXT))}")
+    # SEC-082: scope decided and authorized before any LLM spend.
+    kb_project_id, kb_scope_level = await _resolve_kb_upload_scope(current_user, project_id)
 
     contents = await _read_upload_limited(file, MAX_FILE_SIZE_MB)
+    await _reject_zip_bomb(contents)  # VAPT-007
     suffix = ext if ext else ".tmp"
     tmp_path = None
     try:
@@ -3986,10 +4938,16 @@ async def kb_smart_ingest(
         analysis["oracle_release"] = oracle_release
     analysis["filename"] = file.filename
 
-    kb_id = await asyncio.to_thread(kb.save_smart_upload, analysis)
+    kb_id = await asyncio.to_thread(kb.save_smart_upload, analysis,
+                                    project_id=kb_project_id, scope_level=kb_scope_level)
 
     tc_count = analysis.get("test_case_count", 0)
     bp_count = len(analysis.get("best_practices", []))
+    from core.audit import audit_log, AuditEvent
+    audit_log(AuditEvent.KB_SMART_INGEST, user_id=current_user.get("id", 0), resource_id=kb_id,
+              project_id=kb_project_id or "",
+              metadata={"filename": file.filename, "test_case_count": tc_count, "best_practices_count": bp_count,
+                        "scope_level": kb_scope_level})
     return JSONResponse({
         "kb_id": kb_id,
         "message": f"AI extracted {tc_count} test case(s) and {bp_count} best practice(s) from '{file.filename}'.",
@@ -4000,6 +4958,8 @@ async def kb_smart_ingest(
         "best_practices_count": bp_count,
         "navigator_paths": analysis.get("navigator_paths", [])[:5],
         "chars_extracted": analysis.get("chars_extracted", 0),
+        "project_id": kb_project_id,
+        "scope_level": kb_scope_level,
     })
 
 
@@ -4277,6 +5237,7 @@ async def kb_download_template(current_user: dict = Depends(get_current_user)):
     ws2.column_dimensions["A"].width = 100
 
     buf = io.BytesIO()
+    harden_workbook(wb)
     wb.save(buf)
     buf.seek(0)
     return StreamingResponse(
@@ -4290,8 +5251,16 @@ async def kb_download_template(current_user: dict = Depends(get_current_user)):
 
 BATCH_MAX_FILES = 20
 BATCH_MAX_SIZE_MB = 500
+BATCH_MAX_UNCOMPRESSED_MB = 1000   # total extracted size cap (zip-bomb guard)
 
-@app.post("/batch/upload")
+
+def _assert_batch_owner(batch: "BatchJob", current_user: dict) -> None:
+    """Batch status/download were readable by ANY logged-in user who knew a
+    batch id; they now follow the same owner rule as single jobs."""
+    if batch.params.get("user_id") != current_user["id"]:
+        raise HTTPException(status_code=403, detail="Access denied: this batch belongs to another user.")
+
+@app.post("/batch/upload", dependencies=[_REQUIRE_CREATE_JOB])
 async def batch_upload(
     background_tasks: BackgroundTasks,
     file: UploadFile = File(...),
@@ -4311,10 +5280,7 @@ async def batch_upload(
     if provider.lower() not in ALLOWED_PROVIDERS:
         raise HTTPException(status_code=422, detail=f"Provider must be one of: {', '.join(ALLOWED_PROVIDERS)}.")
 
-    contents = await file.read()
-    size_mb = len(contents) / (1024 * 1024)
-    if size_mb > BATCH_MAX_SIZE_MB:
-        raise HTTPException(status_code=413, detail=f"ZIP too large ({size_mb:.0f}MB). Max: {BATCH_MAX_SIZE_MB}MB.")
+    contents = await _read_upload_limited(file, BATCH_MAX_SIZE_MB)
     if len(contents) == 0:
         raise HTTPException(status_code=422, detail="File is empty.")
 
@@ -4332,28 +5298,76 @@ async def batch_upload(
     ]
     if not members:
         raise HTTPException(status_code=422, detail=f"No supported documents found in ZIP. Allowed: {', '.join(ALLOWED_EXTENSIONS)}")
+    # Everything NOT processed is reported back to the user, with the reason —
+    # files over the cap used to be dropped with only a server-log line.
+    skipped: list = []
     if len(members) > BATCH_MAX_FILES:
+        skipped.extend(f"{Path(m).name}: over the {BATCH_MAX_FILES}-file batch limit" for m in members[BATCH_MAX_FILES:])
         members = members[:BATCH_MAX_FILES]
         logger.warning(f"Batch ZIP truncated to {BATCH_MAX_FILES} files.")
 
-    # Extract to disk (streaming) — avoids loading all files into RAM at once
+    # Extract to disk (streaming) — avoids loading all files into RAM at once.
+    # Zip-bomb guard: a few hundred KB of ZIP can declare (and, via forged
+    # headers, deliver) gigabytes, so both the declared AND the actually-written
+    # size are capped per file and in total.
+    max_member_bytes = int(MAX_FILE_SIZE_MB * 1024 * 1024)
+    budget = int(BATCH_MAX_UNCOMPRESSED_MB * 1024 * 1024)
     file_entries = []
     for member_name in members:
+        filename = Path(member_name).name
+        dest_path = None
         try:
-            filename = Path(member_name).name
+            info = zf.getinfo(member_name)
+            if info.file_size > max_member_bytes:
+                skipped.append(f"{filename}: larger than the {MAX_FILE_SIZE_MB} MB per-file limit")
+                continue
+            if info.file_size > budget:
+                skipped.append(f"{filename}: the batch would exceed {BATCH_MAX_UNCOMPRESSED_MB} MB in total")
+                continue
+            budget -= info.file_size
             safe_name = f"{uuid.uuid4()}_{filename}"
             dest_path = str(UPLOAD_DIR / safe_name)
+            written = 0
             with zf.open(member_name) as src, open(dest_path, "wb") as dst:
                 while chunk := src.read(65536):
+                    written += len(chunk)
+                    if written > max_member_bytes:
+                        raise ValueError("expands beyond the per-file size limit")
                     dst.write(chunk)
+            # Reject an unreadable document (scan, password-protected, legacy
+            # .doc/.xls, nested ZIP) up front instead of creating a sub-job that fails.
+            with open(dest_path, "rb") as head_fh:
+                try:
+                    _validate_upload(filename, head_fh.read(2048))
+                except DocumentParseError as exc:
+                    _cleanup_file(dest_path)
+                    skipped.append(f"{filename}: {exc}")
+                    continue
+            # VAPT-007: a .docx/.xlsx inside the batch ZIP is itself a ZIP — the
+            # outer caps above bound its compressed bytes, not what openpyxl /
+            # python-docx would inflate it to, so check its own central directory.
+            try:
+                from core.security_utils import UnsafeUploadError, check_zip_bomb_file
+                check_zip_bomb_file(dest_path)
+            except UnsafeUploadError as exc:
+                _cleanup_file(dest_path)
+                skipped.append(f"{filename}: {exc}")
+                continue
             file_entries.append((filename, dest_path))
         except Exception as e:
             logger.warning(f"Could not extract {member_name} from ZIP: {e}")
+            if dest_path:
+                _cleanup_file(dest_path)
+            skipped.append(f"{filename}: could not be extracted from the ZIP")
     zf.close()
     del contents  # Release the in-memory ZIP bytes
 
     if not file_entries:
-        raise HTTPException(status_code=422, detail="Could not read any files from ZIP.")
+        raise HTTPException(
+            status_code=422,
+            detail="No readable documents could be taken from this ZIP. " + " ".join(skipped[:5]) if skipped
+            else "Could not read any files from ZIP.",
+        )
 
     batch_id = str(uuid.uuid4())
     params = {
@@ -4379,8 +5393,11 @@ async def batch_upload(
             "batch_id": batch_id,
             "file_count": len(file_entries),
             "filenames": [fe[0] for fe in file_entries],
+            "skipped": skipped,
             "status": "processing",
-            "message": f"Batch started. Processing {len(file_entries)} files.",
+            "message": f"Batch started. Processing {len(file_entries)} files."
+                       + (f" {len(skipped)} file(s) in the ZIP were skipped: {'; '.join(skipped[:3])}"
+                          + (" …" if len(skipped) > 3 else "") if skipped else ""),
         }
     )
 
@@ -4390,6 +5407,7 @@ async def get_batch_status(batch_id: str, current_user: dict = Depends(get_curre
     batch = BATCH_JOB_STORE.get(batch_id)
     if not batch:
         raise HTTPException(status_code=404, detail=f"Batch '{batch_id}' not found.")
+    _assert_batch_owner(batch, current_user)
 
     sub_jobs_detail = []
     for sub in batch.sub_jobs:
@@ -4421,6 +5439,7 @@ async def batch_download(batch_id: str, current_user: dict = Depends(get_current
     batch = BATCH_JOB_STORE.get(batch_id)
     if not batch:
         raise HTTPException(status_code=404, detail="Batch not found.")
+    _assert_batch_owner(batch, current_user)
     if batch.status not in ("complete", "partial"):
         raise HTTPException(status_code=400, detail=f"Batch not complete yet (status: {batch.status}).")
     if not batch.output_zip_path or not os.path.exists(batch.output_zip_path):
@@ -4430,7 +5449,7 @@ async def batch_download(batch_id: str, current_user: dict = Depends(get_current
         path=batch.output_zip_path,
         media_type="application/zip",
         filename=filename,
-        headers={"Content-Disposition": f'attachment; filename="{filename}"'},
+        headers={"Content-Disposition": _content_disposition(filename)},
     )
 
 
@@ -4527,11 +5546,55 @@ async def test_oci_connection(body: OCITestRequest, current_user: dict = Depends
 # placeholders like "ABC Corp". Stored per client_name, auto-loaded by
 # build_client_config() wherever test generation already resolves a project config.
 
+async def _catalog_access_allowed(current_user: dict, client_name: str) -> bool:
+    """VAPT-009: who may read/write/delete (or have a job load) the test-data
+    catalog for a free-text client_name.
+
+    The catalog is keyed by client_name alone, and any user may create a
+    project carrying any client_name, so "has a visible project with that
+    client_name" (the 2026-11-05 rule) let a stranger in by creating a
+    same-named project. The catalog is now bound to the user who first created
+    it and that user's organization (sidecar ownership record,
+    core/project_config.py::get_test_data_catalog_owner). Allowed:
+      (a) privileged users (core/rbac.py::is_privileged_user);
+      (b) the catalog's creator;
+      (c) a user in the creator's organization who also has a visible project
+          with exactly this client_name.
+    No ownership record yet: a NEW catalog may be created (and an empty one
+    read/deleted) by anyone with a visible project of that client_name, who
+    becomes its owner. A legacy catalog file with no ownership record is
+    privileged-only until an admin re-saves it (fail closed — the first
+    non-privileged writer must not be able to claim it)."""
+    from core.project_config import get_test_data_catalog_owner, test_data_catalog_exists
+    if is_privileged_user(current_user):
+        return True
+    client_name = (client_name or "").strip()
+    if not client_name:
+        return False
+    owner = get_test_data_catalog_owner(client_name)
+    if owner is not None:
+        if owner.get("creator_user_id") is not None and owner.get("creator_user_id") == current_user.get("id"):
+            return True
+        org_id = owner.get("org_id")
+        if org_id is None or org_id != current_user.get("org_id"):
+            return False
+    elif test_data_catalog_exists(client_name):
+        return False
+    projects = await _db.get_visible_projects(current_user)
+    return any((p.get("client_name") or "").strip() == client_name for p in projects)
+
+
+async def _require_client_name_access(current_user: dict, client_name: str) -> None:
+    if not await _catalog_access_allowed(current_user, client_name):
+        raise HTTPException(status_code=404, detail="No accessible project found for this client_name.")
+
+
 @app.get("/api/project-config/test-data-catalog")
 async def get_test_data_catalog(client_name: str, current_user: dict = Depends(get_current_user)):
     from core.project_config import load_test_data_catalog
     if not client_name.strip():
         raise HTTPException(422, "client_name is required")
+    await _require_client_name_access(current_user, client_name.strip())
     return {"client_name": client_name, "catalog": load_test_data_catalog(client_name)}
 
 
@@ -4548,8 +5611,11 @@ async def set_test_data_catalog(body: dict, current_user: dict = Depends(get_cur
         raise HTTPException(422, "client_name is required")
     if not isinstance(catalog, dict):
         raise HTTPException(422, "catalog must be an object of {field_name: [values]}")
+    await _require_client_name_access(current_user, client_name)
     try:
-        save_test_data_catalog(client_name, catalog)
+        # First creation records the owner (VAPT-009); later saves keep it.
+        save_test_data_catalog(client_name, catalog, owner={
+            "creator_user_id": current_user.get("id"), "org_id": current_user.get("org_id")})
     except Exception as e:
         raise _server_error(400, 'Could not save the test data catalog.')
     return {"success": True, "client_name": client_name,
@@ -4561,6 +5627,7 @@ async def remove_test_data_catalog(client_name: str, current_user: dict = Depend
     from core.project_config import delete_test_data_catalog
     if not client_name.strip():
         raise HTTPException(422, "client_name is required")
+    await _require_client_name_access(current_user, client_name.strip())
     deleted = delete_test_data_catalog(client_name)
     return {"success": True, "deleted": deleted}
 
@@ -4609,7 +5676,7 @@ def _build_config_diff_section(version_diff: dict, test_impact: dict) -> str:
     return "".join(lines)
 
 
-@app.post("/api/review-config")
+@app.post("/api/review-config", dependencies=[_REQUIRE_CREATE_JOB])
 async def review_config_workbook(
     file: UploadFile = File(...),
     previous_file: Optional[UploadFile] = File(None),
@@ -4638,12 +5705,17 @@ async def review_config_workbook(
     if ext not in (".xlsx", ".xls", ".xlsm"):
         raise HTTPException(422, "Config Review requires an Excel file (.xlsx, .xls, or .xlsm).")
 
-    contents = await file.read()
-    size_mb = len(contents) / (1024 * 1024)
-    if size_mb > MAX_FILE_SIZE_MB:
-        raise HTTPException(413, f"File too large ({size_mb:.1f} MB). Maximum: {MAX_FILE_SIZE_MB} MB.")
+    # A review may only be linked to a project the caller can see. This used to be
+    # checked only for the full-result save further down, AFTER the compact summary
+    # had already been written into the project's Release Assurance record.
+    if project_id is not None and not await _db.get_project_for_user(project_id, current_user):
+        raise HTTPException(404, "Project not found")
+
+    # VAPT-025: chunked read that stops at the limit instead of buffering the whole body first.
+    contents = await _read_upload_limited(file, MAX_FILE_SIZE_MB)
     if len(contents) == 0:
         raise HTTPException(422, "File is empty.")
+    await _reject_zip_bomb(contents)  # VAPT-007: before openpyxl inflates it
 
     # Write to temp path so openpyxl can open it
     import tempfile, json as _json_lib
@@ -4655,8 +5727,9 @@ async def review_config_workbook(
     if previous_file is not None and previous_file.filename:
         prev_ext = Path(previous_file.filename).suffix.lower()
         if prev_ext in (".xlsx", ".xls", ".xlsm"):
-            prev_contents = await previous_file.read()
-            if prev_contents and len(prev_contents) / (1024 * 1024) <= MAX_FILE_SIZE_MB:
+            prev_contents = await _read_upload_limited(previous_file, MAX_FILE_SIZE_MB)
+            await _reject_zip_bomb(prev_contents)
+            if prev_contents:
                 with tempfile.NamedTemporaryFile(delete=False, suffix=prev_ext) as ptmp:
                     ptmp.write(prev_contents)
                     prev_tmp_path = ptmp.name
@@ -4742,14 +5815,14 @@ async def review_config_workbook(
                 release_whats_new,
             )
         except Exception as ex:
-            excel_error = f"{type(ex).__name__}: {ex}"
+            excel_error = "The Excel report could not be generated. The review results above are still valid."
             logger.error("[ConfigReview] Excel build failed: %s\n%s", ex, _tb.format_exc())
         try:
             word_path = await asyncio.to_thread(
                 build_config_word, workbook_data, validation, test_cases, impact, str(OUTPUT_DIR)
             )
         except Exception as ex:
-            word_error = f"{type(ex).__name__}: {ex}"
+            word_error = "The Word report could not be generated. The review results above are still valid."
             logger.error("[ConfigReview] Word build failed: %s\n%s", ex, _tb.format_exc())
 
         logger.info(
@@ -4862,7 +5935,8 @@ async def config_workbook_review_latest(project_id: int, current_user: dict = De
     try:
         return JSONResponse(json.loads(path.read_text()))
     except (OSError, ValueError) as exc:
-        raise HTTPException(500, f"Saved workbook review could not be read: {exc}")
+        logger.error("Saved workbook review for project %s could not be read: %s", project_id, exc)
+        raise HTTPException(500, "The saved workbook review could not be read.")
 
 
 @app.get("/api/config-download")
@@ -4895,7 +5969,7 @@ async def config_download(filename: str, current_user: dict = Depends(get_curren
         path=str(file_path),
         media_type=media_type,
         filename=safe_name,
-        headers={"Content-Disposition": f'attachment; filename="{safe_name}"'},
+        headers={"Content-Disposition": _content_disposition(safe_name)},
     )
 
 
@@ -4990,11 +6064,13 @@ async def run_scenario_job(job_id: str, params: dict, user_id: int = 0):
         kb_examples = []
         similar_tcs = []
         try:
-            kb_examples = await asyncio.to_thread(kb.retrieve_test_examples, module, oracle_release, "FDD")
+            kb_examples = await asyncio.to_thread(kb.retrieve_test_examples, module, oracle_release, "FDD",
+                                                  caller_project_id=params.get("project_id"))
             sc_query = f"{params.get('objective','')} {params.get('expected_result','')} {params.get('l1','')} {params.get('l2','')}"
             if sc_query.strip():
                 similar_tcs = await asyncio.to_thread(
-                    kb.retrieve_relevant_test_cases, sc_query, module, 8
+                    kb.retrieve_relevant_test_cases, sc_query, module, 8,
+                    caller_project_id=params.get("project_id"),
                 )
                 if similar_tcs:
                     logger.info(f"[Job {job_id[:8]}] Found {len(similar_tcs)} similar TCs for scenario")
@@ -5014,6 +6090,12 @@ async def run_scenario_job(job_id: str, params: dict, user_id: int = 0):
         if _sc_steps_file:
             try:
                 _sc_steps_data = _json_sc.loads(_sc_steps_file.read_text())
+                # Keep only starter-library cases that relate to THIS scenario
+                # (core/testgen_support.py). The whole module library — dozens of
+                # unrelated "KB_VALIDATED" rows — used to be prepended to the one
+                # scenario the user actually asked for.
+                _sc_steps_data = relevant_starter_cases(
+                    _sc_steps_data, f"{objective} {expected} {user_steps} {l1_val} {l2_val} {l3_val}")
                 from datetime import date as _sc_date
                 _sc_today = _sc_date.today().strftime("%Y-%m-%d")
                 _sc_prefix = (module[:3]).upper()
@@ -5107,7 +6189,8 @@ async def run_scenario_job(job_id: str, params: dict, user_id: int = 0):
                      "detected_module": module, "source": "scenario_builder"}
         # SME review gate: queue new cases for approval; dedup inside
         try:
-            rq = await asyncio.to_thread(kb.queue_for_review, requirements, test_data, params, job.stats)
+            rq = await asyncio.to_thread(kb.queue_for_review, requirements, test_data, params, job.stats,
+                                          project_id=params.get("project_id"))
             if rq.get("queued"):
                 job.stats["review_queued"] = rq["queued"]
                 job.stats["duplicates_skipped"] = rq.get("duplicates_skipped", 0)
@@ -5192,11 +6275,13 @@ async def run_generation_from_release_job(job_id: str, params: dict, impact_cont
         kb_examples = []
         similar_tcs = []
         try:
-            kb_examples = await asyncio.to_thread(kb.retrieve_test_examples, module, oracle_release, "RELEASE")
+            kb_examples = await asyncio.to_thread(kb.retrieve_test_examples, module, oracle_release, "RELEASE",
+                                                  caller_project_id=params.get("project_id"))
             rel_query = f"{module} {oracle_release} {params.get('impact_context','')}"
             if rel_query.strip():
                 similar_tcs = await asyncio.to_thread(
-                    kb.retrieve_relevant_test_cases, rel_query, module, 8
+                    kb.retrieve_relevant_test_cases, rel_query, module, 8,
+                    caller_project_id=params.get("project_id"),
                 )
         except Exception as _kb_err:
             logger.warning(f"KB retrieval skipped: {_kb_err}")
@@ -5226,7 +6311,8 @@ async def run_generation_from_release_job(job_id: str, params: dict, impact_cont
                      "oracle_release": oracle_release, "detected_module": module, "source": "release_knowledge"}
         # SME review gate: queue new cases for approval; dedup inside
         try:
-            rq = await asyncio.to_thread(kb.queue_for_review, requirements, test_data, params, job.stats)
+            rq = await asyncio.to_thread(kb.queue_for_review, requirements, test_data, params, job.stats,
+                                          project_id=params.get("project_id"))
             if rq.get("queued"):
                 job.stats["review_queued"] = rq["queued"]
                 job.stats["duplicates_skipped"] = rq.get("duplicates_skipped", 0)
@@ -5271,7 +6357,7 @@ async def run_enterprise_generation_from_release_job(job_id: str, params: dict, 
 
 # ─── Scenario endpoints ────────────────────────────────────────────────────────
 
-@app.post("/scenario/generate")
+@app.post("/scenario/generate", dependencies=[_REQUIRE_CREATE_JOB])
 async def scenario_generate(
     background_tasks: BackgroundTasks,
     api_key: str = Form(default=""),
@@ -5306,14 +6392,14 @@ async def scenario_generate(
               "doc_type": "SCENARIO_BUILDER", "notify_webhook": _clean_webhook(notify_webhook),
               "user_id": current_user["id"]}
     job = Job(job_id=job_id, job_type=JobType.TEST_GENERATION, params=_safe_params(params))
-    _track_job(job, current_user["id"])
+    await _track_job(job, current_user["id"])
     await _db.upsert_job(job, current_user["id"])
     background_tasks.add_task(run_scenario_job_with_fallback, job_id, params, current_user["id"])
     logger.info(f"[Job {job_id[:8]}] SCENARIO started — module={module}, objective={objective[:60]}")
     return JSONResponse(status_code=202, content={"job_id": job_id, "status": "queued"})
 
 
-@app.post("/enterprise/scenario/generate")
+@app.post("/enterprise/scenario/generate", dependencies=[_REQUIRE_CREATE_JOB])
 async def enterprise_scenario_generate(
     background_tasks: BackgroundTasks,
     module: str = Form(default=""), oracle_release: str = Form(default=""),
@@ -5339,7 +6425,7 @@ async def enterprise_scenario_generate(
               "doc_type": "SCENARIO_BUILDER", "notify_webhook": _clean_webhook(notify_webhook),
               "user_id": current_user["id"], "enterprise": True}
     job = Job(job_id=job_id, job_type=JobType.TEST_GENERATION, params=_safe_params(params))
-    _track_job(job, current_user["id"])
+    await _track_job(job, current_user["id"])
     await _db.upsert_job(job, current_user["id"])
     background_tasks.add_task(run_enterprise_scenario_job, job_id, params, current_user["id"])
     logger.info(f"[Enterprise {job_id[:8]}] SCENARIO started — module={module}, objective={objective[:60]}")
@@ -5348,7 +6434,7 @@ async def enterprise_scenario_generate(
 
 # ─── Next Gen: release-knowledge test generation endpoints ────────────────────
 
-@app.post("/nextgen/generate-from-release")
+@app.post("/nextgen/generate-from-release", dependencies=[_REQUIRE_CREATE_JOB])
 async def nextgen_generate_from_release(
     background_tasks: BackgroundTasks,
     api_key: str = Form(default=""), provider: str = Form(default="anthropic"),
@@ -5368,14 +6454,14 @@ async def nextgen_generate_from_release(
               "doc_type": "RELEASE_KNOWLEDGE", "notify_webhook": _clean_webhook(notify_webhook),
               "user_id": current_user["id"]}
     job = Job(job_id=job_id, job_type=JobType.TEST_GENERATION, params=_safe_params(params))
-    _track_job(job, current_user["id"])
+    await _track_job(job, current_user["id"])
     await _db.upsert_job(job, current_user["id"])
     background_tasks.add_task(run_generation_from_release_job, job_id, params, impact_context.strip(), current_user["id"])
     logger.info(f"[Job {job_id[:8]}] RELEASE_TC started — release={oracle_release}, module={module}")
     return JSONResponse(status_code=202, content={"job_id": job_id, "status": "queued"})
 
 
-@app.post("/enterprise/nextgen/generate-from-release")
+@app.post("/enterprise/nextgen/generate-from-release", dependencies=[_REQUIRE_CREATE_JOB])
 async def enterprise_nextgen_generate_from_release(
     background_tasks: BackgroundTasks,
     oracle_release: str = Form(default=CURRENT_RELEASE), module: str = Form(default="All"),
@@ -5389,7 +6475,7 @@ async def enterprise_nextgen_generate_from_release(
               "doc_type": "RELEASE_KNOWLEDGE", "notify_webhook": _clean_webhook(notify_webhook),
               "user_id": current_user["id"], "enterprise": True}
     job = Job(job_id=job_id, job_type=JobType.TEST_GENERATION, params=_safe_params(params))
-    _track_job(job, current_user["id"])
+    await _track_job(job, current_user["id"])
     await _db.upsert_job(job, current_user["id"])
     background_tasks.add_task(run_enterprise_generation_from_release_job, job_id, params, impact_context.strip(), current_user["id"])
     logger.info(f"[Enterprise {job_id[:8]}] RELEASE_TC started — release={oracle_release}, module={module}")
@@ -5433,7 +6519,7 @@ async def estimation_calculate(
     bad = [p for p in payload.phases if p not in valid_phases]
     if bad:
         raise HTTPException(422, f"Unknown phases: {bad}. Must be sit, e2e, or uat.")
-    from core.estimation_engine import calculate_estimation
+    from core.estimation_engine import calculate_estimation, EstimationInputError
     try:
         result = await asyncio.to_thread(
             calculate_estimation,
@@ -5450,6 +6536,8 @@ async def estimation_calculate(
             payload.manual_script_count,
         )
         return JSONResponse(content=result)
+    except EstimationInputError as exc:
+        raise HTTPException(422, str(exc))
     except Exception as exc:
         logger.error("[Estimation] Calculation error: %s", exc)
         raise _server_error(500, 'Estimation failed.')
@@ -5464,6 +6552,13 @@ async def estimation_export(
     if not isinstance(payload, dict) or "combined" not in payload:
         raise HTTPException(422, "Invalid estimation result payload.")
     from core.estimation_output_builder import build_estimation_excel
+    from core.estimation_engine import recalculate_from_result, EstimationInputError
+    try:
+        # Re-derive every figure from the recorded inputs rather than trusting
+        # the numbers the client posted back.
+        payload = await asyncio.to_thread(recalculate_from_result, payload)
+    except EstimationInputError as exc:
+        raise HTTPException(422, str(exc))
     try:
         out_path = await asyncio.to_thread(build_estimation_excel, payload, str(OUTPUT_DIR))
         filename = Path(out_path).name
@@ -5471,7 +6566,7 @@ async def estimation_export(
             path=out_path,
             media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
             filename=filename,
-            headers={"Content-Disposition": f'attachment; filename="{filename}"'},
+            headers={"Content-Disposition": _content_disposition(filename)},
         )
     except Exception as exc:
         logger.error("[Estimation] Excel export error: %s", exc)
@@ -5532,7 +6627,7 @@ async def copilot_list_projects(current_user: dict = Depends(get_current_user)):
     return await _db.get_visible_projects(current_user)
 
 
-@app.post("/api/copilot/projects", status_code=201)
+@app.post("/api/copilot/projects", status_code=201, dependencies=[_REQUIRE_CREATE_JOB])
 async def copilot_create_project(
     body: CopilotProjectCreate,
     current_user: dict = Depends(get_current_user),
@@ -5611,7 +6706,8 @@ async def release_whats_new(
     the one canonical data/release_features/{release}.json (never re-derived
     per job). See core/release_whats_new.py."""
     from core.release_whats_new import get_release_catalog
-    return get_release_catalog(release, module=module, opt_in_only=opt_in_only, ai_only=ai_only)
+    return await asyncio.to_thread(get_release_catalog, release, module=module,
+                                   opt_in_only=opt_in_only, ai_only=ai_only)
 
 
 @app.get("/api/release-explorer/{release}")
@@ -5621,7 +6717,7 @@ async def release_explorer_changes(release: str, current_user: dict = Depends(ge
     Release-level reference data, like /api/releases: authenticated, not project-scoped.
     See core/release_explorer.py."""
     from core.release_explorer import get_changes
-    data = get_changes(release)
+    data = await asyncio.to_thread(get_changes, release)  # cold read parses a ~600 KB file
     if data is None:
         raise HTTPException(404, "No explorer data for that release")
     return data
@@ -5632,7 +6728,7 @@ async def release_explorer_change(release: str, change_id: str, current_user: di
     """One change in full: Oracle's write-up split into sections, its screenshots, matched
     tests from our library, and our analysis of it."""
     from core.release_explorer import get_change
-    data = get_change(release, change_id)
+    data = await asyncio.to_thread(get_change, release, change_id)  # cold read parses a 1-1.5 MB shard
     if data is None:
         raise HTTPException(404, "Change not found")
     return data
@@ -5738,31 +6834,33 @@ class EventLeadRequest(BaseModel):
         return v
 
 
-_event_lead_times: dict = {}
-_EVENT_LEAD_RPM = 5          # per IP, spam/duplicate-tap protection, not a cost gate
+_event_lead_times: dict = {}  # shared sliding-window store for LeadRateLimiter (SEC-083)
 _EVENT_LEAD_DEDUP_WINDOW_S = 120
 
 
 @app.get("/api/event/26d-impact/catalogue")
-async def event_catalogue():
+async def event_catalogue(request: Request):
     """The public 26D change catalogue for the event booth page. No login —
     every field in it is Oracle's own published content or InfoBeans' own
-    disclosed curation; nothing internal. See core/event_catalogue.py."""
-    from core.event_catalogue import get_catalogue
-    data = get_catalogue()
-    if data is None:
+    disclosed curation; nothing internal. See core/event_catalogue.py.
+    Served gzip-compressed with an ETag and a short cache lifetime."""
+    from core.event_catalogue import http_parts
+    parts = http_parts("catalogue", request.headers.get("accept-encoding", ""), request.headers.get("if-none-match", ""))
+    if parts is None:
         raise HTTPException(404, "Event catalogue not built yet — run scripts/export_26d_event_catalogue.py")
-    return data
+    status, body, headers = parts
+    return Response(content=body, status_code=status, media_type="application/json", headers=headers)
 
 
 @app.get("/api/event/26d-impact/industry-relevance")
-async def event_industry_relevance():
+async def event_industry_relevance(request: Request):
     """The InfoBeans-authored industry relevance notes shown per module group."""
-    from core.event_catalogue import get_industry_relevance
-    data = get_industry_relevance()
-    if data is None:
+    from core.event_catalogue import http_parts
+    parts = http_parts("relevance", request.headers.get("accept-encoding", ""), request.headers.get("if-none-match", ""))
+    if parts is None:
         raise HTTPException(404, "Industry relevance map not found")
-    return data
+    status, body, headers = parts
+    return Response(content=body, status_code=status, media_type="application/json", headers=headers)
 
 
 @app.post("/api/event/26d-impact/leads")
@@ -5772,23 +6870,33 @@ async def event_lead_capture(body: EventLeadRequest, request: Request):
     a real success-only-after-storage contract, a small per-IP rate limit, and
     a short dedup window for an accidental double-tap of the submit button."""
     if not body.consent:
-        raise HTTPException(400, "Consent is required before a summary can be stored")
+        raise HTTPException(400, "Consent is required before your details can be stored")
 
-    ip = request.client.host if request.client else "unknown"
+    # SEC-083: per-device / per-IP / global limits plus a per-email cap
+    # (core/event_catalogue.LeadRateLimiter). X-Forwarded-For counts only when
+    # the direct peer is listed in EVENT_TRUSTED_PROXIES (empty by default).
+    from core.event_catalogue import LeadRateLimiter, client_ip, clean_device_id
+    ip = client_ip(request.client.host if request.client else None, request.headers.get("x-forwarded-for"))
+    device = clean_device_id(request.headers.get("x-event-device"))
     now = time.time()
-    recent = [t for t in _event_lead_times.get(ip, []) if t > now - 60]
-    if len(recent) >= _EVENT_LEAD_RPM:
-        raise HTTPException(429, "Too many submissions from this device — please wait a moment and try again")
-    recent.append(now)
-    _event_lead_times[ip] = recent
+    limiter = LeadRateLimiter(_event_lead_times)
+    refusal = limiter.check_request(ip, device, now)
+    if refusal:
+        raise HTTPException(429, refusal)
 
-    import hashlib
-    ip_hash = hashlib.sha256(ip.encode()).hexdigest()[:16]
+    # PRIV-021: keyed HMAC-SHA256, not a bare SHA-256 (which is reversible by
+    # brute force over the IPv4 space). Rows stored before this change keep
+    # their old unsalted hash until event_leads retention removes them.
+    from core.pseudonym import ip_pseudonym
+    ip_hash = ip_pseudonym(ip)
 
     from core.database import create_event_lead, find_recent_duplicate_lead
     dup = await find_recent_duplicate_lead(body.work_email, now - _EVENT_LEAD_DEDUP_WINDOW_S)
     if dup:
         return {"success": True, "lead_id": dup["id"], "deduped": True}
+    refusal = limiter.check_email(body.work_email, now)
+    if refusal:
+        raise HTTPException(429, refusal)
 
     try:
         lead = await create_event_lead(
@@ -5802,25 +6910,34 @@ async def event_lead_capture(body: EventLeadRequest, request: Request):
         raise HTTPException(500, "Could not save your details — please try again")
 
     from core.audit import audit_log, AuditEvent
-    audit_log(AuditEvent.EVENT_LEAD_CAPTURED, resource_id=body.work_email,
-              metadata={"company": body.company, "pillars": body.pillars, "modules": body.modules})
+    # PRIV-022: the audit log is append-only, so it references the lead row
+    # (which can be erased) instead of carrying the email or company itself.
+    audit_log(AuditEvent.EVENT_LEAD_CAPTURED, resource_id=f"event_lead:{lead['id']}",
+              metadata={"pillars": body.pillars, "modules": body.modules})
     return {"success": True, "lead_id": lead["id"]}
 
 
 @app.get("/api/event/26d-impact/leads/export")
-async def event_leads_export(current_user: dict = Depends(require_privileged())):
+async def event_leads_export(current_user: dict = Depends(require_super_admin())):
     """CSV of every captured event lead, for manual import into whatever CRM
     InfoBeans uses — no real CRM is wired up yet, see plugins/crm/__init__.py."""
     import csv, io
     from core.database import get_event_leads
+    from core.security_utils import csv_safe
     rows = await get_event_leads()
     buf = io.StringIO()
     w = csv.writer(buf)
     w.writerow(["id", "full_name", "company", "work_email", "industries", "pillars", "modules",
                 "consent", "campaign_source", "created_at"])
     for r in rows:
-        w.writerow([r["id"], r["full_name"], r["company"], r["work_email"], r["industries"],
-                    r["pillars"], r["modules"], r["consent"], r["campaign_source"], r["created_at"]])
+        # Every text column was typed by an anonymous visitor: a name such as
+        # =HYPERLINK(...) would execute when an admin opens this file in Excel.
+        w.writerow([csv_safe(v) for v in (r["id"], r["full_name"], r["company"], r["work_email"], r["industries"],
+                                          r["pillars"], r["modules"], r["consent"], r["campaign_source"],
+                                          r["created_at"])])
+    from core.audit import audit_log, AuditEvent
+    audit_log(AuditEvent.EXPORT, user_id=current_user["id"], resource_id="event_leads",
+              metadata={"rows": len(rows)})
     return Response(content=buf.getvalue(), media_type="text/csv",
                      headers={"Content-Disposition": "attachment; filename=event-26d-impact-leads.csv"})
 
@@ -6034,7 +7151,7 @@ async def copilot_execute_automation(
     job_id = str(uuid.uuid4())
     job = Job(job_id=job_id, job_type=JobType.AUTOMATED_EXECUTION,
               params=_safe_params({"run_id": run_id, "tc_entity_id": tc_entity_id}), project_id=project_id)
-    _track_job(job, current_user["id"])
+    await _track_job(job, current_user["id"])
     background_tasks.add_task(run_execution_job, job_id, run_id, project_id, tc_entity_id,
                                definition, environment, current_user["id"])
 
@@ -6092,6 +7209,30 @@ def _release_cycle_not_available() -> HTTPException:
     return HTTPException(status_code=404, detail="Not found")
 
 
+from core.release_cycle import InvalidReleaseError  # noqa: E402
+from fastapi.exception_handlers import http_exception_handler as _default_http_exception_handler  # noqa: E402
+from starlette.exceptions import HTTPException as _StarletteHTTPException  # noqa: E402
+
+
+@app.exception_handler(InvalidReleaseError)
+async def _invalid_release_handler(request: Request, exc: InvalidReleaseError):
+    # A malformed {release} path segment is a client error, not a server fault.
+    return JSONResponse(status_code=422, content={"detail": str(exc)})
+
+
+@app.exception_handler(_StarletteHTTPException)
+async def _http_exception_with_denial_event(request: Request, exc: _StarletteHTTPException):
+    """OPS-011: every 403 is a security event, not only the ones raised by the
+    core/rbac.py dependencies. Inline ``raise HTTPException(403, ...)`` checks in
+    app.py and the routers land here; a denial the dependency already recorded
+    (request.state.denial_logged) is not recorded twice. The response itself is
+    FastAPI's default one."""
+    if exc.status_code == 403 and not getattr(request.state, "denial_logged", False):
+        from core.rbac import log_denial
+        log_denial(request, getattr(request.state, "auth_user", None) or {}, "inline_check")
+    return await _default_http_exception_handler(request, exc)
+
+
 async def _release_cycle_trigger_auto_analysis(
     background_tasks: BackgroundTasks, project: dict, cycle: dict, release: str, user_id: int,
 ) -> dict:
@@ -6129,7 +7270,7 @@ async def _release_cycle_trigger_auto_analysis(
     persisted_params = _build_persisted_job_params(params, scope_provenance)
     job = Job(job_id=job_id, job_type=JobType.IMPACT_ANALYSIS,
               params=_safe_params(persisted_params), project_id=project["id"])
-    _track_job(job, user_id)
+    await _track_job(job, user_id)
     background_tasks.add_task(run_impact_job, job_id, release_text, params, user_id)
 
     logger.info(f"[Release Cycle] Auto-analysis triggered: project={project['id']}, release={release}, job={job_id[:8]}")
@@ -6251,6 +7392,39 @@ async def release_cycle_update_dates(
         cycle["id"], test_pod_date=body.test_pod_date, production_date=body.production_date,
         date_source="project_confirmed", confirmed_by=current_user["id"], confirmed_at=time.time(),
     )
+
+
+@app.post("/api/copilot/projects/{project_id}/release-cycles/{release}/reanalyze", dependencies=[_REQUIRE_CREATE_JOB])
+async def release_cycle_reanalyze(
+    project_id: int,
+    release: str,
+    current_user: dict = Depends(get_current_user),
+):
+    """Re-arm the automatic impact analysis for a cycle whose analysis FAILED or
+    came back incomplete (some LLM passes failed / nothing returned). Failed
+    analyses are now reported as failed instead of as a completed 0-finding
+    result — which also means should_auto_analyze() (it never re-fires once an
+    impact_job_id is set) would leave the card stuck on "failed" forever. This
+    clears only the link and status; the old job stays in history. A cycle whose
+    analysis completed is refused (409). Owner-only, since it is a write."""
+    project = await _db.get_project(project_id, current_user["id"])
+    if not project:
+        raise HTTPException(404, "Project not found")
+    if not _release_cycle_enabled(project_id):
+        raise _release_cycle_not_available()
+
+    from core.release_cycle import get_or_create_cycle
+    cycle = await get_or_create_cycle(project_id, release.strip().upper())
+    job_row = await _db.get_job_by_id(cycle["impact_job_id"]) if cycle.get("impact_job_id") else None
+    try:
+        job_stats = json.loads((job_row or {}).get("stats_json") or "{}")
+    except (TypeError, ValueError):
+        job_stats = {}
+    needs_retry = bool(job_row) and (job_row.get("status") == "failed" or job_stats.get("analysis_complete") is False)
+    if not needs_retry:
+        raise HTTPException(409, "This cycle's analysis completed (or none was started) — nothing to retry.")
+    cycle = await _db.update_release_cycle(cycle["id"], impact_job_id=None, status="SETUP")
+    return {"cycle": cycle}
 
 
 @app.get("/api/copilot/projects/{project_id}/release-cycles/{release}/opt-in-decisions")
@@ -6455,11 +7629,17 @@ async def release_cycle_evidence_pack(
     if not _release_cycle_enabled(project_id):
         raise _release_cycle_not_available()
 
-    from core.release_cycle import get_or_create_cycle
     from core.release_evidence_pack import build_release_evidence_pack
 
-    cycle = await get_or_create_cycle(project_id, release.strip().upper())
-    path = await build_release_evidence_pack(project, cycle, release.strip().upper(), str(OUTPUT_DIR))
+    # VAPT-041: a GET never creates release-cycle state, and the release code is
+    # validated before it is used.
+    release = release.strip().upper()
+    if not re.fullmatch(r"\d{2}[A-D]", release):
+        raise HTTPException(422, "Release must look like 26C.")
+    cycle = await _db.get_release_cycle(project_id, release)
+    if not cycle:
+        raise HTTPException(404, "No release cycle exists for this release yet.")
+    path = await build_release_evidence_pack(project, cycle, release, str(OUTPUT_DIR))
     return FileResponse(
         path, filename=Path(path).name,
         media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
@@ -6490,7 +7670,10 @@ async def _configuration_review_project(project_id: int, current_user: dict) -> 
 
 def _configuration_review_run(project_id: int, body: ConfigurationReviewRequest) -> dict:
     from core import configuration_review as cr
-    dataset = cr.load_project_dataset(project_id)
+    try:
+        dataset = cr.load_project_dataset(project_id)
+    except cr.ReviewError as exc:      # a broken dataset file is a server problem, not a bad request
+        raise HTTPException(500, str(exc))
     try:
         return cr.analyze(dataset, body.reference.strip(), [c.strip() for c in body.compare])
     except cr.ReviewError as exc:
@@ -6511,7 +7694,8 @@ async def configuration_review_overview(project_id: int, current_user: dict = De
     from core import configuration_review as cr
     project = await _configuration_review_project(project_id, current_user)
     try:
-        overview = cr.dataset_overview(cr.load_project_dataset(project["_cr_dataset_id"]))
+        dataset = await asyncio.to_thread(cr.load_project_dataset, project["_cr_dataset_id"])
+        overview = cr.dataset_overview(dataset)
     except cr.ReviewError as exc:
         raise HTTPException(500, str(exc))
     return {"project": {"id": project["id"], "name": project["name"]}, **overview}
@@ -6522,7 +7706,7 @@ async def configuration_review_run(
     project_id: int, body: ConfigurationReviewRequest, current_user: dict = Depends(get_current_user),
 ):
     project = await _configuration_review_project(project_id, current_user)
-    return _configuration_review_run(project["_cr_dataset_id"], body)
+    return await asyncio.to_thread(_configuration_review_run, project["_cr_dataset_id"], body)
 
 
 @app.post("/api/copilot/projects/{project_id}/configuration-review/export")
@@ -6531,12 +7715,12 @@ async def configuration_review_export(
 ):
     from core import configuration_review as cr
     project = await _configuration_review_project(project_id, current_user)
-    review = _configuration_review_run(project["_cr_dataset_id"], body)
+    review = await asyncio.to_thread(_configuration_review_run, project["_cr_dataset_id"], body)
     filename = f"ConfigurationReview_{review['reference']['code']}_{datetime.now().strftime('%Y%m%d')}.xlsx"
     return Response(
-        content=cr.build_report_xlsx(review, project.get("name", "")),
+        content=await asyncio.to_thread(cr.build_report_xlsx, review, project.get("name", "")),
         media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-        headers={"Content-Disposition": f'attachment; filename="{filename}"'},
+        headers={"Content-Disposition": _content_disposition(filename)},
     )
 
 
@@ -6548,7 +7732,10 @@ async def configuration_review_export(
 @app.get("/api/feature-adoption/releases")
 async def feature_adoption_releases(current_user: dict = Depends(get_current_user)):
     from core import feature_adoption as fa
-    return {"releases": fa.list_releases(), "default": fa.default_release()}
+    try:
+        return await asyncio.to_thread(lambda: {"releases": fa.list_releases(), "default": fa.default_release()})
+    except fa.FeatureAdoptionError as exc:
+        raise HTTPException(500, str(exc))
 
 
 @app.get("/api/copilot/projects/{project_id}/feature-adoption")
@@ -6559,9 +7746,13 @@ async def feature_adoption_assessment(
     project = await _db.get_project_for_user(project_id, current_user)
     if not project:
         raise HTTPException(404, "Not found")
-    code = (release or fa.default_release() or "").strip().upper()
+    def _assess():
+        code = (release or fa.default_release() or "").strip().upper()
+        profile = fa.load_project_profile(project_id, project.get("name"))
+        return fa.analyze(code, project.get("modules_scope") or [], profile), fa.list_releases()
+
     try:
-        result = fa.analyze(code, project.get("modules_scope") or [], fa.load_project_profile(project_id, project.get("name")))
+        result, releases = await asyncio.to_thread(_assess)   # JSON reads + assessing every feature
     except fa.InvalidRelease as exc:
         raise HTTPException(422, str(exc))
     except fa.ReleaseNotFound as exc:
@@ -6570,7 +7761,7 @@ async def feature_adoption_assessment(
         raise HTTPException(500, str(exc))
     return {
         "project": {"id": project["id"], "name": project["name"], "modules_scope": project.get("modules_scope") or []},
-        "releases": fa.list_releases(),
+        "releases": releases,
         **result,
     }
 
@@ -6981,6 +8172,30 @@ async def copilot_create_environment_profile(
     return profile
 
 
+def _capability_rank(level) -> int:
+    """'L3' / 3 / '3' -> 3; anything unreadable -> 4 (fail safe to the strictest)."""
+    try:
+        return int(str(level).strip().upper().lstrip("L"))
+    except (TypeError, ValueError):
+        return 4
+
+
+async def _refuse_fscr_profile(project_id: int, profile_id: int) -> None:
+    """VAPT-011: an environment that backs a Fusion (FSCR) connection is approved
+    and taken offline only by a platform administrator on the Setup page
+    (/api/config-platform/.../connections/{env}/approve|disconnect), never through
+    the project owner's environment routes."""
+    from core.config_platform import store as _cfg_store
+    try:
+        has_conn = await asyncio.to_thread(_cfg_store.get_connection, project_id, profile_id)
+    except Exception:
+        logger.exception("fusion connection lookup failed")
+        raise HTTPException(503, "Could not verify this environment. Try again.")
+    if has_conn:
+        raise HTTPException(409, "This environment backs a Fusion connection. A platform administrator "
+                                 "manages its approval on the Setup page.")
+
+
 @app.post("/api/copilot/projects/{project_id}/environments/{profile_id}/approve")
 async def copilot_approve_environment_profile(
     project_id: int,
@@ -6992,6 +8207,20 @@ async def copilot_approve_environment_profile(
     if not project:
         raise HTTPException(404, "Project not found")
     expires_at = (body or {}).get("approval_expires_at")
+    await _refuse_fscr_profile(project_id, profile_id)
+    existing = await _db.get_environment_profile(project_id, profile_id)
+    if not existing:
+        raise HTTPException(404, "Environment profile not found")
+    # VAPT-011: an approval is bounded. A missing expiry is only accepted below
+    # L3 (no live Fusion access); a given expiry must be a future time within 365 days.
+    if expires_at is None:
+        if _capability_rank(existing.get("capability_level")) >= 3:
+            raise HTTPException(422, "approval_expires_at is required for this capability level")
+    else:
+        if isinstance(expires_at, bool) or not isinstance(expires_at, (int, float)):
+            raise HTTPException(422, "approval_expires_at must be a Unix timestamp")
+        if not time.time() < expires_at <= time.time() + 366 * 86400:
+            raise HTTPException(422, "approval_expires_at must be in the future and within 365 days")
     profile = await _db.approve_environment_profile(
         project_id=project_id, profile_id=profile_id,
         approval_owner_id=current_user["id"], approval_expires_at=expires_at,
@@ -7013,6 +8242,7 @@ async def copilot_deactivate_environment_profile(
     project = await _db.get_project(project_id, current_user["id"])
     if not project:
         raise HTTPException(404, "Project not found")
+    await _refuse_fscr_profile(project_id, profile_id)
     profile = await _db.set_environment_profile_active(
         project_id=project_id, profile_id=profile_id, is_active=False, updated_by=current_user["id"],
     )
@@ -7241,7 +8471,8 @@ async def copilot_generate_flow_draft_steps_from_kb(
 
     import core.automation_flow_engine as flow_engine
     from core.flow_kb_draft import generate_flow_steps_from_kb
-    draft = await asyncio.to_thread(generate_flow_steps_from_kb, body.query, body.module)
+    # VAPT-006: scoped to this (owner-verified) project's KB rows + shared rows.
+    draft = await asyncio.to_thread(generate_flow_steps_from_kb, body.query, body.module, project_id)
     if not draft:
         raise HTTPException(404, "No matching KB test case found for that description.")
 
@@ -7506,6 +8737,11 @@ async def copilot_approve_automation_flow_version(
     if not project:
         raise HTTPException(404, "Project not found")
     import core.automation_flow_engine as flow_engine
+    # VAPT-023: the author of a flow version cannot approve it.
+    version = await _db.get_flow_version(project_id, version_id)
+    if (version and version.get("created_by") == current_user["id"]
+            and os.environ.get("STUDIO_ALLOW_SELF_APPROVAL", "false").lower() != "true"):
+        raise HTTPException(409, "You created this version. Someone else must approve it.")
     try:
         return await flow_engine.approve_version(project_id, version_id, current_user["id"])
     except flow_engine.InvalidTransitionError as e:
@@ -7594,7 +8830,7 @@ async def copilot_execute_automation_flow_version(
     job_id = str(uuid.uuid4())
     job = Job(job_id=job_id, job_type=JobType.AUTOMATED_EXECUTION,
               params=_safe_params({"run_id": run_id, "version_id": version_id}), project_id=project_id)
-    _track_job(job, current_user["id"])
+    await _track_job(job, current_user["id"])
     background_tasks.add_task(run_flow_execution_job, job_id, run_id, project_id, version_id,
                                environment, current_user["id"])
 
@@ -7776,7 +9012,7 @@ async def copilot_run_automation_suite(
                   params=_safe_params({"run_id": run_id, "tc_entity_id": definition["tc_entity_id"],
                                         "suite_run_id": suite_run_id}),
                   project_id=project_id)
-        _track_job(job, current_user["id"])
+        await _track_job(job, current_user["id"])
         background_tasks.add_task(run_execution_job, job_id, run_id, project_id, definition["tc_entity_id"],
                                    definition, environment, current_user["id"])
         queued.append({"job_id": job_id, "run_id": run_id, "tc_id": definition["tc_id"]})
@@ -7872,6 +9108,11 @@ async def copilot_create_session(
     current_user: dict = Depends(get_current_user),
 ):
     """Create a new chat session (optionally linked to a project)."""
+    if body.project_id:   # client claim: verify before a session is created carrying it
+        try:
+            await resolve_scope(current_user, body.project_id)
+        except ScopeDeniedError:
+            raise HTTPException(status_code=404, detail="Project not found.")
     session = await _db.create_chat_session(
         user_id=current_user["id"],
         project_id=body.project_id,
@@ -7906,7 +9147,7 @@ async def copilot_delete_session(
 
 # ── Chat (RAG query) endpoint ─────────────────────────────────────────────────
 
-@app.post("/api/copilot/chat")
+@app.post("/api/copilot/chat", dependencies=[_REQUIRE_CREATE_JOB])
 async def copilot_chat(
     body: CopilotChatRequest,
     current_user: dict = Depends(get_current_user),
@@ -7919,6 +9160,17 @@ async def copilot_chat(
     from core.copilot.rag.query_engine import (
         answer_query, DEFAULT_LLM_PROVIDER, DEFAULT_LLM_MODEL,
     )
+
+    # Tenant scope: body.project_id selects the per-project client-document
+    # collection (customer FDDs / config workbooks) that answer_query() reads.
+    # It is a client-supplied claim — verify it against this user's visible
+    # projects first, otherwise any user could read another tenant's uploaded
+    # documents by guessing a project id.
+    if body.project_id:
+        try:
+            await resolve_scope(current_user, body.project_id)
+        except ScopeDeniedError:
+            raise HTTPException(status_code=404, detail="Project not found.")
 
     # Resolve / create session
     session_id = body.session_id
@@ -7963,8 +9215,15 @@ async def copilot_chat(
             session_context=session_context,
         )
     except RuntimeError as exc:
+        from core.cost_tracker import CostLimitError as _CostLimit
+        if isinstance(exc, _CostLimit):
+            raise HTTPException(429, "The platform's daily AI cost limit has been reached. "
+                                     "Try again after it resets at 00:00 UTC.")
+        # Raw provider text can carry key fragments / quota details — log it,
+        # return a fixed message (CLAUDE.md "Errors" rule).
         logger.error("[Copilot] RAG pipeline error: %s", exc)
-        raise HTTPException(500, f"Copilot error: {exc}")
+        raise HTTPException(502, "The Copilot could not reach its language-model provider. "
+                                 "Please try again shortly or contact an administrator.")
 
     # Save assistant's response
     saved_msg = await _db.save_chat_message(
@@ -7992,6 +9251,10 @@ async def copilot_chat(
         "chunks_used":         result.get("chunks_used", 0),
         "latency_ms":          result.get("latency_ms", 0),
         "rag_active":          result.get("rag_active", False),
+        # grounded=False means NO approved source backed this answer (the answer
+        # itself carries a visible banner); grounding_status says why.
+        "grounded":            result.get("grounded", False),
+        "grounding_status":    result.get("grounding_status", "no_sources_found"),
         "role":                role,
         "suggested_questions": result.get("suggested_questions", []),
     }
@@ -8137,7 +9400,7 @@ async def _test_chat_get_working_set(session_id: int) -> list:
     return list(by_key.values())
 
 
-@app.post("/api/test-chat/upload")
+@app.post("/api/test-chat/upload", dependencies=[_REQUIRE_CREATE_JOB])
 async def test_chat_upload(
     file: UploadFile = File(...),
     session_id: Optional[int] = Form(default=None),
@@ -8154,18 +9417,31 @@ async def test_chat_upload(
             422,
             f"Unsupported file type '{ext}'. Allowed: {', '.join(sorted(_TEST_CHAT_ALLOWED_EXT))}",
         )
-    contents = await file.read()
-    size_mb = len(contents) / (1024 * 1024)
-    if size_mb > MAX_FILE_SIZE_MB:
-        raise HTTPException(413, f"File too large ({size_mb:.1f}MB). Maximum allowed: {MAX_FILE_SIZE_MB}MB.")
+    # VAPT-025: stop at the size cap while reading instead of buffering the whole body first.
+    contents = await _read_upload_limited(file, MAX_FILE_SIZE_MB)
     if len(contents) == 0:
         raise HTTPException(422, "File is empty.")
 
+    if session_id:
+        _existing = await _get_session_or_404(session_id, current_user["id"])
+        # VAPT-005 / SEC-044: a stored session's project_id is re-checked on
+        # every reuse — membership may have been revoked since it was created.
+        if _existing.get("project_id"):
+            try:
+                await resolve_scope(current_user, _existing["project_id"])
+            except ScopeDeniedError:
+                raise HTTPException(status_code=404, detail="Project not found.")
+    elif project_id:
+        # VAPT-005: the form's project_id is a client-supplied claim; verify it
+        # exactly as /api/test-chat/message does before a session carries it.
+        try:
+            await resolve_scope(current_user, project_id)
+        except ScopeDeniedError:
+            raise HTTPException(status_code=404, detail="Project not found.")
+
     file_path = await _write_temp_file(file.filename, contents)
 
-    if session_id:
-        await _get_session_or_404(session_id, current_user["id"])
-    else:
+    if not session_id:
         session = await _db.create_chat_session(
             user_id=current_user["id"], project_id=project_id,
             title=file.filename, session_type="test_gen",
@@ -8208,7 +9484,7 @@ async def test_chat_upload(
     }
 
 
-@app.post("/api/test-chat/message")
+@app.post("/api/test-chat/message", dependencies=[_REQUIRE_CREATE_JOB])
 async def test_chat_message(
     body: TestChatMessageRequest,
     current_user: dict = Depends(get_current_user),
@@ -8217,14 +9493,36 @@ async def test_chat_message(
     inventory + history, dispatch to scoped generation / export / a plain
     reply, save and return the assistant's response."""
     if body.session_id:
-        await _get_session_or_404(body.session_id, current_user["id"])
+        session = await _get_session_or_404(body.session_id, current_user["id"])
         session_id = body.session_id
+        # VAPT-005 / SEC-044: re-verify the stored project claim on every
+        # reuse (sessions created before the upload-route check, or after a
+        # membership revocation, must not keep scoping KB reads to it).
+        if session.get("project_id"):
+            try:
+                await resolve_scope(current_user, session["project_id"])
+            except ScopeDeniedError:
+                raise HTTPException(status_code=404, detail="Project not found.")
     else:
+        # G1-1 Step 2 — body.project_id is a client-supplied claim; verify it
+        # against this user's actual DB-recorded project visibility before a
+        # session is ever created carrying it (previously trusted as-is, so
+        # a user could create a session claiming a project_id they cannot
+        # see, and every downstream KB-scoped read in this session would
+        # then be scoped to that unverified project).
+        if body.project_id:
+            try:
+                await resolve_scope(current_user, body.project_id)
+            except ScopeDeniedError:
+                raise HTTPException(status_code=404, detail="Project not found.")
         session = await _db.create_chat_session(
             user_id=current_user["id"], project_id=body.project_id,
             title=body.message[:60], session_type="test_gen",
         )
         session_id = session["id"]
+    # G1-1 Step 1 — scopes KB few-shot grounding below to this session's own
+    # project instead of the whole KB (core/knowledge_base.py's tenant gate).
+    _chat_project_id = session.get("project_id")
 
     await _db.save_chat_message(session_id=session_id, role="user", content=body.message, user_role="user")
 
@@ -8276,6 +9574,7 @@ async def test_chat_message(
                         c, p, m, body.message,
                         test_type=intent.get("test_type"),
                         allowed_providers=_TEST_CHAT_PROVIDERS,
+                        caller_project_id=_chat_project_id,
                     )
                 )
                 tcs = result.get("tcs", [])
@@ -8303,7 +9602,7 @@ async def test_chat_message(
                 from core.chat_test_generator import generate_for_scope
                 result = await _test_chat_generate_with_fallback(
                     lambda c, p, m: generate_for_scope(
-                        c, p, m, inventory, {},
+                        c, p, m, inventory, {"project_id": _chat_project_id},
                         process_id=intent.get("process_id"),
                         fr_ids=intent.get("fr_ids") or None,
                         test_type=intent.get("test_type"),
@@ -8372,7 +9671,7 @@ async def test_chat_export(
     cases have). Word/JSON available via ?format=. Also queues the working
     set for SME review — generated-but-unreviewed chat cases must go through
     the same gate as the batch flow (queue_for_review), never save_direct."""
-    await _get_session_or_404(session_id, current_user["id"])
+    _tc_session = await _get_session_or_404(session_id, current_user["id"])
     working_set = await _test_chat_get_working_set(session_id)
     if not working_set:
         raise HTTPException(400, "No test cases generated in this session yet.")
@@ -8409,7 +9708,8 @@ async def test_chat_export(
     kb = KnowledgeBase()
     stats = {"source": "test_chat", "chunks_attempted": len(working_set), "chunks_failed": 0}
     try:
-        rq = await asyncio.to_thread(kb.queue_for_review, requirements, test_data, params, stats)
+        rq = await asyncio.to_thread(kb.queue_for_review, requirements, test_data, params, stats,
+                                      project_id=_tc_session.get("project_id"))
         logger.info("[TestChat] Session %s: %d cases queued for SME review (%d duplicates skipped)",
                     session_id, rq.get("queued", 0), rq.get("duplicates_skipped", 0))
     except Exception as exc:
@@ -8428,7 +9728,7 @@ async def test_chat_export(
     filename = Path(path).name
     return FileResponse(
         path=path, media_type=media_type, filename=filename,
-        headers={"Content-Disposition": f'attachment; filename="{filename}"'},
+        headers={"Content-Disposition": _content_disposition(filename)},
     )
 
 
@@ -8439,7 +9739,9 @@ async def copilot_message_feedback(
     current_user: dict = Depends(get_current_user),
 ):
     """Submit thumbs-up / thumbs-down feedback on a copilot message."""
-    await _db.update_message_feedback(message_id, body.feedback)
+    if not await _db.update_message_feedback(message_id, body.feedback, user_id=current_user["id"]):
+        # Not found, or the message belongs to someone else's chat session: same answer for both.
+        raise HTTPException(status_code=404, detail="Message not found")
     return {"ok": True}
 
 
@@ -8454,7 +9756,7 @@ async def copilot_list_roles():
 
 # ── Client document upload ────────────────────────────────────────────────────
 
-@app.post("/api/copilot/projects/{project_id}/upload")
+@app.post("/api/copilot/projects/{project_id}/upload", dependencies=[_REQUIRE_CREATE_JOB])
 async def copilot_upload_client_doc(
     project_id: int,
     background_tasks: BackgroundTasks,
@@ -8479,9 +9781,10 @@ async def copilot_upload_client_doc(
     # Save to upload dir
     safe_name = f"cp_{project_id}_{uuid.uuid4().hex[:8]}{suffix}"
     save_path = UPLOAD_DIR / safe_name
-    content   = await file.read()
-    if len(content) > 20 * 1024 * 1024:   # 20 MB hard cap
-        raise HTTPException(413, "File too large (max 20 MB)")
+    # VAPT-025: stop reading at the 20 MB cap; VAPT-007: refuse a .docx/.xlsx
+    # decompression bomb before the background ingester parses it.
+    content   = await _read_upload_limited(file, 20)
+    await _reject_zip_bomb(content)
     async with aiofiles.open(save_path, "wb") as fh:
         await fh.write(content)
 
@@ -8499,17 +9802,16 @@ async def copilot_upload_client_doc(
 def _ingest_client_doc_bg(file_path: str, project_id: int, original_name: str, user_id: int):
     """Background task: parse → chunk → embed → upsert to client collection."""
     import asyncio
-    from core.document_parser import parse_document
+    from core.copilot.ingestion.client_docs import extract_client_doc_text
     from core.copilot.embeddings import chunk_text, embed_texts
     from core.copilot.vector_store import upsert_chunks, COLLECTION_CLIENT, url_hash as make_hash
     import time
 
     col_name = COLLECTION_CLIENT.format(project_id=project_id)
     try:
-        parsed   = parse_document(file_path)
-        raw_text = parsed.get("full_text", "") or "\n".join(
-            str(r) for r in parsed.get("requirements", [])
-        )
+        # (parse_document returns a dataclass with no .get() — the old inline
+        # parsing raised AttributeError on every upload; see client_docs.py)
+        raw_text = extract_client_doc_text(file_path)
         if not raw_text.strip():
             logger.warning("[Copilot] Client doc parse returned empty: %s", original_name)
             return
@@ -8525,7 +9827,7 @@ def _ingest_client_doc_bg(file_path: str, project_id: int, original_name: str, u
                 "embedding": emb,
                 "text":      chunk,
                 "metadata":  {
-                    "url":          file_path,
+                    "url":          "",   # was the server-side upload path, which then surfaced in citations
                     "url_hash":     file_hash,
                     "title":        original_name[:200],
                     "source_type":  "client_doc",
@@ -8569,7 +9871,7 @@ async def copilot_admin_stats(current_user: dict = Depends(get_current_user)):
 @app.post("/api/copilot/admin/ingest/trigger")
 async def copilot_admin_trigger_ingestion(
     run_type: str = "full",
-    current_user: dict = Depends(require_permission(Permission.MANAGE_INGESTION)),
+    current_user: dict = Depends(require_super_admin()),  # VAPT-012: platform-global, not a tenant (org_admin) action
 ):
     """
     Manually trigger YouTube + Oracle docs ingestion.
@@ -8594,7 +9896,7 @@ async def copilot_admin_trigger_ingestion(
 async def copilot_ingest_product_docs(
     pillar: str = "",
     guide: str = "",
-    current_user: dict = Depends(require_permission(Permission.MANAGE_INGESTION)),
+    current_user: dict = Depends(require_super_admin()),  # VAPT-012: platform-global, not a tenant (org_admin) action
 ):
     """
     Trigger Oracle product documentation ingestion in the background.
@@ -8655,7 +9957,7 @@ async def copilot_admin_ingest_status(current_user: dict = Depends(get_current_u
 @app.get("/api/copilot/admin/ingest/logs")
 async def copilot_admin_ingest_logs(
     limit: int = 20,
-    current_user: dict = Depends(require_permission(Permission.MANAGE_INGESTION)),
+    current_user: dict = Depends(require_super_admin()),  # VAPT-012: platform-global, not a tenant (org_admin) action
 ):
     """Return recent ingestion run logs."""
     return await _db.get_ingestion_logs(limit=min(limit, 100))
@@ -8665,7 +9967,7 @@ async def copilot_admin_ingest_logs(
 async def release_ingestion_trigger(
     oracle_release: str = Form(default="26B"),
     force: bool = Form(default=False),
-    current_user: dict = Depends(require_permission(Permission.MANAGE_INGESTION)),
+    current_user: dict = Depends(require_super_admin()),  # VAPT-012: platform-global, not a tenant (org_admin) action
 ):
     """
     Trigger background ingestion of Oracle Cloud Readiness pages for a release.
@@ -8789,7 +10091,7 @@ async def copilot_admin_sources(
     limit: int = 100,
     module: Optional[str] = None,
     status: Optional[str] = None,
-    current_user: dict = Depends(require_permission(Permission.MANAGE_INGESTION)),
+    current_user: dict = Depends(require_super_admin()),  # VAPT-012: platform-global, not a tenant (org_admin) action
 ):
     """List ingested knowledge sources with optional filters."""
     return await _db.get_knowledge_sources(limit=min(limit, 500), module=module, status=status)
@@ -8819,17 +10121,38 @@ async def get_audit_trail(
     limit: int = 100,
     current_user: dict = Depends(get_current_user),
 ):
-    """Query the immutable audit log (org_admin or super_admin only)."""
+    """Query the immutable audit log (org_admin or super_admin only).
+
+    G1-1 Step 2: previously any org_admin could read the ENTIRE platform's
+    audit log across every tenant/org (no project/org filter was ever
+    applied here, despite audit_log rows carrying project_id). Fixed by
+    scoping non-privileged callers to their DB-recorded visible projects
+    (core.scope_context.visible_project_ids — the same org-visibility rule
+    get_project_for_user/get_visible_projects already enforce elsewhere),
+    never a caller-supplied project filter. Privileged users (the super_admin
+    role) keep the unrestricted platform-wide view.
+
+    Known, accepted narrowing: a non-privileged org_admin now sees ONLY
+    project-scoped rows (project_id in their visible set) — platform-level
+    events with no project_id (e.g. login/logout) are no longer returned to
+    them, since audit_log has no org_id column to filter those by instead.
+    Fail-closed is preferred over leaking another org's platform events."""
     from core.rbac import require_permission, Permission, has_permission
     from core.audit import get_audit_log
 
     if not has_permission(current_user, Permission.VIEW_AUDIT):
         raise HTTPException(status_code=403, detail="Insufficient permissions — VIEW_AUDIT required")
 
+    project_ids = await visible_project_ids(current_user)  # None = unrestricted (privileged)
     entries = await get_audit_log(
+        project_ids=project_ids,
         event_type=event_type or None,
         limit=min(limit, 500),
     )
+    # PRIV-022: rows carry the actor's id only; the email is resolved here, at
+    # read time, for accounts this viewer may see.
+    from core.audit import attach_actor_emails
+    entries = await attach_actor_emails(entries, current_user)
     return {"entries": entries, "count": len(entries)}
 
 
@@ -8848,7 +10171,8 @@ async def get_kb_quarantine(
     from core.kb_quarantine_inspection import list_quarantined_test_cases
     from core.audit import audit_log, AuditEvent
 
-    result = await asyncio.to_thread(list_quarantined_test_cases, module or None, page, page_size)
+    result = await asyncio.to_thread(list_quarantined_test_cases, module or None, page, page_size,
+                                     await visible_project_ids(current_user))
     try:
         audit_log(AuditEvent.KB_ELIGIBILITY_QUARANTINE_VIEWED,
                    user_id=current_user.get("id", 0), project_id="",
@@ -8864,7 +10188,7 @@ async def get_kb_design_references_admin(
     module: str = "",
     page: int = 1,
     page_size: int = 25,
-    current_user: dict = Depends(require_permission(Permission.MANAGE_INGESTION)),
+    current_user: dict = Depends(require_super_admin()),  # VAPT-012: platform-global, not a tenant (org_admin) action
 ):
     """Dedicated, read-only admin view for the OTM 500-Case Source-Grounded
     Design Library (and any future design-reference source) — deliberately
@@ -8923,7 +10247,7 @@ async def get_kb_design_references_search(
 
 @app.post("/api/admin/otm-scenario-library/register")
 async def register_otm_scenario_library(
-    current_user: dict = Depends(require_permission(Permission.MANAGE_INGESTION)),
+    current_user: dict = Depends(require_super_admin()),  # VAPT-012: platform-global, not a tenant (org_admin) action
 ):
     """Idempotent, concurrency-safe registration of the frozen 28-scenario
     OTM Scenario Library content baseline (core/otm_scenario_library.py). Admin-
@@ -8945,7 +10269,7 @@ async def register_otm_scenario_library(
 async def inspect_otm_scenario_library_dependents(
     collection_key: str,
     content_hash: str,
-    current_user: dict = Depends(require_permission(Permission.MANAGE_INGESTION)),
+    current_user: dict = Depends(require_super_admin()),  # VAPT-012: platform-global, not a tenant (org_admin) action
 ):
     """Read-only: what a rollback of this exact generation would remove.
     Call before /rollback so the admin reviews the blast radius first."""
@@ -8965,7 +10289,7 @@ class OtmScenarioLibraryRollbackRequest(BaseModel):
 @app.post("/api/admin/otm-scenario-library/rollback")
 async def rollback_otm_scenario_library(
     body: OtmScenarioLibraryRollbackRequest,
-    current_user: dict = Depends(require_permission(Permission.MANAGE_INGESTION)),
+    current_user: dict = Depends(require_super_admin()),  # VAPT-012: platform-global, not a tenant (org_admin) action
 ):
     """Controlled, admin-only, confirmed rollback of one EXACT
     (collection_key, content_hash) generation — never a casual frontend
@@ -9035,7 +10359,7 @@ async def get_integration_status(
         raise HTTPException(404, "Project not found")
 
     from core.integration_status import get_integration_status_dashboard
-    return get_integration_status_dashboard(str(project_id))
+    return await asyncio.to_thread(get_integration_status_dashboard, str(project_id))
 
 
 @app.post("/api/copilot/projects/{project_id}/integration-status/{integration_id}/defect")
@@ -9064,7 +10388,7 @@ async def create_integration_defect(
     from core.integration_defects import create_defect
     record = await asyncio.to_thread(
         create_defect, integration_id, row["name"], row.get("failure_reason", ""),
-        current_user.get("email", ""),
+        current_user.get("email", ""), str(project_id),
     )
     return record
 
@@ -9320,7 +10644,11 @@ async def get_kb_eligibility_audit(
     from core.audit import get_audit_log
 
     resource_id = kb_entry_id or run_id or None
-    entries = await get_audit_log(resource_id=resource_id, limit=min(limit, 500))
+    # Tenant scope: org_admin is a tenant-level role — only audit rows of the
+    # caller's visible projects (None = platform admin, unrestricted), the same
+    # rule GET /api/audit applies.
+    entries = await get_audit_log(resource_id=resource_id, limit=min(limit, 500),
+                                  project_ids=await visible_project_ids(current_user))
     entries = [e for e in entries if str(e.get("event", "")).startswith("kb_eligibility")]
     return {"entries": entries, "count": len(entries)}
 
@@ -9378,7 +10706,20 @@ async def get_telemetry_dashboard(
 ):
     """Return structured telemetry: cost, latency, quality, error rate."""
     from core.telemetry import Telemetry
-    return await Telemetry().get_dashboard(days=min(days, 90), project_id=project_id)
+    project_id = project_id.strip()
+    if project_id:
+        # A caller-supplied project filter is a claim, not a fact: another tenant's
+        # per-project cost and latency must not be readable by guessing its id.
+        try:
+            await resolve_scope(current_user, project_id)
+        except ScopeDeniedError:
+            raise HTTPException(status_code=404, detail="Project not found.")
+    elif not is_privileged_user(current_user):
+        # With no project_id this is the platform-wide aggregate across every
+        # tenant's cost/latency/error data - that's a platform-admin view, not
+        # something any signed-in user should see by omitting the filter.
+        raise HTTPException(status_code=403, detail="Platform-wide telemetry requires a project_id or admin access.")
+    return await Telemetry().get_dashboard(days=max(1, min(days, 90)), project_id=project_id)
 
 
 @app.get("/api/prompts")
@@ -9409,10 +10750,16 @@ async def create_prompt_version(
     from core.audit import audit_log, AuditEvent
     from core.prompt_store import PromptStore
 
-    if not has_permission(current_user, Permission.MANAGE_PLUGINS):
-        raise HTTPException(status_code=403, detail="project_admin or higher required")
+    # Prompts are PLATFORM assets shared by every tenant (e.g. the scenario builder's
+    # system prompt), so changing them is a platform-administrator action - a
+    # tenant's project_admin could otherwise rewrite what every other tenant's
+    # generations are told to do.
+    # VAPT-004: super_admin role only.
+    if not is_super_admin(current_user):
+        raise HTTPException(status_code=403, detail="This action is restricted to super administrators.")
 
-    template = body.get("template", "").strip()
+    template = body.get("template", "")
+    template = template.strip() if isinstance(template, str) else ""
     if not template:
         raise HTTPException(status_code=400, detail="template is required")
 
@@ -9434,8 +10781,8 @@ async def activate_prompt_version(
     from core.audit import audit_log, AuditEvent
     from core.prompt_store import PromptStore
 
-    if not has_permission(current_user, Permission.MANAGE_PLUGINS):
-        raise HTTPException(status_code=403, detail="project_admin or higher required")
+    if not is_super_admin(current_user):  # platform-wide asset, see create_prompt_version
+        raise HTTPException(status_code=403, detail="This action is restricted to super administrators.")
 
     ok = PromptStore().activate(name, version_id)
     if not ok:
@@ -9449,14 +10796,17 @@ async def activate_prompt_version(
 async def rollback_prompt(name: str, current_user: dict = Depends(get_current_user)):
     """Rollback a named prompt to its previous active version."""
     from core.rbac import has_permission, Permission
+    from core.audit import audit_log, AuditEvent
     from core.prompt_store import PromptStore
 
-    if not has_permission(current_user, Permission.MANAGE_PLUGINS):
-        raise HTTPException(status_code=403, detail="project_admin or higher required")
+    if not is_super_admin(current_user):  # platform-wide asset, see create_prompt_version
+        raise HTTPException(status_code=403, detail="This action is restricted to super administrators.")
 
     ok = PromptStore().rollback(name)
     if not ok:
         raise HTTPException(status_code=400, detail="No previous version to roll back to")
+    audit_log(AuditEvent.PROMPT_ACTIVATE, user_id=current_user["id"], resource_id=name,
+              metadata={"action": "rollback"})
     return {"name": name, "status": "rolled_back"}
 
 
@@ -9465,18 +10815,18 @@ async def get_model_recommendations(
     task_type: str = "test_generation",
     current_user: dict = Depends(get_current_user),
 ):
-    """Return top-3 model recommendations for a task type based on user's saved keys."""
+    """Return top-3 model recommendations for a task type based on the admin-configured platform keys."""
     from core.model_router import ModelRouter, TaskType
-    from core.database import get_api_keys_for_user, decrypt_api_key
+    from core.database import get_platform_api_keys
 
     try:
         tt = TaskType(task_type)
     except ValueError:
         raise HTTPException(status_code=400, detail=f"Unknown task_type '{task_type}'")
 
-    saved_keys = await get_api_keys_for_user(current_user["id"])
+    platform_keys = await get_platform_api_keys()
     router = ModelRouter()
-    recs = router.get_recommendations(tt, saved_keys, top_n=5)
+    recs = router.get_recommendations(tt, platform_keys, top_n=5)
     return {"task_type": task_type, "recommendations": recs}
 
 
@@ -9554,8 +10904,8 @@ async def execute_plugin(
 # ── Phase 1: Knowledge Graph routes ──────────────────────────────────────────
 
 async def _kg_visible_project_ids(current_user: dict) -> Optional[list]:
-    """None = full graph (admins and the demo accounts, see
-    core/rbac.py::is_privileged_user). Otherwise the ids of the projects this
+    """None = full graph (the super_admin role only, see
+    core/rbac.py::is_privileged_user — the demo accounts get a scoped graph). Otherwise the ids of the projects this
     user can see — the KG routes then return only that tenant's knowledge plus
     shared Oracle reference entities, never another tenant's test cases."""
     if is_privileged_user(current_user):
@@ -9574,7 +10924,7 @@ async def _kg_for_user(current_user: dict, project_id: str = ""):
 @app.get("/api/knowledge-graph/stats")
 async def kg_stats(current_user: dict = Depends(get_current_user)):
     """Graph entity and edge counts by type, plus AI-intelligence indicators."""
-    stats = (await _kg_for_user(current_user)).get_stats()
+    stats = await asyncio.to_thread((await _kg_for_user(current_user)).get_stats)   # ~10 queries: off the event loop
     # Attach live semantic-index status
     try:
         from core.tc_semantic_index import get_index_stats
@@ -9612,8 +10962,8 @@ async def kg_entities(
     # When ai_only, over-fetch then filter to AI-based test cases
     fetch_limit = limit if not ai_only else max(limit, 3000)
     kg = await _kg_for_user(current_user, project_id)
-    entities = kg.find_entities(et, name_contains=name, limit=fetch_limit,
-                                pillar=pillar, project_id=project_id)
+    entities = await asyncio.to_thread(kg.find_entities, et, name_contains=name, limit=fetch_limit,
+                                       pillar=pillar, project_id=project_id)
     if ai_only:
         from core.tc_semantic_index import is_ai_based
         entities = [e for e in entities if is_ai_based(e.get("name", ""))][:limit]
@@ -9623,7 +10973,7 @@ async def kg_entities(
 @app.get("/api/knowledge-graph/coverage")
 async def kg_coverage(current_user: dict = Depends(get_current_user)):
     """Module-level test case coverage — powers the coverage heatmap."""
-    return (await _kg_for_user(current_user)).get_module_coverage()
+    return await asyncio.to_thread((await _kg_for_user(current_user)).get_module_coverage)
 
 
 @app.get("/api/knowledge-graph/modules/{module_name}/test-cases/download")
@@ -9643,29 +10993,34 @@ async def kg_module_tc_download(
     #           (2) test_steps/ generated files (Oracle Fusion 26B templates)
     steps_lookup: dict = {}
 
-    # Source 1: test_generation KB files (hand-crafted with full detail)
-    kb_dir = _Path(__file__).parent / "knowledge_base" / "test_generation"
-    if kb_dir.exists():
-        for kf in kb_dir.glob("*.json"):
-            try:
-                kb = _json.loads(kf.read_text())
-                for tc in kb.get("test_cases", []):
-                    if not isinstance(tc, dict) or not tc:
-                        continue
-                    name = tc.get("tc_name") or tc.get("name") or tc.get("summary") or ""
-                    if not name or name in steps_lookup:
-                        continue
-                    steps_lookup[name] = {
-                        "steps": tc.get("steps", []),
-                        "preconditions": tc.get("preconditions", []),
-                        "expected_outcome": tc.get("expected_final_outcome", ""),
-                        "test_data": tc.get("test_data", ""),
-                        "tc_id": tc.get("tc_id", ""),
-                        "sub_module": tc.get("sub_module", ""),
-                        "_source": "test_generation_kb",
-                    }
-            except Exception:
-                continue
+    # Source 1: test_generation KB files (hand-crafted with full detail).
+    # Tenant scope: steps are joined to the KG rows below by test-case NAME, and
+    # this used to read EVERY tenant's KB entries — so one tenant's download was
+    # enriched with another tenant's steps and test data for any same-named
+    # case. Non-admin callers now only draw on entries they may read (platform
+    # admins keep the full set).
+    _steps_scope = await _kg_visible_project_ids(current_user)
+    # (not the module-level `kb`: this function rebinds that name further down)
+    for kb_entry in await asyncio.to_thread(
+            lambda: list(KnowledgeBase().iter_entries("test_generation", _steps_scope))):
+        try:
+            for tc in kb_entry.get("test_cases", []):
+                if not isinstance(tc, dict) or not tc:
+                    continue
+                name = tc.get("tc_name") or tc.get("name") or tc.get("summary") or ""
+                if not name or name in steps_lookup:
+                    continue
+                steps_lookup[name] = {
+                    "steps": tc.get("steps", []),
+                    "preconditions": tc.get("preconditions", []),
+                    "expected_outcome": tc.get("expected_final_outcome", ""),
+                    "test_data": tc.get("test_data", ""),
+                    "tc_id": tc.get("tc_id", ""),
+                    "sub_module": tc.get("sub_module", ""),
+                    "_source": "test_generation_kb",
+                }
+        except Exception:
+            continue
 
     # Source 2: generated test_steps/ files (Oracle Fusion 26B — covers all 2,603 remaining TCs)
     gen_dir = _Path(__file__).parent / "knowledge_base" / "test_steps"
@@ -9793,11 +11148,12 @@ async def kg_module_tc_download(
     if fmt == "json":
         return _JR(content={"module": module_name, "test_cases": records, "total": len(records)})
 
+    from core.excel_safety import neutralize_row
     if fmt == "csv":
         buf = io.StringIO()
         writer = csv.DictWriter(buf, fieldnames=COLS)
         writer.writeheader()
-        writer.writerows(records)
+        writer.writerows(neutralize_row(r) for r in records)  # VAPT-015: no live formulas in the CSV
         buf.seek(0)
         return StreamingResponse(
             iter([buf.getvalue()]),
@@ -9815,7 +11171,7 @@ async def kg_module_tc_download(
         buf = io.StringIO()
         writer = csv.DictWriter(buf, fieldnames=COLS)
         writer.writeheader()
-        writer.writerows(records)
+        writer.writerows(neutralize_row(r) for r in records)  # VAPT-015: no live formulas in the CSV
         buf.seek(0)
         return StreamingResponse(iter([buf.getvalue()]), media_type="text/csv",
                                  headers={"Content-Disposition": f'attachment; filename="{safe_name}_test_cases.csv"'})
@@ -9980,6 +11336,7 @@ async def kg_module_tc_download(
 
     # ── write bytes ──────────────────────────────────────────────────────────
     buf_b = io.BytesIO()
+    harden_workbook(wb)
     wb.save(buf_b)
     buf_b.seek(0)
     return StreamingResponse(
@@ -9996,12 +11353,13 @@ async def kg_impact(
     current_user: dict = Depends(get_current_user),
 ):
     """Return test cases at risk from changes in a given release and module."""
-    return (await _kg_for_user(current_user)).impact_propagation(release=release, module_name=module)
+    return await asyncio.to_thread((await _kg_for_user(current_user)).impact_propagation,
+                                   release=release, module_name=module)
 
 
 # ── Phase 1: Evaluation Engine routes ─────────────────────────────────────────
 
-@app.post("/api/evaluation/score")
+@app.post("/api/evaluation/score", dependencies=[_REQUIRE_CREATE_JOB])
 async def evaluate_output(
     body: dict,
     current_user: dict = Depends(get_current_user),
@@ -10041,7 +11399,7 @@ async def kg_entity_types(current_user: dict = Depends(get_current_user)):
 async def intelligence_releases(current_user: dict = Depends(get_current_user)):
     """Ordered list of Oracle releases found in the Knowledge Graph."""
     from core.oracle_intelligence import OracleReleaseIntelligence
-    return OracleReleaseIntelligence().get_release_timeline()
+    return OracleReleaseIntelligence(visible_project_ids=await visible_project_ids(current_user)).get_release_timeline()
 
 
 @app.get("/api/intelligence/compare")
@@ -10055,7 +11413,14 @@ async def intelligence_compare(
     Returns per-module changes, new AI agents, deprecations, breaking changes.
     """
     from core.oracle_intelligence import OracleReleaseIntelligence
-    delta = OracleReleaseIntelligence().compare_releases(from_release, to_release)
+    # VAPT-006: only the caller's visible projects' impact-analysis KB entries
+    # and tagged test cases (None = privileged, unrestricted — _kg_for_user rule).
+    _visible = await visible_project_ids(current_user)
+    try:
+        delta = await asyncio.to_thread(
+            OracleReleaseIntelligence(visible_project_ids=_visible).compare_releases, from_release, to_release)
+    except ValueError as exc:  # malformed release code (VAPT-034)
+        raise HTTPException(status_code=422, detail=str(exc))
     return delta.to_dict()
 
 
@@ -10071,7 +11436,12 @@ async def intelligence_download(
     from fastapi.responses import StreamingResponse, JSONResponse as _JR
     from core.oracle_intelligence import OracleReleaseIntelligence
 
-    delta = OracleReleaseIntelligence().compare_releases(from_release, to_release)
+    _visible = await visible_project_ids(current_user)   # VAPT-006, as /api/intelligence/compare
+    try:
+        delta = await asyncio.to_thread(
+            OracleReleaseIntelligence(visible_project_ids=_visible).compare_releases, from_release, to_release)
+    except ValueError as exc:  # malformed release code (VAPT-034)
+        raise HTTPException(status_code=422, detail=str(exc))
     data  = delta.to_dict()
 
     if fmt == "json":
@@ -10238,13 +11608,14 @@ async def intelligence_download(
 
     # ── Write bytes ────────────────────────────────────────────────────────────
     buf = io.BytesIO()
+    harden_workbook(wb)
     wb.save(buf)
     buf.seek(0)
     fname = f"Oracle_Release_Intelligence_{from_release}_to_{to_release}.xlsx"
     return StreamingResponse(
         iter([buf.getvalue()]),
         media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-        headers={"Content-Disposition": f'attachment; filename="{fname}"'},
+        headers={"Content-Disposition": _content_disposition(fname)},
     )
 
 
@@ -10261,7 +11632,13 @@ async def intelligence_complexity(
     """
     from core.oracle_intelligence import OracleReleaseIntelligence
     active = [m.strip() for m in modules.split(",") if m.strip()] if modules else []
-    return OracleReleaseIntelligence().score_upgrade_complexity(from_release, to_release, active)
+    _visible = await visible_project_ids(current_user)   # VAPT-006, as /api/intelligence/compare
+    try:
+        return await asyncio.to_thread(
+            OracleReleaseIntelligence(visible_project_ids=_visible).score_upgrade_complexity,
+            from_release, to_release, active)
+    except ValueError as exc:  # malformed release code (VAPT-034)
+        raise HTTPException(status_code=422, detail=str(exc))
 
 
 # ── Phase 2: Release Readiness Score routes ───────────────────────────────────
@@ -10285,7 +11662,10 @@ async def readiness_for_job(
             result_raw = {}
 
     release = job.get("oracle_release", "")
-    report = compute_readiness_score(result_raw, project_id="", release=release)
+    # Coverage is read from a graph limited to what this user may see (it used to be the whole graph).
+    kg = await _kg_for_user(current_user, str(job.get("project_id") or ""))
+    report = await asyncio.to_thread(compute_readiness_score, result_raw, project_id=str(job.get("project_id") or ""),
+                                     release=release, kg=kg)
     return report.to_dict()
 
 
@@ -10299,10 +11679,16 @@ async def readiness_evaluate(
     Body: {impact_result: {...}, release: "26B", project_id: ""}
     """
     from core.readiness_engine import compute_readiness_score
-    report = compute_readiness_score(
+    project_id = str(body.get("project_id") or "")
+    # A client-supplied project id must be one the caller can see, and coverage is read from a graph
+    # scoped to the caller (404 for a project that is not theirs).
+    kg = await _kg_for_user(current_user, project_id)
+    report = await asyncio.to_thread(
+        compute_readiness_score,
         body.get("impact_result", {}),
-        project_id=body.get("project_id", ""),
+        project_id=project_id,
         release=body.get("release", ""),
+        kg=kg,
     )
     return report.to_dict()
 
@@ -10402,9 +11788,11 @@ async def regression_for_job(
     from core.regression_predictor import RegressionPredictor
 
     loaded = await _load_authorized_completed_impact_job(job_id, current_user)
-    return RegressionPredictor().predict(
+    # KG traversal is a burst of synchronous SQLite queries per impacted module —
+    # keep it off the event loop.
+    return await asyncio.to_thread(lambda: RegressionPredictor().predict(
         loaded["analysis"], project_id=str(loaded["job_row"]["project_id"]), top_n=top_n,
-    )
+    ))
 
 
 class RegressionPredictRequest(BaseModel):
@@ -10446,9 +11834,9 @@ async def regression_predict(
     if not project:
         raise HTTPException(status_code=404, detail="Project not found.")
 
-    return RegressionPredictor().predict(
+    return await asyncio.to_thread(lambda: RegressionPredictor().predict(
         body.impact_result, project_id=str(body.project_id), top_n=body.top_n,
-    )
+    ))
 
 
 # ── Wave 3 Packet 1G: Human-reviewed impact-job -> regression-suite path ────
@@ -10642,7 +12030,7 @@ async def scenario_types(current_user: dict = Depends(get_current_user)):
     }
 
 
-@app.post("/api/scenarios/build")
+@app.post("/api/scenarios/build", dependencies=[_REQUIRE_CREATE_JOB])
 async def build_scenario(
     body: dict,
     current_user: dict = Depends(get_current_user),
@@ -10680,18 +12068,35 @@ async def build_scenario(
         except Exception:
             pass
 
-    scenario = builder.build(
-        scenario_type=body.get("scenario_type", "P2P"),
-        modules=body.get("modules"),
-        release=body.get("release", ""),
-        project_id=body.get("project_id", ""),
-        user_id=current_user.get("id", 0),
-        call_ai=call_ai,
-        client=client,
-        provider=provider,
-        api_key=api_key,
-        model=model,
-    )
+    # body.project_id is a client claim that selects whose test cases and KB
+    # entries the scenario is built from — verify it against this user's
+    # visible projects before anything is read or written under it.
+    _scenario_project = body.get("project_id") or ""
+    if _scenario_project:
+        try:
+            await resolve_scope(current_user, _scenario_project)
+        except ScopeDeniedError:
+            raise HTTPException(status_code=404, detail="Project not found.")
+        _scenario_project = str(_scenario_project)
+
+    # builder.build() does synchronous KG/KB I/O and (optionally) LLM calls —
+    # run it off the event loop instead of stalling every other request.
+    try:
+        scenario = await asyncio.to_thread(
+            builder.build,
+            scenario_type=body.get("scenario_type", "P2P"),
+            modules=body.get("modules"),
+            release=body.get("release", ""),
+            project_id=_scenario_project,
+            user_id=current_user.get("id", 0),
+            call_ai=call_ai,
+            client=client,
+            provider=provider,
+            api_key=api_key,
+            model=model,
+        )
+    except ValueError as exc:    # unknown scenario type
+        raise HTTPException(status_code=422, detail=str(exc))
     return scenario.to_dict()
 
 
@@ -10878,13 +12283,14 @@ async def download_e2e_flow(
 
     # ── Write bytes ────────────────────────────────────────────────────────────
     buf = io.BytesIO()
+    harden_workbook(wb)
     wb.save(buf)
     buf.seek(0)
     fname = f"Oracle_26B_{scenario_type.upper()}_{flow['name'].replace(' ','_')}_E2E_Flow.xlsx"
     return StreamingResponse(
         iter([buf.getvalue()]),
         media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-        headers={"Content-Disposition": f'attachment; filename="{fname}"'},
+        headers={"Content-Disposition": _content_disposition(fname)},
     )
 
 
@@ -11017,6 +12423,7 @@ async def scenario_coverage_analysis(
                 scenario, limit=20,
                 module=module_filter if module_filter else None,
                 min_similarity=SEM_FLOOR,
+                caller_project_id=visible,
             )
             scored = [{
                 "tc_name":  r["tc_name"],
@@ -11161,7 +12568,7 @@ async def scenario_coverage_analysis(
         c3.fill = _Fill(fill_type="solid", fgColor=AMB if r["status"]=="partial" else REDl)
         c3.border = bdr
 
-    buf = _io.BytesIO(); wb.save(buf); buf.seek(0)
+    harden_workbook(wb); buf = _io.BytesIO(); wb.save(buf); buf.seek(0)
     return _SR(
         iter([buf.getvalue()]),
         media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
@@ -11187,8 +12594,12 @@ async def kb_review_queue(
     from core.knowledge_base import KnowledgeBase
     if not has_permission(current_user, Permission.APPROVE_KB):
         raise HTTPException(status_code=403, detail="Insufficient permissions to view review queue")
-    return KnowledgeBase().get_review_queue(project_id=project_id, role=current_user.get("role", ""),
-                                            include_cases=include_cases)
+    # Tenant scope: a non-admin reviewer sees only their own projects' entries
+    # (None = platform admin, unrestricted). Previously omitting project_id
+    # returned EVERY tenant's pending entries, full test cases included.
+    return await asyncio.to_thread(
+        KnowledgeBase().get_review_queue, project_id=project_id, role=current_user.get("role", ""),
+        include_cases=include_cases, scope_project_ids=await visible_project_ids(current_user))
 
 
 @app.post("/api/kb/{kb_id}/approve")
@@ -11639,7 +13050,7 @@ async def coverage_heatmap(
     Merges KG data with the canonical 51-module list.
     """
     kg = await _kg_for_user(current_user, project_id)
-    kg_coverage = {m["name"]: m for m in kg.get_module_coverage(project_id)}
+    kg_coverage = {m["name"]: m for m in await asyncio.to_thread(kg.get_module_coverage, project_id)}
 
     # Load canonical module list from oracle_modules.json
     # The file may be a list [{name, pillar, ...}] or a dict {pillar_name: {...}, ...}
@@ -11779,7 +13190,14 @@ async def run_taxonomy_gap_job(job_id: str, mode: str, l0: str, count: int, para
                 "detected_module": l0, "detected_release": "AUTO", "mode": mode,
             }
             try:
-                rq = await asyncio.to_thread(kb.queue_for_review, requirements, test_data, params, job.stats)
+                # G1-1 Step 1 known gap: this job (L3 taxonomy-gap closer) has
+                # no project context anywhere in its call chain today —
+                # project_id is always None here, so entries land scoped to
+                # "project" with no project_id (fail-closed: invisible to
+                # every project-scoped caller until a later step gives this
+                # flow real project context, never silently global).
+                rq = await asyncio.to_thread(kb.queue_for_review, requirements, test_data, params, job.stats,
+                                              project_id=params.get("project_id"))
                 if rq.get("queued"):
                     job.stats["review_queued"] = rq["queued"]
                     job.stats["duplicates_skipped"] = rq.get("duplicates_skipped", 0)
@@ -11799,7 +13217,7 @@ async def run_taxonomy_gap_job(job_id: str, mode: str, l0: str, count: int, para
     await _run_enterprise_cascade(job_id, _runner, providers, user_id, label="TaxonomyGap")
 
 
-@app.post("/api/taxonomy/coverage/close-gaps")
+@app.post("/api/taxonomy/coverage/close-gaps", dependencies=[_REQUIRE_CREATE_JOB])
 async def taxonomy_coverage_close_gaps(
     background_tasks: BackgroundTasks,
     body: dict = {},
@@ -11832,7 +13250,7 @@ async def taxonomy_coverage_close_gaps(
         "user_id": current_user["id"], "enterprise": True,
     }
     job = Job(job_id=job_id, job_type=JobType.TEST_GENERATION, params=_safe_params(params))
-    _track_job(job, current_user["id"])
+    await _track_job(job, current_user["id"])
 
     background_tasks.add_task(run_taxonomy_gap_job, job_id, mode, l0, count, params, current_user["id"])
 
@@ -11842,48 +13260,21 @@ async def taxonomy_coverage_close_gaps(
 
 # ── Phase 3: Batch Document Processing ───────────────────────────────────────
 
+# VAPT-025 (2026-11-10): the old ``POST /api/batch/upload`` (BatchProcessor
+# multipart intake) was removed. Nothing in static/ or tests/ called it, it read
+# every part fully into memory with no type allow-list, per-file cap, zip-bomb
+# check or project verification, and core/batch_processor.py never ran the
+# batches it created. ``POST /batch/upload`` is the supported batch route.
+#
+# 2026-11-13: the path now answers a fixed 501 instead of 404/405, so a caller
+# of the retired API gets a clear answer. It declares no body parameters (the
+# upload is never parsed) and creates no batch record; BATCH_STORE is therefore
+# never populated and the status route below answers 404 for every id.
+
+
 @app.post("/api/batch/upload")
-async def batch_upload(
-    request: Request,
-    job_type: str = "test_generation",
-    current_user: dict = Depends(get_current_user),
-):
-    """
-    Accept multiple documents for batch processing.
-    Files can be sent as multipart form data (up to 20 files).
-    Returns batch_id for status polling.
-    """
-    from core.batch_processor import BatchProcessor
-
-    form   = await request.form()
-    files  = []
-    params = {}
-
-    for key, value in form.items():
-        if hasattr(value, "filename"):          # UploadFile
-            content = await value.read()
-            files.append({"filename": value.filename, "content_bytes": content})
-        else:
-            params[key] = value
-
-    if not files:
-        raise HTTPException(status_code=400, detail="No files provided")
-    if len(files) > 20:
-        raise HTTPException(status_code=400, detail="Maximum 20 files per batch")
-
-    params["user_id"]  = current_user["id"]
-    params["provider"] = params.get("provider", "")
-    params["api_key"]  = params.get("api_key", "")
-
-    processor = BatchProcessor()
-    batch_id  = processor.create_batch(
-        files=files,
-        job_type=job_type,
-        params=params,
-        user_id=current_user["id"],
-        project_id=params.get("project_id", ""),
-    )
-    return {"batch_id": batch_id, "file_count": len(files), "job_type": job_type}
+async def api_batch_upload_unavailable(current_user: dict = Depends(get_current_user)):
+    raise HTTPException(status_code=501, detail="Batch processing is not available.")
 
 
 @app.get("/api/batch/{batch_id}/status")
@@ -11892,7 +13283,11 @@ async def batch_status(
     current_user: dict = Depends(get_current_user),
 ):
     """Poll batch processing status and per-job results."""
-    from core.batch_processor import BatchProcessor
+    from core.batch_processor import BATCH_STORE, BatchProcessor
+    batch = BATCH_STORE.get(batch_id)
+    if batch is not None and not is_privileged_user(current_user) and batch.user_id != current_user["id"]:
+        # Same answer as an unknown id: never confirm that someone else's batch exists.
+        raise HTTPException(status_code=404, detail=f"Batch '{batch_id}' not found")
     status = BatchProcessor.get_status(batch_id)
     if not status:
         raise HTTPException(status_code=404, detail=f"Batch '{batch_id}' not found")
@@ -11958,6 +13353,18 @@ async def mesh_dispatch(
         # through and risking a str-vs-int mismatch against KG project_id
         # columns, which are stored/compared as strings.
         body["payload"] = {**validated.model_dump(), "project_id": str(validated.project_id)}
+    elif (body.get("payload") or {}).get("project_id"):
+        # G1-1 Step 2 — generalizes the PREDICT_REGRESSION fix above to every
+        # other mesh capability: this route is reachable by any authenticated
+        # (privileged) user with an arbitrary payload, and until now every
+        # capability OTHER than PREDICT_REGRESSION trusted payload.project_id
+        # unchecked — exactly the "same class of gap" the comment above
+        # already called out. Verify it resolves to a project this caller can
+        # actually see before the mesh ever dispatches on it.
+        try:
+            await resolve_scope(current_user, body["payload"]["project_id"])
+        except ScopeDeniedError:
+            raise HTTPException(status_code=404, detail="Project not found.")
 
     mesh = get_default_mesh()
     msg  = AgentMessage(
@@ -12031,6 +13438,36 @@ async def serve_app(full_path: str = ""):
     return FileResponse(str(static_dir / "index.html"), media_type="text/html", headers=_NO_CACHE_HEADERS)
 
 
+# VAPT-018 (2026-11-10): build scripts and other source/config files that live
+# beside the served assets (static/marketing/oracle-ai-site/{pages,build_site,
+# build_variant_c}.py, vendor README.md, ...) were downloadable without login.
+# Neither the marketing routes nor the catch-all StaticFiles mount serve these
+# suffixes or dotfiles any more — a 404, as if the file were not there.
+_NON_SERVABLE_STATIC_SUFFIXES = frozenset({
+    ".py", ".pyc", ".pyo", ".md", ".sh", ".bash", ".zsh", ".ps1", ".bat",
+    ".sql", ".db", ".sqlite", ".sqlite3", ".env", ".key", ".pem", ".toml", ".cfg", ".ini",
+    ".yml", ".yaml", ".lock", ".log", ".bak", ".orig", ".swp",
+})
+
+
+def _is_non_servable_static(path: str) -> bool:
+    name = path.replace("\\", "/").rstrip("/").rsplit("/", 1)[-1].lower()
+    if not name:
+        return False
+    if name.startswith("."):
+        return True
+    return any(name.endswith(sfx) for sfx in _NON_SERVABLE_STATIC_SUFFIXES)
+
+
+class _SafeStaticFiles(StaticFiles):
+    """StaticFiles that refuses _NON_SERVABLE_STATIC_SUFFIXES and dotfiles."""
+
+    async def get_response(self, path: str, scope):
+        if _is_non_servable_static(path):
+            return Response(status_code=404)
+        return await super().get_response(path, scope)
+
+
 @app.get("/marketing/oracle-ai-site", include_in_schema=False)
 @app.get("/marketing/oracle-ai-site/{full_path:path}", include_in_schema=False)
 async def serve_oracle_ai_site(full_path: str = ""):
@@ -12067,7 +13504,7 @@ async def serve_oracle_ai_site(full_path: str = ""):
     if target != root and root not in target.parents:
         return Response(status_code=404)
 
-    if not target.exists() or not target.is_file():
+    if not target.exists() or not target.is_file() or _is_non_servable_static(str(target)):
         return Response(status_code=404)
 
     if target.suffix == ".html":
@@ -12087,7 +13524,7 @@ async def serve_oracle_ai_site(full_path: str = ""):
 # reachable only at its existing /marketing/oracle-ai-site/variant-c/ path.
 _MARKETING_ROOT_SLUGS = frozenset({
     "approach", "case-studies", "comparison", "contact", "fdd-generation",
-    "implementation", "implementation-testing", "release-advisory",
+    "implementation", "implementation-testing", "release-advisory-26d",
     "release-validation", "roi-analysis", "security", "sitemap",
     "event-26d-impact",  # Oracle AI World 2026-10-25 booth page — QR code points here
 })
@@ -12115,10 +13552,14 @@ async def serve_event_26d_impact_assets(full_path: str):
 
 
 if static_dir.exists():
-    app.mount("/", StaticFiles(directory=str(static_dir), html=True), name="static")
+    app.mount("/", _SafeStaticFiles(directory=str(static_dir), html=True), name="static")
 
 
 # ─── Entry Point ──────────────────────────────────────────────────────────────
+
+def _bind_host() -> str:
+    return (os.environ.get("HOST") or "127.0.0.1").strip() or "127.0.0.1"
+
 
 if __name__ == "__main__":
     import uvicorn
@@ -12132,7 +13573,8 @@ if __name__ == "__main__":
     print(f"  Portal:    http://localhost:{_port}")
     print(f"  API Docs:  http://localhost:{_port}/docs")
     print("=" * 60 + "\n")
-    # HOST env var (default 0.0.0.0, unchanged): set HOST=127.0.0.1 on a
-    # machine where the portal should only be reachable locally or through a
-    # reverse proxy.
-    uvicorn.run("app:app", host=os.environ.get("HOST", "0.0.0.0"), port=_port, reload=False)
+    # VAPT-010: bind loopback by default. The portal is meant to be reached
+    # through the reverse proxy (TLS, HSTS); set HOST=0.0.0.0 only on a machine
+    # that must accept direct connections (a container, a LAN demo).
+    # server_header=False: do not advertise "server: uvicorn" (PRE-003).
+    uvicorn.run("app:app", host=_bind_host(), port=_port, reload=False, server_header=False)

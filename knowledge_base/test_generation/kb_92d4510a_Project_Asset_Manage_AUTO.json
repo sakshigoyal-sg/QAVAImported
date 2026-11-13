@@ -655,5 +655,9 @@
   "duplicates_skipped": 0,
   "review_notes": "",
   "reviewed_by": 49,
-  "reviewed_at": "2026-07-28T02:33:44.497989+00:00"
+  "reviewed_at": "2026-07-28T02:33:44.497989+00:00",
+  "project_id": null,
+  "scope_level": "project",
+  "knowledge_tier": "private",
+  "provenance_status": "quarantined"
 }

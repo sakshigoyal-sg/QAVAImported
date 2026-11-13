@@ -20,14 +20,21 @@ dashboard shows (counts, comparison table, findings, action centre, export) is
 derived from the one ``analyze()`` result, so there is a single source of truth.
 
 Datasets are project-scoped files: ``data/configuration_review/project_{id}.json``.
-A project with no file has no Configuration Review.
+A project with no file has no Configuration Review. A file is served only to
+the project it is bound to (``_meta.binding``, see dataset_belongs_to), never
+to whichever project later reuses the numeric id.
 """
 from __future__ import annotations
 
 import json
+import logging
+import math
 import re
+from datetime import date
 from pathlib import Path
 from typing import Any, Dict, List, Optional
+
+logger = logging.getLogger(__name__)
 
 DATA_DIR = Path(__file__).resolve().parent.parent / "data" / "configuration_review"
 
@@ -86,24 +93,155 @@ def _load_aliases() -> Dict[str, int]:
         return {}
 
 
-def resolve_dataset_id(project_id: int, project_name: str = "") -> Optional[int]:
+# ── dataset ownership binding (PRIV-016, 2026-11-08) ─────────────────────────
+#
+# A dataset file is named after a numeric autoincrement project id, and ids are
+# reused (a re-import, a restored or rebuilt DB). Before this binding, any
+# project that happened to get id N saw project_N.json — another customer's
+# configuration. A dataset is now served only to the project it belongs to:
+#
+#   _meta.binding.instances   [{"project_id": N, "created_at": <epoch>}, ...]
+#       The strong check. (id, created_at) together are immutable for a
+#       copilot_projects row: created_at is set once at INSERT and never
+#       updated, so a reused id has a different created_at. Recorded per
+#       environment by bind_dataset_instance().
+#   _meta.binding.project_name
+#       The portable check, for environments with no instance record (the same
+#       committed demo dataset is id 685 in one environment and id 2 in
+#       another). Exact match against copilot_projects.name.
+#
+# Legacy files with no binding fall back to the project name _project_aliases.json
+# records for that dataset id; a dataset with neither is refused (fail closed).
+
+_CREATED_AT_TOLERANCE = 1e-3  # seconds; REAL round-tripping through JSON/Postgres
+
+
+def _dataset_meta(dataset_id: int) -> Optional[dict]:
+    path = dataset_path(dataset_id)
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None  # load_project_dataset reports the read error properly later
+    meta = data.get("_meta") if isinstance(data, dict) else None
+    return meta if isinstance(meta, dict) else {}
+
+
+def _expected_binding(dataset_id: int, meta: dict) -> dict:
+    binding = meta.get("binding") if isinstance(meta.get("binding"), dict) else {}
+    name = binding.get("project_name")
+    if not name:
+        # Legacy (pre-binding) dataset: the alias file is the only record of
+        # which project the file was exported for.
+        for alias_name, alias_id in _load_aliases().items():
+            if alias_name != "_meta" and isinstance(alias_id, int) and alias_id == int(dataset_id):
+                name = alias_name
+                break
+    instances = [i for i in (binding.get("instances") or [])
+                 if isinstance(i, dict) and "project_id" in i]
+    return {"project_name": name or "", "instances": instances}
+
+
+def dataset_belongs_to(dataset_id: int, project_id: int, project_name: str = "",
+                       project_created_at: Optional[float] = None) -> bool:
+    """True only when dataset ``project_{dataset_id}.json`` is bound to this
+    project. See the binding notes above for the rules."""
+    meta = _dataset_meta(dataset_id)
+    if meta is None:
+        # Unreadable file: let the caller hit load_project_dataset's error path
+        # (a 500 with a logged reason) only for the project whose id it carries.
+        return int(dataset_id) == int(project_id)
+    expected = _expected_binding(dataset_id, meta)
+    for inst in expected["instances"]:
+        try:
+            same_id = int(inst["project_id"]) == int(project_id)
+        except (TypeError, ValueError):
+            continue
+        if not same_id:
+            continue
+        recorded = inst.get("created_at")
+        if recorded is None or project_created_at is None:
+            break  # can't decide on the instance; fall through to the name check
+        try:
+            if abs(float(recorded) - float(project_created_at)) <= _CREATED_AT_TOLERANCE:
+                return True  # same row (renames are fine)
+        except (TypeError, ValueError):
+            break
+        logger.warning("Configuration dataset project_%s.json refused for project %s: "
+                       "id reused (created_at differs from the bound project)", dataset_id, project_id)
+        return False
+    if not expected["project_name"]:
+        logger.warning("Configuration dataset project_%s.json has no ownership binding; refusing "
+                       "(run bind_dataset_instance or add _meta.binding.project_name)", dataset_id)
+        return False
+    if expected["project_name"] != (project_name or ""):
+        logger.warning("Configuration dataset project_%s.json refused for project %s: bound to a "
+                       "different project", dataset_id, project_id)
+        return False
+    return True
+
+
+def resolve_dataset_id(project_id: int, project_name: str = "",
+                       project_created_at: Optional[float] = None) -> Optional[int]:
     """The numeric id whose project_{id}.json actually holds this project's
     Configuration Review dataset. Tries the project's own id first (the
     normal, portable case) and only consults _project_aliases.json (a
-    name -> dataset-id map) when that direct file is missing — needed
-    because autoincrement project ids are assigned per environment, not
-    carried over with the data export: the same demo project can be id 685
-    in one environment and id 2 in another, while the dataset file committed
-    to git is only ever named after one of them.
+    name -> dataset-id map) when that direct file is missing or belongs to
+    someone else — needed because autoincrement project ids are assigned per
+    environment, not carried over with the data export: the same demo project
+    can be id 685 in one environment and id 2 in another, while the dataset
+    file committed to git is only ever named after one of them.
+
+    Either way the file must be bound to this project (dataset_belongs_to);
+    a reused id never sees the previous owner's dataset. Pass
+    ``project_created_at`` (copilot_projects.created_at) to get the strong
+    (id, created_at) check where an instance binding exists.
     """
-    if has_dataset(project_id):
+    if has_dataset(project_id) and dataset_belongs_to(project_id, project_id, project_name,
+                                                      project_created_at):
         return project_id
     if not project_name:
         return None
     alias_id = _load_aliases().get(project_name)
-    if alias_id is not None and has_dataset(alias_id):
+    if (isinstance(alias_id, int) and alias_id != int(project_id) and has_dataset(alias_id)
+            and dataset_belongs_to(alias_id, project_id, project_name, project_created_at)):
         return int(alias_id)
     return None
+
+
+def bind_dataset_instance(dataset_id: int, project_id: int, project_name: str,
+                          project_created_at: float, dry_run: bool = True) -> dict:
+    """Non-destructive metadata migration: record that ``project_{dataset_id}.json``
+    belongs to the copilot_projects row (project_id, project_created_at) in this
+    environment. Only adds ``_meta.binding`` keys — every other byte of meaning
+    in the file is kept. Refuses when the file is already bound to a different
+    project name (that would be re-pointing someone's data, not migrating it).
+    Returns what it did / would do."""
+    path = dataset_path(dataset_id)
+    data = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(data, dict):
+        raise ReviewError("Configuration dataset is malformed.")
+    meta = data.setdefault("_meta", {})
+    binding = meta.setdefault("binding", {})
+    bound_name = binding.get("project_name") or _expected_binding(dataset_id, meta)["project_name"]
+    if bound_name and bound_name != project_name:
+        return {"changed": False, "refused": True,
+                "reason": "dataset is bound to a different project name"}
+    instances = binding.setdefault("instances", [])
+    for inst in instances:
+        if isinstance(inst, dict) and inst.get("project_id") == int(project_id):
+            if inst.get("created_at") is not None and \
+                    abs(float(inst["created_at"]) - float(project_created_at)) > _CREATED_AT_TOLERANCE:
+                return {"changed": False, "refused": True,
+                        "reason": "an instance with this id but a different created_at is already bound"}
+            return {"changed": False, "refused": False, "reason": "already bound"}
+    binding["project_name"] = project_name
+    instances.append({"project_id": int(project_id), "created_at": float(project_created_at)})
+    if dry_run:
+        return {"changed": True, "refused": False, "dry_run": True}
+    tmp = path.with_suffix(".json.tmp")
+    tmp.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    tmp.replace(path)
+    return {"changed": True, "refused": False, "dry_run": False}
 
 
 def load_project_dataset(project_id: int) -> Optional[dict]:
@@ -113,7 +251,9 @@ def load_project_dataset(project_id: int) -> Optional[dict]:
     try:
         dataset = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, ValueError) as exc:
-        raise ReviewError(f"Configuration dataset could not be read: {exc}") from exc
+        # The detail (a server file path, a JSON position) is for the log, not the response.
+        logger.error("Configuration dataset %s could not be read: %s", path.name, exc)
+        raise ReviewError("Configuration dataset could not be read. Check the server log.") from exc
     validate_dataset(dataset)
     return dataset
 
@@ -122,7 +262,7 @@ def validate_dataset(dataset: Any) -> None:
     if not isinstance(dataset, dict):
         raise ReviewError("Configuration dataset is malformed.")
     bus = dataset.get("business_units")
-    if not isinstance(bus, list) or not bus:
+    if not isinstance(bus, list) or not bus or not all(isinstance(b, dict) for b in bus):
         raise ReviewError("Configuration dataset has no business units.")
     codes = [b.get("code") for b in bus]
     if any(not c for c in codes) or len(set(codes)) != len(codes):
@@ -134,12 +274,57 @@ def validate_dataset(dataset: Any) -> None:
         raise ReviewError("Configuration dataset has no configuration items.")
     seen = set()
     for item in items:
+        if not isinstance(item, dict):
+            raise ReviewError("A configuration item is malformed.")
         for field in ("id", "category", "name", "reference_value"):
             if not item.get(field):
                 raise ReviewError(f"A configuration item is missing '{field}'.")
         if item["id"] in seen:
             raise ReviewError(f"Duplicate configuration item id '{item['id']}'.")
         seen.add(item["id"])
+        _validate_item_rules(item)
+
+
+def _validate_item_rules(item: dict) -> None:
+    """A malformed rule must fail loudly at load time. At run time it would
+    otherwise be read as "no rule" (a missed finding) or crash a request."""
+    iid = item["id"]
+    if not isinstance(item.get("bu_values") or {}, dict):
+        raise ReviewError(f"Item '{iid}': bu_values must be an object.")
+    applies = item.get("applies_to_countries")
+    if applies is not None and (not isinstance(applies, list) or not all(isinstance(c, str) for c in applies)):
+        raise ReviewError(f"Item '{iid}': applies_to_countries must be a list of country codes.")
+    rules = item.get("country_rules") or {}
+    if not isinstance(rules, dict):
+        raise ReviewError(f"Item '{iid}': country_rules must be an object.")
+    for country, rule in rules.items():
+        expected = rule.get("expected") if isinstance(rule, dict) else None
+        if not isinstance(expected, list) or not expected or not all(isinstance(v, (str, int, float)) for v in expected):
+            raise ReviewError(f"Item '{iid}': the {country} country rule needs a non-empty 'expected' list.")
+        for key in ("status", "on_violation"):
+            if rule.get(key) is not None and rule[key] not in STATUSES:
+                raise ReviewError(f"Item '{iid}': the {country} country rule has an unknown {key} '{rule[key]}'.")
+    business_rule = item.get("business_rule")
+    if business_rule is not None:
+        if not isinstance(business_rule, dict) or not business_rule.get("id") or not business_rule.get("text"):
+            raise ReviewError(f"Item '{iid}': business_rule needs an id and text.")
+        if business_rule.get("enforcement", "standard") not in ("standard", "control"):
+            raise ReviewError(f"Item '{iid}': business_rule enforcement must be 'standard' or 'control'.")
+    exceptions = item.get("approved_exceptions") or []
+    if not isinstance(exceptions, list):
+        raise ReviewError(f"Item '{iid}': approved_exceptions must be a list.")
+    for exc in exceptions:
+        if not isinstance(exc, dict) or not exc.get("bu") or exc.get("value") is None:
+            raise ReviewError(f"Item '{iid}': every approved exception needs a business unit and a value.")
+        if exc.get("expires_on") and _parse_date(exc["expires_on"]) is None:
+            raise ReviewError(f"Item '{iid}': approved exception {exc.get('id', '')} has an unreadable expires_on date.")
+
+
+def _parse_date(value: Any) -> Optional[date]:
+    try:
+        return date.fromisoformat(str(value).strip()[:10])
+    except (TypeError, ValueError):
+        return None
 
 
 def dataset_overview(dataset: dict) -> dict:
@@ -175,11 +360,47 @@ def _display(value: Any) -> str:
     return "Not configured" if _blank(value) else str(value)
 
 
+def _sentence(text: Any) -> str:
+    """``text`` ending in a full stop, so rule text and a following sentence never run together."""
+    s = str(text or "").strip()
+    return s if not s or s[-1] in ".!?" else s + "."
+
+
+_THOUSANDS_RE = re.compile(r"^[+-]?\d{1,3}(,\d{3})+(\.\d+)?$")
+_LEADING_ZERO_RE = re.compile(r"^[+-]?0\d")
+
+
+def _as_number(value: Any) -> Optional[float]:
+    """A plain number, or None. A value with a leading zero (``007``) is an
+    identifier, not a number, and ``1,5`` is not read as fifteen."""
+    s = str(value).strip()
+    if _THOUSANDS_RE.match(s):
+        s = s.replace(",", "")
+    if _LEADING_ZERO_RE.match(s):
+        return None
+    try:
+        f = float(s)
+    except ValueError:
+        return None
+    return f if math.isfinite(f) else None
+
+
+def _same(a: Any, b: Any) -> bool:
+    """Equality for configuration values: case/space-insensitive text, and numbers
+    compare as numbers (``30`` equals ``30.0``). Nothing fuzzier - a near miss is a difference."""
+    if _norm(a) == _norm(b):
+        return True
+    na, nb = _as_number(a), _as_number(b)
+    return na is not None and nb is not None and na == nb
+
+
 def _finding(item: dict, bu: dict, current: Any, expected: Any, status: str,
              reason: str, source: str, rule_id: str, rule_text: str) -> dict:
     action = item.get("recommended_action") or _ACTION_DEFAULTS.get(status, "")
     if status in (MATCH, EXPECTED_DIFFERENCE, CONFIGURED_CORRECTLY):
         action = ""
+    if item.get("_baseline_note") and status not in (MATCH,):
+        reason = f"{reason} {item['_baseline_note']}"
     return {
         "id": f"{item['id']}:{bu['code']}",
         "item_id": item["id"],
@@ -201,11 +422,15 @@ def _finding(item: dict, bu: dict, current: Any, expected: Any, status: str,
     }
 
 
-def classify(item: dict, bu: dict, reference_bu: str) -> Optional[dict]:
-    """Classify one item for one business unit. None when the item does not apply."""
+def classify(item: dict, bu: dict, reference_bu: str, today: Optional[date] = None) -> Optional[dict]:
+    """Classify one item for one business unit. None when the item does not apply.
+
+    ``today`` only matters for approved exceptions that carry an ``expires_on``
+    date: an expired exception no longer explains a difference."""
     applies = item.get("applies_to_countries")
     if applies and bu.get("country") not in applies:
         return None
+    today = today or date.today()
 
     values = item.get("bu_values") or {}
     reference = item["reference_value"]
@@ -235,7 +460,12 @@ def classify(item: dict, bu: dict, reference_bu: str) -> Optional[dict]:
     for exc in item.get("approved_exceptions") or []:
         if exc.get("bu") != bu["code"]:
             continue
-        if _norm(exc.get("value")) == _norm(current):
+        expires = _parse_date(exc.get("expires_on")) if exc.get("expires_on") else None
+        if expires is not None and expires < today:
+            exception_note = (f" Approved exception {exc.get('id', '')} expired on {expires.isoformat()}, "
+                              "so it no longer explains this value.").replace("  ", " ")
+            continue
+        if _same(exc.get("value"), current):
             who = f" Approved by {exc['approved_by']}" if exc.get("approved_by") else " Approved"
             when = f" on {exc['approved_on']}" if exc.get("approved_on") else ""
             return _finding(item, bu, current, exc.get("value"), EXPECTED_DIFFERENCE,
@@ -249,9 +479,12 @@ def classify(item: dict, bu: dict, reference_bu: str) -> Optional[dict]:
     crule = (item.get("country_rules") or {}).get(country)
     if crule:
         expected = crule.get("expected") or []
+        if isinstance(expected, (str, int, float)):
+            expected = [expected]   # a bare value is one expected value, never a list of characters
+        expected = [str(v) for v in expected]
         rule_id = f"CR-{country}-{item['id']}"
-        if _norm(current) in {_norm(v) for v in expected}:
-            if _norm(current) == _norm(reference):
+        if any(_same(current, v) for v in expected):
+            if _same(current, reference):
                 return _finding(item, bu, current, reference, MATCH,
                                 "Matches the reference configuration.", SOURCE_REFERENCE,
                                 f"REF-{item['id']}", "Value equals the reference configuration.")
@@ -268,7 +501,7 @@ def classify(item: dict, bu: dict, reference_bu: str) -> Optional[dict]:
 
     # 4. Equals the reference.
     rule = item.get("business_rule") or {}
-    if _norm(current) == _norm(reference):
+    if _same(current, reference):
         return _finding(item, bu, current, reference, MATCH, "Matches the reference configuration.",
                         SOURCE_BUSINESS if rule else SOURCE_REFERENCE,
                         rule.get("id", f"REF-{item['id']}"),
@@ -278,7 +511,7 @@ def classify(item: dict, bu: dict, reference_bu: str) -> Optional[dict]:
     if rule:
         if rule.get("enforcement", "standard") == "control":
             return _finding(item, bu, current, reference, POTENTIAL_ISSUE,
-                            f"{rule['text']} {bu['code']} is set to {current}, the reference is {reference}.{exception_note}",
+                            f"{_sentence(rule['text'])} {bu['code']} is set to {current}, the reference is {reference}.{exception_note}",
                             SOURCE_BUSINESS, rule["id"], rule["text"])
         return _finding(item, bu, current, reference, REVIEW_RECOMMENDED,
                         f"{item['name']} is {current} where the reference is {reference}, "
@@ -336,16 +569,29 @@ def analyze(dataset: dict, reference_bu: Optional[str] = None,
 
 
 def _rebase_items(items: List[dict], reference_bu: str) -> List[dict]:
+    """Make ``reference_bu``'s own value the baseline of every item it has a value for.
+
+    Where the chosen reference has no value for an item the dataset's default
+    reference value is kept, and each finding for that item says so - the report
+    must not silently mix two baselines under one "reference" label."""
     rebased = []
     for item in items:
         values = item.get("bu_values") or {}
         if reference_bu in values and not _blank(values[reference_bu]):
             item = {**item, "reference_value": values[reference_bu]}
+        else:
+            item = {**item, "_baseline_note": (f"{reference_bu} has no value for this item, so the dataset's "
+                                                f"default reference value ({item['reference_value']}) was used.")}
         rebased.append(item)
     return rebased
 
 
+NOT_ASSESSED = "Not assessed"
+
+
 def bu_overall_status(counts: Dict[str, int]) -> str:
+    if not sum(counts.values()):
+        return NOT_ASSESSED   # no check applied to this business unit - not "Aligned"
     if counts.get(POTENTIAL_ISSUE) or counts.get(MISSING):
         return "Issue"
     if counts.get(REVIEW_RECOMMENDED) or counts.get(UNKNOWN):
@@ -394,7 +640,10 @@ def summarize(results: List[dict], dataset: dict, reference_bu: str,
         headline.append({"tone": "review", "text": f"{review} {_plural(review, 'item needs', 'items need')} review"})
     if expected:
         headline.append({"tone": "expected", "text": f"{expected} {_plural(expected, 'difference is', 'differences are')} expected"})
-    if not (issues or incomplete or review):
+    unassessed = [b["code"] for b in per_bu if b["overall"] == NOT_ASSESSED]
+    if unassessed:
+        headline.append({"tone": "review", "text": f"No configuration check applied to {', '.join(unassessed)}"})
+    if not (issues or incomplete or review or unassessed):
         headline.insert(0, {"tone": "aligned", "text": "No issues or items needing review were found"})
 
     comparison = _comparison_table(results, dataset, reference_bu, compare_bus)
@@ -486,6 +735,8 @@ def build_report_xlsx(review: dict, project_name: str = "") -> bytes:
     from openpyxl import Workbook
     from openpyxl.styles import Alignment, Font, PatternFill
     from openpyxl.utils import get_column_letter
+    from core.excel_safety import harden_workbook
+    from core.export_helpers import apply_print_setup, clean_cell
 
     summary = review["summary"]
     wb = Workbook()
@@ -498,13 +749,14 @@ def build_report_xlsx(review: dict, project_name: str = "") -> bytes:
             c.fill, c.font = head_fill, head_font
             c.alignment = Alignment(vertical="center", wrap_text=True)
         for row in rows:
-            ws.append(row)
+            ws.append([clean_cell(v) for v in row])
         for i, w in enumerate(widths, start=1):
             ws.column_dimensions[get_column_letter(i)].width = w
         for row in ws.iter_rows(min_row=2):
             for c in row:
                 c.alignment = Alignment(vertical="top", wrap_text=True)
         ws.freeze_panes = "A2"
+        apply_print_setup(ws, header_rows=1)
 
     ws = wb.active
     ws.title = "Summary"
@@ -512,9 +764,9 @@ def build_report_xlsx(review: dict, project_name: str = "") -> bytes:
     ws.append(["Configuration Review"])
     ws["A1"].font = Font(bold=True, size=14)
     if project_name:
-        ws.append(["Project", project_name])
-    ws.append(["Reference", f"{ref['code']} - {ref['name']}"])
-    ws.append(["Compared", ", ".join(c["code"] for c in review["compared"])])
+        ws.append(["Project", clean_cell(project_name)])
+    ws.append(["Reference", clean_cell(f"{ref['code']} - {ref['name']}")])
+    ws.append(["Compared", clean_cell(", ".join(c["code"] for c in review["compared"]))])
     ws.append([])
     ws.append(["Configuration checks reviewed", summary["checks_reviewed"]])
     ws.append(["Aligned", summary["aligned"]])
@@ -528,20 +780,31 @@ def build_report_xlsx(review: dict, project_name: str = "") -> bytes:
         c.fill, c.font = head_fill, head_font
     for b in summary["per_bu"]:
         k = b["counts"]
-        ws.append([b["code"], b["country_name"], b["checks"], k[MATCH] + k[CONFIGURED_CORRECTLY],
+        ws.append([b["code"], clean_cell(b["country_name"]), b["checks"], k[MATCH] + k[CONFIGURED_CORRECTLY],
                    k[EXPECTED_DIFFERENCE], k[REVIEW_RECOMMENDED], k[POTENTIAL_ISSUE], k[MISSING] + k[UNKNOWN], b["overall"]])
     ws.column_dimensions["A"].width = 34
     for col in "BCDEFGHI":
         ws.column_dimensions[col].width = 16
+    ws.append([])
+    ws.append(["How to read this"])
+    ws.cell(row=ws.max_row, column=1).font = Font(bold=True)
+    for text in (
+        "Different does not mean wrong: each difference is classified by the rule that explains it.",
+        "Approved exception / Country rule / Business rule / Reference configuration - the Source column names the rule behind each finding.",
+        "Potential issue: breaks a control. Review recommended: differs and nothing explains it. Missing / incomplete: no value to assess.",
+        "Expected difference and Configured correctly are explained and need no action; Match equals the reference.",
+    ):
+        ws.append([text])
 
     write_table(
         wb.create_sheet("Findings"),
         ["Business unit", "Category", "Configuration", "Status", "Current value", "Reference value",
-         "Expected value", "Reason", "Source", "Rule", "Recommended action"],
+         "Expected value", "Reason", "Why it matters", "Source", "Rule", "Recommended action"],
         [[r["bu"], r["category"], r["name"], status_label(r["status"]), r["current_value"], r["reference_value"],
-          r["expected_value"], r["reason"], r["rule_source"], r["rule_id"], r["recommended_action"]]
+          r["expected_value"], r["reason"], r.get("why_it_matters", ""), r["rule_source"], r["rule_id"],
+          r["recommended_action"]]
          for r in review["results"]],
-        [14, 16, 26, 22, 24, 24, 24, 60, 22, 18, 50],
+        [14, 16, 26, 22, 24, 24, 24, 60, 44, 22, 18, 50],
     )
 
     table = summary["comparison"]
@@ -552,6 +815,71 @@ def build_report_xlsx(review: dict, project_name: str = "") -> bytes:
          for r in table["rows"]],
         [14, 18, 10] + [20] * len(table["columns"]) + [12],
     )
+    harden_workbook(wb)
     buf = BytesIO()
     wb.save(buf)
     return buf.getvalue()
+
+
+# ── Target vs actual (configuration platform readback, 2026-11-01) ────────────
+#
+# The comparisons above check one business unit against a reference. After an
+# approved Fusion change, the question is different: does what Fusion now holds
+# match the approved target? compare_target_to_actual() answers that per field
+# with the shared verification statuses (core/verification_status.py). Values
+# are compared after trimming, case-folding and date normalisation only: no
+# fuzzy match, so a near miss is a FAIL, not a PASS.
+
+_TARGET_FIELD_ALIASES = {
+    "name": ("name", "departmentname", "organizationname"),
+    "effectivestartdate": ("effectivestartdate", "effectivedate", "startdate"),
+    "setcode": ("setcode", "referencedatasetcode", "setname"),
+    "location": ("location", "locationcode", "locationname"),
+}
+
+
+# A date, optionally followed by a time and zone (what Fusion returns for a date field).
+# Anchored at both ends: text that merely STARTS like a date ("2026-01-15-Finance") is not a date.
+_DATE_ONLY_RE = re.compile(
+    r"^(\d{4})[/-](\d{2})[/-](\d{2})"
+    r"(?:[t ]\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?(?:z|[+-]\d{2}:?\d{2})?)?$"
+)
+
+
+def _canon(v) -> str:
+    s = re.sub(r"\s+", " ", str(v if v is not None else "")).strip().lower()
+    m = _DATE_ONLY_RE.match(s)
+    return f"{m.group(1)}-{m.group(2)}-{m.group(3)}" if m else s
+
+
+canon_value = _canon   # public name for other modules comparing a recorded value with a required one
+
+
+def _actual_value(row: dict, field: str):
+    # Keep digits: "Level1" and "Level2" are different fields (stripping them made the last one win).
+    flat = {re.sub(r"[^a-z0-9]", "", str(k).lower()): v for k, v in (row or {}).items()}
+    key = re.sub(r"[^a-z0-9]", "", field.lower())
+    for alias in _TARGET_FIELD_ALIASES.get(key, (key,)):
+        if alias in flat:
+            return True, flat[alias]
+    return False, None
+
+
+def compare_target_to_actual(target: dict, actual_row) -> list:
+    """[{field, expected, actual, status, note}] with status PASS / FAIL /
+    NEEDS_MANUAL_VALIDATION (the field was not in what Fusion returned)."""
+    out = []
+    for field, expected in (target or {}).items():
+        if actual_row is None:
+            out.append({"field": field, "expected": expected, "actual": None, "status": "FAIL",
+                        "note": "record not found in Fusion"})
+            continue
+        present, actual = _actual_value(actual_row, field)
+        if not present:
+            out.append({"field": field, "expected": expected, "actual": None,
+                        "status": "NEEDS_MANUAL_VALIDATION", "note": "field not returned by the readback"})
+        else:
+            ok = _canon(actual) == _canon(expected)
+            out.append({"field": field, "expected": expected, "actual": actual,
+                        "status": "PASS" if ok else "FAIL", "note": "" if ok else "value differs"})
+    return out

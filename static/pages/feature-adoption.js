@@ -32,7 +32,8 @@ const FA_DIM_LABEL = {
   configuration: 'Configuration', security: 'Security', business_rules: 'Business rules', workflow: 'Workflow', data: 'Data',
   integration: 'Integration', reports: 'Reports', extensions: 'Extensions', personalizations: 'Personalizations',
 };
-const FA_STATE_LABEL = { review: 'Marked for review', adopted: 'Marked as already adopted', action: 'Action created', dismissed: 'Dismissed' };
+const FA_STATE_LABEL = { review: 'Marked for review', adopted: 'Marked as already adopted', action: 'Flagged for follow-up', dismissed: 'Dismissed' };
+const FA_PAGE = 100;   // rows shown before "Show more": a full release has 600+ features
 const FA_ICONS = {
   check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
   clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
@@ -47,7 +48,8 @@ const FA_ICONS = {
 
 const fa = {
   loaded: false, projects: [], projectId: null, release: null, data: null,
-  crit: {}, actionLabel: '', openId: null, lastFocus: null, seq: 0, loading: false, memState: {},
+  crit: {}, actionLabel: '', openId: null, lastFocus: null, lastId: null, seq: 0, loading: false, memState: {}, limit: FA_PAGE,
+  trap: null, searchTimer: null, leaveBound: false, hideTimer: null,
 };
 
 function _faEsc(v) { return escapeHtml(v == null ? '' : String(v)); }
@@ -59,10 +61,11 @@ function _faSvg(name, size) {
 }
 
 async function _faJson(path) {
-  const res = await _apiFetch(path);
+  let res;
+  try { res = await _apiFetch(path); } catch (e) { throw new Error(window.F2UI ? F2UI.friendlyError(e) : e.message); }
   if (!res.ok) {
     let detail = `Request failed (${res.status})`;
-    try { const b = await res.json(); if (typeof b.detail === 'string') detail = b.detail; } catch (e) { /* non-JSON error body */ }
+    try { const b = await res.json(); detail = (window.F2UI ? F2UI.formatDetail(b.detail, detail) : (typeof b.detail === 'string' ? b.detail : detail)) || detail; } catch (e) { /* non-JSON error body */ }
     const err = new Error(detail);
     err.status = res.status;
     throw err;
@@ -92,6 +95,7 @@ async function faInit() {
     fa.loaded = true;
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && fa.openId) faCloseDrawer(); });
   }
+  if (!fa.leaveBound && window.F2UI) { fa.leaveBound = true; F2UI.onPageLeave('feature-adoption', () => faCloseDrawer(true)); }
   _faShow('loading');
   try {
     fa.projects = await _faJson('/api/copilot/projects');
@@ -145,17 +149,17 @@ function _faGetState(id) { return _faStateMap()[id] || null; }
 // ── shared bits ──────────────────────────────────────────────────────────────
 
 function _faTag(tone, icon, text) { return `<span class="fa-tag fa-tone-${tone}">${icon ? _faSvg(icon, 12) : ''}${_faEsc(text)}</span>`; }
-function _faRelTag(f) { const r = FA_REL[f.relevance]; return _faTag(r.tone, r.icon, r.label); }
+function _faRelTag(f) { const r = FA_REL[f.relevance] || { tone: 'grey', icon: 'help', label: String(f.relevance || 'Unclassified') }; return _faTag(r.tone, r.icon, r.label); }
 function _faRecTag(rec) { return `<span class="fa-rec fa-tone-${FA_REC_TONE[rec] || 'muted'}">${_faEsc(rec)}</span>`; }
 function _faMeter(level) {
   const n = FA_LEVEL_N[level] || 0;
   return `<span class="fa-meter fa-lvl-${(level || 'none').toLowerCase()}" aria-hidden="true"><i class="${n >= 1 ? 'on' : ''}"></i><i class="${n >= 2 ? 'on' : ''}"></i><i class="${n >= 3 ? 'on' : ''}"></i></span>`;
 }
 function _faLevel(level) {
-  if (!level) return '<span class="fa-dash">–</span>';
+  if (!level) return '<span class="fa-dash" title="Not assessed: impact is only estimated for features relevant to this project">Not assessed</span>';
   return `<span class="fa-level">${_faMeter(level)}${_faEsc(level)}</span>`;
 }
-function _faEffort(f) { return f.effort_band ? `<span class="fa-nowrap">${_faEsc(f.effort_band)}</span>` : '<span class="fa-dash">–</span>'; }
+function _faEffort(f) { return f.effort_band ? `<span class="fa-nowrap">${_faEsc(f.effort_band)}</span>` : '<span class="fa-dash" title="Not assessed: effort is only estimated for features relevant to this project">Not assessed</span>'; }
 function _faRelease() { return fa.data.release.code; }
 
 // ── filtering (same criteria schema as core/feature_adoption.matches) ───────
@@ -177,7 +181,9 @@ function _faMatches(f, c) {
 }
 function _faFiltered(extra) { return fa.data.features.filter((f) => _faMatches(f, { ...fa.crit, ...(extra || {}) })); }
 
+function faShowMore() { fa.limit += FA_PAGE; _faPaintList(); }
 function faChip(key) {
+  fa.limit = FA_PAGE;
   const { query, module, area, impact, effort_band, recommendation, priority } = fa.crit;
   fa.crit = { query, module, area, impact, effort_band, recommendation, priority };   // a chip replaces relevance and flag criteria
   if (key !== 'ALL') fa.crit.relevance = [key];
@@ -185,13 +191,19 @@ function faChip(key) {
   _faPaintList();
 }
 function faSelect(field, value) {
+  fa.limit = FA_PAGE;
   if (value) fa.crit[field] = [value]; else delete fa.crit[field];
   fa.actionLabel = '';
   _faPaintList();
 }
-function faSearch(value) { fa.crit.query = value; fa.actionLabel = ''; _faPaintList(true); }
-function faClear() { fa.crit = {}; fa.actionLabel = ''; _faPaintList(); }
+function faSearch(value) {
+  fa.crit.query = value; fa.actionLabel = ''; fa.limit = FA_PAGE;
+  clearTimeout(fa.searchTimer);
+  fa.searchTimer = setTimeout(() => _faPaintList(true), 150);
+}
+function faClear() { fa.crit = {}; fa.actionLabel = ''; fa.limit = FA_PAGE; _faPaintList(); }
 function faApply(criteria, label) {
+  fa.limit = FA_PAGE;
   fa.crit = JSON.parse(JSON.stringify(criteria));
   fa.actionLabel = label || '';
   _faPaintList();
@@ -237,7 +249,7 @@ function _faRender() {
   const actionable = s.relevant_to_project + s.potentially_relevant;
   const HOURS_PER_DAY = 8;
   const planEstimate = { kind: null, icon: 'clockEffort', tone: 'neutral', value: effort ? `~${effort.days * HOURS_PER_DAY}` : '–', unit: effort ? 'hours' : '', label: 'Planning estimate',
-    note: effort ? `Range ${effort.low * HOURS_PER_DAY}–${effort.high * HOURS_PER_DAY} hours, indicative` : (prov_ ? 'Not estimated until Oracle publishes' : 'No adoption work planned') };
+    note: effort ? `Range ${effort.low * HOURS_PER_DAY}–${effort.high * HOURS_PER_DAY} hours. Playbook guidance, not a quote` : (prov_ ? 'Not estimated until Oracle publishes' : (d.scope_assumed ? 'Not estimated: set the project’s modules first' : 'No adoption work planned')) };
   const kpis = prov_ ? [
     { kind: 'all', icon: 'list', tone: 'neutral', value: s.total_features, label: `${rel} areas to watch`, note: `Across ${moduleCount} ${_faPlural(moduleCount, 'module', 'modules')}` },
     { kind: 'inscope', icon: 'check', tone: 'blue', value: actionable, label: 'In scope for this project', note: 'Review when Oracle publishes' },
@@ -306,6 +318,7 @@ function _faRender() {
       <div class="fa-card-head">
         <div class="card-title" style="margin-bottom:0;">New features in ${_faEsc(rel)}</div>
         <span class="fa-hint" id="fa-list-count"></span>
+        <button type="button" class="btn-ghost" onclick="faExportCsv()">Export CSV</button>
       </div>
       <div class="fa-toolbar" role="toolbar" aria-label="Filter features">
         <div class="fa-chips" id="fa-chips"></div>
@@ -366,7 +379,7 @@ function _faActions(actions, s) {
       <span class="fa-action-label">${_faEsc(a.label)}</span>
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
     </button>`).join('')}</div>
-    ${handled ? `<div class="fa-progress-note">${handled} ${_faPlural(handled, 'feature', 'features')} marked in this session</div>` : ''}`;
+    ${handled ? `<div class="fa-progress-note">${handled} ${_faPlural(handled, 'feature', 'features')} marked in this browser</div>` : ''}`;
 }
 
 function _faRelevantSection(d) {
@@ -427,8 +440,8 @@ function _faPaintList(keepSearchFocus) {
   _faEl('fa-table').innerHTML = rows.length ? `
     <table class="fa-table">
       <thead><tr><th scope="col">Feature</th><th scope="col">Module</th><th scope="col">Business area</th><th scope="col">Relevance</th><th scope="col">Impact</th><th scope="col">Adoption effort</th><th scope="col">Recommendation</th></tr></thead>
-      <tbody>${rows.map(_faRow).join('')}</tbody>
-    </table>` : `
+      <tbody>${rows.slice(0, fa.limit).map(_faRow).join('')}</tbody>
+    </table>${rows.length > fa.limit ? `<div class="fa-more"><button type="button" class="btn-outline" onclick="faShowMore()">Show ${Math.min(FA_PAGE, rows.length - fa.limit)} more (${rows.length - fa.limit} left)</button></div>` : ''}` : `
     <div class="fa-empty">
       <div class="fa-state-title">No features match these filters</div>
       <div class="fa-state-text">Try a different filter or clear the search.</div>
@@ -454,23 +467,42 @@ function _faRow(f) {
 function faOpen(id) {
   const f = fa.data.features.find((x) => x.id === id);
   if (!f) return;
+  clearTimeout(fa.hideTimer);
   fa.openId = id;
+  fa.lastId = id;
   fa.lastFocus = document.activeElement;
   _faPaintDrawer(f);
   const drawer = _faEl('fa-drawer');
   drawer.classList.remove('hidden');
   requestAnimationFrame(() => drawer.classList.add('is-open'));
   setTimeout(() => _faEl('fa-drawer-close')?.focus(), 30);
+  if (window.F2UI && !fa.trap) fa.trap = F2UI.trapFocus(drawer.querySelector('.fa-drawer-panel') || drawer);
 }
 
 function faCloseDrawer(silent) {
   const drawer = _faEl('fa-drawer');
   if (!drawer) return;
   drawer.classList.remove('is-open');
-  setTimeout(() => { if (!fa.openId || silent) drawer.classList.add('hidden'); }, 180);
+  clearTimeout(fa.hideTimer);
+  fa.hideTimer = setTimeout(() => { if (!fa.openId) drawer.classList.add('hidden'); }, 180);
   fa.openId = null;
-  if (!silent && fa.lastFocus && document.contains(fa.lastFocus)) fa.lastFocus.focus();
+  if (fa.trap) { fa.trap(); fa.trap = null; }
+  if (!silent) {
+    const back = (fa.lastFocus && document.contains(fa.lastFocus)) ? fa.lastFocus
+      : (fa.lastId ? document.querySelector(`.fa-row[data-fa-id="${CSS.escape(String(fa.lastId))}"]`) : null);
+    if (back) back.focus();
+  }
   fa.lastFocus = null;
+}
+
+function faExportCsv() {
+  if (!fa.data || !window.F2UI) return;
+  const rows = _faFiltered();
+  const out = [['Feature', 'Module', 'Business area', 'Relevance', 'Impact', 'Adoption effort', 'Recommendation', 'Why relevant', 'Mark (this browser only)']]
+    .concat(rows.map((f) => [f.name, f.module, f.area, (FA_REL[f.relevance] || {}).label || f.relevance, f.impact || 'Not assessed',
+      f.effort_band || 'Not assessed', f.recommendation, f.relevance_reason, FA_STATE_LABEL[_faGetState(f.id)] || '']));
+  F2UI.downloadCsv(`feature-adoption-${_faRelease()}-${rows.length}-features.csv`, out);
+  F2UI.toast(`Exported ${rows.length} ${_faPlural(rows.length, 'feature', 'features')}.`, 'ok');
 }
 
 function _faSec(title, body, cls) { return `<section class="fa-d-sec ${cls || ''}"><h3>${_faEsc(title)}</h3>${body}</section>`; }
@@ -529,7 +561,7 @@ function _faPaintDrawer(f) {
   const btn = (state, label) => `<button class="${st === state ? 'btn-primary' : 'btn-outline'} fa-d-btn" onclick="faSetState(${jsArg(f.id)},${jsArg(state)})" aria-pressed="${st === state}">${label}</button>`;
   _faEl('fa-drawer-foot').innerHTML = f.relevance === 'NOT_RELEVANT'
     ? `${btn('dismissed', 'Dismiss')}<span class="fa-hint">This feature is outside the project's scope.</span>`
-    : `${btn('review', 'Mark for review')}${btn('adopted', 'Mark as already adopted')}${btn('action', 'Create action')}${btn('dismissed', 'Dismiss')}`;
+    : `${btn('review', 'Mark for review')}${btn('adopted', 'Mark as already adopted')}${btn('action', 'Flag for follow-up')}${btn('dismissed', 'Dismiss')}<span class="fa-hint">Marks are saved in this browser only.</span>`;
 }
 
 function faSetState(id, state) {

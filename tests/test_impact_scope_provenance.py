@@ -41,6 +41,13 @@ async def _isolated_env(monkeypatch, tmp_path):
     output_dir = tmp_path / "outputs"
     output_dir.mkdir()
     monkeypatch.setattr(_app, "OUTPUT_DIR", output_dir)
+    # run_impact_job auto-saves a KB entry and links the job into the project's
+    # presentation config — redirect both so a test run leaves the repo's tracked
+    # knowledge_base/ and data/project_presentation/ untouched.
+    import core.knowledge_base as _kb_module
+    import core.project_config as _project_config
+    monkeypatch.setattr(_kb_module, "SUBDIR_IA", tmp_path / "kb" / "impact_analysis")
+    monkeypatch.setattr(_project_config, "_PRESENTATION_DIR", tmp_path / "presentation")
     await init_db()
     yield
 
@@ -226,7 +233,7 @@ def _fake_create_ai_client(provider, api_key):
 
 
 def _fake_analyze_release_impact(client, provider, model, release_text, params, kb_examples=None,
-                                  scope_provenance=None, project_integration_rows=None):
+                                  scope_provenance=None, project_integration_rows=None, stop_check=None):
     active_modules_source = "explicit" if (params.get("active_modules") or "").strip() else "kg_test_coverage (proxy)"
     return {
         "impacted_modules": [],
@@ -274,6 +281,11 @@ class TestRouteToPersistedProvenance:
         monkeypatch.setattr(_app, "build_impact_excel", _fake_build_binary)
         monkeypatch.setattr(_app, "build_impact_word", _fake_build_binary)
         # build_impact_json is left real — that's the persistence path under test.
+        # run_impact_job's side effects on REAL repo files (a KB entry per run under
+        # knowledge_base/impact_analysis/ and the tracked project presentation file
+        # data/project_presentation/{id}.json) are not under test — stop dirtying the tree.
+        monkeypatch.setattr(_app.kb, "save_impact_analysis", lambda *a, **k: None)
+        monkeypatch.setattr("core.project_config.save_presentation_config", lambda *a, **k: None)
 
     @staticmethod
     async def _post(path, token, active_modules):
@@ -324,10 +336,10 @@ class TestRouteToPersistedProvenance:
         real_analyze = _fake_analyze_release_impact
 
         def _capturing_analyze(client, provider, model, release_text, params, kb_examples=None,
-                                scope_provenance=None, project_integration_rows=None):
+                                scope_provenance=None, project_integration_rows=None, stop_check=None):
             captured_runtime_params.update(params)
             return real_analyze(client, provider, model, release_text, params, kb_examples,
-                                 scope_provenance, project_integration_rows)
+                                 scope_provenance, project_integration_rows, stop_check)
 
         import app as _app_mod
         import unittest.mock as _mock

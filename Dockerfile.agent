@@ -1,0 +1,27 @@
+# QAVA customer-hosted execution agent (also usable as a QAVA cloud runner image).
+#
+# Contains only the execution engine (core/automation_studio engine, driver,
+# model, adapters, locators, redaction and the agent CLI) plus Playwright
+# browsers. No QAVA web app, database, knowledge base or customer data.
+#
+#   docker build -f Dockerfile.agent -t qava-agent:1.0.0 .
+#   docker run --rm -e QAVA_URL=https://qava.example.com -e QAVA_AGENT_TOKEN=qwa_... \
+#              -e QAVA_ENV_PASSWORD_12=... qava-agent:1.0.0
+#
+# Pinned to the Playwright release in requirements-worker.txt.
+FROM mcr.microsoft.com/playwright/python:v1.64.1-noble
+
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 QAVA_AGENT_WORK_DIR=/tmp
+WORKDIR /opt/qava-agent
+
+COPY requirements-worker.txt .
+RUN pip install --no-cache-dir -r requirements-worker.txt
+
+COPY core/__init__.py core/__init__.py
+COPY core/automation_studio/__init__.py core/automation_studio/agent_cli.py core/automation_studio/engine.py \
+     core/automation_studio/playwright_driver.py core/automation_studio/model.py core/automation_studio/adapters.py \
+     core/automation_studio/locators.py core/automation_studio/redaction.py core/automation_studio/
+
+# The browsers in the base image belong to root; run as the image's unprivileged user.
+USER pwuser
+ENTRYPOINT ["python", "-m", "core.automation_studio.agent_cli"]

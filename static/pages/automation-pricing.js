@@ -34,23 +34,13 @@ function apDays(n) {
 }
 
 function apReadInputs() {
+  // A negative price or volume has no meaning here: it is read as zero rather than flowing into the totals.
+  const num = (id) => Math.max(0, +document.getElementById(id).value || 0);
   return {
-    rate: +document.getElementById('ap-rate').value || 0,
-    eff: {
-      low: +document.getElementById('ap-eff-low').value || 0,
-      med: +document.getElementById('ap-eff-med').value || 0,
-      high: +document.getElementById('ap-eff-high').value || 0,
-    },
-    exec: {
-      low: +document.getElementById('ap-exec-low').value || 0,
-      med: +document.getElementById('ap-exec-med').value || 0,
-      high: +document.getElementById('ap-exec-high').value || 0,
-    },
-    mix: {
-      low: +document.getElementById('ap-mix-low').value || 0,
-      med: +document.getElementById('ap-mix-med').value || 0,
-      high: +document.getElementById('ap-mix-high').value || 0,
-    },
+    rate: num('ap-rate'),
+    eff: { low: num('ap-eff-low'), med: num('ap-eff-med'), high: num('ap-eff-high') },
+    exec: { low: num('ap-exec-low'), med: num('ap-exec-med'), high: num('ap-exec-high') },
+    mix: { low: num('ap-mix-low'), med: num('ap-mix-med'), high: num('ap-mix-high') },
   };
 }
 
@@ -74,7 +64,8 @@ function apRender() {
   }).join('');
 
   // ---- Variation 2 & 3: blended package ----
-  const mixSum = mix.low + mix.med + mix.high || 1;
+  const mixTotal = mix.low + mix.med + mix.high;
+  const mixSum = mixTotal || 1;
   const v2rows = [];
   const v3blocks = [];
 
@@ -115,8 +106,10 @@ function apRender() {
       </table>`);
   });
 
-  document.getElementById('ap-v2-body').innerHTML = v2rows.join('');
-  document.getElementById('ap-v3-container').innerHTML = v3blocks.join('');
+  // With every mix percentage at zero the split would put all scripts in the High tier and show a
+  // plausible-looking price for it, so ask for a mix instead.
+  document.getElementById('ap-v2-body').innerHTML = mixTotal ? v2rows.join('') : '<tr><td colspan="7">Enter a tier mix above zero to see package prices.</td></tr>';
+  document.getElementById('ap-v3-container').innerHTML = mixTotal ? v3blocks.join('') : '<p style="color:var(--ib-text-2);">Enter a tier mix above zero to see package prices.</p>';
 
   // ---- Breakup table ----
   document.getElementById('ap-breakup-body').innerHTML = AP_BREAKUP_ITEMS.map(item => `

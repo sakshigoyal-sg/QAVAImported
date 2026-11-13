@@ -35,17 +35,10 @@ guesses) are correct as of that date.
 | `GET` | `/api/copilot/projects/{id}/automation-suites/{suite_id}/operations` | Packet UX-1 Part 2 Packet A (2026-09) — Automation Operations inspector data for one suite: `failure_triage` (real `automation/runner.py` `failure_classification`, bucketed into Mapping issue/Environment mismatch/Real failure/Needs review via `core/database.py::get_suite_failure_triage()`), `evidence_distribution` (each suite member's LAST run classified individually via `_classify_execution_rows()` — not one shared batch verdict like `get_automation_suites()`'s `execution_evidence` field), `pass_rate_trend` (`get_suite_pass_rate_trend()`, only over runs tagged with the new `execution_runs.suite_id` column — see below), and `members` (trimmed `get_suite_member_definitions()` rows — tc_id/environment_binding/version/status only, steps_json dropped). Deliberately a separate route from the list route (4 extra queries per suite, only needed once an inspector is opened). Frontend: `static/portal.js`'s `automationInspectorOpen()` renders this across a 6-tab panel (Overview/Tests/Evidence/Failure Triage/Run History/Actions) — Overview/Tests/Actions render from data already in hand (the cached suite row + this route's `members`), no fabricated "recommended action" or live-progress ticker (none exists — see the Automation Operations non-goals below). The suites list itself is grouped by `scope_label` (the only real grouping dimension `automation_suites` has — there is no release/process column) |
 | `GET` | `/api/copilot/projects/{id}/environments` | `active_only` query param now defaults `true` (unchanged contract) but the frontend's new Automation Operations readiness panel passes `?active_only=false` to also see inactive/never-approved profiles, rendered as real blockers (`_automationRenderEnvironmentReadiness()` in `portal.js`) |
 
-**Known limitation, Packet A (2026-09):** `static/portal.js`'s pre-existing top-level
-"View Failures" modal (`automationFailuresModalOpen`, fed by `getLastRunFailures()`/
-`_categorizeFailure()`) still assigns each failure a category via a deterministic
-**hash of the test-case id** — a stable-looking but fabricated categorization, not
-`automation/runner.py`'s real `failure_classification` column. The NEW per-suite
-"Failure Triage" tab in the suite operations inspector (added this packet) uses the
-real column and is honest. The two are not yet reconciled — the old modal was left
-as-is to keep this packet's diff scoped to the suite inspector, not a rewrite of the
-existing top-of-page failures modal. Do not treat the old modal's categories as real
-when working nearby; replacing `_categorizeFailure()` with the real per-run
-classification is legitimate, scoped follow-up work, not done here.
+**Resolved 2026-11-04 (was: Known limitation, Packet A):** the top-level "View Failures" modal and the
+Project Dashboard attention queue no longer derive a category from a hash of the test-case id. They show
+the execution record's real `failure_type` / notes, or "Not yet classified"; the per-suite Failure
+Triage tab (real `failure_classification`) is unchanged.
 | `GET`/`POST`/`PATCH` | `/api/copilot/projects/{id}/flows`, `/flow-versions/*`, `/objects/*` | Wave 3 Packet 3.5 (ADR-069) — Flow Builder: create/list/get flows; get/patch/submit/approve/reject/activate/new-draft flow versions + version compare; create/list/get objects + locator updates. Thin HTTP layer over `core/automation_flow_engine.py`/`core/automation_object_repository.py` — `CREATE_JOB` gates authoring, `APPROVE_AUTOMATION` gates approve/reject/activate |
 | `POST` | `/api/admin/otm-scenario-library/register`, `/rollback`; `GET` `/inspect-dependents` | Wave 3 Packet 1C (ADR-080) — admin-only (`MANAGE_INGESTION`) idempotent registration / confirmed rollback / dependents-report for the governed OTM Scenario Library ("Global 3PL and Transportation Operations") collection. No project scope — registers the shared collection once. Registration also idempotently projects Transportation Management into the existing Knowledge Graph — see `core/otm_scenario_library.py` above |
 | `GET` | `/api/copilot/projects/{id}/otm-scenario-library` | Org-visibility-checked read of the 28-scenario collection (titles + Oracle source snapshots) + frozen conceptual journey + this project's overlay + journey draft. No Run/Automate action exists here — nothing in this collection is executable |
@@ -91,3 +84,67 @@ classification is legitimate, scoped follow-up work, not done here.
 | `GET` | `/api/event/26d-impact/industry-relevance` | Public (no login), InfoBeans' industry relevance notes for the event page |
 | `POST` | `/api/event/26d-impact/leads` | Public (no login), event booth lead capture — rate-limited, deduped |
 | `GET` | `/api/event/26d-impact/leads/export` | Privileged login required — CSV of captured event leads |
+
+## Contract changes 2026-11-04 (multi-agent review pass)
+
+See CLAUDE.md "Multi-agent review pass (2026-11-04)" for the full list. Routes and payloads:
+`POST /api/copilot/projects/{id}/release-cycles/{release}/reanalyze` (re-run a failed/partial cycle);
+impact results gain `analysis_status`/`analysis_complete`/`failed_groups`/`summary_lines`/`next_steps`;
+`/status/{job_id}` gains `error_message`; batch upload returns `skipped`, `/batch/*` and `/api/batch/{id}/status`
+are owner-only (404 for others); `POST /api/copilot/messages/{id}/feedback` is owner-only (404 otherwise);
+copilot chat gains `grounded`/`grounding_status` and may return `sources: []`; `GET /agent/activity` is
+per-owner for non-admins; estimation answers 422 on unknown input; `GET /api/telemetry/dashboard?project_id=`
+is scope-checked. Anonymous multipart is refused with 401 and bodies are capped (413) by `core/request_guard.py`.
+
+## Automation Studio: environments and runners (2026-11-06, Phase 1)
+
+All under `/api/studio/projects/{project_id}` (router in `core/automation_studio/routes.py`). Every route checks project visibility; writes need `MANAGE_AUTOMATION_ENVIRONMENTS` unless noted. No response ever carries a password: `has_password` only.
+
+| Route | Contract |
+|---|---|
+| `GET /environments`, `GET /environments/{id}` | List and retrieve. Each environment has `enabled` (activated or not), `status` (`NOT_CHECKED`, `REACHABLE` or `UNREACHABLE`), `last_check`, `last_run` and `adapter`. |
+| `POST /environments`, `PUT /environments/{id}` | Register and edit. `tier` is `DEV`, `TEST`, `UAT`, `SANDBOX` or `PROD`. A `PUT` without `password` keeps the stored one. |
+| `PUT /environments/{id}/state` `{enabled}` | Activate or deactivate. A deactivated environment is kept and listed, but recording, test, suite and sign-in-check runs are refused with 422. Runs already queued for it are BLOCKED when a runner claims them. |
+| `GET /environments/{id}/dependencies` | Lists what still uses the environment: `active_runs`, `suites`, `schedules`, `recordings` and `agents`, plus a `blocking` list in plain language. |
+| `DELETE /environments/{id}` | Refused with **409** `{detail, dependencies}` while anything above is non-empty. Otherwise it is soft-removed: the password is erased and past runs and evidence are kept. |
+| `POST /environments/{id}/check` | A connection check from the QAVA server. It follows redirects only to approved HTTPS hosts. The `check` result has `category` (`ok` or `connection`), `reason` (`DNS`, `REFUSED`, `TIMEOUT`, `TLS`, `NETWORK`, `PROTOCOL` or `SERVER_ERROR`), `message`, `http_status`, `elapsed_ms` and `sign_in` (`required` for 401/403, `form` when a password field is present, `not_seen` or `unknown`). It never signs in: authentication is checked only by `POST /environments/{id}/sign-in-check`, which is a real browser run. |
+| `GET /workers` | Lists runners. `state` is one of `STARTING`, `ONLINE`, `BUSY`, `OFFLINE` or `ERROR`, and `online` is true for ONLINE or BUSY. The response also carries `health` (the runner's own browser self-test: `ok`, `browser`, `version`, `launch_ms`, `installed`, `error`, `checked_at`) and `health_check_pending`. |
+| `POST /workers/{id}/health-check` (`RUN_AUTOMATION`) | Asks the runner to launch and close a real browser on its next poll. Returns 409 if the runner is offline. |
+| `GET /pulse` | Adds `runners_error`. `runners_online` counts only runners whose self-test passed. |
+| Agent API | `POST /api/studio/agent/heartbeat` accepts `status: ERROR` and `capabilities.health`, and returns `health_check_requested`. `POST /api/studio/agent/claim` returns `{run: null, health_check_failed: true}` to an agent whose last self-test failed. |
+
+## Automation Studio: authoring (2026-11-06, Phase 2)
+
+| Route | Contract |
+|---|---|
+| `PUT /recorder/sessions/{id}/edits` `{edits}` (`AUTHOR_AUTOMATION`) | Edit, remove and reorder the steps of an open recording from the Studio before saving. It uses the same edit document (`order`, `removed`, `overrides`) and safety rules as the extension's side panel (`normalizer.validate_edits` / `apply_edits`); raw events are never changed. Bad edits return 422; a closed recording returns 409. It returns the same body as `GET /recorder/sessions/{id}`. |
+| `GET /recorder/sessions/{id}` | Each step's `element` carries `fragility` (`STABLE`, `WATCH`, `FRAGILE` or `BROKEN`), and `warnings` names any element QAVA could not identify (BROKEN) or found only weak locators for (FRAGILE). Nothing is guessed at run time. `edits` returns the current edit document. |
+| `GET /tests?sort=&order=` | `sort` is one of `updated` (default), `created`, `name`, `key`, `state` or `last_run`; anything else returns 422. `order` is `asc` or `desc`: names, keys and states default to ascending, dates and last run to newest first. |
+| `GET /tests/{id}` | Adds `suites` (the suites the test belongs to), `recent_runs` (the last 10, with version, environment and status) and `delete_blockers`. |
+| `DELETE /tests/{id}` (`AUTHOR_AUTOMATION`) | Soft delete (`studio_tests.deleted_at`), allowed only for a test that has never run, was never submitted or approved, is in no suite, and is not used as a component. Otherwise it returns **409** `{detail, blockers}` and the test should be retired instead. Versions and events are kept: they are append-only by trigger. A deleted test is hidden everywhere, and its key is never reused. |
+| `POST /objects` | Returns the existing object, with `existing: true`, when one with the same application, page and best locator already exists, so the Flow Builder's "Save to Object Repository" reuses objects rather than duplicating them. |
+
+## Automation Studio: test intelligence (2026-11-10, Phase 3)
+
+Logic in `core/automation_studio/intelligence.py`; routes in `routes.py`. Reads need project visibility; writes need `AUTHOR_AUTOMATION` unless noted. Every discovered item carries `source_ref {source_id, line, quote}`. Nothing here approves a test or edits an approved one. The optional AI paths use the platform's configured providers (`core/config_platform/tool_llm.py`): every AI item must cite a verbatim source quote (documents) or an evidence id (runs), and uncited items are dropped and counted. With no provider, discovery falls back to rules with `stats.ai_status = "unavailable"` and `ai_reason`; test-case generation and run AI analysis return **503**. `discovery/run`, `test-cases/generate` and `runs/{id}/analysis/ai` are in `app.py::_LLM_ROUTE_PATTERNS`.
+
+| Route | Contract |
+|---|---|
+| `POST /discovery/run` `{source_ids, mode}` | As before, plus: each process gets `module` (Oracle Fusion module from its wording), `functional_area` (Oracle process taxonomy L1) and `meta.gaps`. Requirements and business rules are stored (`studio_requirements`, `REQ-nnnn`, fingerprinted, so a re-run adds no duplicates and keeps review state). An identical process found again is reused, not duplicated. Returns `discovery` (summary: `modules`, `functional_areas`, `roles`, `integrations` (with `missing` details), `reports`, `extensions`, `dependencies`, `assumptions`, `unclear`) and `stats` (`requirements_new`, `requirements_existing`, `processes_reused`). Headings such as "Business Rules", "Integrations" and "Open Questions" are no longer read as processes. |
+| `GET /discoveries`, `GET /discoveries/{id}` | Discovery runs, newest first. |
+| `GET /ai/status` | `{available, providers, reason}` (provider names only). |
+| `GET /requirements?kind=&process_id=&status=`, `GET /requirements/{id}` | With linked `tests` (version linked at and current version). Detail also has `test_cases` and `removed_links` (history). |
+| `PUT /requirements/{id}` `{text, kind, module, process_id}` | An edit returns the requirement to `NEEDS_REVIEW`; the original quote is kept. |
+| `POST /requirements/{id}/review` `{status}` | `APPROVED`, `REJECTED` or `NEEDS_REVIEW`. |
+| `POST /requirements/{id}/links` `{test_id}`, `DELETE /requirements/{id}/links/{test_id}` | Manual traceability. Links are by test id, so they survive new test versions; unlinking keeps the row (`removed_at`). |
+| `GET /coverage` | From stored links only: `COVERED` (an approved linked test), `PARTIAL` (approved, but an expected negative/boundary/integration test type is not linked), `PLANNED` (drafts only), `NOT_COVERED`. With `by_module`, `by_process`, `processes_without_tests`, `duplicate_coverage`, `duplicate_designs` and `basis`. |
+| `GET/POST/PUT /processes/{id}/process-flow` | The business process flow (`flow_json` on the process): start, activities (inputs, expected outputs, validations), decisions with alternate paths, exception paths, gaps the source does not describe, end. `POST` generates it (409 if it was edited, unless `force`); `PUT` saves an edited flow after validation (one start, at least one end, valid connections, everything reachable), with `version` and `edited`. |
+| `POST /processes/{id}/generate-flow` | Now builds the automation draft from the business flow when one exists (decisions become a record placeholder plus a decision note; alternate paths become notes), tags it `type:end_to_end` and links the process's step-level requirements (`origin: process_flow`). |
+| `POST /test-cases/generate` `{process_id, mode}` | The process must be APPROVED (409 otherwise). With no `process_id`, it uses approved requirements that are not part of a process. Produces PROPOSED test cases (`studio_test_designs`, `TD-nnnn`): end to end (tagged `regression`), alternate/negative/exception paths, boundaries (values derived from the stated threshold, with an assumption to confirm), and requirement-level cases. Expected results are quoted from the source or left empty and listed in `missing_info`. Duplicates and overlaps with other cases and existing tests are flagged. Re-generating returns the existing rows. |
+| `GET /test-cases`, `GET /test-cases/{id}`, `PUT /test-cases/{id}`, `POST /test-cases/{id}/review` | An edit returns the case to PROPOSED. Saved cases cannot be edited here (409). |
+| `POST /test-cases/save` `{ids, application}` | Only APPROVED cases (409 otherwise). Each one becomes a DRAFT test (`origin: generated`, `review_status: NEEDS_REVIEW`, tag `type:<type>`) with one record placeholder per step and a check placeholder per expected result, so it cannot be approved until it is recorded. Its requirements are linked (`origin: generated`). |
+| `POST /regression-selection` | Adds `source_id` (a release or change document) and `test_ids` (the reviewer's selection for `create_suite`). Returns `impacted_requirements`, `impacted_processes` and `impacted_modules`, each with shared terms and the change line, and `recommended` tests with `reasons` and `via` (requirement, process, test metadata). Nothing is run. |
+| `GET /runs/{id}/analysis` | Failure analysis of a finished run from its recorded evidence (`E1…`: step message, expected/actual, locators tried with fragility, screenshot, last passed step, logs, environment, data set). `failure_class` is `LOCATOR`, `APPLICATION`, `TEST_DATA`, `ENVIRONMENT`, `CONNECTIVITY`, `ACCESS`, `RUNNER`, `TEST_DESIGN` or `UNKNOWN`. It also returns `confidence_level`, `uncertainty` and `alternatives`, and `confirmed: false` always. |
+| `POST /runs/{id}/analysis/ai` (`RUN_AUTOMATION`) | AI hypotheses over the same evidence. Each must cite evidence ids; `dropped_uncited` counts the rest. 409 for a run that did not fail. |
+| `GET /healing` | Each suggestion has `review`: `explanation`, current vs proposed locator health, `affected_tests` (with `approved`), `change_mode`, and, once accepted, `verification` (`VERIFIED`, `NOT_VERIFIED`, `FAILED_AFTER_CHANGE` or `NOT_YET_VERIFIED`, from later runs that used the element). |
+| `POST /healing/{id}/accept` `{confirm_approved_tests}` | 409 when the object is used by approved tests and the confirmation is missing, or when there is no alternative locator. Accepting returns `verification: NOT_YET_VERIFIED`. |

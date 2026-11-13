@@ -1,12 +1,29 @@
 """
 Document Parser — Extracts and normalizes text from PDF, DOCX, and XLSX files.
 Supports Oracle FDD, TDD, and existing test case documents.
+
+Every failure a user can cause with their file (scanned/encrypted/legacy/corrupt
+document) is raised as DocumentParseError with a message that says what is wrong
+and what to do — never a raw library exception that quotes a server temp path.
 """
 
+import logging
 import os
 import re
 from dataclasses import dataclass, field
 from pathlib import Path
+from typing import Optional
+
+logger = logging.getLogger(__name__)
+
+
+class DocumentParseError(ValueError):
+    """A file the portal cannot read, with an actionable, user-safe message.
+    Subclasses ValueError so existing ``except ValueError`` callers keep working."""
+
+    @property
+    def user_message(self) -> str:
+        return str(self)
 
 
 @dataclass
@@ -22,21 +39,124 @@ class ParsedDocument:
     warnings: list = field(default_factory=list)
 
 
+# ─── Upload / format pre-checks ───────────────────────────────────────────────
+
+_OLE_MAGIC = b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1"   # legacy .doc/.xls AND encrypted .docx/.xlsx
+_PARSEABLE = (".pdf", ".docx", ".doc", ".xlsx", ".xls", ".xlsm", ".csv")
+# Rows read per spreadsheet sheet. Bounds memory/LLM cost on a data dump; hitting
+# it is reported in ParsedDocument.warnings, never silent.
+_MAX_SHEET_ROWS = 20000
+
+
+def _check_signature(ext: str, head: bytes) -> None:
+    """Raise DocumentParseError when the file's first bytes contradict its
+    extension or mark a format we cannot read."""
+    if not head:
+        raise DocumentParseError("The uploaded file is empty.")
+    if ext not in _PARSEABLE:
+        raise DocumentParseError(
+            f"Unsupported file type '{ext}'. Upload a PDF, DOCX, XLSX or CSV document "
+            f"(ZIP archives go through Batch upload)."
+        )
+    if (ext == ".doc" or ext == ".xls") and not (ext == ".doc" and head.startswith(b"PK")):
+        # (a ".doc" that is really an OOXML zip parses fine with python-docx;
+        # a genuine legacy binary file never does)
+        label = "Word (.doc)" if ext == ".doc" else "Excel (.xls)"
+        target = ".docx" if ext == ".doc" else ".xlsx"
+        raise DocumentParseError(
+            f"Legacy {label} files cannot be read. Open the file in "
+            f"{'Word' if ext == '.doc' else 'Excel'}, choose Save As {target}, and upload that."
+        )
+    if ext in (".docx", ".xlsx", ".xlsm"):
+        if head.startswith(_OLE_MAGIC):
+            raise DocumentParseError(
+                f"This {ext} file is password-protected or encrypted (Office stores those in a "
+                f"different container). Remove the password (File > Info > Protect), save, and upload again."
+            )
+        if not head.startswith(b"PK"):
+            raise DocumentParseError(
+                f"This file is not a valid {ext} document (it may be corrupted or have the wrong extension). "
+                f"Re-save it from Office and upload again."
+            )
+    if ext == ".pdf" and b"%PDF" not in head[:1024]:
+        raise DocumentParseError(
+            "This file is not a valid PDF (it may be corrupted or have the wrong extension). "
+            "Re-export the PDF and upload again."
+        )
+
+
+def validate_upload(filename: str, data: bytes) -> None:
+    """Cheap pre-queue check for /upload and /batch/upload: rejects an
+    unreadable file with an immediate, actionable 422 instead of queueing a job
+    that fails a minute later. Looks only at the first bytes — no parsing —
+    plus the ZIP central directory of an Office/ZIP upload (VAPT-007: a
+    decompression bomb is refused here, before any parser inflates it)."""
+    _check_signature(Path(filename or "").suffix.lower(), bytes(data[:2048]))
+    _refuse_zip_bomb(bytes_data=data)
+
+
+def _refuse_zip_bomb(bytes_data: Optional[bytes] = None, path: Optional[str] = None) -> None:
+    """Re-raise core.security_utils' zip-bomb verdict as a DocumentParseError so
+    every caller that already maps DocumentParseError to a 422 keeps working."""
+    from core.security_utils import UnsafeUploadError, check_zip_bomb, check_zip_bomb_file
+    try:
+        if path is not None:
+            check_zip_bomb_file(path)
+        elif bytes_data is not None:
+            check_zip_bomb(bytes_data)
+    except UnsafeUploadError as exc:
+        raise DocumentParseError(str(exc))
+
+
+def _translate_parse_error(exc: Exception, ext: str) -> DocumentParseError:
+    """Map a library exception to a user-safe, actionable message. The raw
+    exception (which can quote the server's temp path) is only logged."""
+    name = type(exc).__name__
+    low = f"{name} {exc}".lower()
+    if "password" in low or "encrypt" in low or "decrypt" in low:
+        msg = ("This document is password-protected or encrypted. Remove the password "
+               "and upload it again.")
+    elif isinstance(exc, MemoryError):
+        msg = ("This document is too large to process in one piece. Split it into smaller "
+               "documents (for example one per functional area) and upload them separately.")
+    elif any(k in low for k in ("no /root", "really a pdf", "pdfsyntaxerror", "pdfminer", "eof marker")):
+        msg = ("This PDF could not be read — it may be corrupted or truncated. Re-export it "
+               "from the source application and upload again.")
+    elif any(k in low for k in ("badzipfile", "packagenotfound", "invalidfileexception",
+                                "not a zip file", "file is not a zip", "keyerror")):
+        msg = (f"This {ext} file could not be opened — it may be corrupted or not a real Office "
+               f"document. Open it in Office, Save As a new file, and upload that.")
+    else:
+        resave = "an .xlsx or CSV file" if ext in (".xlsx", ".xlsm", ".xls", ".csv") else "a PDF or DOCX"
+        msg = (f"This {ext or 'file'} could not be read. It may be corrupted, password-protected "
+               f"or in an unsupported variant. Try re-saving it as {resave} and upload again.")
+    return DocumentParseError(msg)
+
+
 def parse_document(file_path: str, doc_type_hint: str = "AUTO") -> ParsedDocument:
     """Main entry point — detects format and dispatches to correct parser."""
     ext = Path(file_path).suffix.lower()
     filename = Path(file_path).name
 
-    if ext == ".pdf":
-        parsed = _parse_pdf(file_path)
-    elif ext in (".docx", ".doc"):
-        parsed = _parse_docx(file_path)
-    elif ext in (".xlsx", ".xls", ".xlsm"):
-        parsed = _parse_excel(file_path)
-    elif ext == ".csv":
-        parsed = _parse_csv(file_path)
-    else:
-        raise ValueError(f"Unsupported file format: {ext}. Use PDF, DOCX, XLSX, or CSV.")
+    try:
+        with open(file_path, "rb") as fh:
+            _check_signature(ext, fh.read(2048))
+        _refuse_zip_bomb(path=file_path)
+        if ext == ".pdf":
+            parsed = _parse_pdf(file_path)
+        elif ext in (".docx", ".doc"):
+            parsed = _parse_docx(file_path)
+        elif ext in (".xlsx", ".xls", ".xlsm"):
+            parsed = _parse_excel(file_path)
+        elif ext == ".csv":
+            parsed = _parse_csv(file_path)
+        else:
+            raise DocumentParseError(f"Unsupported file format: {ext}. Use PDF, DOCX, XLSX, or CSV.")
+    except (DocumentParseError, ImportError):
+        raise
+    except Exception as exc:
+        logger.warning("Document parse failed for %s (%s): %s", filename, type(exc).__name__, exc)
+        raise _translate_parse_error(exc, ext) from exc
 
     parsed.filename = filename
     parsed.char_count = len(parsed.raw_text)
@@ -61,6 +181,7 @@ def _parse_pdf(file_path: str) -> ParsedDocument:
     text_parts = []
     sections = []
     tables_found = 0
+    pages_with_text = 0
     current_section = {"title": "Introduction", "content": ""}
 
     with pdfplumber.open(file_path) as pdf:
@@ -84,6 +205,8 @@ def _parse_pdf(file_path: str) -> ParsedDocument:
             combined = page_text
             if table_texts:
                 combined += "\n\n[TABLE]\n" + "\n\n[TABLE]\n".join(table_texts)
+            if combined.strip():
+                pages_with_text += 1
 
             text_parts.append(f"\n--- Page {page_num} ---\n{combined}")
 
@@ -97,8 +220,33 @@ def _parse_pdf(file_path: str) -> ParsedDocument:
                 else:
                     current_section["content"] += stripped + " "
 
+            # pdfplumber keeps every parsed page object (and its layout caches)
+            # alive until the PDF is closed — on a several-hundred-page document
+            # that is the dominant memory cost. Text is already extracted.
+            try:
+                page.flush_cache()
+            except Exception:
+                pass
+
     if current_section["content"].strip():
         sections.append(current_section)
+
+    # The "--- Page N ---" markers alone made a scanned / image-only PDF look
+    # non-empty (the job's own empty-document guard compared the stripped text),
+    # so it went to the model with nothing to read — and the model then produced
+    # requirements and test cases from nothing. No extractable text is an error
+    # the user can act on, not a document.
+    if pages_with_text == 0:
+        raise DocumentParseError(
+            "No readable text was found in this PDF — it looks like a scanned or image-only document. "
+            "Run OCR on it (or export it from the source application as a text PDF / DOCX) and upload again."
+        )
+    warnings = []
+    if pages_with_text < page_count:
+        warnings.append(
+            f"{page_count - pages_with_text} of {page_count} PDF page(s) contain no extractable text "
+            f"(scanned images?) and contributed nothing."
+        )
 
     return ParsedDocument(
         raw_text="\n".join(text_parts),
@@ -106,10 +254,47 @@ def _parse_pdf(file_path: str) -> ParsedDocument:
         source_format="pdf",
         page_count=page_count,
         tables_found=tables_found,
+        warnings=warnings,
     )
 
 
 # ─── DOCX Parser ──────────────────────────────────────────────────────────────
+
+def _iter_docx_blocks(parent, doc):
+    """Yield ('p', Paragraph) / ('t', Table) in DOCUMENT ORDER, looking inside
+    content controls (w:sdt — common in FDD templates). doc.paragraphs and
+    doc.tables each return only their own kind, so the old parser appended every
+    table AFTER all the prose and skipped content-control text entirely."""
+    from docx.table import Table
+    from docx.text.paragraph import Paragraph
+
+    for child in parent.iterchildren():
+        tag = child.tag.rsplit("}", 1)[-1]
+        if tag == "p":
+            yield "p", Paragraph(child, doc)
+        elif tag == "tbl":
+            yield "t", Table(child, doc)
+        elif tag == "sdt":
+            content = next((c for c in child.iterchildren() if c.tag.rsplit("}", 1)[-1] == "sdtContent"), None)
+            if content is not None:
+                yield from _iter_docx_blocks(content, doc)
+
+
+def _docx_table_text(table) -> str:
+    rows = []
+    for row in table.rows:
+        cells, seen = [], set()
+        for cell in row.cells:
+            # python-docx returns the SAME cell object for every column a merged
+            # cell spans — without this a 3-column merge printed its text 3 times.
+            if id(cell._tc) in seen:
+                continue
+            seen.add(id(cell._tc))
+            cells.append(cell.text.strip().replace("\n", " "))
+        if any(cells):
+            rows.append(" | ".join(cells))
+    return "\n".join(rows)
+
 
 def _parse_docx(file_path: str) -> ParsedDocument:
     try:
@@ -123,7 +308,17 @@ def _parse_docx(file_path: str) -> ParsedDocument:
     tables_found = 0
     current_section = {"title": "Introduction", "content": ""}
 
-    for para in doc.paragraphs:
+    for kind, block in _iter_docx_blocks(doc.element.body, doc):
+        if kind == "t":
+            table_text = _docx_table_text(block)
+            if not table_text:
+                continue
+            tables_found += 1
+            text_parts.append(f"\n[TABLE]\n{table_text}\n")
+            current_section["content"] += f" [TABLE: {table_text[:200]}] "
+            continue
+
+        para = block
         style_name = para.style.name if para.style else ""
         text = para.text.strip()
         if not text:
@@ -140,19 +335,14 @@ def _parse_docx(file_path: str) -> ParsedDocument:
             current_section["content"] += text + " "
             text_parts.append(text)
 
-    # Extract tables
-    for table in doc.tables:
-        tables_found += 1
-        rows = []
-        for row in table.rows:
-            cells = [cell.text.strip().replace("\n", " ") for cell in row.cells]
-            rows.append(" | ".join(cells))
-        table_text = "\n".join(rows)
-        text_parts.append(f"\n[TABLE]\n{table_text}\n")
-        current_section["content"] += f" [TABLE: {table_text[:200]}] "
-
     if current_section["content"].strip():
         sections.append(current_section)
+
+    if not any(p.strip() for p in text_parts):
+        raise DocumentParseError(
+            "No readable text was found in this Word document (it may contain only images or be "
+            "a scan). Export it as a text PDF or paste the content into a new .docx and upload again."
+        )
 
     return ParsedDocument(
         raw_text="\n".join(text_parts),
@@ -174,27 +364,57 @@ def _parse_excel(file_path: str) -> ParsedDocument:
     wb = openpyxl.load_workbook(file_path, read_only=True, data_only=True)
     text_parts = []
     sections = []
+    warnings = []
     tables_found = 0
 
-    for sheet_name in wb.sheetnames:
-        ws = wb[sheet_name]
-        rows_text = []
-        row_count = 0
+    try:
+        # wb.worksheets, not wb.sheetnames: a workbook containing a chart sheet
+        # made the old loop call iter_rows() on a Chartsheet (AttributeError).
+        for ws in wb.worksheets:
+            sheet_name = ws.title
+            hidden = str(getattr(ws, "sheet_state", "visible") or "visible") != "visible"
+            try:
+                # Read-only mode trusts the sheet's declared <dimension>; files
+                # written by some tools declare A1 and only ONE row came back.
+                ws.reset_dimensions()
+            except Exception:
+                pass
+            rows_text = []
+            row_count = 0
+            capped = False
 
-        for row in ws.iter_rows(values_only=True):
-            cells = [str(c).strip() if c is not None else "" for c in row]
-            if any(cells):
-                rows_text.append(" | ".join(cells))
-                row_count += 1
+            for row in ws.iter_rows(values_only=True):
+                cells = [str(c).strip() if c is not None else "" for c in row]
+                while cells and not cells[-1]:
+                    cells.pop()          # trailing empty columns are pure token noise
+                if any(cells):
+                    if row_count >= _MAX_SHEET_ROWS:
+                        capped = True
+                        break
+                    rows_text.append(" | ".join(cells))
+                    row_count += 1
 
-        if row_count > 0:
-            tables_found += 1
-            sheet_text = f"\n=== Sheet: {sheet_name} ===\n" + "\n".join(rows_text)
-            text_parts.append(sheet_text)
-            sections.append({"title": sheet_name, "content": "\n".join(rows_text)})
+            if capped:
+                warnings.append(f"Sheet '{sheet_name}' has more than {_MAX_SHEET_ROWS:,} rows; only the "
+                                f"first {_MAX_SHEET_ROWS:,} were read.")
+            if row_count > 0:
+                tables_found += 1
+                label = f"{sheet_name} (hidden sheet)" if hidden else sheet_name
+                if hidden:
+                    warnings.append(f"Sheet '{sheet_name}' is hidden in the workbook; its content was included.")
+                sheet_text = f"\n=== Sheet: {label} ===\n" + "\n".join(rows_text)
+                text_parts.append(sheet_text)
+                sections.append({"title": label, "content": "\n".join(rows_text)})
 
-    sheet_count = len(wb.sheetnames)
-    wb.close()
+        sheet_count = len(wb.sheetnames)
+    finally:
+        wb.close()
+
+    if not text_parts:
+        raise DocumentParseError(
+            "No cell values were found in this workbook. If it relies on formulas that Excel has not "
+            "calculated and saved, open it in Excel, save it, and upload again."
+        )
 
     return ParsedDocument(
         raw_text="\n".join(text_parts),
@@ -202,25 +422,62 @@ def _parse_excel(file_path: str) -> ParsedDocument:
         source_format="xlsx",
         page_count=sheet_count,
         tables_found=tables_found,
+        warnings=warnings,
     )
 
 
 # ─── CSV Parser ───────────────────────────────────────────────────────────────
 
+def _detect_text_encoding(file_path: str) -> str:
+    """utf-8 (with optional BOM) when the first MB decodes as such, else cp1252
+    (what Excel on Windows writes). The old parser hard-coded utf-8 and raised
+    UnicodeDecodeError on any accented character from a Windows export."""
+    import codecs
+    with open(file_path, "rb") as fh:
+        sample = fh.read(1024 * 1024)
+    try:
+        # incremental + final=False: the 1MB cut may split a multi-byte char
+        codecs.getincrementaldecoder("utf-8-sig")(errors="strict").decode(sample, final=False)
+        return "utf-8-sig"
+    except UnicodeDecodeError:
+        return "cp1252"
+
+
 def _parse_csv(file_path: str) -> ParsedDocument:
     import csv as _csv
 
+    csv_limit = 10 * 1024 * 1024
+    try:
+        _csv.field_size_limit(csv_limit)       # default 128KB raises on one big cell
+    except Exception:
+        pass
+    encoding = _detect_text_encoding(file_path)
     rows_text = []
     row_count = 0
+    capped = False
     # Same "|"-joined row-grid convention _parse_excel uses, so downstream
     # extraction sees a consistent tabular format regardless of source type.
-    with open(file_path, "r", encoding="utf-8-sig", newline="") as f:
-        reader = _csv.reader(f)
+    with open(file_path, "r", encoding=encoding, errors="replace", newline="") as f:
+        sample = f.read(8192)
+        f.seek(0)
+        try:
+            dialect = _csv.Sniffer().sniff(sample, delimiters=",;\t|")
+        except _csv.Error:
+            dialect = _csv.excel
+        reader = _csv.reader(f, dialect)
         for row in reader:
             cells = [str(c).strip() for c in row]
+            while cells and not cells[-1]:
+                cells.pop()
             if any(cells):
+                if row_count >= _MAX_SHEET_ROWS:
+                    capped = True
+                    break
                 rows_text.append(" | ".join(cells))
                 row_count += 1
+
+    if row_count == 0:
+        raise DocumentParseError("This CSV file contains no data rows.")
 
     filename = Path(file_path).stem
     text = f"\n=== Sheet: {filename} ===\n" + "\n".join(rows_text)
@@ -230,7 +487,9 @@ def _parse_csv(file_path: str) -> ParsedDocument:
         sections=[{"title": filename, "content": "\n".join(rows_text)}],
         source_format="csv",
         page_count=1,
-        tables_found=1 if row_count > 0 else 0,
+        tables_found=1,
+        warnings=([f"CSV has more than {_MAX_SHEET_ROWS:,} rows; only the first {_MAX_SHEET_ROWS:,} were read."]
+                  if capped else []),
     )
 
 
@@ -373,3 +632,91 @@ def extract_custom_paragraphs(text: str, keywords: list[str]) -> list[dict]:
                 break  # one match per paragraph is enough
 
     return results
+
+
+# ─── Provenance-preserving parse (configuration platform, 2026-11-01) ─────────
+#
+# parse_document() above flattens a document into sections and drops page
+# numbers. Customer design documents need every extracted requirement to cite
+# document, page and section, so this opt-in variant returns ordered blocks
+# that keep both. Existing callers are unaffected.
+
+_PAGE_MARKER = re.compile(r"^-{3}\s*Page\s+(\d+)\s*-{3}$", re.IGNORECASE)
+_MD_HEADING = re.compile(r"^(#{1,4})\s+(.*\S)\s*$")
+_NUMBERED_HEADING = re.compile(r"^(\d+(?:\.\d+)*)\.?\s+[A-Z]")
+
+
+def _heading_level(line: str) -> int:
+    m = _NUMBERED_HEADING.match(line)
+    if m:
+        return m.group(1).count(".") + 1
+    return 1
+
+
+def _blocks_from_lines(lines, start_page=None) -> list:
+    """lines: iterable of (page, text). Groups consecutive lines under the same
+    page and heading path into one block."""
+    blocks = []
+    path: list = []
+    current = None
+    for page, raw in lines:
+        line = raw.strip()
+        if not line:
+            continue
+        md = _MD_HEADING.match(line)
+        if md or (_is_heading(line) and len(line) <= 90):
+            title = md.group(2) if md else line
+            level = len(md.group(1)) if md else _heading_level(line)
+            path = path[: level - 1] + [title]
+            current = None
+            continue
+        section_path = " > ".join(path)
+        if current is None or current["page"] != page or current["section_path"] != section_path:
+            current = {"page": page, "section_path": section_path, "text": line}
+            blocks.append(current)
+        else:
+            current["text"] += "\n" + line
+    return blocks
+
+
+def parse_document_units(file_path: str) -> list:
+    """Ordered blocks [{page, section_path, text}] for PDF, DOCX, Markdown/TXT.
+
+    PDF pages are real page numbers. DOCX has no stable pagination, so page is
+    None and provenance relies on section_path. Markdown/TXT honour explicit
+    `--- Page N ---` markers (the format the PDF parser itself emits)."""
+    ext = Path(file_path).suffix.lower()
+    _refuse_zip_bomb(path=file_path)
+    if ext == ".pdf":
+        import pdfplumber
+
+        lines = []
+        with pdfplumber.open(file_path) as pdf:
+            for page_num, page in enumerate(pdf.pages, 1):
+                for line in (page.extract_text() or "").split("\n"):
+                    lines.append((page_num, line))
+        return _blocks_from_lines(lines)
+    if ext in (".docx",):
+        from docx import Document
+
+        lines = []
+        for para in Document(file_path).paragraphs:
+            text = para.text.strip()
+            style = para.style.name if para.style else ""
+            if text and style.startswith("Heading"):
+                level = int(style.split()[-1]) if style.split()[-1].isdigit() else 1
+                lines.append((None, "#" * min(level, 4) + " " + text))
+            elif text:
+                lines.append((None, text))
+        return _blocks_from_lines(lines)
+    if ext in (".md", ".txt"):
+        page = 1
+        lines = []
+        for raw in Path(file_path).read_text(encoding="utf-8", errors="replace").splitlines():
+            m = _PAGE_MARKER.match(raw.strip())
+            if m:
+                page = int(m.group(1))
+                continue
+            lines.append((page, raw))
+        return _blocks_from_lines(lines)
+    raise ValueError(f"Unsupported file format for design documents: {ext}. Use PDF, DOCX, MD or TXT.")

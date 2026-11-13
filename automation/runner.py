@@ -163,6 +163,11 @@ def run_execution(run_id: str, executable_test: ExecutableTest, adapter: Automat
             elif not all_ran:
                 overall_status = "ERROR"
                 observed_message = "Execution stopped before all steps ran"
+            elif not any(s.action.startswith("assert_") for s in executable_test.steps):
+                # Automation Studio Phase 0 defect G1: every step ran but nothing
+                # was verified, so the outcome is not known. Never PASSED.
+                overall_status = "NOT_VERIFIED"
+                observed_message = "All steps ran, but the test has no assertion step, so the outcome was not verified"
             else:
                 overall_status = "PASSED"
 

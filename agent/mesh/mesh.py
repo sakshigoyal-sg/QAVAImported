@@ -24,6 +24,7 @@ Usage:
     reply = mesh.dispatch(msg)
     print(reply.result)     # ReadinessReport dict
 """
+import contextvars
 import logging
 import time
 from typing import Dict, List, Optional
@@ -32,6 +33,13 @@ from agent.mesh.protocol import AgentCapability, AgentMessage
 from agent.mesh.base_agent import MeshAgent
 
 logger = logging.getLogger(__name__)
+
+# How deeply dispatch() may nest (an agent calling self.send(), whose target calls
+# send() again, ...). Nothing in the built-in agents re-dispatches, but a cycle
+# between two future agents would otherwise recurse until RecursionError and log a
+# traceback at every level.
+MAX_DISPATCH_DEPTH = 8
+_dispatch_depth: "contextvars.ContextVar[int]" = contextvars.ContextVar("mesh_dispatch_depth", default=0)
 
 
 class AgentMesh:
@@ -58,9 +66,18 @@ class AgentMesh:
         """
         start = time.time()
 
-        # Direct routing
-        if message.to_agent and message.to_agent in self._agents:
-            agent = self._agents[message.to_agent]
+        # Direct routing. A named agent that is not registered, or does not offer the
+        # capability, is an error — it used to fall through to capability routing, so
+        # a mistyped to_agent silently ran the request on a different agent.
+        if message.to_agent:
+            agent = self._agents.get(message.to_agent)
+            if agent is None:
+                logger.warning("No agent named '%s'", message.to_agent)
+                return message.reply(error=f"No agent registered with the name '{message.to_agent}'")
+            if not agent.supports(message.capability):
+                return message.reply(
+                    error=f"Agent '{message.to_agent}' does not offer capability '{message.capability.value}'"
+                )
         else:
             # Capability-based routing
             names = self._capability_index.get(message.capability, [])
@@ -69,14 +86,25 @@ class AgentMesh:
                 return message.reply(error=f"No agent registered for capability '{message.capability.value}'")
             agent = self._agents[names[0]]
 
+        depth = _dispatch_depth.get()
+        if depth >= MAX_DISPATCH_DEPTH:
+            logger.error("Mesh dispatch depth %d exceeded for '%s' -> '%s'",
+                         depth, message.capability.value, agent.NAME)
+            return message.reply(error=f"Mesh dispatch nested more than {MAX_DISPATCH_DEPTH} levels deep; refusing")
+
         message.status = "processing"
+        token = _dispatch_depth.set(depth + 1)
         try:
             reply = agent.handle(message)
+            if reply is None:
+                raise RuntimeError(f"agent '{agent.NAME}' returned no reply")
             reply.status = "done" if reply.error is None else "error"
         except Exception as e:
             logger.exception("Agent '%s' failed handling '%s': %s",
                              agent.NAME, message.capability.value, e)
             reply = message.reply(error=str(e))
+        finally:
+            _dispatch_depth.reset(token)
 
         elapsed = round((time.time() - start) * 1000, 1)
         logger.debug("Mesh dispatch: %s → %s in %sms", message.capability.value, agent.NAME, elapsed)
