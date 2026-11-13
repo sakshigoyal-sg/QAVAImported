@@ -52,15 +52,7 @@ class ModelRouter:
 
         candidates = []
 
-        # PRIV-004: skip a provider that is not on the customer-content
-        # allow-list (ALLOWED_LLM_PROVIDERS_CUSTOMER_CONTENT; unset = every
-        # provider, no behaviour change) — same rule as
-        # core.enterprise_provider.get_enterprise_providers().
-        from core.enterprise_provider import is_provider_allowed_for_customer_content
-
         for provider in policy.preferred_providers:
-            if not is_provider_allowed_for_customer_content(provider):
-                continue
             api_key = available_providers.get(provider)
             if not api_key:
                 continue  # provider not available
