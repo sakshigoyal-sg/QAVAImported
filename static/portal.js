@@ -3745,10 +3745,10 @@ function _tcRender(idx) {
           '<td class="tc-col-num">' + stepNum + '</td>' +
           '<td class="tc-col-action">' + action + '</td>' +
           '<td class="tc-col-expected">' + expected + '</td>' +
-          '<td class="tc-col-actual"><input type="text" class="tc-actual-input" placeholder="Actual result\u2026" value="' + actual + '" oninput="tcActualInput(this,\'' + key + '\',' + si + ')" /></td>' +
+          '<td class="tc-col-actual"><input type="text" class="tc-actual-input" placeholder="Actual result\u2026" value="' + actual + '" oninput="tcActualInput(this,' + jsArg(key) + ',' + si + ')" /></td>' +
           '<td class="tc-col-status"><div class="tc-toggle-group">' +
-            '<button class="tc-toggle-btn tc-pass' + passClass + '" onclick="tcToggleStep(\'' + key + '\',\'pass\',this)" title="Pass">&#10003;</button>' +
-            '<button class="tc-toggle-btn tc-fail' + failClass + '" onclick="tcToggleStep(\'' + key + '\',\'fail\',this)" title="Fail">&#10005;</button>' +
+            '<button class="tc-toggle-btn tc-pass' + passClass + '" onclick="tcToggleStep(' + jsArg(key) + ',\'pass\',this)" title="Pass">&#10003;</button>' +
+            '<button class="tc-toggle-btn tc-fail' + failClass + '" onclick="tcToggleStep(' + jsArg(key) + ',\'fail\',this)" title="Fail">&#10005;</button>' +
           '</div></td>' +
         '</tr>';
       }).join('');
@@ -10897,8 +10897,10 @@ function _renderKgComposition(stats) {
           <div style="font-size:11px;font-weight:700;color:#625e5c;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px">Coverage Summary</div>
           <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
             <span style="font-size:28px;font-weight:800;color:${covPct>=80?'#16a34a':covPct>=50?'#d97706':'#dc2626'}">${covPct}%</span>
+            <span aria-hidden="true" style="font-size:16px;color:${covPct>=80?'#16a34a':covPct>=50?'#d97706':'#dc2626'}">${covPct>=80?'✓':covPct>=50?'▲':'✕'}</span>
             <div>
-              <div style="font-size:12px;font-weight:600;color:var(--ib-text)">${cov.covered_modules||0} of ${cov.total_modules||0} modules have test cases</div>
+              <div style="font-size:12px;font-weight:600;color:var(--ib-text)">${cov.covered_modules||0} of ${cov.total_modules||0} modules have test cases
+                <span style="font-size:11px;font-weight:600;color:${covPct>=80?'#16a34a':covPct>=50?'#d97706':'#dc2626'}">${_esc(covPct>=80?'(Good)':covPct>=50?'(At risk)':'(Low)')}</span></div>
               <div style="font-size:11px;color:#6b6762">${cov.gap_modules||0} modules still need coverage</div>
             </div>
           </div>
@@ -13083,7 +13085,7 @@ async function platformReviewRefresh() {
               <span class="review-conf-bar">
                 Confidence:
                 <span class="review-conf-track"><span class="review-conf-fill" style="width:${conf}%;background:${confColor}"></span></span>
-                <span style="color:${confColor};font-weight:600">${conf}%</span>
+                <span style="color:${confColor};font-weight:600">${conf}% ${_esc(conf >= 80 ? '(High)' : conf >= 60 ? '(Medium)' : '(Low)')}</span>
               </span>
             </div>
           </div>
@@ -13242,10 +13244,11 @@ async function meshDispatch() {
     if (!res.ok) throw new Error(QavaUI.detailToText(data.detail) || `Error ${res.status}`);
 
     resultEl.className = data.error ? 'mesh-dispatch-result-err' : 'mesh-dispatch-result-ok';
-    resultEl.textContent = JSON.stringify(data, null, 2);
+    // A11Y-012: the pass/fail state is also said in words, not just conveyed by color.
+    resultEl.textContent = (data.error ? 'Error: ' : 'Success: ') + JSON.stringify(data, null, 2);
   } catch (e) {
     resultEl.className = 'mesh-dispatch-result-err';
-    resultEl.textContent = `Dispatch failed: ${e.message}`;
+    resultEl.textContent = `Error: Dispatch failed: ${e.message}`;
   }
 }
 
