@@ -46,6 +46,7 @@ class AuditEvent(str, Enum):
     LOGIN            = "login"
     LOGOUT           = "logout"
     PASSWORD_CHANGED = "password_changed"
+    PASSWORD_RESET_BY_ADMIN = "password_reset_by_admin"   # PRE-008: a super_admin set another user's password
     LOGIN_FAILED     = "login_failed"
     PERMISSION_DENIED = "permission_denied"
     # VAPT-027 (2026-11-10): security events, written by core/security_events.py

@@ -69,7 +69,8 @@ def burn_password_check(plain: str) -> None:
 
 # ── JWT ───────────────────────────────────────────────────────────────────────
 
-def _encode(user_id: int, email: str, ttl: timedelta, scope: str = "", session_jti: str = "") -> str:
+def _encode(user_id: int, email: str, ttl: timedelta, scope: str = "", session_jti: str = "",
+            download_path: str = "") -> str:
     now = datetime.now(timezone.utc)
     # "iatf" is the issue time with sub-second precision ("iat" is whole seconds):
     # the "log out all sessions" cut-off (VAPT-016) must separate a token issued
@@ -80,6 +81,8 @@ def _encode(user_id: int, email: str, ttl: timedelta, scope: str = "", session_j
         payload["scope"] = scope
     if session_jti:
         payload["sj"] = session_jti   # the session a download token was minted from
+    if download_path:
+        payload["dp"] = download_path  # the one request path a download token opens (SEC-116)
     return jwt.encode(payload, SECRET_KEY, algorithm=ALGORITHM)
 
 
@@ -87,10 +90,30 @@ def create_access_token(user_id: int, email: str) -> str:
     return _encode(user_id, email, timedelta(hours=EXPIRE_HOURS))
 
 
-def create_download_token(user_id: int, email: str, session_jti: str = "") -> str:
+def normalize_download_path(path: str) -> str:
+    """The request path a download token is bound to (SEC-116): the path part
+    only (no query string or fragment), percent-decoded the way the server sees
+    it. "" when ``path`` is not a plain same-site absolute path."""
+    from urllib.parse import unquote, urlsplit
+    raw = (path or "").strip()
+    if not raw.startswith("/") or raw.startswith("//") or "\\" in raw or len(raw) > 2048:
+        return ""
+    try:
+        parts = urlsplit(raw)
+    except ValueError:
+        return ""
+    if parts.scheme or parts.netloc:
+        return ""
+    return unquote(parts.path)
+
+
+def create_download_token(user_id: int, email: str, session_jti: str = "", path: str = "") -> str:
     """``session_jti`` binds the download token to the session that asked for it,
-    so signing out also ends its outstanding download tokens (VAPT-016)."""
-    return _encode(user_id, email, timedelta(seconds=DOWNLOAD_TOKEN_SECONDS), SCOPE_DOWNLOAD, session_jti)
+    so signing out also ends its outstanding download tokens (VAPT-016).
+    ``path`` binds it to the one route it was issued for (SEC-116): a token
+    with no path, or presented on any other path, is refused."""
+    return _encode(user_id, email, timedelta(seconds=DOWNLOAD_TOKEN_SECONDS), SCOPE_DOWNLOAD, session_jti,
+                   normalize_download_path(path))
 
 
 def decode_token(token: str) -> Optional[dict]:
@@ -167,6 +190,9 @@ async def get_current_user(
         raise _reject("session_token_in_url" if not is_download else "download_token_non_get")
     if is_download and not from_query:
         raise _reject("download_token_as_bearer")
+    if is_download and (not payload.get("dp") or payload.get("dp") != request.url.path):
+        # SEC-116: a download token opens only the path it was issued for.
+        raise _reject("download_token_wrong_path")
 
     try:
         user_id = int(payload["sub"])
@@ -187,4 +213,6 @@ async def get_current_user(
     if not user:
         raise _reject("unknown_subject", user_id)
 
+    # Who is calling, for a security event raised later in this request (OPS-011).
+    request.state.auth_user = {"id": user.get("id"), "email": user.get("email"), "role": user.get("role")}
     return user

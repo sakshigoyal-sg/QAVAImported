@@ -255,13 +255,20 @@ via grep necessary rather than trusting a doc.
 
 Rules to keep when touching auth, routes or the SPA. Tests: `tests/test_security_hardening.py`.
 
-- **Privileged users** — `core/rbac.py::is_privileged_user()`: any `super_admin` plus the exact
-  `CORE_ACCOUNTS` emails in `core/seed_accounts.py` (demo1/demo2 are `project_admin` by role but
-  treated as admins). Gate with `Depends(require_privileged())`. Used for KB writes, KG reindex,
-  mesh dispatch, and the unscoped knowledge-graph view. Actions with platform-wide effect on every
-  tenant use `Depends(require_super_admin())` / `is_super_admin()` (role only, demo accounts excluded):
-  platform LLM keys, prompt-store writes, event-lead export (VAPT-004, 2026-11-10;
-  `tests/test_api_authz_matrix.py::REQUIRE_SUPER_ADMIN`).
+- **Privileged users** — `core/rbac.py::is_privileged_user()` is now the `super_admin` ROLE only,
+  same check as `is_super_admin()` (VAPT-004 / PRE-007 / SEC-043, 2026-11-13). Until then it also
+  admitted the exact `CORE_ACCOUNTS` emails in `core/seed_accounts.py` (demo1/demo2, `project_admin`
+  by role); that carve-out is removed — a demo account now sees and curates only its own/visible
+  projects, same as any other `project_admin`. Gate with `Depends(require_privileged())` (kept as a
+  name, identical to `require_super_admin()`) for KB writes, KG reindex, mesh dispatch, and the
+  unscoped knowledge-graph view. `require_super_admin()` / `is_super_admin()` remain the named check
+  for actions with platform-wide effect on every tenant: platform LLM keys, prompt-store writes,
+  event-lead export (`tests/test_api_authz_matrix.py::REQUIRE_SUPER_ADMIN`). A `CORE_ACCOUNTS` entry
+  that is itself `super_admin` by role is unaffected — it keeps every power through the role, not
+  through `CORE_ACCOUNTS` membership. Tests: `tests/test_security_hardening.py::test_demo_accounts_are_not_privileged`,
+  `test_demo_account_gets_403_on_privileged_route_and_a_scoped_kg_view`;
+  `tests/test_cross_project_idor.py::test_privileged_demo_account_is_scoped_to_its_own_projects` (no
+  longer `xfail`).
 - **Knowledge graph tenancy** — `/api/knowledge-graph/*`, `/api/coverage/heatmap` and scenario
   coverage use `_kg_for_user()` / `_kg_visible_project_ids()` in `app.py`. Non-privileged users get
   `KnowledgeGraph(visible_project_ids=[…])`, whose read methods run on a connection with TEMP views
@@ -276,7 +283,16 @@ Rules to keep when touching auth, routes or the SPA. Tests: `tests/test_security
   the tenant-scoped quarantine / eligibility views. `core/security_events.py::log_security_event` writes a
   `qava.security` WARNING plus an `audit_log` row (rate-capped per kind+IP) for RBAC 403s
   (`PERMISSION_DENIED`), rejected tokens (`TOKEN_REJECTED`), failed logins, lockouts, locked-account
-  attempts and the per-IP login throttle — never passwords or tokens. Security headers are applied by
+  attempts and the per-IP login throttle — never passwords or tokens. **OPS-011 (verified 2026-11-13,
+  closed)**: `require_privileged`/`require_super_admin`/`require_permission` all route through
+  `core/rbac.py::_log_denial` and the token-rejection path through `core/auth.py`'s `_reject` already
+  called `log_security_event` for every case — the finding's "not audited" claim was stale (it predates
+  VAPT-027). The one real gap closed this pass: an inline `raise HTTPException(403, ...)` outside the
+  three `rbac.py` dependencies (there are ~15 across `app.py` and the config-platform/Automation Studio
+  routers) did not log. `app.py`'s outermost `HTTPException` handler now calls `core.rbac.log_denial`
+  for any 403 the three dependencies did not already record (`request.state.denial_logged`, set by
+  `get_current_user`'s `request.state.auth_user` and by `_log_denial`), so every 403 is now a security
+  event regardless of which check raised it. Security headers are applied by
   the outermost ASGI middleware, so request-guard 401/413, cost-gate 429 and unhandled 500s carry them.
   `.py`/`.md`/config files and dotfiles under `static/` are never served (`_SafeStaticFiles`). The dev
   log formatter escapes CR/LF in messages and both formatters mask JWTs (`core/logging_config.py`).
@@ -287,7 +303,12 @@ Rules to keep when touching auth, routes or the SPA. Tests: `tests/test_security
   never bare `has_permission(user, …)`, for an in-project action. *Sessions (VAPT-016, PRE-008)*:
   `POST /auth/logout-all` ends every session (`core/auth_store.py::revoke_all_user_tokens`, checked against the
   token's `iatf` claim); download tokens carry the session `jti` (`sj`) and end with it; `POST /auth/change-password`
-  (12+ characters) ends other sessions. *Approvals (VAPT-011, 023)*: an environment backing an FSCR connection is
+  (12+ characters) ends other sessions. **PRE-008 remainder (2026-11-13)**: `POST
+  /api/admin/users/{user_id}/reset-password` (`require_super_admin()`) sets another user's password
+  (same 12+ character rule), ends every one of their sessions (`revoke_all_user_tokens`), clears a
+  sign-in lockout and writes `AuditEvent.PASSWORD_RESET_BY_ADMIN` — the password itself is never
+  logged. An admin's own password still goes through `/auth/change-password` (needs the current one).
+  MFA remains out of scope. *Approvals (VAPT-011, 023)*: an environment backing an FSCR connection is
   approved/deactivated only on the platform-admin Setup routes (owner route answers 409); owner approvals need an
   expiry within 365 days at L3+; `_gate()` requires a platform-admin, bounded approval for Fusion reads and writes;
   a flow version cannot be approved by its author (`STUDIO_ALLOW_SELF_APPROVAL=true` for single-person pilots).
@@ -306,6 +327,12 @@ Rules to keep when touching auth, routes or the SPA. Tests: `tests/test_security
 - **Tokens** — 12h (`PORTAL_TOKEN_EXPIRE_HOURS`), carry a `jti`, revoked by `/auth/logout`. `?token=`
   accepts only 5-minute GET-only download tokens (`POST /auth/download-token`); the SPA's
   `_openDownload(path)` / `<a data-dl="/path">` fetch one. Never put the session token in a URL.
+  **SEC-116 (2026-11-13)**: a download token is bound to the one path it was minted for — the request
+  body is `{"path": "/download/<id>?format=excel"}` (`core/auth.py::normalize_download_path` strips
+  the query string; the token's `dp` claim is checked against `request.url.path` in
+  `get_current_user`); presenting it on any other path is `download_token_wrong_path`. Minting with
+  no path is a 422. `_openDownload(path)` already sends `path` in the POST body — no other SPA change
+  needed.
 - **Inline handlers** — build every string argument with `jsArg(x)` (`portal.js`):
   `onclick="fn(${jsArg(x)})"`. Never `'${escapeHtml(x)}'` — the browser decodes `&#39;` before the
   handler runs. Data-built links use `safeHref(url)` (http/https only).
@@ -342,7 +369,13 @@ Rules to keep when touching auth, routes or the SPA. Tests: `tests/test_security
   registrant loses access; failed recorder claims are limited per IP (`STUDIO_RECORDER_CLAIM_MAX_FAILURES_PER_MINUTE`, 10)
   (VAPT-032); approval needs IN_REVIEW and a second person (`STUDIO_ALLOW_SELF_APPROVAL`), and suites and schedules run
   approved versions only (VAPT-023); AI discovery is capped (`STUDIO_DISCOVERY_MAX_SOURCES` 10,
-  `STUDIO_DISCOVERY_MAX_CHARS` 120000).
+  `STUDIO_DISCOVERY_MAX_CHARS` 120000). **VAPT-023 remainder (2026-11-13)**: the same second-person
+  rule now covers process and requirement review (`core/automation_studio/routes.py::_need_second_person`,
+  same `STUDIO_ALLOW_SELF_APPROVAL` escape hatch) — the creator or last editor of a
+  `studio_processes`/`studio_requirements` row cannot approve it, only reject it or send it back for
+  review. Tracked via a new `updated_by` column on both tables. Explicitly pinned unapproved
+  component versions, and the config plan/execution approver being the same person, remain open
+  (accepted: the requester already differs from the approver there).
 - **Cost/rate gate** — `cost_and_rate_gate` middleware covers every POST in `_LLM_ROUTE_PATTERNS`
   (global `RATE_LIMIT_RPM`/`MAX_DAILY_COST_USD` + per-user `RATE_LIMIT_RPM_PER_USER`, default 20).
   Add new LLM-backed routes to that list.
@@ -406,6 +439,16 @@ Rules to keep when touching auth, routes or the SPA. Tests: `tests/test_security
   **write** needs a platform admin plus a valid expiry of at most 365 days (`write_approval_problem`).
   `GET /api/telemetry/dashboard?project_id=` runs `resolve_scope`; without `project_id` it now requires
   `is_privileged_user()` (2026-11-05 — was the platform-wide aggregate for any signed-in user).
+  **SEC-045 (2026-11-13)**: the owner-always-wins rule for a project-scoped job's artifacts
+  (`_assert_job_project_access`, PRE-006) now also applies to job *listings*, not only the two
+  single-job read routes — `GET /history` and `GET /agent/activity` drop any record (live or
+  `job_history`) whose `project_id` the caller can no longer see (`app.py::_drop_jobs_of_lost_projects`,
+  reusing `core.scope_context.visible_project_ids`); a job with no `project_id` is unaffected.
+  **SEC-batch (2026-11-13)**: `/api/batch/upload` (distinct from the supported `/batch/upload`) is
+  retired — it answers a fixed `501 Batch processing is not available` and creates no `BatchProcessor`
+  record; `/api/batch/{id}/status` is unreachable (always 404) since nothing populates `BATCH_STORE`
+  any more. Nothing in `static/` calls the `/api/batch/*` path (the SPA's batch UI uses the supported
+  `/batch/upload` / `/batch/status/{id}` / `/batch/download/{id}` routes, unchanged).
 - **Compression** — `core/http_compression.py::SelectiveGZipMiddleware` gzips text-like responses only
   (SPA js/css, JSON, CSV); binary downloads, 206 and already-encoded responses pass through untouched.
 - **Governance/GDPR follow-ups (2026-11-05, code-fixable items from `docs/REVIEW_2026-11-04.md`)** —

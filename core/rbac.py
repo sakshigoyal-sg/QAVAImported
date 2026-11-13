@@ -107,16 +107,14 @@ def has_project_permission(user: dict, project: dict, permission: Permission) ->
 
 
 def is_privileged_user(user: dict) -> bool:
-    """True for the fixed internal accounts that are treated as platform admins:
-    any super_admin, plus the provisioned demo accounts in
-    core/seed_accounts.py's CORE_ACCOUNTS (demo1/demo2 are project_admin by
-    role but act as admins for cross-tenant knowledge views and KB curation).
-    Matched on the exact provisioned email, never a pattern."""
-    if (user or {}).get("role") == "super_admin":
-        return True
-    from core.seed_accounts import CORE_ACCOUNTS  # deferred — avoids import cycle
-    email = ((user or {}).get("email") or "").strip().lower()
-    return bool(email) and email in {a["email"].lower() for a in CORE_ACCOUNTS}
+    """True only for the super_admin ROLE — same as is_super_admin().
+
+    Until 2026-11-13 this also admitted the provisioned demo accounts in
+    core/seed_accounts.py's CORE_ACCOUNTS (project_admin by role). VAPT-004 /
+    PRE-007 / SEC-043: they no longer hold any platform-wide power — a demo
+    account sees and curates only its own / visible projects. A CORE_ACCOUNTS
+    entry that is super_admin by role keeps its powers through the role."""
+    return (user or {}).get("role") == "super_admin"
 
 
 def _log_denial(request, user: dict, gate: str) -> None:
@@ -126,6 +124,13 @@ def _log_denial(request, user: dict, gate: str) -> None:
     log_security_event("permission_denied", request, audit_event=AuditEvent.PERMISSION_DENIED,
                        user_id=(user or {}).get("id") or 0, email=(user or {}).get("email") or "",
                        detail=gate, extra={"role": (user or {}).get("role", "user")})
+    try:
+        request.state.denial_logged = True   # app.py's 403 handler must not record it again
+    except Exception:
+        pass
+
+
+log_denial = _log_denial   # public name, used by app.py's HTTPException handler (OPS-011)
 
 
 def require_privileged():
@@ -146,8 +151,7 @@ def require_privileged():
 
 
 def is_super_admin(user: dict) -> bool:
-    """True only for the super_admin ROLE. Unlike is_privileged_user(), the
-    demo accounts (project_admin by role) are not included."""
+    """True only for the super_admin ROLE (is_privileged_user() is now the same check)."""
     return (user or {}).get("role") == "super_admin"
 
 
@@ -156,9 +160,9 @@ def require_super_admin():
 
     VAPT-004 (2026-11-10): use this, not require_privileged(), for actions with
     platform-wide effect on every tenant — the platform LLM provider keys, the
-    shared system-prompt store, and the export of every event-booth lead. The
-    demo accounts pass require_privileged() by design (for demo views and KB
-    curation); they must not hold these."""
+    shared system-prompt store, and the export of every event-booth lead.
+    Since 2026-11-13 require_privileged() is the same check (demo accounts
+    pass neither)."""
     from core.auth import get_current_user
 
     async def _dep(request: Request, user: dict = Depends(get_current_user)) -> dict:

@@ -149,7 +149,7 @@ async def test_vapt016_logout_all_ends_every_session_and_download_tokens():
     u, h1 = await _user("analyst")
     h2 = {"Authorization": f"Bearer {create_access_token(u['id'], u['email'])}"}
     async with _client() as c:
-        dl = (await c.post("/auth/download-token", headers=h1)).json()["token"]
+        dl = (await c.post("/auth/download-token", headers=h1, json={"path": "/auth/me"})).json()["token"]
         assert (await c.get("/auth/me", headers=h2)).status_code == 200
         assert (await c.post("/auth/logout-all", headers=h1)).status_code == 200
         assert (await c.get("/auth/me", headers=h1)).status_code == 401
@@ -164,7 +164,7 @@ async def test_vapt016_single_logout_ends_its_own_download_tokens_only():
     u, h1 = await _user("analyst")
     h2 = {"Authorization": f"Bearer {create_access_token(u['id'], u['email'])}"}
     async with _client() as c:
-        dl = (await c.post("/auth/download-token", headers=h1)).json()["token"]
+        dl = (await c.post("/auth/download-token", headers=h1, json={"path": "/auth/me"})).json()["token"]
         await c.post("/auth/logout", headers=h1)
         assert (await c.get(f"/auth/me?token={dl}")).status_code == 401
         assert (await c.get("/auth/me", headers=h2)).status_code == 200

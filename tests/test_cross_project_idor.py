@@ -193,12 +193,11 @@ async def test_config_platform_change_requests_and_sessions_are_bound_to_their_p
     assert cp_store.get_change_request(pb["id"], rid)["state"] == "DRAFT"
 
 
-async def test_privileged_demo_account_cannot_drive_another_projects_fusion_connection():
-    """SEC-041: the demo accounts are privileged (require_privileged passes) but are
-    project_admin by role; the five Setup connection routes skipped the project
-    visibility check that create_connection already applies, so demo1 could
-    approve/connect/disconnect demo2's Fusion connection, and the connection list
-    showed every project's pod URL."""
+async def test_demo_account_cannot_drive_any_projects_fusion_connection():
+    """SEC-041 / VAPT-004 (2026-11-13): the Setup connection routes are
+    require_privileged(), i.e. platform-admin only. Demo accounts (project_admin
+    by role) no longer pass that check at all — even for their OWN project's
+    connection — since is_privileged_user() is now the super_admin role only."""
     owner_b, _ = await _user("project_admin")
     pb = await create_project(owner_b["id"], "B", "Client B", ["HCM"])
     demo, hd = await _user("project_admin", email="demo1@infobeans.com")
@@ -213,16 +212,16 @@ async def test_privileged_demo_account_cannot_drive_another_projects_fusion_conn
     cp_store.create_connection(own["id"], pd["id"], "DEV", "D DEV", "https://demo.example.com", "", "cid", "", {},
                                demo["id"])
     B = f"/api/config-platform/projects/{pb['id']}/connections/{prof['id']}"
+    D = f"/api/config-platform/projects/{pd['id']}/connections/{own['id']}"
     async with _client() as c:
-        for method, path, body in [("POST", "/approve", {"days": 30}), ("POST", "/connect", None),
-                                   ("GET", "/status", None), ("POST", "/preflight", None),
-                                   ("POST", "/disconnect", None)]:
-            r = await (c.request(method, B + path, headers=hd, json=body) if body is not None
-                       else c.request(method, B + path, headers=hd))
-            assert r.status_code == 404, (path, r.status_code, r.text[:200])
-        listed = (await c.get("/api/config-platform/connections", headers=hd)).json()["connections"]
-        assert [x["project_id"] for x in listed] == [pd["id"]]
-        assert MARK not in str(listed)
+        for base in (B, D):
+            for method, path, body in [("POST", "/approve", {"days": 30}), ("POST", "/connect", None),
+                                       ("GET", "/status", None), ("POST", "/preflight", None),
+                                       ("POST", "/disconnect", None)]:
+                r = await (c.request(method, base + path, headers=hd, json=body) if body is not None
+                           else c.request(method, base + path, headers=hd))
+                assert r.status_code == 403, (path, r.status_code, r.text[:200])
+        assert (await c.get("/api/config-platform/connections", headers=hd)).status_code == 403
         # a super_admin still operates across projects (unchanged)
         everything = (await c.get("/api/config-platform/connections", headers=hs)).json()["connections"]
         assert {x["project_id"] for x in everything} == {pb["id"], pd["id"]}
@@ -424,9 +423,10 @@ async def test_removed_member_loses_their_project_jobs_artifacts():
     assert r.status_code in DENIED
 
 
-@pytest.mark.xfail(strict=True, reason="SEC-043 decision pending: privileged demo accounts (project_admin role) get "
-                                       "visible_project_ids()=None, i.e. the platform-wide KB / KG / coverage views")
 async def test_privileged_demo_account_is_scoped_to_its_own_projects():
+    """PRE-007 / VAPT-004 (2026-11-13): resolved — demo accounts are no longer
+    is_privileged_user(), so visible_project_ids() scopes them like any other
+    project_admin instead of returning None (the platform-wide view)."""
     from core.scope_context import visible_project_ids
     owner_b, _ = await _user("project_admin")
     await create_project(owner_b["id"], "B", "Client B", ["AP"])
