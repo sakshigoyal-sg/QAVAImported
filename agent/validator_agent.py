@@ -57,7 +57,12 @@ class ValidatorAgent:
                 "warnings": [str],
             }
         """
-        tools_called = {e["tool"] for e in execution_log}
+        # A call only counts when it did not fail (entries written by older code carry
+        # no "ok" flag and are taken at face value). Before this, a tool that returned
+        # {"error": ...} still ticked its check — an unreachable portal scored as
+        # "health check done".
+        tools_called = {e.get("tool") for e in execution_log if e.get("ok", True) is not False}
+        tools_failed = sorted({e.get("tool") for e in execution_log if e.get("ok", True) is False} - {None})
         result_text  = agent_result.get("result") or ""
         warnings: list[str] = []
         checks: dict[str, bool] = {}
@@ -71,6 +76,8 @@ class ValidatorAgent:
         checks["result_substantive"]   = len(result_text) >= _MIN_RESULT_CHARS
 
         # ── 2. Warnings for missing steps ──────────────────────────────────
+        if tools_failed:
+            warnings.append("Tool call(s) failed and were not credited: " + ", ".join(tools_failed))
         if not checks["health_check_done"]:
             warnings.append("Portal health check was skipped")
         if not checks["activity_fetched"]:
@@ -85,7 +92,7 @@ class ValidatorAgent:
         # ── 3. Score: each check = equal weight ────────────────────────────
         n = len(checks)
         score = int(sum(checks.values()) / n * 100) if n else 0
-        passed = score >= 60  # ≥3 of 5 checks + substantive result
+        passed = score >= 60  # 4 of the 6 checks (3 of 6 = 50 does not pass)
 
         if warnings:
             logger.info("[ValidatorAgent] Warnings: %s", warnings)

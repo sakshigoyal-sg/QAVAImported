@@ -8,6 +8,7 @@
   --ib-red:         #ea1b3d;
   --ib-red-dark:    #c4162f;
   --ib-red-soft:    #ffd0d8;
+  --ib-red-text:    #d61433;      /* brand red for TEXT on light surfaces: 5.2:1 on white (#ea1b3d is 4.45:1) */
   --ib-red-bg:      #fff0f3;
   --ib-charcoal:    #2f2f39;
   --ib-text:        #373742;
@@ -53,7 +54,88 @@
   --shadow-sm:      0 2px 8px rgba(0,0,0,0.06);
   --shadow-stat:    8px 8px 0 var(--ib-red-soft);  /* stats boxes only */
   --font-family:    'Lexend', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono:      'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* ── Stage 1 UI transformation (2026-11-05): typography scale ──────────
+     --ib-red itself stays the literal InfoBeans brand hex (used for borders,
+     accents, non-text surfaces). --ib-action is the AA-safe variant for any
+     surface that carries WHITE TEXT (buttons, solid badges) — fixes the
+     previously-flagged 4.45:1 white-on-#ea1b3d gap (needs 4.5) without
+     changing the brand color itself. New work should use --ib-action for
+     button/badge backgrounds; existing scattered button definitions migrate
+     in later stages, not retrofitted wholesale here. */
+  --ib-action:      var(--ib-red-dark);   /* #c4162f — 6.0:1 with white */
+  --ib-action-hover:#a81228;
+
+  --text-xs:   11px; --text-xs-lh:   1.45;
+  --text-sm:   12.5px; --text-sm-lh: 1.5;
+  --text-base: 14px; --text-base-lh: 1.55;
+  --text-md:   16px; --text-md-lh:   1.4;
+  --text-lg:   19px; --text-lg-lh:   1.3;
+  --text-xl:   24px; --text-xl-lh:   1.2;
+  --text-2xl:  30px; --text-2xl-lh:  1.15;
+
+  /* Spacing — 4/8px grid (docs/architecture/automation-studio/01-panel-report.md) */
+  --space-1: 4px;  --space-2: 8px;  --space-3: 12px; --space-4: 16px;
+  --space-5: 20px; --space-6: 24px; --space-7: 32px; --space-8: 40px;
+
+  --row-h-dense: 36px;   /* enterprise-dense table rows */
+  --row-h: 44px;         /* default table rows */
 }
+
+/* ═══════════════════════════════════════════════════════════════
+   Stage 1 shared components (2026-11-05) — new canonical button,
+   badge and dense-table primitives for the Automation Studio redesign.
+   Used by Flow Builder + Execution Centre first; other screens adopt
+   these in later stages rather than being retrofitted here.
+   ═══════════════════════════════════════════════════════════════ */
+
+.ib-btn {
+  display: inline-flex; align-items: center; gap: var(--space-2);
+  font-family: var(--font-family); font-size: var(--text-sm); font-weight: 600;
+  line-height: 1; padding: var(--space-2) var(--space-4); height: 34px;
+  border-radius: var(--radius-md); border: 1px solid transparent;
+  cursor: pointer; transition: background .12s ease, border-color .12s ease, color .12s ease;
+  white-space: nowrap;
+}
+.ib-btn:disabled { opacity: .5; cursor: not-allowed; }
+.ib-btn-sm { height: 28px; padding: var(--space-1) var(--space-3); font-size: var(--text-xs); }
+.ib-btn-primary { background: var(--ib-action); color: #fff; }
+.ib-btn-primary:hover:not(:disabled) { background: var(--ib-action-hover); }
+.ib-btn-secondary { background: var(--white); color: var(--ib-text); border-color: var(--border); }
+.ib-btn-secondary:hover:not(:disabled) { background: var(--gray-bg); }
+.ib-btn-ghost { background: transparent; color: var(--ib-text-2); }
+.ib-btn-ghost:hover:not(:disabled) { background: var(--gray-bg); color: var(--ib-text); }
+.ib-btn-danger { background: var(--danger); color: #fff; }
+.ib-btn-danger:hover:not(:disabled) { background: #b91c1c; }
+.ib-btn:focus-visible { outline: 2px solid var(--ib-action); outline-offset: 2px; }
+
+.ib-badge {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: var(--text-xs); font-weight: 600; line-height: 1;
+  padding: 4px 9px; border-radius: 999px; white-space: nowrap;
+}
+.ib-badge-dot { width: 6px; height: 6px; border-radius: 50%; display: inline-block; flex: none; }
+.ib-badge-success { background: var(--green-soft); color: var(--green); }
+.ib-badge-success .ib-badge-dot { background: var(--green); }
+.ib-badge-danger  { background: var(--danger-bg); color: var(--danger); }
+.ib-badge-danger .ib-badge-dot { background: var(--danger); }
+.ib-badge-warn    { background: var(--amber-soft); color: var(--amber); }
+.ib-badge-warn .ib-badge-dot { background: var(--amber); }
+.ib-badge-neutral { background: var(--border-soft); color: var(--ib-text-2); }
+.ib-badge-neutral .ib-badge-dot { background: var(--ib-text-2); }
+.ib-badge-info    { background: var(--impact-soft); color: var(--impact); }
+.ib-badge-info .ib-badge-dot { background: var(--impact); }
+
+.ib-table-dense { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
+.ib-table-dense th {
+  text-align: left; font-size: var(--text-xs); font-weight: 600; color: var(--ib-text-2);
+  text-transform: uppercase; letter-spacing: .04em; padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--border); position: sticky; top: 0; background: var(--white);
+}
+.ib-table-dense td { padding: 0 var(--space-3); height: var(--row-h-dense); border-bottom: 1px solid var(--border-soft); vertical-align: middle; }
+.ib-table-dense tbody tr:hover { background: var(--gray-bg); }
+.ib-table-dense tbody tr.clickable { cursor: pointer; }
 
 /* ── Oracle Release Assurance workspace ────────────────────────────────
    Shared production treatment for Release Command Centre, Business
@@ -96,60 +178,11 @@
   letter-spacing: .13em;
 }
 
-.assurance-journey {
-  align-items: center;
-  background: #fff;
-  border: 1px solid var(--assurance-line);
-  border-radius: 4px;
-  display: flex;
-  gap: 0;
-  margin: 0 0 24px;
-  overflow: hidden;
-}
-
-.assurance-journey button {
-  align-items: center;
-  background: transparent;
-  border: 0;
-  border-right: 1px solid var(--assurance-line);
-  color: var(--assurance-muted);
-  cursor: pointer;
-  display: flex;
-  flex: 1;
-  font: inherit;
-  font-size: 12px;
-  font-weight: 600;
-  gap: 9px;
-  justify-content: center;
-  min-height: 48px;
-  padding: 9px 16px;
-  transition: background .15s ease, color .15s ease;
-}
-
-.assurance-journey button:last-child { border-right: 0; }
-.assurance-journey button:hover { background: var(--assurance-soft); color: var(--assurance-ink); }
-.assurance-journey button:focus-visible { outline: 2px solid var(--ib-red); outline-offset: -3px; }
-.assurance-journey button span {
-  align-items: center;
-  background: var(--assurance-soft);
-  border-radius: 50%;
-  display: inline-flex;
-  font-size: 10px;
-  height: 22px;
-  justify-content: center;
-  width: 22px;
-}
-.assurance-journey button.active {
-  background: #fff4f6;
-  color: var(--assurance-ink);
-}
-.assurance-journey button.active span { background: var(--ib-red); color: #fff; }
-/* A scoped demo account whose curated sidebar doesn't include one of these
-   three surfaces would otherwise see a live-looking step that dead-ends
-   outside its own nav — see _gateAssuranceJourneySteps() in portal.js. */
-.assurance-journey button[disabled] { color: var(--assurance-line); cursor: default; }
-.assurance-journey button[disabled]:hover { background: transparent; color: var(--assurance-line); }
-.assurance-journey button[disabled] span { background: var(--gray-bg); color: var(--assurance-line); }
+/* The release assurance journey bar is rendered by QavaUI.renderBreadcrumb
+   (ui-kit.js, 'steps' variant) and styled once, by the .qv-steps rules further
+   down. The two bespoke .assurance-journey blocks that used to live here and
+   near the end of this file had drifted apart and were removed in navigation
+   Stage D; .assurance-journey remains only as a hook class on that <nav>. */
 
 .assurance-page .card {
   border-color: var(--assurance-line);
@@ -182,7 +215,7 @@
   margin: 4px 0 0;
 }
 .assurance-section-index {
-  color: var(--ib-red);
+  color: var(--ib-red-text); /* red text on white/cream needs the darker token (AA) */
   font-size: 10px;
   font-weight: 800;
   letter-spacing: .08em;
@@ -414,14 +447,11 @@
 
 @media (max-width: 1060px) {
   .assurance-page { padding-left: 22px; padding-right: 22px; }
-  .assurance-journey button { font-size: 10px; gap: 6px; padding: 8px 6px; }
-  .assurance-journey button span { display: none; }
   .assurance-page .page-title { font-size: 27px; }
 }
 
 @media (max-width: 680px) {
   .assurance-page { padding-left: 14px; padding-right: 14px; }
-  .assurance-journey { position: sticky; top: 0; z-index: 12; }
   .assurance-decision-card { padding: 16px !important; }
   .assurance-next-action { align-items: stretch; flex-direction: column; }
   .assurance-next-actions { flex-direction: column; }
@@ -483,6 +513,12 @@ body {
   z-index: 100;
 }
 
+/* Automation Studio renders its own full-height left nav rail (.st-rail,
+   studio.css) — showing the global sidebar alongside it doubled up on the
+   same "vertical nav" idea, so collapse the global one for this one page. */
+body.studio-fullwidth { --sidebar-w: 0px; }
+body.studio-fullwidth .sidebar { display: none; }
+
 .sidebar-logo {
   display: flex;
   align-items: center;
@@ -543,14 +579,14 @@ body {
   font-family: inherit;
   border: none;
   border-radius: var(--radius);
-  cursor: pointer;
   color: rgba(255,255,255,0.45);
   background: transparent;
   transition: background 0.15s, color 0.15s;
   letter-spacing: 0.01em;
   white-space: nowrap;
+  text-align: center;
+  display: block;
 }
-.mode-btn:hover { color: rgba(255,255,255,0.75); background: rgba(255,255,255,0.07); }
 .mode-btn.active {
   background: var(--ib-red);
   color: #fff;
@@ -855,7 +891,7 @@ textarea.field-input { border-radius: var(--radius); }
 .drop-icon svg { width: 22px; height: 22px; }
 .drop-text     { font-weight: 500; font-size: 13.5px; color: var(--ib-text); }
 .drop-sub      { font-size: 12px; color: var(--ib-text-2); font-weight: 300; }
-.drop-link     { color: var(--ib-red); font-weight: 500; }
+.drop-link     { color: var(--ib-red-text); font-weight: 500; }
 
 .file-info-bar {
   display: flex;
@@ -1189,7 +1225,7 @@ textarea.field-input { border-radius: var(--radius); }
 }
 .stat-value { font-size: 26px; font-weight: 700; color: var(--color, var(--ib-red)); line-height: 1; letter-spacing: -0.04em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; width: 100%; display: block; }
 .stat-label { font-size: 11px; color: var(--ib-text-2); margin-top: 5px; font-weight: 300; }
-.stat-sub   { font-size: 10px; color: #7a7572; margin-top: 4px; font-weight: 300; line-height: 1.3; }
+.stat-sub   { font-size: 10px; color: #6b6762; margin-top: 4px; font-weight: 300; line-height: 1.3; }
 
 /* Breakdown */
 .breakdown-section {
@@ -1204,7 +1240,11 @@ textarea.field-input { border-radius: var(--radius); }
 .breakdown-total  { font-size: 11px; color: #aaaabc; font-weight: 300; }
 .breakdown-row    { display: flex; align-items: center; gap: 12px; margin-bottom: 9px; }
 .breakdown-row:last-child { margin-bottom: 0; }
-.breakdown-label  { font-size: 12px; font-weight: 500; width: 60px; text-align: right; flex-shrink: 0; }
+/* A11Y-013: was a hard `width: 60px` with no overflow handling -- "Positive"/
+   "Negative"/"Boundary" at 200% zoom no longer fit and visually overlapped the
+   track next to it. `min-width` keeps the usual compact layout but lets the
+   label grow instead. */
+.breakdown-label  { font-size: 12px; font-weight: 500; min-width: 60px; text-align: right; flex-shrink: 0; }
 .breakdown-label.positive { color: var(--green); }
 .breakdown-label.negative { color: var(--ib-red); }
 .breakdown-label.boundary { color: var(--amber); }
@@ -1481,26 +1521,52 @@ textarea.field-input { border-radius: var(--radius); }
   .main-content  { padding: 28px; }
 }
 
+/* Slide-in navigation toggle + scrim (static/ui-kit.js): hidden by default,
+   shown only by the 820px block below. Declared before it so the media query wins. */
+.ui-nav-toggle, .ui-nav-scrim { display: none; }
+
 @media (max-width: 820px) {
   body { flex-direction: column; }
+  /* The sidebar is a slide-in drawer on small screens (the toggle button and
+     scrim are added by static/ui-kit.js). It used to stack every nav link
+     above the page, so the content started a screen or two down. */
   .sidebar {
-    width: 100%; height: auto;
-    position: relative;
-    flex-direction: row;
-    flex-wrap: wrap;
-    align-items: center;
-    padding: 10px 14px;
-    gap: 4px;
+    width: min(86vw, 300px); height: 100vh;
+    position: fixed; top: 0; left: 0;
+    transform: translateX(-100%);
+    visibility: hidden;
+    transition: transform .2s ease, visibility 0s linear .2s;
+    z-index: 1100;
   }
-  .sidebar-logo, .sidebar-footer, .sidebar-divider, .sidebar-section-label { display: none; }
-  .nav-item { border-left: none; border-radius: var(--radius-md); border-bottom: 2px solid transparent; padding: 8px 14px; }
-  .nav-item.active { border-bottom-color: var(--ib-red); }
+  body.nav-open .sidebar { transform: none; visibility: visible; transition: transform .2s ease; box-shadow: 8px 0 28px rgba(0,0,0,.3); }
+  .ui-nav-toggle {
+    display: inline-flex; align-items: center; justify-content: center;
+    position: fixed; top: 12px; left: 10px; z-index: 90;
+    width: 44px; height: 44px;
+    border: 1px solid var(--border); border-radius: 8px;
+    background: #fff; color: var(--ib-charcoal); cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0,0,0,.12);
+  }
+  body.nav-open .ui-nav-toggle {
+    z-index: 1200; left: calc(min(86vw, 300px) - 54px); top: 12px;
+    background: transparent; border-color: rgba(255,255,255,.35); color: #fff; box-shadow: none;
+  }
+  body.nav-open .ui-nav-scrim { display: block; position: fixed; inset: 0; background: rgba(30,29,36,.5); z-index: 1090; }
   .main-content  { margin-left: 0; padding: 18px; }
   .portal-layout { grid-template-columns: 1fr; }
   .config-panel  { order: 2; }
   .work-panel    { order: 1; }
   .provider-tabs { grid-template-columns: 1fr 1fr; }
   .page-title    { font-size: 22px; }
+  /* Headers with an action row, and inline two-column grids, must wrap/stack
+     rather than push the page wider than the screen. */
+  .page-header { flex-wrap: wrap; gap: 12px 16px; }
+  .page-header > div[style*="display:flex"] { flex-wrap: wrap; }
+  .page [style*="grid-template-columns:1fr 1fr"], .page [style*="grid-template-columns: 1fr 1fr"] { grid-template-columns: 1fr !important; }
+  .page [style*="grid-template-columns:repeat(4,1fr)"], .page [style*="grid-template-columns:repeat(3,1fr)"] { grid-template-columns: 1fr 1fr !important; }
+}
+@media (max-width: 520px) {
+  .page [style*="grid-template-columns:repeat(4,1fr)"], .page [style*="grid-template-columns:repeat(3,1fr)"] { grid-template-columns: 1fr !important; }
 }
 
 /* ── Sample Output Table ──────────────────────────────────────────────── */
@@ -1657,8 +1723,13 @@ textarea.field-input { border-radius: var(--radius); }
 
 .tg-group-provider { flex: 0 0 auto; }
 .tg-group-key      { flex: 1; min-width: 200px; }
-.tg-group-model    { flex: 0 0 180px; }
-.tg-group-doctype  { flex: 0 0 150px; }
+/* A11Y-013: these were `flex: 0 0 <px>` (a hard-capped flex-basis with no
+   grow/shrink) -- at 200% text zoom the Model/Document Type label and the
+   input/select inside it no longer fit, with no way for the box to grow.
+   `flex: 1 1 <px>` keeps the same starting width but lets the box grow when
+   its content needs more room, while still sharing space with its siblings. */
+.tg-group-model    { flex: 1 1 180px; min-width: 150px; }
+.tg-group-doctype  { flex: 1 1 150px; min-width: 130px; }
 
 /* ── Enterprise mode: hide provider/key/model fields ── */
 body[data-portal-mode="enterprise"] .tg-group-provider,
@@ -1930,7 +2001,7 @@ details[open] .notify-summary::before { transform: rotate(90deg); }
   border-color: #c50034;
 }
 
-.oci-step-arrow { color: #7a7572; font-size: 14px; }
+.oci-step-arrow { color: #6b6762; font-size: 14px; }
 
 .oci-step-panel { display: none; }
 .oci-step-panel.active { display: block; }
@@ -2024,7 +2095,7 @@ details[open] .notify-summary::before { transform: rotate(90deg); }
   border: none;
   font-size: 16px;
   cursor: pointer;
-  color: #7a7572;
+  color: #6b6762;
   padding: 4px 6px;
   border-radius: 4px;
 }
@@ -2476,13 +2547,114 @@ details[open] .notify-summary::before { transform: rotate(90deg); }
 .training-toast-title { font-weight: 700; font-size: 13px; color: #065f46; margin-bottom: 3px; }
 .training-toast-sub { font-size: 12px; color: #3a3842; }
 .training-toast-close {
-  background: none; border: none; cursor: pointer; color: #7a7572;
+  background: none; border: none; cursor: pointer; color: #6b6762;
   font-size: 16px; padding: 2px 6px; flex-shrink: 0;
 }
 .training-toast-close:hover { color: #3a3842; }
 @keyframes toastSlideIn {
   from { transform: translateX(60px); opacity: 0; }
   to   { transform: translateX(0);    opacity: 1; }
+}
+
+/* ── Shared notifications, states and field errors (static/ui-kit.js) ──── */
+.ui-toasts {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 10000;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: min(420px, calc(100vw - 32px));
+  pointer-events: none;
+}
+.ui-toast-group { display: flex; flex-direction: column; gap: 8px; }
+.ui-toast {
+  pointer-events: auto;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--ib-charcoal);
+  border-radius: var(--radius-md);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.14);
+  padding: 11px 12px 11px 12px;
+  animation: toastSlideIn 0.2s ease;
+}
+.ui-toast-success { border-left-color: var(--green); }
+.ui-toast-info    { border-left-color: #1d4ed8; }
+.ui-toast-warning { border-left-color: var(--amber); }
+.ui-toast-error   { border-left-color: var(--danger); }
+.ui-toast-icon {
+  flex: 0 0 auto;
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  color: #fff;
+  font-size: 12px; font-weight: 700; line-height: 20px; text-align: center;
+  background: var(--ib-charcoal);
+}
+.ui-toast-success .ui-toast-icon { background: var(--green); }
+.ui-toast-info .ui-toast-icon    { background: #1d4ed8; }
+.ui-toast-warning .ui-toast-icon { background: var(--amber); }
+.ui-toast-error .ui-toast-icon   { background: var(--danger); }
+.ui-toast-body { flex: 1; min-width: 0; }
+.ui-toast-title { font-weight: 700; font-size: 13px; color: var(--ib-text); }
+.ui-toast-msg { font-size: 13px; color: var(--ib-text); line-height: 1.45; white-space: pre-line; overflow-wrap: anywhere; }
+.ui-toast-action {
+  flex: 0 0 auto;
+  background: none; border: 0; cursor: pointer;
+  color: var(--ib-red-dark); font: inherit; font-size: 12.5px; font-weight: 700;
+  padding: 2px 4px;
+}
+.ui-toast-close {
+  flex: 0 0 auto;
+  background: none; border: 0; cursor: pointer;
+  color: var(--ib-text-2); font-size: 18px; line-height: 1;
+  padding: 0 4px;
+}
+.ui-toast-close:hover, .ui-toast-action:hover { text-decoration: underline; }
+
+.ui-dialog-msg p { margin: 0 0 8px; line-height: 1.55; color: var(--ib-text); }
+.ui-dialog-msg p:last-child { margin-bottom: 0; }
+
+.field-error {
+  color: #b91c1c;
+  font-size: 12.5px;
+  line-height: 1.4;
+  margin-top: 5px;
+}
+.field-error.hidden { display: none; }
+.field-input[aria-invalid="true"], select[aria-invalid="true"], textarea[aria-invalid="true"] {
+  border-color: #b91c1c;
+  box-shadow: 0 0 0 3px rgba(185,28,28,.12);
+}
+
+.ui-state {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--gray-bg);
+  font-size: 13px;
+  color: var(--ib-text-2);
+}
+.ui-state-title { font-weight: 700; color: var(--ib-text); }
+.ui-state-msg { line-height: 1.5; overflow-wrap: anywhere; }
+.ui-state-error { background: #fef2f2; border-color: #fecaca; }
+.ui-state-error .ui-state-title { color: #991b1b; }
+.ui-state-loading { flex-direction: row; align-items: center; gap: 10px; }
+.ui-state .ui-retry { margin-top: 4px; }
+.ui-spinner {
+  flex: 0 0 auto;
+  width: 16px; height: 16px;
+  border: 2px solid var(--ib-red-bg);
+  border-top-color: var(--ib-red);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
 }
 
 /* ── Abort Button ────────────────────────────────────────────────── */
@@ -2526,7 +2698,7 @@ details[open] .notify-summary::before { transform: rotate(90deg); }
 /* ── KB Delete Button ────────────────────────────────────────────── */
 .kb-delete-btn {
   background: none; border: none; cursor: pointer;
-  color: #ef4444; font-size: 12px; padding: 2px 8px;
+  color: #dc2626; font-size: 12px; padding: 2px 8px;
   border-radius: 4px; white-space: nowrap; font-family: inherit;
 }
 .kb-delete-btn:hover { background: #fee2e2; }
@@ -2610,7 +2782,7 @@ details[open] .notify-summary::before { transform: rotate(90deg); }
 .kb-priority-Low { background: #dcfce7; color: #065f46; }
 .kb-action-cat {
   font-size: 10px;
-  color: #7a7572;
+  color: #6b6762;
   margin-left: auto;
   flex-shrink: 0;
 }
@@ -2788,7 +2960,7 @@ details[open] .notify-summary::before { transform: rotate(90deg); }
 .ent-file-chip span { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ent-file-chip button {
   background: none; border: none; cursor: pointer;
-  font-size: 16px; color: #7a7572; line-height: 1;
+  font-size: 16px; color: #6b6762; line-height: 1;
   padding: 0; margin-left: 4px;
 }
 .ent-file-chip button:hover { color: var(--ib-red); }
@@ -3046,7 +3218,7 @@ body[data-portal-mode="enterprise"] #ng-key-panel {
   white-space: nowrap;
 }
 .ng-step.active .ng-step-label { color: var(--ib-red); font-weight: 500; }
-.ng-step.done  .ng-step-label  { color: #16a34a; font-weight: 500; }
+.ng-step.done  .ng-step-label  { color: #15803d; font-weight: 500; }
 .ng-step-connector {
   flex: 1;
   height: 2px;
@@ -3293,7 +3465,7 @@ body[data-portal-mode="enterprise"] #ng-key-panel {
   color: var(--ib-charcoal);
   line-height: 1;
 }
-.ng-metric-green { color: #16a34a; }
+.ng-metric-green { color: #15803d; }
 .ng-metric-lbl { font-size: 11px; color: #166534; font-weight: 500; }
 .ng-metric-sep {
   width: 1px;
@@ -3965,6 +4137,7 @@ body[data-portal-mode="enterprise"] #ng-key-panel {
 }
 
 .copilot-label {
+  display: block;
   font-size: 10px;
   font-weight: 600;
   text-transform: uppercase;
@@ -5040,7 +5213,7 @@ body[data-portal-mode="enterprise"] #ng-key-panel {
 
 /* ── KG entity table ── */
 .kg-prop-key {
-  color: #7a7572;
+  color: #6b6762;
   font-weight: 500;
   text-transform: capitalize;
 }
@@ -5222,7 +5395,7 @@ body[data-portal-mode="enterprise"] #ng-key-panel {
   font-weight: 500;
   color: var(--ib-text-2);
 }
-.mesh-dispatch-result-ok   { color: #16a34a; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 4px; padding: 10px; white-space: pre-wrap; font-family: monospace; font-size: 12px; }
+.mesh-dispatch-result-ok   { color: #15803d; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 4px; padding: 10px; white-space: pre-wrap; font-family: monospace; font-size: 12px; }
 .mesh-dispatch-result-err  { color: #dc2626; background: #fef2f2; border: 1px solid #fecaca; border-radius: 4px; padding: 10px; white-space: pre-wrap; font-family: monospace; font-size: 12px; }
 
 /* Modal footer (re-used by review reject modal) */
@@ -5342,7 +5515,7 @@ body[data-portal-mode="enterprise"] #ng-key-panel {
 /* Release Readiness verdict, moved into the header chip row from the
    now-removed hero band (see portal.js's _pdRenderHealthDashboard). */
 .pd-chip-pass    { background: var(--hd-green-bg, var(--green-soft));  border-color: transparent; color: var(--hd-green, var(--green)); }
-.pd-chip-blocked { background: var(--hd-amber-bg, var(--amber-soft));  border-color: transparent; color: var(--hd-amber, var(--amber)); }
+.pd-chip-blocked { background: var(--hd-amber-bg, var(--amber-soft));  border-color: transparent; color: var(--amber); } /* --hd-amber (#d97706) is only 3.2:1 as text */
 .pd-chip-fail    { background: var(--hd-red-bg, var(--danger-bg));     border-color: transparent; color: var(--hd-red, var(--danger)); }
 /* Zero-data state — must not borrow the pass tone; an empty project is not a healthy one. */
 .pd-chip-neutral { background: var(--gray-bg, #f6f0e6); border-color: transparent; color: var(--ib-text-2); }
@@ -5524,6 +5697,20 @@ body { background: #fdf8f0; color: var(--ib-text); }
   outline: 2px solid var(--ib-red);
   outline-offset: 2px;
 }
+/* One visible keyboard-focus ring for everything interactive that has no ring of
+   its own (links, icon buttons, clickable rows/cards, toggles, summaries). */
+a:focus-visible, button:focus-visible, summary:focus-visible, select:focus-visible,
+input:focus-visible, textarea:focus-visible, [role="button"]:focus-visible,
+[role="link"]:focus-visible, [tabindex]:not([tabindex="-1"]):focus-visible {
+  outline: 2px solid var(--ib-red);
+  outline-offset: 2px;
+}
+/* On the charcoal sidebar the red ring is only ~3:1; use white there. */
+.sidebar a:focus-visible, .sidebar button:focus-visible, .sidebar [role="link"]:focus-visible,
+body.nav-open .ui-nav-toggle:focus-visible {
+  outline-color: #fff;
+  outline-offset: -2px;
+}
 .sidebar { box-shadow: 8px 0 28px rgba(31,30,38,.08); }
 .nav-item { margin: 1px 9px; width: calc(100% - 18px); }
 .nav-item.active { border-radius: 3px; }
@@ -5613,12 +5800,18 @@ body { background: #fdf8f0; color: var(--ib-text); }
 }
 
 @media (max-width: 820px) {
-  .product-topbar { left: 0; position: relative; }
+  .product-topbar { left: 0; position: relative; padding-left: 64px; flex-wrap: wrap; height: auto; min-height: 68px; padding-top: 8px; padding-bottom: 8px; }
   .main-content { padding-top: 22px; width: 100%; }
   .product-contexts { width: 100%; }
   .product-context-control { flex: 1; }
-  .product-command-trigger { min-width: 42px; width: 42px; }
-  .product-command-trigger span { display: none; }
+  .product-command-trigger { min-width: 42px; width: 42px; justify-content: center; padding: 0; }
+  /* the label is hidden here, so the button gets a magnifier instead of showing an empty box */
+  .product-command-trigger::before { content: ""; width: 18px; height: 18px; background: center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232f2f39' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M21 21l-4.5-4.5'/%3E%3C/svg%3E"); }
+  .product-command-trigger span, .product-command-trigger kbd { display: none; }
+  .product-contexts { flex-wrap: wrap; }
+  /* basis 150px: two selectors wrap onto two rows instead of squeezing the second to an empty box */
+  .product-context-control { min-width: 0; flex: 1 1 150px; }
+  .product-context-control select { max-width: 100%; min-width: 0; }
 }
 
 /* ── AI provider selection removed portal-wide ──────────────────────────────
@@ -6134,7 +6327,7 @@ body {
 .mode-btn { border-radius: 7px; font-size: 12px; color: rgba(255,255,255,.62); }
 .sidebar-footer { border-top-color: rgba(255,255,255,.08); }
 .sidebar-version { color: rgba(255,255,255,.55); }
-.sidebar-copy    { color: rgba(255,255,255,.45); }
+.sidebar-copy    { color: rgba(255,255,255,.62); }
 .brand-sub       { color: rgba(255,255,255,.6) !important; font-size: 12px !important; }
 .sidebar-signout-btn { border-radius: 8px; }
 
@@ -6355,16 +6548,6 @@ textarea.field-input { border-radius: var(--radius-md); }
   --assurance-canvas: var(--ib-cream);
   --assurance-soft:   var(--gray-bg);
 }
-.assurance-journey {
-  border-color: var(--border);
-  border-radius: var(--radius-card);
-  box-shadow: var(--shadow-sm);
-}
-.assurance-journey button { font-size: 13px; font-weight: 500; }
-.assurance-journey button:hover { background: var(--gray-bg); }
-.assurance-journey button.active { background: var(--ib-red-bg); }
-.assurance-journey button[disabled] { color: #b3aca2; }
-.assurance-journey button[disabled] span { color: #b3aca2; }
 .assurance-next-action { border-radius: var(--radius-card); }
 .assurance-honesty-note, .assurance-blocker-item, .assurance-ok-item { border-radius: 8px; }
 .assurance-honesty-note { background: var(--ib-cream-2); border-color: var(--border); }
@@ -7343,3 +7526,163 @@ input[type="checkbox"], input[type="radio"], input[type="range"], progress { acc
 #page-release-explorer .rx-meta { font-size: 12.5px !important; color: var(--ib-text-2); }
 #page-release-explorer .rx-adv-h { font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--ib-text-2); margin: 22px 0 10px; }
 #page-release-explorer .rx-actions { max-width: 860px; margin: 0; padding-left: 22px; font-size: 14.5px; line-height: 1.6; }
+
+
+/* ── Configuration Studio + Setup: Fusion connections (2026-11-01) ───────────── */
+.cs-project { min-width: 220px; padding: 6px 10px; border: 1px solid var(--ib-border); border-radius: 4px; }
+.cs-tabs { display: flex; gap: 4px; flex-wrap: wrap; margin: 0 0 12px; border-bottom: 1px solid var(--ib-border); }
+.cs-tab { background: none; border: none; border-bottom: 2px solid transparent; padding: 8px 12px; cursor: pointer; color: var(--ib-text); font: inherit; }
+.cs-tab.active { border-bottom-color: var(--ib-red); font-weight: 600; }
+.cs-card { margin-bottom: 14px; }
+.cs-card h3 { margin: 0 0 8px; } .cs-card h4 { margin: 16px 0 6px; }
+.cs-row { display: flex; align-items: center; gap: 10px; justify-content: space-between; flex-wrap: wrap; }
+.cs-note { color: var(--ib-text-2, #6b6b78); font-size: 12.5px; }
+.cs-empty { padding: 18px; color: var(--ib-text-2, #6b6b78); text-align: center; }
+.cs-msg { min-height: 0; margin: 0 0 10px; font-size: 13px; }
+.cs-msg.cs-ok, .cs-ok { color: #166534; } .cs-msg.cs-bad, .cs-bad { color: #b42318; }
+.cs-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; align-items: end; }
+.cs-form label { display: flex; flex-direction: column; gap: 4px; font-size: 12.5px; }
+.cs-form input, .cs-form select, .cs-chatform textarea { padding: 7px 9px; border: 1px solid var(--ib-border); border-radius: 4px; font: inherit; }
+.cs-table { width: 100%; border-collapse: collapse; font-size: 13px; margin: 6px 0; }
+.cs-table th, .cs-table td { text-align: left; vertical-align: top; padding: 7px 8px; border-bottom: 1px solid var(--ib-border); }
+.cs-table blockquote { margin: 6px 0; padding: 6px 10px; border-left: 3px solid var(--ib-border); background: var(--ib-red-bg); }
+.cs-click { cursor: pointer; } .cs-click:hover { background: var(--ib-red-bg); }
+.cs-badge { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 11.5px; font-weight: 600; white-space: nowrap; }
+.cs-badge.cs-ok { background: #e7f6ec; color: #166534; } .cs-badge.cs-bad { background: #fde8e8; color: #b42318; }
+.cs-badge.cs-warn { background: #fff4e0; color: #8a5300; } .cs-badge.cs-info { background: #e8f0fe; color: #1d4ed8; }
+.cs-badge.cs-mute { background: #eef0f3; color: #5b6170; }
+.cs-int { border: 1px solid var(--ib-border); border-radius: 6px; padding: 10px 12px; margin: 8px 0; }
+.cs-grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px; margin-top: 6px; font-size: 13px; }
+.cs-list { margin: 6px 0 0 18px; font-size: 13px; }
+.cs-actions { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+.cs-risk { border-left: 3px solid #d97706; background: #fff8eb; padding: 10px 12px; margin: 12px 0; font-size: 13px; }
+.cs-mono { font-family: ui-monospace, Menlo, monospace; font-size: 12px; word-break: break-all; background: #f6f7f9; padding: 6px 8px; border-radius: 4px; }
+.cs-timeline { margin: 6px 0 0 18px; font-size: 13px; } .cs-timeline li { margin-bottom: 6px; }
+.cs-chat { max-height: 420px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; margin: 10px 0; }
+.cs-bubble { padding: 9px 12px; border-radius: 8px; max-width: 80%; font-size: 13.5px; line-height: 1.45; }
+.cs-bubble.cs-user { align-self: flex-end; background: var(--ib-red-bg); }
+.cs-bubble.cs-assistant { align-self: flex-start; background: #f3f4f6; }
+.cs-chatform { display: flex; gap: 8px; } .cs-chatform textarea { flex: 1; resize: vertical; }
+.cs-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin: 10px 0; }
+.cs-tile { border: 1px solid var(--ib-border); border-radius: 6px; padding: 10px; }
+.cs-tile-v { font-size: 20px; font-weight: 700; }
+@media (max-width: 640px) { .cs-bubble { max-width: 100%; } .cs-table { font-size: 12px; } }
+
+/* ── Shared breadcrumb: QavaUI.renderBreadcrumb() (ui-kit.js) ──────────────
+   Stage A of the navigation roadmap. One component, two variants:
+   .qv-crumbs  "Automation Studio / Tests" text trail (Studio's .st-crumbs)
+   .qv-steps   numbered step bar (the Release assurance journey)
+   A new page adopts it with no CSS of its own. It replaced the bespoke
+   .assurance-journey blocks (removed in Stage D); the values are those blocks'
+   effective cascade, so the journey bar looks exactly as before. */
+.qv-sr-only {
+  border: 0; clip: rect(0 0 0 0); height: 1px; margin: -1px;
+  overflow: hidden; padding: 0; position: absolute; white-space: nowrap; width: 1px;
+}
+.qv-crumbs { align-items: center; color: var(--ib-text-2); display: flex; font-size: 13px; min-width: 0; white-space: nowrap; }
+.qv-crumbs > ol, .qv-steps > ol { display: flex; list-style: none; margin: 0; min-width: 0; padding: 0; }
+.qv-crumbs > ol { align-items: center; }
+.qv-crumbs li { align-items: center; display: flex; min-width: 0; }
+.qv-crumbs a { color: var(--ib-text-2); text-decoration: none; }
+.qv-crumbs a:hover { color: var(--ib-charcoal); text-decoration: underline; }
+.qv-crumbs a:focus-visible { border-radius: 2px; outline: 2px solid var(--ib-red); outline-offset: 2px; }
+.qv-crumbs b { color: var(--ib-charcoal); font-weight: 600; overflow: hidden; text-overflow: ellipsis; }
+.qv-crumbs i { color: #b3aca2; font-style: normal; margin: 0 6px; }
+.qv-crumbs .qv-crumb-disabled { color: #b3aca2; cursor: default; }
+
+.qv-steps {
+  background: #fff; border: 1px solid var(--border); border-radius: var(--radius-card);
+  box-shadow: var(--shadow-sm); display: flex; margin: 0 0 24px; overflow: hidden;
+}
+.qv-steps > ol { flex: 1; }
+.qv-steps li { border-right: 1px solid var(--border); display: flex; flex: 1; min-width: 0; }
+.qv-steps li:last-child { border-right: 0; }
+.qv-steps button {
+  align-items: center; background: transparent; border: 0; color: var(--ib-text-2); cursor: pointer;
+  display: flex; flex: 1; font: inherit; font-size: 13px; font-weight: 500; gap: 9px;
+  justify-content: center; min-height: 48px; padding: 9px 16px;
+  transition: background .15s ease, color .15s ease;
+}
+.qv-steps button:hover { background: var(--gray-bg); color: var(--ib-charcoal); }
+.qv-steps button:focus-visible { outline: 2px solid var(--ib-red); outline-offset: -3px; }
+.qv-steps button span {
+  align-items: center; background: var(--gray-bg); border-radius: 50%; display: inline-flex;
+  font-size: 10px; height: 22px; justify-content: center; width: 22px;
+}
+.qv-steps button.active { background: var(--ib-red-bg); color: var(--ib-charcoal); cursor: default; }
+.qv-steps button.active span { background: var(--ib-red); color: #fff; }
+.qv-steps button[disabled] { color: #b3aca2; cursor: default; }
+.qv-steps button[disabled]:hover { background: transparent; }
+.qv-steps button[disabled] span { background: var(--gray-bg); color: #b3aca2; }
+@media (max-width: 1060px) {
+  .qv-steps button { font-size: 10px; gap: 6px; padding: 8px 6px; }
+  .qv-steps button span { display: none; }
+}
+@media (max-width: 680px) {
+  .qv-steps { position: sticky; top: 0; z-index: 12; }
+}
+@media (prefers-reduced-motion: reduce) { .qv-steps button { transition: none; } }
+
+/* ═══════════════ Accessibility remediation (Workstream C / VPAT, 2026-11-08) ═══════════════
+   Tracker: docs/accessibility/vpat-remediation-tracker.md. Working baseline WCAG 2.2 A + AA.
+   The InfoBeans brand red (--ib-red #ea1b3d) is 4.45:1 against white, just under the 4.5:1
+   AA minimum for normal text. It stays the brand colour for borders, accents and large
+   display type; anything that is TEXT, or carries white text, uses --ib-action (#c4162f,
+   6.0:1 on white, 5.0:1 on --ib-red-bg), the AA-safe variant this file already defines. */
+
+/* A11Y-001 — solid action surfaces with white text */
+.btn-primary, .cp-new-btn { background: var(--ib-action); border-color: var(--ib-action); }
+.mode-btn.active, .review-nav-badge, .review-count-badge, .dl-link:hover,
+.qv-steps button.active span { background: var(--ib-action); }
+.auth-overlay .auth-submit-btn { background: var(--auth-red-dark); border-color: var(--auth-red-dark); }
+.auth-overlay .auth-submit-btn:hover:not(:disabled) { background: var(--ib-action-hover); border-color: var(--ib-action-hover); }
+
+/* A11Y-002 — brand-red text on white and on the pale red tint */
+.risk-high, .badge-testgen, .status-failed, .history-error, .cp-badge-fail, .dl-link,
+.cp-stat-val, .platform-type-tab.active, #page-release-explorer .rx-tab.on { color: var(--ib-action); }
+#page-release-explorer .rx-tab span { opacity: 1; }
+
+/* A11Y-005 — keyboard focus indicator that no component rule can switch off (WCAG 2.4.7,
+   1.4.11). Several components set `outline: none` with a faint or no replacement (the
+   top-bar project select, sign-out, segmented toggles, Studio ghost buttons). Only the
+   outline is forced; components keep their own offsets and halos. */
+:is(a[href], button, select, input, textarea, summary, [role="button"], [role="link"], [role="tab"],
+    [role="option"], [role="menuitem"], [tabindex]:not([tabindex="-1"])):focus-visible {
+  outline: 2px solid var(--ib-action) !important;
+}
+/* Dark surfaces (charcoal sidebar, Studio rail, dark buttons): a white ring reads there. */
+:is(.sidebar, .st-rail, .ui-nav-toggle) :is(a, button, select, input, [role], [tabindex]):focus-visible,
+body.nav-open .ui-nav-toggle:focus-visible {
+  outline-color: #fff !important;
+}
+
+/* A11Y-006 — skip link (WCAG 2.4.1): first Tab stop, visible only when focused */
+.skip-link {
+  position: fixed; left: 12px; top: -60px; z-index: 10000;
+  background: var(--ib-charcoal); color: #fff; padding: 10px 16px; border-radius: 2px;
+  font-size: 14px; font-weight: 500; text-decoration: none;
+}
+.skip-link:focus, .skip-link:focus-visible { top: 12px; outline: 2px solid #fff !important; outline-offset: 2px; }
+.main-content:focus { outline: none; }
+
+/* A11Y-007 — reflow at 320 CSS px (WCAG 1.4.10): the test-generation source toggle wraps */
+.tg-source-toggle { max-width: 100%; flex-wrap: wrap; }
+
+/* Navigation Stage D: one breadcrumb for every portal page that sits under a
+   sidebar page (analysis detail, execution evidence, review results ...).
+   Rendered by portal.js::_renderPageCrumbs through QavaUI.renderBreadcrumb. */
+.qv-page-crumbs { padding: 18px 32px 0; }
+.qv-page-crumbs:empty { display: none; }
+body.studio-fullwidth .qv-page-crumbs { display: none; }
+
+/* Account menu (sidebar): change password, log out of all devices, sign out. */
+.account-menu {
+  background: #fff; border: 1px solid var(--border); border-radius: 8px; box-shadow: var(--shadow-md, 0 8px 24px rgba(47,47,57,.16));
+  min-width: 210px; padding: 6px; position: fixed; z-index: 1200;
+}
+.account-menu button {
+  background: none; border: 0; border-radius: 6px; color: var(--ib-charcoal); cursor: pointer; display: block;
+  font: inherit; font-size: 13px; padding: 8px 10px; text-align: left; width: 100%;
+}
+.account-menu button:hover, .account-menu button:focus-visible { background: var(--gray-bg); outline: none; }
+.account-menu button:focus-visible { box-shadow: inset 0 0 0 2px var(--ib-red); }

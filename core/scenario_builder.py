@@ -28,6 +28,7 @@ from dataclasses import dataclass, field
 from typing import List, Optional, Dict, Callable, Any
 
 from core.knowledge_graph import KnowledgeGraph, EntityType, Relation
+from core.knowledge_graph.graph import GLOBAL_ONLY_SCOPE
 from core.knowledge_graph.ingestion import submit_observations
 from core.knowledge_graph.producers.e2e_scenario import build_observation_batch as build_e2e_scenario_batch
 from core.model_router import ModelRouter, TaskType
@@ -263,14 +264,21 @@ class ScenarioBuilder:
             mod_tcs: List[dict] = []
 
             for kg_mod in kg_mods:
+                # Tenant scope (review fix): this traversal used to be
+                # unscoped, so a module shared by every tenant pulled every
+                # tenant's test cases into THIS tenant's scenario. With no
+                # verified project the sentinel scope admits only shared
+                # reference data (in practice: no test cases at all, so the
+                # global KB fallback below is used instead).
                 tcs = self._kg.traverse(kg_mod["id"], Relation.BELONGS_TO,
                                         direction="incoming", depth=1,
-                                        entity_type_filter=EntityType.TEST_CASE)
+                                        entity_type_filter=EntityType.TEST_CASE,
+                                        project_id=project_id or GLOBAL_ONLY_SCOPE)
                 mod_tcs.extend(tcs)
 
             # Fallback: if KG has nothing, search KB JSON files directly
             if not mod_tcs:
-                mod_tcs = self._kb_json_fallback(mod_name, release)
+                mod_tcs = self._kb_json_fallback(mod_name, release, project_id)
 
             # Take top 2 positive TCs per module for the scenario chain
             positives = [tc for tc in mod_tcs
@@ -429,15 +437,22 @@ class ScenarioBuilder:
                 or tc.get("expected_result")
                 or "Transaction completes successfully — proceed to next module")
 
-    def _kb_json_fallback(self, mod_name: str, release: str) -> List[dict]:
+    def _kb_json_fallback(self, mod_name: str, release: str, project_id: str = "") -> List[dict]:
         """
         Search KB JSON files directly when the KG has no entities for a module.
         Returns test case dicts in the same shape as KB entry test_cases lists.
+
+        Review fix: this called retrieve_test_examples(..., limit=3), a keyword
+        that method has never had (it is max_results) — a TypeError swallowed
+        by the except below, so the fallback silently returned [] on every
+        call. It is also now tenant-scoped to the caller's project; with no
+        project only global/shared KB entries qualify.
         """
         try:
             from core.knowledge_base import KnowledgeBase
             kb = KnowledgeBase()
-            entries = kb.retrieve_test_examples(mod_name, release, limit=3)
+            entries = kb.retrieve_test_examples(mod_name, release, max_results=3,
+                                                caller_project_id=project_id or None)
             tcs: List[dict] = []
             for entry in entries:
                 for tc in entry.get("test_cases", []):

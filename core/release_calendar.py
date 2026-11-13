@@ -12,7 +12,7 @@ core/database.py — never by editing this module or its data file.
 """
 import json
 import re
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
 from pathlib import Path
 from typing import Optional
 
@@ -23,8 +23,40 @@ _RELEASE_RE = re.compile(r"^(\d{2})([A-D])$")
 _QUARTER_ORDER = ["A", "B", "C", "D"]
 
 
+_CALENDAR_CACHE: dict = {}
+
+
 def _load_calendar() -> dict:
-    return json.loads(CALENDAR_PATH.read_text())
+    """The cadence rule file, cached by (mtime, size): active_release() calls
+    standard_window() up to a dozen times per request and each used to re-read
+    and re-parse the file. A missing / corrupt file still raises (a wrong date is
+    worse than an error)."""
+    st = CALENDAR_PATH.stat()
+    stamp = (str(CALENDAR_PATH), st.st_mtime_ns, st.st_size)
+    cached = _CALENDAR_CACHE.get("calendar")
+    if cached and cached[0] == stamp:
+        return cached[1]
+    data = json.loads(CALENDAR_PATH.read_text())
+    _CALENDAR_CACHE["calendar"] = (stamp, data)
+    return data
+
+
+def _as_date(value: Optional[date]) -> date:
+    """`today` as a plain date. A datetime (a subclass of date) used to raise
+    TypeError at the date/datetime comparison below."""
+    if value is None:
+        return date.today()
+    return value.date() if isinstance(value, datetime) else value
+
+
+def _default_start(today: date) -> str:
+    """First release to walk from when the caller names none: Q1 of LAST year.
+    The walk used to start at a hardcoded "26A" with a 12-quarter window, i.e.
+    it stopped at 28D and active_release() would have raised ValueError for every
+    request after the 28D production date (Nov 2028). A year of look-behind keeps
+    the window rolling with the clock while still finding the last shipped
+    release."""
+    return f"{(today.year - 1) % 100:02d}A"
 
 
 def parse_release(release: str) -> tuple:
@@ -76,7 +108,7 @@ def next_release(release: str) -> str:
     return f"{year - 2000:02d}{_QUARTER_ORDER[idx + 1]}"
 
 
-def active_release(today: Optional[date] = None, start_from: str = "26A",
+def active_release(today: Optional[date] = None, start_from: Optional[str] = None,
                     max_lookahead: int = 12) -> dict:
     """The next release whose standard production date is still ahead of
     `today` (defaults to the real current date), walking forward one quarter
@@ -84,8 +116,8 @@ def active_release(today: Optional[date] = None, start_from: str = "26A",
     guessing if nothing turns up within max_lookahead quarters — that means
     start_from or the calendar rule itself is wrong, not that there's no
     active release."""
-    today = today or date.today()
-    release = start_from
+    today = _as_date(today)
+    release = start_from or _default_start(today)
     for _ in range(max_lookahead):
         window = standard_window(release)
         if date.fromisoformat(window["production_date"]) >= today:
@@ -94,7 +126,7 @@ def active_release(today: Optional[date] = None, start_from: str = "26A",
     raise ValueError(f"No active release found within {max_lookahead} quarters of {start_from}")
 
 
-def current_verified_release(today: Optional[date] = None, start_from: str = "26A",
+def current_verified_release(today: Optional[date] = None, start_from: Optional[str] = None,
                               max_lookahead: int = 12) -> Optional[dict]:
     """The most recent release whose standard production date has already
     passed — i.e. the last one Oracle has actually shipped — as opposed to
@@ -107,9 +139,9 @@ def current_verified_release(today: Optional[date] = None, start_from: str = "26
     though the data itself isn't fabricated. Returns None if even
     `start_from` hasn't gone live yet within `today` (no release has shipped
     within the walked window) rather than guessing backward past it."""
-    today = today or date.today()
+    today = _as_date(today)
     last_verified = None
-    release = start_from
+    release = start_from or _default_start(today)
     for _ in range(max_lookahead):
         window = standard_window(release)
         if date.fromisoformat(window["production_date"]) < today:

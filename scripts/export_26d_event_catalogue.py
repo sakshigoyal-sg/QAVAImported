@@ -256,7 +256,11 @@ def public_row(row, detail, oracle_url):
         "is_redwood": bool(row.get("rw")),
         "needs_workflow_review": bool(row.get("wf")),
         "opt_in_required": "Opt In" in (row.get("oe") or ""),
-        "opt_in_ends_26d": bool(row.get("ox")),
+        # `ox` is the release in which an opt-in stops being optional ("26D", "27B", "27C",
+        # "27D", "20A" all occur). Only "26D" means it closes with this release: the earlier
+        # bool(ox) flagged every opt-in that ends in ANY release, so the public page showed
+        # "Opt-in closes in 26D" on opt-ins ending in 27B and later (fixed 2026-11-04).
+        "opt_in_ends_26d": row.get("ox") == "26D",
         "geo_signal": row.get("geo") or [],
         "tax_signal": bool(row.get("tx")),
         "affected_objects": ok.get("affected_objects") or [],

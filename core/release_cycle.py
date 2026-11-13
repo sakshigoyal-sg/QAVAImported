@@ -25,6 +25,8 @@ a regression suite, and sign-off, all stay explicit human actions on the
 existing Regression Suite Review / Impact Analysis Detail pages — this module
 never calls anything beyond build_preview() (read-only, persists nothing).
 """
+import asyncio
+import json
 import logging
 from typing import Optional
 
@@ -36,6 +38,10 @@ from core.knowledge_graph.graph import KnowledgeGraph
 from core.knowledge_graph.entity_types import EntityType
 
 logger = logging.getLogger(__name__)
+
+
+class InvalidReleaseError(ValueError):
+    """The release code in a request is not an Oracle YYQ code (26D, 27A, ...)."""
 
 
 async def get_or_create_cycle(project_id: int, release: Optional[str] = None) -> dict:
@@ -57,7 +63,12 @@ async def get_or_create_cycle(project_id: int, release: Optional[str] = None) ->
     cycle = await db.get_release_cycle(project_id, release)
     if cycle:
         return cycle
-    window = standard_window(release)
+    try:
+        window = standard_window(release)
+    except ValueError as exc:
+        # {release} arrives from the URL; a malformed code used to surface as an
+        # unhandled ValueError -> HTTP 500. app.py maps this to 422.
+        raise InvalidReleaseError(str(exc)) from exc
     return await db.create_release_cycle(
         project_id, release, window["test_pod_date"], window["production_date"],
         date_source=window["date_source"],
@@ -91,8 +102,10 @@ async def compute_setup_checklist(project_id: int, release: str) -> dict:
         "detail": f"{active_defs} ACTIVE executable test definition(s)",
     })
 
-    kg = KnowledgeGraph()
-    kg_test_cases = kg.find_entities(EntityType.TEST_CASE, project_id=str(project_id), limit=1)
+    # KnowledgeGraph is synchronous SQLite — keep it off the event loop (this runs
+    # on every load of the Release Window card).
+    kg_test_cases = await asyncio.to_thread(
+        lambda: KnowledgeGraph().find_entities(EntityType.TEST_CASE, project_id=str(project_id), limit=1))
     checks.append({
         "key": "kg_test_case_exists",
         "label": "At least one test case in the knowledge graph",
@@ -222,6 +235,28 @@ async def signoff_gate(project_id: int, cycle: dict, release: str) -> dict:
         matching the plan's explicit "Simulated needs an override" rule.
     """
     blockers = []
+
+    # A partial / not-assessed impact analysis (some LLM passes failed, or the
+    # model returned nothing — core/impact_analyzer.py's analysis_complete flag,
+    # persisted in the job's stats) is missing findings, not evidence of safety.
+    # Overridable like the other "evidence is weaker than ideal" blockers, but
+    # only with a recorded reason.
+    if cycle.get("impact_job_id"):
+        try:
+            job_row = await db.get_job_by_id(cycle["impact_job_id"])
+            job_stats = json.loads((job_row or {}).get("stats_json") or "{}")
+        except Exception as exc:  # unreadable stats must not block sign-off screens
+            logger.debug("[ReleaseCycle] Could not read impact job stats: %s", exc)
+            job_stats = {}
+        if job_stats.get("analysis_complete") is False:
+            blockers.append({
+                "key": "analysis_incomplete", "overridable": True,
+                "reason": (
+                    f"The impact analysis for this cycle is {job_stats.get('analysis_status', 'incomplete')} — "
+                    f"{job_stats.get('groups_failed', 0)} of {job_stats.get('groups_total', 0)} analysis passes failed "
+                    f"or no findings were returned, so findings are missing"
+                ),
+            })
 
     catalog = get_release_catalog(release, opt_in_only=True)
     opt_in_feature_ids = {

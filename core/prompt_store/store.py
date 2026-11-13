@@ -25,6 +25,7 @@ Usage:
     # Rollback to previous
     ps.rollback("test_generation_system")
 """
+import contextlib
 import json
 import logging
 import sqlite3
@@ -86,6 +87,37 @@ _FALLBACKS: dict = {
 }
 
 
+# Prompt names that some code actually reads through PromptStore.get_prompt(). The other
+# seeded prompts (test_generation_system, impact_analysis_system, fdd_system,
+# copilot_system, debate_critique_system) are versioned and activatable through
+# /api/prompts, but the generators that would use them carry their own inline prompts —
+# activating a new version of one of those changes nothing. list_prompts() reports this
+# as `in_use` so the API does not imply control it does not have. Keep in step with the
+# call sites: tests/test_platform_review_fixes.py scans the source tree and fails if this
+# set and the code drift apart.
+_PROMPTS_READ_BY_CODE = frozenset({"e2e_scenario_system"})
+
+
+class PromptStoreError(RuntimeError):
+    """A prompt write could not be persisted (database missing/locked/not migrated).
+    Reads never raise this — they fall back to the hardcoded defaults."""
+
+
+@contextlib.contextmanager
+def _db():
+    """Short-lived connection to the SYSTEM-domain database, always closed.
+    Goes through the repository router (like the rest of core/) instead of a raw
+    sqlite3.connect(DB_PATH), and closes in a finally so an exception between
+    connect and close can no longer leak the handle."""
+    from core.database import DatabaseDomain, _repo
+    conn = _repo.connection_sync(DatabaseDomain.SYSTEM)
+    conn.row_factory = sqlite3.Row
+    try:
+        yield conn
+    finally:
+        conn.close()
+
+
 class PromptStore:
 
     def get_prompt(self, name: str, context: Optional[dict] = None) -> str:
@@ -108,35 +140,71 @@ class PromptStore:
 
     def create_version(self, name: str, template: str, notes: str = "",
                        created_by: int = 0) -> str:
-        """Save a new version. Does NOT activate it. Returns version_id."""
-        version_id = str(uuid.uuid4())[:8]
-        try:
-            from core.database import DB_PATH
-            conn = sqlite3.connect(str(DB_PATH))
-            conn.execute("""
-                INSERT INTO prompt_versions
-                (id, name, version, template, is_active, created_by, created_at, eval_score, notes)
-                VALUES (?,?,?,?,0,?,?,NULL,?)
-            """, (version_id, name, self._next_version(name), template, created_by, time.time(), notes))
-            conn.commit()
-            conn.close()
-        except Exception as e:
-            logger.warning("PromptStore.create_version failed: %s", e)
-        return version_id
+        """Save a new version. Does NOT activate it. Returns version_id.
+
+        Raises PromptStoreError if the row could not be written — this used to
+        swallow the failure and return an id that was never saved, so the API
+        answered 201 "created" and a following activate() pointed at nothing.
+        The version label (v1, v2, ...) is now computed inside the same write
+        transaction as the INSERT, so two concurrent saves cannot both become "v3".
+        """
+        last_error: Optional[Exception] = None
+        for _attempt in range(3):   # a random 8-hex id can (rarely) collide with an existing one
+            version_id = uuid.uuid4().hex[:8]
+            try:
+                with _db() as conn:
+                    conn.execute("BEGIN IMMEDIATE")
+                    try:
+                        count = conn.execute(
+                            "SELECT COUNT(*) FROM prompt_versions WHERE name=?", (name,)
+                        ).fetchone()[0]
+                        conn.execute("""
+                            INSERT INTO prompt_versions
+                            (id, name, version, template, is_active, created_by, created_at, eval_score, notes)
+                            VALUES (?,?,?,?,0,?,?,NULL,?)
+                        """, (version_id, name, f"v{count + 1}", template, created_by, time.time(), notes))
+                        conn.commit()
+                    except BaseException:
+                        conn.rollback()
+                        raise
+                return version_id
+            except sqlite3.IntegrityError as e:
+                last_error = e
+                continue
+            except Exception as e:
+                logger.warning("PromptStore.create_version failed: %s", e)
+                raise PromptStoreError(f"could not save prompt version for {name!r}") from e
+        raise PromptStoreError(f"could not allocate a unique version id for {name!r}") from last_error
 
     def activate(self, name: str, version_id: str) -> bool:
-        """Make a specific version active. Deactivates all others for this name."""
+        """Make a specific version active. Deactivates all others for this name.
+
+        Returns False — and changes nothing — when version_id does not exist for
+        this prompt. Previously the "deactivate everything" UPDATE ran first and
+        was committed even when the target id was wrong, leaving the prompt with
+        NO active version (so every caller silently fell back to the hardcoded
+        default text) while the API reported 404.
+        """
         try:
-            from core.database import DB_PATH
-            conn = sqlite3.connect(str(DB_PATH))
-            conn.execute("UPDATE prompt_versions SET is_active=0 WHERE name=?", (name,))
-            cur = conn.execute(
-                "UPDATE prompt_versions SET is_active=1 WHERE id=? AND name=?",
-                (version_id, name)
-            )
-            conn.commit()
-            conn.close()
-            return cur.rowcount > 0
+            with _db() as conn:
+                conn.execute("BEGIN IMMEDIATE")
+                try:
+                    exists = conn.execute(
+                        "SELECT 1 FROM prompt_versions WHERE id=? AND name=?", (version_id, name)
+                    ).fetchone()
+                    if not exists:
+                        conn.rollback()
+                        return False
+                    conn.execute("UPDATE prompt_versions SET is_active=0 WHERE name=?", (name,))
+                    conn.execute(
+                        "UPDATE prompt_versions SET is_active=1 WHERE id=? AND name=?",
+                        (version_id, name)
+                    )
+                    conn.commit()
+                    return True
+                except BaseException:
+                    conn.rollback()
+                    raise
         except Exception as e:
             logger.warning("PromptStore.activate failed: %s", e)
             return False
@@ -144,26 +212,22 @@ class PromptStore:
     def rollback(self, name: str) -> bool:
         """Deactivate current active version and activate the previous one."""
         try:
-            from core.database import DB_PATH
-            conn = sqlite3.connect(str(DB_PATH))
-            conn.row_factory = sqlite3.Row
-            rows = conn.execute(
-                "SELECT id, is_active FROM prompt_versions WHERE name=? ORDER BY created_at DESC",
-                (name,)
-            ).fetchall()
+            with _db() as conn:
+                rows = conn.execute(
+                    "SELECT id, is_active FROM prompt_versions WHERE name=? ORDER BY created_at DESC",
+                    (name,)
+                ).fetchall()
 
-            active_idx = next((i for i, r in enumerate(rows) if r["is_active"]), None)
-            if active_idx is None or active_idx >= len(rows) - 1:
-                conn.close()
-                return False  # nothing to roll back to
+                active_idx = next((i for i, r in enumerate(rows) if r["is_active"]), None)
+                if active_idx is None or active_idx >= len(rows) - 1:
+                    return False  # nothing to roll back to
 
-            prev_id = rows[active_idx + 1]["id"]
-            cur_id  = rows[active_idx]["id"]
-            conn.execute("UPDATE prompt_versions SET is_active=0 WHERE id=?", (cur_id,))
-            conn.execute("UPDATE prompt_versions SET is_active=1 WHERE id=?", (prev_id,))
-            conn.commit()
-            conn.close()
-            return True
+                prev_id = rows[active_idx + 1]["id"]
+                cur_id  = rows[active_idx]["id"]
+                conn.execute("UPDATE prompt_versions SET is_active=0 WHERE id=?", (cur_id,))
+                conn.execute("UPDATE prompt_versions SET is_active=1 WHERE id=?", (prev_id,))
+                conn.commit()
+                return True
         except Exception as e:
             logger.warning("PromptStore.rollback failed: %s", e)
             return False
@@ -171,33 +235,27 @@ class PromptStore:
     def list_versions(self, name: str) -> list:
         """Return all versions for a named prompt, newest first."""
         try:
-            from core.database import DB_PATH
-            conn = sqlite3.connect(str(DB_PATH))
-            conn.row_factory = sqlite3.Row
-            rows = conn.execute(
-                "SELECT id, name, version, is_active, created_by, created_at, eval_score, notes FROM prompt_versions WHERE name=? ORDER BY created_at DESC",
-                (name,)
-            ).fetchall()
-            conn.close()
-            return [dict(r) for r in rows]
+            with _db() as conn:
+                rows = conn.execute(
+                    "SELECT id, name, version, is_active, created_by, created_at, eval_score, notes FROM prompt_versions WHERE name=? ORDER BY created_at DESC",
+                    (name,)
+                ).fetchall()
+                return [dict(r) for r in rows]
         except Exception:
             return []
 
     def list_prompts(self) -> list:
         """Return one row per named prompt (the active version's metadata)."""
         try:
-            from core.database import DB_PATH
-            conn = sqlite3.connect(str(DB_PATH))
-            conn.row_factory = sqlite3.Row
-            rows = conn.execute("""
-                SELECT p1.id, p1.name, p1.version, p1.is_active, p1.created_at,
-                       p1.eval_score, p1.notes,
-                       (SELECT COUNT(*) FROM prompt_versions p2 WHERE p2.name=p1.name) as version_count
-                FROM prompt_versions p1
-                WHERE p1.is_active=1
-                ORDER BY p1.name
-            """).fetchall()
-            conn.close()
+            with _db() as conn:
+                rows = conn.execute("""
+                    SELECT p1.id, p1.name, p1.version, p1.is_active, p1.created_at,
+                           p1.eval_score, p1.notes,
+                           (SELECT COUNT(*) FROM prompt_versions p2 WHERE p2.name=p1.name) as version_count
+                    FROM prompt_versions p1
+                    WHERE p1.is_active=1
+                    ORDER BY p1.name
+                """).fetchall()
             result = [dict(r) for r in rows]
             # Include fallback-only prompts that have no DB entry
             db_names = {r["name"] for r in result}
@@ -205,62 +263,72 @@ class PromptStore:
                 if fname not in db_names:
                     result.append({"name": fname, "version": "fallback", "is_active": True,
                                    "version_count": 0, "eval_score": None, "notes": "Hardcoded default"})
+            for row in result:
+                row["in_use"] = row["name"] in _PROMPTS_READ_BY_CODE
             return result
         except Exception:
-            return [{"name": n, "version": "fallback"} for n in _FALLBACKS]
+            return [{"name": n, "version": "fallback", "in_use": n in _PROMPTS_READ_BY_CODE} for n in _FALLBACKS]
 
     def set_eval_score(self, version_id: str, score: float) -> None:
         """Update the evaluation score for a specific version."""
         try:
-            from core.database import DB_PATH
-            conn = sqlite3.connect(str(DB_PATH))
-            conn.execute("UPDATE prompt_versions SET eval_score=? WHERE id=?", (score, version_id))
-            conn.commit()
-            conn.close()
+            with _db() as conn:
+                conn.execute("UPDATE prompt_versions SET eval_score=? WHERE id=?", (score, version_id))
+                conn.commit()
         except Exception as e:
             logger.debug("PromptStore.set_eval_score failed: %s", e)
 
     def _get_active_template(self, name: str) -> Optional[str]:
         try:
-            from core.database import DB_PATH
-            conn = sqlite3.connect(str(DB_PATH))
-            conn.row_factory = sqlite3.Row
-            row = conn.execute(
-                "SELECT template FROM prompt_versions WHERE name=? AND is_active=1 LIMIT 1",
-                (name,)
-            ).fetchone()
-            conn.close()
-            return row["template"] if row else None
+            with _db() as conn:
+                row = conn.execute(
+                    "SELECT template FROM prompt_versions WHERE name=? AND is_active=1 LIMIT 1",
+                    (name,)
+                ).fetchone()
+                return row["template"] if row else None
         except Exception:
             return None
 
-    def _next_version(self, name: str) -> str:
-        try:
-            from core.database import DB_PATH
-            conn = sqlite3.connect(str(DB_PATH))
-            count = conn.execute(
-                "SELECT COUNT(*) FROM prompt_versions WHERE name=?", (name,)
-            ).fetchone()[0]
-            conn.close()
-            return f"v{count + 1}"
-        except Exception:
-            return "v1"
+    def _seed_one(self, name: str, template: str, created_by: int) -> bool:
+        """Insert-and-activate the default for `name` iff the prompt has no
+        version at all — check and write happen under one write lock, so two
+        processes starting together cannot both seed it (the old
+        list_versions -> create_version -> activate sequence could, leaving
+        two "Seeded default" rows per prompt)."""
+        with _db() as conn:
+            conn.execute("BEGIN IMMEDIATE")
+            try:
+                if conn.execute("SELECT 1 FROM prompt_versions WHERE name=? LIMIT 1", (name,)).fetchone():
+                    conn.rollback()
+                    return False
+                conn.execute("""
+                    INSERT INTO prompt_versions
+                    (id, name, version, template, is_active, created_by, created_at, eval_score, notes)
+                    VALUES (?,?,?,?,1,?,?,NULL,?)
+                """, (uuid.uuid4().hex[:8], name, "v1", template, created_by, time.time(), "Seeded default"))
+                conn.commit()
+                return True
+            except BaseException:
+                conn.rollback()
+                raise
 
 
 def seed_default_prompts(created_by: int = 0) -> int:
     """
     Seed the prompt_versions table with hardcoded fallbacks if not already present.
-    Call once from startup. Idempotent.
+    Call once from startup. Idempotent (and safe under concurrent startups).
     Returns count of newly created entries.
     """
     ps = PromptStore()
     seeded = 0
     for name, template in _FALLBACKS.items():
-        existing = ps.list_versions(name)
-        if not existing:
-            vid = ps.create_version(name, template, notes="Seeded default", created_by=created_by)
-            ps.activate(name, vid)
-            seeded += 1
+        try:
+            if ps._seed_one(name, template, created_by):
+                seeded += 1
+        except Exception as e:
+            # Startup must not fail because prompts could not be seeded (e.g. the
+            # table is not migrated yet); get_prompt() falls back to _FALLBACKS.
+            logger.warning("PromptStore: could not seed %r: %s", name, e)
     if seeded:
         logger.info("PromptStore: seeded %d default prompts", seeded)
     return seeded

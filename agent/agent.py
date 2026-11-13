@@ -206,6 +206,7 @@ class OracleAgent:
         provider: str = "anthropic",
         # Legacy param name kept for backward compat
         anthropic_api_key: str = "",
+        memory_scope=None,
     ):
         self.portal_url = portal_url
         self.portal_email = portal_email
@@ -215,7 +216,10 @@ class OracleAgent:
         self.model = model
         self.provider = provider.lower()
 
-        self.memory = AgentMemory(memory_dir=memory_dir)
+        # memory_scope: None/"global" = platform-global namespace, else a project id
+        # (agent/memory.py::MemoryScope). run_agent.py declares it via --project /
+        # --platform-global.
+        self.memory = AgentMemory(memory_dir=memory_dir, scope=memory_scope)
         self.evaluator = QualityEvaluator()
         self._portal: PortalClient | None = None
         self._ingester: KnowledgeIngester | None = None
@@ -297,16 +301,14 @@ class OracleAgent:
                 result = await self._run_tool_loop_openai()
 
         elapsed = round(time.time() - start, 1)
+        # Recorded exactly once. A second, conditional record_run() used to follow
+        # whenever jobs_analysed > 0, double-counting runs_total, jobs_analysed and
+        # urls_ingested for every productive cycle.
         self.memory.record_run(
             jobs_analysed=result.get("jobs_analysed", 0),
             urls_ingested=result.get("urls_ingested", 0),
         )
         logger.info("[OracleAgent] Run complete in %.1fs", elapsed)
-        if result.get("jobs_analysed", 0) > 0:
-            self.memory.record_run(
-                jobs_analysed=result.get("jobs_analysed", 0),
-                urls_ingested=result.get("urls_ingested", 0),
-            )
         return {**result, "elapsed_seconds": elapsed}
 
     async def run_scheduled(self, interval_minutes: int = 30):
@@ -395,7 +397,16 @@ class OracleAgent:
 
             if response.stop_reason != "tool_use":
                 logger.warning("[Agent/Anthropic] Unexpected stop_reason: %s", response.stop_reason)
-                break
+                # max_tokens / refusal etc. were reported as "max_iterations" (and the
+                # model's text dropped); say what actually happened.
+                return {
+                    "status": "incomplete",
+                    "final_message": _extract_text(response.content),
+                    "stop_reason": str(response.stop_reason),
+                    "jobs_analysed": jobs_analysed,
+                    "improvements": improvements,
+                    "iterations": iterations,
+                }
 
             # Collect all tool-use blocks from this response turn
             tool_blocks = [b for b in response.content if b.type == "tool_use"]
@@ -478,6 +489,16 @@ class OracleAgent:
             messages.append(message)
 
             finish_reason = response.choices[0].finish_reason
+            if finish_reason == "length":
+                logger.warning("[Agent/%s] finish_reason=length — output truncated", self.provider)
+                return {
+                    "status": "incomplete",
+                    "final_message": message.content or "",
+                    "stop_reason": "length",
+                    "jobs_analysed": jobs_analysed,
+                    "improvements": improvements,
+                    "iterations": iterations,
+                }
             if finish_reason == "stop" or not message.tool_calls:
                 final_text = message.content or ""
                 logger.info("[Agent] Done. Final message:\n%s", final_text[:500])

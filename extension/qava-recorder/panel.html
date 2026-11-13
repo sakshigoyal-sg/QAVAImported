@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QAVA Recorder</title>
+<link rel="stylesheet" href="panel.css">
+</head>
+<body>
+<header><b>QAVA Recorder</b><span id="status" class="chip">Not connected</span></header>
+<div id="msg" class="msg" role="status" aria-live="polite"></div>
+
+<section id="v-connect" hidden>
+  <p class="help">In QAVA Automation Studio choose <b>Record &amp; Create → Start recording</b>. It shows a one-time pairing code for that recording.</p>
+  <label for="qava">QAVA address</label>
+  <input id="qava" type="url" placeholder="https://qava.your-company.com" autocomplete="url">
+  <label for="code">Pairing code</label>
+  <input id="code" type="text" placeholder="ABCD-1234-EF56" autocomplete="off" spellcheck="false">
+  <button id="b-connect" class="primary">Connect</button>
+  <p class="help">The extension asks for access to the QAVA address now, and to the application only when you start recording. It never stores your QAVA password or any application password.</p>
+</section>
+
+<section id="v-ready" hidden>
+  <dl id="ctx"></dl>
+  <button id="b-start" class="primary">● Start recording in this tab</button>
+  <p class="help">Chrome will ask once to let QAVA Recorder read the pages of the approved hosts listed above. Pages on any other site are never recorded.</p>
+  <button id="b-disconnect" class="ghost">Disconnect</button>
+</section>
+
+<section id="v-rec" hidden>
+  <div class="row">
+    <button id="b-pause">Pause</button>
+    <button id="b-resume" hidden>Resume</button>
+    <span class="spacer"></span>
+    <span id="sync" class="help"></span>
+  </div>
+  <div class="row checks"><span class="help">Add check:</span>
+    <button data-pick="visible" title="Click an element that must be shown">Shown</button>
+    <button data-pick="text" title="Click an element whose text must match">Text</button>
+    <button data-pick="value" title="Click a field whose value must match">Field value</button>
+    <button id="b-cancel-pick" class="ghost" hidden>Cancel</button>
+  </div>
+  <div id="warnings"></div>
+  <ol id="steps" class="steps"></ol>
+  <div class="save">
+    <label for="name">Save as test named</label><input id="name" type="text">
+    <label for="folder">Folder (optional)</label><input id="folder" type="text" placeholder="e.g. Payables">
+    <button id="b-finish" class="primary">■ Stop &amp; save to QAVA</button>
+    <p class="help">Steps are saved in the QAVA Test Repository in the canonical QAVA format. Open them in the Studio to add data, components and checks, then run them on the QAVA runtime. This extension does not replay tests.</p>
+  </div>
+</section>
+
+<section id="v-saved" hidden>
+  <p id="saved"></p>
+  <div id="saved-warn"></div>
+  <button id="b-open" class="primary">Open in QAVA Automation Studio</button>
+  <button id="b-again" class="ghost">Record another</button>
+</section>
+
+<section id="v-ended" hidden>
+  <p id="ended"></p>
+  <button id="b-reconnect" class="primary">Connect a new recording</button>
+</section>
+
+<template id="t-step">
+  <li class="step">
+    <div class="line"><span class="n"></span><span class="label"></span><span class="badges"></span>
+      <span class="tools"><button class="sm up" title="Move up" aria-label="Move up">↑</button><button class="sm down" title="Move down" aria-label="Move down">↓</button><button class="sm edit">Edit</button><button class="sm del" title="Remove" aria-label="Remove">✕</button></span></div>
+    <div class="editor" hidden></div>
+  </li>
+</template>
+<script src="common.js"></script>
+<script src="panel.js"></script>
+</body>
+</html>

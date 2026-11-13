@@ -19,6 +19,9 @@ each time.
 `EntityType`: `MODULE`, `PROCESS`, `TEST_CASE`, `REQUIREMENT`, `RELEASE`,
 `CHANGE`, `AI_AGENT`, `INTEGRATION`, `KB_ENTRY`, `E2E_SCENARIO`,
 `EXECUTION_RUN` (added Phase 4 — one automated test-execution run).
+Configuration platform (2026-11-01, always project-scoped): `DOCUMENT` (one customer
+design document version), `CONFIG_ITEM` (one Fusion object/field/scope a requirement
+specifies), `CONFIG_CHANGE`, `CONFIG_SNAPSHOT`, `ENVIRONMENT`, `VERIFICATION_CHECK`.
 
 ## Relation types (`relations.py`)
 
@@ -33,6 +36,13 @@ process, added 2026-10-04 — kept distinct from `AFFECTED_BY` because this edge
 is Tier-4 shared-terminology *inference* from `producers/release_
 relationships.py`, not an Oracle-stated fact; never conflate the two when
 reading edge weight/confidence).
+Configuration platform (2026-11-01): `DERIVED_FROM` (requirement → document),
+`SPECIFIES` (requirement → config_item), `MODIFIES` (config_change → config_item),
+`VERIFIED_BY` (config_change → verification_check), `DEPENDS_ON` (config_item →
+integration, written only when the integration's documented name or mapping names the
+object). Producer: `producers/config_platform.py`, called best-effort by
+`core/config_platform/kg_sync.py`; the platform's own tables stay the source of truth
+(see `docs/architecture/config-execution.md`).
 
 ## The producer pattern
 
@@ -324,6 +334,44 @@ These are rules, not all-mechanically-enforced today — status noted per rule:
    product side: one client's implementation data (FDD facts, config
    workbook findings, SME corrections) must never become another client's
    inferred truth.
+
+## Review fixes, 2026-11 (scoped traversal, batched BFS, TC entity ids)
+
+Found by tracing real flows, each pinned by `tests/test_knowledge_review_fixes.py`:
+
+- **`traverse()` honours a scoped graph.** `KnowledgeGraph(visible_project_ids=[...])` used to
+  scope `find_entities` / `get_stats` / `get_module_coverage` only; `traverse()` opened its own
+  unscoped connection, so `impact_propagation()` (`GET /api/knowledge-graph/impact`) and the E2E
+  scenario builder walked into other tenants' test cases. `traverse()` now reads through
+  `_read_conn()`, and `impact_propagation()` runs every change's traversal on its one scoped
+  connection (`_traverse_on`). The default (`visible_project_ids=None`) is unchanged.
+- **`GLOBAL_ONLY_SCOPE`** (`graph.py`): a sentinel to pass as `project_id=` when a caller has *no*
+  verified project but must still stay fail-closed — only `GOVERNED_GLOBAL` reference data and
+  global edges qualify. `traverse(project_id="")` still means the legacy unscoped walk.
+- **`knowledge_service._query_knowledge_graph(…, project_id)`**: with a project, structurally
+  scoped traversal; with none (every caller today), only shared reference entities (blank
+  `project_id` AND a type in `_REFERENCE_ENTITY_TYPES`) — it used to put every tenant's test-case
+  names into generation prompts as "this project's knowledge graph".
+- **Level-batched BFS.** One `IN (...)` query per frontier (chunks of 400) instead of one query per
+  node. Same result *set* (asserted against the old per-node algorithm on random graphs, both
+  directions, depth 1–3, scoped and unscoped); order within a level may differ.
+  `_get_neighbors()` is kept for direct callers.
+- **`seed_from_kb_entry` test-case ids.** The id was `tc_<kb8>_<tc_id[:8]>`; real KB test-case ids
+  look like `0255cf12-001`, whose first 8 characters are the entry's own prefix, so every case of an
+  entry upserted into ONE entity. Measured on the committed `knowledge_base/test_generation`: 3,219
+  cases → 498 entities, which under-counted the coverage heatmap and module test-case counts.
+  Ids now use the full (sanitised, hashed-when-long) `tc_id`, so ids that were already ≤ 8 safe
+  characters are unchanged; a case with no `tc_id` gets a stable name-derived id instead of a
+  random uuid per seeding. **Migration note:** entities seeded under the old scheme are not rewritten —
+  one stale collapsed entity per old entry remains until it is re-seeded and the old rows cleaned.
+- **Checked and found NOT to be a problem:** a composite `kg_entities(project_id, type)` index (the
+  existing `idx_kg_project` already narrows to one project; measured ~15 % on 80k entities), and
+  `_scoped_read_conn`'s TEMP-view setup (paid once per request now that traversals share the
+  connection).
+- **Known gaps, not fixed here:** `identity.resolve_identity` only considers the newest 500 entities
+  of a type (a project with more can get duplicates for name-keyed producers); deleting a KB entry
+  does not cascade into KG entities (their execution evidence is append-only by Invariant 3 — a
+  product decision); `KnowledgeGraph.get_stats(project_id)` ignores its `project_id` argument.
 
 ## Self-test
 

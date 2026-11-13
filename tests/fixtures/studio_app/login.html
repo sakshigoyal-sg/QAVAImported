@@ -1,0 +1,20 @@
+<!doctype html>
+<!-- Automation Studio test fixture: NOT Oracle Fusion. Reproduces patterns only (see README.md). -->
+<html><head><meta charset="utf-8"><title>Sign In</title>
+<style>body{font-family:Arial;margin:40px}label{display:block;margin-top:10px}#err{color:#b00}</style></head>
+<body>
+<h1>Sign In</h1>
+<form id="f" onsubmit="return go(event)">
+  <label for="userid">User ID</label><input id="userid" name="userid" autocomplete="off">
+  <label for="password">Password</label><input id="password" name="password" type="password">
+  <p><button id="btnActive" type="submit">Sign In</button></p>
+  <p id="err" role="alert"></p>
+</form>
+<script>
+function go(e){ e.preventDefault();
+  const u = document.getElementById('userid').value, p = document.getElementById('password').value;
+  if (u === 'tester' && p === 'Fixture-Pass-1') { sessionStorage.setItem('signedIn','1'); location.href = 'home.html'; }
+  else document.getElementById('err').textContent = 'Invalid user ID or password';
+  return false; }
+</script>
+</body></html>

@@ -1,0 +1,467 @@
+{
+  "run_at": "2026-10-31T19:11:10Z",
+  "dataset": "synthetic_hcm_departments (SYNTHETIC)",
+  "llm_calls": [
+    {
+      "provider": "anthropic",
+      "model": "claude-sonnet-4-6",
+      "ok": false
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "ok": true
+    },
+    {
+      "provider": "anthropic",
+      "model": "claude-sonnet-4-6",
+      "ok": false
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "ok": true
+    },
+    {
+      "provider": "anthropic",
+      "model": "claude-sonnet-4-6",
+      "ok": false
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "ok": true
+    }
+  ],
+  "extraction": {
+    "fdd": {
+      "kept": 8,
+      "rejected": 0,
+      "rejected_rows": [],
+      "conflict_groups": 0
+    },
+    "tdd": {
+      "kept": 9,
+      "rejected": 1,
+      "rejected_rows": [
+        {
+          "row": {
+            "block_id": 2,
+            "kind": "integration",
+            "status": "confirmed",
+            "text": "Interface: HCM Data Loader (HDL) file.",
+            "quote": "Interface: HCM Data Loader (HDL) file.",
+            "target_object": "",
+            "target_field": "",
+            "expected_value": "HCM Data Loader (HDL) file",
+            "scope": "",
+            "integration": {
+              "name": "",
+              "source_system": "PeopleCore HRIS",
+              "target_system": "Oracle Fusion HCM",
+              "interface": "HCM Data Loader (HDL) file",
+              "direction": "inbound",
+              "data_mapping": "",
+              "endpoint": "",
+              "auth_method": "",
+              "schedule": "daily at 02:00 IST",
+              "dependencies": "",
+              "owner": ""
+            }
+          },
+          "reason": "quote is not verbatim text of the cited block"
+        }
+      ],
+      "conflict_groups": 0
+    },
+    "kdd": {
+      "kept": 2,
+      "rejected": 0,
+      "rejected_rows": [],
+      "conflict_groups": 1
+    }
+  },
+  "metrics": {
+    "recall": 1.0,
+    "status_accuracy": 1.0,
+    "value_accuracy": 1.0,
+    "conflict_found": true,
+    "false_conflicts": [],
+    "quote_validity_of_kept_rows": 1.0,
+    "rejected_rows": 1
+  },
+  "misses": [],
+  "status_mismatches": [],
+  "integration": {
+    "found": true,
+    "fields_matched": {
+      "source_system": true,
+      "target_system": true,
+      "interface": true,
+      "direction": true,
+      "schedule": true,
+      "owner": true
+    },
+    "missing_fields": [
+      "endpoint",
+      "auth_method"
+    ],
+    "missing_fields_correct": true,
+    "status": "DESIGN_INFORMATION_MISSING",
+    "status_correct": true,
+    "consolidated_count": 1
+  },
+  "requirement_rows": 19,
+  "rows": [
+    {
+      "kind": "business_rule",
+      "status": "confirmed",
+      "target_object": "",
+      "target_field": "",
+      "expected_value": "",
+      "scope": "India legal employer",
+      "page": 1,
+      "conflict_group": "",
+      "quote": "It covers departments for the India legal employer only.",
+      "doc": "fdd"
+    },
+    {
+      "kind": "functional",
+      "status": "confirmed",
+      "target_object": "Department",
+      "target_field": "Name",
+      "expected_value": "Finance Shared Services - IN",
+      "scope": "Northwind Meridian India Private Limited",
+      "page": 2,
+      "conflict_group": "",
+      "quote": "A department named Finance Shared Services - IN must be created for the legal employer Northwind Meridian India Private Limited.",
+      "doc": "fdd"
+    },
+    {
+      "kind": "config_value",
+      "status": "confirmed",
+      "target_object": "Department",
+      "target_field": "EffectiveStartDate",
+      "expected_value": "2026/12/01",
+      "scope": "Northwind Meridian India Private Limited",
+      "page": 2,
+      "conflict_group": "",
+      "quote": "The department must be effective from 2026/12/01.",
+      "doc": "fdd"
+    },
+    {
+      "kind": "config_value",
+      "status": "confirmed",
+      "target_object": "Department",
+      "target_field": "Location",
+      "expected_value": "Pune Campus",
+      "scope": "Northwind Meridian India Private Limited",
+      "page": 2,
+      "conflict_group": "",
+      "quote": "The department location is Pune Campus.",
+      "doc": "fdd"
+    },
+    {
+      "kind": "config_value",
+      "status": "conflict",
+      "target_object": "Department",
+      "target_field": "SetCode",
+      "expected_value": "COMMON",
+      "scope": "India",
+      "page": 2,
+      "conflict_group": "C-069ddd3b",
+      "quote": "Departments in India use the reference data set COMMON.",
+      "doc": "fdd"
+    },
+    {
+      "kind": "business_rule",
+      "status": "assumption",
+      "target_object": "",
+      "target_field": "",
+      "expected_value": "",
+      "scope": "",
+      "page": 2,
+      "conflict_group": "",
+      "quote": "It is assumed that the Pune Campus location already exists in Oracle Fusion.",
+      "doc": "fdd"
+    },
+    {
+      "kind": "decision",
+      "status": "open_question",
+      "target_object": "",
+      "target_field": "",
+      "expected_value": "",
+      "scope": "",
+      "page": 2,
+      "conflict_group": "",
+      "quote": "TBD: whether the department manager is assigned at creation or in a later cycle.",
+      "doc": "fdd"
+    },
+    {
+      "kind": "integration",
+      "status": "confirmed",
+      "target_object": "Department",
+      "target_field": "",
+      "expected_value": "",
+      "scope": "",
+      "page": 3,
+      "conflict_group": "",
+      "quote": "Department master data is received from the PeopleCore HRIS through HCM Data Loader every night.",
+      "doc": "fdd"
+    },
+    {
+      "kind": "integration",
+      "status": "confirmed",
+      "target_object": "",
+      "target_field": "",
+      "expected_value": "PeopleCore HRIS",
+      "scope": "",
+      "page": 1,
+      "conflict_group": "",
+      "quote": "Source system: PeopleCore HRIS.",
+      "doc": "tdd"
+    },
+    {
+      "kind": "integration",
+      "status": "confirmed",
+      "target_object": "",
+      "target_field": "",
+      "expected_value": "Oracle Fusion HCM",
+      "scope": "",
+      "page": 1,
+      "conflict_group": "",
+      "quote": "Target system: Oracle Fusion HCM.",
+      "doc": "tdd"
+    },
+    {
+      "kind": "integration",
+      "status": "confirmed",
+      "target_object": "",
+      "target_field": "",
+      "expected_value": "inbound",
+      "scope": "",
+      "page": 1,
+      "conflict_group": "",
+      "quote": "direction inbound.",
+      "doc": "tdd"
+    },
+    {
+      "kind": "integration",
+      "status": "confirmed",
+      "target_object": "",
+      "target_field": "",
+      "expected_value": "daily at 02:00 IST",
+      "scope": "",
+      "page": 1,
+      "conflict_group": "",
+      "quote": "Schedule: daily at 02:00 IST.",
+      "doc": "tdd"
+    },
+    {
+      "kind": "integration",
+      "status": "confirmed",
+      "target_object": "Department",
+      "target_field": "Name",
+      "expected_value": "",
+      "scope": "",
+      "page": 2,
+      "conflict_group": "",
+      "quote": "HRIS Org Unit Code maps to Department Name;",
+      "doc": "tdd"
+    },
+    {
+      "kind": "integration",
+      "status": "confirmed",
+      "target_object": "Department",
+      "target_field": "CostCentre",
+      "expected_value": "",
+      "scope": "",
+      "page": 2,
+      "conflict_group": "",
+      "quote": "HRIS Cost Centre maps to the department cost centre.",
+      "doc": "tdd"
+    },
+    {
+      "kind": "integration",
+      "status": "open_question",
+      "target_object": "",
+      "target_field": "",
+      "expected_value": "",
+      "scope": "",
+      "page": 2,
+      "conflict_group": "",
+      "quote": "Endpoint: not yet provided by the HRIS team.",
+      "doc": "tdd"
+    },
+    {
+      "kind": "integration",
+      "status": "open_question",
+      "target_object": "",
+      "target_field": "",
+      "expected_value": "",
+      "scope": "",
+      "page": 2,
+      "conflict_group": "",
+      "quote": "Authentication method: to be confirmed with Northwind IT security.",
+      "doc": "tdd"
+    },
+    {
+      "kind": "integration",
+      "status": "confirmed",
+      "target_object": "",
+      "target_field": "",
+      "expected_value": "",
+      "scope": "",
+      "page": 2,
+      "conflict_group": "",
+      "quote": "Owner: Integration team, Northwind IT.",
+      "doc": "tdd"
+    },
+    {
+      "kind": "config_value",
+      "status": "conflict",
+      "target_object": "Department",
+      "target_field": "SetCode",
+      "expected_value": "IN_SET",
+      "scope": "India",
+      "page": 1,
+      "conflict_group": "C-069ddd3b",
+      "quote": "departments for India use the reference data set IN_SET.",
+      "doc": "kdd"
+    },
+    {
+      "kind": "business_rule",
+      "status": "confirmed",
+      "target_object": "Department",
+      "target_field": "Name",
+      "expected_value": "",
+      "scope": "India",
+      "page": 1,
+      "conflict_group": "",
+      "quote": "department names carry a country suffix, for example - IN.",
+      "doc": "kdd"
+    }
+  ],
+  "integration_rows": [
+    {
+      "name": "Unnamed integration",
+      "source_system": "PeopleCore HRIS",
+      "target_system": "Oracle Fusion HCM",
+      "interface": "HCM Data Loader (HDL) file",
+      "direction": "inbound",
+      "data_mapping": "MISSING",
+      "endpoint": "MISSING",
+      "auth_method": "MISSING",
+      "schedule": "daily at 02:00 IST",
+      "owner": "MISSING"
+    },
+    {
+      "name": "Unnamed integration",
+      "source_system": "PeopleCore HRIS",
+      "target_system": "Oracle Fusion HCM",
+      "interface": "HCM Data Loader (HDL) file",
+      "direction": "inbound",
+      "data_mapping": "MISSING",
+      "endpoint": "MISSING",
+      "auth_method": "MISSING",
+      "schedule": "daily at 02:00 IST",
+      "owner": "MISSING"
+    },
+    {
+      "name": "Unnamed integration",
+      "source_system": "PeopleCore HRIS",
+      "target_system": "Oracle Fusion HCM",
+      "interface": "HCM Data Loader (HDL) file",
+      "direction": "inbound",
+      "data_mapping": "MISSING",
+      "endpoint": "MISSING",
+      "auth_method": "MISSING",
+      "schedule": "daily at 02:00 IST",
+      "owner": "MISSING"
+    },
+    {
+      "name": "Unnamed integration",
+      "source_system": "PeopleCore HRIS",
+      "target_system": "Oracle Fusion HCM",
+      "interface": "HCM Data Loader (HDL) file",
+      "direction": "inbound",
+      "data_mapping": "MISSING",
+      "endpoint": "MISSING",
+      "auth_method": "MISSING",
+      "schedule": "daily at 02:00 IST",
+      "owner": "MISSING"
+    },
+    {
+      "name": "Unnamed integration",
+      "source_system": "PeopleCore HRIS",
+      "target_system": "Oracle Fusion HCM",
+      "interface": "HCM Data Loader (HDL) file",
+      "direction": "inbound",
+      "data_mapping": "HRIS Org Unit Code -> Department Name",
+      "endpoint": "MISSING",
+      "auth_method": "MISSING",
+      "schedule": "daily at 02:00 IST",
+      "owner": "MISSING"
+    },
+    {
+      "name": "Unnamed integration",
+      "source_system": "PeopleCore HRIS",
+      "target_system": "Oracle Fusion HCM",
+      "interface": "HCM Data Loader (HDL) file",
+      "direction": "inbound",
+      "data_mapping": "HRIS Cost Centre -> Department CostCentre",
+      "endpoint": "MISSING",
+      "auth_method": "MISSING",
+      "schedule": "daily at 02:00 IST",
+      "owner": "MISSING"
+    },
+    {
+      "name": "Unnamed integration",
+      "source_system": "PeopleCore HRIS",
+      "target_system": "Oracle Fusion HCM",
+      "interface": "HCM Data Loader (HDL) file",
+      "direction": "inbound",
+      "data_mapping": "MISSING",
+      "endpoint": "MISSING",
+      "auth_method": "MISSING",
+      "schedule": "daily at 02:00 IST",
+      "owner": "MISSING"
+    },
+    {
+      "name": "Unnamed integration",
+      "source_system": "PeopleCore HRIS",
+      "target_system": "Oracle Fusion HCM",
+      "interface": "HCM Data Loader (HDL) file",
+      "direction": "inbound",
+      "data_mapping": "MISSING",
+      "endpoint": "MISSING",
+      "auth_method": "MISSING",
+      "schedule": "daily at 02:00 IST",
+      "owner": "MISSING"
+    },
+    {
+      "name": "Unnamed integration",
+      "source_system": "PeopleCore HRIS",
+      "target_system": "Oracle Fusion HCM",
+      "interface": "HCM Data Loader (HDL) file",
+      "direction": "inbound",
+      "data_mapping": "MISSING",
+      "endpoint": "MISSING",
+      "auth_method": "MISSING",
+      "schedule": "daily at 02:00 IST",
+      "owner": "Integration team, Northwind IT"
+    },
+    {
+      "name": "Department Master Data Load",
+      "source_system": "PeopleCore HRIS",
+      "target_system": "Oracle Fusion HCM",
+      "interface": "HCM Data Loader",
+      "direction": "source_to_target",
+      "data_mapping": "MISSING",
+      "endpoint": "MISSING",
+      "auth_method": "MISSING",
+      "schedule": "nightly",
+      "owner": "MISSING"
+    }
+  ]
+}

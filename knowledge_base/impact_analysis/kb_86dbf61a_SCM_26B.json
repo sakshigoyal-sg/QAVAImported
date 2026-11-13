@@ -548,5 +548,9 @@
       "source_citation": "Oracle Readiness URL"
     }
   ],
-  "executive_summary": "The Oracle Fusion Cloud 26B release introduces significant enhancements to the Supply Chain Management (SCM) pillar, including AI demand forecasting and automated order promising. The overall risk of this release is High, with a focus on regression testing and validation of the new features. The top 3 risk areas are inventory management, order management, and supplier management. Critical actions include reviewing and updating the inventory optimization rules, approval management engine rules, and verifying the BI Publisher integration. The estimated testing effort is Medium to High, with a recommended go-live date of [insert date]."
+  "executive_summary": "The Oracle Fusion Cloud 26B release introduces significant enhancements to the Supply Chain Management (SCM) pillar, including AI demand forecasting and automated order promising. The overall risk of this release is High, with a focus on regression testing and validation of the new features. The top 3 risk areas are inventory management, order management, and supplier management. Critical actions include reviewing and updating the inventory optimization rules, approval management engine rules, and verifying the BI Publisher integration. The estimated testing effort is Medium to High, with a recommended go-live date of [insert date].",
+  "project_id": null,
+  "scope_level": "project",
+  "knowledge_tier": "private",
+  "provenance_status": "quarantined"
 }

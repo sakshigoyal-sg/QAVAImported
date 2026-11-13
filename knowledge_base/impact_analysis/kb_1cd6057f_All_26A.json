@@ -526,5 +526,9 @@
       "source_citation": "Oracle Readiness URL"
     }
   ],
-  "executive_summary": "The Oracle Fusion Cloud 26A release introduces significant changes across all pillars, including Financials, Procurement, HCM, SCM, Projects, and Platform. The adoption of Redwood UI provides an enhanced user experience, but may require some configuration and testing. The new Redwood pages for Financial Reporting and Analysis, Supplier Registration and Profile Change Request, and Security Console provide enhanced capabilities, but require significant setup and configuration. The overall risk of this release is High, and it is recommended that customers take immediate action to update their configurations and test their integrations."
+  "executive_summary": "The Oracle Fusion Cloud 26A release introduces significant changes across all pillars, including Financials, Procurement, HCM, SCM, Projects, and Platform. The adoption of Redwood UI provides an enhanced user experience, but may require some configuration and testing. The new Redwood pages for Financial Reporting and Analysis, Supplier Registration and Profile Change Request, and Security Console provide enhanced capabilities, but require significant setup and configuration. The overall risk of this release is High, and it is recommended that customers take immediate action to update their configurations and test their integrations.",
+  "project_id": null,
+  "scope_level": "project",
+  "knowledge_tier": "private",
+  "provenance_status": "quarantined"
 }

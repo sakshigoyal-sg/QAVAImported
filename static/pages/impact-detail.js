@@ -889,6 +889,7 @@ function iadShowTab(tab, scroll) {
     b.classList.toggle('is-active', on);
     b.setAttribute('aria-selected', on);
   });
+  _iadTabsA11y();
   _iadPaintTab();
   if (scroll) document.getElementById('iad-explorer')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
@@ -1081,11 +1082,13 @@ function iadOpen(id) {
   body.scrollTop = 0;
   el.classList.remove('hidden');
   el.querySelector('.iad-x').focus();
+  if (window.F2UI && !iad.release) iad.release = F2UI.trapFocus(el.querySelector('.iad-drawer') || el);   // Tab stays inside the drawer
 }
 
 function iadCloseDrawer() {
   const el = document.getElementById('iad-drawer');
   if (!el || el.classList.contains('hidden')) return;
+  if (iad.release) { iad.release(); iad.release = null; }
   el.classList.add('hidden');
   if (iad.drawerReturn && document.contains(iad.drawerReturn)) iad.drawerReturn.focus();
   iad.drawerReturn = null;
@@ -1099,6 +1102,7 @@ function _iadRender(analysis, stats, container, project) {
   iad.filters = {};
   iad.query = {};
   container.innerHTML = `<div class="iad">
+    ${typeof _iaCompletenessBanner === 'function' ? _iaCompletenessBanner(analysis) : ''}
     ${_iadHero(stats, project)}
     ${_iadKpis(stats)}
     ${_iadCharts()}
@@ -1106,6 +1110,12 @@ function _iadRender(analysis, stats, container, project) {
   </div>`;
   container.classList.remove('hidden');
   _iadPaintTab();
+  _iadTabsA11y();
+}
+
+// Arrow/Home/End keys and a single tab stop on the explorer's tab list.
+function _iadTabsA11y() {
+  if (window.F2UI) F2UI.enhanceTabs(document.querySelector('.iad-tabs'), { isSelected: (b) => b.classList.contains('is-active') });
 }
 
 let _iadBound = false;
@@ -1139,13 +1149,16 @@ if (!_iadBound) {
     const sel = e.target.closest('[data-iad-select]');
     if (!sel) return;
     const f = iad.filters[iad.tab] = iad.filters[iad.tab] || {};
-    if (sel.value) f[sel.dataset.iadSelect] = sel.value; else delete f[sel.dataset.iadSelect];
+    const key = sel.dataset.iadSelect;
+    if (sel.value) f[key] = sel.value; else delete f[key];
     _iadPaintTab();
+    document.querySelector(`[data-iad-select="${key}"]`)?.focus();   // the repaint replaced the control being used
   });
   document.addEventListener('input', (e) => {
     if (e.target.id !== 'iad-search') return;
     iad.query[iad.tab] = e.target.value;
-    _iadPaintTable();
+    clearTimeout(iad.searchTimer);
+    iad.searchTimer = setTimeout(_iadPaintTable, 120);
   });
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') { iadCloseDrawer(); return; }
@@ -1227,11 +1240,11 @@ async function iaDetailInit(jobId, opts) {
   }
 
   // Step 2 — always fetch the durable summary, regardless of step 1.
-  let summary = null;
+  let summary = null, loadFailed = false;
   try {
     const res = await _apiFetch(`/api/jobs/${encodeURIComponent(jobId)}/summary`);
-    if (res.ok) summary = await res.json();
-  } catch (e) { /* network error — summary stays null, handled below */ }
+    if (res.ok) summary = await res.json(); else if (res.status >= 500) loadFailed = true;
+  } catch (e) { loadFailed = true; /* network error or timeout: not the same as "not found" */ }
 
   // Finding #3 — a newer iaDetailInit() call may have started (and even
   // finished) while this fetch was in flight. If the job this response
@@ -1239,6 +1252,18 @@ async function iaDetailInit(jobId, opts) {
   // silently rather than clobbering whatever B already rendered.
   if (_iaDetailCurrentJobId !== jobId) return;
 
+  if (!summary && loadFailed) {
+    // A network failure or server error must not read as "this analysis does not exist".
+    bodyEl.classList.add('hidden');
+    statusEl.classList.remove('hidden');
+    statusTextEl.textContent = 'This analysis could not be loaded right now. ';
+    const retry = document.createElement('button');
+    retry.type = 'button'; retry.className = 'btn-outline'; retry.textContent = 'Try again';
+    retry.addEventListener('click', () => iaDetailInit(jobId, opts));
+    statusTextEl.appendChild(retry);
+    subtitleEl.textContent = 'Could not load';
+    return;
+  }
   if (!summary || summary.job_type !== 'impact_analysis' || !_IA_ACCEPTED_STATUSES.has(summary.status)) {
     // Either genuinely not found/not ours, OR the durable record exists
     // but isn't a completed impact-analysis job — never render another

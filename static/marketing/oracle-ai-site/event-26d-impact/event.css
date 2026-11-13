@@ -3,11 +3,17 @@
    --gray-bg, --radius) from assets/site.css — no new palette introduced. */
 
 .evt-body {
+  /* Borders of controls (chips, fields, checkboxes) need 3:1 against the cream
+     page; the site's --border (#e5e7eb) is only ~1.2:1, which made unticked
+     boxes and empty fields nearly invisible. */
+  --evt-ctrl: #8a8a96;
   background: var(--white);
   min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
 }
+.evt-body [hidden] { display: none !important; }
 
 .evt-topbar {
   background: var(--charcoal);
@@ -33,8 +39,10 @@
   width: 100%;
   margin: 0 auto;
   padding: 28px 20px 60px;
-  transition: max-width 0.15s ease;
+  /* No max-width transition: animating the width reflowed the whole page. */
 }
+.evt-app:focus { outline: none; }
+.evt-app [tabindex="-1"]:focus { outline: none; }
 /* Step 5 (results dashboard) makes full use of the page — wizard steps 1-4
    stay narrower since a chip grid of a handful of choices looks better
    centered than stretched edge to edge. */
@@ -42,10 +50,14 @@
 
 .evt-footer {
   text-align: center;
-  font-size: 11.5px;
-  color: var(--text-2);
-  padding: 16px 20px 28px;
+  font-size: 12.5px;
+  /* The site stylesheet paints every <footer> charcoal; the old grey text (#676775) was
+     2.4:1 on it. Light text on charcoal is ~10:1. */
+  background: var(--charcoal);
+  color: rgba(255, 255, 255, 0.82);
+  padding: 20px 20px 28px;
 }
+.evt-footer p { color: inherit; }
 
 /* ── Loading / error states ── */
 .evt-loading, .evt-error, .evt-empty {
@@ -69,8 +81,10 @@
   border: none; cursor: pointer;
   font-family: inherit; font-weight: 500; font-size: 15px;
   padding: 13px 26px;
+  min-height: 48px;
   border-radius: var(--radius);
-  background: var(--red); color: #fff;
+  /* --red-dark (white text 6:1); the brand --red gives 4.45:1, just under AA. */
+  background: var(--red-dark); color: #fff;
   box-shadow: none;
   transition: transform 0.15s ease;
 }
@@ -78,8 +92,10 @@
 .evt-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
 .evt-btn-outline {
   background: transparent; color: var(--text); box-shadow: none;
-  border: 1.5px solid var(--border);
+  border: 1.5px solid var(--evt-ctrl);
 }
+.evt-btn:focus-visible, .evt-retry-btn:focus-visible { outline: 3px solid var(--charcoal); outline-offset: 2px; }
+.evt-cta-band .evt-btn:focus-visible, .evt-final-cta .evt-btn:focus-visible { outline-color: #fff; }
 
 /* ── Progress stepper ── */
 .evt-progress {
@@ -130,7 +146,9 @@
 .evt-chip {
   display: flex; align-items: center; gap: 8px;
   padding: 14px 16px;
-  border: 1.5px solid var(--border);
+  min-height: 52px;
+  font-family: inherit;
+  border: 1.5px solid var(--evt-ctrl);
   border-radius: var(--radius-md);
   background: #fff;
   cursor: pointer;
@@ -148,8 +166,8 @@
   color: var(--red-dark);
 }
 .evt-chip-check {
-  width: 18px; height: 18px; flex: none;
-  border: 1.5px solid var(--border);
+  width: 20px; height: 20px; flex: none;
+  border: 1.5px solid var(--evt-ctrl);
   border-radius: 4px;
   display: flex; align-items: center; justify-content: center;
 }
@@ -188,27 +206,30 @@
 .evt-form-field input[type="email"] {
   width: 100%;
   padding: 12px 14px;
-  font-size: 15px;
+  min-height: 48px;
+  font-size: 16px;   /* 16px stops iOS Safari zooming the page when the field is focused */
   font-family: inherit;
-  border: 1.5px solid var(--border);
+  border: 1.5px solid var(--evt-ctrl);
   border-radius: var(--radius-md);
   background: #fff;
   color: var(--text);
 }
 .evt-form-field input:focus-visible { outline: 2.5px solid var(--red); outline-offset: 1px; }
-.evt-form-field.has-error input { border-color: var(--red); }
-.evt-field-error { color: var(--red-dark); font-size: 12.5px; margin-top: 5px; }
+.evt-form-field.has-error input { border-color: var(--red-dark); border-width: 2px; }
+/* The error line always has room, so showing or clearing a message never moves the page. */
+.evt-field-error { color: var(--red-dark); font-size: 13.5px; margin-top: 5px; min-height: 20px; }
 
 .evt-consent-row {
-  display: flex; align-items: flex-start; gap: 10px;
+  display: flex; align-items: flex-start; gap: 12px;
   padding: 14px;
   background: var(--gray-bg);
   border-radius: var(--radius-md);
-  margin-bottom: 20px;
+  margin-bottom: 4px;
 }
-.evt-consent-row input[type="checkbox"] { margin-top: 3px; width: 17px; height: 17px; flex: none; }
+.evt-consent-block.has-error .evt-consent-row { outline: 2px solid var(--red-dark); }
+.evt-consent-row input[type="checkbox"] { margin-top: 1px; width: 24px; height: 24px; flex: none; accent-color: var(--red-dark); }
 .evt-consent-row label { font-size: 13.5px; line-height: 1.5; color: var(--text); }
-.evt-consent-row a { color: var(--red-dark); }
+.evt-consent-row a { color: var(--red-dark); text-decoration: underline; text-underline-offset: 2px; }
 
 /* ── Results (Step 5): executive hero banner ── */
 .evt-hero {
@@ -252,7 +273,7 @@
 /* ── Section headers between dashboard zones ── */
 .evt-section-head { margin: 32px 0 16px; }
 .evt-section-head h2 { font-size: clamp(18px, 2vw, 22px); font-weight: 600; color: var(--text); margin-top: 4px; }
-.evt-section-head .evt-eyebrow { color: var(--red); }
+.evt-section-head .evt-eyebrow { color: var(--red-dark); }
 
 .evt-chart-card {
   background: #fff;
@@ -333,6 +354,7 @@
   font-size: 12.5px;
   background: none;
   border: none;
+  min-height: 40px;
   padding: 4px 2px;
   border-radius: 6px;
   cursor: pointer;
@@ -379,6 +401,7 @@
   display: flex; align-items: center; gap: 8px;
   width: 100%;
   background: none; border: none; cursor: pointer;
+  min-height: 40px;
   padding: 5px 4px;
   border-radius: 6px;
   font-family: inherit;
@@ -401,10 +424,10 @@
   color: var(--text);
 }
 .evt-filter-clear {
-  background: #fff; border: 1.5px solid var(--border);
+  background: #fff; border: 1.5px solid var(--evt-ctrl);
   border-radius: var(--radius-md);
-  padding: 6px 12px;
-  font-size: 12.5px; font-weight: 500;
+  padding: 10px 16px; min-height: 44px;
+  font-size: 13.5px; font-weight: 500;
   cursor: pointer; font-family: inherit;
 }
 .evt-filter-clear:hover { border-color: var(--red-soft); }
@@ -516,7 +539,7 @@
 .evt-welcome-benefit { border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; background: var(--white); }
 .evt-welcome-benefit h3 { font-size: 16px; margin: 6px 0 8px; color: var(--charcoal); }
 .evt-welcome-benefit p { margin: 0; font-size: 14.5px; line-height: 1.5; color: var(--text-2); }
-.evt-welcome-num { font-family: "IBM Plex Mono", monospace; font-size: 13px; color: var(--red); font-weight: 500; }
+.evt-welcome-num { font-family: "IBM Plex Mono", monospace; font-size: 13px; color: var(--red-dark); font-weight: 500; }
 
 /* ── Results legend + CTA band ────────────────────────────────────────── */
 .evt-legend { display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; line-height: 1.45; color: var(--text-2); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 16px; margin: 16px 0; background: var(--white); }
@@ -595,3 +618,153 @@
 .evt-est-roles .evt-stat-tile b { color: var(--white); font-size: 24px; }
 .evt-est-roles .evt-stat-tile span { color: rgba(255,255,255,.8); }
 @media (max-width: 760px) { .evt-est-hero, .evt-est-roles { grid-template-columns: 1fr; } }
+
+/* ── 2026-11-04 review pass: accessibility, phone flow, performance ───────────
+   Everything below was added with the in-place chip toggles, the lazy catalogue
+   load and the paginated results. Kept at the end so it is easy to find. */
+
+.evt-sr-only {
+  position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.evt-skip {
+  position: absolute; left: 8px; top: -60px; z-index: 50;
+  background: var(--charcoal); color: #fff; padding: 12px 18px; border-radius: var(--radius-md);
+  font-size: 14px; text-decoration: none;
+}
+.evt-skip:focus { top: 8px; }
+
+/* Long unbroken strings in Oracle's own text (object names, paths) used to run past
+   the card edge and get cut off on a phone. */
+.evt-card, .evt-detail-page, .evt-relevance-note, .evt-chart-card, .evt-gap-note,
+.evt-card-list li, .evt-card-meta, .evt-card-summary, .evt-hero-headline, .evt-detail-title {
+  overflow-wrap: anywhere;
+}
+
+/* Chips: count badge, "preview" tag, grouped by pillar with a filter and bulk buttons */
+.evt-chip-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1 1 auto; }
+.evt-chip-label { min-width: 0; overflow-wrap: break-word; hyphens: auto; -webkit-hyphens: auto; line-height: 1.3; }
+/* The site stylesheet gives every <section> 96px/40px padding. Nothing on this page should inherit it. */
+.evt-app section { padding: 0; }
+.evt-chip-count { font-size: 12px; font-weight: 400; color: var(--text-2); line-height: 1.3; }
+.evt-chip[aria-pressed="true"] .evt-chip-count { color: var(--red-dark); }
+.evt-pillar-group { margin-bottom: 8px; }
+.evt-pillar-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px 14px; margin: 18px 0 8px; }
+.evt-pillar-head .evt-module-group-label { margin: 0; }
+.evt-pillar-count { font-size: 13px; color: var(--text-2); }
+.evt-pillar-tools { margin-left: auto; display: inline-flex; gap: 6px; }
+.evt-link-btn {
+  background: none; border: 0; padding: 10px 8px; min-height: 44px; font: inherit; font-size: 13.5px;
+  font-weight: 500; color: var(--red-dark); text-decoration: underline; cursor: pointer;
+}
+.evt-link-btn:focus-visible { outline: 3px solid var(--charcoal); outline-offset: 1px; border-radius: 4px; }
+.evt-filter-label { display: block; margin-bottom: 10px; }
+.evt-filter-input {
+  width: 100%; min-height: 48px; padding: 10px 14px; font: inherit; font-size: 16px;
+  border: 1.5px solid var(--evt-ctrl); border-radius: var(--radius-md); background: #fff; color: var(--text);
+}
+.evt-filter-input:focus-visible { outline: 3px solid var(--charcoal); outline-offset: 1px; }
+.evt-empty-filter { font-size: 14px; color: var(--text-2); margin: 0 0 12px; }
+.evt-count { min-height: 22px; margin: -14px 0 14px; font-size: 13.5px; color: var(--text-2); }
+.evt-warn { min-height: 22px; margin: 0 0 12px; font-size: 13.5px; color: var(--amber); }
+.evt-chip-grid .evt-chip:focus-visible { outline: 3px solid var(--charcoal); outline-offset: 2px; }
+.evt-chip[aria-pressed="true"] { border-width: 2px; padding: 13.5px 15.5px; }
+
+/* Step 4 form: reserved error rows, readable focus ring */
+.evt-form-field input:focus-visible { outline: 3px solid var(--charcoal); outline-offset: 1px; }
+.evt-submit-error { color: var(--red-dark); font-size: 14px; line-height: 1.45; min-height: 22px; margin: 6px 0 12px; font-weight: 500; }
+.evt-shared-note { background: var(--gray-bg); border-radius: var(--radius-md); padding: 12px 14px; font-size: 14.5px; color: var(--text); margin: 0 0 14px; max-width: 46em; }
+
+/* Loading skeleton while the catalogue arrives (steps 3 and 5-6) */
+.evt-skeleton { display: grid; gap: 12px; margin: 24px 0 8px; }
+.evt-skeleton i {
+  display: block; height: 72px; border-radius: var(--radius-md); background: var(--gray-bg);
+  animation: evt-pulse 1.4s ease-in-out infinite;
+}
+.evt-skeleton i:nth-child(2) { animation-delay: 0.15s; }
+.evt-skeleton i:nth-child(3) { animation-delay: 0.3s; }
+.evt-skeleton i:nth-child(4) { animation-delay: 0.45s; }
+@keyframes evt-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
+.evt-loading .evt-h1, .evt-error .evt-h1 { font-size: clamp(20px, 3.4vw, 26px); }
+.evt-loading, .evt-error { text-align: left; padding: 8px 0 24px; }
+.evt-error .evt-nav-row { margin-top: 18px; }
+
+/* Results: actions row, "Show more", buttons that replaced clickable divs */
+.evt-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 8px; }
+.evt-btn-sm { min-height: 44px; padding: 10px 18px; font-size: 14px; }
+.evt-action-status { flex: 1 1 220px; font-size: 13.5px; color: var(--text-2); overflow-wrap: anywhere; }
+.evt-more-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; margin: 4px 0 20px; }
+.evt-more-wrap:empty { display: none; }
+.evt-more-note { font-size: 13px; color: var(--text-2); }
+.evt-modbar-toggle { margin-top: 4px; }
+button.evt-card-link {
+  background: none; border: 0; padding: 12px 0 4px; min-height: 44px; font-family: inherit; text-align: left; cursor: pointer;
+}
+button.evt-card-link:focus-visible, a.evt-card-link:focus-visible { outline: 3px solid var(--charcoal); outline-offset: 2px; border-radius: 4px; }
+.evt-card-title { margin: 0; }
+.evt-badge-prio { color: #fff; }
+.evt-badge-prio-high { background: var(--red-dark); }
+.evt-badge-prio-medium { background: var(--amber); }
+.evt-badge-prio-low { background: var(--green); }
+.evt-detail-title { margin-top: 0; }
+.evt-nav-end { margin-top: 24px; }
+.evt-kpi-tile:disabled { opacity: 0.55; cursor: default; }
+.evt-kpi-tile:disabled:hover { transform: none; box-shadow: 0 2px 10px rgba(47, 47, 57, 0.04); border-color: var(--border); }
+.evt-process { list-style: none; padding: 0; }
+.evt-module-group-head h3 { margin: 0; }
+
+/* Phones: one-handed flow. The Continue/Back row stays at the thumb instead of 4,000px down
+   the page, tap targets are at least 44px, and hero numbers sit in a tidy 2 x 2 grid. */
+@media (max-width: 640px) {
+  /* Focus (and scrollIntoView) must not land underneath the sticky Continue/Back bar. */
+  html { scroll-padding-bottom: 150px; }
+  /* Two chips per row on a phone leave ~100px for a label: trim padding so a word like
+     "Manufacturing" fits on one line instead of splitting. */
+  .evt-chip { padding: 12px 10px; gap: 8px; font-size: 14px; }
+  .evt-chip[aria-pressed="true"] { padding: 11.5px 9.5px; }
+  .evt-nav-row {
+    position: sticky; bottom: 0; z-index: 20;
+    margin: 12px -16px 0; padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+    background: var(--white); border-top: 1px solid var(--border);
+    box-shadow: 0 -6px 14px rgba(47, 47, 57, 0.06);
+  }
+  /* Back (small, left) and Continue (large, right) share one row: the bar is ~70px tall
+     instead of ~130px, so it covers less of the page and stays easy to reach. */
+  .evt-nav-row:not(.evt-nav-end) { flex-direction: row; align-items: stretch; gap: 10px; }
+  .evt-nav-row:not(.evt-nav-end) .evt-btn-outline { flex: 0 0 30%; width: auto; padding-left: 8px; padding-right: 8px; }
+  .evt-nav-row:not(.evt-nav-end) .evt-btn:not(.evt-btn-outline) { flex: 1 1 auto; width: auto; padding-left: 12px; padding-right: 12px; }
+  .evt-nav-row.evt-nav-end { position: static; box-shadow: none; border-top: 0; margin: 20px 0 0; padding: 0; }
+  .evt-hero-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 14px; }
+  .evt-hero-stat { min-width: 0; }
+  .evt-hero-stat b { font-size: 26px; }
+  .evt-pillar-tools { margin-left: 0; width: 100%; }
+  /* Module chart: name and count share the first line, the bar spans the second. */
+  .evt-module-bar-row { grid-template-columns: 1fr auto; gap: 4px 10px; }
+  .evt-module-bar-row .evt-chart-label { grid-column: 1; white-space: normal; }
+  .evt-module-bar-row .evt-chart-count { grid-column: 2; grid-row: 1; text-align: right; }
+  .evt-module-bar-row .evt-module-bar-track { grid-column: 1 / -1; }
+  .evt-actions .evt-btn-sm { flex: 1 1 100%; }
+  .evt-chart-card { padding: 18px 16px; }
+}
+@media (hover: none) and (pointer: coarse) {
+  .evt-donut-legend-item, .evt-module-bar-row { min-height: 44px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  .evt-skeleton i { animation: none; }
+  .evt-kpi-tile, .evt-chip, .evt-card-clickable { transition: none; }
+  .evt-kpi-tile:hover { transform: none; }
+}
+
+/* Print / save as PDF: just the visitor's view, no controls */
+@media print {
+  .evt-topbar, .evt-footer, .evt-skip, .evt-progress, .evt-step-label, .evt-nav-row, .evt-actions,
+  .evt-cta-band, .evt-more-wrap, .evt-filter-bar, .evt-modbar-toggle, .evt-final-cta, .evt-detail-back,
+  .evt-card-link, #evt-live { display: none !important; }
+  .evt-body, .evt-app { background: #fff; max-width: none; padding: 0; }
+  .evt-card, .evt-chart-card, .evt-module-group-head { break-inside: avoid; }
+  .evt-hero { background: #fff !important; color: #000; box-shadow: none; border: 1px solid #999; }
+  .evt-hero-headline, .evt-hero-stat b, .evt-hero-stat span, .evt-eyebrow-on-dark { color: #000; }
+  a[href]::after { content: none; }
+}

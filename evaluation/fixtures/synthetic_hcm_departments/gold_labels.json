@@ -1,0 +1,114 @@
+{
+  "documents": {
+    "fdd": {
+      "title": "FDD-HCM-ORG-01 Organisation Structures",
+      "doc_type": "FDD",
+      "version": "1.2",
+      "file": "fdd.pdf"
+    },
+    "tdd": {
+      "title": "TDD-HCM-INT-03 HRIS Department Feed",
+      "doc_type": "TDD",
+      "version": "0.9",
+      "file": "tdd.pdf"
+    },
+    "kdd": {
+      "title": "KDD-HCM-07 Organisation Design Decisions",
+      "doc_type": "KDD",
+      "version": "1.0",
+      "file": "kdd.pdf"
+    }
+  },
+  "requirements": [
+    {
+      "id": "G1",
+      "doc": "fdd",
+      "page": 2,
+      "quote_contains": "Finance Shared Services - IN",
+      "target_object": "Department",
+      "target_field": "Name",
+      "expected_value": "Finance Shared Services - IN",
+      "status": "confirmed"
+    },
+    {
+      "id": "G2",
+      "doc": "fdd",
+      "page": 2,
+      "quote_contains": "effective from 2026/12/01",
+      "target_object": "Department",
+      "target_field": "EffectiveStartDate",
+      "expected_value": "2026/12/01",
+      "status": "confirmed"
+    },
+    {
+      "id": "G3",
+      "doc": "fdd",
+      "page": 2,
+      "quote_contains": "location is Pune Campus",
+      "target_object": "Department",
+      "target_field": "Location",
+      "expected_value": "Pune Campus",
+      "status": "confirmed"
+    },
+    {
+      "id": "G4",
+      "doc": "fdd",
+      "page": 2,
+      "quote_contains": "reference data set COMMON",
+      "target_object": "Department",
+      "target_field": "SetCode",
+      "expected_value": "COMMON",
+      "status": "conflict"
+    },
+    {
+      "id": "G5",
+      "doc": "kdd",
+      "page": 1,
+      "quote_contains": "reference data set IN_SET",
+      "target_object": "Department",
+      "target_field": "SetCode",
+      "expected_value": "IN_SET",
+      "status": "conflict"
+    },
+    {
+      "id": "G6",
+      "doc": "fdd",
+      "page": 2,
+      "quote_contains": "assumed that the Pune Campus",
+      "status": "assumption"
+    },
+    {
+      "id": "G7",
+      "doc": "fdd",
+      "page": 2,
+      "quote_contains": "department manager is assigned",
+      "status": "open_question"
+    },
+    {
+      "id": "G8",
+      "doc": "kdd",
+      "page": 1,
+      "quote_contains": "country suffix",
+      "status": "confirmed"
+    }
+  ],
+  "conflicts": [
+    [
+      "G4",
+      "G5"
+    ]
+  ],
+  "integration": {
+    "source_system": "PeopleCore HRIS",
+    "target_system": "Oracle Fusion HCM",
+    "interface": "HDL",
+    "direction": "inbound",
+    "schedule": "02:00",
+    "owner": "Integration team",
+    "missing_fields": [
+      "endpoint",
+      "auth_method"
+    ],
+    "status": "DESIGN_INFORMATION_MISSING"
+  }
+}

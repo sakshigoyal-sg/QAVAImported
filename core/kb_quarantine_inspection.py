@@ -17,7 +17,14 @@ from core.repository import DatabaseDomain, router as _repo
 MAX_PAGE_SIZE = 100
 
 
-def list_quarantined_test_cases(module: Optional[str] = None, page: int = 1, page_size: int = 25) -> dict:
+def list_quarantined_test_cases(module: Optional[str] = None, page: int = 1, page_size: int = 25,
+                                visible_project_ids: Optional[list] = None) -> dict:
+    """`visible_project_ids` (review fix, tenant isolation): None = unrestricted
+    (platform admins). A list = the caller's visible projects; rows owned by a
+    DIFFERENT project are then excluded. The route is open to org_admin, a
+    tenant-level role, and used to page through EVERY tenant's quarantined test
+    cases — names and source document filenames included. Rows with no owner
+    (legacy / library content) stay visible, exactly as before."""
     page = max(1, page)
     page_size = max(1, min(page_size, MAX_PAGE_SIZE))
     offset = (page - 1) * page_size
@@ -38,6 +45,14 @@ def list_quarantined_test_cases(module: Optional[str] = None, page: int = 1, pag
         if module:
             where += " AND module=?"
             params.append(module)
+        if visible_project_ids is not None:
+            ids = [str(p) for p in visible_project_ids if str(p).strip()]
+            if ids:
+                where += (" AND (kb_project_id IS NULL OR kb_project_id = '' OR kb_project_id IN ("
+                          + ",".join("?" * len(ids)) + "))")
+                params.extend(ids)
+            else:
+                where += " AND (kb_project_id IS NULL OR kb_project_id = '')"
 
         total = conn.execute(f"SELECT COUNT(*) c FROM kb_tc_index {where}", params).fetchone()["c"]
         rows = conn.execute(

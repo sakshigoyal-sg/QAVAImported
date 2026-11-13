@@ -279,15 +279,52 @@ class KnowledgeIngester:
     # ── Internal ───────────────────────────────────────────────────────────────
 
     async def _fetch_text(self, url: str) -> str:
-        """Fetch URL, return plain text (strip HTML tags)."""
+        """Fetch URL, return plain text (strip HTML tags).
+
+        Redirects are followed by hand, one validated hop at a time. With
+        follow_redirects=True only the FIRST url was ever checked (agent/tools.py
+        _check_agent_url), so an open redirect on an approved documentation host
+        could steer this fetch to an internal address (cloud metadata, localhost)
+        and the response would be ingested into the knowledge base. Every hop must
+        be a public address; a fetch that started on an approved host must stay on
+        approved hosts. The body is read with a size cap instead of fully into memory.
+        """
+        import asyncio
+        from agent.tools import agent_host_allowed
+        from core.url_safety import UnsafeURLError, validate_outbound_url
+        max_hops, max_bytes = 5, 2 * 1024 * 1024
         try:
-            async with httpx.AsyncClient(timeout=30.0, follow_redirects=True) as client:
+            stay_on_approved = agent_host_allowed(url)
+            async with httpx.AsyncClient(timeout=30.0, follow_redirects=False) as client:
                 headers = {
                     "User-Agent": "Mozilla/5.0 (Oracle AI Agent/1.0) KnowledgeIngester"
                 }
-                resp = await client.get(url, headers=headers)
-                resp.raise_for_status()
-                html = resp.text
+                current = url
+                for _hop in range(max_hops + 1):
+                    try:
+                        await asyncio.to_thread(validate_outbound_url, current, label="URL")
+                    except UnsafeURLError as e:
+                        logger.warning("[Ingester] Refused %s: %s", current, e)
+                        return ""
+                    if stay_on_approved and not agent_host_allowed(current):
+                        logger.warning("[Ingester] Refused redirect to unapproved host: %s", current)
+                        return ""
+                    async with client.stream("GET", current, headers=headers) as resp:
+                        location = resp.headers.get("location")
+                        if resp.is_redirect and location:
+                            current = str(resp.url.join(location))
+                            continue
+                        resp.raise_for_status()
+                        body = bytearray()
+                        async for chunk in resp.aiter_bytes():
+                            body += chunk
+                            if len(body) > max_bytes:
+                                break
+                        html = bytes(body).decode(resp.encoding or "utf-8", errors="replace")
+                    break
+                else:
+                    logger.warning("[Ingester] Too many redirects for %s", url)
+                    return ""
                 # Strip HTML tags
                 text = re.sub(r"<script[^>]*>.*?</script>", " ", html, flags=re.DOTALL | re.I)
                 text = re.sub(r"<style[^>]*>.*?</style>", " ", text, flags=re.DOTALL | re.I)

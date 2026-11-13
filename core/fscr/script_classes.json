@@ -1,0 +1,60 @@
+{
+  "_meta": {
+    "purpose": "Reviewed classification of the FSCR scripts a QAVA-hosted FSCR session may run. Any script not listed here is treated as side_effect and blocked.",
+    "fscr_commit": "2801695703b909891753790b60a694d2b270724e",
+    "reviewed_on": "2026-11-01",
+    "classes": {
+      "read": "Reads Fusion or local metadata only. Allowed with an approved environment profile (L2).",
+      "preview": "Writes only inside the FSCR project workspace (plans, validation envelopes, previews). Allowed with an approved environment profile (L2).",
+      "side_effect": "Changes Fusion state, or is FSCR's own approval step. Never run by the session; recorded as a pending command and run by QAVA only after a matching, unexpired human execution approval."
+    },
+    "rules": "side_effect_if_flags / side_effect_if_subcommand / side_effect_if_method promote a call to side_effect. preview_if_flags demotes a side_effect script to preview. deny_flags are refused outright in the session: authentication and token handling belong to the admin connect route, never the session.",
+    "extension_policy": "Add a script only after reading its source at the pinned commit. scripts/check_fscr_upgrade.py lists every new or changed script on a commit bump; they stay unlisted (blocked) until reviewed here."
+  },
+  "global_deny_flags": [
+    "--access-token",
+    "--token-cache",
+    "--force-login",
+    "--auth-code",
+    "--code-verifier",
+    "--redirect-url",
+    "--open-browser"
+  ],
+  "scripts": {
+    "core/fusion-api/rest-api-client/scripts/fusion_rest_client.py": {
+      "class": "read",
+      "side_effect_if_method": ["POST", "PUT", "PATCH", "DELETE"],
+      "operation": "REST_WRITE"
+    },
+    "core/fusion-api/rest-api-client/scripts/boss-rest_client.py": {
+      "class": "read",
+      "side_effect_if_method": ["POST", "PUT", "PATCH", "DELETE"],
+      "operation": "REST_WRITE"
+    },
+    "core/data-loader/scripts/upload_and_initiate.py": {
+      "class": "preview",
+      "side_effect_if_flags": ["--approve-upload", "--confirm-upload", "--approved-sha256"],
+      "operation": "DATA_LOAD"
+    },
+    "core/data-loader/task-hook/scripts/task_hook.py": {
+      "class": "preview",
+      "side_effect_if_subcommand": ["approve-data-load-preview"],
+      "operation": "DATA_LOAD"
+    },
+    "core/data-loader/scripts/get_data_load_info.py": {"class": "read"},
+    "core/data-loader/scripts/get_mandatory_attributes.py": {"class": "read"},
+    "core/data-loader/scripts/get_key_attributes.py": {"class": "read"},
+    "core/data-loader/scripts/data_loader_metadata.py": {"class": "read"},
+    "core/data-loader/scripts/validate_data_load_file.py": {"class": "read"},
+    "core/data-loader/scripts/generate_sample_dat.py": {"class": "preview"},
+    "core/data-loader/scripts/xlsx_sample_workbook.py": {"class": "preview"},
+    "shared/validation/setup-data-validator/scripts/setup_data_validation_context.py": {"class": "read"},
+    "core/project-mgmt/project-workspace-initializer/scripts/initialize_project_workspace.py": {"class": "preview"},
+    "core/project-mgmt/project-workspace-initializer/scripts/create_project_runbook.py": {
+      "class": "side_effect",
+      "preview_if_flags": ["--dry-run", "--refresh-artifacts"],
+      "operation": "RUNBOOK_CREATE"
+    },
+    "core/project-mgmt/scripts/token_usage_logger.py": {"class": "preview"}
+  }
+}

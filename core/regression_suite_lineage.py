@@ -29,6 +29,7 @@ except-and-guess. The two differences from that packet's problem shape:
 """
 from __future__ import annotations
 
+import asyncio
 import hashlib
 import json
 import time
@@ -135,7 +136,11 @@ async def build_preview(analysis: dict, impact_job_id: str, project_id: int) -> 
     into one number. Also checks for and surfaces an already-existing
     lineage row for this job, so a caller can show "already promoted to
     suite X" instead of re-offering preview/approve."""
-    prediction = RegressionPredictor().predict(analysis, project_id=str(project_id))
+    # The predictor walks the knowledge graph with a burst of synchronous SQLite
+    # queries per impacted module (and build_preview runs on every Release Cycle
+    # page load) — run it off the event loop.
+    prediction = await asyncio.to_thread(
+        lambda: RegressionPredictor().predict(analysis, project_id=str(project_id)))
 
     candidate_tests = prediction.get("candidate_tests", [])
     tc_entity_ids = [c["tc_entity_id"] for c in candidate_tests]
@@ -203,6 +208,10 @@ async def approve_regression_suite(
     constraint remains the concurrency backstop for two simultaneous
     first-time approvals racing each other (handled in the except block
     below), not the primary idempotency mechanism."""
+    # A repeated id in the request (a double-clicked checkbox, a client bug) must
+    # not reach the member insert nor change the idempotency hashes: the same
+    # selection with and without the duplicate is the same selection.
+    selected_tc_entity_ids = list(dict.fromkeys(selected_tc_entity_ids or []))
     existing_first = await db.get_regression_suite_lineage(impact_job_id, project_id)
     if existing_first:
         context_hash_first = compute_approval_context_hash(name, description, selected_tc_entity_ids)

@@ -561,5 +561,9 @@
       "source_citation": "Oracle Fusion 26B Finance What's New"
     }
   ],
-  "executive_summary": "The Oracle Fusion 26B release introduces significant changes to the Finance pillar, including the introduction of the Ledger Agent AI feature and AI-assisted invoice matching. These changes require significant testing and validation to ensure accuracy and compatibility with existing processes. Recommended actions include testing the Ledger Agent AI feature, updating journal entry configurations, and testing AI-assisted invoice matching. The overall risk of this release is High, and it is recommended that customers thoroughly test and validate the changes before going live."
+  "executive_summary": "The Oracle Fusion 26B release introduces significant changes to the Finance pillar, including the introduction of the Ledger Agent AI feature and AI-assisted invoice matching. These changes require significant testing and validation to ensure accuracy and compatibility with existing processes. Recommended actions include testing the Ledger Agent AI feature, updating journal entry configurations, and testing AI-assisted invoice matching. The overall risk of this release is High, and it is recommended that customers thoroughly test and validate the changes before going live.",
+  "project_id": null,
+  "scope_level": "project",
+  "knowledge_tier": "private",
+  "provenance_status": "quarantined"
 }

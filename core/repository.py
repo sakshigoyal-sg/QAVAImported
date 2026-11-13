@@ -41,6 +41,7 @@ import os
 import re
 from abc import ABC, abstractmethod
 from enum import Enum
+from urllib.parse import quote
 
 
 class DatabaseDomain(Enum):
@@ -115,18 +116,56 @@ class SQLiteConnectionProvider(ConnectionProvider):
         return sqlite3.connect(str(_db.DB_PATH))
 
 
-_QMARK_RE = re.compile(r"\?")
+# Either a single-quoted string literal (kept verbatim) or a bare `?`.
+_QMARK_RE = re.compile(r"'(?:[^']|'')*'|\?")
 
 
 def _translate_placeholders(sql: str) -> str:
-    """SQLite `?` -> Postgres `$1, $2, ...` in positional order. Safe here
-    because none of the 15 IDENTITY-domain queries this shim serves contain a
-    literal `?` character inside string-literal data — confirmed by
-    inspection at Packet 1.4 time. If a future IDENTITY query needs a literal
-    `?`, this function would need to become placeholder-aware (skip
-    characters inside quotes); not needed today."""
+    """SQLite `?` -> Postgres `$1, $2, ...` in positional order. Placeholder-aware:
+    a `?` inside a single-quoted string literal (e.g. `WHERE note LIKE '%why?%'`)
+    is data, not a parameter, and is left alone — the original blind substitution
+    would have renumbered it and shifted every later parameter."""
     counter = itertools.count(1)
-    return _QMARK_RE.sub(lambda _m: f"${next(counter)}", sql)
+    return _QMARK_RE.sub(lambda m: m.group(0) if m.group(0) != "?" else f"${next(counter)}", sql)
+
+
+_INSERT_OR_RE = re.compile(r"^\s*INSERT\s+OR\s+(IGNORE|REPLACE)\s+INTO\b", re.IGNORECASE)
+
+
+def _translate_insert_or(sql: str) -> str:
+    """`INSERT OR IGNORE INTO ...` is SQLite-only syntax (a syntax error on
+    PostgreSQL); the equivalent is a trailing `ON CONFLICT DO NOTHING`. `INSERT OR
+    REPLACE` has no generic translation (the conflict target is needed), so it
+    fails loudly here instead of sending invalid SQL to the server."""
+    m = _INSERT_OR_RE.match(sql)
+    if not m:
+        return sql
+    if m.group(1).upper() == "REPLACE":
+        raise NotImplementedError(
+            "INSERT OR REPLACE has no generic PostgreSQL translation — "
+            "write an explicit INSERT ... ON CONFLICT (...) DO UPDATE"
+        )
+    rest = _INSERT_OR_RE.sub("INSERT INTO", sql, count=1).rstrip().rstrip(";")
+    if "ON CONFLICT" not in rest.upper():
+        rest += " ON CONFLICT DO NOTHING"
+    return rest
+
+
+_STRING_LITERAL_RE = re.compile(r"'(?:[^']|'')*'")
+_RETURNING_RE = re.compile(r"\bRETURNING\b", re.IGNORECASE)
+_ROW_RETURNING_PREFIXES = ("SELECT", "WITH", "VALUES", "SHOW", "EXPLAIN", "TABLE")
+
+
+def _returns_rows(sql: str) -> bool:
+    """True for statements whose result rows the caller reads: a query
+    (SELECT / WITH ... / VALUES ...) or any write carrying its own RETURNING
+    clause. The old check only recognised a leading SELECT, so a CTE query or
+    `UPDATE ... RETURNING *` came back as an empty cursor."""
+    s = sql.lstrip().upper()
+    if s.startswith(_ROW_RETURNING_PREFIXES):
+        return True
+    # look for RETURNING outside string literals ("... SET note='returning customer'")
+    return bool(_RETURNING_RE.search(_STRING_LITERAL_RE.sub("''", sql)))
 
 
 def _needs_returning_id(sql: str) -> bool:
@@ -220,19 +259,27 @@ class _PGConn:
 
     async def _execute(self, sql, params) -> _PGCursor:
         params = tuple(params) if params else ()
-        pg_sql = _translate_placeholders(sql)
+        pg_sql = _translate_placeholders(_translate_insert_or(sql))
         if _needs_returning_id(pg_sql):
             pg_sql = pg_sql.rstrip().rstrip(";") + " RETURNING id"
             row = await self._conn.fetchrow(pg_sql, *params)
-            return _PGCursor([], lastrowid=(row["id"] if row is not None else None))
-        if pg_sql.strip().upper().startswith("SELECT"):
+            return _PGCursor([], lastrowid=(row["id"] if row is not None else None),
+                             rowcount=1 if row is not None else 0)
+        if _returns_rows(pg_sql):
             records = await self._conn.fetch(pg_sql, *params)
-            return _PGCursor(records)
+            return _PGCursor(records, rowcount=len(records))
         status = await self._conn.execute(pg_sql, *params)
         return _PGCursor([], rowcount=_parse_rowcount(status))
 
     async def commit(self):
         return None  # asyncpg autocommits outside an explicit transaction() block
+
+    async def rollback(self):
+        # Same reason as commit(): every statement is already its own transaction,
+        # so there is nothing to undo — but callers written against aiosqlite call
+        # this from their error paths, where an AttributeError would replace the
+        # real exception.
+        return None
 
 
 class _PGConnCtx:
@@ -245,7 +292,11 @@ class _PGConnCtx:
 
     async def __aenter__(self) -> _PGConn:
         import asyncpg
-        self._raw = await asyncpg.connect(dsn=self._dsn)
+        # asyncpg's own default connect timeout is 60 s: with PostgreSQL down, every
+        # IDENTITY call (including the user lookup on each authenticated request)
+        # hung for a full minute before failing. Fail fast instead.
+        timeout = float(os.environ.get("POSTGRES_CONNECT_TIMEOUT", "10"))
+        self._raw = await asyncpg.connect(dsn=self._dsn, timeout=timeout)
         return _PGConn(self._raw)
 
     async def __aexit__(self, exc_type, exc, tb):
@@ -265,12 +316,14 @@ class PostgresConnectionProvider(ConnectionProvider):
     """
 
     def _dsn(self) -> str:
+        # user / password / db are percent-encoded: a password containing @ / : # or %
+        # otherwise produced a DSN that parsed into the wrong host or failed outright.
         return (
-            f"postgresql://{os.environ.get('POSTGRES_USER', 'oracle')}:"
-            f"{os.environ.get('POSTGRES_PASSWORD', 'oracledev')}@"
+            f"postgresql://{quote(os.environ.get('POSTGRES_USER', 'oracle'), safe='')}:"
+            f"{quote(os.environ.get('POSTGRES_PASSWORD', 'oracledev'), safe='')}@"
             f"{os.environ.get('POSTGRES_HOST', 'localhost')}:"
             f"{os.environ.get('POSTGRES_PORT', '5432')}/"
-            f"{os.environ.get('POSTGRES_DB', 'portal')}"
+            f"{quote(os.environ.get('POSTGRES_DB', 'portal'), safe='')}"
         )
 
     def connection(self):

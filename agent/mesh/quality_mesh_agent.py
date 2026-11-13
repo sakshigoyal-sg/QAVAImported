@@ -38,6 +38,7 @@ class QualityMeshAgent(MeshAgent):
                 "overall":    result.overall,
                 "dimensions": result.dimensions,
                 "notes":      result.notes,
+                "method":     result.method,
             })
         except Exception as e:
             return message.reply(error=str(e))
@@ -49,6 +50,13 @@ class QualityMeshAgent(MeshAgent):
         output   = payload.get("output", {})
         try:
             result = self.evaluation.evaluate(job_type=job_type, output=output)
+            if result.overall is None:
+                # Nothing was measured, so nothing is written — the reply says so
+                # instead of reporting a confidence that was never applied.
+                return message.reply(error=(
+                    f"Output of job_type {job_type!r} could not be scored ({result.method}); "
+                    f"KB entry {kb_id!r} confidence left unchanged."
+                ))
             self.evaluation.update_kb_confidence(kb_id, result)
             return message.reply(result={"kb_id": kb_id, "new_confidence": result.overall})
         except Exception as e:

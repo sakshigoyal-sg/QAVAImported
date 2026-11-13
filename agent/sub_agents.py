@@ -142,7 +142,16 @@ class SubAgentBase:
                     "[%s/Anthropic] Unexpected stop_reason: %s",
                     self.__class__.__name__, response.stop_reason,
                 )
-                break
+                # e.g. max_tokens / refusal. This used to `break` into the
+                # "max_iterations" result below — wrong label, and the text the model
+                # did produce was thrown away. Report it as what it is.
+                return {
+                    "status": "incomplete",
+                    "result": _extract_text(response.content),
+                    "stop_reason": str(response.stop_reason),
+                    "iterations": iterations,
+                    "tool_calls_made": tool_calls_made,
+                }
 
             tool_results = []
             for block in response.content:
@@ -153,6 +162,7 @@ class SubAgentBase:
                 tool_calls_made += 1
                 self._on_tool_call(tool_name, tool_input)
                 result_str = await self._parent._tool_executor.execute(tool_name, tool_input)
+                self._on_tool_result(tool_name, tool_input, result_str)
                 tool_results.append({
                     "type": "tool_result",
                     "tool_use_id": block.id,
@@ -205,6 +215,17 @@ class SubAgentBase:
             messages.append(message)
 
             finish_reason = response.choices[0].finish_reason
+            if finish_reason == "length":
+                # Output hit the token cap: the text is cut off and any tool-call
+                # arguments may be truncated JSON — do not execute them.
+                logger.warning("[%s/%s] finish_reason=length", self.__class__.__name__, self._parent.provider)
+                return {
+                    "status": "incomplete",
+                    "result": message.content or "",
+                    "stop_reason": "length",
+                    "iterations": iterations,
+                    "tool_calls_made": tool_calls_made,
+                }
             if finish_reason == "stop" or not message.tool_calls:
                 final_text = message.content or ""
                 logger.info("[%s] Done after %d iterations.", self.__class__.__name__, iterations)
@@ -217,14 +238,25 @@ class SubAgentBase:
 
             for tc in message.tool_calls:
                 tool_name = tc.function.name
+                tool_calls_made += 1
                 try:
                     tool_input = json.loads(tc.function.arguments)
+                    if not isinstance(tool_input, dict):
+                        raise ValueError("tool arguments must be a JSON object")
                 except Exception:
+                    # Previously fell back to {} and ran the tool with no arguments,
+                    # which can act on defaults the model never chose. Tell the model
+                    # instead and let it retry.
                     tool_input = {}
+                    self._on_tool_call(tool_name, tool_input)
+                    result_str = json.dumps({"error": "tool arguments were not valid JSON", "tool": tool_name})
+                    self._on_tool_result(tool_name, tool_input, result_str)
+                    messages.append({"role": "tool", "tool_call_id": tc.id, "content": result_str})
+                    continue
 
-                tool_calls_made += 1
                 self._on_tool_call(tool_name, tool_input)
                 result_str = await self._parent._tool_executor.execute(tool_name, tool_input)
+                self._on_tool_result(tool_name, tool_input, result_str)
                 messages.append({
                     "role": "tool",
                     "tool_call_id": tc.id,
@@ -248,6 +280,29 @@ class SubAgentBase:
     def _on_tool_call(self, tool_name: str, tool_input: dict) -> None:
         """Called before each tool execution. Override to add tracking/side-effects."""
         pass
+
+    def _on_tool_result(self, tool_name: str, tool_input: dict, result_str: str) -> None:
+        """Called after each tool execution with the raw result string, so a subclass
+        can tell a tool that ran from one that failed (see tool_result_failed)."""
+        pass
+
+
+def tool_result_failed(tool_name: str, result_str: str) -> bool:
+    """True when a ToolExecutor result string is a failure payload.
+
+    ToolExecutor.execute() never raises: a handler exception comes back as
+    {"error": ..., "tool": <name>} and an unknown tool as {"error": ...}. Anything
+    else — including a successful result that merely contains an "error" field
+    next to real data — counts as success."""
+    try:
+        parsed = json.loads(result_str)
+    except Exception:
+        return False
+    return (
+        isinstance(parsed, dict)
+        and bool(parsed.get("error"))
+        and set(parsed) <= {"error", "tool"}
+    )
 
 
 # ── Concrete sub-agents ────────────────────────────────────────────────────────

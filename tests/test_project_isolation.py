@@ -54,7 +54,7 @@ from core.auth import create_access_token, hash_password
 import core.database as _database
 import core.settings as _settings
 from core.database import (
-    create_project, create_user, create_user_with_role,
+    add_project_member, create_project, create_user, create_user_with_role,
     ensure_organization, get_visible_projects, init_db,
 )
 
@@ -232,13 +232,30 @@ async def _get_project_as(ctx, user):
 
 
 @pytest.mark.anyio
-async def test_org_admin_can_read_teammates_project_same_org():
+async def test_org_admin_cannot_read_teammates_project_same_org_without_membership():
+    """G1-1 Step 3 — same-org org_admin access alone is no longer
+    sufficient; explicit project membership is required (reverses the
+    org-level read rule ADR-034 previously documented here -- see CLAUDE.md's
+    Tenant-Scope Enforcement section)."""
     ctx = await _make_org_scenario()
     try:
         resp = await _get_project_as(ctx, ctx["org_admin_same"])
+        assert resp.status_code == 404, (
+            f"org_admin in the same org (not an explicit member) got {resp.status_code}, "
+            f"expected 404 -- same-org admin access must not substitute for project membership"
+        )
+    finally:
+        await _cleanup_org(ctx)
+
+
+@pytest.mark.anyio
+async def test_org_admin_can_read_teammates_project_with_explicit_membership():
+    ctx = await _make_org_scenario()
+    try:
+        await add_project_member(ctx["project_id"], ctx["org_admin_same"]["id"])
+        resp = await _get_project_as(ctx, ctx["org_admin_same"])
         assert resp.status_code == 200, (
-            f"org_admin in the same org got {resp.status_code}, expected 200 -- "
-            f"org-level read visibility not engaging"
+            f"org_admin with an explicit project_members grant got {resp.status_code}, expected 200"
         )
     finally:
         await _cleanup_org(ctx)
@@ -291,13 +308,20 @@ async def test_super_admin_can_read_any_project():
 async def test_get_visible_projects_matches_route_visibility():
     """Direct (non-HTTP) check that get_visible_projects agrees with
     get_project_for_user -- they have independently-written SQL that could
-    drift. org_admin_same sees P; org_admin_other does not."""
+    drift. Since G1-1 Step 3, same-org admin access alone no longer lists the
+    project; an explicit project_members grant does."""
     ctx = await _make_org_scenario()
     try:
         same_ids = {p["id"] for p in await get_visible_projects(ctx["org_admin_same"])}
         other_ids = {p["id"] for p in await get_visible_projects(ctx["org_admin_other"])}
-        assert ctx["project_id"] in same_ids, "org_admin_same missing its org's project in list"
+        assert ctx["project_id"] not in same_ids, (
+            "org_admin_same should not list its org's project without explicit membership"
+        )
         assert ctx["project_id"] not in other_ids, "org_admin_other sees a foreign org's project in list"
+
+        await add_project_member(ctx["project_id"], ctx["org_admin_same"]["id"])
+        same_ids_after = {p["id"] for p in await get_visible_projects(ctx["org_admin_same"])}
+        assert ctx["project_id"] in same_ids_after, "explicit membership should now list the project"
     finally:
         await _cleanup_org(ctx)
 

@@ -856,5 +856,9 @@
       "citation_tier": "VERIFIED"
     }
   ],
-  "executive_summary": "Oracle Fusion Cloud 26B delivers significant enhancements across Financials, Procurement, and Projects pillars, with a strong emphasis on AI-assisted processing, Redwood UI modernization, and expanded automation capabilities. Key themes include Generative AI integration into Payables invoice processing and Procurement requisitioning, enhanced period-close controls in General Ledger, expanded lease accounting automation in Fixed Assets, and deeper project costing and billing automation. The release introduces several opt-in features requiring deliberate configuration and carries meaningful regression risk in payment processing, AutoInvoice, lease accounting, and project revenue recognition workflows. Organizations with heavy integration footprints via REST APIs, FBDI, or OIC should prioritize integration regression testing given behavioral changes to several financial transaction endpoints."
+  "executive_summary": "Oracle Fusion Cloud 26B delivers significant enhancements across Financials, Procurement, and Projects pillars, with a strong emphasis on AI-assisted processing, Redwood UI modernization, and expanded automation capabilities. Key themes include Generative AI integration into Payables invoice processing and Procurement requisitioning, enhanced period-close controls in General Ledger, expanded lease accounting automation in Fixed Assets, and deeper project costing and billing automation. The release introduces several opt-in features requiring deliberate configuration and carries meaningful regression risk in payment processing, AutoInvoice, lease accounting, and project revenue recognition workflows. Organizations with heavy integration footprints via REST APIs, FBDI, or OIC should prioritize integration regression testing given behavioral changes to several financial transaction endpoints.",
+  "project_id": null,
+  "scope_level": "project",
+  "knowledge_tier": "private",
+  "provenance_status": "quarantined"
 }

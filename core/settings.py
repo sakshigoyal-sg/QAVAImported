@@ -16,6 +16,8 @@ import os
 from pathlib import Path
 from typing import Set
 
+from core.version import APP_VERSION as _APP_VERSION
+
 # ---------------------------------------------------------------------------
 # Simple settings class (avoids adding pydantic-settings as a new dep while
 # still providing a single, typed, importable config object).
@@ -79,6 +81,10 @@ class _Settings:
     job_expiry_seconds: int = int(os.environ.get("JOB_EXPIRY_SECONDS", 172800))   # 2 days
     max_job_store_size: int = int(os.environ.get("MAX_JOB_STORE_SIZE", 500))
     cleanup_interval_seconds: int = int(os.environ.get("CLEANUP_INTERVAL_SECONDS", 1800))  # 30 min
+    # A job that logs nothing for this long is auto-failed (its background task died).
+    job_stall_seconds: int = int(os.environ.get("JOB_STALL_SECONDS", 3600))  # 1 h of silence
+    # Temp upload files (uploads/<uuid>_<name>) older than this are deleted by the cleanup loop.
+    upload_retention_seconds: int = int(os.environ.get("UPLOAD_RETENTION_HOURS", 24)) * 3600
 
     # ── Background retraining ──────────────────────────────────────────────
     retrain_interval_seconds: int = int(os.environ.get("RETRAIN_INTERVAL_SECONDS", 86400))  # 24 h
@@ -252,8 +258,19 @@ class _Settings:
     def is_production(self) -> bool:
         return self.env == "production"
 
+    @property
+    def api_docs_enabled(self) -> bool:
+        """Swagger, ReDoc and /openapi.json list every route (admin, config-platform
+        and Studio ones included) to anonymous callers. On in development, off in
+        production unless ENABLE_API_DOCS=true is set explicitly."""
+        flag = os.environ.get("ENABLE_API_DOCS", "").strip().lower()
+        if flag:
+            return flag in ("1", "true", "yes")
+        return not self.is_production
+
     # ── Application metadata ───────────────────────────────────────────────
-    app_version: str = "1.4.0"
+    # OPS-027: the VERSION file is the single source of truth (core/version.py).
+    app_version: str = _APP_VERSION
     app_title: str = "InfoBeans QAVA"
     app_description: str = (
         "AI-powered test case generation and release impact analysis "

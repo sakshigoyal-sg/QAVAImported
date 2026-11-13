@@ -219,8 +219,8 @@ async def test_health_route_returns_only_basic_status():
     assert resp.status_code == 200
     body = resp.json()
     assert "kb_eligibility" not in body
-    assert body["status"] == "ok"
-    assert "version" in body
+    # VAPT-017: liveness only — no version / provider / format fingerprinting.
+    assert body == {"status": "ok"}
 
 
 async def test_eligibility_health_route_forbidden_without_permission(ctx):

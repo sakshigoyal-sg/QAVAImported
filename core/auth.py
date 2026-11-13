@@ -69,12 +69,20 @@ def burn_password_check(plain: str) -> None:
 
 # ── JWT ───────────────────────────────────────────────────────────────────────
 
-def _encode(user_id: int, email: str, ttl: timedelta, scope: str = "") -> str:
+def _encode(user_id: int, email: str, ttl: timedelta, scope: str = "", session_jti: str = "",
+            download_path: str = "") -> str:
     now = datetime.now(timezone.utc)
-    payload = {"sub": str(user_id), "email": email, "iat": now, "exp": now + ttl,
+    # "iatf" is the issue time with sub-second precision ("iat" is whole seconds):
+    # the "log out all sessions" cut-off (VAPT-016) must separate a token issued
+    # just before it from a sign-in a moment later.
+    payload = {"sub": str(user_id), "email": email, "iat": now, "iatf": now.timestamp(), "exp": now + ttl,
                "jti": secrets.token_urlsafe(16)}
     if scope:
         payload["scope"] = scope
+    if session_jti:
+        payload["sj"] = session_jti   # the session a download token was minted from
+    if download_path:
+        payload["dp"] = download_path  # the one request path a download token opens (SEC-116)
     return jwt.encode(payload, SECRET_KEY, algorithm=ALGORITHM)
 
 
@@ -82,8 +90,30 @@ def create_access_token(user_id: int, email: str) -> str:
     return _encode(user_id, email, timedelta(hours=EXPIRE_HOURS))
 
 
-def create_download_token(user_id: int, email: str) -> str:
-    return _encode(user_id, email, timedelta(seconds=DOWNLOAD_TOKEN_SECONDS), SCOPE_DOWNLOAD)
+def normalize_download_path(path: str) -> str:
+    """The request path a download token is bound to (SEC-116): the path part
+    only (no query string or fragment), percent-decoded the way the server sees
+    it. "" when ``path`` is not a plain same-site absolute path."""
+    from urllib.parse import unquote, urlsplit
+    raw = (path or "").strip()
+    if not raw.startswith("/") or raw.startswith("//") or "\\" in raw or len(raw) > 2048:
+        return ""
+    try:
+        parts = urlsplit(raw)
+    except ValueError:
+        return ""
+    if parts.scheme or parts.netloc:
+        return ""
+    return unquote(parts.path)
+
+
+def create_download_token(user_id: int, email: str, session_jti: str = "", path: str = "") -> str:
+    """``session_jti`` binds the download token to the session that asked for it,
+    so signing out also ends its outstanding download tokens (VAPT-016).
+    ``path`` binds it to the one route it was issued for (SEC-116): a token
+    with no path, or presented on any other path, is refused."""
+    return _encode(user_id, email, timedelta(seconds=DOWNLOAD_TOKEN_SECONDS), SCOPE_DOWNLOAD, session_jti,
+                   normalize_download_path(path))
 
 
 def decode_token(token: str) -> Optional[dict]:
@@ -108,6 +138,13 @@ _401 = HTTPException(
 )
 
 
+def _safe_int(v) -> int:
+    try:
+        return int(v)
+    except (TypeError, ValueError):
+        return 0
+
+
 async def get_current_user(
     request: Request,
     credentials: Optional[HTTPAuthorizationCredentials] = Depends(bearer_scheme),
@@ -122,7 +159,7 @@ async def get_current_user(
     Raises HTTP 401 on failure.
     """
     from core.database import get_user_by_id  # late import to avoid circular
-    from core.auth_store import is_token_revoked
+    from core.auth_store import token_rejection_reason
 
     from_query = False
     token = None
@@ -135,26 +172,47 @@ async def get_current_user(
     if not token:
         raise _401
 
+    def _reject(reason: str, user_id: int = 0):
+        # VAPT-027: a presented-but-rejected token is a security event. The token
+        # itself is never logged — only the reason, route, IP and subject id.
+        from core.audit import AuditEvent
+        from core.security_events import log_security_event
+        log_security_event("token_rejected", request, audit_event=AuditEvent.TOKEN_REJECTED,
+                           user_id=user_id, detail=reason)
+        return _401
+
     payload = _decode_token(token)
     if not payload:
-        raise _401
+        raise _reject("invalid_or_expired")
 
     is_download = payload.get("scope") == SCOPE_DOWNLOAD
     if from_query and (not is_download or request.method != "GET"):
-        raise _401
+        raise _reject("session_token_in_url" if not is_download else "download_token_non_get")
     if is_download and not from_query:
-        raise _401  # download tokens are not general-purpose session tokens
-
-    if await is_token_revoked(payload.get("jti")):
-        raise _401
+        raise _reject("download_token_as_bearer")
+    if is_download and (not payload.get("dp") or payload.get("dp") != request.url.path):
+        # SEC-116: a download token opens only the path it was issued for.
+        raise _reject("download_token_wrong_path")
 
     try:
         user_id = int(payload["sub"])
     except (KeyError, ValueError):
-        raise _401
+        raise _reject("bad_subject")
+
+    try:
+        issued_at = float(payload.get("iatf") or payload.get("iat") or 0)
+    except (TypeError, ValueError):
+        issued_at = 0.0
+    why = await token_rejection_reason(payload.get("jti"), payload.get("sj"), user_id, issued_at)
+    if why:
+        raise _reject(why, user_id)
+    request.state.token_jti = payload.get("jti") or ""
+    request.state.token_exp = payload.get("exp") or 0
 
     user = await get_user_by_id(user_id)
     if not user:
-        raise _401
+        raise _reject("unknown_subject", user_id)
 
+    # Who is calling, for a security event raised later in this request (OPS-011).
+    request.state.auth_user = {"id": user.get("id"), "email": user.get("email"), "role": user.get("role")}
     return user

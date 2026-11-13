@@ -102,9 +102,14 @@ class TestRunExecutionOffline:
     def test_step_failure_stops_execution_and_classifies(self, tmp_path):
         result = run_execution("run-2", self._test(), MockAdapter(force_fail_step=2), str(tmp_path))
         assert result["overall_status"] == "FAILED"
-        # execution stops at the failing step — step 3 never runs
-        assert len(result["step_results"]) == 2
-        assert result["step_results"][-1].status == "FAILED"
+        # execution stops at the failing step — step 3 never runs. Since the
+        # Phase 0 "defect G2" change (commit e85bae2) the steps after a failure
+        # stay visible as SKIPPED ("Not run: an earlier step failed") instead of
+        # silently vanishing from the result, so all three steps are reported.
+        statuses = [r.status for r in result["step_results"]]
+        assert statuses == ["PASSED", "FAILED", "SKIPPED"]
+        assert result["step_results"][1].step_no == 2
+        assert "Not run" in result["step_results"][2].error_message
         assert result["failure_classification_source"] == "SYSTEM"
 
     def test_adapter_cleanup_always_called_even_on_exception(self, tmp_path):

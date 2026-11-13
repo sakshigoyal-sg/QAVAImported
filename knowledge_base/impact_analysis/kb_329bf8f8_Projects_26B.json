@@ -528,5 +528,9 @@
       "source_citation": "Oracle Readiness URL"
     }
   ],
-  "executive_summary": "The Oracle Fusion Cloud 26B release introduces significant changes to the Projects pillar, including AI-assisted revenue recognition under ASC 606, AI resource demand prediction, and automated timecard validation. These changes have a high impact on business processes and require careful evaluation and planning. The overall risk of this release is High, and it is recommended to update Project Billing configuration, Resource Management configuration, and test revenue recognition and timecard management thoroughly before going live."
+  "executive_summary": "The Oracle Fusion Cloud 26B release introduces significant changes to the Projects pillar, including AI-assisted revenue recognition under ASC 606, AI resource demand prediction, and automated timecard validation. These changes have a high impact on business processes and require careful evaluation and planning. The overall risk of this release is High, and it is recommended to update Project Billing configuration, Resource Management configuration, and test revenue recognition and timecard management thoroughly before going live.",
+  "project_id": null,
+  "scope_level": "project",
+  "knowledge_tier": "private",
+  "provenance_status": "quarantined"
 }

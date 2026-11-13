@@ -106,6 +106,12 @@ def main():
         if isinstance(first_entry, dict):
             release = first_entry.get("release", "")
 
+        # G1-1 Step 1: this is InfoBeans' own curated starter-library content
+        # (not derived from any customer document — see module docstring),
+        # so it is explicitly stamped infobeans/resolved rather than left to
+        # index_test_cases_sync's fail-closed "quarantined" default, which
+        # exists to protect CUSTOMER-derived legacy content with unknown
+        # provenance, not known-safe seeded reference material.
         count = index_test_cases_sync(
             kb_entry_id=f"starter_library_{f.stem}",
             module=module,
@@ -113,6 +119,8 @@ def main():
             process_name=module,
             test_cases=test_cases,
             source_filename=f"starter_library:{f.name}",
+            scope_level="infobeans",
+            provenance_status="resolved",
         )
         total_indexed += count
         total_entries += len(test_cases)

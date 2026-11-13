@@ -26,6 +26,10 @@ logger = logging.getLogger(__name__)
 # ── LLM provider defaults ─────────────────────────────────────────────────────
 DEFAULT_LLM_PROVIDER = os.environ.get("COPILOT_LLM_PROVIDER", "openai")
 DEFAULT_LLM_MODEL    = os.environ.get("COPILOT_LLM_MODEL",    "gpt-4o")
+# Per-call provider timeout. The OpenAI/Anthropic SDK defaults are 600 s with 2
+# automatic retries, so one hung provider could pin a request thread for ~30 min;
+# a chat answer that has not arrived after this long is better reported than awaited.
+LLM_TIMEOUT_SECONDS  = float(os.environ.get("COPILOT_LLM_TIMEOUT_SECONDS", "90"))
 MAX_CONTEXT_CHUNKS   = 5      # Max chunks to send to LLM (was 8 — saves ~30% retrieval tokens)
 MIN_CHUNKS_WARNING   = 2      # Log warning if fewer than this are retrieved
 
@@ -68,7 +72,13 @@ _FALLBACK_ORDER = ["anthropic", "groq", "gemini", "openrouter", "together", "cer
 
 def _has_key(provider: str) -> bool:
     env_key = _KEY_MAP.get(provider, "")
-    return bool(os.environ.get(env_key, "").strip())
+    if not os.environ.get(env_key, "").strip():
+        return False
+    # PRIV-004: the Copilot answer carries retrieved project/KB context —
+    # customer content — so it is subject to the same allow-list as every
+    # other customer-content LLM call (unset = every provider, no change).
+    from core.enterprise_provider import is_provider_allowed_for_customer_content
+    return is_provider_allowed_for_customer_content(provider)
 
 
 def _is_billing_error(exc: Exception) -> bool:
@@ -96,6 +106,12 @@ def _resolve_provider(requested_provider: str, requested_model: str) -> tuple[st
             logger.info("Provider '%s' has no API key — falling back to '%s'", requested_provider, fallback)
             return fallback, _MODEL_DEFAULTS[fallback]
 
+    from core.enterprise_provider import is_provider_allowed_for_customer_content
+    if not is_provider_allowed_for_customer_content(requested_provider):
+        raise ValueError(
+            f"No LLM provider on the approved customer-content allow-list "
+            f"(ALLOWED_LLM_PROVIDERS_CUSTOMER_CONTENT) has an API key configured."
+        )
     return requested_provider, requested_model or _MODEL_DEFAULTS.get(requested_provider, "")
 
 
@@ -123,7 +139,7 @@ def _role_max_tokens(system: str, role: str = "") -> int:
 
 def _call_openai(system: str, user: str, model: str, role: str = "") -> str:
     from openai import OpenAI
-    client = OpenAI(api_key=os.environ.get("OPENAI_API_KEY", ""))
+    client = OpenAI(api_key=os.environ.get("OPENAI_API_KEY", ""), timeout=LLM_TIMEOUT_SECONDS, max_retries=1)
     resp = client.chat.completions.create(
         model=model,
         messages=[
@@ -138,7 +154,8 @@ def _call_openai(system: str, user: str, model: str, role: str = "") -> str:
 
 def _call_anthropic(system: str, user: str, model: str, role: str = "") -> str:
     import anthropic
-    client = anthropic.Anthropic(api_key=os.environ.get("ANTHROPIC_API_KEY", ""))
+    client = anthropic.Anthropic(api_key=os.environ.get("ANTHROPIC_API_KEY", ""),
+                                 timeout=LLM_TIMEOUT_SECONDS, max_retries=1)
     resp = client.messages.create(
         model=model or "claude-sonnet-4-5",
         max_tokens=_role_max_tokens(system, role),
@@ -183,7 +200,8 @@ def _call_groq(system: str, user: str, model: str, role: str = "") -> str:
     # Groq's OpenAI-compatible endpoint, same as core/test_generator.py —
     # the separate `groq` SDK isn't in requirements.txt.
     from openai import OpenAI
-    client = OpenAI(api_key=os.environ.get("GROQ_API_KEY", ""), base_url="https://api.groq.com/openai/v1")
+    client = OpenAI(api_key=os.environ.get("GROQ_API_KEY", ""), base_url="https://api.groq.com/openai/v1",
+                    timeout=LLM_TIMEOUT_SECONDS, max_retries=1)
     resp = client.chat.completions.create(
         model=model or "openai/gpt-oss-120b",
         messages=[
@@ -228,6 +246,7 @@ def _call_openrouter(system: str, user: str, model: str, role: str = "") -> str:
     client = OpenAI(
         api_key=os.environ.get("OPENROUTER_API_KEY", ""),
         base_url="https://openrouter.ai/api/v1",
+        timeout=LLM_TIMEOUT_SECONDS, max_retries=1,
     )
     resp = client.chat.completions.create(
         model=model or "openai/gpt-4o-mini",
@@ -247,6 +266,7 @@ def _call_together(system: str, user: str, model: str, role: str = "") -> str:
     client = OpenAI(
         api_key=os.environ.get("TOGETHER_API_KEY", ""),
         base_url="https://api.together.xyz/v1",
+        timeout=LLM_TIMEOUT_SECONDS, max_retries=1,
     )
     resp = client.chat.completions.create(
         model=model or "meta-llama/Llama-3-70b-chat-hf",
@@ -260,12 +280,17 @@ def _call_together(system: str, user: str, model: str, role: str = "") -> str:
     return resp.choices[0].message.content.strip()
 
 
-def _call_cerebras(system: str, user: str, model: str) -> str:
-    """Cerebras uses the OpenAI-compatible API."""
+def _call_cerebras(system: str, user: str, model: str, role: str = "") -> str:
+    """Cerebras uses the OpenAI-compatible API.
+
+    Review fix: this took (system, user, model) but _call_llm dispatches it with
+    a 4th `role` argument and the body reads `role` — so the provider could never
+    be used (TypeError on every call, then NameError had it been reached)."""
     from openai import OpenAI
     client = OpenAI(
         api_key=os.environ.get("CEREBRAS_API_KEY", ""),
         base_url="https://api.cerebras.ai/v1",
+        timeout=LLM_TIMEOUT_SECONDS, max_retries=1,
     )
     resp = client.chat.completions.create(
         model=model or "llama3.1-70b",
@@ -300,8 +325,28 @@ def _call_llm(system: str, user: str, provider: str, model: str, role: str = "")
             return _call_oci(system, user, m, role)
         raise ValueError(f"Unknown LLM provider: {p}")
 
+    # VAPT-021: Copilot answers count against MAX_DAILY_COST_USD like every
+    # other model call: refused when the day's spend has reached the cap, and
+    # recorded afterwards (estimated from text size).
+    from core.cost_tracker import cost_tracker, CostLimitError, DailyBudgetExhausted
+    _reason = cost_tracker.budget_exhausted()
+    if _reason:
+        raise DailyBudgetExhausted(_reason)
+
+    def _record(p: str, m: str, answer: str) -> None:
+        try:
+            cost_tracker.record_llm_call(
+                p, m or "", input_tokens=(len(system or "") + len(user or "")) // 4,
+                output_tokens=len(answer or "") // 4, call_purpose="copilot_answer", job_type="copilot")
+        except Exception:
+            logger.debug("copilot usage not recorded", exc_info=True)
+
     try:
-        return _try(provider, model)
+        _answer = _try(provider, model)
+        _record(provider, model, _answer)
+        return _answer
+    except CostLimitError:
+        raise
     except Exception as first_err:
         if not _is_billing_error(first_err):
             raise
@@ -315,6 +360,7 @@ def _call_llm(system: str, user: str, provider: str, model: str, role: str = "")
                 logger.info("Copilot: retrying with provider '%s'", fallback)
                 result = _try(fallback, _MODEL_DEFAULTS[fallback])
                 logger.info("Copilot: fallback to '%s' succeeded", fallback)
+                _record(fallback, _MODEL_DEFAULTS[fallback], result)
                 return result
             except Exception as fallback_err:
                 logger.warning("Fallback provider '%s' also failed: %s", fallback, fallback_err)
@@ -384,23 +430,43 @@ def _extract_redwood_specifics(chunks: list[dict]) -> str:
 
 # ── Source deduplication and formatting ───────────────────────────────────────
 
+def _public_url(url: str) -> str:
+    """Only http(s) URLs may be shown as a citation link. Chunks ingested from
+    customer uploads used to carry the SERVER-SIDE file path in `url`, which
+    then appeared in the answer's Sources list."""
+    from core.copilot.rag.role_prompts import public_url
+    return public_url(url)
+
+
 def _build_sources(chunks: list[dict], rag_active: bool = True) -> list[dict]:
     """Extract unique sources from retrieved chunks for citation.
-    Always returns at least one entry so citations always render.
+
+    Review fix (honesty): this used to ALWAYS return at least one entry —
+    "Oracle Fusion Knowledge Base (indexed)" when retrieval found nothing, or
+    "Oracle Fusion model training knowledge" when it was not run — so an answer
+    produced from zero retrieved documents still carried a Sources list that
+    read as if it were grounded. It now returns exactly the real provenance of
+    the chunks the model was shown, and [] when there is none. Each source
+    carries `n`, its position in the numbered context block the model saw
+    (role_prompts.format_chunks_as_context uses the same ordering), so
+    inline [n] citations in the answer map to the entry listed here.
+    `rag_active` is kept for call compatibility and no longer changes the result.
     """
+    from core.copilot.rag.role_prompts import source_key
     seen  = set()
     srcs  = []
     for chunk in chunks:
-        meta    = chunk.get("metadata", {})
-        url     = meta.get("url", "")
-        title   = meta.get("title", "")
-        key = url if url else title
+        meta    = chunk.get("metadata", {}) or {}
+        key = source_key(chunk)
         if not key:
             continue
         if key in seen:
             continue
         seen.add(key)
+        url   = _public_url(meta.get("url", ""))
+        title = meta.get("title", "")
         srcs.append({
+            "n":        len(srcs) + 1,
             "url":      url,
             "title":    title or (url[:60] if url else "Oracle Fusion Knowledge Base"),
             "module":   meta.get("module", ""),
@@ -408,16 +474,21 @@ def _build_sources(chunks: list[dict], rag_active: bool = True) -> list[dict]:
             "src_type": meta.get("source_type", ""),
         })
 
-    # Always include at least one citation entry so the frontend always renders
-    if not srcs:
-        if rag_active:
-            srcs = [{"url": "", "title": "Oracle Fusion Knowledge Base (indexed)",
-                     "module": "", "ui_type": "", "src_type": "kb"}]
-        else:
-            srcs = [{"url": "", "title": "Oracle Fusion model training knowledge",
-                     "module": "", "ui_type": "", "src_type": "model"}]
-
     return srcs[:5]
+
+
+# Plain bold text + a rule: the portal's chat renderer (_cpRenderMarkdown) has no
+# blockquote support, so a leading "> " would show up literally.
+_UNGROUNDED_BANNER = (
+    "⚠️ **No approved source matched this question.** The answer below is general guidance from "
+    "the language model, not taken from the indexed Oracle knowledge base — treat it as unverified "
+    "and confirm it in your Oracle environment or Oracle's documentation before relying on it.\n\n---\n\n"
+)
+
+_UNGROUNDED_RETRIEVAL_FAILED_BANNER = (
+    "⚠️ **The knowledge base could not be searched just now**, so this answer is not backed by any "
+    "source. It is general guidance from the language model — treat it as unverified, or try again shortly.\n\n---\n\n"
+)
 
 
 def _append_source_citations(answer: str, sources: list[dict]) -> str:
@@ -425,15 +496,20 @@ def _append_source_citations(answer: str, sources: list[dict]) -> str:
     Append a 📚 Sources section to the end of the answer text.
     Format: bullet list, one entry per source, [title] — [url] when URL available.
     Renders correctly with _cpRenderMarkdown (links + hr + bullets all supported).
+    With no sources nothing is appended — an empty "Sources" list would suggest
+    a grounding that does not exist (the ungrounded banner says so instead).
     """
+    if not sources:
+        return answer
     lines = []
     for s in sources:
         title = s.get("title") or "Oracle Fusion Knowledge Base"
         url   = s.get("url", "")
+        tag   = f"**[{s['n']}]** " if s.get("n") else ""
         if url:
-            lines.append(f"- 📚 [{title}]({url})")
+            lines.append(f"- 📚 {tag}[{title}]({url})")
         else:
-            lines.append(f"- 📚 {title}")
+            lines.append(f"- 📚 {tag}{title}")
     return answer.rstrip() + "\n\n---\n**📚 Sources:**\n" + "\n".join(lines)
 
 
@@ -513,6 +589,7 @@ def answer_query(
     chunks     = []
     rag_active = False
     rag_note   = ""
+    retrieval_failed = False
 
     if embeddings_available():
         try:
@@ -530,20 +607,26 @@ def answer_query(
                 prefer_redwood=(ui_type == "redwood"),
             )
 
-            # Merge project-specific client docs if available
+            # Merge project-specific client docs if available. The caller (the
+            # /api/copilot/chat route) has already verified project_id against
+            # the user's visible projects — this function never accepts an
+            # unverified one. No content_type filter here: customer documents
+            # carry no Oracle content_type metadata, so applying the intent's
+            # filter (as this used to) excluded EVERY client chunk for the four
+            # intents that have one.
             if project_id:
                 client_col = COLLECTION_CLIENT.format(project_id=project_id)
                 try:
                     from core.copilot.vector_store import search
-                    client_chunks = search(client_col, query_embedding, n_results=4, filters=filters)
+                    client_chunks = search(client_col, query_embedding, n_results=4)
                     for c in client_chunks:
                         c["_source_collection"] = f"client_{project_id}"
                         c["distance"] *= 0.6
                     chunks.extend(client_chunks)
                     chunks.sort(key=lambda x: x["distance"])
                     chunks = chunks[:n_chunks]
-                except Exception:
-                    pass
+                except Exception as client_err:
+                    logger.warning("Project document search failed for project %s: %s", project_id, client_err)
 
             rag_active = True
             if len(chunks) < MIN_CHUNKS_WARNING:
@@ -554,6 +637,7 @@ def answer_query(
         except Exception as emb_err:
             logger.warning("Embedding/vector search failed, using LLM-only mode: %s", emb_err)
             rag_note = "_llm_only"
+            retrieval_failed = True
     else:
         # No OPENAI_API_KEY — run in LLM-only mode using the model's training knowledge
         logger.info("Embeddings unavailable (no OPENAI_API_KEY) — LLM-only mode for copilot")
@@ -563,13 +647,20 @@ def answer_query(
     nav_prefix = build_navigation_prefix(chunks, question) if rag_active else ""
 
     # 6. Format context
-    if rag_active and chunks:
+    grounded = bool(rag_active and chunks)
+    if grounded:
         context = format_chunks_as_context(chunks)
     else:
-        # LLM-only mode: tell the model to use its training knowledge
+        # Nothing was retrieved. Say so to the model in plain terms and forbid
+        # the specifics it cannot know — an exact menu path, task or field name
+        # invented here is precisely the hallucination this product exists to
+        # prevent. (The answer also gets a visible ungrounded banner below.)
         context = (
-            "No knowledge base context available. "
-            "Please answer based on your training knowledge of Oracle Fusion Cloud."
+            "NO APPROVED SOURCE MATCHED THIS QUESTION. Do not present anything as taken from "
+            "Oracle documentation or from this knowledge base. You may give brief, general "
+            "guidance from your own knowledge, but do NOT state exact navigation paths, task "
+            "names, field names, role names or setup values; where those matter say "
+            "'verify in your Oracle Fusion environment'."
         )
 
     # 6b. Cross-feature signal (Phase 4c of the knowledge-layer plan,
@@ -590,8 +681,11 @@ def answer_query(
         except Exception as e:
             logger.debug("Cross-feature signal lookup unavailable for copilot: %s", e)
 
-    # 7. Build prompts (inject Redwood specifics when available)
-    system_prompt    = build_system_prompt(role=role, module=module, ui_type=ui_type, intent=intent)
+    # 7. Build prompts (inject Redwood specifics when available). The mandatory
+    # navigation-card format is only requested when there are sources to draw the
+    # path from; without any it pushes the model to fabricate a plausible path.
+    system_prompt    = build_system_prompt(role=role, module=module, ui_type=ui_type,
+                                           intent=intent if grounded else "")
     redwood_block    = _extract_redwood_specifics(chunks) if rag_active else ""
     user_prompt      = build_user_prompt(context=context, question=question)
     if redwood_block:
@@ -611,6 +705,9 @@ def answer_query(
     try:
         raw_answer = _call_llm(system=system_prompt, user=user_prompt, provider=provider, model=model, role=role)
     except Exception as e:
+        from core.cost_tracker import CostLimitError as _CLE
+        if isinstance(e, _CLE):
+            raise
         logger.error("LLM call failed (provider=%s, model=%s): %s", provider, model, e)
         raise RuntimeError(f"LLM call failed: {e}") from e
 
@@ -620,9 +717,16 @@ def answer_query(
     # Prepend structured navigation if found
     answer = (nav_prefix + raw_answer_clean).strip()
 
-    # 9. Build sources list and append inline citations to answer
+    # 9. Build sources list and append inline citations to answer. Citations
+    # are exactly the provenance of the chunks the model was shown — none are
+    # invented when nothing was retrieved; the answer says so instead.
     sources = _build_sources(chunks, rag_active=rag_active)
     answer  = _append_source_citations(answer, sources)
+    if grounded:
+        grounding_status = "grounded"
+    else:
+        grounding_status = "retrieval_failed" if retrieval_failed else "no_sources_found"
+        answer = (_UNGROUNDED_RETRIEVAL_FAILED_BANNER if retrieval_failed else _UNGROUNDED_BANNER) + answer
 
     latency = int((time.time() - t_start) * 1000)
     logger.info(
@@ -643,6 +747,8 @@ def answer_query(
         "latency_ms":          latency,
         "role":                role,
         "rag_active":          rag_active,
+        "grounded":            grounded,
+        "grounding_status":    grounding_status,   # grounded | no_sources_found | retrieval_failed
         "suggested_questions": suggested_questions,
     }
 

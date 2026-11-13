@@ -37,12 +37,16 @@ class JiraPlugin(Plugin):
             return {"success": False, "error": "No test cases provided"}
         if not all([self.jira_url, self.username, self.api_token, self.project_key]):
             return {"success": False, "error": "Jira plugin not configured — missing url/username/api_token/project_key"}
-        result = await export_to_jira(
-            test_cases=test_cases,
-            jira_url=self.jira_url,
-            username=self.username,
-            api_token=self.api_token,
-            project_key=self.project_key,
-            issue_type=self.issue_type,
-        )
+        from core.url_safety import UnsafeURLError
+        try:
+            result = await export_to_jira(
+                test_cases=test_cases,
+                jira_url=self.jira_url,
+                username=self.username,
+                api_token=self.api_token,
+                project_key=self.project_key,
+                issue_type=self.issue_type,
+            )
+        except UnsafeURLError as e:
+            return {"success": False, "error": str(e)}
         return {"success": True, **result}

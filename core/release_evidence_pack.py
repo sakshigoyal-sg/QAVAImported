@@ -9,9 +9,14 @@ There is no PDF builder for this pack (Word already covers a text-first
 export elsewhere) — a plain openpyxl Excel workbook is the whole deliverable,
 matching the plan's own stated "PDF is out of scope."
 """
+import asyncio
+import json
+import os
+import re
 from datetime import datetime
 from pathlib import Path
 
+from .excel_safety import harden_workbook
 from .output_builder import ORACLE_RED, ORACLE_BLUE
 
 
@@ -26,15 +31,39 @@ def _style_header_row(ws, row: int, ncols: int):
 
 
 def _write_table(ws, headers: list, rows: list, start_row: int = 1):
-    from openpyxl.styles import Font
+    """Header + rows with wrapped cells, content-sized columns (bounded), a header
+    filter and — for sheets that start at row 1 — a frozen header. Widths used to
+    come from the header text alone (max 40), so every long value ran into its
+    neighbour and the sheet was only readable after resizing by hand."""
+    from openpyxl.styles import Alignment
+    from openpyxl.utils import get_column_letter
     for c, h in enumerate(headers, start=1):
         ws.cell(row=start_row, column=c, value=h)
     _style_header_row(ws, start_row, len(headers))
+    wrap = Alignment(wrap_text=True, vertical="top")
+    widths = [len(str(h)) + 4 for h in headers]
     for r, row in enumerate(rows, start=start_row + 1):
         for c, value in enumerate(row, start=1):
-            ws.cell(row=r, column=c, value=value if value is not None else "")
-    for c, h in enumerate(headers, start=1):
-        ws.column_dimensions[chr(64 + c) if c <= 26 else "A"].width = max(14, min(40, len(str(h)) + 6))
+            cell = ws.cell(row=r, column=c, value=value if value is not None else "")
+            cell.alignment = wrap
+            if c <= len(widths):
+                widths[c - 1] = max(widths[c - 1], len(str(value)) if value is not None else 0)
+    for c, w in enumerate(widths, start=1):
+        ws.column_dimensions[get_column_letter(c)].width = max(14, min(60, w + 2))
+    if rows:
+        ws.auto_filter.ref = f"A{start_row}:{get_column_letter(len(headers))}{start_row + len(rows)}"
+    if start_row == 1:
+        ws.freeze_panes = "A2"
+
+
+def _read_json_file(path: str):
+    with open(path, "r", encoding="utf-8") as f:
+        return json.load(f)
+
+
+def _save_workbook(wb, out_path: str) -> None:
+    harden_workbook(wb)  # user rationales / observed messages must never become live formulas
+    wb.save(out_path)
 
 
 async def build_release_evidence_pack(
@@ -75,10 +104,9 @@ async def build_release_evidence_pack(
     if cycle.get("impact_job_id"):
         job_row = await db.get_job_by_id(cycle["impact_job_id"])
         if job_row and job_row.get("output_json_path"):
-            import json, os
             if os.path.exists(job_row["output_json_path"]):
-                with open(job_row["output_json_path"], "r", encoding="utf-8") as f:
-                    full = json.load(f)
+                # The analysis JSON can be several MB: read it off the event loop.
+                full = await asyncio.to_thread(_read_json_file, job_row["output_json_path"])
                 analysis = full.get("analysis", {}) if isinstance(full, dict) else {}
                 for m in analysis.get("impacted_modules", []):
                     findings_rows.append([
@@ -155,7 +183,8 @@ async def build_release_evidence_pack(
         ws_signoff.cell(row=1, column=1, value="No sign-off recorded for this cycle yet.")
 
     Path(output_dir).mkdir(parents=True, exist_ok=True)
-    safe_name = f"ReleaseCycleEvidence_{release}_{project['id']}_{datetime.now().strftime('%Y%m%d_%H%M%S')}.xlsx"
+    safe_release = re.sub(r"[^A-Za-z0-9._-]+", "-", str(release))[:20] or "release"
+    safe_name = f"ReleaseCycleEvidence_{safe_release}_{project['id']}_{datetime.now().strftime('%Y%m%d_%H%M%S')}.xlsx"
     out_path = str(Path(output_dir) / safe_name)
-    wb.save(out_path)
+    await asyncio.to_thread(_save_workbook, wb, out_path)
     return out_path

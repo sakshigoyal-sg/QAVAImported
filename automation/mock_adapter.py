@@ -62,6 +62,12 @@ class MockAdapter(AutomationAdapter):
                 step_no=step.step_no, status="PASSED", started_at=started, completed_at=time.time(),
                 page_url="https://fusion.oraclecloud.com/at/workarea",
             ))
+        done = {r.step_no for r in results}
+        for step in steps:   # Phase 0 defect G2: steps after a failure stay visible
+            if step.step_no not in done:
+                now = time.time()
+                results.append(StepResult(step_no=step.step_no, status="SKIPPED", started_at=now, completed_at=now,
+                                          error_message="Not run: an earlier step failed"))
         return results
 
     def collect_evidence(self, run_id: str) -> EvidenceBundle:

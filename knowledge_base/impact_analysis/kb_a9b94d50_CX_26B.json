@@ -552,5 +552,9 @@
       "source_citation": "Oracle Readiness URL"
     }
   ],
-  "executive_summary": "The Oracle Fusion Cloud 26B release introduces significant changes to Sales Force Automation, Configure, Price, and Quote (CPQ), General Ledger, Accounts Payable, and other modules. The overall risk of this release is High due to the introduction of AI next-best-action recommendations and AI-assisted product configuration, which may trigger regression in various business processes. The top three risk areas are procurement processes, journal entry processing, and payment processing. Critical actions include updating HR profiles, AME rules, and testing procurement processes. The estimated testing effort is Medium, and the go/no-go recommendation is to proceed with caution, ensuring that all critical actions are completed before go-live."
+  "executive_summary": "The Oracle Fusion Cloud 26B release introduces significant changes to Sales Force Automation, Configure, Price, and Quote (CPQ), General Ledger, Accounts Payable, and other modules. The overall risk of this release is High due to the introduction of AI next-best-action recommendations and AI-assisted product configuration, which may trigger regression in various business processes. The top three risk areas are procurement processes, journal entry processing, and payment processing. Critical actions include updating HR profiles, AME rules, and testing procurement processes. The estimated testing effort is Medium, and the go/no-go recommendation is to proceed with caution, ensuring that all critical actions are completed before go-live.",
+  "project_id": null,
+  "scope_level": "project",
+  "knowledge_tier": "private",
+  "provenance_status": "quarantined"
 }

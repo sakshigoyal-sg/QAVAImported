@@ -35,6 +35,14 @@ async def _isolated_env(monkeypatch, tmp_path):
     output_dir = tmp_path / "outputs"
     output_dir.mkdir()
     monkeypatch.setattr(_app, "OUTPUT_DIR", output_dir)
+    # run_impact_job auto-saves a KB entry and links the job into the project's
+    # presentation config; without redirecting both, every run of this file
+    # dropped kb_*_All_26C.json files into the real knowledge_base/ and rewrote
+    # the tracked data/project_presentation/1.json.
+    import core.knowledge_base as _kb_module
+    import core.project_config as _project_config
+    monkeypatch.setattr(_kb_module, "SUBDIR_IA", tmp_path / "kb" / "impact_analysis")
+    monkeypatch.setattr(_project_config, "_PRESENTATION_DIR", tmp_path / "presentation")
     await init_db()
     yield
 
@@ -44,7 +52,7 @@ def _fake_create_ai_client(provider, api_key):
 
 
 def _fake_analyze_release_impact(client, provider, model, release_text, params, kb_examples=None,
-                                  scope_provenance=None, project_integration_rows=None):
+                                  scope_provenance=None, project_integration_rows=None, stop_check=None):
     return {
         "impacted_modules": [], "impacted_configurations": [], "impacted_integrations": [],
         "ai_capabilities": [], "deprecated_features": [], "coverage_gaps": [],
@@ -73,6 +81,10 @@ def _stub_pipeline(monkeypatch):
     monkeypatch.setattr(_app, "analyze_release_impact", _fake_analyze_release_impact)
     monkeypatch.setattr(_app, "build_impact_excel", _fake_build_binary)
     monkeypatch.setattr(_app, "build_impact_word", _fake_build_binary)
+    # Keep run_impact_job from writing to REAL repo files (a KB entry per run under
+    # knowledge_base/impact_analysis/ and the tracked data/project_presentation/{id}.json).
+    monkeypatch.setattr(_app.kb, "save_impact_analysis", lambda *a, **k: None)
+    monkeypatch.setattr("core.project_config.save_presentation_config", lambda *a, **k: None)
 
 
 async def _make_user(email_prefix, role, org_id=None):
@@ -128,11 +140,27 @@ class TestJobArtifactAuthorization:
         assert res_summary.status_code == 200, res_summary.text
         assert res_download.status_code == 200, res_download.text
 
-    async def test_same_org_admin_access_through_project(self):
+    async def test_same_org_admin_rejected_without_membership(self):
+        """G1-1 Step 3 — same-org org_admin access alone no longer grants
+        job-artifact access; explicit project membership is required (see
+        CLAUDE.md's Tenant-Scope Enforcement section)."""
         org_id = await ensure_organization(f"OrgA-{uuid.uuid4().hex[:8]}")
         owner, owner_token = await _make_user("owner", "project_admin", org_id=org_id)
         admin, admin_token = await _make_user("orgadmin", "org_admin", org_id=org_id)
         project = await _create_project(owner["id"], org_id=org_id)
+        job_id = await _run_completed_job(owner_token, project_id=project["id"])
+
+        res_summary = await _get(f"/api/jobs/{job_id}/summary", admin_token)
+        res_download = await _get(f"/download/{job_id}?format=json", admin_token)
+        assert res_summary.status_code == 403, res_summary.text
+        assert res_download.status_code == 403, res_download.text
+
+    async def test_same_org_admin_access_through_explicit_membership(self):
+        org_id = await ensure_organization(f"OrgA2-{uuid.uuid4().hex[:8]}")
+        owner, owner_token = await _make_user("owner", "project_admin", org_id=org_id)
+        admin, admin_token = await _make_user("orgadmin", "org_admin", org_id=org_id)
+        project = await _create_project(owner["id"], org_id=org_id)
+        await _database.add_project_member(project["id"], admin["id"])
         job_id = await _run_completed_job(owner_token, project_id=project["id"])
 
         res_summary = await _get(f"/api/jobs/{job_id}/summary", admin_token)
@@ -154,8 +182,9 @@ class TestJobArtifactAuthorization:
 
     async def test_ordinary_same_org_non_owner_rejected(self):
         """A same-org, non-owner, non-admin (plain analyst/project_admin)
-        user must NOT gain visibility just by sharing an org — org-wide
-        visibility is an org_admin/super_admin-only privilege
+        user must NOT gain visibility just by sharing an org. Since G1-1
+        Step 3, no role gets automatic same-org visibility at all — only
+        ownership, explicit project_members, or super_admin
         (core.database._project_visibility_where)."""
         org_id = await ensure_organization(f"OrgC-{uuid.uuid4().hex[:8]}")
         owner, owner_token = await _make_user("owner", "project_admin", org_id=org_id)

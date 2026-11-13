@@ -48,9 +48,17 @@ async def _active_version(ctx, steps=None):
 
 
 class TestExecuteFlowVersion:
-    async def test_active_version_runs_through_mock_adapter_and_passes(self, ctx):
+    async def test_active_version_without_assertions_is_not_verified(self, ctx):
+        # Automation Studio defect G1: steps that all ran but verified nothing never PASS.
         v = await _active_version(ctx, steps=[
             {"action": "click", "target": "#btn"}, {"action": "fill", "target": "#field", "value": "x"},
+        ])
+        result = await execute_flow_version(ctx["project_id"], v["id"], str(uuid.uuid4()), ctx["user_id"])
+        assert result["overall_status"] == "NOT_VERIFIED"
+
+    async def test_active_version_runs_through_mock_adapter_and_passes(self, ctx):
+        v = await _active_version(ctx, steps=[
+            {"action": "click", "target": "#btn"}, {"action": "assert_visible", "target": "#done"},
         ])
         run_id = str(uuid.uuid4())
         result = await execute_flow_version(ctx["project_id"], v["id"], run_id, ctx["user_id"])
