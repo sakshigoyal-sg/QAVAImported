@@ -795,6 +795,15 @@ def _build_engine(
 
     Uses _has_key() (copilot pattern) — no client object creation needed.
     """
+    # PRIV-004/005: debate mode sends the same customer-content prompt to
+    # every participant provider — apply the same allow-list used by
+    # get_enterprise_providers(). Unset = every provider, no behaviour change.
+    from core.enterprise_provider import is_provider_allowed_for_customer_content
+    if not is_provider_allowed_for_customer_content(primary_provider):
+        logger.warning("[Debate] Primary provider '%s' is not on the customer-content "
+                        "allow-list — debate skipped entirely", primary_provider)
+        return None
+
     debate_providers_env = os.environ.get("DEBATE_PROVIDERS", "").strip()
 
     participants: List[Participant] = [
@@ -811,6 +820,9 @@ def _build_engine(
                 continue
             if pname not in _KEY_MAP:
                 logger.warning("[Debate] Unknown provider '%s' in DEBATE_PROVIDERS — skipped", pname)
+                continue
+            if not is_provider_allowed_for_customer_content(pname):
+                logger.info("[Debate] '%s' is not on the customer-content allow-list — skipped", pname)
                 continue
             if not _has_key(pname):
                 logger.info("[Debate] No API key for '%s' (%s) — skipped", pname, _KEY_MAP[pname])
