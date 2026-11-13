@@ -12,6 +12,28 @@ logger = logging.getLogger(__name__)
 _PROVIDER_ORDER = ["anthropic", "gemini", "groq", "openrouter", "togetherai", "cerebras"]
 _VIDEO_PROVIDER_ORDER = ["anthropic", "gemini", "openrouter", "togetherai"]
 
+
+# ── PRIV-004/005: customer-content provider allow-list ───────────────────────
+# Every caller of get_enterprise_providers() in this codebase sends customer
+# content (uploaded documents, release text, video frames, config design
+# docs, KB context) to the provider it returns — there is no caller today
+# that is provider-cascade-driven but NOT customer content. So the filter
+# below is applied inside get_enterprise_providers() itself rather than at
+# each call site, where it would be easy for a new caller to forget it.
+def allowed_providers_for_customer_content():
+    """None = every provider allowed (unset = no behaviour change). Otherwise
+    the lower-cased, stripped set from ALLOWED_LLM_PROVIDERS_CUSTOMER_CONTENT
+    (comma-separated)."""
+    raw = os.environ.get("ALLOWED_LLM_PROVIDERS_CUSTOMER_CONTENT", "").strip()
+    if not raw:
+        return None
+    return {p.strip().lower() for p in raw.split(",") if p.strip()}
+
+
+def is_provider_allowed_for_customer_content(provider: str) -> bool:
+    allowed = allowed_providers_for_customer_content()
+    return allowed is None or (provider or "").strip().lower() in allowed
+
 # In-memory circuit breaker: a provider that just failed with an unambiguous,
 # non-transient error (credits exhausted, invalid key, quota) is deprioritized
 # for a bounded window instead of being re-attempted first on every single
@@ -182,8 +204,11 @@ def get_enterprise_providers(video: bool = False, *, providers: list = None) -> 
     else:
         candidate_order = _VIDEO_PROVIDER_ORDER if video else _PROVIDER_ORDER
         model_map = _DEFAULT_VIDEO_MODELS if video else _DEFAULT_MODELS
+    allowed = allowed_providers_for_customer_content()
     result = []
     for p in candidate_order:
+        if allowed is not None and p not in allowed:
+            continue  # PRIV-004: not on the customer-content allow-list — skip, don't call it
         key = os.getenv(_API_KEY_ENVS.get(p, ""), "").strip()
         if key:
             result.append((p, key, model_map.get(p, _DEFAULT_MODELS.get(p, ""))))
