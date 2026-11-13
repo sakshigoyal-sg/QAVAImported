@@ -19,6 +19,11 @@ NOT wired in, on purpose (real findings, not oversights):
     covered read-only by sample_run.py's "Canonical Module Registry
     Reconciliation" test (step 2 below) — no separate step needed.
 
+Interpreter: uses `.venv/bin/python3` when it exists, else the interpreter running
+this script. Python 3.10 is the minimum (3.12 is what the suite is run on);
+`requirements.txt` no longer installs on 3.9, so `.venv` must be built from a
+3.10+ interpreter (`python3.12 -m venv .venv`).
+
 Usage:
     ./dev/verify.py
     python3 dev/verify.py
@@ -34,6 +39,7 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parent.parent
 VENV_PYTHON = REPO_ROOT / ".venv" / "bin" / "python3"
 PYTHON = str(VENV_PYTHON) if VENV_PYTHON.exists() else sys.executable
+MIN_PYTHON = (3, 10)
 
 
 def _run(label: str, cmd: list, env: dict = None) -> tuple:
@@ -54,7 +60,21 @@ def _run(label: str, cmd: list, env: dict = None) -> tuple:
     return label, passed, detail, elapsed
 
 
+def _python_version(python: str) -> tuple:
+    out = subprocess.run(
+        [python, "-c", "import sys; print(sys.version_info[0], sys.version_info[1])"],
+        capture_output=True, text=True,
+    ).stdout.split()
+    return (int(out[0]), int(out[1])) if len(out) == 2 else (0, 0)
+
+
 def main() -> int:
+    version = _python_version(PYTHON)
+    if version < MIN_PYTHON:
+        print("verify: %s is Python %d.%d; this repo needs %d.%d or newer "
+              "(rebuild .venv with python3.12 -m venv .venv)." % ((PYTHON,) + version + MIN_PYTHON))
+        return 1
+
     results = []
 
     results.append(_run(

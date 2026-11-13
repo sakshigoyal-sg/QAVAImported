@@ -9,7 +9,7 @@
 ## Quick Start
 
 ```bash
-python3 -m venv .venv && source .venv/bin/activate
+python3.12 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 cp .env.example .env        # fill in API keys
 python3 app.py              # → http://localhost:8000
@@ -877,9 +877,11 @@ Contract changes worth knowing (additive unless stated):
 
 ## Python Compatibility
 
-Target Python 3.9+: `Optional[X]`/`Union[X, Y]`/`List`/`Dict` from `typing`, never `X | None`
-(the one exception, `core/logging_config.py`, is safe only because it has
-`from __future__ import annotations`).
+Runtime: **Python 3.12; minimum 3.10** (since 2026-11-13, VAPT-028 / OPS-023 — 3.9 is end-of-life and
+`requirements.txt` no longer installs on it; see `security-assessment/python-upgrade-report.md`). Create the
+venv with `python3.12 -m venv .venv`, not the macOS system `python3`. House style is unchanged: keep
+`Optional[X]`/`Union[X, Y]`/`List`/`Dict` from `typing` rather than `X | None`, for consistency with the
+existing code. `vendor/fscr/` keeps its own `.fscr-venv`.
 
 ---
 

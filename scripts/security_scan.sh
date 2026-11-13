@@ -34,7 +34,7 @@ say() { echo "$*" | tee -a "$SUMMARY"; }
 
 SCAN_PYTHON="${SCAN_PYTHON:-}"
 if [ -z "$SCAN_PYTHON" ]; then
-  # Same minor version as the project venv when possible (target is Python 3.9).
+  # Same minor version as the project venv when possible (target is Python 3.12, minimum 3.10).
   if [ -x "$REPO/.venv/bin/python" ]; then
     PROJECT_MINOR="$("$REPO/.venv/bin/python" -c 'import sys;print("%d.%d"%sys.version_info[:2])')"
     for cand in "python$PROJECT_MINOR" /usr/bin/python3 python3; do

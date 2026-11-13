@@ -14,16 +14,19 @@ You need **GitLab access** to clone this repo. Contact your InfoBeans project le
 
 | Requirement | Minimum version | How to install |
 |---|---|---|
-| Python | 3.9+ | See below |
+| Python | 3.10 (3.12 recommended) | See below |
 | Git | any | macOS: `brew install git` · Windows: https://git-scm.com/download/win |
 
 ### Install Python
+
+Python 3.9 is end-of-life and no longer supported: `requirements.txt` pins releases that need
+Python 3.10 or newer. Python 3.12 is the version the test suite is run on.
 
 **macOS**
 ```bash
 # Option A — Homebrew (recommended)
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
-brew install python@3.11
+brew install python@3.12
 
 # Option B — download the installer from https://python.org/downloads
 ```
@@ -51,7 +54,8 @@ Git will prompt for your GitLab username and password. If your organisation uses
 
 **macOS / Linux**
 ```bash
-python3 -m venv .venv
+# Use the 3.12 interpreter explicitly: on macOS plain `python3` can still be the system 3.9.
+python3.12 -m venv .venv
 source .venv/bin/activate
 # Your prompt will show (.venv) when active
 ```
