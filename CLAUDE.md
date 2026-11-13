@@ -185,7 +185,55 @@ just don't assume every flag lives in `settings.py` when grepping for one.
 | `KNOWLEDGE_SOURCE_TIMEOUT_SECONDS` / `COPILOT_LLM_TIMEOUT_SECONDS` | 60 / 90 | Per-source timeout inside `get_context()`; copilot answer timeout |
 | `FDD_MAX_FILES` | 15 | Files accepted per FDD generation upload |
 | `POSTGRES_CONNECT_TIMEOUT` | 10 | Seconds before an IDENTITY-on-Postgres connect fails (was 60) |
-| `WATCHDOG_MIN_BACKOFF` / `WATCHDOG_MAX_BACKOFF` / `WATCHDOG_HEALTHY_SECONDS` | 3 / 60 / 60 | `start_server.sh` restart back-off |
+| `WATCHDOG_MIN_BACKOFF` / `WATCHDOG_MAX_BACKOFF` / `WATCHDOG_HEALTHY_SECONDS` | 3 / 60 / 60 | `start_server.sh` AND `start_studio_worker.sh` restart back-off (same variables, both scripts) |
+| `LOG_FILE` / `LOG_MAX_MB` / `LOG_BACKUP_COUNT` / `LOG_STDOUT` | unset / 50 / 10 / true | OPS-009: `core/logging_config.py::configure_logging()` adds a size-rotating file handler when `LOG_FILE` is set (`start_server.sh` sets it to `app.log`, `start_studio_worker.sh` to `studio_worker.log`); `LOG_STDOUT=false` drops the duplicate stdout copy. The shell's own `>> app.log` redirect in `start_server.sh` still catches anything written before `configure_logging()` runs or straight to a raw fd — that residual file is not rotated by Python |
+| `QAVA_BACKUP_ENCRYPT_ALL` / `--encrypt-all` | false | OPS-004: `scripts/backup_portal_data.py` normally encrypts only `secrets.tar.enc`; this also encrypts `stores.tar.gz`, every SQLite copy and the Postgres dump (needs `$QAVA_BACKUP_PASSPHRASE`). Opt-in, not default-on with a passphrase, so the existing plaintext-reading test suite and any already-scripted restore drill keep working unless explicitly asked for this |
+| `FUSION_STUDIO_DB` | OS temp dir in dev/test; **required** otherwise | OPS-030: `fusion_test_studio/api.py` refuses to start when `ENV` is not development/dev/test and the DB path is unset or resolves under the OS temp directory (wiped on reboot/cleanup) |
+| `OPS_ALERT_WEBHOOK` / `--alert-webhook` | unset | OPS-008: `scripts/ops_healthcheck.py` POSTs a JSON failure summary here on any FAIL, after validating the URL with `core/url_safety.py` (same outbound-URL rule as every other webhook in the app) |
+
+**Daily LLM cost cap persistence (OPS-013, no flag):** `core/cost_tracker.py`'s `(utc_day, cost_usd,
+tokens)` counters are now also written through to a `daily_cost_counters` table (SYSTEM domain SQLite,
+`core/cost_tracker_store.py`) and reloaded at construction, so a watchdog restart no longer resets the
+day's spend to $0 while `MAX_DAILY_COST_USD` is still meant to be a hard cap. Best-effort: a persistence
+failure is logged at ERROR and the in-memory counter (this process's source of truth) is left untouched —
+it never silently resets to zero on a write failure.
+
+**Schema migration ledger (OPS-018, no flag):** `core/database.py::init_db()`'s additive `ALTER
+TABLE`/`CREATE INDEX`/`CREATE TABLE` steps now go through `_schema_step()`, which records every step
+in a `schema_migrations` table (`list_schema_migrations()`) and narrows the swallowed exception to
+SQLite's own "duplicate column"/"already exists" case — anything else is logged at ERROR and, when
+`ENV=production`, raised instead of silently passing. Behaviour on an already-migrated database is
+unchanged (every step still just re-applies harmlessly on every start).
+
+**Single version source (OPS-027, no flag):** the repository-root `VERSION` file is the only place the
+app version is set; `core/version.py::APP_VERSION` reads it once at import and `settings.app_version`
+is derived from it — nothing else should carry its own version literal. `/health` still returns only
+`{"status": "ok"}` by design (VAPT-017).
+
+**Store file permissions (OPS-032, no flag):** `app.py`, the Studio worker and `fusion_test_studio/api.py`
+now set `os.umask(0o077)` at process start, so every file/directory they create (SQLite DBs, Chroma's
+store, logs, evidence) defaults to 0600/0700 instead of the umask-022 default. `scripts/fix_store_permissions.py`
+(dry-run by default, `--apply` to fix) covers files that existed before this change.
+
+**Automation Studio worker supervision (OPS-015):** `start_studio_worker.sh` (same back-off variables as
+`start_server.sh`) runs `python -m core.automation_studio.worker`. A schedule that fires while no worker
+is running to claim it is never silently dropped — `service.record_missed_schedules()` runs once at worker
+start, logs a WARNING per overdue schedule, and accumulates the count in `studio_schedules.missed_run_count`.
+
+**Startup job reconciliation (OPS-006):** `app.py::_recover_orphaned_jobs()` now also runs a catch-all
+sweep (`core.database.fail_unmarked_orphaned_job_history`) failing every `job_history` row still
+`queued`/`running` at startup, not just rows carrying the ADR-091 `ENVELOPE_FALLBACK_MARKER` — `JOB_STORE`
+is in-memory and wiped on every restart, so any such row predates this process regardless of marker. This
+closes the gap that let a pre-ADR-091 row stay `queued` indefinitely.
+
+**Fernet key rotation coverage (SEC-006):** `scripts/rotate_fernet_key.py` now also re-encrypts
+Automation Studio's own Fernet-encrypted columns (`studio_environments.credential_secret_enc`,
+`studio_secrets.value_enc`) — previously missed, which is why a retired key could not be deleted
+(one row only decrypted with it).
+
+**Legacy agent-memory file untracked (SEC-071):** `agent_memory/agent_state.json` is no longer
+git-tracked (`git rm --cached`, kept on disk) and `.gitignore` now excludes it, predating the
+per-project/global namespacing in SEC-070.
 
 **Currently active (develop branch):** most P0/P1 flags ON, plus `ENABLE_EVIDENCE_ENGINE` (defaults true), `ENABLE_ASSURANCE_STATE_MACHINE`, `ENABLE_RELEASE_CYCLE` (pilot, project 685 only). Verify against `.env` for the exact current set rather than trusting this line — it drifts.
 

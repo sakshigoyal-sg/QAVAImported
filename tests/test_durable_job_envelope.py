@@ -246,3 +246,61 @@ async def test_completed_fallback_job_is_not_failed_by_recovery(monkeypatch):
     assert job.job_id not in await _app._recover_orphaned_jobs()
     assert (await get_job_by_id(job.job_id))["status"] == "complete"
     _app.JOB_STORE.pop(job.job_id, None)
+
+
+# ── 4. OPS-006: catch-all for a pre-ADR-091 row with no marker at all ────────
+
+async def test_pre_adr091_queued_row_with_no_marker_is_still_reclaimed():
+    """Reproduces the exact OPS-006 gap: a job_history row stuck 'queued' with
+    NO ENVELOPE_FALLBACK_MARKER and no durable envelope entry — exactly what a
+    row written before ADR-091 existed looks like. Neither
+    fail_marked_orphaned_job_history() nor the envelope reclaim path can see
+    it; only the OPS-006 catch-all sweep does."""
+    user_id = await _make_user()
+    job_id = f"legacy-{uuid.uuid4().hex[:8]}"
+    async with _database._repo.connection(_database.DatabaseDomain.JOBS) as conn:
+        await conn.execute(
+            "INSERT INTO job_history (job_id, user_id, job_type, status, progress, message, error, "
+            "created_at, completed_at, params_json, stats_json) "
+            "VALUES (?,?,?,?,0,'',NULL,?,NULL,?,'{}')",
+            (job_id, user_id, "test_generation", "queued", 1.0, json.dumps({"module": "ERP"})),
+        )
+        await conn.commit()
+
+    recovered = await _app._recover_orphaned_jobs()
+
+    assert job_id in recovered
+    row = await get_job_by_id(job_id)
+    assert row is not None and row["status"] == "failed"
+
+
+async def test_catch_all_does_not_double_count_a_row_the_marker_already_caught(monkeypatch):
+    async def _failing(job_id, job_type, user_id, params):
+        return False
+
+    monkeypatch.setattr(_job_queue, "mark_job_running", _failing)
+    user_id = await _make_user()
+    job = _job(_app.JobType.IMPACT_ANALYSIS)
+    await _app._track_job(job, user_id)   # writes the ENVELOPE_FALLBACK_MARKER row
+    _simulate_process_kill(job.job_id)
+
+    recovered = await _app._recover_orphaned_jobs()
+
+    assert recovered.count(job.job_id) == 1
+    assert (await get_job_by_id(job.job_id))["status"] == "failed"
+
+
+async def test_a_terminal_row_is_never_touched_by_the_catch_all():
+    user_id = await _make_user()
+    job_id = f"legacy-done-{uuid.uuid4().hex[:8]}"
+    async with _database._repo.connection(_database.DatabaseDomain.JOBS) as conn:
+        await conn.execute(
+            "INSERT INTO job_history (job_id, user_id, job_type, status, progress, message, error, "
+            "created_at, completed_at, params_json, stats_json) "
+            "VALUES (?,?,?,'complete',100,'done',NULL,?,?,'{}','{}')",
+            (job_id, user_id, "test_generation", 1.0, 2.0),
+        )
+        await conn.commit()
+
+    assert job_id not in await _app._recover_orphaned_jobs()
+    assert (await get_job_by_id(job_id))["status"] == "complete"
