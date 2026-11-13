@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import json
 import logging
+import logging.handlers
 import os
 import re
 import time
@@ -124,14 +125,56 @@ class _DevFormatter(logging.Formatter):
         return _redact_text(super().format(record))
 
 
+# ── Rotating file handler (OPS-009) ────────────────────────────────────────────
+
+def _env_int(name: str, default: int, minimum: int = 0) -> int:
+    try:
+        return max(minimum, int(os.environ.get(name, "") or default))
+    except ValueError:
+        return default
+
+
+class _PrivateRotatingFileHandler(logging.handlers.RotatingFileHandler):
+    """RotatingFileHandler whose live file and every rotated backup are 0600.
+    Logs carry user emails and request detail; the default umask left them 0644."""
+
+    def _open(self):
+        stream = super()._open()
+        try:
+            os.chmod(self.baseFilename, 0o600)
+        except OSError:
+            pass
+        return stream
+
+
+def build_file_handler(path: str) -> logging.Handler:
+    """Size-based rotation: LOG_MAX_MB (default 50) per file, LOG_BACKUP_COUNT
+    (default 10) rotated files kept as <path>.1 … <path>.N. One process per file:
+    two processes rotating the same file lose lines, so the Studio worker uses its
+    own LOG_FILE (see start_studio_worker.sh)."""
+    max_mb = _env_int("LOG_MAX_MB", 50, minimum=1)
+    backups = _env_int("LOG_BACKUP_COUNT", 10, minimum=1)
+    directory = os.path.dirname(os.path.abspath(path))
+    os.makedirs(directory, exist_ok=True)
+    return _PrivateRotatingFileHandler(
+        path, maxBytes=max_mb * 1024 * 1024, backupCount=backups, encoding="utf-8",
+    )
+
+
 # ── Public configuration function ─────────────────────────────────────────────
 
 def configure_logging(level: str | None = None) -> None:
     """
     Configure root logger.
 
-    - production  → JSON to stdout
-    - development → coloured plain-text to stdout
+    - production  → JSON
+    - development → plain text
+
+    Destination: stdout by default (unchanged). When LOG_FILE is set the same
+    records also go to that file through a size-rotating handler (LOG_MAX_MB,
+    LOG_BACKUP_COUNT); LOG_STDOUT=false then drops the stdout copy so a shell
+    redirect of stdout does not grow a second, unrotated copy. start_server.sh
+    sets both.
     """
     env   = os.environ.get("ENV", "development").lower()
     level = level or os.environ.get("LOG_LEVEL", "INFO").upper()
@@ -140,25 +183,48 @@ def configure_logging(level: str | None = None) -> None:
     root.setLevel(level)
 
     # Remove any handlers added by basicConfig / uvicorn
-    root.handlers.clear()
+    for old in list(root.handlers):
+        root.removeHandler(old)
+        if isinstance(old, logging.handlers.RotatingFileHandler):
+            old.close()
 
-    handler = logging.StreamHandler()
-    handler.setLevel(level)
-
+    formatter: logging.Formatter
     if env == "production":
-        handler.setFormatter(_JsonFormatter())
+        formatter = _JsonFormatter()
     else:
-        handler.setFormatter(_DevFormatter(_DEV_FORMAT, datefmt=_DEV_DATE))
+        formatter = _DevFormatter(_DEV_FORMAT, datefmt=_DEV_DATE)
 
-    root.addHandler(handler)
+    log_file = os.environ.get("LOG_FILE", "").strip()
+    file_handler = None
+    file_error = ""
+    if log_file:
+        try:
+            file_handler = build_file_handler(log_file)
+        except OSError as exc:   # unwritable path: keep logging to stdout, say why
+            file_error = "%s: %s" % (type(exc).__name__, exc)
+
+    stdout_wanted = os.environ.get("LOG_STDOUT", "true").strip().lower() not in ("0", "false", "no")
+    if stdout_wanted or file_handler is None:
+        handler = logging.StreamHandler()
+        handler.setLevel(level)
+        handler.setFormatter(formatter)
+        root.addHandler(handler)
+    if file_handler is not None:
+        file_handler.setLevel(level)
+        file_handler.setFormatter(formatter)
+        root.addHandler(file_handler)
 
     # Quieten noisy third-party loggers
     for noisy in ("httpcore", "httpx", "uvicorn.access", "multipart"):
         logging.getLogger(noisy).setLevel(logging.WARNING)
 
-    logging.getLogger(__name__).info(
-        "Logging configured: env=%s level=%s format=%s",
+    log = logging.getLogger(__name__)
+    if file_error:
+        log.error("LOG_FILE=%s could not be opened (%s); logging to stdout only", log_file, file_error)
+    log.info(
+        "Logging configured: env=%s level=%s format=%s file=%s",
         env,
         level,
         "json" if env == "production" else "text",
+        log_file if file_handler is not None else "-",
     )
