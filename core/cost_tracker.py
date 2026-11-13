@@ -81,7 +81,16 @@ _CACHE_WRITE_WEIGHT = 1.25
 
 
 class CostTracker:
-    """Thread-safe, single-process cost + rate tracker."""
+    """Thread-safe, single-process cost + rate tracker.
+
+    OPS-013: the daily (utc_day, cost_usd, tokens) counters are also
+    persisted to SQLite (SYSTEM domain, table `daily_cost_counters`) and
+    reloaded at construction, so a watchdog-triggered restart (start_server.sh
+    restarts app.py on every exit) does not quietly reset the day's spend to
+    $0 and let MAX_DAILY_COST_USD be exceeded across restarts. Persistence is
+    best-effort: a DB failure is logged and never blocks an LLM call, but it
+    must not look like a successful reset either — see `_persist()`'s
+    docstring for exactly what "best-effort" means here."""
 
     def __init__(self) -> None:
         self._lock = threading.Lock()
@@ -93,10 +102,48 @@ class CostTracker:
         # checkpoints then treat the day's budget as exhausted (fail closed)
         # even if real spend is a few cents under the cap. Reset daily.
         self._daily_cap_refused: bool = False
+        self._persist_ok: bool = True
+        self._load_persisted()
 
     @staticmethod
     def _utc_day() -> int:
         return int(time.time() // 86400)
+
+    # ── Persistence (OPS-013) ───────────────────────────────────────────────
+
+    def _load_persisted(self) -> None:
+        """Called once, at construction, before the lock is ever contended."""
+        try:
+            from core.cost_tracker_store import load_today
+            row = load_today(self._utc_day())
+        except Exception as exc:
+            logger.error("[CostTracker] could not load persisted daily spend (starting from $0): %s", exc)
+            return
+        if row is not None:
+            self._daily_cost_usd = float(row.get("cost_usd") or 0.0)
+            self._daily_tokens = int(row.get("tokens") or 0)
+            logger.info(
+                "[CostTracker] Restored today's spend from a previous process: cost=$%.4f tokens=%d",
+                self._daily_cost_usd, self._daily_tokens,
+            )
+
+    def _persist(self) -> None:
+        """Write-through after every state change (called under self._lock).
+
+        Best-effort per the brief: a write failure is logged at WARNING/ERROR
+        and never raised — it must never block the LLM call it accompanies.
+        It must also never look like the counter was reset: on failure the
+        in-memory counters (the source of truth for this process) are left
+        exactly as they were, and only the next successful write updates the
+        durable row. A process that restarts while writes are failing loses
+        only the delta since the last successful write, not the whole day."""
+        if not self._persist_ok:
+            return
+        try:
+            from core.cost_tracker_store import save_today
+            save_today(self._day_epoch, self._daily_cost_usd, self._daily_tokens)
+        except Exception as exc:
+            logger.error("[CostTracker] could not persist daily spend (in-memory counter is unaffected): %s", exc)
 
     def _maybe_reset_day(self) -> None:
         """Reset daily counters at UTC midnight (called under lock)."""
@@ -110,6 +157,7 @@ class CostTracker:
             self._daily_tokens = 0
             self._day_epoch = today
             self._daily_cap_refused = False
+            self._persist()
 
     def _prune_rpm_window(self) -> None:
         """Remove timestamps older than 60 s (called under lock)."""
@@ -165,6 +213,7 @@ class CostTracker:
             self._maybe_reset_day()
             self._daily_tokens += tokens_used
             self._daily_cost_usd += cost
+            self._persist()
         logger.debug(
             "[CostTracker] %s — tokens=%d cost=$%.4f | daily_total=$%.4f",
             provider, tokens_used, cost, self._daily_cost_usd,
@@ -204,6 +253,7 @@ class CostTracker:
             self._maybe_reset_day()
             self._daily_tokens += total
             self._daily_cost_usd += cost
+            self._persist()
         logger.debug(
             "[CostTracker] %s/%s (%s) — in=%d out=%d cache_read=%d cache_write=%d cost=$%.4f",
             provider, model, call_purpose or "unspecified",
