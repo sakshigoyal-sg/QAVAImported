@@ -2267,6 +2267,30 @@ async def cleanup_old_jobs():
         if removed_diag:
             logger.info(f"[cleanup] Removed {removed_diag} diagnostics file(s) past retention.")
 
+        # PRIV-009: purge KB entries past their expires_at. UNSET by default
+        # (the retention period is a pending legal decision) — see CLAUDE.md.
+        kb_purge_days = os.environ.get("KB_PURGE_EXPIRED_AFTER_DAYS", "").strip()
+        if kb_purge_days:
+            try:
+                result = await asyncio.to_thread(
+                    kb.purge_expired, float(kb_purge_days), dry_run=False)
+                if result["deleted"]:
+                    logger.info(f"[cleanup] Purged {result['deleted']} expired KB entr(y/ies).")
+            except Exception as e:
+                logger.warning(f"[cleanup] KB expired-entry purge failed: {e}")
+
+        # PRIV-010: job history / chat / client-document sweeps. Each needs its
+        # own RETENTION_*_DAYS var AND RETENTION_ENABLED=true (core/data_retention.py);
+        # both unset by default = keep everything, same as the policies above.
+        try:
+            from core.data_retention import run_lifecycle_sweep
+            lifecycle_report = await asyncio.to_thread(run_lifecycle_sweep, dry_run=False)
+            for table, entry in lifecycle_report.get("tables", {}).items():
+                if entry.get("status") == "purged" and entry.get("deleted_rows"):
+                    logger.info(f"[cleanup] Retention sweep: {table} removed {entry['deleted_rows']} row(s).")
+        except Exception as e:
+            logger.warning(f"[cleanup] Lifecycle retention sweep failed: {e}")
+
         expired = [
             jid for jid, job in list(JOB_STORE.items())
             if now - job.created_at > JOB_EXPIRY_SECONDS
