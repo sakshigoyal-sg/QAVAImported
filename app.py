@@ -6834,7 +6834,7 @@ async def event_lead_capture(body: EventLeadRequest, request: Request):
     a real success-only-after-storage contract, a small per-IP rate limit, and
     a short dedup window for an accidental double-tap of the submit button."""
     if not body.consent:
-        raise HTTPException(400, "Consent is required before a summary can be stored")
+        raise HTTPException(400, "Consent is required before your details can be stored")
 
     # SEC-083: per-device / per-IP / global limits plus a per-email cap
     # (core/event_catalogue.LeadRateLimiter). X-Forwarded-For counts only when

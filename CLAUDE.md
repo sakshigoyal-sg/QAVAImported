@@ -383,7 +383,9 @@ Rules to keep when touching auth, routes or the SPA. Tests: `tests/test_security
   needed.
 - **Inline handlers** — build every string argument with `jsArg(x)` (`portal.js`):
   `onclick="fn(${jsArg(x)})"`. Never `'${escapeHtml(x)}'` — the browser decodes `&#39;` before the
-  handler runs. Data-built links use `safeHref(url)` (http/https only).
+  handler runs. Data-built links use `safeHref(url)` (http/https only). Guarded repo-wide by
+  `tests/test_inline_handler_lint.py` (VAPT-036) — run it after touching any inline `on*=` handler
+  under `static/`.
 - **Outbound URLs** — anything the server requests on a user's behalf (webhooks, plugin config, Jira)
   goes through `core/url_safety.py::validate_outbound_url` (resolves DNS, rejects private/loopback/
   link-local/metadata). Form webhooks: `_clean_webhook()`. **DNS rebinding gap closed (2026-11-05,
@@ -1088,6 +1090,15 @@ analysis, internal classification codes). Full design: [`docs/architecture/event
   cross-cutting "Platform, AI Agents and Redwood" pillar.
 - **Known gap:** CX and EPM have zero verified 26D content (never ingested) — shown honestly on the page, not
   fabricated.
+- **Idle timeout (VAPT-038, 2026-11-13):** on a shared kiosk a visitor can walk away with a typed-but-unsent
+  work email in `sessionStorage`; after 3 minutes with no click/input/keydown/touch/scroll/visibility-change,
+  `app.js`'s idle handler clears the journey and returns to step 0. Contact fields are also cleared from memory
+  and storage immediately after a successful lead submit, not just left for the next visitor to overwrite.
+- **Fonts (PRIV-020, 2026-11-13):** every page under `static/marketing/` (including this one) self-hosts Lexend
+  and IBM Plex Mono from `static/marketing/oracle-ai-site/assets/fonts/` instead of loading
+  `fonts.googleapis.com`/`fonts.gstatic.com` — a public page never sends a visitor's IP to Google. Licences
+  (SIL OFL 1.1) are alongside the `.woff2` files. `core/security_headers.py`'s CSP still allow-lists the Google
+  font hosts in `style-src`/`font-src` — harmless now that nothing loads them, but worth tightening separately.
 - **Leads:** real backend storage (`core/database.py`'s `event_leads` table, SYSTEM domain, append-only), no
   CRM connected yet (`plugins/crm/__init__.py` is a registered but inert stub — see the doc above for exactly
   what's needed to activate one). `GET /api/event/26d-impact/leads/export` (privileged-only) gives a CSV today.

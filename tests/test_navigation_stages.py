@@ -306,7 +306,7 @@ def test_booth_idle_timeout_clears_the_visitor_email_and_saved_state():
     out = subprocess.run(["node", "tests/js/booth_harness.js", str(ROOT)], capture_output=True, text=True, timeout=60, cwd=str(ROOT))
     assert out.returncode == 0, out.stderr
     idle = json.loads(out.stdout)["idle"]
-    assert idle["ms"] == 5 * 60 * 1000
+    assert idle["ms"] == 3 * 60 * 1000
     assert idle["early"] is False and idle["keptEmail"] == "visitor@example.com"     # still active: nothing cleared
     assert idle["fired"] is True
     assert idle["email"] == "" and idle["consent"] is False and idle["step"] == 0
