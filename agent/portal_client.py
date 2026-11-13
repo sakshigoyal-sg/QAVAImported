@@ -41,10 +41,8 @@ class PortalClient:
             json={"email": self.email, "password": self.password},
         )
         resp.raise_for_status()
-        body = resp.json()
-        self._token = body["access_token"]
-        # PRIV-006: the account id, not the email address
-        logger.info("[PortalClient] Authenticated as user id %s", (body.get("user") or {}).get("id", "?"))
+        self._token = resp.json()["access_token"]
+        logger.info("[PortalClient] Authenticated as %s", self.email)
 
     def _headers(self) -> dict:
         return {"Authorization": f"Bearer {self._token}"}

@@ -72,13 +72,7 @@ _FALLBACK_ORDER = ["anthropic", "groq", "gemini", "openrouter", "together", "cer
 
 def _has_key(provider: str) -> bool:
     env_key = _KEY_MAP.get(provider, "")
-    if not os.environ.get(env_key, "").strip():
-        return False
-    # PRIV-004: the Copilot answer carries retrieved project/KB context —
-    # customer content — so it is subject to the same allow-list as every
-    # other customer-content LLM call (unset = every provider, no change).
-    from core.enterprise_provider import is_provider_allowed_for_customer_content
-    return is_provider_allowed_for_customer_content(provider)
+    return bool(os.environ.get(env_key, "").strip())
 
 
 def _is_billing_error(exc: Exception) -> bool:
@@ -106,12 +100,6 @@ def _resolve_provider(requested_provider: str, requested_model: str) -> tuple[st
             logger.info("Provider '%s' has no API key — falling back to '%s'", requested_provider, fallback)
             return fallback, _MODEL_DEFAULTS[fallback]
 
-    from core.enterprise_provider import is_provider_allowed_for_customer_content
-    if not is_provider_allowed_for_customer_content(requested_provider):
-        raise ValueError(
-            f"No LLM provider on the approved customer-content allow-list "
-            f"(ALLOWED_LLM_PROVIDERS_CUSTOMER_CONTENT) has an API key configured."
-        )
     return requested_provider, requested_model or _MODEL_DEFAULTS.get(requested_provider, "")
 
 

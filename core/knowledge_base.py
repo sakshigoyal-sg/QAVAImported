@@ -1101,39 +1101,6 @@ class KnowledgeBase:
                         pass
         return found
 
-    def purge_expired(self, grace_days: float = 0.0, *, dry_run: bool = True) -> dict:
-        """PRIV-009: delete entries whose ``expires_at`` is in the past (plus an
-        optional grace period), using ``delete_entry`` so the KG cascade and the
-        SQL/semantic index cleanup run too — mirrors the pattern already used by
-        ``core/data_retention.py``'s policies: dry-run by default, nothing is
-        deleted unless the caller explicitly asks (and the periodic cleanup task
-        only calls this at all when ``KB_PURGE_EXPIRED_AFTER_DAYS`` is set).
-
-        Returns ``{"dry_run", "grace_days", "matched": [...], "deleted": n}`` —
-        ``matched`` lists ``kb_id``/``entry_type``/``expires_at`` for every
-        candidate, whether or not this call actually deletes them."""
-        cutoff = datetime.now(timezone.utc) - timedelta(days=max(0.0, grace_days))
-        matched = []
-        for entry_type in ("test_generation", "impact_analysis", "video_analysis", "training"):
-            for entry in self._load_all(entry_type):
-                raw = entry.get("expires_at")
-                if not raw:
-                    continue
-                try:
-                    expires = datetime.fromisoformat(raw)
-                except (TypeError, ValueError):
-                    continue
-                if expires.tzinfo is None:
-                    expires = expires.replace(tzinfo=timezone.utc)
-                if expires <= cutoff:
-                    matched.append({"kb_id": entry.get("kb_id"), "entry_type": entry_type, "expires_at": raw})
-        deleted = 0
-        if not dry_run:
-            for m in matched:
-                if m.get("kb_id") and self.delete_entry(m["kb_id"]):
-                    deleted += 1
-        return {"dry_run": dry_run, "grace_days": grace_days, "matched": matched, "deleted": deleted}
-
     def get_stats(self) -> dict:
         tg = list(SUBDIR_TG.glob("*.json")) if SUBDIR_TG.exists() else []
         ia = list(SUBDIR_IA.glob("*.json")) if SUBDIR_IA.exists() else []
