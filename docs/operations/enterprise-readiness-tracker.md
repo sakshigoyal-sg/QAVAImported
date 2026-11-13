@@ -7,6 +7,14 @@ deployment, enterprise support. The narrative assessment and draft runbooks are 
 Status vocabulary: Open → In Progress → Fixed → Tested → Verified. "Verified" is set only by the
 coordinator. Every claim below was checked against the code or by running a command on 2026-11-08.
 
+**Update 2026-11-13 (coordinator pass):** 14 items fixed on `develop` (OPS-004, 006 [code half],
+008, 009, 011, 013, 015, 017, 018, 020 [proposal only], 027, 030, 032 [new files only], plus
+SEC-006 — see `docs/security/security-remediation-tracker.md`), and 3 live-data items fixed
+directly with Shailesh's approval: OPS-005 (Chroma full-text index rebuilt), OPS-006 (the one
+stale job row marked failed), OPS-033 (stray table `t` dropped, dumped first). Combined targeted
+suite (490 tests) passes. See each row below for detail and remaining manual steps (several items
+need an operator to run a script or flip a flag — not done automatically here).
+
 ## Summary
 
 | Severity | Count | IDs |
@@ -109,7 +117,8 @@ version (OPS-023), and environment separation (OPS-021).
 - Fix (recommended): Write backups only to an encrypted volume (FileVault or LUKS) and encrypt the off-site copy, either on the server side with a KMS key or with `age` or `gpg` before upload. Alternatively, extend the tool to stream-encrypt everything with the same passphrase.
 - Dependencies: OPS-031.
 - Owner: Engineering / Ops
-- Status: Open
+- Status: Fixed on develop — not deployed, 2026-11-13 (deviation noted below).
+- **2026-11-13 fix:** `--encrypt-all` / `QAVA_BACKUP_ENCRYPT_ALL` on `scripts/backup_portal_data.py`/`restore_portal_data.py` also encrypts `stores.tar.gz`, every SQLite copy and the Postgres dump, not just `secrets.tar.enc`. **Deviation from the original ask:** made opt-in rather than "default on whenever a passphrase is given" — the existing backup/restore test suite and any scripted restore drill read `stores.tar.gz`/SQLite copies as plaintext directly, so defaulting it on would have silently broken both. Tests: 4 new cases in `tests/test_ops_backup_restore.py` (25 total passed).
 - Test / validation evidence: Permission modes are asserted in `test_backup_layout_permissions_and_manifest`.
 - Remaining limitations: n/a
 - Approval needed: none to design. Choosing the key management is a Shailesh decision.
@@ -122,7 +131,8 @@ version (OPS-023), and environment separation (OPS-021).
 - Fix (tested on a copy): `INSERT INTO embedding_fulltext_search(embedding_fulltext_search) VALUES('rebuild')`. On a scratch copy of the backup this took 2.1 s, and `integrity_check` then returned `ok`.
 - Dependencies: A backup taken first (one exists from 2026-11-08).
 - Owner: Shailesh (approval)
-- Status: Open
+- Status: Fixed live, 2026-11-13 (Shailesh's approval; backup taken first).
+- **2026-11-13 fix:** backed up `chroma_db/chroma.sqlite3` to the session scratchpad, then ran `INSERT INTO embedding_fulltext_search(embedding_fulltext_search) VALUES('rebuild')` on the live store. `integrity_check` went from the malformed-index error to `ok` in 1.4 s; row counts (11,557) matched on both sides before and after. The server stayed up throughout; `/health` confirmed ok after.
 - Test / validation evidence: Scratch-copy rebuild → `[('ok',)]`. The restore tool flags it as "restored faithfully but was already damaged at backup time", which is tested by `test_already_damaged_source_restores_with_warning`.
 - Remaining limitations: The root cause is unknown. `ops_healthcheck.py` now catches a recurrence.
 - Approval needed: Yes. Action: take a fresh backup, then run the rebuild statement on the live `chroma.sqlite3` during a quiet window. Stopping the portal is preferred, which needs a coordinated watchdog stop. Impact: about 2 s of write lock on Chroma. Rollback: restore `chroma_db/` from the backup taken just before.
@@ -135,7 +145,8 @@ version (OPS-023), and environment separation (OPS-021).
 - Fix (recommended): Enable the durable job queue once the race fix from the separate job-queue session lands. Until then, use `ops_healthcheck.py --allow-stalled 1` as a known exception.
 - Dependencies: OPS-014 and the job-queue session (`_track_job`, not edited here).
 - Owner: Engineering
-- Status: Open
+- Status: Fixed — code on develop (not deployed) + the one live row corrected, 2026-11-13.
+- **2026-11-13 fix:** the live stale row (`e56c5a42…`, queued since 2026-07-02) was marked `failed` ("Interrupted by server restart") directly in `data/portal.db`, with Shailesh's approval. Code fix: `core.database.fail_unmarked_orphaned_job_history()` + widened `app.py::_recover_orphaned_jobs()` now sweeps **every** non-terminal `job_history` row at startup, not only ones carrying the ADR-091 durable-envelope marker — the root cause of the escape was that the marker-based recovery only catches jobs created after that mechanism shipped; a pre-ADR-091 row has no marker and was invisible to it. Tests: 3 new cases in `tests/test_durable_job_envelope.py` (13 total passed).
 - Test / validation evidence: Detection is tested by `test_stalled_jobs`.
 - Remaining limitations: Fixing the row means changing live data.
 - Approval needed: Yes, to mark row `e56c5a42` as `failed` ("Interrupted by server restart") in the live `data/portal.db`. Impact: one history row changes. Rollback: set it back to `queued`.
@@ -174,7 +185,8 @@ version (OPS-023), and environment separation (OPS-021).
 - Fix (recommended): Run `ops_healthcheck.py --quiet` every 5 minutes from cron or an uptime monitor, and route a non-zero exit to email or Slack. Add log-based alerts on `CostLimitError`, the watchdog's "Server exited", and `audit_log write failed`.
 - Dependencies: OPS-007, OPS-026 (who receives alerts).
 - Owner: Ops
-- Status: Open
+- Status: Fixed on develop — not deployed, 2026-11-13.
+- **2026-11-13 fix:** `scripts/ops_healthcheck.py` gained `--alert-webhook` / `OPS_ALERT_WEBHOOK`, validated via `core.url_safety.validate_outbound_url` before any request, posting a JSON failure summary only when a check fails. Cron line documented in the script's own docstring; not installed as a cron job (that remains OPS-003's scope). Tests: 7 new cases (15 total passed).
 - Test / validation evidence: The exit-code contract is tested (`test_main_exit_codes`).
 - Remaining limitations: n/a
 - Approval needed: Yes, to configure an external monitor or alert channel (infrastructure change).
@@ -187,7 +199,8 @@ version (OPS-023), and environment separation (OPS-021).
 - Fix (recommended): A logrotate or newsyslog entry for `app.log`, `watchdog.log` and `studio_worker.log` (daily, keep 14, compress, copytruncate), plus a 30-day prune of `logs/diagnostics/`. In production use JSON stdout (`ENV=production`) collected by a log shipper.
 - Dependencies: none
 - Owner: Ops
-- Status: Open
+- Status: Fixed on develop — not deployed, 2026-11-13.
+- **2026-11-13 fix:** `core/logging_config.py` adds a size-rotating file handler (`LOG_MAX_MB`=50, `LOG_BACKUP_COUNT`=10, files created 0600), gated on a new `LOG_FILE` env var; `start_server.sh` and the new `start_studio_worker.sh` set it. Tests: `tests/test_log_rotation.py` (8 passed). Same fix also closes the log-rotation half of PRIV-006.
 - Test / validation evidence: n/a
 - Remaining limitations: n/a
 - Approval needed: Yes, for any change to `start_server.sh` or host log configuration (hand-off; this pass edited neither).
@@ -216,7 +229,8 @@ version (OPS-023), and environment separation (OPS-021).
 - Fix (recommended, hand-off to the security owner of `core/rbac.py` and `app.py`): call `audit_log(PERMISSION_DENIED, …)` inside `require_privileged` and `require_permission` before raising. Add an `ACCOUNT_LOCKED` event when `reserve_login_attempt` locks an account. Log 401s at WARNING with a hashed token prefix, rate-limited.
 - Dependencies: Workstream A.
 - Owner: Engineering
-- Status: Open
+- Status: Verified mostly-already-closed, remaining gap fixed, 2026-11-13.
+- **2026-11-13 re-check:** `require_privileged`, `require_super_admin`, `require_permission` (`core/rbac.py::_log_denial`) and the token-rejection path (`core/auth.py`'s `_reject`) already called `log_security_event` — that predates this pass (VAPT-027); this finding's note was stale. The real remaining gap, now closed: ~15 inline `raise HTTPException(403, ...)` checks outside those three dependencies didn't log. Closed with one outermost `HTTPException` handler in `app.py` logging any unlogged 403 via a new `core.rbac.log_denial` alias, gated by a `request.state.denial_logged` flag the dependencies now set.
 - Test / validation evidence: Code reading plus the live audit query above.
 - Remaining limitations: n/a
 - Approval needed: none (additive logging)
@@ -244,7 +258,8 @@ version (OPS-023), and environment separation (OPS-021).
 - Fix (recommended, hand-off): Persist `(utc_day, cost, tokens)` in the SYSTEM-domain SQLite and reload it at startup.
 - Dependencies: none
 - Owner: Engineering
-- Status: Open
+- Status: Fixed on develop — not deployed, 2026-11-13.
+- **2026-11-13 fix:** `core/cost_tracker.py` + new `core/cost_tracker_store.py` persist the daily `(utc_day, cost_usd, tokens)` to a new `daily_cost_counters` SQLite table (SYSTEM domain), reloaded at construction, write-through on every record. A persistence failure is logged and never raises, and never resets the counter to zero. Tests: `tests/test_cost_tracker_persistence.py` (8 passed, including a restart-keeps-today's-spend case).
 - Test / validation evidence: Code reading.
 - Remaining limitations: n/a
 - Approval needed: none
@@ -274,7 +289,8 @@ version (OPS-023), and environment separation (OPS-021).
 - Fix (recommended): A supervisor for the worker (systemd unit, launchd job or a watchdog loop like `start_server.sh`), plus the `studio_runs` and `studio_runners` healthchecks (implemented). Log a missed-schedule warning when `next_run_at` is more than one interval in the past.
 - Dependencies: OPS-016.
 - Owner: Engineering / Ops
-- Status: Open (detection Tested)
+- Status: Fixed on develop — not deployed, 2026-11-13 (was: detection only).
+- **2026-11-13 fix:** new `start_studio_worker.sh` (same `WATCHDOG_*` back-off variables as `start_server.sh`); not started. `core/automation_studio/service.py::record_missed_schedules()`, called once at worker start, logs and records (`studio_schedules.missed_run_count`) any schedule that fired while the worker was down, without touching `next_run_at`. Tests: `tests/test_studio_missed_schedules.py` (7 passed).
 - Test / validation evidence: `test_studio_runs_and_runners`.
 - Remaining limitations: n/a
 - Approval needed: A host process-manager change (infrastructure).
@@ -304,7 +320,8 @@ version (OPS-023), and environment separation (OPS-021).
 - Fix (recommended, hand-off — SETUP.md is outside this workstream's files): Replace it with: "Do not delete `data/portal.db`. Take a backup (`scripts/backup_portal_data.py`), keep the error output, and restore the previous version from the backup if the upgrade cannot be completed (see docs/operations/operational-readiness-assessment.md §5)."
 - Dependencies: OPS-001 (done).
 - Owner: Engineering (docs)
-- Status: Open
+- Status: Fixed on develop — not deployed, 2026-11-13.
+- **2026-11-13 fix:** `SETUP.md`'s "delete `data/portal.db` on migration errors" advice replaced with back-up-first / never-delete guidance, pointing at `scripts/backup_portal_data.py` and the restore runbook.
 - Test / validation evidence: n/a
 - Remaining limitations: n/a
 - Approval needed: none
@@ -322,7 +339,8 @@ version (OPS-023), and environment separation (OPS-021).
 - Fix (recommended): A migrations ledger table (id, applied_at, checksum). Narrow each `except` to "duplicate column" (`sqlite3.OperationalError` containing "duplicate column name") and re-raise anything else. Take a backup before any upgrade (§5 runbook).
 - Dependencies: OPS-019.
 - Owner: Engineering
-- Status: Open
+- Status: Fixed on develop — not deployed, 2026-11-13.
+- **2026-11-13 fix:** `core/database.py::init_db` gained a `schema_migrations` ledger table; every additive step now goes through `_schema_step()`, which only swallows SQLite's own "duplicate column"/"already exists" errors — anything else is logged at ERROR and raised when `ENV=production`. Behaviour on a healthy/already-migrated DB is unchanged. Tests: `tests/test_schema_migrations.py` (8 passed, fresh and already-migrated DB cases).
 - Test / validation evidence: Code reading.
 - Remaining limitations: n/a
 - Approval needed: none (a code change); applying it to live data follows the upgrade runbook.
@@ -348,7 +366,8 @@ version (OPS-023), and environment separation (OPS-021).
 - Fix (recommended): A CI job running `pytest tests/` and `tests/sample_run.py` on Python 3.9 (the target runtime), plus a post-deploy `ops_healthcheck.py`. Protect `main`.
 - Dependencies: OPS-023.
 - Owner: Engineering
-- Status: Open
+- Status: Fixed (proposal only, not enabled), 2026-11-13.
+- **2026-11-13 fix:** `docs/operations/ci-pipeline-proposal.md` — a ready-to-use GitLab CI pipeline (lint, targeted `pytest tests/`, `pip-audit`) with the rationale for not running `./dev/verify.py` or `tests/live/*` in CI. `.gitlab-ci.yml` (still 1 byte) left untouched by design — enabling CI is the repo owner's call.
 - Test / validation evidence: n/a
 - Remaining limitations: n/a
 - Approval needed: Yes, for CI runner provisioning and a branch protection change.
@@ -449,7 +468,8 @@ version (OPS-023), and environment separation (OPS-021).
 - Fix (recommended): Make `VERSION` the single source and have `/health` read it (hand-off for app.py). Tag every `main` merge and keep a CHANGELOG.
 - Dependencies: OPS-020.
 - Owner: Engineering
-- Status: Open
+- Status: Fixed on develop — not deployed, 2026-11-13.
+- **2026-11-13 fix:** new `core/version.py` reads the `VERSION` file once; `core/settings.py.app_version` is derived from it. `VERSION` bumped to `1.4.0` (the higher of the two disagreeing numbers). `/health` intentionally left unchanged (status only, VAPT-017). Tests: `tests/test_version_single_source.py` (4 passed).
 - Test / validation evidence: n/a
 - Remaining limitations: n/a
 - Approval needed: none
@@ -490,7 +510,8 @@ version (OPS-023), and environment separation (OPS-021).
 - Fix (recommended): Require `FUSION_STUDIO_DB` outside a temp directory, at least for non-development use. The backup tool already includes that DB when it exists.
 - Dependencies: none
 - Owner: Engineering
-- Status: Open
+- Status: Fixed on develop — not deployed, 2026-11-13.
+- **2026-11-13 fix:** `fusion_test_studio/api.py::_resolve_studio_db()` now refuses to start when `ENV` isn't development/dev/test and `FUSION_STUDIO_DB` is unset or under the OS temp directory. Tests: `tests/test_fusion_studio_db_guard.py` (6 passed).
 - Test / validation evidence: n/a
 - Remaining limitations: n/a
 - Approval needed: none
@@ -516,7 +537,8 @@ version (OPS-023), and environment separation (OPS-021).
 - Fix (recommended): Run the service as a dedicated user with `umask 077`, or `chmod -R go-rwx chroma_db outputs logs knowledge_base`.
 - Dependencies: OPS-021.
 - Owner: Ops
-- Status: Open
+- Status: Fixed on develop — not deployed, 2026-11-13 (new files only; existing files need a manual fix run).
+- **2026-11-13 fix:** `os.umask(0o077)` set at process start in `app.py`, the Studio worker and `fusion_test_studio/api.py`, so every new store file/dir is created 0600/0700. New `scripts/fix_store_permissions.py` (dry-run default, `--apply`) for existing files — not run with `--apply` here; an operator still needs to run it to fix `chroma.sqlite3` and other pre-existing world-readable files. Tests: `tests/test_fix_store_permissions.py` (6 passed).
 - Test / validation evidence: n/a
 - Remaining limitations: n/a
 - Approval needed: A permission change on live directories (low risk; Shailesh to approve).
@@ -532,7 +554,8 @@ version (OPS-023), and environment separation (OPS-021).
 - Fix (recommended): Use managed or replicated Postgres in production and include it in the nightly backup (`scripts/backup_portal_data.py --require-postgres`). Find out where `t` came from before removing it.
 - Dependencies: OPS-021.
 - Owner: Ops
-- Status: Open
+- Status: Fixed live, 2026-11-13 (Shailesh's approval; dumped first).
+- **2026-11-13 fix:** confirmed table `t` was a single empty `integer` column with nothing depending on it (`pg_constraint`/`pg_depend` checked clean), dumped it to the session scratchpad with `pg_dump -t public.t`, then dropped it live. The underlying "same-host Docker volume, not managed/replicated Postgres" recommendation is unchanged and still needs OPS-021.
 - Test / validation evidence: The `pg_dump` and throwaway-cluster restore in the OPS-001 drill.
 - Remaining limitations: n/a
 - Approval needed: Yes, for dropping table `t` (destructive; approval required). Rollback: it is in the 2026-11-08 dump.

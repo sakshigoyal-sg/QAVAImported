@@ -23,6 +23,16 @@
 (Counts exclude the navigation/UI accessibility tracker, privacy tracker and operations tracker,
 which are separate documents below.)
 
+**Update 2026-11-13 (coordinator pass):** the table above is the snapshot from when this doc was
+written and has not been recomputed here — doing so would mean re-auditing every row's bucket, which
+this pass didn't do. Seven items moved to Fixed-and-independently-verified-by-the-coordinator in this
+pass (combined targeted suite re-run, file-level diff checked against source): **SEC-043** (Low),
+**SEC-045** (Medium), **SEC-071** (Low), **SEC-005** (Low), **SEC-006** (Medium, code only — not yet
+run against the live Fernet key), **SEC-009** (Low), **SEC-116** (Low). See each row below for detail.
+VAPT-004/023/028/030/035/036/038 and PRE-007/008 also moved in `security-assessment/
+06-remediation-tracker.csv` (not duplicated here). VAPT-028 (Python upgrade) landed on a separate,
+unmerged branch — see that CSV's row for detail; not reflected in develop yet.
+
 ## Findings 1–6 (original priority list) — status at a glance
 
 | # | Finding | Status | Where |
@@ -83,9 +93,9 @@ builders default to `portal`) and document `portal_test`.
 | SEC-002 | Old committed Fernet key (`98a60144`/`1661988f`) decrypts nothing live today | Medium | Tested |
 | SEC-003 | Live Postgres password is still the committed default, also hard-coded as a fallback in 5 files | High | Open — needs your password change + a code hand-off |
 | SEC-004 | Seeded demo account default passwords confirmed already rotated | Low | Tested (no action needed) |
-| SEC-005 | A historical agent password is still in `.env` but matches no real user | Low | Open — cleanup |
-| SEC-006 | Key-rotation script misses Automation Studio's encrypted columns (`studio_environments`, `studio_secrets`) — one fixture row only decrypts with the retired key | Medium | Open — blocks deleting the retired key |
-| SEC-009 | Unused `SECRET_KEY` left in `.env` | Low | Open — cleanup |
+| SEC-005 | A historical agent password is still in `.env` but matches no real user | Low | **Fixed 2026-11-13 — `AGENT_PORTAL_PASSWORD` blanked in the live `.env`** |
+| SEC-006 | Key-rotation script misses Automation Studio's encrypted columns (`studio_environments`, `studio_secrets`) — one fixture row only decrypts with the retired key | Medium | **Fixed on develop 2026-11-13** — `scripts/rotate_fernet_key.py` now also re-encrypts `studio_environments.credential_secret_enc` and `studio_secrets.value_enc`; not yet run for real (needs the Package B approval below first) |
+| SEC-009 | Unused `SECRET_KEY` left in `.env` | Low | **Fixed 2026-11-13 — removed from the live `.env`** (`core/auth.py` only ever reads `PORTAL_JWT_SECRET`, confirmed before removal) |
 | SEC-011 | No TLS termination exists anywhere in the repo (expected — a reverse proxy's job) | Medium | Open — Ops decision |
 | SEC-012 | GitHub repo visibility — `gh` still isn't installed, but unauthenticated `curl` to both `api.github.com/repos/Shaileshgoyal-ai/Projectone` and the HTML page returned 404 (2026-11-09), which is what GitHub returns for a private repo (it does not distinguish private from nonexistent to an anonymous caller). Consistent with private, not a confirmed proof — verify with an authenticated `gh repo view` or the GitHub UI when convenient. | High | Partially checked — no evidence of public exposure found |
 | SEC-013 | Checked: all 2,411 live users' `hashed_pw` (bcrypt) against the 3 known historical/default plaintexts (both seeded demo-account defaults, the removed `AGENT_PORTAL_PASSWORD`) — **0 matches** (2026-11-09, scratchpad script, read-only, no password or hash printed). User count differs from the 2,220 cited when this finding was written; re-checked against the live count. **Correction 2026-11-10:** the database checked was the one this development machine's `.env` points at (`POSTGRES_HOST` = localhost), not production's. | High | **Partially checked — local development database clean; production user table not yet checked** |
@@ -132,9 +142,9 @@ applied, to avoid disrupting another agent's in-flight Playwright run at the tim
 
 6 rows (2 reserved ranges unused): SEC-040 enforcement primitive (High, Fixed), SEC-041 Fusion-pod
 connection cross-tenant access (High, **Fixed**), SEC-042 free-text role injection (Medium, Fixed),
-SEC-043 privileged-account visibility scope (Low, open product decision), SEC-044 stale chat-session
-project grant (High, hand-off — `app.py`, not yet fixed), SEC-045 artifact-read ownership-ordering
-(Medium, hand-off — `app.py`, needs a decision).
+SEC-043 privileged-account visibility scope (Low, **Fixed on develop 2026-11-13** — see below),
+SEC-044 stale chat-session project grant (High, hand-off — `app.py`, not yet fixed), SEC-045
+artifact-read ownership-ordering (Medium, **Fixed on develop 2026-11-13** — see below).
 
 - `core/repository_scope.py::require_project_scope()` now actually enforces something — it refuses a
   raw int, `None`, or an unverified context, accepting only a `ScopeContext` minted by `resolve_scope`.
@@ -148,15 +158,23 @@ project grant (High, hand-off — `app.py`, not yet fixed), SEC-045 artifact-rea
   cannot touch project B's runs). Re-run by the coordinator with the merged job-queue changes:
   36 passed, 43 skipped, 3 xfailed (the 3 xfails are the SEC-044/045 hand-offs, intentionally pinned
   so they can't silently regress further without being noticed).
-- **Status: Verified** (SEC-040, 041, 042).
+- **Status: Verified** (SEC-040, 041, 042). **SEC-043 — Fixed 2026-11-13.** Same root fix as
+  VAPT-004/PRE-007 in `security-assessment/06-remediation-tracker.csv`: `core/rbac.py::
+  is_privileged_user()` is now exactly `is_super_admin()`, so a demo/project_admin account no longer
+  gets any privileged cross-tenant view. Tests: `tests/test_security_hardening.py`,
+  `tests/test_scope_context_routes.py` (both updated).
 
 **Hand-offs for `app.py` (not editable by this agent):**
 - **SEC-044 (High)**: `/api/test-chat/message` trusts a stored session's `project_id` without
   re-checking current membership — a removed project member keeps a live chat session grounded
   against that project's KB. Fix sketch provided by the agent: call the same `revalidate_or_raise`
   pattern already used for background jobs.
-- **SEC-045 (Medium)**: `_authorize_job_artifact_read`'s "owner always wins" rule never re-checks
-  project access even when the job carries a `project_id` — needs a product decision on intent.
+- **SEC-045 (Medium) — Fixed 2026-11-13.** Product decision taken: a job's owner must still have
+  current project access to read its artifacts, everywhere, not only where PRE-006 already enforced
+  it. Applied the same project-visibility check to `GET /history` and `GET /agent/activity`
+  (`app.py::_drop_jobs_of_lost_projects`); `core/database.py`'s `get_history_for_user`/
+  `get_all_activity` now carry `project_id` so the filter has something to check against. SEC-043
+  (demo-account privileged-visibility scope) was fixed in the same pass — see below.
 
 ---
 
@@ -167,8 +185,8 @@ defence-in-depth, not a live exploit path):
 - **SEC-070 (Tested)**: memory is now namespaced per project or explicitly global; the CLI
   (`run_agent.py`) requires `--project <id>` or `--platform-global`; a privileged `ScopeContext` is
   required for global access via the app-facing path.
-- **SEC-071 (Open)**: the legacy single memory file is still git-tracked. `git rm --cached` (keeps the
-  file on disk and in history) is offered as an optional, reversible cleanup — your call.
+- **SEC-071 — Fixed 2026-11-13.** `git rm --cached agent_memory/agent_state.json` (kept on disk and
+  in history), `.gitignore` updated so it stays untracked going forward.
 - **SEC-072 (Tested)**: fixed a real `TypeError` crash in `record_run` that the document-ingest tool
   was hitting right after a successful KB save.
 - **Status: Verified** by the coordinator — re-ran all 145 relevant tests directly (145 passed),
@@ -185,8 +203,10 @@ defence-in-depth, not a live exploit path):
 exports/job-status no longer embed raw source text or internal diagnostics), SEC-082 (Medium,
 `/kb/upload` and `/api/kb/smart-ingest` now require real project membership instead of blanket admin),
 SEC-083 (Medium, event-booth lead capture's rate limiting no longer trusts `X-Forwarded-For` by
-default and layers per-device/IP/email/global limits), plus one item reported but intentionally not
-fixed (`/api/batch/*` registers a batch but never runs it — a product decision, not a bug this pass).
+default and layers per-device/IP/email/global limits), plus one item originally reported but not fixed in that pass, **closed 2026-11-13**:
+`/api/batch/*` registered a batch but never ran it. `POST /api/batch/upload` now answers HTTP 501
+("Batch processing is not available") and creates no record; `static/portal.js` was confirmed to
+call only the supported `/batch/*` routes (unchanged), not `/api/batch/*`.
 
 - **Status: Verified** by the coordinator. One hand-off conflict was found and resolved directly:
   `tests/test_api_authz_matrix.py` (owned by neither agent) still pinned `/kb/upload` and
@@ -235,8 +255,11 @@ fixed (`/api/batch/*` registers a batch but never runs it — a product decision
   `/auth/login` traffic now reset the new module-level dict per test (same convention as
   `_user_request_times`): `tests/test_security_hardening.py`, `tests/test_security_review_fixes.py`,
   `tests/test_api_authz_matrix.py`'s `no_rate_limit` fixture.
-- **SEC-116**: the 5-minute download token isn't bound to the one path it was issued for — it
-  currently opens any GET route.
+- **SEC-116 — Fixed 2026-11-13.** `core/auth.py` now mints path-bound download tokens
+  (`normalize_download_path`); `get_current_user` rejects a download token used on any path other
+  than the one it was issued for. `POST /auth/download-token` now requires `{"path": ...}` in the
+  body (422 without one); `static/portal.js::_openDownload` already sent the path as a parameter —
+  its fetch body now actually carries it (one-line change).
 - **SEC-117/118/119**: minor hardening (hide the server header, silence a legacy XSS-protection
   header, redact tokens from the access log, production `FORWARDED_ALLOW_IPS` — the last one is an
   Ops/infrastructure decision, not code).

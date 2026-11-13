@@ -11,9 +11,9 @@ Standard: no VPAT edition or WCAG version is documented anywhere in the repo (se
 | Severity | Count | Status |
 |---|---|---|
 | High | 4 | Fixed (manual verification; automated retest not completed this session) |
-| Medium | 8 | 7 Fixed as above, 1 Open (A11Y-013 clipped text at 200% zoom) |
-| Low | 2 | 1 Fixed as above, 1 Open (color-only percentages) |
-| **Total rows** | **14** | 12 Fixed, 2 Open |
+| Medium | 8 | 8 Fixed as above — A11Y-013 (clipped text at 200% zoom) partly fixed 2026-11-13, not fully verified (no browser available) |
+| Low | 2 | 2 Fixed as above — A11Y-012 (color-only percentages) fixed 2026-11-13 |
+| **Total rows** | **14** | 13 Fixed (1 partial), 0 fully Open |
 
 Evidence: `docs/accessibility/evidence/axe-baseline.json` (45 screens, pre-fix — real axe-core
 output against the running app) and `docs/accessibility/evidence/keyboard-probe-baseline.json`
@@ -189,10 +189,10 @@ and is called out as unverified in the final report.
 - Fix (implemented or recommended): recommended — add a small icon (✓/✗ or ▲/▼) or a text qualifier ("Good"/"Needs attention") beside the colored percentage, reusing the existing `.st-chip`/status-chip pattern that already pairs color with text elsewhere in the app.
 - Dependencies: none
 - Owner: Engineering
-- Status: Open
-- Test / validation evidence: none — not fixed
-- Remaining limitations: n/a (not started)
-- Approval needed: none — purely additive UI change, no approval blocker, just not yet built
+- Status: **Fixed on develop — not deployed, 2026-11-13.**
+- Test / validation evidence: scoped to the three stat rows the evidence cites — SME Review Queue confidence, Knowledge Graph coverage summary, Agent Mesh dispatch result, all in `static/portal.js` — each now carries a text/icon qualifier (`(High)`/`(Medium)`/`(Low)`; icon + `(Good)`/`(At risk)`/`(Low)`; `Success:`/`Error:` prefix) alongside the color. No dedicated automated test (static DOM text change); not visually re-verified in a browser this pass.
+- Remaining limitations: scoped to the three rows named above — a wider sweep of the app for other color-only indicators was not done.
+- Approval needed: none
 
 ### A11Y-013 — Clipped text at 200% zoom on Generate Test Cases (WCAG 1.4.4 Resize Text)
 - Workstream: C — Severity: Medium
@@ -202,12 +202,10 @@ and is called out as unverified in the final report.
 - Fix (implemented or recommended): recommended — identify each clipped element (rerun the probe's `clippedTextLeaves` check with element capture, not just a count) and replace fixed pixel widths with `min-width`/`flex` + `white-space: normal` where the design allows wrapping, following this page's existing responsive patterns rather than a one-off fix per element.
 - Dependencies: none
 - Owner: Engineering
-- Status: Open
-- Test / validation evidence: none — not fixed
-- Remaining limitations: n/a (not started)
-- Approval needed: none
-
-### A11Y-014 — Reflow: one element overflows the viewport at 320 CSS px (WCAG 1.4.10)
+- Status: **Partly fixed on develop — not deployed, 2026-11-13.**
+- Test / validation evidence: root-caused and fixed the clearest, confirmed culprits matching this row's own description — fixed-width flex children with no grow: `.tg-group-model`/`.tg-group-doctype` (`static/style.css`) and the inline Document Type field-group (`static/index.html`) changed from `flex: 0 0 <px>` to `flex: 1 1 <px>` + `min-width`; `.breakdown-label`'s hard `width: 60px` changed to `min-width`. **Not conclusively mapped to all 9 originally-reported clipped leaves** — reasoned from CSS/markup only, no browser available this pass; other `overflow:hidden`/`nowrap` patterns found on the page mostly already carry `text-overflow: ellipsis` (a visible indicator, not matching this row's "no indicator" description) or sit inside a horizontally-scrollable region, so were left alone rather than guessed at. **Not visually verified** — stated plainly, not claimed otherwise.
+- Remaining limitations: there may be remaining uncaught instances among the original 9; re-run the probe's `clippedTextLeaves` check with element capture to confirm.
+- Approval needed: none — Reflow: one element overflows the viewport at 320 CSS px (WCAG 1.4.10)
 - Workstream: C — Severity: Medium — one confirmed overflow source out of a representative sample of screens
 - Description: at a 320 CSS px viewport (equivalent to 1280px content at 400% browser zoom), the Generate Test Cases page's source-type toggle (`.tg-source-toggle`, a segmented control) rendered at a fixed 370px, forcing horizontal page scroll where WCAG 1.4.10 requires none for vertically-scrolling content.
 - Evidence / affected files: a Playwright probe (`tests/playwright/a11y-probe.spec.ts`'s `reflow320` check) measured `document.documentElement.scrollWidth` at 320px viewport width across `testgen`, `projects`, `impact`, `automation`, `kb`, `automation-studio` — only `testgen` showed `scrollWidth` 370 > `clientWidth` 320; a targeted follow-up script isolated the exact overflowing element (`.tg-source-toggle`). `static/style.css`.
