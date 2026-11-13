@@ -27,6 +27,16 @@ from typing import List, Optional
 from dotenv import load_dotenv
 load_dotenv(Path(__file__).parent / ".env")
 
+# OPS-032: as early as possible, before anything (chromadb, sqlite, the Fernet
+# key writer) creates a single file — every store file this process creates
+# (data/portal.db, chroma_db/chroma.sqlite3, data/fscr_tokens/*, log files)
+# should default to owner-only. core/database.py::write_secret_file() already
+# chmods its own files explicitly regardless, but chromadb and sqlite3 create
+# files with the process umask, which defaulted to 022 (world-readable 0644)
+# unless the OS/shell set something stricter. Existing files are unaffected —
+# see scripts/fix_store_permissions.py for those.
+os.umask(0o077)
+
 # Configure structured logging as early as possible (before any other imports
 # that create module-level loggers).
 from core.logging_config import configure_logging
@@ -262,10 +272,24 @@ _ORPHAN_ERROR_MESSAGE = "Interrupted by server restart"
 async def _recover_orphaned_jobs() -> List[str]:
     """Startup-only (called from lifespan before any job can be created):
     marks 'failed' in job_history every job the previous process was killed
-    in the middle of. Two sources: the durable PostgreSQL envelope (ADR-056,
-    only when ENABLE_DURABLE_JOB_QUEUE is on) and the SQLite fallback marker
-    _track_job writes when that envelope write failed (ADR-091, always swept —
-    it only touches marked rows). Never raises. Returns the recovered job ids."""
+    in the middle of. Never raises. Returns the recovered job ids.
+
+    Three sources, in order:
+      1. The durable PostgreSQL envelope (ADR-056, only when
+         ENABLE_DURABLE_JOB_QUEUE is on) — backfills a job_history row for a
+         job that has none yet.
+      2. The SQLite fallback marker _track_job writes when the envelope write
+         failed (ADR-091) — narrow, only rows carrying ENVELOPE_FALLBACK_MARKER.
+      3. OPS-006: a catch-all sweep of every job_history row STILL
+         non-terminal after 1 and 2. JOB_STORE is an in-memory dict wiped on
+         every restart, so by the time this runs (before any job can be
+         created this process) any row still 'queued'/'running' belongs to
+         no live process, marker or not — (2) alone missed any such row
+         written before ADR-091 existed, which is exactly how one job_history
+         row stayed 'queued' for about 3,064 hours (OPS-006) despite (1)/(2)
+         both already existing. (3) is deliberately run last and is a strict
+         superset of what (2) already caught, so nothing is double-counted
+         in the returned list."""
     recovered: List[str] = []
     if settings.enable_durable_job_queue:
         try:
@@ -282,6 +306,18 @@ async def _recover_orphaned_jobs() -> List[str]:
         recovered.extend(await _db.fail_marked_orphaned_job_history(_ORPHAN_ERROR_MESSAGE))
     except Exception as _orphan_err:
         logger.error("Orphaned-job recovery from job_history fallback markers failed: %s", _orphan_err)
+    try:
+        catch_all = await _db.fail_unmarked_orphaned_job_history(_ORPHAN_ERROR_MESSAGE)
+        new_ids = [jid for jid in catch_all if jid not in recovered]
+        if new_ids:
+            logger.warning(
+                "OPS-006: %d job_history row(s) reclaimed by the catch-all sweep that neither the "
+                "durable envelope nor the fallback marker caught (likely pre-dates ADR-091): %s",
+                len(new_ids), new_ids,
+            )
+        recovered.extend(new_ids)
+    except Exception as _orphan_err:
+        logger.error("Orphaned-job catch-all recovery sweep failed: %s", _orphan_err)
     if recovered:
         logger.warning("Reclaimed %d job(s) orphaned by a prior process kill: %s", len(recovered), recovered)
     return recovered

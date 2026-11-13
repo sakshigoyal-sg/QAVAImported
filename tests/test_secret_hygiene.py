@@ -247,9 +247,8 @@ def test_schema_discovery_finds_the_known_encrypted_columns():
             ("studio_environments", "credential_secret_enc"), ("studio_secrets", "value_enc")} <= cols
 
 
-@pytest.mark.xfail(strict=True, reason=(
-    "SEC-006: scripts/rotate_fernet_key.py does not re-encrypt studio_environments.credential_secret_enc "
-    "or studio_secrets.value_enc (hand-off). Remove this marker once _TARGETS covers them."))
 def test_rotation_script_covers_every_encrypted_column():
+    # SEC-006: scripts/rotate_fernet_key.py now also re-encrypts
+    # studio_environments.credential_secret_enc and studio_secrets.value_enc.
     missing = _encrypted_columns_in_schema() - _rotation_targets()
     assert not missing, f"rotate_fernet_key.py would orphan: {sorted(missing)}"

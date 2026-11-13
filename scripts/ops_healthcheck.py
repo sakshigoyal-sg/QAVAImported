@@ -6,8 +6,20 @@ External health check for the QAVA portal — for cron, systemd timers or an ext
     .venv/bin/python3 scripts/ops_healthcheck.py --json             # machine-readable
     */5 * * * * cd /srv/qava && .venv/bin/python3 scripts/ops_healthcheck.py --quiet || <alert command>
 
+    # OPS-008: post to an alert channel on failure instead of (or in addition to) relying on a
+    # cron exit code. Validated with core.url_safety before any request is made — refuses a
+    # private/loopback/metadata/link-local target the same way the app's own outbound webhooks do.
+    OPS_ALERT_WEBHOOK=https://hooks.example.com/... .venv/bin/python3 scripts/ops_healthcheck.py --quiet
+    .venv/bin/python3 scripts/ops_healthcheck.py --quiet --alert-webhook https://hooks.example.com/...
+
+    # Suggested cron line (runs every 5 minutes; --quiet keeps cron mail down to failures only):
+    */5 * * * * cd /srv/qava && .venv/bin/python3 scripts/ops_healthcheck.py --quiet
+
 Exit code: 0 = every check passed (warnings allowed), 1 = at least one FAIL (or a WARN with --strict).
-Standard library only; every database access is read-only (mode=ro), nothing is written anywhere.
+Standard library only for every check; every database access is read-only (mode=ro), nothing is
+written anywhere. --alert-webhook additionally imports core.url_safety (this repo's package, not a
+third-party one) to validate the webhook URL before POSTing to it with urllib (still no requests/httpx
+dependency) — only reached when that flag or OPS_ALERT_WEBHOOK is actually set.
 
 Checks
   http_health      GET <url>/health returns 200 with status "ok" within --timeout. Note /health itself is
@@ -176,6 +188,33 @@ def check_backup_freshness(backup_dir: Path, max_age_hours: float, now: Optional
     return _result("backup_freshness", PASS, "newest backup %s, %.1f h old" % (newest.parent.name, age_h), **data)
 
 
+def send_alert_webhook(url: str, payload: Dict, timeout: float = 10.0) -> Dict:
+    """OPS-008: POST `payload` to `url` after validating it with
+    core.url_safety.validate_outbound_url (rejects private/loopback/link-local/
+    metadata targets — the webhook is operator-supplied, same trust level as
+    the app's own notify_webhook). A short-lived cron invocation, not a
+    long-held connection, so the simple resolve-then-request check is used
+    here rather than core.url_safety.resolve_pinned_target's DNS-rebinding-
+    proof connect (that machinery exists for the long-running server process;
+    see CLAUDE.md's "Outbound URLs" section). Returns a dict describing the
+    attempt; never raises."""
+    if str(ROOT) not in sys.path:
+        sys.path.insert(0, str(ROOT))
+    try:
+        from core.url_safety import validate_outbound_url
+        safe_url = validate_outbound_url(url, label="OPS_ALERT_WEBHOOK")
+    except Exception as e:
+        return {"sent": False, "reason": "refused by url_safety: %s" % e}
+    try:
+        body = json.dumps(payload).encode("utf-8")
+        req = urllib.request.Request(safe_url, data=body, method="POST",
+                                     headers={"Content-Type": "application/json"})
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            return {"sent": True, "status": r.status}
+    except Exception as e:
+        return {"sent": False, "reason": "request failed: %s" % e}
+
+
 def run_checks(args) -> List[Dict]:
     db = Path(args.db)
     results = []
@@ -225,10 +264,21 @@ def main(argv: Optional[List[str]] = None) -> int:
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--quiet", action="store_true", help="print only non-PASS results")
     ap.add_argument("--strict", action="store_true", help="treat WARN as failure")
+    ap.add_argument("--alert-webhook", default=os.environ.get("OPS_ALERT_WEBHOOK", ""),
+                    help="POST a JSON summary here on failure (default: $OPS_ALERT_WEBHOOK). "
+                         "Validated with core.url_safety before any request is made.")
     args = ap.parse_args(argv)
 
     results = run_checks(args)
     failed = any(r["status"] == FAIL for r in results) or (args.strict and any(r["status"] == WARN for r in results))
+    if failed and args.alert_webhook:
+        alert = send_alert_webhook(args.alert_webhook, {
+            "ok": False, "checked_at": time.time(),
+            "failed_checks": [r for r in results if r["status"] == FAIL or (args.strict and r["status"] == WARN)],
+            "results": results,
+        })
+        if not alert.get("sent") and not args.quiet:
+            print("ALERT WEBHOOK NOT SENT: %s" % alert.get("reason"))
     if args.json:
         print(json.dumps({"ok": not failed, "checked_at": time.time(), "results": results}, indent=2))
     else:

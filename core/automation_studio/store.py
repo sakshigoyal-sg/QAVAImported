@@ -505,6 +505,10 @@ _ADDED_COLUMNS = [
     # full TTL the first time the token is seen, so no existing runner is locked out.
     ("studio_workers", "token_issued_at", "REAL"),
     ("studio_workers", "token_expires_at", "REAL"),
+    # OPS-015: running total of schedule firings missed while no worker was
+    # running to claim them (service.record_missed_schedules, called at worker
+    # start) — visible, never silently dropped.
+    ("studio_schedules", "missed_run_count", "INTEGER NOT NULL DEFAULT 0"),
 ]
 
 
@@ -1267,6 +1271,14 @@ def list_schedules(project_id: int) -> List[dict]:
 
 def due_schedules(now: float) -> List[dict]:
     return _select("SELECT * FROM studio_schedules WHERE enabled=1 AND next_run_at IS NOT NULL AND next_run_at <= ?", (now,))
+
+
+def all_enabled_schedules() -> List[dict]:
+    """Every enabled schedule regardless of next_run_at — OPS-015's missed-run
+    check needs to see one that is overdue by more than one interval, not just
+    "due now" (due_schedules() above is still what run_due_schedules() itself
+    uses to decide what to actually enqueue)."""
+    return _select("SELECT * FROM studio_schedules WHERE enabled=1 AND next_run_at IS NOT NULL")
 
 
 def update_schedule(project_id: int, schedule_id: int, values: dict) -> None:

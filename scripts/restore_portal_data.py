@@ -130,13 +130,25 @@ def run_restore(backup: Path, target: Path, passphrase: Optional[str], live_root
         report["errors"].extend(errs)
         return report  # never unpack a backup that fails its own checksums
 
+    encrypted_full = bool(manifest.get("encrypted_full_backup"))
+    if encrypted_full and not passphrase:
+        report["errors"].append("backup was made with --encrypt-all but no passphrase was supplied — "
+                                "cannot decrypt the SQLite copies, stores.tar.gz or the Postgres dump")
+        report["ok"] = False
+        return report
+
     # SQLite
     t = time.monotonic()
     sq = {}
     for rel, info in manifest.get("sqlite", {}).items():
         dst = target / rel
         dst.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(str(backup / "sqlite" / rel), str(dst))
+        src = backup / "sqlite" / rel
+        if info.get("encrypted"):
+            src = src.with_name(src.name + ".enc")
+            dst.write_bytes(decrypt_blob(src.read_bytes(), passphrase))
+        else:
+            shutil.copy2(str(src), str(dst))
         os.chmod(str(dst), 0o600)
         conn = sqlite3.connect(str(dst))
         try:
@@ -162,8 +174,15 @@ def run_restore(backup: Path, target: Path, passphrase: Optional[str], live_root
 
     # Plain stores
     t = time.monotonic()
-    tar_rel = "stores.tar.gz" if (backup / "stores.tar.gz").exists() else "stores.tar"
-    with tarfile.open(str(backup / tar_rel)) as tar:
+    stores_info = manifest.get("stores", {})
+    tar_rel = stores_info.get("artifact") or ("stores.tar.gz" if (backup / "stores.tar.gz").exists() else "stores.tar")
+    if stores_info.get("encrypted"):
+        import io as _io
+        tar_bytes = decrypt_blob((backup / tar_rel).read_bytes(), passphrase)
+        tar_ctx = tarfile.open(fileobj=_io.BytesIO(tar_bytes))
+    else:
+        tar_ctx = tarfile.open(str(backup / tar_rel))
+    with tar_ctx as tar:
         members = _safe_members(tar, target)
         tar.extractall(str(target), members=members)
     nfiles = sum(1 for m in members if m.isfile())
@@ -209,6 +228,11 @@ def run_restore(backup: Path, target: Path, passphrase: Optional[str], live_root
     # PostgreSQL
     pg = manifest.get("postgres", {})
     dump = backup / "postgres_identity.dump"
+    dump_enc = backup / "postgres_identity.dump.enc"
+    if pg.get("status") == "ok" and pg.get("encrypted") and dump_enc.exists():
+        dump = target / "postgres_identity.dump"
+        dump.write_bytes(decrypt_blob(dump_enc.read_bytes(), passphrase))
+        os.chmod(str(dump), 0o600)
     if pg.get("status") == "ok" and dump.exists():
         counts = pg_dump_counts(dump)
         if counts is None:

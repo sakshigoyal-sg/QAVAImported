@@ -124,6 +124,28 @@ def decrypt_blob(blob: bytes, passphrase: str) -> bytes:
     return Fernet(key).decrypt(token)
 
 
+def _encrypt_all_default(env: Dict[str, str]) -> bool:
+    """OPS-004: whether non-secret backup artifacts (stores.tar.gz, the SQLite
+    copies, the Postgres dump) should ALSO be encrypted, not just secrets.tar.enc.
+    Opt-in via QAVA_BACKUP_ENCRYPT_ALL=true (or --encrypt-all) rather than
+    defaulting on whenever a passphrase is present: the existing backup/restore
+    test suite and any already-scripted restore drill read stores.tar.gz and the
+    SQLite copies directly as plaintext, so flipping the default silently would
+    break both without an explicit decision to encrypt the archive."""
+    return (env.get("QAVA_BACKUP_ENCRYPT_ALL", "") or "").strip().lower() in ("1", "true", "yes")
+
+
+def encrypt_file_in_place(path: Path, passphrase: str) -> Path:
+    """Encrypt path's bytes with the same qava-secrets-v1 envelope used for
+    secrets.tar.enc, write them to path with '.enc' appended, and remove the
+    plaintext original. Returns the new (encrypted) path."""
+    blob = encrypt_blob(path.read_bytes(), passphrase)
+    enc_path = path.with_name(path.name + ".enc")
+    write_private(enc_path, blob)
+    path.unlink()
+    return enc_path
+
+
 def write_private(path: Path, data: bytes) -> None:
     fd = os.open(str(path), os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
     with os.fdopen(fd, "wb") as f:
@@ -258,7 +280,8 @@ def git_commit(root: Path) -> str:
 def run_backup(root: Path, out: Path, passphrase: Optional[str], include_secrets: bool = True,
                include_postgres: bool = True, require_postgres: bool = False,
                store_dirs: Optional[List[str]] = None, extra_sqlite: Optional[List[Path]] = None,
-               compress: bool = True, env: Optional[Dict[str, str]] = None) -> Tuple[Path, Dict]:
+               compress: bool = True, env: Optional[Dict[str, str]] = None,
+               encrypt_all: Optional[bool] = None) -> Tuple[Path, Dict]:
     if include_secrets and not passphrase:
         raise SystemExit("Refusing to back up without a passphrase: the Fernet key must be in the backup "
                          "(encrypted) or every encrypted column is unrecoverable. Set $%s, or pass "
@@ -270,6 +293,8 @@ def run_backup(root: Path, out: Path, passphrase: Optional[str], include_secrets
         raise SystemExit("Refusing to write a backup inside the live data/ directory or the repo root: %s" % out)
     env = env if env is not None else load_env(root)
     store_dirs = list(store_dirs if store_dirs is not None else STORE_DIRS)
+    encrypt_all = _encrypt_all_default(env) if encrypt_all is None else encrypt_all
+    encrypt_all = bool(encrypt_all and passphrase)
 
     t0 = time.monotonic()
     out.mkdir(parents=True, exist_ok=True)
@@ -343,7 +368,30 @@ def run_backup(root: Path, out: Path, passphrase: Optional[str], include_secrets
         manifest["postgres"] = {"status": "skipped", "reason": "--no-postgres"}
     manifest["timings_seconds"]["postgres"] = round(time.monotonic() - t, 2)
 
-    # 5. Checksums.
+    # 5. OPS-004: optionally encrypt every non-secret artifact too (stores.tar.gz,
+    # each SQLite copy, the Postgres dump) — not just secrets.tar.enc. Must run
+    # before the checksum pass below so the manifest's sha256/size describe the
+    # file that actually ends up on disk.
+    manifest["encrypted_full_backup"] = encrypt_all
+    if encrypt_all:
+        new_tar_path = encrypt_file_in_place(tar_path, passphrase)
+        manifest["stores"]["artifact"] = new_tar_path.name
+        manifest["stores"]["encrypted"] = True
+        for rel in list(manifest["sqlite"]):
+            db_path = target / "sqlite" / rel
+            if db_path.exists():
+                encrypt_file_in_place(db_path, passphrase)
+                manifest["sqlite"][rel]["encrypted"] = True
+        pg_dump_path = target / "postgres_identity.dump"
+        if pg_dump_path.exists():
+            encrypt_file_in_place(pg_dump_path, passphrase)
+            manifest["postgres"]["encrypted"] = True
+    else:
+        manifest["stores"]["artifact"] = tar_path.name
+        manifest["stores"]["encrypted"] = False
+
+    # 6. Checksums — computed last, over whatever is actually on disk (plaintext
+    # or, with encrypt_all, the .enc envelope).
     for p in sorted(target.rglob("*")):
         if p.is_file() and p.name != "manifest.json":
             rel = p.relative_to(target).as_posix()
@@ -364,6 +412,9 @@ def main(argv: Optional[List[str]] = None) -> int:
     ap.add_argument("--no-postgres", action="store_true")
     ap.add_argument("--require-postgres", action="store_true", help="fail if the IDENTITY Postgres dump cannot be taken")
     ap.add_argument("--no-compress", action="store_true")
+    ap.add_argument("--encrypt-all", action="store_true",
+                    help="also encrypt stores.tar.gz, the SQLite copies and the Postgres dump, not just "
+                         "secrets.tar.enc (same as QAVA_BACKUP_ENCRYPT_ALL=true; needs a passphrase)")
     args = ap.parse_args(argv)
 
     root = Path(args.root)
@@ -377,7 +428,8 @@ def main(argv: Optional[List[str]] = None) -> int:
         print("NOTE: CHROMA_PERSIST_DIR points outside the repo (%s); back that path up separately." % chroma)
     target, m = run_backup(root, Path(args.out), env.get(args.passphrase_env), include_secrets=not args.no_secrets,
                            include_postgres=not args.no_postgres, require_postgres=args.require_postgres,
-                           store_dirs=store_dirs, extra_sqlite=extra, compress=not args.no_compress, env=env)
+                           store_dirs=store_dirs, extra_sqlite=extra, compress=not args.no_compress, env=env,
+                           encrypt_all=True if args.encrypt_all else None)
     print("Backup written: %s" % target)
     print("  total: %.1f MB in %.1fs (sqlite %.1fs, stores %.1fs, postgres %.1fs)" % (
         m["total_bytes"] / 1e6, m["timings_seconds"]["total"], m["timings_seconds"]["sqlite"],
@@ -388,6 +440,7 @@ def main(argv: Optional[List[str]] = None) -> int:
                                  else " (%s)" % m["postgres"].get("reason", "")))
     if m.get("fernet_key_fingerprint"):
         print("  fernet key fingerprint: %s" % m["fernet_key_fingerprint"])
+    print("  encrypt_all: %s" % m.get("encrypted_full_backup", False))
     for s in m["skipped"]:
         print("  skipped: %s — %s" % (s["item"], s["reason"]))
     bad = [r for r, i in m["sqlite"].items() if i["integrity_check"] != "ok"]
