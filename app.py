@@ -2808,7 +2808,19 @@ async def _resolve_api_key(api_key: str, provider: str, user_id: int) -> str:
     """Return the API key to use: an explicit one-off value typed for this single
     request (never persisted), else the admin-configured platform key for this
     provider, else that provider's env var. No key is ever stored per user —
-    see /api/admin/platform-keys and core/database.py's platform_api_keys table."""
+    see /api/admin/platform-keys and core/database.py's platform_api_keys table.
+
+    PRIV-004: every caller of this function sends customer content. When
+    ALLOWED_LLM_PROVIDERS_CUSTOMER_CONTENT is set, a provider explicitly
+    chosen outside that list is refused here with a clear error, rather than
+    being silently used (unset = every provider, no behaviour change)."""
+    from core.enterprise_provider import is_provider_allowed_for_customer_content
+    if not is_provider_allowed_for_customer_content(provider):
+        raise HTTPException(
+            422,
+            f"Provider '{provider}' is not on the approved list for customer content "
+            f"(ALLOWED_LLM_PROVIDERS_CUSTOMER_CONTENT). Choose an approved provider."
+        )
     if api_key and api_key.strip():
         return api_key.strip()
     platform_keys = await _db.get_platform_api_keys()
