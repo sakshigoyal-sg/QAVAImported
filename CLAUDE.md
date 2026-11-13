@@ -503,11 +503,22 @@ half of several PRIV items; the ones with a Legal/Shailesh dependency are unchan
   as "Tested (mechanism); migration needs approval", not approved — `init_db`'s unconditional
   triggers are unchanged, per the brief's own instruction to leave this one alone until PRIV-013 is
   signed off.
-- **VAPT-030 remainder** — the discovery/requirement-extraction/test-generator/impact-analyzer/FDD/
-  video-analyzer/scenario-generation prompt builders that still embedded raw uploaded-document or
-  retrieved text were wrapped with `core/prompt_safety.py::fence()`; `with_untrusted_rule()` already
-  covers the two central call sites. No prompt's structural format (what its parser depends on)
-  changed — only the embedded text itself is now fenced.
+- **VAPT-030 remainder (2026-11-13 pass)** — re-checked every named area. `core/test_generator.py`'s
+  requirement-extraction pass and Automation Studio discovery (`core/automation_studio/discovery.py`)
+  were already fenced/neutralised on `develop` (ahead of the 2026-11-10 re-verification note, which
+  still called them open — that note is now stale). Three builders that still embedded raw text were
+  found and wrapped with `core/prompt_safety.py::fence()`: `core/impact_analyzer.py`'s release-notes
+  content (both the single-pass and the per-excerpt chunked path), `generators/fdd_generator.py`'s
+  `synthesize_content()` (the combined source-file text, before the two-pass extraction), and
+  `core/video_analyzer.py`'s `consolidate_to_test_case()` (vision-extracted raw steps — a recorded
+  screen can show arbitrary text). `with_untrusted_rule()` already covers the two central call sites
+  for the system-prompt-level rule. No prompt's structural format (what its own parser depends on)
+  changed — only the embedded text itself is now fenced. FDD's later test-case-generation passes
+  (`generate_test_cases_from_frs` and friends) work from already-LLM-extracted structured JSON
+  (`functional_requirements`, etc.), not raw document text, and were left as-is, matching the same
+  distinction `test_generator.py`'s own extraction-vs-generation split already makes. Config platform's
+  `tool_llm.chat_turn` and `core/design_extraction.py` were checked and have no separate raw-text
+  embedding path outside the two central call sites. Tests: `tests/test_vapt_030_remainder_fencing.py`.
 
 ---
 
