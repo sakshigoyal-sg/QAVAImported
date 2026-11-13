@@ -330,7 +330,11 @@ async def test_customer_agent_cannot_report_a_false_pass(fixture_url):
         assert (await c.post("/api/studio/agent/claim", headers=bad)).status_code == 401
 
 
-async def test_discovery_to_reviewed_flow_with_source_trace(fixture_url):
+async def test_discovery_to_reviewed_flow_with_source_trace(fixture_url, monkeypatch):
+    # VAPT-023 (2026-11-13): process review now needs a second person too, and
+    # this is a deliberately single-person flow (discover, then review your
+    # own discovered process) — the escape hatch is exactly what it's for.
+    monkeypatch.setenv("STUDIO_ALLOW_SELF_APPROVAL", "true")
     owner, h, p, base, env = await _setup(fixture_url)
     doc = """# Procure to Pay
 1. Requester creates a purchase requisition for laptops

@@ -481,6 +481,9 @@ def init_schema_sync() -> None:
 
 
 _ADDED_COLUMNS = [
+    # VAPT-023: last editor of a process / requirement (may not approve it)
+    ("studio_processes", "updated_by", "INTEGER"),
+    ("studio_requirements", "updated_by", "INTEGER"),
     # recorder side-panel edits (reorder/remove/override), applied after normalisation
     ("studio_recorder_sessions", "edits_json", "TEXT NOT NULL DEFAULT '{}'"),
     ("studio_recorder_sessions", "paused", "INTEGER NOT NULL DEFAULT 0"),
@@ -1553,6 +1556,7 @@ def save_process(project_id: int, user_id: int, data: dict, process_id: Optional
     if data.get("discovery_id"):
         vals["discovery_id"] = int(data["discovery_id"])
     if process_id:
+        vals["updated_by"] = user_id
         _update("studio_processes", "project_id=? AND id=?", (project_id, process_id), vals)
         return get_process(project_id, process_id)
     vals.update({"project_id": project_id, "created_by": user_id, "created_at": now})
@@ -1678,7 +1682,8 @@ def list_requirements(project_id: int, kind: str = "", process_id: Optional[int]
     return _select(sql + " ORDER BY id", p)
 
 
-def update_requirement(project_id: int, requirement_id: int, values: dict) -> Optional[dict]:
+def update_requirement(project_id: int, requirement_id: int, values: dict,
+                       user_id: Optional[int] = None) -> Optional[dict]:
     vals: Dict[str, Any] = {}
     for k in ("text", "kind", "module", "functional_area"):
         if k in values and values[k] is not None:
@@ -1687,6 +1692,8 @@ def update_requirement(project_id: int, requirement_id: int, values: dict) -> Op
         vals["process_id"] = values["process_id"]
     if vals:
         vals.update({"review_status": "NEEDS_REVIEW", "updated_at": time.time()})
+        if user_id is not None:
+            vals["updated_by"] = user_id
         _update("studio_requirements", "project_id=? AND id=?", (project_id, requirement_id), vals)
     return get_requirement(project_id, requirement_id)
 
