@@ -37,7 +37,9 @@ async def test_no_records_is_an_empty_list_for_a_real_user(qava):
     assert d["source"] == "none" and d["total"] == 0 and d["integrations"] == [] and "No integrations" in d["message"]
 
 
-async def test_real_rows_start_not_verified_and_follow_linked_test_runs(qava, stub_api, monkeypatch):
+async def test_real_rows_start_not_verified_and_follow_linked_test_runs(qava, stub_api, monkeypatch, tmp_path):
+    import core.integration_defects as _defects
+    monkeypatch.setattr(_defects, "_DEFECTS_PATH", tmp_path / "integration_defects.json")   # never the real file
     owner, token = await _user("project_admin")
     proj = await create_project(owner["id"], "Real", "Client", ["AP"])
     pid = proj["id"]
