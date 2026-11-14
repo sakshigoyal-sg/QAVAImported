@@ -820,6 +820,20 @@ async def delete_connection(project_id: int, env_id: int, conn_id: int, user: di
     return {"deleted": True}
 
 
+@router.get(_P + "/connections")
+async def list_project_connections(project_id: int, user: dict = Depends(get_current_user)):
+    """Every API connection of the project, with its environment, for the step editor."""
+    await _project(project_id, user)
+    envs = {e["id"]: e for e in store.list_environments(project_id)}
+    out = []
+    for c in store.list_connections(project_id):
+        e = envs.get(c["environment_id"])
+        if e:
+            out.append(dict(c, environment_name=e["name"], environment_tier=e["tier"],
+                            environment_enabled=e.get("enabled") is not False))
+    return {"connections": out}
+
+
 class TryRequestIn(BaseModel):
     method: str = "GET"
     path: str = Field(default="", max_length=2000)
@@ -1817,7 +1831,8 @@ async def recording_status(project_id: int, session_id: int, user: dict = Depend
     for st_, n in zip(steps, defn["nodes"]):
         if "_el" in n and st_.get("element") is not None:
             st_["element"]["fragility"] = elements[n["_el"]].get("fragility")
-    return {"session": s, "events": n_events, "steps": steps, "warnings": warnings, "edits": edits}
+    return {"session": s, "events": n_events, "steps": steps, "warnings": warnings, "edits": edits,
+            "connections": [c["name"] for c in store.list_connections(project_id, s["environment_id"])]}
 
 
 class RecFinishIn(BaseModel):
