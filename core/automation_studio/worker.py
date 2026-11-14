@@ -146,10 +146,12 @@ def execute_run(run: dict, worker_id: str, driver_factory=None) -> str:
         login = dict(ad.login_profile)
         login.update(env.get("login_profile") or {})
         factory = driver_factory or _playwright_factory
-        driver = factory(base_url=env["base_url"], allowed_hosts=allowed, evidence_dir=edir, browser=run["browser"],
-                         idle_script=ad.idle_script, login_profile=login, username=env.get("credential_username", ""),
-                         password_provider=lambda: store.environment_password(pid, env["id"]),
-                         upload_root=service.upload_root(pid), log=log)
+        from core.automation_studio.engine import LazyDriver
+        driver = LazyDriver(lambda: factory(
+            base_url=env["base_url"], allowed_hosts=allowed, evidence_dir=edir, browser=run["browser"],
+            idle_script=ad.idle_script, login_profile=login, username=env.get("credential_username", ""),
+            password_provider=lambda: store.environment_password(pid, env["id"]),
+            upload_root=service.upload_root(pid), log=log))
         last_check = {"t": 0.0}
 
         def revalidate():

@@ -293,10 +293,12 @@ class Agent:
             if env.get("credential_mode") == "agent_local" and env.get("username") and not self._password(run):
                 raise RuntimeError(f"No password is configured on this agent for environment {env.get('id')} "
                                    f"(set QAVA_ENV_PASSWORD_{env.get('id')})")
-            driver = self.driver_factory(base_url=env["base_url"], allowed_hosts=allowed, evidence_dir=edir,
-                                         browser=run["browser"], idle_script=env.get("idle_script", ""),
-                                         login_profile=env.get("login_profile") or {}, username=env.get("username", ""),
-                                         password_provider=lambda: self._password(run), upload_root=None, log=log)
+            from core.automation_studio.engine import LazyDriver
+            driver = LazyDriver(lambda: self.driver_factory(
+                base_url=env["base_url"], allowed_hosts=allowed, evidence_dir=edir,
+                browser=run["browser"], idle_script=env.get("idle_script", ""),
+                login_profile=env.get("login_profile") or {}, username=env.get("username", ""),
+                password_provider=lambda: self._password(run), upload_root=None, log=log))
             iterations = (ds or {}).get("rows") or None
             verdict = Engine(driver, ctx).run(run["definition"], iterations=iterations)
             status, reason = verdict.status, verdict.reason

@@ -107,6 +107,33 @@ class Driver:
         pass
 
 
+class LazyDriver(Driver):
+    """Starts the real browser only when a step needs one. A test made only of
+    API and variable steps (an integration check with no screen) then runs
+    without launching a browser at all."""
+
+    def __init__(self, factory: Callable[[], Driver]):
+        self._factory, self._real = factory, None
+
+    def _get(self) -> Driver:
+        if self._real is None:
+            self._real = self._factory()
+        return self._real
+
+    def perform(self, step: ResolvedStep, allow_retry: bool) -> StepOutcome:
+        return self._get().perform(step, allow_retry)
+
+    def condition(self, kind: str, candidates: List[dict], frame_path: str) -> bool:
+        return self._get().condition(kind, candidates, frame_path)
+
+    def screenshot(self, label: str) -> str:
+        return self._real.screenshot(label) if self._real is not None else ""
+
+    def close(self) -> None:
+        if self._real is not None:
+            self._real.close()
+
+
 @dataclass
 class EngineContext:
     project_id: int

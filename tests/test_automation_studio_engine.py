@@ -482,3 +482,31 @@ def test_window_steps_reach_the_driver_and_validate():
     v, recs, drv = _run_api(d, lambda r: httpx.Response(200))
     assert v.status == "PASSED"
     assert [c[1] for c in drv.calls] == ["click", "wait_for_window", "assert_visible", "close_window", "switch_window"]
+
+
+def test_oracle_wait_helpers_expand_into_a_poll_and_a_check():
+    seen = []
+
+    def handler(request):
+        seen.append(str(request.url))
+        n = len(seen)
+        if "erpintegrations" in str(request.url):
+            return httpx.Response(200, json={"items": [{"ReqstId": "14557", "RequestStatus": "SUCCEEDED" if n >= 2 else "RUNNING"}]})
+        return httpx.Response(200, json={"status": "FAILED"})
+    conns = {"fusion": {"name": "fusion", "base_url": "https://pod.example.test/fscmRestApi/resources/11.13.18.05", "auth_type": "none"},
+             "oic": {"name": "oic", "base_url": "https://oic.example.test", "auth_type": "none"}}
+    ess = _defn([
+        {"id": "s", "type": "step", "action": "set_variable", "variable": "req", "value": _lit("14557")},
+        {"id": "w", "type": "step", "action": "oracle_fusion.wait_for_scheduled_process",
+         "params": {"connection": _lit("fusion"), "request_id": {"kind": "variable", "name": "req"}}}])
+    assert _model.validate_definition(ess, adapters.all_action_meta()) == []
+    v, recs, _ = _run_api(ess, handler, conns=conns)
+    assert v.status == "PASSED", (v.reason, [(r["action"], r["status"], r["message"]) for r in recs])
+    assert seen[0] == "https://pod.example.test/fscmRestApi/resources/11.13.18.05/erpintegrations?finder=ESSJobStatusRF;requestId=14557"
+    assert len(seen) == 2
+    seen.clear()
+    oic = _defn([{"id": "w", "type": "step", "action": "oracle_fusion.wait_for_integration",
+                  "params": {"connection": _lit("oic"), "instance_id": _lit("abc123"), "integration_instance": _lit("svc1")}}])
+    v, recs, _ = _run_api(oic, handler, conns=conns)
+    assert seen == ["https://oic.example.test/ic/api/integration/v1/monitoring/instances/abc123?integrationInstance=svc1"]
+    assert v.status == "FAILED" and "did not match" in v.reason.lower()       # a failed integration fails the test at once
