@@ -1,5 +1,6 @@
 """Standalone FastAPI application. Run: uvicorn fusion_test_studio.api:app."""
 import os,sqlite3,tempfile,uuid
+os.umask(0o077)   # OPS-032: this process creates its own SQLite DB and evidence files
 from concurrent.futures import TimeoutError as FutureTimeoutError
 from pathlib import Path
 from typing import Dict,List,Optional
@@ -21,7 +22,29 @@ from .healing import HealingProposal
 from .contracts import LocatorCandidate as _LocatorCandidate
 from .browser_agent import EVIDENCE_ROOT, SUPPORTED_BROWSER_TYPES, prune_evidence
 
-DB=os.environ.get('FUSION_STUDIO_DB',os.path.join(tempfile.gettempdir(),'fusion-test-studio.db'))
+def _resolve_studio_db() -> str:
+    """OPS-030: the OS temp dir is wiped on reboot/cleanup, and a cron job that
+    sweeps old temp files can delete it mid-run. Defaulting to it is only ever
+    acceptable for development/test; a real non-dev deployment must say where
+    its DB lives explicitly."""
+    env = os.environ.get('ENV', 'development').strip().lower()
+    configured = os.environ.get('FUSION_STUDIO_DB', '').strip()
+    tmp_default = os.path.join(tempfile.gettempdir(), 'fusion-test-studio.db')
+    if env in ('development', 'dev', 'test'):
+        return configured or tmp_default
+    tmp_dir = os.path.realpath(tempfile.gettempdir())
+    resolved = os.path.realpath(configured) if configured else ''
+    under_tmp = bool(resolved) and (resolved == tmp_dir or resolved.startswith(tmp_dir + os.sep))
+    if not configured or under_tmp:
+        raise SystemExit(
+            "FUSION_STUDIO_DB is unset or points under the OS temp directory (%s), and ENV=%s is not "
+            "development/dev/test. Refusing to start: a temp-directory database can be wiped by a reboot "
+            "or a routine temp-file cleanup. Set FUSION_STUDIO_DB to a real, persistent path." % (tmp_dir, env)
+        )
+    return configured
+
+
+DB=_resolve_studio_db()
 ALLOWED_RECORDING_HOSTS=[h.strip().casefold() for h in os.environ.get('FUSION_STUDIO_ALLOWED_HOSTS','').split(',') if h.strip()]
 ENABLE_LOCATOR_HEALING=os.environ.get('FUSION_STUDIO_ENABLE_LOCATOR_HEALING','').strip().lower() in ('1','true','yes')
 PRODUCTION_ENVIRONMENT=os.environ.get('FUSION_STUDIO_PRODUCTION_ENV','').strip().lower() in ('1','true','yes')

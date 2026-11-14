@@ -144,3 +144,70 @@ async def test_export_returns_csv_for_privileged_user():
                             headers={"Authorization": f"Bearer {token}"})
     assert resp.status_code == 200
     assert "work_email" in resp.text
+
+
+async def test_ip_hash_is_keyed_hmac_not_plain_sha256(monkeypatch):
+    """PRIV-021: sha256(ip)[:16] can be reversed by trying every IPv4 address.
+    The stored value is an HMAC keyed with a server secret."""
+    import hashlib
+    monkeypatch.setenv("EVENT_IP_HASH_KEY", "unit-test-key-one")
+    assert (await _post(_valid_payload())).status_code == 200
+    rows = await _database.get_event_leads()
+    stored = rows[0]["ip_hash"]
+    assert len(stored) == 16
+    candidates = {hashlib.sha256(ip.encode()).hexdigest()[:16] for ip in ("127.0.0.1", "testclient", "unknown", "")}
+    assert stored not in candidates
+
+    from core.pseudonym import ip_pseudonym
+    one = ip_pseudonym("203.0.113.9")
+    assert one == ip_pseudonym("203.0.113.9")           # stable under one key
+    assert one != hashlib.sha256(b"203.0.113.9").hexdigest()[:16]
+    monkeypatch.setenv("EVENT_IP_HASH_KEY", "unit-test-key-two")
+    assert ip_pseudonym("203.0.113.9") != one           # depends on the key
+
+
+async def test_ip_hash_falls_back_to_key_derived_from_jwt_secret(monkeypatch):
+    from core.pseudonym import ip_pseudonym
+    monkeypatch.delenv("EVENT_IP_HASH_KEY", raising=False)
+    monkeypatch.setenv("PORTAL_JWT_SECRET", "jwt-secret-a")
+    a = ip_pseudonym("203.0.113.9")
+    monkeypatch.setenv("PORTAL_JWT_SECRET", "jwt-secret-b")
+    assert ip_pseudonym("203.0.113.9") != a
+
+
+async def test_lead_audit_row_carries_no_email_or_company():
+    """PRIV-022: the append-only audit row references the lead id only."""
+    from core.audit import get_audit_log
+    payload = _valid_payload()
+    resp = await _post(payload)
+    lead_id = resp.json()["lead_id"]
+    rows = await get_audit_log(event_type="event_lead_captured")
+    assert len(rows) == 1
+    assert rows[0]["resource_id"] == f"event_lead:{lead_id}"
+    blob = (rows[0]["metadata_json"] + rows[0]["resource_id"]).lower()
+    assert payload["work_email"].lower() not in blob
+    assert "acme" not in blob
+
+
+async def test_login_and_failed_login_audit_rows_carry_no_email():
+    """PRIV-022: LOGIN keeps the account id; a failed sign-in for an unknown
+    address keeps only a keyed pseudonym of what was typed."""
+    from core.audit import get_audit_log
+    from core.auth import hash_password
+    from core.pseudonym import email_pseudonym
+    from core.security_events import flush_pending
+    email = f"user-{uuid.uuid4().hex[:8]}@example.com"
+    user = await create_user_with_role(email, "u", hash_password("Correct-Horse-12"), role="analyst")
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=_app.app), base_url="http://test") as c:
+        assert (await c.post("/auth/login", json={"email": email, "password": "Correct-Horse-12"})).status_code == 200
+        assert (await c.post("/auth/login", json={"email": "nobody@nowhere.example",
+                                                  "password": "whatever"})).status_code == 401
+    await flush_pending()
+    rows = await get_audit_log()
+    blob = " ".join(r["metadata_json"] + r["resource_id"] for r in rows).lower()
+    assert email not in blob and "nobody@nowhere.example" not in blob
+    login = [r for r in rows if r["event"] == "login"][0]
+    assert login["user_id"] == user["id"]
+    failed = [r for r in rows if r["event"] == "login_failed"][0]
+    assert failed["metadata"]["email_hmac"] == email_pseudonym("nobody@nowhere.example")
+    assert failed["metadata"]["known_account"] is False

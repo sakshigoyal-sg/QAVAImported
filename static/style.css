@@ -1240,7 +1240,11 @@ textarea.field-input { border-radius: var(--radius); }
 .breakdown-total  { font-size: 11px; color: #aaaabc; font-weight: 300; }
 .breakdown-row    { display: flex; align-items: center; gap: 12px; margin-bottom: 9px; }
 .breakdown-row:last-child { margin-bottom: 0; }
-.breakdown-label  { font-size: 12px; font-weight: 500; width: 60px; text-align: right; flex-shrink: 0; }
+/* A11Y-013: was a hard `width: 60px` with no overflow handling -- "Positive"/
+   "Negative"/"Boundary" at 200% zoom no longer fit and visually overlapped the
+   track next to it. `min-width` keeps the usual compact layout but lets the
+   label grow instead. */
+.breakdown-label  { font-size: 12px; font-weight: 500; min-width: 60px; text-align: right; flex-shrink: 0; }
 .breakdown-label.positive { color: var(--green); }
 .breakdown-label.negative { color: var(--ib-red); }
 .breakdown-label.boundary { color: var(--amber); }
@@ -1719,8 +1723,13 @@ textarea.field-input { border-radius: var(--radius); }
 
 .tg-group-provider { flex: 0 0 auto; }
 .tg-group-key      { flex: 1; min-width: 200px; }
-.tg-group-model    { flex: 0 0 180px; }
-.tg-group-doctype  { flex: 0 0 150px; }
+/* A11Y-013: these were `flex: 0 0 <px>` (a hard-capped flex-basis with no
+   grow/shrink) -- at 200% text zoom the Model/Document Type label and the
+   input/select inside it no longer fit, with no way for the box to grow.
+   `flex: 1 1 <px>` keeps the same starting width but lets the box grow when
+   its content needs more room, while still sharing space with its siblings. */
+.tg-group-model    { flex: 1 1 180px; min-width: 150px; }
+.tg-group-doctype  { flex: 1 1 150px; min-width: 130px; }
 
 /* ── Enterprise mode: hide provider/key/model fields ── */
 body[data-portal-mode="enterprise"] .tg-group-provider,

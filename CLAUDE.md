@@ -185,7 +185,55 @@ just don't assume every flag lives in `settings.py` when grepping for one.
 | `KNOWLEDGE_SOURCE_TIMEOUT_SECONDS` / `COPILOT_LLM_TIMEOUT_SECONDS` | 60 / 90 | Per-source timeout inside `get_context()`; copilot answer timeout |
 | `FDD_MAX_FILES` | 15 | Files accepted per FDD generation upload |
 | `POSTGRES_CONNECT_TIMEOUT` | 10 | Seconds before an IDENTITY-on-Postgres connect fails (was 60) |
-| `WATCHDOG_MIN_BACKOFF` / `WATCHDOG_MAX_BACKOFF` / `WATCHDOG_HEALTHY_SECONDS` | 3 / 60 / 60 | `start_server.sh` restart back-off |
+| `WATCHDOG_MIN_BACKOFF` / `WATCHDOG_MAX_BACKOFF` / `WATCHDOG_HEALTHY_SECONDS` | 3 / 60 / 60 | `start_server.sh` AND `start_studio_worker.sh` restart back-off (same variables, both scripts) |
+| `LOG_FILE` / `LOG_MAX_MB` / `LOG_BACKUP_COUNT` / `LOG_STDOUT` | unset / 50 / 10 / true | OPS-009: `core/logging_config.py::configure_logging()` adds a size-rotating file handler when `LOG_FILE` is set (`start_server.sh` sets it to `app.log`, `start_studio_worker.sh` to `studio_worker.log`); `LOG_STDOUT=false` drops the duplicate stdout copy. The shell's own `>> app.log` redirect in `start_server.sh` still catches anything written before `configure_logging()` runs or straight to a raw fd — that residual file is not rotated by Python |
+| `QAVA_BACKUP_ENCRYPT_ALL` / `--encrypt-all` | false | OPS-004: `scripts/backup_portal_data.py` normally encrypts only `secrets.tar.enc`; this also encrypts `stores.tar.gz`, every SQLite copy and the Postgres dump (needs `$QAVA_BACKUP_PASSPHRASE`). Opt-in, not default-on with a passphrase, so the existing plaintext-reading test suite and any already-scripted restore drill keep working unless explicitly asked for this |
+| `FUSION_STUDIO_DB` | OS temp dir in dev/test; **required** otherwise | OPS-030: `fusion_test_studio/api.py` refuses to start when `ENV` is not development/dev/test and the DB path is unset or resolves under the OS temp directory (wiped on reboot/cleanup) |
+| `OPS_ALERT_WEBHOOK` / `--alert-webhook` | unset | OPS-008: `scripts/ops_healthcheck.py` POSTs a JSON failure summary here on any FAIL, after validating the URL with `core/url_safety.py` (same outbound-URL rule as every other webhook in the app) |
+
+**Daily LLM cost cap persistence (OPS-013, no flag):** `core/cost_tracker.py`'s `(utc_day, cost_usd,
+tokens)` counters are now also written through to a `daily_cost_counters` table (SYSTEM domain SQLite,
+`core/cost_tracker_store.py`) and reloaded at construction, so a watchdog restart no longer resets the
+day's spend to $0 while `MAX_DAILY_COST_USD` is still meant to be a hard cap. Best-effort: a persistence
+failure is logged at ERROR and the in-memory counter (this process's source of truth) is left untouched —
+it never silently resets to zero on a write failure.
+
+**Schema migration ledger (OPS-018, no flag):** `core/database.py::init_db()`'s additive `ALTER
+TABLE`/`CREATE INDEX`/`CREATE TABLE` steps now go through `_schema_step()`, which records every step
+in a `schema_migrations` table (`list_schema_migrations()`) and narrows the swallowed exception to
+SQLite's own "duplicate column"/"already exists" case — anything else is logged at ERROR and, when
+`ENV=production`, raised instead of silently passing. Behaviour on an already-migrated database is
+unchanged (every step still just re-applies harmlessly on every start).
+
+**Single version source (OPS-027, no flag):** the repository-root `VERSION` file is the only place the
+app version is set; `core/version.py::APP_VERSION` reads it once at import and `settings.app_version`
+is derived from it — nothing else should carry its own version literal. `/health` still returns only
+`{"status": "ok"}` by design (VAPT-017).
+
+**Store file permissions (OPS-032, no flag):** `app.py`, the Studio worker and `fusion_test_studio/api.py`
+now set `os.umask(0o077)` at process start, so every file/directory they create (SQLite DBs, Chroma's
+store, logs, evidence) defaults to 0600/0700 instead of the umask-022 default. `scripts/fix_store_permissions.py`
+(dry-run by default, `--apply` to fix) covers files that existed before this change.
+
+**Automation Studio worker supervision (OPS-015):** `start_studio_worker.sh` (same back-off variables as
+`start_server.sh`) runs `python -m core.automation_studio.worker`. A schedule that fires while no worker
+is running to claim it is never silently dropped — `service.record_missed_schedules()` runs once at worker
+start, logs a WARNING per overdue schedule, and accumulates the count in `studio_schedules.missed_run_count`.
+
+**Startup job reconciliation (OPS-006):** `app.py::_recover_orphaned_jobs()` now also runs a catch-all
+sweep (`core.database.fail_unmarked_orphaned_job_history`) failing every `job_history` row still
+`queued`/`running` at startup, not just rows carrying the ADR-091 `ENVELOPE_FALLBACK_MARKER` — `JOB_STORE`
+is in-memory and wiped on every restart, so any such row predates this process regardless of marker. This
+closes the gap that let a pre-ADR-091 row stay `queued` indefinitely.
+
+**Fernet key rotation coverage (SEC-006):** `scripts/rotate_fernet_key.py` now also re-encrypts
+Automation Studio's own Fernet-encrypted columns (`studio_environments.credential_secret_enc`,
+`studio_secrets.value_enc`) — previously missed, which is why a retired key could not be deleted
+(one row only decrypted with it).
+
+**Legacy agent-memory file untracked (SEC-071):** `agent_memory/agent_state.json` is no longer
+git-tracked (`git rm --cached`, kept on disk) and `.gitignore` now excludes it, predating the
+per-project/global namespacing in SEC-070.
 
 **Currently active (develop branch):** most P0/P1 flags ON, plus `ENABLE_EVIDENCE_ENGINE` (defaults true), `ENABLE_ASSURANCE_STATE_MACHINE`, `ENABLE_RELEASE_CYCLE` (pilot, project 685 only). Verify against `.env` for the exact current set rather than trusting this line — it drifts.
 
@@ -255,13 +303,20 @@ via grep necessary rather than trusting a doc.
 
 Rules to keep when touching auth, routes or the SPA. Tests: `tests/test_security_hardening.py`.
 
-- **Privileged users** — `core/rbac.py::is_privileged_user()`: any `super_admin` plus the exact
-  `CORE_ACCOUNTS` emails in `core/seed_accounts.py` (demo1/demo2 are `project_admin` by role but
-  treated as admins). Gate with `Depends(require_privileged())`. Used for KB writes, KG reindex,
-  mesh dispatch, and the unscoped knowledge-graph view. Actions with platform-wide effect on every
-  tenant use `Depends(require_super_admin())` / `is_super_admin()` (role only, demo accounts excluded):
-  platform LLM keys, prompt-store writes, event-lead export (VAPT-004, 2026-11-10;
-  `tests/test_api_authz_matrix.py::REQUIRE_SUPER_ADMIN`).
+- **Privileged users** — `core/rbac.py::is_privileged_user()` is now the `super_admin` ROLE only,
+  same check as `is_super_admin()` (VAPT-004 / PRE-007 / SEC-043, 2026-11-13). Until then it also
+  admitted the exact `CORE_ACCOUNTS` emails in `core/seed_accounts.py` (demo1/demo2, `project_admin`
+  by role); that carve-out is removed — a demo account now sees and curates only its own/visible
+  projects, same as any other `project_admin`. Gate with `Depends(require_privileged())` (kept as a
+  name, identical to `require_super_admin()`) for KB writes, KG reindex, mesh dispatch, and the
+  unscoped knowledge-graph view. `require_super_admin()` / `is_super_admin()` remain the named check
+  for actions with platform-wide effect on every tenant: platform LLM keys, prompt-store writes,
+  event-lead export (`tests/test_api_authz_matrix.py::REQUIRE_SUPER_ADMIN`). A `CORE_ACCOUNTS` entry
+  that is itself `super_admin` by role is unaffected — it keeps every power through the role, not
+  through `CORE_ACCOUNTS` membership. Tests: `tests/test_security_hardening.py::test_demo_accounts_are_not_privileged`,
+  `test_demo_account_gets_403_on_privileged_route_and_a_scoped_kg_view`;
+  `tests/test_cross_project_idor.py::test_privileged_demo_account_is_scoped_to_its_own_projects` (no
+  longer `xfail`).
 - **Knowledge graph tenancy** — `/api/knowledge-graph/*`, `/api/coverage/heatmap` and scenario
   coverage use `_kg_for_user()` / `_kg_visible_project_ids()` in `app.py`. Non-privileged users get
   `KnowledgeGraph(visible_project_ids=[…])`, whose read methods run on a connection with TEMP views
@@ -276,7 +331,16 @@ Rules to keep when touching auth, routes or the SPA. Tests: `tests/test_security
   the tenant-scoped quarantine / eligibility views. `core/security_events.py::log_security_event` writes a
   `qava.security` WARNING plus an `audit_log` row (rate-capped per kind+IP) for RBAC 403s
   (`PERMISSION_DENIED`), rejected tokens (`TOKEN_REJECTED`), failed logins, lockouts, locked-account
-  attempts and the per-IP login throttle — never passwords or tokens. Security headers are applied by
+  attempts and the per-IP login throttle — never passwords or tokens. **OPS-011 (verified 2026-11-13,
+  closed)**: `require_privileged`/`require_super_admin`/`require_permission` all route through
+  `core/rbac.py::_log_denial` and the token-rejection path through `core/auth.py`'s `_reject` already
+  called `log_security_event` for every case — the finding's "not audited" claim was stale (it predates
+  VAPT-027). The one real gap closed this pass: an inline `raise HTTPException(403, ...)` outside the
+  three `rbac.py` dependencies (there are ~15 across `app.py` and the config-platform/Automation Studio
+  routers) did not log. `app.py`'s outermost `HTTPException` handler now calls `core.rbac.log_denial`
+  for any 403 the three dependencies did not already record (`request.state.denial_logged`, set by
+  `get_current_user`'s `request.state.auth_user` and by `_log_denial`), so every 403 is now a security
+  event regardless of which check raised it. Security headers are applied by
   the outermost ASGI middleware, so request-guard 401/413, cost-gate 429 and unhandled 500s carry them.
   `.py`/`.md`/config files and dotfiles under `static/` are never served (`_SafeStaticFiles`). The dev
   log formatter escapes CR/LF in messages and both formatters mask JWTs (`core/logging_config.py`).
@@ -287,7 +351,12 @@ Rules to keep when touching auth, routes or the SPA. Tests: `tests/test_security
   never bare `has_permission(user, …)`, for an in-project action. *Sessions (VAPT-016, PRE-008)*:
   `POST /auth/logout-all` ends every session (`core/auth_store.py::revoke_all_user_tokens`, checked against the
   token's `iatf` claim); download tokens carry the session `jti` (`sj`) and end with it; `POST /auth/change-password`
-  (12+ characters) ends other sessions. *Approvals (VAPT-011, 023)*: an environment backing an FSCR connection is
+  (12+ characters) ends other sessions. **PRE-008 remainder (2026-11-13)**: `POST
+  /api/admin/users/{user_id}/reset-password` (`require_super_admin()`) sets another user's password
+  (same 12+ character rule), ends every one of their sessions (`revoke_all_user_tokens`), clears a
+  sign-in lockout and writes `AuditEvent.PASSWORD_RESET_BY_ADMIN` — the password itself is never
+  logged. An admin's own password still goes through `/auth/change-password` (needs the current one).
+  MFA remains out of scope. *Approvals (VAPT-011, 023)*: an environment backing an FSCR connection is
   approved/deactivated only on the platform-admin Setup routes (owner route answers 409); owner approvals need an
   expiry within 365 days at L3+; `_gate()` requires a platform-admin, bounded approval for Fusion reads and writes;
   a flow version cannot be approved by its author (`STUDIO_ALLOW_SELF_APPROVAL=true` for single-person pilots).
@@ -306,9 +375,17 @@ Rules to keep when touching auth, routes or the SPA. Tests: `tests/test_security
 - **Tokens** — 12h (`PORTAL_TOKEN_EXPIRE_HOURS`), carry a `jti`, revoked by `/auth/logout`. `?token=`
   accepts only 5-minute GET-only download tokens (`POST /auth/download-token`); the SPA's
   `_openDownload(path)` / `<a data-dl="/path">` fetch one. Never put the session token in a URL.
+  **SEC-116 (2026-11-13)**: a download token is bound to the one path it was minted for — the request
+  body is `{"path": "/download/<id>?format=excel"}` (`core/auth.py::normalize_download_path` strips
+  the query string; the token's `dp` claim is checked against `request.url.path` in
+  `get_current_user`); presenting it on any other path is `download_token_wrong_path`. Minting with
+  no path is a 422. `_openDownload(path)` already sends `path` in the POST body — no other SPA change
+  needed.
 - **Inline handlers** — build every string argument with `jsArg(x)` (`portal.js`):
   `onclick="fn(${jsArg(x)})"`. Never `'${escapeHtml(x)}'` — the browser decodes `&#39;` before the
-  handler runs. Data-built links use `safeHref(url)` (http/https only).
+  handler runs. Data-built links use `safeHref(url)` (http/https only). Guarded repo-wide by
+  `tests/test_inline_handler_lint.py` (VAPT-036) — run it after touching any inline `on*=` handler
+  under `static/`.
 - **Outbound URLs** — anything the server requests on a user's behalf (webhooks, plugin config, Jira)
   goes through `core/url_safety.py::validate_outbound_url` (resolves DNS, rejects private/loopback/
   link-local/metadata). Form webhooks: `_clean_webhook()`. **DNS rebinding gap closed (2026-11-05,
@@ -342,7 +419,13 @@ Rules to keep when touching auth, routes or the SPA. Tests: `tests/test_security
   registrant loses access; failed recorder claims are limited per IP (`STUDIO_RECORDER_CLAIM_MAX_FAILURES_PER_MINUTE`, 10)
   (VAPT-032); approval needs IN_REVIEW and a second person (`STUDIO_ALLOW_SELF_APPROVAL`), and suites and schedules run
   approved versions only (VAPT-023); AI discovery is capped (`STUDIO_DISCOVERY_MAX_SOURCES` 10,
-  `STUDIO_DISCOVERY_MAX_CHARS` 120000).
+  `STUDIO_DISCOVERY_MAX_CHARS` 120000). **VAPT-023 remainder (2026-11-13)**: the same second-person
+  rule now covers process and requirement review (`core/automation_studio/routes.py::_need_second_person`,
+  same `STUDIO_ALLOW_SELF_APPROVAL` escape hatch) — the creator or last editor of a
+  `studio_processes`/`studio_requirements` row cannot approve it, only reject it or send it back for
+  review. Tracked via a new `updated_by` column on both tables. Explicitly pinned unapproved
+  component versions, and the config plan/execution approver being the same person, remain open
+  (accepted: the requester already differs from the approver there).
 - **Cost/rate gate** — `cost_and_rate_gate` middleware covers every POST in `_LLM_ROUTE_PATTERNS`
   (global `RATE_LIMIT_RPM`/`MAX_DAILY_COST_USD` + per-user `RATE_LIMIT_RPM_PER_USER`, default 20).
   Add new LLM-backed routes to that list.
@@ -406,6 +489,16 @@ Rules to keep when touching auth, routes or the SPA. Tests: `tests/test_security
   **write** needs a platform admin plus a valid expiry of at most 365 days (`write_approval_problem`).
   `GET /api/telemetry/dashboard?project_id=` runs `resolve_scope`; without `project_id` it now requires
   `is_privileged_user()` (2026-11-05 — was the platform-wide aggregate for any signed-in user).
+  **SEC-045 (2026-11-13)**: the owner-always-wins rule for a project-scoped job's artifacts
+  (`_assert_job_project_access`, PRE-006) now also applies to job *listings*, not only the two
+  single-job read routes — `GET /history` and `GET /agent/activity` drop any record (live or
+  `job_history`) whose `project_id` the caller can no longer see (`app.py::_drop_jobs_of_lost_projects`,
+  reusing `core.scope_context.visible_project_ids`); a job with no `project_id` is unaffected.
+  **SEC-batch (2026-11-13)**: `/api/batch/upload` (distinct from the supported `/batch/upload`) is
+  retired — it answers a fixed `501 Batch processing is not available` and creates no `BatchProcessor`
+  record; `/api/batch/{id}/status` is unreachable (always 404) since nothing populates `BATCH_STORE`
+  any more. Nothing in `static/` calls the `/api/batch/*` path (the SPA's batch UI uses the supported
+  `/batch/upload` / `/batch/status/{id}` / `/batch/download/{id}` routes, unchanged).
 - **Compression** — `core/http_compression.py::SelectiveGZipMiddleware` gzips text-like responses only
   (SPA js/css, JSON, CSV); binary downloads, 206 and already-encoded responses pass through untouched.
 - **Governance/GDPR follow-ups (2026-11-05, code-fixable items from `docs/REVIEW_2026-11-04.md`)** —
@@ -439,6 +532,86 @@ Rules to keep when touching auth, routes or the SPA. Tests: `tests/test_security
   `core/scenario_retrieval.py` serving unowned legacy/starter-library rows is deliberate (TENANT mode,
   not STRICT) — flipping it would turn every Scenario-to-Flow action into a GAP; see the module's own
   docstring.
+
+---
+
+## Privacy / Data Governance (PRIV tracker, 2026-11-13 pass)
+
+Tracked at `docs/security/privacy-data-governance-tracker.md`. This pass closed the engineering
+half of several PRIV items; the ones with a Legal/Shailesh dependency are unchanged.
+
+- **PRIV-021/022 — keyed pseudonyms, not reversible hashes.** `core/pseudonym.py` has the shared
+  HMAC-SHA256 helpers: `ip_pseudonym()` (event-lead `ip_hash`, keyed by `EVENT_IP_HASH_KEY`) and
+  `email_pseudonym()` (audit/security-event actor references, keyed by `AUDIT_PSEUDONYM_KEY`). Both
+  fall back to a key derived from `PORTAL_JWT_SECRET` when unset, and to the process's ephemeral
+  dev key as a last resort — set the dedicated variables in production so rotating the JWT secret
+  doesn't also silently change every pseudonym. `core/audit.py::audit_log()` now strips any raw
+  email out of `metadata`/`resource_id` before writing (keeping a pseudonym only when there is no
+  `user_id` to identify the actor by instead) — a safety net, since every in-repo caller was also
+  updated to stop passing one. `GET /api/audit` resolves `user_id → actor_email` at read time via
+  `core.audit.attach_actor_emails()` (privileged viewers see every actor; others only their own
+  organisation), so the log stays useful without storing the email. `core/security_events.py`
+  writes `email_hmac` instead of `email` for an actor with no account id. Existing rows (written
+  before this change) are untouched — the audit log's own append-only trigger forbids rewriting them.
+- **PRIV-006 (code half)** — `core/seed_accounts.py` and `agent/portal_client.py` log an account id
+  (or the account's `password_env` name) instead of an email address. `core/logging_config.py`
+  itself (log rotation) is a different agent's item and was not touched.
+- **PRIV-007** — `scripts/export_subject_data.py <email> [--out dir]`: read-only, exports one
+  person's user row (no password hash), organisation, project memberships/ownership, job history,
+  chat sessions, audit rows (by user_id, plus any legacy rows still keyed by email/resource_id) and
+  event leads with that email into one JSON file.
+- **PRIV-008** — `core/user_deletion.py::delete_user(user_id, dry_run=True)` (+
+  `scripts/delete_user.py <email> [--execute] [--reassign-to <email>]`): deletes/anonymises a user
+  across Postgres (IDENTITY) and SQLite explicitly — there is no FK cascade across that boundary.
+  Audit rows are pseudonymised, never deleted. A project the user owns with other members blocks
+  the deletion (clear message) unless `--reassign-to` is given. Sessions are revoked first
+  (`core.auth_store.revoke_all_user_tokens`). Dry run is the default; no HTTP route exists, by design.
+- **PRIV-009** — `core/knowledge_base.py::KnowledgeBase.purge_expired(grace_days, dry_run=True)`
+  deletes entries whose `expires_at` has passed (plus the grace period) via the existing
+  `delete_entry()` (so the KG/semantic-index cascade still runs). Wired into the existing
+  `app.py::cleanup_old_jobs()` loop, gated by `KB_PURGE_EXPIRED_AFTER_DAYS` — **unset by default**
+  (no purge; the retention period is a pending legal decision, same posture as PRIV-013/014).
+- **PRIV-010** — `core/data_retention.py::run_lifecycle_sweep()` sweeps `job_history`,
+  `copilot_chat_sessions` (explicitly cascading to `copilot_chat_messages` — this module's own
+  connections never set `PRAGMA foreign_keys=ON`) and `copilot_client_documents` (+ its file on
+  disk), each gated by its own `RETENTION_JOB_HISTORY_DAYS` / `RETENTION_CHAT_DAYS` /
+  `RETENTION_CLIENT_DOCS_DAYS` (unset = keep forever) and all still needing `RETENTION_ENABLED=true`,
+  same three-levels-of-safe-by-default posture as the existing `POLICIES` engine. Wired into
+  `cleanup_old_jobs()` alongside the KB purge above. **Known gap, stated not fixed**:
+  `copilot_client_documents` has no `INSERT` anywhere in this codebase today — the real per-project
+  client-document text lives in ChromaDB (`client_{project_id}`, chunks tagged `source_type=
+  client_doc` + `ingested_at`, see `app.py::_ingest_client_doc_bg`), which this sweep does not reach
+  (no document id is stored anywhere to join a DB row to its chunks). Closing that needs either a
+  document id in chunk metadata at ingest time, or a decision to sweep ChromaDB directly by
+  `ingested_at` instead of through this table — a product decision, not made here.
+- **PRIV-004/005 (engineering half)** — `ALLOWED_LLM_PROVIDERS_CUSTOMER_CONTENT` (comma-separated
+  provider ids; **unset = every configured provider, no behaviour change**). When set, it is
+  enforced at `core/enterprise_provider.py::get_enterprise_providers()` (the fallback cascade skips
+  a disallowed provider instead of calling it) and at explicit single-provider selection (refused
+  with a clear error, not silently redirected). `DEBATE_PROVIDERS` is filtered through the same
+  allow-list before `core/debate_engine.py` starts; debate mode is refused outright if fewer than 2
+  approved providers remain. A per-project override is explicitly out of scope (PRIV-004 itself
+  calls it a separate, Legal-dependent decision) — this is a single platform-wide list.
+- **PRIV-028** — not applied. The tracker still records PRIV-013 (the append-only-trigger migration)
+  as "Tested (mechanism); migration needs approval", not approved — `init_db`'s unconditional
+  triggers are unchanged, per the brief's own instruction to leave this one alone until PRIV-013 is
+  signed off.
+- **VAPT-030 remainder (2026-11-13 pass)** — re-checked every named area. `core/test_generator.py`'s
+  requirement-extraction pass and Automation Studio discovery (`core/automation_studio/discovery.py`)
+  were already fenced/neutralised on `develop` (ahead of the 2026-11-10 re-verification note, which
+  still called them open — that note is now stale). Three builders that still embedded raw text were
+  found and wrapped with `core/prompt_safety.py::fence()`: `core/impact_analyzer.py`'s release-notes
+  content (both the single-pass and the per-excerpt chunked path), `generators/fdd_generator.py`'s
+  `synthesize_content()` (the combined source-file text, before the two-pass extraction), and
+  `core/video_analyzer.py`'s `consolidate_to_test_case()` (vision-extracted raw steps — a recorded
+  screen can show arbitrary text). `with_untrusted_rule()` already covers the two central call sites
+  for the system-prompt-level rule. No prompt's structural format (what its own parser depends on)
+  changed — only the embedded text itself is now fenced. FDD's later test-case-generation passes
+  (`generate_test_cases_from_frs` and friends) work from already-LLM-extracted structured JSON
+  (`functional_requirements`, etc.), not raw document text, and were left as-is, matching the same
+  distinction `test_generator.py`'s own extraction-vs-generation split already makes. Config platform's
+  `tool_llm.chat_turn` and `core/design_extraction.py` were checked and have no separate raw-text
+  embedding path outside the two central call sites. Tests: `tests/test_vapt_030_remainder_fencing.py`.
 
 ---
 
@@ -999,6 +1172,15 @@ analysis, internal classification codes). Full design: [`docs/architecture/event
   cross-cutting "Platform, AI Agents and Redwood" pillar.
 - **Known gap:** CX and EPM have zero verified 26D content (never ingested) — shown honestly on the page, not
   fabricated.
+- **Idle timeout (VAPT-038, 2026-11-13):** on a shared kiosk a visitor can walk away with a typed-but-unsent
+  work email in `sessionStorage`; after 3 minutes with no click/input/keydown/touch/scroll/visibility-change,
+  `app.js`'s idle handler clears the journey and returns to step 0. Contact fields are also cleared from memory
+  and storage immediately after a successful lead submit, not just left for the next visitor to overwrite.
+- **Fonts (PRIV-020, 2026-11-13):** every page under `static/marketing/` (including this one) self-hosts Lexend
+  and IBM Plex Mono from `static/marketing/oracle-ai-site/assets/fonts/` instead of loading
+  `fonts.googleapis.com`/`fonts.gstatic.com` — a public page never sends a visitor's IP to Google. Licences
+  (SIL OFL 1.1) are alongside the `.woff2` files. `core/security_headers.py`'s CSP still allow-lists the Google
+  font hosts in `style-src`/`font-src` — harmless now that nothing loads them, but worth tightening separately.
 - **Leads:** real backend storage (`core/database.py`'s `event_leads` table, SYSTEM domain, append-only), no
   CRM connected yet (`plugins/crm/__init__.py` is a registered but inert stub — see the doc above for exactly
   what's needed to activate one). `GET /api/event/26d-impact/leads/export` (privileged-only) gives a CSV today.

@@ -71,12 +71,15 @@ Thumbs.db
 logs/
 
 # Agent memory
-# agent_state.json persists agent learning — commit it to preserve knowledge across deploys.
-# Exclude only the runtime log:
+# SEC-071 (2026-11-13): the legacy single-file agent_state.json predates the
+# per-project/global namespacing (SEC-070) and was a real git-tracked-secret
+# risk if agent memory ever picks up anything sensitive. Untracked via
+# `git rm --cached` (kept on disk — see that command's own note); excluded
+# here so it is never re-added.
 agent_memory/*.log
 agent_memory/global/
 agent_memory/projects/
-# agent_memory/agent_state.json  ← uncomment to exclude from git entirely
+agent_memory/agent_state.json
 
 # Server watchdog runtime log
 watchdog.log

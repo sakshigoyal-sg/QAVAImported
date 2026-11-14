@@ -30,6 +30,7 @@ Usage:
 """
 import json
 import logging
+import re
 import time
 from enum import Enum
 from typing import Optional
@@ -46,6 +47,7 @@ class AuditEvent(str, Enum):
     LOGIN            = "login"
     LOGOUT           = "logout"
     PASSWORD_CHANGED = "password_changed"
+    PASSWORD_RESET_BY_ADMIN = "password_reset_by_admin"   # PRE-008: a super_admin set another user's password
     LOGIN_FAILED     = "login_failed"
     PERMISSION_DENIED = "permission_denied"
     # VAPT-027 (2026-11-10): security events, written by core/security_events.py
@@ -169,6 +171,63 @@ class AuditEvent(str, Enum):
     STUDIO_TRACE_UNLINKED      = "studio_trace_unlinked"
 
 
+# PRIV-022 (2026-11-13): the audit log is append-only, so an email written
+# into it can never be erased. Rows identify the actor by ``user_id``; an
+# email is resolved from that id when the log is READ (attach_actor_emails),
+# for viewers allowed to see it. As a safety net for any caller that still
+# passes one, audit_log() itself strips these metadata keys and an
+# email-shaped resource_id, keeping only a keyed pseudonym (core/pseudonym.py).
+# Rows written before this change are untouched (the UPDATE trigger forbids it).
+_EMAIL_METADATA_KEYS = ("email", "work_email", "user_email", "actor_email", "member_email")
+_EMAIL_SHAPE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
+
+
+def _pseudonymise(user_id: int, resource_id: str, metadata: Optional[dict]):
+    """Return (resource_id, metadata) with raw emails replaced by a keyed pseudonym."""
+    from core.pseudonym import email_pseudonym
+    meta = dict(metadata or {})
+    for key in _EMAIL_METADATA_KEYS:
+        value = meta.pop(key, None)
+        if isinstance(value, str) and value.strip() and not user_id:
+            # only where there is no account id to identify the actor by
+            meta.setdefault("email_hmac", email_pseudonym(value))
+    rid = resource_id or ""
+    if isinstance(rid, str) and _EMAIL_SHAPE.match(rid.strip()):
+        rid = "email_hmac:" + email_pseudonym(rid)
+    return rid, meta
+
+
+async def attach_actor_emails(entries: list, viewer: Optional[dict]) -> list:
+    """Resolve ``user_id`` -> ``actor_email`` at read time (PRIV-022).
+
+    A privileged viewer (core.rbac.is_privileged_user) gets the email of every
+    actor; any other viewer only for accounts in their own organisation. An
+    id that no longer resolves (deleted account) gets ``actor_email: None`` —
+    the row stays, pseudonymous. Identity rows are fetched through
+    core.database (their own backend) and joined here in Python, never by SQL
+    across the IDENTITY boundary."""
+    viewer = viewer or {}
+    ids = sorted({int(e.get("user_id") or 0) for e in entries if e.get("user_id")})
+    emails = {}
+    if ids:
+        from core import database as _db
+        from core.rbac import is_privileged_user
+        privileged = is_privileged_user(viewer)
+        viewer_org = viewer.get("org_id")
+        for uid in ids:
+            try:
+                u = await _db.get_user_by_id(uid)
+            except Exception:
+                u = None
+            if not u:
+                continue
+            if privileged or uid == viewer.get("id") or (viewer_org and u.get("org_id") == viewer_org):
+                emails[uid] = u.get("email")
+    for e in entries:
+        e["actor_email"] = emails.get(int(e.get("user_id") or 0))
+    return entries
+
+
 def audit_log(
     event: AuditEvent,
     user_id: int = 0,
@@ -193,6 +252,7 @@ def audit_log(
     # this is closed explicitly in `finally` rather than via `with`.
     conn = None
     try:
+        resource_id, metadata = _pseudonymise(user_id, resource_id, metadata)
         conn = _repo.connection_sync(DatabaseDomain.GOVERNANCE)
         conn.execute("""
             INSERT INTO audit_log

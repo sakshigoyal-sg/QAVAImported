@@ -27,6 +27,16 @@ from typing import List, Optional
 from dotenv import load_dotenv
 load_dotenv(Path(__file__).parent / ".env")
 
+# OPS-032: as early as possible, before anything (chromadb, sqlite, the Fernet
+# key writer) creates a single file — every store file this process creates
+# (data/portal.db, chroma_db/chroma.sqlite3, data/fscr_tokens/*, log files)
+# should default to owner-only. core/database.py::write_secret_file() already
+# chmods its own files explicitly regardless, but chromadb and sqlite3 create
+# files with the process umask, which defaulted to 022 (world-readable 0644)
+# unless the OS/shell set something stricter. Existing files are unaffected —
+# see scripts/fix_store_permissions.py for those.
+os.umask(0o077)
+
 # Configure structured logging as early as possible (before any other imports
 # that create module-level loggers).
 from core.logging_config import configure_logging
@@ -262,10 +272,24 @@ _ORPHAN_ERROR_MESSAGE = "Interrupted by server restart"
 async def _recover_orphaned_jobs() -> List[str]:
     """Startup-only (called from lifespan before any job can be created):
     marks 'failed' in job_history every job the previous process was killed
-    in the middle of. Two sources: the durable PostgreSQL envelope (ADR-056,
-    only when ENABLE_DURABLE_JOB_QUEUE is on) and the SQLite fallback marker
-    _track_job writes when that envelope write failed (ADR-091, always swept —
-    it only touches marked rows). Never raises. Returns the recovered job ids."""
+    in the middle of. Never raises. Returns the recovered job ids.
+
+    Three sources, in order:
+      1. The durable PostgreSQL envelope (ADR-056, only when
+         ENABLE_DURABLE_JOB_QUEUE is on) — backfills a job_history row for a
+         job that has none yet.
+      2. The SQLite fallback marker _track_job writes when the envelope write
+         failed (ADR-091) — narrow, only rows carrying ENVELOPE_FALLBACK_MARKER.
+      3. OPS-006: a catch-all sweep of every job_history row STILL
+         non-terminal after 1 and 2. JOB_STORE is an in-memory dict wiped on
+         every restart, so by the time this runs (before any job can be
+         created this process) any row still 'queued'/'running' belongs to
+         no live process, marker or not — (2) alone missed any such row
+         written before ADR-091 existed, which is exactly how one job_history
+         row stayed 'queued' for about 3,064 hours (OPS-006) despite (1)/(2)
+         both already existing. (3) is deliberately run last and is a strict
+         superset of what (2) already caught, so nothing is double-counted
+         in the returned list."""
     recovered: List[str] = []
     if settings.enable_durable_job_queue:
         try:
@@ -282,6 +306,18 @@ async def _recover_orphaned_jobs() -> List[str]:
         recovered.extend(await _db.fail_marked_orphaned_job_history(_ORPHAN_ERROR_MESSAGE))
     except Exception as _orphan_err:
         logger.error("Orphaned-job recovery from job_history fallback markers failed: %s", _orphan_err)
+    try:
+        catch_all = await _db.fail_unmarked_orphaned_job_history(_ORPHAN_ERROR_MESSAGE)
+        new_ids = [jid for jid in catch_all if jid not in recovered]
+        if new_ids:
+            logger.warning(
+                "OPS-006: %d job_history row(s) reclaimed by the catch-all sweep that neither the "
+                "durable envelope nor the fallback marker caught (likely pre-dates ADR-091): %s",
+                len(new_ids), new_ids,
+            )
+        recovered.extend(new_ids)
+    except Exception as _orphan_err:
+        logger.error("Orphaned-job catch-all recovery sweep failed: %s", _orphan_err)
     if recovered:
         logger.warning("Reclaimed %d job(s) orphaned by a prior process kill: %s", len(recovered), recovered)
     return recovered
@@ -2267,6 +2303,30 @@ async def cleanup_old_jobs():
         if removed_diag:
             logger.info(f"[cleanup] Removed {removed_diag} diagnostics file(s) past retention.")
 
+        # PRIV-009: purge KB entries past their expires_at. UNSET by default
+        # (the retention period is a pending legal decision) — see CLAUDE.md.
+        kb_purge_days = os.environ.get("KB_PURGE_EXPIRED_AFTER_DAYS", "").strip()
+        if kb_purge_days:
+            try:
+                result = await asyncio.to_thread(
+                    kb.purge_expired, float(kb_purge_days), dry_run=False)
+                if result["deleted"]:
+                    logger.info(f"[cleanup] Purged {result['deleted']} expired KB entr(y/ies).")
+            except Exception as e:
+                logger.warning(f"[cleanup] KB expired-entry purge failed: {e}")
+
+        # PRIV-010: job history / chat / client-document sweeps. Each needs its
+        # own RETENTION_*_DAYS var AND RETENTION_ENABLED=true (core/data_retention.py);
+        # both unset by default = keep everything, same as the policies above.
+        try:
+            from core.data_retention import run_lifecycle_sweep
+            lifecycle_report = await asyncio.to_thread(run_lifecycle_sweep, dry_run=False)
+            for table, entry in lifecycle_report.get("tables", {}).items():
+                if entry.get("status") == "purged" and entry.get("deleted_rows"):
+                    logger.info(f"[cleanup] Retention sweep: {table} removed {entry['deleted_rows']} row(s).")
+        except Exception as e:
+            logger.warning(f"[cleanup] Lifecycle retention sweep failed: {e}")
+
         expired = [
             jid for jid, job in list(JOB_STORE.items())
             if now - job.created_at > JOB_EXPIRY_SECONDS
@@ -2784,7 +2844,19 @@ async def _resolve_api_key(api_key: str, provider: str, user_id: int) -> str:
     """Return the API key to use: an explicit one-off value typed for this single
     request (never persisted), else the admin-configured platform key for this
     provider, else that provider's env var. No key is ever stored per user —
-    see /api/admin/platform-keys and core/database.py's platform_api_keys table."""
+    see /api/admin/platform-keys and core/database.py's platform_api_keys table.
+
+    PRIV-004: every caller of this function sends customer content. When
+    ALLOWED_LLM_PROVIDERS_CUSTOMER_CONTENT is set, a provider explicitly
+    chosen outside that list is refused here with a clear error, rather than
+    being silently used (unset = every provider, no behaviour change)."""
+    from core.enterprise_provider import is_provider_allowed_for_customer_content
+    if not is_provider_allowed_for_customer_content(provider):
+        raise HTTPException(
+            422,
+            f"Provider '{provider}' is not on the approved list for customer content "
+            f"(ALLOWED_LLM_PROVIDERS_CUSTOMER_CONTENT). Choose an approved provider."
+        )
     if api_key and api_key.strip():
         return api_key.strip()
     platform_keys = await _db.get_platform_api_keys()
@@ -2881,7 +2953,7 @@ async def auth_login(req: LoginRequest, request: Request):
         "theme_variant": user.get("theme_variant") or "",
     }
     from core.audit import audit_log, AuditEvent
-    audit_log(AuditEvent.LOGIN, user_id=user["id"], metadata={"email": user["email"]})
+    audit_log(AuditEvent.LOGIN, user_id=user["id"])  # PRIV-022: the id only, never the email
     return {
         "access_token": token,
         "token_type": "bearer",
@@ -2965,13 +3037,23 @@ async def auth_logout(request: Request):
     return {"message": "ok"}
 
 
+class DownloadTokenRequest(BaseModel):
+    path: str = ""
+
+
 @app.post("/auth/download-token")
-async def auth_download_token(request: Request, current_user: dict = Depends(get_current_user)):
+async def auth_download_token(request: Request, req: Optional[DownloadTokenRequest] = None,
+                              current_user: dict = Depends(get_current_user)):
     """Short-lived (5 min), GET-only token for browser downloads, so a full
-    session token never has to be put in a URL."""
-    from core.auth import create_download_token
+    session token never has to be put in a URL. SEC-116: the body names the
+    path to download (``{"path": "/download/<id>?format=excel"}``) and the
+    token opens that path only (the query string is not part of the binding)."""
+    from core.auth import create_download_token, normalize_download_path
+    path = normalize_download_path(req.path if req else "")
+    if not path:
+        raise HTTPException(422, "path is required: the route this download token is for.")
     return {"token": create_download_token(current_user["id"], current_user["email"],
-                                           getattr(request.state, "token_jti", ""))}
+                                           getattr(request.state, "token_jti", ""), path)}
 
 
 @app.post("/auth/logout-all")
@@ -3028,6 +3110,38 @@ async def auth_change_password(req: ChangePasswordRequest, request: Request,
     return {"message": "Password changed. Other sessions were signed out.",
             "access_token": create_access_token(current_user["id"], current_user["email"]),
             "token_type": "bearer"}
+
+
+class AdminResetPasswordRequest(BaseModel):
+    new_password: str
+
+
+@app.post("/api/admin/users/{user_id}/reset-password")
+async def admin_reset_password(user_id: int, req: AdminResetPasswordRequest,
+                               current_user: dict = Depends(require_super_admin())):
+    """PRE-008: a super_admin sets a new password for another user (same length
+    rule as change-password), ends every session of that user and clears a
+    sign-in lockout. The password is never logged or written to the audit row.
+    An admin's own password goes through /auth/change-password, which needs the
+    current one."""
+    if user_id == current_user["id"]:
+        raise HTTPException(422, "Use change-password for your own account.")
+    target = await _db.get_user_by_id(user_id)
+    if not target:
+        raise HTTPException(404, "User not found.")
+    new = req.new_password or ""
+    if len(new) < _MIN_PASSWORD_LENGTH or len(new) > 256:
+        raise HTTPException(422, f"The new password must be {_MIN_PASSWORD_LENGTH} to 256 characters.")
+    if new.lower() in {(target.get("email") or "").lower(), (target.get("username") or "").lower()}:
+        raise HTTPException(422, "The new password must not be the user's email or username.")
+    from core.auth import hash_password
+    await _db.update_user_password(user_id, await asyncio.to_thread(hash_password, new))
+    await _auth_store.revoke_all_user_tokens(user_id)
+    await _auth_store.clear_failed_logins(target.get("email") or "")
+    from core.audit import audit_log, AuditEvent
+    audit_log(AuditEvent.PASSWORD_RESET_BY_ADMIN, user_id=current_user["id"], resource_id=str(user_id),
+              metadata={"target_user_id": user_id, "target_email": target.get("email") or ""})
+    return {"message": "Password reset. The user's sessions were signed out.", "user_id": user_id}
 
 
 # ─── Test Generation ──────────────────────────────────────────────────────────
@@ -3732,6 +3846,18 @@ async def _assert_job_project_access(project_id, current_user: dict) -> None:
                             detail="Access denied: you no longer have access to this job's project.")
 
 
+async def _drop_jobs_of_lost_projects(records: list, current_user: dict) -> list:
+    """SEC-045: a job LISTING follows the same rule as _assert_job_project_access.
+    Records (dicts with ``project_id``) whose project the caller can no longer
+    see are dropped, the caller's own included; records with no project stay."""
+    visible = await visible_project_ids(current_user)
+    if visible is None:   # super_admin
+        return records
+    allowed = set(visible)
+    return [r for r in records
+            if r.get("project_id") in (None, "") or str(r.get("project_id")) in allowed]
+
+
 async def _authorize_job_artifact_read(job_id: str, current_user: dict) -> dict:
     """Packet 1E correction — the ONE shared authorization + normalization
     point for reading a persisted job's artifacts, used by BOTH
@@ -3867,7 +3993,7 @@ async def cancel_job(job_id: str, current_user: dict = Depends(get_current_user)
     job.status = JobStatus.FAILED
     job.error = "Cancelled by user."
     job.message = "Cancelled by user."
-    logger.info(f"[Job {job_id[:8]}] Cancelled by user {current_user.get('email', '?')}")
+    logger.info(f"[Job {job_id[:8]}] Cancelled by user id {current_user.get('id', '?')}")
     await _db.upsert_job(job, current_user["id"])
     return JSONResponse({"cancelled": True})
 
@@ -4397,7 +4523,7 @@ async def approve_fdd(
     except Exception as e:
         logger.debug(f"[FDD {job_id[:8]}] Audit log skipped: {e}")
 
-    logger.info(f"[FDD {job_id[:8]}] Approved by {current_user.get('email', '?')}")
+    logger.info(f"[FDD {job_id[:8]}] Approved by user id {current_user.get('id', '?')}")
     return JSONResponse({"success": True, "job_id": job_id, "sme_approved": True,
                          "low_confidence_sections": job.result.get("low_confidence_sections", [])})
 
@@ -4419,6 +4545,7 @@ async def get_history(
     live_jobs = {
         job.job_id: {
             "job_id": job.job_id,
+            "project_id": job.project_id,
             "job_type": job.job_type,
             "status": job.status,
             "progress": job.progress,
@@ -4446,7 +4573,9 @@ async def get_history(
     except Exception as _db_err:
         logger.warning(f"DB history fetch failed for user {user_id}: {_db_err}")
 
-    all_jobs = sorted(live_jobs.values(), key=lambda j: j.get("created_at", 0), reverse=True)
+    # SEC-045: a project job is listed only while its owner can still see the project.
+    visible_jobs = await _drop_jobs_of_lost_projects(list(live_jobs.values()), current_user)
+    all_jobs = sorted(visible_jobs, key=lambda j: j.get("created_at", 0), reverse=True)
     page = [{**j, "stats": _public_stats(j.get("stats"))} for j in all_jobs[offset: offset + limit]]
     return {"jobs": page, "total": len(all_jobs), "limit": limit, "offset": offset}
 
@@ -4478,7 +4607,7 @@ async def agent_all_activity(
     video_analysis) plus KB upload events. Used exclusively by the Oracle Autonomous Agent
     to learn from the entire team's portal usage.
 
-    Platform administrators (is_privileged_user: super_admin and the core accounts)
+    Platform administrators (is_privileged_user: the super_admin role only)
     get the cross-user view. Everyone else gets only their OWN jobs: this route used
     to return every user's jobs - e-mail, file names, project context, stats - to any
     signed-in account, i.e. across tenants.
@@ -4503,6 +4632,7 @@ async def agent_all_activity(
             continue
         live_map[job.job_id] = {
             "job_id":          job.job_id,
+            "project_id":      job.project_id,
             "job_type":        job.job_type.value if hasattr(job.job_type, "value") else str(job.job_type),
             "status":          job.status.value if hasattr(job.status, "value") else str(job.status),
             "progress":        job.progress,
@@ -4523,6 +4653,9 @@ async def agent_all_activity(
     # Merge: DB records keyed by job_id, live overrides
     merged = {r["job_id"]: {**r, "stats": _public_stats(r.get("stats"))} for r in db_jobs}
     merged.update(live_map)
+    if not privileged:
+        # SEC-045: own jobs of a project the caller can no longer see are not listed.
+        merged = {r["job_id"]: r for r in await _drop_jobs_of_lost_projects(list(merged.values()), current_user)}
 
     # KB upload events. Review fixes: (1) scoped to the caller's visible projects
     # (this fed EVERY tenant's KB entry metadata to any signed-in user); (2) KB
@@ -6737,7 +6870,7 @@ async def event_lead_capture(body: EventLeadRequest, request: Request):
     a real success-only-after-storage contract, a small per-IP rate limit, and
     a short dedup window for an accidental double-tap of the submit button."""
     if not body.consent:
-        raise HTTPException(400, "Consent is required before a summary can be stored")
+        raise HTTPException(400, "Consent is required before your details can be stored")
 
     # SEC-083: per-device / per-IP / global limits plus a per-email cap
     # (core/event_catalogue.LeadRateLimiter). X-Forwarded-For counts only when
@@ -6751,8 +6884,11 @@ async def event_lead_capture(body: EventLeadRequest, request: Request):
     if refusal:
         raise HTTPException(429, refusal)
 
-    import hashlib
-    ip_hash = hashlib.sha256(ip.encode()).hexdigest()[:16]
+    # PRIV-021: keyed HMAC-SHA256, not a bare SHA-256 (which is reversible by
+    # brute force over the IPv4 space). Rows stored before this change keep
+    # their old unsalted hash until event_leads retention removes them.
+    from core.pseudonym import ip_pseudonym
+    ip_hash = ip_pseudonym(ip)
 
     from core.database import create_event_lead, find_recent_duplicate_lead
     dup = await find_recent_duplicate_lead(body.work_email, now - _EVENT_LEAD_DEDUP_WINDOW_S)
@@ -6774,8 +6910,10 @@ async def event_lead_capture(body: EventLeadRequest, request: Request):
         raise HTTPException(500, "Could not save your details — please try again")
 
     from core.audit import audit_log, AuditEvent
-    audit_log(AuditEvent.EVENT_LEAD_CAPTURED, resource_id=body.work_email,
-              metadata={"company": body.company, "pillars": body.pillars, "modules": body.modules})
+    # PRIV-022: the audit log is append-only, so it references the lead row
+    # (which can be erased) instead of carrying the email or company itself.
+    audit_log(AuditEvent.EVENT_LEAD_CAPTURED, resource_id=f"event_lead:{lead['id']}",
+              metadata={"pillars": body.pillars, "modules": body.modules})
     return {"success": True, "lead_id": lead["id"]}
 
 
@@ -7072,12 +7210,27 @@ def _release_cycle_not_available() -> HTTPException:
 
 
 from core.release_cycle import InvalidReleaseError  # noqa: E402
+from fastapi.exception_handlers import http_exception_handler as _default_http_exception_handler  # noqa: E402
+from starlette.exceptions import HTTPException as _StarletteHTTPException  # noqa: E402
 
 
 @app.exception_handler(InvalidReleaseError)
 async def _invalid_release_handler(request: Request, exc: InvalidReleaseError):
     # A malformed {release} path segment is a client error, not a server fault.
     return JSONResponse(status_code=422, content={"detail": str(exc)})
+
+
+@app.exception_handler(_StarletteHTTPException)
+async def _http_exception_with_denial_event(request: Request, exc: _StarletteHTTPException):
+    """OPS-011: every 403 is a security event, not only the ones raised by the
+    core/rbac.py dependencies. Inline ``raise HTTPException(403, ...)`` checks in
+    app.py and the routers land here; a denial the dependency already recorded
+    (request.state.denial_logged) is not recorded twice. The response itself is
+    FastAPI's default one."""
+    if exc.status_code == 403 and not getattr(request.state, "denial_logged", False):
+        from core.rbac import log_denial
+        log_denial(request, getattr(request.state, "auth_user", None) or {}, "inline_check")
+    return await _default_http_exception_handler(request, exc)
 
 
 async def _release_cycle_trigger_auto_analysis(
@@ -9976,8 +10129,8 @@ async def get_audit_trail(
     scoping non-privileged callers to their DB-recorded visible projects
     (core.scope_context.visible_project_ids — the same org-visibility rule
     get_project_for_user/get_visible_projects already enforce elsewhere),
-    never a caller-supplied project filter. Privileged users (super_admin,
-    CORE_ACCOUNTS) keep the unrestricted platform-wide view.
+    never a caller-supplied project filter. Privileged users (the super_admin
+    role) keep the unrestricted platform-wide view.
 
     Known, accepted narrowing: a non-privileged org_admin now sees ONLY
     project-scoped rows (project_id in their visible set) — platform-level
@@ -9996,6 +10149,10 @@ async def get_audit_trail(
         event_type=event_type or None,
         limit=min(limit, 500),
     )
+    # PRIV-022: rows carry the actor's id only; the email is resolved here, at
+    # read time, for accounts this viewer may see.
+    from core.audit import attach_actor_emails
+    entries = await attach_actor_emails(entries, current_user)
     return {"entries": entries, "count": len(entries)}
 
 
@@ -10597,7 +10754,7 @@ async def create_prompt_version(
     # system prompt), so changing them is a platform-administrator action - a
     # tenant's project_admin could otherwise rewrite what every other tenant's
     # generations are told to do.
-    # VAPT-004: super_admin role only — the demo accounts pass is_privileged_user().
+    # VAPT-004: super_admin role only.
     if not is_super_admin(current_user):
         raise HTTPException(status_code=403, detail="This action is restricted to super administrators.")
 
@@ -10747,8 +10904,8 @@ async def execute_plugin(
 # ── Phase 1: Knowledge Graph routes ──────────────────────────────────────────
 
 async def _kg_visible_project_ids(current_user: dict) -> Optional[list]:
-    """None = full graph (admins and the demo accounts, see
-    core/rbac.py::is_privileged_user). Otherwise the ids of the projects this
+    """None = full graph (the super_admin role only, see
+    core/rbac.py::is_privileged_user — the demo accounts get a scoped graph). Otherwise the ids of the projects this
     user can see — the KG routes then return only that tenant's knowledge plus
     shared Oracle reference entities, never another tenant's test cases."""
     if is_privileged_user(current_user):
@@ -13108,6 +13265,16 @@ async def taxonomy_coverage_close_gaps(
 # every part fully into memory with no type allow-list, per-file cap, zip-bomb
 # check or project verification, and core/batch_processor.py never ran the
 # batches it created. ``POST /batch/upload`` is the supported batch route.
+#
+# 2026-11-13: the path now answers a fixed 501 instead of 404/405, so a caller
+# of the retired API gets a clear answer. It declares no body parameters (the
+# upload is never parsed) and creates no batch record; BATCH_STORE is therefore
+# never populated and the status route below answers 404 for every id.
+
+
+@app.post("/api/batch/upload")
+async def api_batch_upload_unavailable(current_user: dict = Depends(get_current_user)):
+    raise HTTPException(status_code=501, detail="Batch processing is not available.")
 
 
 @app.get("/api/batch/{batch_id}/status")

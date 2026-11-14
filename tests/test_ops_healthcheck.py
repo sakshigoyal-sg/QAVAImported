@@ -144,3 +144,98 @@ def test_healthcheck_opens_db_read_only(tmp_path):
     before = p.stat().st_mtime_ns
     hc.main(["--db", str(p), "--skip-http", "--min-free-gb", "0", "--no-chroma", "--full-integrity"])
     assert p.stat().st_mtime_ns == before
+
+
+# ── OPS-008: --alert-webhook ──────────────────────────────────────────────────
+
+def test_send_alert_webhook_refuses_a_loopback_url():
+    """core.url_safety.validate_outbound_url must refuse a loopback target —
+    the same real check the app's own outbound webhooks go through, not a stub."""
+    result = hc.send_alert_webhook("http://127.0.0.1:9/hook", {"ok": False})
+    assert result["sent"] is False
+    assert "refused" in result["reason"]
+
+
+@pytest.fixture
+def post_stub():
+    class _PostHandler(BaseHTTPRequestHandler):
+        received = []
+
+        def do_POST(self):
+            length = int(self.headers.get("Content-Length", 0))
+            _PostHandler.received.append(json.loads(self.rfile.read(length) or b"{}"))
+            self.send_response(200)
+            self.end_headers()
+
+        def log_message(self, *a):
+            pass
+
+    srv = HTTPServer(("127.0.0.1", 0), _PostHandler)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    try:
+        yield "http://127.0.0.1:%d" % srv.server_address[1], _PostHandler.received
+    finally:
+        srv.shutdown()
+        srv.server_close()
+
+
+def test_send_alert_webhook_posts_json_on_a_validated_url(monkeypatch, post_stub):
+    url, received = post_stub
+    monkeypatch.setattr("core.url_safety.validate_outbound_url", lambda u, **k: u)
+    result = hc.send_alert_webhook(url + "/hook", {"ok": False, "x": 1})
+    assert result["sent"] is True
+    assert result["status"] == 200
+    assert received == [{"ok": False, "x": 1}]
+
+
+def test_send_alert_webhook_reports_request_failure_without_raising(monkeypatch):
+    monkeypatch.setattr("core.url_safety.validate_outbound_url", lambda u, **k: u)
+    result = hc.send_alert_webhook("http://127.0.0.1:%d/hook" % _free_port(), {"ok": False})
+    assert result["sent"] is False
+    assert "request failed" in result["reason"]
+
+
+def test_main_does_not_call_webhook_when_checks_pass(monkeypatch, tmp_path, http_stub):
+    calls = []
+    monkeypatch.setattr(hc, "send_alert_webhook", lambda *a, **k: calls.append(1) or {"sent": True})
+    p = _db(tmp_path)
+    rc = hc.main(["--db", str(p), "--min-free-gb", "0", "--warn-used-pct", "100", "--no-chroma",
+                 "--url", http_stub(), "--alert-webhook", "http://example.invalid/hook", "--quiet"])
+    assert rc == 0
+    assert calls == []
+
+
+def test_main_calls_webhook_only_on_failure(monkeypatch, tmp_path):
+    calls = []
+
+    def _fake_send(url, payload, timeout=10.0):
+        calls.append((url, payload))
+        return {"sent": True, "status": 200}
+
+    monkeypatch.setattr(hc, "send_alert_webhook", _fake_send)
+    p = _db(tmp_path)
+    rc = hc.main(["--db", str(p), "--skip-http", "--min-free-gb", "999999999",
+                 "--alert-webhook", "http://example.invalid/hook", "--quiet"])
+    assert rc == 1
+    assert len(calls) == 1
+    assert calls[0][0] == "http://example.invalid/hook"
+    assert calls[0][1]["ok"] is False
+    assert any(r["status"] == hc.FAIL for r in calls[0][1]["failed_checks"])
+
+
+def test_alert_webhook_env_var_default(monkeypatch, tmp_path):
+    monkeypatch.setenv("OPS_ALERT_WEBHOOK", "http://example.invalid/from-env")
+    calls = []
+    monkeypatch.setattr(hc, "send_alert_webhook", lambda url, payload, timeout=10.0: calls.append(url) or {"sent": True})
+    p = _db(tmp_path)
+    hc.main(["--db", str(p), "--skip-http", "--min-free-gb", "999999999", "--quiet"])
+    assert calls == ["http://example.invalid/from-env"]
+
+
+def test_no_webhook_configured_means_no_attempt(monkeypatch, tmp_path):
+    monkeypatch.delenv("OPS_ALERT_WEBHOOK", raising=False)
+    calls = []
+    monkeypatch.setattr(hc, "send_alert_webhook", lambda *a, **k: calls.append(1) or {"sent": True})
+    p = _db(tmp_path)
+    hc.main(["--db", str(p), "--skip-http", "--min-free-gb", "999999999", "--quiet"])
+    assert calls == []

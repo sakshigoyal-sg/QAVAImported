@@ -93,11 +93,115 @@ def _scope_pid(scope, project_id=None, operation: str = "") -> int:
     return require_project_scope(scope, project_id, operation=operation)
 
 
+# ── Schema migration ledger (OPS-018) ─────────────────────────────────────────
+# init_db() applies additive schema steps in place at every start. Each step used
+# to be wrapped in `except Exception: pass`, so a locked database or a full disk
+# looked the same as "column already exists" and an upgrade could half-apply with
+# no trace. _schema_step() now (a) treats only SQLite's own "already there"
+# errors as a no-op, (b) logs anything else at ERROR and raises it when
+# ENV=production, and (c) records every step it has seen succeed in the
+# schema_migrations table, so a database states which steps it carries.
+# The ledger is a record, not a gate: every step is still attempted on every
+# start, exactly as before, so a restored older database heals itself.
+
+_SCHEMA_LEDGER_DDL = """
+CREATE TABLE IF NOT EXISTS schema_migrations (
+    step_id     TEXT PRIMARY KEY,
+    checksum    TEXT NOT NULL,
+    outcome     TEXT NOT NULL,
+    applied_at  REAL NOT NULL,
+    app_version TEXT NOT NULL DEFAULT ''
+)
+"""
+_ALREADY_APPLIED_MARKERS = ("duplicate column name", "already exists")
+_SCHEMA_STEP_ID_RES = (
+    (re.compile(r"ALTER\s+TABLE\s+(\w+)\s+ADD\s+COLUMN\s+(\w+)", re.I), "add_column:{0}.{1}"),
+    (re.compile(r"CREATE\s+(?:UNIQUE\s+)?INDEX\s+(?:IF\s+NOT\s+EXISTS\s+)?(\w+)", re.I), "create_index:{0}"),
+    (re.compile(r"CREATE\s+TABLE\s+(?:IF\s+NOT\s+EXISTS\s+)?(\w+)", re.I), "create_table:{0}"),
+)
+
+
+def schema_step_id(sql: str) -> str:
+    """Stable, readable id for one schema statement (falls back to its hash)."""
+    for rx, fmt in _SCHEMA_STEP_ID_RES:
+        m = rx.search(sql)
+        if m:
+            return fmt.format(*m.groups())
+    import hashlib
+    return "sql:" + hashlib.sha256(" ".join(sql.split()).encode()).hexdigest()[:16]
+
+
+def is_already_applied_error(exc: BaseException) -> bool:
+    """True only for SQLite's 'this schema change is already in place' errors."""
+    import sqlite3
+    if not isinstance(exc, sqlite3.OperationalError):
+        return False
+    text = str(exc).lower()
+    return any(marker in text for marker in _ALREADY_APPLIED_MARKERS)
+
+
+def _schema_errors_are_fatal() -> bool:
+    return os.environ.get("ENV", "").strip().lower() == "production"
+
+
+async def _ensure_schema_ledger(conn) -> None:
+    await conn.execute(_SCHEMA_LEDGER_DDL)
+    await conn.commit()
+
+
+async def _schema_step(conn, sql: str) -> bool:
+    """Apply one additive schema statement and record it. Returns False when the
+    statement failed for a reason other than 'already applied' (logged at ERROR;
+    raised when ENV=production)."""
+    import hashlib
+    step_id = schema_step_id(sql)
+    try:
+        await conn.execute(sql)
+        await conn.commit()
+        outcome = "ensured" if "IF NOT EXISTS" in sql.upper() else "applied"
+    except Exception as exc:
+        if is_already_applied_error(exc):
+            outcome = "already_present"
+        else:
+            logger.error("Schema step %s failed: %s: %s", step_id, type(exc).__name__, exc)
+            if _schema_errors_are_fatal():
+                raise
+            return False
+    try:
+        await conn.execute(
+            "INSERT OR IGNORE INTO schema_migrations (step_id, checksum, outcome, applied_at, app_version) "
+            "VALUES (?,?,?,?,?)",
+            (step_id, hashlib.sha256(" ".join(sql.split()).encode()).hexdigest()[:16], outcome,
+             time.time(), _app_version()),
+        )
+        await conn.commit()
+    except Exception as exc:   # the ledger must never stop a start-up
+        logger.error("Could not record schema step %s in schema_migrations: %s", step_id, exc)
+    return True
+
+
+def _app_version() -> str:
+    try:
+        from core.version import APP_VERSION
+        return APP_VERSION
+    except Exception:
+        return ""
+
+
+async def list_schema_migrations() -> List[dict]:
+    async with _repo.connection(DatabaseDomain.SYSTEM) as conn:
+        cur = await conn.execute(
+            "SELECT step_id, checksum, outcome, applied_at, app_version FROM schema_migrations ORDER BY applied_at, step_id")
+        return [dict(zip(("step_id", "checksum", "outcome", "applied_at", "app_version"), r))
+                for r in await cur.fetchall()]
+
+
 async def init_db() -> None:
     """Create tables and indexes. Called at app startup."""
     DB_PATH.parent.mkdir(parents=True, exist_ok=True)
     _init_fernet()
     async with _repo.connection(DatabaseDomain.SYSTEM) as conn:
+        await _ensure_schema_ledger(conn)
         # Must run BEFORE the executescript below — that script's own
         # `CREATE TABLE IF NOT EXISTS otm_scenario_library_*` statements
         # would otherwise create empty new-named tables first and make the
@@ -1158,26 +1262,14 @@ async def init_db() -> None:
         await conn.commit()
 
         # Safe migration: add role column to users if not present
-        try:
-            await conn.execute("ALTER TABLE users ADD COLUMN role TEXT NOT NULL DEFAULT 'user'")
-            await conn.commit()
-        except Exception:
-            pass  # Column already exists
+        await _schema_step(conn, "ALTER TABLE users ADD COLUMN role TEXT NOT NULL DEFAULT 'user'")
 
         # Safe migration: client_name + allowed_features for scoped client demo views.
         # allowed_features is a comma-separated list of nav data-page values
         # (e.g. "testgen,impact,config"); empty string means "all features" (default,
         # preserves existing behavior for every pre-existing user).
-        try:
-            await conn.execute("ALTER TABLE users ADD COLUMN client_name TEXT NOT NULL DEFAULT ''")
-            await conn.commit()
-        except Exception:
-            pass
-        try:
-            await conn.execute("ALTER TABLE users ADD COLUMN allowed_features TEXT NOT NULL DEFAULT ''")
-            await conn.commit()
-        except Exception:
-            pass
+        await _schema_step(conn, "ALTER TABLE users ADD COLUMN client_name TEXT NOT NULL DEFAULT ''")
+        await _schema_step(conn, "ALTER TABLE users ADD COLUMN allowed_features TEXT NOT NULL DEFAULT ''")
 
         # Safe migration: theme_variant for scoped client demo views (Phase 8) —
         # "" (default) means the InfoBeans theme every account has always had;
@@ -1185,87 +1277,51 @@ async def init_db() -> None:
         # :root[data-brand="..."] token override on, client-side, via
         # _applyThemeVariant() in portal.js. Empty default preserves existing
         # behavior for every pre-existing user, same pattern as allowed_features.
-        try:
-            await conn.execute("ALTER TABLE users ADD COLUMN theme_variant TEXT NOT NULL DEFAULT ''")
-            await conn.commit()
-        except Exception:
-            pass
+        await _schema_step(conn, "ALTER TABLE users ADD COLUMN theme_variant TEXT NOT NULL DEFAULT ''")
 
         # Safe migration: job_history never tracked PDF outputs (FDD generator
         # produces a PDF export that had no column to persist to, so it silently
         # dropped out of history/downloads after any server restart).
-        try:
-            await conn.execute("ALTER TABLE job_history ADD COLUMN output_pdf_path TEXT")
-            await conn.commit()
-        except Exception:
-            pass
+        await _schema_step(conn, "ALTER TABLE job_history ADD COLUMN output_pdf_path TEXT")
 
         # Safe migration: optional link from a job to a copilot_projects row, so a
         # test-generation job's extracted knowledge can be ingested into that
         # project's graph (core/knowledge_graph/ingestion.py) instead of being a
         # disconnected one-off. NULL for the common case today (no project chosen).
-        try:
-            await conn.execute(
+        await _schema_step(conn, 
                 "ALTER TABLE job_history ADD COLUMN project_id INTEGER REFERENCES copilot_projects(id)"
             )
-            await conn.commit()
-        except Exception:
-            pass
-        try:
-            await conn.execute(
+        await _schema_step(conn, 
                 "CREATE INDEX IF NOT EXISTS idx_jh_project ON job_history(project_id, created_at DESC)"
             )
-            await conn.commit()
-        except Exception:
-            pass
 
         # Safe migration: session_type discriminator lets copilot_chat_sessions
         # host both the existing RAG Q&A copilot ('qa', the default — every
         # existing/future row from that flow is unaffected) and the new
         # conversational test-gen chat ('test_gen'), reusing the same
         # session-list/history/feedback plumbing instead of forking new tables.
-        try:
-            await conn.execute("ALTER TABLE copilot_chat_sessions ADD COLUMN session_type TEXT NOT NULL DEFAULT 'qa'")
-            await conn.commit()
-        except Exception:
-            pass
+        await _schema_step(conn, "ALTER TABLE copilot_chat_sessions ADD COLUMN session_type TEXT NOT NULL DEFAULT 'qa'")
 
         # Safe migration: payload_json is a generic structured-data column for
         # a chat message — the existing sources_json/nav_steps_json columns
         # are RAG-Q&A-specific (citations, navigation breadcrumbs). The test-gen
         # chat stores its extracted requirement inventory and generated test
         # cases here instead, keyed by a "kind" field in the JSON itself.
-        try:
-            await conn.execute("ALTER TABLE copilot_chat_messages ADD COLUMN payload_json TEXT NOT NULL DEFAULT 'null'")
-            await conn.commit()
-        except Exception:
-            pass
+        await _schema_step(conn, "ALTER TABLE copilot_chat_messages ADD COLUMN payload_json TEXT NOT NULL DEFAULT 'null'")
 
         # Safe migration: source distinguishes a human-clicked Pass/Fail/Blocked
         # (Phase 3) from a real automated run (Phase 4) — both append into this
         # SAME table so evidence rollups have one source of truth instead of two
         # parallel tables. run_id links an automated row to its execution_runs
         # detail (screenshots/steps/trace); NULL for manual rows.
-        try:
-            await conn.execute("ALTER TABLE test_execution_records ADD COLUMN source TEXT NOT NULL DEFAULT 'manual'")
-            await conn.commit()
-        except Exception:
-            pass
-        try:
-            await conn.execute("ALTER TABLE test_execution_records ADD COLUMN run_id TEXT")
-            await conn.commit()
-        except Exception:
-            pass
+        await _schema_step(conn, "ALTER TABLE test_execution_records ADD COLUMN source TEXT NOT NULL DEFAULT 'manual'")
+        await _schema_step(conn, "ALTER TABLE test_execution_records ADD COLUMN run_id TEXT")
         # run_id is joined on by the suite rollup (get_automation_suites) and the
         # execution-history LEFT JOIN; without this index each suite listing scanned the
         # whole table across all projects (389 ms at 200k rows -> 0.03 ms). Created after
         # the ALTER above because the column does not exist yet on a fresh database when
         # the main CREATE TABLE batch runs.
-        try:
-            await conn.execute("CREATE INDEX IF NOT EXISTS idx_ter_run ON test_execution_records(run_id)")
-            await conn.commit()
-        except Exception:
-            pass
+        await _schema_step(conn, "CREATE INDEX IF NOT EXISTS idx_ter_run ON test_execution_records(run_id)")
 
         # Safe migration: an approved definition can optionally carry a deliberate
         # step-level mismatch (Phase 5 §12's realistic controlled-failure scenario —
@@ -1273,16 +1329,8 @@ async def init_db() -> None:
         # for every normal definition; MockAdapter only forces a failure when
         # force_fail_step is non-zero, so this is inert everywhere except the one
         # seeded row the presentation reset script sets it on.
-        try:
-            await conn.execute("ALTER TABLE executable_test_definitions ADD COLUMN force_fail_step INTEGER NOT NULL DEFAULT 0")
-            await conn.commit()
-        except Exception:
-            pass
-        try:
-            await conn.execute("ALTER TABLE executable_test_definitions ADD COLUMN force_fail_message TEXT NOT NULL DEFAULT ''")
-            await conn.commit()
-        except Exception:
-            pass
+        await _schema_step(conn, "ALTER TABLE executable_test_definitions ADD COLUMN force_fail_step INTEGER NOT NULL DEFAULT 0")
+        await _schema_step(conn, "ALTER TABLE executable_test_definitions ADD COLUMN force_fail_message TEXT NOT NULL DEFAULT ''")
 
         # Safe migration: suite_run_id groups the individual per-test execution_runs
         # rows that were all triggered by one "Run Suite" action (Phase 5) — the
@@ -1290,18 +1338,10 @@ async def init_db() -> None:
         # column just lets the frontend re-group child runs under their parent suite
         # run for progress/results rendering. NULL for every pre-existing / single-
         # test-run row.
-        try:
-            await conn.execute("ALTER TABLE execution_runs ADD COLUMN suite_run_id TEXT")
-            await conn.commit()
-        except Exception:
-            pass
-        try:
-            await conn.execute(
+        await _schema_step(conn, "ALTER TABLE execution_runs ADD COLUMN suite_run_id TEXT")
+        await _schema_step(conn, 
                 "CREATE INDEX IF NOT EXISTS idx_er_suite_run ON execution_runs(suite_run_id)"
             )
-            await conn.commit()
-        except Exception:
-            pass
 
         # Safe migration: suite_id (Packet UX-1 Part 2, Automation Operations) — unlike
         # suite_run_id above (a random per-batch id, overwritten on the suite's next run
@@ -1313,18 +1353,10 @@ async def init_db() -> None:
         # way to backfill which suite a historical run belonged to, so trend queries only
         # ever cover runs from this migration onward, and must show an honest "not enough
         # run history yet" state rather than a fabricated backfilled trend.
-        try:
-            await conn.execute("ALTER TABLE execution_runs ADD COLUMN suite_id INTEGER")
-            await conn.commit()
-        except Exception:
-            pass
-        try:
-            await conn.execute(
+        await _schema_step(conn, "ALTER TABLE execution_runs ADD COLUMN suite_id INTEGER")
+        await _schema_step(conn, 
                 "CREATE INDEX IF NOT EXISTS idx_er_suite_id ON execution_runs(suite_id, started_at DESC)"
             )
-            await conn.commit()
-        except Exception:
-            pass
 
         # Safe migration: release_phase (Phase 9) — 'pre_release' or 'post_release',
         # resolved once at run-creation time from the project's go_live_date (never
@@ -1332,18 +1364,10 @@ async def init_db() -> None:
         # go-live passes). NULL for a run whose project has no go_live_date set,
         # or for any pre-existing row — the Release Assurance cycle view shows
         # those as "not applicable" rather than guessing.
-        try:
-            await conn.execute("ALTER TABLE execution_runs ADD COLUMN release_phase TEXT")
-            await conn.commit()
-        except Exception:
-            pass
-        try:
-            await conn.execute(
+        await _schema_step(conn, "ALTER TABLE execution_runs ADD COLUMN release_phase TEXT")
+        await _schema_step(conn, 
                 "CREATE INDEX IF NOT EXISTS idx_er_release_phase ON execution_runs(release_phase)"
             )
-            await conn.commit()
-        except Exception:
-            pass
 
         # Safe migration: release_cycle_id (Quarterly Release Cycle pilot,
         # 2026-09-27) — same additive pattern as suite_id above: NULL for
@@ -1353,55 +1377,27 @@ async def init_db() -> None:
         # that actually belong to it, and lets derive_execution_mode() and
         # get_suite_failure_triage() be filtered to one cycle later without
         # reconstructing membership from timestamps.
-        try:
-            await conn.execute("ALTER TABLE execution_runs ADD COLUMN release_cycle_id INTEGER")
-            await conn.commit()
-        except Exception:
-            pass
-        try:
-            await conn.execute(
+        await _schema_step(conn, "ALTER TABLE execution_runs ADD COLUMN release_cycle_id INTEGER")
+        await _schema_step(conn, 
                 "CREATE INDEX IF NOT EXISTS idx_er_release_cycle_id ON execution_runs(release_cycle_id)"
             )
-            await conn.commit()
-        except Exception:
-            pass
 
         # Safe migration: organizations (Part A, 2026-08-11) — org-level project
         # visibility for org_admin/super_admin, replacing the flat single-owner-only
         # rule. users.org_id and copilot_projects.org_id are both nullable: a user/
         # project with no org keeps today's owner-only behavior exactly. See
         # docs/DECISIONS.md for the org-level-grouping-over-project_members choice.
-        try:
-            await conn.execute("""
+        await _schema_step(conn, """
                 CREATE TABLE IF NOT EXISTS organizations (
                     id          INTEGER PRIMARY KEY AUTOINCREMENT,
                     name        TEXT    NOT NULL UNIQUE,
                     created_at  REAL    NOT NULL
                 )
             """)
-            await conn.commit()
-        except Exception:
-            pass
-        try:
-            await conn.execute("ALTER TABLE users ADD COLUMN org_id INTEGER REFERENCES organizations(id)")
-            await conn.commit()
-        except Exception:
-            pass
-        try:
-            await conn.execute("ALTER TABLE copilot_projects ADD COLUMN org_id INTEGER REFERENCES organizations(id)")
-            await conn.commit()
-        except Exception:
-            pass
-        try:
-            await conn.execute("CREATE INDEX IF NOT EXISTS idx_cp_org ON copilot_projects(org_id)")
-            await conn.commit()
-        except Exception:
-            pass
-        try:
-            await conn.execute("CREATE INDEX IF NOT EXISTS idx_users_org ON users(org_id)")
-            await conn.commit()
-        except Exception:
-            pass
+        await _schema_step(conn, "ALTER TABLE users ADD COLUMN org_id INTEGER REFERENCES organizations(id)")
+        await _schema_step(conn, "ALTER TABLE copilot_projects ADD COLUMN org_id INTEGER REFERENCES organizations(id)")
+        await _schema_step(conn, "CREATE INDEX IF NOT EXISTS idx_cp_org ON copilot_projects(org_id)")
+        await _schema_step(conn, "CREATE INDEX IF NOT EXISTS idx_users_org ON users(org_id)")
 
         # Safe migration: kg_applied / kb_applied (ADR-047/048 follow-up) —
         # track whether THIS delivery's KG counter mutation, and separately
@@ -1418,16 +1414,8 @@ async def init_db() -> None:
         # itself then failed) blends the already-blended value a second time,
         # silently drifting the stored confidence. See claim_webhook_event's
         # and app.py::execution_webhook's docstrings for how both flags are used.
-        try:
-            await conn.execute("ALTER TABLE execution_webhook_events ADD COLUMN kg_applied INTEGER NOT NULL DEFAULT 0")
-            await conn.commit()
-        except Exception:
-            pass
-        try:
-            await conn.execute("ALTER TABLE execution_webhook_events ADD COLUMN kb_applied INTEGER NOT NULL DEFAULT 0")
-            await conn.commit()
-        except Exception:
-            pass
+        await _schema_step(conn, "ALTER TABLE execution_webhook_events ADD COLUMN kg_applied INTEGER NOT NULL DEFAULT 0")
+        await _schema_step(conn, "ALTER TABLE execution_webhook_events ADD COLUMN kb_applied INTEGER NOT NULL DEFAULT 0")
 
         # Safe migration: OTM Scenario Library correction pass (Wave 3 Packet 1C) —
         # rollback tracking + scenario title/Oracle-source-snapshot columns, added
@@ -1446,11 +1434,7 @@ async def init_db() -> None:
             "ALTER TABLE otm_scenario_library_project_journey_drafts ADD COLUMN revision INTEGER NOT NULL DEFAULT 1",
             "ALTER TABLE otm_scenario_library_project_journey_drafts ADD COLUMN is_customized INTEGER NOT NULL DEFAULT 1",
         ):
-            try:
-                await conn.execute(_otm_alter)
-                await conn.commit()
-            except Exception:
-                pass
+            await _schema_step(conn, _otm_alter)
 
         # Structural migration (not a simple ADD COLUMN — see function docstring):
         # removes the OLD Packet 1C draft's table-level UNIQUE(collection_key,
@@ -2131,11 +2115,7 @@ async def _migrate_otm_scenario_library_collections_schema(conn) -> None:
         "ALTER TABLE otm_scenario_library_collections ADD COLUMN rolled_back_by INTEGER",
         "ALTER TABLE otm_scenario_library_collections ADD COLUMN rolled_back_at REAL",
     ):
-        try:
-            await conn.execute(_col_alter)
-            await conn.commit()
-        except Exception:
-            pass
+        await _schema_step(conn, _col_alter)
 
     # ── Capture "before" state: exact counts + which collection_ids each
     # dependent table actually references — BEFORE touching the parent
@@ -2627,6 +2607,42 @@ async def fail_marked_orphaned_job_history(error_message: str) -> List[str]:
     return ids
 
 
+async def fail_unmarked_orphaned_job_history(error_message: str) -> List[str]:
+    """OPS-006: catch-all startup reconciliation.
+
+    fail_marked_orphaned_job_history() above only ever catches a job whose
+    row carries ENVELOPE_FALLBACK_MARKER — set at job-start time by
+    insert_job_history_recovery_marker(), which itself only exists since
+    ADR-091. Any job_history row left 'queued'/'running' by a process that
+    died BEFORE ADR-091 shipped (or by any other path that upserts a
+    non-terminal row without going through _track_job — e.g. a bug, or code
+    added later that forgets to) carries no marker and was never reclaimed by
+    either that function or the durable-envelope path: it sits there forever.
+    That gap is exactly how `job_history` row `e56c5a42…` stayed 'queued'
+    since 2026-07-02 (about 3,064 hours observed) — it predates ADR-091.
+
+    Since JOB_STORE is an in-memory dict wiped on every process start, EVERY
+    job_history row still non-terminal at startup (this runs before any job
+    can be created this process) is categorically orphaned, marker or not —
+    there is no other process it could still belong to. This widens the
+    startup sweep to all of them, not just marked ones. Returns the job_ids
+    it failed."""
+    async with _repo.connection(DatabaseDomain.JOBS) as conn:
+        async with conn.execute(
+            "SELECT job_id FROM job_history WHERE status NOT IN ('complete', 'failed')"
+        ) as cur:
+            ids = [r[0] for r in await cur.fetchall()]
+        now = time.time()
+        for jid in ids:
+            await conn.execute(
+                "UPDATE job_history SET status='failed', message=?, error=?, completed_at=? "
+                "WHERE job_id=? AND status NOT IN ('complete', 'failed')",
+                (error_message, error_message, now, jid),
+            )
+        await conn.commit()
+    return ids
+
+
 async def get_job_by_id(job_id: str, *, scope=None) -> Optional[dict]:
     """Look up a single persisted job by ID — the durable counterpart to the
     in-memory JOB_STORE (app.py). Needed because JOB_STORE is wiped on every
@@ -2688,7 +2704,8 @@ async def get_all_activity(limit: int = 200, job_type: str = "") -> list:
         async with conn.execute(f"""
             SELECT jh.job_id, jh.user_id, jh.job_type, jh.status, jh.progress, jh.message, jh.error,
                    jh.created_at, jh.completed_at, jh.params_json, jh.stats_json,
-                   jh.output_excel_path, jh.output_json_path, jh.output_word_path, jh.output_pdf_path
+                   jh.output_excel_path, jh.output_json_path, jh.output_word_path, jh.output_pdf_path,
+                   jh.project_id
             FROM job_history jh
             {type_filter}
             ORDER BY jh.created_at DESC
@@ -2717,6 +2734,7 @@ async def get_all_activity(limit: int = 200, job_type: str = "") -> list:
             "params":          params_d,
             "user_email":      user_email,
             "user_name":       user_name,
+            "project_id":      r["project_id"],
             "has_excel": bool(r["output_excel_path"] and _os.path.exists(r["output_excel_path"])),
             "has_json":  bool(r["output_json_path"]  and _os.path.exists(r["output_json_path"])),
             "has_word":  bool(r["output_word_path"]  and _os.path.exists(r["output_word_path"])),
@@ -3384,7 +3402,8 @@ async def get_history_for_user(user_id: int, limit: int = 200) -> list:
         async with conn.execute("""
             SELECT job_id, job_type, status, progress, message, error,
                    created_at, completed_at, params_json, stats_json,
-                   output_excel_path, output_json_path, output_word_path, output_pdf_path
+                   output_excel_path, output_json_path, output_word_path, output_pdf_path,
+                   project_id
             FROM job_history
             WHERE user_id = ?
             ORDER BY created_at DESC
@@ -3411,6 +3430,7 @@ async def get_history_for_user(user_id: int, limit: int = 200) -> list:
             "elapsed_seconds": elapsed,
             "stats":           stats,
             "params":          params,
+            "project_id":      r["project_id"],
             "has_excel": bool(r["output_excel_path"] and _os.path.exists(r["output_excel_path"])),
             "has_json":  bool(r["output_json_path"]  and _os.path.exists(r["output_json_path"])),
             "has_word":  bool(r["output_word_path"]  and _os.path.exists(r["output_word_path"])),

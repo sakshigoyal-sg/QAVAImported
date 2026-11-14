@@ -204,13 +204,16 @@ The agent will connect to the portal using the `AGENT_PORTAL_EMAIL` and `AGENT_P
 
 If you want the server to keep running after you close the terminal:
 
-**macOS / Linux**
+**macOS / Linux** — use the watchdog scripts, which restart the process if it exits and rotate its log:
 ```bash
-nohup python3 app.py > server.log 2>&1 &
-echo $! > server.pid          # saves the process ID
-# To stop it later:
+nohup bash start_server.sh > watchdog.log 2>&1 &
+echo $! > server.pid          # the watchdog's process ID
+# Automation Studio runs and schedules need the worker too:
+nohup bash start_studio_worker.sh > studio_watchdog.log 2>&1 &
+# To stop the portal later (this also stops the app it started):
 kill $(cat server.pid)
 ```
+The portal writes `app.log` (rotated by size: `LOG_MAX_MB`, default 50, keeping `LOG_BACKUP_COUNT`, default 10, older files). Neither script survives a reboot; use a systemd unit or LaunchDaemon for that.
 
 **Windows — using Start-Process (PowerShell)**
 ```powershell
@@ -270,7 +273,13 @@ Select **"Desktop development with C++"** and retry.
 These are non-fatal — the copilot search degrades gracefully if ChromaDB hasn't been populated yet. The portal's core features (test generation, impact analysis, FDD, config review) do not require ChromaDB.
 
 ### Database migration errors after `git pull`
-If you see SQLite errors after updating, the schema may have changed. The server auto-migrates on startup — just restart it. If errors persist, delete `data/portal.db` (you will lose job history but not knowledge base entries) and restart.
+If you see SQLite errors after updating, the schema may have changed. The server auto-migrates on startup — just restart it.
+
+If errors persist, **do not delete `data/portal.db`.** It holds far more than job history: the append-only audit log, Automation Studio tests and evidence index, configuration-platform records, the knowledge graph, release-cycle sign-offs and event leads. Deleting it cannot be undone. Instead:
+
+1. Take a backup first: `python3 scripts/backup_portal_data.py --out <backup directory>` (see `python3 scripts/backup_portal_data.py --help`).
+2. Keep the full error output from `app.log`. Failed schema steps are logged at ERROR as `Schema step <id> failed`, and the steps a database already carries are listed in its `schema_migrations` table.
+3. If the upgrade cannot be completed, go back to the previous code version and restore the backup taken before the upgrade with `scripts/restore_portal_data.py` (runbook: `docs/operations/operational-readiness-assessment.md`, section 5).
 
 ---
 

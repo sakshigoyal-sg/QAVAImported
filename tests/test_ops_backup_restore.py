@@ -262,3 +262,45 @@ def test_no_secrets_backup_restores_with_explicit_null_secret_status(portal, tmp
     r = restore.run_restore(target, tmp_path / "restored", None, live_root=portal)
     assert r["ok"], r["errors"]
     assert r["checks"]["secrets"]["ok"] is None
+
+
+# ── OPS-004: optional full-archive encryption ──────────────────────────────────
+
+def test_encrypt_all_is_opt_in_not_default(portal, tmp_path):
+    """Plain `_backup()` (no encrypt_all, no QAVA_BACKUP_ENCRYPT_ALL) stays plaintext —
+    the existing test suite above depends on reading stores.tar.gz directly."""
+    target, m = _backup(portal, tmp_path / "bk")
+    assert m["encrypted_full_backup"] is False
+    assert (target / "stores.tar.gz").exists()
+
+
+def test_encrypt_all_encrypts_stores_and_sqlite_and_restores(portal, tmp_path):
+    target, m = backup.run_backup(portal, tmp_path / "bk", PASS, env={}, encrypt_all=True)
+    assert m["encrypted_full_backup"] is True
+    assert (target / "stores.tar.gz.enc").exists()
+    assert not (target / "stores.tar.gz").exists()
+    for rel in m["sqlite"]:
+        assert m["sqlite"][rel]["encrypted"] is True
+        assert (target / "sqlite" / (rel + ".enc")).exists()
+    # Plaintext content is not sitting around unencrypted anywhere in the backup.
+    with pytest.raises(Exception):
+        tarfile.open(str(target / "stores.tar.gz.enc"))
+
+    out = tmp_path / "restored"
+    r = restore.run_restore(target, out, PASS, live_root=portal)
+    assert r["ok"], r["errors"]
+    assert r["checks"]["sqlite"]["data/portal.db"]["integrity_check"] == "ok"
+    assert (out / "knowledge_base" / "test_generation" / "kb_1.json").exists()
+
+
+def test_encrypt_all_without_passphrase_on_restore_is_refused(portal, tmp_path):
+    target, _ = backup.run_backup(portal, tmp_path / "bk", PASS, env={}, encrypt_all=True)
+    r = restore.run_restore(target, tmp_path / "restored", None, live_root=portal)
+    assert not r["ok"]
+    assert any("encrypt-all" in e for e in r["errors"])
+
+
+def test_encrypt_all_env_var_default(portal, tmp_path):
+    target, m = backup.run_backup(portal, tmp_path / "bk", PASS,
+                                   env={"QAVA_BACKUP_ENCRYPT_ALL": "true"}, encrypt_all=None)
+    assert m["encrypted_full_backup"] is True

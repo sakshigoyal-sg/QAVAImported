@@ -55,8 +55,8 @@ def _uniq(prefix: str) -> str:
     return f"{prefix}-{uuid.uuid4().hex[:8]}@test.local"
 
 
-async def _user(role: str = "user", password: str = "Correct-Horse-1"):
-    email = _uniq(role)
+async def _user(role: str = "user", password: str = "Correct-Horse-1", email: str = None):
+    email = email or _uniq(role)
     if role == "user":
         u = await create_user(email, email.split("@")[0], hash_password(password))
     else:
@@ -153,11 +153,13 @@ async def test_session_token_refused_in_query_string_download_token_accepted():
     u, token = await _user()
     async with _client() as c:
         assert (await c.get(f"/auth/me?token={token}")).status_code == 401
-        dl = (await c.post("/auth/download-token", headers=_h(token))).json()["token"]
+        dl = (await c.post("/auth/download-token", headers=_h(token), json={"path": "/auth/me"})).json()["token"]
         assert (await c.get(f"/auth/me?token={dl}")).status_code == 200
         # A download token is not a session token, and is GET-only.
         assert (await c.get("/auth/me", headers=_h(dl))).status_code == 401
         assert (await c.post(f"/api/admin/platform-keys?token={dl}", data={"provider": "groq", "api_key": "k"})).status_code == 401
+        # SEC-116: a download token opens only the path it was minted for.
+        assert (await c.get(f"/api/config-download?filename=x.xlsx&token={dl}")).status_code == 401
 
 
 # ── Knowledge graph tenant scoping ────────────────────────────────────────────
@@ -255,13 +257,44 @@ async def test_platform_api_keys_are_super_admin_only_and_never_leak_the_raw_val
         assert "groq" not in listed
 
 
-def test_demo_accounts_are_privileged():
+def test_demo_accounts_are_not_privileged():
+    """VAPT-004 / PRE-007 / SEC-043 (2026-11-13): is_privileged_user() is now
+    the super_admin ROLE only — the demo accounts (project_admin by role)
+    hold no platform-wide power any more."""
     from core.rbac import is_privileged_user
-    assert is_privileged_user({"email": "demo1@infobeans.com", "role": "project_admin"})
-    assert is_privileged_user({"email": "DEMO2@infobeans.com", "role": "project_admin"})
+    assert not is_privileged_user({"email": "demo1@infobeans.com", "role": "project_admin"})
+    assert not is_privileged_user({"email": "DEMO2@infobeans.com", "role": "project_admin"})
     assert is_privileged_user({"email": "x@y.z", "role": "super_admin"})
     assert not is_privileged_user({"email": "demo1@infobeans.com.evil.io", "role": "user"})
     assert not is_privileged_user({"email": "someone@infobeans.com", "role": "project_admin"})
+
+
+@pytest.mark.anyio
+async def test_demo_account_gets_403_on_privileged_route_and_a_scoped_kg_view():
+    """VAPT-004 / PRE-007 / SEC-043 (2026-11-13): demo1 is project_admin by
+    role, used to pass require_privileged() and get the full, unscoped
+    knowledge graph. Now it is 403'd like any other project_admin and its KG
+    reads are scoped to its own projects only."""
+    from core.knowledge_graph import KnowledgeGraph, EntityType
+    demo, demo_token = await _user("project_admin", email="demo1@infobeans.com")
+    other, _ = await _user()
+    own_proj = await create_project(demo["id"], "Demo project", "Demo Co", ["Financials"])
+    other_proj = await create_project(other["id"], "Other project", "Other Co", ["Financials"])
+    secret = f"Other-secret-case-{uuid.uuid4().hex[:6]}"
+    KnowledgeGraph().add_entity(EntityType.TEST_CASE, secret, {"module": "GL"}, project_id=str(other_proj["id"]))
+
+    async with _client() as c:
+        assert (await c.post("/api/knowledge-graph/reindex", headers=_h(demo_token))).status_code == 403
+        assert (await c.post("/api/agents/mesh/dispatch", headers=_h(demo_token),
+                             json={"capability": "x"})).status_code == 403
+        r = await c.get("/api/knowledge-graph/entities", headers=_h(demo_token),
+                        params={"entity_type": "test_case", "limit": 5000})
+        assert r.status_code == 200
+        seen = {e["name"] for e in r.json()}
+        assert secret not in seen
+        r = await c.get("/api/knowledge-graph/entities", headers=_h(demo_token),
+                        params={"entity_type": "test_case", "limit": 5000, "project_id": str(other_proj["id"])})
+        assert r.status_code == 404
 
 
 @pytest.mark.anyio
@@ -346,9 +379,12 @@ async def test_config_download_only_for_the_owner(monkeypatch, tmp_path):
     f = tmp_path / "ConfigReview_GL_20261017_1200.xlsx"
     f.write_bytes(b"PK\x03\x04 fake")
     (tmp_path / (f.name + ".owner")).write_text(str(owner["id"]))
+    dl_path = "/api/config-download"
     async with _client() as c:
-        dl_owner = (await c.post("/auth/download-token", headers=_h(owner_token))).json()["token"]
-        dl_other = (await c.post("/auth/download-token", headers=_h(other_token))).json()["token"]
+        dl_owner = (await c.post("/auth/download-token", headers=_h(owner_token),
+                                 json={"path": dl_path})).json()["token"]
+        dl_other = (await c.post("/auth/download-token", headers=_h(other_token),
+                                 json={"path": dl_path})).json()["token"]
         ok = await c.get(f"/api/config-download?filename={f.name}&token={dl_owner}")
         no = await c.get(f"/api/config-download?filename={f.name}&token={dl_other}")
     assert ok.status_code == 200

@@ -11,6 +11,15 @@ Status vocabulary: Open → In Progress → Fixed → Tested → Verified. "Veri
 App line numbers are approximate: `app.py` and `core/database.py` were being edited in parallel when this was written.
 Function names are the stable reference.
 
+**Update 2026-11-13 (coordinator pass):** engineering-half fixes landed on `develop` for PRIV-021,
+PRIV-022, PRIV-006 (code half), PRIV-007, PRIV-008, PRIV-009 (mechanism, unset by default),
+PRIV-010 (mechanism, unset by default), PRIV-004/005 (engineering half). Combined targeted suite
+(490 tests, including this tracker's new test files) passes; merged via per-commit cherry-pick
+after an earlier merge attempt silently dropped real fix content without flagging a conflict —
+caught by diffing the file tree against the source branch, not by trusting a "clean" merge.
+PRIV-028 was explicitly left untouched (PRIV-013 is not yet approved). Every item with a
+Legal/Shailesh or Ops dependency is unchanged — see each row.
+
 ## Summary
 
 | ID | Title | Severity | Owner | Status |
@@ -18,13 +27,13 @@ Function names are the stable reference.
 | PRIV-001 | Personal data inventory | Medium | Engineering | Fixed (documented) |
 | PRIV-002 | Lawful basis, RoPA and DPIA | High | Legal / Shailesh | Open |
 | PRIV-003 | DPAs, sub-processor list, LLM provider retention and training terms | High | Legal / Shailesh | Open |
-| PRIV-004 | Customer content sent to up to 6 LLM providers, no redaction, no per-tenant control | High | Engineering + Legal | Open |
-| PRIV-005 | Debate mode sends the same prompt to several providers | Low | Engineering | Open (flag off) |
-| PRIV-006 | Personal data in prompts, responses and logs; app.log never rotated | Medium | Engineering + Ops | Open |
-| PRIV-007 | No data-subject export (access or portability) capability | Medium | Engineering + Legal | Open |
-| PRIV-008 | No user deletion. FK cascades do not cross the Postgres/SQLite boundary | Medium | Engineering | Open |
-| PRIV-009 | KB `expires_at` is honoured on read only. Expired entries are never purged | Low | Engineering | Open |
-| PRIV-010 | Upload, output, job and chat lifecycle | Low | Engineering | Open (partly controlled) |
+| PRIV-004 | Customer content sent to up to 6 LLM providers, no redaction, no per-tenant control | High | Engineering + Legal | Fixed (engineering half) — `ALLOWED_LLM_PROVIDERS_CUSTOMER_CONTENT` |
+| PRIV-005 | Debate mode sends the same prompt to several providers | Low | Engineering | Fixed — `DEBATE_PROVIDERS` filtered through PRIV-004's allow-list |
+| PRIV-006 | Personal data in prompts, responses and logs; app.log never rotated | Medium | Engineering + Ops | Fixed — log rotation (OPS-009) + the remaining email-in-logs call sites fixed |
+| PRIV-007 | No data-subject export (access or portability) capability | Medium | Engineering + Legal | Fixed (engineering half) — `scripts/export_subject_data.py` |
+| PRIV-008 | No user deletion. FK cascades do not cross the Postgres/SQLite boundary | Medium | Engineering | Fixed — `core/user_deletion.py` + `scripts/delete_user.py` |
+| PRIV-009 | KB `expires_at` is honoured on read only. Expired entries are never purged | Low | Engineering | Fixed (mechanism) — `KB_PURGE_EXPIRED_AFTER_DAYS`, unset by default |
+| PRIV-010 | Upload, output, job and chat lifecycle | Low | Engineering | Fixed (mechanism) — `RETENTION_*_DAYS`, unset by default; known gap: `copilot_client_documents` has no real rows to sweep yet |
 | PRIV-011 | Uploaded file ownership | Low | Engineering | Open (reference) |
 | PRIV-012 | Cross-project leakage, referenced from the isolation workstream | n/a | Engineering (SEC isolation) | Reference |
 | PRIV-013 | Append-only triggers on `audit_log` and `event_leads` block any retention | Medium | Engineering + Shailesh | Tested (mechanism); migration needs approval |
@@ -35,8 +44,8 @@ Function names are the stable reference.
 | PRIV-018 | Consent text promises an email summary that is never sent | Medium | Shailesh (approval) + Legal | Open (wording prepared) |
 | PRIV-019 | Marketing consent is a condition of seeing the booth results | Medium | Legal / Shailesh | Open |
 | PRIV-020 | Public booth pages load Google Fonts, which sends visitor IPs to Google | Low | Engineering (static owner) + Legal | Open (hand-off) |
-| PRIV-021 | Event lead `ip_hash` is reversible (unsalted SHA-256 of an IP address) | Medium | Engineering | Open (hand-off) |
-| PRIV-022 | Emails written into the undeletable `audit_log` | Medium | Engineering + Legal | Open (hand-off) |
+| PRIV-021 | Event lead `ip_hash` is reversible (unsalted SHA-256 of an IP address) | Medium | Engineering | Fixed — keyed HMAC-SHA256 (`core/pseudonym.py`); existing rows unchanged |
+| PRIV-022 | Emails written into the undeletable `audit_log` | Medium | Engineering + Legal | Fixed (engineering half) — pseudonymised going forward; existing rows unchanged |
 | PRIV-023 | Agent memory, referenced from the SEC-070 range | n/a | Engineering (SEC agent memory) | Reference |
 | PRIV-024 | Raw source in exports, referenced from the SEC-080 range | n/a | Engineering (SEC surface) | Reference |
 | PRIV-025 | Third-party sharing: Jira, Slack, CRM stub | Low | Engineering + Legal | Open |
@@ -114,10 +123,10 @@ Count by severity (28 rows): High 5 (002, 003, 004, 016, 017). Medium 13 (001, 0
 - Fix (implemented or recommended): (1) an `ALLOWED_LLM_PROVIDERS_CUSTOMER_CONTENT` setting (default: Anthropic only, or whatever Legal approves in PRIV-003) enforced inside `get_enterprise_providers()` for every customer-content task type, plus the same filter in `core/model_router/` policies and `core/debate_engine.py`; (2) a per-project override stored on the project, for customers who forbid particular providers; (3) failing closed with an honest error instead of cascading to a non-approved provider. Optional later: deterministic redaction of emails and phone numbers in uploaded text before prompting. Not implemented in this pass: the files belong to other owners and the allowed list is a Legal decision.
 - Dependencies: PRIV-003 (which providers are allowed).
 - Owner: Engineering + Legal
-- Status: Open
-- Test / validation evidence: code read only.
-- Remaining limitations: the video path (`_VIDEO_PROVIDER_ORDER`) and the Copilot RAG path need the same filter.
-- Approval needed: Legal/Shailesh choose the allowed provider list. Engineering change after that.
+- Status: **Fixed (engineering half), 2026-11-13.** `ALLOWED_LLM_PROVIDERS_CUSTOMER_CONTENT` (comma-separated; unset = every configured provider, no behaviour change) enforced in `get_enterprise_providers()` (the fallback cascade skips a disallowed provider instead of calling it), `app.py::_resolve_api_key` (422 on an explicit disallowed choice, not a silent redirect), `core/model_router/router.py`, and `core/copilot/rag/query_engine.py`. The still-open half is Legal/Shailesh choosing the allowed list and approving a per-project override (explicitly out of scope this pass, per the finding's own text).
+- Test / validation evidence: `tests/test_customer_content_provider_allowlist.py`.
+- Remaining limitations: the video path (`_VIDEO_PROVIDER_ORDER`) was confirmed covered via the shared cascade; a per-project override is not built.
+- Approval needed: Legal/Shailesh still need to choose the allowed provider list and set the env var; the enforcement mechanism itself needs no further approval.
 
 ### PRIV-005 — Debate mode sends the same prompt to several providers
 - Workstream: B   - Severity: Low — off here (`ENABLE_DEBATE_MODE=false`, `DEBATE_PROVIDERS=groq`). When it is on, every request deliberately reaches 2 or more providers.
@@ -127,9 +136,9 @@ Count by severity (28 rows): High 5 (002, 003, 004, 016, 017). Medium 13 (001, 0
 - Fix (implemented or recommended): apply the PRIV-004 allow-list to `DEBATE_PROVIDERS`, and refuse to enable debate when fewer than 2 approved providers exist.
 - Dependencies: PRIV-004.
 - Owner: Engineering
-- Status: Open (flag off)
-- Test / validation evidence: config read.
-- Remaining limitations: none beyond PRIV-004.
+- Status: **Fixed, 2026-11-13.** `DEBATE_PROVIDERS` is filtered through the PRIV-004 allow-list before `core/debate_engine.py` starts; debate mode is refused outright if fewer than 2 approved providers remain.
+- Test / validation evidence: `tests/test_customer_content_provider_allowlist.py`.
+- Remaining limitations: none beyond PRIV-004's own (the allowed-provider list itself is still a Legal decision).
 - Approval needed: none
 
 ### PRIV-006 — Personal data in prompts, responses and logs; app.log never rotated
@@ -140,10 +149,10 @@ Count by severity (28 rows): High 5 (002, 003, 004, 016, 017). Medium 13 (001, 0
 - Fix (implemented or recommended): Ops: rotate `app.log` (logrotate or `RotatingFileHandler`, for example 10 × 10 MB, 30 days). Engineering: log account ids instead of emails in `core/seed_accounts.py`.
 - Dependencies: PRIV-015 (log retention period).
 - Owner: Engineering + Ops
-- Status: Open
-- Test / validation evidence: `grep -c` on app.log (counts only; emails were masked when inspected).
-- Remaining limitations: provider-side logging of prompts is governed by PRIV-003 terms.
-- Approval needed: none (Ops change to the watchdog script needs coordination per the server-stability rule).
+- Status: **Fixed, 2026-11-13.** `app.log` now rotates by size (`LOG_MAX_MB`=50, `LOG_BACKUP_COUNT`=10, gated on `LOG_FILE`; files created 0600) via `core/logging_config.py`; `start_server.sh` and the new `start_studio_worker.sh` set `LOG_FILE`. `core/seed_accounts.py` and `agent/portal_client.py` now log an account id (or `password_env` name) instead of an email; two other `app.py` log lines fixed the same way.
+- Test / validation evidence: `tests/test_log_rotation.py`.
+- Remaining limitations: provider-side logging of prompts is still governed by PRIV-003 terms, not this fix.
+- Approval needed: none — coordinated with the server-stability watchdog rule (the watchdog's own restart behaviour is unchanged).
 
 ### PRIV-007 — No data-subject export (access or portability) capability
 - Workstream: B   - Severity: Medium — an access request today would need manual SQL across Postgres, SQLite, JSON files and Chroma.
@@ -153,10 +162,10 @@ Count by severity (28 rows): High 5 (002, 003, 004, 016, 017). Medium 13 (001, 0
 - Fix (implemented or recommended): `scripts/export_subject_data.py --email X` that collects users/job_history/copilot_chat_*/audit_log (by user_id and email)/telemetry (by user_id)/event_leads/login_lockouts into one JSON file. Admin-run, audited. Scoped at about 1 day. Not built in this pass.
 - Dependencies: PRIV-027 (process), PRIV-022 (where emails live).
 - Owner: Engineering + Legal
-- Status: Open
-- Test / validation evidence: n/a
-- Remaining limitations: customer documents inside Chroma and KB files are not indexed by person.
-- Approval needed: none to build. Legal defines what a response must contain.
+- Status: **Fixed (engineering half), 2026-11-13.** `scripts/export_subject_data.py <email> [--out dir]` — read-only; exports the user row (no password hash), organisation, project memberships/ownership, job history, chat sessions, audit rows (by user_id, plus any legacy rows still keyed by email/resource_id), event leads, and Automation Studio records created by that user into one JSON file.
+- Test / validation evidence: `tests/test_export_subject_data.py`, run against an isolated temp DB.
+- Remaining limitations: customer documents inside Chroma and KB files are still not indexed by person — a true access request would still need a manual follow-up for that content.
+- Approval needed: none to build (done). Legal still defines what a response must contain.
 
 ### PRIV-008 — No user deletion. FK cascades do not cross the Postgres/SQLite boundary
 - Workstream: B   - Severity: Medium — an erasure request cannot be met through the product, and a manual delete leaves orphaned personal data.
@@ -166,10 +175,10 @@ Count by severity (28 rows): High 5 (002, 003, 004, 016, 017). Medium 13 (001, 0
 - Fix (implemented or recommended): a `delete_user(user_id)` service that deletes in each domain explicitly (Postgres identity rows; SQLite job_history/chats/members/telemetry/lockouts; KB/Chroma rows owned only by that user's projects). It keeps audit_log entries per PRIV-013 policy but pseudonymises them, per PRIV-022. About 2 days of work, plus tests on the temp DB and the isolated Postgres DB.
 - Dependencies: PRIV-022, PRIV-027; database.py owner.
 - Owner: Engineering
-- Status: Open
-- Test / validation evidence: schema and config read.
-- Remaining limitations: shared projects (members) need a rule for the owner leaving.
-- Approval needed: none to build. Running it on production data is per-request.
+- Status: **Fixed, 2026-11-13.** `core/user_deletion.py::delete_user(user_id, dry_run=True, reassign_to=None)` + `scripts/delete_user.py <email> [--execute] [--reassign-to <email>]`. Dry run by default. Revokes sessions first; a solo-owned project (no other members) is deleted in full (client documents+files, project-scoped KB entries via the existing KG-cascading `delete_entry`, its ChromaDB client collection, the project row); a project with other members is reassigned if `--reassign-to` is given, otherwise the whole deletion is blocked with a clear message (the owner-leaving rule this finding flagged as missing). Explicit per-table cleanup everywhere (`job_history`, chat sessions+messages, `project_members`, `telemetry_events`, `login_lockouts`) since declared FKs never fire across the Postgres/SQLite boundary. `audit_log` is never touched — its append-only triggers make that impossible — counted and reported, not deleted, per PRIV-013/022. No HTTP route, by design.
+- Test / validation evidence: `tests/test_user_deletion.py`, isolated temp DB only.
+- Remaining limitations: none beyond the above.
+- Approval needed: none to build (done). Running it (`--execute`) on production data is still per-request.
 
 ### PRIV-009 — KB `expires_at` is honoured on read only. Expired entries are never purged
 - Workstream: B   - Severity: Low — expired entries are hidden from reads but stay on disk, in git (`knowledge_base/` is committed) and in Chroma.
@@ -179,10 +188,10 @@ Count by severity (28 rows): High 5 (002, 003, 004, 016, 017). Medium 13 (001, 0
 - Fix (implemented or recommended): extend `core/data_retention.py` with a `kb_expired` step that calls `KnowledgeBase.delete_entry` (which already cascades to KG nodes) for entries expired more than N days. Dry-run by default. Not done here because KB deletion semantics and git-committed KB files need an owner decision.
 - Dependencies: PRIV-015.
 - Owner: Engineering
-- Status: Open
-- Test / validation evidence: code read.
-- Remaining limitations: KB files committed to git stay in history even after deletion.
-- Approval needed: decision on whether customer-derived KB content should be committed to git at all.
+- Status: **Fixed (mechanism), 2026-11-13.** `KnowledgeBase.purge_expired(grace_days, dry_run=True)` deletes entries whose `expires_at` has passed (plus the grace period) via the existing `delete_entry()` (so the KG/semantic-index cascade still runs). Wired into `app.py::cleanup_old_jobs()`, gated by `KB_PURGE_EXPIRED_AFTER_DAYS` — **unset by default, so no purge happens yet**; the retention period is still the pending legal decision this row names.
+- Test / validation evidence: `tests/test_data_retention.py`.
+- Remaining limitations: KB files committed to git still stay in git history even after a purge — unchanged by this fix.
+- Approval needed: the retention period (`KB_PURGE_EXPIRED_AFTER_DAYS`) itself, and separately whether customer-derived KB content should be committed to git at all.
 
 ### PRIV-010 — Upload, output, job and chat lifecycle
 - Workstream: B   - Severity: Low — temporary uploads and outputs are controlled. Job metadata, chats and client documents are kept indefinitely.
@@ -192,10 +201,10 @@ Count by severity (28 rows): High 5 (002, 003, 004, 016, 017). Medium 13 (001, 0
 - Fix (implemented or recommended): add policies to `core/data_retention.py` once PRIV-015 sets the periods. The mechanism already supports one-line additions to `POLICIES`.
 - Dependencies: PRIV-015.
 - Owner: Engineering
-- Status: Open (partly controlled)
-- Test / validation evidence: code read.
-- Remaining limitations: none beyond the above.
-- Approval needed: none
+- Status: **Fixed (mechanism), 2026-11-13.** `core/data_retention.py::run_lifecycle_sweep()` now covers `job_history`, `copilot_chat_sessions` (cascading to `copilot_chat_messages`) and `copilot_client_documents` (+ its file on disk), each gated by its own `RETENTION_JOB_HISTORY_DAYS` / `RETENTION_CHAT_DAYS` / `RETENTION_CLIENT_DOCS_DAYS` (unset = keep forever) plus `RETENTION_ENABLED=true` — **safe by default, nothing is deleted until periods are set**, per PRIV-015.
+- Test / validation evidence: `tests/test_data_retention.py`.
+- Remaining limitations: **known gap, stated not fixed** — `copilot_client_documents` has no `INSERT` anywhere in the codebase today; the real per-project client-document text lives in ChromaDB (`client_{project_id}`), which this sweep does not reach (no document id is stored anywhere to join a DB row to its chunks). Closing that needs either a document id in chunk metadata at ingest time, or a decision to sweep ChromaDB directly by `ingested_at` — a product decision, not made here.
+- Approval needed: the retention periods themselves (PRIV-015).
 
 ### PRIV-011 — Uploaded file ownership
 - Workstream: B   - Severity: Low — informational. Ownership is carried by name prefix and project FK.
@@ -360,9 +369,9 @@ Count by severity (28 rows): High 5 (002, 003, 004, 016, 017). Medium 13 (001, 0
 - Fix (implemented or recommended): hand-off: `hmac.new(_lead_ip_key(), ip.encode(), hashlib.sha256).hexdigest()[:16]` with a secret from env (`EVENT_LEAD_IP_HMAC_KEY`, generated once, never committed). Or drop the column if nothing reads it (grep found no reader besides the CSV export). Existing rows keep old hashes until PRIV-013 retention removes them.
 - Dependencies: app.py owner.
 - Owner: Engineering
-- Status: Open (hand-off)
-- Test / validation evidence: code read.
-- Remaining limitations: n/a
+- Status: **Fixed, 2026-11-13.** `core/pseudonym.py::ip_pseudonym()` — keyed HMAC-SHA256, keyed by `EVENT_IP_HASH_KEY` (falls back to a key derived from `PORTAL_JWT_SECRET`, then the dev ephemeral key — set the dedicated variable in production so rotating the JWT secret doesn't also silently change every pseudonym). `app.py::event_lead_capture` now uses it. Existing rows keep their old unsalted hashes, as this row's own fix note anticipated — they are not retroactively rehashed.
+- Test / validation evidence: `tests/test_event_leads.py`.
+- Remaining limitations: none beyond the above.
 - Approval needed: none
 
 ### PRIV-022 — Emails written into the undeletable `audit_log`
@@ -373,10 +382,10 @@ Count by severity (28 rows): High 5 (002, 003, 004, 016, 017). Medium 13 (001, 0
 - Fix (implemented or recommended): hand-off to the app.py owner. Lead: `resource_id=f"event_lead:{lead['id']}"`, metadata without company. LOGIN: drop the email (user_id is already there). LOGIN_FAILED: `{"email_hmac": hmac(email)[:16], "known_user": bool(user)}`. Historic rows: retained until the PRIV-013 audit period ends. Whether a DSAR must reach audit records is a Legal question (security logs are often retained under a separate basis).
 - Dependencies: PRIV-013, PRIV-027.
 - Owner: Engineering + Legal
-- Status: Open (hand-off)
-- Test / validation evidence: `erase_event_leads()` reports `audit_references` (tested).
-- Remaining limitations: existing rows cannot be redacted (no-update trigger). That is intentional.
-- Approval needed: none for the code change. Legal decides on the historic rows.
+- Status: **Fixed (engineering half), 2026-11-13.** `core/audit.py::audit_log()` now strips any raw email out of `metadata`/`resource_id` before writing (keeping a pseudonym only when there is no `user_id` to identify the actor by instead) — a safety net, since every in-repo caller was also updated to stop passing one. `GET /api/audit` resolves `user_id → actor_email` at read time via `core.audit.attach_actor_emails()` (privileged viewers see every actor; others only their own organisation), so the log stays useful without storing the email. `core/security_events.py` writes `email_hmac` instead of `email` for an actor with no account id. Existing rows (written before this change) are untouched — the append-only trigger forbids rewriting them, exactly as this row anticipated.
+- Test / validation evidence: `tests/test_audit_governance.py`, `tests/test_event_leads.py`.
+- Remaining limitations: existing rows cannot be redacted (no-update trigger) — intentional, unchanged. Whether a DSAR must reach audit records is still the Legal question this row names.
+- Approval needed: none for the code change (done). Legal still decides on the historic rows.
 
 ### PRIV-023 — Agent memory, referenced from the SEC-070 range
 - Workstream: B   - Severity: n/a — owned by the agent-memory security agent (`sec-agentmem`, SEC-070..).
