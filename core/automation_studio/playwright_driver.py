@@ -526,6 +526,10 @@ class PlaywrightDriver(Driver):
                                        winning_index=idx, winning_candidate=f"{cand['strategy']}:{cand['value']}",
                                        candidates_report=report, screenshot=self.screenshot("check-failed"))
             except Exception as e:
+                if self._current != MAIN_WINDOW and self.page.is_closed() and a in ("click", "double_click", "press_key"):
+                    # the action closed its own window (a dialog's Done / Save and close): that is the action working
+                    return StepOutcome(ok=True, message="Done; the window closed", attempts=attempts, winning_index=idx,
+                                       winning_candidate=f"{cand['strategy']}:{cand['value']}", candidates_report=report)
                 if not allow_retry:
                     return StepOutcome(ok=False, attempts=attempts, winning_index=idx,
                                        message=f"{_clean(e)} — not retried because this step changes data",

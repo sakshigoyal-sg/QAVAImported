@@ -143,6 +143,8 @@ chrome.tabs.onCreated.addListener((tab) => serial(async () => {
   const tabs = Object.assign({}, s.tabs, { [tab.id]: alias });
   await setState({ tabs, winCount: n, focus: tab.id });
   if (s.status === 'recording') await enqueue(s, { type: 'window_open', tab: alias, opener: s.tabs[tab.openerTabId], url: s.ctx.base_url, title: '' });
+  // If the new page already asked "am I recorded?" before this was stored, tell it now.
+  await broadcast(tab.id, { type: 'state', recording: true, paused: s.status === 'paused', announce: true });
 }).catch(() => {}));
 
 chrome.tabs.onRemoved.addListener((tabId) => serial(async () => {
@@ -158,6 +160,14 @@ chrome.tabs.onRemoved.addListener((tabId) => serial(async () => {
   await setState({ tabs, focus: s.focus === tabId ? s.tabId : s.focus });
   if (s.status === 'recording') await enqueue(s, { type: 'window_close', tab: alias, url: s.ctx.base_url, title: '' });
 }).catch(() => {}));
+
+// A joined tab's page may ask "am I recorded?" before the join is stored; tell it again once it has loaded.
+chrome.tabs.onUpdated.addListener((tabId, info) => {
+  if (info.status !== 'complete') return;
+  getState().then((s) => {
+    if (live(s) && s.tabs && (tabId in s.tabs) && s.tabs[tabId] !== 'main') broadcast(tabId, { type: 'state', recording: true, paused: s.status === 'paused', announce: true });
+  }).catch(() => {});
+});
 
 chrome.tabs.onActivated.addListener(({ tabId }) => serial(async () => {
   const s = await getState();
