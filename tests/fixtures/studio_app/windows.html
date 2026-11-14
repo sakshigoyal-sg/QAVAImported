@@ -1,0 +1,10 @@
+<!doctype html>
+<!-- Automation Studio test fixture: NOT Oracle Fusion. A page that opens a popup and a new tab. -->
+<html><head><meta charset="utf-8"><title>Windows</title><style>body{font-family:Arial;margin:30px}</style></head>
+<body>
+<h2>Order 1001</h2>
+<p><button id="open-details" onclick="window.open('popup.html','details','width=500,height=400')">Open details</button>
+   <a id="open-report" href="report.html" target="_blank">Open report</a></p>
+<p>Note from details: <span id="result" aria-label="Details note">none</span></p>
+<label for="ref">Reference</label> <input id="ref" name="ref">
+</body></html>

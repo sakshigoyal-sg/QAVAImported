@@ -28,6 +28,7 @@ from urllib.parse import urljoin, urlparse
 
 from core.automation_studio.engine import Driver, ResolvedStep, RunBlocked, StepOutcome
 from core.automation_studio.locators import normalize_role, text_similarity
+from core.automation_studio.model import MAIN_WINDOW, WINDOW_ACTIONS
 from core.automation_studio.redaction import host_allowed
 
 SUPPORTED_BROWSERS = ("chromium", "firefox", "webkit", "msedge", "chrome")
@@ -131,7 +132,7 @@ class PlaywrightDriver(Driver):
         self.block_private_network = bool(block_private_network)
         self._net_verdicts: Dict[str, bool] = {}
         self.private_violations: List[str] = []
-        self._masks: List[Any] = []
+        self._masks_by_page: Dict[int, List[Any]] = {}
         self._shots = 0
         self._pw = sync_playwright().start()
         try:
@@ -145,7 +146,116 @@ class PlaywrightDriver(Driver):
         self.context = self.browser.new_context(viewport=viewport or {"width": 1440, "height": 900},
                                                 ignore_https_errors=False, accept_downloads=False)
         self.context.route("**/*", self._route)
+        # Windows and tabs. ``self.page`` is always the CURRENT window: every locator,
+        # wait and screenshot acts on it. "main" is the first page; a page the
+        # application opens waits in ``_unclaimed`` until a wait_for_window step
+        # names it (or a switch_window step asks for it by its automatic alias).
+        self._windows: Dict[str, Any] = {}
+        self._unclaimed: List[Any] = []
+        self._current = MAIN_WINDOW
+        self._opened = 1
+        self.context.on("page", self._on_page)
         self.page = self.context.new_page()
+
+    @property
+    def _masks(self) -> List[Any]:
+        return self._masks_by_page.setdefault(id(getattr(self, "page", None)), [])
+
+    @_masks.setter
+    def _masks(self, value: List[Any]) -> None:
+        self._masks_by_page[id(getattr(self, "page", None))] = value
+
+    # ── windows ──
+    def _on_page(self, page) -> None:
+        if not self._windows:
+            self._windows[MAIN_WINDOW] = page
+            return
+        self._unclaimed.append(page)
+
+    def _auto_alias(self) -> str:
+        self._opened += 1
+        return f"window_{self._opened}"
+
+    def _use(self, alias: str, page) -> None:
+        self._current, self.page = alias, page
+        try:
+            page.bring_to_front()
+        except Exception:
+            pass
+
+    def _drop_closed(self) -> None:
+        self._unclaimed = [p for p in self._unclaimed if not p.is_closed()]
+        for alias in [a for a, p in self._windows.items() if a != MAIN_WINDOW and p.is_closed()]:
+            self._windows.pop(alias)
+        if self._current != MAIN_WINDOW and self._current not in self._windows:
+            # the application closed the window we were on (a popup that closes itself)
+            self.log(f"Window '{self._current}' was closed by the application; continuing in the main window")
+            self._use(MAIN_WINDOW, self._windows[MAIN_WINDOW])
+
+    def _wait_for_window(self, step: ResolvedStep) -> StepOutcome:
+        alias = (step.value or "").strip() or None
+        deadline = time.monotonic() + max(1.0, step.timeout_seconds)
+        while True:
+            self._drop_closed()
+            if self._unclaimed:
+                page = self._unclaimed.pop(0)
+                break
+            if time.monotonic() >= deadline:
+                return StepOutcome(ok=False, screenshot=self.screenshot("no-window"),
+                                   message=f"The new window did not open within {int(step.timeout_seconds)} seconds")
+            self.page.wait_for_timeout(100)
+        name = alias or self._auto_alias()
+        if alias:
+            self._opened += 1
+        if name in self._windows and not self._windows[name].is_closed():
+            return StepOutcome(ok=False, message=f"A window named '{name}' is already open; give this one another name")
+        self._windows[name] = page
+        self._use(name, page)
+        try:
+            page.wait_for_load_state("domcontentloaded", timeout=int(step.timeout_seconds * 1000))
+        except Exception:
+            pass
+        self._check_policy()
+        self._idle()
+        return self._ok(step, message=f"New window '{name}' opened", actual=page.url)
+
+    def _switch_window(self, step: ResolvedStep) -> StepOutcome:
+        alias = (step.value or "").strip() or MAIN_WINDOW
+        self._drop_closed()
+        page = self._windows.get(alias)
+        if page is None and self._unclaimed:
+            # a window nobody waited for: it can still be reached by its automatic name
+            pending = {f"window_{self._opened + 1 + i}": p for i, p in enumerate(self._unclaimed)}
+            if alias in pending:
+                page = pending[alias]
+                self._unclaimed.remove(page)
+                self._opened += 1
+                self._windows[alias] = page
+        if page is None:
+            known = ", ".join(sorted(self._windows)) or MAIN_WINDOW
+            return StepOutcome(ok=False, message=f"There is no window named '{alias}' (open windows: {known})")
+        self._use(alias, page)
+        return self._ok(step, message=f"Switched to window '{alias}'", actual=page.url)
+
+    def _close_window(self, step: ResolvedStep) -> StepOutcome:
+        self._drop_closed()
+        named = (step.value or "").strip()
+        if named and named != MAIN_WINDOW:
+            if named not in self._windows:
+                # the application already closed it (a dialog that closes itself on Save)
+                return self._ok(step, message=f"Window '{named}' was already closed")
+            if named != self._current:
+                self._use(named, self._windows[named])
+        if self._current == MAIN_WINDOW:
+            return StepOutcome(ok=False, message="The main window cannot be closed; switch to another window first")
+        closing = self._current
+        try:
+            self.page.close()
+        except Exception:
+            pass
+        self._windows.pop(closing, None)
+        self._use(MAIN_WINDOW, self._windows[MAIN_WINDOW])
+        return self._ok(step, message=f"Closed window '{closing}'; back in the main window")
 
     # ── policy ──
     def _route(self, route):
@@ -300,9 +410,15 @@ class PlaywrightDriver(Driver):
                 pass
 
     def perform(self, step: ResolvedStep, allow_retry: bool) -> StepOutcome:
+        if step.action not in WINDOW_ACTIONS:
+            self._drop_closed()
         outcome = self._perform(step, allow_retry)
         if self.private_violations:
             self._check_policy()      # VAPT-026: a blocked private-network request stops the run with its reason
+        if self.violations and self._current != MAIN_WINDOW:
+            self._check_policy()      # a popup that left the approved hosts stops the run at once
+        if outcome.detail is None and (self._opened > 1 or self._unclaimed or step.action in WINDOW_ACTIONS):
+            outcome.detail = {"kind": "window", "window": self._current}
         return outcome
 
     def _perform(self, step: ResolvedStep, allow_retry: bool) -> StepOutcome:
@@ -318,6 +434,12 @@ class PlaywrightDriver(Driver):
                 self._check_policy()
                 self._idle()
                 return self._ok(step, actual=self.page.url)
+            if a == "wait_for_window":
+                return self._wait_for_window(step)
+            if a == "switch_window":
+                return self._switch_window(step)
+            if a == "close_window":
+                return self._close_window(step)
             if a == "wait_idle":
                 ok = self._idle(step.timeout_seconds)
                 return self._ok(step, message="Page settled" if ok else "Page kept reporting busy; continued")

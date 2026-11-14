@@ -267,8 +267,16 @@ def _clean_health(h: dict) -> dict:
 
 @router.get("/api/studio/meta")
 async def studio_meta(user: dict = Depends(get_current_user)):
+    from core.automation_studio import api_step
+    from core.automation_studio import model as _m
     from core.automation_studio.model import ACTIONS, CONDITION_KINDS, LOOP_MODES, NODE_TYPES, VALUE_KINDS
     return {"schema": SCHEMA,
+            "api": {"methods": _m.API_METHODS, "safe_methods": _m.API_SAFE_METHODS, "body_types": _m.API_BODY_TYPES,
+                    "response_sources": _m.RESPONSE_SOURCES, "response_match_modes": _m.RESPONSE_MATCH_MODES,
+                    "connection_kinds": api_step.CONNECTION_KINDS, "auth_types": api_step.AUTH_TYPES,
+                    "poll_max_seconds": _m.poll_max_seconds()},
+            "engine_actions": _m.ENGINE_ACTIONS, "window_actions": _m.WINDOW_ACTIONS,
+            "insertable_actions": normalizer.INSERTABLE_ACTIONS,
             "actions": [{"action": k, "needs_target": v[0], "takes_value": v[1], "is_assertion": v[2], "label": v[4]}
                         for k, v in ACTIONS.items()],
             "adapters": [a.public() for a in adapters.ADAPTERS.values()],
@@ -701,6 +709,186 @@ async def sign_in_check(project_id: int, env_id: int, user: dict = Depends(get_c
 
 
 # ── secrets ──────────────────────────────────────────────────────────────────
+
+# ── API connections (where an "api_request" step may call) ───────────────────
+
+class ConnIn(BaseModel):
+    name: str = Field(pattern=r"^[A-Za-z0-9_][A-Za-z0-9_ .\-]{0,63}$")
+    kind: str = "rest"
+    base_url: str
+    auth_type: str = "none"
+    username: str = Field(default="", max_length=200)
+    secret_name: str = Field(default="", max_length=64)
+    token_url: str = Field(default="", max_length=500)
+    scopes: List[str] = Field(default_factory=list, max_length=20)
+    api_key_header: str = Field(default="", max_length=80)
+    headers: Dict[str, str] = Field(default_factory=dict)
+    description: str = Field(default="", max_length=300)
+
+
+_CRED_HEADER_RE = re.compile(r"^(authorization|proxy-authorization|cookie)$", re.I)
+
+
+def _clean_conn(project_id: int, body: ConnIn) -> dict:
+    from core.automation_studio import api_step
+    if body.kind not in api_step.CONNECTION_KINDS:
+        raise HTTPException(422, f"Connection type must be one of {api_step.CONNECTION_KINDS}")
+    if body.auth_type not in api_step.AUTH_TYPES:
+        raise HTTPException(422, f"Sign-in type must be one of {api_step.AUTH_TYPES}")
+    try:
+        base = normalize_base_url(body.base_url, allow_loopback_http=_loopback_ok())
+    except PolicyError as e:
+        raise HTTPException(422, str(e))
+    _check_studio_target(base, label="API address")
+    path = urlparse(body.base_url.strip()).path.rstrip("/")
+    d = body.model_dump()
+    d["base_url"] = base.rstrip("/") + path           # keep a base path such as /fscmRestApi/resources/latest
+    if body.auth_type != "none":
+        if not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_.]{0,63}", body.secret_name or ""):
+            raise HTTPException(422, "Choose the project secret that holds this connection's password, token or key")
+        if body.secret_name not in {x["name"] for x in store.list_secrets(project_id)}:
+            raise HTTPException(422, f"Secret '{body.secret_name}' is not defined in Test Data › Secrets")
+    if body.auth_type in ("basic", "oauth_client_credentials") and not body.username.strip():
+        raise HTTPException(422, "Enter the user name (or client id) for this connection")
+    if body.auth_type == "oauth_client_credentials":
+        try:
+            tok = normalize_base_url(body.token_url, allow_loopback_http=_loopback_ok())
+        except PolicyError as e:
+            raise HTTPException(422, f"Token address: {e}")
+        _check_studio_target(tok, label="Token address")
+        d["token_url"] = tok.rstrip("/") + urlparse(body.token_url.strip()).path
+    else:
+        d["token_url"] = ""
+    if body.api_key_header and not re.fullmatch(r"[A-Za-z0-9\-]{1,80}", body.api_key_header):
+        raise HTTPException(422, "The API key header name is not valid")
+    if len(body.headers) > 20:
+        raise HTTPException(422, "At most 20 default headers")
+    for k, v in body.headers.items():
+        if not re.fullmatch(r"[A-Za-z0-9\-]{1,80}", k) or len(str(v)) > 500 or "\n" in str(v) or "\r" in str(v):
+            raise HTTPException(422, f"Default header '{k}' is not valid")
+        if _CRED_HEADER_RE.match(k):
+            raise HTTPException(422, "Do not type a credential as a default header; use the sign-in type and a project secret")
+    return d
+
+
+def _conn_env(project_id: int, env_id: int) -> dict:
+    return _need(store.get_environment(project_id, env_id), "Environment")
+
+
+@router.get(_P + "/environments/{env_id}/connections")
+async def list_connections(project_id: int, env_id: int, user: dict = Depends(get_current_user)):
+    await _project(project_id, user)
+    _conn_env(project_id, env_id)
+    return {"connections": store.list_connections(project_id, env_id)}
+
+
+@router.post(_P + "/environments/{env_id}/connections", status_code=201)
+async def create_connection(project_id: int, env_id: int, body: ConnIn, user: dict = Depends(get_current_user)):
+    await _project(project_id, user, Permission.MANAGE_AUTOMATION_ENVIRONMENTS)
+    env = _conn_env(project_id, env_id)
+    if store.connection_by_name(project_id, env_id, body.name):
+        raise HTTPException(409, f"This environment already has a connection named '{body.name}'")
+    c = store.save_connection(project_id, env_id, user["id"], _clean_conn(project_id, body))
+    _audit(AuditEvent.STUDIO_ENVIRONMENT_SAVED, user, project_id, env["id"],
+           {"api_connection": c["name"], "kind": c["kind"], "auth_type": c["auth_type"]})
+    return c
+
+
+@router.put(_P + "/environments/{env_id}/connections/{conn_id}")
+async def update_connection(project_id: int, env_id: int, conn_id: int, body: ConnIn,
+                            user: dict = Depends(get_current_user)):
+    await _project(project_id, user, Permission.MANAGE_AUTOMATION_ENVIRONMENTS)
+    env = _conn_env(project_id, env_id)
+    cur = _need(store.get_connection(project_id, conn_id), "Connection")
+    if cur["environment_id"] != env_id:
+        raise HTTPException(404, "Connection not found")
+    other = store.connection_by_name(project_id, env_id, body.name)
+    if other and other["id"] != conn_id:
+        raise HTTPException(409, f"This environment already has a connection named '{body.name}'")
+    c = store.save_connection(project_id, env_id, user["id"], _clean_conn(project_id, body), conn_id)
+    _audit(AuditEvent.STUDIO_ENVIRONMENT_SAVED, user, project_id, env["id"],
+           {"api_connection": c["name"], "kind": c["kind"], "auth_type": c["auth_type"], "updated": True})
+    return c
+
+
+@router.delete(_P + "/environments/{env_id}/connections/{conn_id}")
+async def delete_connection(project_id: int, env_id: int, conn_id: int, user: dict = Depends(get_current_user)):
+    await _project(project_id, user, Permission.MANAGE_AUTOMATION_ENVIRONMENTS)
+    cur = _need(store.get_connection(project_id, conn_id), "Connection")
+    _need(store.delete_connection(project_id, env_id, conn_id), "Connection")
+    _audit(AuditEvent.STUDIO_ENVIRONMENT_SAVED, user, project_id, env_id, {"api_connection": cur["name"], "deleted": True})
+    return {"deleted": True}
+
+
+class TryRequestIn(BaseModel):
+    method: str = "GET"
+    path: str = Field(default="", max_length=2000)
+    query: Dict[str, str] = Field(default_factory=dict)
+    headers: Dict[str, str] = Field(default_factory=dict)
+    body_type: str = "none"
+    body: Any = None
+    soap_action: str = Field(default="", max_length=300)
+    confirm_data_change: bool = False
+
+
+@router.post(_P + "/environments/{env_id}/connections/{conn_id}/try")
+async def try_connection_request(project_id: int, env_id: int, conn_id: int, body: TryRequestIn,
+                                 user: dict = Depends(get_current_user)):
+    """Send one request from the editor and show the (redacted) response, so a
+    tester can build checks from a real answer. Never PROD; a request that can
+    change data needs an explicit confirmation; ``${...}`` is not expanded here
+    (no variables exist yet), except ``${secret:NAME}``."""
+    from core.automation_studio import api_step
+    from core.automation_studio import model as _m
+    await _project(project_id, user, Permission.AUTHOR_AUTOMATION)
+    env = _conn_env(project_id, env_id)
+    conn = _need(store.get_connection(project_id, conn_id), "Connection")
+    if conn["environment_id"] != env_id:
+        raise HTTPException(404, "Connection not found")
+    if env.get("tier") == "PROD" or env.get("enabled") is False:
+        raise HTTPException(409, "Requests cannot be sent to a PROD or deactivated environment")
+    method = body.method.upper()
+    if method not in _m.API_METHODS or body.body_type not in _m.API_BODY_TYPES:
+        raise HTTPException(422, "Unknown method or body type")
+    if _m.api_mutating(method) and not body.confirm_data_change:
+        raise HTTPException(409, f"A {method} request can change data in {env['name']}. Confirm to send it once.")
+    if "://" in body.path.split("?", 1)[0]:
+        raise HTTPException(422, "Enter a path under the connection's address, not a full URL")
+    used: List[str] = []
+
+    def secret(name: str) -> Optional[str]:
+        return store.resolve_secret(project_id, name)
+
+    def expand(v: Any) -> Any:
+        if isinstance(v, str):
+            def one(m):
+                val = secret(m.group(1))
+                if val is None:
+                    raise HTTPException(422, f"Secret '{m.group(1)}' is not defined in Test Data › Secrets")
+                used.append(val)
+                return val
+            return _m.SECRET_REF_RE.sub(one, v)
+        if isinstance(v, dict):
+            return {k: expand(x) for k, x in v.items()}
+        if isinstance(v, list):
+            return [expand(x) for x in v]
+        return v
+
+    ex = api_step.ApiExecutor(lambda n: conn if n == conn["name"] else None, secret, pin_public=True)
+    try:
+        request, resp, more = await asyncio.to_thread(
+            ex.send, conn["name"], method=method, path=expand(body.path), query=expand(body.query),
+            headers=expand(body.headers), body_type=body.body_type, body=expand(body.body),
+            soap_action=body.soap_action, timeout=30.0)
+    except api_step.ApiBlocked as e:
+        raise HTTPException(409, str(e))
+    except api_step.ApiError as e:
+        raise HTTPException(502, str(e))
+    _audit(AuditEvent.STUDIO_ENVIRONMENT_SAVED, user, project_id, env_id,
+           {"api_connection": conn["name"], "test_request": method, "status": resp.status})
+    detail = api_step.redacted_detail(request, resp, used + more)
+    return {"ok": resp.status < 400, "detail": detail}
+
 
 class SecretIn(BaseModel):
     name: str = Field(pattern=r"^[A-Za-z_][A-Za-z0-9_.]{0,63}$")
@@ -1799,6 +1987,7 @@ def _ext_steps(s: dict) -> dict:
     defn, elements, warnings, n_events = _recording(s["project_id"], s)
     return {"steps": normalizer.preview(defn, elements), "warnings": warnings, "events": n_events,
             "last_seq": s["last_seq"], "edits": s.get("edits") or {}, "paused": s["paused"],
+            "connections": [c["name"] for c in store.list_connections(s["project_id"], s["environment_id"])],
             "actions": [{"action": k, "label": v[4], "needs_target": v[0], "takes_value": v[1], "is_assertion": v[2]}
                         for k, v in ACTIONS.items() if k != "sign_in"],
             "strategies": list(LOCATOR_STRATEGIES)}

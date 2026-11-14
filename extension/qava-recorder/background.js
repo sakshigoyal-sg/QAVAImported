@@ -90,6 +90,8 @@ async function flush() {
       if (e.status === 401 || e.status === 403) { await endLocally(s, e.message); return { pending: items.length, ended: true }; }
       await setState({ pending: items.length, syncError: e.message });
       clearTimeout(retryTimer); retryTimer = setTimeout(flush, 5000);
+      // the timer dies with the service worker; the alarm survives it
+      if (chrome.alarms) chrome.alarms.create('qava-flush', { delayInMinutes: 0.5 });
       return { pending: items.length, error: e.message };
     }
   })();
@@ -108,11 +110,65 @@ async function unregisterCapture() { try { await chrome.scripting.unregisterCont
 async function broadcast(tabId, msg) { try { await chrome.tabs.sendMessage(tabId, msg); } catch (e) { /* page not injected yet */ } }
 
 function hostAllowed(url, ctx) {
-  try { const h = new URL(url).hostname.toLowerCase(); return (ctx.allowed_hosts || []).some((a) => h === String(a).toLowerCase()); } catch (e) { return false; }
+  try {
+    const h = new URL(url).hostname.toLowerCase();
+    return (ctx.allowed_hosts || []).some((a) => {
+      a = String(a).toLowerCase();
+      return a.startsWith('*.') ? (h === a.slice(2) || h.endsWith(a.slice(1))) : h === a;   // same rule as the server
+    });
+  } catch (e) { return false; }
 }
+
+// ── session tabs: one recording follows every tab and popup it opens ────────
+// s.tabs maps tabId -> window alias ("main", "window_2", ...). A tab joins only
+// when a tab already in the session opened it, so unrelated browsing is never
+// recorded. Events carry the alias; QAVA turns a change of alias into a
+// "switch to window" step. Recordings made before this existed have no s.tabs.
+function sessionTabs(s) { return s.tabs ? Object.keys(s.tabs).map(Number) : (s.tabId ? [s.tabId] : []); }
+function aliasOf(s, tabId) { return s.tabs ? s.tabs[tabId] : (tabId === s.tabId ? 'main' : undefined); }
+async function broadcastAll(s, msg) { for (const id of sessionTabs(s)) await broadcast(id, msg); }
+async function enqueue(s, event) {            // only ever called inside serial()
+  const seq = await nextSeq();
+  await outboxPut(s.sessionId, seq, Object.assign({}, event, { seq }));
+  await setState({ seq, pending: ((await getState()).pending || 0) + 1, lastEvent: event.type });
+  flush();
+  return seq;
+}
+const live = (s) => ['recording', 'paused'].includes(s.status) && s.token;
+
+chrome.tabs.onCreated.addListener((tab) => serial(async () => {
+  const s = await getState();
+  if (!live(s) || !s.tabs || tab.openerTabId === undefined || !(tab.openerTabId in s.tabs)) return;
+  const n = (s.winCount || 1) + 1, alias = 'window_' + n;
+  const tabs = Object.assign({}, s.tabs, { [tab.id]: alias });
+  await setState({ tabs, winCount: n, focus: tab.id });
+  if (s.status === 'recording') await enqueue(s, { type: 'window_open', tab: alias, opener: s.tabs[tab.openerTabId], url: s.ctx.base_url, title: '' });
+}).catch(() => {}));
+
+chrome.tabs.onRemoved.addListener((tabId) => serial(async () => {
+  const s = await getState();
+  if (!live(s) || !s.tabs || !(tabId in s.tabs)) return;
+  const alias = s.tabs[tabId], tabs = Object.assign({}, s.tabs); delete tabs[tabId];
+  if (alias === 'main') {
+    // the tab the recording started in is gone: nothing more can be captured there
+    await setState({ tabs, status: 'paused', notice: 'The recorded tab was closed. Finish to save what was recorded, or disconnect.' });
+    await api(s, 'POST', '/api/studio/recorder/pause', { paused: true }).catch(() => {});
+    return;
+  }
+  await setState({ tabs, focus: s.focus === tabId ? s.tabId : s.focus });
+  if (s.status === 'recording') await enqueue(s, { type: 'window_close', tab: alias, url: s.ctx.base_url, title: '' });
+}).catch(() => {}));
+
+chrome.tabs.onActivated.addListener(({ tabId }) => serial(async () => {
+  const s = await getState();
+  if (live(s) && s.tabs && (tabId in s.tabs) && s.focus !== tabId) await setState({ focus: tabId });
+}).catch(() => {}));
+
+if (chrome.alarms) chrome.alarms.onAlarm.addListener((a) => { if (a.name === 'qava-flush') flush(); });
+
 async function endLocally(s, reason) {
   await unregisterCapture();
-  if (s.tabId) await broadcast(s.tabId, { type: 'state', recording: false });
+  await broadcastAll(s, { type: 'state', recording: false });
   if (s.sessionId) await outboxClear(s.sessionId).catch(() => {});
   await chrome.storage.session.set({ st: { status: 'ended', reason, qava: s.qava } });
   notifyPanel({ status: 'ended', reason, qava: s.qava });
@@ -147,7 +203,7 @@ async function handle(m, sender) {
       if (!granted) throw new Error('Access to the environment was not granted, so nothing can be recorded');
       await registerCapture(s.ctx);
       const tab = await chrome.tabs.get(m.tabId);
-      await setState({ status: 'recording', tabId: m.tabId });
+      await setState({ status: 'recording', tabId: m.tabId, tabs: { [m.tabId]: 'main' }, focus: m.tabId, winCount: 1, notice: '' });
       if (!hostAllowed(tab.url || '', s.ctx)) {
         await chrome.tabs.update(m.tabId, { url: s.ctx.base_url });   // the registered script captures once it loads
       } else {
@@ -158,38 +214,37 @@ async function handle(m, sender) {
     }
     case 'pause': case 'resume': {
       const paused = m.type === 'pause';
+      if (!paused && s.tabs && !sessionTabs(s).includes(s.tabId)) throw new Error('The recorded tab was closed, so recording cannot continue. Finish to save what was recorded.');
       await setState({ status: paused ? 'paused' : 'recording' });
-      if (s.tabId) await broadcast(s.tabId, { type: 'state', recording: true, paused });
+      await broadcastAll(s, { type: 'state', recording: true, paused });
       await api(s, 'POST', '/api/studio/recorder/pause', { paused }).catch(() => {});
       return { ok: true };
     }
     case 'hello': {      // from content.js on every page load
-      const rec = ['recording', 'paused'].includes(s.status) && sender.tab && sender.tab.id === s.tabId && hostAllowed(sender.url || (sender.tab && sender.tab.url) || '', s.ctx || {});
+      const rec = ['recording', 'paused'].includes(s.status) && sender.tab && aliasOf(s, sender.tab.id) !== undefined && hostAllowed(sender.url || (sender.tab && sender.tab.url) || '', s.ctx || {});
       return { recording: !!rec, paused: s.status === 'paused' };
     }
     case 'capture': {
-      if (s.status !== 'recording' || !sender.tab || sender.tab.id !== s.tabId) return { ignored: true };
+      const alias = sender.tab ? aliasOf(s, sender.tab.id) : undefined;
+      if (s.status !== 'recording' || alias === undefined) return { ignored: true };
       if (!hostAllowed(m.event.url || '', s.ctx)) return { ignored: true };
-      const seq = await nextSeq();
-      await outboxPut(s.sessionId, seq, Object.assign({}, m.event, { seq }));
-      await setState({ seq, pending: (s.pending || 0) + 1, lastEvent: m.event.type });
-      flush();
-      return { seq };
+      return { seq: await enqueue(s, Object.assign({}, m.event, { tab: alias })) };
     }
     case 'pick': {
       if (!s.tabId) throw new Error('Start recording first');
-      await chrome.tabs.sendMessage(s.tabId, { type: 'pick', kind: m.kind });
-      await chrome.tabs.update(s.tabId, { active: true });
+      const target = (s.focus && aliasOf(s, s.focus) !== undefined) ? s.focus : s.tabId;   // the session tab in use
+      await chrome.tabs.sendMessage(target, { type: 'pick', kind: m.kind });
+      await chrome.tabs.update(target, { active: true });
       return { ok: true };
     }
-    case 'cancel-pick': if (s.tabId) await broadcast(s.tabId, { type: 'cancel-pick' }); return { ok: true };
+    case 'cancel-pick': await broadcastAll(s, { type: 'cancel-pick' }); return { ok: true };
     case 'pick-refused': case 'pick-cancelled': chrome.runtime.sendMessage({ type: m.type, reason: m.reason }).catch(() => {}); return { ok: true };
     case 'sync': return flush();
     case 'steps': { await flush(); return api(await getState(), 'GET', '/api/studio/recorder/steps'); }
     case 'edits': return api(s, 'PUT', '/api/studio/recorder/edits', { edits: m.edits });
     case 'finish': {
       await setState({ status: 'stopping' });
-      if (s.tabId) await broadcast(s.tabId, { type: 'state', recording: false });
+      await broadcastAll(s, { type: 'state', recording: false });
       const f = await flush();
       if (f.pending) { await setState({ status: 'paused' }); throw new Error(`${f.pending} step(s) have not reached QAVA yet (${f.error || 'offline'}). Nothing was lost; try again when QAVA is reachable.`); }
       try {
@@ -202,7 +257,7 @@ async function handle(m, sender) {
     }
     case 'disconnect': {
       await unregisterCapture();
-      if (s.tabId) await broadcast(s.tabId, { type: 'state', recording: false });
+      await broadcastAll(s, { type: 'state', recording: false });
       if (s.sessionId) await outboxClear(s.sessionId).catch(() => {});
       await clearState();
       return { ok: true };
