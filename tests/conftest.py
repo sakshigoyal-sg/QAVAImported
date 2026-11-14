@@ -70,3 +70,25 @@ def pytest_fixture_setup(fixturedef, request):
     finally:
         if patched:
             fixturedef.func = func
+
+
+# ── OPS-013 isolation: never read or write the real daily cost counter ────────
+# CostTracker persists (utc_day, cost, tokens) through core.cost_tracker_store into the
+# SYSTEM-domain database. A test that builds a CostTracker without redirecting DB_PATH
+# would restore the live server's spend into its own assertions and write test spend
+# back into data/portal.db. Only the persistence tests themselves use the real store
+# (against their own temp DB).
+
+@pytest.fixture(autouse=True)
+def _no_real_cost_counter_persistence(request, monkeypatch):
+    if request.node.fspath.basename == "test_cost_tracker_persistence.py":
+        yield
+        return
+    try:
+        import core.cost_tracker_store as _store
+    except Exception:
+        yield
+        return
+    monkeypatch.setattr(_store, "load_today", lambda utc_day: None)
+    monkeypatch.setattr(_store, "save_today", lambda utc_day, cost_usd, tokens: None)
+    yield
