@@ -615,6 +615,39 @@ half of several PRIV items; the ones with a Legal/Shailesh dependency are unchan
 
 ---
 
+## Automation Studio: unified UI + API + multi-window model (2026-11-15)
+
+One model (`qava.flow/1`, additive), one engine, one variable scope for browser, window, API and
+wait steps. As-built record, limits and what is not verified:
+[`docs/architecture/automation-studio/20-unified-automation-as-built.md`](docs/architecture/automation-studio/20-unified-automation-as-built.md)
+(design docs 16–19 beside it, ADR-092..094). Rules to keep:
+
+- **A new step type goes in `core/automation_studio/model.py::ACTIONS`**, never in a second model.
+  Actions run by the engine itself are in `ENGINE_ACTIONS`; everything else goes to the `Driver`.
+  A definition using the additions needs `required_capability() == 2`; an older customer agent is
+  refused before the run starts.
+- **API steps run in the engine** (`api_step.ApiExecutor`), not in the browser driver, so they work
+  on the QAVA worker and the customer agent alike (`Dockerfile.agent` ships `api_step.py`). They may
+  only call their named connection (`studio_connections`, credential = a `studio_secrets` name);
+  the QAVA host pins the address with `core.url_safety`, the agent does not (same as its browser).
+- **Data-changing API calls** (any method except GET/HEAD/OPTIONS) are sent once and never retried.
+- **Secrets**: `${secret:NAME}` in any text; a value derived from a secret stays masked
+  (`engine._Tainted`); step evidence goes through `api_step.redacted_detail` into
+  `studio_run_steps.detail_json`. Never store a raw request.
+- **Windows**: `PlaywrightDriver.page` is always the current window; `main` is the first. The
+  recorder (`extension/qava-recorder`, 1.1.0) follows only tabs opened by a tab already recorded.
+- **Recorder edits** accept `inserted` steps only from `normalizer.INSERTABLE_ACTIONS`.
+- **Integrations tab**: `core/integration_dashboard.py` decides real / demo / none. Real status comes
+  only from recorded results (`verification_checks`); a fixture run is never a pass.
+  `core/integration_status.py` (the demo catalogue) is unchanged and still read elsewhere.
+- Oracle helpers `oracle_fusion.wait_for_scheduled_process` / `wait_for_integration` are built from
+  Oracle's REST documentation and are **not verified against a real pod**.
+- Tests: `tests/test_automation_studio_engine.py`, `test_automation_studio_unified.py`,
+  `test_automation_studio_unified_ui.py`, `test_automation_studio_recorder.py`,
+  `tests/test_integration_dashboard.py`.
+
+---
+
 ## Fusion Test Studio (`fusion_test_studio/`)
 
 Standalone record-and-playback test-management module, deliberately isolated from the portal:

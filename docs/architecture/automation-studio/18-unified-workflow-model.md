@@ -1,5 +1,8 @@
 # 18 — Unified workflow model: schema reference
 
+> **As built:** the field names and limits finally implemented are recorded in
+> [`20-unified-automation-as-built.md`](20-unified-automation-as-built.md). Where the two differ, that file wins.
+
 **Date:** 2026-11-15.
 
 **Branch:** `studio-unified-automation`.

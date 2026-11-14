@@ -148,3 +148,21 @@ Logic in `core/automation_studio/intelligence.py`; routes in `routes.py`. Reads 
 | `POST /runs/{id}/analysis/ai` (`RUN_AUTOMATION`) | AI hypotheses over the same evidence. Each must cite evidence ids; `dropped_uncited` counts the rest. 409 for a run that did not fail. |
 | `GET /healing` | Each suggestion has `review`: `explanation`, current vs proposed locator health, `affected_tests` (with `approved`), `change_mode`, and, once accepted, `verification` (`VERIFIED`, `NOT_VERIFIED`, `FAILED_AFTER_CHANGE` or `NOT_YET_VERIFIED`, from later runs that used the element). |
 | `POST /healing/{id}/accept` `{confirm_approved_tests}` | 409 when the object is used by approved tests and the confirmation is missing, or when there is no alternative locator. Accepting returns `verification: NOT_YET_VERIFIED`. |
+
+## Automation Studio: API connections, added steps and integrations (2026-11-15)
+
+All under `/api/studio/projects/{id}` (`core/automation_studio/routes.py`). Design and limits:
+[`automation-studio/20-unified-automation-as-built.md`](automation-studio/20-unified-automation-as-built.md).
+
+| Route | Permission | Notes |
+|---|---|---|
+| `GET /connections` | project visibility | Every API connection of the project with its environment |
+| `GET /environments/{env}/connections` | project visibility | |
+| `POST /environments/{env}/connections`, `PUT …/{conn}`, `DELETE …/{conn}` | manage environments | Address validated like an environment URL; credential is a project secret name; credential headers refused |
+| `POST /environments/{env}/connections/{conn}/try` | author | Sends one request, returns the redacted exchange. Never PROD; data-changing methods need `confirm_data_change` |
+| `GET /integrations` | project visibility | Documented integrations with latest result and linked tests |
+| `PUT /tests/{test}/integrations` | author | `{subjects: []}`; runs of the test are then recorded against them |
+| `PUT /recorder/sessions/{s}/edits` and `PUT /api/studio/recorder/edits` | unchanged | Edit document accepts `inserted` (element-free steps only) |
+
+`GET /api/copilot/projects/{id}/integration-status` now returns `source` (`project`, `demo` or `none`),
+`unverified` and `message`; see `core/integration_dashboard.py`.
