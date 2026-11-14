@@ -2718,8 +2718,15 @@ async def agent_claim(authorization: Optional[str] = Header(None)):
         store.finish_run(run["id"], "BLOCKED", "The environment was deactivated or removed after this run was queued"
                          if ver else "The test version no longer exists", {})
         return {"run": None}
-    store.touch_worker(w["id"], "BUSY", run["id"])
     defn = ver["definition"]
+    from core.automation_studio.model import ENGINE_CAPABILITY, required_capability
+    need = required_capability(defn)
+    have = int((w.get("capabilities") or {}).get("engine") or 1)
+    if need > have:
+        store.finish_run(run["id"], "BLOCKED", "This runner needs an update before it can run API, multi-window or "
+                         "'wait until' steps. Update the QAVA agent, or run on a QAVA-hosted runner.", {})
+        return {"run": None}
+    store.touch_worker(w["id"], "BUSY", run["id"])
     comps, objs = {}, {}
     todo = list(referenced_components(defn))
     while todo:
@@ -2741,7 +2748,18 @@ async def agent_claim(authorization: Optional[str] = Header(None)):
     ad = adapters.get(env["application_type"])
     login = dict(ad.login_profile)
     login.update(env.get("login_profile") or {})
-    secrets_needed = referenced_secrets(defn)
+    from core.automation_studio.model import referenced_connections
+    all_defs = [defn] + [c["definition"] for c in comps.values()]
+    conns = {}
+    for d in all_defs:
+        for cname in referenced_connections(d):
+            c = store.connection_by_name(pid, env["id"], cname)
+            if c:
+                conns[cname] = {k: c.get(k) for k in ("name", "kind", "base_url", "auth_type", "username", "secret_name",
+                                                       "token_url", "scopes", "api_key_header", "headers")}
+    # every secret the run can need: the test's, its components', and its connections' credentials
+    secrets_needed = sorted({n for d in all_defs for n in referenced_secrets(d)}
+                            | {c["secret_name"] for c in conns.values() if c.get("secret_name")})
     test = store.get_test(pid, run["test_id"]) or {}
     payload = {"id": run["id"], "browser": run["browser"], "definition": defn, "components": comps, "objects": objs,
                "test": {"id": run["test_id"], "test_key": test.get("test_key"), "name": test.get("name"),
@@ -2753,7 +2771,7 @@ async def agent_claim(authorization: Optional[str] = Header(None)):
                                "application_type": env["application_type"], "idle_script": ad.idle_script,
                                "login_profile": login, "username": env.get("credential_username", ""),
                                "credential_mode": env["credential_mode"]},
-               "secrets_needed": secrets_needed}
+               "connections": conns, "secrets_needed": secrets_needed}
     if env["credential_mode"] == "stored":
         # Only when the environment owner chose to store the credential in QAVA.
         payload["environment"]["password"] = store.environment_password(pid, env["id"])

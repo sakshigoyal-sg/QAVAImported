@@ -131,7 +131,8 @@ class Agent:
         raise ConnectionError(f"QAVA could not be reached ({type(last).__name__})")
 
     def heartbeat(self, status: str = "IDLE") -> dict:
-        caps = {"version": AGENT_VERSION, "hostname": socket.gethostname(), "platform": platform.platform(),
+        from core.automation_studio.model import ENGINE_CAPABILITY
+        caps = {"version": AGENT_VERSION, "engine": ENGINE_CAPABILITY, "hostname": socket.gethostname(), "platform": platform.platform(),
                 "python": platform.python_version(), "browsers": self._browsers(), "concurrency": 1}
         if self.health is not None:
             caps["health"] = self.health
@@ -268,7 +269,12 @@ class Agent:
         comps = {int(k): v for k, v in (run.get("components") or {}).items()}
         objs = {int(k): v for k, v in (run.get("objects") or {}).items()}
         ds = run.get("dataset")
+        from core.automation_studio.api_step import ApiExecutor
+        conns = run.get("connections") or {}
+        # The agent runs inside the customer's network: no public-address pinning, same as its browser.
+        api = ApiExecutor(lambda name: conns.get(name), lambda name: self._secret(run, name), pin_public=False)
         ctx = EngineContext(
+            api=api,
             project_id=0, application=(run.get("definition") or {}).get("application", ""),
             resolve_component=lambda cid, ver: comps.get(int(cid)),
             resolve_object=lambda oid: objs.get(int(oid)),

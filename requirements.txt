@@ -127,3 +127,4 @@ transformers==5.22.2
 # no pytest-asyncio dependency anywhere in tests/ (see conftest.py's docstring).
 pytest==9.0.3              # py3.10+; CVE-2025-71176
 anyio==4.14.2              # py3.10+; CVE-2026-63374/64847
+defusedxml==0.7.1        # Automation Studio API steps: safe parsing of untrusted XML/SOAP responses (ADR-094)

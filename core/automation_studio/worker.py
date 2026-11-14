@@ -83,7 +83,12 @@ def build_engine_context(run: dict, record: Callable[[dict], None], cancelled: C
         ver = store.get_version(pid, cid, v)
         return {"name": t["name"], "version": v, "definition": ver["definition"]} if ver else None
 
+    from core.automation_studio.api_step import ApiExecutor
+    env_id = run.get("environment_id")
+    api = ApiExecutor(lambda name: store.connection_by_name(pid, env_id, name) if env_id else None,
+                      lambda name: store.resolve_secret(pid, name), pin_public=True)
     return EngineContext(
+        api=api,
         project_id=pid, application=definition_app, resolve_component=resolve_component,
         resolve_object=lambda oid: store.get_object(pid, oid),
         resolve_secret=lambda name: store.resolve_secret(pid, name),
