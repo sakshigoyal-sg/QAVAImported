@@ -131,7 +131,7 @@ def normalize(events: List[dict], application: str, base_url: str = "") -> Tuple
             fresh.discard(win_of(ev))      # the page the application opened the window with
             i += 1
             continue
-        if t in ("navigate", "input", "change", "check", "click", "key", "assert"):
+        if t in ("navigate", "input", "change", "check", "click", "key", "assert", "dblclick", "upload"):
             fresh.discard(win_of(ev))
             switch_to(ev)
         if t == "navigate":
@@ -177,6 +177,20 @@ def normalize(events: List[dict], application: str, base_url: str = "") -> Tuple
         elif t == "check":
             nodes.append({"id": _rid(ev), "type": "step", "action": "check" if ev.get("value") in (True, "true", "on") else "uncheck",
                           "_el": el_index(ev)})
+        elif t == "dblclick":
+            # the browser sends two clicks before a double-click: they are that same gesture, not extra steps
+            while nodes and nodes[-1].get("action") == "click" and "_el" in nodes[-1] and \
+                    elements[nodes[-1]["_el"]].get("name") == _el_name(el) and \
+                    not any(n.get("action") == "double_click" for n in nodes[-1:]):
+                nodes.pop()
+            nodes.append({"id": _rid(ev), "type": "step", "action": "double_click", "_el": el_index(ev),
+                          "mutating": infer_mutating("double_click", _el_name(el))})
+        elif t == "upload":
+            fname = str(ev.get("value") or "").split(",")[0].strip()
+            nodes.append({"id": _rid(ev), "type": "step", "action": "upload_file", "_el": el_index(ev),
+                          "value": {"kind": "literal", "value": fname}})
+            warnings.append(f"A file upload was recorded ('{fname or 'no file name'}'). Only the file name is kept: add the "
+                            "file to this project's upload files before running, or the step cannot find it.")
         elif t == "click":
             name = _el_name(el)
             nodes.append({"id": _rid(ev), "type": "step", "action": "click", "_el": el_index(ev),

@@ -1741,6 +1741,7 @@ function fbCand(path, i, op) {
 function fbInspector() {
   const e = st.ed;
   if (!e.sel) {
+    setTimeout(fbIntegrationsLoad, 0);
     // Test overview: what this flow uses, computed from the definition itself
     const s = fbStats(); const comps = new Set(), objs = new Set(), sets = new Set(), secrets = new Set(), varsSet = new Set(), varsUsed = new Set(); let blocks = 0, todos = 0;
     const scanV = (v) => { if (!v || typeof v !== 'object') return; if (v.kind === 'secret' && v.name) secrets.add(v.name); if (v.kind === 'variable' && v.name) varsUsed.add(v.name); };
@@ -1769,6 +1770,7 @@ function fbInspector() {
       ${li('Variables', varsSet.size || varsUsed.size ? [...new Set([...varsSet, ...varsUsed])].map(esc).join(', ') : '—')}</ul>
     <h5>Parameters</h5>${params.length ? `<ul class="fb2-summary">${params.map((p) => li(p.label || p.name, p.sensitive ? 'sensitive' : esc(p.default || '—'))).join('')}</ul>` : '<div class="st-muted">None. Parameters make a test or component reusable with different data.</div>'}
     ${e.ro ? '' : '<div class="st-row" style="margin-top:8px"><button class="st-btn sm" onclick="fbParams()">Edit parameters</button><button class="st-btn sm ghost" onclick="fbMore(\'parameterise\')">Turn typed values into test data</button></div>'}
+    <h5>Integrations this test verifies</h5><div id="fb-integrations" class="st-muted">Loading…</div>
     <h5>In suites</h5>${(e.test.suites || []).length ? `<ul class="fb2-summary">${e.test.suites.map((x) => `<li><span><a href="#" onclick="stGo('suites');return false">${esc(x.name)}</a></span><span></span></li>`).join('')}</ul>` : '<div class="st-muted">Not in any suite yet.</div>'}
     <h5>Recent runs</h5>${(e.test.recent_runs || []).length ? `<ul class="fb2-summary" id="fb-recent-runs">${e.test.recent_runs.slice(0, 6).map((x) => `<li><span><a href="#" onclick="stGo('runs', ${x.id});return false">#${x.id}</a> <span class="st-muted">v${x.test_version} · ${esc(x.environment_name || '')}</span></span><span>${stChip(x.status)}</span></li>`).join('')}</ul>
       <a href="#" class="st-muted" onclick="fbMore('history');return false">All runs of this test</a>` : '<div class="st-muted">Never run. Use ▶ Run to execute it on a runner.</div>'}
@@ -2851,4 +2853,30 @@ async function stRecAddStepSave(kind, editId) {
     await stJson(`${_stBase()}/recorder/sessions/${v.id}/edits`, { method: 'PUT', json: { edits: { order, removed: v.edits.removed || [], overrides: v.edits.overrides || {}, inserted } } });
     stCloseModal(); stMsg(editId ? 'Step updated' : 'Step added', 'ok'); if (st.recDraw) await st.recDraw();
   } catch (e) { stModalError(e.message); }
+}
+
+
+// ── Integrations a test verifies (feeds the project Integrations tab) ───────
+async function fbIntegrationsLoad() {
+  const box = _stEl('fb-integrations'); const e = st.ed; if (!box || !e) return;
+  let d;
+  try { d = await stJson(`${_stBase()}/integrations`); } catch (err) { box.textContent = 'Could not load integrations.'; return; }
+  e.integrations = d.integrations; e.integrationLinks = d.links.filter((l) => l.test_id === e.test.id).map((l) => l.subject);
+  if (!_stEl('fb-integrations')) return;
+  if (!d.integrations.length) { box.innerHTML = 'This project has no documented integrations yet. They come from the design documents uploaded in Config Studio.'; return; }
+  const mine = d.integrations.filter((i) => e.integrationLinks.includes(i.subject));
+  box.innerHTML = `${mine.length ? `<ul class="fb2-summary">${mine.map((i) => `<li><span>${esc(i.name)} <span class="st-muted">${esc(i.source_module)} → ${esc(i.target_module)}</span></span><span>${stChip(i.status === 'pass' ? 'PASSED' : i.status === 'fail' ? 'FAILED' : 'NOT_VERIFIED')}</span></li>`).join('')}</ul>` : '<div class="st-muted">None. Link this test to an integration and each run becomes that integration’s latest result on the project Integrations tab.</div>'}
+    ${e.ro && !stCan('author_automation') ? '' : '<div class="st-row" style="margin-top:6px"><button class="st-btn sm" onclick="fbIntegrationsEdit()">Choose integrations</button></div>'}`;
+}
+function fbIntegrationsEdit() {
+  const e = st.ed; if (!e || !e.integrations) return;
+  stModal(`<h3>Integrations this test verifies</h3><p class="st-sub">When this test finishes on a real environment, its result is recorded against each integration chosen here. A fixture environment never counts as evidence.</p>
+    <div class="st-api-leaves">${e.integrations.map((i, k) => `<label class="st-api-leaf" style="grid-template-columns:auto 1fr auto;cursor:pointer"><input type="checkbox" data-ig="${k}" ${e.integrationLinks.includes(i.subject) ? 'checked' : ''}><span><b>${esc(i.name)}</b><div class="st-muted">${esc(i.source_module)} → ${esc(i.target_module)}${i.description ? ' · ' + esc(i.description) : ''}</div></span><span>${stChip(i.status === 'pass' ? 'PASSED' : i.status === 'fail' ? 'FAILED' : 'NOT_VERIFIED')}</span></label>`).join('')}</div>
+    <div class="st-row" style="margin-top:14px"><span class="st-spacer" style="flex:1"></span><button class="st-btn ghost" onclick="stCloseModal()">Cancel</button><button class="st-btn dark" onclick="fbIntegrationsSave()">Save</button></div>`);
+}
+async function fbIntegrationsSave() {
+  const e = st.ed;
+  const subjects = [...document.querySelectorAll('#st-modal [data-ig]')].filter((x) => x.checked).map((x) => e.integrations[Number(x.dataset.ig)].subject);
+  try { await stJson(`${_stBase()}/tests/${e.test.id}/integrations`, { method: 'PUT', json: { subjects } }); stCloseModal(); stMsg('Integrations saved', 'ok'); fbIntegrationsLoad(); }
+  catch (err) { stModalError(err.message); }
 }

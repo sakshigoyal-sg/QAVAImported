@@ -820,6 +820,39 @@ async def delete_connection(project_id: int, env_id: int, conn_id: int, user: di
     return {"deleted": True}
 
 
+# ── integrations a test verifies (feeds the project Integrations tab) ────────
+
+class IntegrationLinksIn(BaseModel):
+    subjects: List[str] = Field(default_factory=list, max_length=50)
+
+
+@router.get(_P + "/integrations")
+async def list_integrations(project_id: int, user: dict = Depends(get_current_user)):
+    """The integrations documented for this project (from its design documents),
+    each with its latest result and the tests linked to it."""
+    await _project(project_id, user)
+    from core.integration_dashboard import real_rows
+    rows = await asyncio.to_thread(real_rows, project_id)
+    return {"integrations": rows, "links": store.list_integration_links(project_id)}
+
+
+@router.put(_P + "/tests/{test_id}/integrations")
+async def set_test_integrations(project_id: int, test_id: int, body: IntegrationLinksIn,
+                                user: dict = Depends(get_current_user)):
+    """Say which documented integrations this test verifies. From then on every
+    finished run of the test is recorded as that integration's latest result."""
+    await _project(project_id, user, Permission.AUTHOR_AUTOMATION)
+    _need(store.get_test(project_id, test_id), "Test")
+    from core.integration_dashboard import real_rows
+    known = {r["subject"] for r in await asyncio.to_thread(real_rows, project_id)}
+    unknown = [s for s in body.subjects if s not in known]
+    if unknown:
+        raise HTTPException(422, f"Not an integration of this project: {unknown[0][:120]}")
+    links = store.set_integration_links(project_id, test_id, user["id"], body.subjects)
+    _audit(AuditEvent.STUDIO_TEST_STATE, user, project_id, test_id, {"integrations_linked": len(links)})
+    return {"links": links}
+
+
 @router.get(_P + "/connections")
 async def list_project_connections(project_id: int, user: dict = Depends(get_current_user)):
     """Every API connection of the project, with its environment, for the step editor."""
@@ -3050,6 +3083,12 @@ async def agent_finish(run_id: int, body: Dict[str, Any], authorization: Optiona
     store.finish_run(run_id, status, str(body.get("reason") or "")[:500], body.get("summary") or {},
                      str(service.evidence_dir(run["project_id"], run_id)))
     store.set_run_rca(run["project_id"], run_id, agents.failure_rca(store.get_run(run["project_id"], run_id), steps))
+    from core.automation_studio.worker import record_integration_result
+    _t = store.get_test(run["project_id"], run["test_id"]) if run.get("test_id") else None
+    if _t:
+        record_integration_result(run["project_id"], _t, run_id,
+                                  store.get_environment(run["project_id"], run["environment_id"])
+                                  if run.get("environment_id") else None)
     store.touch_worker(w["id"], "IDLE")
     return {"status": status}
 

@@ -96,6 +96,18 @@ CREATE TABLE IF NOT EXISTS studio_connections (
 );
 CREATE INDEX IF NOT EXISTS idx_sconn_env ON studio_connections(project_id, environment_id);
 
+-- Which documented integrations (core.integration_readiness subjects) a test verifies.
+CREATE TABLE IF NOT EXISTS studio_integration_links (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    project_id INTEGER NOT NULL,
+    test_id INTEGER NOT NULL,
+    subject TEXT NOT NULL,
+    created_by INTEGER NOT NULL,
+    created_at REAL NOT NULL,
+    UNIQUE(project_id, test_id, subject)
+);
+CREATE INDEX IF NOT EXISTS idx_sil_project ON studio_integration_links(project_id, subject);
+
 CREATE TABLE IF NOT EXISTS studio_tests (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     project_id INTEGER NOT NULL,
@@ -728,6 +740,25 @@ def environment_password(project_id: int, env_id: int) -> str:
         r = c.execute("SELECT credential_secret_enc FROM studio_environments WHERE project_id=? AND id=? AND active=1",
                       (project_id, env_id)).fetchone()
     return _dec(r[0]) if r and r[0] else ""
+
+
+# ── Integration links (a test verifies a documented integration) ─────────────
+
+def list_integration_links(project_id: int, test_id: Optional[int] = None) -> List[dict]:
+    if test_id is None:
+        return _select("SELECT * FROM studio_integration_links WHERE project_id=? ORDER BY id", (project_id,))
+    return _select("SELECT * FROM studio_integration_links WHERE project_id=? AND test_id=? ORDER BY id",
+                   (project_id, test_id))
+
+
+def set_integration_links(project_id: int, test_id: int, user_id: int, subjects: List[str]) -> List[dict]:
+    now = time.time()
+    with _conn() as c:
+        c.execute("DELETE FROM studio_integration_links WHERE project_id=? AND test_id=?", (project_id, test_id))
+        for s in dict.fromkeys(subjects):
+            c.execute("INSERT INTO studio_integration_links (project_id, test_id, subject, created_by, created_at) "
+                      "VALUES (?,?,?,?,?)", (project_id, test_id, s, user_id, now))
+    return list_integration_links(project_id, test_id)
 
 
 # ── API connections ──────────────────────────────────────────────────────────

@@ -306,3 +306,12 @@ def test_missing_window_fails_with_a_clear_reason(pages, tmp_path, monkeypatch):
         _step("n1", "navigate", value=_lit("/windows.html")),
         _step("n2", "switch_window", value=_lit("nope"))], tmp_path)
     assert v.status == "FAILED" and "no window named 'nope'" in recs[1]["message"]
+
+
+def test_double_click_and_file_upload_are_recorded_as_steps():
+    row = _el("Invoice 1001", "td")
+    events = [_ev(1, "navigate"), _ev(2, "click", element=row), _ev(3, "click", element=row), _ev(4, "dblclick", element=row),
+              _ev(5, "upload", element=_el("Attachment", "input"), value="invoice.pdf")]
+    d, _, warnings = normalizer.normalize(events, "generic_web", "https://app.example.test")
+    assert [n["action"] for n in d["nodes"]] == ["navigate", "double_click", "upload_file"]
+    assert d["nodes"][2]["value"]["value"] == "invoice.pdf" and any("file upload" in w for w in warnings)

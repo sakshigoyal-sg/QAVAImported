@@ -128,6 +128,8 @@
     const el = target(e); if (!el.matches || own(el)) return;
     if (el.tagName === 'SELECT') { const o = el.selectedOptions && el.selectedOptions[0]; send('change', el, { value: o ? norm(o.textContent) : el.value }); }
     else if (el.matches('input[type=checkbox],input[type=radio]')) send('check', el, { value: el.checked });
+    // a chosen file: only its name is recorded, never its content or its path on this computer
+    else if (el.matches('input[type=file]')) send('upload', el, { value: [...(el.files || [])].map((f) => f.name).join(', ') });
     else if (el.matches(TEXTLIKE)) flushInput(el);
   }, true);
   document.addEventListener('click', (e) => {
@@ -138,6 +140,13 @@
     if (el.matches('input[type=checkbox],input[type=radio]')) return; // captured by change
     for (const el2 of pending.keys()) flushInput(el2);           // typing before a click belongs before it
     send('click', el);
+  }, true);
+  document.addEventListener('dblclick', (e) => {
+    if (state.picking) return;
+    const t0 = target(e); if (own(t0)) return;
+    const el = (t0.closest && t0.closest('a,button,summary,[role=button],[role=link],[role=option],[role=tab],[role=menuitem],[role=gridcell],[role=row],tr,td,[onclick],[ondblclick]')) || t0;
+    if (el.matches('select,input,textarea')) return;
+    send('dblclick', el);
   }, true);
   document.addEventListener('keydown', (e) => {
     if (state.picking && e.key === 'Escape') { stopPick(true); return; }

@@ -189,9 +189,25 @@ def execute_run(run: dict, worker_id: str, driver_factory=None) -> str:
         store.set_run_rca(pid, rid, agents.failure_rca(store.get_run(pid, rid), steps))
     except Exception:
         logger.exception("RCA failed for run %s", rid)
+    record_integration_result(pid, test, rid, env)
     _audit("STUDIO_RUN_FINISHED", run, {"status": status})
     log(f"Finished: {status}. {reason}")
     return status
+
+
+def record_integration_result(pid: int, test: dict, rid: int, env: Optional[dict]) -> None:
+    """A finished run of a test linked to documented integrations becomes their
+    latest end-to-end result (the project Integrations tab reads it). Shared by
+    QAVA runners and the customer-agent API. Best-effort: never fails a run."""
+    try:
+        from core.integration_dashboard import record_studio_run
+        final = store.get_run(pid, rid)
+        if final and final.get("kind", "test") == "test":
+            n = record_studio_run(pid, test["id"], final, test.get("test_key", ""), env)
+            if n:
+                store.add_run_log(rid, pid, f"Recorded this result against {n} linked integration{'s' if n != 1 else ''}")
+    except Exception:
+        logger.exception("could not record the integration result of run %s", rid)
 
 
 def on_step_recorded(pid: int, test_id: int, rid: int, rec: dict) -> None:

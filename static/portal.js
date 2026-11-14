@@ -11291,21 +11291,28 @@ async function igLoad() {
     _igOpenDetail = null;
     window._igProjectId = projectId;
 
+    // source: 'project' = this project's own integration records, with real test
+    // results; 'demo' = the demo catalogue (demo accounts only); 'none' = nothing recorded.
+    window._igSource = data.source || 'demo';
+    const real = window._igSource === 'project';
     const bar = document.getElementById('ig-stats-bar');
     if (bar) {
       bar.innerHTML = [
         { val: data.total,   lbl: 'Integrations', color: '#2563eb', filter: 'all' },
-        { val: data.passing, lbl: 'Connected',     color: '#16a34a', filter: 'pass' },
-        { val: data.failing, lbl: 'Fail',          color: '#dc2626', filter: 'fail' },
-      ].map(s => `<div class="stat-card" style="cursor:pointer" onclick="igSetStatusFilter(${jsArg(s.filter)})">
+        { val: data.passing, lbl: real ? 'Verified' : 'Connected', color: '#16a34a', filter: 'pass' },
+        { val: data.failing, lbl: real ? 'Failed' : 'Fail',        color: '#dc2626', filter: 'fail' },
+      ].concat(real ? [{ val: data.unverified || 0, lbl: 'Not verified', color: '#b45309', filter: 'unverified' }] : []).map(s => `<div class="stat-card" style="cursor:pointer" onclick="igSetStatusFilter(${jsArg(s.filter)})">
           <div class="stat-value" style="color:${s.color}">${s.val}</div>
           <div class="stat-label">${_esc(s.lbl)}</div>
         </div>`).join('');
     }
     const noteEl = document.getElementById('ig-note');
     if (noteEl) {
-      noteEl.textContent = `${data.passing} of ${data.total} integrations connected.` +
-        (data.failing ? ` ${data.failing} need attention — see details below.` : '');
+      noteEl.textContent = window._igSource === 'none' ? (data.message || 'No integrations are recorded for this project yet.')
+        : real ? `${data.passing} of ${data.total} integrations verified by an end-to-end result.` +
+            (data.failing ? ` ${data.failing} failed.` : '') + (data.unverified ? ` ${data.unverified} have no result yet: link an Automation Studio test to them, or record a result in Config Studio.` : '')
+        : `${data.passing} of ${data.total} integrations connected.` +
+            (data.failing ? ` ${data.failing} need attention — see details below.` : '');
     }
     igApplyFilter();
   } catch (e) {
@@ -11350,8 +11357,9 @@ function igApplyFilter() {
                           (i.source_module || '').toLowerCase().includes(q) ||
                           (i.target_module || '').toLowerCase().includes(q))
     : _igAll;
-  if (_igStatusFilter === 'pass') rows = rows.filter(i => i.status !== 'fail');
+  if (_igStatusFilter === 'pass') rows = rows.filter(i => i.status === 'pass');
   else if (_igStatusFilter === 'fail') rows = rows.filter(i => i.status === 'fail');
+  else if (_igStatusFilter === 'unverified') rows = rows.filter(i => i.status === 'unverified');
 
   const countEl = document.getElementById('ig-count');
   if (countEl) countEl.textContent = `${rows.length} of ${_igAll.length} integrations`;
@@ -11359,13 +11367,26 @@ function igApplyFilter() {
   const tbody = document.getElementById('ig-tbody');
   if (!tbody) return;
   if (!rows.length) {
-    tbody.innerHTML = '<tr><td colspan="6" style="padding:10px;color:var(--ib-text-2)">No integrations match.</td></tr>';
+    tbody.innerHTML = `<tr><td colspan="6" style="padding:10px;color:var(--ib-text-2)">${window._igSource === 'none' ? 'No integrations are recorded for this project yet.' : 'No integrations match.'}</td></tr>`;
     return;
   }
+  const real = window._igSource === 'project';
+  // A real row says where its status came from; a demo row never claims evidence.
+  const evidence = (i) => {
+    if (!real) return '—';
+    const when = i.last_checked_at ? new Date(i.last_checked_at * 1000).toLocaleString() : '';
+    const tests = (i.linked_tests || []).map(t => _esc(t.test_key || t.name)).join(', ');
+    const parts = [];
+    if (i.evidence_kind) parts.push(`${_esc(i.evidence_kind)}${when ? ' · ' + _esc(when) : ''}`);
+    parts.push(tests ? `Tests: ${tests}` : 'No automated test linked');
+    return `<span style="font-size:12px;color:var(--ib-text-2)">${parts.join('<br>')}</span>`;
+  };
   tbody.innerHTML = rows.map(i => {
     const statusBadge = i.status === 'fail'
-      ? '<span class="badge" style="background:#fee2e2;color:#991b1b;font-weight:600">&#10007; Fail</span>'
-      : '<span class="badge" style="background:#dcfce7;color:#166534;font-weight:600">&#10003; Connected</span>';
+      ? `<span class="badge" style="background:#fee2e2;color:#991b1b;font-weight:600">&#10007; ${real ? 'Failed' : 'Fail'}</span>`
+      : i.status === 'unverified'
+        ? '<span class="badge" style="background:#fef3c7;color:#92400e;font-weight:600">Not verified</span>'
+        : `<span class="badge" style="background:#dcfce7;color:#166534;font-weight:600">&#10003; ${real ? 'Verified' : 'Connected'}</span>`;
 
     if (i.status !== 'fail') {
       return `<tr>
@@ -11374,7 +11395,7 @@ function igApplyFilter() {
         <td>${_esc(i.target_module || '—')}</td>
         <td style="text-transform:capitalize">${_esc(i.direction || '')}</td>
         <td>${statusBadge}</td>
-        <td>—</td>
+        <td>${evidence(i)}</td>
       </tr>`;
     }
 
