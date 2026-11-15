@@ -24,6 +24,8 @@ _BASE = {
     "role":        (0.94, 0.90, 0.98),
     "label":       (0.91, 0.86, 0.97),
     "landmark":    (0.87, 0.88, 0.80),
+    "within":      (0.84, 0.88, 0.75),     # a stable container (test id / id) around a role locator
+    "nth":         (0.55, 0.95, 0.60),     # "the Nth of exactly N": unique, but breaks when the count changes
     "row_cell":    (0.80, 0.85, 0.65),
     "placeholder": (0.70, 0.72, 0.88),
     "text":        (0.55, 0.55, 0.90),
@@ -73,7 +75,7 @@ def build_candidates(role: str, name: str, label: str, attributes: Dict[str, str
                      row_context: Optional[dict] = None,
                      preferred_attributes: Iterable[str] = (),
                      excluded_attributes: Iterable[str] = (),
-                     ancestors: Optional[List[dict]] = None) -> List[dict]:
+                     ancestors: Optional[List[dict]] = None, peers: Optional[dict] = None) -> List[dict]:
     """Ordered candidate list from a captured element description."""
     excluded = set(excluded_attributes)
     out: List[dict] = []
@@ -108,6 +110,15 @@ def build_candidates(role: str, name: str, label: str, attributes: Dict[str, str
     if landmark and role and name:
         scope = landmark["role"] + (f":{_anchor_name(landmark)}" if _anchor_name(landmark) else "")
         out.append({"strategy": "landmark", "value": f"{scope}::{role}:{name}"})
+    # A container with a stable test id around the element (the recorder sends it with each ancestor).
+    boxed = next((a for a in (ancestors or []) if a.get("test_attr") and a.get("test_value")
+                  and re.fullmatch(r"[\w:. -]{1,80}", str(a["test_value"]))), None)
+    if boxed and role and name:
+        out.append({"strategy": "within", "value": f"[{boxed['test_attr']}=\"{boxed['test_value']}\"]::{role}:{name}"})
+    # Where it sits among identical repeats: unique, but only while the page has exactly this many.
+    if peers and role and name and isinstance(peers.get("index"), int) and isinstance(peers.get("total"), int) \
+            and 0 <= peers["index"] < peers["total"] <= 30:
+        out.append({"strategy": "nth", "value": f"{role}:{name}::{peers['index']}/{peers['total']}"})
     if name and len(name) <= 80:
         out.append({"strategy": "text", "value": name})
     seen, ranked = set(), []
@@ -139,6 +150,9 @@ def fragility(candidates: List[dict]) -> dict:
         reasons.append("relies on visible text or page structure, which change between releases")
     if any(c.get("strategy") in ("css", "xpath") for c in candidates):
         reasons.append("contains a structural selector")
+    if any(c.get("strategy") == "nth" for c in candidates):
+        reasons.append("one way to find this element is its position among repeated elements, which changes "
+                       "when the page adds or removes one")
     for c in candidates:
         v = str(c.get("value", ""))
         if c.get("strategy") == "attribute" and v.startswith("id=") and is_dynamic_id(v[3:]):

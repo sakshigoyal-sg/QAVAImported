@@ -114,7 +114,8 @@ LOOP_MODES = ("times", "rows", "while_visible", "until")
 CONDITION_KINDS = ("variable_equals", "variable_not_empty", "element_visible", "element_absent",
                    "variable_matches", "variable_in", "response_status_is")
 VALUE_KINDS = ("literal", "variable", "secret", "generated")
-LOCATOR_STRATEGIES = ("test_id", "role", "label", "attribute", "text", "row_cell", "landmark", "css", "xpath", "placeholder")
+LOCATOR_STRATEGIES = ("test_id", "role", "label", "attribute", "text", "row_cell", "landmark", "within", "nth", "css", "xpath",
+                      "placeholder")
 MAX_LOOP_ITERATIONS = 200
 MAX_NESTING = 12
 

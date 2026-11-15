@@ -81,11 +81,12 @@
       const tag = p.tagName.toLowerCase();
       const r = p.getAttribute('role') || IMPLICIT_LANDMARK_ROLE[tag] || '';
       const h = p.querySelector(':scope > h1,:scope > h2,:scope > h3,:scope > legend');
-      if (r || h || /^(SECTION|FORM|FIELDSET|DIALOG|TABLE)$/.test(p.tagName)) {
+      const tattr = ['data-testid', 'data-test-id', 'data-automation-id'].find((a) => p.getAttribute(a));
+      if (r || h || tattr || /^(SECTION|FORM|FIELDSET|DIALOG|TABLE)$/.test(p.tagName)) {
         // A row or list item is named by its own text (what its accessible name is made of), so it can anchor a locator.
         const rowish = /^(row|listitem|article)$/.test(r);
         const name = h ? norm(h.textContent).slice(0, 60) : (norm(p.getAttribute('aria-label') || '') || (rowish ? norm(p.textContent).slice(0, 160) : ''));
-        out.push({ tag, role: r, name });
+        out.push({ tag, role: r, name, test_attr: tattr || '', test_value: tattr ? String(p.getAttribute(tattr)).slice(0, 80) : '' });
       }
       p = p.parentElement;
     }
@@ -99,9 +100,17 @@
     } catch (e) { return ''; }
     return parts.join('/');
   }
+  function peers(el) {
+    try {
+      const text = norm(el.innerText || el.textContent); if (!text) return null;
+      const all = Array.from(document.querySelectorAll(el.tagName.toLowerCase()))
+        .filter((x) => norm(x.innerText || x.textContent) === text && x.getClientRects().length);
+      return all.length > 1 && all.length <= 30 ? { index: all.indexOf(el), total: all.length } : null;
+    } catch (e) { return null; }
+  }
   function describe(el) {
     return { tag: el.tagName.toLowerCase(), role: roleOf(el), name: nameOf(el), label: labelOf(el), type: (el.getAttribute('type') || '').toLowerCase(),
-      text: norm(el.innerText || el.textContent).slice(0, 120), attributes: attrsOf(el), row_context: rowContext(el), ancestors: ancestors(el),
+      text: norm(el.innerText || el.textContent).slice(0, 120), attributes: attrsOf(el), row_context: rowContext(el), ancestors: ancestors(el), peers: peers(el),
       sensitive: isSensitive(el) };
   }
   const target = (e) => (e.composedPath && e.composedPath()[0]) || e.target;

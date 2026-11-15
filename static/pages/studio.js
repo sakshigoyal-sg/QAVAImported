@@ -1701,7 +1701,7 @@ function fbInspTarget(label, path, tgt) {
     html += `<div class="st-field"><select onchange="fbSet(${jsArg(path + '.object_id')}, Number(this.value));fbRender()">${objs.map((x) => `<option value="${x.id}" ${x.id === tgt.object_id ? 'selected' : ''}>${esc(x.page ? x.page + ' › ' : '')}${esc(x.name)}</option>`).join('')}</select>
       ${o ? `<div class="st-help">${stChip(o.fragility.level)} ${o.candidates.length} locator${o.candidates.length === 1 ? '' : 's'} · v${o.version} · used by ${o.used_by.length}</div>` : ''}</div>`;
   } else {
-    const strategies = [['role', 'Role:name'], ['label', 'Field label'], ['test_id', 'Test id'], ['attribute', 'Attribute k=v'], ['placeholder', 'Placeholder'], ['text', 'Visible text'], ['row_cell', 'Row cell'], ['landmark', 'Landmark-scoped role'], ['css', 'CSS'], ['xpath', 'XPath']];
+    const strategies = [['role', 'Role:name'], ['label', 'Field label'], ['test_id', 'Test id'], ['attribute', 'Attribute k=v'], ['placeholder', 'Placeholder'], ['text', 'Visible text'], ['row_cell', 'Row cell'], ['landmark', 'Landmark-scoped role'], ['within', 'Inside a test id or id'], ['nth', 'Position among repeats'], ['css', 'CSS'], ['xpath', 'XPath']];
     (tgt.candidates || []).forEach((c, i) => {
       html += `<div class="fb2-cand"><select onchange="fbSet(${jsArg(path + '.candidates.' + i + '.strategy')}, this.value)">${strategies.map(([k, l]) => `<option value="${k}" ${c.strategy === k ? 'selected' : ''}>${l}</option>`).join('')}</select>
         <input type="text" id="fbc-${i}" value="${esc(c.value)}" oninput="fbSet(${jsArg(path + '.candidates.' + i + '.value')}, this.value)"><button class="st-btn sm ghost" onclick="fbCand(${jsArg(path)}, ${i}, 'del')" aria-label="Remove locator">✕</button></div>`;
@@ -1980,8 +1980,8 @@ function stHealingRow(p) {
     return `<div class="st-rec-item" data-heal="${p.id}"><div class="st-row" style="justify-content:space-between"><b>Pick the element the test means</b>
       <span class="st-muted">${esc(p.object_name || p.test_key || '')} · run #${p.run_id}</span></div>
       <p style="font-size:13px;margin:6px 0">The recorded locator matched several elements, so QAVA did not choose one. Pick the element; it is saved as a new version, and it counts as repaired only after a later run passes.</p>
-      ${ev.screenshot ? `<img data-ev="${p.run_id}|${esc(ev.screenshot)}" alt="Page with the matching elements numbered" style="max-width:100%;border-radius:8px;border:1px solid #e5e7eb;margin:4px 0">` : ''}
-      ${stCan('author_automation') ? `<div class="st-row" style="flex-wrap:wrap;gap:6px;margin-top:8px">${opts.map((o, i) => `<button class="st-btn sm ${i === 0 ? 'primary' : 'ghost'}" onclick="stHeal(${p.id},'accept',${i})">${o.index}. ${esc(o.label || 'Element')} <span class="st-muted">in ${esc(o.anchor || '')}</span></button>`).join('')}<button class="st-btn sm ghost" onclick="stLiveOpen(${p.id})">Pick on the live page</button><button class="st-btn sm ghost" onclick="stHeal(${p.id},'reject')">None of these</button></div>` : ''}
+      ${ev.screenshot ? `<div style="max-height:420px;overflow:auto;border:1px solid #e5e7eb;border-radius:8px;margin:4px 0"><img data-ev="${p.run_id}|${esc(ev.screenshot)}" alt="The whole page with the matching elements numbered" style="display:block;max-width:100%"></div>` : ''}
+      ${stCan('author_automation') ? `<div class="st-row" style="flex-wrap:wrap;gap:6px;margin-top:8px">${opts.map((o, i) => `<button class="st-btn sm ${i === 0 ? 'primary' : 'ghost'}" onclick="stHeal(${p.id},'accept',${i})">${o.index}. ${esc(o.label || 'Element')} <span class="st-muted">${esc(o.anchor || '')}</span></button>`).join('')}<button class="st-btn sm ghost" onclick="stLiveOpen(${p.id})">Pick on the live page</button><button class="st-btn sm ghost" onclick="stHeal(${p.id},'reject')">None of these</button></div>` : ''}
       <div class="st-muted" style="margin-top:4px">${esc(ev.message || '')}</div></div>`;
   }
   return `<div class="st-rec-item" data-heal="${p.id}"><div class="st-row" style="justify-content:space-between"><b>${esc(p.kind === 'promote_fallback' ? 'Primary locator stopped working; a fallback matched' : 'Element not found; a similar element was found')}</b>
@@ -2023,7 +2023,6 @@ async function stLiveOpen(healId) {
 function stLiveShow(runId, snap) {
   stLiveClose(false, runId);
   if (snap.status !== 'DONE') { stMsg((snap.result || {}).error || 'Could not read the live page', 'bad'); return; }
-  const vp = snap.result.viewport;
   const ov = document.createElement('div');
   ov.id = 'st-live'; ov.className = 'st-lightbox';
   ov.style.cssText = 'display:flex;flex-direction:column;gap:8px;align-items:center;justify-content:flex-start;overflow:auto;padding:16px';
@@ -2038,7 +2037,7 @@ function stLiveShow(runId, snap) {
   stImg(runId, snap.result.screenshot).then((u) => { img.src = u; });
   img.onclick = async (e) => {
     const r = img.getBoundingClientRect();
-    const x = (e.clientX - r.left) * vp.width / r.width; const y = (e.clientY - r.top) * vp.height / r.height;
+    const x = (e.clientX - r.left) * img.naturalWidth / r.width; const y = (e.clientY - r.top) * img.naturalHeight / r.height;   // pixels of the snapshot (the whole page)
     note('Finding a locator for that element…');
     let res;
     try { res = await stLiveAsk(runId, { kind: 'click', x, y }); } catch (err) { res = { status: 'FAILED', result: { error: err.message } }; }
@@ -2046,7 +2045,7 @@ function stLiveShow(runId, snap) {
       const o = res.result.option;
       stLiveClose(true, runId);
       stGo(st.area);
-      stMsg(`Added "${o.label}" (${o.anchor === 'none needed' ? 'no row needed' : 'in ' + o.anchor}) as a suggestion. Accept it to save a new version.`, 'ok');
+      stMsg(`Added "${o.label}" (${o.anchor}) as a suggestion. Accept it to save a new version.`, 'ok');
     } else note((res.result || {}).error || 'That element could not be used.', true);
   };
   _stEl('st-live-refresh').onclick = async () => { try { stLiveShow(runId, await stLiveAsk(runId, { kind: 'snapshot' })); } catch (e) { stMsg(e.message, 'bad'); } };
@@ -2078,7 +2077,7 @@ async function stObjectEdit(id) {
   stObjCands(ro);
 }
 function stObjCands(ro) {
-  const strategies = ['role', 'label', 'test_id', 'attribute', 'placeholder', 'text', 'row_cell', 'landmark', 'css', 'xpath'];
+  const strategies = ['role', 'label', 'test_id', 'attribute', 'placeholder', 'text', 'row_cell', 'landmark', 'within', 'nth', 'css', 'xpath'];
   _stEl('so-cands').innerHTML = st.objEdit.map((c, i) => `<div class="fb2-cand"><select ${ro ? 'disabled' : ''} onchange="st.objEdit[${i}].strategy=this.value">${strategies.map((s) => `<option ${c.strategy === s ? 'selected' : ''}>${s}</option>`).join('')}</select>
     <input type="text" value="${esc(c.value)}" ${ro ? 'disabled' : ''} oninput="st.objEdit[${i}].value=this.value">${ro ? '' : `<button class="st-btn sm ghost" onclick="if(${i}>0){const x=st.objEdit.splice(${i},1)[0];st.objEdit.splice(${i - 1},0,x);stObjCands()}" aria-label="Move up">↑</button><button class="st-btn sm ghost" onclick="st.objEdit.splice(${i},1);stObjCands()" aria-label="Remove">✕</button>`}</div>`).join('');
 }

@@ -18,6 +18,17 @@ PAGE = """<!doctype html><html><body>
 <section aria-label="Plan C"><h2>Plan C</h2><a href="#c">Get started</a></section>
 </body></html>"""
 
+SITE = """<!doctype html><html><body style="margin:0">
+<header data-testid="site-header"><nav><ul><li><a href="/p">Pricing</a></li><li><a href="/x">Products</a></li></ul></nav></header>
+<div style="height:300px"><div><h2>Get insights from your target market in days</h2><div><a href="#1">Get started</a></div></div></div>
+<div style="height:1500px"></div>
+<div><div><p>Pick a plan that fits</p><div><a href="#2">Get started</a></div></div></div>
+<div style="height:1500px"></div>
+<div><div><h2>Ready to start using data-driven insight</h2><div><a href="#3">Get started</a></div></div></div>
+<div style="height:600px"></div>
+<footer data-testid="site-footer"><div role="region"><a href="/p">Pricing</a></div></footer>
+</body></html>"""
+
 FLAT = """<!doctype html><html><body><a href="#1">Get started</a><a href="#2">Get started</a></body></html>"""
 
 
@@ -35,17 +46,56 @@ def test_each_offered_option_matches_exactly_one_element(driver, tmp_path):
     pick = driver._pick_options(SimpleNamespace(frame_path=""), amb)
     assert pick and len(pick["options"]) == 3
     anchors = sorted(o["anchor"] for o in pick["options"])
-    assert anchors == ["region: Plan A", "region: Plan B", "region: Plan C"]
+    assert anchors == ['in the region "Plan A"', 'in the region "Plan B"', 'in the region "Plan C"']
     for o in pick["options"]:
         assert o["candidate"]["strategy"] == "landmark"
         assert driver._locator(o["candidate"], driver.page).count() == 1
     assert (tmp_path / pick["screenshot"]).exists()
 
 
-def test_matches_without_an_anchor_offer_nothing(driver):
+def test_matches_without_any_anchor_are_offered_by_position_and_guarded(driver):
     driver.page.set_content(FLAT)
     amb = {"strategy": "role", "value": "link:Get started"}
-    assert driver._pick_options(SimpleNamespace(frame_path=""), amb) is None
+    pick = driver._pick_options(SimpleNamespace(frame_path=""), amb)
+    assert [o["candidate"]["value"] for o in pick["options"]] == ["link:Get started::0/2", "link:Get started::1/2"]
+    assert pick["options"][1]["anchor"].startswith("the 2nd of 2 on the page")
+    # the position only holds while the page has exactly that many: otherwise nothing matches (no silent pick)
+    nth = pick["options"][0]["candidate"]
+    assert driver._locator(nth, driver.page).count() == 1
+    driver.page.evaluate("() => document.body.insertAdjacentHTML('beforeend', '<a href=\"#3\">Get started</a>')")
+    assert driver._locator(nth, driver.page).count() == 0
+
+
+def test_a_real_site_shape_header_testid_unnamed_nav_footer_and_plain_div_repeats(driver):
+    """The structure that defeated the first version: no accessible names, no roles on the repeats."""
+    driver.page.set_content(SITE)
+    pricing = driver._pick_options(SimpleNamespace(frame_path=""), {"strategy": "role", "value": "link:Pricing"})
+    got = {o["candidate"]["value"] for o in pricing["options"]}
+    assert "navigation::link:Pricing" in got or '[data-testid="site-header"]::link:Pricing' in got
+    assert len(pricing["options"]) == 2
+    for o in pricing["options"]:
+        assert driver._locator(o["candidate"], driver.page).count() == 1
+    started = driver._pick_options(SimpleNamespace(frame_path=""), {"strategy": "role", "value": "link:Get started"})
+    assert [o["candidate"]["strategy"] for o in started["options"]] == ["nth", "nth", "nth"]
+    assert [o["candidate"]["value"] for o in started["options"]] == [f"link:Get started::{i}/3" for i in range(3)]
+    assert 'near "Get insights' in started["options"][0]["anchor"]
+
+
+def test_the_numbers_are_drawn_down_a_long_page(driver, tmp_path):
+    from PIL import Image
+    driver.page.set_content(SITE)
+    pick = driver._pick_options(SimpleNamespace(frame_path=""), {"strategy": "role", "value": "link:Get started"})
+    w, h = Image.open(tmp_path / pick["screenshot"]).size
+    assert h > 3000, (w, h)        # the whole page, not just the first screen
+
+
+def test_within_rejects_anything_but_a_test_id_or_id(driver):
+    import pytest as _p
+    driver.page.set_content(SITE)
+    ok = {"strategy": "within", "value": '[data-testid="site-header"]::link:Pricing'}
+    assert driver._locator(ok, driver.page).count() == 1
+    with _p.raises(RuntimeError):
+        driver._locator({"strategy": "within", "value": "div > a::link:Pricing"}, driver.page)
 
 
 def test_overlay_is_removed_after_the_screenshot(driver):
@@ -61,25 +111,30 @@ def test_live_pick_returns_a_locator_for_exactly_the_clicked_element(driver):
     box = driver.page.locator("section[aria-label='Plan B'] a").bounding_box()
     res = driver.live_pick(box["x"] + box["width"] / 2, box["y"] + box["height"] / 2)
     assert res["option"]["candidate"] == {"strategy": "landmark", "value": "region:Plan B::link:Get started"}
-    assert res["option"]["anchor"] == "region: Plan B"
+    assert res["option"]["anchor"] == 'in the region "Plan B"'
 
 
-def test_live_pick_refuses_what_it_cannot_make_unique_or_should_not_offer(driver):
+def test_live_pick_without_structure_uses_position_and_refuses_what_it_should_not_offer(driver):
     driver.page.set_content(FLAT)
     box = driver.page.locator("a").first.bounding_box()
     res = driver.live_pick(box["x"] + 2, box["y"] + 2)
-    assert "error" in res and "option" not in res                       # two identical links, no anchor
+    assert res["option"]["candidate"]["value"] == "link:Get started::0/2"   # no structure: position, guarded
     driver.page.set_content('<input type="password" aria-label="Password" style="position:absolute;left:10px;top:10px">')
     assert "Password" in driver.live_pick(20, 20)["error"]              # never offered
     driver.page.set_content("<p style='margin:0'>&nbsp;</p>")
     assert "error" in driver.live_pick(900, 600)                        # nothing there / nothing usable
 
 
-def test_live_snapshot_reports_the_viewport(driver, tmp_path):
-    driver.page.set_content(PAGE)
+def test_live_snapshot_is_the_whole_page_and_a_click_far_down_it_works(driver, tmp_path):
+    driver.page.set_content(SITE)
     snap = driver.live_snapshot()
     assert (tmp_path / snap["screenshot"]).exists()
-    assert snap["viewport"]["width"] > 0 and snap["viewport"]["height"] > 0
+    assert snap["full_page"] and snap["page"]["height"] > 3000
+    # a point near the 3rd "Get started", far below the first screen, in page coordinates
+    box = driver.page.locator("a", has_text="Get started").nth(2).bounding_box()
+    y = box["y"] + driver.page.evaluate("() => window.scrollY") + 5
+    res = driver.live_pick(box["x"] + 5, y)
+    assert res["option"]["candidate"]["value"] == "link:Get started::2/3", res
 
 
 # ── end to end: a failed run, the live window, a click, a new draft version ──
@@ -142,7 +197,7 @@ async def test_pick_on_the_live_page_end_to_end(qava, fixture_url, monkeypatch):
         assert len(offered) == 1 and len(offered[0]["evidence"]["options"]) == 3
 
         snap = ask(c, {"kind": "snapshot"})
-        assert snap["status"] == "DONE" and snap["result"]["viewport"]["width"] > 0
+        assert snap["status"] == "DONE" and snap["result"]["viewport"]["width"] > 0, snap
         miss = ask(c, {"kind": "click", "x": 5, "y": 5})                  # empty corner of the page
         assert miss["status"] == "FAILED" and miss["result"]["error"]
         hit = ask(c, {"kind": "click", "x": 351, "y": 149})               # the link in Plan B

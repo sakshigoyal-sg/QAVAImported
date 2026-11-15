@@ -27,7 +27,7 @@ from typing import Any, Dict, List, Optional
 from urllib.parse import urljoin, urlparse
 
 from core.automation_studio.engine import Driver, ResolvedStep, RunBlocked, StepOutcome
-from core.automation_studio.locators import normalize_role, text_similarity
+from core.automation_studio.locators import is_dynamic_id, normalize_role, text_similarity
 from core.automation_studio.model import MAIN_WINDOW, WINDOW_ACTIONS
 from core.automation_studio.redaction import host_allowed
 
@@ -348,6 +348,26 @@ class PlaywrightDriver(Driver):
             if not _ATTR_KEY_RE.match(k) or not idx.isdigit():
                 raise RuntimeError("invalid row locator")
             return scope.locator(f"[{k}={json.dumps(row_val)}]").locator(":scope > *").nth(int(idx))
+        if s == "within":
+            # a stable container (test id or id) around a role locator: "[data-testid="x"]::link:Pricing"
+            css, _, inner = v.partition("::")
+            if not _WITHIN_CSS_RE.match(css):
+                raise RuntimeError("unsafe container selector")
+            role, _, name = inner.partition(":")
+            c = scope.locator(css)
+            return c.get_by_role(normalize_role(role), name=name, exact=True) if name else c.get_by_role(normalize_role(role))
+        if s == "nth":
+            # "link:Get started::1/3": the 2nd of exactly 3. If the page no longer has exactly 3, nothing matches,
+            # so QAVA fails instead of silently clicking a different one.
+            inner, _, pos = v.rpartition("::")
+            idx, _, total = pos.partition("/")
+            if not (idx.isdigit() and total.isdigit()):
+                raise RuntimeError("invalid position locator")
+            role, _, name = inner.partition(":")
+            base = scope.get_by_role(normalize_role(role), name=name, exact=True) if name else scope.get_by_role(normalize_role(role))
+            if base.count() != int(total):
+                return scope.locator(":not(*)")
+            return base.nth(int(idx))
         if s == "landmark":
             land, _, inner = v.partition("::")
             land_role, _, land_name = land.partition(":")
@@ -392,12 +412,12 @@ class PlaywrightDriver(Driver):
         except _Unresolved:
             return False
 
-    def screenshot(self, label: str) -> str:
+    def screenshot(self, label: str, full_page: bool = False) -> str:
         self._shots += 1
         name = f"{self._shots:03d}-{re.sub(r'[^a-z0-9-]+', '-', label.lower())[:40]}.jpg"
         try:
             self.page.screenshot(path=str(self.evidence_dir / name), type="jpeg", quality=70,
-                                 mask=self._masks or None, mask_color="#111111", full_page=False)
+                                 mask=self._masks or None, mask_color="#111111", full_page=full_page)
             return name
         except Exception:
             return ""
@@ -669,10 +689,9 @@ class PlaywrightDriver(Driver):
     def _pick_options(self, step: ResolvedStep, amb: dict, max_options: int = 4) -> Optional[dict]:
         """For an ambiguous role locator, offer the matches as choices a person can pick from.
 
-        Each match is anchored to the nearest row, list item, section or named region around it
-        (``landmark`` strategy). An option is offered only when its anchored locator matches
-        exactly one element on the live page, so picking it can never be a guess. The matches are
-        numbered on a screenshot taken now, while the page is still in the failed state.
+        Each match gets the most stable locator that finds exactly that element on the live page
+        (see ``_anchor_for``), so picking one can never be a guess. The matches are numbered on a
+        full-page screenshot taken now, while the page is still in the failed state.
         """
         if step.frame_path or amb.get("strategy") != "role" or ":" not in str(amb.get("value", "")):
             return None
@@ -689,54 +708,119 @@ class PlaywrightDriver(Driver):
             if len(options) >= max_options:
                 break
             try:
-                el = loc.nth(k)
-                if not el.is_visible():
+                el = loc.nth(k).element_handle()
+                if el is None or not el.is_visible():
                     continue
+                found = self._anchor_for(el, inner, scope)
                 info = el.evaluate(_PICK_INFO_JS) or {}
-                box = el.bounding_box()
             except Exception:
                 continue
-            for a in info.get("anchors") or []:
-                cand = {"strategy": "landmark", "value": f"{a['role']}:{_pick_clean(a['name'])}::{inner}"}
-                if cand["value"] in seen:
-                    break
-                try:
-                    unique = self._locator(cand, scope).count() == 1
-                except Exception:
-                    unique = False
-                if unique:
-                    seen.add(cand["value"])
-                    options.append({"index": len(options) + 1, "label": (info.get("label") or "")[:80],
-                                    "anchor": f"{a['role']}: {a['name']}"[:160], "candidate": cand,
-                                    "box": box})
-                    break
+            if not found or found[0]["value"] in seen:
+                continue
+            cand, anchor = found
+            seen.add(cand["value"])
+            options.append({"index": len(options) + 1, "label": (info.get("label") or "")[:80],
+                            "anchor": anchor, "candidate": cand, "rect": info.get("rect")})
         if not options:
             return None
-        items = [{"n": o["index"], **{k: o["box"][k] for k in ("x", "y", "width", "height") if o["box"]}}
-                 for o in options if o["box"]]
-        self._mark(items)
+        self._mark([{"n": o["index"], **o["rect"]} for o in options if o.get("rect")])
         try:
-            shot = self.screenshot("pick-element")
+            shot = self.screenshot("pick-element", full_page=self._full_page_ok())
         finally:
             self._unmark()
         for o in options:
-            o.pop("box", None)
+            o.pop("rect", None)
         return {"options": options, "screenshot": shot}
+
+    def _full_page_ok(self) -> bool:
+        """Browsers refuse very tall screenshots; fall back to the visible screen beyond this."""
+        try:
+            return self.page.evaluate("() => document.documentElement.scrollHeight") <= 12000
+        except Exception:
+            return False
+
+    def _anchor_for(self, target, inner: str, scope) -> Optional[tuple]:
+        """The most stable locator that finds exactly ``target`` (an element handle), and a plain-words label.
+
+        Tried in order, nearest container first: a container with an accessible name, an unnamed landmark
+        (nav, header, footer, list...), a stable test id or id, and last "the Nth of exactly N". Each one is
+        checked on the live page: it must find this very element and no other, or it is not offered.
+        """
+        try:
+            levels = target.evaluate(_ANCESTRY_JS) or []
+        except Exception:
+            levels = []
+        # (rank, distance, candidate, label): the best kind of anchor first, the nearest container within a kind.
+        # Rank 0 a named container, 1 a page landmark, 2 a test id, 3 an id, 4 a generic unnamed container.
+        tries: List[tuple] = []
+        for dist, a in enumerate(levels):
+            role, name = a.get("role") or "", _pick_clean(a.get("name") or "")
+            if role and name:
+                tries.append((0, dist, {"strategy": "landmark", "value": f"{role}:{name}::{inner}"},
+                              f"in the {role} \"{name}\""))
+            if role:
+                tries.append((1 if role in _STRONG_LANDMARKS else 4, dist,
+                              {"strategy": "landmark", "value": f"{role}::{inner}"}, f"in the {role}"))
+            if a.get("test_attr"):
+                tries.append((2, dist, {"strategy": "within", "value": f"[{a['test_attr']}=\"{a['test_value']}\"]::{inner}"},
+                              f"in {a['test_attr']} \"{a['test_value']}\""))
+            if a.get("id") and not is_dynamic_id(a["id"]):
+                tries.append((3, dist, {"strategy": "within", "value": f"#{a['id']}::{inner}"}, f"in #{a['id']}"))
+        tries.sort(key=lambda t: (t[0], t[1]))
+        for _, _, cand, label in tries:
+            if self._finds_only(cand, scope, target):
+                return cand, label
+        # Nothing in the page's structure separates this element from the others: use its position, guarded
+        # by the number of repeats so a page that gains or loses one fails instead of picking another.
+        try:
+            base = self._locator({"strategy": "role", "value": inner}, scope)
+            total = base.count()
+            for i in range(min(total, 30)):
+                if scope.evaluate("([a, b]) => a === b", [base.nth(i).element_handle(), target]):
+                    near = (target.evaluate(_PICK_INFO_JS) or {}).get("near") or ""
+                    ordinal = {0: "1st", 1: "2nd", 2: "3rd"}.get(i, f"{i + 1}th")
+                    label = f"the {ordinal} of {total} on the page" + (f", near \"{near}\"" if near else "")
+                    cand = {"strategy": "nth", "value": f"{inner}::{i}/{total}"}
+                    return (cand, label) if self._finds_only(cand, scope, target) else None
+        except Exception:
+            return None
+        return None
+
+    def _finds_only(self, cand: dict, scope, target) -> bool:
+        try:
+            loc = self._locator(cand, scope)
+            if loc.count() != 1:
+                return False
+            return bool(self.page.evaluate("([a, b]) => a === b", [loc.element_handle(), target]))
+        except Exception:
+            return False
 
     # ── live pick: the runner keeps this browser open briefly after an ambiguous failure ──
     def live_snapshot(self) -> dict:
-        """A fresh screenshot of the page as it is now, and the viewport it was taken at."""
+        """A full-page screenshot of the page as it is now, and its size (the pixels a click is measured in)."""
+        full = self._full_page_ok()
+        shot = self.screenshot("live", full_page=full)
+        try:
+            w, h = self.page.evaluate("() => [document.documentElement.scrollWidth, document.documentElement.scrollHeight]")
+        except Exception:
+            w, h = 0, 0
         vp = self.page.viewport_size or {"width": 1280, "height": 800}
-        return {"screenshot": self.screenshot("live"), "viewport": {"width": vp["width"], "height": vp["height"]}}
+        return {"screenshot": shot, "full_page": full,
+                "viewport": {"width": vp["width"], "height": vp["height"]},
+                "page": {"width": w or vp["width"], "height": h or vp["height"]}}
 
     def live_pick(self, x: float, y: float) -> dict:
-        """The element under a click, turned into a locator that resolves to exactly that element.
+        """The element at a point of the snapshot, as a locator that finds exactly that element.
 
-        Returns ``{"option": {...}}`` or ``{"error": "..."}``. Nothing is guessed: the locator is checked on
-        the live page and must find this very element, and only this one.
+        ``x``/``y`` are page coordinates (pixels of the full-page snapshot). Returns ``{"option": {...}}`` or
+        ``{"error": "..."}``. Nothing is guessed: the locator is checked on the live page and must find this
+        very element, and only this one.
         """
         try:
-            top = self.page.evaluate_handle("([x, y]) => document.elementFromPoint(x, y)", [x, y]).as_element()
+            pt = self.page.evaluate("""([x, y]) => { const vh = window.innerHeight;
+                const sy = Math.max(0, Math.min(y - vh / 2, document.documentElement.scrollHeight - vh));
+                window.scrollTo(0, sy); return [x - window.scrollX, y - window.scrollY]; }""", [x, y])
+            top = self.page.evaluate_handle("([x, y]) => document.elementFromPoint(x, y)", pt).as_element()
             if top is None:
                 return {"error": "There is no element at that point."}
             target = top.evaluate_handle(_INTERACTIVE_JS).as_element()
@@ -749,25 +833,10 @@ class PlaywrightDriver(Driver):
         if not role or not name:
             return {"error": "That element has no role or name QAVA can use. Click a button, link or field with a label."}
         inner = f"{role}:{name}"
-        anchors = []
-        try:
-            anchors = (target.evaluate(_PICK_INFO_JS) or {}).get("anchors") or []
-        except Exception:
-            pass
-        tries = [({"strategy": "landmark", "value": f"{a['role']}:{_pick_clean(a['name'])}::{inner}"},
-                  f"{a['role']}: {a['name']}"[:160]) for a in anchors]
-        tries.append(({"strategy": "role", "value": inner}, "none needed"))
-        for cand, anchor in tries:
-            try:
-                loc = self._locator(cand, self.page)
-                if loc.count() != 1:
-                    continue
-                if self.page.evaluate("([a, b]) => a === b", [loc.element_handle(), target]):
-                    return {"option": {"index": 1, "label": name[:80], "anchor": anchor, "candidate": cand}}
-            except Exception:
-                continue
-        return {"error": "No locator finds only that element on this page (it repeats and has no named row or "
-                         "section around it). Ask for the element to get a label, or pick another one."}
+        found = self._anchor_for(target, inner, self.page)
+        if found:
+            return {"option": {"index": 1, "label": name[:80], "anchor": found[1], "candidate": found[0]}}
+        return {"error": "QAVA could not build a locator that finds only that element. Pick another one."}
 
     def _mark(self, items: List[dict]) -> None:
         try:
@@ -812,45 +881,61 @@ class PlaywrightDriver(Driver):
         return {"candidates": cands, "confidence": round(sim, 2), "observed": el} if cands else None
 
 
-_PICK_INFO_JS = r"""(el) => {
-  const ROLES = new Set(['row','listitem','article','region','group','dialog','form','table','tabpanel',
-    'complementary','navigation','main','list','grid','rowgroup','alert','section']);
-  const implicit = {TR:'row', LI:'listitem', ARTICLE:'article', SECTION:'region', DIALOG:'dialog', FORM:'form',
-    TABLE:'table', ASIDE:'complementary', NAV:'navigation', MAIN:'main', UL:'list', OL:'list'};
-  const anchors = [];
-  let node = el.parentElement;
-  while (node && anchors.length < 3) {
-    const role = (node.getAttribute('role') || implicit[node.tagName] || '').trim();
-    if (role && ROLES.has(role)) {
-      let name = (node.getAttribute('aria-label') || '').trim();
-      if (!name) { const h = node.querySelector('h1,h2,h3,h4,h5,h6,[role=heading]'); name = h ? (h.innerText || '').trim() : ''; }
-      if (!name) name = ((node.innerText || '').trim().split('\n')[0] || '').trim();
-      if (name) anchors.push({role, name: name.slice(0, 120)});
-    }
-    node = node.parentElement;
+# A container selector a "within" locator may use: [data-testid="x"] style attributes or #id, nothing else.
+_WITHIN_CSS_RE = re.compile(r'^(#[A-Za-z][\w:.-]{0,79}|\[(data-testid|data-test-id|data-automation-id|id)="[\w:. -]{1,80}"\])$')
+
+_ANCESTRY_JS = r"""(el) => {
+  // Containers around the element, nearest first, with what a locator can use to tell them apart.
+  const implicit = {NAV: 'navigation', HEADER: 'banner', FOOTER: 'contentinfo', ASIDE: 'complementary', MAIN: 'main',
+    UL: 'list', OL: 'list', LI: 'listitem', TR: 'row', TABLE: 'table', DIALOG: 'dialog', ARTICLE: 'article',
+    SECTION: 'region', FORM: 'form'};
+  const needsName = new Set(['region', 'form']);      // exposed as a landmark only when they have a name
+  const out = [];
+  let n = el.parentElement;
+  for (let i = 0; i < 9 && n && n !== document.body && n !== document.documentElement; i++, n = n.parentElement) {
+    let role = (n.getAttribute('role') || implicit[n.tagName] || '').trim();
+    let name = (n.getAttribute('aria-label') || '').trim();
+    const by = n.getAttribute('aria-labelledby');
+    if (!name && by) name = by.split(/\s+/).map((id) => (document.getElementById(id) || {}).innerText || '').join(' ').trim();
+    if (needsName.has(role) && !name) role = '';
+    const tattr = ['data-testid', 'data-test-id', 'data-automation-id'].find((a) => n.getAttribute(a));
+    out.push({role, name: name.slice(0, 120), test_attr: tattr || '', test_value: tattr ? n.getAttribute(tattr).slice(0, 80) : '',
+              id: (n.id || '').slice(0, 80)});
   }
+  return out;
+}"""
+
+_STRONG_LANDMARKS = {"navigation", "banner", "contentinfo", "main", "complementary", "dialog", "search"}
+
+_PICK_INFO_JS = r"""(el) => {
+  const r = el.getBoundingClientRect();
   const label = ((el.innerText || el.getAttribute('aria-label') || el.value || '').trim().split('\n')[0] || '').slice(0, 80);
-  return {label, anchors};
+  // The nearest words around the element that are not its own label: how a person tells repeats apart.
+  let near = '', n = el.parentElement;
+  for (let i = 0; i < 8 && n && n !== document.body && !near; i++, n = n.parentElement) {
+    const t = ((n.innerText || '').trim().split('\n').map((x) => x.trim()).find((x) => x && x !== label) || '');
+    if (t) near = t.slice(0, 50);
+  }
+  return {label, near, rect: {x: r.left + window.scrollX, y: r.top + window.scrollY, width: r.width, height: r.height}};
 }"""
 
 _MARK_JS = r"""(items) => {
   document.getElementById('qava-pick-overlay')?.remove();
   const wrap = document.createElement('div');
   wrap.id = 'qava-pick-overlay';
-  wrap.style.cssText = 'position:fixed;inset:0;pointer-events:none;z-index:2147483647';
+  wrap.style.cssText = 'position:absolute;left:0;top:0;width:0;height:0;pointer-events:none;z-index:2147483647';
   for (const it of items) {
     const box = document.createElement('div');
-    box.style.cssText = `position:fixed;left:${it.x}px;top:${it.y}px;width:${it.width}px;height:${it.height}px;` +
+    box.style.cssText = `position:absolute;left:${it.x}px;top:${it.y}px;width:${it.width}px;height:${it.height}px;` +
       'outline:3px solid #ea1b3d;background:rgba(234,27,61,.08)';
     const tag = document.createElement('div');
     tag.textContent = String(it.n);
-    tag.style.cssText = `position:fixed;left:${it.x}px;top:${Math.max(0, it.y - 14)}px;background:#ea1b3d;color:#fff;` +
+    tag.style.cssText = `position:absolute;left:${it.x}px;top:${Math.max(0, it.y - 16)}px;background:#ea1b3d;color:#fff;` +
       'font:700 14px sans-serif;padding:1px 7px;border-radius:10px';
     wrap.append(box, tag);
   }
   document.body.append(wrap);
 }"""
-
 
 _INTERACTIVE_JS = r"""(el) => el.closest('a[href],button,input,select,textarea,summary,[role=button],[role=link],' +
   '[role=menuitem],[role=tab],[role=option],[role=checkbox],[role=radio],[role=combobox],[role=textbox]') || el"""

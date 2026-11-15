@@ -199,6 +199,8 @@ def execute_run(run: dict, worker_id: str, driver_factory=None) -> str:
     if hold:
         try:
             live_pick_window(pid, rid, driver, fail_rec["v"], test["id"], log)
+        except Exception:
+            logger.exception("live pick window for run %s ended with an error (the run result is unaffected)", rid)
         finally:
             driver.close()
     return status
@@ -212,6 +214,17 @@ def execute_run(run: dict, worker_id: str, driver_factory=None) -> str:
 
 LIVE_PICK_SECONDS = int(os.environ.get("STUDIO_LIVE_PICK_SECONDS", "180"))
 LIVE_PICK_IDLE_SECONDS = 90          # closes early when nobody opens the live view
+
+
+def _retry(fn, attempts: int = 5, pause: float = 0.2):
+    """Run a small database write, retrying when the server holds the database for a moment."""
+    for i in range(attempts):
+        try:
+            return fn()
+        except Exception:
+            if i == attempts - 1:
+                raise
+            time.sleep(pause * (i + 1))
 
 
 def _live_pick_wanted(run: dict, status: str, fail: Optional[dict], driver, cancelled: bool) -> bool:
@@ -231,24 +244,34 @@ def live_pick_window(pid: int, rid: int, driver, fail: dict, test_id: int, log, 
     last = start
     store.open_live_session(rid, pid, deadline)
     log(f"Keeping the browser open for up to {total}s so the element can be picked on the live page")
+    reason = "time ran out"
     try:
         while time.time() < min(deadline, hard_end):
-            reqs = store.pending_live_requests(rid)
+            try:
+                reqs = store.pending_live_requests(rid)
+            except Exception:
+                # The server writes to the same database at the same moment: one failed read must not end the window.
+                logger.warning("live pick: could not read requests for run %s; retrying", rid, exc_info=True)
+                time.sleep(poll)
+                continue
             if not reqs:
                 if time.time() - last > LIVE_PICK_IDLE_SECONDS:
+                    reason = f"nobody used it for {LIVE_PICK_IDLE_SECONDS}s"
                     break
                 time.sleep(poll)
                 continue
             for r in reqs:
                 last = time.time()
                 deadline = min(max(deadline, last + 60), hard_end)
-                store.extend_live_session(rid, deadline)
+                _retry(lambda: store.extend_live_session(rid, deadline))
                 if r["kind"] == "close":
-                    store.finish_live_request(r["id"], "DONE", {})
+                    _retry(lambda: store.finish_live_request(r["id"], "DONE", {}))
+                    reason = "closed by the person using it"
                     return
                 try:
                     if r["kind"] == "snapshot":
-                        store.finish_live_request(r["id"], "DONE", real.live_snapshot())
+                        snap = real.live_snapshot()
+                        _retry(lambda: store.finish_live_request(r["id"], "DONE", snap))
                     elif r["kind"] == "click":
                         res = real.live_pick(float(r["x"] or 0), float(r["y"] or 0))
                         if "option" in res:
@@ -260,17 +283,26 @@ def live_pick_window(pid: int, rid: int, driver, fail: dict, test_id: int, log, 
                                 "evidence": {"message": "Chosen on the live page. It matched only that element.",
                                              "screenshot": (fail.get("pick") or {}).get("screenshot"),
                                              "options": [res["option"]]}})
-                            store.finish_live_request(r["id"], "DONE", {"healing_id": h["id"], "option": res["option"]})
+                            _retry(lambda: store.finish_live_request(
+                                r["id"], "DONE", {"healing_id": h["id"], "option": res["option"]}))
                         else:
-                            store.finish_live_request(r["id"], "FAILED", res)
+                            _retry(lambda: store.finish_live_request(r["id"], "FAILED", res))
                     else:
-                        store.finish_live_request(r["id"], "FAILED", {"error": "Unknown request"})
+                        _retry(lambda: store.finish_live_request(r["id"], "FAILED", {"error": "Unknown request"}))
                 except Exception:
                     logger.exception("live pick request %s failed", r["id"])
-                    store.finish_live_request(r["id"], "FAILED", {"error": "The live page did not respond."})
+                    try:
+                        _retry(lambda: store.finish_live_request(r["id"], "FAILED",
+                                                                 {"error": "The live page did not respond."}))
+                    except Exception:
+                        logger.exception("live pick: could not record the failure of request %s", r["id"])
+    except BaseException as e:
+        reason = f"error: {type(e).__name__}: {str(e)[:200]}"
+        raise
     finally:
         store.close_live_session(rid)
-        log("Live pick window closed")
+        logger.info("live pick window for run %s closed after %.1fs: %s", rid, time.time() - start, reason)
+        log(f"Live pick window closed ({reason})")
 
 
 def record_integration_result(pid: int, test: dict, rid: int, env: Optional[dict]) -> None:

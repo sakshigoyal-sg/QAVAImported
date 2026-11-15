@@ -95,7 +95,7 @@ def normalize(events: List[dict], application: str, base_url: str = "") -> Tuple
         attrs = sanitize_attributes(el.get("attributes") or {})
         cands = build_candidates(el.get("role") or el.get("tag") or "", el.get("name") or "", el.get("label") or "",
                                  attrs, el.get("row_context"), ad.preferred_attributes, ad.excluded_attributes,
-                                 ancestors=el.get("ancestors"))
+                                 ancestors=el.get("ancestors"), peers=el.get("peers"))
         elements.append({"name": _el_name(el), "page": _page(ev.get("url", ""), ev.get("title", "")),
                          "candidates": cands, "frame_path": ev.get("frame_path") or "",
                          "object_type": (el.get("role") or el.get("tag") or "element"),
