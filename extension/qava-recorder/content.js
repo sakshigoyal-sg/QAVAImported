@@ -74,14 +74,19 @@
     }
     return null;
   }
-  const IMPLICIT_LANDMARK_ROLE = { nav: 'navigation', header: 'banner', footer: 'contentinfo', aside: 'complementary', main: 'main' };
+  const IMPLICIT_LANDMARK_ROLE = { nav: 'navigation', header: 'banner', footer: 'contentinfo', aside: 'complementary', main: 'main', tr: 'row', li: 'listitem', article: 'article' };
   function ancestors(el) {
     const out = []; let p = el.parentElement;
     while (p && out.length < 3 && p !== document.body) {
       const tag = p.tagName.toLowerCase();
       const r = p.getAttribute('role') || IMPLICIT_LANDMARK_ROLE[tag] || '';
       const h = p.querySelector(':scope > h1,:scope > h2,:scope > h3,:scope > legend');
-      if (r || h || /^(SECTION|FORM|FIELDSET|DIALOG|TABLE)$/.test(p.tagName)) out.push({ tag, role: r, name: h ? norm(h.textContent).slice(0, 60) : norm(p.getAttribute('aria-label') || '') });
+      if (r || h || /^(SECTION|FORM|FIELDSET|DIALOG|TABLE)$/.test(p.tagName)) {
+        // A row or list item is named by its own text (what its accessible name is made of), so it can anchor a locator.
+        const rowish = /^(row|listitem|article)$/.test(r);
+        const name = h ? norm(h.textContent).slice(0, 60) : (norm(p.getAttribute('aria-label') || '') || (rowish ? norm(p.textContent).slice(0, 160) : ''));
+        out.push({ tag, role: r, name });
+      }
       p = p.parentElement;
     }
     return out;

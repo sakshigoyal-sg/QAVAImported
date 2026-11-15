@@ -156,6 +156,7 @@ class AuditEvent(str, Enum):
     STUDIO_RUN_BLOCKED         = "studio_run_blocked"
     STUDIO_RUN_CANCELLED       = "studio_run_cancelled"
     STUDIO_HEALING_DECIDED     = "studio_healing_decided"
+    STUDIO_LIVE_PICK           = "studio_live_pick"
     STUDIO_PROCESS_REVIEWED    = "studio_process_reviewed"
     STUDIO_WORKER_REGISTERED   = "studio_worker_registered"
     STUDIO_WORKER_REVOKED      = "studio_worker_revoked"

@@ -650,16 +650,136 @@ class PlaywrightDriver(Driver):
 
     def _unresolved(self, step: ResolvedStep, report: List[dict]) -> StepOutcome:
         amb = [r for r in report if (r.get("visible") or 0) > 1]
-        if amb:
+        pick = self._pick_options(step, amb[0]) if amb else None
+        if amb and pick:
+            msg = (f"Ambiguous: '{amb[0]['strategy']}:{amb[0]['value']}' matched {amb[0]['visible']} visible elements. "
+                   "QAVA never guesses between them. Pick the element the test means in Object Repository.")
+        elif amb:
             msg = (f"Ambiguous: '{amb[0]['strategy']}:{amb[0]['value']}' matched {amb[0]['visible']} visible elements. "
                    "QAVA never guesses between them; make the locator more specific (e.g. anchor it to a row).")
         else:
             msg = "Element not found with any recorded locator: " + "; ".join(
                 f"{r.get('strategy')}:{r.get('value')} → {r.get('matches')}" for r in report[:4])
         out = StepOutcome(ok=False, message=msg[:600], candidates_report=report,
-                          screenshot=self.screenshot("not-found"))
+                          screenshot=(pick or {}).get("screenshot") or self.screenshot("not-found"))
+        out.pick = pick  # type: ignore[attr-defined]
         out.suggestion = self._rediscover(step) if not amb else None  # type: ignore[attr-defined]
         return out
+
+    def _pick_options(self, step: ResolvedStep, amb: dict, max_options: int = 4) -> Optional[dict]:
+        """For an ambiguous role locator, offer the matches as choices a person can pick from.
+
+        Each match is anchored to the nearest row, list item, section or named region around it
+        (``landmark`` strategy). An option is offered only when its anchored locator matches
+        exactly one element on the live page, so picking it can never be a guess. The matches are
+        numbered on a screenshot taken now, while the page is still in the failed state.
+        """
+        if step.frame_path or amb.get("strategy") != "role" or ":" not in str(amb.get("value", "")):
+            return None
+        inner = str(amb["value"])
+        scope = self._scope(step.frame_path)
+        try:
+            loc = self._locator(amb, scope)
+            n = min(loc.count(), 12)
+        except Exception:
+            return None
+        options: List[dict] = []
+        seen = set()
+        for k in range(n):
+            if len(options) >= max_options:
+                break
+            try:
+                el = loc.nth(k)
+                if not el.is_visible():
+                    continue
+                info = el.evaluate(_PICK_INFO_JS) or {}
+                box = el.bounding_box()
+            except Exception:
+                continue
+            for a in info.get("anchors") or []:
+                cand = {"strategy": "landmark", "value": f"{a['role']}:{_pick_clean(a['name'])}::{inner}"}
+                if cand["value"] in seen:
+                    break
+                try:
+                    unique = self._locator(cand, scope).count() == 1
+                except Exception:
+                    unique = False
+                if unique:
+                    seen.add(cand["value"])
+                    options.append({"index": len(options) + 1, "label": (info.get("label") or "")[:80],
+                                    "anchor": f"{a['role']}: {a['name']}"[:160], "candidate": cand,
+                                    "box": box})
+                    break
+        if not options:
+            return None
+        items = [{"n": o["index"], **{k: o["box"][k] for k in ("x", "y", "width", "height") if o["box"]}}
+                 for o in options if o["box"]]
+        self._mark(items)
+        try:
+            shot = self.screenshot("pick-element")
+        finally:
+            self._unmark()
+        for o in options:
+            o.pop("box", None)
+        return {"options": options, "screenshot": shot}
+
+    # ── live pick: the runner keeps this browser open briefly after an ambiguous failure ──
+    def live_snapshot(self) -> dict:
+        """A fresh screenshot of the page as it is now, and the viewport it was taken at."""
+        vp = self.page.viewport_size or {"width": 1280, "height": 800}
+        return {"screenshot": self.screenshot("live"), "viewport": {"width": vp["width"], "height": vp["height"]}}
+
+    def live_pick(self, x: float, y: float) -> dict:
+        """The element under a click, turned into a locator that resolves to exactly that element.
+
+        Returns ``{"option": {...}}`` or ``{"error": "..."}``. Nothing is guessed: the locator is checked on
+        the live page and must find this very element, and only this one.
+        """
+        try:
+            top = self.page.evaluate_handle("([x, y]) => document.elementFromPoint(x, y)", [x, y]).as_element()
+            if top is None:
+                return {"error": "There is no element at that point."}
+            target = top.evaluate_handle(_INTERACTIVE_JS).as_element()
+            info = target.evaluate(_ELEMENT_ROLE_JS)
+        except Exception:
+            return {"error": "That point could not be read. Take a new snapshot and try again."}
+        if info.get("secret"):
+            return {"error": "Password fields are not offered."}
+        role, name = info.get("role") or "", " ".join(str(info.get("name") or "").split())
+        if not role or not name:
+            return {"error": "That element has no role or name QAVA can use. Click a button, link or field with a label."}
+        inner = f"{role}:{name}"
+        anchors = []
+        try:
+            anchors = (target.evaluate(_PICK_INFO_JS) or {}).get("anchors") or []
+        except Exception:
+            pass
+        tries = [({"strategy": "landmark", "value": f"{a['role']}:{_pick_clean(a['name'])}::{inner}"},
+                  f"{a['role']}: {a['name']}"[:160]) for a in anchors]
+        tries.append(({"strategy": "role", "value": inner}, "none needed"))
+        for cand, anchor in tries:
+            try:
+                loc = self._locator(cand, self.page)
+                if loc.count() != 1:
+                    continue
+                if self.page.evaluate("([a, b]) => a === b", [loc.element_handle(), target]):
+                    return {"option": {"index": 1, "label": name[:80], "anchor": anchor, "candidate": cand}}
+            except Exception:
+                continue
+        return {"error": "No locator finds only that element on this page (it repeats and has no named row or "
+                         "section around it). Ask for the element to get a label, or pick another one."}
+
+    def _mark(self, items: List[dict]) -> None:
+        try:
+            self.page.evaluate(_MARK_JS, items)
+        except Exception:
+            pass
+
+    def _unmark(self) -> None:
+        try:
+            self.page.evaluate("() => document.getElementById('qava-pick-overlay')?.remove()")
+        except Exception:
+            pass
 
     def _rediscover(self, step: ResolvedStep) -> Optional[dict]:
         if step.frame_path:
@@ -690,6 +810,78 @@ class PlaywrightDriver(Driver):
         if el.get("name"):
             cands.append({"strategy": "attribute", "value": f"name={el['name']}"})
         return {"candidates": cands, "confidence": round(sim, 2), "observed": el} if cands else None
+
+
+_PICK_INFO_JS = r"""(el) => {
+  const ROLES = new Set(['row','listitem','article','region','group','dialog','form','table','tabpanel',
+    'complementary','navigation','main','list','grid','rowgroup','alert','section']);
+  const implicit = {TR:'row', LI:'listitem', ARTICLE:'article', SECTION:'region', DIALOG:'dialog', FORM:'form',
+    TABLE:'table', ASIDE:'complementary', NAV:'navigation', MAIN:'main', UL:'list', OL:'list'};
+  const anchors = [];
+  let node = el.parentElement;
+  while (node && anchors.length < 3) {
+    const role = (node.getAttribute('role') || implicit[node.tagName] || '').trim();
+    if (role && ROLES.has(role)) {
+      let name = (node.getAttribute('aria-label') || '').trim();
+      if (!name) { const h = node.querySelector('h1,h2,h3,h4,h5,h6,[role=heading]'); name = h ? (h.innerText || '').trim() : ''; }
+      if (!name) name = ((node.innerText || '').trim().split('\n')[0] || '').trim();
+      if (name) anchors.push({role, name: name.slice(0, 120)});
+    }
+    node = node.parentElement;
+  }
+  const label = ((el.innerText || el.getAttribute('aria-label') || el.value || '').trim().split('\n')[0] || '').slice(0, 80);
+  return {label, anchors};
+}"""
+
+_MARK_JS = r"""(items) => {
+  document.getElementById('qava-pick-overlay')?.remove();
+  const wrap = document.createElement('div');
+  wrap.id = 'qava-pick-overlay';
+  wrap.style.cssText = 'position:fixed;inset:0;pointer-events:none;z-index:2147483647';
+  for (const it of items) {
+    const box = document.createElement('div');
+    box.style.cssText = `position:fixed;left:${it.x}px;top:${it.y}px;width:${it.width}px;height:${it.height}px;` +
+      'outline:3px solid #ea1b3d;background:rgba(234,27,61,.08)';
+    const tag = document.createElement('div');
+    tag.textContent = String(it.n);
+    tag.style.cssText = `position:fixed;left:${it.x}px;top:${Math.max(0, it.y - 14)}px;background:#ea1b3d;color:#fff;` +
+      'font:700 14px sans-serif;padding:1px 7px;border-radius:10px';
+    wrap.append(box, tag);
+  }
+  document.body.append(wrap);
+}"""
+
+
+_INTERACTIVE_JS = r"""(el) => el.closest('a[href],button,input,select,textarea,summary,[role=button],[role=link],' +
+  '[role=menuitem],[role=tab],[role=option],[role=checkbox],[role=radio],[role=combobox],[role=textbox]') || el"""
+
+_ELEMENT_ROLE_JS = r"""(el) => {
+  const tag = el.tagName.toLowerCase();
+  const type = (el.getAttribute('type') || '').toLowerCase();
+  const isBtn = tag === 'button' || (tag === 'input' && ['button', 'submit', 'reset'].includes(type));
+  let role = (el.getAttribute('role') || '').trim();
+  if (!role) {
+    if (tag === 'a' && el.hasAttribute('href')) role = 'link';
+    else if (isBtn) role = 'button';
+    else if (tag === 'select') role = 'combobox';
+    else if (tag === 'textarea') role = 'textbox';
+    else if (tag === 'input' && type === 'checkbox') role = 'checkbox';
+    else if (tag === 'input' && type === 'radio') role = 'radio';
+    else if (tag === 'input') role = 'textbox';
+  }
+  let name = (el.getAttribute('aria-label') || '').trim();
+  if (!name && el.labels && el.labels.length) name = (el.labels[0].innerText || '').trim();
+  if (!name) {
+    const own = (el.innerText || (tag === 'input' && isBtn ? el.value : '') || el.getAttribute('placeholder') || el.getAttribute('title') || '').trim();
+    name = (own.split('\n')[0] || '').slice(0, 80);
+  }
+  return {role, name, secret: tag === 'input' && type === 'password'};
+}"""
+
+
+def _pick_clean(text: str) -> str:
+    """Anchor names go into a ``role:name::inner`` locator, so ``::`` must not appear in them."""
+    return " ".join(str(text).replace("::", " ").split())
 
 
 class _Unresolved(Exception):

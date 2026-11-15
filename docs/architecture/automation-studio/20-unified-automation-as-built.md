@@ -94,3 +94,36 @@ the additions needs runner capability 1, otherwise 2 (`required_capability`).
 Anything that needs a real Oracle Fusion or Oracle Integration pod: the two Oracle helpers, Fusion
 popups and LOV windows on a live page, OAuth client-credentials against a real token service
 (covered only by code review, not by a test), SOAP against a real service.
+
+## Fixing an ambiguous locator without writing a locator (2026-11-15)
+
+When a step's locator matches several visible elements the run still fails (QAVA never guesses), but
+the tester is now given a way to fix it by pointing, not by editing a selector.
+
+- **Numbered choices (all runners, including the customer agent).** The driver collects the matches,
+  anchors each to the nearest row, list item, article, section or named region (`landmark` locator),
+  and offers only options whose anchored locator matches **exactly one element on the live page**. The
+  failure screenshot has the offered matches outlined and numbered. They appear as a
+  `pick_element` suggestion under Object Repository › Locator suggestions; the tester clicks a number,
+  and accepting creates a new object version or draft test version (same rules and approvals as any
+  healing suggestion). `healing` never fired for ambiguity before, because it only handled "not found".
+- **Anchors at recording time.** The recorder now sends row, list item and article ancestors with a name
+  (a row is named by its own text), and `locators.build_candidates` anchors the role locator to the
+  nearest named container. An unnamed `section` still does not anchor (existing rule). Best effort: an
+  anchored candidate that does not match at run time is simply not used.
+- **Pick on the live page (QAVA-hosted runner only).** After a run that failed with offered choices
+  has been recorded and finished, the worker keeps its browser open for `STUDIO_LIVE_PICK_SECONDS`
+  (default 180, `0` turns it off; hard cap twice that; closes after 90 s if nobody opens it). The
+  tester opens "Pick on the live page" on the suggestion, sees the page as the run left it, and clicks
+  the element; the server queues a request (`studio_live_picks`), the worker answers it with
+  `PlaywrightDriver.live_pick(x, y)`, which returns a locator only if it finds that very element and
+  no other. The click becomes a `pick_element` suggestion with one option. Routes:
+  `GET /runs/{id}/live`, `POST /runs/{id}/live-picks` (`snapshot` / `click` / `close`),
+  `GET /runs/{id}/live-picks/{pick_id}`; all need `author_automation`, one pending request at a time,
+  audited as `studio_live_pick`. Password fields are never offered. The window holds one worker slot
+  while it is open and is skipped for suite child runs and cancelled runs.
+- **Not done / limits.** Not for the customer-hosted agent (it owns its browser; it gets the numbered
+  choices only). The live view is a snapshot you click and refresh, not a streamed browser. Only role
+  locators are anchored (a CSS- or text-only ambiguity gets no choices). Elements with no name or role
+  are refused with a reason. Tests: `tests/test_automation_studio_pick.py` (real Chromium, including a
+  full run → live window → click → new draft version).

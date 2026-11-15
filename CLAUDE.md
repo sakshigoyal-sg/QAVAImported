@@ -640,11 +640,16 @@ wait steps. As-built record, limits and what is not verified:
 - **Integrations tab**: `core/integration_dashboard.py` decides real / demo / none. Real status comes
   only from recorded results (`verification_checks`); a fixture run is never a pass.
   `core/integration_status.py` (the demo catalogue) is unchanged and still read elsewhere.
+- **Ambiguous locators are fixed by pointing, never guessed.** The driver offers only anchored options
+  proven unique on the live page (`playwright_driver._pick_options`, `live_pick`); they become
+  `pick_element` healing suggestions a person accepts. "Pick on the live page" keeps the QAVA runner's
+  browser open for `STUDIO_LIVE_PICK_SECONDS` after the run (`worker.live_pick_window`, table
+  `studio_live_picks`). Never add a silent "first match".
 - Oracle helpers `oracle_fusion.wait_for_scheduled_process` / `wait_for_integration` are built from
   Oracle's REST documentation and are **not verified against a real pod**.
 - Tests: `tests/test_automation_studio_engine.py`, `test_automation_studio_unified.py`,
   `test_automation_studio_unified_ui.py`, `test_automation_studio_recorder.py`,
-  `tests/test_integration_dashboard.py`.
+  `tests/test_integration_dashboard.py`, `tests/test_automation_studio_pick.py`.
 
 ---
 

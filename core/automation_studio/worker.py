@@ -136,6 +136,7 @@ def execute_run(run: dict, worker_id: str, driver_factory=None) -> str:
     hb.start()
 
     driver = None
+    fail_rec = {"v": None}      # the failed step that offered choices, for the live-pick window
     status, reason, summary = "BLOCKED", "", {}
     try:
         allowed = list(env.get("allowed_hosts") or [])
@@ -163,6 +164,8 @@ def execute_run(run: dict, worker_id: str, driver_factory=None) -> str:
         def record(rec: dict):
             store.add_run_step(rid, pid, rec)
             on_step_recorded(pid, test["id"], rid, rec)
+            if rec.get("status") == "FAILED" and (rec.get("pick") or {}).get("options"):
+                fail_rec["v"] = rec
 
         ctx = build_engine_context(run, record, lambda: cancel_flag["v"], revalidate, defn.get("application", ""))
         iterations = None
@@ -181,7 +184,8 @@ def execute_run(run: dict, worker_id: str, driver_factory=None) -> str:
         log(reason, "error")
     finally:
         stop_hb.set()
-        if driver:
+        hold = bool(driver) and _live_pick_wanted(run, status, fail_rec["v"], driver, cancel_flag["v"])
+        if driver and not hold:
             driver.close()
     store.finish_run(rid, status, reason, summary, str(edir))
     try:
@@ -192,7 +196,81 @@ def execute_run(run: dict, worker_id: str, driver_factory=None) -> str:
     record_integration_result(pid, test, rid, env)
     _audit("STUDIO_RUN_FINISHED", run, {"status": status})
     log(f"Finished: {status}. {reason}")
+    if hold:
+        try:
+            live_pick_window(pid, rid, driver, fail_rec["v"], test["id"], log)
+        finally:
+            driver.close()
     return status
+
+
+# ── live pick ────────────────────────────────────────────────────────────────
+# After a run failed because a locator matched several elements, the runner keeps that browser open for a
+# short, bounded time so the person fixing the step can point at the right element on the live page. The
+# run is already finished and recorded; this only answers requests from the server (studio_live_picks).
+# STUDIO_LIVE_PICK_SECONDS=0 turns it off. It never runs for a suite child run or a cancelled run.
+
+LIVE_PICK_SECONDS = int(os.environ.get("STUDIO_LIVE_PICK_SECONDS", "180"))
+LIVE_PICK_IDLE_SECONDS = 90          # closes early when nobody opens the live view
+
+
+def _live_pick_wanted(run: dict, status: str, fail: Optional[dict], driver, cancelled: bool) -> bool:
+    if LIVE_PICK_SECONDS <= 0 or status != "FAILED" or not fail or cancelled or run.get("parent_run_id"):
+        return False
+    real = driver.real() if hasattr(driver, "real") else driver
+    return real is not None and hasattr(real, "live_pick")
+
+
+def live_pick_window(pid: int, rid: int, driver, fail: dict, test_id: int, log, seconds: Optional[int] = None,
+                     poll: float = 0.5) -> None:
+    real = driver.real() if hasattr(driver, "real") else driver
+    total = LIVE_PICK_SECONDS if seconds is None else seconds
+    start = time.time()
+    hard_end = start + total * 2
+    deadline = start + total
+    last = start
+    store.open_live_session(rid, pid, deadline)
+    log(f"Keeping the browser open for up to {total}s so the element can be picked on the live page")
+    try:
+        while time.time() < min(deadline, hard_end):
+            reqs = store.pending_live_requests(rid)
+            if not reqs:
+                if time.time() - last > LIVE_PICK_IDLE_SECONDS:
+                    break
+                time.sleep(poll)
+                continue
+            for r in reqs:
+                last = time.time()
+                deadline = min(max(deadline, last + 60), hard_end)
+                store.extend_live_session(rid, deadline)
+                if r["kind"] == "close":
+                    store.finish_live_request(r["id"], "DONE", {})
+                    return
+                try:
+                    if r["kind"] == "snapshot":
+                        store.finish_live_request(r["id"], "DONE", real.live_snapshot())
+                    elif r["kind"] == "click":
+                        res = real.live_pick(float(r["x"] or 0), float(r["y"] or 0))
+                        if "option" in res:
+                            h = store.add_healing(pid, {
+                                "object_id": fail.get("object_id"), "test_id": test_id, "run_id": rid,
+                                "node_id": fail.get("node_id"), "kind": "pick_element",
+                                "current": fail.get("candidates") or [], "proposed": [res["option"]["candidate"]],
+                                "confidence": 0.95,
+                                "evidence": {"message": "Chosen on the live page. It matched only that element.",
+                                             "screenshot": (fail.get("pick") or {}).get("screenshot"),
+                                             "options": [res["option"]]}})
+                            store.finish_live_request(r["id"], "DONE", {"healing_id": h["id"], "option": res["option"]})
+                        else:
+                            store.finish_live_request(r["id"], "FAILED", res)
+                    else:
+                        store.finish_live_request(r["id"], "FAILED", {"error": "Unknown request"})
+                except Exception:
+                    logger.exception("live pick request %s failed", r["id"])
+                    store.finish_live_request(r["id"], "FAILED", {"error": "The live page did not respond."})
+    finally:
+        store.close_live_session(rid)
+        log("Live pick window closed")
 
 
 def record_integration_result(pid: int, test: dict, rid: int, env: Optional[dict]) -> None:
@@ -222,6 +300,17 @@ def on_step_recorded(pid: int, test_id: int, rid: int, rec: dict) -> None:
                                 "confidence": float(sugg.get("confidence") or 0),
                                 "evidence": {"observed": sugg.get("observed"), "message": rec.get("message"),
                                              "screenshot": rec.get("screenshot")}})
+    pick = rec.get("pick")
+    if pick and rec.get("status") == "FAILED" and pick.get("options"):
+        # The locator matched several elements. Each option is an anchored locator proven to match exactly one
+        # element on the live page; a person picks one (never QAVA), and accepting it creates a new version.
+        store.add_healing(pid, {"object_id": rec.get("object_id"), "test_id": test_id, "run_id": rid,
+                                "node_id": rec.get("node_id"), "kind": "pick_element",
+                                "current": rec.get("candidates") or [],
+                                "proposed": [o["candidate"] for o in pick["options"]], "confidence": 0.95,
+                                "evidence": {"message": "The recorded locator matched several elements on the page. "
+                                                        "Pick the one the test means.",
+                                             "screenshot": pick.get("screenshot"), "options": pick["options"]}})
     cands = rec.get("candidates")
     wi = rec.get("winning_index") or 0
     if rec.get("status") == "PASSED" and isinstance(cands, list) and 0 < wi < len(cands):

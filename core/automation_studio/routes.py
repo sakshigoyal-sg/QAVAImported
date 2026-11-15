@@ -2734,6 +2734,7 @@ async def list_healing(project_id: int, status: str = "", user: dict = Depends(g
 
 class HealDecisionIn(BaseModel):
     confirm_approved_tests: bool = False
+    option: Optional[int] = None     # pick_element: index of the offered element the person chose
 
 
 @router.post(_P + "/healing/{healing_id}/{decision}")
@@ -2751,7 +2752,7 @@ async def decide_healing(project_id: int, healing_id: int, decision: str, body: 
                                      f"({', '.join(a['test_key'] for a in rev['affected_tests'] if a['approved'])}). "
                                      "Confirm to create the new object version.")
         try:
-            res = agents.apply_healing(project_id, healing_id, user["id"])
+            res = agents.apply_healing(project_id, healing_id, user["id"], option=body.option if body else None)
         except ValueError as e:
             raise HTTPException(409, str(e))
         res["verification"] = {"status": "NOT_YET_VERIFIED",
@@ -2763,6 +2764,49 @@ async def decide_healing(project_id: int, healing_id: int, decision: str, body: 
         raise HTTPException(404, "Not found")
     _audit(AuditEvent.STUDIO_HEALING_DECIDED, user, project_id, healing_id, {"decision": decision})
     return res
+
+
+# ── live pick: point at the right element on the page a failed run left open ──────────────
+
+class LivePickIn(BaseModel):
+    kind: str                       # snapshot | click | close
+    x: Optional[float] = None       # click: viewport coordinates of the snapshot, in CSS pixels
+    y: Optional[float] = None
+
+
+@router.get(_P + "/runs/{run_id}/live")
+async def live_pick_state(project_id: int, run_id: int, user: dict = Depends(get_current_user)):
+    await _project(project_id, user, Permission.AUTHOR_AUTOMATION)
+    _need(store.get_run(project_id, run_id), "Run")
+    s = store.live_session(run_id)
+    return {"open": bool(s), "expires_at": s["expires_at"] if s else None}
+
+
+@router.post(_P + "/runs/{run_id}/live-picks")
+async def live_pick_request(project_id: int, run_id: int, body: LivePickIn, user: dict = Depends(get_current_user)):
+    await _project(project_id, user, Permission.AUTHOR_AUTOMATION)
+    _need(store.get_run(project_id, run_id), "Run")
+    if body.kind not in ("snapshot", "click", "close"):
+        raise HTTPException(422, "kind must be snapshot, click or close")
+    if not store.live_session(run_id):
+        if body.kind == "close":
+            return {"id": None}
+        raise HTTPException(409, "The live page is no longer open. Run the test again to pick on the live page.")
+    if body.kind == "click" and not (body.x is not None and body.y is not None and 0 <= body.x <= 10000
+                                     and 0 <= body.y <= 10000):
+        raise HTTPException(422, "A click needs x and y inside the page")
+    if store.pending_live_requests(run_id):
+        raise HTTPException(409, "The previous request is still being answered. Try again in a moment.")
+    rid = store.add_live_request(run_id, project_id, body.kind, user["id"], body.x, body.y)
+    _audit(AuditEvent.STUDIO_LIVE_PICK, user, project_id, run_id, {"kind": body.kind})
+    return {"id": rid}
+
+
+@router.get(_P + "/runs/{run_id}/live-picks/{pick_id}")
+async def live_pick_result(project_id: int, run_id: int, pick_id: int, user: dict = Depends(get_current_user)):
+    await _project(project_id, user, Permission.AUTHOR_AUTOMATION)
+    r = _need(store.get_live_request(project_id, run_id, pick_id), "Request")
+    return {"id": r["id"], "status": r["status"], "result": r.get("result") or {}}
 
 
 # ── runners / agents ─────────────────────────────────────────────────────────

@@ -34,6 +34,9 @@ _BASE = {
 # landmark roles worth scoping a locator to, nearest-ancestor first; anything else in the
 # captured ancestor chain (a bare SECTION/FORM/etc. with no role/heading) is not used here.
 _LANDMARK_ROLES = {"navigation", "banner", "contentinfo", "complementary", "main"}
+# Roles a locator may be anchored to (Automation Studio "landmark" strategy): page landmarks plus the
+# repeating containers a person picks between, such as the row or card a button sits in.
+_ANCHOR_ROLES = _LANDMARK_ROLES | {"row", "listitem", "article", "region", "group", "dialog", "form"}
 
 HTML_TAG_TO_ROLE = {"a": "link", "button": "button", "select": "combobox", "textarea": "textbox"}
 
@@ -97,9 +100,13 @@ def build_candidates(role: str, name: str, label: str, attributes: Dict[str, str
     if row_context and row_context.get("attribute") and row_context.get("value") is not None:
         out.append({"strategy": "row_cell",
                     "value": f"{row_context['attribute']}={row_context['value']}::{int(row_context.get('cell_index', 0))}"})
-    landmark = next((a for a in (ancestors or []) if (a.get("role") or "") in _LANDMARK_ROLES), None)
+    def _anchor_name(a: dict) -> str:
+        return " ".join(str(a.get("name") or "").replace("::", " ").split())
+    # A page landmark may be anchored without a name (the original rule); a row, list item or region must be named.
+    landmark = next((a for a in (ancestors or []) if (a.get("role") or "") in _LANDMARK_ROLES
+                     or ((a.get("role") or "") in _ANCHOR_ROLES and _anchor_name(a))), None)
     if landmark and role and name:
-        scope = landmark["role"] + (f":{landmark['name']}" if landmark.get("name") else "")
+        scope = landmark["role"] + (f":{_anchor_name(landmark)}" if _anchor_name(landmark) else "")
         out.append({"strategy": "landmark", "value": f"{scope}::{role}:{name}"})
     if name and len(name) <= 80:
         out.append({"strategy": "text", "value": name})

@@ -163,6 +163,10 @@ All under `/api/studio/projects/{id}` (`core/automation_studio/routes.py`). Desi
 | `GET /integrations` | project visibility | Documented integrations with latest result and linked tests |
 | `PUT /tests/{test}/integrations` | author | `{subjects: []}`; runs of the test are then recorded against them |
 | `PUT /recorder/sessions/{s}/edits` and `PUT /api/studio/recorder/edits` | unchanged | Edit document accepts `inserted` (element-free steps only) |
+| `GET /runs/{run}/live` | author | `{open, expires_at}`: whether the runner still holds the failed run's browser (live pick) |
+| `POST /runs/{run}/live-picks` | author | `{kind: snapshot｜click｜close, x, y}`; 409 when the window is closed or a request is pending; audited |
+| `GET /runs/{run}/live-picks/{pick}` | author | `{status, result}`; a click returns `{healing_id, option}` or `{error}` |
+| `POST /healing/{id}/accept` | author | Body now takes `option` (index) for a `pick_element` suggestion |
 
 `GET /api/copilot/projects/{id}/integration-status` now returns `source` (`project`, `demo` or `none`),
 `unverified` and `message`; see `core/integration_dashboard.py`.

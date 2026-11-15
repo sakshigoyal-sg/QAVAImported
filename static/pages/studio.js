@@ -1975,6 +1975,15 @@ async function stObjects() {
 }
 function stHealingRow(p) {
   const rv = p.review || {}; const aff = rv.affected_tests || [];
+  if (p.kind === 'pick_element') {
+    const ev = p.evidence || {}; const opts = ev.options || [];
+    return `<div class="st-rec-item" data-heal="${p.id}"><div class="st-row" style="justify-content:space-between"><b>Pick the element the test means</b>
+      <span class="st-muted">${esc(p.object_name || p.test_key || '')} · run #${p.run_id}</span></div>
+      <p style="font-size:13px;margin:6px 0">The recorded locator matched several elements, so QAVA did not choose one. Pick the element; it is saved as a new version, and it counts as repaired only after a later run passes.</p>
+      ${ev.screenshot ? `<img data-ev="${p.run_id}|${esc(ev.screenshot)}" alt="Page with the matching elements numbered" style="max-width:100%;border-radius:8px;border:1px solid #e5e7eb;margin:4px 0">` : ''}
+      ${stCan('author_automation') ? `<div class="st-row" style="flex-wrap:wrap;gap:6px;margin-top:8px">${opts.map((o, i) => `<button class="st-btn sm ${i === 0 ? 'primary' : 'ghost'}" onclick="stHeal(${p.id},'accept',${i})">${o.index}. ${esc(o.label || 'Element')} <span class="st-muted">in ${esc(o.anchor || '')}</span></button>`).join('')}<button class="st-btn sm ghost" onclick="stLiveOpen(${p.id})">Pick on the live page</button><button class="st-btn sm ghost" onclick="stHeal(${p.id},'reject')">None of these</button></div>` : ''}
+      <div class="st-muted" style="margin-top:4px">${esc(ev.message || '')}</div></div>`;
+  }
   return `<div class="st-rec-item" data-heal="${p.id}"><div class="st-row" style="justify-content:space-between"><b>${esc(p.kind === 'promote_fallback' ? 'Primary locator stopped working; a fallback matched' : 'Element not found; a similar element was found')}</b>
     <span class="st-muted">${esc(p.object_name || p.test_key || '')} · run #${p.run_id} · confidence ${Math.round(p.confidence * 100)}%</span></div>
     ${rv.explanation ? `<p style="font-size:13px;margin:6px 0">${esc(rv.explanation)}</p>` : ''}
@@ -1984,7 +1993,66 @@ function stHealingRow(p) {
     ${aff.length ? `<div class="st-muted" style="margin-top:4px">Affects ${aff.length} test${aff.length === 1 ? '' : 's'}: ${aff.map((a) => `${esc(a.test_key)}${a.approved ? ' <b style="color:#92400e">(approved)</b>' : ''}`).join(', ')}. ${esc(rv.change_mode || '')}</div>` : ''}
     ${stCan('author_automation') ? `<div class="st-row" style="margin-top:6px"><button class="st-btn sm primary" onclick="stHeal(${p.id},'accept')" ${(p.proposed || []).length ? '' : 'disabled'}>Accept (new version)</button><button class="st-btn sm ghost" onclick="stHeal(${p.id},'reject')">Reject</button>${p.run_id ? `<button class="st-btn sm ghost" onclick="stGo('runs', ${p.run_id})">View run</button>` : ''}</div>` : ''}</div>`;
 }
-async function stHeal(id, d) {
+// ── live pick: point at the right element on the page a failed run left open ──────────────
+async function stLivePoll(runId, id) {
+  for (let i = 0; i < 40; i++) {
+    const r = await stJson(`${_stBase()}/runs/${runId}/live-picks/${id}`);
+    if (r.status !== 'PENDING') return r;
+    await new Promise((ok) => setTimeout(ok, 500));
+  }
+  return { status: 'FAILED', result: { error: 'The live page did not answer in time.' } };
+}
+async function stLiveAsk(runId, body) {
+  const q = await stJson(`${_stBase()}/runs/${runId}/live-picks`, { json: body });
+  return stLivePoll(runId, q.id);
+}
+function stLiveClose(tellRunner, runId) {
+  const ov = _stEl('st-live');
+  if (ov) ov.remove();
+  if (tellRunner) stJson(`${_stBase()}/runs/${runId}/live-picks`, { json: { kind: 'close' } }).catch(() => {});
+}
+async function stLiveOpen(healId) {
+  const p = (st.healing || {})[healId] || {};
+  try {
+    const s = await stJson(`${_stBase()}/runs/${p.run_id}/live`);
+    if (!s.open) { stMsg('The live page has closed. Run the test again, then pick within a few minutes of the failure.', 'bad'); return; }
+    stMsg('Opening the live page…', 'info');
+    stLiveShow(p.run_id, await stLiveAsk(p.run_id, { kind: 'snapshot' }));
+  } catch (e) { stMsg(e.message, 'bad'); }
+}
+function stLiveShow(runId, snap) {
+  stLiveClose(false, runId);
+  if (snap.status !== 'DONE') { stMsg((snap.result || {}).error || 'Could not read the live page', 'bad'); return; }
+  const vp = snap.result.viewport;
+  const ov = document.createElement('div');
+  ov.id = 'st-live'; ov.className = 'st-lightbox';
+  ov.style.cssText = 'display:flex;flex-direction:column;gap:8px;align-items:center;justify-content:flex-start;overflow:auto;padding:16px';
+  ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', 'Pick an element on the live page');
+  ov.innerHTML = `<div style="background:#fff;border-radius:10px;padding:10px 14px;max-width:960px;width:100%"><b>Click the element the test means</b>
+    <div class="st-muted" id="st-live-note">This is the page as the failed run left it. QAVA finds a locator that matches only the element you click. The page closes a few minutes after the run.</div></div>
+    <img id="st-live-img" alt="The page as the failed run left it" style="max-width:min(100%,960px);cursor:crosshair;border-radius:8px;background:#fff">
+    <div class="st-row" style="gap:8px"><button class="st-btn sm ghost" id="st-live-refresh">Refresh view</button><button class="st-btn sm ghost" id="st-live-close">Close</button></div>`;
+  document.body.appendChild(ov);
+  const note = (t, bad) => { const n = _stEl('st-live-note'); if (n) { n.textContent = t; n.style.color = bad ? '#b91c1c' : ''; } };
+  const img = _stEl('st-live-img');
+  stImg(runId, snap.result.screenshot).then((u) => { img.src = u; });
+  img.onclick = async (e) => {
+    const r = img.getBoundingClientRect();
+    const x = (e.clientX - r.left) * vp.width / r.width; const y = (e.clientY - r.top) * vp.height / r.height;
+    note('Finding a locator for that element…');
+    let res;
+    try { res = await stLiveAsk(runId, { kind: 'click', x, y }); } catch (err) { res = { status: 'FAILED', result: { error: err.message } }; }
+    if (res.status === 'DONE') {
+      const o = res.result.option;
+      stLiveClose(true, runId);
+      stGo(st.area);
+      stMsg(`Added "${o.label}" (${o.anchor === 'none needed' ? 'no row needed' : 'in ' + o.anchor}) as a suggestion. Accept it to save a new version.`, 'ok');
+    } else note((res.result || {}).error || 'That element could not be used.', true);
+  };
+  _stEl('st-live-refresh').onclick = async () => { try { stLiveShow(runId, await stLiveAsk(runId, { kind: 'snapshot' })); } catch (e) { stMsg(e.message, 'bad'); } };
+  _stEl('st-live-close').onclick = () => stLiveClose(false, runId);
+}
+async function stHeal(id, d, option) {
   const p = (st.healing || {})[id] || {}; const rv = p.review || {};
   let body;
   if (d === 'accept' && p.object_id && rv.approved_tests_affected) {
@@ -1992,6 +2060,7 @@ async function stHeal(id, d) {
     if (!await uiConfirm(`This element is used by ${rv.approved_tests_affected} approved test(s): ${keys}. Accepting creates a new object version that these tests will use on their next run. The previous version is kept. Continue?`, { title: 'Change a locator used by approved tests', confirmLabel: 'Accept suggestion' })) return;
     body = { confirm_approved_tests: true };
   }
+  if (d === 'accept' && option !== undefined) body = { ...(body || {}), option };
   try { await stJson(`${_stBase()}/healing/${id}/${d}`, body ? { json: body } : { method: 'POST' }); stGo(st.area); stMsg(d === 'accept' ? 'Accepted: a new version was created and the previous one kept. It is not verified until a run uses it successfully.' : 'Suggestion rejected', 'ok'); }
   catch (e) { stMsg(e.message, 'bad'); }
 }

@@ -108,6 +108,25 @@ CREATE TABLE IF NOT EXISTS studio_integration_links (
 );
 CREATE INDEX IF NOT EXISTS idx_sil_project ON studio_integration_links(project_id, subject);
 
+-- Live pick: after a run failed on an ambiguous element the runner keeps its browser open for a short, bounded
+-- window. A 'session' row says the window is open; 'snapshot' / 'click' / 'close' rows are requests from the
+-- person fixing the step, answered by the runner (result_json). Nothing here outlives the window.
+CREATE TABLE IF NOT EXISTS studio_live_picks (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    run_id INTEGER NOT NULL,
+    project_id INTEGER NOT NULL,
+    kind TEXT NOT NULL,
+    x REAL,
+    y REAL,
+    status TEXT NOT NULL DEFAULT 'PENDING',
+    result_json TEXT NOT NULL DEFAULT '{}',
+    requested_by INTEGER,
+    created_at REAL NOT NULL,
+    expires_at REAL,
+    done_at REAL
+);
+CREATE INDEX IF NOT EXISTS idx_slp_run ON studio_live_picks(run_id, id);
+
 CREATE TABLE IF NOT EXISTS studio_tests (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     project_id INTEGER NOT NULL,
@@ -568,7 +587,7 @@ _JSON_COLS = {"allowed_hosts_json", "login_profile_json", "last_check_json", "oi
               "scenarios_json", "actors_json", "source_ids_json", "current_json", "proposed_json", "evidence_json",
               "edits_json", "stats_json", "flow_json", "meta_json", "conditions_json", "source_ref_json",
               "requirement_ids_json", "preconditions_json", "test_data_json", "dependencies_json", "assumptions_json",
-              "missing_info_json", "overlaps_json", "scopes_json", "headers_json"}
+              "missing_info_json", "overlaps_json", "scopes_json", "headers_json", "result_json"}
 _HIDDEN_COLS = {"credential_secret_enc", "value_enc", "token_hash"}
 _BOOL_COLS = {"is_fixture", "active", "is_system", "needs_review", "sensitive", "enabled", "revoked",
               "cancel_requested", "is_assertion", "mutating", "is_fixture_environment", "stop_on_failure", "paused",
@@ -1932,6 +1951,53 @@ def run_steps_since(project_id: int, since: float, object_id: Optional[int] = No
     else:
         return []
     return _select(sql + " ORDER BY s.run_id DESC, s.seq", p)
+
+
+# ── live pick (runner keeps a failed browser open briefly so a person can point at the right element) ──
+
+def open_live_session(run_id: int, project_id: int, expires_at: float) -> int:
+    return _insert("studio_live_picks", {"run_id": run_id, "project_id": project_id, "kind": "session",
+                                         "status": "OPEN", "created_at": time.time(), "expires_at": expires_at})
+
+
+def extend_live_session(run_id: int, expires_at: float) -> None:
+    _update("studio_live_picks", "run_id=? AND kind='session' AND status='OPEN'", (run_id,), {"expires_at": expires_at})
+
+
+def close_live_session(run_id: int) -> None:
+    _update("studio_live_picks", "run_id=? AND kind='session' AND status='OPEN'", (run_id,),
+            {"status": "CLOSED", "done_at": time.time()})
+    # anything still waiting for an answer will never get one
+    _update("studio_live_picks", "run_id=? AND kind!='session' AND status='PENDING'", (run_id,),
+            {"status": "FAILED", "result_json": _j({"error": "The live window closed."}), "done_at": time.time()})
+
+
+def live_session(run_id: int) -> Optional[dict]:
+    r = _one("SELECT * FROM studio_live_picks WHERE run_id=? AND kind='session' ORDER BY id DESC LIMIT 1", (run_id,))
+    if r and r["status"] == "OPEN" and (r.get("expires_at") or 0) > time.time():
+        return r
+    return None
+
+
+def add_live_request(run_id: int, project_id: int, kind: str, user_id: int, x: Optional[float] = None,
+                     y: Optional[float] = None) -> int:
+    return _insert("studio_live_picks", {"run_id": run_id, "project_id": project_id, "kind": kind, "x": x, "y": y,
+                                         "requested_by": user_id, "created_at": time.time()})
+
+
+def pending_live_requests(run_id: int) -> List[dict]:
+    return _select("SELECT * FROM studio_live_picks WHERE run_id=? AND kind!='session' AND status='PENDING' "
+                   "ORDER BY id", (run_id,))
+
+
+def finish_live_request(request_id: int, status: str, result: dict) -> None:
+    _update("studio_live_picks", "id=?", (request_id,),
+            {"status": status, "result_json": _j(result), "done_at": time.time()})
+
+
+def get_live_request(project_id: int, run_id: int, request_id: int) -> Optional[dict]:
+    return _one("SELECT * FROM studio_live_picks WHERE project_id=? AND run_id=? AND id=? AND kind!='session'",
+                (project_id, run_id, request_id))
 
 
 def count(table: str, project_id: int, where: str = "", params: Iterable = ()) -> int:

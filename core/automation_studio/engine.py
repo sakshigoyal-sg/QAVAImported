@@ -88,6 +88,7 @@ class StepOutcome:
     extracted: Optional[str] = None
     blocked: bool = False
     suggestion: Optional[dict] = None
+    pick: Optional[dict] = None         # ambiguous match: numbered options a person can pick from
     detail: Optional[dict] = None      # window alias, or a redacted API request/response
 
 
@@ -128,6 +129,10 @@ class LazyDriver(Driver):
 
     def screenshot(self, label: str) -> str:
         return self._real.screenshot(label) if self._real is not None else ""
+
+    def real(self) -> Optional[Driver]:
+        """The underlying driver if a step has started one (None for an API-only run)."""
+        return self._real
 
     def close(self) -> None:
         if self._real is not None:
@@ -618,6 +623,7 @@ class Engine:
                "attempts": out.attempts, "winning_index": out.winning_index,
                "winning_candidate": out.winning_candidate, "candidates_report": out.candidates_report,
                "object_id": obj_id, "screenshot": shot, "started_at": started, "suggestion": out.suggestion,
+               "pick": out.pick,
                "candidates": cands,
                "duration_ms": int((time.time() - started) * 1000)}
         self._record(rec)
