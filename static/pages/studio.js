@@ -180,6 +180,8 @@ async function stHydrateImages(root) {
   for (const img of (root || document).querySelectorAll('img[data-ev]')) {
     const [rid, name] = img.dataset.ev.split('|');
     img.src = await stImg(rid, name);
+    const shot = img.closest('.st-pick-shot');
+    if (shot) { try { await img.decode(); } catch (e) { /* shown anyway */ } stPickReveal(shot); }
     img.onclick = () => { const lb = document.createElement('div'); lb.className = 'st-lightbox'; lb.innerHTML = `<img src="${img.src}" alt="">`; lb.onclick = () => lb.remove(); document.body.appendChild(lb); };
   }
 }
@@ -1965,24 +1967,31 @@ async function stObjects() {
   _stEl('st-body').innerHTML = `
     <div class="st-head"><div><h1 class="st-h1">Object Repository</h1><p class="st-sub">Every application element your tests use, with all the ways QAVA can find it. Locators are versioned: a change creates a new version and every test using the object picks it up. Self-healing only suggests changes; a person accepts them.</p></div>
       ${stCan('author_automation') && o.objects.length ? '<button class="st-btn" onclick="stObjectEdit()">Add object</button>' : ''}</div>
-    ${h.proposals.length ? `<div class="st-card" style="border-left:3px solid var(--amber)" id="st-healing"><h3>Locator suggestions to review (${h.proposals.length})</h3><p class="st-muted" style="margin:-4px 0 10px">QAVA never changes a locator on its own. Each suggestion comes from a recorded run; accepting it creates a new version (the previous one is kept), and it counts as repaired only after a later run uses it successfully.</p>${h.proposals.map(stHealingRow).join('')}</div>` : ''}
+    ${h.proposals.length ? `<div class="st-card" style="border-left:3px solid var(--amber)" id="st-healing"><h3>Locator suggestions to review (${h.proposals.length})</h3><p class="st-muted" style="margin:-4px 0 10px">Accepting saves a new version; the old one is kept.</p>${h.proposals.map(stHealingRow).join('')}</div>` : ''}
     ${accepted.length ? `<div class="st-card"><h3>Accepted suggestions <span class="st-muted">verification by later runs</span></h3><table class="st-table"><tr><th>#</th><th>Element</th><th>Accepted</th><th>Verification</th></tr>${accepted.map((p) => { const v = (p.review || {}).verification || {}; return `<tr><td class="st-num">${p.id}</td><td>${esc(p.object_name || p.test_key || '')}</td><td class="st-muted">${stAgo(p.decided_at)}</td><td>${stChip(v.status || 'NOT_YET_VERIFIED')} <span class="st-muted">${esc(v.note || '')}</span>${v.run_id ? ` <a href="#" onclick="stGo('runs', ${v.run_id});return false">run #${v.run_id}</a>` : ''}</td></tr>`; }).join('')}</table></div>` : ''}
     ${o.objects.length ? Object.entries(byPage).map(([page, list]) => `<div class="st-card"><h3>${esc(page)} <span class="st-muted">${list.length}</span></h3><div class="st-scroll"><table class="st-table"><tr><th>Name</th><th>Type</th><th>Best locator</th><th>Health</th><th>Used by</th><th>Version</th></tr>
       ${list.map((x) => `<tr class="click" onclick="stObjectEdit(${x.id})"><td><b>${esc(x.name)}</b>${x.needs_review ? ' <span class="st-chip warn">review</span>' : ''}${x.sensitive ? ' <span class="st-chip">sensitive</span>' : ''}</td><td class="st-muted">${esc(x.object_type)}</td>
         <td class="st-mono">${x.candidates[0] ? esc(x.candidates[0].strategy + ': ' + x.candidates[0].value) : '—'}<div class="st-muted">+${Math.max(0, x.candidates.length - 1)} fallback</div></td>
         <td>${stChip(x.fragility.level)}${x.fragility.reasons.length ? `<div class="st-muted">${esc(x.fragility.reasons[0])}</div>` : ''}</td><td>${x.used_by.length}</td><td>v${x.version}</td></tr>`).join('')}</table></div></div>`).join('')
       : stEmpty('No objects yet', 'Objects are created automatically when you record. You can also add one by hand.', stCan('author_automation') ? '<button class="st-btn" onclick="stObjectEdit()">Add object</button>' : '', 'obj')}`;
+  stHydrateImages(_stEl('st-body'));
 }
+
 function stHealingRow(p) {
   const rv = p.review || {}; const aff = rv.affected_tests || [];
   if (p.kind === 'pick_element') {
-    const ev = p.evidence || {}; const opts = ev.options || [];
-    return `<div class="st-rec-item" data-heal="${p.id}"><div class="st-row" style="justify-content:space-between"><b>Pick the element the test means</b>
-      <span class="st-muted">${esc(p.object_name || p.test_key || '')} · run #${p.run_id}</span></div>
-      <p style="font-size:13px;margin:6px 0">The recorded locator matched several elements, so QAVA did not choose one. Pick the element; it is saved as a new version, and it counts as repaired only after a later run passes.</p>
-      ${ev.screenshot ? `<div style="max-height:420px;overflow:auto;border:1px solid #e5e7eb;border-radius:8px;margin:4px 0"><img data-ev="${p.run_id}|${esc(ev.screenshot)}" alt="The whole page with the matching elements numbered" style="display:block;max-width:100%"></div>` : ''}
-      ${stCan('author_automation') ? `<div class="st-row" style="flex-wrap:wrap;gap:6px;margin-top:8px">${opts.map((o, i) => `<button class="st-btn sm ${i === 0 ? 'primary' : 'ghost'}" onclick="stHeal(${p.id},'accept',${i})">${o.index}. ${esc(o.label || 'Element')} <span class="st-muted">${esc(o.anchor || '')}</span></button>`).join('')}<button class="st-btn sm ghost" onclick="stLiveOpen(${p.id})">Pick on the live page</button><button class="st-btn sm ghost" onclick="stHeal(${p.id},'reject')">None of these</button></div>` : ''}
-      <div class="st-muted" style="margin-top:4px">${esc(ev.message || '')}</div></div>`;
+    const ev = p.evidence || {}; const opts = ev.options || []; const pg = ev.page || {};
+    const can = stCan('author_automation');
+    const hot = ev.full_page && pg.width > 0 && pg.height > 0;                        // the screenshot is the whole page: its elements can be clicked
+    const same = new Set(opts.map((o) => o.label)).size === 1;                       // all the same text: say it once, in the title
+    const pct = (v, of) => (v / of * 100).toFixed(3);
+    return `<div class="st-rec-item st-pick" data-heal="${p.id}">
+      <div class="st-pick-head"><b>${same && opts[0] && opts[0].label ? `Which “${esc(opts[0].label)}” do you mean?` : 'Which one do you mean?'}</b><span class="st-muted">run #${p.run_id}</span></div>
+      ${ev.screenshot ? `<div class="st-pick-shot"><div class="st-pick-stage"><img data-ev="${p.run_id}|${esc(ev.screenshot)}" alt="The page, with the matching elements outlined">${hot ? opts.map((o, i) => (o.rect ? `<button class="st-pick-dot" id="st-pick-dot-${p.id}-${i}" title="Choose ${o.index}" aria-label="Choose option ${o.index}" style="left:${pct(o.rect.x, pg.width)}%;top:${pct(o.rect.y, pg.height)}%;width:${pct(o.rect.width, pg.width)}%;height:${pct(o.rect.height, pg.height)}%" onclick="stPickSelect(${p.id},${i})"></button>` : '')).join('') : ''}</div></div>` : ''}
+      <div class="st-pick-list">${opts.map((o, i) => `<div class="st-pick-row" id="st-pick-row-${p.id}-${i}" onclick="stPickSelect(${p.id},${i})"><span class="st-pick-n">${o.index}</span>
+        <div class="st-pick-where"><span>${esc(o.anchor || '')}${same ? '' : ' · ' + esc(o.label || '')}</span>${o.near ? `<span class="st-muted"> near “${esc(o.near)}”</span>` : ''}</div>
+        ${can ? `<button class="st-btn sm primary" onclick="event.stopPropagation();stHeal(${p.id},'accept',${i})">Use</button>` : ''}</div>`).join('')}</div>
+      ${can ? `<div class="st-pick-foot"><button class="st-btn sm ghost" onclick="stLiveOpen(${p.id})">Not here? Pick on the live page</button><button class="st-btn sm ghost" onclick="stHeal(${p.id},'reject')">Dismiss</button></div>` : ''}</div>`;
   }
   return `<div class="st-rec-item" data-heal="${p.id}"><div class="st-row" style="justify-content:space-between"><b>${esc(p.kind === 'promote_fallback' ? 'Primary locator stopped working; a fallback matched' : 'Element not found; a similar element was found')}</b>
     <span class="st-muted">${esc(p.object_name || p.test_key || '')} · run #${p.run_id} · confidence ${Math.round(p.confidence * 100)}%</span></div>
@@ -1992,6 +2001,16 @@ function stHealingRow(p) {
     <div class="st-muted">${esc((p.evidence || {}).message || '')}</div>
     ${aff.length ? `<div class="st-muted" style="margin-top:4px">Affects ${aff.length} test${aff.length === 1 ? '' : 's'}: ${aff.map((a) => `${esc(a.test_key)}${a.approved ? ' <b style="color:#92400e">(approved)</b>' : ''}`).join(', ')}. ${esc(rv.change_mode || '')}</div>` : ''}
     ${stCan('author_automation') ? `<div class="st-row" style="margin-top:6px"><button class="st-btn sm primary" onclick="stHeal(${p.id},'accept')" ${(p.proposed || []).length ? '' : 'disabled'}>Accept (new version)</button><button class="st-btn sm ghost" onclick="stHeal(${p.id},'reject')">Reject</button>${p.run_id ? `<button class="st-btn sm ghost" onclick="stGo('runs', ${p.run_id})">View run</button>` : ''}</div>` : ''}</div>`;
+}
+function stPickSelect(id, i) {
+  document.querySelectorAll(`[id^="st-pick-dot-${id}-"],[id^="st-pick-row-${id}-"]`).forEach((n) => n.classList.remove('sel'));
+  const dot = document.getElementById(`st-pick-dot-${id}-${i}`); const row = document.getElementById(`st-pick-row-${id}-${i}`);
+  if (dot) dot.classList.add('sel');
+  if (row) row.classList.add('sel');
+}
+function stPickReveal(shot) {                       // scroll the page picture to the first match, so it is the first thing seen
+  const dot = shot.querySelector('.st-pick-dot');
+  if (dot) shot.scrollTop = Math.max(0, dot.offsetTop - (shot.clientHeight - dot.offsetHeight) / 2);
 }
 // ── live pick: point at the right element on the page a failed run left open ──────────────
 async function stLivePoll(runId, id) {
@@ -2016,7 +2035,7 @@ async function stLiveOpen(healId) {
   try {
     const s = await stJson(`${_stBase()}/runs/${p.run_id}/live`);
     if (!s.open) { stMsg('The live page has closed. Run the test again, then pick within a few minutes of the failure.', 'bad'); return; }
-    stMsg('Opening the live page…', 'info');
+    
     stLiveShow(p.run_id, await stLiveAsk(p.run_id, { kind: 'snapshot' }));
   } catch (e) { stMsg(e.message, 'bad'); }
 }
@@ -2027,8 +2046,8 @@ function stLiveShow(runId, snap) {
   ov.id = 'st-live'; ov.className = 'st-lightbox';
   ov.style.cssText = 'display:flex;flex-direction:column;gap:8px;align-items:center;justify-content:flex-start;overflow:auto;padding:16px';
   ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', 'Pick an element on the live page');
-  ov.innerHTML = `<div style="background:#fff;border-radius:10px;padding:10px 14px;max-width:960px;width:100%"><b>Click the element the test means</b>
-    <div class="st-muted" id="st-live-note">This is the page as the failed run left it. QAVA finds a locator that matches only the element you click. The page closes a few minutes after the run.</div></div>
+  ov.innerHTML = `<div style="background:#fff;border-radius:10px;padding:10px 14px;max-width:960px;width:100%;display:flex;gap:10px;align-items:baseline;justify-content:space-between"><b>Click the element you mean</b>
+    <span class="st-muted" id="st-live-note">The page closes a few minutes after the run.</span></div>
     <img id="st-live-img" alt="The page as the failed run left it" style="max-width:min(100%,960px);cursor:crosshair;border-radius:8px;background:#fff">
     <div class="st-row" style="gap:8px"><button class="st-btn sm ghost" id="st-live-refresh">Refresh view</button><button class="st-btn sm ghost" id="st-live-close">Close</button></div>`;
   document.body.appendChild(ov);
@@ -2038,14 +2057,14 @@ function stLiveShow(runId, snap) {
   img.onclick = async (e) => {
     const r = img.getBoundingClientRect();
     const x = (e.clientX - r.left) * img.naturalWidth / r.width; const y = (e.clientY - r.top) * img.naturalHeight / r.height;   // pixels of the snapshot (the whole page)
-    note('Finding a locator for that element…');
+    note('Checking…');
     let res;
     try { res = await stLiveAsk(runId, { kind: 'click', x, y }); } catch (err) { res = { status: 'FAILED', result: { error: err.message } }; }
     if (res.status === 'DONE') {
       const o = res.result.option;
       stLiveClose(true, runId);
       stGo(st.area);
-      stMsg(`Added "${o.label}" (${o.anchor}) as a suggestion. Accept it to save a new version.`, 'ok');
+      stMsg(`Added “${o.label}” (${o.anchor}). Press Use to save it.`, 'ok');
     } else note((res.result || {}).error || 'That element could not be used.', true);
   };
   _stEl('st-live-refresh').onclick = async () => { try { stLiveShow(runId, await stLiveAsk(runId, { kind: 'snapshot' })); } catch (e) { stMsg(e.message, 'bad'); } };

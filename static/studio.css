@@ -494,3 +494,19 @@ label.st-row > input[type=checkbox], label.st-row > input[type=radio] { flex: no
 .st-api-leaf { display: grid; grid-template-columns: minmax(120px, 1fr) minmax(80px, 1fr) auto; gap: 8px; align-items: center; padding: 6px 10px; border-bottom: 1px solid var(--st-line, #e5e7eb); font-size: 12px; }
 .st-api-leaf:last-child { border-bottom: 0; } .st-api-leaf span { overflow-wrap: anywhere; } .st-api-leaf .st-btn { margin-left: 4px; }
 .st-env-conns { border-top: 1px solid var(--st-line, #e5e7eb); margin-top: 12px; }
+
+/* Picking one of several matching elements: the page picture is the control, each choice is one line. */
+.st-pick-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 8px; }
+.st-pick-shot { max-height: 300px; overflow: auto; border: 1px solid var(--line, #e5e7eb); border-radius: 8px; background: #f8fafc; }
+.st-pick-stage { position: relative; line-height: 0; }
+.st-pick-stage img { display: block; width: 100%; height: auto; cursor: default; }
+.st-pick-dot { position: absolute; padding: 0; border: 2px solid transparent; border-radius: 4px; background: transparent; cursor: pointer; }
+.st-pick-dot:hover, .st-pick-dot:focus-visible { border-color: #ea1b3d; background: rgba(234, 27, 61, .10); outline: none; }
+.st-pick-dot.sel { border-color: #2563eb; background: rgba(37, 99, 235, .14); box-shadow: 0 0 0 3px rgba(37, 99, 235, .25); }
+.st-pick-list { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
+.st-pick-row { display: flex; align-items: center; gap: 10px; padding: 7px 10px; border: 1px solid var(--line, #e5e7eb); border-radius: 8px; cursor: pointer; }
+.st-pick-row:hover { background: #f8fafc; }
+.st-pick-row.sel { border-color: #2563eb; background: #eff6ff; }
+.st-pick-n { flex: none; width: 22px; height: 22px; border-radius: 50%; background: #ea1b3d; color: #fff; font: 700 12px/22px sans-serif; text-align: center; }
+.st-pick-where { flex: 1; min-width: 0; font-size: 13px; }
+.st-pick-foot { display: flex; justify-content: space-between; margin-top: 10px; }

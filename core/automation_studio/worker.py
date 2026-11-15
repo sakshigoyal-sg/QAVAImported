@@ -282,6 +282,8 @@ def live_pick_window(pid: int, rid: int, driver, fail: dict, test_id: int, log, 
                                 "confidence": 0.95,
                                 "evidence": {"message": "Chosen on the live page. It matched only that element.",
                                              "screenshot": (fail.get("pick") or {}).get("screenshot"),
+                                             "page": (fail.get("pick") or {}).get("page"),
+                                             "full_page": (fail.get("pick") or {}).get("full_page"),
                                              "options": [res["option"]]}})
                             _retry(lambda: store.finish_live_request(
                                 r["id"], "DONE", {"healing_id": h["id"], "option": res["option"]}))
@@ -342,7 +344,8 @@ def on_step_recorded(pid: int, test_id: int, rid: int, rec: dict) -> None:
                                 "proposed": [o["candidate"] for o in pick["options"]], "confidence": 0.95,
                                 "evidence": {"message": "The recorded locator matched several elements on the page. "
                                                         "Pick the one the test means.",
-                                             "screenshot": pick.get("screenshot"), "options": pick["options"]}})
+                                             "screenshot": pick.get("screenshot"), "options": pick["options"],
+                                             "page": pick.get("page"), "full_page": pick.get("full_page")}})
     cands = rec.get("candidates")
     wi = rec.get("winning_index") or 0
     if rec.get("status") == "PASSED" and isinstance(cands, list) and 0 < wi < len(cands):

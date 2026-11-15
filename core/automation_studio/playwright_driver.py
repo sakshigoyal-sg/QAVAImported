@@ -717,20 +717,23 @@ class PlaywrightDriver(Driver):
                 continue
             if not found or found[0]["value"] in seen:
                 continue
-            cand, anchor = found
+            cand, anchor, near = found
             seen.add(cand["value"])
             options.append({"index": len(options) + 1, "label": (info.get("label") or "")[:80],
-                            "anchor": anchor, "candidate": cand, "rect": info.get("rect")})
+                            "anchor": anchor, "near": near[:60], "candidate": cand, "rect": info.get("rect")})
         if not options:
             return None
+        full = self._full_page_ok()
         self._mark([{"n": o["index"], **o["rect"]} for o in options if o.get("rect")])
         try:
-            shot = self.screenshot("pick-element", full_page=self._full_page_ok())
+            shot = self.screenshot("pick-element", full_page=full)
+            w, h = self.page.evaluate("() => [document.documentElement.scrollWidth, document.documentElement.scrollHeight]")
+        except Exception:
+            shot, w, h = "", 0, 0
         finally:
             self._unmark()
-        for o in options:
-            o.pop("rect", None)
-        return {"options": options, "screenshot": shot}
+        # rect (page pixels) and page size let the editor make the screenshot itself clickable
+        return {"options": options, "screenshot": shot, "full_page": full, "page": {"width": w, "height": h}}
 
     def _full_page_ok(self) -> bool:
         """Browsers refuse very tall screenshots; fall back to the visible screen beyond this."""
@@ -740,7 +743,7 @@ class PlaywrightDriver(Driver):
             return False
 
     def _anchor_for(self, target, inner: str, scope) -> Optional[tuple]:
-        """The most stable locator that finds exactly ``target`` (an element handle), and a plain-words label.
+        """The most stable locator that finds exactly ``target`` (an element handle): ``(candidate, where, near)``.
 
         Tried in order, nearest container first: a container with an accessible name, an unnamed landmark
         (nav, header, footer, list...), a stable test id or id, and last "the Nth of exactly N". Each one is
@@ -769,7 +772,7 @@ class PlaywrightDriver(Driver):
         tries.sort(key=lambda t: (t[0], t[1]))
         for _, _, cand, label in tries:
             if self._finds_only(cand, scope, target):
-                return cand, label
+                return cand, label, ""
         # Nothing in the page's structure separates this element from the others: use its position, guarded
         # by the number of repeats so a page that gains or loses one fails instead of picking another.
         try:
@@ -779,9 +782,8 @@ class PlaywrightDriver(Driver):
                 if scope.evaluate("([a, b]) => a === b", [base.nth(i).element_handle(), target]):
                     near = (target.evaluate(_PICK_INFO_JS) or {}).get("near") or ""
                     ordinal = {0: "1st", 1: "2nd", 2: "3rd"}.get(i, f"{i + 1}th")
-                    label = f"the {ordinal} of {total} on the page" + (f", near \"{near}\"" if near else "")
                     cand = {"strategy": "nth", "value": f"{inner}::{i}/{total}"}
-                    return (cand, label) if self._finds_only(cand, scope, target) else None
+                    return (cand, f"{ordinal} of {total}", near) if self._finds_only(cand, scope, target) else None
         except Exception:
             return None
         return None
@@ -835,7 +837,12 @@ class PlaywrightDriver(Driver):
         inner = f"{role}:{name}"
         found = self._anchor_for(target, inner, self.page)
         if found:
-            return {"option": {"index": 1, "label": name[:80], "anchor": found[1], "candidate": found[0]}}
+            try:
+                rect = (target.evaluate(_PICK_INFO_JS) or {}).get("rect")
+            except Exception:
+                rect = None
+            return {"option": {"index": 1, "label": name[:80], "anchor": found[1], "near": found[2][:60],
+                               "candidate": found[0], "rect": rect}}
         return {"error": "QAVA could not build a locator that finds only that element. Pick another one."}
 
     def _mark(self, items: List[dict]) -> None:
@@ -914,7 +921,7 @@ _PICK_INFO_JS = r"""(el) => {
   let near = '', n = el.parentElement;
   for (let i = 0; i < 8 && n && n !== document.body && !near; i++, n = n.parentElement) {
     const t = ((n.innerText || '').trim().split('\n').map((x) => x.trim()).find((x) => x && x !== label) || '');
-    if (t) near = t.slice(0, 50);
+    if (t) near = t.length > 50 ? t.slice(0, 50).trim() + '…' : t;
   }
   return {label, near, rect: {x: r.left + window.scrollX, y: r.top + window.scrollY, width: r.width, height: r.height}};
 }"""

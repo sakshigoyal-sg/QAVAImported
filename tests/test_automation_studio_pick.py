@@ -58,7 +58,7 @@ def test_matches_without_any_anchor_are_offered_by_position_and_guarded(driver):
     amb = {"strategy": "role", "value": "link:Get started"}
     pick = driver._pick_options(SimpleNamespace(frame_path=""), amb)
     assert [o["candidate"]["value"] for o in pick["options"]] == ["link:Get started::0/2", "link:Get started::1/2"]
-    assert pick["options"][1]["anchor"].startswith("the 2nd of 2 on the page")
+    assert pick["options"][1]["anchor"] == "2nd of 2"
     # the position only holds while the page has exactly that many: otherwise nothing matches (no silent pick)
     nth = pick["options"][0]["candidate"]
     assert driver._locator(nth, driver.page).count() == 1
@@ -78,7 +78,8 @@ def test_a_real_site_shape_header_testid_unnamed_nav_footer_and_plain_div_repeat
     started = driver._pick_options(SimpleNamespace(frame_path=""), {"strategy": "role", "value": "link:Get started"})
     assert [o["candidate"]["strategy"] for o in started["options"]] == ["nth", "nth", "nth"]
     assert [o["candidate"]["value"] for o in started["options"]] == [f"link:Get started::{i}/3" for i in range(3)]
-    assert 'near "Get insights' in started["options"][0]["anchor"]
+    assert started["options"][0]["anchor"] == "1st of 3" and started["options"][0]["near"].startswith("Get insights")
+    assert started["page"]["height"] > 3000 and started["full_page"] and all(o["rect"] for o in started["options"])
 
 
 def test_the_numbers_are_drawn_down_a_long_page(driver, tmp_path):
