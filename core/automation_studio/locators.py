@@ -29,6 +29,7 @@ _BASE = {
     "row_cell":    (0.80, 0.85, 0.65),
     "placeholder": (0.70, 0.72, 0.88),
     "text":        (0.55, 0.55, 0.90),
+    "text_contains": (0.45, 0.45, 0.80),   # a stable part of the text, for text that carries a volatile value
     "css":         (0.50, 0.60, 0.40),
     "xpath":       (0.35, 0.60, 0.20),
 }
@@ -69,6 +70,26 @@ def score(candidate: dict) -> float:
         if key == "name":
             s -= 0.14
     return round(s * 0.45 + u * 0.35 + r * 0.20 - penalty, 4)
+
+
+_VOLATILE_RE = re.compile(r"[\d₹$€£%]")
+
+
+def stable_text(name: str) -> str:
+    """The leading part of a text that does not change: up to the first word holding a digit or currency sign
+    ("Estimated cost ₹95,000" -> "Estimated cost"), or the opening of a very long text. Empty if there is none."""
+    words = str(name).split()
+    keep = []
+    for w in words:
+        if _VOLATILE_RE.search(w):
+            break
+        keep.append(w)
+    prefix = " ".join(keep)
+    if len(prefix) >= 8 and prefix != " ".join(words):
+        return prefix
+    if len(" ".join(words)) > 80:
+        return " ".join(words)[:60].rsplit(" ", 1)[0]
+    return ""
 
 
 def build_candidates(role: str, name: str, label: str, attributes: Dict[str, str],
@@ -121,6 +142,9 @@ def build_candidates(role: str, name: str, label: str, attributes: Dict[str, str
         out.append({"strategy": "nth", "value": f"{role}:{name}::{peers['index']}/{peers['total']}"})
     if name and len(name) <= 80:
         out.append({"strategy": "text", "value": name})
+    part = stable_text(name or "")
+    if part:        # the same element found by the part of its text that does not change (a price, a date, a count)
+        out.append({"strategy": "text_contains", "value": part})
     seen, ranked = set(), []
     for c in sorted(out, key=score, reverse=True):
         k = (c["strategy"], c["value"])

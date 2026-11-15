@@ -334,14 +334,17 @@ class PlaywrightDriver(Driver):
             return scope.get_by_placeholder(v, exact=True)
         if s == "role":
             role, _, name = v.partition(":")
-            return scope.get_by_role(normalize_role(role), name=name, exact=True) if name else scope.get_by_role(normalize_role(role))
+            return _by_role(scope, role, name)
         if s == "attribute":
             k, _, val = v.partition("=")
             if not _ATTR_KEY_RE.match(k):
                 raise RuntimeError("unsafe attribute name")
             return scope.locator(f"[{k}={json.dumps(val)}]")
         if s == "text":
-            return scope.get_by_text(v, exact=True)
+            f = _flex(v)
+            return scope.get_by_text(v, exact=True) if isinstance(f, str) else scope.get_by_text(f)
+        if s == "text_contains":
+            return scope.get_by_text(v)          # a part of the text, any case: for text that carries a volatile value
         if s == "row_cell":
             k, _, rest = v.partition("=")
             row_val, _, idx = rest.rpartition("::")
@@ -354,8 +357,7 @@ class PlaywrightDriver(Driver):
             if not _WITHIN_CSS_RE.match(css):
                 raise RuntimeError("unsafe container selector")
             role, _, name = inner.partition(":")
-            c = scope.locator(css)
-            return c.get_by_role(normalize_role(role), name=name, exact=True) if name else c.get_by_role(normalize_role(role))
+            return _by_role(scope.locator(css), role, name)
         if s == "nth":
             # "link:Get started::1/3": the 2nd of exactly 3. If the page no longer has exactly 3, nothing matches,
             # so QAVA fails instead of silently clicking a different one.
@@ -364,7 +366,7 @@ class PlaywrightDriver(Driver):
             if not (idx.isdigit() and total.isdigit()):
                 raise RuntimeError("invalid position locator")
             role, _, name = inner.partition(":")
-            base = scope.get_by_role(normalize_role(role), name=name, exact=True) if name else scope.get_by_role(normalize_role(role))
+            base = _by_role(scope, role, name)
             if base.count() != int(total):
                 return scope.locator(":not(*)")
             return base.nth(int(idx))
@@ -374,7 +376,7 @@ class PlaywrightDriver(Driver):
             role, _, name = inner.partition(":")
             container = (scope.get_by_role(land_role, name=land_name, exact=True) if land_name
                         else scope.get_by_role(land_role))
-            return container.get_by_role(normalize_role(role), name=name, exact=True) if name else container.get_by_role(normalize_role(role))
+            return _by_role(container, role, name)
         if s in ("css", "xpath"):
             return scope.locator(v if s == "css" else f"xpath={v}")
         raise RuntimeError(f"locator strategy {s!r} is not executable")
@@ -888,6 +890,28 @@ class PlaywrightDriver(Driver):
         return {"candidates": cands, "confidence": round(sim, 2), "observed": el} if cands else None
 
 
+def _flex(text: str):
+    """A multi-word name or text, matched the way a person reads it.
+
+    The recorder reads visible text, where two neighbouring elements ("Estimated cost" and "₹95,000") are
+    separated by a space or line break; the page's own text has nothing between them. An exact string never
+    matches the second form, so words may be separated by any amount of whitespace, including none. A single
+    word stays an exact string.
+    """
+    words = str(text).split()
+    if len(words) < 2:
+        return text
+    return re.compile(r"^\s*" + r"\s*".join(re.escape(w) for w in words) + r"\s*$")
+
+
+def _by_role(scope, role: str, name: str = ""):
+    r = normalize_role(role)
+    if not name:
+        return scope.get_by_role(r)
+    n = _flex(name)
+    return scope.get_by_role(r, name=n, exact=True) if isinstance(n, str) else scope.get_by_role(r, name=n)
+
+
 # A container selector a "within" locator may use: [data-testid="x"] style attributes or #id, nothing else.
 _WITHIN_CSS_RE = re.compile(r'^(#[A-Za-z][\w:.-]{0,79}|\[(data-testid|data-test-id|data-automation-id|id)="[\w:. -]{1,80}"\])$')
 
@@ -989,12 +1013,14 @@ def _check_failed(msg: str, actual: str) -> AssertionError:
 
 
 def _matches(actual: str, expected: str, mode: str) -> bool:
-    a, e = (actual or "").strip(), (expected or "").strip()
+    # Line breaks and runs of spaces in the page's text are not part of what a person reads ("Estimated cost" and
+    # "₹95,000" are two elements, so the page text has a line break where the recording has a space).
+    a, e = " ".join((actual or "").split()), " ".join((expected or "").split())
     if mode == "contains":
         return e.casefold() in a.casefold()
     if mode == "regex":
         try:
-            return re.search(e, a) is not None
+            return re.search((expected or "").strip(), (actual or "").strip()) is not None or re.search(e, a) is not None
         except re.error:
             return False
     return a == e

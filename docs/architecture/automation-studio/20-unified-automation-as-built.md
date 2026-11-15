@@ -136,7 +136,17 @@ the tester is now given a way to fix it by pointing, not by editing a selector.
   idle, closed by the person, or an error) is logged and written to the run log; a transient database
   error no longer ends it, and an error in the window can never change the run's result. The window holds one worker slot
   while it is open and is skipped for suite child runs and cancelled runs.
-- **Not done / limits.** Not for the customer-hosted agent (it owns its browser; it gets the numbered
+- **Text the recorder saw with a space.** The recorder reads visible text, where two neighbouring
+  elements ("Estimated cost", "₹95,000") are separated by a space or line break; the page's own text
+  has nothing between them, so an exact `text` / role-name match never found them. Multi-word names and
+  texts now match with any whitespace between the words, including none (`playwright_driver._flex`;
+  single words stay exact), and `assert_text` / `assert_value` compare with whitespace collapsed
+  (`_matches`). The recorder also saves a `text_contains` candidate, the stable leading part of a text
+  that carries a number or currency sign (`locators.stable_text`, 8 characters or more), so a changed
+  price does not break the step.
+- **Not done / limits.** A page that is served in two different layouts to different visitors (A/B tests)
+  cannot be fixed by any locator: the run fails on the layout it was not recorded against. QAVA does not
+  yet say "this page looks different from the recording". Not for the customer-hosted agent (it owns its browser; it gets the numbered
   choices only). The live view is a snapshot you click and refresh, not a streamed browser. Only role
   locators get choices (a CSS- or text-only ambiguity gets none). Elements with no name or role
   are refused with a reason. Tests: `tests/test_automation_studio_pick.py` (real Chromium, including a

@@ -105,6 +105,25 @@ def test_overlay_is_removed_after_the_screenshot(driver):
     assert driver.page.evaluate("() => !document.getElementById('qava-pick-overlay')")
 
 
+# ── text that the recorder saw with a space but the page has no space (two neighbouring elements) ──
+
+COST = """<!doctype html><html><body><div class="row" style="display:flex;justify-content:space-between;width:400px">
+<span>Estimated cost</span><span>₹95,000</span></div><div id="other"><span>Subtotal</span><span>₹95,000</span></div></body></html>"""
+
+
+def test_text_and_names_match_across_neighbouring_elements(driver):
+    from core.automation_studio.playwright_driver import _matches
+    driver.page.set_content(COST)
+    exact = {"strategy": "text", "value": "Estimated cost ₹95,000"}
+    assert driver._locator(exact, driver.page).count() == 1          # was 0: the page text has no space between them
+    assert driver._locator({"strategy": "text_contains", "value": "Estimated cost"}, driver.page).count() == 1
+    assert driver._locator({"strategy": "text", "value": "Missing text here"}, driver.page).count() == 0
+    # what the check compares: the page has a line break where the recording has a space
+    shown = driver.page.locator(".row").inner_text()
+    assert _matches(shown, "Estimated cost ₹95,000", "equals") and _matches(shown, "Estimated cost", "contains")
+    assert not _matches(shown, "Estimated cost ₹96,000", "equals")
+
+
 # ── live pick: the driver turns a click into a locator that finds only that element ──
 
 def test_live_pick_returns_a_locator_for_exactly_the_clicked_element(driver):

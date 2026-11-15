@@ -70,3 +70,16 @@ def test_landmark_strategy_passes_named_landmark_through():
     assert calls[0] == ("complementary", "Related plans", True)
     assert calls[1] == ("link", "Compare", True)
     assert result is not None
+
+
+def test_text_with_a_volatile_value_also_gets_its_stable_part():
+    from core.automation_studio.locators import stable_text
+    assert stable_text("Estimated cost ₹95,000") == "Estimated cost"
+    assert stable_text("Total: 12 items") == ""          # "Total:" is too short to find anything reliably
+    assert stable_text("Pricing") == ""
+    long = "word " * 30
+    assert 0 < len(stable_text(long)) <= 60
+    cands = build_candidates("div", "Estimated cost ₹95,000", "", {})
+    assert {"strategy": "text_contains", "value": "Estimated cost"} in cands
+    assert {"strategy": "text", "value": "Estimated cost ₹95,000"} in cands
+    assert "text_contains" in LOCATOR_STRATEGIES

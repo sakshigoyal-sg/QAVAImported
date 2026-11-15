@@ -1703,7 +1703,7 @@ function fbInspTarget(label, path, tgt) {
     html += `<div class="st-field"><select onchange="fbSet(${jsArg(path + '.object_id')}, Number(this.value));fbRender()">${objs.map((x) => `<option value="${x.id}" ${x.id === tgt.object_id ? 'selected' : ''}>${esc(x.page ? x.page + ' › ' : '')}${esc(x.name)}</option>`).join('')}</select>
       ${o ? `<div class="st-help">${stChip(o.fragility.level)} ${o.candidates.length} locator${o.candidates.length === 1 ? '' : 's'} · v${o.version} · used by ${o.used_by.length}</div>` : ''}</div>`;
   } else {
-    const strategies = [['role', 'Role:name'], ['label', 'Field label'], ['test_id', 'Test id'], ['attribute', 'Attribute k=v'], ['placeholder', 'Placeholder'], ['text', 'Visible text'], ['row_cell', 'Row cell'], ['landmark', 'Landmark-scoped role'], ['within', 'Inside a test id or id'], ['nth', 'Position among repeats'], ['css', 'CSS'], ['xpath', 'XPath']];
+    const strategies = [['role', 'Role:name'], ['label', 'Field label'], ['test_id', 'Test id'], ['attribute', 'Attribute k=v'], ['placeholder', 'Placeholder'], ['text', 'Visible text'], ['row_cell', 'Row cell'], ['landmark', 'Landmark-scoped role'], ['within', 'Inside a test id or id'], ['nth', 'Position among repeats'], ['text_contains', 'Part of the text'], ['css', 'CSS'], ['xpath', 'XPath']];
     (tgt.candidates || []).forEach((c, i) => {
       html += `<div class="fb2-cand"><select onchange="fbSet(${jsArg(path + '.candidates.' + i + '.strategy')}, this.value)">${strategies.map(([k, l]) => `<option value="${k}" ${c.strategy === k ? 'selected' : ''}>${l}</option>`).join('')}</select>
         <input type="text" id="fbc-${i}" value="${esc(c.value)}" oninput="fbSet(${jsArg(path + '.candidates.' + i + '.value')}, this.value)"><button class="st-btn sm ghost" onclick="fbCand(${jsArg(path)}, ${i}, 'del')" aria-label="Remove locator">✕</button></div>`;
@@ -2096,7 +2096,7 @@ async function stObjectEdit(id) {
   stObjCands(ro);
 }
 function stObjCands(ro) {
-  const strategies = ['role', 'label', 'test_id', 'attribute', 'placeholder', 'text', 'row_cell', 'landmark', 'within', 'nth', 'css', 'xpath'];
+  const strategies = ['role', 'label', 'test_id', 'attribute', 'placeholder', 'text', 'row_cell', 'landmark', 'within', 'nth', 'text_contains', 'css', 'xpath'];
   _stEl('so-cands').innerHTML = st.objEdit.map((c, i) => `<div class="fb2-cand"><select ${ro ? 'disabled' : ''} onchange="st.objEdit[${i}].strategy=this.value">${strategies.map((s) => `<option ${c.strategy === s ? 'selected' : ''}>${s}</option>`).join('')}</select>
     <input type="text" value="${esc(c.value)}" ${ro ? 'disabled' : ''} oninput="st.objEdit[${i}].value=this.value">${ro ? '' : `<button class="st-btn sm ghost" onclick="if(${i}>0){const x=st.objEdit.splice(${i},1)[0];st.objEdit.splice(${i - 1},0,x);stObjCands()}" aria-label="Move up">↑</button><button class="st-btn sm ghost" onclick="st.objEdit.splice(${i},1);stObjCands()" aria-label="Remove">✕</button>`}</div>`).join('');
 }
