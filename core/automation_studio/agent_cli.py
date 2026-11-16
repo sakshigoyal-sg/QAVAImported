@@ -131,7 +131,8 @@ class Agent:
         raise ConnectionError(f"QAVA could not be reached ({type(last).__name__})")
 
     def heartbeat(self, status: str = "IDLE") -> dict:
-        caps = {"version": AGENT_VERSION, "hostname": socket.gethostname(), "platform": platform.platform(),
+        from core.automation_studio.model import ENGINE_CAPABILITY
+        caps = {"version": AGENT_VERSION, "engine": ENGINE_CAPABILITY, "hostname": socket.gethostname(), "platform": platform.platform(),
                 "python": platform.python_version(), "browsers": self._browsers(), "concurrency": 1}
         if self.health is not None:
             caps["health"] = self.health
@@ -268,7 +269,12 @@ class Agent:
         comps = {int(k): v for k, v in (run.get("components") or {}).items()}
         objs = {int(k): v for k, v in (run.get("objects") or {}).items()}
         ds = run.get("dataset")
+        from core.automation_studio.api_step import ApiExecutor
+        conns = run.get("connections") or {}
+        # The agent runs inside the customer's network: no public-address pinning, same as its browser.
+        api = ApiExecutor(lambda name: conns.get(name), lambda name: self._secret(run, name), pin_public=False)
         ctx = EngineContext(
+            api=api,
             project_id=0, application=(run.get("definition") or {}).get("application", ""),
             resolve_component=lambda cid, ver: comps.get(int(cid)),
             resolve_object=lambda oid: objs.get(int(oid)),
@@ -287,10 +293,12 @@ class Agent:
             if env.get("credential_mode") == "agent_local" and env.get("username") and not self._password(run):
                 raise RuntimeError(f"No password is configured on this agent for environment {env.get('id')} "
                                    f"(set QAVA_ENV_PASSWORD_{env.get('id')})")
-            driver = self.driver_factory(base_url=env["base_url"], allowed_hosts=allowed, evidence_dir=edir,
-                                         browser=run["browser"], idle_script=env.get("idle_script", ""),
-                                         login_profile=env.get("login_profile") or {}, username=env.get("username", ""),
-                                         password_provider=lambda: self._password(run), upload_root=None, log=log)
+            from core.automation_studio.engine import LazyDriver
+            driver = LazyDriver(lambda: self.driver_factory(
+                base_url=env["base_url"], allowed_hosts=allowed, evidence_dir=edir,
+                browser=run["browser"], idle_script=env.get("idle_script", ""),
+                login_profile=env.get("login_profile") or {}, username=env.get("username", ""),
+                password_provider=lambda: self._password(run), upload_root=None, log=log))
             iterations = (ds or {}).get("rows") or None
             verdict = Engine(driver, ctx).run(run["definition"], iterations=iterations)
             status, reason = verdict.status, verdict.reason

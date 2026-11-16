@@ -83,7 +83,12 @@ def build_engine_context(run: dict, record: Callable[[dict], None], cancelled: C
         ver = store.get_version(pid, cid, v)
         return {"name": t["name"], "version": v, "definition": ver["definition"]} if ver else None
 
+    from core.automation_studio.api_step import ApiExecutor
+    env_id = run.get("environment_id")
+    api = ApiExecutor(lambda name: store.connection_by_name(pid, env_id, name) if env_id else None,
+                      lambda name: store.resolve_secret(pid, name), pin_public=True)
     return EngineContext(
+        api=api,
         project_id=pid, application=definition_app, resolve_component=resolve_component,
         resolve_object=lambda oid: store.get_object(pid, oid),
         resolve_secret=lambda name: store.resolve_secret(pid, name),
@@ -131,6 +136,7 @@ def execute_run(run: dict, worker_id: str, driver_factory=None) -> str:
     hb.start()
 
     driver = None
+    fail_rec = {"v": None}      # the failed step that offered choices, for the live-pick window
     status, reason, summary = "BLOCKED", "", {}
     try:
         allowed = list(env.get("allowed_hosts") or [])
@@ -141,10 +147,12 @@ def execute_run(run: dict, worker_id: str, driver_factory=None) -> str:
         login = dict(ad.login_profile)
         login.update(env.get("login_profile") or {})
         factory = driver_factory or _playwright_factory
-        driver = factory(base_url=env["base_url"], allowed_hosts=allowed, evidence_dir=edir, browser=run["browser"],
-                         idle_script=ad.idle_script, login_profile=login, username=env.get("credential_username", ""),
-                         password_provider=lambda: store.environment_password(pid, env["id"]),
-                         upload_root=service.upload_root(pid), log=log)
+        from core.automation_studio.engine import LazyDriver
+        driver = LazyDriver(lambda: factory(
+            base_url=env["base_url"], allowed_hosts=allowed, evidence_dir=edir, browser=run["browser"],
+            idle_script=ad.idle_script, login_profile=login, username=env.get("credential_username", ""),
+            password_provider=lambda: store.environment_password(pid, env["id"]),
+            upload_root=service.upload_root(pid), log=log))
         last_check = {"t": 0.0}
 
         def revalidate():
@@ -156,6 +164,8 @@ def execute_run(run: dict, worker_id: str, driver_factory=None) -> str:
         def record(rec: dict):
             store.add_run_step(rid, pid, rec)
             on_step_recorded(pid, test["id"], rid, rec)
+            if rec.get("status") == "FAILED" and (rec.get("pick") or {}).get("options"):
+                fail_rec["v"] = rec
 
         ctx = build_engine_context(run, record, lambda: cancel_flag["v"], revalidate, defn.get("application", ""))
         iterations = None
@@ -174,7 +184,8 @@ def execute_run(run: dict, worker_id: str, driver_factory=None) -> str:
         log(reason, "error")
     finally:
         stop_hb.set()
-        if driver:
+        hold = bool(driver) and _live_pick_wanted(run, status, fail_rec["v"], driver, cancel_flag["v"])
+        if driver and not hold:
             driver.close()
     store.finish_run(rid, status, reason, summary, str(edir))
     try:
@@ -182,15 +193,144 @@ def execute_run(run: dict, worker_id: str, driver_factory=None) -> str:
         store.set_run_rca(pid, rid, agents.failure_rca(store.get_run(pid, rid), steps))
     except Exception:
         logger.exception("RCA failed for run %s", rid)
+    record_integration_result(pid, test, rid, env)
     _audit("STUDIO_RUN_FINISHED", run, {"status": status})
     log(f"Finished: {status}. {reason}")
+    if hold:
+        try:
+            live_pick_window(pid, rid, driver, fail_rec["v"], test["id"], log)
+        except Exception:
+            logger.exception("live pick window for run %s ended with an error (the run result is unaffected)", rid)
+        finally:
+            driver.close()
     return status
+
+
+# ── live pick ────────────────────────────────────────────────────────────────
+# After a run failed because a locator matched several elements, the runner keeps that browser open for a
+# short, bounded time so the person fixing the step can point at the right element on the live page. The
+# run is already finished and recorded; this only answers requests from the server (studio_live_picks).
+# STUDIO_LIVE_PICK_SECONDS=0 turns it off. It never runs for a suite child run or a cancelled run.
+
+LIVE_PICK_SECONDS = int(os.environ.get("STUDIO_LIVE_PICK_SECONDS", "180"))
+LIVE_PICK_IDLE_SECONDS = 90          # closes early when nobody opens the live view
+
+
+def _retry(fn, attempts: int = 5, pause: float = 0.2):
+    """Run a small database write, retrying when the server holds the database for a moment."""
+    for i in range(attempts):
+        try:
+            return fn()
+        except Exception:
+            if i == attempts - 1:
+                raise
+            time.sleep(pause * (i + 1))
+
+
+def _live_pick_wanted(run: dict, status: str, fail: Optional[dict], driver, cancelled: bool) -> bool:
+    if LIVE_PICK_SECONDS <= 0 or status != "FAILED" or not fail or cancelled or run.get("parent_run_id"):
+        return False
+    if os.environ.get("STUDIO_HEALING", "suggest").strip().lower() == "off":
+        return False
+    real = driver.real() if hasattr(driver, "real") else driver
+    return real is not None and hasattr(real, "live_pick")
+
+
+def live_pick_window(pid: int, rid: int, driver, fail: dict, test_id: int, log, seconds: Optional[int] = None,
+                     poll: float = 0.5) -> None:
+    real = driver.real() if hasattr(driver, "real") else driver
+    total = LIVE_PICK_SECONDS if seconds is None else seconds
+    start = time.time()
+    hard_end = start + total * 2
+    deadline = start + total
+    last = start
+    store.open_live_session(rid, pid, deadline)
+    log(f"Keeping the browser open for up to {total}s so the element can be picked on the live page")
+    reason = "time ran out"
+    try:
+        while time.time() < min(deadline, hard_end):
+            try:
+                reqs = store.pending_live_requests(rid)
+            except Exception:
+                # The server writes to the same database at the same moment: one failed read must not end the window.
+                logger.warning("live pick: could not read requests for run %s; retrying", rid, exc_info=True)
+                time.sleep(poll)
+                continue
+            if not reqs:
+                if time.time() - last > LIVE_PICK_IDLE_SECONDS:
+                    reason = f"nobody used it for {LIVE_PICK_IDLE_SECONDS}s"
+                    break
+                time.sleep(poll)
+                continue
+            for r in reqs:
+                last = time.time()
+                deadline = min(max(deadline, last + 60), hard_end)
+                _retry(lambda: store.extend_live_session(rid, deadline))
+                if r["kind"] == "close":
+                    _retry(lambda: store.finish_live_request(r["id"], "DONE", {}))
+                    reason = "closed by the person using it"
+                    return
+                try:
+                    if r["kind"] == "snapshot":
+                        snap = real.live_snapshot()
+                        _retry(lambda: store.finish_live_request(r["id"], "DONE", snap))
+                    elif r["kind"] == "click":
+                        res = real.live_pick(float(r["x"] or 0), float(r["y"] or 0))
+                        if "option" in res:
+                            h = store.add_healing(pid, {
+                                "object_id": fail.get("object_id"), "test_id": test_id, "run_id": rid,
+                                "node_id": fail.get("node_id"), "kind": "pick_element",
+                                "current": fail.get("candidates") or [], "proposed": [res["option"]["candidate"]],
+                                "confidence": 0.95,
+                                "evidence": {"message": "Chosen on the live page. It matched only that element.",
+                                             "screenshot": (fail.get("pick") or {}).get("screenshot"),
+                                             "page": (fail.get("pick") or {}).get("page"),
+                                             "full_page": (fail.get("pick") or {}).get("full_page"),
+                                             "options": [res["option"]]}})
+                            _retry(lambda: store.finish_live_request(
+                                r["id"], "DONE", {"healing_id": h["id"], "option": res["option"]}))
+                        else:
+                            _retry(lambda: store.finish_live_request(r["id"], "FAILED", res))
+                    else:
+                        _retry(lambda: store.finish_live_request(r["id"], "FAILED", {"error": "Unknown request"}))
+                except Exception:
+                    logger.exception("live pick request %s failed", r["id"])
+                    try:
+                        _retry(lambda: store.finish_live_request(r["id"], "FAILED",
+                                                                 {"error": "The live page did not respond."}))
+                    except Exception:
+                        logger.exception("live pick: could not record the failure of request %s", r["id"])
+    except BaseException as e:
+        reason = f"error: {type(e).__name__}: {str(e)[:200]}"
+        raise
+    finally:
+        store.close_live_session(rid)
+        logger.info("live pick window for run %s closed after %.1fs: %s", rid, time.time() - start, reason)
+        log(f"Live pick window closed ({reason})")
+
+
+def record_integration_result(pid: int, test: dict, rid: int, env: Optional[dict]) -> None:
+    """A finished run of a test linked to documented integrations becomes their
+    latest end-to-end result (the project Integrations tab reads it). Shared by
+    QAVA runners and the customer-agent API. Best-effort: never fails a run."""
+    try:
+        from core.integration_dashboard import record_studio_run
+        final = store.get_run(pid, rid)
+        if final and final.get("kind", "test") == "test":
+            n = record_studio_run(pid, test["id"], final, test.get("test_key", ""), env)
+            if n:
+                store.add_run_log(rid, pid, f"Recorded this result against {n} linked integration{'s' if n != 1 else ''}")
+    except Exception:
+        logger.exception("could not record the integration result of run %s", rid)
 
 
 def on_step_recorded(pid: int, test_id: int, rid: int, rec: dict) -> None:
     """Healing proposals from a recorded step. Shared by QAVA runners and the
     customer-agent API so both produce the same reviewable suggestions; nothing
-    here changes an object or a test (a person accepts or rejects)."""
+    here changes an object or a test (a person accepts or rejects). ``STUDIO_HEALING=off`` stops
+    suggestions being produced at all; failures are still reported with their evidence."""
+    if os.environ.get("STUDIO_HEALING", "suggest").strip().lower() == "off":
+        return
     sugg = rec.get("suggestion")
     if sugg and rec.get("status") == "FAILED" and isinstance(sugg.get("candidates"), list):
         store.add_healing(pid, {"object_id": rec.get("object_id"), "test_id": test_id, "run_id": rid,
@@ -199,6 +339,18 @@ def on_step_recorded(pid: int, test_id: int, rid: int, rec: dict) -> None:
                                 "confidence": float(sugg.get("confidence") or 0),
                                 "evidence": {"observed": sugg.get("observed"), "message": rec.get("message"),
                                              "screenshot": rec.get("screenshot")}})
+    pick = rec.get("pick")
+    if pick and rec.get("status") == "FAILED" and pick.get("options"):
+        # The locator matched several elements. Each option is an anchored locator proven to match exactly one
+        # element on the live page; a person picks one (never QAVA), and accepting it creates a new version.
+        store.add_healing(pid, {"object_id": rec.get("object_id"), "test_id": test_id, "run_id": rid,
+                                "node_id": rec.get("node_id"), "kind": "pick_element",
+                                "current": rec.get("candidates") or [],
+                                "proposed": [o["candidate"] for o in pick["options"]], "confidence": 0.95,
+                                "evidence": {"message": "The recorded locator matched several elements on the page. "
+                                                        "Pick the one the test means.",
+                                             "screenshot": pick.get("screenshot"), "options": pick["options"],
+                                             "page": pick.get("page"), "full_page": pick.get("full_page")}})
     cands = rec.get("candidates")
     wi = rec.get("winning_index") or 0
     if rec.get("status") == "PASSED" and isinstance(cands, list) and 0 < wi < len(cands):

@@ -14,6 +14,13 @@ cd "$SCRIPT_DIR"
 
 source .venv/bin/activate
 
+# Python 3.9 is end-of-life and requirements.txt needs 3.10+ (3.12 recommended). Warn, do not
+# stop: a portal already running on an old venv must keep restarting until the venv is rebuilt
+# (steps: security-assessment/python-upgrade-report.md).
+if ! python3 -c 'import sys; sys.exit(0 if sys.version_info >= (3, 10) else 1)' 2>/dev/null; then
+    echo "[$(date '+%Y-%m-%d %H:%M:%S')] WARNING: .venv is $(python3 --version 2>&1); Python 3.10+ is required. Rebuild .venv with python3.12."
+fi
+
 MIN_BACKOFF="${WATCHDOG_MIN_BACKOFF:-3}"
 MAX_BACKOFF="${WATCHDOG_MAX_BACKOFF:-60}"
 HEALTHY_SECONDS="${WATCHDOG_HEALTHY_SECONDS:-60}"

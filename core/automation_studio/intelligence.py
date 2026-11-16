@@ -52,7 +52,7 @@ from typing import Any, Callable, Dict, Iterable, List, Optional, Tuple
 
 from core.automation_studio import discovery, store
 from core.automation_studio.locators import fragility, text_similarity
-from core.automation_studio.model import SCHEMA, new_node_id
+from core.automation_studio.model import SCHEMA, iter_nodes, new_node_id, step_mutating
 from core.automation_studio.redaction import scrub_text
 
 logger = logging.getLogger(__name__)
@@ -1516,6 +1516,59 @@ def failure_analysis_ai(analysis: dict, llm: Optional[Callable] = None) -> dict:
 
 # ── Self-healing review ──────────────────────────────────────────────────────
 
+def _healing_reasons(h: dict, fc: dict, fp: dict) -> List[str]:
+    ev = h.get("evidence") or {}
+    kind = h.get("kind")
+    if not (h.get("proposed") or []):
+        return ["No alternative locator could be proven from the page"]
+    out: List[str] = []
+    if kind == "pick_element":
+        out += ["The recorded locator matched several elements, so a person has to choose",
+                "Every offered choice was checked on the live page and finds exactly one element"]
+        if (ev.get("options") or [None])[0] and len(ev["options"]) == 1:
+            out.append("This choice was made by clicking the element on the page the failed run left open")
+    elif kind == "promote_fallback":
+        out += [f"The first locator found nothing in run #{h.get('run_id')}",
+                "A fallback locator that was already recorded matched exactly one element"]
+    else:
+        obs = ev.get("observed") or {}
+        if isinstance(obs, dict):
+            out += [f"The page element has the same {k}: '{str(v)[:60]}'" for k, v in list(obs.items())[:3] if v]
+        out.append("Exactly one element on the page is a close match; QAVA does not choose between several")
+    lv, nv = (fc or {}).get("level"), (fp or {}).get("level")
+    rank = {"STABLE": 0, "WATCH": 1, "FRAGILE": 2, "BROKEN": 3}
+    names = {"STABLE": "stable", "WATCH": "needs watching", "FRAGILE": "fragile", "BROKEN": "missing"}
+    if lv in rank and nv in rank:
+        if rank[nv] < rank[lv]:
+            out.append(f"The suggested locator is more stable than the recorded one ({names[nv]} instead of {names[lv]})")
+        elif rank[nv] > rank[lv]:
+            out.append(f"The suggested locator is less stable than the recorded one ({names[nv]} instead of {names[lv]}); consider a better one")
+    return out
+
+
+def _healing_changes_data(project_id: int, h: dict) -> bool:
+    """True when a step this suggestion would change is data-changing (a submit, an approval, a delete)."""
+    try:
+        if h.get("object_id"):
+            tests = [t["id"] for t in (store.objects_used_by(project_id).get(h["object_id"]) or [])]
+            want = ("obj", h["object_id"])
+        elif h.get("test_id"):
+            tests, want = [h["test_id"]], ("node", h.get("node_id"))
+        else:
+            return False
+        for tid in tests:
+            v = store.get_version(project_id, tid)
+            for n, _, _ in iter_nodes(((v or {}).get("definition") or {}).get("nodes") or []):
+                if n.get("type") != "step":
+                    continue
+                hit = (n.get("target") or {}).get("object_id") == want[1] if want[0] == "obj" else n.get("id") == want[1]
+                if hit and step_mutating(n):
+                    return True
+    except Exception:
+        return True       # when in doubt, ask for the extra confirmation
+    return False
+
+
 def explain_healing(project_id: int, h: dict) -> dict:
     cur, prop = h.get("current") or [], h.get("proposed") or []
     fc, fp = fragility(cur), fragility(prop)
@@ -1542,7 +1595,12 @@ def explain_healing(project_id: int, h: dict) -> dict:
         if full:
             affected.append({"test_id": full["id"], "test_key": full["test_key"], "name": full["name"],
                              "state": full.get("state"), "approved": bool(full.get("approved_version"))})
+    conf = float(h.get("confidence") or 0)
     out = {"explanation": why, "current_health": fc, "proposed_health": fp, "affected_tests": affected,
+           "confidence_level": "high" if conf >= 0.85 else "medium" if conf >= 0.6 else "low",
+           "reasons": _healing_reasons(h, fc, fp),
+           "data_changing": _healing_changes_data(project_id, h),
+           "auto_applied": False,
            "approved_tests_affected": sum(1 for a in affected if a["approved"]),
            "change_mode": ("New object version: every test using this object picks it up after you accept."
                            if h.get("object_id") else

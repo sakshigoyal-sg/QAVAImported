@@ -10358,8 +10358,27 @@ async def get_integration_status(
     if not project:
         raise HTTPException(404, "Project not found")
 
-    from core.integration_status import get_integration_status_dashboard
-    return await asyncio.to_thread(get_integration_status_dashboard, str(project_id))
+    from core.integration_dashboard import dashboard
+    return await asyncio.to_thread(dashboard, project_id, await _integration_demo_allowed(project, current_user))
+
+
+async def _integration_demo_allowed(project: dict, current_user: dict) -> bool:
+    """The demo integration catalogue is shown only to a demo account, or for a
+    project a demo account owns. Everyone else sees their project's real
+    integration records (or an honest empty list). See core/integration_dashboard.py."""
+    from core.seed_accounts import CORE_ACCOUNTS
+    demo = {a["email"].lower() for a in CORE_ACCOUNTS if a.get("role") != "super_admin"}
+    if (current_user.get("email") or "").lower() in demo:
+        return True
+    owner_id = project.get("user_id")
+    if owner_id:
+        try:
+            owner = await _db.get_user_by_id(int(owner_id))
+        except Exception:
+            owner = None
+        if owner and (owner.get("email") or "").lower() in demo:
+            return True
+    return False
 
 
 @app.post("/api/copilot/projects/{project_id}/integration-status/{integration_id}/defect")
@@ -10377,8 +10396,9 @@ async def create_integration_defect(
     if not project:
         raise HTTPException(404, "Project not found")
 
-    from core.integration_status import get_integration_status_dashboard
-    dashboard = await asyncio.to_thread(get_integration_status_dashboard, str(project_id))
+    from core.integration_dashboard import dashboard as _ig_dashboard
+    dashboard = await asyncio.to_thread(_ig_dashboard, project_id,
+                                        await _integration_demo_allowed(project, current_user))
     row = next((i for i in dashboard["integrations"] if i["id"] == integration_id), None)
     if not row:
         raise HTTPException(404, "Integration not found")

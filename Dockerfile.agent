@@ -20,7 +20,7 @@ RUN pip install --no-cache-dir -r requirements-worker.txt
 COPY core/__init__.py core/__init__.py
 COPY core/automation_studio/__init__.py core/automation_studio/agent_cli.py core/automation_studio/engine.py \
      core/automation_studio/playwright_driver.py core/automation_studio/model.py core/automation_studio/adapters.py \
-     core/automation_studio/locators.py core/automation_studio/redaction.py core/automation_studio/
+     core/automation_studio/locators.py core/automation_studio/redaction.py core/automation_studio/api_step.py core/automation_studio/
 
 # The browsers in the base image belong to root; run as the image's unprivileged user.
 USER pwuser

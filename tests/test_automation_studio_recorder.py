@@ -292,3 +292,134 @@ def _drive_extension(qava, fx, code, ext, profile, result):
     except Exception as e:  # surface the failure to the async test with context
         import traceback
         result["error"] = traceback.format_exc()
+
+
+# ── multi-tab recording with an API step added in the side panel (2026-11) ───
+
+from test_automation_studio_unified import stub_api  # noqa: E402,F401
+
+
+@needs_browser
+async def test_extension_records_a_popup_and_a_new_tab_with_an_added_api_step_and_replays(qava, fixture_url, stub_api, tmp_path):
+    owner, token = await _user("project_admin")
+    proj = await create_project(owner["id"], "Recorder windows", "Client", ["AP"])
+    P = f"/api/studio/projects/{proj['id']}"
+    with _api(qava, token) as c:
+        env = c.post(P + "/environments", json={"name": "Fixture TEST", "application_type": "generic_web", "tier": "TEST",
+                                                "base_url": fixture_url, "auth_type": "none"}).json()
+        assert c.post(P + f"/environments/{env['id']}/connections",
+                      json={"name": "erp", "base_url": stub_api + "/api"}).status_code == 201
+        sess = c.post(P + "/recorder/sessions", json={"environment_id": env["id"], "name": "Order with details"}).json()
+    ext = _test_copy(tmp_path)
+    result = {}
+    await asyncio.to_thread(_drive_windows, qava, fixture_url, sess["pairing_code"], ext, tmp_path / "profile", result)
+    if result.get("error"):
+        pytest.fail(result["error"], pytrace=False)
+    with _api(qava, token) as c:
+        t = c.get(P + f"/tests/{result['test_id']}").json()
+        nodes = t["definition"]["nodes"]
+        acts = [(n.get("action"), (n.get("value") or {}).get("value")) for n in nodes]
+        names = [a for a, _ in acts]
+        # the popup and the new tab are steps of the same test, and the API call sits between recorded actions
+        assert ("wait_for_window", "window_2") in acts and ("close_window", "window_2") in acts, acts
+        assert ("wait_for_window", "window_3") in acts, acts
+        i_api, i_chk = names.index("api_request"), names.index("assert_response")
+        assert names.index("close_window") < i_api < i_chk < names.index("wait_for_window", i_api), acts
+        assert nodes[i_api]["params"] == {"connection": "erp", "method": "GET", "path": "/invoices/1", "body_type": "none"}
+        assert all(not k.startswith("_") for n in nodes for k in n)
+        reviewer = await _reviewer(qava, proj, owner)
+        assert _submit_and_approve(c, reviewer, P, t["id"]).status_code == 200, t["errors"]
+        run = c.post(P + f"/tests/{t['id']}/run", json={"environment_id": env["id"]}).json()["run"]
+    statuses = await asyncio.to_thread(_drain_until_idle)
+    steps = store.list_run_steps(proj["id"], run["id"])
+    assert statuses == ["PASSED"], [(s["path"], s["action"], s["status"], s["message"][:120]) for s in steps]
+    wins = {(s["detail"] or {}).get("window") for s in steps if s.get("detail") and s["detail"].get("kind") == "window"}
+    assert {"main", "window_2", "window_3"} <= wins, wins
+    assert any((s.get("detail") or {}).get("kind") == "api" for s in steps)
+
+
+def _drive_windows(qava, fx, code, ext, profile, result):
+    from playwright.sync_api import sync_playwright
+    try:
+        with sync_playwright() as pw:
+            ctx = pw.chromium.launch_persistent_context(str(profile), channel="chromium", headless=True,
+                                                        args=[f"--disable-extensions-except={ext}", f"--load-extension={ext}"])
+            sw = ctx.service_workers[0] if ctx.service_workers else ctx.wait_for_event("serviceworker", timeout=15000)
+            ext_id = sw.url.split("/")[2]
+            app = ctx.new_page()
+            app.goto(fx + "/windows.html")
+            panel = ctx.new_page()
+            errors = []
+            panel.on("pageerror", lambda e: errors.append(str(e)))
+            panel.goto(f"chrome-extension://{ext_id}/panel.html")
+            panel.fill("#qava", qava)
+            panel.fill("#code", code)
+            panel.click("#b-connect")
+            panel.wait_for_selector("#v-ready:not([hidden])", timeout=15000)
+            started = panel.evaluate("""async (fx) => { const t = (await chrome.tabs.query({})).find(x => x.url.startsWith(fx));
+                return await new Promise((res) => chrome.runtime.sendMessage({type: 'start', tabId: t.id}, res)); }""", fx)
+            assert started == {"ok": True}, started
+            app.bring_to_front()
+            app.wait_for_selector("#__qava_badge", timeout=10000)
+
+            def steps_now():
+                return panel.evaluate("() => new Promise(r => chrome.runtime.sendMessage({type: 'steps'}, r))")
+
+            def wait_steps(pred, what):
+                for _ in range(80):
+                    r = steps_now()
+                    if r and pred(r["steps"]):
+                        return r["steps"]
+                    panel.wait_for_timeout(250)
+                raise AssertionError(f"{what}: {[(s['action'], s.get('window')) for s in (r or {}).get('steps', [])]}")
+
+            # 1. a popup the application opens joins the recording
+            with ctx.expect_page() as pop_info:
+                app.click("#open-details")
+            pop = pop_info.value
+            try:
+                pop.wait_for_selector("#__qava_badge", timeout=6000)
+            except Exception:
+                dbg = panel.evaluate("""async () => ({tabs: (await chrome.tabs.query({})).map(t => [t.id, t.openerTabId, t.url, t.windowId]),
+                    st: await new Promise(r => chrome.runtime.sendMessage({type: 'get-state'}, r))})""")
+                raise AssertionError(f"popup did not join: {dbg}")
+            pop.fill("#note", "checked in the popup")
+            pop.click("#done")                                        # writes back to the opener and closes itself
+            app.bring_to_front()
+            wait_steps(lambda ss: any(s["action"] == "close_window" for s in ss), "popup close not recorded")
+            # 2. API steps added in the side panel, between the recorded actions
+            panel.bring_to_front()
+            panel.wait_for_function("() => document.querySelectorAll('#steps li.step').length >= 5", timeout=20000)
+            assert panel.locator("#steps .badge.win").count() >= 1
+            panel.click("#b-add-api")
+            panel.locator("#adder input[type=text]").first.fill("/invoices/1")
+            panel.click("#adder button:has-text('Add step')")
+            panel.wait_for_function("() => /Step added/.test(document.getElementById('msg').textContent)")
+            panel.click("#b-add-check")
+            panel.locator("#adder input[type=text]").nth(0).fill("Status")
+            panel.locator("#adder input[type=text]").nth(1).fill("APPROVED")
+            panel.click("#adder button:has-text('Add step')")
+            panel.wait_for_function("() => document.querySelectorAll('#steps .badge.added').length === 2", timeout=10000)
+            # 3. a link that opens a new tab joins too; a check is picked inside it
+            app.bring_to_front()
+            with ctx.expect_page() as tab_info:
+                app.click("#open-report")
+            rep = tab_info.value
+            rep.wait_for_selector("#__qava_badge", timeout=10000)
+            rep.bring_to_front()
+            panel.evaluate("() => new Promise(r => chrome.runtime.sendMessage({type: 'pick', kind: 'text'}, r))")
+            rep.wait_for_function("() => /click the element/i.test((document.getElementById('__qava_badge')||{}).textContent||'')")
+            rep.click("#total")
+            ss = wait_steps(lambda ss: any(s["action"] == "assert_text" and s.get("window") == "window_3" for s in ss),
+                            "check in the new tab not recorded")
+            assert [s["window"] for s in ss if s["action"] == "fill"] == ["window_2"]
+            panel.bring_to_front()
+            panel.fill("#name", "Order with details and API check")
+            panel.click("#b-finish")
+            panel.wait_for_selector("#v-saved:not([hidden])", timeout=20000)
+            result["test_id"] = panel.evaluate("() => new Promise(r => chrome.runtime.sendMessage({type: 'get-state'}, s => r(s.saved.id)))")
+            assert not errors, errors
+            ctx.close()
+    except Exception:
+        import traceback
+        result["error"] = traceback.format_exc()
