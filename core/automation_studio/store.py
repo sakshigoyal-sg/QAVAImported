@@ -72,6 +72,61 @@ CREATE TABLE IF NOT EXISTS studio_secrets (
     UNIQUE(project_id, name)
 );
 
+-- API connections of an environment: where an "api_request" step may call.
+-- The credential is a REFERENCE to a studio_secrets name, never a value.
+CREATE TABLE IF NOT EXISTS studio_connections (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    project_id INTEGER NOT NULL,
+    environment_id INTEGER NOT NULL,
+    name TEXT NOT NULL,
+    kind TEXT NOT NULL DEFAULT 'rest',
+    base_url TEXT NOT NULL,
+    auth_type TEXT NOT NULL DEFAULT 'none',
+    username TEXT NOT NULL DEFAULT '',
+    secret_name TEXT NOT NULL DEFAULT '',
+    token_url TEXT NOT NULL DEFAULT '',
+    scopes_json TEXT NOT NULL DEFAULT '[]',
+    api_key_header TEXT NOT NULL DEFAULT '',
+    headers_json TEXT NOT NULL DEFAULT '{}',
+    description TEXT NOT NULL DEFAULT '',
+    created_by INTEGER NOT NULL,
+    created_at REAL NOT NULL,
+    updated_at REAL NOT NULL,
+    UNIQUE(project_id, environment_id, name)
+);
+CREATE INDEX IF NOT EXISTS idx_sconn_env ON studio_connections(project_id, environment_id);
+
+-- Which documented integrations (core.integration_readiness subjects) a test verifies.
+CREATE TABLE IF NOT EXISTS studio_integration_links (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    project_id INTEGER NOT NULL,
+    test_id INTEGER NOT NULL,
+    subject TEXT NOT NULL,
+    created_by INTEGER NOT NULL,
+    created_at REAL NOT NULL,
+    UNIQUE(project_id, test_id, subject)
+);
+CREATE INDEX IF NOT EXISTS idx_sil_project ON studio_integration_links(project_id, subject);
+
+-- Live pick: after a run failed on an ambiguous element the runner keeps its browser open for a short, bounded
+-- window. A 'session' row says the window is open; 'snapshot' / 'click' / 'close' rows are requests from the
+-- person fixing the step, answered by the runner (result_json). Nothing here outlives the window.
+CREATE TABLE IF NOT EXISTS studio_live_picks (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    run_id INTEGER NOT NULL,
+    project_id INTEGER NOT NULL,
+    kind TEXT NOT NULL,
+    x REAL,
+    y REAL,
+    status TEXT NOT NULL DEFAULT 'PENDING',
+    result_json TEXT NOT NULL DEFAULT '{}',
+    requested_by INTEGER,
+    created_at REAL NOT NULL,
+    expires_at REAL,
+    done_at REAL
+);
+CREATE INDEX IF NOT EXISTS idx_slp_run ON studio_live_picks(run_id, id);
+
 CREATE TABLE IF NOT EXISTS studio_tests (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     project_id INTEGER NOT NULL,
@@ -509,6 +564,8 @@ _ADDED_COLUMNS = [
     # running to claim them (service.record_missed_schedules, called at worker
     # start) — visible, never silently dropped.
     ("studio_schedules", "missed_run_count", "INTEGER NOT NULL DEFAULT 0"),
+    # unified model: window alias or a redacted API request/response of one step
+    ("studio_run_steps", "detail_json", "TEXT"),
 ]
 
 
@@ -530,7 +587,7 @@ _JSON_COLS = {"allowed_hosts_json", "login_profile_json", "last_check_json", "oi
               "scenarios_json", "actors_json", "source_ids_json", "current_json", "proposed_json", "evidence_json",
               "edits_json", "stats_json", "flow_json", "meta_json", "conditions_json", "source_ref_json",
               "requirement_ids_json", "preconditions_json", "test_data_json", "dependencies_json", "assumptions_json",
-              "missing_info_json", "overlaps_json"}
+              "missing_info_json", "overlaps_json", "scopes_json", "headers_json", "result_json"}
 _HIDDEN_COLS = {"credential_secret_enc", "value_enc", "token_hash"}
 _BOOL_COLS = {"is_fixture", "active", "is_system", "needs_review", "sensitive", "enabled", "revoked",
               "cancel_requested", "is_assertion", "mutating", "is_fixture_environment", "stop_on_failure", "paused",
@@ -702,6 +759,65 @@ def environment_password(project_id: int, env_id: int) -> str:
         r = c.execute("SELECT credential_secret_enc FROM studio_environments WHERE project_id=? AND id=? AND active=1",
                       (project_id, env_id)).fetchone()
     return _dec(r[0]) if r and r[0] else ""
+
+
+# ── Integration links (a test verifies a documented integration) ─────────────
+
+def list_integration_links(project_id: int, test_id: Optional[int] = None) -> List[dict]:
+    if test_id is None:
+        return _select("SELECT * FROM studio_integration_links WHERE project_id=? ORDER BY id", (project_id,))
+    return _select("SELECT * FROM studio_integration_links WHERE project_id=? AND test_id=? ORDER BY id",
+                   (project_id, test_id))
+
+
+def set_integration_links(project_id: int, test_id: int, user_id: int, subjects: List[str]) -> List[dict]:
+    now = time.time()
+    with _conn() as c:
+        c.execute("DELETE FROM studio_integration_links WHERE project_id=? AND test_id=?", (project_id, test_id))
+        for s in dict.fromkeys(subjects):
+            c.execute("INSERT INTO studio_integration_links (project_id, test_id, subject, created_by, created_at) "
+                      "VALUES (?,?,?,?,?)", (project_id, test_id, s, user_id, now))
+    return list_integration_links(project_id, test_id)
+
+
+# ── API connections ──────────────────────────────────────────────────────────
+
+_CONN_FIELDS = ("name", "kind", "base_url", "auth_type", "username", "secret_name", "token_url", "api_key_header",
+                "description")
+
+
+def list_connections(project_id: int, env_id: Optional[int] = None) -> List[dict]:
+    if env_id is None:
+        return _select("SELECT * FROM studio_connections WHERE project_id=? ORDER BY environment_id, name", (project_id,))
+    return _select("SELECT * FROM studio_connections WHERE project_id=? AND environment_id=? ORDER BY name",
+                   (project_id, env_id))
+
+
+def get_connection(project_id: int, conn_id: int) -> Optional[dict]:
+    return _one("SELECT * FROM studio_connections WHERE project_id=? AND id=?", (project_id, conn_id))
+
+
+def connection_by_name(project_id: int, env_id: int, name: str) -> Optional[dict]:
+    return _one("SELECT * FROM studio_connections WHERE project_id=? AND environment_id=? AND name=?",
+                (project_id, env_id, name))
+
+
+def save_connection(project_id: int, env_id: int, user_id: int, data: dict, conn_id: Optional[int] = None) -> dict:
+    now = time.time()
+    vals = {k: str(data.get(k) or "") for k in _CONN_FIELDS}
+    vals.update({"scopes_json": _j(data.get("scopes") or []), "headers_json": _j(data.get("headers") or {}),
+                 "updated_at": now})
+    if conn_id:
+        _update("studio_connections", "project_id=? AND environment_id=? AND id=?", (project_id, env_id, conn_id), vals)
+        return get_connection(project_id, conn_id)
+    vals.update({"project_id": project_id, "environment_id": env_id, "created_by": user_id, "created_at": now})
+    return get_connection(project_id, _insert("studio_connections", vals))
+
+
+def delete_connection(project_id: int, env_id: int, conn_id: int) -> bool:
+    with _conn() as c:
+        return c.execute("DELETE FROM studio_connections WHERE project_id=? AND environment_id=? AND id=?",
+                         (project_id, env_id, conn_id)).rowcount > 0
 
 
 # ── Project secrets ──────────────────────────────────────────────────────────
@@ -1237,6 +1353,11 @@ def add_run_step(run_id: int, project_id: int, rec: dict) -> int:
     vals.update({"run_id": run_id, "project_id": project_id, "is_assertion": 1 if rec.get("is_assertion") else 0,
                  "mutating": 1 if rec.get("mutating") else 0,
                  "candidates_report_json": _j(rec.get("candidates_report") or [])})
+    detail = rec.get("detail")
+    if isinstance(detail, dict) and detail:
+        from core.automation_studio.redaction import scrub_text
+        raw = scrub_text(_j(detail))
+        vals["detail_json"] = raw if len(raw) <= 64000 else _j({"kind": detail.get("kind", ""), "truncated": True})
     return _insert("studio_run_steps", vals)
 
 
@@ -1830,6 +1951,53 @@ def run_steps_since(project_id: int, since: float, object_id: Optional[int] = No
     else:
         return []
     return _select(sql + " ORDER BY s.run_id DESC, s.seq", p)
+
+
+# ── live pick (runner keeps a failed browser open briefly so a person can point at the right element) ──
+
+def open_live_session(run_id: int, project_id: int, expires_at: float) -> int:
+    return _insert("studio_live_picks", {"run_id": run_id, "project_id": project_id, "kind": "session",
+                                         "status": "OPEN", "created_at": time.time(), "expires_at": expires_at})
+
+
+def extend_live_session(run_id: int, expires_at: float) -> None:
+    _update("studio_live_picks", "run_id=? AND kind='session' AND status='OPEN'", (run_id,), {"expires_at": expires_at})
+
+
+def close_live_session(run_id: int) -> None:
+    _update("studio_live_picks", "run_id=? AND kind='session' AND status='OPEN'", (run_id,),
+            {"status": "CLOSED", "done_at": time.time()})
+    # anything still waiting for an answer will never get one
+    _update("studio_live_picks", "run_id=? AND kind!='session' AND status='PENDING'", (run_id,),
+            {"status": "FAILED", "result_json": _j({"error": "The live window closed."}), "done_at": time.time()})
+
+
+def live_session(run_id: int) -> Optional[dict]:
+    r = _one("SELECT * FROM studio_live_picks WHERE run_id=? AND kind='session' ORDER BY id DESC LIMIT 1", (run_id,))
+    if r and r["status"] == "OPEN" and (r.get("expires_at") or 0) > time.time():
+        return r
+    return None
+
+
+def add_live_request(run_id: int, project_id: int, kind: str, user_id: int, x: Optional[float] = None,
+                     y: Optional[float] = None) -> int:
+    return _insert("studio_live_picks", {"run_id": run_id, "project_id": project_id, "kind": kind, "x": x, "y": y,
+                                         "requested_by": user_id, "created_at": time.time()})
+
+
+def pending_live_requests(run_id: int) -> List[dict]:
+    return _select("SELECT * FROM studio_live_picks WHERE run_id=? AND kind!='session' AND status='PENDING' "
+                   "ORDER BY id", (run_id,))
+
+
+def finish_live_request(request_id: int, status: str, result: dict) -> None:
+    _update("studio_live_picks", "id=?", (request_id,),
+            {"status": status, "result_json": _j(result), "done_at": time.time()})
+
+
+def get_live_request(project_id: int, run_id: int, request_id: int) -> Optional[dict]:
+    return _one("SELECT * FROM studio_live_picks WHERE project_id=? AND run_id=? AND id=? AND kind!='session'",
+                (project_id, run_id, request_id))
 
 
 def count(table: str, project_id: int, where: str = "", params: Iterable = ()) -> int:

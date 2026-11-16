@@ -67,7 +67,7 @@
     var n = props.data.node;
     var color = TYPE_COLOR[n.type] || TYPE_COLOR.group;
     var title = n.type === 'loop'
-      ? 'Repeat: ' + (n.mode === 'times' ? (n.count || 1) + ' times' : n.mode === 'rows' ? 'for each data row' : 'while element is visible')
+      ? 'Repeat: ' + (n.mode === 'times' ? (n.count || 1) + ' times' : n.mode === 'rows' ? 'for each data row' : n.mode === 'until' ? 'until the condition is met' : 'while element is visible')
       : n.type === 'try' ? 'Try: ' + (n.description || '') : 'Stage: ' + (n.name || '');
     return h('div', { className: 'qfc-node qfc-container' + (props.selected ? ' sel' : ''), style: { borderColor: color } },
       h(Handle, { type: 'target', position: Position.Top }),

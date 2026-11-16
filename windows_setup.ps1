@@ -5,7 +5,7 @@
 # windows_setup.bat instead if you'd rather not open PowerShell yourself.
 #
 # What this does:
-#   1. Installs Python 3.11 and Node.js LTS via winget if they're missing
+#   1. Installs Python 3.12 and Node.js LTS via winget if they're missing
 #   2. Creates a .venv and installs the main portal's + fusion_test_studio's
 #      Python dependencies
 #   3. Installs Playwright's browser binaries (chromium/firefox/webkit) for
@@ -46,12 +46,12 @@ if (Test-Command "python") {
     Write-Ok "Found $pyVersion"
 } else {
     if (Test-Command "winget") {
-        Write-Warn "Python not found -- installing Python 3.11 via winget"
-        winget install -e --id Python.Python.3.11 --accept-source-agreements --accept-package-agreements
+        Write-Warn "Python not found -- installing Python 3.12 via winget"
+        winget install -e --id Python.Python.3.12 --accept-source-agreements --accept-package-agreements
         Refresh-Path
     } else {
         Write-Warn "Python not found and winget is unavailable."
-        Write-Warn "Install Python 3.11+ from https://python.org/downloads (check 'Add Python to PATH'), then re-run this script."
+        Write-Warn "Install Python 3.12+ from https://python.org/downloads (check 'Add Python to PATH'), then re-run this script."
         exit 1
     }
 }

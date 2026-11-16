@@ -9,3 +9,4 @@
 # (Microsoft Edge / Google Chrome runs use the browser already installed on the machine.)
 playwright==1.64.1
 httpx==0.28.1
+defusedxml==0.7.1        # Automation Studio API steps: safe parsing of untrusted XML/SOAP responses (ADR-094)

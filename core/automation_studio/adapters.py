@@ -142,6 +142,89 @@ def _fusion_verify_confirmation(p: Dict[str, dict]) -> List[dict]:
             _step("assert_text", dlg, {"kind": "param", "name": "text"}, match="contains")]
 
 
+# ── Oracle asynchronous results: scheduled processes and integrations ────────
+# These expand into the ordinary "wait until" loop (Call API → save the status →
+# repeat) followed by a check, so they are plain steps of the same test.
+# Endpoints come from Oracle's published REST documentation, never from memory:
+#   - Financials REST "erpintegrations", finder ESSJobStatusRF;requestId=<id>,
+#     response field RequestStatus (docs.oracle.com … farfa/op-erpintegrations-get.html)
+#   - Oracle Integration 3 "Retrieve an Integration Instance",
+#     /ic/api/integration/v1/monitoring/instances/{id}?integrationInstance=<name>
+#     (docs.oracle.com … application-integration/rest-api/…-monitoring-instances-id-get.html)
+# Both are AWAITING_LIVE_VALIDATION: not yet run against a real pod. The status
+# path and the finished / successful values are editable in the step for that reason.
+
+def _txt(spec: Optional[dict], default: str = "") -> str:
+    """A step parameter as text usable inside an API field (``${name}`` for a variable)."""
+    if not spec:
+        return default
+    if spec.get("kind") == "variable":
+        return "${" + str(spec.get("name") or "") + "}"
+    if spec.get("kind") == "secret":
+        return "${secret:" + str(spec.get("name") or "") + "}"
+    v = str(spec.get("value", "") if spec.get("kind") == "literal" else "")
+    return v if v != "" else default
+
+
+def _num(spec: Optional[dict], default: int, lo: int, hi: int) -> int:
+    try:
+        return max(lo, min(int(float(_txt(spec, str(default)))), hi))
+    except ValueError:
+        return default
+
+
+def _csv(spec: Optional[dict], default: str) -> List[str]:
+    return [x.strip() for x in _txt(spec, default).split(",") if x.strip()]
+
+
+def _wait_for_status(request: dict, status_path: str, variable: str, good: List[str], bad: List[str],
+                     interval: int, timeout: int, what: str) -> List[dict]:
+    loop = {"type": "loop", "mode": "until", "interval_seconds": interval, "timeout_seconds": timeout,
+            "description": f"Wait until {what} finishes",
+            "condition": {"kind": "variable_in", "variable": variable, "values": good + bad},
+            "children": [_step("api_request", params=request, description=f"Ask for the status of {what}"),
+                         _step("extract_response", variable=variable,
+                               params={"source": "json", "path": status_path, "default": ""},
+                               description=f"Read the status of {what}")]}
+    check = _step("assert_variable", value={"kind": "literal", "value": "^(" + "|".join(good) + ")$"}, match="regex",
+                  variable=variable, description=f"Verify {what} finished successfully")
+    return [loop, check]
+
+
+def _fusion_wait_scheduled_process(p: Dict[str, dict]) -> List[dict]:
+    request = {"connection": _txt(p.get("connection")), "method": "GET",
+               "path": "/erpintegrations?finder=ESSJobStatusRF;requestId=" + _txt(p.get("request_id")),
+               "body_type": "none"}
+    return _wait_for_status(request, _txt(p.get("status_path"), "items[0].RequestStatus"),
+                            _txt(p.get("save_status_as"), "process_status"),
+                            _csv(p.get("success_statuses"), "SUCCEEDED"),
+                            _csv(p.get("failure_statuses"), "ERROR,WARNING,CANCELLED,EXPIRED"),
+                            _num(p.get("interval_seconds"), 15, 1, 600), _num(p.get("timeout_seconds"), 900, 1, 21600),
+                            "the scheduled process")
+
+
+def _oic_wait_integration(p: Dict[str, dict]) -> List[dict]:
+    path = "/ic/api/integration/v1/monitoring/instances/" + _txt(p.get("instance_id"))
+    service = _txt(p.get("integration_instance"))
+    if service:
+        path += "?integrationInstance=" + service
+    request = {"connection": _txt(p.get("connection")), "method": "GET", "path": path, "body_type": "none"}
+    return _wait_for_status(request, _txt(p.get("status_path"), "status"),
+                            _txt(p.get("save_status_as"), "integration_status"),
+                            _csv(p.get("success_statuses"), "COMPLETED"),
+                            _csv(p.get("failure_statuses"), "FAILED,ABORTED"),
+                            _num(p.get("interval_seconds"), 10, 1, 600), _num(p.get("timeout_seconds"), 600, 1, 21600),
+                            "the integration")
+
+
+_WAIT_PARAMS = [{"name": "status_path", "label": "Status path in the response (optional)", "required": False},
+                {"name": "success_statuses", "label": "Successful statuses, comma separated (optional)", "required": False},
+                {"name": "failure_statuses", "label": "Failed statuses, comma separated (optional)", "required": False},
+                {"name": "interval_seconds", "label": "Check every (seconds, optional)", "required": False},
+                {"name": "timeout_seconds", "label": "Give up after (seconds, optional)", "required": False},
+                {"name": "save_status_as", "label": "Keep the status in variable (optional)", "required": False}]
+
+
 FUSION = Adapter(
     key="oracle_fusion", name="Oracle Fusion Cloud (Redwood / ADF)", runtime="playwright",
     status=AWAITING_LIVE_VALIDATION,
@@ -165,11 +248,30 @@ FUSION = Adapter(
         "verify_confirmation": AdapterAction("verify_confirmation", "Verify confirmation message",
                                              [{"name": "text", "label": "Message contains", "required": True}],
                                              _fusion_verify_confirmation),
+        "wait_for_scheduled_process": AdapterAction(
+            "wait_for_scheduled_process", "Wait for scheduled process (ESS)",
+            [{"name": "connection", "label": "API connection (Oracle Fusion REST)", "required": True},
+             {"name": "request_id", "label": "Process (request) ID", "required": True}] + _WAIT_PARAMS,
+            _fusion_wait_scheduled_process,
+            description="Polls the process status through the Fusion REST API until it finishes, then checks it "
+                        "succeeded. The connection address must end at the REST version, for example "
+                        "…/fscmRestApi/resources/11.13.18.05."),
+        "wait_for_integration": AdapterAction(
+            "wait_for_integration", "Wait for integration instance (OIC)",
+            [{"name": "connection", "label": "API connection (Oracle Integration)", "required": True},
+             {"name": "instance_id", "label": "Integration instance ID", "required": True},
+             {"name": "integration_instance", "label": "Service instance name (Oracle Integration 3)", "required": False}]
+            + _WAIT_PARAMS,
+            _oic_wait_integration,
+            description="Polls an Oracle Integration instance through the monitoring REST API until it finishes, "
+                        "then checks it completed."),
     },
     capabilities={"record": IMPLEMENTED_TESTED, "playback": AWAITING_LIVE_VALIDATION,
                   "locators": IMPLEMENTED_TESTED, "sign_in": AWAITING_LIVE_VALIDATION,
                   "idle_wait": AWAITING_LIVE_VALIDATION, "lov": AWAITING_LIVE_VALIDATION,
-                  "cross_browser": AWAITING_LIVE_VALIDATION},
+                  "cross_browser": AWAITING_LIVE_VALIDATION, "api_steps": IMPLEMENTED_TESTED,
+                  "multi_window": IMPLEMENTED_TESTED, "scheduled_process_wait": AWAITING_LIVE_VALIDATION,
+                  "integration_wait": AWAITING_LIVE_VALIDATION},
     host_hints=["*.oraclecloud.com"],
 )
 

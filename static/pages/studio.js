@@ -67,6 +67,10 @@ const ST_ICON = {
   screenshot: ['▣', '#64748b'], set_variable: ['x', '#9333ea'], extract_text: ['⇲', '#9333ea'],
   assert_visible: ['✓', '#15803d'], assert_hidden: ['✓', '#15803d'], assert_text: ['✓', '#15803d'], assert_value: ['✓', '#15803d'],
   assert_enabled: ['✓', '#15803d'], assert_url: ['✓', '#15803d'], assert_count: ['✓', '#15803d'], assert_variable: ['✓', '#15803d'],
+  wait_for_window: ['⧉', '#0369a1'], switch_window: ['⧉', '#0369a1'], close_window: ['⧉', '#0369a1'],
+  api_request: ['⇄', '#b45309'], assert_response: ['✓', '#b45309'], extract_response: ['⇲', '#b45309'],
+  right_click: ['⊙', '#334155'], scroll: ['↕', '#475569'], scroll_into_view: ['↕', '#475569'], drag_drop: ['⇢', '#475569'],
+  download: ['⇩', '#475569'], handle_dialog: ['💬', '#7c3aed'],
 };
 
 const st = {
@@ -178,6 +182,8 @@ async function stHydrateImages(root) {
   for (const img of (root || document).querySelectorAll('img[data-ev]')) {
     const [rid, name] = img.dataset.ev.split('|');
     img.src = await stImg(rid, name);
+    const shot = img.closest('.st-pick-shot');
+    if (shot) { try { await img.decode(); } catch (e) { /* shown anyway */ } stPickReveal(shot); }
     img.onclick = () => { const lb = document.createElement('div'); lb.className = 'st-lightbox'; lb.innerHTML = `<img src="${img.src}" alt="">`; lb.onclick = () => lb.remove(); document.body.appendChild(lb); };
   }
 }
@@ -1216,9 +1222,10 @@ async function stWatchRecording(id, code) {
       <div class="st-grid st-g2" style="margin-top:12px"><div><b style="font-size:13px">Captured steps <span class="st-muted">${r.steps.length}</span></b><ol class="st-steps-live" id="st-rec-steps" style="margin-top:6px">${r.steps.map((x, i) => stRecStepRow(s.id, x, i, r.steps.length, open && stCan('author_automation'))).join('') || `<li class="st-muted">${s.status === 'WAITING_FOR_EXTENSION' ? 'Steps appear here as soon as the extension sends them.' : 'Waiting for the first action…'}</li>`}</ol></div>
       <div>${r.warnings.map((w) => `<div class="st-rec-item st-sev-medium">${esc(w)}</div>`).join('')}
         ${open ? `<div class="st-field" style="margin-top:8px"><label for="st-rec-save-name">Save as test named</label><input id="st-rec-save-name" type="text" value="${esc(s.name)}"></div>
+        ${stCan('author_automation') ? `<div class="st-row" style="margin-bottom:10px"><span class="st-muted">Add between recorded steps:</span><button class="st-btn sm" onclick="stRecAddStep('api')">API request</button><button class="st-btn sm" onclick="stRecAddStep('check')">API check</button><button class="st-btn sm" onclick="stRecAddStep('save')">Save API value</button><button class="st-btn sm" onclick="stRecAddStep('until')">Wait until</button></div>` : ''}
         <div class="st-row"><button class="st-btn primary" onclick="stFinishRecording(${s.id})" ${r.events ? '' : 'disabled title="Nothing has been recorded yet"'}>■ Stop &amp; save test</button><button class="st-btn ghost danger" onclick="stDiscardRecording(${s.id})">Discard</button></div>
         <p class="st-help">You can also save from the extension's side panel. Either way the test opens in the Flow Builder.</p>` : s.test_id ? `<button class="st-btn" onclick="stGo('builder', ${s.test_id})">Open the saved test</button>` : ''}</div></div></div>`;
-    st.recView = { id: s.id, steps: r.steps, edits: r.edits || {} };
+    st.recView = { id: s.id, steps: r.steps, edits: r.edits || {}, connections: r.connections || [] };
     if (!['RECORDING', 'WAITING_FOR_EXTENSION'].includes(s.status)) { clearInterval(st.recPoll); st.recPoll = null; }
   };
   st.recDraw = draw;
@@ -1231,8 +1238,8 @@ function stRecStepRow(sid, x, i, n, can) {
   const f = x.element && x.element.fragility;
   const weak = f && (f.level === 'BROKEN' || f.level === 'FRAGILE');
   const val = x.takes_value && !x.secret && typeof x.value === 'string' ? ` <span class="st-muted">“${esc(x.value)}”</span>` : '';
-  return `<li data-step="${esc(x.id)}"><span style="flex:1">${esc(x.description || x.label)}${x.description ? ` <span class="st-muted">(${esc(x.label)})</span>` : ''}${x.description ? '' : val}</span>${x.is_assertion ? '<span class="fb2-badge check">check</span>' : ''}${x.mutating ? '<span class="fb2-badge commit">changes data</span>' : ''}${x.secret ? '<span class="fb2-badge var">secret</span>' : ''}${weak ? `<span class="st-chip ${f.level === 'BROKEN' ? 'bad' : 'warn'}" title="${esc(f.reasons.join('; '))}">${f.level === 'BROKEN' ? 'not identified' : 'weak locator'}</span>` : ''}
-    ${can ? `<span class="st-rec-ctl"><button class="st-btn sm ghost" aria-label="Move up" title="Move up" ${i ? '' : 'disabled'} onclick="stRecEdit('up', ${jsArg(x.id)})">↑</button><button class="st-btn sm ghost" aria-label="Move down" title="Move down" ${i < n - 1 ? '' : 'disabled'} onclick="stRecEdit('down', ${jsArg(x.id)})">↓</button><button class="st-btn sm ghost" aria-label="Edit step" title="Edit" onclick="stRecEditDialog(${jsArg(x.id)})">✎</button><button class="st-btn sm ghost danger" aria-label="Remove step" title="Remove" onclick="stRecEdit('remove', ${jsArg(x.id)})">✕</button></span>` : ''}</li>`;
+  return `<li data-step="${esc(x.id)}"><span style="flex:1">${esc(x.description || x.label)}${x.description ? ` <span class="st-muted">(${esc(x.label)})</span>` : ''}${x.description ? '' : val}</span>${x.is_assertion ? '<span class="fb2-badge check">check</span>' : ''}${x.mutating ? '<span class="fb2-badge commit">changes data</span>' : ''}${x.secret ? '<span class="fb2-badge var">secret</span>' : ''}${x.window && x.window !== 'main' ? `<span class="fb2-badge win">${esc(x.window.replace(/_/g, ' '))}</span>` : ''}${x.inserted ? '<span class="fb2-badge added">added</span>' : ''}${weak ? `<span class="st-chip ${f.level === 'BROKEN' ? 'bad' : 'warn'}" title="${esc(f.reasons.join('; '))}">${f.level === 'BROKEN' ? 'not identified' : 'weak locator'}</span>` : ''}
+    ${can ? `<span class="st-rec-ctl"><button class="st-btn sm ghost" aria-label="Move up" title="Move up" ${i ? '' : 'disabled'} onclick="stRecEdit('up', ${jsArg(x.id)})">↑</button><button class="st-btn sm ghost" aria-label="Move down" title="Move down" ${i < n - 1 ? '' : 'disabled'} onclick="stRecEdit('down', ${jsArg(x.id)})">↓</button><button class="st-btn sm ghost" aria-label="Edit step" title="Edit" onclick="${x.inserted ? `stRecAddStep(null, ${jsArg(x.id)})` : `stRecEditDialog(${jsArg(x.id)})`}">✎</button><button class="st-btn sm ghost danger" aria-label="Remove step" title="Remove" onclick="stRecEdit('remove', ${jsArg(x.id)})">✕</button></span>` : ''}</li>`;
 }
 async function stRecSaveEdits(edits) {
   const v = st.recView; if (!v) return;
@@ -1241,9 +1248,9 @@ async function stRecSaveEdits(edits) {
 }
 function stRecEdit(op, stepId) {
   const v = st.recView; if (!v) return;
-  const e = { order: v.steps.map((x) => x.id), removed: [...(v.edits.removed || [])], overrides: Object.assign({}, v.edits.overrides || {}) };
+  const e = { order: v.steps.map((x) => x.id), removed: [...(v.edits.removed || [])], overrides: Object.assign({}, v.edits.overrides || {}), inserted: [...(v.edits.inserted || [])] };
   const i = e.order.indexOf(stepId);
-  if (op === 'remove') { e.removed.push(stepId); e.order.splice(i, 1); }
+  if (op === 'remove') { if (/^i\d+$/.test(stepId)) e.inserted = e.inserted.filter((x) => x.id !== stepId); else e.removed.push(stepId); e.order.splice(i, 1); }
   else { const j = op === 'up' ? i - 1 : i + 1; if (j < 0 || j >= e.order.length) return; [e.order[i], e.order[j]] = [e.order[j], e.order[i]]; }
   stRecSaveEdits(e);
 }
@@ -1380,10 +1387,13 @@ async function stMigrateImport(fmt, id) {
 
 // ── Flow Builder ────────────────────────────────────────────────────────────
 const FB_PALETTE = [
-  ['Navigation', [['navigate', 'Open page'], ['sign_in', 'Sign in (environment user)'], ['click', 'Click'], ['double_click', 'Double-click'], ['hover', 'Hover'], ['press_key', 'Press key']]],
+  ['Navigation', [['navigate', 'Open page'], ['sign_in', 'Sign in (environment user)'], ['click', 'Click'], ['double_click', 'Double-click'], ['right_click', 'Right-click'], ['hover', 'Hover'], ['press_key', 'Press key']]],
+  ['Page interactions', [['scroll', 'Scroll page or list'], ['scroll_into_view', 'Scroll to element'], ['drag_drop', 'Drag and drop'], ['download', 'Download file'], ['handle_dialog', 'Answer browser dialog']]],
   ['Enter data', [['fill', 'Enter text'], ['select', 'Select option'], ['check', 'Tick checkbox'], ['uncheck', 'Untick checkbox'], ['clear', 'Clear field'], ['upload_file', 'Upload file']]],
   ['Verify', [['assert_visible', 'Verify visible'], ['assert_text', 'Verify text / status'], ['assert_value', 'Verify field value'], ['assert_hidden', 'Verify not shown'], ['assert_enabled', 'Verify enabled'], ['assert_url', 'Verify page URL'], ['assert_count', 'Verify number of rows'], ['assert_variable', 'Verify saved value']]],
   ['Wait & capture', [['wait_visible', 'Wait until visible'], ['wait_hidden', 'Wait until gone'], ['wait_idle', 'Wait for page to settle'], ['wait_seconds', 'Pause'], ['screenshot', 'Capture screenshot'], ['extract_text', 'Save text to variable'], ['set_variable', 'Set variable']]],
+  ['Windows & tabs', [['wait_for_window', 'Wait for new window'], ['switch_window', 'Switch to window'], ['close_window', 'Close window']]],
+  ['API & integration', [['api_request', 'Call API (REST / SOAP)'], ['assert_response', 'Verify API response'], ['extract_response', 'Save API value to variable'], ['@until', 'Wait until (poll)']]],
   ['Flow control', [['@group', 'Stage'], ['@if', 'Decision (if / else)'], ['@loop', 'Repeat (loop)'], ['@try', 'Try with recovery'], ['@comment', 'Comment']]],
 ];
 function fbTemplate(key) {
@@ -1392,6 +1402,16 @@ function fbTemplate(key) {
   if (key === '@if') return { id, type: 'if', description: 'Decision', condition: { kind: 'element_visible', target: { candidates: [] } }, then: [], else: [] };
   if (key === '@loop') return { id, type: 'loop', mode: 'times', count: 2, max_iterations: 50, children: [] };
   if (key === '@try') return { id, type: 'try', description: 'Try', children: [], recovery: [] };
+  if (key === '@until') return { id, type: 'loop', mode: 'until', description: 'Wait until the result is ready', interval_seconds: 10, timeout_seconds: 300, condition: { kind: 'variable_equals', variable: 'status', equals: '' }, children: [] };
+  if (key === 'api_request') return { id, type: 'step', action: key, params: { connection: ((st.ed && st.ed.connections) || [])[0] || '', method: 'GET', path: '', body_type: 'none' } };
+  if (key === 'assert_response') return { id, type: 'step', action: key, match: 'equals', value: { kind: 'literal', value: '' }, params: { source: 'json', path: '' } };
+  if (key === 'extract_response') return { id, type: 'step', action: key, variable: '', params: { source: 'json', path: '' } };
+  if (key === 'wait_for_window') return { id, type: 'step', action: key, value: { kind: 'literal', value: 'window_2' } };
+  if (key === 'switch_window') return { id, type: 'step', action: key, value: { kind: 'literal', value: 'main' } };
+  if (key === 'scroll') return { id, type: 'step', action: key, value: { kind: 'literal', value: 'down' } };
+  if (key === 'handle_dialog') return { id, type: 'step', action: key, value: { kind: 'literal', value: 'accept' }, params: {} };
+  if (key === 'download') return { id, type: 'step', action: key, target: { candidates: [], description: '' }, params: {} };
+  if (key === 'drag_drop') return { id, type: 'step', action: key, target: { candidates: [], description: '' }, params: { to: { candidates: [], description: '' } } };
   if (key === '@comment') return { id, type: 'comment', text: 'Note' };
   if (key.startsWith('@comp:')) return { id, type: 'component', component_id: Number(key.slice(6)), inputs: {} };
   const n = { id, type: 'step', action: key };
@@ -1413,6 +1433,8 @@ function fbDescribe(n) {
   if (n.type === 'group') return n.name || 'Stage';
   if (n.type === 'component') { const c = (st.ed.components || []).find((x) => x.id === n.component_id); return `Component: ${c ? c.name : '#' + n.component_id}`; }
   if (n.description) return n.description;
+  if (n.type === 'loop' && n.mode === 'until') return 'Wait until a condition is met';
+  if (ST_API_ACTIONS.includes(n.action)) return stApiDescribe(n);
   const meta = fbMeta(n.action) || { label: n.action };
   const tgt = n.target || {};
   let what = tgt.description || '';
@@ -1420,7 +1442,7 @@ function fbDescribe(n) {
   if (!what && tgt.candidates && tgt.candidates.length) what = String(tgt.candidates[0].value).split(':').slice(-1)[0];
   const v = n.value || {};
   const shown = v.kind === 'literal' ? (v.value !== '' ? ` '${v.value}'` : '') : v.kind === 'variable' ? ` ⟨${v.name}⟩` : v.kind === 'secret' ? ' ⟨secret⟩' : v.kind === 'generated' ? ` ⟨${v.pattern}⟩` : '';
-  const params = n.params ? Object.values(n.params).map((p) => p.kind === 'literal' ? p.value : `⟨${p.name}⟩`).filter(Boolean).join(' · ') : '';
+  const params = n.params && !ST_INTERACTION.includes(n.action) ? Object.values(n.params).map((p) => p.kind === 'literal' ? p.value : `⟨${p.name}⟩`).filter(Boolean).join(' · ') : '';
   return `${meta.label}${what ? ' ' + what : ''}${shown}${params ? ' — ' + params : ''}`;
 }
 async function stBuilder(testId) {
@@ -1430,11 +1452,13 @@ async function stBuilder(testId) {
       <div class="st-empty"><b>No test open</b><button class="st-btn" onclick="stGo('tests')">Open Test Repository</button> <button class="st-btn" onclick="stGo('components')">Open Components</button> ${stCan('author_automation') ? '<button class="st-btn dark" onclick="stNewTest(\'test\')">New test</button>' : ''}</div>`;
     return;
   }
-  const [t, objs, comps, ds, secrets] = await Promise.all([stJson(`${_stBase()}/tests/${testId}`), stJson(`${_stBase()}/objects`),
-    stJson(`${_stBase()}/tests?kind=component`), stJson(`${_stBase()}/datasets`), stJson(`${_stBase()}/secrets`)]);
+  const [t, objs, comps, ds, secrets, conns] = await Promise.all([stJson(`${_stBase()}/tests/${testId}`), stJson(`${_stBase()}/objects`),
+    stJson(`${_stBase()}/tests?kind=component`), stJson(`${_stBase()}/datasets`), stJson(`${_stBase()}/secrets`),
+    stJson(`${_stBase()}/connections`).catch(() => ({ connections: [] }))]);
   const saved = JSON.stringify(t.definition);
   st.ed = { test: t, defn: JSON.parse(saved), sel: null, dirty: false, view: st.ed && st.ed.test.id === t.id ? st.ed.view : 'canvas',
     objects: objs.objects, components: comps.tests.filter((c) => c.id !== t.id), datasets: ds.datasets, secrets: secrets.secrets, errors: t.errors,
+    connRows: conns.connections, connections: [...new Set(conns.connections.map((c) => c.name))],
     hist: [saved], hi: 0, savedJson: saved };
   st.recKind = t.kind; st.recLabel = t.test_key;
   fbRender();
@@ -1546,7 +1570,7 @@ function fbPalette() {
   let html = `<div class="st-search">${stSvg('search')}<input type="search" id="fb-pal-q" placeholder="Find an action" aria-label="Find an action" value="${esc(st.fbPalQ || '')}" oninput="st.fbPalQ=this.value;fbPaletteFilter()"></div>
     <div id="fb-pal-none" class="st-muted" style="padding:6px 4px" hidden>No action matches.</div>`;
   html += FB_PALETTE.map(([g, items]) => grp(g, items.map(([k, label]) => {
-    const ic = k.startsWith('@') ? { '@group': ['▭', '#4f46e5'], '@if': ['◇', '#f59e0b'], '@loop': ['↻', '#059669'], '@try': ['⚑', '#b45309'], '@comment': ['✎', '#a16207'] }[k] : (ST_ICON[k] || ['•', '#475569']);
+    const ic = k.startsWith('@') ? { '@group': ['▭', '#4f46e5'], '@if': ['◇', '#f59e0b'], '@loop': ['↻', '#059669'], '@try': ['⚑', '#b45309'], '@comment': ['✎', '#a16207'], '@until': ['⏳', '#b45309'] }[k] : (ST_ICON[k] || ['•', '#475569']);
     return item(k, label, ic);
   }).join(''))).join('');
   if (ad && ad.actions.length) html += grp(ad.name, ad.actions.map((a) => item(a.action, a.label, ['◆', '#c74634'], a.description || a.label, a.status !== 'IMPLEMENTED_TESTED' ? '<small class="fb2-pi-note">Live check pending</small>' : '')).join(''));
@@ -1665,7 +1689,7 @@ function fbSet(path, value) {
 function fbInspValue(label, path, spec, opts) {
   spec = spec || { kind: 'literal', value: '' };
   const id = 'fbv-' + path.replace(/\./g, '-');
-  const params = (st.ed.defn.parameters || []).map((p) => p.name);
+  const params = fbKnownVars();
   const secrets = st.ed.secrets.map((s) => s.name);
   let input = '';
   if (spec.kind === 'literal') input = `<input id="${id}" type="text" value="${esc(spec.value)}" oninput="fbSet(${jsArg(path + '.value')}, this.value)" placeholder="${esc((opts && opts.placeholder) || 'Value')}">`;
@@ -1686,7 +1710,7 @@ function fbInspTarget(label, path, tgt) {
     html += `<div class="st-field"><select onchange="fbSet(${jsArg(path + '.object_id')}, Number(this.value));fbRender()">${objs.map((x) => `<option value="${x.id}" ${x.id === tgt.object_id ? 'selected' : ''}>${esc(x.page ? x.page + ' › ' : '')}${esc(x.name)}</option>`).join('')}</select>
       ${o ? `<div class="st-help">${stChip(o.fragility.level)} ${o.candidates.length} locator${o.candidates.length === 1 ? '' : 's'} · v${o.version} · used by ${o.used_by.length}</div>` : ''}</div>`;
   } else {
-    const strategies = [['role', 'Role:name'], ['label', 'Field label'], ['test_id', 'Test id'], ['attribute', 'Attribute k=v'], ['placeholder', 'Placeholder'], ['text', 'Visible text'], ['row_cell', 'Row cell'], ['landmark', 'Landmark-scoped role'], ['css', 'CSS'], ['xpath', 'XPath']];
+    const strategies = [['role', 'Role:name'], ['label', 'Field label'], ['test_id', 'Test id'], ['attribute', 'Attribute k=v'], ['placeholder', 'Placeholder'], ['text', 'Visible text'], ['row_cell', 'Row cell'], ['landmark', 'Landmark-scoped role'], ['within', 'Inside a test id or id'], ['nth', 'Position among repeats'], ['text_contains', 'Part of the text'], ['css', 'CSS'], ['xpath', 'XPath']];
     (tgt.candidates || []).forEach((c, i) => {
       html += `<div class="fb2-cand"><select onchange="fbSet(${jsArg(path + '.candidates.' + i + '.strategy')}, this.value)">${strategies.map(([k, l]) => `<option value="${k}" ${c.strategy === k ? 'selected' : ''}>${l}</option>`).join('')}</select>
         <input type="text" id="fbc-${i}" value="${esc(c.value)}" oninput="fbSet(${jsArg(path + '.candidates.' + i + '.value')}, this.value)"><button class="st-btn sm ghost" onclick="fbCand(${jsArg(path)}, ${i}, 'del')" aria-label="Remove locator">✕</button></div>`;
@@ -1726,6 +1750,7 @@ function fbCand(path, i, op) {
 function fbInspector() {
   const e = st.ed;
   if (!e.sel) {
+    setTimeout(fbIntegrationsLoad, 0);
     // Test overview: what this flow uses, computed from the definition itself
     const s = fbStats(); const comps = new Set(), objs = new Set(), sets = new Set(), secrets = new Set(), varsSet = new Set(), varsUsed = new Set(); let blocks = 0, todos = 0;
     const scanV = (v) => { if (!v || typeof v !== 'object') return; if (v.kind === 'secret' && v.name) secrets.add(v.name); if (v.kind === 'variable' && v.name) varsUsed.add(v.name); };
@@ -1736,7 +1761,7 @@ function fbInspector() {
       if (n.type === 'loop' && n.mode === 'rows' && n.dataset_id) sets.add(n.dataset_id);
       if (n.target && n.target.object_id) objs.add(n.target.object_id);
       scanV(n.value); Object.values(n.params || {}).forEach(scanV);
-      if (['extract_text', 'set_variable'].includes(n.action) && n.variable) varsSet.add(n.variable);
+      if (['extract_text', 'set_variable', 'extract_response'].includes(n.action) && n.variable) varsSet.add(n.variable);
       if (n.condition && n.condition.variable) varsUsed.add(n.condition.variable);
       ['children', 'then', 'else', 'recovery'].forEach((k) => n[k] && walk(n[k]));
     });
@@ -1754,6 +1779,7 @@ function fbInspector() {
       ${li('Variables', varsSet.size || varsUsed.size ? [...new Set([...varsSet, ...varsUsed])].map(esc).join(', ') : '—')}</ul>
     <h5>Parameters</h5>${params.length ? `<ul class="fb2-summary">${params.map((p) => li(p.label || p.name, p.sensitive ? 'sensitive' : esc(p.default || '—'))).join('')}</ul>` : '<div class="st-muted">None. Parameters make a test or component reusable with different data.</div>'}
     ${e.ro ? '' : '<div class="st-row" style="margin-top:8px"><button class="st-btn sm" onclick="fbParams()">Edit parameters</button><button class="st-btn sm ghost" onclick="fbMore(\'parameterise\')">Turn typed values into test data</button></div>'}
+    <h5>Integrations this test verifies</h5><div id="fb-integrations" class="st-muted">Loading…</div>
     <h5>In suites</h5>${(e.test.suites || []).length ? `<ul class="fb2-summary">${e.test.suites.map((x) => `<li><span><a href="#" onclick="stGo('suites');return false">${esc(x.name)}</a></span><span></span></li>`).join('')}</ul>` : '<div class="st-muted">Not in any suite yet.</div>'}
     <h5>Recent runs</h5>${(e.test.recent_runs || []).length ? `<ul class="fb2-summary" id="fb-recent-runs">${e.test.recent_runs.slice(0, 6).map((x) => `<li><span><a href="#" onclick="stGo('runs', ${x.id});return false">#${x.id}</a> <span class="st-muted">v${x.test_version} · ${esc(x.environment_name || '')}</span></span><span>${stChip(x.status)}</span></li>`).join('')}</ul>
       <a href="#" class="st-muted" onclick="fbMore('history');return false">All runs of this test</a>` : '<div class="st-muted">Never run. Use ▶ Run to execute it on a runner.</div>'}
@@ -1768,27 +1794,39 @@ function fbInspector() {
     const meta = fbMeta(n.action) || {};
     html += `<div class="st-field"><label>Description (optional)</label><input type="text" id="fbi-desc" value="${esc(n.description || '')}" oninput="fbSet('description', this.value || undefined)" placeholder="${esc(fbDescribe(Object.assign({}, n, { description: '' })))}"></div>`;
     if (meta.params) meta.params.forEach((p) => { html += fbInspValue(p.label + (p.required ? ' *' : ''), 'params.' + p.name, (n.params || {})[p.name]); });
-    if (meta.needs_target) html += fbInspTarget('Element', 'target', n.target);
-    if (meta.takes_value) html += fbInspValue(meta.is_assertion ? 'Expected value' : n.action === 'navigate' ? 'URL or path' : n.action === 'press_key' ? 'Key (e.g. Enter, Tab)' : n.action === 'wait_seconds' ? 'Seconds' : 'Value', 'value', n.value);
+    if (ST_API_ACTIONS.includes(n.action)) html += fbInspApi(n);
+    if (n.action === 'close_window') html += fbInspValue('Window to close (empty = the current one)', 'value', n.value || { kind: 'literal', value: '' });
+    if (ST_WINDOW_ACTIONS.includes(n.action)) html += '<p class="st-help">The first window is called <b>main</b>. A window the application opens gets the name you give it in “Wait for new window”; later steps act in that window until you switch.</p>';
+    if (meta.needs_target) html += fbInspTarget(n.action === 'drag_drop' ? 'Element to drag' : 'Element', 'target', n.target);
+    if (ST_INTERACTION.includes(n.action)) html += fbInspInteraction(n);
+    if (meta.takes_value && !['scroll', 'handle_dialog'].includes(n.action)) html += fbInspValue(meta.is_assertion ? 'Expected value' : n.action === 'navigate' ? 'URL or path' : n.action === 'press_key' ? 'Key (e.g. Enter, Tab)' : n.action === 'wait_seconds' ? 'Seconds' : ST_WINDOW_ACTIONS.includes(n.action) ? 'Window name' : 'Value', 'value', n.value);
     if (meta.is_assertion && meta.takes_value && n.action !== 'assert_count') html += `<div class="st-field"><label>Match</label><select onchange="fbSet('match', this.value)">${['equals', 'contains', 'regex'].map((m) => `<option ${n.match === m ? 'selected' : ''}>${m}</option>`).join('')}</select></div>`;
-    if (['extract_text', 'set_variable', 'assert_variable'].includes(n.action)) html += `<div class="st-field"><label>Variable name</label><input type="text" id="fbi-var" value="${esc(n.variable || '')}" oninput="fbSet('variable', this.value)"></div>`;
+    if (['extract_text', 'set_variable', 'assert_variable', 'extract_response'].includes(n.action)) html += `<div class="st-field"><label>Variable name</label><input type="text" id="fbi-var" value="${esc(n.variable || '')}" oninput="fbSet('variable', this.value)"></div>`;
     html += `<div class="st-field"><label>Timeout (seconds)</label><input type="number" min="1" max="120" value="${esc(n.timeout_seconds || 15)}" oninput="fbSet('timeout_seconds', Number(this.value) || undefined)"></div>
-      <label class="st-row" style="font-size:13px"><input type="checkbox" ${n.mutating ? 'checked' : ''} onchange="fbSet('mutating', this.checked || undefined)"> Changes business data (never retried automatically)</label>
-      <label class="st-row" style="font-size:13px;margin-top:4px"><input type="checkbox" ${n.continue_on_failure ? 'checked' : ''} ${n.mutating ? 'disabled' : ''} onchange="fbSet('continue_on_failure', this.checked || undefined)"> Continue the test if this step fails</label>`;
+      <label class="st-row" style="font-size:13px"><input type="checkbox" ${stStepMutating(n) ? 'checked' : ''} onchange="fbSet('mutating', ${n.action === 'api_request' ? 'this.checked' : 'this.checked || undefined'});fbRender()"> Changes business data (never retried automatically)</label>
+      ${n.action === 'api_request' && n.mutating === false && !['GET', 'HEAD', 'OPTIONS'].includes(String((n.params || {}).method || 'GET').toUpperCase()) ? '<p class="st-help" style="color:#b45309">Marked as read-only by the author although the method can change data. The approver sees this.</p>' : ''}
+      <label class="st-row" style="font-size:13px;margin-top:4px"><input type="checkbox" ${n.continue_on_failure ? 'checked' : ''} ${stStepMutating(n) ? 'disabled' : ''} onchange="fbSet('continue_on_failure', this.checked || undefined)"> Continue the test if this step fails</label>`;
   } else if (n.type === 'group') {
     html += `<div class="st-field"><label>Stage name</label><input type="text" id="fbi-name" value="${esc(n.name || '')}" oninput="fbSet('name', this.value)"></div>`;
     if (n.source_ref) html += `<div class="st-quote">L${n.source_ref.line}: ${esc(n.source_ref.quote)}</div>`;
   } else if (n.type === 'if') {
     const c = n.condition || {};
     html += `<div class="st-field"><label>Label</label><input type="text" id="fbi-desc" value="${esc(n.description || '')}" oninput="fbSet('description', this.value)"></div>
-      <div class="st-field"><label>Condition</label><select onchange="fbSet('condition', {kind:this.value, target:{candidates:[]}});fbRender()">${[['element_visible', 'Element is shown'], ['element_absent', 'Element is not shown'], ['variable_equals', 'Variable equals'], ['variable_not_empty', 'Variable has a value']].map(([k, l]) => `<option value="${k}" ${c.kind === k ? 'selected' : ''}>${l}</option>`).join('')}</select></div>`;
-    if (c.kind && c.kind.startsWith('variable')) html += `<div class="st-field"><label>Variable</label><input type="text" id="fbi-cv" value="${esc(c.variable || '')}" oninput="fbSet('condition.variable', this.value)"></div>${c.kind === 'variable_equals' ? `<div class="st-field"><label>Equals</label><input type="text" id="fbi-ce" value="${esc(c.equals || '')}" oninput="fbSet('condition.equals', this.value)"></div>` : ''}`;
-    else html += fbInspTarget('Element', 'condition.target', c.target);
+      <div class="st-field"><label>Condition</label><select onchange="fbSet('condition', {kind:this.value, target:{candidates:[]}});fbRender()">${ST_CONDITIONS.map(([k, l]) => `<option value="${k}" ${c.kind === k ? 'selected' : ''}>${l}</option>`).join('')}</select></div>`;
+    html += fbCondFields(c);
   } else if (n.type === 'loop') {
-    html += `<div class="st-field"><label>Repeat</label><select onchange="fbSet('mode', this.value);fbRender()">${[['times', 'A number of times'], ['rows', 'For each row of a data set'], ['while_visible', 'While an element is shown']].map(([k, l]) => `<option value="${k}" ${n.mode === k ? 'selected' : ''}>${l}</option>`).join('')}</select></div>`;
+    html += `<div class="st-field"><label>Repeat</label><select onchange="fbSet('mode', this.value);fbRender()">${[['times', 'A number of times'], ['rows', 'For each row of a data set'], ['while_visible', 'While an element is shown'], ['until', 'Until a condition is met (wait / poll)']].map(([k, l]) => `<option value="${k}" ${n.mode === k ? 'selected' : ''}>${l}</option>`).join('')}</select></div>`;
     if (n.mode === 'times') html += `<div class="st-field"><label>Times</label><input type="number" min="1" max="200" value="${esc(n.count || 1)}" oninput="fbSet('count', Number(this.value))"></div>`;
     if (n.mode === 'rows') html += `<div class="st-field"><label>Data set</label><select onchange="fbSet('dataset_id', Number(this.value))"><option value="">Choose…</option>${st.ed.datasets.map((d) => `<option value="${d.id}" ${d.id === n.dataset_id ? 'selected' : ''}>${esc(d.name)} (${d.rows.length} rows)</option>`).join('')}</select><div class="st-help">Columns become variables inside the loop.</div></div>`;
     if (n.mode === 'while_visible') html += fbInspTarget('While this element is shown', 'condition.target', (n.condition || {}).target);
+    if (n.mode === 'until') {
+      const c = n.condition || {};
+      html += `<div class="st-field"><label>Label</label><input type="text" id="fbi-desc" value="${esc(n.description || '')}" oninput="fbSet('description', this.value)"></div>
+        <p class="st-help">The steps inside run, then the condition is checked. If it is not met yet, QAVA waits and tries again. Use it to wait for an integration, a scheduled process or any result that arrives later. Put a Call API and a Save API value inside.</p>
+        <div class="st-field"><label>Stop when</label><select onchange="fbSet('condition', {kind:this.value, target:{candidates:[]}});fbRender()">${ST_CONDITIONS.map(([k, l]) => `<option value="${k}" ${c.kind === k ? 'selected' : ''}>${l}</option>`).join('')}</select></div>${fbCondFields(c)}
+        <div class="st-row" style="flex-wrap:nowrap"><div class="st-field" style="flex:1"><label>Check every (seconds)</label><input type="number" min="1" max="600" value="${esc(n.interval_seconds || 10)}" oninput="fbSet('interval_seconds', Number(this.value))"></div>
+        <div class="st-field" style="flex:1"><label>Give up after (seconds)</label><input type="number" min="1" max="${esc((st.meta.api || {}).poll_max_seconds || 1800)}" value="${esc(n.timeout_seconds || 300)}" oninput="fbSet('timeout_seconds', Number(this.value))"></div></div>`;
+    }
     html += `<div class="st-field"><label>Safety limit (iterations)</label><input type="number" min="1" max="200" value="${esc(n.max_iterations || 50)}" oninput="fbSet('max_iterations', Number(this.value))"></div>`;
   } else if (n.type === 'try') {
     html += `<div class="st-field"><label>Label</label><input type="text" id="fbi-desc" value="${esc(n.description || '')}" oninput="fbSet('description', this.value)"></div>
@@ -1937,26 +1975,112 @@ async function stObjects() {
   _stEl('st-body').innerHTML = `
     <div class="st-head"><div><h1 class="st-h1">Object Repository</h1><p class="st-sub">Every application element your tests use, with all the ways QAVA can find it. Locators are versioned: a change creates a new version and every test using the object picks it up. Self-healing only suggests changes; a person accepts them.</p></div>
       ${stCan('author_automation') && o.objects.length ? '<button class="st-btn" onclick="stObjectEdit()">Add object</button>' : ''}</div>
-    ${h.proposals.length ? `<div class="st-card" style="border-left:3px solid var(--amber)" id="st-healing"><h3>Locator suggestions to review (${h.proposals.length})</h3><p class="st-muted" style="margin:-4px 0 10px">QAVA never changes a locator on its own. Each suggestion comes from a recorded run; accepting it creates a new version (the previous one is kept), and it counts as repaired only after a later run uses it successfully.</p>${h.proposals.map(stHealingRow).join('')}</div>` : ''}
+    ${h.proposals.length ? `<div class="st-card" style="border-left:3px solid var(--amber)" id="st-healing"><h3>Locator suggestions to review (${h.proposals.length})</h3><p class="st-muted" style="margin:-4px 0 10px">Accepting saves a new version; the old one is kept.</p>${h.proposals.map(stHealingRow).join('')}</div>` : ''}
     ${accepted.length ? `<div class="st-card"><h3>Accepted suggestions <span class="st-muted">verification by later runs</span></h3><table class="st-table"><tr><th>#</th><th>Element</th><th>Accepted</th><th>Verification</th></tr>${accepted.map((p) => { const v = (p.review || {}).verification || {}; return `<tr><td class="st-num">${p.id}</td><td>${esc(p.object_name || p.test_key || '')}</td><td class="st-muted">${stAgo(p.decided_at)}</td><td>${stChip(v.status || 'NOT_YET_VERIFIED')} <span class="st-muted">${esc(v.note || '')}</span>${v.run_id ? ` <a href="#" onclick="stGo('runs', ${v.run_id});return false">run #${v.run_id}</a>` : ''}</td></tr>`; }).join('')}</table></div>` : ''}
     ${o.objects.length ? Object.entries(byPage).map(([page, list]) => `<div class="st-card"><h3>${esc(page)} <span class="st-muted">${list.length}</span></h3><div class="st-scroll"><table class="st-table"><tr><th>Name</th><th>Type</th><th>Best locator</th><th>Health</th><th>Used by</th><th>Version</th></tr>
       ${list.map((x) => `<tr class="click" onclick="stObjectEdit(${x.id})"><td><b>${esc(x.name)}</b>${x.needs_review ? ' <span class="st-chip warn">review</span>' : ''}${x.sensitive ? ' <span class="st-chip">sensitive</span>' : ''}</td><td class="st-muted">${esc(x.object_type)}</td>
         <td class="st-mono">${x.candidates[0] ? esc(x.candidates[0].strategy + ': ' + x.candidates[0].value) : '—'}<div class="st-muted">+${Math.max(0, x.candidates.length - 1)} fallback</div></td>
         <td>${stChip(x.fragility.level)}${x.fragility.reasons.length ? `<div class="st-muted">${esc(x.fragility.reasons[0])}</div>` : ''}</td><td>${x.used_by.length}</td><td>v${x.version}</td></tr>`).join('')}</table></div></div>`).join('')
       : stEmpty('No objects yet', 'Objects are created automatically when you record. You can also add one by hand.', stCan('author_automation') ? '<button class="st-btn" onclick="stObjectEdit()">Add object</button>' : '', 'obj')}`;
+  stHydrateImages(_stEl('st-body'));
 }
+
 function stHealingRow(p) {
   const rv = p.review || {}; const aff = rv.affected_tests || [];
+  if (p.kind === 'pick_element') {
+    const ev = p.evidence || {}; const opts = ev.options || []; const pg = ev.page || {};
+    const can = stCan('author_automation');
+    const hot = ev.full_page && pg.width > 0 && pg.height > 0;                        // the screenshot is the whole page: its elements can be clicked
+    const same = new Set(opts.map((o) => o.label)).size === 1;                       // all the same text: say it once, in the title
+    const pct = (v, of) => (v / of * 100).toFixed(3);
+    return `<div class="st-rec-item st-pick" data-heal="${p.id}">
+      <div class="st-pick-head"><b>${same && opts[0] && opts[0].label ? `Which “${esc(opts[0].label)}” do you mean?` : 'Which one do you mean?'}</b><span class="st-muted">run #${p.run_id}</span></div>
+      ${ev.screenshot ? `<div class="st-pick-shot"><div class="st-pick-stage"><img data-ev="${p.run_id}|${esc(ev.screenshot)}" alt="The page, with the matching elements outlined">${hot ? opts.map((o, i) => (o.rect ? `<button class="st-pick-dot" id="st-pick-dot-${p.id}-${i}" title="Choose ${o.index}" aria-label="Choose option ${o.index}" style="left:${pct(o.rect.x, pg.width)}%;top:${pct(o.rect.y, pg.height)}%;width:${pct(o.rect.width, pg.width)}%;height:${pct(o.rect.height, pg.height)}%" onclick="stPickSelect(${p.id},${i})"></button>` : '')).join('') : ''}</div></div>` : ''}
+      <div class="st-pick-list">${opts.map((o, i) => `<div class="st-pick-row" id="st-pick-row-${p.id}-${i}" onclick="stPickSelect(${p.id},${i})"><span class="st-pick-n">${o.index}</span>
+        <div class="st-pick-where"><span>${esc(o.anchor || '')}${same ? '' : ' · ' + esc(o.label || '')}</span>${o.near ? `<span class="st-muted"> near “${esc(o.near)}”</span>` : ''}</div>
+        ${can ? `<button class="st-btn sm primary" onclick="event.stopPropagation();stHeal(${p.id},'accept',${i})">Use</button>` : ''}</div>`).join('')}</div>
+      ${can ? `<div class="st-pick-foot"><button class="st-btn sm ghost" onclick="stLiveOpen(${p.id})">Not here? Pick on the live page</button><button class="st-btn sm ghost" onclick="stHeal(${p.id},'reject')">Dismiss</button></div>` : ''}</div>`;
+  }
   return `<div class="st-rec-item" data-heal="${p.id}"><div class="st-row" style="justify-content:space-between"><b>${esc(p.kind === 'promote_fallback' ? 'Primary locator stopped working; a fallback matched' : 'Element not found; a similar element was found')}</b>
-    <span class="st-muted">${esc(p.object_name || p.test_key || '')} · run #${p.run_id} · confidence ${Math.round(p.confidence * 100)}%</span></div>
+    <span class="st-muted">${esc(p.object_name || p.test_key || '')} · run #${p.run_id} · ${esc(rv.confidence_level || '')} confidence (${Math.round(p.confidence * 100)}%)</span></div>
     ${rv.explanation ? `<p style="font-size:13px;margin:6px 0">${esc(rv.explanation)}</p>` : ''}
+    ${(rv.reasons || []).length ? `<ul class="st-muted" style="margin:4px 0 6px 18px;padding:0;font-size:12px">${rv.reasons.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
+    ${rv.data_changing ? '<div class="st-muted" style="color:#92400e;font-size:12px">This step changes business data, so accepting needs an extra confirmation. Nothing is ever applied automatically.</div>' : ''}
     <div class="st-grid st-g2" style="margin-top:6px"><div><div class="st-muted">Current ${rv.current_health ? stChip(rv.current_health.level) : ''}</div>${(p.current || []).slice(0, 3).map((c) => `<div class="st-mono">${esc(c.strategy + ': ' + c.value)}</div>`).join('')}</div>
     <div><div class="st-muted">Suggested ${rv.proposed_health ? stChip(rv.proposed_health.level) : ''}</div>${(p.proposed || []).slice(0, 3).map((c) => `<div class="st-mono">${esc(c.strategy + ': ' + c.value)}</div>`).join('') || '<div class="st-muted">No alternative: not enough evidence</div>'}</div></div>
     <div class="st-muted">${esc((p.evidence || {}).message || '')}</div>
     ${aff.length ? `<div class="st-muted" style="margin-top:4px">Affects ${aff.length} test${aff.length === 1 ? '' : 's'}: ${aff.map((a) => `${esc(a.test_key)}${a.approved ? ' <b style="color:#92400e">(approved)</b>' : ''}`).join(', ')}. ${esc(rv.change_mode || '')}</div>` : ''}
     ${stCan('author_automation') ? `<div class="st-row" style="margin-top:6px"><button class="st-btn sm primary" onclick="stHeal(${p.id},'accept')" ${(p.proposed || []).length ? '' : 'disabled'}>Accept (new version)</button><button class="st-btn sm ghost" onclick="stHeal(${p.id},'reject')">Reject</button>${p.run_id ? `<button class="st-btn sm ghost" onclick="stGo('runs', ${p.run_id})">View run</button>` : ''}</div>` : ''}</div>`;
 }
-async function stHeal(id, d) {
+function stPickSelect(id, i) {
+  document.querySelectorAll(`[id^="st-pick-dot-${id}-"],[id^="st-pick-row-${id}-"]`).forEach((n) => n.classList.remove('sel'));
+  const dot = document.getElementById(`st-pick-dot-${id}-${i}`); const row = document.getElementById(`st-pick-row-${id}-${i}`);
+  if (dot) dot.classList.add('sel');
+  if (row) row.classList.add('sel');
+}
+function stPickReveal(shot) {                       // scroll the page picture to the first match, so it is the first thing seen
+  const dot = shot.querySelector('.st-pick-dot');
+  if (dot) shot.scrollTop = Math.max(0, dot.offsetTop - (shot.clientHeight - dot.offsetHeight) / 2);
+}
+// ── live pick: point at the right element on the page a failed run left open ──────────────
+async function stLivePoll(runId, id) {
+  for (let i = 0; i < 40; i++) {
+    const r = await stJson(`${_stBase()}/runs/${runId}/live-picks/${id}`);
+    if (r.status !== 'PENDING') return r;
+    await new Promise((ok) => setTimeout(ok, 500));
+  }
+  return { status: 'FAILED', result: { error: 'The live page did not answer in time.' } };
+}
+async function stLiveAsk(runId, body) {
+  const q = await stJson(`${_stBase()}/runs/${runId}/live-picks`, { json: body });
+  return stLivePoll(runId, q.id);
+}
+function stLiveClose(tellRunner, runId) {
+  const ov = _stEl('st-live');
+  if (ov) ov.remove();
+  if (tellRunner) stJson(`${_stBase()}/runs/${runId}/live-picks`, { json: { kind: 'close' } }).catch(() => {});
+}
+async function stLiveOpen(healId) {
+  const p = (st.healing || {})[healId] || {};
+  try {
+    const s = await stJson(`${_stBase()}/runs/${p.run_id}/live`);
+    if (!s.open) { stMsg('The live page has closed. Run the test again, then pick within a few minutes of the failure.', 'bad'); return; }
+    
+    stLiveShow(p.run_id, await stLiveAsk(p.run_id, { kind: 'snapshot' }));
+  } catch (e) { stMsg(e.message, 'bad'); }
+}
+function stLiveShow(runId, snap) {
+  stLiveClose(false, runId);
+  if (snap.status !== 'DONE') { stMsg((snap.result || {}).error || 'Could not read the live page', 'bad'); return; }
+  const ov = document.createElement('div');
+  ov.id = 'st-live'; ov.className = 'st-lightbox';
+  ov.style.cssText = 'display:flex;flex-direction:column;gap:8px;align-items:center;justify-content:flex-start;overflow:auto;padding:16px';
+  ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', 'Pick an element on the live page');
+  ov.innerHTML = `<div style="background:#fff;border-radius:10px;padding:10px 14px;max-width:960px;width:100%;display:flex;gap:10px;align-items:baseline;justify-content:space-between"><b>Click the element you mean</b>
+    <span class="st-muted" id="st-live-note">The page closes a few minutes after the run.</span></div>
+    <img id="st-live-img" alt="The page as the failed run left it" style="max-width:min(100%,960px);cursor:crosshair;border-radius:8px;background:#fff">
+    <div class="st-row" style="gap:8px"><button class="st-btn sm ghost" id="st-live-refresh">Refresh view</button><button class="st-btn sm ghost" id="st-live-close">Close</button></div>`;
+  document.body.appendChild(ov);
+  const note = (t, bad) => { const n = _stEl('st-live-note'); if (n) { n.textContent = t; n.style.color = bad ? '#b91c1c' : ''; } };
+  const img = _stEl('st-live-img');
+  stImg(runId, snap.result.screenshot).then((u) => { img.src = u; });
+  img.onclick = async (e) => {
+    const r = img.getBoundingClientRect();
+    const x = (e.clientX - r.left) * img.naturalWidth / r.width; const y = (e.clientY - r.top) * img.naturalHeight / r.height;   // pixels of the snapshot (the whole page)
+    note('Checking…');
+    let res;
+    try { res = await stLiveAsk(runId, { kind: 'click', x, y }); } catch (err) { res = { status: 'FAILED', result: { error: err.message } }; }
+    if (res.status === 'DONE') {
+      const o = res.result.option;
+      stLiveClose(true, runId);
+      stGo(st.area);
+      stMsg(`Added “${o.label}” (${o.anchor}). Press Use to save it.`, 'ok');
+    } else note((res.result || {}).error || 'That element could not be used.', true);
+  };
+  _stEl('st-live-refresh').onclick = async () => { try { stLiveShow(runId, await stLiveAsk(runId, { kind: 'snapshot' })); } catch (e) { stMsg(e.message, 'bad'); } };
+  _stEl('st-live-close').onclick = () => stLiveClose(false, runId);
+}
+async function stHeal(id, d, option) {
   const p = (st.healing || {})[id] || {}; const rv = p.review || {};
   let body;
   if (d === 'accept' && p.object_id && rv.approved_tests_affected) {
@@ -1964,6 +2088,11 @@ async function stHeal(id, d) {
     if (!await uiConfirm(`This element is used by ${rv.approved_tests_affected} approved test(s): ${keys}. Accepting creates a new object version that these tests will use on their next run. The previous version is kept. Continue?`, { title: 'Change a locator used by approved tests', confirmLabel: 'Accept suggestion' })) return;
     body = { confirm_approved_tests: true };
   }
+  if (d === 'accept' && rv.data_changing) {
+    if (!await uiConfirm('This repair changes a step that changes business data (a submit, approval or delete). Check that the element is the right one before you accept. Continue?', { title: 'Repair a data-changing step', confirmLabel: 'Accept suggestion' })) return;
+    body = { ...(body || {}), confirm_data_changing: true };
+  }
+  if (d === 'accept' && option !== undefined) body = { ...(body || {}), option };
   try { await stJson(`${_stBase()}/healing/${id}/${d}`, body ? { json: body } : { method: 'POST' }); stGo(st.area); stMsg(d === 'accept' ? 'Accepted: a new version was created and the previous one kept. It is not verified until a run uses it successfully.' : 'Suggestion rejected', 'ok'); }
   catch (e) { stMsg(e.message, 'bad'); }
 }
@@ -1981,7 +2110,7 @@ async function stObjectEdit(id) {
   stObjCands(ro);
 }
 function stObjCands(ro) {
-  const strategies = ['role', 'label', 'test_id', 'attribute', 'placeholder', 'text', 'row_cell', 'landmark', 'css', 'xpath'];
+  const strategies = ['role', 'label', 'test_id', 'attribute', 'placeholder', 'text', 'row_cell', 'landmark', 'within', 'nth', 'text_contains', 'css', 'xpath'];
   _stEl('so-cands').innerHTML = st.objEdit.map((c, i) => `<div class="fb2-cand"><select ${ro ? 'disabled' : ''} onchange="st.objEdit[${i}].strategy=this.value">${strategies.map((s) => `<option ${c.strategy === s ? 'selected' : ''}>${s}</option>`).join('')}</select>
     <input type="text" value="${esc(c.value)}" ${ro ? 'disabled' : ''} oninput="st.objEdit[${i}].value=this.value">${ro ? '' : `<button class="st-btn sm ghost" onclick="if(${i}>0){const x=st.objEdit.splice(${i},1)[0];st.objEdit.splice(${i - 1},0,x);stObjCands()}" aria-label="Move up">↑</button><button class="st-btn sm ghost" onclick="st.objEdit.splice(${i},1);stObjCands()" aria-label="Remove">✕</button>`}</div>`).join('');
 }
@@ -2240,9 +2369,10 @@ async function stRunDetail(id) {
         ${steps.length ? `<div class="st-timeline">${steps.filter((s) => st.runStepFilter === 'all' || (st.runStepFilter === 'checks' ? s.is_assertion : !['PASSED', 'DONE', 'SKIPPED'].includes(s.status))).map((s) => `<div class="st-timeline-item ${esc(s.status)}">
         <div class="st-timeline-rail"><span class="st-timeline-dot"></span></div>
         <div class="st-timeline-body">
-          <div class="st-timeline-head"><span class="st-mono st-timeline-n">${esc(s.path)}</span><span class="st-timeline-desc">${esc(s.description)}</span>${s.mutating ? ' <span class="fb2-badge commit">changes data</span>' : ''}${s.is_assertion ? ' <span class="fb2-badge check">check</span>' : ''}${s.iteration ? `<span class="st-muted">${esc(s.iteration)}</span>` : ''}
+          <div class="st-timeline-head"><span class="st-mono st-timeline-n">${esc(s.path)}</span><span class="st-timeline-desc">${esc(s.description)}</span>${s.mutating ? ' <span class="fb2-badge commit">changes data</span>' : ''}${s.is_assertion ? ' <span class="fb2-badge check">check</span>' : ''}${s.iteration ? `<span class="st-muted">${esc(s.iteration)}</span>` : ''}${s.detail && s.detail.window && s.detail.window !== 'main' ? ` <span class="fb2-badge win" title="This step ran in another window or tab">${esc(s.detail.window.replace(/_/g, ' '))}</span>` : ''}
             <span class="st-timeline-spacer"></span>${stChip(s.status)}${s.duration_ms ? `<span class="st-muted">${(s.duration_ms / 1000).toFixed(1)} s</span>` : ''}</div>
           ${s.message || s.expected || s.actual || s.winning_index ? `<div class="st-timeline-detail">${s.message ? esc(s.message) : ''}${s.expected ? `<div class="st-muted">Expected: ${esc(s.expected)}</div>` : ''}${s.actual && s.action !== 'navigate' ? `<div class="st-muted">Actual: ${esc(s.actual)}</div>` : ''}${s.winning_index ? `<div class="st-muted" style="color:var(--amber)">Found with fallback locator #${s.winning_index + 1}</div>` : ''}</div>` : ''}
+          ${stApiDetailHtml(s.detail)}${stStepEvidenceHtml(s.detail)}
           ${s.screenshot ? `<img class="st-thumb" data-ev="${r.id}|${esc(s.screenshot)}" alt="Screenshot of step ${esc(s.path)}">` : ''}
         </div></div>`).join('')}</div>`
         : stEmpty(ST_ACTIVE.has(r.status) ? 'Waiting for the runner…' : 'No steps were recorded', ST_ACTIVE.has(r.status) ? 'Step results appear here as the runner reports them.' : esc(r.verdict_reason || ''), '', ST_ACTIVE.has(r.status) ? 'clock' : 'alert')}</div>
@@ -2360,6 +2490,7 @@ async function stEnvironments() {
         <dt>Runner</dt><dd>${e.runner_provider === 'agent' ? 'Customer-hosted agent' : 'QAVA runner'}</dd>
         <dt>Connection</dt><dd>${reach}${conn}</dd>
         <dt>Last run here</dt><dd>${signin}</dd></dl>
+      <div class="st-env-conns" id="st-env-conns-${e.id}"><div class="st-muted">Loading API connections…</div></div>
       <div class="st-row" style="margin-top:14px">${can ? `<button class="st-btn" onclick="stEnvCheck(${e.id})">Check connection</button>` : ''}${canRun && !off ? `<button class="st-btn" onclick="stEnvSignIn(${e.id})">Run sign-in check</button>` : ''}
         <span class="st-spacer" style="flex:1"></span>${can ? `<button class="st-btn ghost" onclick="stEnvEdit(${e.id})">Edit</button><button class="st-btn ghost" onclick="stEnvToggle(${e.id}, ${off ? 'true' : 'false'})">${off ? 'Activate' : 'Deactivate'}</button><button class="st-btn ghost danger" onclick="stEnvDelete(${e.id})">Remove</button>` : ''}</div></div>`; }).join('')}</div>`
       : stEmpty('No environments', 'Register the DEV or TEST instance you want to record and run against. Recording and runs are never allowed on PROD.', can ? '<button class="st-btn dark" onclick="stEnvEdit()">Register environment</button>' : '', 'env')}
@@ -2372,6 +2503,7 @@ async function stEnvironments() {
         <td style="text-align:right;white-space:nowrap">${can && x.project_id ? `<button class="st-btn sm ghost" onclick="stWorkerRotate(${Number(x.id)})">Rotate token</button>` : ''}${canRun && x.state !== 'OFFLINE' ? `<button class="st-btn sm ghost" onclick="stWorkerCheck(${x.id})" ${x.health_check_pending ? 'disabled' : ''}>${x.health_check_pending ? 'Checking…' : 'Check browser'}</button>` : ''}${can && x.project_id ? `<button class="st-btn sm ghost danger" onclick="stWorkerRevoke(${x.id})">Revoke</button>` : ''}</td></tr>`; }).join('')}</table>`
         : stEmpty('No runner has connected yet', 'Start a QAVA runner with <span class="st-mono">python -m core.automation_studio.worker</span>, or register a customer-hosted agent.', '', 'runner')}</div>
     <details class="st-card"><summary style="cursor:pointer;font-size:14px;font-weight:600">Application support <span class="st-muted" style="font-weight:400">— what QAVA can honestly claim for each application today</span></summary><table class="st-table" style="margin-top:12px"><tr><th>Application</th><th>Status</th><th>Capabilities</th></tr>${st.meta.adapters.map((a) => `<tr><td><b>${esc(a.name)}</b><div class="st-muted">${esc(a.summary)}</div></td><td>${stChip(a.status)}</td><td><div class="st-caps">${Object.entries(a.capabilities).map(([k, v]) => `<span>${esc(k.replace(/_/g, ' ').replace(/^./, (x) => x.toUpperCase()))} ${stChip(v)}</span>`).join('')}</div></td></tr>`).join('')}</table></details>`;
+  stEnvConnsLoad(can);
   // A requested browser check is done by the runner on its next poll: refresh until it reports.
   if (w.workers.some((x) => x.health_check_pending)) st.poll = setTimeout(() => { st.poll = null; if (st.area === 'environments') stEnvironments(); }, 3000);
 }
@@ -2546,3 +2678,357 @@ async function stMemberAdd() {
 }
 async function stMemberRemove(uid) { if (!await stAsk('Remove this member? Their running tests are stopped at the next step.')) return; await stJson(`${_stBase()}/members/${uid}`, { method: 'DELETE' }); stGovernance(); }
 async function stPurge() { if (!await stAsk('Delete screenshots older than the retention period?')) return; const r = await stJson(`${_stBase()}/retention/purge`, { method: 'POST' }); stMsg(`${r.files_removed} files removed`, 'ok'); }
+
+
+// ── Unified automation (2026-11): windows, API steps, wait-until ────────────
+// API steps are ordinary steps of the same test. They are edited here, run by
+// the same engine as the browser steps, and share its variables.
+const ST_API_ACTIONS = ['api_request', 'assert_response', 'extract_response'];
+const ST_INTERACTION = ['scroll', 'drag_drop', 'download', 'handle_dialog'];
+const ST_WINDOW_ACTIONS = ['wait_for_window', 'switch_window', 'close_window'];
+const ST_CONDITIONS = [['element_visible', 'Element is shown'], ['element_absent', 'Element is not shown'], ['variable_equals', 'Variable equals'],
+  ['variable_in', 'Variable is one of'], ['variable_matches', 'Variable matches a pattern'], ['variable_not_empty', 'Variable has a value'],
+  ['response_status_is', 'API status is']];
+const ST_SOURCES = [['json', 'JSON value'], ['xml', 'XML / SOAP value'], ['status', 'Status code'], ['header', 'Header'], ['body', 'Whole body'], ['duration_ms', 'Response time (ms)']];
+const ST_RMATCH = [['equals', 'equals'], ['not_equals', 'does not equal'], ['contains', 'contains'], ['regex', 'matches pattern'], ['less_than', 'is less than'], ['greater_than', 'is greater than'], ['exists', 'exists']];
+
+function stStepMutating(n) {
+  if (n.mutating != null) return !!n.mutating;
+  if (n.action === 'api_request') return !['GET', 'HEAD', 'OPTIONS'].includes(String((n.params || {}).method || 'GET').toUpperCase());
+  return false;
+}
+function stApiDescribe(n) {
+  const p = n.params || {};
+  if (n.action === 'api_request') return `Call API ${String(p.method || 'GET').toUpperCase()} ${p.path || '/'} (${p.connection || 'no connection'})`;
+  const what = `${p.source || ''}${p.path ? ' ' + p.path : ''}`;
+  if (n.action === 'extract_response') return `Save API ${what} to ⟨${n.variable || ''}⟩`;
+  const v = n.value || {};
+  return `Verify API ${what} ${String(n.match || 'equals').replace(/_/g, ' ')} ${v.kind === 'literal' ? v.value : v.name ? '⟨' + v.name + '⟩' : ''}`.trim();
+}
+// Names a step can refer to: parameters, data-set columns, and values saved by earlier steps.
+function fbKnownVars() {
+  const e = st.ed; const out = new Set((e.defn.parameters || []).map((p) => p.name));
+  (e.datasets || []).forEach((d) => (d.columns || []).forEach((c) => out.add(c)));
+  const walk = (ns) => (ns || []).forEach((n) => {
+    if (['extract_text', 'set_variable', 'extract_response'].includes(n.action) && n.variable) out.add(n.variable);
+    ['children', 'then', 'else', 'recovery'].forEach((k) => walk(n[k]));
+  });
+  walk(e.defn.nodes);
+  return [...out];
+}
+function fbCondFields(c) {
+  const k = c.kind || '';
+  if (k.startsWith('element')) return fbInspTarget('Element', 'condition.target', c.target);
+  if (k === 'response_status_is') return `<div class="st-field"><label>Status</label><input type="text" id="fbi-cs" value="${esc(c.status || '')}" oninput="fbSet('condition.status', this.value)" placeholder="200, 2xx or 200-299"></div>`;
+  let h = `<div class="st-field"><label>Variable</label><input type="text" id="fbi-cv" list="fbv-vars2" value="${esc(c.variable || '')}" oninput="fbSet('condition.variable', this.value)"><datalist id="fbv-vars2">${fbKnownVars().map((p) => `<option value="${esc(p)}">`).join('')}</datalist></div>`;
+  if (k === 'variable_equals') h += `<div class="st-field"><label>Equals</label><input type="text" id="fbi-ce" value="${esc(c.equals || '')}" oninput="fbSet('condition.equals', this.value)"></div>`;
+  if (k === 'variable_in') h += `<div class="st-field"><label>One of (comma separated)</label><input type="text" id="fbi-ci" value="${esc((Array.isArray(c.values) ? c.values : []).join(', '))}" oninput="fbSet('condition.values', this.value.split(',').map((x) => x.trim()).filter(Boolean))" placeholder="SUCCEEDED, WARNING"></div>`;
+  if (k === 'variable_matches') h += `<div class="st-field"><label>Pattern (regular expression)</label><input type="text" id="fbi-cp" value="${esc(c.pattern || '')}" oninput="fbSet('condition.pattern', this.value)"></div>`;
+  return h;
+}
+function stPairsText(o) { return Object.entries(o || {}).map(([k, v]) => `${k}: ${v}`).join('\n'); }
+function stTextPairs(t) {
+  const o = {};
+  String(t || '').split('\n').forEach((line) => { const i = line.indexOf(':'); if (i > 0) o[line.slice(0, i).trim()] = line.slice(i + 1).trim(); });
+  return o;
+}
+function stBodyText(b) { return typeof b === 'string' ? b : b != null ? JSON.stringify(b, null, 2) : ''; }
+// The body is kept as an object when it is valid JSON, so the engine fills ${variables} safely.
+function fbApiBody(text) {
+  const p = (fbFind(st.ed.sel) || { node: {} }).node.params || {};
+  let v = text;
+  if (p.body_type === 'json') { try { v = JSON.parse(text); } catch (e) { v = text; } }
+  fbSet('params.body', text.trim() ? v : undefined);
+}
+// Settings of the richer interaction steps: scroll, drag and drop, download, browser dialogs.
+function fbDialogSet(part, v) {
+  const f = fbFind(st.ed.sel); if (!f) return;
+  const cur = String(((f.node.value || {}).value) || 'accept'); const i = cur.indexOf(':');
+  let mode = i < 0 ? cur : cur.slice(0, i), text = i < 0 ? '' : cur.slice(i + 1);
+  if (part === 'mode') mode = v; else text = v;
+  fbSet('value', { kind: 'literal', value: mode === 'accept' && text ? 'accept:' + text : mode });
+  if (part === 'mode') fbRender();
+}
+function fbScrollSet(part, v) {
+  const f = fbFind(st.ed.sel); if (!f) return;
+  const cur = String(((f.node.value || {}).value) || 'down'); const [way, px] = cur.split(':');
+  const nw = part === 'way' ? v : way; const np = part === 'px' ? v : px;
+  fbSet('value', { kind: 'literal', value: ['down', 'up'].includes(nw) && Number(np) > 0 ? `${nw}:${Number(np)}` : nw });
+  if (part === 'way') fbRender();
+}
+function fbInspInteraction(n) {
+  const p = n.params || {};
+  if (n.action === 'scroll') {
+    const [way, px] = String((n.value || {}).value || 'down').split(':');
+    return `<div class="st-field"><label>Direction</label><select onchange="fbScrollSet('way', this.value)">${[['down', 'Down'], ['up', 'Up'], ['top', 'To the top'], ['bottom', 'To the bottom']].map(([k, l]) => `<option value="${k}" ${way === k ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
+      ${['down', 'up'].includes(way) ? `<div class="st-field"><label>Pixels (empty = most of a screen)</label><input type="number" min="1" max="99999" value="${esc(px || '')}" oninput="fbScrollSet('px', this.value)"></div>` : ''}
+      ${n.target ? fbInspTarget('List or panel to scroll', 'target', n.target) + (st.ed.ro ? '' : '<button class="st-btn sm ghost" onclick="fbSet(\'target\', undefined);fbRender()">Scroll the page instead</button>')
+        : (st.ed.ro ? '' : '<button class="st-btn sm" onclick="fbSet(\'target\', {candidates: [{strategy: \'css\', value: \'\'}], description: \'\'});fbRender()">Scroll a list or panel instead of the page</button>')}
+      <p class="st-help">For a long table that draws its rows as you scroll, scroll the table, then act on the row.</p>`;
+  }
+  if (n.action === 'handle_dialog') {
+    const cur = String((n.value || {}).value || 'accept'); const i = cur.indexOf(':'); const mode = i < 0 ? cur : cur.slice(0, i); const text = i < 0 ? '' : cur.slice(i + 1);
+    return `<div class="st-field"><label>Answer</label><select onchange="fbDialogSet('mode', this.value)"><option value="accept" ${mode === 'accept' ? 'selected' : ''}>OK / Yes</option><option value="dismiss" ${mode === 'dismiss' ? 'selected' : ''}>Cancel / No</option></select></div>
+      ${mode === 'accept' ? `<div class="st-field"><label>Text to type if the dialog asks for one</label><input type="text" value="${esc(text)}" oninput="fbDialogSet('text', this.value)"></div>` : ''}
+      <div class="st-field"><label>The dialog must say (optional)</label><input type="text" value="${esc(p.message_contains || '')}" oninput="fbSet('params.message_contains', this.value || undefined)" placeholder="Part of the dialog text"></div>
+      <p class="st-help">Place this step <b>before</b> the click that opens the dialog. A dialog with no step like this is cancelled and fails the step, so a wrong answer never goes unnoticed.</p>`;
+  }
+  if (n.action === 'drag_drop') return fbInspTarget('Drop onto', 'params.to', p.to);
+  if (n.action === 'download') return `<div class="st-field"><label>File name must contain (optional)</label><input type="text" value="${esc(p.filename_contains || '')}" oninput="fbSet('params.filename_contains', this.value || undefined)"></div>
+      <div class="st-field"><label>Largest file kept (MB)</label><input type="number" min="1" max="200" value="${esc(p.max_mb || 50)}" oninput="fbSet('params.max_mb', Number(this.value) || undefined)"></div>
+      <div class="st-field"><label>Save the file name to a variable (optional)</label><input type="text" value="${esc(n.variable || '')}" oninput="fbSet('variable', this.value || undefined)"></div>
+      <p class="st-help">The file is kept with the run's evidence by name, size and checksum. It is never opened.</p>`;
+  return '';
+}
+function fbInspApi(n) {
+  const p = n.params || {}; const e = st.ed;
+  const opt = (list, cur) => list.map((x) => { const [k, l] = Array.isArray(x) ? x : [x, x]; return `<option value="${esc(k)}" ${k === cur ? 'selected' : ''}>${esc(l)}</option>`; }).join('');
+  if (n.action === 'api_request') {
+    const names = e.connections || [];
+    const rows = (e.connRows || []).filter((c) => c.name === p.connection && c.environment_enabled && c.environment_tier !== 'PROD');
+    return `<div class="st-field"><label>API connection</label><select onchange="fbSet('params.connection', this.value);fbRender()"><option value="">Choose…</option>${opt(names, p.connection)}${p.connection && !names.includes(p.connection) ? `<option selected>${esc(p.connection)}</option>` : ''}</select>
+        ${names.length ? '' : '<div class="st-help" style="color:#b45309">No API connection exists yet. Add one in Environments, under the environment’s API connections.</div>'}
+        ${p.connection && !names.includes(p.connection) ? `<div class="st-help" style="color:#b45309">No environment has a connection named “${esc(p.connection)}”.</div>` : ''}</div>
+      <div class="st-row" style="flex-wrap:nowrap"><div class="st-field" style="width:110px;flex:none"><label>Method</label><select onchange="fbSet('params.method', this.value);fbRender()">${opt(['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'HEAD'], String(p.method || 'GET').toUpperCase())}</select></div>
+        <div class="st-field" style="flex:1"><label>Path</label><input type="text" id="fbi-apath" value="${esc(p.path || '')}" oninput="fbSet('params.path', this.value)" placeholder="/invoices?q=InvoiceNumber=\${invoice_number}"></div></div>
+      <div class="st-field"><label>Headers (one per line)</label><textarea id="fbi-ahead" rows="2" class="st-mono" oninput="fbSet('params.headers', stTextPairs(this.value))" placeholder="REST-Framework-Version: 4">${esc(stPairsText(p.headers))}</textarea></div>
+      <div class="st-field"><label>Body</label><select style="margin-bottom:6px" onchange="fbSet('params.body_type', this.value);fbRender()">${opt([['none', 'No body'], ['json', 'JSON'], ['xml', 'XML'], ['soap', 'SOAP envelope'], ['form', 'Form fields'], ['text', 'Text']], p.body_type || 'none')}</select>
+        ${(p.body_type || 'none') === 'none' ? '' : `<textarea id="fbi-abody" rows="6" class="st-mono" oninput="fbApiBody(this.value)" placeholder="Use \${name} for a variable and \${secret:NAME} for a project secret.">${esc(stBodyText(p.body))}</textarea>`}
+        ${p.body_type === 'soap' ? `<input type="text" id="fbi-asoap" style="margin-top:6px" value="${esc(p.soap_action || '')}" oninput="fbSet('params.soap_action', this.value || undefined)" placeholder="SOAPAction (optional)">` : ''}</div>
+      <div class="st-row" style="flex-wrap:nowrap"><div class="st-field" style="flex:1"><label>Expected status</label><input type="text" id="fbi-aexp" value="${esc(p.expect_status || '')}" oninput="fbSet('params.expect_status', this.value || undefined)" placeholder="any below 400"></div>
+        <div class="st-field" style="flex:1"><label>Name this response</label><input type="text" id="fbi-asave" value="${esc(p.save_as || '')}" oninput="fbSet('params.save_as', this.value || undefined)" placeholder="last"></div></div>
+      <p class="st-help">Write <span class="st-mono">\${name}</span> to use a variable saved by an earlier step (from a page or from another API call), and <span class="st-mono">\${secret:NAME}</span> for a project secret. The connection signs in for you.</p>
+      ${e.ro ? '' : `<div class="st-row"><select id="fbi-atry-env" aria-label="Environment to send to" style="flex:1">${rows.map((c) => `<option value="${c.environment_id}|${c.id}">${esc(c.environment_name)} (${esc(c.environment_tier)})</option>`).join('') || '<option value="">No DEV/TEST environment has this connection</option>'}</select>
+        <button class="st-btn sm" ${rows.length ? '' : 'disabled'} onclick="fbApiTry()" title="Send this request once and build checks from the real response">Send test request</button></div>`}`;
+  }
+  let h = `<div class="st-field"><label>Read from the response</label><select onchange="fbSet('params.source', this.value);fbRender()">${opt(ST_SOURCES, p.source || 'json')}</select></div>`;
+  if (['json', 'xml', 'header'].includes(p.source || 'json')) h += `<div class="st-field"><label>${p.source === 'header' ? 'Header name' : 'Path'}</label><input type="text" id="fbi-rpath" class="st-mono" value="${esc(p.path || '')}" oninput="fbSet('params.path', this.value)" placeholder="${p.source === 'xml' ? 'Body/result/status' : p.source === 'header' ? 'Location' : 'items[0].Status'}"></div>`;
+  h += `<div class="st-field"><label>Which response</label><input type="text" id="fbi-rname" value="${esc(p.response || '')}" oninput="fbSet('params.response', this.value || undefined)" placeholder="last (the most recent API call)"></div>`;
+  if (n.action === 'assert_response') {
+    h += `<div class="st-field"><label>Match</label><select onchange="fbSet('match', this.value);fbRender()">${opt(ST_RMATCH, n.match || 'equals')}</select></div>`;
+    if (n.match !== 'exists') h += fbInspValue('Expected value', 'value', n.value);
+  } else h += `<label class="st-row" style="font-size:13px"><input type="checkbox" ${p.sensitive ? 'checked' : ''} onchange="fbSet('params.sensitive', this.checked || undefined)"> Sensitive value (a token or session id): never shown in results</label>`;
+  return h;
+}
+function stJsonLeaves(v, path, out, depth) {
+  if (out.length >= 80 || depth > 6) return out;
+  if (v && typeof v === 'object' && !Array.isArray(v)) Object.keys(v).forEach((k) => stJsonLeaves(v[k], path ? (/^[A-Za-z_][\w-]*$/.test(k) ? `${path}.${k}` : `${path}["${k}"]`) : (/^[A-Za-z_][\w-]*$/.test(k) ? k : `["${k}"]`), out, depth + 1));
+  else if (Array.isArray(v)) v.slice(0, 3).forEach((x, i) => stJsonLeaves(x, `${path}[${i}]`, out, depth + 1));
+  else out.push([path, v == null ? '' : String(v)]);
+  return out;
+}
+async function fbApiTry() {
+  const f = fbFind(st.ed.sel); if (!f) return;
+  const p = f.node.params || {}; const pick = (_stEl('fbi-atry-env') || {}).value || '';
+  const [envId, connId] = pick.split('|'); if (!connId) return;
+  const method = String(p.method || 'GET').toUpperCase();
+  const body = { method, path: p.path || '', headers: p.headers || {}, body_type: p.body_type || 'none', body: p.body, soap_action: p.soap_action || '' };
+  if (/\$\{(?!secret:)/.test(JSON.stringify(body))) { stMsg('This request uses ${variables}. They have no value outside a run, so replace them with sample values to try it.', 'bad'); return; }
+  if (!['GET', 'HEAD', 'OPTIONS'].includes(method)) {
+    if (!(await uiConfirm(`Send this ${method} request once? It can change data in the environment.`, { title: 'Send a request that can change data', confirmLabel: 'Send once' }))) return;
+    body.confirm_data_change = true;
+  }
+  let r;
+  try { r = await stJson(`${_stBase()}/environments/${envId}/connections/${connId}/try`, { method: 'POST', json: body }); }
+  catch (e) { stMsg(e.message, 'bad'); return; }
+  const d = r.detail || {}; const resp = d.response || {};
+  let leaves = [];
+  try { leaves = stJsonLeaves(JSON.parse(resp.body || ''), '', [], 0); } catch (e) { leaves = []; }
+  st.apiTry = leaves; st.ed.apiAdded = 0;
+  stModal(`<h3>Response ${esc(String(resp.status || ''))} <span class="st-muted">${esc(String(resp.duration_ms || 0))} ms</span></h3>
+    <p class="st-sub">${esc((d.request || {}).method || '')} ${esc((d.request || {}).url || '')}</p>
+    ${leaves.length ? `<p class="st-help">Pick a value to add a step after this one.</p><div class="st-api-leaves">${leaves.map(([path, val], i) => `<div class="st-api-leaf"><span class="st-mono">${esc(path)}</span><span class="st-muted">${esc(val.slice(0, 80))}</span><span><button class="st-btn sm" onclick="fbApiFromLeaf(${i}, 'check')">Check</button><button class="st-btn sm ghost" onclick="fbApiFromLeaf(${i}, 'save')">Save</button></span></div>`).join('')}</div>` : ''}
+    <details ${leaves.length ? '' : 'open'}><summary class="st-muted" style="cursor:pointer;margin-top:10px">Response body and headers</summary>${stApiDetailHtml(d, true)}</details>
+    <div class="st-row" style="margin-top:14px"><button class="st-btn" onclick="fbApiFromLeaf(-1, 'status')">Check the status code</button><span class="st-spacer" style="flex:1"></span><button class="st-btn ghost" onclick="stCloseModal()">Close</button></div>`);
+  st.apiTryStatus = String(resp.status || '');
+}
+function fbApiFromLeaf(i, kind) {
+  const e = st.ed; const f = fbFind(e.sel); if (!f) return;
+  const id = 'n_' + Math.random().toString(16).slice(2, 12);
+  let n;
+  if (kind === 'status') n = { id, type: 'step', action: 'assert_response', match: 'equals', value: { kind: 'literal', value: st.apiTryStatus || '200' }, params: { source: 'status' } };
+  else {
+    const [path, val] = st.apiTry[i];
+    n = kind === 'check' ? { id, type: 'step', action: 'assert_response', match: 'equals', value: { kind: 'literal', value: val }, params: { source: 'json', path } }
+      : { id, type: 'step', action: 'extract_response', variable: (path.split(/[.\[\]"]+/).filter(Boolean).pop() || 'value').replace(/[^A-Za-z0-9_]/g, '_').replace(/^(\d)/, 'v_$1'), params: { source: 'json', path } };
+  }
+  f.list.splice(f.index + 1 + (e.apiAdded || 0), 0, n);
+  e.apiAdded = (e.apiAdded || 0) + 1;
+  fbDirty(true); stMsg(kind === 'save' ? `Added: save ${n.params.path} to ⟨${n.variable}⟩` : 'Added a check after the API call', 'ok');
+  const sel = e.sel; fbRender(); e.sel = sel;
+}
+// A step's stored API exchange (already redacted by the server): shown in runs and after a test request.
+// Why a step failed, the browser dialogs it met, and a file it downloaded.
+function stStepEvidenceHtml(d) {
+  if (!d) return '';
+  const dg = d.diagnosis; const dl = d.dialogs || []; const bits = [];
+  if (dg && dg.text) bits.push(`<div class="st-muted" style="color:#92400e"><b>Why:</b> ${esc(dg.text)}</div>`);
+  dl.forEach((x) => bits.push(`<div class="st-muted">Browser ${esc(x.type === 'beforeunload' ? 'leave-page' : x.type)} dialog: “${esc(x.message || '')}” → ${esc(x.answer || '')}${x.armed ? '' : ' (not planned)'}</div>`));
+  if (d.kind === 'download') bits.push(`<div class="st-muted">Downloaded <b>${esc(d.filename)}</b> · ${esc(String(d.bytes))} bytes · SHA-256 <span class="st-mono">${esc((d.sha256 || '').slice(0, 16))}…</span></div>`);
+  (d.cancelled_downloads || []).forEach((n) => bits.push(`<div class="st-muted">A download of ${esc(n)} was cancelled: the test has no Download step for it.</div>`));
+  return bits.join('');
+}
+function stApiDetailHtml(d, open) {
+  if (!d || d.kind !== 'api') return '';
+  const rq = d.request || {}; const rs = d.response;
+  const hdr = (h) => Object.entries(h || {}).map(([k, v]) => `${esc(k)}: ${esc(String(v))}`).join('\n');
+  const pretty = (t) => { try { return JSON.stringify(JSON.parse(t), null, 2); } catch (e) { return t || ''; } };
+  return `<details class="st-api" ${open ? 'open' : ''}><summary><span class="st-mono">${esc(rq.method || '')} ${esc(rq.url || '')}</span>${rs ? ` <span class="st-chip ${rs.status < 400 ? 'ok' : 'bad'}" style="padding:1px 6px">${esc(String(rs.status))}</span> <span class="st-muted">${esc(String(rs.duration_ms))} ms</span>` : ''}</summary>
+    <div class="st-api-grid"><div><b>Request</b><pre class="st-mono">${esc(hdr(rq.headers))}${rq.body ? '\n\n' + esc(pretty(rq.body)) : ''}${rq.body_truncated ? '\n… (shortened)' : ''}</pre></div>
+    ${rs ? `<div><b>Response</b><pre class="st-mono">${esc(hdr(rs.headers))}${rs.body ? '\n\n' + esc(pretty(rs.body)) : ''}${rs.body_truncated ? '\n… (shortened)' : ''}</pre></div>` : ''}</div>
+    <div class="st-muted">Credentials and secret values are never stored: they show as ••••••.</div></details>`;
+}
+
+// ── API connections of an environment ───────────────────────────────────────
+async function stEnvConnsLoad(can) {
+  let all = [];
+  try { all = (await stJson(`${_stBase()}/connections`)).connections; } catch (e) { all = []; }
+  st.envConns = all;
+  st.envs.forEach((e) => {
+    const box = _stEl(`st-env-conns-${e.id}`); if (!box) return;
+    const mine = all.filter((c) => c.environment_id === e.id);
+    box.innerHTML = `<div class="st-row" style="margin-top:12px"><b style="font-size:13px">API connections</b><span class="st-muted">${mine.length ? '' : 'none: tests here cannot call an API yet'}</span><span class="st-spacer" style="flex:1"></span>${can ? `<button class="st-btn sm" onclick="stConnEdit(${e.id})">Add API connection</button>` : ''}</div>
+      ${mine.length ? `<table class="st-table" style="margin-top:6px"><tr><th>Name</th><th>Type</th><th>Address</th><th>Sign-in</th><th></th></tr>${mine.map((c) => `<tr><td><b>${esc(c.name)}</b>${c.description ? `<div class="st-muted">${esc(c.description)}</div>` : ''}</td><td>${esc({ rest: 'REST', soap: 'SOAP', fusion_rest: 'Oracle Fusion REST', oic: 'Oracle Integration' }[c.kind] || c.kind)}</td><td class="st-mono">${esc(c.base_url)}</td>
+        <td class="st-muted">${esc({ none: 'None', basic: 'User and password', bearer: 'Bearer token', api_key: 'API key', oauth_client_credentials: 'OAuth client credentials' }[c.auth_type] || c.auth_type)}${c.secret_name ? ` · secret ${esc(c.secret_name)}` : ''}</td>
+        <td style="text-align:right;white-space:nowrap">${can ? `<button class="st-btn sm ghost" onclick="stConnEdit(${e.id}, ${c.id})">Edit</button><button class="st-btn sm ghost danger" onclick="stConnDelete(${e.id}, ${c.id})">Remove</button>` : ''}</td></tr>`).join('')}</table>` : ''}`;
+  });
+}
+async function stConnEdit(envId, connId) {
+  const c = connId ? (st.envConns || []).find((x) => x.id === connId) || {} : {};
+  let secrets = [];
+  try { secrets = (await stJson(`${_stBase()}/secrets`)).secrets.map((x) => x.name); } catch (e) { secrets = []; }
+  const opt = (list, cur) => list.map(([k, l]) => `<option value="${k}" ${k === cur ? 'selected' : ''}>${esc(l)}</option>`).join('');
+  stModal(`<h3>${connId ? 'Edit' : 'Add'} API connection</h3><p class="st-sub">Where API steps of this environment may call. The password, token or key is a project secret (Test Data › Secrets); it is never typed here.</p>
+    <div class="st-field"><label for="cn-name">Name (used by test steps)</label><input id="cn-name" type="text" value="${esc(c.name || '')}" placeholder="erp"></div>
+    <div class="st-field"><label for="cn-kind">Type</label><select id="cn-kind">${opt([['rest', 'REST'], ['soap', 'SOAP'], ['fusion_rest', 'Oracle Fusion REST'], ['oic', 'Oracle Integration']], c.kind || 'rest')}</select></div>
+    <div class="st-field"><label for="cn-url">Address</label><input id="cn-url" type="url" value="${esc(c.base_url || '')}" placeholder="https://example.fa.ocs.oraclecloud.com/fscmRestApi/resources/latest"><div class="st-help">Steps give a path under this address and cannot call any other host.</div></div>
+    <div class="st-field"><label for="cn-auth">Sign-in</label><select id="cn-auth" onchange="stConnAuthUi()">${opt([['none', 'None'], ['basic', 'User and password'], ['bearer', 'Bearer token'], ['api_key', 'API key header'], ['oauth_client_credentials', 'OAuth client credentials']], c.auth_type || 'none')}</select></div>
+    <div id="cn-auth-fields">
+      <div class="st-field" data-for="basic oauth_client_credentials"><label for="cn-user">User name or client id</label><input id="cn-user" type="text" value="${esc(c.username || '')}" autocomplete="off"></div>
+      <div class="st-field" data-for="basic bearer api_key oauth_client_credentials"><label for="cn-secret">Project secret holding the password, token or key</label><select id="cn-secret"><option value="">Choose…</option>${secrets.map((x) => `<option ${x === c.secret_name ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select>${secrets.length ? '' : '<div class="st-help" style="color:#b45309">No secrets yet. Add one in Test Data › Secrets first.</div>'}</div>
+      <div class="st-field" data-for="api_key"><label for="cn-keyh">Header name</label><input id="cn-keyh" type="text" value="${esc(c.api_key_header || '')}" placeholder="X-API-Key"></div>
+      <div class="st-field" data-for="oauth_client_credentials"><label for="cn-token">Token address</label><input id="cn-token" type="url" value="${esc(c.token_url || '')}"></div>
+      <div class="st-field" data-for="oauth_client_credentials"><label for="cn-scopes">Scopes (space separated)</label><input id="cn-scopes" type="text" value="${esc((c.scopes || []).join(' '))}"></div>
+    </div>
+    <div class="st-field"><label for="cn-headers">Default headers (one per line, optional)</label><textarea id="cn-headers" rows="2" class="st-mono" placeholder="REST-Framework-Version: 4">${esc(stPairsText(c.headers))}</textarea></div>
+    <div class="st-field"><label for="cn-desc">Description (optional)</label><input id="cn-desc" type="text" value="${esc(c.description || '')}"></div>
+    <div class="st-row" style="margin-top:14px"><span class="st-spacer" style="flex:1"></span><button class="st-btn ghost" onclick="stCloseModal()">Cancel</button><button class="st-btn dark" onclick="stConnSave(${envId}, ${connId || 'null'})">Save connection</button></div>`);
+  stConnAuthUi();
+}
+function stConnAuthUi() {
+  const a = (_stEl('cn-auth') || {}).value;
+  document.querySelectorAll('#cn-auth-fields [data-for]').forEach((el) => { el.style.display = el.dataset.for.split(' ').includes(a) ? '' : 'none'; });
+}
+async function stConnSave(envId, connId) {
+  const v = (id) => (_stEl(id) || {}).value || '';
+  const body = { name: v('cn-name').trim(), kind: v('cn-kind'), base_url: v('cn-url').trim(), auth_type: v('cn-auth'), username: v('cn-user').trim(), secret_name: v('cn-auth') === 'none' ? '' : v('cn-secret'),
+    api_key_header: v('cn-keyh').trim(), token_url: v('cn-token').trim(), scopes: v('cn-scopes').split(/\s+/).filter(Boolean), headers: stTextPairs(v('cn-headers')), description: v('cn-desc').trim() };
+  try {
+    await stJson(`${_stBase()}/environments/${envId}/connections${connId ? '/' + connId : ''}`, { method: connId ? 'PUT' : 'POST', json: body });
+    stCloseModal(); stMsg('API connection saved', 'ok'); stEnvConnsLoad(stCan('manage_automation_environments'));
+  } catch (e) { stModalError(e.message); }
+}
+async function stConnDelete(envId, connId) {
+  if (!(await uiConfirm('Remove this API connection? Tests that call it will not run on this environment until it is added again.', { title: 'Remove API connection', confirmLabel: 'Remove', danger: true }))) return;
+  try { await stJson(`${_stBase()}/environments/${envId}/connections/${connId}`, { method: 'DELETE' }); stMsg('API connection removed', 'ok'); stEnvConnsLoad(stCan('manage_automation_environments')); }
+  catch (e) { stMsg(e.message, 'bad'); }
+}
+
+// ── Steps added while recording (API request, check, save, wait until) ──────
+function stRecAddStep(kind, editId) {
+  const v = st.recView; if (!v) return;
+  const cur = editId ? (v.edits.inserted || []).find((x) => x.id === editId) : null;
+  const node = cur ? cur.node : {};
+  if (!kind) kind = node.type === 'loop' ? 'until' : node.action === 'api_request' ? 'api' : node.action === 'assert_response' ? 'check' : 'save';
+  const p = node.params || {}; const conns = v.connections || [];
+  const opt = (list, c) => list.map((x) => { const [k, l] = Array.isArray(x) ? x : [x, x]; return `<option value="${esc(k)}" ${k === c ? 'selected' : ''}>${esc(l)}</option>`; }).join('');
+  const kid = (a) => ((node.children || []).find((x) => x.action === a) || {});
+  const req = kind === 'until' ? (kid('api_request').params || {}) : p;
+  const apiFields = `<div class="st-field"><label for="ra-conn">API connection</label><select id="ra-conn">${opt(conns.length ? conns : [req.connection || ''], req.connection || conns[0])}</select>${conns.length ? '' : '<div class="st-help" style="color:#b45309">This environment has no API connection yet. Add one in Environments.</div>'}</div>
+    <div class="st-row" style="flex-wrap:nowrap"><div class="st-field" style="width:110px;flex:none"><label for="ra-method">Method</label><select id="ra-method">${opt(kind === 'until' ? ['GET'] : ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'], String(req.method || 'GET').toUpperCase())}</select></div>
+    <div class="st-field" style="flex:1"><label for="ra-path">Path</label><input id="ra-path" type="text" value="${esc(req.path || '')}" placeholder="/invoices/\${invoice_id}"></div></div>
+    ${kind === 'until' ? '' : `<div class="st-field"><label for="ra-head">Headers (one per line)</label><textarea id="ra-head" rows="2" class="st-mono">${esc(stPairsText(req.headers))}</textarea></div>
+    <div class="st-field"><label for="ra-btype">Body</label><select id="ra-btype">${opt([['none', 'No body'], ['json', 'JSON'], ['xml', 'XML'], ['soap', 'SOAP envelope'], ['form', 'Form fields'], ['text', 'Text']], req.body_type || 'none')}</select>
+      <textarea id="ra-body" rows="4" class="st-mono" style="margin-top:6px" placeholder="Use \${name} for a variable and \${secret:NAME} for a secret.">${esc(stBodyText(req.body))}</textarea></div>
+    <div class="st-field"><label for="ra-exp">Expected status (optional)</label><input id="ra-exp" type="text" value="${esc(req.expect_status || '')}" placeholder="any below 400"></div>`}`;
+  const ext = kind === 'until' ? kid('extract_response') : node;
+  const ep = (kind === 'until' ? ext.params : p) || {};
+  const readFields = `<div class="st-row" style="flex-wrap:nowrap"><div class="st-field" style="width:170px;flex:none"><label for="ra-src">Read from the response</label><select id="ra-src">${opt(ST_SOURCES, ep.source || 'json')}</select></div>
+    <div class="st-field" style="flex:1"><label for="ra-rpath">Path or header name</label><input id="ra-rpath" type="text" class="st-mono" value="${esc(ep.path || '')}" placeholder="items[0].Status"></div></div>`;
+  let body = '';
+  if (kind === 'api') body = apiFields;
+  if (kind === 'check') body = `${readFields}<div class="st-row" style="flex-wrap:nowrap"><div class="st-field" style="width:170px;flex:none"><label for="ra-match">Match</label><select id="ra-match">${opt(ST_RMATCH, node.match || 'equals')}</select></div><div class="st-field" style="flex:1"><label for="ra-expected">Expected value</label><input id="ra-expected" type="text" value="${esc((node.value || {}).value || '')}"></div></div>`;
+  if (kind === 'save') body = `${readFields}<div class="st-field"><label for="ra-var">Save as variable</label><input id="ra-var" type="text" value="${esc(node.variable || '')}" placeholder="invoice_id"></div><label class="st-row" style="font-size:13px"><input id="ra-sens" type="checkbox" ${p.sensitive ? 'checked' : ''}> Sensitive value (a token): never shown in results</label>`;
+  if (kind === 'until') {
+    const c = node.condition || {};
+    body = `<p class="st-help">QAVA calls the API, reads one value, and repeats until the value is what you expect. Use it after a step that starts an integration or a scheduled process.</p>${apiFields}${readFields}
+      <div class="st-row" style="flex-wrap:nowrap"><div class="st-field" style="flex:1"><label for="ra-var">Keep it in variable</label><input id="ra-var" type="text" value="${esc(ext.variable || 'status')}"></div>
+      <div class="st-field" style="flex:1"><label for="ra-done">Finished when it is one of</label><input id="ra-done" type="text" value="${esc((c.values || (c.equals ? [c.equals] : [])).join(', '))}" placeholder="SUCCEEDED, COMPLETED"></div></div>
+      <div class="st-row" style="flex-wrap:nowrap"><div class="st-field" style="flex:1"><label for="ra-int">Check every (seconds)</label><input id="ra-int" type="number" min="1" max="600" value="${esc(node.interval_seconds || 10)}"></div>
+      <div class="st-field" style="flex:1"><label for="ra-to">Give up after (seconds)</label><input id="ra-to" type="number" min="1" value="${esc(node.timeout_seconds || 300)}"></div></div>`;
+  }
+  const others = v.steps.filter((x) => x.id !== editId);
+  const after = cur ? cur.after : (others.length ? others[others.length - 1].id : '');
+  stModal(`<h3>${editId ? 'Edit' : 'Add'} ${{ api: 'API request', check: 'API check', save: 'saved API value', until: '“wait until” step' }[kind]}</h3>
+    <p class="st-sub">An added step is an ordinary step of this test. It runs between the recorded actions and shares their variables.</p>${body}
+    <div class="st-field"><label for="ra-after">Position</label><select id="ra-after"><option value="">At the start</option>${others.map((x, i) => `<option value="${esc(x.id)}" ${x.id === after ? 'selected' : ''}>After ${i + 1}. ${esc((x.description || x.label).slice(0, 70))}</option>`).join('')}</select></div>
+    <div class="st-row" style="margin-top:14px"><span class="st-spacer" style="flex:1"></span><button class="st-btn ghost" onclick="stCloseModal()">Cancel</button><button class="st-btn dark" onclick="stRecAddStepSave(${jsArg(kind)}, ${jsArg(editId || '')})">${editId ? 'Update step' : 'Add step'}</button></div>`);
+}
+async function stRecAddStepSave(kind, editId) {
+  const v = st.recView; if (!v) return;
+  const g = (id) => (_stEl(id) || {}).value || '';
+  const request = () => {
+    const params = { connection: g('ra-conn'), method: g('ra-method') || 'GET', path: g('ra-path').trim(), body_type: g('ra-btype') || 'none' };
+    const h = stTextPairs(g('ra-head')); if (Object.keys(h).length) params.headers = h;
+    if (params.body_type !== 'none' && g('ra-body').trim()) { params.body = g('ra-body'); if (params.body_type === 'json') { try { params.body = JSON.parse(params.body); } catch (e) { /* kept as text: it may hold ${variables} */ } } }
+    if (g('ra-exp').trim()) params.expect_status = g('ra-exp').trim();
+    return { type: 'step', action: 'api_request', params };
+  };
+  const read = () => ({ source: g('ra-src') || 'json', path: g('ra-rpath').trim() });
+  let node;
+  if (kind === 'api') node = request();
+  else if (kind === 'check') { node = { type: 'step', action: 'assert_response', match: g('ra-match') || 'equals', params: read() }; if (node.match !== 'exists') node.value = { kind: 'literal', value: g('ra-expected') }; }
+  else if (kind === 'save') { node = { type: 'step', action: 'extract_response', variable: g('ra-var').trim(), params: read() }; if ((_stEl('ra-sens') || {}).checked) node.params.sensitive = true; }
+  else {
+    const name = g('ra-var').trim() || 'status';
+    node = { type: 'loop', mode: 'until', description: `Wait until ${name} is ${g('ra-done') || 'ready'}`, interval_seconds: Number(g('ra-int')) || 10, timeout_seconds: Number(g('ra-to')) || 300,
+      condition: { kind: 'variable_in', variable: name, values: g('ra-done').split(',').map((x) => x.trim()).filter(Boolean) },
+      children: [request(), { type: 'step', action: 'extract_response', variable: name, params: Object.assign(read(), { default: '' }) }] };
+  }
+  const inserted = [...(v.edits.inserted || [])];
+  const item = { id: editId || 'i' + (Math.max(0, ...inserted.map((x) => Number(x.id.slice(1)))) + 1), after: g('ra-after'), node };
+  const at = inserted.findIndex((x) => x.id === item.id);
+  if (at >= 0) inserted[at] = item; else inserted.push(item);
+  const order = (v.edits.order || []).filter((x) => x !== item.id);
+  if (order.length) order.splice(item.after ? order.indexOf(item.after) + 1 : 0, 0, item.id);
+  try {
+    await stJson(`${_stBase()}/recorder/sessions/${v.id}/edits`, { method: 'PUT', json: { edits: { order, removed: v.edits.removed || [], overrides: v.edits.overrides || {}, inserted } } });
+    stCloseModal(); stMsg(editId ? 'Step updated' : 'Step added', 'ok'); if (st.recDraw) await st.recDraw();
+  } catch (e) { stModalError(e.message); }
+}
+
+
+// ── Integrations a test verifies (feeds the project Integrations tab) ───────
+async function fbIntegrationsLoad() {
+  const box = _stEl('fb-integrations'); const e = st.ed; if (!box || !e) return;
+  let d;
+  try { d = await stJson(`${_stBase()}/integrations`); } catch (err) { box.textContent = 'Could not load integrations.'; return; }
+  e.integrations = d.integrations; e.integrationLinks = d.links.filter((l) => l.test_id === e.test.id).map((l) => l.subject);
+  if (!_stEl('fb-integrations')) return;
+  if (!d.integrations.length) { box.innerHTML = 'This project has no documented integrations yet. They come from the design documents uploaded in Config Studio.'; return; }
+  const mine = d.integrations.filter((i) => e.integrationLinks.includes(i.subject));
+  box.innerHTML = `${mine.length ? `<ul class="fb2-summary">${mine.map((i) => `<li><span>${esc(i.name)} <span class="st-muted">${esc(i.source_module)} → ${esc(i.target_module)}</span></span><span>${stChip(i.status === 'pass' ? 'PASSED' : i.status === 'fail' ? 'FAILED' : 'NOT_VERIFIED')}</span></li>`).join('')}</ul>` : '<div class="st-muted">None. Link this test to an integration and each run becomes that integration’s latest result on the project Integrations tab.</div>'}
+    ${e.ro && !stCan('author_automation') ? '' : '<div class="st-row" style="margin-top:6px"><button class="st-btn sm" onclick="fbIntegrationsEdit()">Choose integrations</button></div>'}`;
+}
+function fbIntegrationsEdit() {
+  const e = st.ed; if (!e || !e.integrations) return;
+  stModal(`<h3>Integrations this test verifies</h3><p class="st-sub">When this test finishes on a real environment, its result is recorded against each integration chosen here. A fixture environment never counts as evidence.</p>
+    <div class="st-api-leaves">${e.integrations.map((i, k) => `<label class="st-api-leaf" style="grid-template-columns:auto 1fr auto;cursor:pointer"><input type="checkbox" data-ig="${k}" ${e.integrationLinks.includes(i.subject) ? 'checked' : ''}><span><b>${esc(i.name)}</b><div class="st-muted">${esc(i.source_module)} → ${esc(i.target_module)}${i.description ? ' · ' + esc(i.description) : ''}</div></span><span>${stChip(i.status === 'pass' ? 'PASSED' : i.status === 'fail' ? 'FAILED' : 'NOT_VERIFIED')}</span></label>`).join('')}</div>
+    <div class="st-row" style="margin-top:14px"><span class="st-spacer" style="flex:1"></span><button class="st-btn ghost" onclick="stCloseModal()">Cancel</button><button class="st-btn dark" onclick="fbIntegrationsSave()">Save</button></div>`);
+}
+async function fbIntegrationsSave() {
+  const e = st.ed;
+  const subjects = [...document.querySelectorAll('#st-modal [data-ig]')].filter((x) => x.checked).map((x) => e.integrations[Number(x.dataset.ig)].subject);
+  try { await stJson(`${_stBase()}/tests/${e.test.id}/integrations`, { method: 'PUT', json: { subjects } }); stCloseModal(); stMsg('Integrations saved', 'ok'); fbIntegrationsLoad(); }
+  catch (err) { stModalError(err.message); }
+}

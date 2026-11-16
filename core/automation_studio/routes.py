@@ -267,8 +267,16 @@ def _clean_health(h: dict) -> dict:
 
 @router.get("/api/studio/meta")
 async def studio_meta(user: dict = Depends(get_current_user)):
+    from core.automation_studio import api_step
+    from core.automation_studio import model as _m
     from core.automation_studio.model import ACTIONS, CONDITION_KINDS, LOOP_MODES, NODE_TYPES, VALUE_KINDS
     return {"schema": SCHEMA,
+            "api": {"methods": _m.API_METHODS, "safe_methods": _m.API_SAFE_METHODS, "body_types": _m.API_BODY_TYPES,
+                    "response_sources": _m.RESPONSE_SOURCES, "response_match_modes": _m.RESPONSE_MATCH_MODES,
+                    "connection_kinds": api_step.CONNECTION_KINDS, "auth_types": api_step.AUTH_TYPES,
+                    "poll_max_seconds": _m.poll_max_seconds()},
+            "engine_actions": _m.ENGINE_ACTIONS, "window_actions": _m.WINDOW_ACTIONS,
+            "insertable_actions": normalizer.INSERTABLE_ACTIONS,
             "actions": [{"action": k, "needs_target": v[0], "takes_value": v[1], "is_assertion": v[2], "label": v[4]}
                         for k, v in ACTIONS.items()],
             "adapters": [a.public() for a in adapters.ADAPTERS.values()],
@@ -701,6 +709,233 @@ async def sign_in_check(project_id: int, env_id: int, user: dict = Depends(get_c
 
 
 # ── secrets ──────────────────────────────────────────────────────────────────
+
+# ── API connections (where an "api_request" step may call) ───────────────────
+
+class ConnIn(BaseModel):
+    name: str = Field(pattern=r"^[A-Za-z0-9_][A-Za-z0-9_ .\-]{0,63}$")
+    kind: str = "rest"
+    base_url: str
+    auth_type: str = "none"
+    username: str = Field(default="", max_length=200)
+    secret_name: str = Field(default="", max_length=64)
+    token_url: str = Field(default="", max_length=500)
+    scopes: List[str] = Field(default_factory=list, max_length=20)
+    api_key_header: str = Field(default="", max_length=80)
+    headers: Dict[str, str] = Field(default_factory=dict)
+    description: str = Field(default="", max_length=300)
+
+
+_CRED_HEADER_RE = re.compile(r"^(authorization|proxy-authorization|cookie)$", re.I)
+
+
+def _clean_conn(project_id: int, body: ConnIn) -> dict:
+    from core.automation_studio import api_step
+    if body.kind not in api_step.CONNECTION_KINDS:
+        raise HTTPException(422, f"Connection type must be one of {api_step.CONNECTION_KINDS}")
+    if body.auth_type not in api_step.AUTH_TYPES:
+        raise HTTPException(422, f"Sign-in type must be one of {api_step.AUTH_TYPES}")
+    try:
+        base = normalize_base_url(body.base_url, allow_loopback_http=_loopback_ok())
+    except PolicyError as e:
+        raise HTTPException(422, str(e))
+    _check_studio_target(base, label="API address")
+    path = urlparse(body.base_url.strip()).path.rstrip("/")
+    d = body.model_dump()
+    d["base_url"] = base.rstrip("/") + path           # keep a base path such as /fscmRestApi/resources/latest
+    if body.auth_type != "none":
+        if not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_.]{0,63}", body.secret_name or ""):
+            raise HTTPException(422, "Choose the project secret that holds this connection's password, token or key")
+        if body.secret_name not in {x["name"] for x in store.list_secrets(project_id)}:
+            raise HTTPException(422, f"Secret '{body.secret_name}' is not defined in Test Data › Secrets")
+    if body.auth_type in ("basic", "oauth_client_credentials") and not body.username.strip():
+        raise HTTPException(422, "Enter the user name (or client id) for this connection")
+    if body.auth_type == "oauth_client_credentials":
+        try:
+            tok = normalize_base_url(body.token_url, allow_loopback_http=_loopback_ok())
+        except PolicyError as e:
+            raise HTTPException(422, f"Token address: {e}")
+        _check_studio_target(tok, label="Token address")
+        d["token_url"] = tok.rstrip("/") + urlparse(body.token_url.strip()).path
+    else:
+        d["token_url"] = ""
+    if body.api_key_header and not re.fullmatch(r"[A-Za-z0-9\-]{1,80}", body.api_key_header):
+        raise HTTPException(422, "The API key header name is not valid")
+    if len(body.headers) > 20:
+        raise HTTPException(422, "At most 20 default headers")
+    for k, v in body.headers.items():
+        if not re.fullmatch(r"[A-Za-z0-9\-]{1,80}", k) or len(str(v)) > 500 or "\n" in str(v) or "\r" in str(v):
+            raise HTTPException(422, f"Default header '{k}' is not valid")
+        if _CRED_HEADER_RE.match(k):
+            raise HTTPException(422, "Do not type a credential as a default header; use the sign-in type and a project secret")
+    return d
+
+
+def _conn_env(project_id: int, env_id: int) -> dict:
+    return _need(store.get_environment(project_id, env_id), "Environment")
+
+
+@router.get(_P + "/environments/{env_id}/connections")
+async def list_connections(project_id: int, env_id: int, user: dict = Depends(get_current_user)):
+    await _project(project_id, user)
+    _conn_env(project_id, env_id)
+    return {"connections": store.list_connections(project_id, env_id)}
+
+
+@router.post(_P + "/environments/{env_id}/connections", status_code=201)
+async def create_connection(project_id: int, env_id: int, body: ConnIn, user: dict = Depends(get_current_user)):
+    await _project(project_id, user, Permission.MANAGE_AUTOMATION_ENVIRONMENTS)
+    env = _conn_env(project_id, env_id)
+    if store.connection_by_name(project_id, env_id, body.name):
+        raise HTTPException(409, f"This environment already has a connection named '{body.name}'")
+    c = store.save_connection(project_id, env_id, user["id"], _clean_conn(project_id, body))
+    _audit(AuditEvent.STUDIO_ENVIRONMENT_SAVED, user, project_id, env["id"],
+           {"api_connection": c["name"], "kind": c["kind"], "auth_type": c["auth_type"]})
+    return c
+
+
+@router.put(_P + "/environments/{env_id}/connections/{conn_id}")
+async def update_connection(project_id: int, env_id: int, conn_id: int, body: ConnIn,
+                            user: dict = Depends(get_current_user)):
+    await _project(project_id, user, Permission.MANAGE_AUTOMATION_ENVIRONMENTS)
+    env = _conn_env(project_id, env_id)
+    cur = _need(store.get_connection(project_id, conn_id), "Connection")
+    if cur["environment_id"] != env_id:
+        raise HTTPException(404, "Connection not found")
+    other = store.connection_by_name(project_id, env_id, body.name)
+    if other and other["id"] != conn_id:
+        raise HTTPException(409, f"This environment already has a connection named '{body.name}'")
+    c = store.save_connection(project_id, env_id, user["id"], _clean_conn(project_id, body), conn_id)
+    _audit(AuditEvent.STUDIO_ENVIRONMENT_SAVED, user, project_id, env["id"],
+           {"api_connection": c["name"], "kind": c["kind"], "auth_type": c["auth_type"], "updated": True})
+    return c
+
+
+@router.delete(_P + "/environments/{env_id}/connections/{conn_id}")
+async def delete_connection(project_id: int, env_id: int, conn_id: int, user: dict = Depends(get_current_user)):
+    await _project(project_id, user, Permission.MANAGE_AUTOMATION_ENVIRONMENTS)
+    cur = _need(store.get_connection(project_id, conn_id), "Connection")
+    _need(store.delete_connection(project_id, env_id, conn_id), "Connection")
+    _audit(AuditEvent.STUDIO_ENVIRONMENT_SAVED, user, project_id, env_id, {"api_connection": cur["name"], "deleted": True})
+    return {"deleted": True}
+
+
+# ── integrations a test verifies (feeds the project Integrations tab) ────────
+
+class IntegrationLinksIn(BaseModel):
+    subjects: List[str] = Field(default_factory=list, max_length=50)
+
+
+@router.get(_P + "/integrations")
+async def list_integrations(project_id: int, user: dict = Depends(get_current_user)):
+    """The integrations documented for this project (from its design documents),
+    each with its latest result and the tests linked to it."""
+    await _project(project_id, user)
+    from core.integration_dashboard import real_rows
+    rows = await asyncio.to_thread(real_rows, project_id)
+    return {"integrations": rows, "links": store.list_integration_links(project_id)}
+
+
+@router.put(_P + "/tests/{test_id}/integrations")
+async def set_test_integrations(project_id: int, test_id: int, body: IntegrationLinksIn,
+                                user: dict = Depends(get_current_user)):
+    """Say which documented integrations this test verifies. From then on every
+    finished run of the test is recorded as that integration's latest result."""
+    await _project(project_id, user, Permission.AUTHOR_AUTOMATION)
+    _need(store.get_test(project_id, test_id), "Test")
+    from core.integration_dashboard import real_rows
+    known = {r["subject"] for r in await asyncio.to_thread(real_rows, project_id)}
+    unknown = [s for s in body.subjects if s not in known]
+    if unknown:
+        raise HTTPException(422, f"Not an integration of this project: {unknown[0][:120]}")
+    links = store.set_integration_links(project_id, test_id, user["id"], body.subjects)
+    _audit(AuditEvent.STUDIO_TEST_STATE, user, project_id, test_id, {"integrations_linked": len(links)})
+    return {"links": links}
+
+
+@router.get(_P + "/connections")
+async def list_project_connections(project_id: int, user: dict = Depends(get_current_user)):
+    """Every API connection of the project, with its environment, for the step editor."""
+    await _project(project_id, user)
+    envs = {e["id"]: e for e in store.list_environments(project_id)}
+    out = []
+    for c in store.list_connections(project_id):
+        e = envs.get(c["environment_id"])
+        if e:
+            out.append(dict(c, environment_name=e["name"], environment_tier=e["tier"],
+                            environment_enabled=e.get("enabled") is not False))
+    return {"connections": out}
+
+
+class TryRequestIn(BaseModel):
+    method: str = "GET"
+    path: str = Field(default="", max_length=2000)
+    query: Dict[str, str] = Field(default_factory=dict)
+    headers: Dict[str, str] = Field(default_factory=dict)
+    body_type: str = "none"
+    body: Any = None
+    soap_action: str = Field(default="", max_length=300)
+    confirm_data_change: bool = False
+
+
+@router.post(_P + "/environments/{env_id}/connections/{conn_id}/try")
+async def try_connection_request(project_id: int, env_id: int, conn_id: int, body: TryRequestIn,
+                                 user: dict = Depends(get_current_user)):
+    """Send one request from the editor and show the (redacted) response, so a
+    tester can build checks from a real answer. Never PROD; a request that can
+    change data needs an explicit confirmation; ``${...}`` is not expanded here
+    (no variables exist yet), except ``${secret:NAME}``."""
+    from core.automation_studio import api_step
+    from core.automation_studio import model as _m
+    await _project(project_id, user, Permission.AUTHOR_AUTOMATION)
+    env = _conn_env(project_id, env_id)
+    conn = _need(store.get_connection(project_id, conn_id), "Connection")
+    if conn["environment_id"] != env_id:
+        raise HTTPException(404, "Connection not found")
+    if env.get("tier") == "PROD" or env.get("enabled") is False:
+        raise HTTPException(409, "Requests cannot be sent to a PROD or deactivated environment")
+    method = body.method.upper()
+    if method not in _m.API_METHODS or body.body_type not in _m.API_BODY_TYPES:
+        raise HTTPException(422, "Unknown method or body type")
+    if _m.api_mutating(method) and not body.confirm_data_change:
+        raise HTTPException(409, f"A {method} request can change data in {env['name']}. Confirm to send it once.")
+    if "://" in body.path.split("?", 1)[0]:
+        raise HTTPException(422, "Enter a path under the connection's address, not a full URL")
+    used: List[str] = []
+
+    def secret(name: str) -> Optional[str]:
+        return store.resolve_secret(project_id, name)
+
+    def expand(v: Any) -> Any:
+        if isinstance(v, str):
+            def one(m):
+                val = secret(m.group(1))
+                if val is None:
+                    raise HTTPException(422, f"Secret '{m.group(1)}' is not defined in Test Data › Secrets")
+                used.append(val)
+                return val
+            return _m.SECRET_REF_RE.sub(one, v)
+        if isinstance(v, dict):
+            return {k: expand(x) for k, x in v.items()}
+        if isinstance(v, list):
+            return [expand(x) for x in v]
+        return v
+
+    ex = api_step.ApiExecutor(lambda n: conn if n == conn["name"] else None, secret, pin_public=True)
+    try:
+        request, resp, more = await asyncio.to_thread(
+            ex.send, conn["name"], method=method, path=expand(body.path), query=expand(body.query),
+            headers=expand(body.headers), body_type=body.body_type, body=expand(body.body),
+            soap_action=body.soap_action, timeout=30.0)
+    except api_step.ApiBlocked as e:
+        raise HTTPException(409, str(e))
+    except api_step.ApiError as e:
+        raise HTTPException(502, str(e))
+    _audit(AuditEvent.STUDIO_ENVIRONMENT_SAVED, user, project_id, env_id,
+           {"api_connection": conn["name"], "test_request": method, "status": resp.status})
+    detail = api_step.redacted_detail(request, resp, used + more)
+    return {"ok": resp.status < 400, "detail": detail}
+
 
 class SecretIn(BaseModel):
     name: str = Field(pattern=r"^[A-Za-z_][A-Za-z0-9_.]{0,63}$")
@@ -1629,7 +1864,8 @@ async def recording_status(project_id: int, session_id: int, user: dict = Depend
     for st_, n in zip(steps, defn["nodes"]):
         if "_el" in n and st_.get("element") is not None:
             st_["element"]["fragility"] = elements[n["_el"]].get("fragility")
-    return {"session": s, "events": n_events, "steps": steps, "warnings": warnings, "edits": edits}
+    return {"session": s, "events": n_events, "steps": steps, "warnings": warnings, "edits": edits,
+            "connections": [c["name"] for c in store.list_connections(project_id, s["environment_id"])]}
 
 
 class RecFinishIn(BaseModel):
@@ -1799,6 +2035,7 @@ def _ext_steps(s: dict) -> dict:
     defn, elements, warnings, n_events = _recording(s["project_id"], s)
     return {"steps": normalizer.preview(defn, elements), "warnings": warnings, "events": n_events,
             "last_seq": s["last_seq"], "edits": s.get("edits") or {}, "paused": s["paused"],
+            "connections": [c["name"] for c in store.list_connections(s["project_id"], s["environment_id"])],
             "actions": [{"action": k, "label": v[4], "needs_target": v[0], "takes_value": v[1], "is_assertion": v[2]}
                         for k, v in ACTIONS.items() if k != "sign_in"],
             "strategies": list(LOCATOR_STRATEGIES)}
@@ -2497,6 +2734,8 @@ async def list_healing(project_id: int, status: str = "", user: dict = Depends(g
 
 class HealDecisionIn(BaseModel):
     confirm_approved_tests: bool = False
+    confirm_data_changing: bool = False
+    option: Optional[int] = None     # pick_element: index of the offered element the person chose
 
 
 @router.post(_P + "/healing/{healing_id}/{decision}")
@@ -2513,8 +2752,12 @@ async def decide_healing(project_id: int, healing_id: int, decision: str, body: 
             raise HTTPException(409, f"This object is used by {rev['approved_tests_affected']} approved test(s) "
                                      f"({', '.join(a['test_key'] for a in rev['affected_tests'] if a['approved'])}). "
                                      "Confirm to create the new object version.")
+        if rev.get("data_changing") and not (body and body.confirm_data_changing):
+            # a locator that points a submit / approve / delete at the wrong element is the costly kind of repair
+            raise HTTPException(409, "This repair changes a step that changes business data (a submit, approval or "
+                                     "delete). Check the element carefully, then confirm to create the new version.")
         try:
-            res = agents.apply_healing(project_id, healing_id, user["id"])
+            res = agents.apply_healing(project_id, healing_id, user["id"], option=body.option if body else None)
         except ValueError as e:
             raise HTTPException(409, str(e))
         res["verification"] = {"status": "NOT_YET_VERIFIED",
@@ -2526,6 +2769,49 @@ async def decide_healing(project_id: int, healing_id: int, decision: str, body: 
         raise HTTPException(404, "Not found")
     _audit(AuditEvent.STUDIO_HEALING_DECIDED, user, project_id, healing_id, {"decision": decision})
     return res
+
+
+# ── live pick: point at the right element on the page a failed run left open ──────────────
+
+class LivePickIn(BaseModel):
+    kind: str                       # snapshot | click | close
+    x: Optional[float] = None       # click: viewport coordinates of the snapshot, in CSS pixels
+    y: Optional[float] = None
+
+
+@router.get(_P + "/runs/{run_id}/live")
+async def live_pick_state(project_id: int, run_id: int, user: dict = Depends(get_current_user)):
+    await _project(project_id, user, Permission.AUTHOR_AUTOMATION)
+    _need(store.get_run(project_id, run_id), "Run")
+    s = store.live_session(run_id)
+    return {"open": bool(s), "expires_at": s["expires_at"] if s else None}
+
+
+@router.post(_P + "/runs/{run_id}/live-picks")
+async def live_pick_request(project_id: int, run_id: int, body: LivePickIn, user: dict = Depends(get_current_user)):
+    await _project(project_id, user, Permission.AUTHOR_AUTOMATION)
+    _need(store.get_run(project_id, run_id), "Run")
+    if body.kind not in ("snapshot", "click", "close"):
+        raise HTTPException(422, "kind must be snapshot, click or close")
+    if not store.live_session(run_id):
+        if body.kind == "close":
+            return {"id": None}
+        raise HTTPException(409, "The live page is no longer open. Run the test again to pick on the live page.")
+    if body.kind == "click" and not (body.x is not None and body.y is not None and 0 <= body.x <= 10000
+                                     and 0 <= body.y <= 10000):
+        raise HTTPException(422, "A click needs x and y inside the page")
+    if store.pending_live_requests(run_id):
+        raise HTTPException(409, "The previous request is still being answered. Try again in a moment.")
+    rid = store.add_live_request(run_id, project_id, body.kind, user["id"], body.x, body.y)
+    _audit(AuditEvent.STUDIO_LIVE_PICK, user, project_id, run_id, {"kind": body.kind})
+    return {"id": rid}
+
+
+@router.get(_P + "/runs/{run_id}/live-picks/{pick_id}")
+async def live_pick_result(project_id: int, run_id: int, pick_id: int, user: dict = Depends(get_current_user)):
+    await _project(project_id, user, Permission.AUTHOR_AUTOMATION)
+    r = _need(store.get_live_request(project_id, run_id, pick_id), "Request")
+    return {"id": r["id"], "status": r["status"], "result": r.get("result") or {}}
 
 
 # ── runners / agents ─────────────────────────────────────────────────────────
@@ -2718,8 +3004,15 @@ async def agent_claim(authorization: Optional[str] = Header(None)):
         store.finish_run(run["id"], "BLOCKED", "The environment was deactivated or removed after this run was queued"
                          if ver else "The test version no longer exists", {})
         return {"run": None}
-    store.touch_worker(w["id"], "BUSY", run["id"])
     defn = ver["definition"]
+    from core.automation_studio.model import ENGINE_CAPABILITY, required_capability
+    need = required_capability(defn)
+    have = int((w.get("capabilities") or {}).get("engine") or 1)
+    if need > have:
+        store.finish_run(run["id"], "BLOCKED", "This runner needs an update before it can run API, multi-window or "
+                         "'wait until' steps. Update the QAVA agent, or run on a QAVA-hosted runner.", {})
+        return {"run": None}
+    store.touch_worker(w["id"], "BUSY", run["id"])
     comps, objs = {}, {}
     todo = list(referenced_components(defn))
     while todo:
@@ -2741,7 +3034,18 @@ async def agent_claim(authorization: Optional[str] = Header(None)):
     ad = adapters.get(env["application_type"])
     login = dict(ad.login_profile)
     login.update(env.get("login_profile") or {})
-    secrets_needed = referenced_secrets(defn)
+    from core.automation_studio.model import referenced_connections
+    all_defs = [defn] + [c["definition"] for c in comps.values()]
+    conns = {}
+    for d in all_defs:
+        for cname in referenced_connections(d):
+            c = store.connection_by_name(pid, env["id"], cname)
+            if c:
+                conns[cname] = {k: c.get(k) for k in ("name", "kind", "base_url", "auth_type", "username", "secret_name",
+                                                       "token_url", "scopes", "api_key_header", "headers")}
+    # every secret the run can need: the test's, its components', and its connections' credentials
+    secrets_needed = sorted({n for d in all_defs for n in referenced_secrets(d)}
+                            | {c["secret_name"] for c in conns.values() if c.get("secret_name")})
     test = store.get_test(pid, run["test_id"]) or {}
     payload = {"id": run["id"], "browser": run["browser"], "definition": defn, "components": comps, "objects": objs,
                "test": {"id": run["test_id"], "test_key": test.get("test_key"), "name": test.get("name"),
@@ -2753,7 +3057,7 @@ async def agent_claim(authorization: Optional[str] = Header(None)):
                                "application_type": env["application_type"], "idle_script": ad.idle_script,
                                "login_profile": login, "username": env.get("credential_username", ""),
                                "credential_mode": env["credential_mode"]},
-               "secrets_needed": secrets_needed}
+               "connections": conns, "secrets_needed": secrets_needed}
     if env["credential_mode"] == "stored":
         # Only when the environment owner chose to store the credential in QAVA.
         payload["environment"]["password"] = store.environment_password(pid, env["id"])
@@ -2828,6 +3132,12 @@ async def agent_finish(run_id: int, body: Dict[str, Any], authorization: Optiona
     store.finish_run(run_id, status, str(body.get("reason") or "")[:500], body.get("summary") or {},
                      str(service.evidence_dir(run["project_id"], run_id)))
     store.set_run_rca(run["project_id"], run_id, agents.failure_rca(store.get_run(run["project_id"], run_id), steps))
+    from core.automation_studio.worker import record_integration_result
+    _t = store.get_test(run["project_id"], run["test_id"]) if run.get("test_id") else None
+    if _t:
+        record_integration_result(run["project_id"], _t, run_id,
+                                  store.get_environment(run["project_id"], run["environment_id"])
+                                  if run.get("environment_id") else None)
     store.touch_worker(w["id"], "IDLE")
     return {"status": status}
 

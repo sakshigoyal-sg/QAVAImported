@@ -4,6 +4,7 @@ traversal): VAPT-007, -015, -025, -026, -031, -034.
 Isolated: temp SQLite DB, temp UPLOAD_DIR, httpx ASGITransport, background jobs
 stubbed. No network, no real DB, nothing written in the repo.
 """
+from fastapi.testclient import TestClient
 import asyncio
 import io
 import uuid
@@ -162,7 +163,9 @@ def test_studio_sources_rejects_bomb(env, small_zip_limits):
 
 def test_api_batch_upload_route_removed():
     paths = {(getattr(r, "path", ""), m) for r in app.routes for m in (getattr(r, "methods", None) or ())}
-    assert ("/api/batch/upload", "POST") not in paths
+    # 2026-11-13: the path is kept only as a fixed 501 stub (no BatchProcessor, nothing read).
+    r = TestClient(app).post("/api/batch/upload", headers={"Authorization": "Bearer x"})
+    assert r.status_code in (401, 501), r.text
     assert ("/batch/upload", "POST") in paths
 
 

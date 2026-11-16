@@ -35,6 +35,15 @@ _CATEGORIES = [
     ("ACCESS_REVOKED", r"no longer has access|access was revoked", "Project access changed",
      "The run stopped because the person who started it lost access to the project.",
      "Ask a project owner to restore access, then run again."),
+    ("API_STATUS", r"api returned an error status|api response did not", "The API answered differently",
+     "An API step got an error status, or the response did not hold the expected value.",
+     "Open the step's request and response. If the service is right, update the check; otherwise log a defect."),
+    ("INTEGRATION_WAIT", r"did not complete in time|condition was not met after", "The integration did not finish in time",
+     "A 'wait until' step kept checking but the expected result never arrived within its time limit.",
+     "Check the integration or scheduled process itself; if it is normally slower, raise the wait's time limit."),
+    ("WINDOW", r"no window named|new window did not open|window .* is closed", "A window or tab was not there",
+     "The test expected another window or tab that did not open, or was already closed.",
+     "Check the step that opens the window; if the application now opens it differently, record that part again."),
     ("CONNECTION", r"connection problem|net::err_", "The application could not be reached",
      "The runner could not connect to the environment, so the test never got as far as its own steps. This is a "
      "network or availability problem, not a sign-in or test failure.",
@@ -47,7 +56,8 @@ _CATEGORIES = [
      "If the host is legitimate (for example an identity provider), add it to the environment's approved hosts."),
     ("AMBIGUOUS", r"ambiguous", "More than one matching element",
      "The recorded locator matched several visible elements, and QAVA does not guess between them.",
-     "Make the object more specific: anchor it to a table row, a section label or a unique attribute."),
+     "Open Object Repository › Locator suggestions and pick the element the test means. Each choice is shown with "
+     "the row or section it sits in."),
     ("NOT_FOUND", r"not found with any recorded locator|no locator recorded", "Element not found",
      "None of the recorded ways of finding this element matched the page.",
      "Open the screenshot: if the page is right, review the healing suggestion; if it is the wrong page, check the step before."),
@@ -316,7 +326,7 @@ def locator_report(project_id: int) -> List[dict]:
     return out
 
 
-def apply_healing(project_id: int, healing_id: int, user_id: int) -> dict:
+def apply_healing(project_id: int, healing_id: int, user_id: int, option: Optional[int] = None) -> dict:
     """Accept a proposal: object targets get a new append-only object version;
     inline targets get a new DRAFT test version (approved versions stay as they
     were until someone approves the draft)."""
@@ -324,6 +334,12 @@ def apply_healing(project_id: int, healing_id: int, user_id: int) -> dict:
     if not h or h["status"] != "PROPOSED":
         raise ValueError("This suggestion is no longer open")
     proposed = h.get("proposed") or []
+    if h.get("kind") == "pick_element":
+        # A person chose one of the offered elements; only that anchored locator is used.
+        opts = (h.get("evidence") or {}).get("options") or []
+        if option is None or not (0 <= option < len(opts)):
+            raise ValueError("Choose one of the offered elements")
+        proposed = [opts[option]["candidate"]]
     current = h.get("current") or []
     merged = proposed + [c for c in current if c not in proposed]
     result: Dict = {"healing_id": healing_id}

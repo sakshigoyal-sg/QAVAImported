@@ -597,7 +597,8 @@ or display an explicit unavailable/unassessed state.
 
 ## Python Compatibility
 
-**Target: Python 3.9+**
+**Runtime: Python 3.12, minimum 3.10** (3.9 is end-of-life; `requirements.txt` no longer installs on it).
+The rules below are now house style, kept for consistency, not a compatibility need.
 
 - Use `Optional[X]` not `X | None` (union syntax requires 3.10+ to evaluate at
   runtime — see the one sanctioned exception below)

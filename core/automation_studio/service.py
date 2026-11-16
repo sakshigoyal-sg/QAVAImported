@@ -156,9 +156,30 @@ def preflight(project_id: int, test: dict, version: int, env: dict) -> List[str]
         problems.append("Automated runs against a PROD environment are not allowed")
     if env.get("enabled") is False:
         problems.append(f"The environment '{env.get('name', '')}' is deactivated; activate it in Environments to run here")
-    from core.automation_studio.model import referenced_secrets
+    from core.automation_studio.model import referenced_components, referenced_connections, referenced_secrets
+    # the test and every component it uses (a secret or connection used only inside a component counts too)
+    defs, seen, todo = [defn], set(), list(referenced_components(defn))
+    while todo:
+        cid = todo.pop()
+        if cid in seen:
+            continue
+        seen.add(cid)
+        ct = store.get_test(project_id, cid)
+        cv = store.get_version(project_id, cid) if ct else None
+        if cv and cv.get("definition"):
+            defs.append(cv["definition"])
+            todo += referenced_components(cv["definition"])
     known = {s["name"] for s in store.list_secrets(project_id)}
-    for name in referenced_secrets(defn):
+    needed = {n for d in defs for n in referenced_secrets(d)}
+    if env.get("id"):
+        for cname in sorted({n for d in defs for n in referenced_connections(d)}):
+            c = store.connection_by_name(project_id, env["id"], cname)
+            if not c:
+                problems.append(f"API connection '{cname}' is not defined for the environment '{env.get('name', '')}' "
+                                f"(add it in Environments › API connections)")
+            elif c.get("secret_name"):
+                needed.add(c["secret_name"])
+    for name in sorted(needed):
         if name not in known:
             problems.append(f"Secret '{name}' is referenced but not defined in this project's Test Data › Secrets")
     return problems

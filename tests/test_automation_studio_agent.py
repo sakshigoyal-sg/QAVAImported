@@ -244,7 +244,7 @@ def test_agent_package_runs_without_the_qava_server_code(tmp_path):
     """The Docker image ships only these files; prove they import on their own
     (no core.database, FastAPI, app.py or customer data needed)."""
     files = ["__init__.py", "agent_cli.py", "engine.py", "playwright_driver.py", "model.py", "adapters.py",
-             "locators.py", "redaction.py"]
+             "locators.py", "redaction.py", "api_step.py"]
     dst = tmp_path / "core" / "automation_studio"
     dst.mkdir(parents=True)
     (tmp_path / "core" / "__init__.py").write_text("")

@@ -1,0 +1,8 @@
+<!doctype html>
+<!-- Automation Studio test fixture: a popup that writes back to its opener and closes itself. -->
+<html><head><meta charset="utf-8"><title>Details</title><style>body{font-family:Arial;margin:30px}</style></head>
+<body>
+<h2>Order details</h2>
+<label for="note">Note</label> <input id="note" name="note">
+<button id="done" onclick="if(window.opener){window.opener.document.getElementById('result').textContent=document.getElementById('note').value;} window.close();">Done</button>
+</body></html>

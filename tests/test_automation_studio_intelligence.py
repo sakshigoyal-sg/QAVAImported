@@ -81,6 +81,7 @@ async def _isolated(monkeypatch, tmp_path):
     monkeypatch.setitem(_settings.settings.database_backend_map, "identity", "sqlite")
     monkeypatch.setenv("STUDIO_EVIDENCE_ROOT", str(tmp_path / "evidence"))
     monkeypatch.setenv("STUDIO_ALLOW_LOOPBACK_HTTP", "true")
+    monkeypatch.setenv("STUDIO_ALLOW_SELF_APPROVAL", "true")   # single-user fixture; the second-person rule has its own tests
     from cryptography.fernet import Fernet
     monkeypatch.setenv("PORTAL_FERNET_KEY", Fernet.generate_key().decode())
     monkeypatch.setattr(_database, "_fernet", None)
