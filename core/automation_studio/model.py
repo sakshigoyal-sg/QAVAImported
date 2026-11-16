@@ -88,12 +88,23 @@ ACTIONS: Dict[str, Tuple[bool, bool, bool, bool, str]] = {
     "api_request":      (False, False, False, False, "Call API"),
     "assert_response":  (False, False, True,  False, "Verify API response"),
     "extract_response": (False, False, False, False, "Save API value to variable"),
+    # ── richer interactions and browser dialogs (enterprise lab, 2026-11) ──
+    "right_click":      (True,  False, False, False, "Right-click"),
+    "scroll_into_view": (True,  False, False, False, "Scroll to element"),
+    "scroll":           (False, True,  False, False, "Scroll"),
+    "drag_drop":        (True,  False, False, False, "Drag and drop"),
+    "download":         (True,  False, False, False, "Download file"),
+    "handle_dialog":    (False, True,  False, False, "Answer browser dialog"),
 }
 
 # Actions the engine executes itself (no browser needed).
 ENGINE_ACTIONS = ("assert_variable", "api_request", "assert_response", "extract_response")
 WINDOW_ACTIONS = ("wait_for_window", "switch_window", "close_window")
 API_ACTIONS = ("api_request", "assert_response", "extract_response")
+# Added with engine capability 3: an older runner refuses a test that uses one of them.
+INTERACTION_ACTIONS = ("right_click", "scroll_into_view", "scroll", "drag_drop", "download", "handle_dialog")
+SCROLL_VALUE_RE = re.compile(r"^(down|up|top|bottom)(:\d{1,5})?$")
+DIALOG_VALUE_RE = re.compile(r"^(accept|dismiss)(:.*)?$", re.S)
 MAIN_WINDOW = "main"
 
 API_METHODS = ("GET", "POST", "PUT", "PATCH", "DELETE", "HEAD", "OPTIONS")
@@ -104,9 +115,10 @@ RESPONSE_MATCH_MODES = ("equals", "not_equals", "contains", "regex", "less_than"
 DEFAULT_RESPONSE = "last"
 
 # Runner capability a definition needs: 1 = the original browser-only model,
-# 2 = windows, API steps and "wait until" loops. A runner that reports less is
+# 2 = windows, API steps and "wait until" loops, 3 = right-click, scroll, drag and drop,
+# download and browser-dialog steps. A runner that reports less is
 # refused before the run starts (never mid-run).
-ENGINE_CAPABILITY = 2
+ENGINE_CAPABILITY = 3
 
 ASSERT_MATCH_MODES = ("equals", "contains", "regex")
 NODE_TYPES = ("step", "group", "if", "loop", "component", "try", "comment")
@@ -283,6 +295,8 @@ def validate_definition(defn: Any, adapter_actions: Optional[Dict[str, dict]] = 
                 errors.append(f"{where}: needs a variable name to store into")
             if node.get("action") in API_ACTIONS:
                 _validate_api(node, where, errors)
+            if node.get("action") in INTERACTION_ACTIONS:
+                _validate_interaction(node, where, errors)
         elif t == "if":
             cond = node.get("condition") or {}
             if cond.get("kind") not in CONDITION_KINDS:
@@ -342,6 +356,43 @@ def _validate_condition(cond: dict, where: str, errors: List[str]) -> None:
             errors.append(f"{where}: condition needs a status (for example 200 or 2xx)")
 
 
+def _literal(v: Any) -> Optional[str]:
+    """The text of a literal value node, or None when it is not a literal (a variable is checked at run time)."""
+    if isinstance(v, dict):
+        return str(v.get("value") if v.get("value") is not None else "") if v.get("kind", "literal") == "literal" else None
+    return None if v is None else str(v)
+
+
+def _validate_interaction(node: dict, where: str, errors: List[str]) -> None:
+    a, p = node["action"], node.get("params") or {}
+    if not isinstance(p, dict):
+        errors.append(f"{where}: settings must be a set of name/value pairs")
+        return
+    if a == "scroll":
+        lit = _literal(node.get("value"))
+        if lit is not None and not SCROLL_VALUE_RE.match(lit.strip()):
+            errors.append(f"{where}: scroll takes down, up, top or bottom, optionally with pixels (for example down:600)")
+    elif a == "handle_dialog":
+        lit = _literal(node.get("value"))
+        if lit is not None and not DIALOG_VALUE_RE.match(lit):
+            errors.append(f"{where}: answer a browser dialog with accept or dismiss (accept:text types an answer into a prompt)")
+        if p.get("message_contains") is not None and not isinstance(p["message_contains"], str):
+            errors.append(f"{where}: the expected dialog text must be text")
+    elif a == "drag_drop":
+        _validate_target(p.get("to"), f"{where} (drop target)", errors)
+    elif a == "download":
+        if p.get("filename_contains") is not None and not isinstance(p["filename_contains"], str):
+            errors.append(f"{where}: the expected file name must be text")
+        try:
+            mb = float(p.get("max_mb") or 50)
+        except (TypeError, ValueError):
+            mb = -1
+        if not 0 < mb <= 200:
+            errors.append(f"{where}: the largest accepted download must be between 1 and 200 MB")
+        if node.get("variable") and not _VAR_NAME_RE.match(str(node["variable"])):
+            errors.append(f"{where}: variable name is invalid")
+
+
 def _validate_api(node: dict, where: str, errors: List[str]) -> None:
     p = node.get("params")
     if not isinstance(p, dict):
@@ -381,15 +432,19 @@ def _validate_api(node: dict, where: str, errors: List[str]) -> None:
 
 
 def required_capability(defn: dict) -> int:
-    """1 for a browser-only definition, 2 when it uses windows, API steps or 'wait until'."""
+    """1 for a browser-only definition, 2 when it uses windows, API steps or 'wait until',
+    3 when it uses right-click, scroll, drag and drop, download or browser-dialog steps."""
+    need = 1
     for node, _, _ in iter_nodes((defn or {}).get("nodes") or []):
+        if node.get("type") == "step" and node.get("action") in INTERACTION_ACTIONS:
+            return 3
         if node.get("type") == "step" and node.get("action") in WINDOW_ACTIONS + API_ACTIONS:
-            return 2
+            need = 2
         if node.get("type") == "loop" and node.get("mode") == "until":
-            return 2
+            need = 2
         if (node.get("condition") or {}).get("kind") in ("variable_matches", "variable_in", "response_status_is"):
-            return 2
-    return 1
+            need = 2
+    return need
 
 
 def referenced_connections(defn: dict) -> List[str]:
@@ -479,6 +534,10 @@ def describe_step(node: dict, adapter_actions: Optional[Dict[str, dict]] = None)
     what = tgt.get("description") or ""
     if not what and tgt.get("candidates"):
         what = str(tgt["candidates"][0].get("value", "")).split(":", 1)[-1]
+    if act == "drag_drop":
+        to = prm.get("to") or {}
+        dest = to.get("description") or (str((to.get("candidates") or [{}])[0].get("value", "")).split(":", 1)[-1])
+        return f"Drag {what or 'element'} onto {dest or 'the target'}"
     val = node.get("value") or {}
     shown = ""
     if val.get("kind") == "literal":

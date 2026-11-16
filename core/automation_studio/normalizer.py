@@ -96,7 +96,13 @@ def normalize(events: List[dict], application: str, base_url: str = "") -> Tuple
         cands = build_candidates(el.get("role") or el.get("tag") or "", el.get("name") or "", el.get("label") or "",
                                  attrs, el.get("row_context"), ad.preferred_attributes, ad.excluded_attributes,
                                  ancestors=el.get("ancestors"), peers=el.get("peers"))
+        if el.get("closed_shadow_host"):
+            msg = (f"'{_el_name(el)}' is a component with a closed shadow root. The browser hides what is inside it, so QAVA "
+                   "can act on the component as a whole but not on parts inside it.")
+            if msg not in warnings:
+                warnings.append(msg)
         elements.append({"name": _el_name(el), "page": _page(ev.get("url", ""), ev.get("title", "")),
+                         "rec_page": {"path": urlparse(ev.get("url") or "").path[:200], "title": " ".join(str(ev.get("title") or "").split())[:120]},
                          "candidates": cands, "frame_path": ev.get("frame_path") or "",
                          "object_type": (el.get("role") or el.get("tag") or "element"),
                          "sensitive": bool(el.get("sensitive")), "fingerprint": {
@@ -131,7 +137,7 @@ def normalize(events: List[dict], application: str, base_url: str = "") -> Tuple
             fresh.discard(win_of(ev))      # the page the application opened the window with
             i += 1
             continue
-        if t in ("navigate", "input", "change", "check", "click", "key", "assert", "dblclick", "upload"):
+        if t in ("navigate", "input", "change", "check", "click", "key", "assert", "dblclick", "upload", "contextmenu"):
             fresh.discard(win_of(ev))
             switch_to(ev)
         if t == "navigate":
@@ -185,6 +191,8 @@ def normalize(events: List[dict], application: str, base_url: str = "") -> Tuple
                 nodes.pop()
             nodes.append({"id": _rid(ev), "type": "step", "action": "double_click", "_el": el_index(ev),
                           "mutating": infer_mutating("double_click", _el_name(el))})
+        elif t == "contextmenu":
+            nodes.append({"id": _rid(ev), "type": "step", "action": "right_click", "_el": el_index(ev)})
         elif t == "upload":
             fname = str(ev.get("value") or "").split(",")[0].strip()
             nodes.append({"id": _rid(ev), "type": "step", "action": "upload_file", "_el": el_index(ev),
@@ -208,6 +216,11 @@ def normalize(events: List[dict], application: str, base_url: str = "") -> Tuple
                 node["match"] = a.get("match") if a.get("match") in ("equals", "contains", "regex") else "contains"
             nodes.append(node)
         i += 1
+
+    # where each element step was recorded, so a failed run can say "this is not the page it was recorded on"
+    for n in nodes:
+        if "_el" in n and elements[n["_el"]].get("rec_page", {}).get("path") is not None:
+            n["page"] = dict(elements[n["_el"]]["rec_page"])
 
     # label every step with the window it acts in (shown as a chip while recording)
     w = MAIN_WINDOW

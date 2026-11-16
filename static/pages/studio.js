@@ -69,6 +69,8 @@ const ST_ICON = {
   assert_enabled: ['✓', '#15803d'], assert_url: ['✓', '#15803d'], assert_count: ['✓', '#15803d'], assert_variable: ['✓', '#15803d'],
   wait_for_window: ['⧉', '#0369a1'], switch_window: ['⧉', '#0369a1'], close_window: ['⧉', '#0369a1'],
   api_request: ['⇄', '#b45309'], assert_response: ['✓', '#b45309'], extract_response: ['⇲', '#b45309'],
+  right_click: ['⊙', '#334155'], scroll: ['↕', '#475569'], scroll_into_view: ['↕', '#475569'], drag_drop: ['⇢', '#475569'],
+  download: ['⇩', '#475569'], handle_dialog: ['💬', '#7c3aed'],
 };
 
 const st = {
@@ -1385,7 +1387,8 @@ async function stMigrateImport(fmt, id) {
 
 // ── Flow Builder ────────────────────────────────────────────────────────────
 const FB_PALETTE = [
-  ['Navigation', [['navigate', 'Open page'], ['sign_in', 'Sign in (environment user)'], ['click', 'Click'], ['double_click', 'Double-click'], ['hover', 'Hover'], ['press_key', 'Press key']]],
+  ['Navigation', [['navigate', 'Open page'], ['sign_in', 'Sign in (environment user)'], ['click', 'Click'], ['double_click', 'Double-click'], ['right_click', 'Right-click'], ['hover', 'Hover'], ['press_key', 'Press key']]],
+  ['Page interactions', [['scroll', 'Scroll page or list'], ['scroll_into_view', 'Scroll to element'], ['drag_drop', 'Drag and drop'], ['download', 'Download file'], ['handle_dialog', 'Answer browser dialog']]],
   ['Enter data', [['fill', 'Enter text'], ['select', 'Select option'], ['check', 'Tick checkbox'], ['uncheck', 'Untick checkbox'], ['clear', 'Clear field'], ['upload_file', 'Upload file']]],
   ['Verify', [['assert_visible', 'Verify visible'], ['assert_text', 'Verify text / status'], ['assert_value', 'Verify field value'], ['assert_hidden', 'Verify not shown'], ['assert_enabled', 'Verify enabled'], ['assert_url', 'Verify page URL'], ['assert_count', 'Verify number of rows'], ['assert_variable', 'Verify saved value']]],
   ['Wait & capture', [['wait_visible', 'Wait until visible'], ['wait_hidden', 'Wait until gone'], ['wait_idle', 'Wait for page to settle'], ['wait_seconds', 'Pause'], ['screenshot', 'Capture screenshot'], ['extract_text', 'Save text to variable'], ['set_variable', 'Set variable']]],
@@ -1405,6 +1408,10 @@ function fbTemplate(key) {
   if (key === 'extract_response') return { id, type: 'step', action: key, variable: '', params: { source: 'json', path: '' } };
   if (key === 'wait_for_window') return { id, type: 'step', action: key, value: { kind: 'literal', value: 'window_2' } };
   if (key === 'switch_window') return { id, type: 'step', action: key, value: { kind: 'literal', value: 'main' } };
+  if (key === 'scroll') return { id, type: 'step', action: key, value: { kind: 'literal', value: 'down' } };
+  if (key === 'handle_dialog') return { id, type: 'step', action: key, value: { kind: 'literal', value: 'accept' }, params: {} };
+  if (key === 'download') return { id, type: 'step', action: key, target: { candidates: [], description: '' }, params: {} };
+  if (key === 'drag_drop') return { id, type: 'step', action: key, target: { candidates: [], description: '' }, params: { to: { candidates: [], description: '' } } };
   if (key === '@comment') return { id, type: 'comment', text: 'Note' };
   if (key.startsWith('@comp:')) return { id, type: 'component', component_id: Number(key.slice(6)), inputs: {} };
   const n = { id, type: 'step', action: key };
@@ -1435,7 +1442,7 @@ function fbDescribe(n) {
   if (!what && tgt.candidates && tgt.candidates.length) what = String(tgt.candidates[0].value).split(':').slice(-1)[0];
   const v = n.value || {};
   const shown = v.kind === 'literal' ? (v.value !== '' ? ` '${v.value}'` : '') : v.kind === 'variable' ? ` ⟨${v.name}⟩` : v.kind === 'secret' ? ' ⟨secret⟩' : v.kind === 'generated' ? ` ⟨${v.pattern}⟩` : '';
-  const params = n.params ? Object.values(n.params).map((p) => p.kind === 'literal' ? p.value : `⟨${p.name}⟩`).filter(Boolean).join(' · ') : '';
+  const params = n.params && !ST_INTERACTION.includes(n.action) ? Object.values(n.params).map((p) => p.kind === 'literal' ? p.value : `⟨${p.name}⟩`).filter(Boolean).join(' · ') : '';
   return `${meta.label}${what ? ' ' + what : ''}${shown}${params ? ' — ' + params : ''}`;
 }
 async function stBuilder(testId) {
@@ -1790,8 +1797,9 @@ function fbInspector() {
     if (ST_API_ACTIONS.includes(n.action)) html += fbInspApi(n);
     if (n.action === 'close_window') html += fbInspValue('Window to close (empty = the current one)', 'value', n.value || { kind: 'literal', value: '' });
     if (ST_WINDOW_ACTIONS.includes(n.action)) html += '<p class="st-help">The first window is called <b>main</b>. A window the application opens gets the name you give it in “Wait for new window”; later steps act in that window until you switch.</p>';
-    if (meta.needs_target) html += fbInspTarget('Element', 'target', n.target);
-    if (meta.takes_value) html += fbInspValue(meta.is_assertion ? 'Expected value' : n.action === 'navigate' ? 'URL or path' : n.action === 'press_key' ? 'Key (e.g. Enter, Tab)' : n.action === 'wait_seconds' ? 'Seconds' : ST_WINDOW_ACTIONS.includes(n.action) ? 'Window name' : 'Value', 'value', n.value);
+    if (meta.needs_target) html += fbInspTarget(n.action === 'drag_drop' ? 'Element to drag' : 'Element', 'target', n.target);
+    if (ST_INTERACTION.includes(n.action)) html += fbInspInteraction(n);
+    if (meta.takes_value && !['scroll', 'handle_dialog'].includes(n.action)) html += fbInspValue(meta.is_assertion ? 'Expected value' : n.action === 'navigate' ? 'URL or path' : n.action === 'press_key' ? 'Key (e.g. Enter, Tab)' : n.action === 'wait_seconds' ? 'Seconds' : ST_WINDOW_ACTIONS.includes(n.action) ? 'Window name' : 'Value', 'value', n.value);
     if (meta.is_assertion && meta.takes_value && n.action !== 'assert_count') html += `<div class="st-field"><label>Match</label><select onchange="fbSet('match', this.value)">${['equals', 'contains', 'regex'].map((m) => `<option ${n.match === m ? 'selected' : ''}>${m}</option>`).join('')}</select></div>`;
     if (['extract_text', 'set_variable', 'assert_variable', 'extract_response'].includes(n.action)) html += `<div class="st-field"><label>Variable name</label><input type="text" id="fbi-var" value="${esc(n.variable || '')}" oninput="fbSet('variable', this.value)"></div>`;
     html += `<div class="st-field"><label>Timeout (seconds)</label><input type="number" min="1" max="120" value="${esc(n.timeout_seconds || 15)}" oninput="fbSet('timeout_seconds', Number(this.value) || undefined)"></div>
@@ -1994,8 +2002,10 @@ function stHealingRow(p) {
       ${can ? `<div class="st-pick-foot"><button class="st-btn sm ghost" onclick="stLiveOpen(${p.id})">Not here? Pick on the live page</button><button class="st-btn sm ghost" onclick="stHeal(${p.id},'reject')">Dismiss</button></div>` : ''}</div>`;
   }
   return `<div class="st-rec-item" data-heal="${p.id}"><div class="st-row" style="justify-content:space-between"><b>${esc(p.kind === 'promote_fallback' ? 'Primary locator stopped working; a fallback matched' : 'Element not found; a similar element was found')}</b>
-    <span class="st-muted">${esc(p.object_name || p.test_key || '')} · run #${p.run_id} · confidence ${Math.round(p.confidence * 100)}%</span></div>
+    <span class="st-muted">${esc(p.object_name || p.test_key || '')} · run #${p.run_id} · ${esc(rv.confidence_level || '')} confidence (${Math.round(p.confidence * 100)}%)</span></div>
     ${rv.explanation ? `<p style="font-size:13px;margin:6px 0">${esc(rv.explanation)}</p>` : ''}
+    ${(rv.reasons || []).length ? `<ul class="st-muted" style="margin:4px 0 6px 18px;padding:0;font-size:12px">${rv.reasons.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
+    ${rv.data_changing ? '<div class="st-muted" style="color:#92400e;font-size:12px">This step changes business data, so accepting needs an extra confirmation. Nothing is ever applied automatically.</div>' : ''}
     <div class="st-grid st-g2" style="margin-top:6px"><div><div class="st-muted">Current ${rv.current_health ? stChip(rv.current_health.level) : ''}</div>${(p.current || []).slice(0, 3).map((c) => `<div class="st-mono">${esc(c.strategy + ': ' + c.value)}</div>`).join('')}</div>
     <div><div class="st-muted">Suggested ${rv.proposed_health ? stChip(rv.proposed_health.level) : ''}</div>${(p.proposed || []).slice(0, 3).map((c) => `<div class="st-mono">${esc(c.strategy + ': ' + c.value)}</div>`).join('') || '<div class="st-muted">No alternative: not enough evidence</div>'}</div></div>
     <div class="st-muted">${esc((p.evidence || {}).message || '')}</div>
@@ -2077,6 +2087,10 @@ async function stHeal(id, d, option) {
     const keys = (rv.affected_tests || []).filter((a) => a.approved).map((a) => a.test_key).join(', ');
     if (!await uiConfirm(`This element is used by ${rv.approved_tests_affected} approved test(s): ${keys}. Accepting creates a new object version that these tests will use on their next run. The previous version is kept. Continue?`, { title: 'Change a locator used by approved tests', confirmLabel: 'Accept suggestion' })) return;
     body = { confirm_approved_tests: true };
+  }
+  if (d === 'accept' && rv.data_changing) {
+    if (!await uiConfirm('This repair changes a step that changes business data (a submit, approval or delete). Check that the element is the right one before you accept. Continue?', { title: 'Repair a data-changing step', confirmLabel: 'Accept suggestion' })) return;
+    body = { ...(body || {}), confirm_data_changing: true };
   }
   if (d === 'accept' && option !== undefined) body = { ...(body || {}), option };
   try { await stJson(`${_stBase()}/healing/${id}/${d}`, body ? { json: body } : { method: 'POST' }); stGo(st.area); stMsg(d === 'accept' ? 'Accepted: a new version was created and the previous one kept. It is not verified until a run uses it successfully.' : 'Suggestion rejected', 'ok'); }
@@ -2358,7 +2372,7 @@ async function stRunDetail(id) {
           <div class="st-timeline-head"><span class="st-mono st-timeline-n">${esc(s.path)}</span><span class="st-timeline-desc">${esc(s.description)}</span>${s.mutating ? ' <span class="fb2-badge commit">changes data</span>' : ''}${s.is_assertion ? ' <span class="fb2-badge check">check</span>' : ''}${s.iteration ? `<span class="st-muted">${esc(s.iteration)}</span>` : ''}${s.detail && s.detail.window && s.detail.window !== 'main' ? ` <span class="fb2-badge win" title="This step ran in another window or tab">${esc(s.detail.window.replace(/_/g, ' '))}</span>` : ''}
             <span class="st-timeline-spacer"></span>${stChip(s.status)}${s.duration_ms ? `<span class="st-muted">${(s.duration_ms / 1000).toFixed(1)} s</span>` : ''}</div>
           ${s.message || s.expected || s.actual || s.winning_index ? `<div class="st-timeline-detail">${s.message ? esc(s.message) : ''}${s.expected ? `<div class="st-muted">Expected: ${esc(s.expected)}</div>` : ''}${s.actual && s.action !== 'navigate' ? `<div class="st-muted">Actual: ${esc(s.actual)}</div>` : ''}${s.winning_index ? `<div class="st-muted" style="color:var(--amber)">Found with fallback locator #${s.winning_index + 1}</div>` : ''}</div>` : ''}
-          ${stApiDetailHtml(s.detail)}
+          ${stApiDetailHtml(s.detail)}${stStepEvidenceHtml(s.detail)}
           ${s.screenshot ? `<img class="st-thumb" data-ev="${r.id}|${esc(s.screenshot)}" alt="Screenshot of step ${esc(s.path)}">` : ''}
         </div></div>`).join('')}</div>`
         : stEmpty(ST_ACTIVE.has(r.status) ? 'Waiting for the runner…' : 'No steps were recorded', ST_ACTIVE.has(r.status) ? 'Step results appear here as the runner reports them.' : esc(r.verdict_reason || ''), '', ST_ACTIVE.has(r.status) ? 'clock' : 'alert')}</div>
@@ -2670,6 +2684,7 @@ async function stPurge() { if (!await stAsk('Delete screenshots older than the r
 // API steps are ordinary steps of the same test. They are edited here, run by
 // the same engine as the browser steps, and share its variables.
 const ST_API_ACTIONS = ['api_request', 'assert_response', 'extract_response'];
+const ST_INTERACTION = ['scroll', 'drag_drop', 'download', 'handle_dialog'];
 const ST_WINDOW_ACTIONS = ['wait_for_window', 'switch_window', 'close_window'];
 const ST_CONDITIONS = [['element_visible', 'Element is shown'], ['element_absent', 'Element is not shown'], ['variable_equals', 'Variable equals'],
   ['variable_in', 'Variable is one of'], ['variable_matches', 'Variable matches a pattern'], ['variable_not_empty', 'Variable has a value'],
@@ -2724,6 +2739,46 @@ function fbApiBody(text) {
   let v = text;
   if (p.body_type === 'json') { try { v = JSON.parse(text); } catch (e) { v = text; } }
   fbSet('params.body', text.trim() ? v : undefined);
+}
+// Settings of the richer interaction steps: scroll, drag and drop, download, browser dialogs.
+function fbDialogSet(part, v) {
+  const f = fbFind(st.ed.sel); if (!f) return;
+  const cur = String(((f.node.value || {}).value) || 'accept'); const i = cur.indexOf(':');
+  let mode = i < 0 ? cur : cur.slice(0, i), text = i < 0 ? '' : cur.slice(i + 1);
+  if (part === 'mode') mode = v; else text = v;
+  fbSet('value', { kind: 'literal', value: mode === 'accept' && text ? 'accept:' + text : mode });
+  if (part === 'mode') fbRender();
+}
+function fbScrollSet(part, v) {
+  const f = fbFind(st.ed.sel); if (!f) return;
+  const cur = String(((f.node.value || {}).value) || 'down'); const [way, px] = cur.split(':');
+  const nw = part === 'way' ? v : way; const np = part === 'px' ? v : px;
+  fbSet('value', { kind: 'literal', value: ['down', 'up'].includes(nw) && Number(np) > 0 ? `${nw}:${Number(np)}` : nw });
+  if (part === 'way') fbRender();
+}
+function fbInspInteraction(n) {
+  const p = n.params || {};
+  if (n.action === 'scroll') {
+    const [way, px] = String((n.value || {}).value || 'down').split(':');
+    return `<div class="st-field"><label>Direction</label><select onchange="fbScrollSet('way', this.value)">${[['down', 'Down'], ['up', 'Up'], ['top', 'To the top'], ['bottom', 'To the bottom']].map(([k, l]) => `<option value="${k}" ${way === k ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
+      ${['down', 'up'].includes(way) ? `<div class="st-field"><label>Pixels (empty = most of a screen)</label><input type="number" min="1" max="99999" value="${esc(px || '')}" oninput="fbScrollSet('px', this.value)"></div>` : ''}
+      ${n.target ? fbInspTarget('List or panel to scroll', 'target', n.target) + (st.ed.ro ? '' : '<button class="st-btn sm ghost" onclick="fbSet(\'target\', undefined);fbRender()">Scroll the page instead</button>')
+        : (st.ed.ro ? '' : '<button class="st-btn sm" onclick="fbSet(\'target\', {candidates: [{strategy: \'css\', value: \'\'}], description: \'\'});fbRender()">Scroll a list or panel instead of the page</button>')}
+      <p class="st-help">For a long table that draws its rows as you scroll, scroll the table, then act on the row.</p>`;
+  }
+  if (n.action === 'handle_dialog') {
+    const cur = String((n.value || {}).value || 'accept'); const i = cur.indexOf(':'); const mode = i < 0 ? cur : cur.slice(0, i); const text = i < 0 ? '' : cur.slice(i + 1);
+    return `<div class="st-field"><label>Answer</label><select onchange="fbDialogSet('mode', this.value)"><option value="accept" ${mode === 'accept' ? 'selected' : ''}>OK / Yes</option><option value="dismiss" ${mode === 'dismiss' ? 'selected' : ''}>Cancel / No</option></select></div>
+      ${mode === 'accept' ? `<div class="st-field"><label>Text to type if the dialog asks for one</label><input type="text" value="${esc(text)}" oninput="fbDialogSet('text', this.value)"></div>` : ''}
+      <div class="st-field"><label>The dialog must say (optional)</label><input type="text" value="${esc(p.message_contains || '')}" oninput="fbSet('params.message_contains', this.value || undefined)" placeholder="Part of the dialog text"></div>
+      <p class="st-help">Place this step <b>before</b> the click that opens the dialog. A dialog with no step like this is cancelled and fails the step, so a wrong answer never goes unnoticed.</p>`;
+  }
+  if (n.action === 'drag_drop') return fbInspTarget('Drop onto', 'params.to', p.to);
+  if (n.action === 'download') return `<div class="st-field"><label>File name must contain (optional)</label><input type="text" value="${esc(p.filename_contains || '')}" oninput="fbSet('params.filename_contains', this.value || undefined)"></div>
+      <div class="st-field"><label>Largest file kept (MB)</label><input type="number" min="1" max="200" value="${esc(p.max_mb || 50)}" oninput="fbSet('params.max_mb', Number(this.value) || undefined)"></div>
+      <div class="st-field"><label>Save the file name to a variable (optional)</label><input type="text" value="${esc(n.variable || '')}" oninput="fbSet('variable', this.value || undefined)"></div>
+      <p class="st-help">The file is kept with the run's evidence by name, size and checksum. It is never opened.</p>`;
+  return '';
 }
 function fbInspApi(n) {
   const p = n.params || {}; const e = st.ed;
@@ -2803,6 +2858,16 @@ function fbApiFromLeaf(i, kind) {
   const sel = e.sel; fbRender(); e.sel = sel;
 }
 // A step's stored API exchange (already redacted by the server): shown in runs and after a test request.
+// Why a step failed, the browser dialogs it met, and a file it downloaded.
+function stStepEvidenceHtml(d) {
+  if (!d) return '';
+  const dg = d.diagnosis; const dl = d.dialogs || []; const bits = [];
+  if (dg && dg.text) bits.push(`<div class="st-muted" style="color:#92400e"><b>Why:</b> ${esc(dg.text)}</div>`);
+  dl.forEach((x) => bits.push(`<div class="st-muted">Browser ${esc(x.type === 'beforeunload' ? 'leave-page' : x.type)} dialog: “${esc(x.message || '')}” → ${esc(x.answer || '')}${x.armed ? '' : ' (not planned)'}</div>`));
+  if (d.kind === 'download') bits.push(`<div class="st-muted">Downloaded <b>${esc(d.filename)}</b> · ${esc(String(d.bytes))} bytes · SHA-256 <span class="st-mono">${esc((d.sha256 || '').slice(0, 16))}…</span></div>`);
+  (d.cancelled_downloads || []).forEach((n) => bits.push(`<div class="st-muted">A download of ${esc(n)} was cancelled: the test has no Download step for it.</div>`));
+  return bits.join('');
+}
 function stApiDetailHtml(d, open) {
   if (!d || d.kind !== 'api') return '';
   const rq = d.request || {}; const rs = d.response;

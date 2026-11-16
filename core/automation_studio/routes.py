@@ -2734,6 +2734,7 @@ async def list_healing(project_id: int, status: str = "", user: dict = Depends(g
 
 class HealDecisionIn(BaseModel):
     confirm_approved_tests: bool = False
+    confirm_data_changing: bool = False
     option: Optional[int] = None     # pick_element: index of the offered element the person chose
 
 
@@ -2751,6 +2752,10 @@ async def decide_healing(project_id: int, healing_id: int, decision: str, body: 
             raise HTTPException(409, f"This object is used by {rev['approved_tests_affected']} approved test(s) "
                                      f"({', '.join(a['test_key'] for a in rev['affected_tests'] if a['approved'])}). "
                                      "Confirm to create the new object version.")
+        if rev.get("data_changing") and not (body and body.confirm_data_changing):
+            # a locator that points a submit / approve / delete at the wrong element is the costly kind of repair
+            raise HTTPException(409, "This repair changes a step that changes business data (a submit, approval or "
+                                     "delete). Check the element carefully, then confirm to create the new version.")
         try:
             res = agents.apply_healing(project_id, healing_id, user["id"], option=body.option if body else None)
         except ValueError as e:

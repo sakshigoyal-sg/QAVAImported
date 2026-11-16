@@ -13,6 +13,27 @@ import pytest
 sys.path.insert(0, os.path.dirname(os.path.dirname(__file__)))
 
 
+# ── Never touch the real database (2026-11-16) ────────────────────────────────
+# Tests used to create their throwaway projects and users in the real `portal` Postgres
+# database and data/portal.db (1,500+ "Project A / Acme" rows built up in the Projects page).
+# For the whole test session: IDENTITY goes to a separate `portal_test` Postgres database
+# (schema: scripts/migrate_identity_to_postgres.py DDL) and everything on SQLite goes to a
+# throwaway file. A test that monkeypatches DB_PATH itself still works, it just overrides this.
+# Escape hatch for the live/ tests that must hit a real server: QAVA_TESTS_USE_REAL_DB=true.
+if os.environ.get("QAVA_TESTS_USE_REAL_DB", "").lower() != "true":
+    import tempfile
+    os.environ["POSTGRES_DB"] = os.environ.get("QAVA_TEST_POSTGRES_DB", "portal_test")
+    _TEST_SQLITE_DIR = tempfile.mkdtemp(prefix="qava-tests-")
+
+    def _redirect_real_sqlite():
+        import core.database as _core_db
+        _core_db.DB_PATH = type(_core_db.DB_PATH)(_TEST_SQLITE_DIR) / "portal.db"
+    try:
+        _redirect_real_sqlite()
+    except Exception:
+        pass
+
+
 # ── async fixtures requested by *sync* tests ──────────────────────────────────
 # Several test modules (test_security_hardening.py, test_fscr_session.py, ...) declare
 # an `async def` autouse isolation fixture (temp DB, env vars) and mix async tests

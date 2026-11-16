@@ -39,7 +39,7 @@ from typing import Any, Callable, Dict, List, Optional
 
 from core.automation_studio import adapters as _adapters
 from core.automation_studio import api_step as _api
-from core.automation_studio.model import (ACTIONS, API_ACTIONS, DEFAULT_RESPONSE, ENGINE_ACTIONS, MAX_LOOP_ITERATIONS,
+from core.automation_studio.model import (ACTIONS, API_ACTIONS, DEFAULT_RESPONSE, ENGINE_ACTIONS, INTERACTION_ACTIONS, MAX_LOOP_ITERATIONS,
                                           action_meta, describe_step, iter_nodes, poll_max_seconds, step_mutating)
 
 MASK = "••••••"
@@ -73,6 +73,10 @@ class ResolvedStep:
     variable: str = ""
     object_id: Optional[int] = None
     capture: bool = False
+    params: dict = field(default_factory=dict)       # action settings (drop target, download limits, dialog text check)
+    to_candidates: List[dict] = field(default_factory=list)   # drag and drop: where to drop
+    to_frame_path: str = ""
+    recorded_page: Optional[dict] = None             # where the step was recorded ({"path", "title"}), for failure evidence
 
 
 @dataclass
@@ -89,7 +93,8 @@ class StepOutcome:
     blocked: bool = False
     suggestion: Optional[dict] = None
     pick: Optional[dict] = None         # ambiguous match: numbered options a person can pick from
-    detail: Optional[dict] = None      # window alias, or a redacted API request/response
+    detail: Optional[dict] = None      # window alias, dialogs seen, a download, or a redacted API request/response
+    diagnosis: Optional[dict] = None   # why a step failed: {"kind": hidden|disabled|covered|not_found|...}
 
 
 class Driver:
@@ -570,6 +575,12 @@ class Engine:
         except _Stop as s:
             raise self._fail_structural(node, path, iteration, s.reason)
         desc = self._subst(self._describe(node), scope, bind)
+        to_cands, to_frame = [], ""
+        if node["action"] == "drag_drop":
+            try:
+                to_cands, to_frame, _ = self._candidates((node.get("params") or {}).get("to"), scope, bind)
+            except _Stop as s:
+                raise self._fail_structural(node, path, iteration, s.reason)
         rs = ResolvedStep(
             node_id=node.get("id", ""), action=node["action"], description=desc, candidates=cands, frame_path=frame,
             value=value, value_is_secret=secret, expected=value if meta.get("is_assertion") else None,
@@ -577,6 +588,9 @@ class Engine:
             timeout_seconds=float(node.get("timeout_seconds") or (30 if node["action"] == "api_request" else 15)),
             mutating=step_mutating(node, meta), is_assertion=bool(meta.get("is_assertion")),
             variable=node.get("variable", ""), object_id=obj_id,
+            params=dict(node.get("params") or {}) if node["action"] in INTERACTION_ACTIONS else {},
+            to_candidates=to_cands, to_frame_path=to_frame,
+            recorded_page=node.get("page") if isinstance(node.get("page"), dict) else None,
             capture=self.ctx.evidence == "all" or node.get("action") == "screenshot"
             or (bool(meta.get("is_assertion")) and self.ctx.evidence != "failures"))
         try:
@@ -596,7 +610,7 @@ class Engine:
             out = StepOutcome(ok=False, message=f"Runner error: {type(e).__name__}: {e}"[:400])
         if out.ok and rs.action in ("set_variable",):
             scope[rs.variable] = _Tainted(value) if (secret and value is not None) else value
-        if out.ok and rs.action == "extract_text":
+        if out.ok and rs.action in ("extract_text", "download") and rs.variable:
             scope[rs.variable] = out.extracted or ""
         if out.ok and rs.action == "extract_response":
             got = out.extracted or ""
@@ -619,7 +633,7 @@ class Engine:
                "expected": (MASK if secret else (rs.expected or "")) if rs.is_assertion else "",
                "actual": MASK if (secret and rs.action in ("fill", "set_variable"))
                else _api.mask_secrets((out.actual or "")[:1000], self._secrets),
-               "detail": out.detail,
+               "detail": ({**(out.detail or {}), "diagnosis": out.diagnosis} if out.diagnosis else out.detail),
                "attempts": out.attempts, "winning_index": out.winning_index,
                "winning_candidate": out.winning_candidate, "candidates_report": out.candidates_report,
                "object_id": obj_id, "screenshot": shot, "started_at": started, "suggestion": out.suggestion,

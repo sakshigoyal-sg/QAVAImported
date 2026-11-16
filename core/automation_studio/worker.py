@@ -230,6 +230,8 @@ def _retry(fn, attempts: int = 5, pause: float = 0.2):
 def _live_pick_wanted(run: dict, status: str, fail: Optional[dict], driver, cancelled: bool) -> bool:
     if LIVE_PICK_SECONDS <= 0 or status != "FAILED" or not fail or cancelled or run.get("parent_run_id"):
         return False
+    if os.environ.get("STUDIO_HEALING", "suggest").strip().lower() == "off":
+        return False
     real = driver.real() if hasattr(driver, "real") else driver
     return real is not None and hasattr(real, "live_pick")
 
@@ -325,7 +327,10 @@ def record_integration_result(pid: int, test: dict, rid: int, env: Optional[dict
 def on_step_recorded(pid: int, test_id: int, rid: int, rec: dict) -> None:
     """Healing proposals from a recorded step. Shared by QAVA runners and the
     customer-agent API so both produce the same reviewable suggestions; nothing
-    here changes an object or a test (a person accepts or rejects)."""
+    here changes an object or a test (a person accepts or rejects). ``STUDIO_HEALING=off`` stops
+    suggestions being produced at all; failures are still reported with their evidence."""
+    if os.environ.get("STUDIO_HEALING", "suggest").strip().lower() == "off":
+        return
     sugg = rec.get("suggestion")
     if sugg and rec.get("status") == "FAILED" and isinstance(sugg.get("candidates"), list):
         store.add_healing(pid, {"object_id": rec.get("object_id"), "test_id": test_id, "run_id": rid,

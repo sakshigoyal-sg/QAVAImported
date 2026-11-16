@@ -24,16 +24,26 @@ import re
 import time
 from pathlib import Path
 from typing import Any, Dict, List, Optional
-from urllib.parse import urljoin, urlparse
+import hashlib
+from urllib.parse import unquote, urljoin, urlparse
 
 from core.automation_studio.engine import Driver, ResolvedStep, RunBlocked, StepOutcome
 from core.automation_studio.locators import is_dynamic_id, normalize_role, text_similarity
-from core.automation_studio.model import MAIN_WINDOW, WINDOW_ACTIONS
+from core.automation_studio.model import DIALOG_VALUE_RE, MAIN_WINDOW, SCROLL_VALUE_RE, WINDOW_ACTIONS
 from core.automation_studio.redaction import host_allowed
 
 SUPPORTED_BROWSERS = ("chromium", "firefox", "webkit", "msedge", "chrome")
 _ATTR_KEY_RE = re.compile(r"^[a-zA-Z][a-zA-Z0-9_:-]{0,63}$")
 MAX_FRAME_DEPTH = 4
+# A frame path is a "/"-separated list of frame steps. A step is a position (the Nth iframe, the
+# original form, still understood) or an identity: name:<x>, title:<x> or src:<url path>, value
+# percent-encoded. An identity survives a page that reorders or re-creates its frames.
+_FRAME_ID_RE = re.compile(r"^(name|title|src):(.+)$", re.S)
+MAX_DOWNLOAD_MB = 50
+
+
+class _FrameProblem(RuntimeError):
+    """A frame step cannot be resolved to exactly one frame."""
 
 _REDISCOVER_JS = r"""() => Array.from(document.querySelectorAll(
   'button,a,[role="button"],[role="link"],[role="option"],[role="tab"],[role="menuitem"],input,select,textarea'))
@@ -144,12 +154,21 @@ class PlaywrightDriver(Driver):
             self._pw.stop()
             raise
         self.context = self.browser.new_context(viewport=viewport or {"width": 1440, "height": 900},
-                                                ignore_https_errors=False, accept_downloads=False)
+                                                ignore_https_errors=False, accept_downloads=True)
         self.context.route("**/*", self._route)
         # Windows and tabs. ``self.page`` is always the CURRENT window: every locator,
         # wait and screenshot acts on it. "main" is the first page; a page the
         # application opens waits in ``_unclaimed`` until a wait_for_window step
         # names it (or a switch_window step asks for it by its automatic alias).
+        # Browser dialogs: an alert is accepted (OK is its only answer); a confirm, prompt or leave-page
+        # prompt is answered only when a "handle_dialog" step armed an answer, otherwise it is cancelled
+        # and the step fails (a silent "cancel" would hide a wrong answer). Downloads are saved only when
+        # a "download" step asked for one.
+        self._armed_dialog: Optional[dict] = None
+        self._dialog_events: List[dict] = []
+        self._expect_download = False
+        self._unexpected_downloads: List[str] = []
+        self._downloads = 0
         self._windows: Dict[str, Any] = {}
         self._unclaimed: List[Any] = []
         self._current = MAIN_WINDOW
@@ -166,7 +185,46 @@ class PlaywrightDriver(Driver):
         self._masks_by_page[id(getattr(self, "page", None))] = value
 
     # ── windows ──
+    def _on_dialog(self, dialog) -> None:
+        kind, msg = dialog.type, dialog.message or ""
+        armed, self._armed_dialog = self._armed_dialog, None
+        ev = {"type": kind, "message": msg[:300], "armed": bool(armed)}
+        try:
+            if armed:
+                want = (armed.get("message_contains") or "").strip()
+                if want and want.casefold() not in msg.casefold():
+                    dialog.dismiss()
+                    ev.update(answer="dismissed", problem=f"The dialog said '{msg[:120]}', which does not contain '{want[:80]}'")
+                elif armed["accept"]:
+                    dialog.accept(armed.get("text") if kind == "prompt" and armed.get("text") is not None else "")
+                    ev["answer"] = "accepted" + (" with text" if kind == "prompt" and armed.get("text") else "")
+                else:
+                    dialog.dismiss()
+                    ev["answer"] = "dismissed"
+            elif kind == "alert":
+                dialog.accept()
+                ev["answer"] = "accepted"
+            else:
+                dialog.dismiss()
+                ev.update(answer="dismissed", problem=f"A {kind.replace('beforeunload', 'leave-page')} dialog appeared "
+                          f"('{msg[:120]}') and QAVA cancelled it because the test has no 'Answer browser dialog' step "
+                          "for it. Add one before the step that opens it")
+        except Exception as e:      # the page went away while the dialog was open
+            ev["answer"] = f"not answered ({type(e).__name__})"
+        self._dialog_events.append(ev)
+
+    def _on_download(self, download) -> None:
+        if self._expect_download:
+            return
+        self._unexpected_downloads.append(download.suggested_filename[:120])
+        try:
+            download.cancel()
+        except Exception:
+            pass
+
     def _on_page(self, page) -> None:
+        page.on("dialog", self._on_dialog)
+        page.on("download", self._on_download)
         if not self._windows:
             self._windows[MAIN_WINDOW] = page
             return
@@ -314,15 +372,48 @@ class PlaywrightDriver(Driver):
 
     # ── locators ──
     def _scope(self, frame_path: str):
+        """The page, or the frame a recorded frame path names. A step that names a frame by identity
+        (name, title or address) must find exactly one such frame: QAVA never guesses between two."""
         if not frame_path:
             return self.page
         parts = frame_path.split("/")
-        if len(parts) > MAX_FRAME_DEPTH or not all(p.isdigit() for p in parts):
+        if len(parts) > MAX_FRAME_DEPTH:
             raise RuntimeError("recorded frame path is not supported")
         scope = self.page
         for p in parts:
-            scope = scope.frame_locator("iframe").nth(int(p))
+            if p.isdigit():
+                scope = scope.frame_locator("iframe").nth(int(p))
+                continue
+            m = _FRAME_ID_RE.match(p)
+            if not m:
+                raise RuntimeError("recorded frame path is not supported")
+            kind, raw = m.group(1), unquote(m.group(2))
+            esc = raw.replace("\\", "\\\\").replace('"', '\\"')
+            css = {"name": f':is(iframe,frame)[name="{esc}"]', "title": f':is(iframe,frame)[title="{esc}"]',
+                   "src": f':is(iframe,frame)[src*="{esc}"]'}[kind]
+            n = scope.locator(css).count()
+            if n > 1:
+                raise _FrameProblem(f"Frame {kind} '{raw[:80]}' matches {n} frames on the page; QAVA will not guess which one")
+            scope = scope.frame_locator(css)
         return scope
+
+    def _frame_missing(self, frame_path: str) -> str:
+        """Why a frame path finds nothing, or '' when its frames are all there."""
+        try:
+            scope = self.page
+            for p in (frame_path or "").split("/") if frame_path else []:
+                m = _FRAME_ID_RE.match(p)
+                css = "iframe" if p.isdigit() else (
+                    f':is(iframe,frame)[{m.group(1) if m.group(1) != "src" else "src*"}="{unquote(m.group(2))}"]' if m else "")
+                n = scope.locator(css).count() if css else 0
+                if p.isdigit() and n <= int(p):
+                    return f"The page has {n} frame(s); the step recorded frame number {int(p) + 1}"
+                if not p.isdigit() and n == 0:
+                    return f"No frame with {m.group(1)} '{unquote(m.group(2))[:80]}' is on the page"
+                scope = scope.frame_locator(css).nth(int(p)) if p.isdigit() else scope.frame_locator(css)
+        except Exception:
+            return ""
+        return ""
 
     def _locator(self, c: dict, scope):
         s, v = c.get("strategy"), str(c.get("value", ""))
@@ -384,9 +475,15 @@ class PlaywrightDriver(Driver):
     def _resolve(self, candidates: List[dict], frame_path: str, timeout: float):
         if not candidates:
             raise LookupError("no locator recorded for this step")
-        scope = self._scope(frame_path)
         deadline = time.monotonic() + max(0.2, timeout)
         while True:
+            try:
+                scope = self._scope(frame_path)
+            except _FrameProblem:
+                if time.monotonic() >= deadline:        # two frames can exist for a moment while a page rebuilds one
+                    raise
+                self.page.wait_for_timeout(150)
+                continue
             report, waiting = [], False
             for i, c in enumerate(candidates):
                 try:
@@ -434,18 +531,79 @@ class PlaywrightDriver(Driver):
     def perform(self, step: ResolvedStep, allow_retry: bool) -> StepOutcome:
         if step.action not in WINDOW_ACTIONS:
             self._drop_closed()
-        outcome = self._perform(step, allow_retry)
+        outcome = self._settle_dialogs(step, self._perform(step, allow_retry))
         if self.private_violations:
             self._check_policy()      # VAPT-026: a blocked private-network request stops the run with its reason
         if self.violations and self._current != MAIN_WINDOW:
             self._check_policy()      # a popup that left the approved hosts stops the run at once
         if outcome.detail is None and (self._opened > 1 or self._unclaimed or step.action in WINDOW_ACTIONS):
             outcome.detail = {"kind": "window", "window": self._current}
+        elif outcome.detail is not None and self._current != MAIN_WINDOW:
+            outcome.detail.setdefault("window", self._current)
         return outcome
+
+    def _settle_dialogs(self, step: ResolvedStep, outcome: StepOutcome) -> StepOutcome:
+        """Attach the browser dialogs (and refused downloads) this step caused to its record, and fail the
+        step when a dialog was cancelled because nobody told QAVA how to answer it, or an answer that was
+        armed never got its dialog."""
+        if self._armed_dialog and step.action != "handle_dialog":
+            if outcome.ok:
+                deadline = time.monotonic() + min(5.0, max(0.5, step.timeout_seconds))
+                while self._armed_dialog and time.monotonic() < deadline:
+                    self.page.wait_for_timeout(100)
+            if self._armed_dialog:
+                self._armed_dialog = None
+                if outcome.ok:
+                    outcome.ok = False
+                    outcome.message = "The test expected a browser dialog, but none appeared"
+                    outcome.diagnosis = {"kind": "dialog_missing", "text": outcome.message}
+                    outcome.screenshot = outcome.screenshot or self.screenshot("no-dialog")
+        events, self._dialog_events = self._dialog_events, []
+        if events:
+            detail = dict(outcome.detail or {})
+            detail.update(kind=detail.get("kind") or "dialog", dialogs=events)
+            outcome.detail = detail
+            bad = next((e["problem"] for e in events if e.get("problem")), "")
+            if bad and outcome.ok:
+                outcome.ok = False
+                outcome.message = bad
+                outcome.diagnosis = {"kind": "dialog_unanswered", "text": bad}
+                outcome.screenshot = outcome.screenshot or self.screenshot("dialog")
+        if self._unexpected_downloads:
+            names, self._unexpected_downloads = self._unexpected_downloads, []
+            detail = dict(outcome.detail or {})
+            detail["cancelled_downloads"] = names
+            outcome.detail = detail
+            outcome.message = (outcome.message + f" (a download of '{names[0]}' was cancelled: the test has no Download step for it)").strip()
+        return outcome
+
+    def _scroll(self, step: ResolvedStep) -> StepOutcome:
+        raw = (step.value or "down").strip()
+        if not SCROLL_VALUE_RE.match(raw):
+            raise RuntimeError("scroll takes down, up, top or bottom, optionally with pixels (for example down:600)")
+        way, _, px = raw.partition(":")
+        args = [way, int(px or 0)]
+        if step.candidates:
+            loc, *_ = self._resolve(step.candidates, step.frame_path, step.timeout_seconds)
+            pos = loc.evaluate(_SCROLL_JS, args)
+        else:
+            pos = self.page.evaluate(f"(a) => ({_SCROLL_JS})(null, a)", args)
+        self.page.wait_for_timeout(250)      # a virtual list draws its rows after the scroll
+        return self._ok(step, message=f"Scrolled {raw}", actual=str(pos))
 
     def _perform(self, step: ResolvedStep, allow_retry: bool) -> StepOutcome:
         a = step.action
         try:
+            if a == "handle_dialog":
+                v = step.value or ""
+                if not DIALOG_VALUE_RE.match(v):
+                    raise RuntimeError("answer a browser dialog with accept or dismiss")
+                mode, sep, text = v.partition(":")
+                self._armed_dialog = {"accept": mode == "accept", "text": text if (mode == "accept" and sep) else None,
+                                      "message_contains": str((step.params or {}).get("message_contains") or "")}
+                return StepOutcome(ok=True, message=f"Will {mode} the next browser dialog")
+            if a == "scroll":
+                return self._scroll(step)
             if a == "sign_in":
                 return self._sign_in(step)
             if a == "navigate":
@@ -486,8 +644,13 @@ class PlaywrightDriver(Driver):
             raise
         except _Unresolved as u:
             return self._unresolved(step, u.report)
+        except _FrameProblem as e:
+            return StepOutcome(ok=False, message=str(e), screenshot=self.screenshot("frame"),
+                               diagnosis={"kind": "frame_ambiguous", "text": str(e)})
         except Exception as e:
-            return StepOutcome(ok=False, message=_clean(e), screenshot=self.screenshot("error"))
+            diag = _explain(e)
+            return StepOutcome(ok=False, message=diag["text"] if diag else _clean(e), diagnosis=diag,
+                               screenshot=self.screenshot("error"))
 
     # ── helpers ──
     def _goto(self, url: str, timeout_ms: int) -> None:
@@ -531,6 +694,7 @@ class PlaywrightDriver(Driver):
             n = loc.count()
             ok = str(n) == str(step.expected).strip()
             return self._result(step, ok, str(n), f"Found {n} matching element(s)")
+        allow_retry = allow_retry and a != "download"     # a second click would start a second download
         deadline = time.monotonic() + step.timeout_seconds
         attempts = 0
         while True:
@@ -552,12 +716,14 @@ class PlaywrightDriver(Driver):
                     # the action closed its own window (a dialog's Done / Save and close): that is the action working
                     return StepOutcome(ok=True, message="Done; the window closed", attempts=attempts, winning_index=idx,
                                        winning_candidate=f"{cand['strategy']}:{cand['value']}", candidates_report=report)
+                diag = _explain(e)
+                why = diag["text"] if diag else _clean(e)
                 if not allow_retry:
-                    return StepOutcome(ok=False, attempts=attempts, winning_index=idx,
-                                       message=f"{_clean(e)} — not retried because this step changes data",
+                    return StepOutcome(ok=False, attempts=attempts, winning_index=idx, diagnosis=diag,
+                                       message=(f"{why} — not retried because this step changes data" if a != "download" else why),
                                        candidates_report=report, screenshot=self.screenshot("error"))
                 if time.monotonic() >= deadline:
-                    return StepOutcome(ok=False, message=_clean(e), attempts=attempts, candidates_report=report,
+                    return StepOutcome(ok=False, message=why, attempts=attempts, candidates_report=report, diagnosis=diag,
                                        screenshot=self.screenshot("error"))
             self.page.wait_for_timeout(200)
 
@@ -567,6 +733,19 @@ class PlaywrightDriver(Driver):
             loc.click(timeout=5000)
         elif a == "double_click":
             loc.dblclick(timeout=5000)
+        elif a == "right_click":
+            loc.click(button="right", timeout=5000)
+        elif a == "scroll_into_view":
+            loc.scroll_into_view_if_needed(timeout=5000)
+        elif a == "drag_drop":
+            try:
+                dest, *_ = self._resolve(step.to_candidates, step.to_frame_path, 5.0)
+            except _Unresolved as u:
+                raise RuntimeError("The drop target was not found: " + "; ".join(
+                    f"{r.get('strategy')}:{r.get('value')} → {r.get('matches')}" for r in u.report[:3]))
+            loc.drag_to(dest, timeout=5000)
+        elif a == "download":
+            return self._download(step, loc)
         elif a == "fill":
             loc.fill(v, timeout=5000)
             if step.value_is_secret:
@@ -574,10 +753,21 @@ class PlaywrightDriver(Driver):
         elif a == "clear":
             loc.fill("", timeout=5000)
         elif a == "select":
+            many = [x.strip() for x in v.split("|")] if "|" in v else []
             try:
-                loc.select_option(label=v, timeout=3000)
+                multiple = bool(many) and loc.evaluate("e => !!e.multiple")
             except Exception:
-                loc.select_option(v, timeout=3000)
+                multiple = False
+            if multiple:                       # <select multiple>: "A|B|C" picks all three
+                try:
+                    loc.select_option(label=many, timeout=3000)
+                except Exception:
+                    loc.select_option(many, timeout=3000)
+            else:
+                try:
+                    loc.select_option(label=v, timeout=3000)
+                except Exception:
+                    loc.select_option(v, timeout=3000)
         elif a == "check":
             loc.check(timeout=5000)
         elif a == "uncheck":
@@ -589,10 +779,14 @@ class PlaywrightDriver(Driver):
         elif a == "upload_file":
             if not self.upload_root:
                 raise RuntimeError("file upload is not configured for this runner")
-            path = (self.upload_root / Path(v).name).resolve()
-            if not str(path).startswith(str(self.upload_root.resolve())) or not path.is_file():
-                raise RuntimeError(f"upload file '{Path(v).name}' is not in the project's test files")
-            loc.set_input_files(str(path), timeout=5000)
+            root = self.upload_root.resolve()
+            paths = []
+            for name in [x for x in v.split("|") if x.strip()] or [v]:      # "a.pdf|b.pdf" attaches both
+                path = (self.upload_root / Path(name.strip()).name).resolve()
+                if not str(path).startswith(str(root)) or not path.is_file():
+                    raise RuntimeError(f"upload file '{Path(name.strip()).name}' is not in the project's test files")
+                paths.append(str(path))
+            loc.set_input_files(paths if len(paths) > 1 else paths[0], timeout=5000)
         elif a in ("wait_visible", "assert_visible"):
             loc.wait_for(state="visible", timeout=5000)
             if a == "assert_visible":
@@ -625,6 +819,43 @@ class PlaywrightDriver(Driver):
         if a in ("click", "double_click", "press_key", "select"):
             self._idle()
         return self._ok(step, message="Done")
+
+    def _download(self, step: ResolvedStep, loc) -> StepOutcome:
+        """Click the element and keep the file it downloads. The file is saved next to the run's evidence and
+        recorded by name, size and SHA-256; it is never opened or run."""
+        params = step.params or {}
+        cap_mb = min(200.0, float(params.get("max_mb") or MAX_DOWNLOAD_MB))
+        want = str(params.get("filename_contains") or "").strip()
+        self._expect_download = True
+        try:
+            with self.page.expect_download(timeout=int(step.timeout_seconds * 1000)) as info:
+                loc.click(timeout=5000)
+            d = info.value
+            name = d.suggested_filename or "download"
+            if want and want.casefold() not in name.casefold():
+                raise _check_failed(f"The file was named '{name[:80]}', which does not contain '{want[:80]}'", name)
+            failure = d.failure()
+            if failure:
+                raise RuntimeError(f"The download failed: {failure}")
+            self._downloads += 1
+            dest = self.evidence_dir / f"download-{self._downloads:02d}-{re.sub(r'[^A-Za-z0-9._-]+', '_', name)[:80]}"
+            d.save_as(str(dest))
+        finally:
+            self._expect_download = False
+        size = dest.stat().st_size
+        if size > cap_mb * 1024 * 1024:
+            dest.unlink()
+            raise RuntimeError(f"The file is {size / 1048576:.1f} MB, over the {cap_mb:g} MB limit for this step; it was not kept")
+        sha = hashlib.sha256()
+        with open(dest, "rb") as fh:
+            for chunk in iter(lambda: fh.read(65536), b""):
+                sha.update(chunk)
+        self._check_policy()
+        out = self._ok(step, message=f"Downloaded {name[:80]} ({size} bytes)", actual=name)
+        out.extracted = name
+        out.detail = {"kind": "download", "filename": name[:200], "bytes": size, "sha256": sha.hexdigest(),
+                      "saved_as": dest.name}
+        return out
 
     def _sign_in(self, step: ResolvedStep) -> StepOutcome:
         prof = self.login_profile
@@ -682,11 +913,51 @@ class PlaywrightDriver(Driver):
         else:
             msg = "Element not found with any recorded locator: " + "; ".join(
                 f"{r.get('strategy')}:{r.get('value')} → {r.get('matches')}" for r in report[:4])
-        out = StepOutcome(ok=False, message=msg[:600], candidates_report=report,
+        diag = self._diagnose_missing(step, report, bool(amb))
+        if diag and not amb:
+            msg = diag["text"] + " (" + msg + ")"
+        out = StepOutcome(ok=False, message=msg[:600], candidates_report=report, diagnosis=diag,
                           screenshot=(pick or {}).get("screenshot") or self.screenshot("not-found"))
         out.pick = pick  # type: ignore[attr-defined]
         out.suggestion = self._rediscover(step) if not amb else None  # type: ignore[attr-defined]
         return out
+
+    def _diagnose_missing(self, step: ResolvedStep, report: List[dict], ambiguous: bool) -> Optional[dict]:
+        """Say why nothing could be used: several matches, matches that are hidden, a frame that is not
+        there, a page that is not the one the step was recorded on, or simply no match."""
+        try:
+            if ambiguous:
+                n = max((r.get("visible") or 0) for r in report)
+                return {"kind": "ambiguous", "text": f"The locator matches {n} visible elements and QAVA will not guess between them"}
+            hidden = [r for r in report if (r.get("matches") or 0) > 0 and not (r.get("visible") or 0)]
+            if hidden:
+                return {"kind": "hidden", "text": f"The element is on the page ({hidden[0]['matches']} match) but is not visible. "
+                        "A menu, tab or section that should be open may still be closed"}
+            why = self._frame_missing(step.frame_path)
+            if why:
+                return {"kind": "frame_not_found", "text": why}
+            rp = step.recorded_page or {}
+            cur_path = urlparse(self.page.url).path.rstrip("/") or "/"
+            cur_title = " ".join((self.page.title() or "").split())
+            was_path = (rp.get("path") or "").rstrip("/") or ("/" if rp.get("path") is not None and rp.get("path") != "" else "")
+            was_title = " ".join(str(rp.get("title") or "").split())
+            if (was_path and was_path != cur_path) or (was_title and cur_title and was_title.casefold() != cur_title.casefold()):
+                return {"kind": "page_differs",
+                        "text": f"This page ('{cur_title[:60]}', {cur_path[:60]}) is not the one this step was recorded on "
+                                f"('{was_title[:60]}', {was_path[:60] or '/'}). The page may have changed, shown another layout, "
+                                "or an earlier step led somewhere else"}
+            hint = ""
+            try:       # an empty custom component with no visible shadow root may be hiding a CLOSED root
+                tags = self.page.evaluate("""() => [...new Set([...document.querySelectorAll('*')].filter(e => e.tagName.includes('-')
+                    && !e.shadowRoot && !e.children.length && !(e.textContent || '').trim()).map(e => e.tagName.toLowerCase()))].slice(0, 3)""")
+                if tags:
+                    hint = (f". The page has component(s) whose inside QAVA cannot see ({', '.join(tags)}); if the element is in one "
+                            "of them it is behind a closed shadow root, which the browser keeps out of reach")
+            except Exception:
+                pass
+            return {"kind": "not_found", "text": f"None of the recorded locators matched anything on this page ({cur_path[:60]}){hint}"}
+        except Exception:
+            return None
 
     def _pick_options(self, step: ResolvedStep, amb: dict, max_options: int = 4) -> Optional[dict]:
         """For an ambiguous role locator, offer the matches as choices a person can pick from.
@@ -1028,6 +1299,36 @@ def _matches(actual: str, expected: str, mode: str) -> bool:
 
 def _mverb(mode: str) -> str:
     return {"contains": "contain", "regex": "match"}.get(mode, "equal")
+
+
+_SCROLL_JS = r"""(el, a) => {
+  const t = el || document.scrollingElement || document.documentElement;
+  const h = el ? el.clientHeight : window.innerHeight;
+  const px = a[1] || Math.round(h * 0.8);
+  if (a[0] === 'top') t.scrollTop = 0;
+  else if (a[0] === 'bottom') t.scrollTop = t.scrollHeight;
+  else t.scrollTop += (a[0] === 'down' ? px : -px);
+  return Math.round(t.scrollTop);
+}"""
+
+
+def _explain(e: Exception) -> Optional[dict]:
+    """Turn a Playwright action error into the plain reason: covered, hidden, disabled, replaced."""
+    t = str(e)
+    if "intercepts pointer events" in t:
+        m = re.search(r"-\s*(<[^\n]{0,110}?)\s*(?:>[^\n]*)?intercepts pointer events", t)
+        who = f" ({m.group(1)[:90]}...)" if m else ""
+        return {"kind": "covered", "text": "Another element is covering the target and would take the click"
+                + who + ". A dialog, overlay or loading spinner is probably still showing"}
+    if "element is not enabled" in t:
+        return {"kind": "disabled", "text": "The element is on the page but disabled, so it cannot be used yet"}
+    if "element is not visible" in t or ("waiting for element to be visible" in t and "Timeout" in t):
+        return {"kind": "hidden", "text": "The element is on the page but not visible, so it cannot be used"}
+    if "not attached to the DOM" in t or "detached" in t.lower():
+        return {"kind": "replaced", "text": "The page replaced the element while the step was running"}
+    if "outside of the viewport" in t:
+        return {"kind": "offscreen", "text": "The element is outside the visible area and could not be scrolled into view"}
+    return None
 
 
 def _clean(e: Exception) -> str:

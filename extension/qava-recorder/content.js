@@ -76,7 +76,8 @@
   }
   const IMPLICIT_LANDMARK_ROLE = { nav: 'navigation', header: 'banner', footer: 'contentinfo', aside: 'complementary', main: 'main', tr: 'row', li: 'listitem', article: 'article' };
   function ancestors(el) {
-    const out = []; let p = el.parentElement;
+    const out = []; const up = (n) => n.parentElement || ((n.getRootNode && n.getRootNode() instanceof ShadowRoot) ? n.getRootNode().host : null);
+    let p = up(el);
     while (p && out.length < 3 && p !== document.body) {
       const tag = p.tagName.toLowerCase();
       const r = p.getAttribute('role') || IMPLICIT_LANDMARK_ROLE[tag] || '';
@@ -88,17 +89,45 @@
         const name = h ? norm(h.textContent).slice(0, 60) : (norm(p.getAttribute('aria-label') || '') || (rowish ? norm(p.textContent).slice(0, 160) : ''));
         out.push({ tag, role: r, name, test_attr: tattr || '', test_value: tattr ? String(p.getAttribute(tattr)).slice(0, 80) : '' });
       }
-      p = p.parentElement;
+      p = up(p);
     }
     return out;
+  }
+  // A frame is named by what identifies it (name, title, address) when that is unique among its siblings and does not
+  // look generated; otherwise by position. A cross-origin frame hides its element from the parent, so it is by position.
+  const GENERATED = /(\d{4,}|[0-9a-f]{12,}|^_|^pt\d|^j_id|^gwt-)/i;
+  function frameStep(w, par, idx) {
+    try {
+      const fe = w.frameElement;
+      if (fe && fe.ownerDocument === par.document) {
+        const all = Array.from(par.document.querySelectorAll('iframe,frame'));
+        const uniq = (get, val) => val && all.filter((f) => get(f) === val).length === 1;
+        const name = fe.getAttribute('name');
+        if (name && !GENERATED.test(name) && uniq((f) => f.getAttribute('name'), name)) return 'name:' + encodeURIComponent(name);
+        const title = fe.getAttribute('title');
+        if (title && !GENERATED.test(title) && uniq((f) => f.getAttribute('title'), title)) return 'title:' + encodeURIComponent(title);
+        const raw = String(fe.getAttribute('src') || '').split(/[?#]/)[0];
+        if (raw.length > 1 && !GENERATED.test(raw) && uniq((f) => String(f.getAttribute('src') || '').split(/[?#]/)[0], raw)) return 'src:' + encodeURIComponent(raw);
+      }
+    } catch (e) { /* fall back to position */ }
+    return String(idx);
   }
   function framePath() {
     if (isTop) return '';
     const parts = []; let w = window;
     try {
-      while (w !== w.top) { const par = w.parent; let idx = -1; for (let i = 0; i < par.frames.length; i++) if (par.frames[i] === w) { idx = i; break; } if (idx < 0) return ''; parts.unshift(String(idx)); w = par; }
+      while (w !== w.top) { const par = w.parent; let idx = -1; for (let i = 0; i < par.frames.length; i++) if (par.frames[i] === w) { idx = i; break; } if (idx < 0) return ''; parts.unshift(frameStep(w, par, idx)); w = par; }
     } catch (e) { return ''; }
     return parts.join('/');
+  }
+  // Components that wrap the element in shadow DOM (innermost first), and whether the element is a host with a CLOSED root:
+  // the page hides a closed root from every script, so the parts inside cannot be recorded or replayed.
+  function shadowInfo(el) {
+    const hosts = []; let n = el;
+    try { while (n && n.getRootNode && n.getRootNode() instanceof ShadowRoot && hosts.length < 6) { const h = n.getRootNode().host; hosts.push(h.tagName.toLowerCase()); n = h; } } catch (e) { /* ignore */ }
+    let closedHost = false;
+    try { const r = chrome.dom && chrome.dom.openOrClosedShadowRoot ? chrome.dom.openOrClosedShadowRoot(el) : null; closedHost = !!(r && r.mode === 'closed'); } catch (e) { /* ignore */ }
+    return { hosts, closedHost };
   }
   function peers(el) {
     try {
@@ -111,7 +140,7 @@
   function describe(el) {
     return { tag: el.tagName.toLowerCase(), role: roleOf(el), name: nameOf(el), label: labelOf(el), type: (el.getAttribute('type') || '').toLowerCase(),
       text: norm(el.innerText || el.textContent).slice(0, 120), attributes: attrsOf(el), row_context: rowContext(el), ancestors: ancestors(el), peers: peers(el),
-      sensitive: isSensitive(el) };
+      shadow_hosts: shadowInfo(el).hosts, closed_shadow_host: shadowInfo(el).closedHost, sensitive: isSensitive(el) };
   }
   const target = (e) => (e.composedPath && e.composedPath()[0]) || e.target;
   const own = (el) => el && el.closest && el.closest('#__qava_badge,#__qava_hl');
@@ -161,6 +190,12 @@
     const el = (t0.closest && t0.closest('a,button,summary,[role=button],[role=link],[role=option],[role=tab],[role=menuitem],[role=gridcell],[role=row],tr,td,[onclick],[ondblclick]')) || t0;
     if (el.matches('select,input,textarea')) return;
     send('dblclick', el);
+  }, true);
+  document.addEventListener('contextmenu', (e) => {
+    if (state.picking) return;
+    const t0 = target(e); if (own(t0)) return;
+    const el = (t0.closest && t0.closest('a,button,summary,[role=button],[role=row],[role=gridcell],[role=treeitem],[role=menuitem],tr,td,[oncontextmenu]')) || t0;
+    send('contextmenu', el);
   }, true);
   document.addEventListener('keydown', (e) => {
     if (state.picking && e.key === 'Escape') { stopPick(true); return; }

@@ -52,7 +52,7 @@ the additions needs runner capability 1, otherwise 2 (`required_capability`).
 
 ## Recorder as built
 
-- Extension 1.1.0. A recording follows any tab opened **by a tab already in the recording**
+- Extension 1.2.0 (1.1.0 added multiple tabs). A recording follows any tab opened **by a tab already in the recording**
   (`openerTabId`). Each event carries a window name; a change of name becomes a `switch_window`
   step. One new permission, `alarms` (no install prompt), for retry after the service worker sleeps.
 - Edit document gained `inserted: [{id: "i<n>", after: "<step id or empty>", node}]`. Only steps
@@ -151,3 +151,41 @@ the tester is now given a way to fix it by pointing, not by editing a selector.
   locators get choices (a CSS- or text-only ambiguity gets none). Elements with no name or role
   are refused with a reason. Tests: `tests/test_automation_studio_pick.py` (real Chromium, including a
   full run → live window → click → new draft version).
+
+## Enterprise interactions, frames, dialogs and failure evidence (2026-11-15)
+
+Proof: `tests/test_automation_studio_lab.py` (34 checks in real Chromium; report in
+[21-enterprise-lab-report.md](21-enterprise-lab-report.md)). These are Fusion-style patterns on local pages. **Nothing here
+was run against a real Oracle pod.**
+
+- **Frame identity.** A frame path step is a position (`0`) or an identity: `name:billing`, `title:Payments%20widget`,
+  `src:%2Ff%2Fbilling` (a part of the frame's address, no query). The recorder (extension 1.2.0) writes an identity when it is
+  unique among the frame's siblings and does not look generated (4+ digits, hex runs, `_`, `pt1`, `j_id`); otherwise a position.
+  A frame from another site hides its element from the page, so it stays a position. At run time an identity must match exactly
+  one frame: two matches fail with "matches 2 frames; QAVA will not guess" and a missing frame is named as the frame. A frame the
+  page removes and builds again is found again; frames the page re-orders are still the right ones (a position is not).
+  Old recordings (digits only) run unchanged.
+- **Browser dialogs.** Before this a `confirm` was silently cancelled by the browser. Now `handle_dialog` (value `accept`,
+  `accept:text` for a prompt, or `dismiss`; optional "dialog must say") is placed before the click that opens the dialog.
+  An `alert` is accepted and noted. A confirm, prompt or leave-page dialog nobody planned for is cancelled and **fails the step**.
+  An armed answer whose dialog never appears fails the step. Dialog text and the answer are step evidence; text typed from a
+  secret is never stored. The recorder does not capture dialogs (the extension cannot see them): add the step in the Flow Builder.
+- **New actions** (engine capability 3): `right_click`, `scroll` (page, or a list/panel when it has a target; `down:600`, `top`,
+  `bottom`), `scroll_into_view`, `drag_drop` (`params.to` is the drop target; HTML5 drag and pointer-driven drag both proven),
+  `download` (kept next to the run's evidence by name, size and SHA-256, never opened; optional name check and size limit, default
+  50 MB, max 200; not retried), multi-file `upload_file` (`a.pdf|b.pdf`) and multi-select `select` (`Red|Blue` on a `<select multiple>`).
+  The recorder records right-click. Scroll, drag, download and dialog steps are added in the Flow Builder.
+- **Failure evidence** (`detail.diagnosis`, shown in the run timeline): `covered` (an overlay or spinner takes the click),
+  `hidden`, `disabled`, `replaced`, `ambiguous`, `frame_not_found`, `frame_ambiguous`, `dialog_unanswered`, `dialog_missing`,
+  `page_differs` ("this page is not the one the step was recorded on", from the recorded path and title; wording is hedged because
+  a path can hold a record id) and `not_found`. A recorded step now carries `page: {path, title}`.
+- **Shadow DOM.** Open roots, nested, were already reached by Playwright's role, text and CSS locators; now proven. The recorder
+  walks out of a shadow root so a `within` anchor on the host component's test id picks the right one of two identical buttons
+  (proven). A **closed** root cannot be reached by anything: the recorder warns when it sees one (`chrome.dom.openOrClosedShadowRoot`),
+  and a failed step on a page with empty custom components says it may be a closed root.
+- **Healing controls.** `STUDIO_HEALING=off` stops suggestions and the live pick window. Every suggestion shows a confidence level
+  and reasons (`review.reasons`), says `auto_applied: false`, and a repair of a data-changing step needs `confirm_data_changing`
+  (HTTP 409 without it). Suggestions were never applied automatically and still are not.
+- **Not done:** capturing native dialogs, scroll and drag while recording; an OCR or screenshot-comparison fallback (by decision);
+  canvas and rich-text editors; cross-origin frames by identity; downloads served back to the browser as evidence (they are kept
+  on the runner's evidence folder only).

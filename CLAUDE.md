@@ -25,6 +25,11 @@ python3 run_agent.py --mode manager   # autonomous agent (separate terminal)
 ./dev/verify.py                                     # full gate (~3 min): on request, or before a merge to main
 ```
 
+**Tests never touch the real database** (2026-11-16): `tests/conftest.py` sends IDENTITY to a separate
+Postgres database `portal_test` (`QAVA_TEST_POSTGRES_DB`; create it once with the DDL in
+`scripts/migrate_identity_to_postgres.py`) and SQLite to a temp file. Test projects used to pile up in the
+real Projects list. `QAVA_TESTS_USE_REAL_DB=true` turns the guard off (live tests only).
+
 **Default is targeted tests, not the full gate** (set by the repo owner,
 2026-09-30, to cut time and tokens): after a change, run only the test files
 covering the code you touched. Run the full `./dev/verify.py` only when asked
@@ -635,7 +640,7 @@ wait steps. As-built record, limits and what is not verified:
   (`engine._Tainted`); step evidence goes through `api_step.redacted_detail` into
   `studio_run_steps.detail_json`. Never store a raw request.
 - **Windows**: `PlaywrightDriver.page` is always the current window; `main` is the first. The
-  recorder (`extension/qava-recorder`, 1.1.0) follows only tabs opened by a tab already recorded.
+  recorder (`extension/qava-recorder`, 1.2.0) follows only tabs opened by a tab already recorded.
 - **Recorder edits** accept `inserted` steps only from `normalizer.INSERTABLE_ACTIONS`.
 - **Integrations tab**: `core/integration_dashboard.py` decides real / demo / none. Real status comes
   only from recorded results (`verification_checks`); a fixture run is never a pass.
@@ -645,11 +650,25 @@ wait steps. As-built record, limits and what is not verified:
   `pick_element` healing suggestions a person accepts. "Pick on the live page" keeps the QAVA runner's
   browser open for `STUDIO_LIVE_PICK_SECONDS` after the run (`worker.live_pick_window`, table
   `studio_live_picks`). Never add a silent "first match".
+- **Frames are named by identity, not only position.** A frame path step is a position (`0`, the original
+  form, still works) or `name:` / `title:` / `src:` (percent-encoded). An identity must match exactly one frame;
+  two matches fail with a message, never a guess (`playwright_driver._scope`, `_FrameProblem`).
+- **Browser dialogs are never answered silently** (`handle_dialog` step, armed before the click). An alert is
+  accepted and noted; an unplanned confirm, prompt or leave-page dialog is cancelled and FAILS the step. Downloads
+  are kept only by a `download` step (name, size, SHA-256); an unrequested one is cancelled and noted.
+- New actions `right_click`, `scroll`, `scroll_into_view`, `drag_drop`, `download`, `handle_dialog` need engine
+  capability 3 (`model.INTERACTION_ACTIONS`). A failed step carries `detail.diagnosis` (covered, hidden, disabled,
+  frame, page differs from the recording, closed shadow root hint). Healing: `STUDIO_HEALING=off` stops suggestions;
+  a repair of a data-changing step needs `confirm_data_changing`; nothing is ever applied automatically.
+- The enterprise lab (`tests/test_automation_studio_lab.py`, report via `scripts/studio_lab_report.py` into
+  `docs/architecture/automation-studio/21-enterprise-lab-report.md`) is the only proof for shadow DOM, frames,
+  overlays, virtual grids, dialogs, downloads and drag and drop. It uses local pages, not Oracle Fusion.
 - Oracle helpers `oracle_fusion.wait_for_scheduled_process` / `wait_for_integration` are built from
   Oracle's REST documentation and are **not verified against a real pod**.
 - Tests: `tests/test_automation_studio_engine.py`, `test_automation_studio_unified.py`,
   `test_automation_studio_unified_ui.py`, `test_automation_studio_recorder.py`,
-  `tests/test_integration_dashboard.py`, `tests/test_automation_studio_pick.py`.
+  `tests/test_integration_dashboard.py`, `tests/test_automation_studio_pick.py`,
+  `tests/test_automation_studio_lab.py`, `tests/test_automation_studio_interactions.py`.
 
 ---
 
