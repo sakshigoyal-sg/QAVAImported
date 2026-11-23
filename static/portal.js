@@ -931,7 +931,7 @@ function _keepJobState(page) {
 // xInit()"` pattern), so a fresh load of a deep link ends up in the same
 // state a real click would produce.
 const _PAGE_INIT_FN = {
-  projects: 'pdInit', 'feature-adoption': 'faInit', 'release-explorer': 'rxInit', 'config-review': 'crvInit',
+  projects: 'pdInit', fdd: 'fddDemoInit', 'feature-adoption': 'faInit', 'release-explorer': 'rxInit', 'config-review': 'crvInit',
   automation: 'automationInit', 'platform-intel': 'platformIntelInit',
   'taxonomy-coverage': 'platformTaxonomyCoverageInit', 'test-chat': 'testChatInit',
   est: 'estInit', 'automation-pricing': 'apInit', 'automation-studio': 'stInit',
@@ -1312,6 +1312,7 @@ function _doNavigate(page) {
   if (page === 'nextgen') { if (typeof ngResetToIdle === 'function') ngResetToIdle(); }
   if (page === 'config')  { if (typeof crReset === 'function') crReset(); }
   if (page === 'fdd'     && !_keepJobState(page)) { if (typeof fddResetToIdle === 'function') fddResetToIdle(); }
+  if (page === 'fdd' && typeof fddDemoInit === 'function') fddDemoInit();
   if (page === 'history') loadHistory();
   if (page === 'kb')      { if (typeof kbLoad === 'function') kbLoad(); }
 
