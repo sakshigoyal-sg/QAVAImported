@@ -42,6 +42,26 @@ async def _user_email(cache: dict, user_id):
     return cache[user_id]
 
 
+# Per-project data files that are keyed by this environment's numeric project id (or live in the
+# gitignored outputs/). They travel inside the bundle and are re-keyed to the importing
+# environment's id by scripts/import_project.py. Missing files are simply skipped.
+_ROOT = Path(__file__).parent.parent
+_PROJECT_FILE_PATTERNS = {
+    "tailoring_rules": "data/test_data_tailoring/project_{id}.json",
+    "tailoring_steps": "data/test_data_tailoring/project_{id}_steps.json",
+    "workbook_review": "outputs/config_workbook_reviews/project_{id}_latest.json",
+}
+
+
+def _collect_project_files(project_id: int) -> dict:
+    found = {}
+    for key, pattern in _PROJECT_FILE_PATTERNS.items():
+        f = _ROOT / pattern.format(id=project_id)
+        if f.exists():
+            found[key] = json.loads(f.read_text(encoding="utf-8"))
+    return found
+
+
 async def export_project(project_id: int) -> dict:
     await init_db()
 
@@ -236,6 +256,21 @@ async def export_project(project_id: int) -> dict:
                     "from_id": d["from_id"], "to_id": d["to_id"], "relation": d["relation"],
                     "weight": d["weight"],
                 })
+        # Edges may point at shared (GOVERNED_GLOBAL) entities such as modules or releases that
+        # belong to no project. Carry them too, or the importing environment cannot write those
+        # edges when it does not already hold the same entity.
+        have = {e["id"] for e in kg_entities}
+        missing = {x for ed in kg_edges for x in (ed["from_id"], ed["to_id"])} - have
+        for eid in sorted(missing):
+            async with conn.execute("SELECT * FROM kg_entities WHERE id=?", (eid,)) as cur:
+                r = await cur.fetchone()
+            if r:
+                d = dict(r)
+                kg_entities.append({
+                    "id": d["id"], "type": d["type"], "name": d["name"],
+                    "props": json.loads(d["props_json"] or "{}"),
+                    "entity_scope": d["entity_scope"],
+                })
     print(f"[6/6] {len(kg_entities)} knowledge-graph entities, {len(kg_edges)} edges")
 
     # ── presentation config + the impact analysis it links to. The config
@@ -351,6 +386,7 @@ async def export_project(project_id: int) -> dict:
         "presentation": presentation,
         "impact_outputs": impact_outputs,
         "release_cycles": release_cycles,
+        "project_files": _collect_project_files(project_id),
     }
 
 
