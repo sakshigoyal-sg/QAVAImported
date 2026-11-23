@@ -12147,14 +12147,14 @@ async function _pdLoadAttentionQueue(projectId) {
     } catch (e) { /* rows keep the engine's own reason */ }
     const cycleOf = (r) => { try { return (JSON.parse(r.run_data_context || '{}').cycle) || ''; } catch (e) { return ''; } };
     const detailFor = (i) => {
-      const f = lastFail[i._tcId]; if (!f) return '';
+      const f = lastFail[i._tcId]; if (!f) return null;
       const info = _failureInfoFromRecord(f);
-      const where = [fmtDate(f.executed_at), cycleOf(f), f.run_environment].filter(Boolean).join(' · ');
-      const msg = String(f.notes || '').replace(/\s+/g, ' ').trim();
       const p = lastPass[i._tcId];
-      return `<div style="font-size:11px;color:var(--ib-text-2);margin-top:3px"><b style="color:var(--ib-text)">${escapeHtml(info.category)}</b>${where ? ` · ${escapeHtml(where)}` : ''}${p && i.status === 'REGRESSED_EVIDENCE' ? ` · last passed ${escapeHtml(fmtDate(p.executed_at))}${cycleOf(p) ? ` (${escapeHtml(cycleOf(p))})` : ''}` : ''}</div>` +
-        (msg ? `<div style="font-size:11px;color:var(--ib-text-2);margin-top:2px;white-space:normal">${escapeHtml(msg.length > 190 ? msg.slice(0, 187) + '…' : msg)}</div>` : '') +
-        (f.root_cause ? `<div style="font-size:11px;color:var(--ib-text-2);margin-top:2px;white-space:normal">${escapeHtml(f.root_cause)}</div>` : '');
+      const when = [`Failed ${fmtDate(f.executed_at)}`, cycleOf(f)].filter(Boolean).join(' · ') +
+        (p && i.status === 'REGRESSED_EVIDENCE' ? ` · Last passed ${fmtDate(p.executed_at)}${cycleOf(p) ? ` (${cycleOf(p)})` : ''}` : '');
+      const msg = String(f.notes || '').replace(/\s+/g, ' ').trim();
+      return { pill: info.category, color: info.categoryColor, bg: info.categoryBg, when,
+        msg: msg.length > 260 ? msg.slice(0, 257) + '…' : msg, means: f.root_cause || '' };
     };
 
     // Resolve each item to a readable label once, up front.
@@ -12205,13 +12205,21 @@ async function _pdLoadAttentionQueue(projectId) {
         const rowHtml = shown.map(i => {
           const reasonText = i.reason || '';
           const meta = [i._tcId, i._module].filter(Boolean).join(' · ');
+          const d = detailFor(i);
+          const body = d ? `
+              <div style="display:flex;gap:12px;align-items:flex-start;justify-content:space-between">
+                <div style="font-size:14px;font-weight:600;color:var(--ib-text);line-height:1.35">${escapeHtml(i._label)}</div>
+                <span style="flex-shrink:0;font-size:11.5px;font-weight:600;padding:3px 10px;border-radius:999px;white-space:nowrap;background:${d.bg};color:${d.color}">${escapeHtml(d.pill)}</span>
+              </div>
+              <div style="font-size:12px;color:var(--ib-text-2);margin-top:4px">${escapeHtml([meta, d.when].filter(Boolean).join('  ·  '))}</div>
+              ${d.msg ? `<div style="font-size:13px;color:var(--ib-text);margin-top:8px;line-height:1.5">${escapeHtml(d.msg)}</div>` : ''}
+              ${d.means ? `<div style="font-size:12.5px;color:var(--ib-text-2);margin-top:6px;line-height:1.5"><b style="color:var(--ib-text)">What it means:</b> ${escapeHtml(d.means)}</div>` : ''}` : `
+              <div style="font-size:14px;font-weight:600;color:var(--ib-text);line-height:1.35">${escapeHtml(i._label)}</div>
+              <div style="font-size:12px;color:var(--ib-text-2);margin-top:4px">${escapeHtml(meta)}${meta && reasonText ? '  ·  ' : ''}${escapeHtml(reasonText)}</div>`;
           return `
-          <div class="pd-list-row">
+          <div class="pd-list-row" style="align-items:flex-start;padding:14px 8px">
             <div class="pd-list-row-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
-            <div style="min-width:0;flex:1">
-              <div style="font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${escapeHtml(i._label)}</div>
-              <div style="font-size:11px;color:var(--ib-text-2);margin-top:3px">${escapeHtml(meta)}${meta && reasonText ? ' — ' : ''}${escapeHtml(reasonText)}</div>
-              ${detailFor(i)}
+            <div style="min-width:0;flex:1">${body}
             </div>
           </div>`;
         }).join('');
