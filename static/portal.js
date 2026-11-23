@@ -9694,20 +9694,18 @@ function _ardRenderRecords() {
       <span style="font-size:12px;color:var(--ib-text-2)">${rows.length} of ${all.length} tests</span>
     </div>
     <table class="tc-steps-table" style="width:100%">
-      <thead><tr><th>Test Case</th><th>Name</th><th>Result</th><th>Failure reason</th><th>Duration</th><th>Evidence</th></tr></thead>
+      <thead><tr><th>Test Case</th><th>Name</th><th>Result</th><th>Failure reason</th><th>Evidence</th></tr></thead>
       <tbody>
         ${slice.map(r => {
           const f = r.result === 'fail' ? _failureInfoFromRecord(r) : null;
-          const dur = (r.run_completed_at && r.run_started_at) ? r.run_completed_at - r.run_started_at : null;
           return `
         <tr class="${r.result === 'fail' ? 'tc-step-failed' : r.result === 'pass' ? 'tc-step-passed' : ''}">
           <td>${_esc(r.tc_id || '\u2014')}</td>
           <td>${_esc(r.tc_name || '\u2014')}</td>
           <td><span class="status-badge ${_automationStatusBadgeClass(r.result === 'pass' ? 'passed' : r.result === 'fail' ? 'failed' : 'blocked')}">${_esc((r.result || '\u2014').toUpperCase())}</span></td>
           <td style="max-width:420px">${f ? `<b>${_esc(f.category)}</b><br><small>${_esc(f.reasonText)}</small>` : ''}</td>
-          <td>${_ardFmtDuration(dur)}</td>
           <td>${r.run_id ? `<a href="#" onclick="execRunDetail(${jsArg(r.run_id)});return false">View</a>` : '\u2014'}</td>
-        </tr>`; }).join('') || '<tr><td colspan="6" style="padding:12px;color:var(--ib-text-2)">No tests match.</td></tr>'}
+        </tr>`; }).join('') || '<tr><td colspan="5" style="padding:12px;color:var(--ib-text-2)">No tests match.</td></tr>'}
       </tbody>
     </table>${pager}`;
 }
@@ -11931,7 +11929,7 @@ async function _pdRenderHealthDashboard(projectId, ctx) {
 function _pdRenderRepoTable(rows, tbodyId) {
   const tbody = document.getElementById(tbodyId);
   if (!rows.length) {
-    tbody.innerHTML = '<tr><td colspan="8" style="padding:10px;color:var(--ib-text-2)">No test cases match these filters.</td></tr>';
+    tbody.innerHTML = '<tr><td colspan="7" style="padding:10px;color:var(--ib-text-2)">No test cases match these filters.</td></tr>';
     return;
   }
   const resultLabel = { pass: 'Passed', fail: 'Failed', blocked: 'Blocked', not_run: 'Not Run' };
@@ -11947,14 +11945,6 @@ function _pdRenderRepoTable(rows, tbodyId) {
       <td><span class="pd-pill ${autoPill(r)}">${escapeHtml(r.automation_status)}</span></td>
       <td><span class="pd-pill ${resultPill[r.latest_result] || 'pd-pill-neutral'}">${escapeHtml(resultLabel[r.latest_result] || 'Not Run')}</span></td>
       <td>${fmtDate(r.last_executed) || '—'}</td>
-      <td>
-        <div style="display:flex;gap:4px;flex-shrink:0">
-          <button class="btn-outline" style="padding:3px 8px;font-size:11px" onclick="pdRecordExecution(${jsArg(r.job_id)},${jsArg(r.tc_id)},${jsArg(r.name)}, 'pass')">Pass</button>
-          <button class="btn-outline" style="padding:3px 8px;font-size:11px" onclick="pdRecordExecution(${jsArg(r.job_id)},${jsArg(r.tc_id)},${jsArg(r.name)}, 'fail')">Fail</button>
-          <button class="btn-outline" style="padding:3px 8px;font-size:11px" onclick="pdRecordExecution(${jsArg(r.job_id)},${jsArg(r.tc_id)},${jsArg(r.name)}, 'blocked')">Blocked</button>
-          <button class="btn-primary" style="padding:3px 8px;font-size:11px" onclick="execRunAutomation(${jsArg(r.tc_entity_id)})">Run</button>
-        </div>
-      </td>
     </tr>`;
   }).join('');
 }
