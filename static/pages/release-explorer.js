@@ -70,10 +70,15 @@ const RX_EXT_PILLAR = {
   'Inventory Management': ['SCM'], 'Advanced Inventory Management': ['SCM'], 'Manufacturing': ['SCM'], 'Maintenance': ['SCM'],
   'Pricing': ['SCM'], 'Supply Chain Financial Orchestration': ['SCM'], 'E-Signatures and E-Records': ['SCM'],
   'Planning, Scheduling, and Forecasting': ['ERP'], 'Resource Management': ['ERP'], 'Asset Acquisition, Maintenance, and Lease': ['ERP'],
-  'Common Procurement': ['ERP', 'SCM'],
+  'Common Procurement': ['SCM'],
 };
+// Oracle's register files Procurement, Sourcing and Supplier changes under ERP as well as SCM, but they are not
+// finance: Oracle's own readiness notes keep them with Supply Chain. The ERP view is for financial, project and
+// risk changes only, so these stay under SCM.
+const RX_NOT_ERP_AREAS = { 'Procurement': 1, 'Self Service Procurement': 1, 'Common Procurement': 1 };
 function _rxNormalize(r) {
   if (r.sh === 'ext' && r.p && r.p.length === 3 && RX_EXT_PILLAR[r.a]) r.p = RX_EXT_PILLAR[r.a].slice();
+  if (RX_NOT_ERP_AREAS[r.a] && r.p.indexOf('ERP') > -1) { r.p = r.p.filter((x) => x !== 'ERP'); if (r.p.indexOf('SCM') < 0) r.p.push('SCM'); }
   const k = String(r.oi || '').toLowerCase(); if (RX_SCALE_FIX[k]) r.oi = RX_SCALE_FIX[k]; }
 
 // ── data helpers ─────────────────────────────────────────────────────────────
