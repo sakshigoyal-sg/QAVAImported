@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "purpose": "Replaces generic sample values in this project's test cases with values that fit the PVT Fusion Financials implementation (ledgers US01/DE01/UK01/IN01, test users held in the secrets vault). Applied when a test case is displayed and when automation steps are built; the shared knowledge-base text is not edited."
+    "purpose": "Replaces generic sample values in this project's test cases with values that fit the Project 1 Fusion Financials implementation (ledgers US01/DE01/UK01/IN01, test users held in the secrets vault). Applied when a test case is displayed and when automation steps are built; the shared knowledge-base text is not edited."
   },
   "rules": [
     {
@@ -25,11 +25,11 @@
     },
     {
       "pattern": "Vision US CORP",
-      "replace": "PVT US01"
+      "replace": "US01"
     },
     {
       "pattern": "Vision Corporation",
-      "replace": "PVT US01"
+      "replace": "US01"
     },
     {
       "pattern": "Acme Corp",
@@ -37,7 +37,7 @@
     },
     {
       "pattern": "Chase-(\\d+)",
-      "replace": "PVT-\\1"
+      "replace": "P1-\\1"
     },
     {
       "pattern": "(?i)\\bsample (?=\\w)",
@@ -49,7 +49,7 @@
     },
     {
       "pattern": "WELLS_FARGO_001",
-      "replace": "PVT-001"
+      "replace": "P1-001"
     },
     {
       "pattern": "ProcAdmin#123|Password123!",
@@ -61,7 +61,7 @@
     },
     {
       "pattern": "qa\\.tester@company\\.com|finance_user|test\\.user@company\\.com",
-      "replace": "qa.finance@pvtbank.example"
+      "replace": "qa.finance@project1.example"
     },
     {
       "pattern": "ABC Corp",
@@ -97,23 +97,23 @@
     },
     {
       "pattern": "US_Corp|US-GL|Ledger1|US_Entity|TestLegalEntity",
-      "replace": "PVT US01"
+      "replace": "US01"
     },
     {
       "pattern": "QA_Business_Unit",
-      "replace": "PVT US01 BU"
+      "replace": "US01 BU"
     },
     {
       "pattern": "TEST_DAS_01",
-      "replace": "PVT_DAS_01"
+      "replace": "P1_DAS_01"
     },
     {
       "pattern": "Company A",
-      "replace": "PVT US01"
+      "replace": "US01"
     },
     {
       "pattern": "Company B",
-      "replace": "PVT UK01"
+      "replace": "UK01"
     },
     {
       "pattern": "SF-HQ",
@@ -129,11 +129,11 @@
     },
     {
       "pattern": "test bank name",
-      "replace": "PVT Operating Account"
+      "replace": "Project 1 Operating Account"
     },
     {
       "pattern": "Test In-House Bank",
-      "replace": "PVT In-House Bank"
+      "replace": "Project 1 In-House Bank"
     },
     {
       "pattern": "(?i)\\b(?:3|three)[- \u2011]way match",

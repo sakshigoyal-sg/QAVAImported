@@ -236,12 +236,12 @@ function _fddSections() {
     ${_fddTable(['Version', 'Date', 'Change', 'Status'], [['0.1', '14 August 2026', 'First draft from the requirements workshops', 'Superseded'], ['1.0', '28 September 2026', 'Configuration decisions added; requirements baselined', 'Superseded'],
       ['1.1', '16 November 2026', 'Integrations, reports and open decisions added', 'Issued'], ['1.2', today, 'Regenerated from the selected sources; release 26D assessment and traceability added', 'Draft for review']], { chip: [3] })}
     <h4>Review and approval</h4>
-    ${_fddTable(['Role', 'Responsibility', 'Status'], [['Group Finance Director, PVT Bank', 'Approves scope and design positions', 'Pending'], ['Financial Controller, PVT Bank', 'Approves General Ledger, controls and period close design', 'Pending'],
-      ['Head of Accounts Payable, PVT Bank', 'Approves Payables, Payments and Expenses design', 'Pending'], ['Treasury Manager, PVT Bank', 'Approves Cash Management and bank connectivity design', 'Pending'],
-      ['IT Integration Lead, PVT Bank', 'Approves integrations and security design', 'Pending'], ['Implementation Lead, InfoBeans', 'Confirms the design is buildable and testable', 'Pending']], { chip: [2] })}`]);
+    ${_fddTable(['Role', 'Responsibility', 'Status'], [['Group Finance Director, Project 1', 'Approves scope and design positions', 'Pending'], ['Financial Controller, Project 1', 'Approves General Ledger, controls and period close design', 'Pending'],
+      ['Head of Accounts Payable, Project 1', 'Approves Payables, Payments and Expenses design', 'Pending'], ['Treasury Manager, Project 1', 'Approves Cash Management and bank connectivity design', 'Pending'],
+      ['IT Integration Lead, Project 1', 'Approves integrations and security design', 'Pending'], ['Implementation Lead, InfoBeans', 'Confirms the design is buildable and testable', 'Pending']], { chip: [2] })}`]);
 
   S.push(['summary', 'Executive summary', `
-    ${_fddP('PVT Bank is moving its Finance operations onto Oracle Fusion Cloud Financials for four business units (US01, DE01, UK01 and IN01), replacing the legacy payables, billing and fixed-asset systems. This document defines how each in-scope module will be configured and what it must do at go-live on ' + d.doc.go_live + '.')}
+    ${_fddP('Project 1 is moving its Finance operations onto Oracle Fusion Cloud Financials for four business units (US01, DE01, UK01 and IN01), replacing the legacy payables, billing and fixed-asset systems. This document defines how each in-scope module will be configured and what it must do at go-live on ' + d.doc.go_live + '.')}
     <div class="fdd2-tiles">${_fddTile('Requirements', st.requirements)}${_fddTile('Confirmed', confirmed)}${_fddTile('Open decisions', open)}${_fddTile('Integrations', d.integrations.length)}${_fddTile('Test cases', st.tests)}</div>
     <h4>Design positions</h4>
     ${_fddUl(['One corporate chart of accounts and one primary ledger per legal entity; group reporting in US dollars.', 'Two-way matching for goods and services in phase 1; three-way matching of services is an open decision.',

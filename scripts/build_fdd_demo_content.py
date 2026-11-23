@@ -19,7 +19,7 @@ from docx.table import Table
 from docx.text.paragraph import Paragraph
 
 ROOT = Path(__file__).resolve().parent.parent
-DOCX = ROOT / "data" / "project_documents" / "1528" / "PVT_Fusion_Financials_FDD_v1.1.docx"
+DOCX = ROOT / "data" / "project_documents" / "1528" / "Project1_Fusion_Financials_FDD_v1.1.docx"
 OUT = ROOT / "static" / "pages" / "fdd-demo-data.js"
 PROJECT = "1528"
 
@@ -87,7 +87,7 @@ def main():
         "doc": {
             "title": "Functional Design Document",
             "project": "Fusion Finance Transformation",
-            "client": "PVT Bank",
+            "client": "Project 1",
             "application": "Oracle Fusion Cloud Financials",
             "release": "Oracle 26D Quarterly Update",
             "environment": "UAT",

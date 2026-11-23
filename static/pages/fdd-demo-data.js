@@ -3,7 +3,7 @@ window.FDD_DEMO = {
  "doc": {
   "title": "Functional Design Document",
   "project": "Fusion Finance Transformation",
-  "client": "PVT Bank",
+  "client": "Project 1",
   "application": "Oracle Fusion Cloud Financials",
   "release": "Oracle 26D Quarterly Update",
   "environment": "UAT",
@@ -12,7 +12,7 @@ window.FDD_DEMO = {
  "control": [
   [
    "Document",
-   "PVT_Fusion_Financials_FDD_v1.1.docx"
+   "Project1_Fusion_Financials_FDD_v1.1.docx"
   ],
   [
    "Version",
@@ -32,7 +32,7 @@ window.FDD_DEMO = {
   ],
   [
    "Approved by",
-   "PVT Bank Group Finance"
+   "Project 1 Group Finance"
   ],
   [
    "Target environment",
@@ -44,12 +44,12 @@ window.FDD_DEMO = {
   ]
  ],
  "purpose": [
-  "This document records the functional design agreed between PVT Bank and the implementation team for the Oracle Fusion Cloud Financials transformation. It states what each in-scope module must do, the configuration decisions taken so far, the integrations and reports involved, and the decisions that are still open. Each requirement has an identifier that is used for traceability to test cases.",
+  "This document records the functional design agreed between Project 1 and the implementation team for the Oracle Fusion Cloud Financials transformation. It states what each in-scope module must do, the configuration decisions taken so far, the integrations and reports involved, and the decisions that are still open. Each requirement has an identifier that is used for traceability to test cases.",
   "In scope modules: Fixed Assets, General Ledger, Advanced Financial Controls, Payables, Payments, Cash Management, Expenses and Revenue Management.",
   "Out of scope: procurement, supply chain, order management, human capital management and payroll."
  ],
  "context": [
-  "PVT Bank operates four business units, each with its own legal entity and primary ledger. The units share one corporate chart of accounts and report to the group in US dollars."
+  "Project 1 operates four business units, each with its own legal entity and primary ledger. The units share one corporate chart of accounts and report to the group in US dollars."
  ],
  "bus": [
   [

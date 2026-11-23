@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "purpose": "Implementation profile for the Fusion Finance Transformation project (PVT Bank): which Fusion Financials areas are mapped, what already exists, and the known integrations, reports and extensions per area.",
+    "purpose": "Implementation profile for the Fusion Finance Transformation project (Project 1): which Fusion Financials areas are mapped, what already exists, and the known integrations, reports and extensions per area.",
     "extension_policy": "Project-scoped implementation profile built from the project's Financials scope and the 26D change register. Update an area when its configuration or process mapping changes."
   },
   "project_id": 1528,
