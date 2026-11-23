@@ -12146,15 +12146,23 @@ async function _pdLoadAttentionQueue(projectId) {
       }
     } catch (e) { /* rows keep the engine's own reason */ }
     const cycleOf = (r) => { try { return (JSON.parse(r.run_data_context || '{}').cycle) || ''; } catch (e) { return ''; } };
+    const shortCause = (f, info) => {
+      const n = String(f.notes || '').replace(/\s+/g, ' ').trim();
+      let m = n.match(/^(.*?),? so step (\d+) \((.*?)\)/i);
+      if (m) return `${m[1].replace(/ in the (\w+) environment$/i, ' in $1').replace(/\.$/, '')} (step ${m[2]})`;
+      m = n.match(/^At step (\d+) \((.*?)\) the result differs/i);
+      if (m) return `Step ${m[1]} result differs from expected: ${m[2]}`;
+      m = n.match(/^At step (\d+) \((.*?)\)/i);
+      if (m) return `Step ${m[1]}: ${m[2]}`;
+      const first = n.split(/(?<=\.)\s/)[0] || info.category;
+      return first.length > 110 ? first.slice(0, 107) + '…' : first;
+    };
     const detailFor = (i) => {
       const f = lastFail[i._tcId]; if (!f) return null;
       const info = _failureInfoFromRecord(f);
       const p = lastPass[i._tcId];
-      const when = [`Failed ${fmtDate(f.executed_at)}`, cycleOf(f)].filter(Boolean).join(' · ') +
-        (p && i.status === 'REGRESSED_EVIDENCE' ? ` · Last passed ${fmtDate(p.executed_at)}${cycleOf(p) ? ` (${cycleOf(p)})` : ''}` : '');
-      const msg = String(f.notes || '').replace(/\s+/g, ' ').trim();
-      return { pill: info.category, color: info.categoryColor, bg: info.categoryBg, when,
-        msg: msg.length > 260 ? msg.slice(0, 257) + '…' : msg, means: f.root_cause || '' };
+      return { pill: info.category, color: info.categoryColor, bg: info.categoryBg, cause: shortCause(f, info),
+        failed: fmtDate(f.executed_at), passed: p && i.status === 'REGRESSED_EVIDENCE' ? fmtDate(p.executed_at) : '' };
     };
 
     // Resolve each item to a readable label once, up front.
@@ -12202,25 +12210,20 @@ async function _pdLoadAttentionQueue(projectId) {
         const hidden = rows.length - shown.length;
         const badgeClass = pillClass[status] || 'pd-pill-neutral';
 
-        const rowHtml = shown.map(i => {
-          const reasonText = i.reason || '';
-          const meta = [i._tcId, i._module].filter(Boolean).join(' · ');
+        const COLS = 'display:grid;grid-template-columns:minmax(0,2.3fr) 170px minmax(0,2.4fr) 100px;gap:16px;align-items:center;';
+        const head = `<div style="${COLS}padding:6px 8px;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--ib-text-2);border-bottom:1px solid var(--border)"><span>Test</span><span>Problem</span><span>Cause</span><span>Last failed</span></div>`;
+        const rowHtml = head + shown.map(i => {
           const d = detailFor(i);
-          const body = d ? `
-              <div style="display:flex;gap:12px;align-items:flex-start;justify-content:space-between">
-                <div style="font-size:14px;font-weight:600;color:var(--ib-text);line-height:1.35">${escapeHtml(i._label)}</div>
-                <span style="flex-shrink:0;font-size:11.5px;font-weight:600;padding:3px 10px;border-radius:999px;white-space:nowrap;background:${d.bg};color:${d.color}">${escapeHtml(d.pill)}</span>
-              </div>
-              <div style="font-size:12px;color:var(--ib-text-2);margin-top:4px">${escapeHtml([meta, d.when].filter(Boolean).join('  ·  '))}</div>
-              ${d.msg ? `<div style="font-size:13px;color:var(--ib-text);margin-top:8px;line-height:1.5">${escapeHtml(d.msg)}</div>` : ''}
-              ${d.means ? `<div style="font-size:12.5px;color:var(--ib-text-2);margin-top:6px;line-height:1.5"><b style="color:var(--ib-text)">What it means:</b> ${escapeHtml(d.means)}</div>` : ''}` : `
-              <div style="font-size:14px;font-weight:600;color:var(--ib-text);line-height:1.35">${escapeHtml(i._label)}</div>
-              <div style="font-size:12px;color:var(--ib-text-2);margin-top:4px">${escapeHtml(meta)}${meta && reasonText ? '  ·  ' : ''}${escapeHtml(reasonText)}</div>`;
+          const sub = [i._tcId, i._module].filter(Boolean).join(' · ');
+          const badge = d ? `<span style="justify-self:start;font-size:11.5px;font-weight:600;padding:3px 10px;border-radius:999px;white-space:nowrap;background:${d.bg};color:${d.color}">${escapeHtml(d.pill)}</span>` : '<span></span>';
+          const cause = d ? d.cause : (i.reason || '');
           return `
-          <div class="pd-list-row" style="align-items:flex-start;padding:14px 8px">
-            <div class="pd-list-row-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
-            <div style="min-width:0;flex:1">${body}
-            </div>
+          <div style="${COLS}padding:12px 8px;border-bottom:1px solid var(--border)">
+            <div style="min-width:0"><div style="font-size:13.5px;font-weight:600;color:var(--ib-text);line-height:1.35">${escapeHtml(i._label)}</div>
+              <div style="font-size:11.5px;color:var(--ib-text-2);margin-top:2px">${escapeHtml(sub)}</div></div>
+            ${badge}
+            <div style="font-size:13px;color:var(--ib-text);line-height:1.4">${escapeHtml(cause)}</div>
+            <div style="font-size:12.5px;color:var(--ib-text)">${d ? escapeHtml(d.failed) : '—'}${d && d.passed ? `<div style="font-size:11px;color:var(--ib-text-2)">passed ${escapeHtml(d.passed)}</div>` : ''}</div>
           </div>`;
         }).join('');
 
