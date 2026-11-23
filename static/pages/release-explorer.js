@@ -136,8 +136,8 @@ async function rxInit() {
   if (rx.loaded && rx.rows.length) { if (rx.openId) return _rxShow('detail'); _rxShow('main'); return _rxRender(); }
   _rxShow('loading');
   try {
-    const _pid = (typeof _scopedAccount !== 'undefined' && _scopedAccount) ? (window._pdCurrentProjectId || window._iaAssuranceProjectId || window._automationProjectId || (typeof _scopedSingleProjectId === 'function' ? await _scopedSingleProjectId() : null)) : null;
-    const d = await _rxJson(`/api/release-explorer/${RX_RELEASE}${_pid ? `?project_id=${encodeURIComponent(_pid)}` : ''}`);
+    // Release-wide reference: always every change in the release (project-relevant views are Release Analysis and Feature Adoption).
+    const d = await _rxJson(`/api/release-explorer/${RX_RELEASE}`);
     rx.rows = d.rows; rx.rows.forEach(_rxNormalize); rx.loaded = true;
   } catch (e) {
     _rxEl('rx-view-error').innerHTML = `<div class="rx-state"><div class="rx-state-title">The release explorer could not be loaded</div><div class="rx-state-text">${_rxEsc(e.message)}</div><button class="btn btn-secondary" onclick="rxInit()">Try again</button></div>`;

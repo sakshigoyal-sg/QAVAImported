@@ -780,7 +780,10 @@ function _reorderNavForScopedAccount() {
   // Adoption, Configuration Review (the BU-vs-reference comparison, not the
   // single-workbook upload page), FDD, Automation, then Generate Tests and
   // Process Map trailing.
-  const DEMO2_ORDER = ['projects', 'impact', 'automation', 'fdd', 'video', 'copilot', 'platform-kg',
+  // Updated 2026-11-23: Dashboard, Release Intelligence, Feature Adoption, Automation,
+  // Configuration Review, Release Explorer, FDD; the rest trail in their previous order.
+  const DEMO2_ORDER = ['projects', 'impact', 'feature-adoption', 'automation', 'config-review', 'release-explorer',
+                        'fdd', 'video', 'copilot', 'platform-kg',
                         'config', 'testgen', 'test-mgmt', 'run-history', 'kb', 'platform-review'];
   const order = _isDemo2Account()
     ? DEMO2_ORDER
