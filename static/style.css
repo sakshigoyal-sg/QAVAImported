@@ -7698,3 +7698,8 @@ body.studio-fullwidth .qv-page-crumbs { display: none; }
 /* Analysis Detail: no title block, just Back above the summary box */
 .iad-backrow { margin: 0 0 12px; }
 .iad-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+#page-release-explorer .rx-tablewrap { overflow-x: auto; margin: 10px 0 16px; }
+#page-release-explorer .rx-table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+#page-release-explorer .rx-table th, #page-release-explorer .rx-table td { text-align: left; vertical-align: top; padding: 8px 12px; border: 1px solid var(--border); line-height: 1.45; }
+#page-release-explorer .rx-table th { background: var(--ib-cream-2, #f6f0e6); font-weight: 600; color: var(--ib-charcoal); }

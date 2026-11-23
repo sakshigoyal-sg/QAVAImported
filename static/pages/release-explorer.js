@@ -452,9 +452,38 @@ function rxBack() {
 
 function rxDetailTab(t) { rx.detailTab = t; _rxRenderDetail(); }
 
+// Oracle's tables reach us flattened onto one line ("| A | B | | --- | --- | | x | y |"). Rebuild them as real
+// tables; anything before or after the table stays as text.
+function _rxTable(text) {
+  if (!/\|\s*:?-{3,}:?\s*\|/.test(text)) return null;
+  const at = text.indexOf('|');
+  const before = text.slice(0, at).trim();
+  const cells = text.slice(at).split('|').map((x) => x.trim());
+  if (cells[0] === '') cells.shift();
+  // Text after the last pipe is not a cell: Oracle's own "+ point" notes follow some tables.
+  let after = '';
+  if (!/\|\s*$/.test(text) && cells.length) after = cells.pop();
+  const n = cells.filter((x) => /^:?-{3,}:?$/.test(x)).length;
+  if (n < 1 || cells.length < n * 2) return null;
+  let i = 0;
+  const row = () => { const r = cells.slice(i, i + n); i += n; if (cells[i] === '') i += 1; return r; };
+  const head = row();
+  const sep = row();
+  if (!sep.every((x) => /^:?-{3,}:?$/.test(x))) return null;
+  const body = [];
+  while (i < cells.length && cells.slice(i).some((x) => x !== '')) {
+    const r = row();
+    if (r.length < n) { body.push(r.concat(Array(n - r.length).fill(''))); break; }
+    body.push(r);
+  }
+  const html = '<div class="rx-tablewrap"><table class="rx-table"><thead><tr>' + head.map((c) => `<th>${_rxEsc(c)}</th>`).join('') +
+    '</tr></thead><tbody>' + body.map((r) => '<tr>' + r.map((c) => `<td>${_rxEsc(c)}</td>`).join('') + '</tr>').join('') + '</tbody></table></div>';
+  const notes = after.split(/(?:^|\s)\+\s/).map((x) => x.replace(/\s*\+\s*$/, '').trim()).filter(Boolean);
+  return (before ? `<p>${_rxEsc(before)}</p>` : '') + html + (notes.length ? `<ul>${notes.map((x) => `<li>${_rxEsc(x)}</li>`).join('')}</ul>` : '');
+}
 function _rxBlocks(list) {
   return list.map((b) => {
-    if (b[0] === 'p') return `<p>${_rxEsc(b[1])}</p>`;
+    if (b[0] === 'p') return _rxTable(b[1]) || `<p>${_rxEsc(b[1])}</p>`;
     if (b[0] === 'h') return `<h5>${_rxEsc(b[1])}</h5>`;
     if (b[0] === 'ol') return `<ol>${b[1].map((x) => `<li>${_rxEsc(x)}</li>`).join('')}</ol>`;
     if (b[0] === 'ul') return `<ul>${b[1].map((x) => `<li>${_rxEsc(x)}</li>`).join('')}</ul>`;
