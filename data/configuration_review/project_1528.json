@@ -5,8 +5,8 @@
       "project_name": "Fusion Finance Transformation",
       "instances": []
     },
-    "title": "SMBC Bank multi-entity Financials configuration baseline",
-    "extension_policy": "Project-scoped implementation data for project 1528. Country rules are simplified product rules, not a statement of every Oracle localization requirement. Add new items or business units here; the engine reads whatever this file contains. Covers the Financials and tax items for the four SMBC Bank business units."
+    "title": "PVT Bank multi-entity Financials configuration baseline",
+    "extension_policy": "Project-scoped implementation data for project 1528. Country rules are simplified product rules, not a statement of every Oracle localization requirement. Add new items or business units here; the engine reads whatever this file contains. Covers the Financials and tax items for the four PVT Bank business units."
   },
   "reference_bu": "US01",
   "business_units": [

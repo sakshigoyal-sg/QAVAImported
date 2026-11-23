@@ -22,8 +22,8 @@ def _rules(project_id) -> List[Tuple[re.Pattern, str]]:
     return _cache[key]
 
 
-_ENTITIES = {"US01": ("SMBC US01", "USD", "$"), "DE01": ("SMBC DE01", "EUR", "\u20ac"),
-             "UK01": ("SMBC UK01", "GBP", "\u00a3"), "IN01": ("SMBC IN01", "INR", "\u20b9")}
+_ENTITIES = {"US01": ("PVT US01", "USD", "$"), "DE01": ("PVT DE01", "EUR", "\u20ac"),
+             "UK01": ("PVT UK01", "GBP", "\u00a3"), "IN01": ("PVT IN01", "INR", "\u20b9")}
 
 
 def _variant(text: str, variant) -> str:
@@ -31,7 +31,7 @@ def _variant(text: str, variant) -> str:
     if not ent:
         return text
     ledger, ccy, sym = ent
-    text = text.replace("SMBC US01", ledger)
+    text = text.replace("PVT US01", ledger)
     ent_code = (variant or {}).get("entity")
     method = {"DE01": "SEPA credit transfer", "IN01": "NEFT", "UK01": "bank transfer"}.get(ent_code)
     if method:

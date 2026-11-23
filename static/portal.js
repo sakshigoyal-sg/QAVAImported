@@ -9934,8 +9934,8 @@ const _IA_PILL_NEUTRAL = 'pd-pill-neutral';
 // #ia-quickstart-workbook and is now hidden, since two copies of the same list
 // drift the moment one is edited.
 const _IA_WORKBOOKS = [
-  { id: 'fin', url: '/sample_data/smbc_fusion_financials_config_workbook.xlsx',
-    file: 'SMBC_Fusion_Financials_Config_Workbook.xlsx', name: 'SMBC Fusion Financials',
+  { id: 'fin', url: '/sample_data/pvtbank_fusion_financials_config_workbook.xlsx',
+    file: 'PVT_Fusion_Financials_Config_Workbook.xlsx', name: 'PVT Fusion Financials',
     meta: '5 sheets · 34 config items',
     desc: 'Fixed assets, general ledger, payables, payments, cash management, expenses, revenue and financial controls decisions' },
 ];
