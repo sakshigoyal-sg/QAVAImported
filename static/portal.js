@@ -11860,10 +11860,6 @@ async function _pdRenderHealthDashboard(projectId, ctx) {
       value: total ? `${ctx.passRate}%` : '—', pct: total ? ctx.passRate : null,
       sub: total ? `${ctx.passed} of ${executed} tests passing on their latest result` : 'No test cases in this project yet',
       onClick: GOTO_AUTOMATION }),
-    _pdKpiCard({ tone: 'blue', icon: I.bolt, label: 'Automation Coverage',
-      value: total ? `${ctx.automationCoveragePct}%` : '—', pct: total ? ctx.automationCoveragePct : null,
-      sub: total ? `${ctx.automated} of ${total} test cases automated (${total - ctx.automated} manual)` : 'No test cases yet',
-      onClick: GOTO_TESTMGMT }),
     _pdKpiCard({ tone: 'violet', icon: I.link, label: 'Integration Health',
       value: integration ? `${integration.passing}/${integration.total}` : '—', pct: intPct,
       sub: integration ? (integration.failing
@@ -11880,6 +11876,10 @@ async function _pdRenderHealthDashboard(projectId, ctx) {
         ? `Failing or regressed tests${window._pdAttentionTotal > ctx.openAttention ? ` · ${window._pdAttentionTotal} open items on Overview` : ''}`
         : (window._pdAttentionTotal > 0 ? `No failing tests · ${window._pdAttentionTotal} open items on Overview` : 'No open evidence gaps'),
       onClick: GOTO_OVERVIEW }),
+    _pdKpiCard({ tone: 'blue', icon: I.bolt, label: 'Automation Coverage',
+      value: total ? `${ctx.automationCoveragePct}%` : '—', pct: total ? ctx.automationCoveragePct : null,
+      sub: total ? `${ctx.automated} of ${total} test cases automated (${total - ctx.automated} manual)` : 'No test cases yet',
+      onClick: GOTO_TESTMGMT }),
   ].join('');
 
   // Two charts only — the KPI row above already carries Automation Coverage
@@ -12133,6 +12133,30 @@ async function _pdLoadAttentionQueue(projectId) {
     // generated here for UNKNOWN_REQUIRES_REVIEW rows; it was invented.)
     const tcMap = await _pdTcLookup_get(projectId);
 
+    // What actually happened to each failing test: the latest failed execution (cycle, date, the runner's own
+    // classification and message) and, for a regression, the last time it passed. Read from the project's
+    // execution records, never inferred.
+    const lastFail = {}, lastPass = {};
+    try {
+      const er = await _apiFetch(`/api/copilot/projects/${projectId}/executions?limit=5000`);
+      if (er.ok) for (const r of ((await er.json()).records || [])) {
+        const t = r.executed_at || 0;
+        if (r.result === 'fail' && (!lastFail[r.tc_id] || t > lastFail[r.tc_id].executed_at)) lastFail[r.tc_id] = r;
+        if (r.result === 'pass' && (!lastPass[r.tc_id] || t > lastPass[r.tc_id].executed_at)) lastPass[r.tc_id] = r;
+      }
+    } catch (e) { /* rows keep the engine's own reason */ }
+    const cycleOf = (r) => { try { return (JSON.parse(r.run_data_context || '{}').cycle) || ''; } catch (e) { return ''; } };
+    const detailFor = (i) => {
+      const f = lastFail[i._tcId]; if (!f) return '';
+      const info = _failureInfoFromRecord(f);
+      const where = [fmtDate(f.executed_at), cycleOf(f), f.run_environment].filter(Boolean).join(' · ');
+      const msg = String(f.notes || '').replace(/\s+/g, ' ').trim();
+      const p = lastPass[i._tcId];
+      return `<div style="font-size:11px;color:var(--ib-text-2);margin-top:3px"><b style="color:var(--ib-text)">${escapeHtml(info.category)}</b>${where ? ` · ${escapeHtml(where)}` : ''}${p && i.status === 'REGRESSED_EVIDENCE' ? ` · last passed ${escapeHtml(fmtDate(p.executed_at))}${cycleOf(p) ? ` (${escapeHtml(cycleOf(p))})` : ''}` : ''}</div>` +
+        (msg ? `<div style="font-size:11px;color:var(--ib-text-2);margin-top:2px;white-space:normal">${escapeHtml(msg.length > 190 ? msg.slice(0, 187) + '…' : msg)}</div>` : '') +
+        (f.root_cause ? `<div style="font-size:11px;color:var(--ib-text-2);margin-top:2px;white-space:normal">${escapeHtml(f.root_cause)}</div>` : '');
+    };
+
     // Resolve each item to a readable label once, up front.
     // Requirement rows carry a graph id, not a business id: look the
     // requirement id and module up so the row reads FIN-FA-003, not a uuid.
@@ -12187,6 +12211,7 @@ async function _pdLoadAttentionQueue(projectId) {
             <div style="min-width:0;flex:1">
               <div style="font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${escapeHtml(i._label)}</div>
               <div style="font-size:11px;color:var(--ib-text-2);margin-top:3px">${escapeHtml(meta)}${meta && reasonText ? ' — ' : ''}${escapeHtml(reasonText)}</div>
+              ${detailFor(i)}
             </div>
           </div>`;
         }).join('');
