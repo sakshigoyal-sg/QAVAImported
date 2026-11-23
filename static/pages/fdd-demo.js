@@ -33,7 +33,7 @@ const FDD2_STEPS = [
   { t: 'Assembling the document and the traceability matrix', w: 1.5, d: () => '16 sections · 37 requirements traced to 511 tests' },
 ];
 
-const fddDemo = { stage: 'start', sel: new Set(), timer: null, startedAt: 0, elapsedTimer: null, generated: null, tocObs: null };
+const fddDemo = { stage: 'start', sel: new Set(), src: null, fresh: false, timer: null, startedAt: 0, elapsedTimer: null, generated: null, tocObs: null };
 
 function fddDemoActive() { return typeof _isDemo2Account === 'function' && _isDemo2Account(); }
 function _fe(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
@@ -48,9 +48,32 @@ function fddDemoInit() {
   const sub = page.querySelector('.page-subtitle');
   if (sub) sub.textContent = 'Generate the Functional Design Document for this project from its uploaded transcripts and requirements.';
   if (fddDemo.stage === 'run') return;
-  if (!fddDemo.sel.size) [...FDD2_SOURCES.transcripts, ...FDD2_SOURCES.requirements, ...FDD2_SOURCES.other].forEach((s) => fddDemo.sel.add(s.id));
+  if (!fddDemo.src) _fddResetSources();
   _fddRender();
 }
+
+function _fddResetSources() {
+  fddDemo.src = JSON.parse(JSON.stringify(FDD2_SOURCES)); fddDemo.fresh = false; fddDemo.sel = new Set();
+  Object.values(fddDemo.src).forEach((l) => l.forEach((s) => fddDemo.sel.add(s.id)));
+}
+function fddRemoveSource(id) {
+  Object.values(fddDemo.src).forEach((l) => { const i = l.findIndex((s) => s.id === id); if (i > -1) l.splice(i, 1); });
+  fddDemo.sel.delete(id); _fddRender();
+}
+function fddStartFresh() { fddDemo.src = { transcripts: [], requirements: [], other: [] }; fddDemo.sel = new Set(); fddDemo.fresh = true; _fddRender(); }
+function fddRestoreSources() { _fddResetSources(); _fddRender(); }
+function _fddSize(b) { return b > 1048576 ? (b / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(b / 1024)) + ' KB'; }
+function _fddAdd(key, files) {
+  [...files].forEach((f, i) => {
+    const id = 'u' + Date.now() + '_' + i + '_' + Math.random().toString(36).slice(2, 6);
+    const ext = (f.name.split('.').pop() || '').toUpperCase();
+    fddDemo.src[key].push({ id, name: f.name, meta: `${ext} · ${_fddSize(f.size)} · added now`, added: true });
+    fddDemo.sel.add(id);
+  });
+  _fddRender();
+}
+function fddAddFiles(key, input) { if (input && input.files && input.files.length) _fddAdd(key, input.files); }
+function fddDropFiles(ev, key) { ev.preventDefault(); if (ev.dataTransfer && ev.dataTransfer.files.length) _fddAdd(key, ev.dataTransfer.files); }
 
 function _fddRender() {
   const root = document.getElementById('fdd2-root'); if (!root) return;
@@ -61,38 +84,44 @@ function _fddRender() {
 
 // ── start ─────────────────────────────────────────────────────────────────────
 
-function _fddGroup(title, hint, list, key) {
-  const all = list.every((s) => fddDemo.sel.has(s.id));
-  return `<section class="fdd2-group">
+function _fddGroup(title, hint, key, accept) {
+  const list = fddDemo.src[key];
+  const all = list.length && list.every((s) => fddDemo.sel.has(s.id));
+  return `<section class="fdd2-group" ondragover="event.preventDefault()" ondrop="fddDropFiles(event, ${jsArg(key)})">
     <div class="fdd2-group-h"><div><h3>${_fe(title)}</h3><p>${_fe(hint)}</p></div>
-      <button type="button" class="fdd2-link" onclick="fddToggleGroup(${jsArg(key)})">${all ? 'Clear all' : 'Select all'}</button></div>
-    ${list.map((s) => `<label class="fdd2-src${fddDemo.sel.has(s.id) ? ' on' : ''}">
+      <div class="fdd2-group-a">${list.length ? `<button type="button" class="fdd2-link" onclick="fddToggleGroup(${jsArg(key)})">${all ? 'Clear all' : 'Select all'}</button>` : ''}
+        <button type="button" class="fdd2-add" onclick="document.getElementById('fdd2-in-${key}').click()">+ Add files</button></div></div>
+    <input type="file" id="fdd2-in-${key}" multiple hidden accept="${accept}" onchange="fddAddFiles(${jsArg(key)}, this)">
+    ${list.length ? list.map((s) => `<label class="fdd2-src${fddDemo.sel.has(s.id) ? ' on' : ''}">
       <input type="checkbox" ${fddDemo.sel.has(s.id) ? 'checked' : ''} onchange="fddToggleSource(${jsArg(s.id)})">
-      <span class="fdd2-src-n">${_fe(s.name)}</span><span class="fdd2-src-m">${_fe(s.meta)}</span></label>`).join('')}
+      <span class="fdd2-src-n">${_fe(s.name)}${s.added ? ' <em class="fdd2-new">new</em>' : ''}</span><span class="fdd2-src-m">${_fe(s.meta)}</span>
+      <button type="button" class="fdd2-x" title="Remove" aria-label="Remove ${_fe(s.name)}" onclick="event.preventDefault();event.stopPropagation();fddRemoveSource(${jsArg(s.id)})">&times;</button></label>`).join('')
+      : `<div class="fdd2-empty" onclick="document.getElementById('fdd2-in-${key}').click()">Drop files here or click to add</div>`}
   </section>`;
 }
 function _fddCounts() {
-  const t = FDD2_SOURCES.transcripts.filter((s) => fddDemo.sel.has(s.id)).length;
-  const r = FDD2_SOURCES.requirements.filter((s) => fddDemo.sel.has(s.id)).length;
-  const o = FDD2_SOURCES.other.filter((s) => fddDemo.sel.has(s.id)).length;
+  const c = (k) => fddDemo.src[k].filter((s) => fddDemo.sel.has(s.id)).length;
+  const t = c('transcripts'), r = c('requirements'), o = c('other');
   return { t, r, o, docs: t + r + o, pages: t * 38 + r * 30 + o * 12 };
 }
 function _fddStartHtml() {
   const n = _fddCounts();
   return `<div class="fdd2-start">
     <div class="fdd2-start-main">
-      ${_fddGroup('Transcripts', 'Workshop and design-session recordings uploaded to this project.', FDD2_SOURCES.transcripts, 'transcripts')}
-      ${_fddGroup('Requirements', 'Requirement documents and registers uploaded to this project.', FDD2_SOURCES.requirements, 'requirements')}
-      ${_fddGroup('Configuration (optional)', 'Used to check the design against what is already set up.', FDD2_SOURCES.other, 'other')}
+      <div class="fdd2-top-row"><span>${fddDemo.fresh ? 'Starting fresh. Add the documents for this design.' : 'Documents already uploaded to this project. Remove any you do not want, or add more.'}</span>
+        ${fddDemo.fresh ? '<button type="button" class="fdd2-link" onclick="fddRestoreSources()">Restore project documents</button>' : '<button type="button" class="fdd2-link" onclick="fddStartFresh()">Start fresh</button>'}</div>
+      ${_fddGroup('Transcripts', 'Workshop and design-session recordings.', 'transcripts', '.vtt,.srt,.txt,.docx,.pdf,.mp3,.mp4,.m4a,.wav,.mov,.webm')}
+      ${_fddGroup('Requirements', 'Requirement documents, registers and inventories.', 'requirements', '.pdf,.docx,.doc,.xlsx,.xls,.csv,.txt,.md,.png,.jpg')}
+      ${_fddGroup('Configuration (optional)', 'Used to check the design against what is already set up.', 'other', '.xlsx,.xls,.csv,.docx,.pdf')}
     </div>
     <aside class="fdd2-start-side">
       <div class="fdd2-card">
         <div class="fdd2-eyebrow">Ready to generate</div>
         <h3>Functional Design Document</h3>
         <ul class="fdd2-sum">
-          <li><b>${n.t}</b> of ${FDD2_SOURCES.transcripts.length} transcripts</li>
-          <li><b>${n.r}</b> of ${FDD2_SOURCES.requirements.length} requirement documents</li>
-          <li><b>${n.o}</b> of ${FDD2_SOURCES.other.length} configuration workbook</li>
+          <li><b>${n.t}</b> of ${fddDemo.src.transcripts.length} transcripts</li>
+          <li><b>${n.r}</b> of ${fddDemo.src.requirements.length} requirement documents</li>
+          <li><b>${n.o}</b> of ${fddDemo.src.other.length} configuration documents</li>
         </ul>
         <p class="fdd2-note">Takes about ${FDD2_SECONDS} seconds. The document covers scope, design decisions, requirements by module, integrations, security, data migration, testing and open decisions.</p>
         <button type="button" class="btn-primary fdd2-go" ${n.t + n.r ? '' : 'disabled'} onclick="fddDemoGenerate()">Generate FDD</button>
@@ -103,7 +132,7 @@ function _fddStartHtml() {
 }
 function fddToggleSource(id) { fddDemo.sel.has(id) ? fddDemo.sel.delete(id) : fddDemo.sel.add(id); _fddRender(); }
 function fddToggleGroup(key) {
-  const list = FDD2_SOURCES[key], all = list.every((s) => fddDemo.sel.has(s.id));
+  const list = fddDemo.src[key], all = list.every((s) => fddDemo.sel.has(s.id));
   list.forEach((s) => (all ? fddDemo.sel.delete(s.id) : fddDemo.sel.add(s.id)));
   _fddRender();
 }
@@ -129,7 +158,7 @@ function _fddRunHtml() {
       <div class="fdd2-bar"><div id="fdd2-fill" style="width:0%"></div></div>
       <div class="fdd2-bar-r"><span id="fdd2-pct">0%</span><button type="button" class="fdd2-link" onclick="fddDemoCancel()">Cancel</button></div>
       <ol class="fdd2-steps">${FDD2_STEPS.map((s, i) => `<li id="fdd2-s${i}" class="pending"><span class="fdd2-dot"></span><div><div class="fdd2-st">${_fe(s.t)}</div><div class="fdd2-sd" id="fdd2-d${i}"></div></div></li>`).join('')}</ol>
-      <p class="fdd2-note">Using ${n.t} transcript${n.t === 1 ? '' : 's'}, ${n.r} requirement document${n.r === 1 ? '' : 's'}${n.o ? ' and the configuration workbook' : ''}.</p>
+      <p class="fdd2-note">Using ${n.t} transcript${n.t === 1 ? '' : 's'}, ${n.r} requirement document${n.r === 1 ? '' : 's'}${n.o ? ' and the configuration documents' : ''}.</p>
     </div></div>`;
 }
 function _fddTick() {
@@ -195,7 +224,7 @@ function _fddSections() {
   const d = window.FDD_DEMO, st = d.stats, today = _fddFmtDate(fddDemo.generated);
   const confirmed = d.requirements.filter((r) => /confirm/i.test(r.status)).length;
   const open = d.requirements.length - confirmed;
-  const sel = [...FDD2_SOURCES.transcripts, ...FDD2_SOURCES.requirements, ...FDD2_SOURCES.other].filter((s) => fddDemo.sel.has(s.id));
+  const sel = [...fddDemo.src.transcripts, ...fddDemo.src.requirements, ...fddDemo.src.other].filter((s) => fddDemo.sel.has(s.id));
   const S = [];
 
   S.push(['control', 'Document control', `
