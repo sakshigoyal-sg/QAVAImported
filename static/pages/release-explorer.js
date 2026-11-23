@@ -64,7 +64,17 @@ function _rxKeep(el, fn) { if (window.F2UI) F2UI.keepFocus(el, fn); else fn(); }
 // separate buckets and 7 changes fell out of the Overview's three scale tiles. This is the same
 // normalisation the public export applies.
 const RX_SCALE_FIX = { 'small scale': 'Small scale', 'large scale': 'Larger scale', 'larger scale': 'Larger scale' };
-function _rxNormalize(r) { const k = String(r.oi || '').toLowerCase(); if (RX_SCALE_FIX[k]) r.oi = RX_SCALE_FIX[k]; }
+// Changes Oracle's advisory pages list without a pillar arrive tagged to ERP, SCM and HCM at once, which put
+// Manufacturing under ERP. Give those the pillar their product area belongs to.
+const RX_EXT_PILLAR = {
+  'Inventory Management': ['SCM'], 'Advanced Inventory Management': ['SCM'], 'Manufacturing': ['SCM'], 'Maintenance': ['SCM'],
+  'Pricing': ['SCM'], 'Supply Chain Financial Orchestration': ['SCM'], 'E-Signatures and E-Records': ['SCM'],
+  'Planning, Scheduling, and Forecasting': ['ERP'], 'Resource Management': ['ERP'], 'Asset Acquisition, Maintenance, and Lease': ['ERP'],
+  'Common Procurement': ['ERP', 'SCM'],
+};
+function _rxNormalize(r) {
+  if (r.sh === 'ext' && r.p && r.p.length === 3 && RX_EXT_PILLAR[r.a]) r.p = RX_EXT_PILLAR[r.a].slice();
+  const k = String(r.oi || '').toLowerCase(); if (RX_SCALE_FIX[k]) r.oi = RX_SCALE_FIX[k]; }
 
 // ── data helpers ─────────────────────────────────────────────────────────────
 
@@ -297,6 +307,9 @@ function _rxFacetOpts(skip, keyFn, labelFn, selected, order) {
   const keys = order || Object.keys(c).sort((a, b) => c[b] - c[a]);
   return keys.filter((k) => c[k] || k === selected).map((k) => `<option value="${_rxEsc(k)}"${k === selected ? ' selected' : ''}>${_rxEsc(labelFn ? labelFn(k) : k)} (${c[k] || 0})</option>`).join('');
 }
+function _rxAlpha(skip, keyFn) {
+  return Object.keys(_rxCount(rx.rows.filter((r) => _rxMatch(r, skip)), keyFn)).sort((a, b) => a.localeCompare(b));
+}
 function _rxSel(label, key, opts) {
   return `<select aria-label="${_rxEsc(label)}" data-f2-key="facet-${_rxEsc(key)}" onchange="rxFacet(${jsArg(key)}, this.value)"><option value="">${_rxEsc(label)}</option>${opts}</select>`;
 }
@@ -307,14 +320,14 @@ function _rxRenderFacetBar() {
   const lensCount = (k) => rx.rows.filter((r) => _rxMatch(r, 'lens') && _rxLensHit(r, k)).length;
   const lensOpts = lensKeys.map((k) => `<option value="${k}"${f.lens === k ? ' selected' : ''}>${RX_LENS[k]} (${lensCount(k)})</option>`).join('');
   _rxKeep(el, () => { el.innerHTML = `<input type="search" id="rx-q" placeholder="Search changes" value="${_rxEsc(f.q)}" oninput="rxSearch(this.value)" aria-label="Search changes">` +
-    _rxSel('Any type', 'type', _rxFacetOpts('type', (r) => r.t, (k) => RX_TYPE[k] || k, f.type, Object.keys(RX_TYPE))) +
-    _rxSel('Any action', 'action', _rxFacetOpts('action', (r) => r.ca, (k) => RX_ACTION[k] || k, f.action, Object.keys(RX_ACTION))) +
-    _rxSel('Any testing priority', 'prio', _rxFacetOpts('prio', (r) => r.tp, (k) => RX_PRIO[k] || k, f.prio, ['high', 'medium', 'low', 'none', 'unrated'])) +
+    _rxSel('All types', 'type', _rxFacetOpts('type', (r) => r.t, (k) => RX_TYPE[k] || k, f.type, Object.keys(RX_TYPE))) +
+    _rxSel('All actions', 'action', _rxFacetOpts('action', (r) => r.ca, (k) => RX_ACTION[k] || k, f.action, Object.keys(RX_ACTION))) +
+    _rxSel('All priorities', 'prio', _rxFacetOpts('prio', (r) => r.tp, (k) => RX_PRIO[k] || k, f.prio, ['high', 'medium', 'low', 'none', 'unrated'])) +
     _rxSel('All lenses', 'lens', lensOpts) +
-    _rxSel('Any module', 'module', _rxFacetOpts('module', (r) => r.m, null, f.module)) +
-    _rxSel('Any product area', 'area', _rxFacetOpts('area', (r) => r.a, null, f.area)) +
-    _rxSel('Any enablement route', 'route', _rxFacetOpts('route', (r) => r.oe, (k) => (k === 'None' ? 'Switched on for you' : k), f.route)) +
-    _rxSel('Any Oracle impact scale', 'scale', _rxFacetOpts('scale', (r) => r.oi, null, f.scale)) +
+    _rxSel('All product areas', 'area', _rxFacetOpts('area', (r) => r.a, null, f.area, _rxAlpha('area', (r) => r.a))) +
+    _rxSel('All modules', 'module', _rxFacetOpts('module', (r) => r.m, null, f.module, _rxAlpha('module', (r) => r.m))) +
+    _rxSel('All enablement routes', 'route', _rxFacetOpts('route', (r) => r.oe, (k) => (k === 'None' ? 'Switched on for you' : k), f.route)) +
+    _rxSel('All impact scales', 'scale', _rxFacetOpts('scale', (r) => r.oi, null, f.scale)) +
     `<button type="button" class="rx-clear" onclick="rxClear()">Clear</button>` +
     `<button type="button" class="rx-clear" onclick="rxExportCsv()">Export CSV</button>`; });
 }
