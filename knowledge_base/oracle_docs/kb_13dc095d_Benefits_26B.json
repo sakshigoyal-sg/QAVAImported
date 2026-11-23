@@ -1,0 +1,34 @@
+{
+  "kb_id": "13dc095d-4dc5-4afe-b6c6-28636bb25ee2",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:40:05.523230+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:40:05.523230+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Benefits",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "facmb",
+    "guide_title": "Using Benefits",
+    "chapter_title": "How You Configure the My Dashboard Page",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/facmb/how-you-configure-the-my-dashboard-page.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "benefits",
+    "chapter",
+    "facmb",
+    "hcm",
+    "oracle_docs"
+  ],
+  "content": "Oracle HCM \u2014 Benefits: Using Benefits. Chapter: How You Configure the My Dashboard Page. Sections: . The My Dashboard page, out of the box, displays all the counts except the People with Closed Events count. You can choose to hide or show these counts. For example, if your company doesn't deal with court orders, you can choose to hide that count. You can even change the sequence in which the counts appear. If you have the required access permissions, you\nconfigure the My Dashboard page from the Setup and Maintenance work\narea, using the Manage Common Lookups task. Open the ORA_BEN_RESP_SUMMARY look up type. Each activity count that you see on the My Dashboard\npage appears as a lookup code. Here's what you can configure: Configuration aspect How to configure Display or hide an activity and its count Select or deselect the Enabled check box. For example, if your organization doesn't use the billing\nfeature, you might want to deselect the Enabled check box for the\nPeople with unpaid bills row. If you deselect the Enabled check box for all the counts, the entire section won't appear on\nMy Dashboard. Only the search box appears. Determine the top 4 activity counts The first 4 activity counts, starting with the display\nsequence number 1, are the counts that appear on the My Dashboard\npage. Other activity counts appear, but only when you click the Show more link. Reword the activity Enter a new name in the Meaning field. Change the display sequence of activity counts Enter a new sequence number in the Display Sequence field for the lookup code.\nAdjust the sequence numbers in the rest of the lookup codes as required. Note: The People with closed life events count doesn't\nappear by default. You can, however, choose to display it. You might\nsee a decrease in performance because of the typically large counts\nassociated with this activity. If you want your users to use only the Search and\nnot the counts, you can hide the dashboard section completely by using\nthe functionality in the HCM Experience Design Studio.",
+  "chapter_title": "How You Configure the My Dashboard Page",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/facmb/how-you-configure-the-my-dashboard-page.html",
+  "guide_title": "Using Benefits",
+  "product": "Benefits",
+  "pillar": "HCM"
+}

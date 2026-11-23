@@ -1,0 +1,34 @@
+{
+  "kb_id": "509afd4f-36b7-4c58-bc43-8e2c185abe0f",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:56:31.035857+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:56:31.035857+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Supply Chain Collaboration",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "faucc",
+    "guide_title": "Using Supply Chain Collaboration",
+    "chapter_title": "Overview of B2B Messages",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faucc/overview-of-b2b-messages.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faucc",
+    "oracle_docs",
+    "scm",
+    "supply chain collaboration"
+  ],
+  "content": "Oracle SCM \u2014 Supply Chain Collaboration: Using Supply Chain Collaboration. Chapter: Overview of B2B Messages. Sections: . Business to Business (B2B) messages exchange information among trading partners about key transactions in the supply collaboration and order-to-cash. Oracle Supply Chain Collaboration uses Oracle Collaboration Messaging Framework to better manage B2B communications with large numbers of suppliers. For a supplier to exchange B2B messages, you must first enable the business processes in Collaboration Messaging and then using these steps you can configure the B2B messaging set up for a supplier site: In the Supply Chain Collaboration work area, select Manage Supply Collaboration Network from the task menu. Search for and select a supplier site. From the Actions menu click Edit Collaboration Configuration . The Edit Supplier Collaboration Configuration page is displayed, with the supplier information displayed at the top of the page and the Trading Partner Assignment and Document Setup tabs. You use the Trading Partner Assignment tab to set up the trading partners that your supplier will exchange B2B messages with and the Document Setup tab to define the documents exchanged with each trading partner. For more information about setting supplier up for B2B messaging, see Oracle Fusion Configuring and Managing B2B Messaging guide. Using the Supply Chain Collaboration work area, the\ncollaboration planner can: View a count of the failed and\nundelivered messages. View details of the failed and\nundelivered messages. Contact the B2B administrator to\ninvestigate the failed and undelivered messages and reprocess them.",
+  "chapter_title": "Overview of B2B Messages",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faucc/overview-of-b2b-messages.html",
+  "guide_title": "Using Supply Chain Collaboration",
+  "product": "Supply Chain Collaboration",
+  "pillar": "SCM"
+}

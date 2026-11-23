@@ -1,0 +1,34 @@
+{
+  "kb_id": "38f177d4-39ae-4d0b-93d1-7ee06e8e7317",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:41:21.393410+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:41:21.393410+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Payroll",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "oapay",
+    "guide_title": "Using Global Payroll for Employees",
+    "chapter_title": "Choose Delivery Options for Your Payslip and Year-End Documents",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/oapay/choose-delivery-options-for-your-payslip-and-year-end-documents.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "hcm",
+    "oapay",
+    "oracle_docs",
+    "payroll"
+  ],
+  "content": "Oracle HCM \u2014 Payroll: Using Global Payroll for Employees. Chapter: Choose Delivery Options for Your Payslip and Year-End Documents. Sections: . You can set you own document print preferences\nusing the Document Delivery action. Select Me at the top of your home page. Scroll down to Document Delivery Preferences , and select\nthe edit (pencil) icon for the item you want to update. Make your choices as needed. This type Is used for this W_2 Employee Forms W-2, W-2GU, and W-2PR W_2c Employee Forms W-2c, W-2cGU, and W-2cPR Payslip Shows the detail for payroll payments received 1095-C Shows the details for ACA Form 1095-C If you select the Online delivery method, and grant online delivery consent, you can view\nyour forms online. If you don't grant consent, the forms are generated\nand stored in Document Records, but you won't be able to view them. Online documents are easy to access and help reduce\nwaste and the cost of printing.",
+  "chapter_title": "Choose Delivery Options for Your Payslip and Year-End Documents",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/oapay/choose-delivery-options-for-your-payslip-and-year-end-documents.html",
+  "guide_title": "Using Global Payroll for Employees",
+  "product": "Payroll",
+  "pillar": "HCM"
+}

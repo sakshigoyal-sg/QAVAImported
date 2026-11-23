@@ -1,0 +1,35 @@
+{
+  "kb_id": "fb6aede0-4eed-4a81-aa07-dc82b7c2bfd2",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T23:01:16.393612+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T23:01:16.393612+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Project Execution",
+    "oracle_release": "26B",
+    "pillar": "Projects",
+    "guide_code": "oapex",
+    "guide_title": "Implementing Project Execution Management",
+    "chapter_title": "Import Project Enterprise Resources",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/oapex/import-project-enterprise-resources.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "import project enterprise resources execution\nreport",
+    "oapex",
+    "oracle_docs",
+    "project execution",
+    "projects"
+  ],
+  "content": "Oracle Projects \u2014 Project Execution: Implementing Project Execution Management. Chapter: Import Project Enterprise Resources. Sections: Import Project Enterprise Resources Execution\nReport. The Import Project Enterprise Resources process\ncreates resources based on data from third-party applications that\nyou load into the Project Enterprise Resource Interface table (PJT_PRJ_ENT_RES_INTERFACE). The Import Project Enterprise Resources process: Validates and creates project enterprise labor or expense resources in Project Management based on the data that you load into the interface table Creates user accounts for labor\nresources Assigns default project roles to\nlabor resources Reports process exceptions for\ninvalid resources in an output report To import resources: Prepare data for loading and importing\nby using the Project Enterprise Resources Import Template or Project\nEnterprise Expense Resources Import Template macro-enabled Excel workbooks. Click Generate CSV File in the templates to create worksheets\nto load to the interface table. Optionally bypass\nthe Excel templates and manually create CSV files. From the Scheduled Processes page,\nrun the Load Interface File for Import process followed by the Import\nProject Enterprise Resources process. For more information about file-based data import,\nsee the File Based Data Import for Oracle Project Portfolio Management\nCloud guide. Import Project Enterprise Resources Execution\nReport The Import Project Enterprise Resources Execution\nReport summarizes the number of successful transactions and errors\nencountered when you imported the resources. If the report has error\nmessages, then: Review the error message details\nfor each resource and fix the issues. Load the data that you fixed in\nthe CSV file into the interface table again. Resubmit the Import Project Enterprise\nResources process.",
+  "chapter_title": "Import Project Enterprise Resources",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/oapex/import-project-enterprise-resources.html",
+  "guide_title": "Implementing Project Execution Management",
+  "product": "Project Execution",
+  "pillar": "Projects"
+}

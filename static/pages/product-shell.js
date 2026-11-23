@@ -339,6 +339,7 @@ let _productCommandReturnFocus = null;
 
 function productShellPageChanged(page) {
   const meta = PRODUCT_PAGE_META[page] || ["Workspace", page || "Portal"];
+  if (page === "platform-kg" && typeof _scopedAccount !== "undefined" && _scopedAccount) meta[1] = "Process Map";
   document.title = `${meta[1]} · QAVA`;
   if (window.F2UI) {
     if (window.F2UI._last && window.F2UI._last !== page) window.F2UI.pageLeft(window.F2UI._last);
@@ -399,10 +400,12 @@ async function productShellInit(user) {
     // account (see pdInit) — its own "+ New Project" button disappears with
     // that page's chrome, so this topbar switcher is now the one place every
     // account (1 project or many) can start a second project.
-    const newProjectOption = document.createElement("option");
-    newProjectOption.value = "__new__";
-    newProjectOption.textContent = "+ New project…";
-    select.appendChild(newProjectOption);
+    if (typeof _scopedAccount === "undefined" || !_scopedAccount) {
+      const newProjectOption = document.createElement("option");
+      newProjectOption.value = "__new__";
+      newProjectOption.textContent = "+ New project…";
+      select.appendChild(newProjectOption);
+    }
     select.dataset.loaded = "1";
     // Shares the one project-list cache with portal.js's pdInit/pdOpenDetail
     // so a page reached before pdInit runs (e.g. clicking a nav item first)

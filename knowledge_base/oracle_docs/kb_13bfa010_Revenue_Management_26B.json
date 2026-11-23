@@ -1,0 +1,37 @@
+{
+  "kb_id": "13bfa010-c9aa-4446-9715-a740ed09f551",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:33:00.160504+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:33:00.160504+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Revenue Management",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "fafrm",
+    "guide_title": "Using Revenue Management",
+    "chapter_title": "Overview of Revenue Management",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fafrm/overview-of-revenue-management.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "accounting",
+    "chapter",
+    "fafrm",
+    "financials",
+    "manage contracts",
+    "manage standalone selling prices",
+    "oracle_docs",
+    "revenue management"
+  ],
+  "content": "Oracle Financials \u2014 Revenue Management: Using Revenue Management. Chapter: Overview of Revenue Management. Sections: Manage Contracts, Manage Standalone Selling Prices, Accounting, Import Data into Revenue Management. Oracle Revenue Management is a centralized, automated revenue management product that enables you to address the ASC 606 and IFRS 15 accounting standard Revenue from Contracts with Customers. The accounting standard provides a core principle for recognizing revenue: Recognize revenue to depict the transfer of goods or services to customers in an amount that reflects the consideration to which the entity expects to be entitled in exchange for those goods or services. Revenue Management automates revenue processing tasks, thus minimizing manual interventions, allowing organizations to comply efficiently and consistently with the ASC 606 and IFRS 15 core principles: Identify the contracts with the customer Identify the separate performance obligations Determine the transaction price Allocate the transaction price Recognize revenue when a performance obligation is satisfied. Manage Contracts You can easily ensure compliance with the ASC 606 and IFRS 15 accounting standards using the Revenue Management centralized repository that stores imported and processed sales data. Revenue Management analyzes the data and uses user-defined rules to automatically group the data into performance obligations and customer contracts. After the contracts and performance obligations are identified, Revenue Management performs the following ASC 606 and IFRS 15 explicit steps: Determines the transaction price for each accounting contract. Allocates the relative percentage of the total transaction price to the total for the standalone selling prices in the contract. Applies the allocation percentage across the performance obligations in an accounting contract. Recognizes revenue when each performance obligation is satisfied either at a point in time or over time, based on satisfaction events or revenue satisfaction plans. Manage Standalone Selling Prices Revenue Management automatically calculates observed standalone selling prices based on: Imported standalone sales pool. Pricing dimensions you defined You verify the suggested values and decide whether to establish them as standalone selling prices for any specific period. You can also manually upload standalone selling prices or estimated selling prices using an integrated workbook. You can pass standalone selling prices on the individual transactions or for new product offerings by assigning the standalone selling price using the residual method. Accounting Revenue Management is fully integrated with the Oracle Subledger Accounting rules engine. In Subledger Accounting, Revenue Management uses business events to trigger when to create the corresponding accounting events. The following types of business events trigger the creation of accounting events: Initial performance events: Initial performance events are events when either party acts and can be either a billing event or a satisfaction event. Billing events: Billing events reduce the contract asset balance and track the discount allocation at performance obligation",
+  "chapter_title": "Overview of Revenue Management",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fafrm/overview-of-revenue-management.html",
+  "guide_title": "Using Revenue Management",
+  "product": "Revenue Management",
+  "pillar": "Financials"
+}

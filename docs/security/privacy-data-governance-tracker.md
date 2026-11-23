@@ -247,10 +247,31 @@ Count by severity (28 rows): High 5 (002, 003, 004, 016, 017). Medium 13 (001, 0
   - CLI: `scripts/apply_retention.py` (dry run unless `--execute`; `--erase-lead`; `--print-migration-sql`/`--print-rollback-sql`). It never applies the migration. `apply_trigger_migration(approved=True)` exists for tests and for an approved run.
 - Dependencies: PRIV-015 (periods), PRIV-028 (fresh DBs), hand-off to add `data/retention_archives/` to `.gitignore`.
 - Owner: Engineering + Shailesh (approval)
-- Status: Tested (mechanism). Migration not applied.
-- Test / validation evidence: `tests/test_data_retention.py` (20 tests): original triggers block the purge; migration requires approval; migrated triggers still block ad-hoc DELETE and UPDATE; re-running init_db keeps the guarded triggers; the authorisations table is append-only; lead retention after migration; audit purge refused without a key; audit archive encrypted (no plaintext on disk, 0600), decrypts to exactly the purged rows; the contiguous-range stop; erasure dry-run, blocked, then works after migration and never re-stores the email; rollback restores the unconditional triggers; CLI dry run. `pytest tests/test_data_retention.py` → 20 passed. Read-only dry run on the real DB: all policies `not_configured`, nothing deleted.
-- Remaining limitations: archive key custody and the archive storage location (off-host, WORM) are Ops decisions. A DB user with write access could still insert an authorisation row, but that leaves a permanent trace (the authorisations table is append-only) and needs the same access as dropping the trigger. SQLite only (the module refuses if SYSTEM, GOVERNANCE or JOBS is moved to another backend).
-- Approval needed: **Apply trigger migration to data/portal.db.** Action: back up `data/portal.db`, then `sqlite3 data/portal.db < <(.venv/bin/python3 scripts/apply_retention.py --print-migration-sql)` (or `apply_trigger_migration(path, approved=True)`). Impact: audit_log and event_leads become deletable only through authorised retention or erasure. No rows are deleted by the migration itself. Rollback: `--print-rollback-sql` restores the original unconditional triggers. Deleted rows are recovered only from audit archives or DB backups. Approval: Shailesh, and Legal for the audit retention period.
+- Status: **Migration applied, 2026-11-23** (Shailesh approved). audit_log's own period (1 year) also
+  approved; event_leads' period is still open (PRIV-015).
+- **2026-11-23:** `data/portal.db` backed up to `data/manual_backups/` (gitignored), then
+  `core.data_retention.apply_trigger_migration(approved=True)` run against it. Verified directly: the
+  live `trg_audit_log_no_delete` trigger body now reads the conditional `WHEN NOT EXISTS (...
+  retention_authorizations ...)` form, and an ad-hoc `DELETE FROM audit_log` still raises
+  `IntegrityError` as before — only an authorized, archived retention run can remove a row.
+  `data/.gitignore` updated for `data/.retention_archive_key`, `data/retention_archives/` and
+  `data/manual_backups/` (closes this row's own gitignore hand-off). A Fernet archive key was
+  generated at `data/.retention_archive_key` (0600) so a real purge can actually run when one becomes
+  due. `RETENTION_AUDIT_LOG_DAYS=365` set in `.env`; a dry run against the real DB reports
+  `eligible_rows: 0` (every row is under a year old) — nothing was purged, and nothing needed to be.
+  event_leads has no approved period yet and its migration-enabled deletability is otherwise
+  unchanged (still needs PRIV-015's period before anything there is purgeable either).
+- Test / validation evidence: `tests/test_data_retention.py` (27 passed, unaffected by the real-DB
+  migration — tests use isolated temp DBs). Live verification on `data/portal.db` as described above.
+- Remaining limitations: archive key custody and the archive storage location (off-host, WORM) are
+  still open Ops decisions (same open question as OPS-031's backup passphrase — for now, only on this
+  local machine). A DB user with write access could still insert an authorisation row, but that
+  leaves a permanent trace (the authorisations table is append-only) and needs the same access as
+  dropping the trigger. SQLite only (the module refuses if SYSTEM, GOVERNANCE or JOBS is moved to
+  another backend). No automated purge schedule — a person runs `scripts/apply_retention.py` when
+  something is actually due.
+- Approval needed: none further for audit_log. event_leads' period is still Legal/Shailesh's call
+  (PRIV-015).
 
 ### PRIV-014 — Telemetry, webhook, ingestion and lockout tables grow forever
 - Workstream: B   - Severity: Medium — unbounded growth (a reliability and storage risk), and two of the tables hold personal data (`login_lockouts` keeps every failed-login email, `telemetry_events` keeps user_id plus error text).

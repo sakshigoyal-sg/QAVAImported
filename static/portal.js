@@ -693,14 +693,14 @@ function _applyFeatureScope(user) {
 }
 
 // Demo2 end-to-end journey — scoped to demo2@infobeans.com only (see
-// _isDemo2Account above). Sets 26C as the Config Review release default and
+// _isDemo2Account above). Sets 26D as the Config Review release default and
 // reveals the 2-workbook sample picker. Every other account, including
 // demo1, is unaffected — neither piece is reachable without this check.
 function _applyDemo2JourneyDefaults() {
   const releaseSelect = document.getElementById('cr-oracle-release');
-  if (releaseSelect) releaseSelect.value = '26C';
+  if (releaseSelect) releaseSelect.value = '26D';
   const iaReleaseSelect = document.getElementById('ia-oracle-release');
-  if (iaReleaseSelect) iaReleaseSelect.value = '26C';
+  if (iaReleaseSelect) iaReleaseSelect.value = '26D';
   const picker = document.getElementById('cr-sample-workbook-picker');
   if (picker) picker.classList.remove('hidden');
 }
@@ -756,6 +756,14 @@ function _applyScopedDemoRestrictions() {
   hide('vc-model-card');
   hide('ng-model-card');
 
+  // Single-project client accounts work from the project's own execution history;
+  // Automation Studio is not part of their view, so none of its entry points show.
+  document.querySelectorAll('[data-studio-link]').forEach(el => el.classList.add('hidden'));
+  const autoSub = document.getElementById('automation-page-subtitle');
+  if (autoSub) autoSub.textContent = 'What is covered, what ran, and what changed between releases, before release sign-off.';
+
+  const kgTitle = document.getElementById('kg-page-title');
+  if (kgTitle) kgTitle.textContent = 'Process Map';
   _applyScopedNavLabels();
   _reorderNavForScopedAccount();
 }
@@ -1209,7 +1217,8 @@ function _renderPageCrumbs(page) {
   if (!mount) return;
   const parent = _PAGE_NAV_PARENT[page];
   const parentNav = parent ? document.querySelector(`.nav-item[data-page="${parent}"]`) : null;
-  if (!parent || !window.QavaUI || !QavaUI.renderBreadcrumb || !_pageLabel(page) || !_pageLabel(parent)) { mount.innerHTML = ''; return; }
+  // impact-detail has no title block (its summary box says it all), so no breadcrumb either; Back returns the user
+  if (page === 'impact-detail' || !parent || !window.QavaUI || !QavaUI.renderBreadcrumb || !_pageLabel(page) || !_pageLabel(parent)) { mount.innerHTML = ''; return; }
   // Gate, don't hide: a parent this account cannot open is shown but inert.
   const gated = !parentNav || parentNav.classList.contains('hidden');
   mount.innerHTML = QavaUI.renderBreadcrumb([
@@ -1536,13 +1545,25 @@ function _pdCapFirst(str) {
 // ("2026-10-03"), an ISO datetime, an epoch-seconds number (execution_runs/
 // jobs timestamps), or a Date. Returns '' for falsy input so callers keep
 // their own fallback ternaries (e.g. `fmtDate(x) || 'Not set'`).
-function fmtDate(value) {
-  if (!value) return '';
+const _FMT_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+function _fmtToDate(value) {
   const d = typeof value === 'number' ? new Date(value * 1000)
           : /^\d{4}-\d{2}-\d{2}$/.test(value) ? new Date(value + 'T00:00:00')
           : new Date(value);
+  return d;
+}
+function fmtDate(value) {
+  if (!value) return '';
+  const d = _fmtToDate(value);
   if (isNaN(d.getTime())) return String(value);
-  return d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+  return `${String(d.getDate()).padStart(2, '0')} ${_FMT_MONTHS[d.getMonth()]} ${d.getFullYear()}`;
+}
+// Date and time in the same house style: "21 Nov 2026, 15:54".
+function fmtDateTime(value) {
+  if (!value) return '';
+  const d = _fmtToDate(value);
+  if (isNaN(d.getTime())) return String(value);
+  return `${fmtDate(value)}, ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
 }
 
 // Packet 1E — Impact Analysis Detail page entry-point state. A module-level
@@ -3548,7 +3569,7 @@ async function loadHistory() {
       const statusText  = isComplete ? 'Complete' : isNoCases ? '0 Cases' : isFailed ? 'Failed'
         : `${_pdCapFirst(job.status)}${job.progress ? ` · ${Math.round(job.progress)}%` : ''}`; // running: stage + real progress
 
-      const created = new Date(job.created_at * 1000).toLocaleString();
+      const created = fmtDateTime(job.created_at);
       const elapsed = formatElapsed(job.elapsed_seconds || 0);
 
       let statsHtml = '';
@@ -3890,11 +3911,11 @@ function _tcRenderRunHistory(summary) {
   const lastLabel = s.last_result
     ? `<span class="pd-pill ${tone[s.last_result] || 'pd-pill-neutral'}">${escapeHtml(s.last_result)}</span>`
     : '<span class="pd-pill pd-pill-neutral">Never run</span>';
-  const lastWhen = s.last_executed ? new Date(s.last_executed * 1000).toLocaleString() : '\u2014';
+  const lastWhen = s.last_executed ? fmtDateTime(s.last_executed) : '\u2014';
   // Oldest \u2192 newest, so the strip reads left-to-right like a timeline.
   const dots = (s.recent || []).map(r =>
     `<span class="tc-run-dot tc-run-${escapeHtml(r.result || 'unknown')}" title="${escapeHtml(
-      (r.result || '') + ' \u00b7 ' + (r.executed_at ? new Date(r.executed_at * 1000).toLocaleString() : '')
+      (r.result || '') + ' \u00b7 ' + (r.executed_at ? fmtDateTime(r.executed_at) : '')
     )}"></span>`).join('');
 
   strip.innerHTML =
@@ -3905,21 +3926,20 @@ function _tcRenderRunHistory(summary) {
     (dots ? `<div class="tc-run-cell tc-run-cell-wide"><span class="tc-run-k">Last ${(s.recent || []).length} runs</span><span class="tc-run-dots">${dots}</span></div>` : '');
 
   if (!recent.length) {
-    tbody.innerHTML = '<tr><td colspan="8" style="padding:8px;color:var(--ib-text-2)">No executions recorded for this test case yet.</td></tr>';
+    tbody.innerHTML = '<tr><td colspan="7" style="padding:8px;color:var(--ib-text-2)">No executions recorded for this test case yet.</td></tr>';
     return;
   }
   tbody.innerHTML = recent.map(r => {
-    const date = r.executed_at ? new Date(r.executed_at * 1000).toLocaleString() : '\u2014';
+    const date = r.executed_at ? fmtDateTime(r.executed_at) : '\u2014';
     const evidence = r.run_id
       ? `<a href="#" onclick="execRunDetail(${jsArg(r.run_id)});return false">View</a>`
       : '\u2014';
     return `<tr>
       <td>${escapeHtml(date)}</td>
-      <td>\u2014</td>
-      <td>${escapeHtml(r.environment || '\u2014')}</td>
+      <td>${escapeHtml(r.test_cycle || '\u2014')}${r.environment ? `<br><small style="color:var(--ib-text-2)">${escapeHtml(r.environment)}</small>` : ''}</td>
       <td><span class="pd-pill pd-pill-neutral">${escapeHtml(r.source === 'automated' ? 'Automated' : 'Manual')}</span></td>
       <td><span class="pd-pill ${tone[r.result] || 'pd-pill-neutral'}">${escapeHtml(r.result || '\u2014')}</span></td>
-      <td>\u2014</td>
+      <td>${r.duration_s == null ? '\u2014' : (r.duration_s >= 60 ? Math.floor(r.duration_s / 60) + 'm ' + String(Math.round(r.duration_s % 60)).padStart(2, '0') + 's' : Math.round(r.duration_s) + 's')}</td>
       <td>${escapeHtml(r.executed_by_name || '\u2014')}</td>
       <td>${evidence}</td>
     </tr>`;
@@ -3931,25 +3951,24 @@ async function _tcLoadExecutionHistory(tcId) {
   const tbody = document.getElementById('tc-exec-history-tbody');
   if (!section || !tbody || !window._tcProjectId) return;
   section.classList.remove('hidden');
-  tbody.innerHTML = `<tr><td colspan="8">${QavaUI.loadingState('Loading…')}</td></tr>`;
+  tbody.innerHTML = `<tr><td colspan="7">${QavaUI.loadingState('Loading…')}</td></tr>`;
   try {
     const res = await _apiFetch(`/api/copilot/projects/${window._tcProjectId}/executions?job_id=${encodeURIComponent(_tcJobId)}&tc_id=${encodeURIComponent(tcId)}`);
     if (!res.ok) throw new Error(`Failed to load execution history (${res.status})`);
     const data = await res.json();
     const records = data.records || [];
     if (!records.length) {
-      tbody.innerHTML = '<tr><td colspan="8" style="padding:8px;color:var(--ib-text-2)">No executions recorded for this test case yet.</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="7" style="padding:8px;color:var(--ib-text-2)">No executions recorded for this test case yet.</td></tr>';
       return;
     }
     const resultPill = { pass: 'pd-pill-pass', fail: 'pd-pill-fail', blocked: 'pd-pill-blocked' };
     tbody.innerHTML = records.map(r => {
-      const date = r.executed_at ? new Date(r.executed_at * 1000).toLocaleString() : '—';
+      const date = r.executed_at ? fmtDateTime(r.executed_at) : '—';
       const source = r.source === 'automated' ? 'Automated' : 'Manual';
       const env = r.run_environment || '—';
       const evidence = r.run_id ? `<a href="#" onclick="execRunDetail(${jsArg(r.run_id)});return false">View</a>` : '—';
       return `<tr>
         <td>${escapeHtml(date)}</td>
-        <td>—</td>
         <td>${escapeHtml(env)}</td>
         <td><span class="pd-pill pd-pill-neutral">${escapeHtml(source)}</span></td>
         <td><span class="pd-pill ${resultPill[r.result] || 'pd-pill-neutral'}">${escapeHtml(r.result)}</span></td>
@@ -3959,7 +3978,7 @@ async function _tcLoadExecutionHistory(tcId) {
       </tr>`;
     }).join('');
   } catch (e) {
-    tbody.innerHTML = `<tr><td colspan="8">${QavaUI.errorState(e, { title: 'Could not load the execution history', retry: () => _tcLoadExecutionHistory(tcId) })}</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="7">${QavaUI.errorState(e, { title: 'Could not load the execution history', retry: () => _tcLoadExecutionHistory(tcId) })}</td></tr>`;
   }
 }
 
@@ -4364,12 +4383,28 @@ async function kbLoad() {
     const statsData = await statsRes.json();
     kbAllEntries = entriesData.entries || [];
     kbEnsureProjectSelect();   // SEC-082 upload project selector
+    if (_scopedAccount) await _kbScopeFacetsToProject();
     kbRenderStats(statsData, kbAllEntries);
     kbApplyFilters();
   } catch (e) {
     // KB load failure is non-fatal — silently ignore to avoid leaking error details
   }
   kbReviewLoad();  // refresh pending-approval badge alongside entries
+}
+
+// A single-project account's module filter lists only the modules its project implements,
+// and an empty knowledge base reads as a traceability pointer rather than a prompt to generate.
+async function _kbScopeFacetsToProject() {
+  try {
+    const pid = await _scopedSingleProjectId();
+    if (!pid) return;
+    const map = await _pdTcLookup_get(pid);
+    const modules = [...new Set(Object.values(map).map(r => r.module).filter(Boolean))].sort();
+    const sel = document.getElementById('kb-filter-module');
+    if (sel && modules.length) sel.innerHTML = '<option value="">All Modules</option>' + modules.map(m => `<option>${escapeHtml(m)}</option>`).join('');
+    const empty = document.getElementById('kb-empty');
+    if (empty) empty.innerHTML = '<div style="font-weight:600;font-size:18px;margin-bottom:8px">Project knowledge is traced in the Process Map</div><div style="color:#625e5c;font-size:14px">Each test case links to the knowledge-base source it was built from. Open the Process Map to follow that traceability by module.</div>';
+  } catch (e) { /* facets stay as they were */ }
 }
 
 // ── Release-over-Release Diff ────────────────────────────────────────────────
@@ -5913,9 +5948,9 @@ function _crShowResults(data, elapsedSecs) {
 
     const releaseTag = impact.oracle_release || data.oracle_release || '26B';
     let html = `<div style="font-weight:700;font-size:13px;color:${riskColor};margin-bottom:10px">
-      ${riskEmoji} Overall Impact Risk: ${risk} &nbsp;·&nbsp;
+      ${riskEmoji} Configuration Risk: ${risk} &nbsp;·&nbsp;
       Release <span style="background:#1e3c78;color:#fff;border-radius:4px;padding:1px 6px;font-size:11px">${escapeHtml(releaseTag)}</span> &nbsp;·&nbsp;
-      ${impact.impacted_items_count||0} config items mapped &nbsp;·&nbsp;
+      ${impact.impacted_items_count||0} configuration items affected &nbsp;·&nbsp;
       ${impact.high_risk_count||0} high-priority areas
       ${rn ? ' &nbsp;·&nbsp; <span style="color:#0ea5e9">📋 Release notes applied</span>' : ''}
     </div>`;
@@ -6219,9 +6254,9 @@ function crReset() {
   document.getElementById('cr-btn-note').textContent = 'Upload a config workbook to begin';
   const badge = document.getElementById('cr-score-badge');
   if (badge) badge.style.display = 'none';
-  // Demo2 defaults to 26C (see _applyDemo2JourneyDefaults) — every other
+  // Demo2 defaults to 26D (see _applyDemo2JourneyDefaults) — every other
   // account keeps the existing 26B default.
-  document.getElementById('cr-oracle-release').value = _isDemo2Account() ? '26C' : '26B';
+  document.getElementById('cr-oracle-release').value = _isDemo2Account() ? '26D' : '26B';
   document.getElementById('cr-release-notes').value = '';
   document.getElementById('cr-gen-tests').checked = true;
   // Reset download bar
@@ -7358,7 +7393,7 @@ function _cpShowWelcome() {
       <div class="copilot-starter-prompts">
         <button class="copilot-starter" onclick="copilotSendStarter('How do I navigate to Payables in Redwood UI?')">How do I navigate to Payables in Redwood UI?</button>
         <button class="copilot-starter" onclick="copilotSendStarter('What are the steps to close a GL period?')">What are the steps to close a GL period?</button>
-        <button class="copilot-starter" onclick="copilotSendStarter('Best practices for Oracle HCM implementation?')">Best practices for Oracle HCM implementation?</button>
+        <button class="copilot-starter" onclick="copilotSendStarter('How do we enforce segregation of duties between invoice entry and approval?')">How do we enforce segregation of duties between invoice entry and approval?</button>
         <button class="copilot-starter" onclick="copilotSendStarter('How to configure payment terms in AP?')">How to configure payment terms in AP?</button>
       </div>
     </div>`;
@@ -7510,7 +7545,7 @@ function _cpAppendUserMsg(text) {
     <div class="cp-msg-body">
       <div class="cp-msg-bubble">${_cpEsc(text).replace(/\n/g, '<br>')}</div>
     </div>
-    <div class="cp-msg-avatar">U</div>`;
+    <div class="cp-msg-avatar">You</div>`;
   container.appendChild(div);
   container.scrollTop = container.scrollHeight;
 }
@@ -7575,7 +7610,7 @@ function _cpAppendAssistantMsg(text, sources, messageId, meta, suggestions) {
     : '';
 
   div.innerHTML = `
-    <div class="cp-msg-avatar" title="BeanBot">BB</div>
+    <div class="cp-msg-avatar" title="QAVA">QAVA</div>
     <div class="cp-msg-body">
       <div class="cp-msg-bubble">${_cpRenderMarkdown(text)}</div>
       ${srcChips}
@@ -7626,7 +7661,7 @@ function _cpShowTyping() {
   div.className = 'cp-msg assistant';
   div.id = id;
   div.innerHTML = `
-    <div class="cp-msg-avatar" title="BeanBot">BB</div>
+    <div class="cp-msg-avatar" title="QAVA">QAVA</div>
     <div class="cp-msg-body"><div class="cp-typing"><span></span><span></span><span></span></div></div>`;
   container.appendChild(div);
   container.scrollTop = container.scrollHeight;
@@ -7916,7 +7951,7 @@ function _tcAppendUserMsg(text) {
     <div class="cp-msg-body">
       <div class="cp-msg-bubble">${_cpEsc(text).replace(/\n/g, '<br>')}</div>
     </div>
-    <div class="cp-msg-avatar">U</div>`;
+    <div class="cp-msg-avatar">You</div>`;
   container.appendChild(div);
   container.scrollTop = container.scrollHeight;
 }
@@ -7938,7 +7973,7 @@ function _tcAppendAssistantMsg(text, payload, messageId) {
   }
 
   div.innerHTML = `
-    <div class="cp-msg-avatar" title="BeanBot">BB</div>
+    <div class="cp-msg-avatar" title="QAVA">QAVA</div>
     <div class="cp-msg-body">
       <div class="cp-msg-bubble">${_cpRenderMarkdown(text)}</div>
       ${extra}
@@ -7996,7 +8031,7 @@ function _tcShowTyping() {
   div.className = 'cp-msg assistant';
   div.id = id;
   div.innerHTML = `
-    <div class="cp-msg-avatar" title="BeanBot">BB</div>
+    <div class="cp-msg-avatar" title="QAVA">QAVA</div>
     <div class="cp-msg-body"><div class="cp-typing"><span></span><span></span><span></span></div></div>`;
   container.appendChild(div);
   container.scrollTop = container.scrollHeight;
@@ -8130,7 +8165,7 @@ async function copilotAdminLoadLogs() {
         <td>${r.redwood_items ?? '—'}</td>
         <td>${r.errors > 0 ? `<span class="cp-badge-fail">${r.errors}</span>` : (r.errors ?? '—')}</td>
         <td>${r.duration_seconds ? Math.round(r.duration_seconds) + 's' : '—'}</td>
-        <td>${r.started_at ? new Date(r.started_at * 1000).toLocaleString() : '—'}</td>
+        <td>${r.started_at ? fmtDateTime(r.started_at) : '—'}</td>
       </tr>`).join('')}</tbody>
     </table>`;
   } catch (e) {
@@ -8570,7 +8605,7 @@ async function _buildRealAutomationData(projectId) {
     project: project.name || '—',
     environment: pres.environment || 'UAT',
     current_release: pres.release || '—',
-    last_execution: lastRun ? `${fmtDate(lastRun.executed_at)}, ${new Date(lastRun.executed_at * 1000).toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'})}` : 'No runs yet',
+    last_execution: lastRun ? fmtDateTime(lastRun.executed_at) : 'No runs yet',
     health: 'No runs yet', // set below from the LATEST run (all-time failures never clear)
   };
   const kpis = {
@@ -8622,17 +8657,18 @@ async function _buildRealAutomationData(projectId) {
       run_id: (suiteRunId || String(latest.run_id || latest.id)).slice(0, 8),
       release: latest.run_release || pres.release || '—',
       environment: latest.run_environment || pres.environment || 'UAT',
+      cycle: (() => { try { return (JSON.parse(latest.run_data_context || '{}') || {}).cycle || ''; } catch (e) { return ''; } })(),
       scope: suiteNameByRunId[suiteRunId] || (tests === 1 ? 'Single Test Execution' : scopeForRun(tests)),
       tests, passed, failed, blocked,
       pass_rate_pct: tests ? Math.round((passed / tests) * 100) : 0,
-      status: failed > 0 ? 'Failed' : blocked > 0 ? 'Blocked' : 'Completed',
+      status: failed > 0 ? ((tests && Math.round((passed / tests) * 100) >= 90) ? 'Passed with failures' : 'Failed') : blocked > 0 ? 'Blocked' : 'Completed',
       date: fmtDate(latest.executed_at),
       // Raw epoch seconds — sorting must never re-parse a toLocaleString()
       // output (locale-ambiguous MM/DD vs DD/MM formatting silently breaks
       // chronological order; that's what put the oldest baseline run first).
       _start_epoch: startEpoch,
-      start_time: new Date(startEpoch * 1000).toLocaleString(),
-      end_time: new Date(Math.max(...recs.map(r => r.executed_at)) * 1000).toLocaleString(),
+      start_time: fmtDateTime(startEpoch),
+      end_time: fmtDateTime(Math.max(...recs.map(r => r.executed_at))),
       notes: tests === 1 ? (latest.notes || '') : `${tests} test cases executed as part of this run.`,
       _records: recs,
     };
@@ -8951,7 +8987,7 @@ function _automationRenderSuitesList() {
   suites.forEach(s => { _automationSuitesById[s.id] = s; });
   const el = document.getElementById('automation-suites-list');
   if (!suites.length) {
-    el.innerHTML = '<div style="color:var(--ib-text-2);font-size:13px">No automation suites yet. Build and run suites in <a href="#" onclick="automationOpenStudio(\'suites\');return false">Automation Studio</a>, or create a regression suite from an Impact Analysis result.</div>';
+    el.innerHTML = '<div style="color:var(--ib-text-2);font-size:13px">' + (_scopedAccount ? 'No automation suites yet. Create a regression suite from an Impact Analysis result.' : 'No automation suites yet. Build and run suites in <a href="#" onclick="automationOpenStudio(\'suites\');return false">Automation Studio</a>, or create a regression suite from an Impact Analysis result.') + '</div>';
     return;
   }
   const groups = new Map();
@@ -9062,12 +9098,22 @@ function _automationRenderInspectorOverview() {
       ${row('Scope', s.scope_label || '—')}
       ${row('Test count', s.test_count)}
       ${row('Last result', lastResult)}
-      ${row('Last run', s.last_run ? new Date(s.last_run * 1000).toLocaleString() : '—')}
+      ${row('Last run', s.last_run ? fmtDateTime(s.last_run) : '—')}
       ${row('Created', fmtDate(s.created_at) || '—')}
     </div>
     <div style="margin-top:14px">${_automationEvidenceBadge(s.execution_evidence)}</div>`;
 }
 
+const _ainspTests = { q: '', module: '', page: 1, per: 25 };
+function _stepFieldName(t) {
+  const m = /^([^:/]{2,40}):\s+\S/.exec(String(t || ''));
+  return m ? m[1].trim() : String(t || '');
+}
+function ainspTestsFilter(kind, value) {
+  if (kind === 'q') _ainspTests.q = value; else if (kind === 'module') _ainspTests.module = value; else if (kind === 'page') { _ainspTests.page = value; _automationRenderInspectorTests(); return; }
+  _ainspTests.page = 1;
+  _automationRenderInspectorTests();
+}
 function _automationRenderInspectorTests() {
   const el = document.getElementById('automation-inspector-panel-tests');
   const members = _automationInspectorData?.members || [];
@@ -9076,15 +9122,32 @@ function _automationRenderInspectorTests() {
     el.innerHTML = '<div class="assurance-inspector-empty">This suite has no approved test definitions.</div>';
     return;
   }
+  const modules = [...new Set(members.map(m => m.module).filter(Boolean))].sort();
+  const q = _ainspTests.q.trim().toLowerCase();
+  const filtered = members.filter(m => (!_ainspTests.module || m.module === _ainspTests.module)
+    && (!q || `${m.tc_id} ${m.name || ''} ${m.module || ''}`.toLowerCase().includes(q)));
+  const pages = Math.max(1, Math.ceil(filtered.length / _ainspTests.per));
+  if (_ainspTests.page > pages) _ainspTests.page = pages;
+  const slice = filtered.slice((_ainspTests.page - 1) * _ainspTests.per, _ainspTests.page * _ainspTests.per);
+  const pager = pages > 1 ? `<div style="display:flex;gap:10px;align-items:center;justify-content:flex-end;margin-top:10px;font-size:12px">
+      <button class="btn-outline" ${_ainspTests.page <= 1 ? 'disabled' : ''} onclick="ainspTestsFilter('page', ${_ainspTests.page - 1})">Previous</button>
+      <span>Page ${_ainspTests.page} of ${pages}</span>
+      <button class="btn-outline" ${_ainspTests.page >= pages ? 'disabled' : ''} onclick="ainspTestsFilter('page', ${_ainspTests.page + 1})">Next</button></div>` : '';
   el.innerHTML = `
-    <p style="font-size:12.5px;color:var(--ib-text-2);margin:0 0 8px">Click a test to see its real recorded steps and test data.</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px">
+      <input type="search" class="field-input" style="flex:1;min-width:160px" placeholder="Search tests" value="${escapeHtml(_ainspTests.q)}" oninput="ainspTestsFilter('q', this.value)">
+      <select class="field-input" style="max-width:220px" onchange="ainspTestsFilter('module', this.value)">
+        <option value="">All modules</option>${modules.map(m => `<option value="${escapeHtml(m)}" ${m === _ainspTests.module ? 'selected' : ''}>${escapeHtml(m)}</option>`).join('')}
+      </select>
+    </div>
+    <p style="font-size:12.5px;color:var(--ib-text-2);margin:0 0 8px">${filtered.length} of ${members.length} tests. Click a test to see its recorded steps and test data.</p>
     <div class="assurance-inspector-fields">
-      ${members.map(m => `
+      ${slice.map(m => `
         <div class="assurance-inspector-field" style="cursor:pointer" onclick="automationTestCaseDetailOpen(${m.id})" title="View steps and test data">
-          <span>${escapeHtml(m.tc_id)} <span style="color:var(--ib-text-2)">v${escapeHtml(String(m.version))}</span></span>
+          <span><b>${escapeHtml(m.name || m.tc_id)}</b><br><small style="color:var(--ib-text-2)">${escapeHtml(m.tc_id)}${m.module ? ' &middot; ' + escapeHtml(m.module) : ''} &middot; v${escapeHtml(String(m.version))}</small></span>
           <strong>${escapeHtml(m.environment_binding || '—')}</strong>
-        </div>`).join('')}
-    </div>`;
+        </div>`).join('') || '<div class="assurance-inspector-empty">No tests match.</div>'}
+    </div>${pager}`;
 }
 
 // Automation suite Tests tab -> one test's full detail (real recorded steps +
@@ -9108,7 +9171,8 @@ async function automationTestCaseDetailOpen(definitionId) {
     // it never required one; execution never used it) — the Object column
     // just shows the element name alone for those, no locator line/badge.
     const hasLocatorData = steps.some(s => s.locator);
-    const elementsMapped = steps.filter(s => s.target).length;
+    const objectOf = (s) => s.locator ? s.locator : _stepFieldName(s.target || '');
+    const elementsMapped = steps.filter(s => objectOf(s)).length;
     const dataBindings = steps.filter(s => s.value).length;
 
     // Mirrors fusion_test_studio/static/recorder-review.css's own recorded-
@@ -9119,8 +9183,8 @@ async function automationTestCaseDetailOpen(definitionId) {
       ? steps.map(s => `
         <div class="tc-recorder-row">
           <span class="tc-recorder-step-no">${escapeHtml(String(s.step_no ?? ''))}</span>
-          <span><b>${escapeHtml(s.business_description || s.action || '')}</b><small>${escapeHtml([s.business_description ? s.action : '', s.target].filter(Boolean).join(' · '))}</small></span>
-          <span class="tc-recorder-locator">${s.locator ? escapeHtml(s.locator) : (s.target ? '—' : '')}</span>
+          <span><b>${escapeHtml(s.business_description || s.action || '')}</b><small>${escapeHtml([s.business_description ? s.action : '', _stepFieldName(s.target)].filter(Boolean).join(' · '))}</small></span>
+          <span class="tc-recorder-locator">${escapeHtml(objectOf(s)) || '—'}</span>
           <span class="tc-recorder-value">${escapeHtml(String(s.value || '')) || '—'}</span>
           <span class="tc-recorder-expected">${escapeHtml(s.expected || '')}</span>
         </div>`).join('')
@@ -9135,7 +9199,7 @@ async function automationTestCaseDetailOpen(definitionId) {
       </div>
       <div class="tc-recorder-steps">
         <div class="tc-recorder-head">
-          <span>#</span><span>Business step</span><span>Object${hasLocatorData ? ` / Locator <span class="tc-recorder-demo-badge">DEMO</span>` : ''}</span><span>Test data</span><span>Expected result</span>
+          <span>#</span><span>Business step</span><span>Object${hasLocatorData ? ' / Locator' : ''}</span><span>Test data</span><span>Expected result</span>
         </div>
         ${rows}
       </div>`;
@@ -9159,7 +9223,7 @@ function _automationRenderInspectorHistory() {
   }
   const rows = [...t.points].reverse().map(p => `
     <tr>
-      <td>${new Date(p.started_at * 1000).toLocaleString()}</td>
+      <td>${fmtDateTime(p.started_at)}</td>
       <td>${p.passed}</td><td>${p.failed}</td><td>${p.blocked}</td><td>${p.total}</td>
       <td>${p.pass_rate === null ? '—' : Math.round(p.pass_rate * 100) + '%'}</td>
     </tr>`).join('');
@@ -9178,6 +9242,12 @@ function _automationRenderInspectorActions() {
   // created through the earlier pipeline and is not in the Studio, so its run
   // control stays, clearly labelled, until those suites are migrated or retired
   // (navigation roadmap Stage C: nothing is removed before a replacement exists).
+  if (_scopedAccount) {
+    el.innerHTML = `
+      <p style="font-size:13px;color:var(--ib-text-2);margin:0 0 14px">Run this suite against the project's UAT environment. Results are added to the execution history on this page.</p>
+      <button class="btn-primary" onclick="automationInspectorClose();_automationRunSuiteReal(${jsArg(s.id)})">Run suite</button>`;
+    return;
+  }
   el.innerHTML = `
     <button class="btn-primary" onclick="automationInspectorClose();automationOpenStudio('suites')">Open test suites in Automation Studio</button>
     <p style="font-size:13px;color:var(--ib-text-2);margin:10px 0 14px">New suites are created, scheduled and run in Automation Studio, and their runs appear in its Execution Centre.</p>
@@ -9232,7 +9302,9 @@ function _automationRenderInspectorEvidence() {
     return;
   }
   const chips = Object.entries(d.distribution).map(([state, count]) => {
-    const [label, color, bg] = _EVIDENCE_STATE_LABELS[state] || [state, '#3a3842', '#f6f0e6'];
+    const [label, color, bg] = (state === 'MOCK_SIMULATION' && _scopedAccount)
+      ? ['Automated run', '#166534', '#dcfce7']
+      : (_EVIDENCE_STATE_LABELS[state] || [state, '#3a3842', '#f6f0e6']);
     return `<span class="assurance-evidence-chip" style="color:${color};background:${bg}">${count} &middot; ${escapeHtml(label)}</span>`;
   }).join('');
   el.innerHTML = `
@@ -9265,7 +9337,7 @@ function _automationRenderInspectorTrend() {
   }
   const bars = t.points.map(p => {
     const pct = p.pass_rate === null ? 0 : Math.round(p.pass_rate * 100);
-    return `<div class="assurance-trend-bar${pct === 0 ? ' is-zero' : ''}" style="height:${Math.max(pct, 4)}%" title="${new Date(p.started_at * 1000).toLocaleString()}: ${pct}% pass (${p.passed}/${p.total})"></div>`;
+    return `<div class="assurance-trend-bar${pct === 0 ? ' is-zero' : ''}" style="height:${Math.max(pct, 4)}%" title="${fmtDateTime(p.started_at)}: ${pct}% pass (${p.passed}/${p.total})"></div>`;
   }).join('');
   el.innerHTML = `
     <p style="font-size:12.5px;color:var(--ib-text-2);margin:0 0 4px">Pass percentage across this suite's last ${t.points.length} runs, oldest to newest. Hover a bar for details.</p>
@@ -9338,6 +9410,7 @@ function _automationApplyRunInProgressState() {
 
 function _automationStatusBadgeClass(status) {
   const s = (status || '').toLowerCase();
+  if (s === 'passed with failures') return 'warn';
   if (s === 'completed' || s === 'passed' || s === 'pass') return 'pass';
   if (s === 'failed' || s === 'fail') return 'fail';
   return 'not-exec';
@@ -9561,10 +9634,8 @@ function _automationRenderRuns() {
     const running = r.status === 'Running';
     return `
     <tr style="cursor:pointer" onclick="automationRunDetailOpen(${jsArg(r.run_id)})">
-      <td>${_esc(r.run_id)}</td>
+      <td><b>${_esc(r.cycle || r.scope || 'Full Regression Suite')}</b><br><small style="color:var(--ib-text-2)">${_esc(r.run_id)} &middot; ${_esc(r.environment)}</small></td>
       <td>${_esc(r.release)}</td>
-      <td>${_esc(r.environment)}</td>
-      <td>${_esc(r.scope || 'Full Regression Suite')}</td>
       <td>${running ? '—' : r.tests.toLocaleString()}</td>
       <td>${running ? '—' : `<span class="status-badge pass">${r.passed.toLocaleString()}</span>`}</td>
       <td>${running ? '—' : (r.failed > 0 ? `<span class="status-badge fail">${r.failed.toLocaleString()}</span>` : r.failed)}</td>
@@ -9582,6 +9653,66 @@ function _automationRenderRuns() {
 // button, no overlay) instead of a popup, and shows every test-case result
 // unconditionally rather than only when there's more than one record.
 let _ardCurrentRunId = null;
+
+const _ardState = { run: null, failOnly: false, page: 1, per: 50, q: '' };
+function _ardFmtDuration(sec) {
+  if (sec == null || !isFinite(sec) || sec < 0) return '\u2014';
+  return sec >= 60 ? `${Math.floor(sec / 60)}m ${String(Math.round(sec % 60)).padStart(2, '0')}s` : `${Math.round(sec)}s`;
+}
+function ardSet(kind, value) {
+  if (kind === 'failOnly') { _ardState.failOnly = !!value; _ardState.page = 1; }
+  else if (kind === 'q') { _ardState.q = value; _ardState.page = 1; }
+  else if (kind === 'page') _ardState.page = value;
+  _ardRenderRecords();
+}
+function _ardRenderRecords() {
+  const run = _ardState.run;
+  const recordsEl = document.getElementById('ard-page-records');
+  if (!run || !recordsEl) return;
+  const all = (run._records || []).slice().sort((a, b) => _ardKey(a.tc_id).localeCompare(_ardKey(b.tc_id)));
+  const q = _ardState.q.trim().toLowerCase();
+  const rows = all.filter(r => (!_ardState.failOnly || r.result === 'fail') && (!q || `${r.tc_id} ${r.tc_name}`.toLowerCase().includes(q)));
+  if (!all.length) {
+    recordsEl.innerHTML = '<div style="padding:16px;color:var(--ib-text-2);font-size:13px;">No individual test-case records are available for this run.</div>';
+    return;
+  }
+  const pages = Math.max(1, Math.ceil(rows.length / _ardState.per));
+  if (_ardState.page > pages) _ardState.page = pages;
+  const slice = rows.slice((_ardState.page - 1) * _ardState.per, _ardState.page * _ardState.per);
+  const fails = all.filter(r => r.result === 'fail').length;
+  const pager = pages > 1 ? `<div style="display:flex;gap:10px;align-items:center;justify-content:flex-end;padding:10px;font-size:12px">
+      <button class="btn-outline" ${_ardState.page <= 1 ? 'disabled' : ''} onclick="ardSet('page', ${_ardState.page - 1})">Previous</button>
+      <span>Page ${_ardState.page} of ${pages}</span>
+      <button class="btn-outline" ${_ardState.page >= pages ? 'disabled' : ''} onclick="ardSet('page', ${_ardState.page + 1})">Next</button></div>` : '';
+  recordsEl.innerHTML = `
+    <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:10px;border-bottom:1px solid var(--border-soft)">
+      <input type="search" class="field-input" style="min-width:200px" placeholder="Search tests" value="${escapeHtml(_ardState.q)}" oninput="ardSet('q', this.value)">
+      <label style="font-size:12.5px;display:flex;gap:6px;align-items:center"><input type="checkbox" ${_ardState.failOnly ? 'checked' : ''} onchange="ardSet('failOnly', this.checked)"> Failures only (${fails})</label>
+      <span style="font-size:12px;color:var(--ib-text-2)">${rows.length} of ${all.length} tests</span>
+    </div>
+    <table class="tc-steps-table" style="width:100%">
+      <thead><tr><th>Test Case</th><th>Name</th><th>Result</th><th>Failure reason</th><th>Duration</th><th>Evidence</th></tr></thead>
+      <tbody>
+        ${slice.map(r => {
+          const f = r.result === 'fail' ? _failureInfoFromRecord(r) : null;
+          const dur = (r.run_completed_at && r.run_started_at) ? r.run_completed_at - r.run_started_at : null;
+          return `
+        <tr class="${r.result === 'fail' ? 'tc-step-failed' : r.result === 'pass' ? 'tc-step-passed' : ''}">
+          <td>${_esc(r.tc_id || '\u2014')}</td>
+          <td>${_esc(r.tc_name || '\u2014')}</td>
+          <td><span class="status-badge ${_automationStatusBadgeClass(r.result === 'pass' ? 'passed' : r.result === 'fail' ? 'failed' : 'blocked')}">${_esc((r.result || '\u2014').toUpperCase())}</span></td>
+          <td style="max-width:420px">${f ? `<b>${_esc(f.category)}</b><br><small>${_esc(f.reasonText)}</small>` : ''}</td>
+          <td>${_ardFmtDuration(dur)}</td>
+          <td>${r.run_id ? `<a href="#" onclick="execRunDetail(${jsArg(r.run_id)});return false">View</a>` : '\u2014'}</td>
+        </tr>`; }).join('') || '<tr><td colspan="6" style="padding:12px;color:var(--ib-text-2)">No tests match.</td></tr>'}
+      </tbody>
+    </table>${pager}`;
+}
+// Sort ids like GL-0012-UK01 by prefix, number, suffix.
+function _ardKey(id) {
+  const m = /^([A-Za-z]+)-(\d+)(.*)$/.exec(id || '');
+  return m ? `${m[1]}-${m[2].padStart(6, '0')}${m[3]}` : String(id || '');
+}
 
 function automationRunDetailOpen(runId) {
   _ardCurrentRunId = runId;
@@ -9609,9 +9740,9 @@ function automationRunDetailOpen(runId) {
   notfoundEl.classList.add('hidden');
   bodyEl.classList.remove('hidden');
 
-  titleEl.textContent = run.run_id;
+  titleEl.textContent = run.cycle || run.run_id;
   subtitleEl.innerHTML =
-    `${_esc(run.release)} &middot; ${_esc(run.environment)} &middot; ${_esc(run.scope || 'Full Regression Suite')} &middot; ${_esc(run.date)} &middot; <span class="status-badge ${_automationStatusBadgeClass(run.status)}">${_esc(run.status)}</span>`;
+    `${run.cycle ? _esc(run.run_id) + ' &middot; ' : ''}${_esc(run.release)} &middot; ${_esc(run.environment)} &middot; ${_esc(run.scope || 'Full Regression Suite')} &middot; ${_esc(run.date)} &middot; <span class="status-badge ${_automationStatusBadgeClass(run.status)}">${_esc(run.status)}</span>`;
 
   if (run.status === 'Running') {
     statsEl.innerHTML = '';
@@ -9643,22 +9774,15 @@ function automationRunDetailOpen(runId) {
 
   metaEl.innerHTML = `
     <div><strong>Start:</strong> ${_esc(run.start_time)}</div>
-    <div><strong>End:</strong> ${_esc(run.end_time)}</div>`;
+    <div><strong>End:</strong> ${_esc(run.end_time)}</div>
+    <div><strong>Release:</strong> ${_esc(run.release)}</div>
+    <div><strong>Environment:</strong> ${_esc(run.environment)}</div>
+    <div><strong>Executed by:</strong> Automation runner</div>
+    <div><strong>Cycle:</strong> ${_esc(run.cycle || '\u2014')}</div>`;
   notesEl.textContent = run.notes || '';
 
-  const records = (run._records || []).slice().sort((a, b) => (a.tc_id || '').localeCompare(b.tc_id || ''));
-  recordsEl.innerHTML = records.length ? `
-    <table class="tc-steps-table" style="width:100%">
-      <thead><tr><th>Test Case</th><th>Name</th><th>Result</th></tr></thead>
-      <tbody>
-        ${records.map(r => `
-        <tr class="${r.result === 'fail' ? 'tc-step-failed' : r.result === 'pass' ? 'tc-step-passed' : ''}">
-          <td>${_esc(r.tc_id || '—')}</td>
-          <td>${_esc(r.tc_name || '—')}</td>
-          <td><span class="status-badge ${_automationStatusBadgeClass(r.result === 'pass' ? 'passed' : r.result === 'fail' ? 'failed' : 'blocked')}">${_esc((r.result || '—').toUpperCase())}</span></td>
-        </tr>`).join('')}
-      </tbody>
-    </table>` : '<div style="padding:16px;color:var(--ib-text-2);font-size:13px;">No individual test-case records are available for this run.</div>';
+  _ardState.run = run; _ardState.failOnly = false; _ardState.page = 1; _ardState.q = '';
+  _ardRenderRecords();
 }
 
 function ardBack() {
@@ -9739,7 +9863,15 @@ async function iaLoadReleaseAssurance() {
   const card = document.getElementById('ia-release-assurance-card');
   if (!card || !_scopedAccount) { if (card) card.classList.add('hidden'); return; }
 
-  let projectId = window._automationProjectId;
+  // The top-bar project switcher (#product-project-context) is the real,
+  // user-driven project selection shared across every page — prefer it.
+  // _automationProjectId and the old "exactly one project" fallback below
+  // silently hid this card the moment a scoped account owned a second real
+  // project (confirmed live, 2026-11-19): with 2+ projects neither ever
+  // resolves to one, so the card stayed hidden no matter which project was
+  // actually selected up top.
+  const topbarSelect = document.getElementById('product-project-context');
+  let projectId = (topbarSelect && topbarSelect.value) ? Number(topbarSelect.value) : window._automationProjectId;
   if (!projectId) {
     try {
       const res = await _apiFetch('/api/copilot/projects');
@@ -9799,19 +9931,10 @@ const _IA_PILL_NEUTRAL = 'pd-pill-neutral';
 // #ia-quickstart-workbook and is now hidden, since two copies of the same list
 // drift the moment one is edited.
 const _IA_WORKBOOKS = [
-  { id: 'hr',  url: '/sample_data/demo2_core_hr_payroll_workbook.xlsx',
-    file: 'Core_HR_Payroll_Config_Workbook.xlsx', name: 'Core HR & Payroll',
-    meta: '2 sheets · 8 config items',
-    desc: 'Position hierarchy, approval workflow, pay run setup' },
-  { id: 'p2p', url: '/sample_data/demo2_procurement_payables_workbook.xlsx',
-    file: 'Procurement_Payables_Config_Workbook.xlsx', name: 'Procurement & Payables',
-    meta: '2 sheets · 8 config items',
-    desc: 'Approval hierarchy, supplier onboarding, invoice matching' },
-  { id: 'o2c', url: '/sample_data/demo2_order_to_cash_financials_workbook.xlsx',
-    file: 'Order_to_Cash_Financials_Config_Workbook.xlsx',
-    name: 'Order to Cash & Financials — Global Multi-BU',
-    meta: '5 sheets · 67 config items', badge: 'Multi-BU',
-    desc: '3 operating units, 7 legal entities — US, EMEA (UK/Germany/France), APAC (India/Australia/Singapore)' },
+  { id: 'fin', url: '/sample_data/smbc_fusion_financials_config_workbook.xlsx',
+    file: 'SMBC_Fusion_Financials_Config_Workbook.xlsx', name: 'SMBC Fusion Financials',
+    meta: '5 sheets · 34 config items',
+    desc: 'Fixed assets, general ledger, payables, payments, cash management, expenses, revenue and financial controls decisions' },
 ];
 
 // Which workbook option is picked. Exactly one at a time — picking a preloaded
@@ -9896,8 +10019,12 @@ function _iaRenderCycleStages(d) {
   const latest = (post.available && post.executed) ? post
                : ((pre.available && pre.executed) ? pre
                : ((anyRun.available && anyRun.executed) ? anyRun : null));
-  const latestLabel = latest === post ? 'Post-release run'
-                    : (latest === pre ? 'Pre-release run' : (latest ? 'Latest automated run' : null));
+  const latestLabel = (latest && latest.cycle) ? latest.cycle
+                    : (latest === post ? 'Post-release run'
+                    : (latest === pre ? 'Pre-release run' : (latest ? 'Latest automated run' : null)));
+  const prevRun = (anyRun && anyRun.previous_run) || null;
+  const runDelta = (latest && prevRun && latest.cycle === anyRun.cycle)
+    ? ` \u00b7 ${latest.pass_rate_pct >= prevRun.pass_rate_pct ? '\u2191' : '\u2193'} from ${prevRun.pass_rate_pct}% (${prevRun.cycle || 'previous run'})` : '';
   const crOpen = cr.high_risk_tbd_count || 0;
   const risk = ia.available ? (ia.overall_risk || '') : '';
   const n = ia.impacted_module_count || 0;
@@ -9942,7 +10069,7 @@ function _iaRenderCycleStages(d) {
     ? { bad: crBad, text: crOpen ? `${plural(crOpen, 'high-risk configuration decision')} still open` : 'No open high-risk configuration decisions', go: OPEN_CONFIG }
     : { bad: null, text: 'Configuration workbook not cross-checked yet' });
   reasons.push(latest
-    ? { bad: runBad, text: runBad ? `${plural(latest.failed, 'test')} failed in the ${latestLabel.toLowerCase()}` : `${latestLabel} passed ${latest.pass_rate_pct}% of ${latest.executed} tests`, go: OPEN_RUNS }
+    ? { bad: runBad, text: runBad ? `${plural(latest.failed, 'test')} failed in the ${latest.cycle ? latestLabel : latestLabel.toLowerCase()}` : `${latestLabel} passed ${latest.pass_rate_pct}% of ${latest.executed} tests`, go: OPEN_RUNS }
     : { bad: null, text: 'No regression run recorded for this release yet' });
   const reasonHtml = reasons.map(r => `
     <li class="ra-reason ${r.bad === null ? 'is-idle' : (r.bad ? 'is-bad' : 'is-ok')}">
@@ -9981,7 +10108,7 @@ function _iaRenderCycleStages(d) {
     _pdKpiCard({
       tone: latest ? (runBad ? (latest.pass_rate_pct >= 90 ? 'amber' : 'red') : (latest.blocked ? 'amber' : 'green')) : 'neutral', icon: RA_I.play, label: 'Last run result',
       value: latest ? `${latest.pass_rate_pct}%` : '—',
-      sub: latest ? `${latestLabel}: ${latest.passed} of ${latest.executed} passed` : 'No regression run recorded yet',
+      sub: latest ? `${latestLabel}: ${latest.passed} of ${latest.executed} passed${runDelta}` : 'No regression run recorded yet',
       pct: latest ? latest.pass_rate_pct : null,
       onClick: `pdGotoAutomation()`,
     }),
@@ -9989,7 +10116,7 @@ function _iaRenderCycleStages(d) {
       tone: cr.available ? (crBad ? 'amber' : 'green') : 'neutral', icon: RA_I.book, label: 'Config book',
       value: cr.available ? `${cr.completeness_score || 0}%` : '—',
       sub: cr.available
-        ? (crOpen ? `of configuration items reviewed · ${plural(crOpen, 'high-risk decision')} open` : 'of configuration items reviewed · no open high-risk decisions')
+        ? (crOpen ? `of configuration items configured · ${plural(crOpen, 'high-risk decision')} open` : 'of configuration items configured · no open high-risk decisions')
         : 'Not cross-checked against this release yet',
       pct: cr.available ? (cr.completeness_score || 0) : null,
       onClick: cr.available ? OPEN_CONFIG : SCROLL_QUICKSTART,
@@ -10069,7 +10196,7 @@ function _iaRenderCycleStages(d) {
       ${hero}
       <div class="pd-kpi-row ra-kpis">${kpis}</div>
       <div class="ra-charts ra-charts-single">${impactCard}</div>
-      <div class="ra-footnote">Every figure here comes from a real recorded impact job, workbook review or execution run.</div>
+      <div class="ra-footnote">Figures are taken from the linked impact analysis, workbook review and the project's execution history.</div>
     </section>`;
 
   // ── Section 2: start a new run ────────────────────────────────────────────
@@ -10169,6 +10296,9 @@ async function _whatsNewLoad() {
     if (optInOnly) params.set('opt_in_only', 'true');
     if (aiOnly) params.set('ai_only', 'true');
     if (moduleFilter) params.set('module', moduleFilter);
+    // A single-project account sees the catalogue narrowed to the modules its project implements.
+    const scopeProject = _scopedAccount ? (window._pdCurrentProjectId || window._iaAssuranceProjectId || window._automationProjectId) : null;
+    if (scopeProject) params.set('project_id', scopeProject);
     const qs = params.toString() ? `?${params.toString()}` : '';
     const res = await _apiFetch(`/api/releases/${encodeURIComponent(_whatsNewRelease)}/whats-new${qs}`);
     if (!res.ok) throw new Error(`Failed to load What's New (${res.status})`);
@@ -10356,7 +10486,7 @@ function _automationRenderSuiteRunResults(suiteRunId, records) {
 
   document.getElementById('automation-run-modal-title').textContent = 'Suite Run Results';
   document.getElementById('automation-run-modal-meta').innerHTML =
-    `${total} test${total === 1 ? '' : 's'} &middot; ${new Date(startTs * 1000).toLocaleString()} &ndash; ${new Date(endTs * 1000).toLocaleTimeString()} &middot; <span class="status-badge ${failed > 0 ? 'fail' : 'pass'}">${failed > 0 ? 'Completed with failures' : 'Completed'}</span>`;
+    `${total} test${total === 1 ? '' : 's'} &middot; ${fmtDateTime(startTs)} &ndash; ${new Date(endTs * 1000).toLocaleTimeString()} &middot; <span class="status-badge ${failed > 0 ? 'fail' : 'pass'}">${failed > 0 ? 'Completed with failures' : 'Completed'}</span>`;
 
   const stat = (label, value) => `
     <div style="text-align:center;padding:10px 6px;border:1px solid #ebe1d1;border-radius:6px">
@@ -10840,15 +10970,16 @@ function _renderKgComposition(stats) {
   const types = stats.by_type || {};
   const cov   = stats.coverage_summary || {};
   const covPct = cov.coverage_pct || 0;
+  const pillarNames = Object.keys(stats.modules_by_pillar || {});
 
   // Node types with descriptions
   const nodes = [
-    { type: 'module',       icon: '⬡', color: '#2563eb', label: 'Oracle Modules',    count: types.module||0,       desc: '107 canonical Oracle Cloud modules across 8 pillars' },
+    { type: 'module',       icon: '⬡', color: '#2563eb', label: 'Oracle Modules',    count: types.module||0,       desc: `Oracle Cloud modules across ${pillarNames.length || 0} pillar${pillarNames.length === 1 ? '' : 's'}` },
     { type: 'test_case',    icon: '✓',  color: '#ea1b3d', label: 'Test Cases',         count: types.test_case||0,    desc: 'Seeded from KB and Oracle readiness data' },
     { type: 'kb_entry',     icon: '◈',  color: '#7c3aed', label: 'KB Entries',         count: types.kb_entry||0,     desc: 'Knowledge base: test gen, impact analysis, docs' },
-    { type: 'e2e_scenario', icon: '↻',  color: '#0891b2', label: 'E2E Scenarios',      count: types.e2e_scenario||0, desc: 'End-to-end business process chains (P2P, H2R, O2C…)' },
+    { type: 'e2e_scenario', icon: '↻',  color: '#0891b2', label: 'E2E Scenarios',      count: types.e2e_scenario||0, desc: 'End-to-end business process chains' },
     { type: 'release',      icon: '◎',  color: '#0d9488', label: 'Oracle Releases',    count: types.release||0,      desc: 'Release versions with impacted module links' },
-    { type: 'pillar',       icon: '▣',  color: '#625e5c', label: 'Product Pillars',    count: types.pillar||0,       desc: 'Finance, HCM, SCM, Procurement, Projects, CX…' },
+    { type: 'pillar',       icon: '▣',  color: '#625e5c', label: 'Product Pillars',    count: types.pillar || pillarNames.length, desc: pillarNames.length ? pillarNames.join(', ') : 'Finance, HCM, SCM, Procurement, Projects, CX…' },
   ];
 
   // Edge relations
@@ -11374,7 +11505,7 @@ function igApplyFilter() {
   // A real row says where its status came from; a demo row never claims evidence.
   const evidence = (i) => {
     if (!real) return '—';
-    const when = i.last_checked_at ? new Date(i.last_checked_at * 1000).toLocaleString() : '';
+    const when = i.last_checked_at ? fmtDateTime(i.last_checked_at) : '';
     const tests = (i.linked_tests || []).map(t => _esc(t.test_key || t.name)).join(', ');
     const parts = [];
     if (i.evidence_kind) parts.push(`${_esc(i.evidence_kind)}${when ? ' · ' + _esc(when) : ''}`);
@@ -11400,7 +11531,7 @@ function igApplyFilter() {
     }
 
     const actionCell = i.defect
-      ? `<span class="badge" style="background:#f3f4f6;color:#374151;font-weight:600" title="Filed ${new Date(i.defect.created_at * 1000).toLocaleString()}">${_esc(i.defect.defect_id)} filed</span>`
+      ? `<span class="badge" style="background:#f3f4f6;color:#374151;font-weight:600" title="Filed ${fmtDateTime(i.defect.created_at)}">${_esc(i.defect.defect_id)} filed</span>`
       : `<button class="btn-outline" style="font-size:12px;padding:4px 10px" onclick="event.stopPropagation(); igCreateDefect(${jsArg(i.id)}, this)">🪲 Create Defect</button>`;
 
     const isOpen = _igOpenDetail === i.id;
@@ -11722,13 +11853,13 @@ async function _pdRenderHealthDashboard(projectId, ctx) {
   const GOTO_OVERVIEW = `pdShowTab('overview')`;
 
   statsEl.innerHTML = [
-    _pdKpiCard({ tone: 'green', icon: I.pass, label: 'Overall Pass %',
+    _pdKpiCard({ tone: 'green', icon: I.pass, label: 'Latest Pass Rate',
       value: total ? `${ctx.passRate}%` : '—', pct: total ? ctx.passRate : null,
-      sub: total ? `${ctx.passed} of ${executed} executed passed` : 'No test cases in this project yet',
+      sub: total ? `${ctx.passed} of ${executed} tests passing on their latest result` : 'No test cases in this project yet',
       onClick: GOTO_AUTOMATION }),
     _pdKpiCard({ tone: 'blue', icon: I.bolt, label: 'Automation Coverage',
       value: total ? `${ctx.automationCoveragePct}%` : '—', pct: total ? ctx.automationCoveragePct : null,
-      sub: total ? `${ctx.automated} of ${total} test cases automated` : 'No test cases yet',
+      sub: total ? `${ctx.automated} of ${total} test cases automated (${total - ctx.automated} manual)` : 'No test cases yet',
       onClick: GOTO_TESTMGMT }),
     _pdKpiCard({ tone: 'violet', icon: I.link, label: 'Integration Health',
       value: integration ? `${integration.passing}/${integration.total}` : '—', pct: intPct,
@@ -11742,7 +11873,9 @@ async function _pdRenderHealthDashboard(projectId, ctx) {
       onClick: GOTO_AUTOMATION }),
     _pdKpiCard({ tone: ctx.openAttention > 0 ? 'amber' : 'green', icon: I.alert, label: 'Attention Items',
       value: ctx.openAttention || 0,
-      sub: ctx.openAttention > 0 ? 'Evidence gaps to resolve — see Overview' : 'No open evidence gaps',
+      sub: ctx.openAttention > 0
+        ? `Failing or regressed tests${window._pdAttentionTotal > ctx.openAttention ? ` · ${window._pdAttentionTotal} open items on Overview` : ''}`
+        : (window._pdAttentionTotal > 0 ? `No failing tests · ${window._pdAttentionTotal} open items on Overview` : 'No open evidence gaps'),
       onClick: GOTO_OVERVIEW }),
   ].join('');
 
@@ -11935,6 +12068,7 @@ function _pdTcLookup_get(projectId) {
             const d = await res.json();
             for (const r of (d.items || d.test_cases || [])) {
               if (r.tc_id && !map[r.tc_id]) map[r.tc_id] = r;
+              if (r.tc_entity_id && !map[r.tc_entity_id]) map[r.tc_entity_id] = r;
             }
           }
         } catch (e) { /* label falls back to the id — never blocks the panel */ }
@@ -11979,6 +12113,7 @@ async function _pdLoadAttentionQueue(projectId) {
     // toward the headline; the full list below still shows everything.
     const URGENT_STATUSES = new Set(['UNKNOWN_REQUIRES_REVIEW', 'FAILED_EVIDENCE', 'REGRESSED_EVIDENCE']);
     window._pdAttentionCount = items.filter(i => URGENT_STATUSES.has(i.status)).length;
+    window._pdAttentionTotal = items.length;
     if (!items.length) {
       el.innerHTML = '<div style="color:var(--ib-text-2);font-size:13px;padding:8px">Nothing needs attention right now.</div>';
       return;
@@ -11996,11 +12131,27 @@ async function _pdLoadAttentionQueue(projectId) {
     const tcMap = await _pdTcLookup_get(projectId);
 
     // Resolve each item to a readable label once, up front.
+    // Requirement rows carry a graph id, not a business id: look the
+    // requirement id and module up so the row reads FIN-FA-003, not a uuid.
+    let reqMap = {};
+    if (items.some(i => i.entity_type === 'requirement')) {
+      try {
+        const rr = await _apiFetch(`/api/knowledge-graph/entities?entity_type=requirement&project_id=${encodeURIComponent(projectId)}&limit=500`);
+        if (rr.ok) for (const e of await rr.json()) reqMap[e.id] = e.props || {};
+      } catch (e) { /* rows fall back to the requirement text */ }
+    }
     for (const i of items) {
+      if (i.entity_type === 'requirement') {
+        const rp = reqMap[i.entity_id] || {};
+        i._tcId = rp.requirement_id || '';
+        i._label = i.name || rp.requirement_id || i.entity_id;
+        i._module = rp.module || '';
+        continue;
+      }
       const tcId = String(i.entity_id || '').split(':').pop();
-      const tc = tcMap[tcId];
-      i._tcId = tcId;
-      i._label = i.name || (tc && tc.name) || tcId || i.entity_id;
+      const tc = tcMap[tcId] || tcMap[i.entity_id];
+      i._tcId = (tc && tc.tc_id) || (tcId.includes('-') && tcId.length > 20 ? '' : tcId);
+      i._label = i.name || (tc && tc.name) || i._tcId || i.entity_id;
       i._module = tc && tc.module ? tc.module : '';
     }
 
@@ -12045,7 +12196,7 @@ async function _pdLoadAttentionQueue(projectId) {
           <div style="margin-bottom:14px">
             <div style="display:flex;align-items:center;gap:8px;margin:0 0 6px">
               <span class="pd-pill ${badgeClass}" style="flex-shrink:0">${escapeHtml(badgeLabelOverride[status] || groupLabel)}</span>
-              <span style="font-size:12px;color:var(--ib-text-2)">${rows.length} test case${rows.length === 1 ? '' : 's'}</span>
+              <span style="font-size:12px;color:var(--ib-text-2)">${rows.length} ${rows.every(r => r.entity_type === 'requirement') ? 'requirement' : 'test case'}${rows.length === 1 ? '' : 's'}</span>
             </div>
             ${rowHtml}${more}
           </div>`);
@@ -12152,8 +12303,20 @@ async function rhLoad() {
     const res = await _apiFetch(`/api/copilot/projects/${projectId}/executions?limit=5000`);
     if (!res.ok) throw new Error(`Failed to load run history (${res.status})`);
     const data = await res.json();
-    window._rhData = data.records || [];
+    window._rhData = (data.records || []).map(r => {
+      let cycle = '';
+      try { cycle = (JSON.parse(r.run_data_context || '{}') || {}).cycle || ''; } catch (e) { /* no cycle recorded */ }
+      return { ...r, _cycle: cycle || (r.source === 'manual' ? 'Manual verification' : '') };
+    });
     window._rhPage = 1;
+    const fill = (id, vals) => {
+      const sel = document.getElementById(id);
+      if (!sel) return;
+      const keep = sel.options[0].outerHTML;
+      sel.innerHTML = keep + [...new Set(vals.filter(Boolean))].map(v => `<option value="${escapeHtml(v)}">${escapeHtml(v)}</option>`).join('');
+    };
+    fill('rh-filter-cycle', window._rhData.slice().sort((a, b) => (a.executed_at || 0) - (b.executed_at || 0)).map(r => r._cycle));
+    fill('rh-filter-release', window._rhData.map(r => r.run_release));
     _rhRender();
     if (window._rhData.some(r => !r.tc_name)) {
       const tcMap = await _pdTcLookup_get(projectId);
@@ -12171,6 +12334,8 @@ function rhClearFilters() {
   document.getElementById('rh-search').value = '';
   document.getElementById('rh-filter-source').value = '';
   document.getElementById('rh-filter-result').value = '';
+  document.getElementById('rh-filter-cycle').value = '';
+  document.getElementById('rh-filter-release').value = '';
   rhApplyFilters();
 }
 
@@ -12183,7 +12348,10 @@ function _rhFiltered() {
   const q = document.getElementById('rh-search').value.trim().toLowerCase();
   const source = document.getElementById('rh-filter-source').value;
   const result = document.getElementById('rh-filter-result').value;
+  const cycle = document.getElementById('rh-filter-cycle').value;
+  const release = document.getElementById('rh-filter-release').value;
   return window._rhData.filter(r =>
+    (!cycle || r._cycle === cycle) && (!release || r.run_release === release) &&
     (!q || (r.tc_name || r.tc_id || '').toLowerCase().includes(q)) &&
     (!source || r.source === source) &&
     (!result || r.result === result)
@@ -12220,7 +12388,7 @@ function _rhRender() {
 
   const tbody = document.getElementById('rh-tbody');
   if (!pageRows.length) {
-    tbody.innerHTML = '<tr><td colspan="7" style="padding:10px;color:var(--ib-text-2)">No executions match these filters.</td></tr>';
+    tbody.innerHTML = '<tr><td colspan="8" style="padding:10px;color:var(--ib-text-2)">No executions match these filters.</td></tr>';
     return;
   }
   const pillClass = { pass: 'pd-pill-pass', fail: 'pd-pill-fail', blocked: 'pd-pill-blocked' };
@@ -12232,12 +12400,13 @@ function _rhRender() {
       : '—';
     return `
     <tr>
-      <td>${r.executed_at ? new Date(r.executed_at * 1000).toLocaleString() : '—'}</td>
+      <td>${r.executed_at ? fmtDateTime(r.executed_at) : '—'}</td>
       <td>${escapeHtml(r.tc_name || r.tc_id || '—')}</td>
+      <td>${escapeHtml(r._cycle || '—')}</td>
       <td>${escapeHtml(r.run_release || '—')}</td>
       <td><span class="pd-pill pd-pill-neutral">${r.source === 'automated' ? 'Automated' : 'Manual'}</span></td>
       <td><span class="pd-pill ${pillClass[r.result] || 'pd-pill-neutral'}">${escapeHtml(_pdCapFirst(r.result) || '—')}</span></td>
-      <td>${escapeHtml(executedBy)}</td>
+      <td>${escapeHtml(r.source === 'automated' ? 'Automation runner' : executedBy)}</td>
       <td>${evidence}</td>
     </tr>`;
   }).join('');
@@ -12261,8 +12430,20 @@ async function execRunAutomation(tcEntityId) {
   }
 }
 
+async function _scopedSingleProjectId() {
+  const known = window._pdCurrentProjectId || window._automationProjectId || window._iaAssuranceProjectId;
+  if (known) return known;
+  try {
+    const r = await _apiFetch('/api/copilot/projects');
+    const d = await r.json();
+    const list = Array.isArray(d) ? d : (d.projects || []);
+    if (list.length === 1) return list[0].id;
+  } catch (e) { /* no project context */ }
+  return null;
+}
+
 async function execRunDetail(runId) {
-  const projectId = window._pdCurrentProjectId;
+  const projectId = await _scopedSingleProjectId();
   const modal = document.getElementById('exec-run-modal');
   const body = document.getElementById('exec-run-modal-body');
   modal.classList.remove('hidden');
@@ -12273,6 +12454,12 @@ async function execRunDetail(runId) {
     const data = await res.json();
     const run = data.run || {};
     const steps = data.steps || [];
+    let cycleName = '';
+    try { cycleName = (run.data_context || {}).cycle || ''; } catch (e) { /* none */ }
+    let tcName = '';
+    try { const tm = await _pdTcLookup_get(projectId); tcName = (tm[run.tc_id] || {}).name || ''; } catch (e) { /* name is optional */ }
+    const secs = (run.completed_at && run.started_at) ? run.completed_at - run.started_at : null;
+    const duration = secs == null ? null : (secs >= 60 ? `${Math.floor(secs / 60)}m ${String(Math.round(secs % 60)).padStart(2, '0')}s` : `${Math.round(secs)}s`);
     const stepRows = steps.map(s => `
       <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid var(--ib-border)">
         <div style="font-size:12px">#${s.step_no} ${escapeHtml(s.action)} — ${escapeHtml(s.target_description || '')}</div>
@@ -12282,9 +12469,14 @@ async function execRunDetail(runId) {
     `).join('');
     body.innerHTML = `
       <div style="font-size:13px;line-height:1.7;margin-bottom:10px">
+        <div><strong>Test:</strong> ${escapeHtml(run.tc_id || '')}${tcName ? ` \u2014 ${escapeHtml(tcName)}` : ''}</div>
+        <div><strong>Cycle:</strong> ${escapeHtml(cycleName || '—')}</div>
         <div><strong>Status:</strong> ${escapeHtml(run.overall_status || '')}</div>
+        <div><strong>Executed:</strong> ${run.started_at ? fmtDateTime(run.started_at) : '—'}${duration != null ? ` &middot; ${escapeHtml(duration)}` : ''}</div>
+        <div><strong>Release:</strong> ${escapeHtml(run.oracle_release || '—')}</div>
+        <div><strong>Executed by:</strong> Automation runner</div>
         <div><strong>Environment:</strong> ${escapeHtml(run.environment || '')}</div>
-        ${run.failure_classification ? `<div><strong>Failure classification:</strong> ${escapeHtml(run.failure_classification)} (${escapeHtml(run.failure_classification_source || 'SYSTEM')})</div>` : ''}
+        ${run.failure_classification ? `<div><strong>Failure classification:</strong> ${escapeHtml((_FAILURE_CLASSES[run.failure_classification] || {}).label || run.failure_classification)}</div>` : ''}
         ${run.observed_message ? `<div><strong>Observed:</strong> ${escapeHtml(run.observed_message)}</div>` : ''}
         ${run.page_url ? `<div><strong>Final page:</strong> ${escapeHtml(run.page_url)}</div>` : ''}
       </div>
@@ -12432,7 +12624,8 @@ const _PILLAR_COLORS = {
   'Platform':      '#625e5c',
 };
 
-async function kgSearch() {
+async function kgSearch(keepAll) {
+  if (!keepAll && !window._kgKeepAll) window._kgShowAll = false;
   const activeTab = document.querySelector('#kg-type-tabs .platform-type-tab.active');
   const type  = activeTab?.dataset.type || 'test_case';
   const name  = document.getElementById('kg-search-input')?.value || '';
@@ -12445,7 +12638,7 @@ async function kgSearch() {
   el.innerHTML = QavaUI.loadingState('Loading…');
   if (countEl) countEl.textContent = '';
   try {
-    let url = `/api/knowledge-graph/entities?entity_type=${encodeURIComponent(type)}&name=${encodeURIComponent(name)}&limit=200`;
+    let url = `/api/knowledge-graph/entities?entity_type=${encodeURIComponent(type)}&name=${encodeURIComponent(name)}&limit=2000`;
     if (pillarFilter) url += `&pillar=${encodeURIComponent(pillarFilter)}`;
     if (window._kgProjectFilter) url += `&project_id=${encodeURIComponent(window._kgProjectFilter)}`;
     const res = await _apiFetch(url);
@@ -12575,20 +12768,28 @@ async function kgSearch() {
       return;
     }
 
-    // All other entity types: clean table
+    // All other entity types: clean table, grouped by module then id, 100 rows at a time
+    const _KG_LABELS = { tc_id: 'Test ID', kb_entry_id: 'Source entry', requirement_id: 'Requirement', test_type: 'Type', priority: 'Priority',
+      module: 'Module', oracle_release: 'Release', entry_type: 'Entry type', source_file: 'Source file', acceptance_criteria: 'Acceptance criteria',
+      status: 'Status', description: 'Description', version: 'Version', note: 'Note', pillar: 'Pillar', modules: 'Modules' };
+    const _KG_ORDER = ['module', 'tc_id', 'requirement_id', 'test_type', 'priority', 'oracle_release', 'entry_type', 'status', 'pillar'];
+    const _KG_HIDE = new Set(['id','type','created_at','updated_at','entity_id','canonical','kb_tc_name','variant','_meta','priority_override','source_ref']);
+    entities.sort((a, b) => String((a.props || {}).module || '').localeCompare(String((b.props || {}).module || ''))
+      || String((a.props || {}).tc_id || a.name).localeCompare(String((b.props || {}).tc_id || b.name), undefined, { numeric: true }));
+    const _kgShown = window._kgShowAll ? entities : entities.slice(0, 100);
+    if (countEl) countEl.textContent = `${entities.length} found`;
     const color = _ENTITY_COLORS[type] || '#625e5c';
     el.innerHTML = `<table class="platform-entity-table">
       <thead><tr>
         <th style="padding-left:12px">Name</th>
         <th>Details</th>
       </tr></thead>
-      <tbody>${entities.map(e => {
+      <tbody>${_kgShown.map(e => {
         const props = e.props || {};
-        const skip = new Set(['id','type','created_at','updated_at','entity_id','canonical']);
-        const propPairs = Object.entries(props)
-          .filter(([k]) => !skip.has(k))
-          .slice(0, 4)
-          .map(([k, v]) => `<span class="kg-prop-key">${_esc(k.replace(/_/g,' '))}:</span> ${_esc(String(v).substring(0, 70))}`);
+        const keys = Object.keys(props).filter(k => !_KG_HIDE.has(k) && props[k] !== null && typeof props[k] !== 'object');
+        keys.sort((x, y) => (_KG_ORDER.indexOf(x) < 0 ? 99 : _KG_ORDER.indexOf(x)) - (_KG_ORDER.indexOf(y) < 0 ? 99 : _KG_ORDER.indexOf(y)));
+        const propPairs = keys.slice(0, 4)
+          .map(k => `<span class="kg-prop-key">${_esc(_KG_LABELS[k] || k.replace(/_/g,' ').replace(/^./, c => c.toUpperCase()))}:</span> ${_esc(String(props[k]).substring(0, 70))}`);
         return `<tr>
           <td style="padding-left:12px">
             <div style="display:flex;align-items:center;gap:7px">
@@ -12601,7 +12802,7 @@ async function kgSearch() {
           </td>
         </tr>`;
       }).join('')}</tbody>
-    </table>`;
+    </table>${entities.length > _kgShown.length ? `<div style="padding:10px 12px"><a href="#" onclick="window._kgShowAll=true;kgSearch(true);return false" style="font-size:12px;font-weight:700">Show all ${entities.length}</a></div>` : ''}`;
   } catch (e_) {
     el.innerHTML = '<div style="color:#dc2626;font-size:13px;padding:12px 0">Failed to load entities.</div>';
   }

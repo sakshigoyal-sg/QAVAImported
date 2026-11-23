@@ -1,0 +1,36 @@
+{
+  "kb_id": "74c2b3f3-7955-404b-bfa4-17e895cae03e",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:37:30.010969+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:37:30.010969+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Cash Management",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "occar",
+    "guide_title": "Using Cash Management",
+    "chapter_title": "Set Up the Reports and Analytics Panel Tab",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/occar/set-up-the-reports-and-analytics-panel-tab.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "cash management",
+    "chapter",
+    "financials",
+    "map and remove objects from any work area",
+    "map and remove objects from your work area",
+    "occar",
+    "oracle_docs"
+  ],
+  "content": "Oracle Financials \u2014 Cash Management: Using Cash Management. Chapter: Set Up the Reports and Analytics Panel Tab. Sections: Map and Remove Objects from Your Work Area, Map and Remove Objects from Any Work Area. The Reports and Analytics panel tab appears in many work areas, and shows analytics and reports related to the work areas. You map and unmap the objects for a specific work area from the business intelligence (BI) catalog. Your mapping changes for a work area apply to all users who have access to it. Map and Remove Objects from Your Work Area Expand the Reports and Analytics\npanel tab. Click the Edit Settings icon. You see all the\nanalytics and reports that are currently mapped to your work area. Click Select and Add . Select the object in the catalog. Click OK . To remove any mapping, select the\nobject and click Remove . Click Save . Map and Remove Objects from Any Work Area In the Setup and Maintenance work\narea, go to the Map Reports to Work Areas task. Select the application of the work\narea you want to map to. Select the work area. Click Search and see all the reports that are currently mapped\nto that work area. Click Select and Add . Select the object in the catalog. Click OK . To remove any mapping, select the\nobject and click Remove . Tip: Click Synchronize to remove all mappings to any objects that are no longer in the\ncatalog. You synchronize all work areas, not just the one you're mapping. Click Save .",
+  "chapter_title": "Set Up the Reports and Analytics Panel Tab",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/occar/set-up-the-reports-and-analytics-panel-tab.html",
+  "guide_title": "Using Cash Management",
+  "product": "Cash Management",
+  "pillar": "Financials"
+}

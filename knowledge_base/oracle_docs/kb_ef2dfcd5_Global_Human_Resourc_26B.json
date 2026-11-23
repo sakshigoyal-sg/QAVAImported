@@ -1,0 +1,34 @@
+{
+  "kb_id": "ef2dfcd5-458a-4266-8197-8e4559659601",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:39:12.613245+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:39:12.613245+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Global Human Resources",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faigh",
+    "guide_title": "Implementing Global Human Resources",
+    "chapter_title": "Enterprise Information for Non-HCM Users",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faigh/enterprise-information-for-non-hcm-users.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faigh",
+    "global human resources",
+    "hcm",
+    "oracle_docs"
+  ],
+  "content": "Oracle HCM \u2014 Global Human Resources: Implementing Global Human Resources. Chapter: Enterprise Information for Non-HCM Users. Sections: . The Manage Enterprise HCM Information task includes default settings for your enterprise such as the employment model, worker number generation, and so on. If you're not implementing Oracle Fusion Human Capital Management (HCM), then the only action you may need to perform using this task is to change the enterprise name, if necessary. The other settings are HCM-specific and aren't relevant outside of Oracle Fusion HCM.",
+  "chapter_title": "Enterprise Information for Non-HCM Users",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faigh/enterprise-information-for-non-hcm-users.html",
+  "guide_title": "Implementing Global Human Resources",
+  "product": "Global Human Resources",
+  "pillar": "HCM"
+}

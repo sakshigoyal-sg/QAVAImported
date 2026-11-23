@@ -213,11 +213,12 @@ async function handle(m, sender) {
       if (!granted) throw new Error('Access to the environment was not granted, so nothing can be recorded');
       await registerCapture(s.ctx);
       const tab = await chrome.tabs.get(m.tabId);
-      await setState({ status: 'recording', tabId: m.tabId, tabs: { [m.tabId]: 'main' }, focus: m.tabId, winCount: 1, notice: '' });
+      await setState({ status: 'recording', tabId: m.tabId, tabs: { [m.tabId]: 'main' }, focus: m.tabId, winCount: 1, notice: '', skipped: {}, injectError: '' });
       if (!hostAllowed(tab.url || '', s.ctx)) {
         await chrome.tabs.update(m.tabId, { url: s.ctx.base_url });   // the registered script captures once it loads
       } else {
-        await chrome.scripting.executeScript({ target: { tabId: m.tabId, allFrames: true }, files: ['content.js'] }).catch(() => {});
+        await chrome.scripting.executeScript({ target: { tabId: m.tabId, allFrames: true }, files: ['content.js'] })
+          .catch((e) => setState({ injectError: String((e && e.message) || e) }));
         await broadcast(m.tabId, { type: 'state', recording: true, paused: false, announce: true });
       }
       return { ok: true };
@@ -237,7 +238,13 @@ async function handle(m, sender) {
     case 'capture': {
       const alias = sender.tab ? aliasOf(s, sender.tab.id) : undefined;
       if (s.status !== 'recording' || alias === undefined) return { ignored: true };
-      if (!hostAllowed(m.event.url || '', s.ctx)) return { ignored: true };
+      if (!hostAllowed(m.event.url || '', s.ctx)) {
+        // Not silent any more: the panel names the host so it can be added to the environment.
+        let host = '(unknown)'; try { host = new URL(m.event.url).hostname.toLowerCase(); } catch (e) { /* keep placeholder */ }
+        const skipped = Object.assign({}, s.skipped || {}); skipped[host] = (skipped[host] || 0) + 1;
+        await setState({ skipped });
+        return { ignored: true };
+      }
       return { seq: await enqueue(s, Object.assign({}, m.event, { tab: alias })) };
     }
     case 'pick': {

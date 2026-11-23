@@ -1,0 +1,34 @@
+{
+  "kb_id": "cb20a427-5405-4fb7-91ed-af2f49800c32",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T23:05:50.831618+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T23:05:50.831618+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Field Service",
+    "oracle_release": "26B",
+    "pillar": "CX",
+    "guide_code": "fagsf",
+    "guide_title": "Getting Started with Oracle Fusion Field Service",
+    "chapter_title": "Import Users and Roles into Application Security ",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/field-service/fagsf/t-import-users-and-roles-into-application-security.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "cx",
+    "fagsf",
+    "field service",
+    "oracle_docs"
+  ],
+  "content": "Oracle CX \u2014 Field Service: Getting Started with Oracle Fusion Field Service. Chapter: Import Users and Roles into Application Security . Sections: . This task copies users, roles, privileges, and security policy data from your LDAP directory and other sources into Oracle Fusion Applications. Running this process keeps the Security Console data up-to-date and ensures reliable search results. It\u2019s recommended to schedule this process to run daily. Navigation: Navigator > My Enterprise > Setup and Maintenance > Users and Security To schedule and run the import process: Click Import Users and Roles into Application Security . Click Advanced and go to the Schedule tab. Set Run to Using a schedule . Set the Frequency to Daily and Days Between Runs to 1. Enter the desired start and end dates and times. If you use auto-provisioning, be sure the start date for this process is after the Send Pending LDAP Requests process completes. (Optional) Select Notify me when this process ends to receive a notification when the process completes. Click Submit . Click OK to confirm and return to the Functional Areas task list.",
+  "chapter_title": "Import Users and Roles into Application Security ",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/field-service/fagsf/t-import-users-and-roles-into-application-security.html",
+  "guide_title": "Getting Started with Oracle Fusion Field Service",
+  "product": "Field Service",
+  "pillar": "CX"
+}

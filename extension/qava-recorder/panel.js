@@ -39,7 +39,13 @@ function render() {
     $('b-pause').hidden = s.status !== 'recording'; $('b-resume').hidden = s.status !== 'paused';
     if (!$('name').value) $('name').value = (s.ctx && s.ctx.recording_name) || '';
     $('sync').textContent = s.syncError ? `Waiting to send ${s.pending || 0} step(s): ${s.syncError}` : s.pending ? `Sending ${s.pending}…` : s.lastSync ? 'All steps saved in QAVA' : '';
-    const nt = $('notice'); nt.hidden = !s.notice; nt.textContent = s.notice || '';
+    const problems = [];
+    if (s.notice) problems.push(s.notice);
+    if (s.injectError) problems.push(`The recorder could not start in this tab: ${s.injectError}. Reload the page and start again.`);
+    const hosts = Object.entries(s.skipped || {});
+    if (hosts.length) problems.push(`Actions on pages outside the approved hosts were not recorded: ${hosts.map(([h, n]) => `${h} (${n})`).join(', ')}. If these belong to your application (for example its sign-in), add them to the environment's allowed hosts in QAVA, then record again.`);
+    if (s.rejected) problems.push(`QAVA refused ${s.rejected} step(s) from pages outside the environment's allowed hosts.`);
+    const nt = $('notice'); nt.hidden = !problems.length; nt.textContent = problems.join(' ');
     startPoll(); return;
   }
   stopPoll();

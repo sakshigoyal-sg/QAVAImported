@@ -1,0 +1,35 @@
+{
+  "kb_id": "db4d5094-e7db-4b21-94d7-dd71207fe8d4",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:38:36.786442+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:38:36.786442+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Accounting Hub",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "faaac",
+    "guide_title": "Implementing Accounting Hub",
+    "chapter_title": "Overview of Implementing Financials",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faiac/overview-of-implementing-financials.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "accounting hub",
+    "chapter",
+    "faaac",
+    "financials",
+    "financials offering",
+    "oracle_docs"
+  ],
+  "content": "Oracle Financials \u2014 Accounting Hub: Implementing Accounting Hub. Chapter: Overview of Implementing Financials. Sections: Financials Offering. To start your Financials implementation, use the Setup and Maintenance work area to opt into the offerings that meet your business requirements. Refer to the Oracle Applications Cloud Using Functional Setup Manager guide to manage the opt-in and setup of your offerings. Financials Offering By using the Financials offering, you can\nconfigure how you manage financial flows, including assets, ledgers,\ncash cycle, invoices and payments, accounts receivable, collections,\nand the setup of subledger accounting and tax configuration. The following table specifies the primary functional\nareas of this offering. For the full list of functional areas and\nfeatures in this offering, use the Associated Features report that\nyou review when you plan the implementation of your offering. Functional Area Description Bill Management Manage system options and user registrations. Budgetary Control and Encumbrance Accounting Manage control budgets and encumbrance accounting,\nalong with data access for users. Public sector customers typically\nuse this functional area. Cash Management and Banking Manage banks, bank branches, and bank accounts. Additionally,\ndefine reconciliation matching rules, bank statement transaction creation\nrules, parse rules, transaction codes, and transaction type mapping.\nFurthermore, configure your cash positioning and cash forecasting\noptions. Collections Manage aging methods and collectors, as well as collections\npreferences, scoring data points, and strategy tasks. Customer Billing Manage Receivables transactions and customer billing:\nAutoInvoice, payment terms, transaction types, transaction sources,\nmemo lines, balance forward billing, and recurring billing. Customer Payments Manage Receivables customer payments and receipts:\nreceipt classes and methods, AutoCash rules, Application rules, AutoMatch,\nLockbox. Expenses Manage expense report templates, approval rules,\nand conversion rates and policies. If applicable, opt into using corporate\ncards for expenses, processing of expense receipt imaging, or integration\nwith travel. Financial Reporting Center Manage the financial tools to report and analyze\naccounting data: Financial Reporting Center, Smart View, Financial\nReporting Studio, and Workspace. Fixed Assets Manage asset locations, calendars, books and categories,\nalong with depreciation methods. General Ledger Manage ledgers, accounting configurations, journal\nsources and categories, and other related accounting setup. If applicable,\nopt into configuring journal approval email notifications. Intercompany Manage Intercompany transaction processing within\nFinancials, intercompany balancing and reconciliation. Joint Venture Management Manage the distribution of joint venture revenue\nand costs among joint venture partners while preserving essential\ndata for tracking and auditing. Payables Manage supplier invoice and payment options, payment\nterms, distribution sets, invoice tolerances, and procurement agents. Payments Manage payment systems, ",
+  "chapter_title": "Overview of Implementing Financials",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faiac/overview-of-implementing-financials.html",
+  "guide_title": "Implementing Accounting Hub",
+  "product": "Accounting Hub",
+  "pillar": "Financials"
+}

@@ -880,6 +880,39 @@ def test_development_log_format_is_redacted_too():
     assert "provider said" in out        # the rest of the message is untouched
 
 
+def test_email_in_a_free_text_log_line_is_masked_not_removed(caplog):
+    # G2-16: an email landing in a free-text message (not a structured field) is
+    # masked, not scrubbed outright — a log reader can still tell two different
+    # accounts apart without the full address being recoverable from the log file.
+    from core.logging_config import _JsonFormatter, _redact, _redact_text
+    line = _JsonFormatter().format(_record("user j.smith@example.com failed login"))
+    assert "j.smith@example.com" not in line
+    assert "j***@example.com" in line
+    assert "failed login" in line
+    # dict values go through the same path as free-text messages
+    assert _redact({"actor": "pat@example.com"})["actor"] == "p***@example.com"
+
+
+def test_ssn_and_card_in_a_free_text_log_line_are_redacted(caplog):
+    # G2-16 broadened (2026-11-23): same high-confidence-only shapes as
+    # core/data_minimization.py (strict SSN, Luhn-valid card) — never phone
+    # numbers/generic numeric ids, which collide with Oracle's own PO/item/
+    # assignment-number formats.
+    from core.logging_config import _JsonFormatter, _redact_text
+    line = _JsonFormatter().format(
+        _record("payment failed: card 4111-1111-1111-1111, SSN 123-45-6789"))
+    assert "4111-1111-1111-1111" not in line
+    assert "123-45-6789" not in line
+    assert "[REDACTED_CARD]" in line
+    assert "[REDACTED_SSN]" in line
+    assert "payment failed" in line
+    # An invalid (non-Luhn) card-shaped number is left alone — matches
+    # core.data_minimization's deliberate high-confidence-only posture.
+    assert _redact_text("order number 4111-1111-1111-1112") == "order number 4111-1111-1111-1112"
+    # a key already treated as sensitive is unaffected by the email rule
+    assert _redact_text("no email here") == "no email here"
+
+
 # ── telemetry write failures are visible (once) ───────────────────────────────
 
 def test_first_telemetry_write_failure_is_a_warning_and_repeats_are_debug(monkeypatch, tmp_path, caplog):

@@ -1,0 +1,37 @@
+{
+  "kb_id": "142715c5-bf82-46d5-95dd-c53b023c14cb",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:39:50.370372+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:39:50.370372+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Absence Management",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faiam",
+    "guide_title": "Implementing Absence Management",
+    "chapter_title": "Overview of Lookups",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faiam/overview-of-lookups.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "absence management",
+    "access to the rest resources",
+    "chapter",
+    "configuration level",
+    "faiam",
+    "hcm",
+    "oracle_docs",
+    "using lookups in applications"
+  ],
+  "content": "Oracle HCM \u2014 Absence Management: Implementing Absence Management. Chapter: Overview of Lookups. Sections: Using Lookups in Applications, Configuration Level, Access to the REST Resources, Standard, Common, and Set-Enabled Lookups, Accessing Lookups. Lookups are lists of values in applications. You define a list of values as a lookup type comprising a set of lookup codes, each code's translated meaning, and optionally a tag. On the UI, users see the list of translated meanings as the values available for selection. Lookups provide a means of validation and lists of values where valid values appear on a list with no duplicate values. For example, an application might store the values Y and N in a column in a table, but when displaying those values in the user interface, Yes or No (or their translated equivalents) should be available for users to select. For example, the two lookup codes Y and N are defined in the REQUIRED_INDICATOR lookup type. Note: Don't include spaces in lookup codes. Use the underscore character (_) to separate the words if needed. For example, instead of creating the lookup code as DEV PROGRAM, create it as DEV_PROGRAM. The following table contains an example of a lookup\ntype for marital status (MAR_STATUS) that has lookup codes for users\nto specify married, single, or available legal partnerships. Lookup Code Meaning Tag M Married Not applicable S Single Not applicable R Registered Partner +NL DP Domestic Partner -FR, AU In this case, tags are used for localizing the codes.\nAll legislations list Married and Single. Only the Dutch legislation\nlists Registered Partner. And all legislations except France and Australia\nalso list Domestic Partner. When managing lookups, you need to understand the\nfollowing. Using lookups in applications Configuration levels Accessing lookups Enabling lookups The three kinds of lookups: standard,\ncommon, and set-enabled Using Lookups in Applications Use lookups to provide validation or a list\nof values for a user input field in a user interface. An example of a lookup used for validation is a flexfield segment using a table-validated value set with values from a lookup type.\nAn example of a lookup in a list of values is a profile option's available values\nfrom which users select one to set the profile option. Invoice Approval\nStatus gives the option of including payables invoices of different\napproval statuses in a report. The lookup code values include All,\nso that users can report by all statuses: Approved, Resubmitted for\napproval, Pending or rejected, and Rejected. Configuration Level The configuration level of a lookup type determines whether the\nlookups in that lookup type can be edited. This applies data security\nto lookups. Some lookup types are locked so no new codes and other\nchanges can be added during implementation or later, as needed. Depending\non the configuration level of a lookup type, you may be able to change\nthe codes or their meanings. Some lookups are designated as extensible,\nso new lookup codes can be created during implementation, but the\npredefined lookup codes can't be modified. Some predefined lookup\ncodes can be changed during implementation or later, as needed. The configuration levels are user, extensible, and\nsy",
+  "chapter_title": "Overview of Lookups",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faiam/overview-of-lookups.html",
+  "guide_title": "Implementing Absence Management",
+  "product": "Absence Management",
+  "pillar": "HCM"
+}

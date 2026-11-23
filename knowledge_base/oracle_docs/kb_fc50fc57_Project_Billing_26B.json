@@ -1,0 +1,36 @@
+{
+  "kb_id": "fc50fc57-f8a8-4fa4-9c63-7219ea90d9a3",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:58:55.532965+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:58:55.532965+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Project Billing",
+    "oracle_release": "26B",
+    "pillar": "Projects",
+    "guide_code": "oapjb",
+    "guide_title": "Using Project Revenue and Billing",
+    "chapter_title": "Examples of Using Billing Controls",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/oapjb/examples-of-using-billing-controls.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "contract header billing control",
+    "contract line billing controls",
+    "oapjb",
+    "oracle_docs",
+    "project billing",
+    "projects"
+  ],
+  "content": "Oracle Projects \u2014 Project Billing: Using Project Revenue and Billing. Chapter: Examples of Using Billing Controls. Sections: Contract Header Billing Control, Contract Line Billing Controls. To create a billing control for a contract, you must enable billing controls for the associated contract type. You can create billing controls for a contract or contract line to limit the amounts, billing resources, dates, and funds available for billing consumption. The following scenario demonstrates how billing controls regulate the transactions that are invoiced and recognized for revenue. In this example, the contract type has billing controls\nenabled with a hard limit. The contract has two contract lines. A\ndefault billing control was automatically created for each contract\nline, using the line amount as the hard limit. A default billing control\nwas also automatically created at the contract header level, with\na hard limit equal to the sum of the hard limits for the two contract\nlines. A soft limit was manually entered for these default billing\ncontrols. Two additional billing controls were manually created for\nContract Line 1, to further restrict invoicing and revenue recognition.\nThe following table displays the billing controls. Billing Control Location Default Billing Control Billing Resource Start Date End Date Soft Limit Hard Limit Contract Yes N/A N/A N/A 190,000 270,000 Contract Line 1 Yes N/A N/A N/A 120,000 170,000 Contract Line 1 No Labor 6/1/2010 12/31/2010 30,000 45,000 Contract Line 1 No Expenses 6/1/2010 12/31/2010 20,000 30,000 Contract Line 2 Yes N/A N/A N/A 70,000 100,000 Contract Header Billing Control Oracle Fusion Project Billing creates a warning during\ninvoice or revenue generation the first time the inception-to-date\n(ITD) invoice or revenue amount for the contract exceeds 190,000.\nThe total amount invoiced to the customer or recognized for revenue\ncannot exceed 270,000 for the contract. Contract Line Billing Controls The billing controls for Contract Line 1 causes Oracle\nFusion Project Billing to perform the following functions during invoice\nand revenue generation: Creates a warning the first time\nmore than a total of 120,000 is invoiced or recognized for revenue\nfor Contract Line 1. Creates a warning the first time\nmore than a total of 30,000 of labor or 20,000 of expenses is invoiced\nor recognized for revenue for Contract Line 1 between 6/1/2010 and\n12/31/2010. Prevents more than a total of 45,000\nof labor and 30,000 of expenses to be invoiced or recognized for revenue\nfor Contract Line 1 between 6/1/2010 and 12/31/2010. Prevents more than a total of 170,000\nto be invoiced or recognized for revenue for Contract Line 1. The billing control for Contract Line 2 causes Oracle\nFusion Project Billing to perform the following functions during invoice\nand revenue generation: Creates a warning the first time\nmore than a total of 70,000 is invoiced or recognized for revenue\nfor Contract Line 2. Prevents more than a total of 100,000\nto be invoiced or recognized for revenue for Contract Line 2.",
+  "chapter_title": "Examples of Using Billing Controls",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/oapjb/examples-of-using-billing-controls.html",
+  "guide_title": "Using Project Revenue and Billing",
+  "product": "Project Billing",
+  "pillar": "Projects"
+}

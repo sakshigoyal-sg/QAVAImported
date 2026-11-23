@@ -1,0 +1,37 @@
+{
+  "kb_id": "71be034c-e319-4eae-8712-938a87f7efa3",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:50:23.595562+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:50:23.595562+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Order Management",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "faiom",
+    "guide_title": "Implementing Order Management",
+    "chapter_title": "Overview of Order Management",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faiom/overview-of-order-management-cloud.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "capture orders and fulfill them",
+    "chapter",
+    "faiom",
+    "manage orders across channels",
+    "monitor progress and manage exceptions",
+    "oracle_docs",
+    "order management",
+    "scm"
+  ],
+  "content": "Oracle SCM \u2014 Order Management: Implementing Order Management. Chapter: Overview of Order Management. Sections: Capture Orders and Fulfill Them, Manage Orders Across Channels, Monitor Progress and Manage Exceptions, Simplify Change Orders, Set Up Processing. Order Management is a supply chain\nmanagement application that improves order fulfillment for your\nbusiness processes. It includes predefined integrations, centrally\nmanaged orchestration policies, global availability, and fulfillment\nmonitoring that can help increase customer satisfaction and profitability. Capture Orders and Fulfill Them Use Oracle Order Management to capture customer demand and fulfill sales orders: Capture demand from channels in your order capture system and import them into Oracle Order Management: Web sales Call centers Direct sales Partners Legacy order capture systems and other systems Electronic data interchange or business-to-business flows Mobile platforms You can also capture orders directly in Oracle's Order Management work area. Use Oracle Applications and their work areas to set up your supply chain environment: Set up integrations, specify default values, specify application behavior, and do other setups in Setup and Maintenance. Set up your item in Product Management. Price the item in Pricing Administration. Specify how to determine availability for your item in Oracle Global Order Promising. Configure your configured items in Configurator. Use Oracle applications and their work areas to orchestrate order fulfillment across sources, such as suppliers, finance, and distribution centers: Track and revise sales orders in Oracle Order Management. Procure the item that you will ship in Oracle Procurement. Reserve and track the item in Oracle Inventory Management. Get details about the item in Reports and Analytics. Receive the item into accounting in Oracle Receivables. Manage Orders Across Channels Order Management can support your global,\norder-to-cash process that uses more than one channel. Centralize\nand manage order capture across channels, do order promising, orchestrate\nfulfillment policies, monitor order status, and manage exceptions.\nCreate and price each sales order directly in Order Management: Create sales orders directly in\nOrder Management. Enter details for a new sales order, revise a sales\norder, modify order lines, view change history, place a sales order on hold, or cancel a sales\norder. Create a return order for an existing sales order. Use a common definition of sales\norders across channels so you can view and search them in a consistent\nway. For example, search for Item A across sales\norders that other users created in Order Management, and across sales\norders that an administrator imported from an e-commerce site, call\ncenter, or through electronic data interchange (EDI). Use an orchestration process to\nroute and manage each sales order across more than one fulfillment\nsystem. For example, use a schedule, ship, and bill process to route\norder lines to two different enterprise resource planning (ERP) systems. Send status updates from more than\none fulfillment system to a capture system that resides outside of\nOrder Management. For example, return a SHIPPED\norder status to an e-commerce system e",
+  "chapter_title": "Overview of Order Management",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faiom/overview-of-order-management-cloud.html",
+  "guide_title": "Implementing Order Management",
+  "product": "Order Management",
+  "pillar": "SCM"
+}

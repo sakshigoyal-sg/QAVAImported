@@ -623,6 +623,8 @@ def synthesize_content(client, provider: str, model: str, extracted: list) -> di
     # specifically gets truncated here, not every fallback provider.
     max_chars = 30000 if provider.lower() == "groq" else 80000
     combined = truncate_for_llm("\n\n".join(blocks), max_chars=max_chars)
+    from core.data_minimization import minimize_text
+    combined = minimize_text(combined)  # G1-6: strip high-confidence PII before this reaches a provider
     transcript_block = _TRANSCRIPT_GUIDANCE if has_transcript else ""
 
     # Two passes instead of one: a single call trying to extract all 8 categories

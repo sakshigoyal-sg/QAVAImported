@@ -124,6 +124,7 @@ async function _faLoad(release) {
   }
   if (seq !== fa.seq) return;           // a newer release/project selection won
   fa.loading = false;
+  data.features.forEach((f) => { f.biz = _faBiz(f); });
   fa.data = data;
   fa.release = data.release.code;
   fa.crit = {}; fa.actionLabel = '';
@@ -161,12 +162,13 @@ function _faLevel(level) {
 }
 function _faEffort(f) { return f.effort_band ? `<span class="fa-nowrap">${_faEsc(f.effort_band)}</span>` : '<span class="fa-dash" title="Not assessed: effort is only estimated for features relevant to this project">Not assessed</span>'; }
 function _faRelease() { return fa.data.release.code; }
+function _faBiz(f) { return (f.processes && f.processes[0] && f.processes[0].name) || '\u2014'; }
 
 // ── filtering (same criteria schema as core/feature_adoption.matches) ───────
 
 function _faArr(v) { return v == null ? null : (Array.isArray(v) ? v : [v]); }
 function _faMatches(f, c) {
-  for (const key of ['relevance', 'module', 'area', 'impact', 'effort_band', 'recommendation', 'priority']) {
+  for (const key of ['relevance', 'module', 'area', 'biz', 'impact', 'effort_band', 'recommendation', 'priority']) {
     const want = _faArr(c[key]);
     if (want && want.length && !want.includes(f[key])) return false;
   }
@@ -174,7 +176,7 @@ function _faMatches(f, c) {
   if (flags && flags.length && !flags.some((x) => f.flags.includes(x))) return false;
   const q = (c.query || '').trim().toLowerCase();
   if (q) {
-    const hay = [f.name, f.module, f.area, f.description, f.relevance_reason].join(' ').toLowerCase();
+    const hay = [f.name, f.area, f.biz, f.description, f.relevance_reason].join(' ').toLowerCase();
     if (!hay.includes(q)) return false;
   }
   return true;
@@ -184,8 +186,8 @@ function _faFiltered(extra) { return fa.data.features.filter((f) => _faMatches(f
 function faShowMore() { fa.limit += FA_PAGE; _faPaintList(); }
 function faChip(key) {
   fa.limit = FA_PAGE;
-  const { query, module, area, impact, effort_band, recommendation, priority } = fa.crit;
-  fa.crit = { query, module, area, impact, effort_band, recommendation, priority };   // a chip replaces relevance and flag criteria
+  const { query, module, area, biz, impact, effort_band, recommendation, priority } = fa.crit;
+  fa.crit = { query, module, area, biz, impact, effort_band, recommendation, priority };   // a chip replaces relevance and flag criteria
   if (key !== 'ALL') fa.crit.relevance = [key];
   fa.actionLabel = '';
   _faPaintList();
@@ -219,6 +221,7 @@ function faApplyKpi(kind) {
     all: [{}, ''],
     relevant: [{ relevance: ['RELEVANT', 'REVIEW_REQUIRED'] }, 'Features relevant to your project'],
     review: [{ recommendation: ['Review First'] }, 'Features recommended for review'],
+    attention: [{ priority: ['attention'] }, 'Features that need attention'],
     high: [{ impact: ['High'], relevance: live }, 'High-impact features'],
     inscope: [{ relevance: live }, 'Areas in scope for this project'],
     notrel: [{ relevance: ['NOT_RELEVANT'] }, 'Features outside the project scope'],
@@ -226,7 +229,15 @@ function faApplyKpi(kind) {
   const [crit, label] = map[kind];
   faApply(crit, label);
 }
-function faShowModule(module) { faApply({ module: [module] }, `${module} features`); }
+function faShowModule(module) { faApply({ area: [module] }, `${module} features`); }
+function _faAreaCounts(features) {
+  const out = {};
+  (features || []).forEach((f) => {
+    const c = out[f.area] || (out[f.area] = { RELEVANT: 0, REVIEW_REQUIRED: 0, POTENTIALLY_RELEVANT: 0, ALREADY_ADOPTED: 0, NOT_RELEVANT: 0 });
+    c[f.relevance] = (c[f.relevance] || 0) + 1;
+  });
+  return out;
+}
 function faShowRelevance(key) { faApply({ relevance: [key] }, `${FA_REL[key].label} features`); }
 
 // ── render ───────────────────────────────────────────────────────────────────
@@ -243,7 +254,7 @@ function _faRender() {
   _faEl('fa-header-actions').innerHTML = `${projects}
     <label class="fa-ctl"><span>Oracle release</span><select class="fa-select" aria-label="Oracle release" onchange="faSetRelease(this.value)">${releases}</select></label>`;
 
-  const moduleCount = Object.keys(s.by_module).length;
+  const moduleCount = new Set((d.features || []).map((f) => f.area).filter(Boolean)).size || Object.keys(s.by_module).length;
   const effort = s.effort;
   const prov_ = d.release.status === 'provisional';
   const actionable = s.relevant_to_project + s.potentially_relevant;
@@ -258,8 +269,7 @@ function _faRender() {
   ] : [
     { kind: 'all', icon: 'list', tone: 'neutral', value: s.total_features, label: `New features in ${rel}`, note: `Across ${moduleCount} ${_faPlural(moduleCount, 'module', 'modules')}` },
     { kind: 'relevant', icon: 'check', tone: 'blue', value: s.relevant_to_project, label: 'Relevant to your project',
-      note: s.potentially_relevant ? `Plus ${s.potentially_relevant} potentially relevant` : 'In scope and mapped' },
-    { kind: 'review', icon: 'clock', tone: 'amber', value: s.recommended_for_review, label: 'Recommended for review', note: 'Review before adopting' },
+      note: `${s.relevance_counts.RELEVANT} ready to adopt \u00b7 ${s.relevance_counts.REVIEW_REQUIRED} need review${s.potentially_relevant ? ` \u00b7 ${s.potentially_relevant} potentially relevant` : ''}` },
     { kind: 'high', icon: 'alert', tone: 'red', value: s.high_impact, label: 'High impact', note: 'Among features in scope' },
     planEstimate,
   ];
@@ -301,10 +311,11 @@ function _faRender() {
       <div class="card fa-card fa-chart">
         <div class="card-title">Relevance to your project</div>
         ${_faDonut(s, live, donutTotal, relevantShare, prov_ ? 'in scope' : 'actionable')}
+        ${prov_ ? '' : _faImpactBars(s)}
       </div>
       <div class="card fa-card fa-chart">
         <div class="card-title">By module</div>
-        ${_faModuleBars(s.by_module, prov_)}
+        ${_faModuleBars(_faAreaCounts(d.features), prov_)}
       </div>
       <div class="card fa-card fa-chart">
         <div class="card-title">Recommended actions</div>
@@ -368,6 +379,21 @@ function _faModuleBars(byModule, prov) {
   }).join('');
 }
 
+function _faImpactBars(s) {
+  const c = s.impact_counts || {};
+  const total = ['High', 'Medium', 'Low'].reduce((n, k) => n + (c[k] || 0), 0);
+  if (!total) return '';
+  const colour = { High: '#b91c1c', Medium: '#b45309', Low: '#6b7280' };
+  return `<div class="fa-impact-split" style="margin-top:18px;padding-top:14px;border-top:1px solid var(--border)">
+    <div style="font-size:12px;font-weight:600;color:var(--ib-text-2);margin-bottom:6px">Impact of features in scope</div>
+    ${['High', 'Medium', 'Low'].filter((k) => c[k]).map((k) => `
+      <div class="fa-mod-row" style="cursor:default;padding:6px 0">
+        <span class="fa-mod-top"><span class="fa-mod-name">${k}</span><span class="fa-mod-n">${c[k]} <span>of ${total}</span></span></span>
+        <span class="fa-stack" role="img" aria-label="${k} impact: ${c[k]} of ${total}"><span class="fa-seg" style="flex:${c[k]};background:${colour[k]}"></span><span class="fa-seg" style="flex:${total - c[k]};background:#ece6dc"></span></span>
+      </div>`).join('')}
+  </div>`;
+}
+
 function _faActions(actions, s) {
   if (!actions.length) {
     return `<div class="fa-hint">${s.provisional ? 'Oracle content for this release is not loaded yet, so there is nothing to act on.' : 'Nothing needs action.'}</div>`;
@@ -396,7 +422,7 @@ function _faRelevantSection(d) {
       <tbody>${rows.map((f) => `
         <tr class="fa-row" tabindex="0" onclick="faOpen(${jsArg(f.id)})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();faOpen(${jsArg(f.id)})}">
           <td class="fa-c-name"><span class="fa-name">${_faEsc(f.name)}</span></td>
-          <td>${_faEsc(f.module)}<span class="fa-sub">${_faEsc(f.area)}</span></td>
+          <td>${_faEsc(f.area)}<span class="fa-sub">${_faEsc(_faBiz(f))}</span></td>
           <td class="fa-c-why">${_faEsc(f.relevance_reason)}</td>
           <td>${_faLevel(f.impact)}</td><td>${_faEffort(f)}</td><td>${_faRecTag(f.recommendation)}</td>
         </tr>`).join('')}</tbody>
@@ -424,8 +450,8 @@ function _faPaintList(keepSearchFocus) {
   const opt = (list, cur, any) => `<option value="">${any}</option>${list.map((v) => `<option value="${_faEsc(v)}" ${cur === v ? 'selected' : ''}>${_faEsc(v)}</option>`).join('')}`;
   const one = (k) => (Array.isArray(c[k]) && c[k].length === 1 ? c[k][0] : '');
   _faEl('fa-selects').innerHTML = `
-    <select class="fa-select fa-select-sm" aria-label="Filter by module" onchange="faSelect('module', this.value)">${opt(d.facets.modules, one('module'), 'All modules')}</select>
-    <select class="fa-select fa-select-sm" aria-label="Filter by business area" onchange="faSelect('area', this.value)">${opt(d.facets.areas, one('area'), 'All business areas')}</select>
+    <select class="fa-select fa-select-sm" aria-label="Filter by module" onchange="faSelect('area', this.value)">${opt(d.facets.areas, one('area'), 'All modules')}</select>
+    <select class="fa-select fa-select-sm" aria-label="Filter by business area" onchange="faSelect('biz', this.value)">${opt([...new Set(d.features.map((f) => f.biz).filter((b) => b && b !== '\u2014'))].sort(), one('biz'), 'All business areas')}</select>
     <select class="fa-select fa-select-sm" aria-label="Filter by impact" onchange="faSelect('impact', this.value)">${opt(['Low', 'Medium', 'High'], one('impact'), 'Any impact')}</select>
     <select class="fa-select fa-select-sm" aria-label="Filter by adoption effort" onchange="faSelect('effort_band', this.value)">${opt(d.facets.effort_bands, one('effort_band'), 'Any effort')}</select>
     <select class="fa-select fa-select-sm" aria-label="Filter by recommendation" onchange="faSelect('recommendation', this.value)">${opt(['Adopt', 'Review First', 'Consider', 'Monitor', 'No Action'], one('recommendation'), 'Any recommendation')}</select>
@@ -457,7 +483,7 @@ function _faRow(f) {
       onclick="faOpen(${jsArg(f.id)})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();faOpen(${jsArg(f.id)})}">
     <td class="fa-c-name"><span class="fa-name">${_faEsc(f.name)}</span>
       <span class="fa-name-tags">${f.priority === 'attention' ? `<span class="fa-attn">${_faSvg('flag', 11)}Needs attention</span>` : ''}${st ? `<span class="fa-state-tag">${FA_STATE_LABEL[st]}</span>` : ''}</span></td>
-    <td>${_faEsc(f.module)}</td><td>${_faEsc(f.area)}</td>
+    <td>${_faEsc(f.area)}</td><td>${_faEsc(f.biz)}</td>
     <td>${_faRelTag(f)}</td><td>${_faLevel(f.impact)}</td><td>${_faEffort(f)}</td><td>${_faRecTag(f.recommendation)}</td>
   </tr>`;
 }
@@ -499,7 +525,7 @@ function faExportCsv() {
   if (!fa.data || !window.F2UI) return;
   const rows = _faFiltered();
   const out = [['Feature', 'Module', 'Business area', 'Relevance', 'Impact', 'Adoption effort', 'Recommendation', 'Why relevant', 'Mark (this browser only)']]
-    .concat(rows.map((f) => [f.name, f.module, f.area, (FA_REL[f.relevance] || {}).label || f.relevance, f.impact || 'Not assessed',
+    .concat(rows.map((f) => [f.name, f.area, f.biz, (FA_REL[f.relevance] || {}).label || f.relevance, f.impact || 'Not assessed',
       f.effort_band || 'Not assessed', f.recommendation, f.relevance_reason, FA_STATE_LABEL[_faGetState(f.id)] || '']));
   F2UI.downloadCsv(`feature-adoption-${_faRelease()}-${rows.length}-features.csv`, out);
   F2UI.toast(`Exported ${rows.length} ${_faPlural(rows.length, 'feature', 'features')}.`, 'ok');
@@ -524,7 +550,7 @@ function _faPaintDrawer(f) {
       <div class="fa-d-effort"><span class="fa-d-band">${_faEsc(f.effort_band)}</span><span class="fa-d-eff-note">Planning estimate, not a quote</span></div>
       ${e.main_drivers.length ? `<p>Main effort drivers: ${e.main_drivers.map((x) => _faEsc(x.toLowerCase())).join(', ')}.</p>` : ''}
       <table class="fa-d-table"><tbody>${e.breakdown.map((b) => `<tr><th scope="row">${_faEsc(b.label)}</th><td>${_faEsc(b.display)}</td></tr>`).join('')}
-        <tr class="fa-d-total"><th scope="row">Sum of drivers</th><td>${_faEsc(e.display)}</td></tr></tbody></table>`);
+        <tr class="fa-d-total"><th scope="row">Total effort</th><td>${_faEsc(e.display)}</td></tr></tbody></table>`);
     detail += _faSec('Impact', `
       <div class="fa-d-overall">Overall impact ${_faLevel(f.impact)}</div>
       <ul class="fa-d-dims">${withImpact.map(([k, v]) => `<li><span>${_faEsc(FA_DIM_LABEL[k])}</span>${_faLevel(v)}</li>`).join('')}</ul>
@@ -549,7 +575,7 @@ function _faPaintDrawer(f) {
 
   const prov = `${f.provenance.map((p) => `<li><span>${_faEsc(p.label)}</span>${_faEsc(p.source)}</li>`).join('')}`;
   _faEl('fa-drawer-body').innerHTML = `
-    <div class="fa-d-eyebrow">${_faEsc(rel)} · ${_faEsc(f.module)} → ${_faEsc(f.area)}</div>
+    <div class="fa-d-eyebrow">${_faEsc(rel)} · ${_faEsc(f.area)}${f.biz && f.biz !== '\u2014' ? ` → ${_faEsc(f.biz)}` : ''}</div>
     <h2 class="fa-d-title" id="fa-drawer-title">${_faEsc(f.name)}</h2>
     <div class="fa-d-tags">${_faRelTag(f)}${f.priority === 'attention' ? _faTag('red', 'flag', 'Needs attention') : ''}${f.opt_in_required ? _faTag('grey', '', 'Opt-in required') : ''}${st ? `<span class="fa-state-tag">${FA_STATE_LABEL[st]}</span>` : ''}</div>
     <p class="fa-d-lead">${_faEsc(f.description)}</p>

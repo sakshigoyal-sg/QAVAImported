@@ -1,0 +1,35 @@
+{
+  "kb_id": "553ba75b-6533-46c0-854c-a669990b59a9",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:55:40.618454+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:55:40.618454+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Cost Management",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "fapma",
+    "guide_title": "Using Supply Chain Cost Management",
+    "chapter_title": "Receipt Accounting Tasks and Accounting Events",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fapma/receipt-accounting-tasks-and-accounting-events.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "cost management",
+    "fapma",
+    "oracle_docs",
+    "receipt accounting tasks and accounting events",
+    "scm"
+  ],
+  "content": "Oracle SCM \u2014 Cost Management: Using Supply Chain Cost Management. Chapter: Receipt Accounting Tasks and Accounting Events. Sections: Receipt Accounting Tasks and Accounting Events. Use Receipt Accounting to: Create accruals for purchase order\nreceipts that are expensed or shipped to inventory. Create accruals for intercompany\ntrade flows. Create receipt inspection accounting\nfor purchase order and interorganization receipt flows. Support budgetary control and encumbrance\naccounting Receipt Accounting also has tools to help you reconcile\nthe accrual clearing accounts as the accruals are offset by the accounts\npayable accounting when invoices are processed. Receipt Accounting Tasks and Accounting Events The following table describes the Receipt\nAccounting tasks and processes to support receipt, inventory, and\nmanufacturing accounting, and the sequence in which the tasks should\nbe executed. Task Navigation Resulting Events Transfer receipt transactions and tax determinants\nfrom Receiving to Receipt Accounting. Scheduled Processes work area > Schedule New Process\n> Transfer Transactions from Receiving to Costing All receiving transactions are\ntransferred from the Receiving application to the Receipt Accounting\napplication, along with the tax determinants and related information\nthat's present on receipts. Receipt transactions are then ready\nin the Receipt Accounting application for further processing. Transfer accounts payable transactions from Payables\nto Receipt Accounting. Scheduled Processes work area > Schedule New Process\n> Transfer Costs to Cost Management All payable invoices that are accounted\nare transferred from the Accounts Payable application to the Receipt\nAccounting application. Payable Invoices are then ready\nin the Receipt Accounting application for further processing. Create accounting distributions for receipts of accrue\nat receipt purchase orders. Receipt Accounting Work Area > Create Receipt Accounting\nDistributions Accruals for all types of purchases Accrual accounting distributions\nat the time of receipt or return of goods and services Trade accrual distributions for global\nprocurement, interorganization transfers, and cross-business unit\nshipments to customers Accounting distributions for expense\ndestination deliveries of purchases marked for accrual at receipt.\nThese purchases are typically for services procurement, one-time item\npurchases, and expense usage purchases. Accounting distributions for invoice\nvariances for IPV, ERV, TRV, TERV, and TIPV Staging of variances into receiving\ninspection for subsequent wash by the inventory and expense revaluation\nprocesses Accounting distributions for inventory\nand expense revaluations Tax amounts are recalculated for\nall receipt transactions. Taxes are calculated by calling the Tax\napplication programming interface. Tax accounting distributions Budgetary control and encumbrance\naccounting. You can enable and perform budgetary control, encumbrance\naccounting, or both. Budgetary control and encumbrance accounting\nare optional tasks, and are enabled in Financials. Create period end uninvoiced receipt accruals. Receipt Accounting work area > Create Uninvoiced Recei",
+  "chapter_title": "Receipt Accounting Tasks and Accounting Events",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fapma/receipt-accounting-tasks-and-accounting-events.html",
+  "guide_title": "Using Supply Chain Cost Management",
+  "product": "Cost Management",
+  "pillar": "SCM"
+}

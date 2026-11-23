@@ -1,0 +1,33 @@
+{
+  "kb_id": "d62f6f95-3bb2-43ca-9fdb-9213e0c32745",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:57:37.149631+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:57:37.149631+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Procurement",
+    "oracle_release": "26B",
+    "pillar": "Procurement",
+    "guide_code": "oaprc",
+    "guide_title": "Using Procurement",
+    "chapter_title": "Approved Supplier List",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/procurement/26b/oaprc/approved-supplier-list.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "oaprc",
+    "oracle_docs",
+    "procurement"
+  ],
+  "content": "Oracle Procurement \u2014 Procurement: Using Procurement. Chapter: Approved Supplier List. Sections: . Your procurement organization can use an approved supplier list to track suppliers that are authorized to supply critical items and services. The data can be maintained for a particular procurement BU or a specific ship-to organization within a procurement BU. Set up the approved supplier list based on how your\norganization approves and tracks authorized supply sources. Create\nlist entries based on: an item and a supplier an item and a supplier site a category and a supplier a category and a supplier site Each entry can have supplier-item or supplier-category\nordering attributes specified on the procurement BU or ship-to organization\nlevels. You can use the Manage Approved Supplier List Entries\ntask, in the Purchase Agreements and Purchase Orders work areas, to\ndo the following: Manage a list of suppliers, supplier\nsites, manufacturers or distributors that are either authorized for,\nor restricted from, supplying critical items or categories. Define a supplier list entry to apply\nto a single ship-to organization, or across ship-to organizations\nserviced by a procurement BU. Enable automated buying for purchase\norders by specifying ordering requirements, such as minimum order\namount, on an approved supplier list entry. Maintain references to source agreement\ndocuments. Set dates for periodic reviews of\napproved supplier list entries to verify supplier qualifications. Maintain approved supplier list entries\nto reflect the current business status with suppliers. You can use the Manage Agreements task, in the Purchase\nAgreements and Purchase Orders work areas, to do the following: Create approved supplier list entries\nautomatically from blanket agreements, to establish the supplier as\nan approved supply source.",
+  "chapter_title": "Approved Supplier List",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/procurement/26b/oaprc/approved-supplier-list.html",
+  "guide_title": "Using Procurement",
+  "product": "Procurement",
+  "pillar": "Procurement"
+}

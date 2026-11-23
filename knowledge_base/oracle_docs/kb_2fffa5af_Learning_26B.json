@@ -1,0 +1,34 @@
+{
+  "kb_id": "2fffa5af-e087-4c1a-9a91-d8f291576741",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:47:12.544912+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:47:12.544912+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Learning",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "fatul",
+    "guide_title": "Using Learning",
+    "chapter_title": "Specialization Definition for Oracle Learning",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/fatul/specialization-definition-for-oracle-learning.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fatul",
+    "hcm",
+    "learning",
+    "oracle_docs"
+  ],
+  "content": "Oracle HCM \u2014 Learning: Using Learning. Chapter: Specialization Definition for Oracle Learning. Sections: . A specialization includes multiple courses. And it holds broader learning objects that learners achieve when they complete all the required courses. For example, your organization offers a Microsoft Office Basics specialization that includes the Microsoft Word Basics, Microsoft PowerPoint Basics, and Microsoft Excel Basics courses. And the specialization includes these learning objectives: Identify the menus that are common among all Microsoft Office applications and the menus that are unique to each application. Identify menu actions that are common among all Microsoft Office applications and actions that are unique to each application. Apply specified basic formatting to content provided for each application. Typically the specialization description includes these objectives.",
+  "chapter_title": "Specialization Definition for Oracle Learning",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/fatul/specialization-definition-for-oracle-learning.html",
+  "guide_title": "Using Learning",
+  "product": "Learning",
+  "pillar": "HCM"
+}

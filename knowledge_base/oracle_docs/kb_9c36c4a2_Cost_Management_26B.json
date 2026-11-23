@@ -1,0 +1,34 @@
+{
+  "kb_id": "9c36c4a2-9399-443f-96ce-181a025e1279",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:55:31.469770+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:55:31.469770+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Cost Management",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "fapma",
+    "guide_title": "Using Supply Chain Cost Management",
+    "chapter_title": "Date Display in Cost and Receipt Accounting UI",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fapma/date-display-in-cost-and-receipt-accounting-ui.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "cost management",
+    "fapma",
+    "oracle_docs",
+    "scm"
+  ],
+  "content": "Oracle SCM \u2014 Cost Management: Using Supply Chain Cost Management. Chapter: Date Display in Cost and Receipt Accounting UI. Sections: . The user preferred time zone is used to display\nthe date and time on the application UI. However, the application\ndisplays some dates and times in the server time zone and some in\nthe legal entity time zone, if enabled. This table lists the various dates and the corresponding\ntime zone in which they're displayed across the UI screens in the\ncost planning functional area, when the legal entity time zone is\nenabled. UI Screen Date Time Zone Manage Cost Scenarios Effective Date Legal entity time zone Manage Standard Costs Effective Start Date, Effective End Date Legal entity time zone Manage Resource Rates Effective Start Date, Effective End Date Legal entity time zone Manage Overhead Rates Effective Start Date, Effective End Date Legal entity time zone View Rolled-Up Costs Effective Date Legal entity time zone View Scenario Exceptions Effective Date Legal entity time zone Compare Standard Costs Effective Start Date Legal entity time zone This table lists the various dates and the corresponding\ntime zone in which they're displayed across the UI screens in the\ncost accounting functional area, when the legal entity time zone is\nenabled. UI Screen Date Time Zone Review Item Costs Cost As-of Date Legal entity time zone Review Item Costs Transaction Date User preferred time zone Analyze Standard Purchase Cost Variances From Date, To Date Server time zone Manage Accounting Overhead Rules Start Date, End Date Legal entity time zone Manage Cost Adjustment Adjustment Date, Cost Date Legal entity time zone Manage Cost Adjustment Transaction Date User preferred time zone Create Cost Accounting Distributions Cutoff Date Legal entity time zone Create Cost Accounting Distributions Last Run Date User preferred time zone Manage Cost Accounting Periods From Date, To Date Legal entity time zone Review Cost Accounting Processes Transaction Date User preferred time zone Review Work Order Costs Released Date, Completion Date, Closed Date Legal entity time zone Review Cost Accounting Distributions Transaction Date User preferred time zone Review Cost Accounting Distributions Costed Date Legal entity time zone Review Inventory Valuation Cost Date Legal entity time zone Create Accounting End Date Legal entity time zone The transaction dates for these transactions in cost\naccounting are recorded in the legal entity time zone. The user preferred\ntime zone is ignored and the transaction dates are displayed time\nzone is the legal entity time zone. Standard cost revaluation transaction WIP revaluation transaction Resource rate revaluation transaction Cost adjustment transaction This table lists the various dates and the corresponding\ntime zone in which they're displayed across the UI screens in the\nreceipt accounting functional area, when the legal entity time zone\nis enabled. UI Screen Date Time Zone Adjust Receipt Accrual Balances Last Activity Date Legal entity time zone Match Receipt Accruals From Date, To Date Legal entity time zone Audit Receipt Accrual Clearing Balances ",
+  "chapter_title": "Date Display in Cost and Receipt Accounting UI",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fapma/date-display-in-cost-and-receipt-accounting-ui.html",
+  "guide_title": "Using Supply Chain Cost Management",
+  "product": "Cost Management",
+  "pillar": "SCM"
+}

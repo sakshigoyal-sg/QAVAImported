@@ -1,0 +1,35 @@
+{
+  "kb_id": "a6f71f00-f33e-45b6-8f85-d888c2dad28f",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:57:56.595639+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:57:56.595639+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Procurement",
+    "oracle_release": "26B",
+    "pillar": "Procurement",
+    "guide_code": "oapro",
+    "guide_title": "Implementing Procurement",
+    "chapter_title": "Enterprise Structure for Procurement Rapid Implementation",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/procurement/26b/oapro/enterprise-structure-for-procurement-rapid-implementation.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "oapro",
+    "oracle_docs",
+    "procurement",
+    "task list for define enterprise structure for\nprocurement rapid implementation, excluding purchasing",
+    "task list for define enterprise structure for\nprocurement rapid implementation, including purchasing"
+  ],
+  "content": "Oracle Procurement \u2014 Procurement: Implementing Procurement. Chapter: Enterprise Structure for Procurement Rapid Implementation. Sections: Task List for Define Enterprise Structure for\nProcurement Rapid Implementation, including Purchasing, Task List for Define Enterprise Structure for\nProcurement Rapid Implementation, excluding Purchasing. When you do a procurement rapid implementation, two task lists are available to select for configuring the enterprise structures. The two versions vary by either including or excluding the purchasing-related tasks. Use the version that's most suitable for your implementation, depending on you including or excluding the Purchasing optional module. Task List for Define Enterprise Structure for\nProcurement Rapid Implementation, including Purchasing Select this task list when your organization is implementing the Oracle Purchasing optional module. Use it to complete tasks for configuring legal and financial reporting structures to support procurement processes. The task list includes spreadsheet upload tasks to help define these enterprise structure configurations. This table lists the spreadsheet upload tasks you\ncan use to define enterprise structures in your rapid implementation. Task Structures Create Chart of Accounts, Ledger, Legal Entities,\nand Business Units in Spreadsheet Chart of accounts, accounting calendar, ledgers and\nledger configuration. Legal addresses, legal entity and legal entity registrations,\nassigning legal entities to ledgers. Business units, assigning business functions to business\nunits, and more. Create Banks, Branches, and Accounts in Spreadsheet Banks, bank branches, and accounts. Task List for Define Enterprise Structure for\nProcurement Rapid Implementation, excluding Purchasing Select this task list when your organization isn't implementing the Purchasing optional module. For example, when you're performing standalone implementations of Oracle Sourcing or Oracle Supplier Qualification. Such implementations may not require you to configure financial reporting structures, but still require you to define legal entities with tasks such as: Manage Legal Addresses Manage Legal Entities Manage Legal Entity Registrations Find the two versions of the Define Enterprise Structure for Procurement Rapid Implementation task lists in the Setup and Maintenance work area. They are under the Define Procurement Configuration for Rapid Implementation task list. To create a procurement rapid implementation task list, see the topic: Getting Started with Your Procurement Rapid Implementation: Procedure.",
+  "chapter_title": "Enterprise Structure for Procurement Rapid Implementation",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/procurement/26b/oapro/enterprise-structure-for-procurement-rapid-implementation.html",
+  "guide_title": "Implementing Procurement",
+  "product": "Procurement",
+  "pillar": "Procurement"
+}

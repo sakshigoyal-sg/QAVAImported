@@ -1,0 +1,34 @@
+{
+  "kb_id": "4a07fd2b-dbd7-4ab9-bc22-2c11cdb78fb2",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:42:07.772343+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:42:07.772343+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Payroll",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faagp",
+    "guide_title": "Administering Global Payroll",
+    "chapter_title": "Personal Payroll Entries",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faagp/personal-payroll-entries.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faagp",
+    "hcm",
+    "oracle_docs",
+    "payroll"
+  ],
+  "content": "Oracle HCM \u2014 Payroll: Administering Global Payroll. Chapter: Personal Payroll Entries. Sections: . You can update payroll information for your\nemployees and employees can update their own payment method and bank\naccount details on their home page. You can find examples of the tasks to maintain personal\npayroll information in this table. The Payroll Only column indicates\nthe task is applicable only for Global Payroll. Task Instructions Payroll Only Elements Review the earnings and deduction\nentries to be processed in the payroll run. You can update some entries, such\nas voluntary deductions. You can manage other entries, such\nas salary, through other pages or in a source application. The entries\nare view-only on this page. No Legal Reporting Unit Calculation Cards Review rates and values for statutory\ndeductions, involuntary deductions, and other entries held on calculation\ncards. Depending on the type of entry,\nyou can update values on the card, or in a source application, such\nas a time card. No Personal Payment Methods Create personal payment methods, and specify the percentage or fixed amount that each method needs to pay. Enter bank account details for\nelectronic funds transfers. No Third Parties Create third party payees to process payments to organizations and people who aren't on the payroll. Yes Payroll Relationships Transfer a person to another payroll. Enter final processing dates for\nterminations. No Manage Batch Uploads Use a spreadsheet to batch load this person-level information: Element entries Bank details for personal payment\nmethods Assigned payrolls No",
+  "chapter_title": "Personal Payroll Entries",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faagp/personal-payroll-entries.html",
+  "guide_title": "Administering Global Payroll",
+  "product": "Payroll",
+  "pillar": "HCM"
+}

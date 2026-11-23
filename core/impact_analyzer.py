@@ -16,6 +16,7 @@ from collections import Counter
 from datetime import date
 from pathlib import Path
 from typing import Optional
+from urllib.parse import urlparse
 
 from .document_parser import truncate_for_llm
 
@@ -1570,6 +1571,15 @@ def _modules_agree(finding_module: str, hit_module: str) -> bool:
     return bool(a & b)
 
 
+def _is_oracle_citation_url(url: str) -> bool:
+    """True only for a URL on oracle.com or one of its subdomains (docs.oracle.com, www.oracle.com)."""
+    try:
+        host = (urlparse(str(url)).hostname or "").lower().strip(".")
+    except ValueError:
+        return False
+    return host == "oracle.com" or host.endswith(".oracle.com")
+
+
 def _ground_citations_from_kb(items: list, oracle_release: str) -> int:
     """
     Replace generic/LLM-guessed source_citation values with a real Oracle
@@ -1627,6 +1637,10 @@ def _ground_citations_from_kb(items: list, oracle_release: str) -> int:
                     continue
                 url = meta.get("url", "") or _resolve_chapter_url(meta.get("source", ""))
                 if not url:
+                    continue
+                # The collection also holds video-transcript chunks; a finding is only ever
+                # cited to Oracle's own documentation, never to a video or a third-party page.
+                if str(meta.get("source_type", "")).lower() == "youtube" or not _is_oracle_citation_url(url):
                     continue
                 item["source_citation"] = url
                 item["source_snippet"] = (hit.get("text", "") or "")[:180].strip()

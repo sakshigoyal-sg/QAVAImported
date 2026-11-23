@@ -48,6 +48,72 @@ _CATEGORIES = [
 ]
 
 
+# A project whose scope resolves to exactly one pillar sees only that pillar's
+# integrations, at a size that fits it (every other scope keeps the platform-wide list).
+_SCOPE_PILLARS = {"financials": "Finance", "finance": "Finance"}
+SCOPED_TARGET_COUNT = 30
+
+# Finance-scoped projects get an engagement-shaped list instead of module pairs
+# stepped through the registry: the flows a Financials implementation actually
+# has (subledger accounting transfers, bank files, source-system loads).
+_FINANCE_PROJECT_FLOWS = [
+    ("ACH Payment File to Bank (US01)", "Payment Processing", "", "outbound", "Per payment run: the NACHA ACH payment file for US01 supplier payments is generated and sent to the bank (FIN-PAY-001, FIN-PAY-002)."),
+    ("SEPA Credit Transfer Payment File to Bank (DE01)", "Payment Processing", "", "outbound", "Per payment run: the SEPA credit transfer (pain.001) file for DE01 supplier payments is sent to the bank (FIN-PAY-001, FIN-PAY-002)."),
+    ("NEFT/RTGS Payment File to Bank (IN01)", "Payment Processing", "", "outbound", "Per payment run: the NEFT or RTGS payment file for IN01 supplier payments is sent to the bank (FIN-PAY-001, FIN-PAY-002)."),
+    ("UK01 Payment File to Bank (method to be confirmed)", "Payment Processing", "", "outbound", "Per payment run: the payment file for UK01. The payment method is still to be chosen (open decision on FIN-PAY-001); the file format is confirmed once it is."),
+    ("Bank Payment Acknowledgement (US01)", "Payment Processing", "", "inbound", "Per payment run: the bank's acknowledgement and return file for US01 payments updates the payment status in payables."),
+    ("Bank Payment Status Return (DE01)", "Payment Processing", "", "inbound", "Per payment run: the bank's pain.002 status report for DE01 payments is loaded and applied to the payments it covers."),
+    ("Bank Payment Status Return (IN01)", "Payment Processing", "", "inbound", "Per payment run: the bank's payment status file for IN01 NEFT and RTGS payments is loaded and applied to the payments it covers."),
+    ("Payment Register Delivery to Treasury", "Payment Processing", "", "outbound", "Per payment run: the payment register is produced and delivered to Treasury for review (FIN-PAY-003)."),
+    ("Bank Statement Import (DE01, camt.053)", "Cash Management", "", "inbound", "Daily: the camt.053 bank statement for DE01 accounts is imported for reconciliation (FIN-CM-001)."),
+    ("Bank Statement Import (UK01, MT940)", "Cash Management", "", "inbound", "Daily: the MT940 bank statement for UK01 accounts is imported for reconciliation (FIN-CM-001)."),
+    ("Bank Statement Import (IN01)", "Cash Management", "", "inbound", "Daily: the bank statement file for IN01 accounts is imported for reconciliation (FIN-CM-001)."),
+    ("Daily FX Rates Load", "General Ledger", "", "inbound", "Daily: exchange rates for USD, EUR, GBP and INR are loaded from the rate provider for ledger, payment and revenue conversion."),
+    ("Supplier Invoice File Intake", "Accounts Payable", "", "inbound", "Daily: supplier invoice files are received from the source system and loaded to payables for validation (FIN-AP-007)."),
+    ("Legacy Supplier Master Migration", "Accounts Payable", "", "inbound", "One-time at cut-over: cleansed supplier records are loaded from the legacy payables system (FIN-AP-001)."),
+    ("India Withholding Tax Report Extract", "Accounts Payable", "", "outbound", "Monthly: withholding tax deducted on IN01 supplier invoices is extracted for tax reporting (FIN-AP-005)."),
+    ("Fixed Asset Additions from Capex Register", "Fixed Assets", "", "inbound", "Per period: approved capital expenditure items are loaded from the capex register to create asset additions (FIN-FA-001)."),
+    ("Corporate Card Transaction File", "Expenses", "", "inbound", "Daily: the corporate card transaction file is loaded and matched to expense reports (FIN-EXP-003)."),
+    ("Employee and Approval Hierarchy Feed", "Expenses", "", "inbound", "Daily: employee, manager and cost centre changes are loaded from the HR system so expense approvals follow the current hierarchy."),
+    ("Loan Servicing Revenue Contract Feed", "Revenue Management", "", "inbound", "Daily: new and changed fee and interest-bearing contracts are received from the loan servicing system."),
+    ("Legacy Billing Contract Data Load", "Revenue Management", "", "inbound", "One-time at cut-over: contract and billing data is loaded from the legacy billing system (FIN-REV-002)."),
+    ("Revenue Accounting Reconciliation Extract", "Revenue Management", "", "outbound", "Monthly: recognised revenue and the amounts transferred to the general ledger are extracted for reconciliation (FIN-REV-003)."),
+    ("Intercompany Balance Extract", "General Ledger", "", "outbound", "Per period: intercompany balances between US01, DE01, UK01 and IN01 are extracted for reconciliation (FIN-GL-006)."),
+    ("Ledger Balances Extract to Data Warehouse", "General Ledger", "", "outbound", "Daily: ledger balances are extracted through BI Publisher to the data warehouse for regulatory and management reporting."),
+    ("Month-End Close Status Notification", "General Ledger", "", "outbound", "Per period: close checklist status is published to the Finance operations channel as each ledger closes."),
+    ("Identity Provider Role Sync", "Advanced Financial Controls", "", "inbound", "Daily: finance role assignments are synchronised from the identity provider so segregation-of-duties rules are checked on current roles (FIN-AFC-001)."),
+]
+_FINANCE_REAL_KEEP = {"Bank Statement Electronic Feed", "Subledger-to-GL External Data Import"}
+_FINANCE_MODULE_LABELS = {"Payment Processing": "Payments", "Accounts Payable": "Payables"}
+# Display name of the system on the other side of each Finance-scoped integration (first matching keyword wins).
+_FINANCE_COUNTERPARTY = (
+    ("subledger-to-gl", "Core banking system"), ("payment register", "Treasury"), ("payment file", "Bank"), ("payment acknowledgement", "Bank"),
+    ("payment status", "Bank"), ("bank statement", "Bank"), ("data warehouse", "Data warehouse"), ("fx rates", "Rate provider"),
+    ("supplier master", "Legacy payables system"), ("supplier invoice", "Source system"), ("withholding tax", "Tax reporting"),
+    ("capex", "Capex register"), ("corporate card", "Card provider"), ("employee", "HR system"), ("loan servicing", "Loan servicing system"),
+    ("legacy billing", "Legacy billing system"), ("revenue accounting", "Reconciliation report"), ("intercompany", "Intercompany reconciliation"),
+    ("close status", "Finance operations channel"), ("identity provider", "Identity provider"),
+)
+
+
+def _finance_display(entry: dict) -> dict:
+    """Project-facing labels for a Finance-scoped entry; the entry's name (and so its id) is unchanged."""
+    low = entry["name"].lower()
+    target = entry.get("target_module") or next((label for key, label in _FINANCE_COUNTERPARTY if key in low), "")
+    return {**entry,
+            "source_module": _FINANCE_MODULE_LABELS.get(entry["source_module"], entry["source_module"]),
+            "target_module": _FINANCE_MODULE_LABELS.get(target, target)}
+
+
+_FINANCE_FAILING = {"NEFT/RTGS Payment File to Bank (IN01)": 0, "Corporate Card Transaction File": 1}
+
+
+def scope_pillar(modules_scope) -> Optional[str]:
+    """The single pillar a project's modules_scope names, or None (unscoped / multi-pillar)."""
+    pillars = {_SCOPE_PILLARS.get(str(m).strip().lower()) for m in (modules_scope or [])}
+    return pillars.pop() if len(pillars) == 1 and None not in pillars else None
+
+
 def _load_real_catalog() -> List[dict]:
     if not _INTEGRATION_CATALOG_PATH.exists():
         return []
@@ -71,7 +137,7 @@ def _load_real_catalog() -> List[dict]:
     return out
 
 
-def _load_module_names() -> List[str]:
+def _load_module_names(pillar: Optional[str] = None) -> List[str]:
     if not _MODULE_REGISTRY_PATH.exists():
         return []
     try:
@@ -80,15 +146,17 @@ def _load_module_names() -> List[str]:
         return []
     mods = data.get("modules", data)
     if isinstance(mods, dict):
+        if pillar:
+            return sorted(k for k, v in mods.items() if isinstance(v, dict) and v.get("pillar") == pillar)
         return sorted(mods.keys())
     return []
 
 
-def _synthesize_pairs(count: int, exclude_first: List[str]) -> List[dict]:
+def _synthesize_pairs(count: int, exclude_first: List[str], pillar: Optional[str] = None) -> List[dict]:
     """Builds `count` additional cross-module integration entries from real
     module names, deterministically (same input -> same output every call,
     so the dashboard doesn't reshuffle between page loads)."""
-    module_names = _load_module_names()
+    module_names = _load_module_names(pillar)
     if len(module_names) < 2:
         return []
     out = []
@@ -137,7 +205,7 @@ _FAILURE_SCENARIOS = [
     {
         "reason": "Authentication certificate expired",
         "detailed_analysis": (
-            "The inbound connection certificate for this integration expired and was "
+            "The connection certificate for this integration expired and was "
             "not renewed automatically. Every request since expiry has been rejected "
             "at the TLS handshake, so no records have been exchanged on this touchpoint "
             "in that window."
@@ -165,16 +233,28 @@ _FAILURE_SCENARIOS = [
 ]
 
 
-def get_integration_status_dashboard(project_id: Optional[str] = None) -> dict:
+def get_integration_status_dashboard(project_id: Optional[str] = None, modules_scope=None) -> dict:
     """Returns the full integration status list for the project's dashboard.
     Deterministic and stateless — no DB read/write. `project_id` is accepted
-    for route-shape consistency and future per-project filtering; every
-    project currently sees the same platform-wide catalog."""
+    for route-shape consistency; `modules_scope` narrows the list to one
+    pillar when the project's scope names exactly one (see scope_pillar),
+    otherwise every project sees the same platform-wide catalog."""
+    pillar = scope_pillar(modules_scope)
+    target = SCOPED_TARGET_COUNT if pillar else TARGET_COUNT
     real = _load_real_catalog()
+    if pillar:
+        in_pillar = set(_load_module_names(pillar))
+        real = [e for e in real if e["source_module"] in in_pillar]
     existing_names = [e["name"] for e in real]
-    remaining = max(0, TARGET_COUNT - len(real))
-    synthetic = _synthesize_pairs(remaining, existing_names)
-    all_entries = (real + synthetic)[:TARGET_COUNT]
+    if pillar == "Finance":
+        real = [e for e in real if e["name"] in _FINANCE_REAL_KEEP]
+        synthetic = [{"name": n, "source_module": a, "target_module": b, "direction": d, "description": desc, "grounded": False}
+                     for n, a, b, d, desc in _FINANCE_PROJECT_FLOWS]
+        all_entries = [_finance_display(e) for e in real + synthetic]
+    else:
+        remaining = max(0, target - len(real))
+        synthetic = _synthesize_pairs(remaining, existing_names, pillar)
+        all_entries = (real + synthetic)[:target]
 
     # Pick the 3 failing entries deterministically from the synthesized set
     # only (never from `real`) — same 3 every call, by stable id so the
@@ -184,6 +264,8 @@ def get_integration_status_dashboard(project_id: Optional[str] = None) -> dict:
         key=lambda e: _stable_id(e["name"]),
     )
     failing_names = {e["name"] for e in synthetic_sorted[:3]}
+    if pillar == "Finance":
+        failing_names = {e["name"] for e in all_entries if e["name"] in _FINANCE_FAILING}
 
     now = time.time()
     from core.integration_defects import get_defect
@@ -210,7 +292,7 @@ def get_integration_status_dashboard(project_id: Optional[str] = None) -> dict:
             "last_checked_at": now,
         }
         if is_failing:
-            scenario_idx = sorted(failing_names).index(e["name"]) % len(_FAILURE_SCENARIOS)
+            scenario_idx = _FINANCE_FAILING.get(e["name"], sorted(failing_names).index(e["name"])) % len(_FAILURE_SCENARIOS)
             scenario = _FAILURE_SCENARIOS[scenario_idx]
             row["failure_reason"] = scenario["reason"]
             row["detailed_analysis"] = scenario["detailed_analysis"]

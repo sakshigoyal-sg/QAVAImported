@@ -1,0 +1,37 @@
+{
+  "kb_id": "0fa33ac1-376d-4deb-a49c-1be21f21834c",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:59:23.044120+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:59:23.044120+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Project Execution",
+    "oracle_release": "26B",
+    "pillar": "Projects",
+    "guide_code": "oapem",
+    "guide_title": "Using Project Execution Management",
+    "chapter_title": "Different Ways of Managing Project Lifecycle",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/oapem/different-ways-of-managing-project-lifecycle.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "enable a work plan project for financial management",
+    "enabling project for financial management",
+    "oapem",
+    "oracle_docs",
+    "project execution",
+    "projects",
+    "work planning before financial management"
+  ],
+  "content": "Oracle Projects \u2014 Project Execution: Using Project Execution Management. Chapter: Different Ways of Managing Project Lifecycle. Sections: Work Planning Before Financial Management, Enabling Project for Financial Management, Enable a Work Plan Project for Financial Management, Deriving Dates for Financial Tasks, Work Planning and Financial Management Together. As a project manager, you can use the Project\nManagement work area to manage the complete project lifecycle. First\ncreate projects for work planning, then have the project administrator\nenable the project for financial management. Alternatively, the project\nadministrator can create the project directly in the Project Financial\nManagement work area. Use one of the following methods to create a\nproject for financial management: Create projects in the Project Management work area, develop the project plan, optionally adding financial tasks, and enabling attributes, such as chargeable and billable. Later when you're ready for financial planning, a project administrator can enable the project for financial management from the Project Financial Management work area, Tasks panel tab. Create projects in the Project\nFinancial Management work area. The project administrator can then\ndirectly add a project manager in the Project Financial Management\nwork area. The project manager can now manage the complete project\nlifecycle in the Project Management work area. Note: If the project manager in the Project Management work area isn't an HCM resource, then the project administrator must separately add a project manager when the project is enabled for financial management. Work Planning Before Financial Management In many circumstances, project managers may need to create a project for planning, scheduling, or proposal purposes, without the need for financial management. The project manager can quickly create a project, add tasks, and plan resources. For example, you have a project related to a sales opportunity and the project manager must assess the schedule and staffing needs. The project can then continue indefinitely without financial management, or the project administrator can enable financial management for the project. The figure shows the project lifecycle from initial work planning to later managing the financial aspects of your projects. You can create a project for planning and scheduling in one of the following ways: Using the UI: from the Manage Project Plan page, My Projects infolet on the Project Management Dashboard, a requirement backlog, or from Oracle Fusion Sourcing. Import Project Plan file-based data import feature. Project Work Plan Version 2 SOAP web service. Projects REST service. Tip: Create a project without using a project template. Microsoft Project (Desktop) integration with Project Management. When you create a project for planning and scheduling, you can optionally select a work plan template to provide the initial set of financial and nonfinancial tasks, milestones, and resources. Later, you can add more tasks individually or from work plan templates. Once you have created your project from the Project Management work area, you can: Schedule project work Assign work to team members Request and assign resources Have team members report progress Enabling Project for Financial Management Project administrators can enable the proje",
+  "chapter_title": "Different Ways of Managing Project Lifecycle",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/oapem/different-ways-of-managing-project-lifecycle.html",
+  "guide_title": "Using Project Execution Management",
+  "product": "Project Execution",
+  "pillar": "Projects"
+}

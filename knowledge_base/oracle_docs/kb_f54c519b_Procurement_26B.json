@@ -1,0 +1,35 @@
+{
+  "kb_id": "f54c519b-5be2-4cc2-ba45-18f91b306f92",
+  "entry_type": "oracle_docs_guide",
+  "created_at": "2026-11-22T22:57:49.586939+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:57:49.586939+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Procurement",
+    "oracle_release": "26B",
+    "pillar": "Procurement",
+    "guide_code": "oaprc",
+    "guide_title": "Using Procurement",
+    "guide_url": "https://docs.oracle.com/en/cloud/saas/procurement/26b/oaprc/index.html",
+    "chapters_ingested": 15,
+    "source_type": "oracle_docs"
+  },
+  "keywords": [
+    "documentation",
+    "oaprc",
+    "oracle_docs",
+    "procurement"
+  ],
+  "summary": {
+    "guide_title": "Using Procurement",
+    "product": "Procurement",
+    "pillar": "Procurement",
+    "chapters_ingested": 15,
+    "topics_covered": "Flip and Expand Card; Additional Pages; Context Selector; Hide Card; Rearrange Cards; Procurement BU; Scope; Ship-to Organization",
+    "guide_url": "https://docs.oracle.com/en/cloud/saas/procurement/26b/oaprc/index.html"
+  }
+}

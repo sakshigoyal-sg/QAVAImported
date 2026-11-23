@@ -1,0 +1,34 @@
+{
+  "kb_id": "560bc010-efde-4fcd-b31e-abedf64a114c",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T23:00:22.118736+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T23:00:22.118736+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Grants Management",
+    "oracle_release": "26B",
+    "pillar": "Projects",
+    "guide_code": "faugr",
+    "guide_title": "Using Grants Management",
+    "chapter_title": "Award and Award Project General Details",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/faugr/award-and-award-project-general-details.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faugr",
+    "grants management",
+    "oracle_docs",
+    "projects"
+  ],
+  "content": "Oracle Projects \u2014 Grants Management: Using Grants Management. Chapter: Award and Award Project General Details. Sections: . After you create an award, you can specify the general attributes of an award using the General tab in the Edit Award Details page. Similarly, you can specify the general attributes of an award project using the Management tab in the Manage Award Details page. This table describes the general attributes of an\naward and award project: General Attributes Applies to Description General Details Award The general details of an award, such as purpose, type, and the following: Organization: By default, this\nvalue is set to the principal investigator's primary organization\nthat's defined in HCM. You can change the organization, if required. Institution : By default, this value\nis set to the institution that's specified in the business unit implementation\noptions. You can change the institution, if required. Sponsor Award Number: The number\nthat's tracked by the sponsor. Assistance Listing Numbers: The numbers that identify the nature of funding received in the form of awards from sponsors. Keywords Award and award project The subject category to track an award. Associate\nkeywords with an award, award project, or principal investigator. References Award and award project The additional references to the award or award project\nfor identification purposes, for example, proposal number. Attachments Award and award project The file or URL to attach to the award or award project. Additional Information Award and award project The additional award or award project details, specific to your organization, that you can capture and track using the award and award project descriptive flexfields. You can capture and track the following award details: Conflict of Interest Flow-Through Funds Intellectual Property Previous Award",
+  "chapter_title": "Award and Award Project General Details",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/faugr/award-and-award-project-general-details.html",
+  "guide_title": "Using Grants Management",
+  "product": "Grants Management",
+  "pillar": "Projects"
+}

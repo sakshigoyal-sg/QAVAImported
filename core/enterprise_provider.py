@@ -34,6 +34,21 @@ def is_provider_allowed_for_customer_content(provider: str) -> bool:
     allowed = allowed_providers_for_customer_content()
     return allowed is None or (provider or "").strip().lower() in allowed
 
+
+class ProviderNotAllowedError(RuntimeError):
+    """G1-2 (2026-11-23): raised by core.test_generator.call_ai() itself when
+    `provider` is not on ALLOWED_LLM_PROVIDERS_CUSTOMER_CONTENT — the
+    mandatory, fail-closed backstop. Every call site that builds its own
+    cascade already filters through get_enterprise_providers()/
+    is_provider_allowed_for_customer_content() before this point (that's the
+    normal path and the friendlier, earlier error for an explicit single-
+    provider choice — see app.py::_resolve_api_key, core/debate_engine.py,
+    core/model_router/router.py, core/copilot/rag/query_engine.py). This
+    exists so a call that reaches call_ai() with a disallowed provider is
+    refused there too, at the one real dispatch chokepoint every feature
+    shares, rather than trusting every present and future caller to have
+    checked first."""
+
 # In-memory circuit breaker: a provider that just failed with an unambiguous,
 # non-transient error (credits exhausted, invalid key, quota) is deprioritized
 # for a bounded window instead of being re-attempted first on every single

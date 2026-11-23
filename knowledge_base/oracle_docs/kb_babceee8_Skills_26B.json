@@ -1,0 +1,34 @@
+{
+  "kb_id": "babceee8-e544-4efe-bcc9-0f2bb0f13103",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:49:20.700847+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:49:20.700847+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Skills",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faudy",
+    "guide_title": "Using Dynamic Skills",
+    "chapter_title": "Add Your Skills",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faudy/add-your-skills.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faudy",
+    "hcm",
+    "oracle_docs",
+    "skills"
+  ],
+  "content": "Oracle HCM \u2014 Skills: Using Dynamic Skills. Chapter: Add Your Skills. Sections: . You can add skills to your profile or a co-worker\u2019s profile in the following ways: Choose a skill from the system-generated suggestions. Skills are presented in various categories such as skills your peers have or skills from your careers of interest. Type the name of a skill. As you enter letters, skills matching the letters you entered are displayed. You can then select a skill from the suggested list.",
+  "chapter_title": "Add Your Skills",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faudy/add-your-skills.html",
+  "guide_title": "Using Dynamic Skills",
+  "product": "Skills",
+  "pillar": "HCM"
+}

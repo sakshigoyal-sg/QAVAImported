@@ -1,0 +1,167 @@
+{
+  "_meta": {
+    "purpose": "Replaces generic sample values in this project's test cases with values that fit the SMBC Fusion Financials implementation (ledgers US01/DE01/UK01/IN01, test users held in the secrets vault). Applied when a test case is displayed and when automation steps are built; the shared knowledge-base text is not edited."
+  },
+  "rules": [
+    {
+      "pattern": "(?i)\\b(?:valid|sample) username and password",
+      "replace": "test user credentials from the secrets vault"
+    },
+    {
+      "pattern": "demo_user",
+      "replace": "qa.controls"
+    },
+    {
+      "pattern": "demo_password",
+      "replace": "(secret)"
+    },
+    {
+      "pattern": "sample password",
+      "replace": "(secret)"
+    },
+    {
+      "pattern": "John Doe",
+      "replace": "Priya Nair"
+    },
+    {
+      "pattern": "Vision US CORP",
+      "replace": "SMBC US01"
+    },
+    {
+      "pattern": "Vision Corporation",
+      "replace": "SMBC US01"
+    },
+    {
+      "pattern": "Acme Corp",
+      "replace": "Harbourline Holdings"
+    },
+    {
+      "pattern": "Chase-(\\d+)",
+      "replace": "SMBC-\\1"
+    },
+    {
+      "pattern": "(?i)\\bsample (?=\\w)",
+      "replace": ""
+    },
+    {
+      "pattern": "Warehouse B",
+      "replace": "Pune Operations Centre"
+    },
+    {
+      "pattern": "WELLS_FARGO_001",
+      "replace": "SMBC-001"
+    },
+    {
+      "pattern": "ProcAdmin#123|Password123!",
+      "replace": "(secret)"
+    },
+    {
+      "pattern": "1234-5678-9012-3456",
+      "replace": "masked test card ending 1111"
+    },
+    {
+      "pattern": "qa\\.tester@company\\.com|finance_user|test\\.user@company\\.com",
+      "replace": "qa.finance@smbc.example"
+    },
+    {
+      "pattern": "ABC Corp",
+      "replace": "Meridian Services Ltd"
+    },
+    {
+      "pattern": "Staples|Office Depot",
+      "replace": "Crestview Office Supplies"
+    },
+    {
+      "pattern": "Enterprise (?:Supplier|Client)",
+      "replace": "Northbridge Holdings"
+    },
+    {
+      "pattern": "Customer XYZ",
+      "replace": "Harbourline Holdings"
+    },
+    {
+      "pattern": "Online Sales",
+      "replace": "Loan Interest Income"
+    },
+    {
+      "pattern": "Promotional Discount",
+      "replace": "Fee Waiver"
+    },
+    {
+      "pattern": "\\b20(?:22|23|24|25)\\b",
+      "replace": "2026"
+    },
+    {
+      "pattern": "FY2025",
+      "replace": "FY2026"
+    },
+    {
+      "pattern": "US_Corp|US-GL|Ledger1|US_Entity|TestLegalEntity",
+      "replace": "SMBC US01"
+    },
+    {
+      "pattern": "QA_Business_Unit",
+      "replace": "SMBC US01 BU"
+    },
+    {
+      "pattern": "TEST_DAS_01",
+      "replace": "SMBC_DAS_01"
+    },
+    {
+      "pattern": "Company A",
+      "replace": "SMBC US01"
+    },
+    {
+      "pattern": "Company B",
+      "replace": "SMBC UK01"
+    },
+    {
+      "pattern": "SF-HQ",
+      "replace": "NYC-HQ"
+    },
+    {
+      "pattern": "Delta Airlines",
+      "replace": "the corporate travel carrier"
+    },
+    {
+      "pattern": "Q3_TRAVEL_NY_2026",
+      "replace": "Q3_TRAVEL_2026"
+    },
+    {
+      "pattern": "test bank name",
+      "replace": "SMBC Operating Account"
+    },
+    {
+      "pattern": "Test In-House Bank",
+      "replace": "SMBC In-House Bank"
+    },
+    {
+      "pattern": "(?i)\\b(?:3|three)[- \u2011]way match",
+      "replace": "2-way match"
+    },
+    {
+      "pattern": "Procurement Super User",
+      "replace": "Payables Manager"
+    },
+    {
+      "pattern": "Navigator > Asset Management > Asset Management Dashboard|Navigator > Asset Management > Assets|Navigator > Asset Lifecycle Management > Retire Assets|Navigator > Asset Management > Asset Lifecycle Management",
+      "replace": "Navigator > Fixed Assets > Assets"
+    },
+    {
+      "pattern": "Navigator > (?:Financial Control|Financial Close Management) > Close Accounting Period",
+      "replace": "Navigator > General Accounting > Period Close"
+    },
+    {
+      "pattern": "Navigator > Financial Control > Capture Transactions",
+      "replace": "Navigator > General Accounting > Journals"
+    },
+    {
+      "pattern": "Navigator > Financial (?:Management|Control) > Manage Revenue",
+      "replace": "Navigator > Revenue Management"
+    },
+    {
+      "pattern": "Enterprise Supplier",
+      "replace": "Northbridge Holdings"
+    }
+  ]
+}

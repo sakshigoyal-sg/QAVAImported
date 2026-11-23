@@ -1,0 +1,34 @@
+{
+  "kb_id": "029edce9-485b-4686-86f9-66c4c32c7681",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:50:46.262392+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:50:46.262392+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Manufacturing",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "faumf",
+    "guide_title": "Using Manufacturing",
+    "chapter_title": "Overview of Oracle Manufacturing ",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faumf/overview-of-oracle-manufacturing-cloud.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faumf",
+    "manufacturing",
+    "oracle_docs",
+    "scm"
+  ],
+  "content": "Oracle SCM \u2014 Manufacturing: Using Manufacturing. Chapter: Overview of Oracle Manufacturing . Sections: . Introduction Manufacturing delivers core discrete and process manufacturing capabilities in the cloud that allow you to efficiently set up, manage, execute, and cost your production operations. It supports in-house manufacturing activities of standard products for both discrete and process manufacturing. In addition, for discrete manufacturing, it allows configured products to be executed to plan or to order, and supports contract manufacturing of standard products executed to plan or to order. It supports discrete and process manufacturing scenarios where one or more operations of a work order are outsourced to a supplier who provides specialized manufacturing services. You can run both process manufacturing and discrete manufacturing in the same plant. The enhanced capabilities to support batch production of multiple co-products and by-products provide the foundation for mixed-mode manufacturing in the same plant. It supports project-specific manufacturing execution. Manufacturing complements other Oracle Cloud applications in providing a comprehensive and complete supply chain solution for discrete and process manufacturing companies. Key Capabilities to Support Discrete, Flow, and Process Manufacturing Oracle Manufacturing and Oracle Cost Management provide a breadth of capabilities that allow you to do the following: Set Up Manufacturing Plant\nData Oracle Fusion Cloud Manufacturing empowers manufacturing engineers with web-based interface tools to build a foundation of manufacturing plant data and design the discrete and process manufacturing processes for items. Additionally, the application offers intuitive visualization for ease of use. Manufacturing enables you to quickly define the necessary\nmanufacturing setup data of your plant hierarchy. It helps you establish\nprocess standards with a standardized data model for production operations,\nwhich can be adapted to changing business processes and market conditions.\nThe manufacturing plant data includes the following: Manufacturing\nPlant: Defines an organization where manufacturing setup\ndata is specified, manufacturing processes are run, and materials\nmanagement is supported. Manufacturing\nCalendar: Defines a production calendar to represent plant\nworking times that includes work days, shifts, and exceptions. Plant\nParameters and Profile Options: Associates a manufacturing\ncalendar to the plant, and set up parameters and profile options to\ndetermine the behavior of work definition, work order, and work execution\nin a plant. Work Areas: Defines work areas to represent locations in a plant. Each work\narea is comprised of one or more work centers. Production Resources: Defines equipment or labor resources and resource instances used in production, and the corresponding resource rates. Define resource as automation equipment to represent a robot or an industrial equipment to automatically perform a work order operation. Note: Resource rates are defined in Oracle Cost Management. Work Centers: D",
+  "chapter_title": "Overview of Oracle Manufacturing ",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faumf/overview-of-oracle-manufacturing-cloud.html",
+  "guide_title": "Using Manufacturing",
+  "product": "Manufacturing",
+  "pillar": "SCM"
+}

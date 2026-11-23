@@ -1,0 +1,34 @@
+{
+  "kb_id": "fe9dfd6a-0c34-4deb-8fa6-d7e832611378",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:44:11.926531+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:44:11.926531+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "HCM Integration",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "fahex",
+    "guide_title": "HCM Extracts",
+    "chapter_title": "User Entities in HCM Extracts",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/fahex/user-entities-in-hcm-extracts.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fahex",
+    "hcm",
+    "hcm integration",
+    "oracle_docs"
+  ],
+  "content": "Oracle HCM \u2014 HCM Integration: HCM Extracts. Chapter: User Entities in HCM Extracts. Sections: . A user entity is a logical entity associated with a data group defined using HCM extracts. This topic describes the often used user entities and the type of data you can extract by using those user entities. You select user entities in the application when you define a data group. The following table lists the most often used user entities. User Entity Name and Code Description Person (PER_EXT_SEC_PERSON_UE) Retrieves all persons across the enterprise and all\nperson related attributes. Employees (PER_EXT_PAY_EMPLOYEES_V2_UE) Returns Person, Assignment, and Payroll details as\non effective date. Extract Assignment Basic History (PER_EXT_ASSIGNMENT_BASIC_HISTORY_UE) Retrieves assignment history as on the assignment\neffective start date. Extract Assignment Basic Information (PER_EXT_SEC_ASSIGNMENT_BASIC_UE) Retrieves assignment data as on the effective date. Assignments Range (PER_EXT_SEC_ASSIGNMENT_RANGE_UE) Retrieves assignment history as on the effective\ndate. Extract Current and Future Persons (PER_EXT_SEC_PERSON_NOW_FUTURE_UE) Retrieves current and future person details. Specify\nadvanced filter criteria to restrict person types. Extract Current and Future Assignments (PER_EXT_SEC_ASSIGNMENT_NOW_FUTURE_UE) Retrieves current and future assignments. Reset Context (PER_EXT_RESET_UE) Use the Reset Context user entity in two ways: Reset the effective date contexts set dynamically by a parent data group using a runtime input parameter for the effective date. For example, the Extract Assignment Basic History user entity sets the assignment effective start date as effective date first and then retrieves the data, unlike other user entities which use the effective date only. To use the Extract Assignment Basic History user entity to include the historical data but also want to change the effective date, then include the Reset Context user entity to reset this date using input parameters. Set up the Reset Context user entity as the root user entity to be a container or header. For example, the following work structure elements: locations, positions, and legal employers aren't related to each other. To extract all in one single extract, then you can add them as child elements to the Reset Context user entity used as the root in the extract definition. Adding this user entity as the root to these elements enables you to retrieve this data separately because the elements aren't linked to a hierarchy. Assignment Standard Working Hours (PER_ASG_SEQ_HISTORY_DETAILS_UE) The function per_extract_utility.get_standard_working_hours\nselects the standard working hours for a position attached to the\nassignment, or for the organization, or to the legal entity, in that\norder. You can view more details about the user entities\nusing the View User Entity Details task.",
+  "chapter_title": "User Entities in HCM Extracts",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/fahex/user-entities-in-hcm-extracts.html",
+  "guide_title": "HCM Extracts",
+  "product": "HCM Integration",
+  "pillar": "HCM"
+}

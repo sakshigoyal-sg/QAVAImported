@@ -1,0 +1,34 @@
+{
+  "kb_id": "d3566dfc-2172-4bec-a88d-f20820fffafe",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:54:30.438675+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:54:30.438675+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Shipping",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "famlo",
+    "guide_title": "Using Shipping",
+    "chapter_title": "Overview",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/famlo/overview-of-scheduling-pick-waves.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "famlo",
+    "oracle_docs",
+    "scm",
+    "shipping"
+  ],
+  "content": "Oracle SCM \u2014 Shipping: Using Shipping. Chapter: Overview. Sections: . You can schedule the creation of pick waves. You can: Specify the release criteria for\na pick wave Schedule how frequently you want\npick waves to be created Specify whether the output should\nbe printed, and determine the format and layout of the output Specify whether you want to be notified\nafter a pick wave is created To schedule pick waves, select Navigator > Inventory\nManagement , and then click the Schedule Pick Wave task from the task panel.",
+  "chapter_title": "Overview",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/famlo/overview-of-scheduling-pick-waves.html",
+  "guide_title": "Using Shipping",
+  "product": "Shipping",
+  "pillar": "SCM"
+}

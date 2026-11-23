@@ -1,0 +1,37 @@
+{
+  "kb_id": "b753c5c4-ce25-46db-81b7-f0578861126b",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:35:49.912821+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:35:49.912821+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Financials Common",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "fafcf",
+    "guide_title": "Implementing Common Features for Financials",
+    "chapter_title": "Overview of Common Implementation",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fafcf/overview-of-common-implementation.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "application extensions",
+    "chapter",
+    "create implementation users",
+    "fafcf",
+    "financials",
+    "financials common",
+    "oracle_docs",
+    "other functional areas"
+  ],
+  "content": "Oracle Financials \u2014 Financials Common: Implementing Common Features for Financials. Chapter: Overview of Common Implementation. Sections: Application Extensions, Other Functional Areas, Create Implementation Users, Enable Features to Access Common Setup Tasks. Common implementation involves performing\nsetup tasks that are common and available within multiple offerings. The Application\nExtensions and other functional areas comprise these common setup\nand implementation tasks. Application Extensions Use the Application Extensions functional\narea to configure common business objects. For example, you can do\nthese tasks: Configure workflow tasks, for example to identify how and to whom approvals are routed. Review and manage objects, for\nexample currencies and reference data sets shared across applications. Configure common reference objects,\nsuch as flexfields, document sequences, and profile options that affect the functionality and look of Oracle Applications Cloud. Other Functional Areas Other functional areas contain several tasks\nto manage common functions that apply to the entire implementation.\nExamples of such functional areas include Legal Structures, Users\nand Security, and Enterprise Profile. Here are a few examples of tasks\nyou can do using these functional areas: Set up security, enterprise structures,\ngeographies, and business units. Create and maintain user accounts and sync the list of users and roles stored in Lightweight Directory Access Protocol (LDAP). Create Implementation Users You must have at least one implementation user. To ensure segregation of critical duties, multiple implementation users are recommended. For example, one implementation user typically performs functional setup tasks and another performs security setup tasks. When you create implementation users, you also assign predefined job roles to them directly. The job roles vary with the tasks that the implementation users perform. See How do I create and manage users? for more information. Enable Features to Access Common Setup Tasks To access various common setup tasks, you need to enable these features in the Offerings work area. Note: Apart from the features listed below, you might also need to enable other features to use other common tasks within Application Extensions and in other functional areas. Maintain\nCommon Reference Objects : You can enable this feature\nto implement common functionality, such as reference data sets, language,\nor general preferences. After enabling this feature, you can use tasks\navailable in the Application Extensions functional area to manage\ncommon reference objects defined centrally and shared across applications. Here's a list of tasks you can use after enabling\nthis feature: Manage Taxonomy Hierarchy Manage Reference Data Sets Manage Set Assignments for Set\nDeterminant Type Manage Reference Data Set Data\nAccess for Users Manage Currencies Manage ISO Languages Manage Territories Manage Languages Manage Industries Manage Natural Languages Manage Time Zones Manage Data Security Policies Set User General Preferences Manage Audit Policies Manage Applications Core Messages Manage Applications Core Standard\nLookups Manage Applications Core Profile\nOptions Manage Applications Core Administrat",
+  "chapter_title": "Overview of Common Implementation",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fafcf/overview-of-common-implementation.html",
+  "guide_title": "Implementing Common Features for Financials",
+  "product": "Financials Common",
+  "pillar": "Financials"
+}

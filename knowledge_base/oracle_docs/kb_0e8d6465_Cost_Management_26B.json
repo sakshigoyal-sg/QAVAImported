@@ -1,0 +1,35 @@
+{
+  "kb_id": "0e8d6465-4e57-4450-a81f-cd46ff4ef650",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:55:45.348820+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:55:45.348820+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Cost Management",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "fapma",
+    "guide_title": "Using Supply Chain Cost Management",
+    "chapter_title": "Receipt Accounting Cutoff Dates",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fapma/receipt-accounting-cutoff-dates.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "cost management",
+    "fapma",
+    "oracle_docs",
+    "scm",
+    "using offset days"
+  ],
+  "content": "Oracle SCM \u2014 Cost Management: Using Supply Chain Cost Management. Chapter: Receipt Accounting Cutoff Dates. Sections: Using Offset Days. The accrual cutoff date enables you to control\nwhen backdated receipts are accounted. The following describes how Receipt Accounting uses\noffset days to determine the accrual cutoff date for processing backdated\nreceipts. Using Offset Days Offset days define the grace period for processing\nbackdated transactions in the prior GL period. You can indicate the\nnumber of offset days for a business unit in the Receipt Accounting\nwork area, on the Manage Accrual Clearing Rules page, Manage Accrual\nCutoff Rules tab. Receipt Accounting uses the offset days to calculate\nthe accrual cutoff date. For example, assume the number of offset days is\n3, then the accrual cutoff date for processing receipts in the October\nGL period is November 3: A receipt that is backdated to\nOctober 31 but is processed on November 3 is accounted in October A receipt that is backdated to\nOctober 31 but is processed on November 4 is accounted in the November\nGL period If the offset days are not defined, then the backdated\nreceipts are processed in the prior GL period until the period is\nclosed. Note: This is applicable only for Accrue at Receipt purchase orders. For Accrue at Period End purchase orders, use the Period End Accrual Cutoff and Accounting Date parameter to set the appropriate cutoff date when running the Create Uninvoiced Receipt Accrual process.",
+  "chapter_title": "Receipt Accounting Cutoff Dates",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fapma/receipt-accounting-cutoff-dates.html",
+  "guide_title": "Using Supply Chain Cost Management",
+  "product": "Cost Management",
+  "pillar": "SCM"
+}

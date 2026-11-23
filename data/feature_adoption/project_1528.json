@@ -1,0 +1,404 @@
+{
+  "_meta": {
+    "purpose": "Implementation profile for the Fusion Finance Transformation project (SMBC Bank): which Fusion Financials areas are mapped, what already exists, and the known integrations, reports and extensions per area.",
+    "extension_policy": "Project-scoped implementation profile built from the project's Financials scope and the 26D change register. Update an area when its configuration or process mapping changes."
+  },
+  "project_id": 1528,
+  "project_name": "Fusion Finance Transformation",
+  "areas": {
+    "Finance::Payables": {
+      "coverage": "mapped",
+      "mapped_processes": [
+        "Invoice processing",
+        "Invoice approval",
+        "Supplier invoice matching"
+      ],
+      "current_state": "PARTIALLY_CONFIGURED",
+      "state_note": "Invoices are entered manually and approved through delivered approval rules (FIN-AP-002 confirmed). Two-way versus three-way matching for services is a design decision pending (FIN-AP-004); touchless supplier invoice submission is outside phase 1.",
+      "integrations": [
+        "Supplier invoice file (inbound)"
+      ],
+      "reports": [
+        "Invoice aging"
+      ]
+    },
+    "Finance::Payments": {
+      "coverage": "mapped",
+      "mapped_processes": [
+        "Payment processing",
+        "Bank payment file generation"
+      ],
+      "current_state": "PARTIALLY_CONFIGURED",
+      "state_note": "Payment methods are a design decision pending (FIN-PAY-001: the UK01 method is still to be chosen); bank payment files are specified (FIN-PAY-002). Payment options and offers automation is not in use.",
+      "integrations": [
+        "Bank payment file (outbound)"
+      ],
+      "reports": [
+        "Payment register"
+      ]
+    },
+    "Finance::Cash Management": {
+      "coverage": "mapped",
+      "mapped_processes": [
+        "Cash positioning",
+        "Bank statement reconciliation",
+        "Receipt processing and cash application"
+      ],
+      "current_state": "PARTIALLY_CONFIGURED",
+      "state_note": "Bank statements are loaded daily (FIN-CM-001). The reconciliation rules and tolerances are a design decision pending (FIN-CM-002). Automated cash positioning and receipt-matching agents are not yet enabled — relevant given the bank's own treasury operations.",
+      "integrations": [
+        "Bank statement file (inbound)"
+      ],
+      "reports": [
+        "Cash position report"
+      ]
+    },
+    "Finance::Expenses": {
+      "coverage": "mapped",
+      "mapped_processes": [
+        "Expense reports",
+        "Corporate card reconciliation"
+      ],
+      "current_state": "PARTIALLY_CONFIGURED",
+      "state_note": "Expense policy is specified per country (FIN-EXP-001); the approval threshold for Finance review is a design decision pending (FIN-EXP-002). Mobile receipt capture and itemization assistance are not enabled."
+    },
+    "Finance::Revenue Management": {
+      "coverage": "mapped",
+      "mapped_processes": [
+        "Customer contract data correction",
+        "Revenue recognition"
+      ],
+      "current_state": "PARTIALLY_CONFIGURED",
+      "state_note": "The revenue recognition rule is a design decision pending (FIN-REV-001); contract data is loaded from the legacy billing system with an audit trail for corrections (FIN-REV-002). Usability enhancements for contract data correction are not yet reviewed."
+    },
+    "Finance::Fixed Assets": {
+      "coverage": "mapped",
+      "mapped_processes": [
+        "Asset additions",
+        "Depreciation",
+        "Capital expenditure planning"
+      ],
+      "current_state": "PARTIALLY_CONFIGURED",
+      "state_note": "Asset additions and depreciation run through standard setup; the capitalisation threshold per country is a design decision pending (FIN-FA-003). AI-assisted asset and depreciation workflows are not in use."
+    }
+  },
+  "feature_state": {
+    "26D-finance_payables-F51289": {
+      "state": "REQUIRES_REVIEW",
+      "note": "Payables Agent for invoice ingestion, compliance and control is Opt In — worth reviewing against the bank's existing manual invoice-entry process before deciding whether to adopt."
+    },
+    "26D-finance_payables-F51249": {
+      "state": "REQUIRES_REVIEW",
+      "note": "Payables Period Close Workspace is a larger-scale change to the close process; needs review with the close team before the next period-close cycle."
+    },
+    "26D-finance_payables-F50881": {
+      "state": "REQUIRES_REVIEW",
+      "note": "Redwood Supplier Portal Invoice Submission would let suppliers submit invoices directly — relevant since touchless supplier invoicing is not yet enabled here."
+    },
+    "26D-finance_payments-F51180": {
+      "state": "REQUIRES_REVIEW",
+      "note": "Payments Agent for Payment Options, Offers, and Execution needs setup; not yet assessed against the payment methods still to be decided (FIN-PAY-001)."
+    },
+    "26D-finance_cash_management-F51245": {
+      "state": "REQUIRES_REVIEW",
+      "note": "Cash Processing Agent for cash positioning is directly relevant to the bank's own treasury operations and is not yet enabled."
+    },
+    "26D-finance_cash_management-F51246": {
+      "state": "REQUIRES_REVIEW",
+      "note": "Cash Processing Agent for bank statement reconciliation could reduce manual reconciliation effort; not yet reviewed."
+    },
+    "26D-finance_cash_management-F51477": {
+      "state": "REQUIRES_REVIEW",
+      "note": "Cash Processing Agent for receipt processing and cash application is a medium-impact change to how receipts are matched; needs review."
+    },
+    "26D-finance_revenue_management-F50617": {
+      "state": "REQUIRES_REVIEW",
+      "note": "Customer contract data correction usability enhancements are Opt In — review against current revenue recognition setup."
+    },
+    "26D-finance_expenses-F51260": {
+      "state": "REQUIRES_REVIEW",
+      "note": "Expenses Agent usability enhancements overlap with the expense policy configuration (FIN-EXP-001); review before adoption."
+    },
+    "26D-finance_fixed_assets-F50920": {
+      "state": "REQUIRES_REVIEW",
+      "note": "Capital Expenditure Planning Analyst is not covered by any project test; review against the bank's capital planning process, which currently runs outside Fusion."
+    },
+    "26D-finance_revenue_management-F51329": {
+      "state": "UNKNOWN",
+      "not_relevant": true,
+      "note": "The Billing Operations Workspace covers project billing, invoice delivery and dispute resolution. The FDD scope has no billing or project accounting, so it does not apply to this project."
+    },
+    "26D-finance_payments-F50872": {
+      "state": "UNKNOWN",
+      "not_relevant": true,
+      "note": "ISO 20022 positive pay files for voided checks are supported for JPMorgan Chase and PNC bank files. The project's payment methods are ACH, SEPA and NEFT or RTGS (FIN-PAY-001), so it does not apply."
+    },
+    "26D-finance_fixed_assets-F50889": {
+      "state": "REQUIRES_REVIEW",
+      "note": "Asset Additions Assistant: Assets created through the assistant skip the addition approvals; review against FIN-AFC-002 (journal and invoice approvals evidenced) and the asset approval rules before enabling."
+    },
+    "26D-finance_fixed_assets-F50895": {
+      "state": "REQUIRES_REVIEW",
+      "note": "Depreciation Expense Projection Assistant is a read-only analysis assistant; confirm role access and data access sets for the four ledgers before enabling."
+    },
+    "26D-finance_fixed_assets-F50899": {
+      "state": "REQUIRES_REVIEW",
+      "note": "Asset Acquisition Cost Analyst is a read-only analysis assistant; confirm role access and data access sets for the four ledgers before enabling."
+    }
+  },
+  "feature_overrides": {
+    "26D-finance_payables-F51289": {
+      "description": "The Payables Agent delivers automation and industry best practices across the entire invoice lifecycle, enabling near-touchless processing."
+    },
+    "26D-finance_payments-F51180": {
+      "description": "Manage payment opportunities, supplier offers, payment execution, and payment processing exceptions through guided interactions with the Payments Agent."
+    },
+    "26D-finance_expenses-F50632": {
+      "description": "Use the Expenses Agent to address open expenses that involve itemization and attendee information."
+    },
+    "26D-finance_expenses-F51260": {
+      "description": "Employees primarily create and modify expenses through email, providing a convenient way to manage individual expenses as part of their everyday workflow."
+    },
+    "26D-finance_revenue_management-F51329": {
+      "description": "The Billing Operations Workspace represents a paradigm shift from a billing system of record, where administrative users carry out routine, repetitive tasks across separate applications, to a system of automated, policy-driven outcomes."
+    },
+    "26D-finance_payables-F51249": {
+      "config_steps": [
+        "Read the Oracle 26D readiness note for \"Payables Period Close Workspace\" before the test pod.",
+        "Review the Payables period-close process: the subledger close checklist, open invoices and unposted accounting, and the order in which subledger periods close before the general ledger period (FIN-GL-005).",
+        "This is enabled automatically; no opt-in decision is required — agree with the close team how the workspace is introduced before the next period close.",
+        "Review this as an AI/agentic capability: confirm what it automates and where a human still approves the outcome.",
+        "Confirm which Payables and close roles can see and act in the workspace."
+      ],
+      "test_areas": [
+        "Close checklist and period status",
+        "Subledger accounting and open items at close",
+        "Close exceptions and holds",
+        "Period close sign-off and reopen"
+      ]
+    }
+  },
+  "hide_out_of_scope_modules": true,
+  "extra_features": [
+    {
+      "id": "26D-finance_fixed_assets-F50889",
+      "name": "Asset Additions Assistant",
+      "description": "The Asset Additions Assistant simplifies the asset addition process through an intuitive conversational experience that helps fixed asset accountants submit, review, and process asset additions.",
+      "module": "Finance",
+      "area": "Fixed Assets",
+      "change_type": "new",
+      "ai_related": true,
+      "opt_in_required": false,
+      "value": "moderate",
+      "source": "oracle_release_documentation",
+      "catalog_refs": [
+        "Assets::asset_additions_assistant"
+      ],
+      "config_steps": [
+        "Read the Oracle 26D readiness note for \"Asset Additions Assistant\" before the test pod.",
+        "Review Asset books, categories and the asset addition process affected by this change.",
+        "Oracle classifies this as Setup Required — plan the setup tasks and the enablement owner before the test pod.",
+        "Review this as an AI/agentic capability: confirm what it automates and where a human still approves the outcome.",
+        "Confirm which roles need access to the new capability."
+      ],
+      "test_areas": [
+        "Asset addition submission",
+        "Pending additions review",
+        "Asset additions processing",
+        "Role access for asset accountants"
+      ]
+    },
+    {
+      "id": "26D-finance_fixed_assets-F50895",
+      "name": "Depreciation Expense Projection Assistant",
+      "description": "The Depreciation Expenses Projection Assistant runs depreciation expense projections across multiple periods for the assets in a book and breaks down results by key dimensions.",
+      "module": "Finance",
+      "area": "Fixed Assets",
+      "change_type": "new",
+      "ai_related": true,
+      "opt_in_required": false,
+      "value": "moderate",
+      "source": "oracle_release_documentation",
+      "catalog_refs": [
+        "Assets::depreciation_expense_projection_assistant"
+      ],
+      "config_steps": [
+        "Read the Oracle 26D readiness note for \"Depreciation Expense Projection Assistant\" before the test pod.",
+        "Review Asset books and depreciation setup affected by this change.",
+        "Oracle classifies this as Setup Required — plan the setup tasks and the enablement owner before the test pod.",
+        "Review this as an AI/agentic capability: confirm what it automates and where a human still approves the outcome.",
+        "Confirm which roles need access to the new capability."
+      ],
+      "test_areas": [
+        "Depreciation expense projection by book",
+        "Breakdown by key dimensions",
+        "Trend comparison across periods"
+      ]
+    },
+    {
+      "id": "26D-finance_fixed_assets-F50899",
+      "name": "Asset Acquisition Cost Analyst",
+      "description": "The Asset Acquisition Cost Analyst helps to analyze the fixed asset acquisition from source systems and direct capitalization.",
+      "module": "Finance",
+      "area": "Fixed Assets",
+      "change_type": "new",
+      "ai_related": true,
+      "opt_in_required": false,
+      "value": "moderate",
+      "source": "oracle_release_documentation",
+      "catalog_refs": [
+        "Assets::asset_acquisition_cost_analyst"
+      ],
+      "config_steps": [
+        "Read the Oracle 26D readiness note for \"Asset Acquisition Cost Analyst\" before the test pod.",
+        "Review Asset sources and direct capitalization setup affected by this change.",
+        "Oracle classifies this as Setup Required — plan the setup tasks and the enablement owner before the test pod.",
+        "Review this as an AI/agentic capability: confirm what it automates and where a human still approves the outcome.",
+        "Confirm which roles need access to the new capability."
+      ],
+      "test_areas": [
+        "Acquisition summary by source system",
+        "Additions and adjustments analysis",
+        "Drill-down to asset level"
+      ]
+    },
+    {
+      "id": "26D-finance_fixed_assets-F50920",
+      "name": "Capital Expenditure Planning Analyst",
+      "description": "The Capital Expenditure Planning Analyst supports capital expenditure planning through a guided conversational experience.",
+      "module": "Finance",
+      "area": "Fixed Assets",
+      "change_type": "new",
+      "ai_related": true,
+      "opt_in_required": false,
+      "value": "moderate",
+      "source": "oracle_release_documentation",
+      "catalog_refs": [
+        "Assets::capital_expenditure_planning_analyst"
+      ],
+      "config_steps": [
+        "Read the Oracle 26D readiness note for \"Capital Expenditure Planning Analyst\" before the test pod.",
+        "Review Capital planning inputs and asset categories affected by this change.",
+        "Oracle classifies this as Setup Required — plan the setup tasks and the enablement owner before the test pod.",
+        "Review this as an AI/agentic capability: confirm what it automates and where a human still approves the outcome.",
+        "Confirm which roles need access to the new capability."
+      ],
+      "test_areas": [
+        "Historical capital spend analysis",
+        "Capital expenditure forecast",
+        "Period and dimension selection"
+      ]
+    },
+    {
+      "id": "26D-finance_cash_management-F51245",
+      "name": "Cash Processing Agent for cash positioning and improved liquidity",
+      "description": "Cash Processing Agent for cash positioning and improved liquidity helps cash managers review daily liquidity and manage bank transfers through an insights-driven conversational experience.",
+      "module": "Finance",
+      "area": "Cash Management",
+      "change_type": "enhanced",
+      "ai_related": true,
+      "opt_in_required": false,
+      "value": "moderate",
+      "source": "oracle_release_documentation",
+      "catalog_refs": [
+        "Cash Processing Agent::cash_processing_agent_for_cash_positioning_and_improved_liqu"
+      ],
+      "config_steps": [
+        "Read the Oracle 26D readiness note for \"Cash Processing Agent for cash positioning and improved liquidity\" before the test pod.",
+        "Review Cash positioning, bank accounts and transfer setup affected by this change.",
+        "Oracle classifies this as Setup Required — plan the setup tasks and the enablement owner before the test pod.",
+        "Review this as an AI/agentic capability: confirm what it automates and where a human still approves the outcome.",
+        "Confirm which roles need access to the new capability."
+      ],
+      "test_areas": [
+        "Cash position by bank account and currency",
+        "Short-term cash projection",
+        "Bank transfer initiation",
+        "Role access to cash positions"
+      ]
+    },
+    {
+      "id": "26D-finance_cash_management-F51246",
+      "name": "Cash Processing Agent for bank statement reconciliation",
+      "description": "Cash Processing Agent for bank statement reconciliation helps cash managers streamline reconciliation and exception handling through an insight-driven conversational experience.",
+      "module": "Finance",
+      "area": "Cash Management",
+      "change_type": "new",
+      "ai_related": true,
+      "opt_in_required": false,
+      "value": "moderate",
+      "source": "oracle_release_documentation",
+      "catalog_refs": [
+        "Cash Processing Agent::cash_processing_agent_for_bank_statement_reconciliation"
+      ],
+      "config_steps": [
+        "Read the Oracle 26D readiness note for \"Cash Processing Agent for bank statement reconciliation\" before the test pod.",
+        "Review Bank statement reconciliation rules and tolerances affected by this change.",
+        "Oracle classifies this as Setup Required — plan the setup tasks and the enablement owner before the test pod.",
+        "Review this as an AI/agentic capability: confirm what it automates and where a human still approves the outcome.",
+        "Confirm which roles need access to the new capability."
+      ],
+      "test_areas": [
+        "Unreconciled statement line review",
+        "Reconciliation exception handling",
+        "Automatic reconciliation rules and tolerances",
+        "Bank statement import"
+      ]
+    },
+    {
+      "id": "26D-finance_cash_management-F51477",
+      "name": "Cash Processing Agent for receipt processing and cash application",
+      "description": "The Cash Processing Agent improves cash processing efficiency by helping users investigate receipts, identify customers and transactions, and complete cash application activities through a guided",
+      "module": "Finance",
+      "area": "Cash Management",
+      "change_type": "enhanced",
+      "ai_related": true,
+      "opt_in_required": false,
+      "value": "high",
+      "source": "oracle_release_documentation",
+      "catalog_refs": [
+        "Cash Processing Agent::cash_processing_agent_for_receipt_processing_and_cash_applic"
+      ],
+      "config_steps": [
+        "Read the Oracle 26D readiness note for \"Cash Processing Agent for receipt processing and cash application\" before the test pod.",
+        "Review Receipt processing and cash application setup affected by this change.",
+        "Oracle classifies this as Setup Required — plan the setup tasks and the enablement owner before the test pod.",
+        "Review this as an AI/agentic capability: confirm what it automates and where a human still approves the outcome.",
+        "Confirm which roles need access to the new capability."
+      ],
+      "test_areas": [
+        "Receipt investigation",
+        "Customer and transaction identification",
+        "Cash application",
+        "Unapplied receipt handling"
+      ]
+    },
+    {
+      "id": "26D-finance_payables-F50881",
+      "name": "Redwood Supplier Portal Invoice Submission and Status Tracking",
+      "description": "A new Redwood experience is available for Supplier Portal invoices and payments, replacing the corresponding classic Supplier Portal pages when the feature is enabled.",
+      "module": "Finance",
+      "area": "Payables",
+      "change_type": "enhanced",
+      "ai_related": false,
+      "opt_in_required": false,
+      "value": "moderate",
+      "source": "oracle_release_documentation",
+      "catalog_refs": [
+        "Touchless Payables::redwood_supplier_portal_invoice_submission_and_status_tracki"
+      ],
+      "config_steps": [
+        "Read the Oracle 26D readiness note for \"Redwood Supplier Portal Invoice Submission and Status Tracking\" before the test pod.",
+        "Review Supplier Portal invoice and payment pages affected by this change.",
+        "Oracle classifies this as Setup Required — plan the setup tasks and the enablement owner before the test pod.",
+        "Confirm which roles need access to the new capability."
+      ],
+      "test_areas": [
+        "Supplier invoice submission",
+        "Invoice status tracking",
+        "Supplier payment inquiry",
+        "PO matching and approval for portal invoices"
+      ]
+    }
+  ]
+}

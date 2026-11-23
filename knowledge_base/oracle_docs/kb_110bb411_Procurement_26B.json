@@ -1,0 +1,34 @@
+{
+  "kb_id": "110bb411-9933-48b9-bff9-0ade0d5b3707",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:57:51.681694+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:57:51.681694+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Procurement",
+    "oracle_release": "26B",
+    "pillar": "Procurement",
+    "guide_code": "oapro",
+    "guide_title": "Implementing Procurement",
+    "chapter_title": "Implement Procurement",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/procurement/26b/oapro/implement-procurement.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "oapro",
+    "oracle_docs",
+    "procurement",
+    "procurement offering"
+  ],
+  "content": "Oracle Procurement \u2014 Procurement: Implementing Procurement. Chapter: Implement Procurement. Sections: Procurement Offering. To start an implementation of Oracle Fusion Cloud Procurement, you must be assigned a configured job role that's based on the Application Implementation Consultant (ORA_ASM_APPLICATION_IMPLEMENTATION_CONSULTANT_JOB) job role. Also, you must opt into the Procurement offering, plus other offerings that are applicable to your business requirements. Refer to the Oracle Applications Cloud: Using Functional Setup Manager guide to manage the opt-in and setup of your offerings. Procurement Offering Use the Procurement offering to manage all\naspects of the procurement process, such as creating requisitions\nand purchase orders, sourcing goods and services, and qualifying suppliers. This table lists some of the primary functional areas\nof the Procurement offering. For the full list of functional areas\nand features in the offering, use the Associated Features report that\nyou review when you plan the implementation of your offering. Functional Area Description Purchasing Categories Configure catalogs and category hierarchies, and\nassign items to the catalog. Suppliers Manage options for suppliers and their data. Procurement Foundation Define components that are common across procurement\nprocesses, including payment terms, carriers, hazard classes, and\nfreight terms. Purchasing Foundation Configure key setup options related to the purchasing process. Self Service Procurement Determine how you will manage procurement catalog\ncontent and align requisition entry to your organization's business\nstrategy. Supplier Portal Configure procurement supplier entry and supplier privileges. Sourcing Manage procurement negotiation styles, templates,\nand rules. Supplier Qualification Define supplier qualification criteria and rules. Procurement Contracts Review and update settings that control how you create\nand manage enterprise contracts with suppliers.",
+  "chapter_title": "Implement Procurement",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/procurement/26b/oapro/implement-procurement.html",
+  "guide_title": "Implementing Procurement",
+  "product": "Procurement",
+  "pillar": "Procurement"
+}

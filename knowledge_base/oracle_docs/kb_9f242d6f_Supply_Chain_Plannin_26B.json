@@ -1,0 +1,35 @@
+{
+  "kb_id": "9f242d6f-c694-47b2-a7b8-4e4171e6d456",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:52:32.553322+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:52:32.553322+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Supply Chain Planning",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "faivc",
+    "guide_title": "Implementing Supply Chain Planning",
+    "chapter_title": "Considerations for Enabling Organizations for Data Collections",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faivc/considerations-for-enabling-organizations-for-data-collections.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "deciding which organizations to enable for collections",
+    "faivc",
+    "oracle_docs",
+    "scm",
+    "supply chain planning"
+  ],
+  "content": "Oracle SCM \u2014 Supply Chain Planning: Implementing Supply Chain Planning. Chapter: Considerations for Enabling Organizations for Data Collections. Sections: Deciding Which Organizations to Enable for Collections. From the list of organizations for each source\nsystems, you designate which organizations will have their data collected\nwhen a collections process collects data from the source system. Deciding Which Organizations to Enable for Collections To determine which organizations to enable\nfor collections, analyze the sourcing strategies for your company,\nthe type of organization for each organization in the list, and any\nother business requirements that would determine whether system resources\nshould be expended to collect data from that organization. If the\ndata from that organization would never be used by order promising\nor order orchestration, no need to collect the data. For example, consider a scenario where the list of\norganizations for a source system includes 20 manufacturing plants\nand 10 distribution centers. Because the business requirements specify\nthat the movements of materials from the manufacturing plants to the\ndistribution centers are to be controlled separately from order orchestration\nand order promising, there are no sourcing rules that include transferring\nfrom one of the manufacturing plants. For this scenario, you would\nonly enable the 10 distribution centers for collections.",
+  "chapter_title": "Considerations for Enabling Organizations for Data Collections",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faivc/considerations-for-enabling-organizations-for-data-collections.html",
+  "guide_title": "Implementing Supply Chain Planning",
+  "product": "Supply Chain Planning",
+  "pillar": "SCM"
+}

@@ -1,0 +1,34 @@
+{
+  "kb_id": "583fd70a-c6c2-4b8f-bafb-c6514e315ebb",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:43:27.668280+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:43:27.668280+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Oracle Me",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "fauat",
+    "guide_title": "Administering and Using Oracle Me Applications",
+    "chapter_title": "Overview of Connections",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/fauat/overview-of-connections.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fauat",
+    "hcm",
+    "oracle me",
+    "oracle_docs"
+  ],
+  "content": "Oracle HCM \u2014 Oracle Me: Administering and Using Oracle Me Applications. Chapter: Overview of Connections. Sections: . Use Connections to search for colleagues across functions and departments and find information about them. The application enables you to build work relationships, engage, and collaborate better with your coworkers. With Connections, you can: Search and find coworkers quickly. Browse and filter search results easily using Oracle Search. View a coworker\u2019s profile for information like work location and time zone to schedule meetings. Add information about yourself in your profile for your coworkers to know and collaborate better with you. Use Favorites to mark people that you interact with often, or to build a network of people to help achieve your career objectives. See people\u2019s assignments, interests, and expertise to discover what you have in common with them. If a person has multiple assignments, you\u2019ll see multiple search results and view the assignment details in their profile. View a coworker\u2019s organization chart to understand their role and how they relate within their organization structure. Provide feedback to your coworkers and view feedback given to them by others depending on your role.",
+  "chapter_title": "Overview of Connections",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/fauat/overview-of-connections.html",
+  "guide_title": "Administering and Using Oracle Me Applications",
+  "product": "Oracle Me",
+  "pillar": "HCM"
+}

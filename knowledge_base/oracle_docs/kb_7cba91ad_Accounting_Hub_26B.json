@@ -1,0 +1,35 @@
+{
+  "kb_id": "7cba91ad-277c-481c-bf76-9679f4939313",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:38:29.762553+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:38:29.762553+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Accounting Hub",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "faaac",
+    "guide_title": "Implementing Accounting Hub",
+    "chapter_title": "Create an Oracle Accounting Hub Cloud Rapid Implementation Project",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faiac/create-an-oracle-accounting-hub-cloud-rapid-implementation.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "accounting hub",
+    "chapter",
+    "creating the implementation project",
+    "faaac",
+    "financials",
+    "oracle_docs"
+  ],
+  "content": "Oracle Financials \u2014 Accounting Hub: Implementing Accounting Hub. Chapter: Create an Oracle Accounting Hub Cloud Rapid Implementation Project. Sections: Creating the Implementation Project. This example shows how to create an implementation\nproject using the Oracle Fusion Accounting Hub rapid implementation\ntask list. This table contains a summarization of key decisions. Decision to Consider In This Example What Oracle Applications are included in this implementation? The Oracle applications being implemented are: General Ledger Subledger Accounting Financial Reporting Center Are the set-up requirements unique to this organization? No Can the rapid implementation task lists and tasks\nbe used for this implementation? Yes Creating the Implementation Project To create an implementation project, follow\nthese steps: From the Setup and Maintenance work area, open the Setup page. You must have the Manage Implementation Project ( ASM_MANAGE_IMPLEMENTATION_PROJECT_PRIV) privilege. From the Setup page, open the panel drawer and select Manage Implementation Projects . Click the Create icon. Enter a meaningful name and a brief description\nto describe your project. Optionally, assign the project to a user and specify\na start date. Click Save and Open Project when you complete your selection. You can begin to assign the tasks to the appropriate\nusers. Select and add the Define Fusion Accounting Hub Configuration\nfor Rapid Implementation task list.",
+  "chapter_title": "Create an Oracle Accounting Hub Cloud Rapid Implementation Project",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faiac/create-an-oracle-accounting-hub-cloud-rapid-implementation.html",
+  "guide_title": "Implementing Accounting Hub",
+  "product": "Accounting Hub",
+  "pillar": "Financials"
+}

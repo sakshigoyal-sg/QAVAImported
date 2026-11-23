@@ -1487,6 +1487,18 @@ async def init_db() -> None:
         # existing table.
         await _migrate_impact_regression_suite_lineage_approval_context_hash(conn)
 
+        # G2-4 (2026-11-23): time-bound support access — a project_members row
+        # may now carry an expiry, so a support grant can be time-boxed instead
+        # of permanent. NULL (the default, and every pre-existing row) means
+        # "no expiry", unchanged behaviour. core.database.add_project_member's
+        # new optional `expires_at` sets it; core.database.sweep_expired_project_members
+        # (called from app.py::cleanup_old_jobs, same loop as the other
+        # periodic sweeps) revokes rows past their expiry.
+        await _schema_step(conn, "ALTER TABLE project_members ADD COLUMN expires_at REAL")
+        await _schema_step(
+            conn, "CREATE INDEX IF NOT EXISTS idx_pm_expires ON project_members(expires_at) "
+                  "WHERE expires_at IS NOT NULL")
+
         # REMOVED (2026-07-27): "first registered user becomes super_admin" auto-
         # promotion. This silently handed super_admin to whoever ended up with the
         # lowest user id — on a fresh DB that's the first self-registration, and
@@ -1505,7 +1517,48 @@ async def init_db() -> None:
     # QAVA Automation Studio tables (core/automation_studio/store.py)
     from core.automation_studio.store import init_schema_sync as _studio_schema
     await asyncio.to_thread(_studio_schema)
+    # G2-4: project_members.expires_at on the real IDENTITY backend — when
+    # that's Postgres (DATABASE_BACKEND_IDENTITY=postgres), the SQLite-side
+    # ALTER TABLE above never touches it, since IDENTITY reads/writes route
+    # through core.repository's PostgresConnectionProvider instead. Best-effort:
+    # IDENTITY being briefly unreachable at startup must not block the whole
+    # app from booting — every project_members call already tolerates a
+    # missing/NULL expires_at (treated as "no expiry").
+    await _ensure_project_members_expiry_column_on_identity_backend()
     logger.info("Database initialised at %s", DB_PATH)
+
+
+async def _ensure_project_members_expiry_column_on_identity_backend() -> None:
+    """G2-4 (2026-11-23), best-effort additive migration for the IDENTITY
+    domain's real backend. On SQLite this is a harmless no-op repeat of the
+    ALTER TABLE already applied via _schema_step above (caught as
+    'duplicate column' by the same is_already_applied_error check init_db's
+    SQLite path uses). On Postgres it's the only place this column is ever
+    added, since PostgresConnectionProvider has no equivalent of
+    core/database.py's SQLite executescript."""
+    from core.settings import settings
+    backend = settings.database_backend_map.get(DatabaseDomain.IDENTITY.value, "sqlite")
+    try:
+        async with _repo.connection(DatabaseDomain.IDENTITY) as conn:
+            if backend == "postgres":
+                await conn.execute("ALTER TABLE project_members ADD COLUMN IF NOT EXISTS expires_at DOUBLE PRECISION")
+                await conn.execute(
+                    "CREATE INDEX IF NOT EXISTS idx_pm_expires ON project_members(expires_at) "
+                    "WHERE expires_at IS NOT NULL")
+            else:
+                try:
+                    await conn.execute("ALTER TABLE project_members ADD COLUMN expires_at REAL")
+                except Exception as exc:
+                    if not is_already_applied_error(exc):
+                        raise
+                await conn.execute(
+                    "CREATE INDEX IF NOT EXISTS idx_pm_expires ON project_members(expires_at) "
+                    "WHERE expires_at IS NOT NULL")
+            await conn.commit()
+    except Exception as exc:
+        logger.error("project_members.expires_at migration (G2-4) skipped: %s: %s", type(exc).__name__, exc)
+        if _schema_errors_are_fatal():
+            raise
 
 
 # Old (internal-only, never-released) table names -> new canonical names.
@@ -3534,9 +3587,10 @@ async def get_project_for_user(project_id: int, current_user: dict) -> Optional[
     else:  # owner_or_member
         query = (
             "SELECT * FROM copilot_projects WHERE id=? AND (user_id=? OR EXISTS ("
-            "SELECT 1 FROM project_members WHERE project_id=copilot_projects.id AND user_id=?))"
+            "SELECT 1 FROM project_members WHERE project_id=copilot_projects.id AND user_id=? "
+            "AND (expires_at IS NULL OR expires_at > ?)))"
         )
-        params = (project_id, extra[0], extra[1])
+        params = (project_id, extra[0], extra[1], time.time())
     async with _repo.connection(DatabaseDomain.IDENTITY) as conn:
         conn.row_factory = aiosqlite.Row
         async with conn.execute(query, params) as cur:
@@ -3556,10 +3610,11 @@ async def get_visible_projects(current_user: dict) -> list:
     else:  # owner_or_member
         query = (
             "SELECT * FROM copilot_projects WHERE (user_id=? OR EXISTS ("
-            "SELECT 1 FROM project_members WHERE project_id=copilot_projects.id AND user_id=?)) "
+            "SELECT 1 FROM project_members WHERE project_id=copilot_projects.id AND user_id=? "
+            "AND (expires_at IS NULL OR expires_at > ?))) "
             "ORDER BY created_at DESC"
         )
-        params = (extra[0], extra[1])
+        params = (extra[0], extra[1], time.time())
     async with _repo.connection(DatabaseDomain.IDENTITY) as conn:
         conn.row_factory = aiosqlite.Row
         async with conn.execute(query, params) as cur:
@@ -3576,7 +3631,8 @@ PROJECT_MEMBER_ROLES = ("viewer", "analyst", "project_admin")
 
 
 async def add_project_member(
-    project_id: int, user_id: int, role: str = "analyst", invited_by: Optional[int] = None, *, scope=None
+    project_id: int, user_id: int, role: str = "analyst", invited_by: Optional[int] = None, *,
+    scope=None, expires_at: Optional[float] = None,
 ) -> dict:
     """G1-1 Step 3 — grant explicit project access. Idempotent: re-adding an
     existing member updates role/invited_by/joined_at rather than erroring,
@@ -3586,7 +3642,15 @@ async def add_project_member(
     verified project must be ``project_id`` and ``role`` must be one of
     PROJECT_MEMBER_ROLES — the stored role is not interpreted yet, but a
     free-text value such as "super_admin" must never be recorded from a
-    request."""
+    request.
+
+    ``expires_at`` (G2-4, 2026-11-23): optional Unix timestamp. None (the
+    default) is a permanent grant, unchanged behaviour. A caller re-adding an
+    existing member without passing ``expires_at`` CLEARS any previous expiry
+    (matches the existing idempotent-overwrite semantics for role/invited_by
+    — this is a full re-grant, not a partial patch) — a support grant must be
+    re-issued with its own expiry each time, never silently made permanent by
+    an unrelated update that forgot to pass one."""
     if scope is not None:
         _scope_pid(scope, project_id, operation="add_project_member")
         if role not in PROJECT_MEMBER_ROLES:
@@ -3594,19 +3658,23 @@ async def add_project_member(
     joined_at = time.time()
     async with _repo.connection(DatabaseDomain.IDENTITY) as conn:
         await conn.execute(
-            "INSERT INTO project_members (project_id, user_id, role, invited_by, joined_at) "
-            "VALUES (?, ?, ?, ?, ?) "
+            "INSERT INTO project_members (project_id, user_id, role, invited_by, joined_at, expires_at) "
+            "VALUES (?, ?, ?, ?, ?, ?) "
             "ON CONFLICT(project_id, user_id) DO UPDATE SET "
-            "role=excluded.role, invited_by=excluded.invited_by, joined_at=excluded.joined_at",
-            (project_id, user_id, role, invited_by, joined_at),
+            "role=excluded.role, invited_by=excluded.invited_by, joined_at=excluded.joined_at, "
+            "expires_at=excluded.expires_at",
+            (project_id, user_id, role, invited_by, joined_at, expires_at),
         )
         await conn.commit()
     from core.audit import AuditEvent, audit_log
     audit_log(
         AuditEvent.PROJECT_MEMBER_ADDED, invited_by or 0, project_id=str(project_id),
-        resource_id=str(user_id), metadata={"role": role},
+        resource_id=str(user_id), metadata={"role": role, "expires_at": expires_at},
     )
-    return {"project_id": project_id, "user_id": user_id, "role": role, "invited_by": invited_by, "joined_at": joined_at}
+    return {
+        "project_id": project_id, "user_id": user_id, "role": role, "invited_by": invited_by,
+        "joined_at": joined_at, "expires_at": expires_at,
+    }
 
 
 async def remove_project_member(project_id: int, user_id: int, removed_by: Optional[int] = None, *,
@@ -3632,10 +3700,12 @@ async def remove_project_member(project_id: int, user_id: int, removed_by: Optio
 
 
 async def get_project_member_role(project_id: int, user_id: int) -> Optional[str]:
-    """The role on a user's project_members row, or None when there is no row."""
+    """The role on a user's project_members row, or None when there is no row
+    or its G2-4 expiry has passed."""
     async with _repo.connection(DatabaseDomain.IDENTITY) as conn:
         async with conn.execute(
-            "SELECT role FROM project_members WHERE project_id=? AND user_id=?", (project_id, user_id)
+            "SELECT role FROM project_members WHERE project_id=? AND user_id=? "
+            "AND (expires_at IS NULL OR expires_at > ?)", (project_id, user_id, time.time())
         ) as cur:
             row = await cur.fetchone()
             return (row[0] or "") if row else None
@@ -3659,12 +3729,14 @@ async def is_project_member(project_id: int, user_id: int, *, scope=None) -> boo
     """G1-1 Step 3 — existence check for a project_members row. Used by
     tests/callers that need a direct answer rather than the full
     owner-or-member query inlined in get_project_for_user/get_visible_projects.
-    With ``scope`` (SEC-040), the scope's verified project must be ``project_id``."""
+    With ``scope`` (SEC-040), the scope's verified project must be ``project_id``.
+    A row past its G2-4 expiry counts as absent."""
     if scope is not None:
         _scope_pid(scope, project_id, operation="is_project_member")
     async with _repo.connection(DatabaseDomain.IDENTITY) as conn:
         async with conn.execute(
-            "SELECT 1 FROM project_members WHERE project_id=? AND user_id=?", (project_id, user_id)
+            "SELECT 1 FROM project_members WHERE project_id=? AND user_id=? "
+            "AND (expires_at IS NULL OR expires_at > ?)", (project_id, user_id, time.time())
         ) as cur:
             return await cur.fetchone() is not None
 
@@ -3672,7 +3744,10 @@ async def is_project_member(project_id: int, user_id: int, *, scope=None) -> boo
 async def list_project_members(project_id: int, *, scope=None) -> list:
     """G1-1 Step 3 — list a project's explicit members. Used by the Automation
     Studio governance page (core/automation_studio/routes.py), which passes
-    ``scope`` (SEC-040): the scope's verified project must be ``project_id``."""
+    ``scope`` (SEC-040): the scope's verified project must be ``project_id``.
+    Includes rows past their G2-4 expiry (not yet swept) so a reviewer can
+    see them — access checks (get_project_member_role/is_project_member/
+    get_project_for_user/get_visible_projects) already exclude them."""
     if scope is not None:
         _scope_pid(scope, project_id, operation="list_project_members")
     async with _repo.connection(DatabaseDomain.IDENTITY) as conn:
@@ -3682,6 +3757,27 @@ async def list_project_members(project_id: int, *, scope=None) -> list:
         ) as cur:
             rows = await cur.fetchall()
             return [dict(r) for r in rows]
+
+
+async def sweep_expired_project_members() -> int:
+    """G2-4 (2026-11-23): delete every project_members row past its
+    expires_at. Access checks already exclude an expired-but-not-yet-swept
+    row in real time (see get_project_member_role/is_project_member/
+    get_project_for_user/get_visible_projects) — this just reclaims the rows
+    so list_project_members and the UI don't accumulate stale expired grants
+    forever. Call periodically (app.py::cleanup_old_jobs, same loop as the
+    other periodic sweeps). Returns the number of rows removed."""
+    async with _repo.connection(DatabaseDomain.IDENTITY) as conn:
+        cur = await conn.execute(
+            "DELETE FROM project_members WHERE expires_at IS NOT NULL AND expires_at <= ?",
+            (time.time(),),
+        )
+        await conn.commit()
+        removed = cur.rowcount or 0
+    if removed:
+        from core.audit import AuditEvent, audit_log
+        audit_log(AuditEvent.PROJECT_MEMBER_REMOVED, 0, resource_id="", metadata={"swept_expired": removed})
+    return removed
 
 
 # ── Manual test execution records ───────────────────────────────────────────
@@ -3728,7 +3824,9 @@ async def get_execution_records(project_id: int, job_id: str = "", tc_id: str = 
     q = """
         SELECT t.*, r.environment AS run_environment, r.oracle_release AS run_release,
                r.adapter AS run_adapter, r.suite_run_id AS run_suite_run_id,
-               r.release_phase AS run_release_phase
+               r.release_phase AS run_release_phase,
+               r.started_at AS run_started_at, r.completed_at AS run_completed_at,
+               r.suite_id AS run_suite_id, r.data_context_json AS run_data_context
         FROM test_execution_records t
         LEFT JOIN execution_runs r ON r.run_id = t.run_id
         WHERE t.project_id=?
@@ -4571,8 +4669,8 @@ _FAILURE_CAUSE_GROUPS = {
     "AUTOMATION_LOCATOR": "Mapping issue",
     "AUTOMATION_TIMING": "Mapping issue",
     "ENVIRONMENT": "Environment mismatch",
-    "ACCESS_OR_ROLE": "Environment mismatch",
-    "CONFIGURATION": "Environment mismatch",
+    "ACCESS_OR_ROLE": "Access or role",
+    "CONFIGURATION": "Configuration gap",
     "EXPECTED_BEHAVIOR_CHANGED": "Real failure",
 }
 _FAILURE_CAUSE_FALLBACK = "Needs review"

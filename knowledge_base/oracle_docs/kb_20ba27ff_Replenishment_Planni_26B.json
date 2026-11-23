@@ -1,0 +1,36 @@
+{
+  "kb_id": "20ba27ff-179a-4ea8-82d2-511ebccec9ba",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:55:49.033181+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:55:49.033181+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Replenishment Planning",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "faurp",
+    "guide_title": "Using Replenishment Planning",
+    "chapter_title": "Overview of Supply Chain Planning Work Areas",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faurp/overview-of-supply-chain-planning-work-areas.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faurp",
+    "list of supply chain planning work areas",
+    "navigation to work areas",
+    "oracle_docs",
+    "replenishment planning",
+    "scm"
+  ],
+  "content": "Oracle SCM \u2014 Replenishment Planning: Using Replenishment Planning. Chapter: Overview of Supply Chain Planning Work Areas. Sections: Navigation to Work Areas, List of Supply Chain Planning Work Areas. The Oracle Fusion Cloud Supply Chain Planning solution is composed of products designed for specific supply chain planning business processes and tasks. You perform these processes and tasks by using work areas. Each of the Oracle Supply Chain Planning products provides access to one or more work areas. The Supply Chain Planning work areas that you can\nuse are determined by these factors: The products that your enterprise\nhas licensed and configured The security privileges assigned\nto your user account To use the Supply Chain Planning work areas, you\nmust be aware of these points: Navigation to work areas List of Supply Chain Planning work\nareas and the products to which they're applicable Navigation to Work Areas You can use different paths to navigate to a specific\nwork area including: From the Navigator: Click the Navigator\nicon to see the work areas that you have access to. The Supply Chain\nPlanning work areas are listed within the Supply Chain Planning heading.\nThe work area names are links. Click a specific work area link to\naccess that work area. From the Springboard: On your home\npage you might have one or more springboard icons that represent a\ngroup of work areas, such as the group of Supply Chain Planning work\nareas. Click on the Supply Chain Planning springboard to access a\nset of icons, each of which represents a specific Supply Chain Planning\nwork area. Click a specific icon to access that work area. List of Supply Chain Planning Work Areas The following table lists the Supply Chain Planning work areas and the Oracle Fusion Cloud Supply Chain Planning modules that are applicable to each of the work areas. Work Area Modules Demand Management Oracle Demand Management Supply Planning Oracle Supply Planning Demand and Supply Planning Both of these products must be configured: Oracle Demand Management Oracle Supply Planning Planning Central Oracle Planning Central Sales and Operations Planning Oracle Sales and Operations Planning Backlog Management Oracle Backlog Management Production Scheduling Oracle Production Scheduling Replenishment Planning Oracle Replenishment Planning Plan Inputs Use the Plan Inputs work area to perform tasks that don't require creating or accessing a plan. This work area can also be opened from other Supply Chain Planning work areas. Note: If a plan that has been created in the Planning Central work area is opened from either the Supply Planning or the Demand and Supply Planning work area, then that plan will no longer be accessible from the Planning Central work area. The Global Order Promising work area is bundled within the Oracle Fusion Cloud Order Management solution.",
+  "chapter_title": "Overview of Supply Chain Planning Work Areas",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faurp/overview-of-supply-chain-planning-work-areas.html",
+  "guide_title": "Using Replenishment Planning",
+  "product": "Replenishment Planning",
+  "pillar": "SCM"
+}

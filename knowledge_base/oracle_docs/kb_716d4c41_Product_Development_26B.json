@@ -1,0 +1,35 @@
+{
+  "kb_id": "716d4c41-1838-488e-976a-e25fe7d9450e",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:54:42.866094+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:54:42.866094+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Product Development",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "faupd",
+    "guide_title": "Using Product Development",
+    "chapter_title": "Search for Business Objects",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faupd/search-for-business-objects.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faupd",
+    "oracle_docs",
+    "product development",
+    "scm",
+    "search for multiple items or documents"
+  ],
+  "content": "Oracle SCM \u2014 Product Development: Using Product Development. Chapter: Search for Business Objects. Sections: Search for Multiple Items or Documents. In the Product Development work area, you\ncan search for the following business objects: items, documents, change\norders, change requests, manufacturer parts, and manufacturers. You\ncan also perform an advanced search using operators such as Starts with, Equals, or Contains. Search for Multiple Items or Documents You can search for multiple items in the same search\noperation. Before you use this feature, you must deploy extensible\nflexfields. In the Advanced Search region of the Manage Items\npage, use the search operator In to search for a list of comma-separated item numbers. You can copy and paste values from documents, spreadsheets,\nor reports into the search field. Comma-separated, tab-separated,\nor new line separated lists are supported, and the text box allows\nup to 1000 characters including commas.",
+  "chapter_title": "Search for Business Objects",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faupd/search-for-business-objects.html",
+  "guide_title": "Using Product Development",
+  "product": "Product Development",
+  "pillar": "SCM"
+}

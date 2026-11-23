@@ -1,0 +1,34 @@
+{
+  "kb_id": "656b4c0d-3909-48f6-9d40-06c3cf27cf5a",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:58:38.271816+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:58:38.271816+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Project Costing",
+    "oracle_release": "26B",
+    "pillar": "Projects",
+    "guide_code": "oapjc",
+    "guide_title": "Using Project Costing",
+    "chapter_title": "Can I view only approved project commitments?",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/oapjc/can-i-view-only-approved-project-commitments.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "oapjc",
+    "oracle_docs",
+    "project costing",
+    "projects"
+  ],
+  "content": "Oracle Projects \u2014 Project Costing: Using Project Costing. Chapter: Can I view only approved project commitments?. Sections: . If you are a project manager, to view only approved commitments in a project: Access the Projects work area and\nsearch for the project whose commitments you want to see. Select the project from the search\nresults and click the Actions panel tab. From the list of actions, select Manage Project Costs . The Manage Project\nCosts page appears. In the Filters panel on the left\nside of the page, select the Committed Costs cost type. Enter the Date Range as appropriate. The page automatically displays\nall committed project costs that were created in the date range that\nyou specified, regardless of approval status. Select Approved as the Commitment Status . The Manage Project Costs page now displays only approved committed\nproject costs. Project accountants and grants accountants can view commitments in the Manage Committed Costs page. Note: All project-related commitments appear by default in the Manage Committed Costs page. Such commitments include all open project-related requisitions and purchase orders that are not canceled, closed, or final-closed, and all project-related Payables invoices that are not yet interfaced to Project Costing.",
+  "chapter_title": "Can I view only approved project commitments?",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/oapjc/can-i-view-only-approved-project-commitments.html",
+  "guide_title": "Using Project Costing",
+  "product": "Project Costing",
+  "pillar": "Projects"
+}
