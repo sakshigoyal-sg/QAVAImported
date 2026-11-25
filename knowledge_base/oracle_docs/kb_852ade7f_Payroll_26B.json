@@ -1,0 +1,34 @@
+{
+  "kb_id": "852ade7f-33f0-445b-b89e-d046186beb91",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:42:05.561064+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:42:05.561064+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Payroll",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faagp",
+    "guide_title": "Administering Global Payroll",
+    "chapter_title": "Payroll Flows",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faagp/overview-of-payroll-flows.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faagp",
+    "hcm",
+    "oracle_docs",
+    "payroll"
+  ],
+  "content": "Oracle HCM \u2014 Payroll: Administering Global Payroll. Chapter: Payroll Flows. Sections: . Use payroll flows to streamline and optimize\nyour payroll operations. They help you ensure smooth and seamless\nend-to-end execution of the processes that address all of your payroll\nbusiness requirements. Use payroll flows to manage, effectively and efficiently, all your payroll tasks, such as calculating payrolls, running reconciliation reports, and making payroll payments. For example, to ensure your payroll cycles\nare accurate, you can design a flow that includes manual tasks that\nrequest validation at each step in the process. In this way, your\nFinancial Director can verify the payroll costing results before the\nflow transfers the payroll costs to the general ledger. Predefined flow patterns are automatically available\nfor you to submit all types of payroll processes and reports. A flow\npattern can consist of a single task such as the Calculate Payroll\nflow, or multiple tasks, such as the Payroll Cycle flow. The Payroll\nCycle flow includes all tasks for a payroll period in a best practice\nflow. You can run the predefined flows directly, or you\ncan use them as templates to create your own. You can even copy a\npredefined flow pattern and edit it to meet your business requirements,\nsuch as adding, deleting, or moving a task in the schedule. There are also features to help you to design flows\nthat address other complex business requirements, such as the task\niterator, that automates repetitive tasks with a single flow submission. For example, use the task iterator option to generate a report for\nmultiple payroll statutory units within your organization. Similarly, use the flow connectors feature to isolate\nand review off-cycle and on-cycle payroll runs and subsequently combine\nthe run results for downstream processing. This workflow diagram gives you an understanding\nof how payroll flows work. It shows the navigation path from the pages\nthat provide high-level flows information, such as the View Flows\npage, to the pages that provide detailed employee-level information,\nsuch as the Checklist and Process Results Details pages. This table gives you a list of the payroll flow pages\nand a high-level description of the ongoing tasks you can perform\nto submit and monitor your flows. Page Name Tasks You Can Do On the Page Submit a Flow After you have created the flow pattern, use the\nSubmit a Flow page to submit the flow. Navigate to Submit a Flow task\nfrom Quick Actions or under Payroll in My Client Groups . Use the filter options and search for the flow you\nwant to submit. Enter a unique name for the flow and use the appropriate\nsections on the page to enter flow parameters, schedule your flow,\nand link flows if required. Checklist A Checklist is generated for each submitted flow.\nThe Checklist page provides a central point to monitor and manage\nall tasks within the flow. Use the Checklist to easily identify areas\nthat require your attention, such as any tasks within your flow that\nhave error messages. Perform actions on the Checklist page, such as rol",
+  "chapter_title": "Payroll Flows",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faagp/overview-of-payroll-flows.html",
+  "guide_title": "Administering Global Payroll",
+  "product": "Payroll",
+  "pillar": "HCM"
+}

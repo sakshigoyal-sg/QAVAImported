@@ -46,10 +46,47 @@ _AUTH_HEADER_RE = re.compile(
 # A JWT (portal session / download token) quoted into a log line by mistake.
 _JWT_RE = re.compile(r"\beyJ[A-Za-z0-9_-]{5,}\.eyJ[A-Za-z0-9_-]{5,}\.[A-Za-z0-9_-]+")
 
+# G2-16 (PII-aware logging, 2026-11-22): an email address landing in a free-text log
+# line (an exception message, a provider error body, an f-string someone forgot to
+# scrub) rather than a structured field. core/pseudonym.py already keeps emails out of
+# audit_log/security_events rows at write time; this is the same intent applied to the
+# general application log, which has no structured-field boundary to enforce at. The
+# local part is masked, not the whole address, so a log reader can still tell two
+# different accounts apart (useful for debugging) without the full address being
+# recoverable from the log file.
+_EMAIL_RE = re.compile(r"\b([A-Za-z0-9._%+-])[A-Za-z0-9._%+-]*(@[A-Za-z0-9.-]+\.[A-Za-z]{2,})\b")
+
+
+def _mask_email(m: "re.Match[str]") -> str:
+    return f"{m.group(1)}***{m.group(2)}"
+
 
 def _redact_text(text: str) -> str:
     text = _JWT_RE.sub("[REDACTED_JWT]", text)
+    text = _EMAIL_RE.sub(_mask_email, text)
+    # G2-16 broadened (2026-11-23): SSN and Luhn-valid card numbers, same
+    # high-confidence-only shapes core/data_minimization.py uses for the
+    # separate customer-content-to-LLM path — deliberately NOT phone numbers
+    # or generic numeric ids here either, for the same reason: they collide
+    # with Oracle's own PO/item/assignment-number formats and would make this
+    # redaction destroy legitimate log content far more often than it catches
+    # real PII. redact_general_log_text() does the actual work so this stays
+    # a thin, reusable entry point other call sites (not just this module's
+    # own formatters) could use without importing core.data_minimization.
+    text = redact_general_log_text(text)
     return _AUTH_HEADER_RE.sub(r"\1\2 [REDACTED]", _API_KEY_RE.sub("[REDACTED]", text))
+
+
+def redact_general_log_text(text: str) -> str:
+    """G2-16: SSN/card redaction for free-text log lines, split out from
+    _redact_text so it's importable without pulling in the rest of this
+    module's logging-handler setup. Reuses core.data_minimization's
+    high-confidence-only SSN/Luhn-card detection (never phone numbers or
+    generic numeric ids — see that module's own docstring for why)."""
+    from core.data_minimization import _SSN_RE, _redact_cards
+    text = _SSN_RE.sub("[REDACTED_SSN]", text)
+    text, _ = _redact_cards(text)
+    return text
 
 
 def _escape_crlf(text: str) -> str:

@@ -1,0 +1,37 @@
+{
+  "kb_id": "6b31ce63-4b72-4fbd-93f4-9572c8c3fb63",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:31:35.834199+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:31:35.834199+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Receivables",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "faofc",
+    "guide_title": "Using Receivables Credit to Cash",
+    "chapter_title": "Overview of the Invoices Posted to Suspense Report",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faofc/overview-of-the-invoices-posted-to-suspense-report.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faofc",
+    "financials",
+    "frequently asked questions",
+    "key insights",
+    "oracle_docs",
+    "overview",
+    "receivables"
+  ],
+  "content": "Oracle Financials \u2014 Receivables: Using Receivables Credit to Cash. Chapter: Overview of the Invoices Posted to Suspense Report. Sections: Overview, Key Insights, Frequently Asked Questions. This topic contains summary information about\nthe Invoices Posted to Suspense Report. Overview The Invoices Posted to Suspense Report provides a\nlisting of all transactions that have revenue amounts posted to suspense\naccounts. Key Insights The report groups and prints revenue amounts by the\ncompany or balancing segment of the accounting flexfield, postable\nstatus, and currency. Frequently Asked Questions The following table lists frequently asked questions\nabout the Invoices Posted to Suspense Report. FAQ Answer How do I find this report? Reports and Analytics pane - Shared Folders - Financials\n- Receivables - Accounting Who uses this report? Financial Manager after a run of the Import AutoInvoice\nprocess, whenever you use a suspense general ledger account. When do I use this report? To review a list of transactions, where revenue amounts\nare posted to suspense accounts when the imported transaction line\namounts don't agree with the Price * Quantity calculated amount. What can I do with this report? Schedule to run following a run of the Import AutoInvoice\nprocess. What type of report is this? Oracle Business Intelligence Publisher",
+  "chapter_title": "Overview of the Invoices Posted to Suspense Report",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faofc/overview-of-the-invoices-posted-to-suspense-report.html",
+  "guide_title": "Using Receivables Credit to Cash",
+  "product": "Receivables",
+  "pillar": "Financials"
+}

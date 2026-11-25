@@ -1,0 +1,37 @@
+{
+  "kb_id": "aad50ec4-dc35-4cc2-a9be-61f367a71bf5",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:45:35.520167+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:45:35.520167+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Performance Management",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faupm",
+    "guide_title": "Using Performance Management",
+    "chapter_title": "Check-In Documents",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faupm/check-in-documents.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "adding goals as discussion topics",
+    "chapter",
+    "create a check-in document",
+    "edit a check-in document",
+    "faupm",
+    "hcm",
+    "oracle_docs",
+    "performance management"
+  ],
+  "content": "Oracle HCM \u2014 Performance Management: Using Performance Management. Chapter: Check-In Documents. Sections: Adding Goals as Discussion Topics, Create a Check-In Document, Edit a Check-In Document, Delete a Check-In Document. Performance check-ins are a simple way of tracking regular conversations between managers and employees about their work and goals throughout the year. Check-ins can take place as frequently as your organization recommends. Check-in documents can contain questionnaires, general topics, or performance and development goals, based on the template configuration, which can be updated with notes from the manager or employee. Employees can create their own check-in documents to discuss with their managers, or managers can create check-in documents for their reports, depending on the organizational requirement. Check-in documents don't have defined tasks assigned to the manager and employee. The check-in documents remain open, and you can update them at any time. You create a check-in document based on a check-in template and for a specific review period. Depending on the check-in template you use, performance and development goals might be defaulted as discussion topics in the check-in document. When you update a check-in document, like add or delete a note or discussion topic for example, the application sends notifications to the employee or manager, if notifications are enabled. To enable check-in related notifications using Alerts Composer, see Related Topics. Adding Goals as Discussion Topics Employees' performance and development goals can be defaulted or manually added as discussion topics in a check-in document. If you cancel a performance goal or make a development\ngoal inactive after adding it as a discussion topic in a check-in\ndocument, the existing discussion topic isn't affected. But you can't\nadd the canceled performance goals or inactive development goals as\nnew discussion topics in other check-in documents. Note: Using HCM Data Loader, HR specialists can add discussion\ntopics to check-in documents for multiple employees. Create a Check-In Document Both employees and managers can create check-in documents. Employees can create check-in documents for their line manager or an indirect manager such as matrix manager. If employees have multiple assignments, they can select a specific assignment for which they want to create the check-in and also select the manager for that assignment. When selecting a manager for the check-in, the manager list that displays is controlled by the values specified in the ORA_HRA_MANAGER_LEVELS profile option. Based on the values specified, here\u2019s how the levels display: Direct managers if the profile option ORA_HRA_MANAGER_LEVELS is Null. System considers this as 1. Direct managers of their managers if the profile option ORA_HRA_MANAGER_LEVELS is set to 2 or above. Indirect managers of their managers if the profile option ORA_HRA_MANAGER_LEVELS is set to 3 or above. Managers can create check-in documents for both direct and indirect reports. When creating a check-in for an indirect report, the manager\u2019s name defaults as the check-in manager and can\u2019t be changed. HR specialists can create check-ins on behalf of",
+  "chapter_title": "Check-In Documents",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faupm/check-in-documents.html",
+  "guide_title": "Using Performance Management",
+  "product": "Performance Management",
+  "pillar": "HCM"
+}

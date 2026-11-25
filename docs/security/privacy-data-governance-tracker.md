@@ -22,36 +22,53 @@ Legal/Shailesh or Ops dependency is unchanged — see each row.
 
 ## Summary
 
-| ID | Title | Severity | Owner | Status |
-|---|---|---|---|---|
-| PRIV-001 | Personal data inventory | Medium | Engineering | Fixed (documented) |
-| PRIV-002 | Lawful basis, RoPA and DPIA | High | Legal / Shailesh | Open |
-| PRIV-003 | DPAs, sub-processor list, LLM provider retention and training terms | High | Legal / Shailesh | Open |
-| PRIV-004 | Customer content sent to up to 6 LLM providers, no redaction, no per-tenant control | High | Engineering + Legal | Fixed (engineering half) — `ALLOWED_LLM_PROVIDERS_CUSTOMER_CONTENT` |
-| PRIV-005 | Debate mode sends the same prompt to several providers | Low | Engineering | Fixed — `DEBATE_PROVIDERS` filtered through PRIV-004's allow-list |
-| PRIV-006 | Personal data in prompts, responses and logs; app.log never rotated | Medium | Engineering + Ops | Fixed — log rotation (OPS-009) + the remaining email-in-logs call sites fixed |
-| PRIV-007 | No data-subject export (access or portability) capability | Medium | Engineering + Legal | Fixed (engineering half) — `scripts/export_subject_data.py` |
-| PRIV-008 | No user deletion. FK cascades do not cross the Postgres/SQLite boundary | Medium | Engineering | Fixed — `core/user_deletion.py` + `scripts/delete_user.py` |
-| PRIV-009 | KB `expires_at` is honoured on read only. Expired entries are never purged | Low | Engineering | Fixed (mechanism) — `KB_PURGE_EXPIRED_AFTER_DAYS`, unset by default |
-| PRIV-010 | Upload, output, job and chat lifecycle | Low | Engineering | Fixed (mechanism) — `RETENTION_*_DAYS`, unset by default; known gap: `copilot_client_documents` has no real rows to sweep yet |
-| PRIV-011 | Uploaded file ownership | Low | Engineering | Open (reference) |
-| PRIV-012 | Cross-project leakage, referenced from the isolation workstream | n/a | Engineering (SEC isolation) | Reference |
-| PRIV-013 | Append-only triggers on `audit_log` and `event_leads` block any retention | Medium | Engineering + Shailesh | Tested (mechanism); migration needs approval |
-| PRIV-014 | Telemetry, webhook, ingestion and lockout tables grow forever | Medium | Engineering + Shailesh | Tested; running it needs approval |
-| PRIV-015 | Retention schedule (periods) not approved | Medium | Legal / Shailesh | Open |
-| PRIV-016 | Configuration Review dataset bound to a reusable numeric project id | High | Engineering | Tested |
-| PRIV-017 | Event booth privacy notice is a placeholder | High | Legal / Shailesh | Open |
-| PRIV-018 | Consent text promises an email summary that is never sent | Medium | Shailesh (approval) + Legal | Open (wording prepared) |
-| PRIV-019 | Marketing consent is a condition of seeing the booth results | Medium | Legal / Shailesh | Open |
-| PRIV-020 | Public booth pages load Google Fonts, which sends visitor IPs to Google | Low | Engineering (static owner) + Legal | Open (hand-off) |
-| PRIV-021 | Event lead `ip_hash` is reversible (unsalted SHA-256 of an IP address) | Medium | Engineering | Fixed — keyed HMAC-SHA256 (`core/pseudonym.py`); existing rows unchanged |
-| PRIV-022 | Emails written into the undeletable `audit_log` | Medium | Engineering + Legal | Fixed (engineering half) — pseudonymised going forward; existing rows unchanged |
-| PRIV-023 | Agent memory, referenced from the SEC-070 range | n/a | Engineering (SEC agent memory) | Reference |
-| PRIV-024 | Raw source in exports, referenced from the SEC-080 range | n/a | Engineering (SEC surface) | Reference |
-| PRIV-025 | Third-party sharing: Jira, Slack, CRM stub | Low | Engineering + Legal | Open |
-| PRIV-026 | Data residency: where the data and LLM calls actually go | Medium | Legal / Shailesh + Ops | Open |
-| PRIV-027 | DSAR handling process | Medium | Legal / Shailesh + Ops | Open |
-| PRIV-028 | Fresh databases still get the unconditional triggers | Low | Engineering (database.py owner) | Open (hand-off) |
+**Updated 2026-11-24** — Status column re-synced against each row's own detail section below (one
+row, PRIV-013, had gone stale since its 2026-11-23 update). Added the **Why** column: filled only for
+a row that is not fully closed (Open, In Progress, partial/"mechanism only", or a hand-off nobody has
+picked up yet) — left blank for anything Fixed/Tested/Verified/Reference with no further action
+pending. "Why" names the blocker, not a plan — see each row's own section for the fix detail.
+
+**Same day, later pass:** PRIV-028 closed — `init_db()` now creates fresh databases with the
+already-approved PRIV-013 conditional triggers directly, no separate migration needed per
+environment. See that row's own section for detail and test evidence.
+
+**Same day, later pass still:** PRIV-003 decided (Shailesh: an admin-configured platform key is
+itself the approval — no separate curated provider allow-list needed) and PRIV-004 fully closed as
+a result — implementing that decision surfaced a real gap: `get_enterprise_providers()` (the
+cascade every actual LLM call goes through) never saw an admin-configured platform key at all, only
+raw env vars, so the admin UI silently did nothing for most traffic. Fixed with a small in-memory
+cache in `core/enterprise_provider.py`. See PRIV-003/PRIV-004's own sections.
+
+| ID | Title | Severity | Owner | Status | Why (if not fully closed) |
+|---|---|---|---|---|---|
+| PRIV-001 | Personal data inventory | Medium | Engineering | Fixed (documented) | |
+| PRIV-002 | Lawful basis, RoPA and DPIA | High | Legal / Shailesh | Open | No RoPA, lawful-basis mapping or DPIA has been commissioned yet — organisational work only Legal/Shailesh can start. |
+| PRIV-003 | DPAs, sub-processor list, LLM provider retention and training terms | Low | Shailesh | **Decided, 2026-11-24** | A curated allow-list is no longer required — an admin configuring a platform key for a provider is the approval. Per-provider DPA/retention/training-opt-out confirmation itself is still not done, if Legal wants it later, but nothing here blocks engineering. |
+| PRIV-004 | Customer content sent to up to 6 LLM providers, no redaction, no per-tenant control | High | Engineering | **Fixed, 2026-11-24** | |
+| PRIV-005 | Debate mode sends the same prompt to several providers | Low | Engineering | Fixed | |
+| PRIV-006 | Personal data in prompts, responses and logs; app.log never rotated | Medium | Engineering + Ops | Fixed | |
+| PRIV-007 | No data-subject export (access or portability) capability | Medium | Engineering + Legal | Fixed (engineering half) | The export script is built, but Legal hasn't defined what a DSAR response must legally contain, and customer documents inside Chroma/KB files still aren't indexed by person (a manual follow-up would be needed for those). |
+| PRIV-008 | No user deletion. FK cascades do not cross the Postgres/SQLite boundary | Medium | Engineering | Fixed | |
+| PRIV-009 | KB `expires_at` is honoured on read only. Expired entries are never purged | Low | Engineering | Fixed (mechanism) | The purge mechanism exists but is unset by default (`KB_PURGE_EXPIRED_AFTER_DAYS`) — nothing is actually purged until Legal/Shailesh approve a retention period (PRIV-015). |
+| PRIV-010 | Upload, output, job and chat lifecycle | Low | Engineering | Fixed (mechanism) | Same as PRIV-009 — periods unset by default pending PRIV-015; plus a known, separate gap: `copilot_client_documents` has no real rows to sweep yet (the actual client-doc text lives in ChromaDB with no document id to join it to this table). |
+| PRIV-011 | Uploaded file ownership | Low | Engineering | Open (reference) | Informational only — no fix is owed here beyond what PRIV-012 (tenant isolation) already covers; nobody needs to act on this row specifically. |
+| PRIV-012 | Cross-project leakage, referenced from the isolation workstream | n/a | Engineering (SEC isolation) | Reference | Tracked and closed under the separate SEC-isolation workstream (SEC-040..045 in the security tracker), not re-done here. |
+| PRIV-013 | Append-only triggers on `audit_log` and `event_leads` block any retention | Medium | Engineering + Shailesh | **Fixed for `audit_log`** (migration applied 2026-11-23, approved by Shailesh); **`event_leads` still open** | `event_leads`' own retention period was never approved (that's PRIV-015, still open) — its trigger is migration-ready but no period exists to make anything in it purgeable yet. Archive-key custody and off-host archive storage are also still an open Ops decision (same open question as the backup passphrase, OPS-031). |
+| PRIV-014 | Telemetry, webhook, ingestion and lockout tables grow forever | Medium | Engineering + Shailesh | Tested | Mechanism built and tested (dry-run only, 20/20 tests pass), but nobody has run `scripts/apply_retention.py --execute` for real — that needs Shailesh's approval and PRIV-015's periods first. No automated schedule exists yet either. |
+| PRIV-015 | Retention schedule (periods) not approved | Medium | Legal / Shailesh | Open | Proposed starting values exist (see this row's own detail) but Legal has not approved any of them — this is the single dependency blocking PRIV-009/010/013/014 from actually deleting anything. |
+| PRIV-016 | Configuration Review dataset bound to a reusable numeric project id | High | Engineering | Tested | Core fix is in, tested and live on the committed demo dataset; one optional hardening step remains — wiring `project.get("created_at")` through two `app.py` call sites for the strongest (id, created_at) check in every environment — not yet done, not blocking. |
+| PRIV-017 | Event booth privacy notice is a placeholder | High | Legal / Shailesh | Open | None of the 12 items this row lists (controller identity, lawful basis, retention period, etc.) has Legal-approved wording yet — nothing has been drafted. |
+| PRIV-018 | Consent text promises an email summary that is never sent | Medium | Shailesh (approval) + Legal | Open (wording prepared) | Replacement wording is written and ready; it just hasn't been approved to publish to the live page yet. |
+| PRIV-019 | Marketing consent is a condition of seeing the booth results | Medium | Legal / Shailesh | Open | Legal has not yet decided whether gating access behind consent is acceptable under the regimes that apply — no decision made either way. |
+| PRIV-020 | Public booth pages load Google Fonts, which sends visitor IPs to Google | Low | Engineering (static owner) + Legal | Open (hand-off) | A ready, low-effort fix (self-host the font files) — nobody has picked it up yet; alternatively Legal could just disclose it in PRIV-017 instead. |
+| PRIV-021 | Event lead `ip_hash` is reversible (unsalted SHA-256 of an IP address) | Medium | Engineering | Fixed | |
+| PRIV-022 | Emails written into the undeletable `audit_log` | Medium | Engineering + Legal | Fixed (engineering half) | Code fix is complete for everything written going forward; existing historic rows can't be redacted (the no-update trigger forbids it, by design) and whether a DSAR must legally reach audit records at all is still an open Legal question. |
+| PRIV-023 | Agent memory, referenced from the SEC-070 range | n/a | Engineering (SEC agent memory) | Reference | Tracked and closed under the separate SEC-070..079 workstream, not re-done here. |
+| PRIV-024 | Raw source in exports, referenced from the SEC-080 range | n/a | Engineering (SEC surface) | Reference | Tracked under the separate SEC-080..109 workstream, not re-done here. |
+| PRIV-025 | Third-party sharing: Jira, Slack, CRM stub | Low | Engineering + Legal | Open | No action needed unless the CRM stub is ever activated — and activating it needs PRIV-003 and PRIV-017 updated first, which hasn't happened. |
+| PRIV-026 | Data residency: where the data and LLM calls actually go | Medium | Legal / Shailesh + Ops | Open | Ops has not recorded the production host's region, and Legal has not stated which transfer mechanism (e.g. SCCs) applies to the LLM calls that leave the region — neither has been done. |
+| PRIV-027 | DSAR handling process | Medium | Legal / Shailesh + Ops | Open | No intake channel, identity-verification step, deadline tracker or response procedure has been written; it also still needs PRIV-007/008 (built) and PRIV-013/022 (built) wired into one documented process, which hasn't been done. |
+| PRIV-028 | Fresh databases still get the unconditional triggers | Low | Engineering (database.py owner) | **Fixed on develop, 2026-11-24** | |
 
 Count by severity (28 rows): High 5 (002, 003, 004, 016, 017). Medium 13 (001, 006, 007, 008, 013, 014, 015, 018, 019, 021, 022,
 026, 027). Low 7 (005, 009, 010, 011, 020, 025, 028). Reference 3 (012, 023, 024).
@@ -103,30 +120,61 @@ Count by severity (28 rows): High 5 (002, 003, 004, 016, 017). Medium 13 (001, 0
 - Approval needed: Legal sign-off on each document.
 
 ### PRIV-003 — DPAs, sub-processor list, LLM provider retention and training terms
-- Workstream: B   - Severity: High — customer content reaches up to 7 external AI providers (PRIV-004). Whether each provider keeps or trains on it is unknown in the repo.
+- Workstream: B   - Severity: High → **Low, policy decided 2026-11-24** — customer content reaches
+  up to 7 external AI providers (PRIV-004). Whether each provider keeps or trains on it is unknown
+  in the repo.
 - Description: Needed: a DPA with each customer (InfoBeans as processor) and with each AI provider; a published sub-processor list; confirmation of each provider's retention period, training opt-out and zero-data-retention availability. Providers found in code: Anthropic, Google (Gemini), Groq, OpenRouter, Together AI, Cerebras, OpenAI (explicit only). OpenRouter is a router that forwards to further upstream providers, so its sub-processor chain is variable. Also Jira and Slack (PRIV-025) and Google Fonts (PRIV-020).
 - Evidence / affected files: `core/enterprise_provider.py::_API_KEY_ENVS` and `_PROVIDER_ORDER` (lines ~12, ~124); `core/test_generator.py` base_urls (~364-389); `core/debate_engine.py` (~232-244).
 - Root cause: providers were added for capacity and fallback without a contractual review.
 - Fix (implemented or recommended): Legal confirms terms per provider. Engineering then restricts customer-content calls to approved providers (PRIV-004).
 - Dependencies: PRIV-004.
-- Owner: Legal / Shailesh
-- Status: Open
-- Test / validation evidence: n/a
-- Remaining limitations: provider terms change. This needs periodic review.
-- Approval needed: Legal decision on which providers are allowed for customer content.
+- Owner: Shailesh (decision made)
+- Status: **Decided, 2026-11-24** — Shailesh: a separate curated allow-list is not needed.
+  Whichever provider an admin has configured a platform key for (`POST /api/admin/platform-keys`,
+  super_admin only) is the de facto approved list — the admin action of adding a key *is* the
+  approval. `ALLOWED_LLM_PROVIDERS_CUSTOMER_CONTENT` stays as an available, unused-by-default
+  restriction mechanism for the future (e.g. a specific customer's contract forbidding a provider),
+  not as a blocking prerequisite. See PRIV-004 below for the code fix this made necessary.
+- Test / validation evidence: n/a (a policy decision, not a code change).
+- Remaining limitations: provider terms (retention, training opt-out) are still not individually
+  confirmed per provider — that part of this row is unchanged and still open if Legal wants it
+  later. Nothing here blocks engineering any more.
+- Approval needed: none — decided.
 
 ### PRIV-004 — Customer content sent to up to 6 LLM providers, no redaction, no per-tenant control
 - Workstream: B   - Severity: High — uploaded customer documents (FDD/TDD, requirements, release text, video frames, KB context, config design documents) go to whichever provider is first healthy in the fallback cascade. A customer cannot restrict this, and nothing is redacted.
 - Description: `get_enterprise_providers()` returns every provider with a configured key, in `_PROVIDER_ORDER`. When the primary fails (rate limit or quota, which CLAUDE.md records as routine), the same prompt goes to the next provider. Logging redaction (`core/logging_config.py::_redact`) covers API keys and auth headers only. There is no PII or customer-content redaction before an LLM call. The circuit breaker deprioritises a provider but never excludes it.
 - Evidence / affected files: `core/enterprise_provider.py:12,124-192`; `core/logging_config.py:24-60`; grep for `redact|anonymi|scrub` in `core/ app.py agent/ validation/` found only key redaction and `core/test_generator.py::_redact_kb_leak` (a KB-leak guard, not PII).
 - Root cause: provider choice optimised for availability, not data governance.
-- Fix (implemented or recommended): (1) an `ALLOWED_LLM_PROVIDERS_CUSTOMER_CONTENT` setting (default: Anthropic only, or whatever Legal approves in PRIV-003) enforced inside `get_enterprise_providers()` for every customer-content task type, plus the same filter in `core/model_router/` policies and `core/debate_engine.py`; (2) a per-project override stored on the project, for customers who forbid particular providers; (3) failing closed with an honest error instead of cascading to a non-approved provider. Optional later: deterministic redaction of emails and phone numbers in uploaded text before prompting. Not implemented in this pass: the files belong to other owners and the allowed list is a Legal decision.
-- Dependencies: PRIV-003 (which providers are allowed).
-- Owner: Engineering + Legal
-- Status: **Fixed (engineering half), 2026-11-13.** `ALLOWED_LLM_PROVIDERS_CUSTOMER_CONTENT` (comma-separated; unset = every configured provider, no behaviour change) enforced in `get_enterprise_providers()` (the fallback cascade skips a disallowed provider instead of calling it), `app.py::_resolve_api_key` (422 on an explicit disallowed choice, not a silent redirect), `core/model_router/router.py`, and `core/copilot/rag/query_engine.py`. The still-open half is Legal/Shailesh choosing the allowed list and approving a per-project override (explicitly out of scope this pass, per the finding's own text).
-- Test / validation evidence: `tests/test_customer_content_provider_allowlist.py`.
-- Remaining limitations: the video path (`_VIDEO_PROVIDER_ORDER`) was confirmed covered via the shared cascade; a per-project override is not built.
-- Approval needed: Legal/Shailesh still need to choose the allowed provider list and set the env var; the enforcement mechanism itself needs no further approval.
+- Fix (implemented): (1) `ALLOWED_LLM_PROVIDERS_CUSTOMER_CONTENT` (2026-11-13) enforced inside
+  `get_enterprise_providers()` for every customer-content task type, plus the same filter in
+  `core/model_router/` policies and `core/debate_engine.py`; (2) **2026-11-24, following PRIV-003's
+  decision** — a real functional gap was found and fixed while implementing that decision: a key a
+  super_admin set via `POST /api/admin/platform-keys` reached an *explicit* single-provider pick
+  (`app.py::_resolve_api_key`, which already read `core.database.get_platform_api_keys()`) but was
+  completely invisible to `get_enterprise_providers()` — the shared cascade every actual caller
+  (test generation, impact analysis, video, nav_resolver, debate mode) goes through — because that
+  function only ever read raw `os.environ` via `_API_KEY_ENVS`, never the DB-backed platform-key
+  table. An admin adding a key through the UI therefore did nothing for most real traffic. Fixed
+  with a small in-memory write-through cache in `core/enterprise_provider.py`
+  (`set_platform_keys_cache`/`set_platform_key_cache_entry`/`clear_platform_key_cache_entry`),
+  primed once at startup (`app.py`'s `lifespan()`) and updated immediately by both platform-key
+  routes — a platform key now wins over the env var in the cascade, same precedence
+  `_resolve_api_key` already used. A per-project override and deterministic PII redaction remain
+  not built (per the finding's own scope).
+- Dependencies: PRIV-003 — **resolved by decision, 2026-11-24** (see that row).
+- Owner: Engineering
+- Status: **Fixed, 2026-11-24.** Both halves now closed: the allow-list enforcement (2026-11-13)
+  and the platform-key cascade gap found and fixed while implementing PRIV-003's decision.
+- Test / validation evidence: `tests/test_customer_content_provider_allowlist.py` (16 tests,
+  5 new: platform key reaches the cascade with no env var set, takes precedence over the env var,
+  clearing it falls back to the env var, it's still filtered by an explicit allow-list if one is
+  ever set, and a full cache replacement works). `tests/test_secret_hygiene.py`,
+  `test_security_review_fixes.py`, `test_api_authz_matrix.py`, `test_vapt_batch2_roles_config.py`,
+  `test_security_hardening.py` (164 tests) re-run clean.
+- Remaining limitations: the video path (`_VIDEO_PROVIDER_ORDER`) was confirmed covered via the
+  shared cascade; a per-project override and deterministic PII redaction are not built.
+- Approval needed: none — PRIV-003's decision already covers this.
 
 ### PRIV-005 — Debate mode sends the same prompt to several providers
 - Workstream: B   - Severity: Low — off here (`ENABLE_DEBATE_MODE=false`, `DEBATE_PROVIDERS=groq`). When it is on, every request deliberately reaches 2 or more providers.
@@ -138,7 +186,7 @@ Count by severity (28 rows): High 5 (002, 003, 004, 016, 017). Medium 13 (001, 0
 - Owner: Engineering
 - Status: **Fixed, 2026-11-13.** `DEBATE_PROVIDERS` is filtered through the PRIV-004 allow-list before `core/debate_engine.py` starts; debate mode is refused outright if fewer than 2 approved providers remain.
 - Test / validation evidence: `tests/test_customer_content_provider_allowlist.py`.
-- Remaining limitations: none beyond PRIV-004's own (the allowed-provider list itself is still a Legal decision).
+- Remaining limitations: none — PRIV-004's allowed-provider question is now a decided, non-blocking policy (PRIV-003).
 - Approval needed: none
 
 ### PRIV-006 — Personal data in prompts, responses and logs; app.log never rotated
@@ -247,10 +295,31 @@ Count by severity (28 rows): High 5 (002, 003, 004, 016, 017). Medium 13 (001, 0
   - CLI: `scripts/apply_retention.py` (dry run unless `--execute`; `--erase-lead`; `--print-migration-sql`/`--print-rollback-sql`). It never applies the migration. `apply_trigger_migration(approved=True)` exists for tests and for an approved run.
 - Dependencies: PRIV-015 (periods), PRIV-028 (fresh DBs), hand-off to add `data/retention_archives/` to `.gitignore`.
 - Owner: Engineering + Shailesh (approval)
-- Status: Tested (mechanism). Migration not applied.
-- Test / validation evidence: `tests/test_data_retention.py` (20 tests): original triggers block the purge; migration requires approval; migrated triggers still block ad-hoc DELETE and UPDATE; re-running init_db keeps the guarded triggers; the authorisations table is append-only; lead retention after migration; audit purge refused without a key; audit archive encrypted (no plaintext on disk, 0600), decrypts to exactly the purged rows; the contiguous-range stop; erasure dry-run, blocked, then works after migration and never re-stores the email; rollback restores the unconditional triggers; CLI dry run. `pytest tests/test_data_retention.py` → 20 passed. Read-only dry run on the real DB: all policies `not_configured`, nothing deleted.
-- Remaining limitations: archive key custody and the archive storage location (off-host, WORM) are Ops decisions. A DB user with write access could still insert an authorisation row, but that leaves a permanent trace (the authorisations table is append-only) and needs the same access as dropping the trigger. SQLite only (the module refuses if SYSTEM, GOVERNANCE or JOBS is moved to another backend).
-- Approval needed: **Apply trigger migration to data/portal.db.** Action: back up `data/portal.db`, then `sqlite3 data/portal.db < <(.venv/bin/python3 scripts/apply_retention.py --print-migration-sql)` (or `apply_trigger_migration(path, approved=True)`). Impact: audit_log and event_leads become deletable only through authorised retention or erasure. No rows are deleted by the migration itself. Rollback: `--print-rollback-sql` restores the original unconditional triggers. Deleted rows are recovered only from audit archives or DB backups. Approval: Shailesh, and Legal for the audit retention period.
+- Status: **Migration applied, 2026-11-23** (Shailesh approved). audit_log's own period (1 year) also
+  approved; event_leads' period is still open (PRIV-015).
+- **2026-11-23:** `data/portal.db` backed up to `data/manual_backups/` (gitignored), then
+  `core.data_retention.apply_trigger_migration(approved=True)` run against it. Verified directly: the
+  live `trg_audit_log_no_delete` trigger body now reads the conditional `WHEN NOT EXISTS (...
+  retention_authorizations ...)` form, and an ad-hoc `DELETE FROM audit_log` still raises
+  `IntegrityError` as before — only an authorized, archived retention run can remove a row.
+  `data/.gitignore` updated for `data/.retention_archive_key`, `data/retention_archives/` and
+  `data/manual_backups/` (closes this row's own gitignore hand-off). A Fernet archive key was
+  generated at `data/.retention_archive_key` (0600) so a real purge can actually run when one becomes
+  due. `RETENTION_AUDIT_LOG_DAYS=365` set in `.env`; a dry run against the real DB reports
+  `eligible_rows: 0` (every row is under a year old) — nothing was purged, and nothing needed to be.
+  event_leads has no approved period yet and its migration-enabled deletability is otherwise
+  unchanged (still needs PRIV-015's period before anything there is purgeable either).
+- Test / validation evidence: `tests/test_data_retention.py` (27 passed, unaffected by the real-DB
+  migration — tests use isolated temp DBs). Live verification on `data/portal.db` as described above.
+- Remaining limitations: archive key custody and the archive storage location (off-host, WORM) are
+  still open Ops decisions (same open question as OPS-031's backup passphrase — for now, only on this
+  local machine). A DB user with write access could still insert an authorisation row, but that
+  leaves a permanent trace (the authorisations table is append-only) and needs the same access as
+  dropping the trigger. SQLite only (the module refuses if SYSTEM, GOVERNANCE or JOBS is moved to
+  another backend). No automated purge schedule — a person runs `scripts/apply_retention.py` when
+  something is actually due.
+- Approval needed: none further for audit_log. event_leads' period is still Legal/Shailesh's call
+  (PRIV-015).
 
 ### PRIV-014 — Telemetry, webhook, ingestion and lockout tables grow forever
 - Workstream: B   - Severity: Medium — unbounded growth (a reliability and storage risk), and two of the tables hold personal data (`login_lockouts` keeps every failed-login email, `telemetry_events` keeps user_id plus error text).
@@ -457,10 +526,26 @@ Count by severity (28 rows): High 5 (002, 003, 004, 016, 017). Medium 13 (001, 0
 - Description: init_db creates the original triggers and has no `retention_authorizations` table.
 - Evidence / affected files: `core/database.py` init_db.
 - Root cause: the migration is prepared outside init_db (database.py is owned by the isolation agent).
-- Fix (implemented or recommended): hand-off. Once PRIV-013 is approved, replace the two trigger bodies in init_db with the conditional versions from `core/data_retention.py::PROPOSED_TRIGGER_MIGRATION_SQL` and add `RETENTION_AUTHORIZATIONS_DDL` to the executescript. Existing DBs are unaffected (IF NOT EXISTS).
-- Dependencies: PRIV-013 approval.
+- Fix (implemented): **2026-11-24** — `core/database.py::init_db()`'s `executescript` now creates
+  `retention_authorizations` (+ its own append-only guard triggers) and the two conditional,
+  authorization-gated `trg_audit_log_no_delete`/`trg_event_leads_no_delete` bodies directly — the
+  same trigger text `core/data_retention.py::PROPOSED_TRIGGER_MIGRATION_SQL` already applied live to
+  `data/portal.db` on 2026-11-23, now the schema every *new* database starts with. A fresh DB no
+  longer needs `apply_trigger_migration()` run against it separately; `trg_audit_log_no_update`/
+  `trg_event_leads_no_update` (always-forbidden) are unchanged. Existing databases are unaffected —
+  `CREATE TRIGGER IF NOT EXISTS` never touches an already-differently-bodied trigger.
+- Dependencies: PRIV-013 approval (satisfied 2026-11-23).
 - Owner: Engineering (database.py owner)
-- Status: Open (hand-off)
-- Test / validation evidence: `test_migrated_triggers_still_block_ad_hoc_deletes` shows that init_db re-runs keep the migrated triggers.
+- Status: **Fixed on develop, 2026-11-24.**
+- Test / validation evidence: a fresh `init_db()` database was built from scratch and verified
+  directly — `retention_authorizations` exists, both delete triggers report `delete_guard_state ==
+  "authorized"`, an unauthorized delete on either table aborts, and an authorized retention/erasure
+  row allows the matching delete through. Two now-stale tests rewritten to match the new default
+  (`test_fresh_database_already_has_the_authorized_trigger`,
+  `test_erasure_works_on_a_fresh_database_without_a_separate_migration` in `tests/test_data_retention.py`,
+  which previously asserted a fresh DB starts `blocked_by_trigger` — that was exactly what this fix
+  changes). All 27 tests in that file pass, plus `test_event_leads.py`/`test_event_catalogue.py`/
+  `test_audit_governance.py` (34 tests) re-run clean.
 - Remaining limitations: n/a
-- Approval needed: tied to PRIV-013.
+- Approval needed: none — this applies the already-approved PRIV-013 migration to new databases, it
+  does not introduce a new retention decision.

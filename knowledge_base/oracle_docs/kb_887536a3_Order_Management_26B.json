@@ -1,0 +1,35 @@
+{
+  "kb_id": "887536a3-c054-4ddd-9edb-3c491c28f5b7",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:50:15.117032+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:50:15.117032+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Order Management",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "fauom",
+    "guide_title": "Using Order Management",
+    "chapter_title": "Manage Sales Orders That Require Trade Compliance Screening",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fauom/manage-sales-orders-that-require-trade-compliance-screening.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fauom",
+    "monitor trade compliance",
+    "oracle_docs",
+    "order management",
+    "scm"
+  ],
+  "content": "Oracle SCM \u2014 Order Management: Using Order Management. Chapter: Manage Sales Orders That Require Trade Compliance Screening. Sections: Monitor Trade Compliance. Your order administrator might set up Order\nManagement so it screens sales order\nfor trade compliance. Use this topic to learn how to create a sales order that requires trade\ncompliance. If your order administrator hasn't set up trade compliance,\nthen Order Management doesn't display some of the attributes that\nthis topic describes. Create a sales order that undergoes trade compliance\nscreening: Go to the Order Management work area, then create a new sales order. For details, see Create Sales Orders . On the New Sales Order page, complete the order header, add an order line, then submit. If Order Management screens sales order for trade compliance, then the order header displays a status of Trade Compliance Screening Is Pending and a lock icon. The lock icon indicates that Order Management is\nscreening the sales order to determine whether it meets the trade\ncompliance policies that your order administrator set up. Click Refresh . Notice that the sales order status is Processing and the lock icon is gone, which indicates the sale order passed trade compliance screening and Order Management released it to order fulfillment. Note Order Management usually finishes\nscreening without delay. However, some screening might require up\nto several minutes or more to finish. If necessary, click Refresh until the status changes. If the sales order doesn't move\nto order fulfillment, then you can cancel the submit for a locked\nsales order that Order Management is processing. Click Actions > Revert to Draft . Order Management\nwill set the order status to Draft and stop screening. Notice the value of the Trade Compliance\nStatus attribute. Order Management uses these colors to indicate trade compliance status: Color Status Description Green Passed The sales order passed trade compliance screening. Red Failed The sales order failed trade compliance screening\nbecause it doesn't comply with one or more trade compliance policies. Yellow Under Review A compliance manager is examining the sales order. Click View Details next to Trade Compliance Status. Use View Details to determine the type of trade compliance\nand the status for the type that Order Management screened, such as\nRestricted Party passed, or Trade Control passed. This example indicates that AS54888 passed trade control policy, but failed screening for restricted party and sanctioned country: Slimline Tablet is a configured item. If your sales\norder includes a configured item, then click Component Details to get details about each component\nthat the configured item contains. The status of a configured item\nrepresents the status for the entire configuration. Click View Details next to Sanctioned Country or Territory. Examine the details that display. The details in this example indicate the type of\ntrade control that caused screening to fail, such as Anti-Terrorism,\nand details about the type, such as Atomic Energy Act: Monitor Trade Compliance Go to the Order Management work area, then display the Trade Compl",
+  "chapter_title": "Manage Sales Orders That Require Trade Compliance Screening",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fauom/manage-sales-orders-that-require-trade-compliance-screening.html",
+  "guide_title": "Using Order Management",
+  "product": "Order Management",
+  "pillar": "SCM"
+}

@@ -374,8 +374,8 @@ const _IAD_TIER_COLOR = { VERIFIED: '#16a34a', SUPPORTED: '#2563eb', INFERRED: '
 // Icon-only download buttons (no "Excel"/"Word" label text in the button
 // itself) — the title/aria-label still carry the format for a11y and hover.
 const _IAD_ICON = {
-  excel: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M8 13l3 5M11 13l-3 5"/></svg>',
-  word:  '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M7.5 13l1.2 5 1.3-3.5 1.3 3.5 1.2-5"/></svg>',
+  // one smooth document-with-download-arrow glyph; the button label names the format
+  download: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7.5A2.5 2.5 0 005 5.5v13A2.5 2.5 0 007.5 21h9a2.5 2.5 0 002.5-2.5V8z"/><path d="M14 3v4a1 1 0 001 1h4"/><path d="M12 11.5v5.5"/><path d="M9.6 14.9L12 17.3l2.4-2.4"/></svg>',
 };
 const _IAD_DIMS = [
   { key: 'strategic',   label: 'High strategic impact' },
@@ -665,14 +665,20 @@ function _iadCharts() {
      <div class="iad-legend">${_IAD_SEV.filter(s => sev[s]).map(s => _iadLegendBtn('findings', 'severity', s, _IAD_SEV_COLOR[s], s, sev[s], total)).join('')}</div></div>
      <div class="iad-total">${kindLine} &middot; total ${total}</div>`);
 
-  // 2. Findings by pillar, stacked by severity
+  // 2. Findings by pillar, stacked by severity — except when every finding
+  // shares the same pillar (a project scoped to one pillar, e.g. Financials
+  // only), where a single "Financials: N" bar says nothing useful. Group by
+  // module instead in that case (AP, Cash Management, Expenses, ...), which
+  // is the breakdown that actually distinguishes the findings.
+  const distinctPillars = new Set(F.map(r => r.pillar));
+  const groupKey = distinctPillars.size <= 1 ? 'module' : 'pillar';
   const byPillar = {};
-  F.forEach(r => { (byPillar[r.pillar] = byPillar[r.pillar] || { n: 0 })[r.severity] = (byPillar[r.pillar][r.severity] || 0) + 1; byPillar[r.pillar].n++; });
+  F.forEach(r => { (byPillar[r[groupKey]] = byPillar[r[groupKey]] || { n: 0 })[r.severity] = (byPillar[r[groupKey]][r.severity] || 0) + 1; byPillar[r[groupKey]].n++; });
   const pillars = Object.keys(byPillar).sort((x, y) => (x === _IAD_NOT_STATED) - (y === _IAD_NOT_STATED) || byPillar[y].n - byPillar[x].n);
   const maxP = Math.max(1, ...pillars.map(p => byPillar[p].n));
-  const pillarCard = _iadCard('Where the impact lands', `The ${total} findings by pillar, split by severity`,
+  const pillarCard = _iadCard('Where the impact lands', `The ${total} findings by ${groupKey}, split by severity`,
     `<div class="iad-bars">${pillars.map(p => `
-      <button type="button" class="iad-bar-row" data-iad-filter data-tab="findings" data-k="pillar" data-v="${escapeHtml(p)}">
+      <button type="button" class="iad-bar-row" data-iad-filter data-tab="findings" data-k="${groupKey}" data-v="${escapeHtml(p)}">
         <span class="iad-bar-label">${escapeHtml(p)}</span>
         <span class="iad-bar-track"><span class="iad-stack" style="width:${(byPillar[p].n / maxP) * 100}%">${_IAD_SEV.filter(s => byPillar[p][s]).map(s =>
           `<i style="flex:${byPillar[p][s]};background:${_IAD_SEV_COLOR[s]}" title="${s}: ${byPillar[p][s]}"></i>`).join('')}</span></span>
@@ -724,18 +730,18 @@ function _iadHero(s, project) {
       <div class="iad-hero-main">
         <div class="iad-eyebrow">Oracle ${escapeHtml(release)}${when ? ` &middot; Analysed ${escapeHtml(when)}` : ''}${project ? ` &middot; ${escapeHtml(project.client_name || project.name || '')}` : ''}</div>
         <h2 class="iad-title">${rated ? `${escapeHtml(risk)} release risk` : 'Release impact'} across ${mods} impacted module${mods === 1 ? '' : 's'}</h2>
+        <div class="iad-hero-actions">
+          ${pid ? `<button class="btn-primary ia-rsr-open-btn" data-job-id="${escapeHtml(iad.jobId)}" data-project-id="${escapeHtml(String(pid))}">Build regression suite &rarr;</button>` : ''}
+          <button class="btn-outline" onclick="whatsNewOpen(${jsArg(release)})">What's New in ${escapeHtml(release)}</button>
+          <button class="btn-outline iad-dl-btn" onclick="iadDownload('excel')" title="Download the Excel report">${_IAD_ICON.download}<span>Excel</span></button>
+          <button class="btn-outline iad-dl-btn" onclick="iadDownload('word')" title="Download the Word report">${_IAD_ICON.download}<span>Word</span></button>
+        </div>
       </div>
       <div class="iad-hero-side">
         <div class="iad-risk">
           <div class="iad-risk-k">Overall risk</div>
           <div class="iad-risk-v">${escapeHtml(risk)}</div>
           ${meter}
-        </div>
-        <div class="iad-hero-actions">
-          ${pid ? `<button class="btn-primary ia-rsr-open-btn" data-job-id="${escapeHtml(iad.jobId)}" data-project-id="${escapeHtml(String(pid))}">Build regression suite &rarr;</button>` : ''}
-          <button class="btn-outline" onclick="whatsNewOpen(${jsArg(release)})">What's New in ${escapeHtml(release)}</button>
-          <button class="btn-outline iad-icon-btn" onclick="iadDownload('excel')" title="Download Excel" aria-label="Download Excel">${_IAD_ICON.excel}</button>
-          <button class="btn-outline iad-icon-btn" onclick="iadDownload('word')" title="Download Word" aria-label="Download Word">${_IAD_ICON.word}</button>
         </div>
       </div>
     </div>`;
@@ -785,6 +791,8 @@ function _iadKpis(s) {
   const hot = d.findings.filter(r => r.severity === 'Critical' || r.severity === 'High').length;
   const crit = d.findings.filter(r => r.severity === 'Critical').length;
   const aiOpt = d.ai.filter(r => /opt/i.test(r.enablement)).length;
+  const aiSetup = d.ai.filter(r => !/opt/i.test(r.enablement) && /setup|configur|required/i.test(String(r.enablement).replace(/available by default[^)]*\)?/i, ''))).length;
+  const aiDefault = d.ai.length - aiOpt - aiSetup;
   const p1 = d.regression.filter(r => /^(p1|immediate|critical|high)$/i.test(r.priority)).length;
   const due = d.actions.filter(r => r.due === 'Before go live').length;
   const I = {
@@ -800,25 +808,21 @@ function _iadKpis(s) {
       <span class="iad-kpi-icon">${o.icon}</span>
       <span class="iad-kpi-body"><span class="iad-kpi-label">${escapeHtml(o.label)}</span>
       <span class="iad-kpi-value">${o.value}</span><span class="iad-kpi-sub">${escapeHtml(o.sub)}</span></span></button>`;
-  const short = { Module: ['module', 'modules'], Configuration: ['config', 'configs'], Integration: ['integration', 'integrations'] };
-  const kindsOf = (rows) => ['Module', 'Configuration', 'Integration'].map(k => [k, rows.filter(r => r.kind === k).length]).filter(([, n]) => n)
-    .map(([k, n]) => `${n} ${short[k][n === 1 ? 0 : 1]}`).join(' · ');
-  const hotRows = d.findings.filter(r => r.severity === 'Critical' || r.severity === 'High');
   const optNames = new Set(d.optin.map(r => _iadNorm(r.name)));
   const aiInOptin = d.ai.filter(r => /opt/i.test(r.enablement) && optNames.has(_iadNorm(r.name))).length;
   const regFindings = new Set(d.regression.map(r => r.finding).filter(Boolean)).size;
   const actFindings = new Set(d.actions.map(r => r.finding).filter(Boolean)).size;
   return `<div class="iad-kpis">${[
     tile({ tone: 'brand', icon: I.grid, label: 'Findings', value: d.findings.length,
-      sub: kindsOf(d.findings) || 'nothing recorded', attr: 'data-iad-tab="findings" data-iad-reset' }),
+      sub: d.findings.length ? `across this release` : 'nothing recorded', attr: 'data-iad-tab="findings" data-iad-reset' }),
     tile({ tone: hot ? 'red' : 'green', icon: I.alert, label: crit ? 'Critical or high' : 'High severity', value: hot,
-      sub: hot ? `of ${d.findings.length}: ${kindsOf(hotRows)}` : `none of the ${d.findings.length} findings`,
+      sub: `${hot} of ${_iadPlural(d.findings.length, 'finding')}`,
       attr: 'data-iad-filter data-tab="findings" data-k="sevgroup" data-v="1"' }),
     tile({ tone: 'violet', icon: I.toggle, label: 'Opt-in changes', value: d.optin.length,
-      sub: aiInOptin ? `your team switches on · includes ${aiInOptin} AI capabilities` : 'your team decides whether to switch on',
+      sub: aiInOptin ? `your team switches on · includes ${aiInOptin} AI ${aiInOptin === 1 ? 'capability' : 'capabilities'}` : 'your team decides whether to switch on',
       attr: 'data-iad-tab="optin"' }),
     tile({ tone: 'violet', icon: I.spark, label: 'AI capabilities', value: d.ai.length,
-      sub: `${d.ai.length - aiOpt} on by default, ${aiOpt} need opt in`, attr: 'data-iad-tab="ai"' }),
+      sub: `${aiDefault} available by default, ${aiSetup} setup required, ${aiOpt} opt-in`, attr: 'data-iad-tab="ai"' }),
     tile({ tone: 'blue', icon: I.repeat, label: 'Regression areas', value: d.regression.length,
       sub: `from ${_iadPlural(regFindings, 'finding')} · ${p1} top priority`, attr: 'data-iad-tab="regression"' }),
     tile({ tone: 'amber', icon: I.check, label: 'Actions', value: d.actions.length,
@@ -926,10 +930,15 @@ function _iadList(v) {
   return xs.length ? `<ul class="iad-ul">${xs.map(x => `<li>${escapeHtml(String(x))}</li>`).join('')}</ul>` : '';
 }
 function _iadSource(raw) {
-  const link = safeExternalUrl(raw.source_citation);
-  const snippet = _iadStr(raw.source_snippet);
-  const conf = typeof raw.citation_confidence === 'number' ? `${Math.round(raw.citation_confidence * 100)}% match to the cited page` : '';
-  const tier = raw.citation_tier ? _IAD_TIER_LABEL[_iadTier(raw.citation_tier)] : '';
+  let link = safeExternalUrl(raw.source_citation);
+  // Only Oracle documentation is shown as a source. Analyses saved before this rule may cite a video
+  // or another site; treat those as uncited rather than showing them.
+  const oracleHost = (h) => h === 'oracle.com' || h.endsWith('.oracle.com');
+  const offSite = !!link && !oracleHost(link.hostname.toLowerCase());
+  if (offSite) link = null;
+  const snippet = offSite ? '' : _iadStr(raw.source_snippet);
+  const conf = !offSite && typeof raw.citation_confidence === 'number' ? `${Math.round(raw.citation_confidence * 100)}% match to the cited page` : '';
+  const tier = !offSite && raw.citation_tier ? _IAD_TIER_LABEL[_iadTier(raw.citation_tier)] : '';
   if (!link && !snippet && !tier) return '<p class="iad-para iad-muted">No Oracle source was cited for this item.</p>';
   return `${link ? `<a class="iad-src" href="${escapeHtml(link.href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(link.hostname)} &nearr;</a>` : (raw.source_citation ? `<p class="iad-para">${escapeHtml(_iadStr(raw.source_citation))}</p>` : '')}
     ${tier || conf ? `<div class="iad-sub">${escapeHtml([tier && `Evidence: ${tier}`, conf].filter(Boolean).join(' · '))}</div>` : ''}
@@ -943,6 +952,23 @@ function _iadRelated(findingId) {
   return [
     reg.length ? _iadSection(`Regression areas (${reg.length})`, `<ul class="iad-rel-list">${reg.map(r => item(r, r.priority)).join('')}</ul>`) : '',
     act.length ? _iadSection(`Actions (${act.length})`, `<ul class="iad-rel-list">${act.map(r => item(r, r.priority)).join('')}</ul>`) : '',
+  ].join('');
+}
+
+// AI capabilities, Redwood screens and deprecations aren't tied to a
+// specific finding id (only Module/Configuration findings have one), but
+// they always carry the module they affect — so related regression areas
+// and actions for THAT module are still real, useful cross-links, just
+// resolved by module name instead of finding id.
+function _iadRelatedByModule(module, excludeRowId) {
+  if (!module || module === _IAD_NOT_STATED) return '';
+  const norm = _iadNorm(module);
+  const reg = iad.d.regression.filter(r => r.id !== excludeRowId && _iadNorm(r.module) === norm);
+  const act = iad.d.actions.filter(r => r.id !== excludeRowId && _iadNorm(r.linked || '') === norm);
+  const item = (r, label) => `<li><button type="button" class="iad-rel" data-iad-row="${r.id}">${escapeHtml(r.name)}<span>${escapeHtml(label)}</span></button></li>`;
+  return [
+    reg.length ? _iadSection(`Regression areas for ${_iadStr(module)} (${reg.length})`, `<ul class="iad-rel-list">${reg.map(r => item(r, r.priority)).join('')}</ul>`) : '',
+    act.length ? _iadSection(`Actions for ${_iadStr(module)} (${act.length})`, `<ul class="iad-rel-list">${act.map(r => item(r, r.priority)).join('')}</ul>`) : '',
   ].join('');
 }
 
@@ -994,8 +1020,10 @@ function _iadDrawerContent(r) {
     title: r.name, tags: tag(r.enablement, /opt/i.test(r.enablement) ? 'is-violet' : '') + tag(r.module),
     body: [
       _iadSection('What it does', _iadPara(x.description)),
-      _iadSection('Setup needed', _iadPara(typeof x.config_required === 'boolean' ? (x.config_required ? 'Yes' : 'No') : x.config_required)),
-      _iadSection('Details', _iadKv([['Risk', x.risk_level], ['Conflicts with existing automation', r.conflict]])),
+      _iadSection('Business benefit', _iadPara(x.business_benefit)),
+      _iadSection('How to enable', _iadList(x.how_to_enable) || _iadPara(typeof x.config_required === 'boolean' ? (x.config_required ? 'Setup required — see Source.' : 'No additional setup needed.') : x.config_required)),
+      _iadSection('Access', _iadKv([['Required role / duty', x.access_role], ['Risk', x.risk_level], ['Conflicts with existing automation', x.automation_conflict || r.conflict]])),
+      _iadRelatedByModule(r.module, r.id),
       _iadSection('Source', _iadSource(x)),
     ].join(''),
   };
@@ -1006,6 +1034,7 @@ function _iadDrawerContent(r) {
       _iadSection(`Test scenarios${r.scenarios ? ` (${r.scenarios})` : ''}`, _iadList(x.test_scenarios)),
       _iadSection('Details', _iadKv([['Scope', x.test_scope], ['Estimated cycles', x.estimated_cycles], ['Pillar', r.pillar]])),
       r.finding ? _iadSection('Raised by', `<ul class="iad-rel-list"><li><button type="button" class="iad-rel" data-iad-row="${r.finding}">${escapeHtml(r.raisedBy)}<span>Finding</span></button></li></ul>`) : '',
+      _iadRelatedByModule(r.module, r.id),
       _iadSection('Source', _iadSource(x)),
     ].join(''),
   };
@@ -1013,9 +1042,11 @@ function _iadDrawerContent(r) {
     title: r.name, tags: tag(r.aid) + tag(r.priority, /^(immediate|critical|high|p1)$/i.test(r.priority) ? 'is-red' : '') + tag(r.category),
     body: [
       _iadSection('Description', _iadPara(x.description)),
+      _iadSection('How to verify', _iadPara(x.how_to_verify)),
       _iadSection('Details', _iadKv([['Owner', x.owner_role], ['Effort', x.effort], ['Due', r.due],
         ['Depends on', Array.isArray(x.dependencies) ? x.dependencies.join(', ') : x.dependencies]])),
       r.finding ? _iadSection('Raised by', `<ul class="iad-rel-list"><li><button type="button" class="iad-rel" data-iad-row="${r.finding}">${escapeHtml(r.raisedBy)}<span>Finding</span></button></li></ul>`) : '',
+      _iadRelatedByModule(r.linked, r.id),
       _iadSection('Source', _iadSource(x)),
     ].join(''),
   };
@@ -1023,8 +1054,12 @@ function _iadDrawerContent(r) {
     title: r.name, tags: tag('Redwood screen', 'is-violet') + tag(r.module),
     body: [
       _iadSection('What changes', _iadPara(x.navigation_change)),
+      _iadSection('What it replaces', _iadPara(x.replaces)),
       _iadSection('Details', _iadKv([['Change type', x.ui_change_type], ['Roles affected', Array.isArray(x.impacted_roles) ? x.impacted_roles.join(', ') : x.impacted_roles],
-        ['Training needed', typeof x.training_required === 'boolean' ? x.training_required : ''], ['Productivity', x.productivity_impact]])),
+        ['Training needed', typeof x.training_required === 'boolean' ? x.training_required : ''], ['Productivity', x.productivity_impact],
+        ['Required setup', x.enable_steps ? 'See below' : '']])),
+      _iadSection('How to enable', _iadList(x.enable_steps)),
+      _iadRelatedByModule(r.module, r.id),
       _iadSection('Source', _iadSource(x)),
     ].join(''),
   };

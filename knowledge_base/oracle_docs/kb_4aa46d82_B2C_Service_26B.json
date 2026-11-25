@@ -1,0 +1,34 @@
+{
+  "kb_id": "4aa46d82-1a3c-4811-8400-aaa25660b331",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T23:02:21.507542+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T23:02:21.507542+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "B2C Service",
+    "oracle_release": "26B",
+    "pillar": "CX",
+    "guide_code": "famug",
+    "guide_title": "Using B2C Service",
+    "chapter_title": "File Menu",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/b2c-service/famug/c-File-menu-aq1130175.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "b2c service",
+    "chapter",
+    "cx",
+    "famug",
+    "oracle_docs"
+  ],
+  "content": "Oracle CX \u2014 B2C Service: Using B2C Service. Chapter: File Menu. Sections: . Many of the options you\u2019ll need to access when working in your application are accessed from the File menu. Click File on the ribbon to access a menu of options for working in your application. The file menu is divided into two panels. The left panel contains content-dependent options at the top, meaning that the options you see depend on what currently displays on the content pane. For example, a Print option appears when a report is open. Below this section are global options, meaning they\u2019re constant and they'll always appear on the file menu no matter what displays on the content pane. These options are: Community, Links, Help, Add-In Logging, Options, and Exit. The panel on the right side of the menu contains shortcuts for adding records and items to the knowledge base. File Menu Options Section and Option Description Content-dependent Options The top section on the left panel contains options for performing actions on what displays on the content pane. These options will change to reflect the active tab on the content pane. You can add content-dependent options to the Quick Access toolbar. See Customize the Quick Access Toolbar . Global Options This section on the left panel contains options for accessing other areas in the application. Global options display no matter what displays on the content pane. You can also add global options to the Quick Access toolbar. Community Select Community to access the following options. Discussion Forum Select this option to participate in discussion\nforums with other customers. Idea Lab Select this option to access a feedback forum\nwhere you and other customers can submit ideas, collaborate on development,\nvote for your favorite ideas, and see which ideas are being implemented. Support Knowledge Base Select this option to search for answers on\nour support site, submit questions, and access your account information. Documentation Select this option to access documentation for all B2C Service products. Tutorials Select this option to take any of our tutorials,\nwhich walk you through product functionality and features.\nYou can choose tutorials for any supported release of B2C Service . Best Practices Select this option to explore our best practice\nguides to improve the customer experience you deliver. Training Select this option to access the Oracle University\nwebsite for information about training classes and available delivery\nchannels. Developer Resources Select this option to access our developer community to help you configure, manage, and extend B2C Service beyond\nthe enterprise. Links Select Links and choose from the following options. Oracle Service Cloud Interface Select this option to access any of the interfaces defined for your application and their associated Service Console and customer portal. The link for the customer portal is called End-user. Office Integration Choose from the following options. Install Outlook Integration\u2014Select this option to install Outlook Email Sync, Outlook Contact S",
+  "chapter_title": "File Menu",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/b2c-service/famug/c-File-menu-aq1130175.html",
+  "guide_title": "Using B2C Service",
+  "product": "B2C Service",
+  "pillar": "CX"
+}

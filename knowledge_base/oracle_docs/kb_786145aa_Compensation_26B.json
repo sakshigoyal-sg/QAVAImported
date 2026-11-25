@@ -1,0 +1,34 @@
+{
+  "kb_id": "786145aa-2092-4ddf-8350-f09ce0b1b51f",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:41:11.602567+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:41:11.602567+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Compensation",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faiwc",
+    "guide_title": "Implementing Compensation",
+    "chapter_title": "BIP_ONLINE_HIDE_EDIT_HCM_COMPENSATION Profile Options",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faiwc/bip-online-hide-edit-hcm-compensation-profile-options.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "compensation",
+    "faiwc",
+    "hcm",
+    "oracle_docs"
+  ],
+  "content": "Oracle HCM \u2014 Compensation: Implementing Compensation. Chapter: BIP_ONLINE_HIDE_EDIT_HCM_COMPENSATION Profile Options. Sections: . To hide the Edit button on approval compensation notifications, create and enable these options. BIP_ONLINE_HIDE_EDIT_HCM_COMPENSATION_CHANGESALARYAPPROVALTASK applies to notifications for the Change Salary and Administer Salary tasks. BIP_ONLINE_HIDE_EDIT_HCM_COMPENSATION_VARIABLEALLOCATIONTASK applies to notifications for the Manage Personal Contributions, Individual Compensation, and Administer Individual Compensation tasks. For the preceding profiles to work after you enable them, you also need to create and enable these profile options: BIP_ONLINE_HIDE_EDIT_HCM BIP_ONLINE_HIDE_EDIT_HCM_COMPENSATION When you enable or disable these profile options, you affect all notifications generated after that change.",
+  "chapter_title": "BIP_ONLINE_HIDE_EDIT_HCM_COMPENSATION Profile Options",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faiwc/bip-online-hide-edit-hcm-compensation-profile-options.html",
+  "guide_title": "Implementing Compensation",
+  "product": "Compensation",
+  "pillar": "HCM"
+}

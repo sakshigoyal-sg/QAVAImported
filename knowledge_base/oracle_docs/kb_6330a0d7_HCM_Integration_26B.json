@@ -1,0 +1,36 @@
+{
+  "kb_id": "6330a0d7-d050-46bc-b55f-3ff58d2f90c5",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:43:50.002122+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:43:50.002122+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "HCM Integration",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "fahdl",
+    "guide_title": "HCM Data Loader",
+    "chapter_title": "Oracle Fusion GUIDs and Surrogate IDs",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/fahdl/oracle-fusion-guids-and-surrogate-ids.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fahdl",
+    "hcm",
+    "hcm integration",
+    "oracle fusion guids",
+    "oracle fusion surrogate ids",
+    "oracle_docs"
+  ],
+  "content": "Oracle HCM \u2014 HCM Integration: HCM Data Loader. Chapter: Oracle Fusion GUIDs and Surrogate IDs. Sections: Oracle Fusion GUIDs, Oracle Fusion Surrogate IDs. Oracle Fusion Globally Unique Identifiers\n(GUIDs) and surrogate IDs are two of the four types of keys that HCM\nData Loader supports. This topic describes when you can use GUIDs\nand surrogate IDs to identify business objects uniquely. Oracle Fusion GUIDs When you create an integration-enabled business object\nin Oracle HCM Cloud, a GUID is generated for the object automatically.\nAs the GUID is generated when you create the business object, it's\nsuitable only for identifying business objects that already exist.\nYou can't supply a GUID when creating a business object. The GUID,\na hexadecimal value, isn't held on the created object but exists in\nthe Integration Key Map table. GUIDs are useful when you share changes with down-stream\napplications, such as third-party payroll providers. You extract the\nchanges for the third-party payroll and provide the GUID as the unique\nkey to the worker. When reporting any updates back to Oracle HCM Cloud,\nyou can use GUIDs to identify the records to update. Oracle Fusion Surrogate IDs The surrogate ID, a numeric value, is the internal\nsystem identifier that's generated when you create a business object.\nAll objects, including those that aren't integration-enabled, have\nsurrogate IDs. The surrogate ID is held on the object. The ID is also\nused in the Integration Key Map table to provide a mapping for GUID\nand source-key values. As the surrogate ID isn't generated until the\nobject is created, you can't use this value when creating objects.\nAccess to surrogate IDs may also be limited. On-premises customers\nare more likely to have access to surrogate IDs than Oracle HCM Cloud\ncustomers.",
+  "chapter_title": "Oracle Fusion GUIDs and Surrogate IDs",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/fahdl/oracle-fusion-guids-and-surrogate-ids.html",
+  "guide_title": "HCM Data Loader",
+  "product": "HCM Integration",
+  "pillar": "HCM"
+}

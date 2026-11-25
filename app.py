@@ -1938,10 +1938,22 @@ async def _reject_zip_bomb(data: bytes) -> None:
         raise HTTPException(status_code=422, detail=str(_e))
 
 
+async def _reject_unsafe_content(data: bytes, filename: str = "") -> None:
+    """422 on a content-scan hit (G2-13: EICAR signature always, ClamAV when
+    ENABLE_CLAMAV_SCAN=true and installed). _write_temp_file already does
+    this for every upload that goes through it."""
+    from core.upload_scan import UnsafeUploadContentError, scan_upload
+    try:
+        await asyncio.to_thread(scan_upload, data, filename=filename)
+    except UnsafeUploadContentError as _e:
+        raise HTTPException(status_code=422, detail=str(_e))
+
+
 async def _write_temp_file(filename: str, data: bytes) -> str:
     """Write *data* to a uniquely-named temp file under UPLOAD_DIR and return its path."""
     # .docx/.xlsx/.zip are ZIP containers: refuse decompression bombs before any parser opens them
     await _reject_zip_bomb(data)
+    await _reject_unsafe_content(data, filename)
     safe_name = f"{uuid.uuid4()}_{Path(filename).name}"
     file_path = str(UPLOAD_DIR / safe_name)
     async with aiofiles.open(file_path, "wb") as fh:
@@ -2327,6 +2339,17 @@ async def cleanup_old_jobs():
         except Exception as e:
             logger.warning(f"[cleanup] Lifecycle retention sweep failed: {e}")
 
+        # G2-4: reclaim project_members rows past their time-bound expiry
+        # (support access). Always on, no flag — access checks already
+        # exclude an expired row in real time; this just keeps the stored
+        # rows from accumulating forever.
+        try:
+            swept_members = await _db.sweep_expired_project_members()
+            if swept_members:
+                logger.info(f"[cleanup] Swept {swept_members} expired project_members grant(s).")
+        except Exception as e:
+            logger.warning(f"[cleanup] Expired project_members sweep failed: {e}")
+
         expired = [
             jid for jid, job in list(JOB_STORE.items())
             if now - job.created_at > JOB_EXPIRY_SECONDS
@@ -2424,6 +2447,11 @@ async def _supervise(factory, name: str, restart_delay: float = 30.0):
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     await _db.init_db()
+    # 2026-11-24: prime the in-memory platform-keys cache (core/enterprise_provider.py)
+    # so the provider cascade sees an admin-configured key immediately on startup,
+    # not only on the next set/delete via the admin routes.
+    from core.enterprise_provider import set_platform_keys_cache
+    set_platform_keys_cache(await _db.get_platform_api_keys())
     # A configuration write interrupted by a restart is never resumed: it
     # becomes OUTCOME_UNKNOWN and must be reconciled (core/config_execution.py).
     from core.config_execution import recover_interrupted_executions
@@ -3004,6 +3032,8 @@ async def set_platform_key(
     if not api_key.strip():
         raise HTTPException(400, "API key cannot be empty.")
     await _db.upsert_platform_api_key(provider, api_key.strip(), current_user["id"])
+    from core.enterprise_provider import set_platform_key_cache_entry
+    set_platform_key_cache_entry(provider, api_key.strip())
     from core.audit import audit_log, AuditEvent
     audit_log(AuditEvent.PLATFORM_API_KEY_SET, user_id=current_user["id"], metadata={"provider": provider})
     return {"saved": True, "provider": provider}
@@ -3014,6 +3044,8 @@ async def delete_platform_key(provider: str, current_user: dict = Depends(requir
     """Super-admin-only: remove the platform-wide key for a provider (calls
     then fall back to that provider's env var, if any)."""
     await _db.delete_platform_api_key(provider)
+    from core.enterprise_provider import clear_platform_key_cache_entry
+    clear_platform_key_cache_entry(provider)
     from core.audit import audit_log, AuditEvent
     audit_log(AuditEvent.PLATFORM_API_KEY_REMOVED, user_id=current_user["id"], metadata={"provider": provider})
     return {"deleted": True, "provider": provider}
@@ -5353,6 +5385,16 @@ async def batch_upload(
                 _cleanup_file(dest_path)
                 skipped.append(f"{filename}: {exc}")
                 continue
+            # G2-13: the head-only validate_upload() call above scanned only the
+            # first 2KB for content, same reason the zip-bomb check above needs
+            # its own full-file pass — scan the whole member now that it's on disk.
+            try:
+                from core.upload_scan import UnsafeUploadContentError, scan_upload_file
+                scan_upload_file(dest_path, filename=filename)
+            except UnsafeUploadContentError as exc:
+                _cleanup_file(dest_path)
+                skipped.append(f"{filename}: {exc}")
+                continue
             file_entries.append((filename, dest_path))
         except Exception as e:
             logger.warning(f"Could not extract {member_name} from ZIP: {e}")
@@ -5708,8 +5750,14 @@ async def review_config_workbook(
     # A review may only be linked to a project the caller can see. This used to be
     # checked only for the full-result save further down, AFTER the compact summary
     # had already been written into the project's Release Assurance record.
-    if project_id is not None and not await _db.get_project_for_user(project_id, current_user):
-        raise HTTPException(404, "Project not found")
+    _linked_project = None
+    if project_id is not None:
+        _linked_project = await _db.get_project_for_user(project_id, current_user)
+        if not _linked_project:
+            raise HTTPException(404, "Project not found")
+        _scope = (_linked_project.get("modules_scope") or [])
+        if not module.strip() and len(_scope) == 1:
+            module = str(_scope[0])
 
     # VAPT-025: chunked read that stops at the limit instead of buffering the whole body first.
     contents = await _read_upload_limited(file, MAX_FILE_SIZE_MB)
@@ -5746,6 +5794,12 @@ async def review_config_workbook(
         if module.strip():
             workbook_data["module_detected"] = module.strip()
         workbook_data["oracle_release"] = oracle_release.strip() or CURRENT_RELEASE
+        # Reports and the saved review name the uploaded workbook, not the temp copy it was parsed from.
+        workbook_data["filename"] = Path(file.filename).name
+        scope_labels: list = []
+        if project_id is not None:
+            from core.config_review_scope import project_module_labels
+            scope_labels = await asyncio.to_thread(project_module_labels, project_id)
 
         # Validation
         validation = await asyncio.to_thread(reviewer.validate_completeness, workbook_data)
@@ -5755,6 +5809,9 @@ async def review_config_workbook(
             reviewer.analyze_release_impact, workbook_data, release_notes.strip()
         )
         impact["oracle_release"] = workbook_data["oracle_release"]
+        if scope_labels:
+            from core.config_review_scope import scope_impact
+            impact = scope_impact(impact, scope_labels)
 
         # Test case generation
         test_cases = []
@@ -5802,6 +5859,20 @@ async def review_config_workbook(
             release_whats_new = await asyncio.to_thread(
                 get_release_catalog, workbook_data["oracle_release"]
             )
+            if scope_labels:
+                from core.config_review_scope import scope_release_catalog
+                _change_ids: set = set()
+                try:
+                    from core.project_config import load_presentation_config
+                    _jid = load_presentation_config(project_id).get("latest_release_assessment_job_id")
+                    _jrow = await _db.get_job_by_id(_jid) if _jid else None
+                    if _jrow and _jrow.get("output_json_path") and os.path.exists(_jrow["output_json_path"]):
+                        with open(_jrow["output_json_path"]) as _jf:
+                            _ia = json.load(_jf).get("analysis", {})
+                        _change_ids = {c for m in _ia.get("impacted_modules", []) for c in (m.get("change_ids") or [])}
+                except Exception as _ia_err:
+                    logger.warning("[ConfigReview] impact change ids unavailable: %s", _ia_err)
+                release_whats_new = scope_release_catalog(release_whats_new, scope_labels, _change_ids)
         except Exception as _rwn_err:
             logger.warning("[ConfigReview] Release What's New lookup skipped: %s", _rwn_err)
 
@@ -5841,7 +5912,7 @@ async def review_config_workbook(
                         "completeness_score": validation.get("completeness_score"),
                         "missing_fields_count": len(validation.get("missing_mandatory_fields", [])),
                         "high_risk_tbd_count": len(validation.get("high_risk_tbd_items", [])),
-                        "overall_risk": impact.get("overall_risk", ""),
+                        "overall_risk": (impact.get("overall_risk") or impact.get("overall_risk_level", "")).title(),
                         "module": workbook_data.get("module_detected"),
                         "oracle_release": workbook_data.get("oracle_release"),
                         "filename": file.filename,
@@ -6696,6 +6767,7 @@ async def release_whats_new(
     module: str = "",
     opt_in_only: bool = False,
     ai_only: bool = False,
+    project_id: Optional[int] = None,
     current_user: dict = Depends(get_current_user),
 ):
     """Canonical per-release 'What's New' catalog — new/enhanced features,
@@ -6706,12 +6778,19 @@ async def release_whats_new(
     the one canonical data/release_features/{release}.json (never re-derived
     per job). See core/release_whats_new.py."""
     from core.release_whats_new import get_release_catalog
-    return await asyncio.to_thread(get_release_catalog, release, module=module,
-                                   opt_in_only=opt_in_only, ai_only=ai_only)
+    catalog = await asyncio.to_thread(get_release_catalog, release, module=module,
+                                      opt_in_only=opt_in_only, ai_only=ai_only)
+    if project_id is not None:
+        # With a project, the catalog is limited to the modules that project implements.
+        if not await _db.get_project_for_user(project_id, current_user):
+            raise HTTPException(404, "Project not found")
+        from core.config_review_scope import project_module_labels, scope_release_catalog
+        catalog = scope_release_catalog(catalog, project_module_labels(project_id))
+    return catalog
 
 
 @app.get("/api/release-explorer/{release}")
-async def release_explorer_changes(release: str, current_user: dict = Depends(get_current_user)):
+async def release_explorer_changes(release: str, project_id: Optional[int] = None, current_user: dict = Depends(get_current_user)):
     """Every change in one release as compact rows (type, enablement, testing priority, AI,
     Redwood, geography and tax signals) for the Release Explorer to filter in the browser.
     Release-level reference data, like /api/releases: authenticated, not project-scoped.
@@ -6720,6 +6799,14 @@ async def release_explorer_changes(release: str, current_user: dict = Depends(ge
     data = await asyncio.to_thread(get_changes, release)  # cold read parses a ~600 KB file
     if data is None:
         raise HTTPException(404, "No explorer data for that release")
+    if project_id is not None:
+        if not await _db.get_project_for_user(project_id, current_user):
+            raise HTTPException(404, "Project not found")
+        from core.config_review_scope import project_module_labels, _matches
+        labels = project_module_labels(project_id)
+        if labels:
+            rows = [r for r in data["rows"] if _matches(r.get("m", ""), labels)]
+            data = {**data, "rows": rows, "count": len(rows)}
     return data
 
 
@@ -7845,6 +7932,7 @@ async def copilot_list_test_cases(
             "last_executed": latest["executed_at"] if latest else None,
         })
 
+    rows.sort(key=lambda r: (r["module"], _tc_sort_key(r["tc_id"])))
     total = len(rows)
     aggregate = {
         "automated": sum(1 for r in rows if r["automation_status"] == "Automated"),
@@ -7900,8 +7988,33 @@ async def copilot_test_case_detail(
     tc_id = props.get("tc_id", "")
     job_id = (props.get("_meta") or {}).get("source_ref", "")
 
-    kb_case = find_test_case_detail(props.get("kb_entry_id", ""), name) or {}
-    steps = kb_case.get("steps") or []
+    kb_case = find_test_case_detail(props.get("kb_entry_id", ""), props.get("kb_tc_name") or name) or {}
+    variant = props.get("variant")
+    from core.project_test_data import case_overlay
+    _ov = case_overlay(project_id, props.get("kb_tc_name") or name)
+    if _ov:
+        kb_case = {**kb_case, **_ov}
+    from core.project_test_data import tailor_preconditions, tailor_steps
+    steps = []
+    for _i, st in enumerate(tailor_steps(kb_case.get("steps") or [], project_id, variant), 1):
+        if isinstance(st, dict) and not st.get("step_no"):
+            st = {**st, "step_no": _i}
+        if isinstance(st, dict) and len(str(st.get("ui_element") or "")) > 60 and "," in str(st.get("ui_element")):
+            parts = [x.strip() for x in str(st["ui_element"]).split(",") if x.strip()]
+            st = {**st, "ui_element": f"{parts[0]} (+{len(parts) - 1} more)"}
+        if isinstance(st, dict) and (str(st.get("ui_element") or "").strip().lower() in ("", "field name", "n/a", "none")
+                                        or re.fullmatch(r"(?i)[\w ]+/[\w ]+ name", str(st.get("ui_element") or "").strip())):
+            st = {**st, "ui_element": ""}
+            q = re.search(r"'([^']{2,60})'|\"([^\"]{2,60})\"", str(st.get("action") or ""))
+            if q:
+                st = {**st, "ui_element": q.group(1) or q.group(2)}
+            else:
+                t = re.sub(r"^(navigate to|go to|click on|click|press|select|choose|enter|fill in|type|provide|specify|set|update|save|submit|search for|verify that|verify|confirm that|confirm|check that|check|validate|review|ensure|open|run)\s+", "", " ".join(str(st.get("action") or "").split()).rstrip("."), flags=re.I)
+                t = re.sub(r"^(the|a|an)\s+", "", t, flags=re.I)
+                t = re.split(r"\s+(?:and|then|to verify|so that)\s+|[;,]", t, maxsplit=1)[0].strip()
+                if t:
+                    st = {**st, "ui_element": (t[:60].rsplit(" ", 1)[0] if len(t) > 60 else t)[:1].upper() + (t[:60].rsplit(" ", 1)[0] if len(t) > 60 else t)[1:]}
+        steps.append(st)
 
     # Real run history for this case, newest first.
     records = await _db.get_execution_records(project_id, job_id=job_id, tc_id=tc_id, limit=50)
@@ -7912,6 +8025,29 @@ async def copilot_test_case_detail(
 
     active_ids = await _db.get_active_definition_tc_entity_ids(project_id)
 
+    suite_names = {x["id"]: x["name"] for x in await _db.get_automation_suites(project_id)}
+    user_names: dict = {}
+    for uid in {r.get("executed_by") for r in records if r.get("executed_by")}:
+        u = await _db.get_user_by_id(uid)
+        user_names[uid] = (u or {}).get("username") or (u or {}).get("email") or ""
+
+    def _run_cycle(r: dict) -> str:
+        try:
+            named = (json.loads(r.get("run_data_context") or "{}") or {}).get("cycle")
+        except ValueError:
+            named = None
+        if named:
+            return named
+        if r.get("source") == "manual":
+            return "Manual verification"
+        m = re.search(r"\b(\d{2}[A-D])\b", r.get("run_release") or "")
+        parts = [suite_names.get(r.get("run_suite_id"), ""), m.group(1) if m else ""]
+        return " \u00b7 ".join(p for p in parts if p)
+
+    def _run_duration(r: dict):
+        a, b = r.get("run_started_at"), r.get("run_completed_at")
+        return round(b - a, 1) if a and b and b >= a else None
+
     return {
         "tc_entity_id": tc_entity_id,
         "tc_id": tc_id,
@@ -7919,10 +8055,12 @@ async def copilot_test_case_detail(
         "tc_name": name,
         "module": props.get("module", ""),
         "test_type": kb_case.get("test_type") or props.get("tc_type", ""),
-        "priority": kb_case.get("priority") or props.get("priority", ""),
+        "priority": props.get("priority_override") or {"Critical": "P1", "High": "P2", "Medium": "P3", "Low": "P4"}.get(
+            str(kb_case.get("priority") or props.get("priority", "")), kb_case.get("priority") or props.get("priority", "")),
         "oracle_release": props.get("oracle_release", ""),
-        "preconditions": kb_case.get("preconditions") or [],
-        "expected_result": kb_case.get("expected_result", ""),
+        "preconditions": tailor_preconditions(kb_case.get("preconditions") or [], project_id, variant),
+        "expected_result": kb_case.get("expected_result") or (
+            str((steps[-1] or {}).get("expected_result") or "") if steps else ""),
         "steps": steps,
         "steps_source": "knowledge_base" if steps else "unavailable",
         "automation_status": "Automated" if tc_entity_id in active_ids else "Manual",
@@ -7938,7 +8076,8 @@ async def copilot_test_case_detail(
                 {"result": r.get("result"), "executed_at": r.get("executed_at"),
                  "source": r.get("source"), "run_id": r.get("run_id"),
                  "environment": r.get("run_environment"),
-                 "executed_by_name": r.get("executed_by_name"),
+                 "executed_by_name": "Automation runner" if r.get("source") == "automated" else (user_names.get(r.get("executed_by")) or r.get("executed_by_name")),
+                 "test_cycle": _run_cycle(r), "duration_s": _run_duration(r),
                  "notes": r.get("notes")}
                 for r in reversed(records[:10])
             ],
@@ -8031,12 +8170,18 @@ async def copilot_release_assurance(
     # an invented module-filtered count.
     go_live_date = project.get("go_live_date")
 
+    def _cycle_of(rec: dict) -> str:
+        try:
+            return str((json.loads(rec.get("run_data_context") or "{}") or {}).get("cycle") or "")
+        except ValueError:
+            return ""
+
     async def _phase_rollup(phase: str) -> dict:
         if not go_live_date and phase:
             return {"available": False}
         recs = await _db.get_execution_records(project_id, source="automated", release_phase=phase, limit=5000)
         if not recs:
-            return {"available": True, "executed": 0, "passed": 0, "failed": 0, "blocked": 0, "pass_rate_pct": 0}
+            return {"available": False}
         # Reflect the most recent run within this phase, not a blended
         # average across every historical run in it — a post-release phase
         # that went "issues found" -> "after fixes" should read as the
@@ -8045,6 +8190,9 @@ async def copilot_release_assurance(
         latest_suite_run_id = latest_rec.get("run_suite_run_id")
         if latest_suite_run_id:
             recs = [r for r in recs if r.get("run_suite_run_id") == latest_suite_run_id]
+        return _summarize_suite_run(recs, latest_rec)
+
+    def _summarize_suite_run(recs: list, latest_rec: dict) -> dict:
         executed = len(recs)
         passed = sum(1 for r in recs if r["result"] == "pass")
         failed = sum(1 for r in recs if r["result"] == "fail")
@@ -8060,6 +8208,8 @@ async def copilot_release_assurance(
             "failed": failed, "blocked": blocked,
             "pass_rate_pct": pass_rate,
             "executed_at": latest_rec.get("executed_at"),
+            "cycle": _cycle_of(latest_rec),
+            "suite_run_id": latest_rec.get("run_suite_run_id"),
         }
 
     pre_release = await _phase_rollup("pre_release")
@@ -8068,6 +8218,18 @@ async def copilot_release_assurance(
     # phase — lets the dashboard show a real last run even before a go-live
     # date exists to bucket runs into pre/post-release.
     latest_run = await _phase_rollup("")
+    # The suite run before the latest one, so the release card can show movement.
+    if latest_run.get("available") and latest_run.get("suite_run_id"):
+        _all = await _db.get_execution_records(project_id, source="automated", limit=20000)
+        _groups: dict = {}
+        for _r in _all:
+            if _r.get("run_suite_run_id"):
+                _groups.setdefault(_r["run_suite_run_id"], []).append(_r)
+        _prior = [g for sid, g in _groups.items() if sid != latest_run["suite_run_id"]]
+        if _prior:
+            _prev = max(_prior, key=lambda g: max(x["executed_at"] for x in g))
+            _pm = _summarize_suite_run(_prev, max(_prev, key=lambda x: x["executed_at"]))
+            latest_run["previous_run"] = {k: _pm[k] for k in ("cycle", "pass_rate_pct", "executed", "passed", "failed", "executed_at")}
 
     def _stage_status(stage: dict, extra_ok: bool = True) -> str:
         if not stage.get("available"):
@@ -9024,6 +9186,12 @@ async def copilot_run_automation_suite(
     return {"suite_run_id": suite_run_id, "test_count": len(queued), "queued": queued}
 
 
+def _tc_sort_key(tc_id: str):
+    """Natural order for ids like GL-0012-UK01: prefix, number, then suffix."""
+    m = re.match(r"^([A-Za-z]+)-(\d+)(.*)$", tc_id or "")
+    return (m.group(1), int(m.group(2)), m.group(3)) if m else (tc_id or "", 0, "")
+
+
 @app.get("/api/copilot/projects/{project_id}/automation-suites/{suite_id}/operations")
 async def copilot_automation_suite_operations(
     project_id: int,
@@ -9043,6 +9211,9 @@ async def copilot_automation_suite_operations(
     suite = await _db.get_automation_suite(project_id, suite_id)
     if not suite:
         raise HTTPException(404, "Automation suite not found")
+    from core.knowledge_graph.evidence_queries import find_test_cases_for_project
+    _kg_names = {e["id"]: {"name": e.get("name", ""), "module": (e.get("props") or {}).get("module", "")}
+                 for e in find_test_cases_for_project(str(project_id))}
     failure_triage, evidence_distribution, pass_rate_trend, members = await asyncio.gather(
         _db.get_suite_failure_triage(project_id, suite_id),
         _db.get_suite_evidence_distribution(project_id, suite_id),
@@ -9059,12 +9230,14 @@ async def copilot_automation_suite_operations(
         # that for the /run route's own use, not for display here). "id" is
         # kept (unlike steps_json) so a Tests-tab row can be clicked through
         # to GET .../test-definitions/{id} for its own full step detail.
-        "members": [
+        "members": sorted([
             {"id": m["id"], "tc_id": m["tc_id"], "tc_entity_id": m["tc_entity_id"],
              "environment_binding": m["environment_binding"], "version": m["version"],
-             "status": m["status"]}
+             "status": m["status"],
+             "name": _kg_names.get(m["tc_entity_id"], {}).get("name", ""),
+             "module": _kg_names.get(m["tc_entity_id"], {}).get("module", "")}
             for m in members
-        ],
+        ], key=lambda m: (m["module"], _tc_sort_key(m["tc_id"]))),
     }
 
 
@@ -10359,7 +10532,8 @@ async def get_integration_status(
         raise HTTPException(404, "Project not found")
 
     from core.integration_dashboard import dashboard
-    return await asyncio.to_thread(dashboard, project_id, await _integration_demo_allowed(project, current_user))
+    return await asyncio.to_thread(dashboard, project_id, await _integration_demo_allowed(project, current_user),
+                                   project.get("modules_scope"))
 
 
 async def _integration_demo_allowed(project: dict, current_user: dict) -> bool:

@@ -1,0 +1,37 @@
+{
+  "kb_id": "b77b9966-c8d2-4c55-b656-329a9e4cb4b9",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:59:47.152684+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:59:47.152684+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Project Reporting",
+    "oracle_release": "26B",
+    "pillar": "Projects",
+    "guide_code": "oapjs",
+    "guide_title": "Using Project Performance Reporting",
+    "chapter_title": "Project Performance Data Summarization",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/oapjs/project-performance-data-summarization.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "oapjs",
+    "oracle_docs",
+    "project reporting",
+    "projects",
+    "settings that affect performance data summarization",
+    "summarized data",
+    "when to run the update project performance data process"
+  ],
+  "content": "Oracle Projects \u2014 Project Reporting: Using Project Performance Reporting. Chapter: Project Performance Data Summarization. Sections: Summarized Data, When to Run the Update Project Performance Data Process, Settings That Affect Performance Data Summarization, How to Run the Update Project Performance\nData Process, Troubleshooting. Project managers, project application administrators, and project administrators can run the Update Project Performance Data process to summarize performance data for a project unit, business unit, a range of projects, or the projects managed by a project manager. The Update Project Performance Data process: Summarizes data for different data\nsources, such as actual costs, commitments, contract revenue, invoice\namounts, budgets, control budgets, allocations, forecasts, and awards. Summarizes data in the project\ncurrency, project ledger currency, and transaction currency. Summarizes data in the accounting\nand project accounting calendars. Summarizes contracts. Generates KPI values and determines\nthe overall project health status. Updates the financial project plan\nwith summarized amounts from actual cost transactions. Updates Oracle Essbase cubes so\nthat you can view the summarized data using Oracle Smart View for\nOffice. Summarized Data Use the summarized data to analyze the health of projects\nand drill down to the causes of any deviation from set thresholds. You can use summarized data to: Analyze project performance. Analyze KPI categories and KPIs. Track project health and progress\nacross different periods. View summaries for revenues, invoices,\nactual costs, budgets, allocations, forecasts, and commitments. Note: On the Review Project Performance page, the transfer\norder commitments are reported as part of Other Commitments. That\nis, the ITD Transfer Order Committed Cost is reported as part of ITD\nOther Committed Cost, the PTD Transfer Order Committed Cost is reported\nas part of PTD Other Committed Cost, and so on. Build dashboards and analyses to\nreview project performance using the Projects - Performance Reporting\nReal Time subject area. Create reports using Oracle Smart\nView for Office. When to Run the Update Project Performance Data Process You can run the Update Project Performance Data process\nfor different situations. For example, run it when: The summarized data is out of date\nand you want to update it. For example, if you don't see the latest\nsummarized data in the Project Management infolets, in the Project\nPerformance Dashboard regions, or in the My Projects page. Large volume of data isn't summarized\nyet, and you want to summarize the entire data in one run. Note: If you have large volumes of data, run the Update\nProject Performance Data Without Producing Report process when the\nworkload is low. For example, you can run the process on a nightly\nbasis. The following processes run as part of the Update\nProject Performance Data process and summarize data. So, don't run\nthese processes if you're running the Update Project Performance Data\nprocess: Process Notes Distribute Project Resource and Task Effort by Day None. Update Project Contract Performance Data or Update\nProject Contract Performance Data Without Producing Report The Update Project Performance Data process or the\nUpdate Project Contract Performance Data process summarizes ",
+  "chapter_title": "Project Performance Data Summarization",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/oapjs/project-performance-data-summarization.html",
+  "guide_title": "Using Project Performance Reporting",
+  "product": "Project Reporting",
+  "pillar": "Projects"
+}

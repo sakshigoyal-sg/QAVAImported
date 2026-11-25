@@ -155,6 +155,7 @@ outputs/ uploads/      generated files (gitignored)
 | `USE_NEW_AGENTS` | false | P1 | OrchestratorAgent + ValidatorAgent loop |
 | `ENABLE_DEBATE_MODE` | false | P1 | Multi-model debate: parallel gen → cross-critique → synthesis |
 | `DEBATE_PROVIDERS` | groq | P1 | Comma-separated secondary providers for debate (primary auto-included) |
+| `ENABLE_DATA_MINIMIZATION` | false | G1-6 | `core/data_minimization.py` strips high-confidence PII (email, strict-shape SSN, Luhn-valid card numbers only — deliberately not phone numbers/generic ids, which collide with Oracle's own numeric codes) from customer content before it reaches an external LLM. Wired into the three real customer-document-to-prompt paths: `core/test_generator.py::_fence_doc` (FDD/TDD/KDD requirement extraction), `generators/fdd_generator.py` (combined source material), `core/video_analyzer.py` (vision-extracted recording steps). Off by default, same posture as `RETENTION_ENABLED` — this changes what reaches a model, which is the owner's call to turn on. Tests: `tests/test_data_minimization.py` |
 | `ENABLE_QUERY_REWRITING` | false | P2 | 3-variant RAG query expansion |
 | `ENABLE_HYBRID_RETRIEVAL` | false | P2 | Vector + BM25 RRF fusion |
 | `ENABLE_RERANKING` | false | P2 | Cross-encoder post-reranking |
@@ -193,8 +194,11 @@ just don't assume every flag lives in `settings.py` when grepping for one.
 | `WATCHDOG_MIN_BACKOFF` / `WATCHDOG_MAX_BACKOFF` / `WATCHDOG_HEALTHY_SECONDS` | 3 / 60 / 60 | `start_server.sh` AND `start_studio_worker.sh` restart back-off (same variables, both scripts) |
 | `LOG_FILE` / `LOG_MAX_MB` / `LOG_BACKUP_COUNT` / `LOG_STDOUT` | unset / 50 / 10 / true | OPS-009: `core/logging_config.py::configure_logging()` adds a size-rotating file handler when `LOG_FILE` is set (`start_server.sh` sets it to `app.log`, `start_studio_worker.sh` to `studio_worker.log`); `LOG_STDOUT=false` drops the duplicate stdout copy. The shell's own `>> app.log` redirect in `start_server.sh` still catches anything written before `configure_logging()` runs or straight to a raw fd — that residual file is not rotated by Python |
 | `QAVA_BACKUP_ENCRYPT_ALL` / `--encrypt-all` | false | OPS-004: `scripts/backup_portal_data.py` normally encrypts only `secrets.tar.enc`; this also encrypts `stores.tar.gz`, every SQLite copy and the Postgres dump (needs `$QAVA_BACKUP_PASSPHRASE`). Opt-in, not default-on with a passphrase, so the existing plaintext-reading test suite and any already-scripted restore drill keep working unless explicitly asked for this |
+| `QAVA_BACKUP_OUT_DIR` / `QAVA_BACKUP_PASSPHRASE` / `QAVA_BACKUP_RETENTION_DAYS` | — / — / 14 | OPS-003/OPS-004 (2026-11-22): `scripts/run_scheduled_backup.sh` is the cron/systemd entry point for `backup_portal_data.py` — it **requires** a passphrase and forces `--encrypt-all` when `ENV=production` (refuses to run rather than writing a plaintext prod backup), and prunes `qava-backup-*` dirs older than the retention window. Posts to `OPS_ALERT_WEBHOOK` on failure, same `core.url_safety`-validated path as `ops_healthcheck.py`. The script exists; **nobody has installed the cron entry on the production host yet** — that's a separate infrastructure decision (suggested cron/systemd lines are in the script's own header) |
+| `DIAGNOSTICS_RETENTION_DAYS` | 30 | OPS-028 (2026-11-23): `scripts/run_monthly_maintenance.py` is the cron entry point for the §6.3 routine-maintenance checklist — `PRAGMA optimize` + a passive WAL checkpoint on `data/portal.db`/`chroma_db/chroma.sqlite3`, and a `login_failed` burst report from `audit_log`. Reads this variable only to report it, doesn't change its behavior (`app.py` itself already prunes `logs/diagnostics` on this schedule, VAPT-019). Same "script exists, cron not installed on production yet" caveat as the backup wrapper above. Tests: `tests/test_monthly_maintenance.py` |
 | `FUSION_STUDIO_DB` | OS temp dir in dev/test; **required** otherwise | OPS-030: `fusion_test_studio/api.py` refuses to start when `ENV` is not development/dev/test and the DB path is unset or resolves under the OS temp directory (wiped on reboot/cleanup) |
 | `OPS_ALERT_WEBHOOK` / `--alert-webhook` | unset | OPS-008: `scripts/ops_healthcheck.py` POSTs a JSON failure summary here on any FAIL, after validating the URL with `core/url_safety.py` (same outbound-URL rule as every other webhook in the app) |
+| `ENABLE_CLAMAV_SCAN` | false | G2-13 | `core/upload_scan.py` content-scans every upload (EICAR test-signature check is always on, zero dependencies; this flag adds a real ClamAV scan via a `clamscan`/`clamdscan` binary on PATH — not installed in dev/CI, so off by default). Missing binary or a scan error degrades to EICAR-only detection with a logged warning, never blocks an upload on an optional tool being absent. Wired into `core/document_parser.py::validate_upload` (the two in-memory upload routes), the batch-upload per-member path (`app.py`, full-file scan since the head-only check above only sees 2KB), and `app.py::_write_temp_file` (KB upload, config-review, Studio sources, and anything else routed through it). **Known limitation, stated**: without ClamAV actually installed, this catches the EICAR test file only, not real malware — disclosed here, not left implicit. Tests: `tests/test_upload_scan.py` |
 
 **Daily LLM cost cap persistence (OPS-013, no flag):** `core/cost_tracker.py`'s `(utc_day, cost_usd,
 tokens)` counters are now also written through to a `daily_cost_counters` table (SYSTEM domain SQLite,
@@ -220,6 +224,29 @@ now set `os.umask(0o077)` at process start, so every file/directory they create 
 store, logs, evidence) defaults to 0600/0700 instead of the umask-022 default. `scripts/fix_store_permissions.py`
 (dry-run by default, `--apply` to fix) covers files that existed before this change.
 
+**Quarterly access review (G2-3, no flag, 2026-11-23):** `scripts/access_review_report.py` is the
+review artifact — decision made: quarterly, reviewed by Shailesh, matching the existing
+restore-drill cadence. Lists every `org_admin`/`super_admin` account with last-login age, every
+account that has never logged in, and every project's owner plus its explicit `project_members`
+rows. Read-only — it reports, it doesn't revoke; act on findings with `core.database`'s existing
+`update_user_role`/`remove_project_member`. Tests: `tests/test_access_review_report.py`.
+
+**Time-bound support access (G2-4, no flag, 2026-11-23):** `project_members` rows may now carry an
+optional `expires_at` (decision: support access is a time-boxed membership grant, not a separate
+mechanism). `core.database.add_project_member(..., expires_at=...)` sets it; `get_project_member_role`/
+`is_project_member`/`get_project_for_user`/`get_visible_projects` all exclude a row past its expiry in
+real time (not just after the next sweep), so access ends the moment the grant expires, not whenever
+cleanup next runs. `core.database.sweep_expired_project_members()` (called from `app.py::cleanup_old_jobs`,
+same loop as the other periodic sweeps) physically deletes expired rows so they don't accumulate.
+Operational entry point: `scripts/grant_support_access.py grant <project_id> <email> [--hours 24]
+[--role analyst]` / `revoke` / `list` — no new UI/route, same posture as `scripts/unlock_account.py`.
+Every grant/revoke is already audited via the existing `PROJECT_MEMBER_ADDED`/`PROJECT_MEMBER_REMOVED`
+events. On this environment's `DATABASE_BACKEND_IDENTITY=postgres`, the `expires_at` column is added to
+the real Postgres table by `core.database._ensure_project_members_expiry_column_on_identity_backend()`
+(best-effort, called from `init_db()` — a Postgres hiccup at startup must not block the app booting; the
+SQLite-only `_schema_step` ALTER earlier in `init_db()` only reaches a non-cutover SQLite IDENTITY backend).
+Tests: `tests/test_project_membership.py`.
+
 **Automation Studio worker supervision (OPS-015):** `start_studio_worker.sh` (same back-off variables as
 `start_server.sh`) runs `python -m core.automation_studio.worker`. A schedule that fires while no worker
 is running to claim it is never silently dropped — `service.record_missed_schedules()` runs once at worker
@@ -235,6 +262,44 @@ closes the gap that let a pre-ADR-091 row stay `queued` indefinitely.
 Automation Studio's own Fernet-encrypted columns (`studio_environments.credential_secret_enc`,
 `studio_secrets.value_enc`) — previously missed, which is why a retired key could not be deleted
 (one row only decrypted with it).
+
+**Secrets lifecycle test, backup ⨯ rotation (G2-15, 2026-11-23):** a backup taken before a Fernet
+key rotation must still restore self-consistently afterwards — the rotated (current) key must
+never be able to decrypt it, only the retired key file `rotate_fernet_key.py` deliberately keeps
+alongside. `tests/test_ops_backup_restore.py::test_backup_taken_before_rotation_restores_self_consistently_with_its_own_key`
+proves this end-to-end through the real `backup_portal_data.py`/`restore_portal_data.py` tools: take
+a backup, rotate in place, take a second backup, restore both, confirm each restores with its own
+key and that the rotated key fails against the pre-rotation backup's ciphertext.
+
+**Release governance (G2-5, 2026-11-23):** `docs/operations/release-governance.md` formalizes the
+G1-4 CI pipeline into the full process the row asks for — release approval (PR + second-person
+approval, mirroring the no-self-approval rule `STUDIO_ALLOW_SELF_APPROVAL`/`CONFIG_ALLOW_SELF_APPROVAL`
+already enforce elsewhere), environment promotion (`develop` → `main`, confirmed by
+`docs/security/production-deployment-gap.md` to auto-deploy on push to `main` — there is no separate
+staging tier, stated as a known gap, not hidden), change records (a new `CHANGELOG.md`, created at
+the next `main` merge), rollback (revert-and-redeploy through the same CI/CD, since there is no
+separate deploy-time switch), and deployment evidence (commit SHA + pipeline id + approver, logged
+per release). Docs-only — no code changed; `ci-pipeline-proposal.md`'s earlier "G1-4 / G2-5" status
+line was corrected (it only ever closed G1-4).
+
+**Incident response plan (G2-8, 2026-11-23):** `docs/security/incident-response-plan.md` — roles,
+severity levels (reusing the existing Critical/High/Medium vocabulary), the 6 response phases with
+real tooling named at each step (`core.auth_store.revoke_all_user_tokens`,
+`scripts/rotate_fernet_key.py`, `scripts/restore_portal_data.py`), and a tabletop-exercise scenario
+to run as the row's acceptance test. **Customer notification timeline and wording are explicit
+placeholders pending Legal** — the row's own blocker — not final text; do not send them to a
+customer.
+
+**Recurring vulnerability scanning + SLA (G3-5, 2026-11-23):** `scripts/run_vuln_scan.py` runs
+`pip-audit` (degrading to a graceful SKIPPED, not a failure, when it isn't installed — same posture
+as `core/upload_scan.py`'s optional ClamAV check) and tracks each finding's first-seen date in
+`data/vuln_scan_state.json` (gitignored) so a remediation SLA (default: critical 7 days / high 30 /
+medium 90, all overridable) can be enforced across repeated runs, not just a single point-in-time
+scan. Meant to run on the same quarterly cadence as `scripts/access_review_report.py` (G2-3) — this
+is the recurring-scanning half of G3-5; access recertification is already built. **Known limitation,
+stated**: the acceptance test ("two consecutive quarterly cycles completed and documented") needs
+real elapsed calendar time and can't be satisfied by writing the script — this closes the mechanism,
+not the two-quarters-of-evidence requirement itself. Tests: `tests/test_vuln_scan.py`.
 
 **Legacy agent-memory file untracked (SEC-071):** `agent_memory/agent_state.json` is no longer
 git-tracked (`git rm --cached`, kept on disk) and `.gitignore` now excludes it, predating the
@@ -349,6 +414,18 @@ Rules to keep when touching auth, routes or the SPA. Tests: `tests/test_security
   the outermost ASGI middleware, so request-guard 401/413, cost-gate 429 and unhandled 500s carry them.
   `.py`/`.md`/config files and dotfiles under `static/` are never served (`_SafeStaticFiles`). The dev
   log formatter escapes CR/LF in messages and both formatters mask JWTs (`core/logging_config.py`).
+  **PII-aware general logging (G2-16, 2026-11-22)**: `core/logging_config.py::_redact_text()` also
+  masks an email address landing in a free-text log line (an exception message, a provider error
+  body) — local part masked to its first character (`j***@example.com`), domain kept, so two
+  different accounts are still distinguishable in a log file without either full address being
+  recoverable. This is the general-log counterpart to `core/pseudonym.py`'s HMAC pseudonyms for
+  structured `audit_log`/`security_events` fields (see Privacy / Data Governance below); it does not
+  touch those tables. **Broadened (2026-11-23)**: `_redact_text()` also redacts a strict-shape SSN
+  and a Luhn-valid card number in free text (`core.logging_config.redact_general_log_text()`, reusing
+  `core/data_minimization.py`'s same high-confidence-only regexes) — deliberately still not phone
+  numbers or generic numeric ids, for the same Oracle-ID-collision reason that module avoids them.
+  Tests: `tests/test_platform_review_fixes.py::test_email_in_a_free_text_log_line_is_masked_not_removed`,
+  `test_ssn_and_card_in_a_free_text_log_line_are_redacted`.
 - **VAPT batch 3 (2026-11-12)** — tests `tests/test_vapt_batch3_core.py`, `tests/test_vapt_batch3_studio.py`.
   *Project roles (VAPT-008)*: inside a project a member acts with the LOWER of the account role and the
   `project_members.role` (`core/rbac.py::effective_project_role`; owner and super_admin keep the account role).
@@ -434,6 +511,29 @@ Rules to keep when touching auth, routes or the SPA. Tests: `tests/test_security
 - **Cost/rate gate** — `cost_and_rate_gate` middleware covers every POST in `_LLM_ROUTE_PATTERNS`
   (global `RATE_LIMIT_RPM`/`MAX_DAILY_COST_USD` + per-user `RATE_LIMIT_RPM_PER_USER`, default 20).
   Add new LLM-backed routes to that list.
+- **Debate mode now goes through the same gateway as `call_ai` (SEC-080, 2026-11-23)**: when
+  `ENABLE_DEBATE_MODE=true`, `core/debate_engine.py::_call_provider` — the one real dispatch point
+  for every phase of a debate (1 primary + N fallback participants × generate/critique/synthesize) —
+  previously called each provider SDK directly, bypassing `core/test_generator.py::call_ai`'s
+  gateway entirely: no `cost_tracker.check_call_budget()` (a debate could run well past
+  `MAX_DAILY_COST_USD`/`MAX_TOKENS_PER_CALL` with zero enforcement) and no `minimize_text()` (raw
+  prompt text sent regardless of `ENABLE_DATA_MINIMIZATION`). Both are now applied at that same
+  dispatch point. The provider-allow-list half (PRIV-004/005,
+  `is_provider_allowed_for_customer_content()`) was already wired in `_build_engine()` separately —
+  unaffected by this change. **Known limitation, stated**: real per-call token/cost *recording*
+  (`cost_tracker.record_llm_call` with actual provider-reported usage, as `call_ai`'s own path does)
+  is not replicated for debate — it would need per-SDK response-usage extraction across 5 different
+  providers; this closes the enforcement gap, not full usage-telemetry parity for debate mode
+  specifically. Tests: `tests/test_debate_engine_gateway.py`.
+- **No hard-coded Postgres password fallback (SEC-003, 2026-11-24)**: every DSN builder
+  (`core/repository.py::PostgresConnectionProvider._dsn`, `core/job_queue.py`,
+  `core/assurance_engine.py`, `core/evidence_service.py`, `scripts/migrate_identity_to_postgres.py`)
+  used to fall back to the literal `oracledev` default also documented in `.env.example` whenever
+  `POSTGRES_PASSWORD` was unset — a deployment that forgot to set it got a known, guessable
+  password instead of a loud failure. They now call `core/pg_password.py::require_postgres_password()`,
+  which raises instead. **Still open**: the live/local `.env`'s `POSTGRES_PASSWORD` itself is still
+  `oracledev` — changing it is a deliberate operator action (every existing DB user/grant assumes
+  that value today), not done here. Tests: `tests/test_pg_password.py`.
 - **Errors** — catch-all handlers use `_server_error()` / `_server_error_body()` (log the exception,
   return a fixed message); don't put `str(e)` from an unexpected exception in a response.
 - **Secrets** — `data/.fernet_key` written 0600 via `core/database.py::write_secret_file`; rotate with
@@ -589,18 +689,111 @@ half of several PRIV items; the ones with a Legal/Shailesh dependency are unchan
   (no document id is stored anywhere to join a DB row to its chunks). Closing that needs either a
   document id in chunk metadata at ingest time, or a decision to sweep ChromaDB directly by
   `ingested_at` instead of through this table — a product decision, not made here.
-- **PRIV-004/005 (engineering half)** — `ALLOWED_LLM_PROVIDERS_CUSTOMER_CONTENT` (comma-separated
-  provider ids; **unset = every configured provider, no behaviour change**). When set, it is
-  enforced at `core/enterprise_provider.py::get_enterprise_providers()` (the fallback cascade skips
-  a disallowed provider instead of calling it) and at explicit single-provider selection (refused
-  with a clear error, not silently redirected). `DEBATE_PROVIDERS` is filtered through the same
-  allow-list before `core/debate_engine.py` starts; debate mode is refused outright if fewer than 2
-  approved providers remain. A per-project override is explicitly out of scope (PRIV-004 itself
-  calls it a separate, Legal-dependent decision) — this is a single platform-wide list.
-- **PRIV-028** — not applied. The tracker still records PRIV-013 (the append-only-trigger migration)
-  as "Tested (mechanism); migration needs approval", not approved — `init_db`'s unconditional
-  triggers are unchanged, per the brief's own instruction to leave this one alone until PRIV-013 is
-  signed off.
+- **PRIV-003/004/005 — provider policy decided, fully fixed (2026-11-24).** Decision (Shailesh): a
+  separate curated allow-list is not required — an admin configuring a platform key for a provider
+  via `POST /api/admin/platform-keys` (super_admin only) *is* the approval for customer content.
+  `ALLOWED_LLM_PROVIDERS_CUSTOMER_CONTENT` (comma-separated provider ids; **unset = every configured
+  provider, no behaviour change**) still exists as an optional, off-by-default restriction for later
+  (e.g. one customer's contract forbidding a specific provider) — it is enforced at
+  `core/enterprise_provider.py::get_enterprise_providers()` (the fallback cascade skips a disallowed
+  provider instead of calling it) and at explicit single-provider selection (refused with a clear
+  error, not silently redirected); `DEBATE_PROVIDERS` is filtered through it before
+  `core/debate_engine.py` starts, refusing debate mode outright if fewer than 2 approved providers
+  remain. **Real gap found and fixed while implementing the decision**: `get_enterprise_providers()`
+  — the shared cascade every actual LLM call goes through (test generation, impact analysis, video,
+  nav_resolver, debate mode) — read provider keys only from raw `os.environ`, never from the
+  DB-backed `platform_api_keys` table `app.py::_resolve_api_key` already consulted for an explicit
+  single-provider pick. An admin setting a key through `/api/admin/platform-keys` therefore did
+  nothing for most real traffic. Fixed with a small in-memory write-through cache
+  (`core/enterprise_provider.py::set_platform_keys_cache`/`set_platform_key_cache_entry`/
+  `clear_platform_key_cache_entry`), primed once at startup in `app.py`'s `lifespan()` and updated
+  immediately by both platform-key routes; a platform key now wins over the env var, same
+  precedence `_resolve_api_key` already used. A per-project override remains out of scope (a
+  separate, future decision if ever needed). Tests: `tests/test_customer_content_provider_allowlist.py`.
+- **G1-2 (2026-11-23) — which provider served each request is now durably recorded.**
+  `core/test_generator.py::call_ai()` was already the one real dispatch chokepoint for test
+  generation, impact analysis, video-step consolidation, `core/nav_resolver.py`,
+  `core/chat_router.py`, `core/config_platform/llm.py` and `core/copilot/ingestion/
+  release_ingester.py` — but its only record of a call was `core/call_trace.py`'s per-job,
+  in-memory trace (discarded unless a job explicitly binds one; never a durable audit source).
+  `call_ai()` now also calls `_record_provider_call()` on every attempt, success or failure,
+  writing an always-on row to the existing `telemetry_events` table (`event_type="provider_call"`,
+  provider/model/job_type/duration_ms/error — no token counts, since call_ai works with
+  provider-agnostic text, not each provider's raw usage object; that's `core.cost_tracker
+  .record_llm_call`'s separate `event_type="llm_call"` row, already wired in
+  `core/config_platform/tool_llm.py` and `core/copilot/rag/query_engine.py`). Best-effort, never
+  raises. **`generators/fdd_generator.py`'s vision helpers** (`_describe_image_anthropic`/
+  `_describe_image_openai`) still call the provider SDK directly for multimodal image-description
+  requests, bypassing `call_ai` — its text-only interface doesn't fit an image content block without
+  a larger change; the provider allow-list check for that path was added separately, see the
+  2026-11-24 entry below. Tests:
+  `tests/test_testgen_review_fixes.py::test_record_provider_call_*`, `test_call_ai_records_a_provider_call_*`.
+- **G1-2/G1-6 full gateway enforcement (2026-11-23).** The decision from the readiness review: the
+  earlier G1-2/G1-6 work above was real but narrower than those rows actually ask for (durable
+  logging, and minimization wired into only 3 document-text call sites) — a mandatory, fail-closed
+  gateway and gateway-enforced minimization needed building, not just reporting as a gap. Both are
+  now enforced **inside `call_ai()` itself**, the one real dispatch chokepoint every one of the 7
+  features above shares:
+  - **Provider allow-list (G1-2)**: `call_ai()` now calls
+    `core.enterprise_provider.is_provider_allowed_for_customer_content(provider)` before dispatching
+    to any provider, raising `core.enterprise_provider.ProviderNotAllowedError` (and recording the
+    refusal via `call_trace` + `_record_provider_call`) if it isn't allowed — a hard backstop that
+    holds even if a future caller bypasses `get_enterprise_providers()`'s own cascade-level filtering
+    entirely. The existing earlier, friendlier checks (`app.py::_resolve_api_key`'s 422,
+    `core/debate_engine.py`, `core/model_router/router.py`, `core/copilot/rag/query_engine.py`) are
+    unchanged — this is defense in depth, not a replacement.
+  - **Data minimization (G1-6)**: `call_ai()` now runs `core.data_minimization.minimize_text()` on
+    both `system_prompt` and `user_prompt` before every dispatch — covering every caller (including
+    `nav_resolver`/`chat_router`/`config_platform/llm.py`/`release_ingester.py`, which previously had
+    none), not only the 3 document-text call sites from the earlier pass (which keep their own
+    pre-minimization too — redundant but harmless, since `minimize_text()` is idempotent). Still off
+    by default (`ENABLE_DATA_MINIMIZATION`), same posture as before.
+  - Tests: `tests/test_testgen_review_fixes.py::test_call_ai_refuses_a_disallowed_provider_even_called_directly`,
+    `test_call_ai_allows_a_listed_provider`, `test_call_ai_applies_gateway_data_minimization_when_enabled`,
+    `test_call_ai_skips_minimization_when_disabled`.
+  - **`generators/fdd_generator.py`'s vision helpers** still bypass `call_ai` entirely (direct SDK
+    calls for image description) — minimization doesn't apply there (the payload is image bytes, not
+    text); the allow-list gap was closed separately, see the 2026-11-24 entry below.
+- **`core/copilot/embeddings.py` gateway closed (2026-11-24).** Found while cross-checking G1-2 for
+  the enterprise readiness tracker: `embed_texts()` is the one real embedding dispatch point every
+  caller shares (`knowledge_service`, `tc_semantic_index`, `vector_store`, every ingestion module) —
+  it sent raw text straight to OpenAI's embeddings API whenever `OPENAI_API_KEY` was set, with
+  neither the provider allow-list nor data minimization `call_ai()` already enforces for LLM calls.
+  Now checks `is_provider_allowed_for_customer_content("openai")` before dispatching (a disallowed
+  provider degrades to the local sentence-transformers model, zero-padded to the configured
+  dimension — the same shape as an OpenAI call failure already falls back to, never an actual call
+  to a disallowed provider) and runs `minimize_text()` on every input when
+  `ENABLE_DATA_MINIMIZATION=true`. The local-model path is untouched (nothing leaves the process on
+  that path, so minimization isn't needed there). Tests: `tests/test_embeddings_gateway.py`.
+- **`generators/fdd_generator.py`'s vision gateway closed (2026-11-24).** `_describe_image()` — the
+  one real image-description dispatch point every FDD source file goes through — called the
+  provider SDK directly with no allow-list check, the one real gap left open by the three entries
+  above. In practice the provider reaching it was always already validated for the whole job before
+  any file is processed (`app.py::_resolve_api_key` for `/fdd/generate`'s single explicit provider,
+  `get_enterprise_providers()`'s cascade for `/enterprise/fdd/generate` — both allow-list filtered),
+  so this wasn't a live bypass in today's call paths; it's now also checked at the dispatch point
+  itself (`is_provider_allowed_for_customer_content(provider)` before building the request, same
+  hard-backstop pattern as `call_ai()` and `embeddings.py` above), so a future caller reaching this
+  function with an unvalidated provider can't silently send image content to a disallowed one.
+  `call_ai`'s text-only interface still doesn't fit an image content block, so this function
+  continues to call the provider SDK directly rather than going through `call_ai` itself — closing
+  that properly needs the larger multimodal-interface change, still not done. Data minimization
+  doesn't apply here (the payload is image bytes, not text). Tests: `tests/test_fdd_vision_gateway.py`.
+- **PRIV-013 (2026-11-23) — applied to the real local `data/portal.db`.** Shailesh approved the
+  trigger migration and a 1-year `audit_log` retention period
+  (`RETENTION_AUDIT_LOG_DAYS=365`, `.env`). `data/portal.db`'s `trg_audit_log_no_delete`/
+  `trg_audit_log_no_update` are now the conditional form (a row is deletable only under an
+  authorized, archived retention run; ad-hoc `DELETE` still aborts — verified directly). A dry run
+  against the real DB reports `eligible_rows: 0` today (every row is under a year old), so nothing
+  has actually been purged yet. See `docs/security/privacy-data-governance-tracker.md`'s PRIV-013
+  entry for the full detail.
+- **PRIV-028 (fixed 2026-11-24)** — `init_db()`'s `CREATE TRIGGER`/`CREATE TABLE` statements in
+  `core/database.py` now create the `retention_authorizations` table and the same conditional,
+  authorization-gated `trg_audit_log_no_delete`/`trg_event_leads_no_delete` bodies the PRIV-013
+  migration already applied live to `data/portal.db` — every *new* database now starts in that
+  state directly, no separate per-environment migration needed. Existing databases are unaffected
+  (`CREATE TRIGGER IF NOT EXISTS` never recreates an existing differently-bodied trigger). Tests:
+  `tests/test_data_retention.py`.
 - **VAPT-030 remainder (2026-11-13 pass)** — re-checked every named area. `core/test_generator.py`'s
   requirement-extraction pass and Automation Studio discovery (`core/automation_studio/discovery.py`)
   were already fenced/neutralised on `develop` (ahead of the 2026-11-10 re-verification note, which
@@ -1040,10 +1233,15 @@ Cross-tenant isolation for customer KB/test-case data, implemented in two steps:
   `chat_test_generator._hydrate_kb_hits(hits, project_id)` return nothing without a project;
   `OracleReleaseIntelligence(visible_project_ids=...)` (None = privileged) reads impact KB entries via
   `KnowledgeBase.iter_entries`, default = shared content only — `/api/intelligence/*` pass `visible_project_ids(user)`.
-- **Known gap, stated not fixed**: `agent/memory.py`/`agent/redis_memory.py`'s AgentMemory
-  state has zero tenant scoping — confirmed no end-user-reachable route exposes it today (the
-  whole ManagerAgent/ReportAgent pipeline is CLI-only, `run_agent.py`), but any future mesh
-  capability reading it must gate with `core.scope_context` first.
+- **Closed (SEC-070, 2026-11-08; re-verified 2026-11-22)**: `agent/memory.py`/`agent/redis_memory.py`
+  now namespace every `AgentMemory` by `MemoryScope` (`project:<id>` or `global`) — both the JSON
+  file path and the Redis key are per-namespace, a state document stamped for one namespace is
+  refused by another, and `AgentMemory.for_scope_context()`/`memory_for_user()` are the only
+  request-path constructors, both routing through `core.scope_context.resolve_scope`. The only
+  direct `AgentMemory(...)` call left in the app is `agent/agent.py`'s CLI entry point
+  (`run_agent.py --project <id>` / `--platform-global`), confirmed via
+  `grep -rn "AgentMemory("`. Any future mesh capability reading it must still gate with
+  `core.scope_context` first — the gate itself already exists, nothing new to build.
 - Tests: `tests/test_scope_context.py`, `tests/test_scope_context_routes.py`,
   `tests/test_job_scope_revalidation.py`, `tests/test_tc_semantic_index_scoping.py`,
   `tests/test_kb_tenant_scoping.py`, `tests/test_project_membership.py`.

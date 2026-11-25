@@ -1,0 +1,37 @@
+{
+  "kb_id": "4cd567a4-0085-4360-9d22-91e29e1ae8ff",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:49:42.263564+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:49:42.263564+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Inventory Management",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "famml",
+    "guide_title": "Using Inventory Management",
+    "chapter_title": "External Page Linking From Manage Item Quantities",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/famml/external-page-linking-from-manage-item-quantities.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "example",
+    "famml",
+    "inventory management",
+    "oracle_docs",
+    "overview",
+    "scm",
+    "steps"
+  ],
+  "content": "Oracle SCM \u2014 Inventory Management: Using Inventory Management. Chapter: External Page Linking From Manage Item Quantities. Sections: Overview, Example, Steps. You can dynamically pass attributes to link\nto an external page form the Manage Item Quantities page. Overview Use Page Composer to insert a link on the Manage Item Quantities page and pass attributes like organization, item, and lot into the link. For example, using the item, lot, and serial number details returned from your search on the Manage Item Quantities page, you can insert a link that takes you directly to another page within Oracle Fusion Cloud Inventory Management or to a page within an external execution system. On the Manage Item Quantities page, the lot link\ndisplays above the lot node. You can click the link to navigate to\nthe Manage Lots page or to a page within an external execution system.\nThis link is useful when you want to view additional details for the\nlot or edit lot-related information. Note: If you want to link to an external execution system,\nthe attributes you use for navigation must already support deep links. Example External linking helps you quickly move from\nviewing item availability on the Manage Item Quantities page to taking\nspecific actions on another page. For example, let's say there's a\nquality issue with a specific lot, and you want to ensure that goods\nfrom that lot aren't used. First, you can confirm that there's on-hand\nquantity for the lot on the Manage Item Quantities page. Then, using\nthe new link you created on that page, you can immediately go to the\nManage Lots page to change the lot's material status to ensure goods\nfrom that lot aren't used. Steps Complete these steps to configure an external\nlink from the Manage Item Quantities page. First, configure a sandbox in Page Composer. From the Navigation menu, select Configuration > Sandboxes . On the Sandboxes page, click the Create Sandbox button. Enter a Sandbox Name and Description . Select the Page Composer check box from the All Tools list. Click the Create and Enter button. Now you can set up the external link on the Manage\nItem Quantities page. From the Inventory Management work\narea, select Manage Item Quantities from the task panel. Click Tools > Page Composer . Click the Structure tab. Select the Item column. Select column: Item and click Add . Select Components and click Open . Click Add for the Hyperlink content page. On the Component Properties: Hyperlink\npage, enter the hyperlink component properties. This table describes the hyperlink component properties: Attribute Value Comments Destination https://<pod-name>/fndSetup/faces/deeplink?objType=<>&action=<action>&objKey=<name1=value1;name2=value2...>&returnApp=<>.....&returnAppParams=<> Follow the deep link URL pattern shown in the Value column. You can manage lots with expressions\nfor the lot number, item number, and organization ID. Disabled #{bindings.LotNumber.inputValue == null} N/A Partial Triggers ::::q1 ::::ATT1:_ATTp:tt1 Triggers the link with respect to the query and value\nin the table. Target Frame _blank Launches the hyperlink in a new browser Text #{InvMaterialAvailabilityG",
+  "chapter_title": "External Page Linking From Manage Item Quantities",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/famml/external-page-linking-from-manage-item-quantities.html",
+  "guide_title": "Using Inventory Management",
+  "product": "Inventory Management",
+  "pillar": "SCM"
+}

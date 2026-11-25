@@ -104,3 +104,35 @@ def test_route_maps_a_broken_dataset_to_a_safe_500(routes, monkeypatch, tmp_path
     with pytest.raises(app.HTTPException) as exc:
         routes(app.feature_adoption_assessment(685, "26C", {"id": 1}))
     assert exc.value.status_code == 500 and str(tmp_path) not in str(exc.value.detail)
+
+
+# ── per-project profile controls (not-relevant features, overrides, scoped view) ──
+
+def _finance_profile(**extra):
+    return {"project_name": "x", "areas": {}, "feature_state": {}, **extra}
+
+
+def test_profile_can_mark_one_feature_not_relevant_with_its_own_reason():
+    fid = next(f["id"] for f in fa.load_release("26D")["features"] if f["module"] == "Finance")
+    profile = _finance_profile(feature_state={fid: {"state": "UNKNOWN", "not_relevant": True, "note": "Not in the design scope."}})
+    row = next(f for f in fa.analyze("26D", ["Finance"], profile)["features"] if f["id"] == fid)
+    assert row["relevance"] == fa.NOT_RELEVANT and row["relevance_reason"] == "Not in the design scope."
+    assert row["recommendation"] == "No Action"
+
+
+def test_profile_overrides_replace_text_for_that_project_only():
+    feat = next(f for f in fa.load_release("26D")["features"] if f["module"] == "Finance")
+    profile = _finance_profile(feature_overrides={feat["id"]: {"description": "Project wording.", "test_areas": ["Close checklist"]}})
+    mine = next(f for f in fa.analyze("26D", ["Finance"], profile)["features"] if f["id"] == feat["id"])
+    other = next(f for f in fa.analyze("26D", ["Finance"], {})["features"] if f["id"] == feat["id"])
+    assert mine["description"] == "Project wording." and mine["test_areas"] == ["Close checklist"]
+    assert other["description"] == feat["description"]
+
+
+def test_hide_out_of_scope_modules_is_opt_in():
+    default = fa.analyze("26D", ["Finance"], {})
+    scoped = fa.analyze("26D", ["Finance"], _finance_profile(hide_out_of_scope_modules=True))
+    assert default["summary"]["relevance_counts"][fa.NOT_RELEVANT] > 0
+    assert {f["module"] for f in scoped["features"]} == {"Finance"}
+    assert scoped["facets"]["modules"] == ["Finance"]
+    assert scoped["summary"]["total_features"] == len(scoped["features"]) < default["summary"]["total_features"]

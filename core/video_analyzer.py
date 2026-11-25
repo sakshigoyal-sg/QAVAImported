@@ -529,7 +529,9 @@ def consolidate_to_test_case(
     omitted_note = (f"\n({omitted} of the {len(raw_steps)} steps are not shown to keep this short; they are evenly "
                     f"spread, so the first and last steps are included.)" if omitted else "")
 
+    from .data_minimization import minimize_text
     from .prompt_safety import fence
+    steps_text = minimize_text(steps_text)  # G1-6: a recorded screen can show real PII, not just UI text
     user_prompt = f"""These raw steps were extracted from an Oracle Fusion Cloud screen recording video.
 Video filename: {params.get('filename', 'recording.mp4')}
 Total raw steps observed: {len(raw_steps)}

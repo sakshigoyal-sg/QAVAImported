@@ -90,3 +90,30 @@ def test_passing_entries_have_no_failure_fields():
         if i["status"] == "pass":
             assert "failure_reason" not in i
             assert "defect" not in i
+
+
+def test_single_pillar_scope_limits_the_list_to_that_pillar():
+    from core.integration_status import SCOPED_TARGET_COUNT, _load_module_names, scope_pillar
+    assert scope_pillar(["Financials"]) == "Finance"
+    assert scope_pillar(["HCM", "Financials"]) is None
+    result = get_integration_status_dashboard("1528", ["Financials"])
+    finance = set(_load_module_names("Finance"))
+    assert 24 <= result["total"] <= SCOPED_TARGET_COUNT
+    assert not any("Receivable" in e["source_module"] for e in result["integrations"])
+    project_labels = {"Payments", "Payables"}
+    for e in result["integrations"]:
+        assert e["source_module"] in finance or e["source_module"] in project_labels
+        assert e["target_module"], f"no counterparty for {e['name']}"
+        assert e["target_module"] not in {"Payment Processing", "Accounts Payable"}
+    failing = [e for e in result["integrations"] if e["status"] == "fail"]
+    assert len(failing) == 2
+    reasons = {e["name"]: e["failure_reason"] for e in failing}
+    assert reasons["NEFT/RTGS Payment File to Bank (IN01)"] == "Authentication certificate expired"
+    assert reasons["Corporate Card Transaction File"] == "Field mapping out of sync after a schema change"
+    assert not any("cut-over" in e["description"] for e in failing)
+    assert result["grounded_count"] + result["modeled_count"] == result["total"]
+    assert len({e["name"] for e in result["integrations"]}) == result["total"]
+
+
+def test_multi_pillar_scope_is_unchanged():
+    assert get_integration_status_dashboard("685", ["SCM", "Finance"])["total"] == TARGET_COUNT

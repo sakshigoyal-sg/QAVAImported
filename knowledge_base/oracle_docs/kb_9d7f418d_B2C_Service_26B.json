@@ -1,0 +1,34 @@
+{
+  "kb_id": "9d7f418d-a8d4-4c97-8370-1d42a6a8f867",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T23:02:42.754171+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T23:02:42.754171+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "B2C Service",
+    "oracle_release": "26B",
+    "pillar": "CX",
+    "guide_code": "fauka",
+    "guide_title": "Using Knowledge Advanced",
+    "chapter_title": "Content Fields",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/b2c-service/fauka/c-Enter-Content-ag1134560.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "b2c service",
+    "chapter",
+    "cx",
+    "fauka",
+    "oracle_docs"
+  ],
+  "content": "Oracle CX \u2014 B2C Service: Using Knowledge Advanced. Chapter: Content Fields. Sections: . Only certain fields are available in any single content type because\neach field is specified in the content type definition. Similarly,\nthe available editing and formatting functions are specified in the\ncontent type definition on an individual field basis. The following table describes the required common article fields and explains what content types use each field. Common Article Fields Field Description Title Title is a required field for all\ncontent types. You enter a descriptive title for the article. This\nfield is used as the Master Identifier for the article, so it appears\nin the Master Identifier column in the content list. Content Content is a generic field for article\ncontent. It is required only for content types that do not have a\nmore specific field for article content. For example, an FAQ article\nmight have required fields labeled Question and Answer and would not have the Content field. Question Question is a required field for\nFAQ content. You enter the question that this article answers. Answer Answer is a required field in which\nyou enter the main contents of FAQ, KCS, and HTML articles using a\nrich text editor. The Answer field contains\ntext formatting functions which you can use to add inline formatting\nand graphics to the content. This formatting is independent of, and\nintended to be complimentary to, any formatting that the Customer\nPortal imposes on the content. URL URL is a required field for URL answer\ncontent. Attachment The Attachment field is a required\nfield for Attachment content type answers. Select Attachment and navigate to the file you want to attach.",
+  "chapter_title": "Content Fields",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/b2c-service/fauka/c-Enter-Content-ag1134560.html",
+  "guide_title": "Using Knowledge Advanced",
+  "product": "B2C Service",
+  "pillar": "CX"
+}

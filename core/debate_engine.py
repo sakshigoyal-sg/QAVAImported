@@ -216,11 +216,29 @@ def _call_provider(
     ``role_system_prompt``, when set, is appended to ``system`` — it's what
     gives a same-provider debate role (e.g. "skeptic") a different lens on
     top of the task's own instructions, rather than replacing them.
+
+    SEC-080 (2026-11-23): every debate call used to bypass core.test_generator
+    .call_ai's gateway entirely — a debate (1 primary + N fallbacks × 3
+    phases) could run well past MAX_DAILY_COST_USD/MAX_TOKENS_PER_REQUEST
+    with no enforcement, and sent raw (non-minimized) prompt text regardless
+    of ENABLE_DATA_MINIMIZATION. Both are now applied at this one real
+    dispatch point, same as call_ai's gateway. Real per-call token/cost
+    recording (cost_tracker.record_llm_call with actual usage, as call_ai's
+    non-debate path does) is NOT replicated here — it would need per-SDK
+    response-usage extraction for 5 different providers; this closes the
+    enforcement gap, not full usage telemetry parity, and is disclosed, not
+    hidden.
     """
     if role_system_prompt:
         system = f"{system}\n\n{role_system_prompt}"
 
+    from .cost_tracker import cost_tracker as _ct
+    from .data_minimization import minimize_text as _minimize
+    system = _minimize(system)
+    user = _minimize(user)
+
     def _try(p: str, m: str) -> str:
+        _ct.check_call_budget(p, _ct.estimate_call_tokens(system, user, max_tokens))
         if p == "anthropic":
             return _call_anthropic(system, user, m, max_tokens)
         if p == "openai":

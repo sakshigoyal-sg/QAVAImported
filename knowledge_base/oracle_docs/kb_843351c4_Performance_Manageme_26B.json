@@ -1,0 +1,34 @@
+{
+  "kb_id": "843351c4-ac2e-422b-ba5f-9286ef0f9b29",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:46:06.342949+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:46:06.342949+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Performance Management",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faipm",
+    "guide_title": "Implementing Performance Management",
+    "chapter_title": "Synchronize Person Profile Competencies in Performance Documents",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faipm/synchronize-person-profile-competencies-in-performance-documents.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faipm",
+    "hcm",
+    "oracle_docs",
+    "performance management"
+  ],
+  "content": "Oracle HCM \u2014 Performance Management: Implementing Performance Management. Chapter: Synchronize Person Profile Competencies in Performance Documents. Sections: . If competencies in an employee\u2019s Talent person profile are missing from their performance document, you can run the Synchronize Person Profile Competencies in Performance Documents process to identify missing competencies and add them to employee's performance documents. When HR specialists run the Synchronize Person Profile Competencies in Performance Documents ESS process to add missing competencies to the employee performance document, it\u2019ll exclude adding duplicate competencies that already exist in other competency sections in the performance document. Performance documents are updated only if the Set Goals task and other evaluation tasks are incomplete. Adds only competencies from the worker's talent profile that are missing from competency sections in the performance document populated using the person profile. Competency sections populated using a job, organization, or position profile aren't impacted. Processes in progress performance documents where the Set Goals and evaluation tasks are incomplete. Completed and Canceled performance documents aren't processed. Recommended to schedule the process to run once a day to keep performance documents up to date. If an employee performance document has multiple competency sections populated using different model profiles which both contain the same competency (for example, organization and job), then these duplicates will populate the performance document. Ensure your model profiles do not contain duplicate competencies to avoid these from populating performance documents.",
+  "chapter_title": "Synchronize Person Profile Competencies in Performance Documents",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faipm/synchronize-person-profile-competencies-in-performance-documents.html",
+  "guide_title": "Implementing Performance Management",
+  "product": "Performance Management",
+  "pillar": "HCM"
+}

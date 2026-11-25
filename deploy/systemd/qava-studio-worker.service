@@ -1,0 +1,35 @@
+# OPS-016 (+ OPS-015) — systemd unit for the Automation Studio worker,
+# replacing a hand-run `nohup bash start_studio_worker.sh &`. Same rationale
+# as qava-portal.service: supervises the watchdog script itself so a crash in
+# either the watchdog or the worker process gets restarted, and the worker
+# now starts at boot instead of staying down until someone notices
+# (OPS-015's missed-schedule accounting already handles the gap between a
+# crash and this unit restarting it).
+#
+# Install (as root, on the real host — not run by this repo):
+#   sudo cp deploy/systemd/qava-studio-worker.service /etc/systemd/system/
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now qava-studio-worker
+# Logs: journalctl -u qava-studio-worker -f  (studio_worker.log keeps working unchanged)
+#
+# Edit WorkingDirectory/User below for the real deployment path and account
+# before installing — placeholders only, never meant to be used verbatim.
+# Run alongside qava-portal.service, not instead of it — same host or a
+# different one, same WorkingDirectory either way (both need the same .env).
+
+[Unit]
+Description=QAVA Automation Studio worker (watchdog-supervised)
+After=network.target
+
+[Service]
+Type=simple
+User=qava
+WorkingDirectory=/opt/qava/oracle_test_framework
+ExecStart=/bin/bash /opt/qava/oracle_test_framework/start_studio_worker.sh
+Restart=always
+RestartSec=5
+KillSignal=SIGTERM
+TimeoutStopSec=30
+
+[Install]
+WantedBy=multi-user.target

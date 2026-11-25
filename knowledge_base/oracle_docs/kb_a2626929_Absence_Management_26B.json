@@ -1,0 +1,37 @@
+{
+  "kb_id": "a2626929-f9ae-461b-b6da-f77b69678031",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:39:46.542334+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:39:46.542334+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Absence Management",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faiam",
+    "guide_title": "Implementing Absence Management",
+    "chapter_title": "How Absence Components Work Together",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faiam/how-absence-components-work-together.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "absence category",
+    "absence management",
+    "absence pattern",
+    "absence type",
+    "chapter",
+    "faiam",
+    "hcm",
+    "oracle_docs"
+  ],
+  "content": "Oracle HCM \u2014 Absence Management: Implementing Absence Management. Chapter: How Absence Components Work Together. Sections: Absence Type, Absence Category, Absence Pattern, Absence Plans, Absence Reasons. Configure absence components such as types,\ncategories, patterns, plans, reasons, and certifications to reflect\nthe absence management policy of your enterprise. Component Location in the Absences Work Area Absence types Use the Absence Types task to create absence types. Absence categories Use the Absence Categories task to create absence\ncategories and associate them with absence types. Absence patterns Review these settings on the Display Features tab\nwhen you create an absence type. Absence plans Use the Absence Plans task to create absence plans. Absence reasons Use the Absence Reasons task to create absence reasons. Absence certifications Use the Absence Certifications task to set up a requirement.\nThen associate the requirement as an action item with an absence type\nso that every absence associated with the absence type is subject\nto that requirement. This figure illustrates how\nthe absence management components fit together. Absence Type When you create an absence type, such as sick leave,\nyou include rules to determine when users record or manage an absence\nof that type. For example, you can restrict workers so that they can\nrecord absences only of a particular duration. An alert appears if\nthe entered duration exceeds the maximum value. Decide which fields or sections you want to show\nor hide for specific user roles when they record or approve a specific\nabsence type. Absence Category Create absence categories to group absence types\nfor reporting and analysis. For example, you can create an absence\ncategory called family leave and associate with it absence types,\nsuch as maternity, paternity, and child care. Absence Pattern An absence pattern contains a predefined set of rules\nthat you can use as a starting point to create an absence type. When\nyou create an absence type, you must associate it with any of the\nfollowing predefined patterns: Illness or injury Childbirth or placement Generic absence For example, you can select the Generic absence pattern\nto create an absence type to schedule vacation time using the time\naccrued under a vacation accrual plan. The pattern that you select determines: Whether special fields appear on\nthe absence type pages The options available to display\nand process various aspects of absence recording For example, the Childbirth or placement pattern displays a field for selecting whether the absence type applies for childbirth or adoption placement. Absence Plans Create absence plans to define rules for accruing\nleave time and receiving payments during an absence period. You must\nassociate at least one absence plan with an absence type. To schedule an absence using an absence plan, the\nunit of measure defined in the plan must match the unit of measure\ndefined in the associated absence type. If the unit of measure differs,\nyou can define the conversion formula and attach it to the absence\ntype. This formula is applicable only if the unit of measure is hours\nor days for the absence type. Absence Reasons Create",
+  "chapter_title": "How Absence Components Work Together",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faiam/how-absence-components-work-together.html",
+  "guide_title": "Implementing Absence Management",
+  "product": "Absence Management",
+  "pillar": "HCM"
+}

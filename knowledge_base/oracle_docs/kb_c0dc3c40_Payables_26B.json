@@ -1,0 +1,37 @@
+{
+  "kb_id": "c0dc3c40-ab78-43c5-b56e-1c4c1feae9df",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:34:54.506296+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:34:54.506296+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Payables",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "faipp",
+    "guide_title": "Implementing Payables Invoice to Pay",
+    "chapter_title": "How to Override Default Business Units on Unmatched Scanned Invoices",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faipp/how-to-override-default-business-units-on-unmatched-scanned.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faipp",
+    "financials",
+    "find the id for the overriding business unit",
+    "indicate routing attribute 1 represents business\nunit",
+    "oracle_docs",
+    "payables",
+    "specify the business unit id in the email subject"
+  ],
+  "content": "Oracle Financials \u2014 Payables: Implementing Payables Invoice to Pay. Chapter: How to Override Default Business Units on Unmatched Scanned Invoices. Sections: Indicate Routing Attribute 1 Represents Business\nUnit, Find the ID for the Overriding Business Unit, Specify the Business Unit ID in the Email Subject. Business units for unmatched scanned invoices\nare automatically determined based on attributes, such as supplier\naddress and the Default Business Unit profile option. You can override\nautomatic business unit assignment and instead, specify a business\nunit by performing the following steps: Indicate that routing attribute\n1 represents the business unit. Find the business unit ID for the\noverriding business unit. Specify the business unit ID in the email subject. Indicate Routing Attribute 1 Represents Business\nUnit As part of the standard invoice imaging flow, you can use up to 4 additional attributes to route scanned invoices for completion, or to record on the invoice. To override the default business unit, you must indicate that values for routing attribute 1 represent business units. Perform these steps: Navigate to the Manage Payables\nLookups page. Search for lookup type ORA_IMAGING_ROUTING_ATTRIBUTES. Enable lookup code ORA_BUSINESS_UNIT. Find the ID for the Overriding Business Unit You must use the identifier for the business unit\nas the override. To find the business unit ID: Navigate to the Manage Business\nUnits page. Search for the applicable business\nunit. If you don't see the Business Unit\nID column in the Search Results table, use the View menu to enable\nthe column. Specify the Business Unit ID in the Email Subject For scanned invoices that aren't matched to purchase orders, edit the email subject to: Append the underscore sign (_) followed by the business unit ID. For example, if a scanned invoice has an email subject of Invoice 42366_30014001 , the business unit ID for that invoice is 30014001 . Note: If you specify an invalid ID, or the ID is missing from the email subject, the business unit is automatically assigned.",
+  "chapter_title": "How to Override Default Business Units on Unmatched Scanned Invoices",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faipp/how-to-override-default-business-units-on-unmatched-scanned.html",
+  "guide_title": "Implementing Payables Invoice to Pay",
+  "product": "Payables",
+  "pillar": "Financials"
+}

@@ -1,0 +1,34 @@
+{
+  "kb_id": "3d5ee299-79b0-4c4f-97b7-7a5b548c4c7a",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:44:41.290077+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:44:41.290077+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Recruiting",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faush",
+    "guide_title": "Using Recruiting",
+    "chapter_title": "Info About Job Requisition Fields",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faush/info-about-job-requisition-fields.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faush",
+    "hcm",
+    "oracle_docs",
+    "recruiting"
+  ],
+  "content": "Oracle HCM \u2014 Recruiting: Using Recruiting. Chapter: Info About Job Requisition Fields. Sections: . While you create job requisitions, consider the following info regarding specific fields. Warning: Profile descriptive flexfields (DFF) aren't visible in Recruiting. The DFF context will be populated on the profile items as soon as the candidate is converted into a pending worker or employee. Field Description Requisition Number You can use these characters for the job requisition number: alphanumeric characters period underscore dash space Hiring Team When you define the Hiring Team, the selectors for the Hiring Manager, Recruiter, and Collaborator fields display all the assignments for a person, not only the primary assignment. The name, email, business title, and person number are displayed on the list. The business title identifies the assignment. Add Collaborator Type You can add collaborator types to define hiring team roles more precisely and to better manage communications with members of the job requisition's and offer's Hiring Teams. When you add a user as a collaborator on a job requisition or job offer (regardless of the collaborator type), the user has the required data security to view this requisition or offer. Collaborator When you define the Hiring Team, if you don't add yourself as the hiring manager or recruiter, you're automatically added as a collaborator. This ensures that the user creating the requisition has access to the requisition once it's created. Requisition Structure The field values in the Requisition Structure section are coming from the job requisition template. Values are copied only if there are no values in the requisition. For example, the primary location set on the job requisition template isn't copied in the job requisition if a value is defined in the requisition. Organization If you're a recruiter, you need to enter a value in the Organization field. If you're a hiring manager you need not do so. When you display the Organization list of values, the name of the organization and its type are displayed for each entry. Values displayed in the Organization, Legal Employer, and Department selectors are controlled by the organization security profile of your data roles. What's the purpose of the Organization field compared to the Department field? The Organization field has important functional implications which the Department field doesn't provide. The value selected in the Organization field can be used to drive the possible values to be selected for other requisition fields (candidate selection process and prescreening questions for example). This Organization value can also be used to drive data security, meaning it can be used to define which requisitions a user is allowed to see. The hierarchical nature of the Organization field (which is a value within the Organization tree) allows taking into account where the selected Organization is placed within the tree. However, the Department field in the Offer section is a simple selection which will be defaulted in an offer created for this requisition. It doe",
+  "chapter_title": "Info About Job Requisition Fields",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faush/info-about-job-requisition-fields.html",
+  "guide_title": "Using Recruiting",
+  "product": "Recruiting",
+  "pillar": "HCM"
+}

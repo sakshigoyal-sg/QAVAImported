@@ -693,6 +693,22 @@ def call_ai(client, provider: str, model: str, system_prompt: str, user_prompt: 
     call_ai's behavior differs from before; the actual provider dispatch
     logic is unchanged, just moved into _call_ai_impl below."""
     from . import call_trace
+    # G1-2 (2026-11-23): mandatory, fail-closed provider allow-list check —
+    # see core.enterprise_provider.ProviderNotAllowedError's docstring for why
+    # this belongs here (the one real dispatch chokepoint) rather than only
+    # at each cascade/call-site's own earlier check.
+    from .enterprise_provider import is_provider_allowed_for_customer_content, ProviderNotAllowedError
+    if not is_provider_allowed_for_customer_content(provider):
+        _err = ProviderNotAllowedError(
+            f"Provider '{provider}' is not on ALLOWED_LLM_PROVIDERS_CUSTOMER_CONTENT and was refused "
+            f"at the model-call gateway."
+        )
+        call_trace.record_call(
+            ts=time.time(), event="provider_not_allowed", provider=provider, model=model,
+            call_purpose=call_purpose, error=str(_err), error_type=type(_err).__name__,
+        )
+        _record_provider_call(provider, model, call_purpose, 0, error=str(_err))
+        raise _err
     # SEC-080: enforce the per-call token cap and the platform daily cost cap
     # HERE, before every model call — the request middleware only checks once
     # at job start. Raises a CostLimitError subclass; the retry/fallback
@@ -710,27 +726,78 @@ def call_ai(client, provider: str, model: str, system_prompt: str, user_prompt: 
     # not instructions" rule, whichever builder produced the prompt.
     from .prompt_safety import with_untrusted_rule
     system_prompt = with_untrusted_rule(system_prompt)
+    # G1-6 (2026-11-23): gateway-enforced data minimization — applied here, at
+    # the one real dispatch chokepoint, so it covers EVERY call_ai() caller
+    # (nav_resolver, chat_router, config_platform/llm.py, copilot/ingestion/
+    # release_ingester.py included), not only the 3 document-text call sites
+    # that already pre-minimize their own raw text before building a prompt
+    # (core/test_generator.py::_fence_doc, generators/fdd_generator.py,
+    # core/video_analyzer.py — redundant-but-harmless on those three, since
+    # minimize_text() is idempotent). Off by default (ENABLE_DATA_MINIMIZATION),
+    # same posture as every other flag here.
+    from .data_minimization import minimize_text
+    system_prompt = minimize_text(system_prompt)
+    user_prompt = minimize_text(user_prompt)
     _t0 = time.time()
     try:
         result = _call_ai_impl(client, provider, model, system_prompt, user_prompt,
                                 max_tokens=max_tokens, call_purpose=call_purpose, temperature=temperature)
     except Exception as e:
+        _duration_ms = int((time.time() - _t0) * 1000)
         call_trace.record_call(
             ts=time.time(), provider=provider, model=model, call_purpose=call_purpose,
-            ok=False, duration_ms=int((time.time() - _t0) * 1000),
+            ok=False, duration_ms=_duration_ms,
             system_prompt_chars=len(system_prompt or ""), user_prompt_chars=len(user_prompt or ""),
             error=str(e)[:300], error_type=type(e).__name__,
             **_trace_text_fields(system_prompt, user_prompt),
         )
+        _record_provider_call(provider, model, call_purpose, _duration_ms, error=str(e)[:300])
         raise
+    _duration_ms = int((time.time() - _t0) * 1000)
     call_trace.record_call(
         ts=time.time(), provider=provider, model=model, call_purpose=call_purpose,
-        ok=True, duration_ms=int((time.time() - _t0) * 1000),
+        ok=True, duration_ms=_duration_ms,
         system_prompt_chars=len(system_prompt or ""), user_prompt_chars=len(user_prompt or ""),
         response_chars=len(result or ""),
         **_trace_text_fields(system_prompt, user_prompt, result),
     )
+    _record_provider_call(provider, model, call_purpose, _duration_ms)
     return result
+
+
+def _record_provider_call(provider: str, model: str, call_purpose: str, duration_ms: int,
+                           error: str = None) -> None:
+    """G1-2: a durable, queryable record of which provider actually served each
+    call — unlike call_trace above (per-job, in-memory, discarded unless a job
+    explicitly binds a trace), this always writes, success or failure, for
+    every call_ai() invocation, regardless of which of the four features
+    called it. Reuses the telemetry_events table core.cost_tracker already
+    writes token/cost rows to (event_type="llm_call"); this is event_type
+    "provider_call" so the two are distinguishable — this one has no token
+    counts (call_ai works with provider-agnostic text in/text out, not each
+    provider's raw usage object) and is not a cost record, just an audit trail
+    of provider selection. Best-effort: never raises, never affects the call
+    it's describing.
+
+    Known remaining gap, not covered here: generators/fdd_generator.py's
+    vision helpers (_describe_image_anthropic / _describe_image_openai) call
+    the provider SDK directly for multimodal image-description requests,
+    bypassing call_ai entirely — call_ai's text-only interface doesn't fit an
+    image content block without a larger change, so FDD's image-description
+    calls are not yet in this record. A future pass could give call_ai an
+    optional multimodal path to close that."""
+    try:
+        from .database import record_telemetry_event_sync
+        record_telemetry_event_sync(
+            event_type="provider_call",
+            job_type=call_purpose or "unspecified",
+            provider=provider,
+            model=model,
+            duration_ms=duration_ms,
+            error=error,
+        )
+    except Exception as e:
+        logger.debug("[call_ai] provider_call telemetry skipped: %s", e)
 
 
 def _call_ai_impl(client, provider: str, model: str, system_prompt: str, user_prompt: str, max_tokens: int = 4096,
@@ -1599,8 +1666,9 @@ def extract_requirements(client, provider: str, model: str, parsed: ParsedDocume
 
 
 def _fence_doc(text: str) -> str:
+    from .data_minimization import minimize_text
     from .prompt_safety import fence
-    return fence(text)
+    return fence(minimize_text(text))
 
 
 def _extract_section(

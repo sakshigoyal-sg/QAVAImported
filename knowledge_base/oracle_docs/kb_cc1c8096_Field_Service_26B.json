@@ -1,0 +1,34 @@
+{
+  "kb_id": "cc1c8096-8a39-4a9c-85a0-1e6d2185ab9a",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T23:06:00.643774+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T23:06:00.643774+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Field Service",
+    "oracle_release": "26B",
+    "pillar": "CX",
+    "guide_code": "faadu",
+    "guide_title": "Administering Oracle Fusion Field Service",
+    "chapter_title": "Configure Business Rules",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/field-service/faadu/t-configureBusinessRules.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "cx",
+    "faadu",
+    "field service",
+    "oracle_docs"
+  ],
+  "content": "Oracle CX \u2014 Field Service: Administering Oracle Fusion Field Service. Chapter: Configure Business Rules. Sections: . When you set up Oracle Fusion Field Service you can use the Business Rules page to configure the way your business processes are handled by the application. You can configure the settings for marking en route for activities, activity priority, countries available in the application, activity markers, retention period, and overnight work among others. The Business Rules visibility profile permission controls the access to the Business Rules page. You must set this permission for each user type that manages Business Rules. If the action isn'tconfigured for a user type, or if no visibility is defined, the users don\u2019t see the Business Rules page. If you select ReadOnly, Business Rules is placed into a view-only mode. If you select Read/Write for this setting, the user can manage Business Rules in Oracle Fusion Field Service . Click Configuration . In the General section, click Business Rules . The Business Rules page appears. Complete these fields: Field Description General Work Skill Support Work Zone support If a feature is disabled (deselected) the settings defined for it are retained in the application, but no restrictions are applied. Work skills and work zones are critical settings greatly affecting performance, particularly, activity assignment to resources. Select these check boxes to impose these constraints on the process of activities assignment and reassignment: Routing considers work skills and work zones and assigns activities only to resources matching the work skill and work zone requirements of the activities. All newly-created activities have work skills and work zones calculated for them and, therefore, will be correctly assigned afterwards Self-assignment, Quota management, manual activities move or assignment are subjected to work skills and work zones check All these factors contribute to higher application performance and help improve the use of the workforce. Disabling work skills support and/or work zones support might result in Routing results below optimum and, therefore, must be used with care. Service Window Support Select this checkbox to select the Service Window field by default when you add an activity or teamwork. En Route Support Select the checkbox to let mobile workers change the activity status to 'En route'. This status is then shown to your customers on the Where is My Technician page. After you enable the En route Support option, the \u2018En route\u2019 status is available only for the activity types that have the Calculate travel option enabled. ETA auto-adjustment for En Route activities Select this checkbox to provide periodic auto-adjustments to the estimated time of arrival (ETA) to an activity site when an activity is in the En Route status. You can see these adjustments in updated ETA values across the product. You can also see them on the activity History page. Upon selecting this checkbox, the changes take effect in one hour and doesn't affect the activities that are currently in the \"En route\" status. Note: Y",
+  "chapter_title": "Configure Business Rules",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/field-service/faadu/t-configureBusinessRules.html",
+  "guide_title": "Administering Oracle Fusion Field Service",
+  "product": "Field Service",
+  "pillar": "CX"
+}

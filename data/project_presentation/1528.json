@@ -1,0 +1,17 @@
+{
+  "application": "Oracle Fusion Cloud",
+  "release": "Oracle 26D Quarterly Update",
+  "test_cycle": "Finance Transformation Readiness",
+  "environment": "UAT",
+  "latest_release_assessment_job_id": "e4a4a83d-9777-4093-9b1b-df3d71c9837f",
+  "latest_config_review": {
+    "completeness_score": 66,
+    "missing_fields_count": 0,
+    "high_risk_tbd_count": 5,
+    "overall_risk": "High",
+    "module": "Financials",
+    "oracle_release": "26D",
+    "filename": "Project1_Fusion_Financials_Config_Workbook.xlsx",
+    "reviewed_at": 1795318283.153729
+  }
+}

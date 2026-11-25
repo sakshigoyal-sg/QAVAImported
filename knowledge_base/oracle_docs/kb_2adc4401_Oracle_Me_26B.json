@@ -1,0 +1,36 @@
+{
+  "kb_id": "2adc4401-4633-464f-9a2f-a6a3e2d53abf",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:43:29.176972+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:43:29.176972+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Oracle Me",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "fauat",
+    "guide_title": "Administering and Using Oracle Me Applications",
+    "chapter_title": "Set Up Connections",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/fauat/set-up-connections.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "configure oracle search",
+    "fauat",
+    "hcm",
+    "oracle me",
+    "oracle_docs",
+    "profile options for connections"
+  ],
+  "content": "Oracle HCM \u2014 Oracle Me: Administering and Using Oracle Me Applications. Chapter: Set Up Connections. Sections: Profile Options for Connections, Configure Oracle Search. Before you start setting up Connections, here\u2019s what you need to do: Enable the Workforce Deployment offering to view the profile options for Connections. For more information, see Overview of Global Human Resources . Review your existing profile option settings and check if any of them might impact the Connections search. For more information, see Profile Options Considerations for Connections Search . To set up Connections, you need to enable the profile options for Connections and configure Oracle Search. Profile Options for Connections Go to the Setup and Maintenance area, Manage Administrator Profile Values task and enable these profile options: Profile Option Code Profile Display Name Application Module Profile Level Profile Value HCM_RESPONSIVE_PAGES_ENABLED Mobile-Responsive HCM Pages Enabled Global Human Resources Global Human Resources Site Y HCM_CONNECTIONS_ENABLED HCM_CONNECTIONS_ENABLED Global Human Resources Global Human Resources Site Y Configure Oracle Search Go to the Setup and Maintenance area, Manage Administrator Profile Values task and enable these profile options: Profile Option Code Profile Display Name Application Module Profile Level Profile Value ORA_FND_SEARCH_EXT_ENABLED Enable/Disable Search Ext Framework Oracle Middleware Extensions for Applications Oracle Middleware Extensions for Applications Site Yes HRC_ELASTIC_SEARCH_ENABLED HRC: Enable Elastic Search HCM Common Architecture Search Framework Site Y In the Tools > Scheduled Processes work area, run this scheduled process for each of the listed indexes. Job Name Parameter Name Parameter Value Scheduled process to create index definition and perform initial ingest to OSCS Index Name to Reingest fa-hcm-person fa-hcm-profile-tag Note: Run the initial data ingestion process after each release version upgrade and after each P2T (production to test) process.",
+  "chapter_title": "Set Up Connections",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/fauat/set-up-connections.html",
+  "guide_title": "Administering and Using Oracle Me Applications",
+  "product": "Oracle Me",
+  "pillar": "HCM"
+}

@@ -1,0 +1,35 @@
+{
+  "kb_id": "3bcb385e-e81e-46ae-a25b-e6f73453b37b",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:39:52.621343+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:39:52.621343+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Absence Management",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faiam",
+    "guide_title": "Implementing Absence Management",
+    "chapter_title": "Overview of Flexfields",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faiam/overview-of-flexfields.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "absence management",
+    "chapter",
+    "faiam",
+    "flexfield types",
+    "hcm",
+    "oracle_docs"
+  ],
+  "content": "Oracle HCM \u2014 Absence Management: Implementing Absence Management. Chapter: Overview of Flexfields. Sections: Flexfield Types. A flexfield is a set of placeholder fields associated with business objects and placed on the application pages to contain additional data. You can use flexfields to modify the business objects and meet enterprise data management requirements without changing the data model or performing any database programming. Using flexfields, you can capture different data on the same database table and modify the application features. For example, airline manufacturers may require specific attributes for orders that aren't predefined. Using a flexfield for the order business object, they can create and configure the required attribute. When you first define your flexfields, you choose\nhow many segments you want to use and what order you want them to\nappear in. You also choose how you want to validate each of your segments.\nThe decisions you make affect how you define your value sets. When\nyour user enters a value, your value sets validate that value. The\nvalue sets can be one of these types: List of valid values that aren't\nstored in any application table. Table-validated value sets that\nuse a predefined list of values stored in an application table. Format only value sets that use\nany value as long as it conforms to your specified formatting rules.\nFor example, the value must not exceed the maximum length you define\nfor your value set. You can assign a value set to a flexfield segment\nto define the valid values in that segment. While defining valid values\nin a segment, either reuse an existing value set or define a new value\nset. You can reuse a value set as often as you want across multiple\nflexfields or different segments within the same flexfield. Flexfield Types Here are the types of flexfields: Descriptive flexfields Extensible Flexfields Key Flexfields Both extensible and descriptive flexfields provide\nan expansion space that you can use to configure additional attributes\nwithout additional programming. Descriptive flexfields are stored\nin additional columns on the same table as that of the object, whereas\nextensible flexfields are stored in a separate extension table. Key flexfields consist of one or more segments, where\neach segment can have a meaning. You can use key flexfields to enter\nmultipart values, such as a part number, a job code, or an account\ncode. Users see the flexfields as fields or attributes on UI pages.\nTo manage the flexfields, use any of these tasks in the Setup and\nMaintenance work area: Manage\nDescriptive Flexfields : To configure descriptive flexfield\nsegments if you have enabled descriptive flexfields on a page. Manage\nExtensible Flexfields : To configure extensible flexfield\nsegments if you have enabled extensible flexfields on a page. Manage\nKey Flexfields : To configure key flexfields, which is\na configurable multipart key. Manage\nValue Sets : To create reusable value sets to validate\nvalues in flexfield segments. Note: You can manage value sets within the Manage Descriptive Flexfields or Manage Extensible Flexfields tasks",
+  "chapter_title": "Overview of Flexfields",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faiam/overview-of-flexfields.html",
+  "guide_title": "Implementing Absence Management",
+  "product": "Absence Management",
+  "pillar": "HCM"
+}

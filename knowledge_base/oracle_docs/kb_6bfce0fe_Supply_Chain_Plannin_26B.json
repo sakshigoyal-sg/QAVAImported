@@ -1,0 +1,37 @@
+{
+  "kb_id": "6bfce0fe-5322-42e1-af86-398ce6951c0c",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:52:30.948724+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:52:30.948724+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Supply Chain Planning",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "faivc",
+    "guide_title": "Implementing Supply Chain Planning",
+    "chapter_title": "Manage Planning Profile Options",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faivc/how-you-manage-planning-profile-options.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "check availability page",
+    "check availability process",
+    "faivc",
+    "oracle_docs",
+    "scm",
+    "supply chain planning",
+    "supply chain planning processes"
+  ],
+  "content": "Oracle SCM \u2014 Supply Chain Planning: Implementing Supply Chain Planning. Chapter: Manage Planning Profile Options. Sections: Supply Chain Planning Processes, Check Availability Process, Check Availability Page, Review Supply Availability Page and Supply Availability\nReport, Assignment Set and Assignment Level. For Planning Central, Supply Planning, Demand\nManagement, and Order Promising work areas, set profile options to\nspecify the following: The profile option used by Supply\nChain Planning processes The sourcing assignment set and lead\ntime multiplier used by the Check Availability process The number of minutes that the results\nfrom the Check Availability process remain valid on the Check Availability\npage, as well as whether the check availability page displays analytics The number of default display days\nfor the Review Supply Availability page, as well as the organization\ncalendar to be used for supply buckets in the Supply Availability\nreport The category set used when assignment\nsets are created Use the Manage Planning Profile Options task from\none of the Supply Chain Planning work areas to open the Manage Planning\nProfile Options page. From this page, you can manage all of the profile\noptions except the following: Order Promising Sourcing Assignment\nSet Order Promising Horizon in Days To manage these two profile options, use the Manage\nAdministrator Profile Values task in the Setup and Maintenance work\narea to open the Manage Administrator Profile Values page. On the\nManage Administrator Profile Values page, search for the profile option\ncode MSP. The search results will also include the External ATP Web\nService Enabled profile option that must remain set to No in the current\nrelease. For more information about profile options, see the Profile Options section in the Oracle Fusion Cloud SCM Implementing Common Features for SCM guide. Supply Chain Planning Processes This table lists the profile options that\naffect Supply Chain Planning processes. If the profile option doesn't\nhave a default value, the Default Value column in the table is shown\nas Not applicable. Profile Option Display Name Default Value Effect Catalog for Sourcing Assignments Not applicable Defines the catalog to be used when defining sourcing\nassignment sets. Decimal Precision for Quantity Display 3 Sets the precision to which quantities are rounded\nfor display in planning products. Decimal Precision for Resource Usage 6 Sets the level of decimal precision to which resource\nusage calculations are rounded to accurately calculate resource requirements\nin supply planning. Default Bookings History Measure Booked Item by Booked Date Specifies the default bookings history measure to\nuse in demand forecasting. Default Capacity Display Calendar Not applicable Specifies the default calendar to use for the display\nof supplier capacity and resource availability in supply plans. Default Shipments History Measure Requested Item by Shipped Date Specifies the default shipments history measure to\nuse in demand forecasting. Disable Search Warning in Planning Pages No Defines whether to disable the displaying of a warning\nwhen users try to run a search without including certain key criteria\nused to limit the amount of information returned. Enable Data Security for Planning No Enables planning data",
+  "chapter_title": "Manage Planning Profile Options",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faivc/how-you-manage-planning-profile-options.html",
+  "guide_title": "Implementing Supply Chain Planning",
+  "product": "Supply Chain Planning",
+  "pillar": "SCM"
+}

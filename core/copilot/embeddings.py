@@ -59,26 +59,58 @@ def embed_texts(texts: list) -> list:
     if not texts:
         return []
 
+    # G1-2/G1-6 (2026-11-24): this was the one real customer-content dispatch
+    # point that bypassed both gates core.test_generator.call_ai() already
+    # enforces for every LLM call — embed_texts() sent raw text straight to
+    # OpenAI whenever OPENAI_API_KEY was set, with no provider allow-list
+    # check and no data minimization. Every caller (knowledge_service,
+    # tc_semantic_index, vector_store, ingestion) shares this one function, so
+    # fixing it here closes the gap for all of them at once, the same
+    # "one chokepoint" approach call_ai() and debate_engine._call_provider()
+    # already use.
+    openai_provider_allowed = True
     if _USE_OPENAI:
+        from core.enterprise_provider import is_provider_allowed_for_customer_content
+        openai_provider_allowed = is_provider_allowed_for_customer_content("openai")
+        if not openai_provider_allowed:
+            logger.warning(
+                "OpenAI is not an allowed provider for customer content "
+                "(ALLOWED_LLM_PROVIDERS_CUSTOMER_CONTENT) — using the local "
+                "embedding model instead of OpenAI's embeddings API, same as "
+                "an OpenAI call failure would."
+            )
+
+    if _USE_OPENAI:
+        from core.data_minimization import minimize_text
+        texts = [minimize_text(t) for t in texts]
         client  = _get_openai_client()
         results = []
         for i in range(0, len(texts), _MAX_BATCH):
             batch = texts[i:i + _MAX_BATCH]
-            for attempt in range(_RETRY_ATTEMPTS):
-                try:
-                    response = client.embeddings.create(model=OPENAI_MODEL, input=batch)
-                    results.extend([item.embedding for item in response.data])
-                    break
-                except Exception as e:
-                    if attempt < _RETRY_ATTEMPTS - 1:
-                        time.sleep(_RETRY_DELAY * (2 ** attempt))
-                    else:
-                        logger.warning("OpenAI embedding failed, falling back to local: %s", e)
-                        local = _get_local_model()
-                        vecs = local.encode(batch, show_progress_bar=False)
-                        # Pad to 1536 dims if needed
-                        padded = [list(v) + [0.0] * (1536 - len(v)) for v in vecs]
-                        results.extend(padded)
+            if openai_provider_allowed:
+                for attempt in range(_RETRY_ATTEMPTS):
+                    try:
+                        response = client.embeddings.create(model=OPENAI_MODEL, input=batch)
+                        results.extend([item.embedding for item in response.data])
+                        break
+                    except Exception as e:
+                        if attempt < _RETRY_ATTEMPTS - 1:
+                            time.sleep(_RETRY_DELAY * (2 ** attempt))
+                        else:
+                            logger.warning("OpenAI embedding failed, falling back to local: %s", e)
+                            local = _get_local_model()
+                            vecs = local.encode(batch, show_progress_bar=False)
+                            # Pad to 1536 dims if needed
+                            padded = [list(v) + [0.0] * (1536 - len(v)) for v in vecs]
+                            results.extend(padded)
+            else:
+                # Same degradation as an OpenAI call failure above: local model,
+                # zero-padded to match this process's configured EMBEDDING_DIM —
+                # never an actual call to a disallowed provider.
+                local = _get_local_model()
+                vecs = local.encode(batch, show_progress_bar=False)
+                padded = [list(v) + [0.0] * (1536 - len(v)) for v in vecs]
+                results.extend(padded)
         return results
     else:
         model = _get_local_model()

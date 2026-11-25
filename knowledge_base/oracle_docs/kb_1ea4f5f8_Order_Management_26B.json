@@ -1,0 +1,35 @@
+{
+  "kb_id": "1ea4f5f8-db84-4278-ad81-2a0ab3bcbb88",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:50:37.814606+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:50:37.814606+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Order Management",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "faiom",
+    "guide_title": "Implementing Order Management",
+    "chapter_title": "How Business-to-Business Messaging Works in Order Management",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faiom/how-business-to-business-messaging-works-in-order-management.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faiom",
+    "oracle_docs",
+    "order management",
+    "scm",
+    "types of messages that collaboration\nmessaging can send and receive"
+  ],
+  "content": "Oracle SCM \u2014 Order Management: Implementing Order Management. Chapter: How Business-to-Business Messaging Works in Order Management. Sections: Types of Messages That Collaboration\nMessaging Can Send and Receive. Oracle Collaboration Messaging uses a web service to communicate sales order details between your trading partner and Order Management. It communicates these details in XML payloads. Note A trading partner uses a web service endpoint that they set up and enabled on their server to send an XML document that contains source orders to the CollaborationMessage web service on Collaboration Messaging. Collaboration Messaging converts each source order to a CSV format (comma separated value) that Order Management supports. Collaboration Messaging uses a web service to upload the CSV files to a folder in Oracle WebCenter Content. You use the order import template and\na scheduled process to convert CSV files into sales orders. Collaboration Messaging subscribes to a business event that the scheduled process uses when it's done running. Order Management recognizes the event, then sends an order acknowledgment in an OAGIS message (Open Applications Group Integration Specification) through Collaboration Messaging to the trading partner. Order Management processes the\nsales order, then sends it to shipping for order fulfillment. Oracle Shipping creates\nand processes the shipment. Shipping finishes delivery, then sends the ship confirm and advance shipment notice in an OAGIS message, through Collaboration Messaging, then in a reply to the trading partner. Types of Messages That Collaboration\nMessaging Can Send and Receive Collaboration Message Description OAGIS_10.1_ACK_PO_COLLAB_MSG_OUT Send acknowledgment to the trading partner that Collaboration\nMessaging received the purchase order. OAGIS_10.1_ACK_CHANGE_PO_COLLAB_MSG_OUT Send acknowledgment to the trading partner that Collaboration\nMessaging received the purchase order change. OAGIS_10.1_PROCESS_SHIPMENT_COLLAB_MSG_OUT Send details to the trading partner about shipments. OAGIS_10.1_PROCESS_RCV_DEL_COLLAB_MSG_OUT Send details to the trading partner about purchase\norder deletions. Here are the types of messages that Collaboration\nMessaging can receive from the trading partner: Collaboration Message Description OAGIS_10.1_PROCESS_PO_COLLAB_MSG_IN Process purchase orders. OAGIS_10.1_CHANGE_PO_COLLAB_MSG_IN Change purchase orders. OAGIS_10.1_CANCEL_PO_COLLAB_MSG_IN Cancel purchase orders.",
+  "chapter_title": "How Business-to-Business Messaging Works in Order Management",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faiom/how-business-to-business-messaging-works-in-order-management.html",
+  "guide_title": "Implementing Order Management",
+  "product": "Order Management",
+  "pillar": "SCM"
+}

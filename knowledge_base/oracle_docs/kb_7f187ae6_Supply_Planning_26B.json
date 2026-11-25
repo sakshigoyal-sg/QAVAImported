@@ -1,0 +1,37 @@
+{
+  "kb_id": "7f187ae6-6c1e-40dd-a961-bdd059beb49f",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:52:16.336180+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:52:16.336180+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Supply Planning",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "fausp",
+    "guide_title": "Using Supply Planning",
+    "chapter_title": "Manage Notes in Supply Chain Planning",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fausp/manage-notes-in-supply-chain-planning.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fausp",
+    "notes for planning combinations",
+    "notes for planning level members",
+    "notes for plans",
+    "oracle_docs",
+    "scm",
+    "supply planning"
+  ],
+  "content": "Oracle SCM \u2014 Supply Planning: Using Supply Planning. Chapter: Manage Notes in Supply Chain Planning. Sections: Notes for Plans, Notes for Planning Level Members, Notes for Planning Combinations, Notes for Exceptions. Use Notes in Supply Chain Planning to document and communicate important information about your plan. You can use notes to provide reasons for any changes made to a plan or to record decisions and assumptions that led to those changes. You can save these notes for future reference or to provide details to other users. Participants in the plan management process can annotate the data with notes to document changes and assumptions. The notes functionality is available in the Demand Management, Supply Planning, Planning Central, and Sales and Operations work areas. You can create notes for the following: Plans Planning level members, such as\nitems, organization, and customers Planning combinations, such as\na specific item-organization-date-measure combination Exceptions When you create a note, you must specify a note type. Note types enable notes to be categorized, which you can use as search criteria. The following lists the predefined note types: General Assumption Decision Issue Possibility Risk Reference Special You also specify whether the note is private or public.\nPrivate notes are visible only to the user who created the note. Public\nnotes are visible to all the users with whom the object is associated. From the Demand Management or the Sales and Operations\nwork area, you can access the Notes table to display planning level\nmembers for Product hierarchies. You can create a layout to view the\nNotes table as part of the layout instead of as a dialog box. The\nNotes table is not available for Supply Planning or Planning Central. Notes for Plans You can create notes for plans. When you copy a plan,\nany notes associated with the plan are copied into the new plan. To create a note for a plan, do the following: Open the Plan Options page for your plan, and click the Manage Notes icon. In the Manage Notes dialog box, click Actions > Create . In the Create Note dialog box, add your notes. Click OK . Click Save and Close . Notes for Planning Level Members You can associate notes with planning-level members,\nsuch as items, organizations, and customers. You can create notes\nat any level of the hierarchy, such as on an individual item, on a\nbrand, or on a product category. Notes that you create on planning level members at lower levels in the hierarchy are visible when you open Manage Notes from an aggregate level. Notes that you create on level members aren't plan-specific. This means that a note associated with a level member is visible from any plan that contains that member. To create a note on a level member, select the level member, and select Create Note from the Actions menu. To view, edit, or delete an existing note, select the level member, and select Manage Notes from the Actions menu. Notes for Planning Combinations You can associate notes for the planning combinations,\nsuch as a specific item, organization, date, and measure combination.\nPlanning combinations appear as cells within a table. You can create a note at any level; however, they ar",
+  "chapter_title": "Manage Notes in Supply Chain Planning",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fausp/manage-notes-in-supply-chain-planning.html",
+  "guide_title": "Using Supply Planning",
+  "product": "Supply Planning",
+  "pillar": "SCM"
+}

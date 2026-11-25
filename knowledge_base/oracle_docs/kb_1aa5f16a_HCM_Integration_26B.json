@@ -1,0 +1,37 @@
+{
+  "kb_id": "1aa5f16a-7138-4308-a7ed-8efd2409e4a7",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:44:08.166131+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:44:08.166131+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "HCM Integration",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "fahex",
+    "guide_title": "HCM Extracts",
+    "chapter_title": "Overview of Global Payroll Interface Extract",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/fahex/overview-of-global-payroll-interface-extract.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "before you begin",
+    "chapter",
+    "fahex",
+    "geographies and legislative data group",
+    "hcm",
+    "hcm integration",
+    "legal employer",
+    "oracle_docs"
+  ],
+  "content": "Oracle HCM \u2014 HCM Integration: HCM Extracts. Chapter: Overview of Global Payroll Interface Extract. Sections: Before You Begin, Geographies and Legislative Data Group, Legal Employer, Payment Methods. Use the Global Payroll Interface report to\nextract payroll and employee details, such as the salary and deduction\ndetails. Note: Global Payroll Interface extracts and reports only\nemployee information. Global Payroll Interface reports historical records\nfor salary, element entries, and bank accounts on personal payment\nmethods. These records are all effective dated records that are effective\nwithin the specified extraction window. For all other data, Global\nPayroll Interface reports the top of the stack record that's effective\nwithin the specified extraction window. You can use Business Intelligence Publisher templates\nto send the extracted data to the payroll provider. Copy this extract\ndefinition to generate a custom flow with the same name as the extract. You can add custom fields to the extract definition.\nThe extracted data includes global and country specific data. Depending\nupon the LDG, the application copies country specific data. For example,\nwhen you copy a GPI extract definition within an Australian LDG context,\nglobal and Australia specific data is copied to the new extract. For the countries that support a calculation card,\nif you copy the delivered GPI V2 into the country\u2019s LDG, you get both\nglobal and data including the calculation card. If the country doesn't\nsupport a calculation card, only global data is extracted with the\ncountry specific name, address and bank account formats, and so on. Payroll Interface uses the HCM Extracts infrastructure. All delivery options available within HCM Extracts are available for Global Payroll Interface. For example, the output file can either be sent across through SFTP or using HCM Connect over to prespecified destinations. Before You Begin Set up certain elements including license type for country and territory while you configure the Global Payroll interface. Use the Features by Country or Territory task to set up Payroll Interface as the Selected Extension . Geographies and Legislative Data Group In the Setup and\nMaintenance work area, use the Load Geographies for US task in the Enterprise Profile\nfunctional area to load geographies and create the geography structure\nfor each country. Ensure that you have selected the Data Source of\neither GBG/Loqate or your own provider. In the Setup and Maintenance work area, use the Manage Legislative Data\nGroups task in the Workforce Structures functional area\nto define the legislative data groups to identify the country and\nits currency. Define at least one legislative data group for each\ncountry and associate it with a PSU to provide the payroll information\nfor workers. Legal Employer A legal employer is a legal entity that employs\nworkers. Define the legal entity type depending on the organization\nstructure as follows: One legal entity that's also a\npayroll statutory unit and a legal employer. Multiple legal entities which are\nchildren of one payroll statutory unit. Payment Methods Use the Organization\nPayment Methods task in My Client\nGroups to cre",
+  "chapter_title": "Overview of Global Payroll Interface Extract",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/fahex/overview-of-global-payroll-interface-extract.html",
+  "guide_title": "HCM Extracts",
+  "product": "HCM Integration",
+  "pillar": "HCM"
+}

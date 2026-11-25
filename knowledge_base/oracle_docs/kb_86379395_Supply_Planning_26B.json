@@ -1,0 +1,37 @@
+{
+  "kb_id": "86379395-db4f-4550-8949-a2f1819ea8ea",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:52:04.288220+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:52:04.288220+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Supply Planning",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "fausp",
+    "guide_title": "Using Supply Planning",
+    "chapter_title": "Manage Page Layouts in Supply Planning",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fausp/manage-page-layouts-in-supply-planning.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "create a page layout",
+    "edit a page layout",
+    "fausp",
+    "manage a page layout",
+    "oracle_docs",
+    "scm",
+    "supply planning"
+  ],
+  "content": "Oracle SCM \u2014 Supply Planning: Using Supply Planning. Chapter: Manage Page Layouts in Supply Planning. Sections: Create a Page Layout, Edit a Page Layout, Manage a Page Layout, Use the Plan Summary Layout. You can create and manage your page layouts. Use the Manage Page Layout action to modify the properties of your existing page layouts. You access a plan interface page by opening a plan from the Plans section of the Tasks pane in the Supply Planning work area. This topic discusses how to do the following: Create a page layout Edit a page layout Manage a page layout Use the Plan Summary page layout Create a Page Layout Page layouts are reusable across plans, simulation\nsets, and plan inputs. You can create page layouts or copy and then\nedit a page layout to create page layouts that are tailored to specific\nbusiness needs. Follow these steps to create a page layout: In the Supply Planning work area, click the Plans panel tab. In the Plans panel drawer, expand Plans list. Open a plan for which you want\nto create a page layout. From the Page Layout drop-down\nlist, click Create . Specify the following details and\nclick Save and Close : Enter a page layout name and description. Select the access level as Public\nor Private. Select Public to make the plan accessible for all users. Select Private to restrict the plan accessible to you and to\na list of users that you want to provide access. This creates an empty pane page layout. Click the Change drop-down list and select any layout. For example, select a two pane horizontal layout. Click Open and select the pane and add the content using the Open Table, Graph, or Tile Set dialog. Click Save Layout. Edit a Page Layout You can edit an existing page layout in two ways: Use the Save button to save the current page layout as it's currently\ndisplayed. For example, you can change the current page layout from\na one pane layout to two pane layout. The next time you use this page,\nthe layout appears as a two pane layout. You can also change a page layout\nby using the Manage action from\nthe page layout drop-down list. You can't edit the predefined page\nlayouts. You can copy and then edit the copy. Manage a Page Layout You can use Manage Page Layout to perform the following: Edit the page layouts that you\ncreated. You can move one pane to other using Manage page layouts.\nHowever, if you're using a public page layout, where you aren't the\nowner, then you can't make changes to the layout. You can only set\nthe layout to your default layout. Change the layout that's used as\nyour default layout when you initially open a plan, simulation set,\nor plan inputs. Delete layouts that you created,\nbut are no longer needed. Use the Plan Summary Layout Plan Summary is a predefined page layout that contains\na set of tiles and high level graphics you can use to review the business\nvalue of a plan. Using the Plan Summary layout, you can do the following: Measure the performance of a plan. Review plan information through\nthe individual Key Performance Indicators (KPIs). Perform plan analysis using the\ncontextual based navigation. Copy and configure the components\nof the Plan Summary page layout for your specific need. The structure of ",
+  "chapter_title": "Manage Page Layouts in Supply Planning",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fausp/manage-page-layouts-in-supply-planning.html",
+  "guide_title": "Using Supply Planning",
+  "product": "Supply Planning",
+  "pillar": "SCM"
+}

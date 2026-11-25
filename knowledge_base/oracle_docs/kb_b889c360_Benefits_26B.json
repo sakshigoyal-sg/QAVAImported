@@ -1,0 +1,36 @@
+{
+  "kb_id": "b889c360-76c3-4631-a8ee-e518504faecd",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:40:16.532481+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:40:16.532481+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Benefits",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "facmb",
+    "guide_title": "Using Benefits",
+    "chapter_title": "How You Get the Latest Benefits Relationship Information for a Worker",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/facmb/how-you-get-the-latest-benefits-relationship-information-for-a.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "benefits",
+    "chapter",
+    "conditions that affect refresh processing",
+    "facmb",
+    "hcm",
+    "how the refresh\nprocessing works",
+    "oracle_docs"
+  ],
+  "content": "Oracle HCM \u2014 Benefits: Using Benefits. Chapter: How You Get the Latest Benefits Relationship Information for a Worker. Sections: Conditions That Affect Refresh Processing, How the Refresh\nProcessing Works. To update a worker's benefits relationship\ninformation, click Refresh on\nthe Benefits Relationship tab of the Manage Benefits Relationship\npage in the Benefits Service Center page. Conditions That Affect Refresh Processing Refresh processing varies based on these conditions: Whether benefits relationships\nalready exist for the worker Whether the worker's assignments\nare already associated with benefits relationships How the Refresh\nProcessing Works The following table describes the results of the\nrefresh processing for each condition. Condition Processing Benefits relationships don't exist for the worker Creates worker benefits relationships for life event\nprocessing or unrestricted life event processing. The refresh processing\ncreates benefits relationships only if the corresponding values exist\nfor the worker's legal entity or country on the Configure Default\nBenefits Relationship page. Worker is terminated or transferred to another legal\nentity End dates the assignment record associated with the\nbenefits relationship as of the termination date Worker's primary assignment has changed or is incorrect Associates the new assignment with the benefits relationship",
+  "chapter_title": "How You Get the Latest Benefits Relationship Information for a Worker",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/facmb/how-you-get-the-latest-benefits-relationship-information-for-a.html",
+  "guide_title": "Using Benefits",
+  "product": "Benefits",
+  "pillar": "HCM"
+}

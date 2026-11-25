@@ -75,3 +75,54 @@ from QAVA") is structurally enforced by the code path, not separately re-verifie
 Operation against a real customer network boundary (firewalls, proxy configuration, outbound-only
 connectivity patterns a real enterprise network would impose) — all agent testing to date has run
 on the same workstation as the QAVA server itself. See `11-fusion-guide.md`'s recommended pilot.
+
+## Version compatibility and upgrade policy (OPS-029, 2026-11-23)
+
+The agent reports an engine capability version on claim (`ENGINE_CAPABILITY`,
+`core/automation_studio/model.py`, currently `3`); QAVA's preflight check refuses to assign a
+definition whose actions need a higher capability than the claiming agent reports, with a message
+naming the gap (`core/automation_studio/routes.py`'s `required_capability()` check) rather than
+failing mid-run. This is the real skew guard in place today — an older agent is blocked from work
+it can't run, never silently given it.
+
+What is **not yet formal policy** (stated, not built, since it needs no code — only documented
+intent the product owner should confirm before a real customer pilot):
+- **Supported skew window**: propose supporting an agent up to **2 capability versions behind**
+  QAVA's current one (an agent reporting `ENGINE_CAPABILITY=1` when QAVA is on `3` would already be
+  refused by the preflight check above for any definition using capability-2/3 actions, but could
+  still run older capability-1-only tests) — not yet a line anywhere that enforces or even states
+  this as the supported range.
+- **Upgrade procedure**: the agent has no self-update mechanism. An upgrade today means: stop the
+  agent process, pull/redeploy the new `core/automation_studio/agent_cli.py` and its dependencies
+  (same `Dockerfile.agent` image, new tag), restart with the same `QAVA_AGENT_TOKEN`. No rolling or
+  blue/green upgrade path exists — a customer running more than one agent should upgrade them
+  sequentially, not all at once, so an in-flight run on one isn't interrupted by every agent
+  restarting together.
+
+## Token rotation cadence (OPS-029, 2026-11-23)
+
+`STUDIO_RUNNER_TOKEN_TTL_DAYS` (default in `core/automation_studio/store.py`) already gives every
+runner token a lifetime, and `POST /workers/{id}/rotate-token` (VAPT-032) already issues a new one
+that invalidates the old one immediately. What's new here is stating the **cadence**: rotate before
+the token's TTL expires, not after — an expired token fails closed (the agent stops claiming work,
+it does not silently keep running on stale credentials), so treat the TTL as a deadline, not a grace
+period. No automatic reminder exists yet; a customer pilot should set a calendar reminder at
+TTL-minus-7-days until QAVA has its own expiry-warning notification.
+
+## Outbound network requirements (OPS-029, 2026-11-23)
+
+The agent only ever makes **outbound** HTTPS connections — it is never a listener, so no inbound
+firewall rule is needed on the customer's side:
+- To **QAVA itself** (`QAVA_URL`): polling for assigned work (`QAVA_AGENT_POLL_SECONDS`, default 5s),
+  reporting step results/logs/screenshots, and the health-check endpoint.
+- To **the application(s) under test**: whatever hosts the test definitions' `allowed_hosts` name —
+  the agent's own browser driver only navigates within that allow-list (same `core.url_safety`-style
+  host check QAVA's own hosted runner uses), so a customer's outbound firewall rule can be scoped to
+  exactly `QAVA_URL` plus those application hosts, nothing broader.
+- A corporate HTTP(S) forward proxy is supported the same way any Python `httpx`/Playwright process
+  picks one up — standard `HTTPS_PROXY`/`HTTP_PROXY`/`NO_PROXY` environment variables — but this has
+  not been exercised against a real proxy in testing; treat it as expected-to-work, not verified.
+
+**Still open, unchanged from before this pass**: a real pilot on an actual customer network (the one
+item in the original "Not yet verified" section above) is the only way to confirm all of this
+against real firewalls/proxies rather than the same-workstation testing done to date.

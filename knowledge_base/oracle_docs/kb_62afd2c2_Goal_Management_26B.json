@@ -1,0 +1,34 @@
+{
+  "kb_id": "62afd2c2-d6a1-485f-a52c-9fc234b7aef0",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:46:30.510635+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:46:30.510635+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Goal Management",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faugm",
+    "guide_title": "Using Goal Management",
+    "chapter_title": "As a manager, can I see all feedback requests that my team members have raised for their performance goals?",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faugm/as-a-manager-can-i-see-all-feedback-requests-that-my-team.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faugm",
+    "goal management",
+    "hcm",
+    "oracle_docs"
+  ],
+  "content": "Oracle HCM \u2014 Goal Management: Using Goal Management. Chapter: As a manager, can I see all feedback requests that my team members have raised for their performance goals?. Sections: . Even if you're a manager, you can't see all\nfeedback requests of performance goals of your team members. You can see only the feedback requests\nthat your team members have shared with you. You can't see the feedback requests\nraised for private goals. When assignment level security\nis enabled, you can see only the requested feedback that has been\nshared with you on goals for assignments that you can access.",
+  "chapter_title": "As a manager, can I see all feedback requests that my team members have raised for their performance goals?",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faugm/as-a-manager-can-i-see-all-feedback-requests-that-my-team.html",
+  "guide_title": "Using Goal Management",
+  "product": "Goal Management",
+  "pillar": "HCM"
+}

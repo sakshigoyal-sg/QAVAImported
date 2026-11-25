@@ -227,9 +227,11 @@ async def main() -> int:
         print(f"SQLite source not found: {sqlite_path}", file=sys.stderr)
         return 1
 
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+    from core.pg_password import require_postgres_password
     pg_dsn = (
         f"postgresql://{os.environ.get('POSTGRES_USER', 'oracle')}:"
-        f"{os.environ.get('POSTGRES_PASSWORD', 'oracledev')}@"
+        f"{require_postgres_password()}@"
         f"{os.environ.get('POSTGRES_HOST', 'localhost')}:"
         f"{os.environ.get('POSTGRES_PORT', '5432')}/"
         f"{os.environ.get('POSTGRES_DB', 'portal')}"

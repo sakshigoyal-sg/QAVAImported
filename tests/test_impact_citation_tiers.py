@@ -16,7 +16,7 @@ import pytest
 from core.impact_analyzer import _enforce_source_citations, _ground_citations_from_kb
 
 
-def _hit(similarity: float, module: str = "General Ledger", release: str = "26B", url: str = "https://oracle.example/doc"):
+def _hit(similarity: float, module: str = "General Ledger", release: str = "26B", url: str = "https://docs.oracle.com/doc"):
     return {"distance": 1.0 - similarity, "metadata": {"module": module, "oracle_release": release, "url": url}, "text": "matching chunk text"}
 
 
@@ -39,7 +39,24 @@ class TestCitationTierGrounding:
 
         assert grounded == 1
         assert items[0]["citation_tier"] == "VERIFIED"
-        assert items[0]["source_citation"] == "https://oracle.example/doc"
+        assert items[0]["source_citation"] == "https://docs.oracle.com/doc"
+
+    @patch("core.copilot.vector_store.get_collection")
+    @patch("core.copilot.vector_store.search")
+    @patch("core.copilot.embeddings.embed_single")
+    @patch("core.copilot.embeddings.embeddings_available")
+    def test_video_and_non_oracle_hits_are_never_cited(self, mock_avail, mock_embed, mock_search, mock_get_coll):
+        mock_avail.return_value = True
+        mock_embed.return_value = [0.1, 0.2]
+        mock_get_coll.return_value.count.return_value = 5
+        video = _hit(similarity=0.9, url="https://www.youtube.com/watch?v=abc")
+        video["metadata"]["source_type"] = "youtube"
+        other = _hit(similarity=0.8, url="https://example.com/oracle.com/page")
+        mock_search.return_value = [video, other]
+
+        items = [{"module_name": "General Ledger", "impact_description": "Posting rules changed for period close"}]
+        assert _ground_citations_from_kb(items, oracle_release="26B") == 0
+        assert "citation_tier" not in items[0]
 
     @patch("core.copilot.vector_store.get_collection")
     @patch("core.copilot.vector_store.search")

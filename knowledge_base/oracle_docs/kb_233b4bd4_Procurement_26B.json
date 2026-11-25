@@ -1,0 +1,36 @@
+{
+  "kb_id": "233b4bd4-12f3-4e12-998b-66c4408f0dec",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:57:38.621567+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:57:38.621567+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Procurement",
+    "oracle_release": "26B",
+    "pillar": "Procurement",
+    "guide_code": "oaprc",
+    "guide_title": "Using Procurement",
+    "chapter_title": "Considerations for Creating Approved Supplier List Entry",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/procurement/26b/oaprc/considerations-for-creating-approved-supplier-list-entry.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "oaprc",
+    "oracle_docs",
+    "procurement",
+    "procurement bu",
+    "scope",
+    "ship-to organization"
+  ],
+  "content": "Oracle Procurement \u2014 Procurement: Using Procurement. Chapter: Considerations for Creating Approved Supplier List Entry. Sections: Procurement BU, Scope, Ship-to Organization, Type, Status. An approved supplier list (ASL) entry controls\nwhat item or set of items can be procured from which suppliers (or\nrestrict from procuring). You can create an ASL entry to match just\nhow granular your organization wants to approve and track authorized\nsupply sources. Each entry can have supplier-item or supplier-category ordering attributes specified on the procurement BU or ship-to organization levels. Procurement BU Procurement business units are responsible\nfor procurement business function related activities including supplier\nmanagement, contract negotiation and administration, order issuance\nand administration. Approved supplier list entries can be created\nat a procurement BU level or for a specific ship-to organization within\na procurement BU. Scope Scope is primarily about what level in the\nbuying organization you're tracking authorized suppliers. A scope\nof Global allows the ASL entry to be used or enforced by all ship-to\norganizations that roll up to the requisitioning BU or BUs for which\nthe procurement BU is a service provider. Scope also has to do with how you define multiple\nattribute sets for different ship-to organizations. When an approved\nsupplier list entry is defined as Global , all ship-to organizations that roll up to the requisitioning BU\nor BUs for which the procurement BU is a service provider will reference\nthe global attribute set. When an approved supplier list entry is\ndefined as Ship-to Organization , you create an attribute set for one specific ship-to organization. Ship-to Organization As indicated above, the included ship-to organizations\ndefine the scope or domain of your approved supplier list entry. That\nis, the supplier relationship status maintained on the ASL is only\napplicable for orders which are for shipment to that specific ship-to\norganization. For global ASLs different ordering attribute sets can\nbe defined for specific ship-to organizations. Type You can associate the supplier or supplier\nsite to an item or a category for an approved supplier list entry\nby specifying the type. When an approved supplier list entry is defined\nas Item , you're associating the\nentry to a particular catalog item. When an approved supplier list\nentry is defined as Category ,\nyou're associating the entry to a particular procurement category.\nUsing category type lets you manage the supplier relationship for\nwhole a set of items that roll up to the category. Status Status identifies whether the supplier is\nauthorized to supply the item or set of items defined on the ASL.\nAnother key point about status is that it determines whether purchase\norders can be sourced and approved. These processing controls can\nbe associated to the status in the Manage Approved Supplier List Statuses\npage. Supplier-Item Attributes You can define the following additional ordering\nattributes for each supplier-item combination: Purchasing UOM Country of Origin Minimum Order Quantity Fixed Lot Multiple Source Documents You can specify blanket purchase agr",
+  "chapter_title": "Considerations for Creating Approved Supplier List Entry",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/procurement/26b/oaprc/considerations-for-creating-approved-supplier-list-entry.html",
+  "guide_title": "Using Procurement",
+  "product": "Procurement",
+  "pillar": "Procurement"
+}

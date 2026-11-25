@@ -1,0 +1,37 @@
+{
+  "kb_id": "5000468e-416e-4603-99ca-f744293d89fd",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:49:34.118938+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:49:34.118938+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Inventory Management",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "famml",
+    "guide_title": "Using Inventory Management",
+    "chapter_title": "High-Level Tasks and Roles for Inventory Management",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/famml/high-level-tasks-and-roles-for-inventory-management.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "famml",
+    "inventory management",
+    "inventory manager",
+    "oracle_docs",
+    "scm",
+    "warehouse manager",
+    "warehouse operator"
+  ],
+  "content": "Oracle SCM \u2014 Inventory Management: Using Inventory Management. Chapter: High-Level Tasks and Roles for Inventory Management. Sections: Warehouse Manager, Inventory Manager, Warehouse Operator. Here are the high-level tasks for roles in Oracle Fusion Cloud Inventory Management. Warehouse Manager Warehouse manager tasks can include: Review inventory balances Analyze materials management Inventory Manager Inventory manager tasks can include: Define ABC classifications Min-max replenishment Manage consigned goods Purchasing inventory manufacturing\nand maintenance Warehouse Operator Warehouse operator tasks can include: Manage inventory transactions Perform counts Execute movement requests For more information about inventory roles, duties, and privileges, refer to the Oracle Fusion Cloud SCM: Security Reference for Manufacturing and Supply Chain Materials Management Guide.",
+  "chapter_title": "High-Level Tasks and Roles for Inventory Management",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/famml/high-level-tasks-and-roles-for-inventory-management.html",
+  "guide_title": "Using Inventory Management",
+  "product": "Inventory Management",
+  "pillar": "SCM"
+}

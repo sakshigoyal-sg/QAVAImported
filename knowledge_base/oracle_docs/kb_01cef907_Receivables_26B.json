@@ -1,0 +1,37 @@
+{
+  "kb_id": "01cef907-38f2-4867-892e-4a8562bc0553",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:31:19.623172+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:31:19.623172+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Receivables",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "faofc",
+    "guide_title": "Using Receivables Credit to Cash",
+    "chapter_title": "How Revenue Scheduling Rules Are Used",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faofc/how-revenue-scheduling-rules-are-used.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faofc",
+    "financials",
+    "how the revenue\nschedule is calculated",
+    "oracle_docs",
+    "receivables",
+    "settings that affect revenue scheduling rules",
+    "using revenue scheduling rule types"
+  ],
+  "content": "Oracle Financials \u2014 Receivables: Using Receivables Credit to Cash. Chapter: How Revenue Scheduling Rules Are Used. Sections: Settings That Affect Revenue Scheduling Rules, How the Revenue\nSchedule Is Calculated, Using Revenue Scheduling Rule Types. Use revenue scheduling rules to determine revenue\nrecognition schedules for your transaction lines. Revenue scheduling\nrules determine the accounting period or periods in which to record\nrevenue distributions. You can assign a different revenue scheduling\nrule to each transaction line. Settings That Affect Revenue Scheduling Rules When you create a revenue scheduling rule, you assign the reference data set, enter a rule name and description, and select the rule type: If the rule type is Fixed Schedule,\nyou also enter the number of periods over which to recognize revenue\nfor this revenue scheduling rule. The rule start and end dates are\npopulated when you apply the revenue scheduling rule to the transaction\nline. If the rule type is Variable Schedule,\nyou can optionally specify the percentage of revenue to recognize\nin the first period. The remaining revenue is then prorated over the\nnumber of periods that you specify on the transaction line. To use revenue scheduling rules on a transaction, you\nselect an invoicing rule for the transaction and assign revenue scheduling\nrule information to each transaction line. Perform these entries for\neach rule type that you select on a transaction line: Daily Revenue\nRate, All Periods or Daily Revenue\nRate, Partial Periods : Enter a rule start date and a rule\nend date for the transaction line. Fixed Schedule : The default rule start date is the transaction accounting date,\nbut you can change it. The number of revenue periods is populated\non the transaction line according to the rule type definition. Variable Schedule : Enter a rule start date and the number of revenue periods over\nwhich to distribute revenue for the transaction line. How the Revenue\nSchedule Is Calculated The rule type on the revenue scheduling rule calculates\nthe revenue distributions on the transaction: The Daily\nRevenue Rate, All Periods rule type uses a daily revenue\nrate to accurately calculate revenue distributions across all accounting\nperiods, including both full and partial periods. A partial period\nis an accounting period with either a start date that isn't the first\nday of the period or an end date that isn't the last day of the period. Note: This rule type provides the most precise revenue recognition\nschedule. Use rules of this type in cases where you must meet strict\nrevenue accounting standards for partial accounting periods. Rules of this type require a rule start and end date\nduring transaction entry. If the transaction is imported with a rule\nof this type, then both dates are required by AutoInvoice. This rule type uses the total revenue amount for the\nline in conjunction with the number of days in the rule duration period,\nincluding both start and end date, to calculate the daily revenue\nrate. This calculation is: Daily Revenue Rate = Total Revenue / Number of Days (Total Rule Duration Period) This rule type can accurately calculate the revenue\nfor each period in the revenue recognition schedule. This calculation\nis: Revenue ",
+  "chapter_title": "How Revenue Scheduling Rules Are Used",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faofc/how-revenue-scheduling-rules-are-used.html",
+  "guide_title": "Using Receivables Credit to Cash",
+  "product": "Receivables",
+  "pillar": "Financials"
+}

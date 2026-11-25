@@ -1380,6 +1380,120 @@
     "configuration": "Costing setup and segment mapping",
     "security": "Costing administration roles"
    }
+  },
+  "Finance::Cash Management": {
+   "processes": [
+    {
+     "name": "Cash positioning",
+     "level": "High"
+    },
+    {
+     "name": "Bank statement reconciliation",
+     "level": "High"
+    },
+    {
+     "name": "Receipt processing and cash application",
+     "level": "Medium"
+    }
+   ],
+   "impact": {
+    "configuration": "Medium",
+    "security": "Medium",
+    "business_rules": "Medium",
+    "workflow": "Medium",
+    "data": "Low",
+    "integration": "Medium",
+    "reports": "Low",
+    "extensions": "None",
+    "personalizations": "None"
+   },
+   "effort": {
+    "configuration": [
+     1,
+     2
+    ],
+    "data": [
+     0,
+     1
+    ],
+    "security": [
+     0,
+     1
+    ],
+    "integration": [
+     0,
+     1
+    ],
+    "testing": [
+     1,
+     2
+    ],
+    "validation": [
+     1,
+     1
+    ]
+   },
+   "touches": {
+    "configuration": "Cash positioning, reconciliation rules and bank account setup",
+    "security": "Cash management and reconciliation roles"
+   }
+  },
+  "Finance::Fixed Assets": {
+   "processes": [
+    {
+     "name": "Asset additions",
+     "level": "High"
+    },
+    {
+     "name": "Depreciation",
+     "level": "Medium"
+    },
+    {
+     "name": "Capital expenditure planning",
+     "level": "Medium"
+    }
+   ],
+   "impact": {
+    "configuration": "Medium",
+    "security": "Low",
+    "business_rules": "Medium",
+    "workflow": "Low",
+    "data": "Low",
+    "integration": "Low",
+    "reports": "Low",
+    "extensions": "None",
+    "personalizations": "None"
+   },
+   "effort": {
+    "configuration": [
+     1,
+     2
+    ],
+    "data": [
+     0,
+     1
+    ],
+    "security": [
+     0,
+     1
+    ],
+    "integration": [
+     0,
+     1
+    ],
+    "testing": [
+     1,
+     2
+    ],
+    "validation": [
+     1,
+     1
+    ]
+   },
+   "touches": {
+    "configuration": "Asset books, categories and depreciation setup",
+    "security": "Asset accountant roles"
+   }
   }
  }
 }

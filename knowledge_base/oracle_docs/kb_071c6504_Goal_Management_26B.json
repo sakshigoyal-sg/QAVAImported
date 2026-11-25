@@ -1,0 +1,34 @@
+{
+  "kb_id": "071c6504-acce-4e5c-ac18-b0facf029c30",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:46:21.531042+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:46:21.531042+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Goal Management",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faugm",
+    "guide_title": "Using Goal Management",
+    "chapter_title": "How You Manage Performance Goals for Your Team Members",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faugm/how-you-manage-performance-goals-for-your-team-members.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faugm",
+    "goal management",
+    "hcm",
+    "oracle_docs"
+  ],
+  "content": "Oracle HCM \u2014 Goal Management: Using Goal Management. Chapter: How You Manage Performance Goals for Your Team Members. Sections: . You can manage performance goals for your\nteam members and assign goals to them. To add performance goals as a manager, use\nthe Goals and Performance Overview page. Go to My Team > Performance\nOverview . You can also manage goals for a worker from the\nGoals tab in the worker's person spotlight, if available to your role. Depending on your role and security privileges, you\ncan add worker goals using goal plans, the mass assignment request,\nand data loaders. As a manager, you can do these tasks: Assign a performance goal to your\nteam member's goal plan within a review period. Add target outcomes, if enabled,\nto goals and automatically update the person profiles of your reports. Add and update tasks to provide specific\nactions that determine how your reports can achieve their goals. Add notes to your team member's\ngoals and delete notes you added. Align the goals of your reports to\nother goals. Approve goals submitted by direct\nreports. Cancel or delete goals for your reports. Note: You can\u2019t delete goals that you assigned to your team members if they have added any note to the goal. You can cancel or delete goals assigned by HR specialists if this has been enabled in the goal plan. When you cancel or delete a goal assigned by an HR specialist, both the HR specialist and the employee whose goal was canceled or deleted receive notifications if the appropriate notifications have been enabled. Share your performance goals with\nyour team members or others. Copy a goal for a report and change\nthe goal plan and attributes of the new copied goal as appropriate.\nThe copied goal is added to the report's goals list. Move a goal to another goal plan.\nThe goal that's moved is no longer associated with the source goal\nplan. Extend a goal to another goal plan\nto let the worker continue working on the goal for a period later\nthan the current goal plan. The target goal plan must have an end\ndate later than the end date of the current goal plan. After extending,\nthe goal is associated with both the source and target goal plans.\nAny subsequent changes to the goal in the source goal plan are also\ncarried onto the target goal plan after you extend the goal. Track measurements added to goals\nfor your reports.",
+  "chapter_title": "How You Manage Performance Goals for Your Team Members",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faugm/how-you-manage-performance-goals-for-your-team-members.html",
+  "guide_title": "Using Goal Management",
+  "product": "Goal Management",
+  "pillar": "HCM"
+}
