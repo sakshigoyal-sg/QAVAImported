@@ -650,7 +650,7 @@ def build_all(g):
     <div class="ss-item"><div class="ss-num">70%</div><div class="ss-label">less testing effort across an Oracle Fusion implementation</div></div>
     <div class="ss-item"><div class="ss-num">70%</div><div class="ss-label">faster impact review of each quarterly Oracle release</div></div>
     <div class="ss-item"><div class="ss-num">85%</div><div class="ss-label">faster first draft of a functional design document</div></div>
-    <div class="ss-item"><div class="ss-num">10,000+</div><div class="ss-label">prebuilt, reusable test scripts in the library</div></div>
+    <div class="ss-item"><div class="ss-num">6,800+</div><div class="ss-label">prebuilt, reusable test scripts in the library</div></div>
   </div>
 </section>
 

@@ -20,7 +20,7 @@ import re
 # load, including a brand-new tab, because the browser's shared cache (not
 # per-tab) had the old assets/site.css cached from earlier in the session.
 # Bump this string any time site.css changes.
-CSS_VERSION = "20261125a"
+CSS_VERSION = "20261125b"
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
@@ -542,9 +542,9 @@ def comparison():
 # rather than keep restating an "in progress" certification on every pass.
 SEC_QA = [
     ("Which model does the platform run on?",
-     "We don't run a custom LLM. The platform runs on InfoBeans' own intelligence engine, tuned specifically for Oracle ERP work: reading release documents and requirements, and drafting test cases and FDD sections, with custom flows built for Oracle Fusion and tailored further by industry."),
+     "A purpose-built intelligence engine from InfoBeans, tuned specifically for Oracle ERP work: reading release documents and requirements, and drafting test cases and FDD sections, with custom flows built for Oracle Fusion and tailored further by industry."),
     ("Where does our data go?",
-     "Nowhere else. We don't use your data: it is never used to train a model and never shared with another client. Once a project is created, everything in it, from documents and requirements to test cases and results, stays inside that project and is kept separate from every other project."),
+     "Nowhere else. We don't use your data: it is never used to train a model and never shared with another client. Once a project is created, everything in it, from documents and requirements to test cases and results, stays inside that project and is kept separate from every other project. We also support region-based hosting, so your data can stay in the geography your governance policies call for."),
     ("Where does a human have to sign off?",
      "Four places. An SME approves scope before generation. Anything classified as a submit, approve, or delete action needs explicit confirmation before it runs. A person reviews results before they count as release sign off. And any locator or script the self healing engine repairs is held for review before a later run is allowed to trust it."),
     ("What happens to a test case the platform is not sure about?",

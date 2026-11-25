@@ -2378,6 +2378,14 @@ section.offer-zone.hub-product { padding-bottom: 56px; }
 
 /* ── 30a. Page hero: breadcrumb, one-line title, side-by-side sub + ICP ── */
 .page-hero { padding: 60px var(--band-x) 64px; position: relative; overflow: hidden; }
+/* A hero with no media and no side column (plain text sub only, e.g.
+   Security, Contact, Sitemap) leaves nothing to fill its own bottom
+   padding or the next section's top padding -- together these read as a
+   single oversized gap rather than two small ones. Tightened for that
+   layout only; a hero with media/actions keeps the fuller padding above,
+   which that figure or side column actually needs to breathe. */
+.page-hero:has(.ph-grid-solo) { padding-bottom: 28px; }
+.page-hero:has(.ph-grid-solo) + .offer-zone { padding-top: 28px; }
 .page-hero::after {
   content: ""; position: absolute; top: 0; right: 0; width: 46%; height: 100%;
   background-image: radial-gradient(var(--band-line) 1.2px, transparent 1.2px);
