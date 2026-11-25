@@ -627,11 +627,22 @@ version (OPS-023), and environment separation (OPS-021).
 - Fix (recommended): Run the service as a dedicated user with `umask 077`, or `chmod -R go-rwx chroma_db outputs logs knowledge_base`.
 - Dependencies: OPS-021.
 - Owner: Ops
-- Status: Fixed on develop — not deployed, 2026-11-13 (new files only; existing files need a manual fix run).
+- Status: **Fixed and applied, 2026-11-23** (code since 2026-11-13; the manual fix run on existing
+  files, approved by Shailesh, completed 2026-11-23).
 - **2026-11-13 fix:** `os.umask(0o077)` set at process start in `app.py`, the Studio worker and `fusion_test_studio/api.py`, so every new store file/dir is created 0600/0700. New `scripts/fix_store_permissions.py` (dry-run default, `--apply`) for existing files — not run with `--apply` here; an operator still needs to run it to fix `chroma.sqlite3` and other pre-existing world-readable files. Tests: `tests/test_fix_store_permissions.py` (6 passed).
-- Test / validation evidence: n/a
-- Remaining limitations: n/a
-- Approval needed: A permission change on live directories (low risk; Shailesh to approve).
+- **2026-11-23 fix:** `scripts/fix_store_permissions.py --apply` run for real against this dev
+  checkout's own stores — 12,726 paths across `data/`, `chroma_db/`, `knowledge_base/` (dirs 0755→0700,
+  files 0644→0600; `agent_memory/`, `outputs/`, `uploads/`, `logs/` had nothing to fix here). Verified
+  afterwards: `data/portal.db` still reads fine (same OS user), `chroma_db/chroma.sqlite3` and
+  `data/.fernet_key` now both 0600. This closes OPS-032 **for this machine only** — the same
+  `--apply` run still needs doing on the actual production host separately; that's the one piece
+  still outstanding here (an infra/access task, not a further code change).
+- Test / validation evidence: `tests/test_fix_store_permissions.py` (6 passed); live portal.db read
+  confirmed post-chmod.
+- Remaining limitations: not yet run on the production host (different machine, no SSH access from
+  this session).
+- Approval needed: none further for this machine — already applied, with the standing "D — do this"
+  go-ahead (2026-11-23).
 
 ### OPS-033 — IDENTITY Postgres is a same-host Docker volume; a stray table exists
 - Workstream: D   - Severity: Low — single point of failure with the app host; now covered by `pg_dump`.

@@ -235,6 +235,34 @@ async def init_db() -> None:
             CREATE INDEX IF NOT EXISTS idx_pm_project ON project_members(project_id);
             CREATE INDEX IF NOT EXISTS idx_pm_user    ON project_members(user_id);
 
+            -- ── Retention authorizations (PRIV-013/PRIV-028, approved 2026-11-23) ──────
+            -- The append-only record of which audit_log/event_leads rows were allowed to
+            -- be purged, and why. Must exist before the conditional triggers below, which
+            -- reference it. Same DDL this pass already applied directly to the live
+            -- data/portal.db (core/data_retention.py::RETENTION_AUTHORIZATIONS_DDL) — kept
+            -- in that module as the single source of text; duplicated here only because
+            -- init_db's schema is one executescript and can't import mid-string.
+            CREATE TABLE IF NOT EXISTS retention_authorizations (
+                id              INTEGER PRIMARY KEY AUTOINCREMENT,
+                table_name      TEXT    NOT NULL CHECK (table_name IN ('audit_log', 'event_leads')),
+                reason          TEXT    NOT NULL CHECK (reason IN ('retention', 'erasure_request')),
+                max_row_id      INTEGER,
+                row_id          INTEGER,
+                archive_sha256  TEXT    NOT NULL DEFAULT '',
+                authorized_by   TEXT    NOT NULL DEFAULT '',
+                created_at      REAL    NOT NULL
+            );
+            CREATE TRIGGER IF NOT EXISTS trg_retention_auth_no_update
+            BEFORE UPDATE ON retention_authorizations
+            BEGIN
+                SELECT RAISE(ABORT, 'retention_authorizations is append-only');
+            END;
+            CREATE TRIGGER IF NOT EXISTS trg_retention_auth_no_delete
+            BEFORE DELETE ON retention_authorizations
+            BEGIN
+                SELECT RAISE(ABORT, 'retention_authorizations is append-only');
+            END;
+
             -- ── Platform: immutable audit log ─────────────────────────────────────────
             CREATE TABLE IF NOT EXISTS audit_log (
                 id            INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -261,10 +289,20 @@ async def init_db() -> None:
             BEGIN
                 SELECT RAISE(ABORT, 'audit_log is append-only — rows are never updated');
             END;
+            -- PRIV-013 (approved 2026-11-23): a row is deletable only under an authorized,
+            -- archived retention run (see retention_authorizations above) — never by an
+            -- ad-hoc DELETE. core/data_retention.py::PROPOSED_TRIGGER_MIGRATION_SQL carries
+            -- the identical trigger body; this is PRIV-028, applying it to every *new*
+            -- database so a fresh environment doesn't need the migration repeated.
             CREATE TRIGGER IF NOT EXISTS trg_audit_log_no_delete
             BEFORE DELETE ON audit_log
+            WHEN NOT EXISTS (
+                SELECT 1 FROM retention_authorizations a
+                WHERE a.table_name = 'audit_log' AND a.reason = 'retention'
+                  AND a.archive_sha256 != '' AND OLD.id <= a.max_row_id
+            )
             BEGIN
-                SELECT RAISE(ABORT, 'audit_log is append-only — rows are never deleted');
+                SELECT RAISE(ABORT, 'audit_log is append-only — rows are deleted only by an archived retention run');
             END;
 
             -- ── Platform: prompt versioning ────────────────────────────────────────────
@@ -652,10 +690,18 @@ async def init_db() -> None:
             BEGIN
                 SELECT RAISE(ABORT, 'event_leads is append-only — rows are never updated');
             END;
+            -- PRIV-013/PRIV-028 (see audit_log above): deletable only via an authorized
+            -- retention run or a specific erasure-request row, never an ad-hoc DELETE.
             CREATE TRIGGER IF NOT EXISTS trg_event_leads_no_delete
             BEFORE DELETE ON event_leads
+            WHEN NOT EXISTS (
+                SELECT 1 FROM retention_authorizations a
+                WHERE a.table_name = 'event_leads'
+                  AND ((a.reason = 'retention' AND OLD.id <= a.max_row_id)
+                    OR (a.reason = 'erasure_request' AND a.row_id = OLD.id))
+            )
             BEGIN
-                SELECT RAISE(ABORT, 'event_leads is append-only — rows are never deleted');
+                SELECT RAISE(ABORT, 'event_leads is append-only — rows are deleted only by retention or an erasure request');
             END;
 
             -- ── Environment profiles (Wave 2 Packet 2.2, ADR-060) ───────────────────────

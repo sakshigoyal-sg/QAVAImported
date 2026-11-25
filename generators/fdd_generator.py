@@ -226,9 +226,27 @@ def _describe_image_gemini(client, model: str, b64: str, mime: str) -> str:
 
 
 def _describe_image(client, provider: str, model: str, file_path: str) -> str:
-    """Describe an image using the passed-in client (same dispatcher pattern as video_analyzer)."""
+    """Describe an image using the passed-in client (same dispatcher pattern as video_analyzer).
+
+    G1-2 (2026-11-24): this call goes straight to the provider SDK, bypassing
+    call_ai()'s gateway (an image content block doesn't fit call_ai's text-only
+    interface). In practice the provider reaching here is always the single
+    provider already validated for the whole job (app.py::_resolve_api_key or
+    get_enterprise_providers()'s cascade, both allow-list filtered) before any
+    file is processed — but this check is the same hard backstop call_ai and
+    core/copilot/embeddings.py already apply at their own dispatch points, so a
+    future caller that reaches this function with an unvalidated provider
+    can't silently send image content to a disallowed one.
+    """
     if not check_vision_support(provider):
         return f"[Image: vision not supported by provider '{provider}']"
+
+    from core.enterprise_provider import is_provider_allowed_for_customer_content
+    if not is_provider_allowed_for_customer_content(provider):
+        logger.warning(
+            f"Image description skipped: provider '{provider}' is not allowed for customer content"
+        )
+        return f"[Image: description skipped — provider '{provider}' is not approved for customer content]"
 
     _MIME = {".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg",
              ".gif": "image/gif", ".webp": "image/webp"}

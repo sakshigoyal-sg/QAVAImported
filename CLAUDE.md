@@ -511,6 +511,29 @@ Rules to keep when touching auth, routes or the SPA. Tests: `tests/test_security
 - **Cost/rate gate** — `cost_and_rate_gate` middleware covers every POST in `_LLM_ROUTE_PATTERNS`
   (global `RATE_LIMIT_RPM`/`MAX_DAILY_COST_USD` + per-user `RATE_LIMIT_RPM_PER_USER`, default 20).
   Add new LLM-backed routes to that list.
+- **Debate mode now goes through the same gateway as `call_ai` (SEC-080, 2026-11-23)**: when
+  `ENABLE_DEBATE_MODE=true`, `core/debate_engine.py::_call_provider` — the one real dispatch point
+  for every phase of a debate (1 primary + N fallback participants × generate/critique/synthesize) —
+  previously called each provider SDK directly, bypassing `core/test_generator.py::call_ai`'s
+  gateway entirely: no `cost_tracker.check_call_budget()` (a debate could run well past
+  `MAX_DAILY_COST_USD`/`MAX_TOKENS_PER_CALL` with zero enforcement) and no `minimize_text()` (raw
+  prompt text sent regardless of `ENABLE_DATA_MINIMIZATION`). Both are now applied at that same
+  dispatch point. The provider-allow-list half (PRIV-004/005,
+  `is_provider_allowed_for_customer_content()`) was already wired in `_build_engine()` separately —
+  unaffected by this change. **Known limitation, stated**: real per-call token/cost *recording*
+  (`cost_tracker.record_llm_call` with actual provider-reported usage, as `call_ai`'s own path does)
+  is not replicated for debate — it would need per-SDK response-usage extraction across 5 different
+  providers; this closes the enforcement gap, not full usage-telemetry parity for debate mode
+  specifically. Tests: `tests/test_debate_engine_gateway.py`.
+- **No hard-coded Postgres password fallback (SEC-003, 2026-11-24)**: every DSN builder
+  (`core/repository.py::PostgresConnectionProvider._dsn`, `core/job_queue.py`,
+  `core/assurance_engine.py`, `core/evidence_service.py`, `scripts/migrate_identity_to_postgres.py`)
+  used to fall back to the literal `oracledev` default also documented in `.env.example` whenever
+  `POSTGRES_PASSWORD` was unset — a deployment that forgot to set it got a known, guessable
+  password instead of a loud failure. They now call `core/pg_password.py::require_postgres_password()`,
+  which raises instead. **Still open**: the live/local `.env`'s `POSTGRES_PASSWORD` itself is still
+  `oracledev` — changing it is a deliberate operator action (every existing DB user/grant assumes
+  that value today), not done here. Tests: `tests/test_pg_password.py`.
 - **Errors** — catch-all handlers use `_server_error()` / `_server_error_body()` (log the exception,
   return a fixed message); don't put `str(e)` from an unexpected exception in a response.
 - **Secrets** — `data/.fernet_key` written 0600 via `core/database.py::write_secret_file`; rotate with
@@ -666,14 +689,27 @@ half of several PRIV items; the ones with a Legal/Shailesh dependency are unchan
   (no document id is stored anywhere to join a DB row to its chunks). Closing that needs either a
   document id in chunk metadata at ingest time, or a decision to sweep ChromaDB directly by
   `ingested_at` instead of through this table — a product decision, not made here.
-- **PRIV-004/005 (engineering half)** — `ALLOWED_LLM_PROVIDERS_CUSTOMER_CONTENT` (comma-separated
-  provider ids; **unset = every configured provider, no behaviour change**). When set, it is
-  enforced at `core/enterprise_provider.py::get_enterprise_providers()` (the fallback cascade skips
-  a disallowed provider instead of calling it) and at explicit single-provider selection (refused
-  with a clear error, not silently redirected). `DEBATE_PROVIDERS` is filtered through the same
-  allow-list before `core/debate_engine.py` starts; debate mode is refused outright if fewer than 2
-  approved providers remain. A per-project override is explicitly out of scope (PRIV-004 itself
-  calls it a separate, Legal-dependent decision) — this is a single platform-wide list.
+- **PRIV-003/004/005 — provider policy decided, fully fixed (2026-11-24).** Decision (Shailesh): a
+  separate curated allow-list is not required — an admin configuring a platform key for a provider
+  via `POST /api/admin/platform-keys` (super_admin only) *is* the approval for customer content.
+  `ALLOWED_LLM_PROVIDERS_CUSTOMER_CONTENT` (comma-separated provider ids; **unset = every configured
+  provider, no behaviour change**) still exists as an optional, off-by-default restriction for later
+  (e.g. one customer's contract forbidding a specific provider) — it is enforced at
+  `core/enterprise_provider.py::get_enterprise_providers()` (the fallback cascade skips a disallowed
+  provider instead of calling it) and at explicit single-provider selection (refused with a clear
+  error, not silently redirected); `DEBATE_PROVIDERS` is filtered through it before
+  `core/debate_engine.py` starts, refusing debate mode outright if fewer than 2 approved providers
+  remain. **Real gap found and fixed while implementing the decision**: `get_enterprise_providers()`
+  — the shared cascade every actual LLM call goes through (test generation, impact analysis, video,
+  nav_resolver, debate mode) — read provider keys only from raw `os.environ`, never from the
+  DB-backed `platform_api_keys` table `app.py::_resolve_api_key` already consulted for an explicit
+  single-provider pick. An admin setting a key through `/api/admin/platform-keys` therefore did
+  nothing for most real traffic. Fixed with a small in-memory write-through cache
+  (`core/enterprise_provider.py::set_platform_keys_cache`/`set_platform_key_cache_entry`/
+  `clear_platform_key_cache_entry`), primed once at startup in `app.py`'s `lifespan()` and updated
+  immediately by both platform-key routes; a platform key now wins over the env var, same
+  precedence `_resolve_api_key` already used. A per-project override remains out of scope (a
+  separate, future decision if ever needed). Tests: `tests/test_customer_content_provider_allowlist.py`.
 - **G1-2 (2026-11-23) — which provider served each request is now durably recorded.**
   `core/test_generator.py::call_ai()` was already the one real dispatch chokepoint for test
   generation, impact analysis, video-step consolidation, `core/nav_resolver.py`,
@@ -686,10 +722,11 @@ half of several PRIV items; the ones with a Legal/Shailesh dependency are unchan
   provider-agnostic text, not each provider's raw usage object; that's `core.cost_tracker
   .record_llm_call`'s separate `event_type="llm_call"` row, already wired in
   `core/config_platform/tool_llm.py` and `core/copilot/rag/query_engine.py`). Best-effort, never
-  raises. **Known remaining gap, stated not fixed**: `generators/fdd_generator.py`'s vision helpers
-  (`_describe_image_anthropic`/`_describe_image_openai`) call the provider SDK directly for
-  multimodal image-description requests, bypassing `call_ai` — its text-only interface doesn't fit
-  an image content block without a larger change. Tests:
+  raises. **`generators/fdd_generator.py`'s vision helpers** (`_describe_image_anthropic`/
+  `_describe_image_openai`) still call the provider SDK directly for multimodal image-description
+  requests, bypassing `call_ai` — its text-only interface doesn't fit an image content block without
+  a larger change; the provider allow-list check for that path was added separately, see the
+  2026-11-24 entry below. Tests:
   `tests/test_testgen_review_fixes.py::test_record_provider_call_*`, `test_call_ai_records_a_provider_call_*`.
 - **G1-2/G1-6 full gateway enforcement (2026-11-23).** The decision from the readiness review: the
   earlier G1-2/G1-6 work above was real but narrower than those rows actually ask for (durable
@@ -714,9 +751,34 @@ half of several PRIV items; the ones with a Legal/Shailesh dependency are unchan
   - Tests: `tests/test_testgen_review_fixes.py::test_call_ai_refuses_a_disallowed_provider_even_called_directly`,
     `test_call_ai_allows_a_listed_provider`, `test_call_ai_applies_gateway_data_minimization_when_enabled`,
     `test_call_ai_skips_minimization_when_disabled`.
-  - **Known remaining gap, same as before**: `generators/fdd_generator.py`'s vision helpers still
-    bypass `call_ai` entirely (direct SDK calls for image description), so neither the allow-list nor
-    minimization reaches that one path yet.
+  - **`generators/fdd_generator.py`'s vision helpers** still bypass `call_ai` entirely (direct SDK
+    calls for image description) — minimization doesn't apply there (the payload is image bytes, not
+    text); the allow-list gap was closed separately, see the 2026-11-24 entry below.
+- **`core/copilot/embeddings.py` gateway closed (2026-11-24).** Found while cross-checking G1-2 for
+  the enterprise readiness tracker: `embed_texts()` is the one real embedding dispatch point every
+  caller shares (`knowledge_service`, `tc_semantic_index`, `vector_store`, every ingestion module) —
+  it sent raw text straight to OpenAI's embeddings API whenever `OPENAI_API_KEY` was set, with
+  neither the provider allow-list nor data minimization `call_ai()` already enforces for LLM calls.
+  Now checks `is_provider_allowed_for_customer_content("openai")` before dispatching (a disallowed
+  provider degrades to the local sentence-transformers model, zero-padded to the configured
+  dimension — the same shape as an OpenAI call failure already falls back to, never an actual call
+  to a disallowed provider) and runs `minimize_text()` on every input when
+  `ENABLE_DATA_MINIMIZATION=true`. The local-model path is untouched (nothing leaves the process on
+  that path, so minimization isn't needed there). Tests: `tests/test_embeddings_gateway.py`.
+- **`generators/fdd_generator.py`'s vision gateway closed (2026-11-24).** `_describe_image()` — the
+  one real image-description dispatch point every FDD source file goes through — called the
+  provider SDK directly with no allow-list check, the one real gap left open by the three entries
+  above. In practice the provider reaching it was always already validated for the whole job before
+  any file is processed (`app.py::_resolve_api_key` for `/fdd/generate`'s single explicit provider,
+  `get_enterprise_providers()`'s cascade for `/enterprise/fdd/generate` — both allow-list filtered),
+  so this wasn't a live bypass in today's call paths; it's now also checked at the dispatch point
+  itself (`is_provider_allowed_for_customer_content(provider)` before building the request, same
+  hard-backstop pattern as `call_ai()` and `embeddings.py` above), so a future caller reaching this
+  function with an unvalidated provider can't silently send image content to a disallowed one.
+  `call_ai`'s text-only interface still doesn't fit an image content block, so this function
+  continues to call the provider SDK directly rather than going through `call_ai` itself — closing
+  that properly needs the larger multimodal-interface change, still not done. Data minimization
+  doesn't apply here (the payload is image bytes, not text). Tests: `tests/test_fdd_vision_gateway.py`.
 - **PRIV-013 (2026-11-23) — applied to the real local `data/portal.db`.** Shailesh approved the
   trigger migration and a 1-year `audit_log` retention period
   (`RETENTION_AUDIT_LOG_DAYS=365`, `.env`). `data/portal.db`'s `trg_audit_log_no_delete`/
@@ -725,12 +787,13 @@ half of several PRIV items; the ones with a Legal/Shailesh dependency are unchan
   against the real DB reports `eligible_rows: 0` today (every row is under a year old), so nothing
   has actually been purged yet. See `docs/security/privacy-data-governance-tracker.md`'s PRIV-013
   entry for the full detail.
-- **PRIV-028** — still not applied. `init_db()`'s own `CREATE TRIGGER IF NOT EXISTS` statements in
-  `core/database.py` were deliberately left unchanged (a fresh/new database still gets the original
-  unconditional triggers) — only the one real, already-existing `data/portal.db` was migrated
-  directly via `apply_trigger_migration()`, per `IF NOT EXISTS` not recreating an existing
-  differently-bodied trigger. Making every *future* database start with the conditional triggers
-  (replacing `init_db`'s own trigger SQL) is the still-open PRIV-028 item.
+- **PRIV-028 (fixed 2026-11-24)** — `init_db()`'s `CREATE TRIGGER`/`CREATE TABLE` statements in
+  `core/database.py` now create the `retention_authorizations` table and the same conditional,
+  authorization-gated `trg_audit_log_no_delete`/`trg_event_leads_no_delete` bodies the PRIV-013
+  migration already applied live to `data/portal.db` — every *new* database now starts in that
+  state directly, no separate per-environment migration needed. Existing databases are unaffected
+  (`CREATE TRIGGER IF NOT EXISTS` never recreates an existing differently-bodied trigger). Tests:
+  `tests/test_data_retention.py`.
 - **VAPT-030 remainder (2026-11-13 pass)** — re-checked every named area. `core/test_generator.py`'s
   requirement-extraction pass and Automation Studio discovery (`core/automation_studio/discovery.py`)
   were already fenced/neutralised on `develop` (ahead of the 2026-11-10 re-verification note, which

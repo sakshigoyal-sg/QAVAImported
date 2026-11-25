@@ -44,12 +44,15 @@
 ## Should happen before the assessment, lower urgency
 
 - [x] Fix SEC-111 (the CSP video-exemption path-matching bug) — fixed 2026-11-09.
-- [ ] Fix SEC-044 (a removed project member keeps a live chat session grounded against that project's
-      KB) and SEC-045 (an artifact-read ownership rule that may or may not be intentional) — both are
-      real, both need `app.py` changes no current agent made, both have exact fix sketches recorded.
-- [ ] Fix SEC-006 (rotate script missing Automation Studio's encrypted columns) so Approval Package B
-      (deleting the retired Fernet key) becomes safe to execute.
-- [ ] Clean up `.env` — leftover agent password, unused `SECRET_KEY` (SEC-005, SEC-009).
+- [x] Fix SEC-044 (a removed project member keeps a live chat session grounded against that project's
+      KB) and SEC-045 (an artifact-read ownership rule that may or may not be intentional) — both
+      fixed in `app.py` (SEC-045 on 2026-11-13; SEC-044 confirmed fixed 2026-11-23 — this checklist
+      had not been updated when the fix landed). See `security-remediation-tracker.md`.
+- [x] Fix SEC-006 (rotate script missing Automation Studio's encrypted columns) — fixed 2026-11-13,
+      `scripts/rotate_fernet_key.py` now re-encrypts both columns. Approval Package B (deleting the
+      retired Fernet key) still needs running it for real against the live key, not just the code fix.
+- [x] Clean up `.env` — leftover agent password, unused `SECRET_KEY` (SEC-005, SEC-009) — removed
+      from the live `.env` 2026-11-13.
 - [ ] Repair the corrupted Chroma search index found during the operations drill (`docs/operations/enterprise-readiness-tracker.md`,
       OPS-005) — take a backup first, one-statement FTS5 rebuild, ~2s.
 - [ ] Mark the stuck 128-day-old job row as failed (OPS-006) and free up disk space (host is at 94.7%).

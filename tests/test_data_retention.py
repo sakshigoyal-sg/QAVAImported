@@ -126,15 +126,25 @@ def test_invalid_days_refused(db):
 # ── append-only tables ──────────────────────────────────────────────────────
 
 
-def test_protected_tables_blocked_by_original_triggers(db):
+def test_fresh_database_already_has_the_authorized_trigger(db):
+    # PRIV-028 (2026-11-24): init_db() now creates the conditional, authorization-gated
+    # trigger directly — a brand-new environment no longer needs apply_trigger_migration
+    # run against it by hand. Running retention against a fresh DB therefore behaves the
+    # same as after a migration: event_leads purges outright (not archive-required),
+    # audit_log reports the already-covered archive_key_missing status (not blocked).
+    with sqlite3.connect(str(db)) as c:
+        assert dr.delete_guard_state(c, "audit_log") == "authorized"
+        assert dr.delete_guard_state(c, "event_leads") == "authorized"
     _lead(db, OLD)
     _audit(db, OLD)
     env = {"RETENTION_ENABLED": "true", "RETENTION_EVENT_LEADS_DAYS": "30",
            "RETENTION_AUDIT_LOG_DAYS": "30"}
     report = dr.run_retention(db, env=env, now=NOW, dry_run=False, tables=["event_leads", "audit_log"])
-    assert report["tables"]["event_leads"]["status"] == "blocked_by_trigger"
-    assert report["tables"]["audit_log"]["status"] == "blocked_by_trigger"
-    assert _n(db, "event_leads") == 1 and _n(db, "audit_log") == 1
+    assert report["tables"]["event_leads"]["status"] == "purged"
+    assert report["tables"]["audit_log"]["status"] == "archive_key_missing"
+    # The original old row survives (audit_log itself wasn't purged); a second row is the
+    # data_retention_purge entry the event_leads purge above appended.
+    assert _n(db, "event_leads") == 0 and _n(db, "audit_log") == 2
 
 
 def test_migration_requires_approval(db):
@@ -239,11 +249,13 @@ def test_erasure_is_dry_run_by_default(db):
     assert _n(db, "event_leads") == 1
 
 
-def test_erasure_blocked_before_migration(db):
+def test_erasure_works_on_a_fresh_database_without_a_separate_migration(db):
+    # PRIV-028: a fresh DB already carries the authorization-gated trigger, so an
+    # erasure request no longer needs apply_trigger_migration run first.
     _lead(db, RECENT, "p@x.example")
     r = dr.erase_event_leads("p@x.example", db, dry_run=False)
-    assert r["status"] == "blocked_by_trigger"
-    assert _n(db, "event_leads") == 1
+    assert r["status"] == "erased" and r["deleted_rows"] == 1
+    assert _n(db, "event_leads") == 0
 
 
 def test_erasure_after_migration_deletes_only_that_person_and_reports_audit_refs(db):

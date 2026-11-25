@@ -2447,6 +2447,11 @@ async def _supervise(factory, name: str, restart_delay: float = 30.0):
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     await _db.init_db()
+    # 2026-11-24: prime the in-memory platform-keys cache (core/enterprise_provider.py)
+    # so the provider cascade sees an admin-configured key immediately on startup,
+    # not only on the next set/delete via the admin routes.
+    from core.enterprise_provider import set_platform_keys_cache
+    set_platform_keys_cache(await _db.get_platform_api_keys())
     # A configuration write interrupted by a restart is never resumed: it
     # becomes OUTCOME_UNKNOWN and must be reconciled (core/config_execution.py).
     from core.config_execution import recover_interrupted_executions
@@ -3027,6 +3032,8 @@ async def set_platform_key(
     if not api_key.strip():
         raise HTTPException(400, "API key cannot be empty.")
     await _db.upsert_platform_api_key(provider, api_key.strip(), current_user["id"])
+    from core.enterprise_provider import set_platform_key_cache_entry
+    set_platform_key_cache_entry(provider, api_key.strip())
     from core.audit import audit_log, AuditEvent
     audit_log(AuditEvent.PLATFORM_API_KEY_SET, user_id=current_user["id"], metadata={"provider": provider})
     return {"saved": True, "provider": provider}
@@ -3037,6 +3044,8 @@ async def delete_platform_key(provider: str, current_user: dict = Depends(requir
     """Super-admin-only: remove the platform-wide key for a provider (calls
     then fall back to that provider's env var, if any)."""
     await _db.delete_platform_api_key(provider)
+    from core.enterprise_provider import clear_platform_key_cache_entry
+    clear_platform_key_cache_entry(provider)
     from core.audit import audit_log, AuditEvent
     audit_log(AuditEvent.PLATFORM_API_KEY_REMOVED, user_id=current_user["id"], metadata={"provider": provider})
     return {"deleted": True, "provider": provider}

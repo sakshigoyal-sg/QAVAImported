@@ -163,9 +163,10 @@ CREATE TRIGGER assurance_assessments_no_delete
 
 
 def _dsn() -> str:
+    from core.pg_password import require_postgres_password
     return (
         f"postgresql://{os.environ.get('POSTGRES_USER', 'oracle')}:"
-        f"{os.environ.get('POSTGRES_PASSWORD', 'oracledev')}@"
+        f"{require_postgres_password()}@"
         f"{os.environ.get('POSTGRES_HOST', 'localhost')}:"
         f"{os.environ.get('POSTGRES_PORT', '5432')}/"
         f"{os.environ.get('POSTGRES_DB', 'portal')}"
