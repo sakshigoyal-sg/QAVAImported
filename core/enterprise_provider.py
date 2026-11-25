@@ -12,6 +12,42 @@ logger = logging.getLogger(__name__)
 _PROVIDER_ORDER = ["anthropic", "gemini", "groq", "openrouter", "togetherai", "cerebras"]
 _VIDEO_PROVIDER_ORDER = ["anthropic", "gemini", "openrouter", "togetherai"]
 
+# ── Admin-configured platform keys (2026-11-24) ──────────────────────────────
+# get_enterprise_providers() is synchronous and called from ~15 places across
+# app.py/core/, so it can't itself await core.database.get_platform_api_keys()
+# (an async DB call) on every invocation. Before this, it read _API_KEY_ENVS
+# straight from os.environ, so a key a super_admin set via POST
+# /api/admin/platform-keys (core.database.platform_api_keys, decision:
+# PRIV-003/004 — a provider is "allowed for customer content" the moment an
+# admin has configured a key for it, no separate curated allow-list) was
+# invisible to this cascade: /api/admin/platform-keys worked for an explicit
+# single-provider pick (app.py::_resolve_api_key, which does check the DB
+# table) but never actually reached test generation, impact analysis, video,
+# debate mode or nav_resolver, which all go through this module instead.
+# Fixed with a small write-through cache, same "best-effort, JSON/DB is the
+# real source of truth" posture as core/redis_memory.py: app.py's lifespan()
+# primes it once at startup from the DB, and the two platform-key routes
+# update it immediately on every set/delete — no polling, no TTL, always
+# current within the same process.
+_platform_keys_cache: dict = {}
+
+
+def set_platform_keys_cache(keys: dict) -> None:
+    """Replace the whole cache — called once at startup with every
+    admin-configured key (core.database.get_platform_api_keys())."""
+    global _platform_keys_cache
+    _platform_keys_cache = dict(keys or {})
+
+
+def set_platform_key_cache_entry(provider: str, api_key: str) -> None:
+    """Called right after POST /api/admin/platform-keys writes the DB row."""
+    _platform_keys_cache[(provider or "").strip().lower()] = (api_key or "").strip()
+
+
+def clear_platform_key_cache_entry(provider: str) -> None:
+    """Called right after DELETE /api/admin/platform-keys/{provider}."""
+    _platform_keys_cache.pop((provider or "").strip().lower(), None)
+
 
 # ── PRIV-004/005: customer-content provider allow-list ───────────────────────
 # Every caller of get_enterprise_providers() in this codebase sends customer
@@ -33,6 +69,21 @@ def allowed_providers_for_customer_content():
 def is_provider_allowed_for_customer_content(provider: str) -> bool:
     allowed = allowed_providers_for_customer_content()
     return allowed is None or (provider or "").strip().lower() in allowed
+
+
+class ProviderNotAllowedError(RuntimeError):
+    """G1-2 (2026-11-23): raised by core.test_generator.call_ai() itself when
+    `provider` is not on ALLOWED_LLM_PROVIDERS_CUSTOMER_CONTENT — the
+    mandatory, fail-closed backstop. Every call site that builds its own
+    cascade already filters through get_enterprise_providers()/
+    is_provider_allowed_for_customer_content() before this point (that's the
+    normal path and the friendlier, earlier error for an explicit single-
+    provider choice — see app.py::_resolve_api_key, core/debate_engine.py,
+    core/model_router/router.py, core/copilot/rag/query_engine.py). This
+    exists so a call that reaches call_ai() with a disallowed provider is
+    refused there too, at the one real dispatch chokepoint every feature
+    shares, rather than trusting every present and future caller to have
+    checked first."""
 
 # In-memory circuit breaker: a provider that just failed with an unambiguous,
 # non-transient error (credits exhausted, invalid key, quota) is deprioritized
@@ -209,7 +260,9 @@ def get_enterprise_providers(video: bool = False, *, providers: list = None) -> 
     for p in candidate_order:
         if allowed is not None and p not in allowed:
             continue  # PRIV-004: not on the customer-content allow-list — skip, don't call it
-        key = os.getenv(_API_KEY_ENVS.get(p, ""), "").strip()
+        # Admin-configured platform key wins over the env var, matching
+        # app.py::_resolve_api_key's own precedence for an explicit pick.
+        key = _platform_keys_cache.get(p, "").strip() or os.getenv(_API_KEY_ENVS.get(p, ""), "").strip()
         if key:
             result.append((p, key, model_map.get(p, _DEFAULT_MODELS.get(p, ""))))
     healthy = [r for r in result if not _is_circuit_broken(r[0])]

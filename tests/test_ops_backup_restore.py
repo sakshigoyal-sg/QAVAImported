@@ -304,3 +304,75 @@ def test_encrypt_all_env_var_default(portal, tmp_path):
     target, m = backup.run_backup(portal, tmp_path / "bk", PASS,
                                    env={"QAVA_BACKUP_ENCRYPT_ALL": "true"}, encrypt_all=None)
     assert m["encrypted_full_backup"] is True
+
+
+# ── G2-15: full lifecycle — a backup survives a Fernet key rotation that ─────
+# happens after it was taken, and the CURRENT key can never silently "recover"
+# an older backup — only its own retired key file can. scripts/rotate_fernet_
+# key.py re-encrypts every row then writes the new key + keeps the old one at
+# data/.fernet_key.retired-<timestamp>; this proves that contract end-to-end
+# through the actual backup/restore tools rather than just unit-testing
+# rotation in isolation.
+
+def _rotate_in_place(root: Path) -> bytes:
+    """Mimic scripts/rotate_fernet_key.py's safety order directly against the
+    fake portal tree (that script talks to the live app's async DB router,
+    which this isolated fixture doesn't have) — re-encrypt platform_api_keys
+    with a new key, keep the old key file, write the new one."""
+    key_path = root / "data" / ".fernet_key"
+    old_key = key_path.read_bytes()
+    old = Fernet(old_key)
+    new_key = Fernet.generate_key()
+    new = Fernet(new_key)
+    conn = sqlite3.connect(str(root / "data" / "portal.db"))
+    rows = conn.execute("SELECT provider, encrypted_key FROM platform_api_keys").fetchall()
+    for provider, enc in rows:
+        plain = old.decrypt(enc.encode())
+        conn.execute("UPDATE platform_api_keys SET encrypted_key=? WHERE provider=?",
+                      (new.encrypt(plain).decode(), provider))
+    conn.commit()
+    conn.close()
+    import time as _time
+    retired = key_path.with_name(f".fernet_key.retired-{_time.time_ns()}")
+    retired.write_bytes(old_key)
+    retired.chmod(0o600)
+    key_path.write_bytes(new_key)
+    key_path.chmod(0o600)
+    return new_key
+
+
+def test_backup_taken_before_rotation_restores_self_consistently_with_its_own_key(portal, tmp_path):
+    key_before = (portal / "data" / ".fernet_key").read_bytes()
+    backup_before, _ = backup.run_backup(portal, tmp_path / "bk-before", PASS, env={}, encrypt_all=True)
+
+    key_after = _rotate_in_place(portal)
+    assert key_after != key_before
+    backup_after, _ = backup.run_backup(portal, tmp_path / "bk-after", PASS, env={}, encrypt_all=True)
+
+    # The pre-rotation backup restores with the pre-rotation key and its own
+    # (still correctly encrypted) row — unaffected by a rotation that happened
+    # on the live portal after the backup was already taken.
+    out_before = tmp_path / "restored-before"
+    r_before = restore.run_restore(backup_before, out_before, PASS, live_root=portal)
+    assert r_before["ok"], r_before["errors"]
+    assert r_before["checks"]["secrets"]["fernet_fingerprint_match"] is True
+    assert r_before["checks"]["secrets"]["encrypted_rows_decrypt"] == {"checked": 1, "failed": 0}
+    assert (out_before / "data" / ".fernet_key").read_bytes() == key_before
+
+    # The post-rotation backup restores with the NEW key.
+    out_after = tmp_path / "restored-after"
+    r_after = restore.run_restore(backup_after, out_after, PASS, live_root=portal)
+    assert r_after["ok"], r_after["errors"]
+    assert r_after["checks"]["secrets"]["fernet_fingerprint_match"] is True
+    assert (out_after / "data" / ".fernet_key").read_bytes() == key_after
+
+    # The retired key file is the ONLY way to recover the earlier backup's
+    # secret — the current (rotated) key must not decrypt it. This is exactly
+    # why rotate_fernet_key.py keeps data/.fernet_key.retired-<timestamp>
+    # instead of discarding the old key.
+    conn = sqlite3.connect(str(out_before / "data" / "portal.db"))
+    enc = conn.execute("SELECT encrypted_key FROM platform_api_keys WHERE provider='groq'").fetchone()[0]
+    conn.close()
+    with pytest.raises(Exception):
+        Fernet(key_after).decrypt(enc.encode())
+    assert Fernet(key_before).decrypt(enc.encode()) == b"sk-fake"

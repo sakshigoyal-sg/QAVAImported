@@ -1,0 +1,33 @@
+{
+  "kb_id": "c6e758a8-400c-4713-b3fd-91956a2f3263",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:57:33.148107+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:57:33.148107+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Procurement",
+    "oracle_release": "26B",
+    "pillar": "Procurement",
+    "guide_code": "oaprc",
+    "guide_title": "Using Procurement",
+    "chapter_title": "How Can I Mark a Purchasing Document, Supplier Definition, or Negotiation as a Favorite?",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/procurement/26b/oaprc/how-can-i-mark-a-favorite-purchasing-document-or-a-supplier.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "oaprc",
+    "oracle_docs",
+    "procurement"
+  ],
+  "content": "Oracle Procurement \u2014 Procurement: Using Procurement. Chapter: How Can I Mark a Purchasing Document, Supplier Definition, or Negotiation as a Favorite?. Sections: . You can mark your favorite purchasing document, supplier definition, or negotiation (RFQ, RFI, or auction) as a favorite. When you\u2019re on the view or edit page for the object, click the star at the end of the object name, and the star is highlighted. Now, you\u2019ve marked the purchasing document, supplier definition, or negotiation as a favorite. To manage favorites, click the star icon next to the Home icon. In the Favorites and Recent Items dialog box, you can see your recent favorites and organize them.",
+  "chapter_title": "How Can I Mark a Purchasing Document, Supplier Definition, or Negotiation as a Favorite?",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/procurement/26b/oaprc/how-can-i-mark-a-favorite-purchasing-document-or-a-supplier.html",
+  "guide_title": "Using Procurement",
+  "product": "Procurement",
+  "pillar": "Procurement"
+}

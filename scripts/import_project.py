@@ -531,6 +531,24 @@ async def import_project(bundle: dict, dry_run: bool) -> dict:
             counts["warnings"] += 1
     note(f"KG edges: {len(bundle['kg_edges'])} in bundle, {edge_created} created/would-create")
 
+    # ── per-project data files keyed by project id (tailoring rules, config workbook review) ──
+    _FILE_PATTERNS = {
+        "tailoring_rules": "data/test_data_tailoring/project_{id}.json",
+        "tailoring_steps": "data/test_data_tailoring/project_{id}_steps.json",
+        "workbook_review": "outputs/config_workbook_reviews/project_{id}_latest.json",
+    }
+    for key, content in (bundle.get("project_files") or {}).items():
+        pattern = _FILE_PATTERNS.get(key)
+        if not pattern or project_id is None:
+            continue
+        target = ROOT / pattern.format(id=project_id)
+        if dry_run:
+            note(f"Would write {target.relative_to(ROOT)}")
+            continue
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(json.dumps(content, indent=2, ensure_ascii=False, default=str), encoding="utf-8")
+        note(f"Wrote {target.relative_to(ROOT)}")
+
     # ── presentation config, re-keyed to this environment's project id ──
     if bundle.get("presentation") and project_id is not None:
         if not dry_run:

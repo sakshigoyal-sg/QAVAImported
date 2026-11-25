@@ -1,0 +1,36 @@
+{
+  "kb_id": "9c9117eb-4110-4bb2-becd-f4e1e1e98297",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:48:36.066415+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:48:36.066415+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Succession Planning",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "fatrs",
+    "guide_title": "Implementing Talent Review and Succession Management",
+    "chapter_title": "Talent Review Profile Options",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/fatrs/talent-review-profile-options.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fatrs",
+    "general profile option",
+    "hcm",
+    "oracle_docs",
+    "responsive profile options",
+    "succession planning"
+  ],
+  "content": "Oracle HCM \u2014 Succession Planning: Implementing Talent Review and Succession Management. Chapter: Talent Review Profile Options. Sections: General Profile Option, Responsive Profile Options. As an application implementor, you can use Talent Review profile values to configure the Oracle Fusion Cloud Talent Review work area. You can use profile options for these configurations: Specify the folder to store analyses\nfor selecting the review population for a meeting. Indicate if meeting facilitators\ncan include themselves in the review population or not. Enable responsive Oracle Talent Review pages. Configure how manager search works\nin responsive pages. General Profile Option This table describes the Oracle Talent Review profile value for specifying the default reports folder and lists the task that you need to use to change the profile value. Profile Option Code Profile Display Name Default Value What Happens When You Change the Profile Value Task to Use Comments HRR_DEFAULT_REPORT_FOLDER Default Reports Folder for Talent Review None HR specialists can add analyses to the specified\nfolder. They can then select an analysis to add workers to the review\npopulation of a talent review meeting. Talent Review Profile Option Values You can copy the folder path directly\nfrom Oracle Transactional Business Intelligence (OTBI) by navigating\nto Properties for one of the analyses in the folder. You can then\npaste the copied location in the Profile\nValue field. You can enter only one folder location. The profile value must start with\na forward slash (/), but not end with a forward slash. ORA_HRR_ALLOW_FACILITATOR_TO_SEARCH_OWN Allow facilitator to add themselves to the review\npopulation Y Meeting facilitators can\u2019t include themselves in\nthe review population of a Talent Review meeting. Manage Administrator Profile Values If a Talent Review meeting has more than one facilitator,\na facilitator can add any of the other facilitators to the review\npopulation. Also, facilitators can always include themselves as review\nparticipants. Responsive Profile Options Some profile options are specific to responsive Oracle Talent Review. Use the Manage Administrator Profile Values task to change the responsive profile options. Tip: Select the Talent Review application and click Search . This table describes the Talent Review profile values that are used for responsive Oracle Talent Review pages and lists the default value of the profile options. Profile Option Code Profile Display Name Default Value Effect of Enabling ORA_HRR_TALENT_REVIEW_RESPONSIVE_ENABLED Mobile-Responsive Talent Review Pages Enabled Y You will see the responsive Talent Review pages. ORA_HRR_LOV_SEARCH_TRMANAGERS_STARTSWITH Search for Talent Review Managers Starts with Enabled Y When you search for managers to include in a meeting\non a responsive Talent Review page, the search results include manager\nnames that start with the specified characters.",
+  "chapter_title": "Talent Review Profile Options",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/fatrs/talent-review-profile-options.html",
+  "guide_title": "Implementing Talent Review and Succession Management",
+  "product": "Succession Planning",
+  "pillar": "HCM"
+}

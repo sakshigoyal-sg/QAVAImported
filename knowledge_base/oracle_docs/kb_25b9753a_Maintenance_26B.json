@@ -1,0 +1,34 @@
+{
+  "kb_id": "25b9753a-6973-4db9-8415-f71695821805",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:56:37.059032+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:56:37.059032+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Maintenance",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "faumm",
+    "guide_title": "Using Maintenance",
+    "chapter_title": "Maintenance Job Roles",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faumm/overview-of-maintenance-job-roles.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faumm",
+    "maintenance",
+    "oracle_docs",
+    "scm"
+  ],
+  "content": "Oracle SCM \u2014 Maintenance: Using Maintenance. Chapter: Maintenance Job Roles. Sections: . Oracle Maintenance provides the following two predefined roles: Maintenance Manager Maintenance Technician Oracle recommends that security administrators don't assign these predefined roles directly to users. Instead, make a copy of a predefined role, remove the privileges that your users don't need, and assign users the role that contains only the privileges they need. So, the names of the roles your enterprise uses may be different from the names in this list. Maintenance Manager A role that's responsible for managing the department\nwhere the equipment of an organization are maintained and repaired.\nThe role is responsible for ensuring programs are in place for timely\nservice of the equipment, work orders are being completed by the maintenance\ntechnicians as per the schedule, and emergency repairs are quickly\ndone. The following are the major tasks that a maintenance\nmanager needs to perform: Communicate with the maintenance\ntechnicians regarding the scheduled maintenance work orders. Respond to emergency work orders\nthat arise unexpectedly. Alert the maintenance technician and communicate\nthe status back. Monitor completion of the maintenance\nwork orders. Define maintainable assets and\nset maintenance strategy for the assets. Establish maintenance programs,\nsuch as maintenance work definitions, maintenance standard operations,\nand so on. Ensure parts and tools are procured\nas necessary. Review the work order cost and\nhistory. Review the asset history. Maintenance Technician A role that's responsible for maintaining and repairing\nthe equipment of an organization. The role is responsible for completing\nthe assigned work orders on time and in correct order. The following are the major tasks that a maintenance\ntechnician needs to perform: Communicate with the maintenance\nmanager regarding the scheduled maintenance work orders for the week. Understand which maintenance work\norders needs to be worked on a particular day. Review the maintenance work order\ninformation, parts list information, part availability, and work order\nhistory. Perform the repair and maintenance\nof the equipment. Attend to the emergency work orders\nthat arise unexpectedly. Update and complete the maintenance\nwork order. Record the amount of time spent and materials used to\nperform the work. Take notes regarding the maintenance\nwork.",
+  "chapter_title": "Maintenance Job Roles",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faumm/overview-of-maintenance-job-roles.html",
+  "guide_title": "Using Maintenance",
+  "product": "Maintenance",
+  "pillar": "SCM"
+}

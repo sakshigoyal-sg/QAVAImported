@@ -1,0 +1,34 @@
+{
+  "kb_id": "4a5d1d34-a9ae-4ece-bb9c-5bf7065af442",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:44:13.312464+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:44:13.312464+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "HCM Integration",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "fahex",
+    "guide_title": "HCM Extracts",
+    "chapter_title": "Large Object User Entities",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/fahex/large-object-user-entities.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fahex",
+    "hcm",
+    "hcm integration",
+    "oracle_docs"
+  ],
+  "content": "Oracle HCM \u2014 HCM Integration: HCM Extracts. Chapter: Large Object User Entities. Sections: . You can use user entities in HCM Extracts to extract large object (LOB) data. The LOBs are a set of data types that are designed to hold large amounts of data. LOBs store various data such as audio, video, documents, and so on. Storing data in LOBs enables you to access and manipulate the data efficiently in your application. The LOB user entities extract content that's more than 240 characters, and you can only use the Large Object extract type to extract data from the large object user entities. The limitations for extracting Large Object extract type are: It supports only one block in a record. It doesn\u2019t support Changes Only extracts. It supports only the SFTP delivery option. It supports only large object user entities. Here are the 11 user entities that you can use in HCM extracts to extract large objects: User Entity Name Code Job Requisition IRC_JOB_REQUISITION_LRG_OBJ_UE Job Requisition Template IRC_JOB_REQUISITION_TEMPL_LRG_OBJ_UE Job Offer IRC_JOB_OFFER_LRG_OBJ_UE Goals HRG_EXT_GOAL_LRG_OBJ_UE Evaluation Participants HRA_EVAL_PARTICIPANTS_LRG_OBJ_UE Evaluation Ratings HRA_EVAL_RATINGS_LRG_OBJ_UE Evaluation Sections HRA_EVAL_SECTIONS_LRG_OBJ_UE Common Notes HRT_EXT_COMMON_NOTES_LRG_OBJ_UE Question Responses HRQ_EXT_QSTN_RESPONSES_LRG_OBJ_UE Content Library IRC_CONTENT_LIBRARY_LRG_OBJ_UE Profile Items HRT_EXT_PROFILE_ITEM_LRG_OBJ_UE HCM Extracts doesn't store the files that you transfer to the SFTP hosts using the SFTP configuration. You can review these files only from the remote directory, where the files are delivered.",
+  "chapter_title": "Large Object User Entities",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/fahex/large-object-user-entities.html",
+  "guide_title": "HCM Extracts",
+  "product": "HCM Integration",
+  "pillar": "HCM"
+}

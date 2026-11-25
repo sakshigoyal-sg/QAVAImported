@@ -1,0 +1,34 @@
+{
+  "kb_id": "e09306c0-e96a-4cca-bbb2-340f315a7a73",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:49:05.996218+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:49:05.996218+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Skills",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faudy",
+    "guide_title": "Using Dynamic Skills",
+    "chapter_title": "Components of Dynamic Skills",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faudy/components-of-dynamic-skills.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faudy",
+    "hcm",
+    "oracle_docs",
+    "skills"
+  ],
+  "content": "Oracle HCM \u2014 Skills: Using Dynamic Skills. Chapter: Components of Dynamic Skills. Sections: . The key components of Oracle Dynamic Skills are Skills Nexus, Skills Advisor, and Skills Center. Skills Nexus Skills Nexus improves the quality and depth of organizational knowledge by streamlining the capture and management of skills while enhancing their consistency and freshness. It builds and manages a customer tailored inventory relating skills and jobs that will be used for making skills recommendations in various people processes. Skills Advisor Skills Advisor intelligently recommends skills to enhance people, job, and resource data using a customer-specific skills and jobs inventory across HCM applications. Skills Center Skills Center is a centralized workspace from which individuals can explore, review, and manage personalized, AI-driven recommendations for skills, as well as people connections, development, and new growth opportunities throughout their entire employment journey. In Skills Center, as well as other application areas, Oracle provides AI-based matching of people, jobs, and resources (called Intelligent Matching), employing a multi-stage Natural Language Processing (NLP) pipeline that provides superior results to search by performing matching based on contextual similarity rather than exact match. Pipeline: In this context, we see the steps required for natural language parsing and analysis of textual data to determine which words or phrases represent or are related to skills or job titles.",
+  "chapter_title": "Components of Dynamic Skills",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faudy/components-of-dynamic-skills.html",
+  "guide_title": "Using Dynamic Skills",
+  "product": "Skills",
+  "pillar": "HCM"
+}

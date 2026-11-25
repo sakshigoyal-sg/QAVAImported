@@ -1,0 +1,37 @@
+{
+  "kb_id": "b0555bcf-3392-43b9-a17a-54d85abe2d88",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:31:17.513455+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:31:17.513455+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Receivables",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "faofc",
+    "guide_title": "Using Receivables Credit to Cash",
+    "chapter_title": "Create a Salesperson",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faofc/create-a-salesperson.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "assign resources to the user",
+    "chapter",
+    "create a user as a salesperson",
+    "define receivables salesperson reference accounts",
+    "faofc",
+    "financials",
+    "oracle_docs",
+    "receivables"
+  ],
+  "content": "Oracle Financials \u2014 Receivables: Using Receivables Credit to Cash. Chapter: Create a Salesperson. Sections: Create a User as a Salesperson, Assign Resources to the User, Define Receivables Salesperson Reference Accounts. Create salespersons for your transactions\nand sales credit assignments. Receivables provides the default salesperson No Sales\nCredit. If the Receivables system option Require salesperson is enabled and no salesperson is\ndefined, then No Sales Credit is populated by default on all transactions.\nIf AutoAccounting depends on salesperson, then you must assign revenue,\nfreight, and receivable general ledger reference accounts to No Sales\nCredit. These accounts are required when creating a debit memo reversal\nor when entering transactions with No Sales Credit. To create a salesperson, complete these tasks: Create a User as a Salesperson Assign Resources to the User Define Receivables Salesperson\nReference Accounts Create a User as a Salesperson You can create a new user or update an existing user\nas a salesperson. To create a new user as a salesperson: Navigate to the Create User page. Enter personal details for the\nuser. In the Employment Information section,\nselect Employee in the Person Type field. In the Resource Information section,\nselect Salesperson in the Resource Role field. Complete the rest of the page according\nto your requirements, and save. Assign Resources to the User Assign a salesperson role and reference data set to the user you just created. To assign resources to the salesperson user: Navigate to the Manage Resources\npage. Search for and select the user. In the Resource page that appears,\nnavigate to the Roles tab. In the Role Name field, assign the user a role of Salesperson or Sales Manager . If necessary, update the From Date and To\nDate fields. Navigate to the Salesperson tab. In the Set field, assign a reference data set to the salesperson. Complete the remaining fields according\nto your requirements, and save. Define Receivables Salesperson Reference Accounts Assign the necessary general ledger reference accounts to the user. If AutoAccounting depends on salesperson, Receivables uses the general ledger reference accounts that you assign to the salesperson, in combination with the AutoAccounting rules that you define, to derive the default revenue, freight, and receivable accounts to use on transactions that are assigned this salesperson. To assign general ledger reference accounts to the\nsalesperson user: Navigate to the Manage Salesperson\nAccount References page. Search for and select the salesperson\nuser. Enter or update the business unit. Enter the revenue, freight, and\nreceivable accounts to assign to this user, and save.",
+  "chapter_title": "Create a Salesperson",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faofc/create-a-salesperson.html",
+  "guide_title": "Using Receivables Credit to Cash",
+  "product": "Receivables",
+  "pillar": "Financials"
+}

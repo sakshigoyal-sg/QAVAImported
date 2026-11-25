@@ -1,0 +1,37 @@
+{
+  "kb_id": "c1f4e016-76b4-4026-bc07-5b181e919e21",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:30:36.216897+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:30:36.216897+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Payables",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "fappp",
+    "guide_title": "Using Payables Invoice to Pay",
+    "chapter_title": "How Invoice Components Fit Together",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fappp/how-invoice-components-fit-together.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "distributions",
+    "fappp",
+    "financials",
+    "header",
+    "lines",
+    "oracle_docs",
+    "payables"
+  ],
+  "content": "Oracle Financials \u2014 Payables: Using Payables Invoice to Pay. Chapter: How Invoice Components Fit Together. Sections: Header, Lines, Distributions, Installments. In the application, an invoice has a header,\nlines, distributions, and installments. The following figure shows the\ncomponents and their relationship to one another. Header An invoice header defines common information about\nan invoice, such as: Invoice number Invoice amount Supplier Payment terms An invoice header can have multiple invoice lines. Lines Invoice lines: Record details of the goods and\nservices including tax, freight, and miscellaneous charges Capture details necessary for integration\nwith applications, such as Oracle Fusion Assets, Oracle Fusion Projects,\nand Oracle Fusion Purchasing Can be generated automatically\nby matching an invoice to a purchase order, receipt, or consumption\nadvice Can be entered manually An invoice line can have one or more distributions. Distributions Distributions are used to create accounting entries\nand include information, such as: Accounting date Distribution combinations Projects information Installments An invoice can have one or more installments. Installments\ninclude information, such as: Due dates Due amounts Discount dates Payment method",
+  "chapter_title": "How Invoice Components Fit Together",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fappp/how-invoice-components-fit-together.html",
+  "guide_title": "Using Payables Invoice to Pay",
+  "product": "Payables",
+  "pillar": "Financials"
+}

@@ -1,0 +1,37 @@
+{
+  "kb_id": "ad26208a-5023-4f67-8ffd-1748b76abe1f",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:57:22.618989+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:57:22.618989+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "SCM Common",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "fammi",
+    "guide_title": "Getting Started with Manufacturing and Supply Chain Implementation",
+    "chapter_title": "Define Items and Item Structures",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fammi/define-items-and-item-structures.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "assigning items and structures to an organization",
+    "chapter",
+    "creating item structures manually",
+    "creating items manually",
+    "fammi",
+    "oracle_docs",
+    "scm",
+    "scm common"
+  ],
+  "content": "Oracle SCM \u2014 SCM Common: Getting Started with Manufacturing and Supply Chain Implementation. Chapter: Define Items and Item Structures. Sections: Creating Items Manually, Creating Item Structures Manually, Assigning Items and Structures to an Organization. Defining the master data for Oracle Fusion Cloud Manufacturing includes creating items and item structures. You can: Assign items and structures to\nyour new manufacturing plant. Create a work definition, which\nprovides a template for work order execution. Create Items. You can either manually create purchased and finished\ngoods items or import items. To create items, you must access the\nProduct Information Management work area. You can't do this through\nthe Setup and Maintenance work area. Creating Items Manually The steps to create an item manually are: On the Home page, select Product Management and then Product Information Management . Click the Tasks tab, and select Create Item . In the Create Item dialog box, provide values for the following\nfields: Organization Number of Items Item Class Select the appropriate item template,\nfrom the Available List and click\nthe > button to move it to the Selected List . Click OK . For more information, see the Oracle Fusion Cloud SCM Using Product Master Data Management guide. Creating Item Structures Manually An item structure defines items that make up a finished\ngood. A structure isn't required to create a work definition, but\na structure is generally in place. For more information, see the Oracle Fusion Cloud SCM Using Product Master Data Management guide. The steps to create item structures manually are: On the Home page, select Product Management and then Product Information Management . Click the Tasks tab, and select Manage Items . On the Manage Items tab, find an\nitem using Advanced Search . Select an item from the Search\nResults region. On the Edit Item page, click the\nStructures tab. Click the Plus icon. In the Create New Item Structure\nwindow, select a structure Name , and select Date in the Effectivity Control field. Click Apply and Add Details . In the Item Structure Details region\nof the Edit Item Structure page, search component items to associate\nwith the structure. Click Done . On the Edit Item tab, select Save and Close from the Save drop-down list. Assigning Items and Structures to an Organization Items are generally created in a master organization\nand then assigned to a manufacturing plant. You can assign items and structures manually or by\nmaking mass changes with a batch program that you access on the Manage\nItems tab. The steps to assign items and structure to an organization\nare: On the Home page, select Product Management and then Product Information Management . Click the Tasks tab, and select Manage Items . In the Manage Items window, find\nand select an item, but don't click the item number. If an item has\na structure, then you can move the structure too. Click Actions and select Manage Item\nMass Changes . Select Assign to Organizations . In the Organizations region of\nthe Assign Items to Organizations window, click the Select and Add icon. In the Select and Add: Organizations\nwindow, search for and select an organization. Click Apply and then Done . In the Assign Items to Orga",
+  "chapter_title": "Define Items and Item Structures",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fammi/define-items-and-item-structures.html",
+  "guide_title": "Getting Started with Manufacturing and Supply Chain Implementation",
+  "product": "SCM Common",
+  "pillar": "SCM"
+}

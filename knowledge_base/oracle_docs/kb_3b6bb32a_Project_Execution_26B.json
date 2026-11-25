@@ -1,0 +1,35 @@
+{
+  "kb_id": "3b6bb32a-5a0c-4c26-b353-55fd7623782c",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T23:01:15.001661+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T23:01:15.001661+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Project Execution",
+    "oracle_release": "26B",
+    "pillar": "Projects",
+    "guide_code": "oapex",
+    "guide_title": "Implementing Project Execution Management",
+    "chapter_title": "Project Enterprise Labor Resources Report",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/oapex/project-enterprise-labor-resources-report.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "oapex",
+    "oracle_docs",
+    "project execution",
+    "projects",
+    "report results"
+  ],
+  "content": "Oracle Projects \u2014 Project Execution: Implementing Project Execution Management. Chapter: Project Enterprise Labor Resources Report. Sections: Report Results. Review the project enterprise labor resources\nthat were imported or updated after running the Maintain Project Enterprise\nLabor Resources process. The report provides a summarized view for\nitems that were processed successfully, with warnings, and with errors. The report also provides detailed descriptions along\nwith error messages for ineligible resources that weren't processed.\nReview and take action on any errors that occurred while running the\nMaintain Project Enterprise Labor Resources job. Open the report from either the Scheduled Processes\npage or the Reports and Analytic work area. To obtain results for this report, you must: Have a project enterprise labor\nresource maintenance condition already created in the Setup and Maintenance\nwork area. Submit the Maintain Project Enterprise\nLabor Resources job. Report Results The following sections are included in the Maintain\nProject Enterprise Labor Resources report: Error Report Message Details Success Report for Imported Project\nEnterprise Labor Resources Success Report for Updated Project\nEnterprise Labor Resources Error Report Contains a list of all HCM persons in the project\nenterprise labor resource maintenance condition who weren\u2019t imported\nduring the job. To understand the reason for each error, review the\nmessage name and message details.. Message Details Describes the details of error messages associated\nwith each ineligible HCM person who wasn't imported during the job.\nUse this information to research and resolve the conditions that prevented\nthe creation or update of project enterprise labor resources. Success Report for Imported Project Enterprise\nLabor Resources Contains a list of each new project enterprise labor\nresource that was created from an HCM person during the job. To obtain\nresults in this section, you must select the option to create resources\nwhen you submit the Maintain Project Enterprise Labor Resources job. Success Report for Updated Project Enterprise\nLabor Resources Contains a list of each project enterprise labor\nresource that was successfully updated due to a change in the person's\nHCM attributes. To obtain results in this region, you must select\nthe option to update resources when you submit the Maintain Project\nEnterprise Labor Resources job.",
+  "chapter_title": "Project Enterprise Labor Resources Report",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/oapex/project-enterprise-labor-resources-report.html",
+  "guide_title": "Implementing Project Execution Management",
+  "product": "Project Execution",
+  "pillar": "Projects"
+}

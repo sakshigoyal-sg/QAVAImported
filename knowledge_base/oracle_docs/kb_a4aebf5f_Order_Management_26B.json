@@ -1,0 +1,37 @@
+{
+  "kb_id": "a4aebf5f-31cf-4a64-8b26-75ff90eb4894",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:49:57.330755+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:49:57.330755+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Order Management",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "fauom",
+    "guide_title": "Using Order Management",
+    "chapter_title": "Overview of Managing Sales Orders",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fauom/overview-of-managing-sales-orders.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "example of a sales order",
+    "fauom",
+    "fulfill sales orders",
+    "oracle_docs",
+    "order management",
+    "scm",
+    "use the order management page to get started"
+  ],
+  "content": "Oracle SCM \u2014 Order Management: Using Order Management. Chapter: Overview of Managing Sales Orders. Sections: Use the Order Management Page to Get Started, Fulfill Sales Orders, Example of a Sales Order. Use the Order Management work area to create a new sales order and to get details about sales orders and the fulfillment systems that your organization uses to fulfill them. Use the Order Management Page to Get Started Use the Order Management page in the Order Management work area as the starting point to create and manage your sales orders: You can: Create a new sales order. Monitor order status and fulfillment\nline exceptions. View sales orders and the orchestration processes that fulfill them. Use visual alerts and statuses to identify tasks that are in jeopardy. Check an item's availability, including options and their costs and delivery dates. Take corrective action, such as substitute an item or split an order line so you can supply an item from more than one warehouse. Manually schedule an order line. Manage holds. Manage messages. Recover from errors. Fulfill Sales Orders Your order administrator sets up Order Management\nand other Oracle applications, such as Oracle Inventory Management,\nto optimize order\nfulfillment for your organization. Here's a generic order fulfillment process: Note You sign into the Order Management work area, then create a new sales order on the New Sales Order page. You select the customer on the order header, add order lines, then submit. An orchestration process fulfills\nthe order lines. The orchestration process\nruns tasks that do fulfillment, such as schedule, reserve inventory,\nand ship. You can use it to monitor fulfillment status. To schedule fulfillment, the orchestration process uses the set up that your order administrator does for the supplier, such as how to determine the warehouse that will supply the item. For details, see Monitor Order Fulfillment . Order Management sends the sales order to Oracle Inventory Management, which reserves inventory, picks the item from warehouse shelves, then ships it to your customer. Inventory Management communicates the shipment's status to Order Management during order fulfillment, and Order Management displays these updated statuses in the Order Management work area so you can monitor fulfillment. Your customer confirms that they received the item. Order Management uses the billing that your order administrator set up, such as the payment terms for the customer, to bill the customer for the sales order, then billing collects payment. You can also set billing details on the order header. Order Management continuously updates the order status and displays it throughout the Order Management work area during fulfillment. Some organizations might also import source orders\nfrom an order capture system into Order Management. Ask your order\nadministrator for details about how order fulfillment works at your\norganization. Example of a Sales Order Here's an example of a sales order that you can create: Note Use the order header to add details about the customer. You set the Customer attribute to a value, such as Computer Service and Rentals, then Order Management fills in va",
+  "chapter_title": "Overview of Managing Sales Orders",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fauom/overview-of-managing-sales-orders.html",
+  "guide_title": "Using Order Management",
+  "product": "Order Management",
+  "pillar": "SCM"
+}

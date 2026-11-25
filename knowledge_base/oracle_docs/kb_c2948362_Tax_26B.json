@@ -1,0 +1,37 @@
+{
+  "kb_id": "c2948362-e716-4ef4-995b-e97743f99368",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:34:00.553622+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:34:00.553622+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Tax",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "fautx",
+    "guide_title": "Using Tax",
+    "chapter_title": "Examples of Tax Handling on Payables Transactions",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fautx/examples-of-tax-handling-on-payables-transactions.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fautx",
+    "financials",
+    "invoices matched to purchase orders",
+    "oracle_docs",
+    "prepayment and applied prepayment invoices",
+    "standard invoices",
+    "tax"
+  ],
+  "content": "Oracle Financials \u2014 Tax: Using Tax. Chapter: Examples of Tax Handling on Payables Transactions. Sections: Standard Invoices, Invoices Matched to Purchase Orders, Prepayment and Applied Prepayment Invoices, Price Corrections, Self-Assessed Tax Lines. The tax determination process uses your tax configuration setup and the details on the Oracle Fusion Payables transaction to determine which taxes apply to the transaction and how to calculate the tax amount for each tax that applies to the transaction. Oracle Fusion Tax provides tax calculation for Payables event classes of standard invoices, prepayment invoices, credit memos, debit memos, and expense reports. Tax determinants are a part of the transaction header and line. You can review the defaulted values and override them as necessary. Taxes are calculated automatically on validation when you access the tax lines or by the Calculate Taxes action. Examples of tax handling on Payables transactions\nare discussed in the following sections: Standard invoices Invoices matched to purchase orders Prepayment and applied prepayment invoices Price corrections Self-assessed tax lines Standard Invoices Oracle Fusion Tax automatically calculates transaction\ntaxes based on the document details and the relevant tax configuration.\nDepending on your security settings and options specified during tax\nsetup you can: Override the tax attributes to\nchange the tax calculated Enter manual tax lines Invoices Matched to Purchase Orders Oracle Fusion Purchasing integrates with Oracle Fusion\nTax to automatically determine the applicable taxes on a purchase\norder. You provide key tax-related information, known as tax determinants,\non the purchase order header and lines. Oracle Fusion Tax uses this\ninformation, along with other transaction information and defined\ntax setup, and calculates the taxes that are applicable on the purchase\norder. Taxes are calculated on a purchase order in view-only,\nfor example, you cannot directly update or override any tax details.\nHowever, you can modify the tax determinants on the purchase order\nso that the taxes are recalculated based on the revised information. Taxes are also calculated on a purchase requisition\nin a quote mode. The calculated taxes are available for reference\npurpose only. The nonrecoverable portion of the total calculated tax\namount applicable on a requisition is displayed as part of the requisition\napproval amount. When you create a purchase order from a requisition,\nthe tax determinants available on the requisition are copied to the\npurchase order and the taxes are recalculated based on the tax setup\navailable as of the date of the purchase order. When you create an invoice in Payables by matching\nit to a purchase order, the purchase order tax lines and tax-related\ninformation is copied to the invoice and tax is recalculated. The\ntax rate that is used in tax calculation is always derived from the\ninvoice date. If the tax rate has not changed between the purchase\norder date and the invoice date, then the tax calculation results\nin the same tax lines on the invoice as on the purchase order shipment\nline. If the tax rate has changed between the purchase order date\nand the invoice date, then the tax calculation results ",
+  "chapter_title": "Examples of Tax Handling on Payables Transactions",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fautx/examples-of-tax-handling-on-payables-transactions.html",
+  "guide_title": "Using Tax",
+  "product": "Tax",
+  "pillar": "Financials"
+}

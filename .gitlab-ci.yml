@@ -1,1 +1,45 @@
+# .gitlab-ci.yml — enables CI (OPS-020 / G1-4 / G2-5).
+# Targets Python 3.12 to match the app runtime (CLAUDE.md: Python 3.12, minimum 3.10 since
+# VAPT-028/OPS-023 2026-11-13 — 3.9 is end-of-life and no longer installs requirements.txt).
+# See docs/operations/ci-pipeline-proposal.md for the full rationale.
 
+stages:
+  - lint
+  - test
+  - security
+
+default:
+  image: python:3.12-slim
+  cache:
+    key:
+      files:
+        - requirements.txt
+    paths:
+      - .cache/pip
+  before_script:
+    - python -V
+    - pip install --cache-dir .cache/pip -r requirements.txt
+
+lint:
+  stage: lint
+  script:
+    - python -m compileall -q app.py core agent orchestration plugins validation generators scripts
+
+test:
+  stage: test
+  script:
+    # Targeted, not ./dev/verify.py — CI's job is to catch what a human skipped locally, not to
+    # duplicate the pre-merge gate. tests/live/* self-skip without Fusion env vars, same as local.
+    - pytest tests/ -q
+  artifacts:
+    when: always
+    reports:
+      junit: report.xml
+    expire_in: 7 days
+
+pip-audit:
+  stage: security
+  allow_failure: true   # advisory, not a merge blocker, until the owner wants it enforced
+  script:
+    - pip install --cache-dir .cache/pip pip-audit
+    - pip-audit -r requirements.txt

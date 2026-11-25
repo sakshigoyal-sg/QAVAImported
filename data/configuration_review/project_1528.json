@@ -1,0 +1,320 @@
+{
+  "_meta": {
+    "project_id": 1528,
+    "binding": {
+      "project_name": "Fusion Finance Transformation",
+      "instances": []
+    },
+    "title": "Project 1 multi-entity Financials configuration baseline",
+    "extension_policy": "Project-scoped implementation data for project 1528. Country rules are simplified product rules, not a statement of every Oracle localization requirement. Add new items or business units here; the engine reads whatever this file contains. Covers the Financials and tax items for the four Project 1 business units."
+  },
+  "reference_bu": "US01",
+  "business_units": [
+    {
+      "code": "US01",
+      "name": "US Operations",
+      "country": "US",
+      "country_name": "United States",
+      "currency": "USD"
+    },
+    {
+      "code": "DE01",
+      "name": "Germany Operations",
+      "country": "DE",
+      "country_name": "Germany",
+      "currency": "EUR"
+    },
+    {
+      "code": "UK01",
+      "name": "UK Operations",
+      "country": "GB",
+      "country_name": "United Kingdom",
+      "currency": "GBP"
+    },
+    {
+      "code": "IN01",
+      "name": "India Operations",
+      "country": "IN",
+      "country_name": "India",
+      "currency": "INR"
+    }
+  ],
+  "country_profiles": {
+    "US": {
+      "summary": "USD, US sales tax model"
+    },
+    "DE": {
+      "summary": "EUR, VAT, SEPA payments"
+    },
+    "GB": {
+      "summary": "GBP, VAT, UK payment considerations"
+    },
+    "IN": {
+      "summary": "INR, GST and GSTIN, India payment and logistics documents"
+    }
+  },
+  "comparison_columns": [
+    {
+      "item_id": "F1",
+      "label": "Currency"
+    },
+    {
+      "item_id": "F3",
+      "label": "Tax Configuration"
+    },
+    {
+      "item_id": "F4",
+      "label": "Payment Terms"
+    },
+    {
+      "item_id": "F5",
+      "label": "Invoice Approval"
+    }
+  ],
+  "items": [
+    {
+      "id": "F1",
+      "category": "Financials",
+      "name": "Ledger currency",
+      "reference_value": "USD",
+      "why_it_matters": "The ledger currency sets the currency every transaction in the business unit is accounted in.",
+      "country_rules": {
+        "DE": {
+          "expected": [
+            "EUR"
+          ],
+          "status": "EXPECTED_DIFFERENCE",
+          "on_violation": "POTENTIAL_ISSUE",
+          "reason": "Germany accounts in EUR."
+        },
+        "GB": {
+          "expected": [
+            "GBP"
+          ],
+          "status": "EXPECTED_DIFFERENCE",
+          "on_violation": "POTENTIAL_ISSUE",
+          "reason": "The United Kingdom accounts in GBP."
+        },
+        "IN": {
+          "expected": [
+            "INR"
+          ],
+          "status": "EXPECTED_DIFFERENCE",
+          "on_violation": "POTENTIAL_ISSUE",
+          "reason": "India accounts in INR."
+        }
+      },
+      "bu_values": {
+        "US01": "USD",
+        "DE01": "EUR",
+        "UK01": "GBP",
+        "IN01": "INR"
+      }
+    },
+    {
+      "id": "F2",
+      "category": "Financials",
+      "name": "Accounting calendar",
+      "reference_value": "Calendar year (Jan-Dec), 12 periods",
+      "why_it_matters": "The calendar controls period open and close dates and statutory reporting boundaries.",
+      "country_rules": {
+        "IN": {
+          "expected": [
+            "Fiscal year (Apr-Mar), 12 periods"
+          ],
+          "status": "EXPECTED_DIFFERENCE",
+          "reason": "India's statutory financial year runs April to March."
+        }
+      },
+      "bu_values": {
+        "US01": "Calendar year (Jan-Dec), 12 periods",
+        "DE01": "Calendar year (Jan-Dec), 12 periods",
+        "UK01": "Calendar year (Jan-Dec), 12 periods",
+        "IN01": "Fiscal year (Apr-Mar), 12 periods"
+      }
+    },
+    {
+      "id": "F3",
+      "category": "Financials",
+      "name": "Tax regime",
+      "reference_value": "US Sales Tax",
+      "why_it_matters": "The tax regime decides how tax is calculated, reported and reclaimed on every transaction.",
+      "country_rules": {
+        "DE": {
+          "expected": [
+            "Germany VAT"
+          ],
+          "status": "EXPECTED_DIFFERENCE",
+          "on_violation": "POTENTIAL_ISSUE",
+          "reason": "Germany uses VAT, not the US sales tax model."
+        },
+        "GB": {
+          "expected": [
+            "UK VAT"
+          ],
+          "status": "EXPECTED_DIFFERENCE",
+          "on_violation": "POTENTIAL_ISSUE",
+          "reason": "The United Kingdom uses VAT, not the US sales tax model."
+        },
+        "IN": {
+          "expected": [
+            "India GST"
+          ],
+          "status": "EXPECTED_DIFFERENCE",
+          "on_violation": "POTENTIAL_ISSUE",
+          "reason": "India uses GST, not the US sales tax model."
+        }
+      },
+      "bu_values": {
+        "US01": "US Sales Tax",
+        "DE01": "Germany VAT",
+        "UK01": "UK VAT",
+        "IN01": "India GST"
+      }
+    },
+    {
+      "id": "F4",
+      "category": "Financials",
+      "name": "Payment terms",
+      "reference_value": "Net 30",
+      "why_it_matters": "Payment terms drive cash flow, supplier relationships and early payment discount eligibility.",
+      "business_rule": {
+        "id": "BR-PAY-TERMS",
+        "text": "Standard supplier payment terms are Net 30 unless an exception is approved.",
+        "enforcement": "standard"
+      },
+      "bu_values": {
+        "US01": "Net 30",
+        "DE01": "Net 90",
+        "UK01": "Net 30",
+        "IN01": "Net 30"
+      },
+      "recommended_action": "Confirm whether the payment terms are an approved business exception."
+    },
+    {
+      "id": "F5",
+      "category": "Financials",
+      "name": "Invoice approval",
+      "reference_value": "Enabled",
+      "why_it_matters": "Without invoice approval, supplier invoices can be paid without an independent check.",
+      "business_rule": {
+        "id": "BR-INV-APPROVAL",
+        "text": "Invoice approval must be enabled in every business unit.",
+        "enforcement": "control"
+      },
+      "bu_values": {
+        "US01": "Enabled",
+        "DE01": "Enabled",
+        "UK01": "Enabled",
+        "IN01": "Disabled"
+      },
+      "recommended_action": "Review invoice approval configuration and confirm whether the deviation is intentional."
+    },
+    {
+      "id": "F6",
+      "category": "Financials",
+      "name": "Primary payment method",
+      "reference_value": "ACH",
+      "required": true,
+      "why_it_matters": "A business unit with no payment method configured cannot pay supplier invoices.",
+      "country_rules": {
+        "DE": {
+          "expected": [
+            "SEPA Credit Transfer"
+          ],
+          "status": "EXPECTED_DIFFERENCE",
+          "reason": "Euro payments in Germany are made through SEPA."
+        },
+        "IN": {
+          "expected": [
+            "NEFT / RTGS"
+          ],
+          "status": "EXPECTED_DIFFERENCE",
+          "reason": "Domestic bank transfers in India run on NEFT and RTGS."
+        }
+      },
+      "bu_values": {
+        "US01": "ACH",
+        "DE01": "SEPA Credit Transfer",
+        "UK01": null,
+        "IN01": "NEFT / RTGS"
+      },
+      "recommended_action": "Review payment method setup and add the required payment method."
+    },
+    {
+      "id": "T1",
+      "category": "Financials",
+      "name": "GSTIN registration",
+      "reference_value": "Not applicable",
+      "applies_to_countries": [
+        "IN"
+      ],
+      "required": true,
+      "why_it_matters": "A GSTIN is required to charge and reclaim GST in India.",
+      "country_rules": {
+        "IN": {
+          "expected": [
+            "Configured"
+          ],
+          "status": "CONFIGURED_CORRECTLY",
+          "reason": "India-specific tax registration information is present as expected."
+        }
+      },
+      "bu_values": {
+        "IN01": "Configured"
+      }
+    },
+    {
+      "id": "T2",
+      "category": "Financials",
+      "name": "VAT registration number",
+      "reference_value": "Not applicable",
+      "applies_to_countries": [
+        "DE",
+        "GB"
+      ],
+      "required": true,
+      "why_it_matters": "A VAT registration number is needed to issue compliant invoices and reclaim VAT.",
+      "country_rules": {
+        "DE": {
+          "expected": [
+            "Configured"
+          ],
+          "status": "CONFIGURED_CORRECTLY",
+          "reason": "A VAT registration is present, as expected for Germany."
+        },
+        "GB": {
+          "expected": [
+            "Configured"
+          ],
+          "status": "CONFIGURED_CORRECTLY",
+          "reason": "A VAT registration is present, as expected for the United Kingdom."
+        }
+      },
+      "bu_values": {
+        "DE01": "Configured",
+        "UK01": "Configured"
+      }
+    },
+    {
+      "id": "T3",
+      "category": "Financials",
+      "name": "E-invoicing registration",
+      "reference_value": "Not applicable",
+      "applies_to_countries": [
+        "IN"
+      ],
+      "why_it_matters": "E-invoicing registration is needed once turnover passes the statutory threshold.",
+      "country_rules": {
+        "IN": {
+          "expected": [
+            "Registered"
+          ],
+          "status": "CONFIGURED_CORRECTLY",
+          "reason": "E-invoicing registration is in place."
+        }
+      },
+      "bu_values": {}
+    }
+  ]
+}

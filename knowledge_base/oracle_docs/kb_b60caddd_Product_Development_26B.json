@@ -1,0 +1,37 @@
+{
+  "kb_id": "b60caddd-bd7d-4cf1-8926-f8f83c89b827",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:54:41.201222+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:54:41.201222+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Product Development",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "faupd",
+    "guide_title": "Using Product Development",
+    "chapter_title": "Information Tiles on Product Development Overview Page",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faupd/information-tiles-on-product-development-overview-page.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faupd",
+    "my changes information tile",
+    "my favorite items information tile",
+    "my worklist information tile",
+    "oracle_docs",
+    "product development",
+    "scm"
+  ],
+  "content": "Oracle SCM \u2014 Product Development: Using Product Development. Chapter: Information Tiles on Product Development Overview Page. Sections: My Favorite Items Information Tile, My Worklist Information Tile, My Changes Information Tile. The information tiles organize information about the business objects in Oracle Product Development. They help you find additional data on favorite items, change orders, and notifications approaching deadlines. To expand an information tile, click the down arrow\nicon in the tile. You can then select from, and drill into the information\nin that tile. My Favorite Items Information Tile This information tile organizes items and structures that you've marked as a favorite. The categories in the tile - Released , Unreleased , and Obsolete - can be similar\nor parallel with lifecycle phases that are used by your company. The\nadministrator associates these categories with a lifecycle phase type\nused in your company. For example, your administrator can configure\nthe design and the prototype lifecycle phases as unreleased. When\nyou click each category, you see the items that are currently in the\nlifecycle phase associated with that category. My Worklist Information Tile This information tile filters and collects\nyour notifications about tasks that you must act on. Click each category\nto see your notifications in that category. Or click the down arrow\nicon (View My Worklist) to see your entire worklist. You can filter the notifications to view either pending\nor all notifications, and also perform actions on notifications. For\nexample, you may be notified to review a change order, and you can\napprove or reject the change order from here. Actions that aren't\navailable on a selected notification are disabled. The calculations for the Worklist are based on the Need-by Date attribute. Overdue Deadline : The Need-by Date has already passed. Approaching Deadline : The Need-by Date is less than 2 days away. Waiting for Review : The Need-by Date is in 3 days or more, or not specified. You can select the Pending option to see the changes that you must act on. Note: The commercial change orders display the approve, and reject buttons. The approval type column isn't populated for new item requests, and it doesn\u2019t have the approve or reject buttons. My Changes Information Tile This information tile compiles the number of change\norders that you created. Open link shows all change orders in Draft or Open status; Pending\nApproval link shows all change orders in Interim Approval\nor Approval status, which means changes are yet to be approved or\nrejected; Approved link shows all change orders that have been approved, and are therefore\nready to be Scheduled or Completed. To view change orders, click the View My Changes\nbar (or the down arrow icon). The My Changes page appears. You can\nuse the My Changes page to perform the following: Create, edit, or delete change\norders and change requests. Sort change orders based on date,\nnumber, and description. Filter change orders based on type,\nstatus, cycle time, date when the change was created, and so on.",
+  "chapter_title": "Information Tiles on Product Development Overview Page",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faupd/information-tiles-on-product-development-overview-page.html",
+  "guide_title": "Using Product Development",
+  "product": "Product Development",
+  "pillar": "SCM"
+}

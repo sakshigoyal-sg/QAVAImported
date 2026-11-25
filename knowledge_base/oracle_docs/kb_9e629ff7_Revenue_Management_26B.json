@@ -1,0 +1,37 @@
+{
+  "kb_id": "9e629ff7-aa54-4263-a88a-998c0746f3f0",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:33:11.304784+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:33:11.304784+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Revenue Management",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "fafrm",
+    "guide_title": "Using Revenue Management",
+    "chapter_title": "Import Additional Satisfaction Events for Revenue Contracts",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fafrm/import-additional-satisfaction-events-for-revenue-contracts.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "correct spreadsheet errors",
+    "fafrm",
+    "financials",
+    "oracle_docs",
+    "resume revenue recognition",
+    "revenue management",
+    "suspend revenue recognition"
+  ],
+  "content": "Oracle Financials \u2014 Revenue Management: Using Revenue Management. Chapter: Import Additional Satisfaction Events for Revenue Contracts. Sections: Suspend Revenue Recognition, Resume Revenue Recognition, Correct Spreadsheet Errors, Validation Considerations. In some circumstances, you may need to import\nadditional satisfaction events into a contract. For example, let's say that a customer has a telecommunication\ncontract that includes a device with a talk and text plan for a period\nof 24 months. After nine months, the customer requests a temporary\nsuspension of the contract for three months while she travels abroad. Suspend Revenue Recognition You can temporarily suspend revenue recognition for a contract without canceling it and creating a new contract. Here's how: Open the Revenue Basis Data Import\nfile-based data import template. Click the VRM_SOURCE_DOC_SUB_LINES worksheet tab. In the Period Satisfaction Event Action Type column, enter Reverse. In the Period Satisfaction Event Effective Date column, enter\nthe date when the contract suspension begins (the date when the application\nstops recognizing revenue). Enter any additional required information. Submit the template and the import\nprocess reverses the satisfaction events and the revenue recognized\nbeginning in the period in which the period satisfaction event effective\ndate falls. Resume Revenue Recognition At the end of the three-month suspension period,\nyou want the contract to resume revenue recognition. Here's how: Open the Revenue Basis Data Import\nfile-based data import template. Click the VRM_SOURCE_DOC_SUB_LINES worksheet tab. In the Period Satisfaction Event Action Type column, enter Reinstate. In the Period Satisfaction Event Effective Date column , enter\nthe effective date of the reinstatement, which is the day after the\nsuspension ends. Enter any additional required information. Submit the template and the import\nprocess creates satisfaction events for that service and recognizes\nrevenue beginning in the period in which the period satisfaction event\neffective date falls. After you reinstate revenue recognition, the contract\nis automatically extended for an additional three months, which is\nthe amount of time the contract was suspended. Contracts are extended\nby periods or days, depending on the satisfaction plan type: Satisfaction Plan Type Extended by Fixed Schedule or Variable Schedule Number of periods Daily Rates Partial Periods or Daily Rates All Periods Number of days Correct Spreadsheet Errors If any lines fail during the import process, use\nthe Correct Contract Document Errors spreadsheet to correct the errors. Validation Considerations Keep these points in mind when suspending and resuming\nrevenue recognition: The Create Contract Renewal Source\nData process doesn't create a renewal contract if revenue recognition\nof the base contract was put on hold and hasn't yet resumed. The values sent for new attributes\nare ignored if the corresponding line is renewed. If you suspend and reinstate a\nbase contract before the contract is renewed, then the Create Contract\nRenewal Source Data process creates the renewed contract with a start\ndate that's the effective plan end date of the base contract plus\n1. Let's look at an example: Your",
+  "chapter_title": "Import Additional Satisfaction Events for Revenue Contracts",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fafrm/import-additional-satisfaction-events-for-revenue-contracts.html",
+  "guide_title": "Using Revenue Management",
+  "product": "Revenue Management",
+  "pillar": "Financials"
+}

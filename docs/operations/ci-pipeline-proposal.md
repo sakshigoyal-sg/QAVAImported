@@ -1,10 +1,13 @@
 # CI pipeline proposal (OPS-020)
 
-**Status: proposal only — not wired up.** `.gitlab-ci.yml` is deliberately left as its current
-1-byte placeholder. This document is a ready-to-use pipeline for the repo owner to switch on when
-they decide to (copy the YAML below into `.gitlab-ci.yml` and set `CI_ENABLED` at the project
-level, or just commit the file — GitLab CI runs any commit that lands with a non-empty
-`.gitlab-ci.yml`). No agent working this tracker enables CI on its own initiative.
+**Status: enabled 2026-11-22 (G1-4).** `.gitlab-ci.yml` now carries this pipeline, updated to
+a `python:3.12-slim` image (the proposal below originally targeted 3.9; CLAUDE.md moved the runtime
+floor to 3.10/3.12 on 2026-11-13, VAPT-028/OPS-023, since 3.9 is end-of-life and no longer installs
+`requirements.txt`). The YAML below is kept for reference/history; the live file is `.gitlab-ci.yml`
+at the repo root. **Correction (2026-11-23):** this pipeline alone is G1-4 only — it does not by
+itself satisfy G2-5's broader ask (formal release approvals, environment promotion, change records,
+rollback, deployment evidence), which an earlier pass over-labeled as closed here. G2-5 is addressed
+separately in `docs/operations/release-governance.md`, built on top of this CI pipeline.
 
 ## What it runs and why
 

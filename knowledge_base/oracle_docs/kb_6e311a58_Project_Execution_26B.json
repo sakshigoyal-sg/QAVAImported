@@ -1,0 +1,37 @@
+{
+  "kb_id": "6e311a58-37f9-4d7b-a006-7e0d985ce883",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:59:14.564540+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:59:14.564540+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Project Execution",
+    "oracle_release": "26B",
+    "pillar": "Projects",
+    "guide_code": "oapem",
+    "guide_title": "Using Project Execution Management",
+    "chapter_title": "How Microsoft Project Works with Project Management",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/oapem/how-microsoft-project-works-with-project-management.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "import projects",
+    "import task codes into microsoft project",
+    "install microsoft project integration client",
+    "oapem",
+    "oracle_docs",
+    "project execution",
+    "projects"
+  ],
+  "content": "Oracle Projects \u2014 Project Execution: Using Project Execution Management. Chapter: How Microsoft Project Works with Project Management. Sections: Install Microsoft Project Integration Client, Import Task Codes into Microsoft Project, Import Projects, Export Project Plan and Scheduling Information, Export Resource Assignments. Use Project Management integration with Microsoft Project to complete initial scheduling and what-if analysis in Microsoft Project before exporting the project plan to Project Management. The integration of Microsoft Project versions 2021 or 2024 for desktop with Project Management application lets you schedule project plans, manage resource assignments, and track progress. It also supports components such as manual tasks, inactive tasks, free text, and primary baseline. You can export and synchronize milestones between Microsoft Project and Project Financial Management. To set up Microsoft Project integration, you must install Microsoft Project Integration Client. After the setup is complete, you can import and export project plans. Note: Cloud-based versions and other desktop versions of\nMicrosoft Project aren't supported. Install Microsoft Project Integration Client A project manager or project administrator can download\nand install the integration clients available for different versions\nof Microsoft Project to integrate with Project Management or Project\nFinancial Management applications. Note: You can only have one integration client, either\nfor Project Management or Project Financial Management applications,\non your desktop. To switch between different clients, you must uninstall\nthe existing client and install the other client. To install Microsoft Project Integration client for Project Management: If you have an existing version of Microsoft Project Integration with Project Management, you must uninstall that client version by selecting Uninstall from the Oracle Fusion Projects ribbon in Microsoft Project. From the Navigator, open Project\nManagement. From the Manage Project Plan page or from the My Projects page, open the Actions panel tab and select Install Microsoft Project Integration to download the client. The minimum system configuration for Microsoft Project and other details appear. Make sure your configuration meets those requirements before proceeding with the install, including the required browser. Save the client, extract the installation\nfiles to a local folder, and run setup from that folder. After the Microsoft Project Integration client is installed successfully, open Microsoft Project. From the Oracle Fusion Projects\nmenu, select Change Environment and enter the URL for Oracle Fusion Applications. You can change the environment URL at any time to support later server changes. Import Task Codes into Microsoft Project Use the Import List of Values menu option on the Oracle Fusion Projects menu to import values\ndefined for task codes. Ensure that the task codes that you import\ndon't match with any of the Microsoft Project column names. The following\ntable lists the three task codes and the associated Microsoft Project\nfields. Task Code Associated Microsoft Project Fields TASK_EXT_TEXT01 Text1 TASK_EXT_CODE01 OutlineCode1 TASK_EXT_NUM01 Number1 Use the View Attribute Mapping menu option to review how Project Management attr",
+  "chapter_title": "How Microsoft Project Works with Project Management",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/oapem/how-microsoft-project-works-with-project-management.html",
+  "guide_title": "Using Project Execution Management",
+  "product": "Project Execution",
+  "pillar": "Projects"
+}

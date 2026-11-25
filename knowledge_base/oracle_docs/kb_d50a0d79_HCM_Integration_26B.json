@@ -1,0 +1,37 @@
+{
+  "kb_id": "d50a0d79-3e1f-4e18-b315-0ad249c453a0",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:44:16.559810+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:44:16.559810+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "HCM Integration",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "fahex",
+    "guide_title": "HCM Extracts",
+    "chapter_title": "Define Extracts",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/fahex/define-extracts.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "configure effective date defaulting rule",
+    "create an extract definition",
+    "fahex",
+    "hcm",
+    "hcm integration",
+    "oracle_docs",
+    "rename extract definitions"
+  ],
+  "content": "Oracle HCM \u2014 HCM Integration: HCM Extracts. Chapter: Define Extracts. Sections: Create an Extract Definition, Configure Effective Date Defaulting Rule, Rename Extract Definitions. This example shows the steps required to create an extract definition. Before you create an extract definition, you should understand the following details: Information that you want to extract. Structure in which the data must be extracted. How you want to deliver this data (including file format, delivery mechanism, and frequency information). FAST Bank is a global organization with subsidiaries all over the world. As part of an external business reporting requirement, FAST Bank is required to extract the department and employee details (grouped by department) across the entire company. This information must be sent to a third party in an XML file and to HR Managers in a PDF file using email. The following table summarizes the key decisions in this scenario: Decisions to Consider In This Example How many extracts do I create to produce this type\nof report? You create one extract definition to define a headcount\nreport. How many data groups do I create? There are 2 functional groups of information, therefore you create two data groups, one for the department and one for employees. How many records do I create? You decide the number of records based on the subgroup\nof attributes within a data group. In this example, you create two\nrecords for the department data group: Department Details Department Summary You create one record for the employees' data group: Employee Details. How many attributes do I create? You decide the number of attributes based on the specific\ninformation required for that report. Create the following attributes\nfor the Department Details record: Department Name Department Location For the Department Summary record, create the following\nattributes: Record Code Report Date Employee Count For the Employees Details record, create the following\nattributes: Full Name Gender Date of Birth Salary Bonus Tax Rate Do I create any fast formulas? You can use fast formulas at the following levels: Extract Criteria level to decide certain conditions. Extract Rule level to derive attribute\nvalues. Extract Advanced Condition level to specify complex conditions. Extract Record level to automatically generate formulas using the Generate Formula option. Create an Extract Definition On the Extract Definitions page, click Add > Create New to open the Create Extract Definition page. Select HR Archive and enter 01-Jan-2000 as the Session Effective Date. The session effective date is an effective start date that applies to all date-effective interactions in the current session. Field Name Entry Name FAST Bank Extract Note: The application uses this name to generate the XML output file. Start Date 01-JAN-2010 Consumer Undefined Note: Selecting Report in the Consumer field indicates that the extract is used for reporting purposes and that the data isn't interfaced with any external applications. Note: The Consumer field doesn't appear for the extract type Archive Retrieval. Additional Details HR Manager Note: The Additional Details field doesn't appe",
+  "chapter_title": "Define Extracts",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/fahex/define-extracts.html",
+  "guide_title": "HCM Extracts",
+  "product": "HCM Integration",
+  "pillar": "HCM"
+}

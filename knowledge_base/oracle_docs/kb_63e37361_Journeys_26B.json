@@ -1,0 +1,34 @@
+{
+  "kb_id": "63e37361-07ce-4515-a0ad-3e3052ae4746",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:43:03.013004+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:43:03.013004+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Journeys",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faijh",
+    "guide_title": "Implementing and Using Journeys",
+    "chapter_title": "Considerations for Configuring Actions in Journeys",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faijh/considerations-for-configuring-actions-in-journeys.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faijh",
+    "hcm",
+    "journeys",
+    "oracle_docs"
+  ],
+  "content": "Oracle HCM \u2014 Journeys: Implementing and Using Journeys. Chapter: Considerations for Configuring Actions in Journeys. Sections: . You can specify the action based on which you want to assign a journey either on the General tab or the Actions and Events tab during journey setup. Remember that any action you configure in the Actions and Events tab is effective only if there isn't any action configured in the General tab. These journey categories don't support action and action reasons: Contextual Journey Gatekeeper Law Guided Journey Survey Before you configure the action, here are some points\nfor you to consider. Where you configure the action Journey category this applies to What you can do General tab All categories You can include one action in the journey but can't include an action reason. Actions and Events tab All except Enterprise Onboarding\nand Enterprise Onboarding Step You can include multiple actions for a single journey. Journeys can be assigned for specific action reasons within the selected action. Here are some points to consider: These actions won't automatically start a journey, even though they appear in the Action Name list of values when configuring a journey template. Add Non-Worker Change Offer Contract Extension and Update when performed from the responsive and Redwood Employment Contracts page Create Offer Position Synchronization Configuration Change Synchronization from Position Tree Update Assignment EFF If you have approvals enabled for any of the actions and a journey is configured to start for an action, for example, transfer, then the journey will start only after that transaction (transfer) is completed and committed to the database.",
+  "chapter_title": "Considerations for Configuring Actions in Journeys",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faijh/considerations-for-configuring-actions-in-journeys.html",
+  "guide_title": "Implementing and Using Journeys",
+  "product": "Journeys",
+  "pillar": "HCM"
+}

@@ -1,0 +1,37 @@
+{
+  "kb_id": "3cc1eac8-edd2-4d55-9dd9-f9eeabbda63c",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:31:54.219639+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:31:54.219639+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Fixed Assets",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "faalm",
+    "guide_title": "Using Assets",
+    "chapter_title": "Assets Watchlist",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faalm/assets-watchlist.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "additions watchlist",
+    "chapter",
+    "faalm",
+    "financial transactions watchlist",
+    "financials",
+    "fixed assets",
+    "oracle_docs",
+    "retirements watchlist"
+  ],
+  "content": "Oracle Financials \u2014 Fixed Assets: Using Assets. Chapter: Assets Watchlist. Sections: Additions Watchlist, Retirements Watchlist, Financial Transactions Watchlist, Tracking Watchlist. Use watchlists to monitor critical transaction\nprocessing progress in real time. You can view the watchlists by clicking the Watchlist\nicon on the home page. Oracle Assets provides four watchlist categories. Two of the categories contain predefined items. You can also create additional items using the saved search for any of the four categories. The following watchlist categories are available: Additions Retirements Financial Transactions Tracking Additions Watchlist The Additions category contains the following\npredefined watchlist items. You can create additional watchlist items\nfor this category. Exceptions: Source lines in the Error\nqueue. Selecting this watchlist item takes you to the list of exceptions\nin the Additions infotile. You can view the details and error for\neach line and make the necessary corrections before posting the transactions. Incomplete: Source lines that aren't\nyet assigned to any preparer. Selecting this watchlist item takes\nyou to the list of incomplete transactions in the Additions infotile.\nYou can view the details for each line and add the missing information\nbefore posting the transactions. Ready to post: Source lines in the\nPost queue. Selecting this watchlist item takes you to the list of\ntransactions that are ready to post in the Additions infotile. You\ncan click Post All to post all of the transactions that are ready\nto post. Retirements Watchlist The Retirements Watchlist category contains\nthe following predefined watchlist item. You can create additional\nwatchlist items for this category. Incomplete: Retirements that are saved and that aren't\nyet posted to the asset. Selecting this watchlist item takes you to\nthe list of incomplete transactions in the Retirements infotile. You\ncan view the details for each line and add the missing information\nbefore posting the transactions. Financial Transactions Watchlist This category contains no predefined watchlist\nitems, but you can create watchlist items for this category. Tracking Watchlist This category contains no predefined watchlist\nitems, but you can create watchlist items for this category.",
+  "chapter_title": "Assets Watchlist",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faalm/assets-watchlist.html",
+  "guide_title": "Using Assets",
+  "product": "Fixed Assets",
+  "pillar": "Financials"
+}

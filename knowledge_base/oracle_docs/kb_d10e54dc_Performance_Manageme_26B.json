@@ -1,0 +1,34 @@
+{
+  "kb_id": "d10e54dc-d85f-4138-9ec0-b139c3c3e21c",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:46:02.797482+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:46:02.797482+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Performance Management",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faipm",
+    "guide_title": "Implementing Performance Management",
+    "chapter_title": "How Duplicate Competencies are Removed",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faipm/how-duplicate-competencies-are-removed.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faipm",
+    "hcm",
+    "oracle_docs",
+    "performance management"
+  ],
+  "content": "Oracle HCM \u2014 Performance Management: Implementing Performance Management. Chapter: How Duplicate Competencies are Removed. Sections: . When you create or update a performance document, duplicate competencies are prevented from being added to the document. Here\u2019s how duplicates are eliminated when you create a performance document with competency sections: Any competencies added to a section in the performance template will populate the performance document first. If both model profile and person profile competency sections exist, competencies in matching model profiles (such as job, position, or organization) that haven\u2019t already been added from the performance template section are added. Finally, all competencies that exist in the employee\u2019s matching person profile that haven\u2019t already been added from the performance template or model profiles are added. This process avoids having to manually remove duplicate competencies. You can\u2019t manually add a duplicate competency if it already exists in a worker\u2019s performance document. If a duplicate competency is added to an employee\u2019s person profile, it won\u2019t be duplicated in their performance document.",
+  "chapter_title": "How Duplicate Competencies are Removed",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faipm/how-duplicate-competencies-are-removed.html",
+  "guide_title": "Implementing Performance Management",
+  "product": "Performance Management",
+  "pillar": "HCM"
+}

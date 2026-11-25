@@ -1,0 +1,34 @@
+{
+  "kb_id": "4343c358-05e7-4111-bccb-549ea78eea8e",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:42:46.387474+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:42:46.387474+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Time and Labor",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faitl",
+    "guide_title": "Implementing Time and Labor",
+    "chapter_title": "Web Clock Properties Lookup",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faitl/web-clock-properties-lookup.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faitl",
+    "hcm",
+    "oracle_docs",
+    "time and labor"
+  ],
+  "content": "Oracle HCM \u2014 Time and Labor: Implementing Time and Labor. Chapter: Web Clock Properties Lookup. Sections: . You can identify more properties for web clock or time device events using the ORA_HWM_CLOCK_PROPERTIES lookup. For example, you can use delivered properties to identify when an event is the start or end of a shift or meal. This lookup makes up the drop-down lists for the Start Property and End Property time attributes. You can add these time attributes and select appropriate values as part of these tasks: Create web clock buttons Create time device event mappings",
+  "chapter_title": "Web Clock Properties Lookup",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faitl/web-clock-properties-lookup.html",
+  "guide_title": "Implementing Time and Labor",
+  "product": "Time and Labor",
+  "pillar": "HCM"
+}

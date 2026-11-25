@@ -1,0 +1,36 @@
+{
+  "kb_id": "8bebf8ca-a630-428b-9e7c-d958de42b0b0",
+  "entry_type": "oracle_docs_guide",
+  "created_at": "2026-11-22T22:36:18.459747+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:36:18.459747+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Financials Common",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "fafcf",
+    "guide_title": "Implementing Common Features for Financials",
+    "guide_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fafcf/index.html",
+    "chapters_ingested": 15,
+    "source_type": "oracle_docs"
+  },
+  "keywords": [
+    "documentation",
+    "fafcf",
+    "financials",
+    "financials common",
+    "oracle_docs"
+  ],
+  "summary": {
+    "guide_title": "Implementing Common Features for Financials",
+    "product": "Financials Common",
+    "pillar": "Financials",
+    "chapters_ingested": 15,
+    "topics_covered": "Application Extensions; Other Functional Areas; Create Implementation Users; Enable Features to Access Common Setup Tasks; Service Purchase and Activation; Service Availability in US Government Regions; Alternative Versions of Specified Oracle Services; Next Steps",
+    "guide_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fafcf/index.html"
+  }
+}

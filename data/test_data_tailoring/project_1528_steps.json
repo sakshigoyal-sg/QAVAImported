@@ -1,0 +1,314 @@
+{
+  "_meta": {
+    "purpose": "Fuller step lists for project 1528 test cases whose shared knowledge-base text has only one or two steps. Replaces the steps and preconditions at display time and when automation steps are built."
+  },
+  "cases": {
+    "Attempt to Post Journal to Closed Period": {
+      "preconditions": [
+        "General Ledger accountant role is assigned to the test user.",
+        "Accounting period Jul-2026 is closed for the ledger under test.",
+        "A balanced manual journal can be entered for the ledger."
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud as the General Ledger accountant",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username, Password fields and Sign In button",
+          "test_data": "Username: qa.glaccountant, Password: (secret)",
+          "expected_result": "User is authenticated and lands on the Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Open the General Ledger work area and select Journals",
+          "navigation_path": "Navigator > Financials > General Ledger > Journals",
+          "ui_element": "Journals page",
+          "test_data": "",
+          "expected_result": "The Journals page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Verify the status of accounting period Jul-2026",
+          "navigation_path": "General Ledger > Period Close",
+          "ui_element": "Period status column",
+          "test_data": "Period: Jul-2026",
+          "expected_result": "Period Jul-2026 shows status Closed"
+        },
+        {
+          "step_no": 4,
+          "action": "Create a journal with period Jul-2026 in the closed ledger",
+          "navigation_path": "Create Journal > Period: Jul-2026",
+          "ui_element": "Create Journal button, Ledger and Period fields",
+          "test_data": "Period: Jul-2026",
+          "expected_result": "Period field shows Jul-2026"
+        },
+        {
+          "step_no": 5,
+          "action": "Enter two balanced journal lines (one debit, one credit) and save the journal",
+          "navigation_path": "Navigator > Financials > General Ledger > Journals",
+          "ui_element": "Journal lines grid, Save button",
+          "test_data": "Debit and credit lines of equal amount",
+          "expected_result": "Journal is saved with status Incomplete or Unposted"
+        },
+        {
+          "step_no": 6,
+          "action": "Attempt to post the journal",
+          "navigation_path": "Post",
+          "ui_element": "Post button",
+          "test_data": "",
+          "expected_result": "Error: Period Jul-2026 is closed — posting not permitted. User redirected to select an open period"
+        },
+        {
+          "step_no": 7,
+          "action": "Verify the journal was not posted",
+          "navigation_path": "Navigator > Financials > General Ledger > Journals",
+          "ui_element": "Journal status",
+          "test_data": "",
+          "expected_result": "Journal remains unposted and no balances change for Jul-2026"
+        }
+      ]
+    },
+    "Proactive Monitoring Prompt Triggers for Unapproved Manual Journal": {
+      "preconditions": [
+        "Ledger Agent is enabled for the ledger under test and the test user has the General Ledger accountant and Ledger Agent roles.",
+        "Monitoring prompt configured: \"Unapproved manual journals\" with frequency set to daily; a manual journal is entered without approval."
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud as the General Ledger accountant",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username, Password fields and Sign In button",
+          "test_data": "Username: qa.glaccountant, Password: (secret)",
+          "expected_result": "User is authenticated and lands on the Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Enter a manual journal and leave it without approval",
+          "navigation_path": "Navigator > Financials > General Ledger > Journals",
+          "ui_element": "Create Journal button, Journal lines grid",
+          "test_data": "Balanced manual journal, approval not requested",
+          "expected_result": "Journal is saved and has not been approved"
+        },
+        {
+          "step_no": 3,
+          "action": "Open the Ledger Agent monitoring prompts and confirm the Unapproved manual journals prompt is active with daily frequency",
+          "navigation_path": null,
+          "ui_element": "Monitoring prompts list",
+          "test_data": "Prompt: Unapproved manual journals; Frequency: Daily",
+          "expected_result": "Prompt is listed as active with daily frequency"
+        },
+        {
+          "step_no": 4,
+          "action": "Run the Ledger Agent monitoring process (or wait for scheduled run)",
+          "navigation_path": null,
+          "ui_element": "Ledger Agent monitoring process",
+          "test_data": "",
+          "expected_result": "Ledger Agent generates a notification highlighting the unapproved manual journal"
+        },
+        {
+          "step_no": 5,
+          "action": "Open the notification in Ledger Agent",
+          "navigation_path": null,
+          "ui_element": "Notification in Ledger Agent",
+          "test_data": "",
+          "expected_result": "Details of the journal are displayed with a suggestion to review/approve"
+        },
+        {
+          "step_no": 6,
+          "action": "Follow the suggestion to open the journal",
+          "navigation_path": "Navigator > Financials > General Ledger > Journals",
+          "ui_element": "Review journal link",
+          "test_data": "",
+          "expected_result": "The unapproved journal opens and its approval status is Not approved"
+        },
+        {
+          "step_no": 7,
+          "action": "Approve the journal and run the monitoring process again",
+          "navigation_path": null,
+          "ui_element": "Approve button, Ledger Agent monitoring process",
+          "test_data": "",
+          "expected_result": "The journal no longer appears in a new notification"
+        }
+      ]
+    },
+    "Reconcile Ledger Agent Monitoring Results with Posted Journal Balance": {
+      "preconditions": [
+        "A journal of 5,000 is posted to account 4000.",
+        "Ledger Agent monitoring prompt is configured to track account 4000 daily.",
+        "The test user can run the General Ledger balance report."
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud as the General Ledger accountant",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username, Password fields and Sign In button",
+          "test_data": "Username: qa.glaccountant, Password: (secret)",
+          "expected_result": "User is authenticated and lands on the Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Record the current balance of account 4000 from the General Ledger balance report",
+          "navigation_path": "Navigator > Financials > General Ledger > Journals",
+          "ui_element": "General Ledger balance report",
+          "test_data": "Account: 4000",
+          "expected_result": "Opening balance of account 4000 is recorded"
+        },
+        {
+          "step_no": 3,
+          "action": "Post a journal of 5,000 to account 4000",
+          "navigation_path": "Navigator > Financials > General Ledger > Journals",
+          "ui_element": "Create Journal button, Post button",
+          "test_data": "Account: 4000; Amount: 5,000",
+          "expected_result": "Journal is posted and the balance of account 4000 increases by 5,000"
+        },
+        {
+          "step_no": 4,
+          "action": "Run Ledger Agent monitoring after the journal is posted",
+          "navigation_path": null,
+          "ui_element": "Ledger Agent monitoring process",
+          "test_data": "",
+          "expected_result": "Monitoring result shows the account 4000 balance including the posted 5,000 journal"
+        },
+        {
+          "step_no": 5,
+          "action": "Export the monitoring result",
+          "navigation_path": null,
+          "ui_element": "Export button",
+          "test_data": "Format: Excel",
+          "expected_result": "Monitoring result is exported with the account 4000 balance"
+        },
+        {
+          "step_no": 6,
+          "action": "Run the General Ledger balance report for account 4000 and compare it with the monitoring result",
+          "navigation_path": "Navigator > Financials > General Ledger > Journals",
+          "ui_element": "General Ledger balance report",
+          "test_data": "Account: 4000",
+          "expected_result": "Both values match, confirming accurate monitoring"
+        }
+      ]
+    },
+    "Configure Descriptive Flexfield for Legal Expenses Account Segment": {
+      "preconditions": [
+        "Administrator access to Setup and Maintenance.",
+        "Account segment value 7620 represents legal expenses.",
+        "A ledger and open period are available to enter a journal."
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud as the administrator",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username, Password fields and Sign In button",
+          "test_data": "Username: qa.glsetup, Password: (secret)",
+          "expected_result": "User is authenticated and lands on the Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Open Setup and Maintenance and search for the descriptive flexfield task",
+          "navigation_path": "Navigator > Tools > Setup and Maintenance",
+          "ui_element": "Search field",
+          "test_data": "Task: descriptive flexfields",
+          "expected_result": "The descriptive flexfield task is listed"
+        },
+        {
+          "step_no": 3,
+          "action": "Add a descriptive flexfield rule for account segment 7620 requiring \"Litigation File Number\"",
+          "navigation_path": null,
+          "ui_element": "Litigation File Number",
+          "test_data": "Segment: 7620; Required: Yes",
+          "expected_result": "Rule is saved and linked to the segment"
+        },
+        {
+          "step_no": 4,
+          "action": "Deploy the flexfield so the rule is available on journal entry",
+          "navigation_path": null,
+          "ui_element": "Deploy button",
+          "test_data": "",
+          "expected_result": "Deployment completes without errors"
+        },
+        {
+          "step_no": 5,
+          "action": "Open Journals and start a new manual journal",
+          "navigation_path": "Navigator > Financials > General Ledger > Journals",
+          "ui_element": "Create Journal button",
+          "test_data": "",
+          "expected_result": "The Create Journal page opens"
+        },
+        {
+          "step_no": 6,
+          "action": "Enter a journal line using an account combination that includes segment 7620",
+          "navigation_path": null,
+          "ui_element": "Journal line using an account combination that includes segment 7620",
+          "test_data": "Segment: 7620",
+          "expected_result": "System prompts for the litigation file number before allowing line save"
+        },
+        {
+          "step_no": 7,
+          "action": "Enter a litigation file number and save the line",
+          "navigation_path": null,
+          "ui_element": "Litigation File Number field, Save button",
+          "test_data": "Litigation File Number: LIT-2026-001",
+          "expected_result": "Line saves successfully once the file number is provided"
+        }
+      ]
+    },
+    "Share Ledger Agent Explanation with Colleague": {
+      "preconditions": [
+        "Ledger Agent generates an explanation for a variance.",
+        "Both users have collaboration privileges."
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud as the General Ledger analyst",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username, Password fields and Sign In button",
+          "test_data": "Username: qa.glanalyst, Password: (secret)",
+          "expected_result": "User is authenticated and lands on the Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Ask Ledger Agent to explain a balance variance",
+          "navigation_path": null,
+          "ui_element": "Ledger Agent",
+          "test_data": "Variance on account 4000",
+          "expected_result": "Ledger Agent displays an explanation for the variance"
+        },
+        {
+          "step_no": 3,
+          "action": "From Ledger Agent, click \"Share\" and select the colleague \"finance_analyst\"",
+          "navigation_path": null,
+          "ui_element": "Share",
+          "test_data": "Colleague: finance_analyst",
+          "expected_result": "The explanation is sent and appears in the colleague's Ledger Agent notification"
+        },
+        {
+          "step_no": 4,
+          "action": "Log in as the colleague",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username, Password fields and Sign In button",
+          "test_data": "Username: finance_analyst, Password: (secret)",
+          "expected_result": "Colleague is authenticated and lands on the Home page"
+        },
+        {
+          "step_no": 5,
+          "action": "Open the notification and the shared explanation",
+          "navigation_path": null,
+          "ui_element": "Notification in Ledger Agent",
+          "test_data": "",
+          "expected_result": "The shared explanation opens"
+        },
+        {
+          "step_no": 6,
+          "action": "Review the explanation content and attachments",
+          "navigation_path": null,
+          "ui_element": "Explanation content",
+          "test_data": "",
+          "expected_result": "Explanation content is displayed correctly with any attached documentation"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "kb_id": "ea92ae80-48f0-4001-aa54-d7cd42ead952",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:54:18.075089+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:54:18.075089+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Shipping",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "famlo",
+    "guide_title": "Using Shipping",
+    "chapter_title": "Release Rules",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/famlo/release-rules.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "famlo",
+    "oracle_docs",
+    "schedule pick waves using the schedule pick wave\nprocess",
+    "scm",
+    "select processing criteria",
+    "shipping",
+    "specify multiple release criteria"
+  ],
+  "content": "Oracle SCM \u2014 Shipping: Using Shipping. Chapter: Release Rules. Sections: Schedule Pick Waves Using the Schedule Pick Wave\nProcess, Specify Multiple Release Criteria, Select Processing Criteria. Release rules enable you to determine which\norder lines are considered for release and to select your processing\ncriteria. Selecting a release rule is efficient when you frequently\nuse the same criteria to group order lines for release. Release rules provide the flexibility to: Schedule pick waves using the Schedule\nPick Wave process Specify multiple release criteria\nin a single step Select processing criteria Schedule Pick Waves Using the Schedule Pick Wave\nProcess Release rules enable you to schedule creation\nof pick waves to release shipment lines using the Scheduled Pick Wave\npage. Specify Multiple Release Criteria When you select a release rule, the criteria\ndefined in the rule gets selected. This criteria determines which\norder lines to consider and how to process them. Select Processing Criteria You can select and modify the processing criteria\non the Options tab.",
+  "chapter_title": "Release Rules",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/famlo/release-rules.html",
+  "guide_title": "Using Shipping",
+  "product": "Shipping",
+  "pillar": "SCM"
+}

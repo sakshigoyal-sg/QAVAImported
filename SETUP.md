@@ -213,7 +213,16 @@ nohup bash start_studio_worker.sh > studio_watchdog.log 2>&1 &
 # To stop the portal later (this also stops the app it started):
 kill $(cat server.pid)
 ```
-The portal writes `app.log` (rotated by size: `LOG_MAX_MB`, default 50, keeping `LOG_BACKUP_COUNT`, default 10, older files). Neither script survives a reboot; use a systemd unit or LaunchDaemon for that.
+The portal writes `app.log` (rotated by size: `LOG_MAX_MB`, default 50, keeping `LOG_BACKUP_COUNT`, default 10, older files). Neither script survives a reboot on its own.
+
+**Production Linux hosts (OPS-016)** — install the systemd units in `deploy/systemd/` instead of using `nohup` by hand: they run the same watchdog scripts above (so the `WATCHDOG_*` backoff/restart behavior is unchanged), start at boot, and get restarted by systemd itself if the watchdog process ever dies outright.
+```bash
+sudo cp deploy/systemd/qava-portal.service deploy/systemd/qava-studio-worker.service /etc/systemd/system/
+# edit WorkingDirectory/User in both files for the real deployment path and account first
+sudo systemctl daemon-reload
+sudo systemctl enable --now qava-portal qava-studio-worker
+journalctl -u qava-portal -f   # tail logs
+```
 
 **Windows — using Start-Process (PowerShell)**
 ```powershell

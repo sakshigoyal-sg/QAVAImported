@@ -1,0 +1,36 @@
+{
+  "kb_id": "dd18da8d-b935-42e8-9bc1-0e4b6dbf10e2",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:47:50.329732+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:47:50.329732+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Succession Planning",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "fautr",
+    "guide_title": "Using Talent Review and Succession Management",
+    "chapter_title": "Sort Options for Talent Review Meetings",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/fautr/sort-options-for-talent-review-meetings.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fautr",
+    "hcm",
+    "oracle_docs",
+    "sort options on facilitator overview page",
+    "sort options on manager overview page",
+    "succession planning"
+  ],
+  "content": "Oracle HCM \u2014 Succession Planning: Using Talent Review and Succession Management. Chapter: Sort Options for Talent Review Meetings. Sections: Sort Options on Facilitator Overview Page, Sort Options on Manager Overview Page. Use the sort options available on the Talent Review Meetings overview page to easily locate the meeting that you want to manage or prepare review content for. By default, you see meetings in the ascending order of their names. Sort Options on Facilitator Overview Page Facilitators can use these attributes to sort the meetings listed on their Talent Review Meetings overview page: Meeting Name : Ascending and descending order of their names Meeting Date : Latest to oldest or oldest to latest Meeting Status Data Submission Deadline : Latest to oldest or oldest to latest Business Leader : Ascending and descending order of business leader\u2019s name Meeting Submission Date : Latest to oldest or oldest to latest Sort Options on Manager Overview Page Managers can use these attributes to sort the meetings listed on their Talent Review Meetings overview page: Meeting Name : Ascending and descending order of their names Meeting Date : Latest to oldest or oldest to latest Meeting Status Data Submission Deadline : Latest to oldest or oldest to latest Business Leader : Ascending and descending order of business leader\u2019s name Data Submission Status On both facilitator and manager overview pages, you can see meetings without any data submission deadline after meetings that have a deadline in alphabetical order of their names.",
+  "chapter_title": "Sort Options for Talent Review Meetings",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/fautr/sort-options-for-talent-review-meetings.html",
+  "guide_title": "Using Talent Review and Succession Management",
+  "product": "Succession Planning",
+  "pillar": "HCM"
+}

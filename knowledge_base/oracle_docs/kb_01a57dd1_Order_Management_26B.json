@@ -1,0 +1,34 @@
+{
+  "kb_id": "01a57dd1-648c-4541-8100-ac9da698bd8c",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:50:29.512682+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:50:29.512682+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Order Management",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "faiom",
+    "guide_title": "Implementing Order Management",
+    "chapter_title": "How Order-to-Cash Works with Order Capture Systems",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faiom/how-order-to-cash-works-with-order-capture-systems.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faiom",
+    "oracle_docs",
+    "order management",
+    "scm"
+  ],
+  "content": "Oracle SCM \u2014 Order Management: Implementing Order Management. Chapter: How Order-to-Cash Works with Order Capture Systems. Sections: . Use an order capture system that resides outside of Order Management, such as Oracle Configure, Price and Quote, to send a source order to Order Management. For the most part, Order Management uses the order-to-cash flow. For details, see How Order-to-Cash Works in Order Management . Note these important differences: An order capture system that resides\noutside of Order Management captures a source order. For example,\na user might use your legacy application to enter a source order. You set up a that the capture system can\nuse to send the source order to Order Management. If the source system\nand Order Management use different domain values, then the connector\ntransforms the structure and values from the domain that the source\nsystem uses to the domain that Order Management uses. For details, see Integrate Order Management with Source Systems . Supply Chain Planning collects\ndata about the source order, then uses it to create cross-references and planning\ndata. Use a cross-reference help to manage the\nrepresentation of data across systems. A cross-reference relates business\ndata between your order capture system, order fulfillment system,\nand Order Management. For example, an item cross-reference can create\na relationship between an item, such as Widget x, that resides in\nyour source system, and a representation of Widget x in Order Management. You can cross-reference across warehouses, units\nof measure, carriers, currencies, shipping methods, payment terms,\naccounting rules, invoicing rules, service levels, tax classification\ncodes, and so on. An orchestration process references business rules to convert each source order into a sales order that Order Management can understand and fulfill. Order Promising gets item details\nfrom Product Management, customer details from Trading\nCommunity Architecture, and planning data from Supply Chain Planning\nto promise the sales order. Order Management uses the order-to-cash\nflow to continue processing. Note Order Management updates the order\nstatus, order line status, and invoice status during the flow,\nand communicates each update to your order capture system. Order Management can use an order\ncapture service to communicate updates to the source system. To receive\nthese updates, the source system must subscribe to the events. If\nOrder Management receives an update from the source system, then it\nreplans the orchestration process. It replans every time it receives\nan update. Here are the attributes that Order Management uses to calculate the planned dates for each step and task, starting with the first step it does in chronological order: Default Lead Time Lead Time UOM Lead-Time Expression A single source order might contain\norder lines that include one-time charges, and other order lines that\ninclude recurring charges. If Order Management receives a source\norder that includes a recurring charge, then Oracle Receivables creates\na recurring billing invoice for these lines. Order import typically uses the\nsam",
+  "chapter_title": "How Order-to-Cash Works with Order Capture Systems",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faiom/how-order-to-cash-works-with-order-capture-systems.html",
+  "guide_title": "Implementing Order Management",
+  "product": "Order Management",
+  "pillar": "SCM"
+}

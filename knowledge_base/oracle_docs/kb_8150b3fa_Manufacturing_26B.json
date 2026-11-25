@@ -1,0 +1,36 @@
+{
+  "kb_id": "8150b3fa-4d31-4313-8346-cde7afb6bd2f",
+  "entry_type": "oracle_docs_guide",
+  "created_at": "2026-11-22T22:51:33.523881+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:51:33.523881+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Manufacturing",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "faims",
+    "guide_title": "Implementing Manufacturing and Supply Chain Materials Management",
+    "guide_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faims/index.html",
+    "chapters_ingested": 15,
+    "source_type": "oracle_docs"
+  },
+  "keywords": [
+    "documentation",
+    "faims",
+    "manufacturing",
+    "oracle_docs",
+    "scm"
+  ],
+  "summary": {
+    "guide_title": "Implementing Manufacturing and Supply Chain Materials Management",
+    "product": "Manufacturing",
+    "pillar": "SCM",
+    "chapters_ingested": 15,
+    "topics_covered": "Manufacturing and Supply Chain Materials Management\nCloud Offering; Back-to-Back Supply Creation Buy Flow; Back-to-Back Supply Creation Make Flow; Back-to-Back Supply Creation Transfer Flow; Back-to-Back Supply Creation On-Hand Flow; How Order Management Orchestration Works in Back-to-Back\nFulfillment",
+    "guide_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faims/index.html"
+  }
+}

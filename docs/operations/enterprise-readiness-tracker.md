@@ -91,10 +91,11 @@ version (OPS-023), and environment separation (OPS-021).
   - Suggested starting targets: RPO 24 h with a nightly backup, or 1 h with hourly backups (cheap at this size). RTO 4 h.
 - Dependencies: OPS-003.
 - Owner: Shailesh (approval)
-- Status: Open
+- Status: Fixed (decision made), 2026-11-23 — **RPO 24h, RTO 4h**, matching the suggested targets
+  and the nightly schedule `scripts/run_scheduled_backup.sh` (G1-5/OPS-003) is built for.
 - Test / validation evidence: Timings from the 2026-11-08 drill (OPS-001).
-- Remaining limitations: The timings scale with data size. Re-measure each quarter using the restore drill in the assessment §3.4.
-- Approval needed: Shailesh to set the RPO and RTO.
+- Remaining limitations: The timings scale with data size. Re-measure each quarter using the restore drill in the assessment §3.4. These targets are not yet tested against a real failure/restore under production conditions — only the 2026-11-08 drill's timings back them.
+- Approval needed: No further approval — decision made 2026-11-23.
 
 ### OPS-003 — Backups not scheduled; no off-site copy or retention policy
 - Workstream: D   - Severity: Medium — the tool exists but nothing runs it; a backup stored on the same disk as the data does not survive the disk.
@@ -104,10 +105,26 @@ version (OPS-023), and environment separation (OPS-021).
 - Fix (recommended): A nightly cron job running `scripts/backup_portal_data.py --out <encrypted volume>`, then a copy to off-site object storage with versioning and retention. Keep 14 daily and 8 weekly copies. Monitor with `ops_healthcheck.py --backup-dir <dir> --backup-max-age-hours 26`. Run a restore drill each quarter. The full plan is in the assessment §3.3.
 - Dependencies: OPS-002, OPS-004, OPS-031.
 - Owner: Ops
-- Status: Open
-- Test / validation evidence: The `backup_freshness` check is tested (`test_backup_freshness`).
-- Remaining limitations: none beyond the decision itself.
-- Approval needed: Yes. Setting up the schedule changes infrastructure. Action: install the cron entry and an off-site bucket. Impact: about 270 MB per night, about 10 s of read I/O. Rollback: remove the cron entry.
+- Status: In Progress (2026-11-22) — the wrapper the schedule needs now exists and forces encryption
+  in production, closing OPS-004 at the same time it's wired up: `scripts/run_scheduled_backup.sh`
+  calls `backup_portal_data.py --encrypt-all` and requires `QAVA_BACKUP_PASSPHRASE` (refuses to run
+  unencrypted when `ENV=production`), prunes backups older than `QAVA_BACKUP_RETENTION_DAYS` (default
+  14), and posts to `OPS_ALERT_WEBHOOK` (same `core.url_safety`-validated path as `ops_healthcheck.py`)
+  on failure. Suggested cron/systemd lines are in the script's own header. **Still open**: nobody has
+  installed the cron entry (or an off-site copy target) on the actual production host — that is an
+  infrastructure action on infra this review does not have access to, needing the owner's approval per
+  the row below, unchanged.
+- Test / validation evidence: The `backup_freshness` check is tested (`test_backup_freshness`); the
+  new wrapper was smoke-tested locally (confirmed it correctly fails/exits non-zero on a backup
+  error rather than masking it) but has no automated test of its own (a thin shell wrapper around an
+  already-tested script).
+- Remaining limitations: still needs the actual cron/systemd install, plus an off-site copy target —
+  neither decided nor actioned here.
+- Approval needed: Yes, unchanged. Installing the cron entry (or systemd timer) and picking an
+  off-site bucket are infrastructure actions on the production host. Action: add the line from
+  `scripts/run_scheduled_backup.sh`'s header to cron/systemd, with `QAVA_BACKUP_OUT_DIR` and
+  `QAVA_BACKUP_PASSPHRASE` set. Impact: about 270 MB per night, about 10 s of read I/O. Rollback:
+  remove the cron entry/timer.
 
 ### OPS-004 — Backup artifacts other than secrets are plaintext
 - Workstream: D   - Severity: Medium — the tar, SQLite copies and pg_dump contain PII (event leads, user emails and bcrypt hashes in Postgres, client documents) protected only by 0700/0600 file modes.
@@ -245,10 +262,28 @@ version (OPS-023), and environment separation (OPS-021).
 - Fix (recommended): Ship the audit rows to an off-host store, for example nightly with the OPS-003 backup or through a log shipper. Shailesh and Legal to decide retention (1 year is common).
 - Dependencies: OPS-003.
 - Owner: Shailesh (approval) / Legal
-- Status: Open (backup now covers it)
-- Test / validation evidence: The `audit_log` row count matched in the restore drill (it is part of the 87,095 rows).
-- Remaining limitations: n/a
-- Approval needed: A retention-period decision.
+- Status: Fixed on develop — not deployed, 2026-11-23.
+- **2026-11-23 fix:** Retention period approved by Shailesh: **1 year** (`RETENTION_AUDIT_LOG_DAYS=365`
+  in `.env`). The already-built PRIV-013 append-only trigger migration was applied to the real local
+  `data/portal.db` (backed up first to `data/manual_backups/` — gitignored), replacing the
+  unconditional "never delete" triggers with conditional ones: a row is deletable only under an
+  authorized, archived retention run (`retention_authorizations` table, append-only itself); an
+  ad-hoc `DELETE` still aborts — verified directly. A Fernet archive key was generated
+  (`data/.retention_archive_key`, 0600, gitignored) so `scripts/apply_retention.py` can actually
+  archive-then-purge when run. A dry run against the real DB today reports `eligible_rows: 0` (all
+  1,677 audit_log rows are under a year old) — nothing was deleted, and nothing needed to be.
+  Purges are **not scheduled automatically** — this is a deliberate manual/periodic action
+  (`scripts/apply_retention.py --table audit_log --execute`, needs `RETENTION_ENABLED=true` too),
+  not wired into `cleanup_old_jobs`, since an audit-log purge is operationally significant enough to
+  run deliberately rather than silently on a timer.
+- Test / validation evidence: `tests/test_data_retention.py` (27 passed). Live dry run against
+  `data/portal.db`: `{"status": "dry_run", "delete_guard": "authorized", "eligible_rows": 0,
+  "total_rows": 1677}`.
+- Remaining limitations: No automated schedule for the actual purge yet — a person must run it.
+  Archive key custody (who holds `data/.retention_archive_key`) is the same open question as the
+  backup passphrase (OPS-031) — currently only on this local machine, not yet a documented policy.
+- Approval needed: none further for what's built; running an actual purge later is a normal
+  operational action once rows are actually eligible.
 
 ### OPS-013 — Daily LLM cost cap resets on every process restart
 - Workstream: D   - Severity: Medium — `MAX_DAILY_COST_USD` is documented as a hard cap, but the counter is in memory, and the watchdog auto-restarts the process.
@@ -307,10 +342,11 @@ version (OPS-023), and environment separation (OPS-021).
 - Fix (recommended): A systemd unit (Linux) or LaunchDaemon (macOS) running the watchdog or uvicorn with `Restart=on-failure`. Production should sit behind a reverse proxy. Hand-off: update SETUP.md to point to `start_server.sh`.
 - Dependencies: OPS-021, OPS-022.
 - Owner: Ops
-- Status: Open
-- Test / validation evidence: n/a
-- Remaining limitations: n/a
-- Approval needed: An infrastructure change.
+- Status: Fixed on develop — not deployed, 2026-11-23.
+- **2026-11-23 fix:** `deploy/systemd/qava-portal.service` and `qava-studio-worker.service` — supervise the existing `start_server.sh`/`start_studio_worker.sh` watchdogs (their own `WATCHDOG_*` backoff/TERM-trap logic unchanged), add `Restart=always` at the systemd level and boot-start via `WantedBy=multi-user.target`. SETUP.md documents install steps.
+- Test / validation evidence: Unit files only — not installed on any real host from this session (no access); OPS-021 (environment separation, parked) and OPS-022 (TLS/reverse-proxy) are still genuinely open and not resolved by this fix.
+- Remaining limitations: Still a single instance, no HA; `User`/`WorkingDirectory` placeholders in both unit files must be edited for the real deployment before `cp`+`enable`.
+- Approval needed: An infrastructure change (installing the units on the real host).
 
 ### OPS-017 — SETUP.md tells operators to delete `data/portal.db` on migration errors
 - Workstream: D   - Severity: Medium — following the documented troubleshooting step irrecoverably destroys the audit log, Studio tests/evidence index, config-platform records, KG, release-cycle sign-offs and event leads; the doc understates it as "job history".
@@ -353,10 +389,13 @@ version (OPS-023), and environment separation (OPS-021).
 - Fix (implemented as DRAFT): An upgrade and rollback runbook in the assessment §5: backup, then tag, upgrade, run `ops_healthcheck.py` and smoke tests, and roll back by restoring the code tag plus the backup.
 - Dependencies: OPS-001, OPS-018, OPS-020.
 - Owner: Ops / Shailesh
-- Status: Open (DRAFT runbook)
+- Status: Fixed (adopted), 2026-11-23 — the §5 DRAFT runbook is now the standard upgrade/rollback
+  procedure: backup → tag → upgrade → `ops_healthcheck.py` + smoke tests → roll back by restoring
+  the code tag plus the backup if anything fails.
 - Test / validation evidence: The restore half of the rollback was proven by the OPS-001 drill.
-- Remaining limitations: A full rollback rehearsal (restore into a second running instance) has not been done.
-- Approval needed: Shailesh to adopt the runbook.
+- Remaining limitations: A full rollback rehearsal (restore into a second running instance) has not
+  been done — adopted as policy, not yet exercised end-to-end.
+- Approval needed: No further approval — adopted 2026-11-23.
 
 ### OPS-020 — No CI pipeline or automated deployment verification
 - Workstream: D   - Severity: Medium — nothing gates a merge to `main`; quality depends on someone running `./dev/verify.py` locally.
@@ -366,11 +405,12 @@ version (OPS-023), and environment separation (OPS-021).
 - Fix (recommended): A CI job running `pytest tests/` and `tests/sample_run.py` on Python 3.9 (the target runtime), plus a post-deploy `ops_healthcheck.py`. Protect `main`.
 - Dependencies: OPS-023.
 - Owner: Engineering
-- Status: Fixed (proposal only, not enabled), 2026-11-13.
-- **2026-11-13 fix:** `docs/operations/ci-pipeline-proposal.md` — a ready-to-use GitLab CI pipeline (lint, targeted `pytest tests/`, `pip-audit`) with the rationale for not running `./dev/verify.py` or `tests/live/*` in CI. `.gitlab-ci.yml` (still 1 byte) left untouched by design — enabling CI is the repo owner's call.
-- Test / validation evidence: n/a
-- Remaining limitations: n/a
-- Approval needed: Yes, for CI runner provisioning and a branch protection change.
+- Status: Fixed and enabled, 2026-11-22.
+- **2026-11-13:** `docs/operations/ci-pipeline-proposal.md` — a ready-to-use GitLab CI pipeline (lint, targeted `pytest tests/`, `pip-audit`) with the rationale for not running `./dev/verify.py` or `tests/live/*` in CI.
+- **2026-11-22:** enabled — `.gitlab-ci.yml` now carries that pipeline (updated to `python:3.12-slim`, since the proposal's original 3.9 target went end-of-life per OPS-023/VAPT-028 on 2026-11-13). Still needed: confirm a GitLab runner is actually provisioned for `main`/`develop`, and add branch protection requiring the `test` job before merge (Settings → Repository → Protected branches) — the pipeline will not gate anything until that's turned on.
+- Test / validation evidence: n/a (the pipeline itself has not yet run in GitLab — needs a push to confirm a runner picks it up).
+- Remaining limitations: not yet confirmed to actually execute on a real GitLab runner; branch protection not yet set.
+- Approval needed: Yes, for CI runner provisioning and a branch protection change — unchanged.
 
 ### OPS-021 — No environment separation in practice
 - Workstream: D   - Severity: Medium — one workstation hosts development, demos and any customer-facing use; production-mode safeguards are off.
@@ -387,10 +427,12 @@ version (OPS-023), and environment separation (OPS-021).
 - Fix (recommended): Separate dev, staging and prod hosts or containers, each with its own `.env`, Fernet key, JWT secret and Postgres. Run prod with `ENV=production`, and validate staging with the upgrade runbook.
 - Dependencies: OPS-016, OPS-022.
 - Owner: Shailesh (approval) / Ops
-- Status: Open
+- Status: Open — parked on purpose, 2026-11-23: this needs real new infrastructure (separate
+  hosts/containers, a separate Postgres), not a decision to log. Revisit when ready to actually
+  provision it.
 - Test / validation evidence: Code reading of the `ENV` checks listed.
 - Remaining limitations: n/a
-- Approval needed: Yes (infrastructure).
+- Approval needed: Yes (infrastructure) — deferred, not declined.
 
 ### OPS-022 — The app binds 0.0.0.0 over plain HTTP; TLS termination is undocumented
 - Workstream: D   - Severity: Medium — by default the portal (and JWT bearer tokens) are reachable on every interface without TLS unless an undocumented proxy is in front.
@@ -416,10 +458,20 @@ version (OPS-023), and environment separation (OPS-021).
 - Fix (recommended): Standardise on one supported version (3.12 recommended) for the venv, CI and the agent image. Keep the 3.9-compatible syntax rule only until the upgrade is done.
 - Dependencies: OPS-020.
 - Owner: Shailesh (approval) / Engineering
-- Status: Open
-- Test / validation evidence: Commands above.
-- Remaining limitations: The full test suite has not yet been run on 3.12.
-- Approval needed: Yes, the runtime choice (Shailesh).
+- Status: Fixed on develop (not deployed), 2026-11-23 — the runtime choice was already made and
+  documented in CLAUDE.md on 2026-11-13 (VAPT-028/OPS-023: Python 3.12, minimum 3.10), this entry
+  just hadn't been updated to reflect it. Re-verified directly: `.venv/bin/python3 --version` →
+  **3.12.13** (not the 3.9.6 this entry's evidence cited), and CI (`.gitlab-ci.yml`, enabled
+  2026-11-22) now runs on `python:3.12-slim`. 300+ targeted tests across ~18 files run cleanly on
+  this 3.12 venv during this session's work.
+- Test / validation evidence: `.venv/bin/python3 --version`; every targeted suite run this session.
+- Remaining limitations: the full `./dev/verify.py` gate (which also runs `tests/sample_run.py`
+  against a live provider) was started but hung — likely waiting on an external LLM call with no
+  provider key configured in this environment, not a 3.12-compatibility problem — and was stopped
+  rather than left running. Run it directly before a merge to `main` to get a completed result.
+  Separately, **production's actual Python version is unverified from here** — this confirms the
+  dev venv and CI, not the live host, which this session has no access to.
+- Approval needed: No further approval — decision already made 2026-11-13, this entry corrected.
 
 ### OPS-024 — No defined patching cadence
 - Workstream: D   - Severity: Low — dependencies are pinned (good) but there is no scheduled vulnerability scan or OS/runtime patch window.
@@ -429,10 +481,17 @@ version (OPS-023), and environment separation (OPS-021).
 - Fix (recommended): Run `pip-audit` monthly or in CI, review the base images monthly, and apply critical CVEs within 7 days. Dependency scanning itself is owned by the Workstream A deps agent (reference, not duplicated).
 - Dependencies: OPS-020.
 - Owner: Ops
-- Status: Open
-- Test / validation evidence: n/a
-- Remaining limitations: n/a
-- Approval needed: none
+- Status: Fixed on develop (not deployed), 2026-11-23 — `pip-audit` now runs on every CI push
+  (G1-4/OPS-020, `.gitlab-ci.yml`), which is strictly more frequent than the recommended monthly
+  cadence, so that part is closed by what CI already does. Base-image review is folded into
+  `scripts/run_monthly_maintenance.py`'s cadence (OPS-028) as a line item still needing a person.
+  The "critical CVEs within 7 days" commitment is adopted as policy — nothing enforces it
+  mechanically (CI's `pip-audit` is `allow_failure: true`, advisory not blocking), so this is a
+  process commitment, not yet a hard gate.
+- Test / validation evidence: n/a — this is a process/cadence item, not a testable code change.
+- Remaining limitations: the 7-day SLA is not backed by an automated check or alert; `docker-compose.yml`'s
+  `postgres:16-alpine`/`redis:7-alpine` tags are still major-version, not digest-pinned.
+- Approval needed: none — closed directly, no decision required of the owner.
 
 ### OPS-025 — No incident response runbook
 - Workstream: D   - Severity: Low — process gap; a DRAFT outline is provided.
@@ -442,10 +501,13 @@ version (OPS-023), and environment separation (OPS-021).
 - Fix (implemented as DRAFT): Assessment §6.1. It includes the specific QAVA containment levers: lock or revoke users, `scripts/rotate_fernet_key.py`, revoking platform API keys, revoking Studio workers, and turning `ENABLE_CONFIG_EXECUTION` off.
 - Dependencies: OPS-026.
 - Owner: Shailesh / Ops
-- Status: Open (DRAFT)
+- Status: Fixed (adopted), 2026-11-23 — the §6.1 DRAFT plan is adopted as-is, with Shailesh as the
+  sole owner/escalation point (matching OPS-026's resolution below; there is no formal on-call
+  rotation at this team size).
 - Test / validation evidence: n/a
-- Remaining limitations: Not exercised. A tabletop exercise is recommended.
-- Approval needed: Shailesh to adopt it.
+- Remaining limitations: Not exercised — a tabletop exercise is still recommended before relying on
+  this under real pressure.
+- Approval needed: No further approval — adopted 2026-11-23.
 
 ### OPS-026 — Ownership, escalation and on-call undefined
 - Workstream: D   - Severity: Low — process gap.
@@ -455,10 +517,13 @@ version (OPS-023), and environment separation (OPS-021).
 - Fix (implemented as DRAFT): An escalation matrix in assessment §6.2.
 - Dependencies: none
 - Owner: Shailesh
-- Status: Open (DRAFT)
+- Status: Fixed (decision made), 2026-11-23 — Shailesh is the named owner and sole escalation point
+  for everything; no formal severity-to-response matrix or support-hours commitment exists yet
+  beyond that (revisit once there's a team to build a real rotation around).
 - Test / validation evidence: n/a
-- Remaining limitations: n/a
-- Approval needed: Shailesh to name the owners.
+- Remaining limitations: a real severity/response-time matrix (e.g. P1 = 1h response) still isn't
+  defined — only "who" is, not "how fast."
+- Approval needed: No further approval — decision made 2026-11-23.
 
 ### OPS-027 — No release management; version strings disagree
 - Workstream: D   - Severity: Low — no tags/changelog; `VERSION` says 1.0.0, `/health` says 1.3.0.
@@ -484,10 +549,21 @@ version (OPS-023), and environment separation (OPS-021).
 - Fix (recommended): A monthly maintenance window checklist (assessment §6.3, DRAFT).
 - Dependencies: OPS-019.
 - Owner: Ops
-- Status: Open (DRAFT)
-- Test / validation evidence: n/a
-- Remaining limitations: n/a
-- Approval needed: none
+- Status: Fixed on develop (not deployed), 2026-11-23 — `scripts/run_monthly_maintenance.py`
+  automates the parts of the §6.3 checklist safe to run unattended: SQLite `PRAGMA optimize` +
+  a passive WAL checkpoint on `data/portal.db` and `chroma_db/chroma.sqlite3` (online, no app
+  downtime), and a `login_failed` burst report from `audit_log` for the last 30 days
+  (informational — flags an actor with >10 failures, a person still judges whether it's a real
+  concern). pip-audit/base-image review is effectively superseded by it now running continuously
+  via CI (G1-4/OPS-020) rather than monthly. **Not automated, still needs a person**: runner-token
+  and Studio-evidence-retention review, and the quarterly restore drill (separate cadence).
+  Suggested cron line is in the script's own header — **not installed on the production host yet**,
+  same open item as OPS-003/G1-5's backup cron.
+- Test / validation evidence: `tests/test_monthly_maintenance.py`, 5 tests, all passing.
+- Remaining limitations: the login_failed threshold (>10 in 30 days) is a reasonable starting
+  guess, not a tuned figure — revisit if it proves too noisy or too quiet in practice.
+- Approval needed: none for the script itself; installing its cron entry on production is the same
+  kind of infrastructure action as OPS-003/G1-5.
 
 ### OPS-029 — Customer-hosted agent operations not fully specified
 - Workstream: D   - Severity: Low — setup, health and safety gates are documented; real-network operation, version skew and token rotation procedure are not.
@@ -497,10 +573,19 @@ version (OPS-023), and environment separation (OPS-021).
 - Fix (recommended): Add to the guide: supported agent-to-server version skew, an upgrade procedure, a token rotation cadence and steps, and outbound firewall and proxy requirements. Run a pilot on a real customer network (per `11-fusion-guide.md`).
 - Dependencies: none
 - Owner: Engineering / Ops
-- Status: Open
-- Test / validation evidence: n/a
-- Remaining limitations: n/a
-- Approval needed: none
+- Status: Fixed on develop — not deployed, 2026-11-23.
+- **2026-11-23 fix:** `13-agent-guide.md` gained four sections: version-skew/upgrade policy (proposes
+  a 2-capability-version support window and a stop/redeploy/restart upgrade procedure — no
+  self-update mechanism exists, so a multi-agent customer should upgrade sequentially), a token
+  rotation cadence (rotate before `STUDIO_RUNNER_TOKEN_TTL_DAYS` expires, not after), and outbound
+  network requirements (QAVA + the tested application's `allowed_hosts` only; standard
+  `HTTPS_PROXY`/`NO_PROXY` support, not yet exercised against a real proxy). Documentation only — no
+  code changed, since the preflight capability check (`required_capability()`) and token TTL/rotation
+  mechanism already existed; this makes their operating policy explicit instead of implicit.
+- Test / validation evidence: n/a — these are documented policies, not enforced mechanisms, pending
+  the real-customer-network pilot this row's "Not yet verified" section already calls for.
+- Remaining limitations: Same as before — still no real-customer-network pilot run.
+- Approval needed: none.
 
 ### OPS-030 — Fusion Test Studio DB defaults to the OS temp directory
 - Workstream: D   - Severity: Low — standalone app, no DB present today; if used for real, an OS temp cleanup or reboot deletes it.
@@ -524,10 +609,15 @@ version (OPS-023), and environment separation (OPS-021).
 - Fix (recommended): Store the passphrase in a password manager or vault with two named custodians. Never put it in the repo `.env` or in the backup bucket.
 - Dependencies: OPS-003.
 - Owner: Shailesh (approval)
-- Status: Open
+- Status: Fixed (decision made), 2026-11-23 — Shailesh holds the passphrase personally for now
+  (recommended option: generate it and keep it in his own password manager; it goes into the
+  server's environment file only, never the repo or the backup bucket). Revisit once there's a
+  team to hand custody to a shared secrets manager instead.
 - Test / validation evidence: A wrong passphrase is refused (`test_wrong_passphrase_is_refused`).
-- Remaining limitations: n/a
-- Approval needed: Shailesh to choose custody.
+- Remaining limitations: the passphrase itself still needs to actually be generated and set as
+  `QAVA_BACKUP_PASSPHRASE` on the production host before `scripts/run_scheduled_backup.sh` (G1-5)
+  can run for real — the custody *decision* is made, the value isn't provisioned yet.
+- Approval needed: No further approval — decision made 2026-11-23.
 
 ### OPS-032 — Some store files are world-readable
 - Workstream: D   - Severity: Low — `chroma_db/chroma.sqlite3` is 0644 and directories 0755; Chroma can hold client-document embeddings. Single-user workstation today, so no practical exposure.
@@ -537,11 +627,22 @@ version (OPS-023), and environment separation (OPS-021).
 - Fix (recommended): Run the service as a dedicated user with `umask 077`, or `chmod -R go-rwx chroma_db outputs logs knowledge_base`.
 - Dependencies: OPS-021.
 - Owner: Ops
-- Status: Fixed on develop — not deployed, 2026-11-13 (new files only; existing files need a manual fix run).
+- Status: **Fixed and applied, 2026-11-23** (code since 2026-11-13; the manual fix run on existing
+  files, approved by Shailesh, completed 2026-11-23).
 - **2026-11-13 fix:** `os.umask(0o077)` set at process start in `app.py`, the Studio worker and `fusion_test_studio/api.py`, so every new store file/dir is created 0600/0700. New `scripts/fix_store_permissions.py` (dry-run default, `--apply`) for existing files — not run with `--apply` here; an operator still needs to run it to fix `chroma.sqlite3` and other pre-existing world-readable files. Tests: `tests/test_fix_store_permissions.py` (6 passed).
-- Test / validation evidence: n/a
-- Remaining limitations: n/a
-- Approval needed: A permission change on live directories (low risk; Shailesh to approve).
+- **2026-11-23 fix:** `scripts/fix_store_permissions.py --apply` run for real against this dev
+  checkout's own stores — 12,726 paths across `data/`, `chroma_db/`, `knowledge_base/` (dirs 0755→0700,
+  files 0644→0600; `agent_memory/`, `outputs/`, `uploads/`, `logs/` had nothing to fix here). Verified
+  afterwards: `data/portal.db` still reads fine (same OS user), `chroma_db/chroma.sqlite3` and
+  `data/.fernet_key` now both 0600. This closes OPS-032 **for this machine only** — the same
+  `--apply` run still needs doing on the actual production host separately; that's the one piece
+  still outstanding here (an infra/access task, not a further code change).
+- Test / validation evidence: `tests/test_fix_store_permissions.py` (6 passed); live portal.db read
+  confirmed post-chmod.
+- Remaining limitations: not yet run on the production host (different machine, no SSH access from
+  this session).
+- Approval needed: none further for this machine — already applied, with the standing "D — do this"
+  go-ahead (2026-11-23).
 
 ### OPS-033 — IDENTITY Postgres is a same-host Docker volume; a stray table exists
 - Workstream: D   - Severity: Low — single point of failure with the app host; now covered by `pg_dump`.

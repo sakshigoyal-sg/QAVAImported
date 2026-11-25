@@ -1,0 +1,36 @@
+{
+  "kb_id": "b63c2afc-6b06-48de-b336-40786e1bc4dc",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:52:46.158511+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:52:46.158511+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Supply Chain Planning",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "faivc",
+    "guide_title": "Implementing Supply Chain Planning",
+    "chapter_title": "How Planning Processes Collect Different Work Definitions and Item Structures",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faivc/how-planning-processes-collect-different-work-definitions-and.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faivc",
+    "oracle_docs",
+    "scm",
+    "supply chain planning",
+    "work definitions\nand item structures in the planning data repository",
+    "work definitions\nand item structures in the source system"
+  ],
+  "content": "Oracle SCM \u2014 Supply Chain Planning: Implementing Supply Chain Planning. Chapter: How Planning Processes Collect Different Work Definitions and Item Structures. Sections: Work Definitions\nand Item Structures in the Source System, Work Definitions\nand Item Structures in the Planning Data Repository. You might be concerned that the work definition and item structure data in your supply chain planning work area don't match with what was defined in Oracle Fusion Cloud Manufacturing. You don't need to worry. The planning application collects and uses data based on how the work definitions and item structures are defined and associated in the manufacturing source system. Work Definitions\nand Item Structures in the Source System The work definition is a primary source of data for the planning application. The planning process uses the work definition of make order items to determine component and resource requirements. In case the work definition isn't defined, the planning process uses the defined item structure, but to plan for components only. If a work definition is defined and no item structure is associated with it, then you can manually add ad hoc components to it. If an item structure is associated with it, you can still add ad hoc components to the work definition, alongside the components in the item structure. Remember that while a work definition can be associated with only one item structure, one item structure can be associated with several work definitions within the parent item. Work Definitions\nand Item Structures in the Planning Data Repository In the manufacturing source system, the work definitions\nand item structures for an item can be defined and associated in different\nways. The following table lists the most common source system combinations\nand how the collections and run plan processes proceed accordingly: Oracle Manufacturing Definition Item Structure Name and Work Definition Name in the\nPlanning Data Repository Planning Collections Processes Only the item structure is defined for an item. No work definition is defined. Item structure name exists, no work definition name The planning process collects the item structure information but doesn't collect information for routing, operations, or item resources. The planning process uses the item structure to plan components and doesn't plan resources. Only the work definition is defined for an item. No item structure is defined. Work definition name exists, no item structure name The planning process collects the work definition\ninformation to populate the item structure and routing information. The planning process populates the component information\nand operation sequence number in the item structure based on the ad\nhoc components and operation assignment available in the work definition. The planning process uses the work definition information\nto plan both components and resources. Both the item structure and work definition are defined for the item. Both work definition name and item structure name\nexist The planning process uses the components that are associated with the work definition to plan. The planning process doesn't consider any components of the item structure that aren't associated with the work definition. You can override the item structure component usage w",
+  "chapter_title": "How Planning Processes Collect Different Work Definitions and Item Structures",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faivc/how-planning-processes-collect-different-work-definitions-and.html",
+  "guide_title": "Implementing Supply Chain Planning",
+  "product": "Supply Chain Planning",
+  "pillar": "SCM"
+}

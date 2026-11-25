@@ -1,0 +1,36 @@
+{
+  "kb_id": "21a464a0-69b3-46e7-a707-e58fda5db598",
+  "entry_type": "oracle_docs_guide",
+  "created_at": "2026-11-22T22:35:46.837992+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:35:46.837992+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Receivables",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "fairp",
+    "guide_title": "Implementing Receivables Credit to Cash",
+    "guide_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fairp/index.html",
+    "chapters_ingested": 15,
+    "source_type": "oracle_docs"
+  },
+  "keywords": [
+    "documentation",
+    "fairp",
+    "financials",
+    "oracle_docs",
+    "receivables"
+  ],
+  "summary": {
+    "guide_title": "Implementing Receivables Credit to Cash",
+    "product": "Receivables",
+    "pillar": "Financials",
+    "chapters_ingested": 15,
+    "topics_covered": "Billing Work Area; Receivables Balances Work Area; Revenue Management Work Area; Credit Management Work Area; Customer Information; Receivables Configuration Tasks; Event Classes and Event Class Options; Sources, Source Assignments, and Accounting Attribute\nAssignments",
+    "guide_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fairp/index.html"
+  }
+}

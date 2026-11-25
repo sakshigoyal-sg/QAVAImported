@@ -1,0 +1,35 @@
+{
+  "kb_id": "c57d2146-da9f-4193-bbec-5cab1d2f11bb",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:46:37.668397+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:46:37.668397+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Goal Management",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faigm",
+    "guide_title": "Implementing Goal Management",
+    "chapter_title": "Setup Tasks for Implementing Goal Management",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faigm/setup-tasks-for-implementing-goal-management.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faigm",
+    "goal management",
+    "hcm",
+    "oracle_docs",
+    "security reference"
+  ],
+  "content": "Oracle HCM \u2014 Goal Management: Implementing Goal Management. Chapter: Setup Tasks for Implementing Goal Management. Sections: Security Reference. To implement Oracle Fusion Cloud Goal Management, you need to have the privileges of an application implementation consultant. Oracle Fusion Cloud Goal Management is part of the Workforce Development offering of Oracle Fusion Cloud Human Capital Management. Review the tasks listed in this table that are available in the Setup and Maintenance work area before you set up Oracle Goal Management. Task Name Description Recommended Help Manage Administrator Profile Values Configure profile options related to Oracle Goal Management. Goal Management Profile Options Worker Goal Setting Profile Option Values Configure profile options related to Oracle Goal Management. Goal Management Profile Options Guidelines for Creating Goal Plan Sets Worker Goal Descriptive Flexfields Define a segment for a descriptive flexfield for Oracle Goal Management. Descriptive Flexfields for Goals Worker Goal Setting Lookups Manage lookups for Oracle Goal Management. Goal Lookups Manage Common Lookups Manage lookups for Oracle Goal Management. Type HRG in the Lookup Type field to find Goal Management lookups. Goal Lookups Review Periods Manage review periods for goal plans and goal plan sets. Review Periods in Talent Management Goal Management Notification Settings Configure notifications for actions done on performance goals. Goal Notifications Configure Notifications in Goal Management Using Reports Manage Approval Transactions for Human Capital Management Configure approval rules for performance goals that are included in goal plans. You can also disable approvals by using the Bypass Approval feature. Overview of Performance Goal Approval Rules Performance Goal Payload Attributes How You Bypass Approvals for Specific Performance Goal Subprocesses Manage Task Configurations for Human Capital Management Set expiration policies for the approval work flow of performance goals. How You Define Expiration Policies for Performance Goal Approvals Manage Feedback Visibility Control the visibility settings for feedback and notes related to performance goals. Considerations for Configuring Anytime Feedback Visibility Options Profile Content Section Access Grant access to content sections for a job or abstract role. You need to do this to enable users to add target outcomes to a goal. Content Section Access Configure HCM Data Loader Control the HCM Data Loader and HCM Spreadsheet Data Loader import and load processes. HCM Data Loader Configuration Parameters Use these actions of Transaction Design Studio (TDS) to configure Oracle Goal Management pages: Performance Goal Details Performance Goal Library For more information about configuring Oracle Goal Management pages using TDS, refer to the How You Configure Goal Management Pages Using Transaction Design Studio topic. You can also configure guided journey tasks for Oracle Goal Management flows. For more information about this, refer to the Configure Guided Journeys for Goal Management Pages topic. Security Reference The tasks that peopl",
+  "chapter_title": "Setup Tasks for Implementing Goal Management",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faigm/setup-tasks-for-implementing-goal-management.html",
+  "guide_title": "Implementing Goal Management",
+  "product": "Goal Management",
+  "pillar": "HCM"
+}

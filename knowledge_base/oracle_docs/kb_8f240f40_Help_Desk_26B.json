@@ -1,0 +1,34 @@
+{
+  "kb_id": "8f240f40-fd7c-4cac-8125-52282267ca23",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T23:04:09.994555+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T23:04:09.994555+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Help Desk",
+    "oracle_release": "26B",
+    "pillar": "CX",
+    "guide_code": "faurd",
+    "guide_title": "Using Help Desk",
+    "chapter_title": "How do I manage Saved Searches?",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/fusion-service/faurd/manage-your-personal-saved-searches.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "cx",
+    "faurd",
+    "help desk",
+    "oracle_docs"
+  ],
+  "content": "Oracle CX \u2014 Help Desk: Using Help Desk. Chapter: How do I manage Saved Searches?. Sections: . Here's how you can manage the saved searches you created including making your saved search the default search. Note: You can't edit or delete the saved\nsearches provided by Oracle or your administrator. The results of all saved searches are displayed as a list. The star icon indicates the default saved search which can be changed to another saved search using Actions . Click in the Search bar and select Manage Saved Searches . If Manage Saved Searches isn't in your list, you can start typing in the command \"Manage\" and it will appear for you to select. The Manage Saved Searches page is displayed. The lists are displayed in alphabetic order. (Administrators only) Use the Visible To drop-down list to filter the list of saved searches displayed on the page. Click Actions > Edit to change any of the saved searches you created. You can: Rename the saved search. Choose to share this saved search with only yourself, everyone, and (if you've the required permissions) you can share it with specific roles. Click the drop-down list and select Delete to delete any of the saved searches you created. To exit the Manage Saved Searches page, click the back button on your browser. Click Save after your changes are done. Click Actions > Set as Default to set the saved search as the default saved search. Click Actions > Hide from List to hide the saved search from being displayed on the list page. To bring it back, go to the Manage Saved Searches page, click Actions > Show in List . Click Actions > Delete to delete any of the saved searches you created. Click Done .",
+  "chapter_title": "How do I manage Saved Searches?",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/fusion-service/faurd/manage-your-personal-saved-searches.html",
+  "guide_title": "Using Help Desk",
+  "product": "Help Desk",
+  "pillar": "CX"
+}

@@ -90,9 +90,27 @@ def validate_upload(filename: str, data: bytes) -> None:
     unreadable file with an immediate, actionable 422 instead of queueing a job
     that fails a minute later. Looks only at the first bytes — no parsing —
     plus the ZIP central directory of an Office/ZIP upload (VAPT-007: a
-    decompression bomb is refused here, before any parser inflates it)."""
+    decompression bomb is refused here, before any parser inflates it), plus
+    a content scan (G2-13: EICAR signature always, ClamAV when
+    ENABLE_CLAMAV_SCAN=true and installed)."""
     _check_signature(Path(filename or "").suffix.lower(), bytes(data[:2048]))
     _refuse_zip_bomb(bytes_data=data)
+    _refuse_unsafe_content(data=data, filename=filename)
+
+
+def _refuse_unsafe_content(*, data: Optional[bytes] = None, path: Optional[str] = None,
+                            filename: str = "") -> None:
+    """Re-raise core.upload_scan's content-scan verdict as a DocumentParseError
+    so every existing caller (already mapping DocumentParseError to a 422)
+    keeps working unchanged."""
+    from core.upload_scan import UnsafeUploadContentError, scan_upload, scan_upload_file
+    try:
+        if path is not None:
+            scan_upload_file(path, filename=filename)
+        elif data is not None:
+            scan_upload(data, filename=filename)
+    except UnsafeUploadContentError as exc:
+        raise DocumentParseError(str(exc))
 
 
 def _refuse_zip_bomb(bytes_data: Optional[bytes] = None, path: Optional[str] = None) -> None:

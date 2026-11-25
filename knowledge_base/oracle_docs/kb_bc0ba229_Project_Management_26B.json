@@ -1,0 +1,37 @@
+{
+  "kb_id": "bc0ba229-0d00-4427-a2fb-da32a809c1e4",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T23:01:25.118680+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T23:01:25.118680+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Project Management",
+    "oracle_release": "26B",
+    "pillar": "Projects",
+    "guide_code": "fapfm",
+    "guide_title": "Getting Started with Your Project Management Implementation",
+    "chapter_title": "Oracle Fusion Cloud Project Management Profile Options",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/fapfm/oracle-project-portfolio-management-cloud-profile-options.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fapfm",
+    "oracle_docs",
+    "project billing profile options",
+    "project costing profile options",
+    "project foundation profile options",
+    "project management",
+    "projects"
+  ],
+  "content": "Oracle Projects \u2014 Project Management: Getting Started with Your Project Management Implementation. Chapter: Oracle Fusion Cloud Project Management Profile Options. Sections: Project Foundation Profile Options, Project Billing Profile Options, Project Costing Profile Options, Project Control Profile Options, Project Performance Reporting Profile Options. Project application administrators can use profile options to centrally manage UI settings and application behavior. You can find the available profile options for your offering using the Manage Profile Options setup task from the Setup and Maintenance work area. You can use the Manage Administrator Profile Values setup task to view and update the values for the profile options. Set profile options to configure certain features in the following Oracle Project Portfolio Management Cloud applications: Project Foundation Project Billing Project Costing Project Control Project Performance Reporting Project Foundation Profile Options The following table lists the name, description,\nand available values of the profile options that configure features\nin Project Foundation, and the corresponding setup task name in Functional\nSetup Manager. Profile Option Name Description Available Values Setup Task Name Number of Days to Display People with Terminated Assignments Specify the number of days to display an employee\nin assigned projects after the employee termination date. 0 (default) Enter number of days Specify Number of Days to Display People with Terminated\nAssignments People with Future Effective Start Dates as Project\nMembers Allowed Specify whether to assign people with a future effective\nstart dates as project members. Yes (default) No Allow People with Future Effective Start Dates as\nProject Members Task Managers Must Be Project Team Members Specify whether task managers must be project team\nmembers. No (default) Yes Require Task Managers to be Project Team Members Project Billing Profile Options The following table lists the name, description,\nand available values of the profile option that configures a feature\nin Project Billing, and the corresponding setup task name in Functional\nSetup Manager. Profile Option Name Description Available Values Setup Task Name Unit of Measure for Invoice Lines Sent to Receivables Specify the unit of measure to use when sending invoice\nlines to Receivables. Select a unit of measure defined in Receivables Specify Unit of Measure for Invoice Lines Sent to\nReceivables Credit Hold Prevents Revenue Recognition Specify whether customer credit hold should prevent\nrevenue recognition. No (default) Yes Manage Administrator Profile Values Net Credit Invoicing Specify whether net credit invoicing is enabled. No (default) Yes Manage Administrator Profile Values Require Projects for Events Based on Project Contract\nLines Specify whether project lines on contracts require\nassociated projects and if related events require the selection of\na project. Yes (default) No Manage Administrator Profile Values Number of Parallel Invoice Generation Programs Specify a value between 2 and 5 to create the number\nof instances of the process that would run in parallel to generate\ninvoices more quickly. 1 (default) 1 to 5 Manage Administrator Profile Values Allow Invoice Processing in any SequenceDescription Specify whether invoices can be proces",
+  "chapter_title": "Oracle Fusion Cloud Project Management Profile Options",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/fapfm/oracle-project-portfolio-management-cloud-profile-options.html",
+  "guide_title": "Getting Started with Your Project Management Implementation",
+  "product": "Project Management",
+  "pillar": "Projects"
+}

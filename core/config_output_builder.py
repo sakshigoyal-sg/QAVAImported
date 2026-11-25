@@ -475,12 +475,12 @@ def build_config_excel(
         ws6.row_dimensions[2].height = 18
 
         ri6 = 3
-        for module, feats in (release_whats_new.get("modules") or {}).items():
+        for rwn_module, feats in (release_whats_new.get("modules") or {}).items():
             for f in feats:
                 opt_in = bool(f.get("opt_in_required"))
                 row_fill = amber_soft if opt_in else green_soft
                 vals = [
-                    module, f.get("feature_name", ""), f.get("change_type", ""),
+                    rwn_module, f.get("feature_name", ""), f.get("change_type", ""),
                     "Opt-In" if opt_in else "Mandatory", f.get("description", ""),
                 ]
                 for ci, v in enumerate(vals, 1):

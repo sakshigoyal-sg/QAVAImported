@@ -1,0 +1,34 @@
+{
+  "kb_id": "7a4b59f1-f7d3-4285-b700-f4c5dde4d8e3",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T23:01:45.104037+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T23:01:45.104037+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "B2C Service",
+    "oracle_release": "26B",
+    "pillar": "CX",
+    "guide_code": "famug",
+    "guide_title": "Using B2C Service",
+    "chapter_title": "Auto Update Program",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/b2c-service/famug/c-Auto-Upgrade-Program-aa1230640.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "b2c service",
+    "chapter",
+    "cx",
+    "famug",
+    "oracle_docs"
+  ],
+  "content": "Oracle CX \u2014 B2C Service: Using B2C Service. Chapter: Auto Update Program. Sections: . The Auto Update Program (AUP) delivers the latest product capabilities through scheduled, reoccurring updates. AUP enables your business to provide maximum value to your customers, call center agents, and Oracle B2C Service administrators. The Oracle B2C Service Version Update Policy is important to understand. See Answer ID 6409 on our support site. Before an update, be sure to review all B2C Service update documentation. See Answer ID 5168 on our support site for system and infrastructure requirements and to select the newest release to view release notes and update guides. The following steps describe the update process: An email is sent after general availability to remind your business about the scheduled update. The email will include the upgrade site creation date. A second email is sent 7 days before the upgrade site creation date. The upgrade site automatically begins to build on the scheduled date. A notification is sent when the upgrade site creation process starts. A notification is sent when the upgrade site creation process is complete. We recommend that your business conducts acceptance testing on the upgrade site. Cutover to the new production version begins. Notifications are sent to confirm the start and end of the update downtime. Downtime is generally 5 minutes.",
+  "chapter_title": "Auto Update Program",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/b2c-service/famug/c-Auto-Upgrade-Program-aa1230640.html",
+  "guide_title": "Using B2C Service",
+  "product": "B2C Service",
+  "pillar": "CX"
+}

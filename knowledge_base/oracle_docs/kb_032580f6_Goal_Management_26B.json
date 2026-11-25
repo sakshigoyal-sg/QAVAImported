@@ -1,0 +1,37 @@
+{
+  "kb_id": "032580f6-5f2b-46ce-9961-4fb6a0fe512f",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:46:11.551579+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:46:11.551579+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Goal Management",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faugm",
+    "guide_title": "Using Goal Management",
+    "chapter_title": "Overview of Goal Management",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faugm/overview-of-goal-management.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faugm",
+    "goal management",
+    "goal plan sets",
+    "goal plans",
+    "hcm",
+    "oracle_docs",
+    "smart goals"
+  ],
+  "content": "Oracle HCM \u2014 Goal Management: Using Goal Management. Chapter: Overview of Goal Management. Sections: SMART Goals, Goal Plans, Goal Plan Sets, Review Periods, Deep Links. The Goals work area enables workers, managers, and organization owners to define and set goals that support the common objectives of an organization. Workers can update goals throughout a goal setting and tracking cycle, and managers and organization owners can track the goals as workers progress through them. The Goals work area supports these entities: Specific, measurable, achievable, relevant,\nand time-based (SMART) goals Goal plans Goal plan sets Review periods Note: Availability of these features of goal management\ndepends on application settings defined by your organization. SMART Goals Use performance goals that are specific,\nmeasurable, achievable, relevant, and time-based (SMART) to measure\nthe performance of workers, help them improve productivity, and achieve\ncareer objectives. Performance goals are results-oriented, measure\nwork-related performance, and often use specific targets to assess\nthe level of workers' achievement. For example, the performance goals\ncan specify how workers measure achievement of objectives and include\ntarget dates. Use performance goals in performance documents as\npart of the evaluation process. Workers and managers can create performance\ngoals. HR specialists\ncan create organization goals. Organization goals are performance\ngoals that you create, or those from the goal library, to set the\nbusiness direction and targets for your organization. Managers who\nare also organization owners can add existing performance goals as\norganization goals. They can then assign them to any level of the\nmanager assignment hierarchy to support the organization's overall\nbusiness objectives. Workers' can align their own goals to the organization\ngoals to achieve the same objective. Depending on your application settings, your role,\nand security privileges, you can add tasks and target out comes to\nyour goal. Tasks are specific actions you add to a goal that a worker\nundertakes to achieve the goal. Goal tasks have various types, including\nmentoring, researching, and coaching. Target outcomes enable the linking\nof a goal to specific skills or qualifications such as competencies,\nlanguages, and licenses and certifications. Use target outcomes to\nincrease a worker's proficiency for current or future job requirements,\nor to add to the worker's set of skills. Workers can mark the performance goals that they\ncreate and not linked to any performance documents as private. Private\nperformance goals aren't visible to others, including managers. Goal Plans Goal plans are used to manage a collection\nof performance goals for a specific period. You can roll out goal\nplans to individuals, a selected hierarchy, or a wider population\nwithin the organization. You can add goals for a worker only when\nthe worker is assigned goal plans. You must associate each goal with\na goal plan. Therefore, to add goals to a worker, you must ensure\nthat goal plans are already assigned to the worker. You can associate\na worker goal only with one goal plan at a tim",
+  "chapter_title": "Overview of Goal Management",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faugm/overview-of-goal-management.html",
+  "guide_title": "Using Goal Management",
+  "product": "Goal Management",
+  "pillar": "HCM"
+}

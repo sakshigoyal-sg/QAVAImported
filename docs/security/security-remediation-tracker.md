@@ -33,6 +33,17 @@ VAPT-004/023/028/030/035/036/038 and PRE-007/008 also moved in `security-assessm
 06-remediation-tracker.csv` (not duplicated here). VAPT-028 (Python upgrade) landed on a separate,
 unmerged branch — see that CSV's row for detail; not reflected in develop yet.
 
+**Update 2026-11-23:** two more rows closed, found already fixed or fixed in this pass, each row
+below updated with the detail: **SEC-044** (High — confirmed already fixed in `app.py`, this
+report's own section 36 above was stale) and the SEC-080 "**Known gap**" debate-mode cost/
+minimization bypass (closed this pass, `core/debate_engine.py`, tests in
+`tests/test_debate_engine_gateway.py`). Neither needed Legal/Ops approval — both were pure
+engineering fixes/corrections, unlike most of what remains open in this tracker.
+
+**Update 2026-11-24:** SEC-003's code half closed — the hard-coded `'oracledev'` Postgres password
+fallback removed from all 5 files (`core/pg_password.py`, see that row below). The row stays open
+because the live password itself hasn't changed; that part is still yours.
+
 ## Findings 1–6 (original priority list) — status at a glance
 
 | # | Finding | Status | Where |
@@ -91,7 +102,7 @@ builders default to `portal`) and document `portal_test`.
 |---|---|---|---|
 | SEC-001 | Real Anthropic key found in `.env.example` history (`dfd15466`, `bde7de7c`; already removed in `16e669cc`) — **not** the three commits originally suspected | High | **Revoked by Shailesh (confirmed 2026-11-09).** Purged from history — see "Git history purge" below. |
 | SEC-002 | Old committed Fernet key (`98a60144`/`1661988f`) decrypts nothing live today | Medium | Tested |
-| SEC-003 | Live Postgres password is still the committed default, also hard-coded as a fallback in 5 files | High | Open — needs your password change + a code hand-off |
+| SEC-003 | Live Postgres password is still the committed default, also hard-coded as a fallback in 5 files | High | **Code half fixed 2026-11-24** — the 5 hard-coded `'oracledev'` fallbacks removed (`core/pg_password.py::require_postgres_password()`, now called from `core/repository.py`, `core/job_queue.py`, `core/assurance_engine.py`, `core/evidence_service.py`, `scripts/migrate_identity_to_postgres.py`); a missing `POSTGRES_PASSWORD` now raises instead of silently connecting with the documented default. **Still open: the live/local Postgres password itself is still `oracledev`** (`.env:114`) — changing it is your action, not a code change, since every running DB user/grant assumes that value today. Tests: `tests/test_pg_password.py` (8 passed). |
 | SEC-004 | Seeded demo account default passwords confirmed already rotated | Low | Tested (no action needed) |
 | SEC-005 | A historical agent password is still in `.env` but matches no real user | Low | **Fixed 2026-11-13 — `AGENT_PORTAL_PASSWORD` blanked in the live `.env`** |
 | SEC-006 | Key-rotation script misses Automation Studio's encrypted columns (`studio_environments`, `studio_secrets`) — one fixture row only decrypts with the retired key | Medium | **Fixed on develop 2026-11-13** — `scripts/rotate_fernet_key.py` now also re-encrypts `studio_environments.credential_secret_enc` and `studio_secrets.value_enc`; not yet run for real (needs the Package B approval below first) |
@@ -143,7 +154,7 @@ applied, to avoid disrupting another agent's in-flight Playwright run at the tim
 6 rows (2 reserved ranges unused): SEC-040 enforcement primitive (High, Fixed), SEC-041 Fusion-pod
 connection cross-tenant access (High, **Fixed**), SEC-042 free-text role injection (Medium, Fixed),
 SEC-043 privileged-account visibility scope (Low, **Fixed on develop 2026-11-13** — see below),
-SEC-044 stale chat-session project grant (High, hand-off — `app.py`, not yet fixed), SEC-045
+SEC-044 stale chat-session project grant (High, **Fixed** — see below), SEC-045
 artifact-read ownership-ordering (Medium, **Fixed on develop 2026-11-13** — see below).
 
 - `core/repository_scope.py::require_project_scope()` now actually enforces something — it refuses a
@@ -164,11 +175,12 @@ artifact-read ownership-ordering (Medium, **Fixed on develop 2026-11-13** — se
   gets any privileged cross-tenant view. Tests: `tests/test_security_hardening.py`,
   `tests/test_scope_context_routes.py` (both updated).
 
-**Hand-offs for `app.py` (not editable by this agent):**
-- **SEC-044 (High)**: `/api/test-chat/message` trusts a stored session's `project_id` without
-  re-checking current membership — a removed project member keeps a live chat session grounded
-  against that project's KB. Fix sketch provided by the agent: call the same `revalidate_or_raise`
-  pattern already used for background jobs.
+**Hand-offs for `app.py`:**
+- **SEC-044 (High) — Fixed.** `/api/test-chat/message` (`app.py`) now re-verifies a stored
+  session's `project_id` via `resolve_scope()` on every reuse, and verifies a client-supplied
+  `project_id` before a new session is ever created carrying it — a removed project member (or a
+  user claiming a project they never had) can no longer keep a chat session grounded against that
+  project's KB. Tagged in code as "VAPT-005 / SEC-044".
 - **SEC-045 (Medium) — Fixed 2026-11-13.** Product decision taken: a job's owner must still have
   current project access to read its artifacts, everywhere, not only where PRE-006 already enforced
   it. Applied the same project-visibility check to `GET /history` and `GET /agent/activity`
@@ -212,11 +224,23 @@ call only the supported `/batch/*` routes (unchanged), not `/api/batch/*`.
   `tests/test_api_authz_matrix.py` (owned by neither agent) still pinned `/kb/upload` and
   `/api/kb/smart-ingest` as admin-only — removed those two lines (the routes intentionally no longer
   require admin) and re-ran: 85 passed.
-- **Known gap, stated by the agent, not yet closed:** some LLM call paths bypass the shared
-  `call_ai`/`cost_tracker` choke point (the multi-model "debate" feature, the copilot chat/RAG
-  assistant, the config-platform assistant, release-note ingestion) and are not yet covered by the
-  new mid-job budget check. Each has the exact guard pattern needed, recorded in the agent's rows
-  file, ready for a follow-up pass.
+- **Known gap, stated by the agent — now closed (2026-11-23).** Of the four paths named:
+  `core/config_platform/tool_llm.py` and `core/copilot/rag/query_engine.py` already called
+  `cost_tracker.budget_exhausted()`/`record_llm_call()` directly (confirmed, not re-touched);
+  `core/copilot/ingestion/release_ingester.py` goes through `call_ai`, whose gateway (G1-2/G1-6,
+  2026-11-23 — see CLAUDE.md) already covers it. The one real remaining gap was the multi-model
+  **debate** feature (`core/debate_engine.py`): its own dispatch point, `_call_provider` (every
+  phase of every debate — 1 primary + N fallback participants × generate/critique/synthesize),
+  called each provider SDK directly and never went through `call_ai`'s gateway at all, so
+  `ENABLE_DEBATE_MODE=true` could run well past `MAX_DAILY_COST_USD`/`MAX_TOKENS_PER_CALL` with no
+  enforcement, and sent raw (non-minimized) prompt text regardless of `ENABLE_DATA_MINIMIZATION`
+  (the provider-allow-list half of this was already closed separately, PRIV-004/005). Fixed by
+  calling `cost_tracker.check_call_budget()` and `data_minimization.minimize_text()` at that same
+  one dispatch point, mirroring `call_ai`'s gateway. **Disclosed, not fixed in this pass:** real
+  per-call token/cost *recording* (`cost_tracker.record_llm_call` with actual provider-reported
+  usage, as `call_ai`'s own path does) is not replicated for debate — it would need per-SDK
+  response-usage extraction across 5 different providers; this closes the enforcement gap, not
+  full usage-telemetry parity for debate mode specifically. Tests: `tests/test_debate_engine_gateway.py`.
 
 ---
 

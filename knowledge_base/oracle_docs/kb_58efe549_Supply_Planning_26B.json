@@ -1,0 +1,34 @@
+{
+  "kb_id": "58efe549-7563-4113-a8e7-c337ea00aa65",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:52:09.647498+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:52:09.647498+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Supply Planning",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "fausp",
+    "guide_title": "Using Supply Planning",
+    "chapter_title": "How You Define Planners for Supply Chain Planning",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fausp/how-you-define-planners-for-supply-chain-planning.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fausp",
+    "oracle_docs",
+    "scm",
+    "supply planning"
+  ],
+  "content": "Oracle SCM \u2014 Supply Planning: Using Supply Planning. Chapter: How You Define Planners for Supply Chain Planning. Sections: . Planners are the people in your organization who are responsible for a set of items, their inventory levels, supply and demand, and so forth. For example, some typical titles of planners are Material Planner, Supply Chain Planner, and Demand Planner. All supply chain planning products use planners. You can define a specific person as a supply chain planner for the Oracle Fusion source system or for any other source system. You can also associate a planner to an item at the organization level. Use the ScpPlannersImportTemplate.xlsm import template\nto create the CSV file for the Load Planning\nData from Files task for planners. You can also use the\nManage Planners page to define supply chain planners for each source\nsystem. Access the Manage Planners page from a Supply Chain Planning\nwork area. Click the Tasks panel\ndrawer and then click the Manage Planners link. For Oracle Fusion source systems, associate the employee identification number with the planner name because Oracle Purchasing requires a valid employee identification number. When a planner releases a planned order, purchasing checks the employee identification number before creating the purchase requisition. For external source systems, determine if the employee\nidentification number is required when releasing planned orders. If\nrequired, use the Manage Planners page to associate the planner with\ntheir employee identification number. Or, you can use the ScpPlannersImportTemplate.xlsm\ntemplate to associate the employee identification number with the\nplanner name. Use Oracle Product Hub to assign planners at the item-organization level. During data collections, the planning processes collect the planner-item-organization assignment. Planners can then use the planner name to search the data on most of the demand and supply planning pages.",
+  "chapter_title": "How You Define Planners for Supply Chain Planning",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fausp/how-you-define-planners-for-supply-chain-planning.html",
+  "guide_title": "Using Supply Planning",
+  "product": "Supply Planning",
+  "pillar": "SCM"
+}

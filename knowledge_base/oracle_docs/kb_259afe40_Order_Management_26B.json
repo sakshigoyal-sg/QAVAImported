@@ -1,0 +1,36 @@
+{
+  "kb_id": "259afe40-4213-461f-8cf6-4a630b08cd82",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:50:44.213481+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:50:44.213481+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Order Management",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "faiom",
+    "guide_title": "Implementing Order Management",
+    "chapter_title": "AI: Sales Promotions Advisor",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faiom/ai-sales-promotions-advisor.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faiom",
+    "guidelines",
+    "oracle_docs",
+    "order management",
+    "scm",
+    "set up"
+  ],
+  "content": "Oracle SCM \u2014 Order Management: Implementing Order Management. Chapter: AI: Sales Promotions Advisor. Sections: Set Up, Guidelines. Use Sales Promotions Advisor in the Order Management work area to get suggestions about how to promote, upsell, and cross sell items on sales orders. This AI agent can make suggestions and ask you follow up questions depending on the choices that you make in the sales order. The Sales Promotion Advisor will automatically analyze your sales order, and then use the rules that you have set up to identify any promotions that it can apply. It can also suggest complementary offers to help you cross sell and upsell. The agent can update the sales order according to the selections that you make while you interact with it. Get a personalized promotion according to context. For example, order a printer and the agent can suggest a discount for ink. Cross sell and upsell. Get a recommendation for an add-on or a bundle while you create the sales order and increase the order's value. Get the details that you need exactly when you need them. The agent can provide the exact amount of detail in a recommendation that you need to make an informed choice so you can quickly submit the order. Get recommendations according to the values from a large set of attributes. Use these values to provide recommendations that meet your customer's specific requirements. Some typical recommendations include getting a discount according to the: Order line's quantity or amount Total quantity for an item across all order lines in the order Total amount on the sales order For example: Buy a quantity of 5 of the Glorious Bouquet and get 30% off. Buy a quantity of 22 of the LCD Monitor and get a free keyboard. Pay immediately and get a 10% discount. Ship by ground and get 5% off. Try it: Go to the Order Management work area, create a sales order, then click Offers and Benefits > Show Offers and Promotions . Notice the recommended promotions, such as: Promotion 1 is a cross sell Promotion 2 is a discount for an immediate payment Promotion 3 is a volume discount Click a promotion , then examine the result. The breakdown includes your choices and the order total. Click View Details , then examine them. Set Up Go to the Setup and Maintenance work area, then use the Manage Administrator Profile Values task to set the Enable VBCS Progressive Web Application User Interface (ORA_HCM_VBCS_PWA_ENABLED) profile to Yat the site level. Go to Tools > AI Agent Studio , set the Family to SCM and the product to Order Management, then click Copy Template under Sales Promotions Advisor. Click Copy , enter a suffix, then click Continue . We recommend that you use the suffix to indicate versions, such as 1, 2, 3. If necessary, you can modify the description, prompt, and tools to meet your needs. Click Publish > Agent Teams , then confirm that the agent's status is Published. Also, set the Agent Team Code attribute to promotionAgentName's value, such as SALES_PROMOTIONS_ADVISOR_1. Go to the Order Management work area, then click Edit Page in Visual Builder Studio . Set promotionAgentName to SALES_PROMOTION_A",
+  "chapter_title": "AI: Sales Promotions Advisor",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faiom/ai-sales-promotions-advisor.html",
+  "guide_title": "Implementing Order Management",
+  "product": "Order Management",
+  "pillar": "SCM"
+}

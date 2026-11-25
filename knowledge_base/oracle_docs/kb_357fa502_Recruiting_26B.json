@@ -1,0 +1,34 @@
+{
+  "kb_id": "357fa502-e94e-4dbc-848d-c35383c62068",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:45:21.146657+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:45:21.146657+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Recruiting",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faimh",
+    "guide_title": "Implementing Recruiting",
+    "chapter_title": "Create a Career Site Job Details Page",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faimh/create-a-career-site-job-details-page.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faimh",
+    "hcm",
+    "oracle_docs",
+    "recruiting"
+  ],
+  "content": "Oracle HCM \u2014 Recruiting: Implementing Recruiting. Chapter: Create a Career Site Job Details Page. Sections: . You create job details pages to display information about a job. This page is the entry to the application process through the Apply Now action. Note: We strongly recommend that you move away from writing your own custom CSS scripts and leverage the Career Site Customization Framework which allows for the fine grain customization of look and feel. You can create several job details pages, but only one can be active. You can also translate the job details page. Open the career site you're creating. Click the Pages tab. Click the Add Page icon. Provide a title for the page. Click Job Details Page . Click Create Page . You can use the default job details page as a starting point and personalize it. When you\u2019re done configuring the page, click Publish in the Settings menu. Results: The page becomes available on the Pages tab and it's active. You can use it in your external career sites.",
+  "chapter_title": "Create a Career Site Job Details Page",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faimh/create-a-career-site-job-details-page.html",
+  "guide_title": "Implementing Recruiting",
+  "product": "Recruiting",
+  "pillar": "HCM"
+}

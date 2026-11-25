@@ -1,0 +1,34 @@
+{
+  "kb_id": "4474ea90-3500-4845-9272-ebc6ff2cb831",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:30:20.081152+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:30:20.081152+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "General Ledger",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "faugl",
+    "guide_title": "Using General Ledger",
+    "chapter_title": "How You Require Manual Journals Balance by Entered Currency",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faugl/how-you-require-manual-journals-balance-by-entered-currency.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faugl",
+    "financials",
+    "general ledger",
+    "oracle_docs"
+  ],
+  "content": "Oracle Financials \u2014 General Ledger: Using General Ledger. Chapter: How You Require Manual Journals Balance by Entered Currency. Sections: . You can require that manual journals balance by entered currency when a journal is created. So when a journal preparer creates a journal on the Create Journal page or Create Journal spreadsheet, total debits must equal total credits for each entered currency, otherwise the journal can't be saved. This also means that the journal posting process\ndoesn't have to generate additional lines to balance the journal.\nThe posting process continues to balance any unbalanced journals coming\nin through external feeds. Here's how you set it up. In the Setup and Maintenance work\narea, go to the Specify Ledger Options task: Offering: Financials Functional Area: General Ledger Task: Specify Ledger Options, with\nthe primary ledger scope set On the Specify Ledger Options page,\nenable the Require manually entered journals\nbalance by currency option in the Journal Processing Balancing\nsection. The option is automatically enabled for any associated secondary\nledgers and reporting currencies.",
+  "chapter_title": "How You Require Manual Journals Balance by Entered Currency",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faugl/how-you-require-manual-journals-balance-by-entered-currency.html",
+  "guide_title": "Using General Ledger",
+  "product": "General Ledger",
+  "pillar": "Financials"
+}

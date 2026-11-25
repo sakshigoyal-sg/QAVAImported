@@ -1,0 +1,35 @@
+{
+  "kb_id": "15e0f1dc-bcb7-4a71-ba7e-26e0bf3e6593",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T23:04:21.843323+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T23:04:21.843323+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Help Desk",
+    "oracle_release": "26B",
+    "pillar": "CX",
+    "guide_code": "farhd",
+    "guide_title": "Implementing Help Desk",
+    "chapter_title": "Steps to Enable Help Desk",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/fusion-service/farhd/steps-to-enable-help-desk.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "classic hr help desk migration resources",
+    "cx",
+    "farhd",
+    "help desk",
+    "oracle_docs"
+  ],
+  "content": "Oracle CX \u2014 Help Desk: Implementing Help Desk. Chapter: Steps to Enable Help Desk. Sections: Classic HR Help Desk Migration Resources. To enable Help Desk, you need to complete the following steps: Enable the Help Desk offering and features in Setup and Maintenance. Enable Elastic Search. Set Global Locale for Knowledge (if applicable). Grant job roles to your test users to access the UI. Classic HR Help Desk Migration Resources If you're looking for information on Migrating Classic HR Help Desk to HR Help Desk in the Redwood experience see: HCM \u2013 Migrating from Classic HR Help Desk to HR Help Desk in the Redwood Experience Classic HR Help Desk Migration Resources",
+  "chapter_title": "Steps to Enable Help Desk",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/fusion-service/farhd/steps-to-enable-help-desk.html",
+  "guide_title": "Implementing Help Desk",
+  "product": "Help Desk",
+  "pillar": "CX"
+}

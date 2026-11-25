@@ -1,0 +1,36 @@
+{
+  "kb_id": "eecbd4f3-0fbc-40c7-971b-13f970d013a2",
+  "entry_type": "oracle_docs_guide",
+  "created_at": "2026-11-22T22:39:03.596665+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:39:03.596665+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Global Human Resources",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "fawhr",
+    "guide_title": "Using Global Human Resources",
+    "guide_url": "https://docs.oracle.com/en/cloud/saas/human-resources/fawhr/index.html",
+    "chapters_ingested": 12,
+    "source_type": "oracle_docs"
+  },
+  "keywords": [
+    "documentation",
+    "fawhr",
+    "global human resources",
+    "hcm",
+    "oracle_docs"
+  ],
+  "summary": {
+    "guide_title": "Using Global Human Resources",
+    "product": "Global Human Resources",
+    "pillar": "HCM",
+    "chapters_ingested": 12,
+    "topics_covered": "Set Up Workforce Structures; Create and Maintain Person Records; Hire and Manage Your Workforce; Analyze Workforce Deployment; The Process User Account Request Action; Role Provisioning; The Send Pending LDAP Requests Process; User Names When Creating Users",
+    "guide_url": "https://docs.oracle.com/en/cloud/saas/human-resources/fawhr/index.html"
+  }
+}

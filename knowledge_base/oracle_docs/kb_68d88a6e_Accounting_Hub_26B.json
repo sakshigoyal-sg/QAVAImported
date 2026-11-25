@@ -1,0 +1,35 @@
+{
+  "kb_id": "68d88a6e-bf83-4198-a176-1a7293e579ac",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:38:43.717798+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:38:43.717798+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Accounting Hub",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "faaac",
+    "guide_title": "Implementing Accounting Hub",
+    "chapter_title": "Define Enterprises",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faiac/define-enterprises.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "accounting hub",
+    "chapter",
+    "enterprise defined",
+    "faaac",
+    "financials",
+    "oracle_docs"
+  ],
+  "content": "Oracle Financials \u2014 Accounting Hub: Implementing Accounting Hub. Chapter: Define Enterprises. Sections: Enterprise Defined. An enterprise is a collection of legal entities\nsharing common control and management. Enterprise Defined When implementing Oracle Fusion Cloud Applications you operate within the context of an enterprise that has already been created in the application for you. This is either a predefined enterprise or an enterprise that has been created in the application by a system administrator. An enterprise organization captures the name of the deploying enterprise and the location of the headquarters. In Oracle Fusion Applications, an organization classified as an enterprise is defined before defining any other organizations in the HCM Common Organization Model. All other organizations are defined as belonging to an enterprise.",
+  "chapter_title": "Define Enterprises",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faiac/define-enterprises.html",
+  "guide_title": "Implementing Accounting Hub",
+  "product": "Accounting Hub",
+  "pillar": "Financials"
+}

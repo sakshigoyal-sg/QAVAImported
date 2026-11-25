@@ -1,0 +1,37 @@
+{
+  "kb_id": "abca2fc3-1f15-4717-935a-4313f3434051",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:43:47.133455+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:43:47.133455+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "HCM Integration",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "fahdl",
+    "guide_title": "HCM Data Loader",
+    "chapter_title": "Source Keys",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/fahdl/source-keys.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "default source keys",
+    "fahdl",
+    "hcm",
+    "hcm integration",
+    "oracle_docs",
+    "source keys for date-effective business objects",
+    "source-key structure"
+  ],
+  "content": "Oracle HCM \u2014 HCM Integration: HCM Data Loader. Chapter: Source Keys. Sections: Source-Key Structure, Source Keys for Date-Effective Business Objects, Default Source Keys, Source-System Owner Values. A source key is the ID that identifies a business object in its source system. Source keys are supported only for integration-enabled business objects. You can use source keys when creating or updating business objects. You're recommended to use source keys for all implementations but particularly for ongoing integrations, where data is maintained in the source system. Source-Key Structure A source key has the two components shown in this\ntable. Component Description Source-system owner Identifies where the data originated. Source-system ID ID used in the source system. The ID must be unique\nfor the business-object component and source-system owner. Having a source-system owner component to the key\nenables you to upload data from multiple source systems for the same\nbusiness objects. For example, you may have person data in both US\nand UK databases to combine in one Oracle HCM Cloud system. The source-system\nID doesn't have to be unique across both source systems. It must be\nunique only for the business-object component and source-system owner. If you don't have an obvious source-system ID for\na record, then you can generate or derive one. For example, you could\nderive a source-system ID for a person address by concatenating the person number with\nthe address type. Source keys aren't held against the created record.\nThey exist in the Integration Key Map table. Source Keys for Date-Effective Business Objects If you're supplying date-effective history for an\nobject, then you must supply the source system IDs for every date-effective\nrecord in the file. The values must be the same for each line of the\ndate-effective history. Default Source Keys If you provide no source key when creating an object,\nthen the source key is created automatically. The default source-system\nowner is FUSION and the default\nsource-system ID is the surrogate ID. You can update the source key\nlater using the Source Key business object. In the Source Key business\nobject, you supply the new source key and a reference to the object\nthat you're updating. Source-System Owner Values The source-system owner value is validated against\nthe HRC_SOURCE_SYSTEM_OWNER lookup type. You must add your source-system\nnames to this lookup type before loading data using source-system\nreferences. Use the Manage Common Lookups task in the Setup and Maintenance work area to update HRC_SOURCE_SYSTEM_OWNER.",
+  "chapter_title": "Source Keys",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/fahdl/source-keys.html",
+  "guide_title": "HCM Data Loader",
+  "product": "HCM Integration",
+  "pillar": "HCM"
+}

@@ -1,0 +1,35 @@
+{
+  "kb_id": "0b1b0621-7025-4484-a0ea-65160f79aefc",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:31:31.694099+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:31:31.694099+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Receivables",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "faofc",
+    "guide_title": "Using Receivables Credit to Cash",
+    "chapter_title": "Billing History Report",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faofc/billing-history-report.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faofc",
+    "financials",
+    "oracle_docs",
+    "receivables",
+    "report output"
+  ],
+  "content": "Oracle Financials \u2014 Receivables: Using Receivables Credit to Cash. Chapter: Billing History Report. Sections: Report Output. Use the Billing History Report to review\na summarized history of activity against each of your customer invoices,\ndebit memos, chargebacks, and on-account credits. The Billing History Report includes for each debit\nitem the original transaction amount, the current balance due, the\nsum of all payments applied to the debit item, the total credit memo\namounts that affect the debit item, and the total adjustment amounts\nfor the debit item. Submit this report according to your transaction\nor customer review requirements. Report Output The report prints one line for each debit item and\nsummarizes all of the activity associated with each item in the entered\ncurrency. This table describes the report headings in the Billing\nHistory Report. Report Heading Description Transaction Original Amount The original amount of the transaction. Transaction Balance Due The balance due after each activity against the transaction. Activity Applied Amount The amount of each payment against the transaction. Activity Credited Amount The amount of each credit against the transaction. Activity Adjusted Amount The amount of each adjustment to the transaction. This table describes the row heading in the Billing\nHistory Report. Row Heading Description Total for Currency The totals for all transaction activity in the entered\ncurrency.",
+  "chapter_title": "Billing History Report",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faofc/billing-history-report.html",
+  "guide_title": "Using Receivables Credit to Cash",
+  "product": "Receivables",
+  "pillar": "Financials"
+}

@@ -1,0 +1,37 @@
+{
+  "kb_id": "d6315e30-91a6-41fb-9169-688b9efc04e2",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:49:01.393034+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:49:01.393034+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Career Development",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faucd",
+    "guide_title": "Using Career Development",
+    "chapter_title": "Explore Careers from Your Career Development Page",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faucd/explore-careers-from-your-career-development-page.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "career development",
+    "chapter",
+    "faucd",
+    "hcm",
+    "oracle_docs",
+    "search careers",
+    "suggested careers based on profile data",
+    "view career details"
+  ],
+  "content": "Oracle HCM \u2014 Career Development: Using Career Development. Chapter: Explore Careers from Your Career Development Page. Sections: Suggested Careers Based on Profile Data, Search Careers, View Career Details. You can explore careers to find more information about them and identify careers that you want to pursue for your professional growth within the organization. In the Career Outlook section of your Career Development page, click Explore Careers . Suggested Careers Based on Profile Data The application matches and suggests careers to you based on your talent profile. Ensure that you've updated your talent profile information to view relevant suggestions. Search Careers On the Explore Careers page, search the career for which you want to find more information. For more information about how to use keyword search when searching careers, see the topic How Keyword Search Works When You Explore Careers . View Career Details Click the career name to review the requirements defined for the career and how well you meet those requirements.",
+  "chapter_title": "Explore Careers from Your Career Development Page",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faucd/explore-careers-from-your-career-development-page.html",
+  "guide_title": "Using Career Development",
+  "product": "Career Development",
+  "pillar": "HCM"
+}

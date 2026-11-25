@@ -7,8 +7,14 @@ makes project_members the real source of project-level access, replacing
 the org-level visibility rule _project_visibility_where used before (see
 CLAUDE.md's Tenant-Scope Enforcement section).
 
+Also covers G2-4 (2026-11-23) — time-bound support access: add_project_member's
+optional ``expires_at`` and the real-time expiry filter in
+get_project_member_role/is_project_member/get_project_for_user/
+get_visible_projects, plus sweep_expired_project_members.
+
 Isolated temp-DB fixture, same pattern as tests/test_scope_context.py.
 """
+import time
 import uuid
 
 import pytest
@@ -19,10 +25,14 @@ from core.database import (
     add_project_member,
     create_project,
     create_user_with_role,
+    get_project_for_user,
+    get_project_member_role,
+    get_visible_projects,
     init_db,
     is_project_member,
     list_project_members,
     remove_project_member,
+    sweep_expired_project_members,
 )
 from core.auth import hash_password
 
@@ -91,3 +101,58 @@ async def test_remove_project_member_returns_false_when_not_a_member():
     project = await create_project(owner["id"], f"P-{_suffix()}", "Client Co", [])
     removed = await remove_project_member(project["id"], non_member["id"])
     assert removed is False
+
+
+@pytest.mark.anyio
+async def test_grant_with_future_expiry_is_still_a_member():
+    owner = await _make_user()
+    support = await _make_user()
+    project = await create_project(owner["id"], f"P-{_suffix()}", "Client Co", [])
+    await add_project_member(project["id"], support["id"], role="analyst", expires_at=time.time() + 3600)
+    assert await is_project_member(project["id"], support["id"])
+    assert await get_project_member_role(project["id"], support["id"]) == "analyst"
+    assert await get_project_for_user(project["id"], {"id": support["id"], "role": "user"}) is not None
+    visible = await get_visible_projects({"id": support["id"], "role": "user"})
+    assert any(p["id"] == project["id"] for p in visible)
+
+
+@pytest.mark.anyio
+async def test_grant_past_its_expiry_is_treated_as_no_access():
+    owner = await _make_user()
+    support = await _make_user()
+    project = await create_project(owner["id"], f"P-{_suffix()}", "Client Co", [])
+    await add_project_member(project["id"], support["id"], role="analyst", expires_at=time.time() - 1)
+    assert not await is_project_member(project["id"], support["id"])
+    assert await get_project_member_role(project["id"], support["id"]) is None
+    assert await get_project_for_user(project["id"], {"id": support["id"], "role": "user"}) is None
+    visible = await get_visible_projects({"id": support["id"], "role": "user"})
+    assert not any(p["id"] == project["id"] for p in visible)
+
+
+@pytest.mark.anyio
+async def test_re_granting_without_expiry_clears_a_previous_expiry():
+    owner = await _make_user()
+    support = await _make_user()
+    project = await create_project(owner["id"], f"P-{_suffix()}", "Client Co", [])
+    await add_project_member(project["id"], support["id"], role="analyst", expires_at=time.time() + 3600)
+    await add_project_member(project["id"], support["id"], role="analyst")
+    members = await list_project_members(project["id"])
+    assert members[0]["expires_at"] is None
+
+
+@pytest.mark.anyio
+async def test_sweep_removes_only_rows_past_their_expiry():
+    owner = await _make_user()
+    expired_member = await _make_user()
+    active_member = await _make_user()
+    permanent_member = await _make_user()
+    project = await create_project(owner["id"], f"P-{_suffix()}", "Client Co", [])
+    await add_project_member(project["id"], expired_member["id"], expires_at=time.time() - 1)
+    await add_project_member(project["id"], active_member["id"], expires_at=time.time() + 3600)
+    await add_project_member(project["id"], permanent_member["id"])
+
+    removed = await sweep_expired_project_members()
+    assert removed == 1
+
+    members = {m["user_id"] for m in await list_project_members(project["id"])}
+    assert members == {active_member["id"], permanent_member["id"]}

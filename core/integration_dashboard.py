@@ -93,13 +93,13 @@ def real_rows(project_id: int) -> List[Dict]:
     return rows
 
 
-def dashboard(project_id: int, demo_allowed: bool) -> Dict:
+def dashboard(project_id: int, demo_allowed: bool, modules_scope=None) -> Dict:
     rows = real_rows(project_id)
     if rows:
         source, message = "project", ""
     elif demo_allowed:
         from core.integration_status import get_integration_status_dashboard
-        d = get_integration_status_dashboard(str(project_id))
+        d = get_integration_status_dashboard(str(project_id), modules_scope)
         d.update({"source": "demo", "unverified": 0, "message": ""})
         return d
     else:

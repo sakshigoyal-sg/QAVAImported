@@ -1,0 +1,38 @@
+# OPS-016 — systemd unit for the QAVA portal, replacing a hand-run
+# `nohup bash start_server.sh &` (no boot start, no process-manager-level
+# restart, single point of failure if the shell session dies).
+#
+# start_server.sh's own WATCHDOG_* backoff/TERM-trap logic is kept as-is —
+# this unit supervises the whole watchdog script, not app.py directly, so a
+# bug in the watchdog itself (not just app.py crashing) is also caught and
+# restarted by systemd. Restart=always covers a clean exit code 0 too, since
+# the watchdog is meant to run forever; RestartSec adds one extra layer of
+# backoff on top of the script's own in case systemd's restart races the
+# script's own retry loop.
+#
+# Install (as root, on the real host — not run by this repo):
+#   sudo cp deploy/systemd/qava-portal.service /etc/systemd/system/
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now qava-portal
+# Logs: journalctl -u qava-portal -f  (app.py's own LOG_FILE=app.log keeps working unchanged)
+#
+# Edit WorkingDirectory/User below for the real deployment path and account
+# before installing — placeholders only, never meant to be used verbatim.
+
+[Unit]
+Description=QAVA Portal (watchdog-supervised)
+After=network.target
+
+[Service]
+Type=simple
+User=qava
+WorkingDirectory=/opt/qava/oracle_test_framework
+ExecStart=/bin/bash /opt/qava/oracle_test_framework/start_server.sh
+Restart=always
+RestartSec=5
+# start_server.sh traps TERM/INT itself to stop the child cleanly.
+KillSignal=SIGTERM
+TimeoutStopSec=30
+
+[Install]
+WantedBy=multi-user.target

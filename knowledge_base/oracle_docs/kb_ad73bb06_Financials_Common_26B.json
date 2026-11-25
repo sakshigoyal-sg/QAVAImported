@@ -1,0 +1,37 @@
+{
+  "kb_id": "ad73bb06-d73a-4bfa-8676-78cebc6620b6",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:36:16.508778+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:36:16.508778+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Financials Common",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "fafcf",
+    "guide_title": "Implementing Common Features for Financials",
+    "chapter_title": "Guidelines for Managing Modules in Application Taxonomy",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fafcf/guidelines-for-managing-modules-in-application-taxonomy.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fafcf",
+    "financials",
+    "financials common",
+    "identifiers",
+    "names",
+    "oracle_docs",
+    "usage types"
+  ],
+  "content": "Oracle Financials \u2014 Financials Common: Implementing Common Features for Financials. Chapter: Guidelines for Managing Modules in Application Taxonomy. Sections: Identifiers, Names, Usage Types, Seed Data, Associations. In the application taxonomy hierarchy, when\nyou create a module, it becomes a child of the currently selected\nnode. Once created, you can't delete the module or move it elsewhere\nin the hierarchy. From the Manage Taxonomy Hierarchy page, navigate\nto the Create Child Module or Edit Module page to manage the modules.\nAs you create or edit modules, consider the following points regarding\nspecific fields. Identifiers Module ID is the unique primary key for nodes\nin the taxonomy table. When you create a module, a unique read-only\nID is automatically generated. The module contains two other identifiers:\nModule key and alternative ID. The module key is a string identifier,\nfor example AP for the Oracle Fusion Payables application. The alternative\nID is a numeric identifier, for example 1 for the Oracle Fusion product\nline. These additional identifiers are provided for the product line,\nproduct family, and application modules. However, you can optionally\nadd them for logical business areas and new modules. Note: Don't change the module key or alternative ID for\npredefined modules. The product code is relevant only to application\nand logical business area modules. You can leave the field blank for\nother module types. The product code for applications is the short\nname that can be displayed in lists of application values. For example,\nFND for Oracle Fusion Middleware Extensions for Oracle Application. Names Module name is the logical name for the module.\nThe name must be unique among nodes within the hierarchy level with\nthe same parent, but Oracle recommends keeping it unique in the entire\nhierarchy. The user name and description can appear to users in other\nparts of Oracle Applications Cloud. Usage Types Though you can update the usage type to reflect\nthe current state of the module, just doing so doesn't affect the\nactual state. For example, setting a module as installed doesn't mean\nthe module is actually installed if the installation itself didn't\ntake place. Installation refers to operations related to laying down\nall the components required to create an Oracle Applications Cloud\nenvironment. Deployment is the process that starts the managed servers\nand clusters and facilitates the actual use of product offerings.\nA licensed module is available for installation and deployment, and\na deployed module is considered actively used when actually used by\nusers. Seed Data If seed data is allowed, then data residing\nin flexfields and lookups can be extracted for the module using seed\ndata loaders. By default, extract is allowed for all predefined modules\nof type application and logical business area. Associations You can associate a logical domain to modules\nof the type Product Family, as well as one or more enterprise applications\nto modules of type Application. This association represents the relationship\nbetween the taxonomy modules and the corresponding domain and enterprise\napplications stored in the Oracle Applications Cloud Functional Core\n(ASK) tables",
+  "chapter_title": "Guidelines for Managing Modules in Application Taxonomy",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fafcf/guidelines-for-managing-modules-in-application-taxonomy.html",
+  "guide_title": "Implementing Common Features for Financials",
+  "product": "Financials Common",
+  "pillar": "Financials"
+}

@@ -1,0 +1,33 @@
+{
+  "kb_id": "994fe102-7087-485c-9b58-e0b23fad7c00",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:57:26.110602+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:57:26.110602+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Procurement",
+    "oracle_release": "26B",
+    "pillar": "Procurement",
+    "guide_code": "oaprc",
+    "guide_title": "Using Procurement",
+    "chapter_title": "Procurement Business Process Models",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/procurement/26b/oaprc/procurement-business-process-models.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "oaprc",
+    "oracle_docs",
+    "procurement"
+  ],
+  "content": "Oracle Procurement \u2014 Procurement: Using Procurement. Chapter: Procurement Business Process Models. Sections: . Understanding the Oracle Fusion Business Process Model (BPM) is essential. BPM informs the deployment, upgrade, integration, and configuration of the product. Oracle Fusion documentation follows the process models very closely. Roles Based Access security is also tied closed to the BPMl, so that tasks and activities are assigned appropriately. Messaging and online help are arranged by BPM. Field support uses the BPM to organize their efforts to examine and resolve issues. This figure illustrates the five levels of the Business Process Model: Level zero (L0) - Task: A specific industry organized around raising capital, executing a business model, and reporting the resultant income to shareholders. Level one (L1) - Business Process Area Level 1: A specific business process area. Level two (L2) - Business Process Level 2: A specific business process. Level three (L3) - Activity: A specific activity. Level four (L4) - Task: A specific task involved in an activity. An example of a level 1 business process area that crosses all industries is Oracle Fusion Cloud Procurement. Procurement employs level 2 business processes and level 3 activities to track the major functional and setup components and tasks. This table lists some of these important business processes and their respective activities. L2 Business Process L3 Activity Manage Procurement Catalog Manage Procurement Content Manage Purchase Orders Amend Purchase Orders Approve Purchase Order Create Purchase Order Define Purchasing Configuration Dispatch Purchase Order Manage Purchase Order Lifecycle Manage Requisitions Amend Requisitions Approve Requisitions Create Requisitions Manage Requisitions Lifecycle Process Requisition Lines Manage Supplier Agreements Amend Supplier Agreements Approve Supplier Agreements Create Supplier Agreements Define Purchasing Configuration Dispatch Supplier Agreements Manage Supplier Agreements Lifecycle Manage Supplier Contracts Amend Supplier Contract Approve Supplier Contracts Supplier Contracts Define Purchasing Configuration Dispatch Supplier Contracts Manage Supplier Contracts Lifecycle Manage Supplier Information Define Supplier Configuration Manage Supplier Item Information Manage Supplier Profiles Manage Supplier Registrations Manage Supplier Negotiations Amend Negotiation Award Negotiation Capture Supplier Response Create Negotiation Define Sourcing Configuration Evaluate Negotiation Manage Negotiation Lifecycle Set Up Procurement Define Approval Management for\nProcurement",
+  "chapter_title": "Procurement Business Process Models",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/procurement/26b/oaprc/procurement-business-process-models.html",
+  "guide_title": "Using Procurement",
+  "product": "Procurement",
+  "pillar": "Procurement"
+}

@@ -1,0 +1,36 @@
+{
+  "kb_id": "bc961eca-0474-47f2-b940-d308508d5234",
+  "entry_type": "oracle_docs_guide",
+  "created_at": "2026-11-22T23:04:10.051983+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T23:04:10.051983+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Help Desk",
+    "oracle_release": "26B",
+    "pillar": "CX",
+    "guide_code": "faurd",
+    "guide_title": "Using Help Desk",
+    "guide_url": "https://docs.oracle.com/en/cloud/saas/fusion-service/faurd/index.html",
+    "chapters_ingested": 13,
+    "source_type": "oracle_docs"
+  },
+  "keywords": [
+    "cx",
+    "documentation",
+    "faurd",
+    "help desk",
+    "oracle_docs"
+  ],
+  "summary": {
+    "guide_title": "Using Help Desk",
+    "product": "Help Desk",
+    "pillar": "CX",
+    "chapters_ingested": 13,
+    "topics_covered": "Bell Notifications; Omnichannel Notifications; Close the Request",
+    "guide_url": "https://docs.oracle.com/en/cloud/saas/fusion-service/faurd/index.html"
+  }
+}

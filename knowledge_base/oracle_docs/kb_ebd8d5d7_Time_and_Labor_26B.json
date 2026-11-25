@@ -1,0 +1,35 @@
+{
+  "kb_id": "ebd8d5d7-c769-481f-9a0e-7f1e60adb97e",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:42:35.626896+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:42:35.626896+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Time and Labor",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faitl",
+    "guide_title": "Implementing Time and Labor",
+    "chapter_title": "Time Collection Device Setup and Maintenance Tasks",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faitl/time-collection-device-setup-and-maintenance.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faitl",
+    "hcm",
+    "oracle_docs",
+    "security reference",
+    "time and labor"
+  ],
+  "content": "Oracle HCM \u2014 Time and Labor: Implementing Time and Labor. Chapter: Time Collection Device Setup and Maintenance Tasks. Sections: Security Reference. For third-party collection methods, you need to complete the time entry and processing configuration tasks. To transfer data and process events, you also need to complete these configuration tasks for your time collection devices. Unless otherwise indicated, these tasks are in the Setup and Maintenance work area, Workforce Deployment offering, Time and Labor functional area. Task Description Recommended Help Workforce Management Lookups Add the suppliers of your time collection devices to the ORA_HWM_TCD_SUPPLIERS lookup and the supplier events to the ORA_HWM_TCD_SUPPLIER_EVENTS lookup. Overview of Workforce Management Lookups Supplier-Related Choice Lists for Time Device Event Mappings Time Collection Supplier and Supplier Device Event Lookups Time Device Event Mappings Map time device events to time and labor application events. For example, map a supplier Meal event to the application Out and In event. Best Practices for Creating Time Device Processing Objects How Many Time Device Event Mappings and Web Clock Button Definitions to Create Time Device Event Mappings Time Device Event Mapping Sets Create collections of device event mappings. For example, add mappings for shift start, breaks, and shift stop to a set. Best Practices for Creating Time Device Processing Objects How Many Time Device Event Mapping Sets and Web Clock Buttons to Create Time Device Event Mapping Sets Time Event resources and request Configure the appropriate REST resources and requests. REST API for Oracle Global Human Resources Cloud guide on Oracle Help Center Time Collection Device Setup Data Export business object services and service data objects Configure the appropriate SOAP services. SOAP Web Services for Oracle HCM Cloud guide on Oracle Help Center Export Time Device Data Configuration Identify the person and employment data to export to the time collection device. Best Practices for Creating Time Device Processing Objects How Many Time Device Export Data Configurations to Create Export Data to Time Collection Devices Process Scheduled Processes task, Workforce Management Time Device Export Data process Schedule recurring exports of person and employment data to time collection devices. This task is in the Time Management work area. Export Data to Time Collection Devices Process Time Rule Templates, Time Rules, and Time Rule Sets Validate and process time device and web clock events by creating time device and submission rule templates, rules, and rule sets. The import process runs these rules for both time device and web clock events. How Formulas and Time Rule Components Work Together Time Formula and Rule Types Create Time Rule Templates Create Time Rules How Many Time Device and Submission Rule Sets to Create Create Time Rule Sets Options to Configure Time Rule Templates Formula Parameters in Time Rule Templates and Rules Formula Outputs in Time Rule Templates and Rules HCM Groups Create groups of people who share common characteristics for time device proces",
+  "chapter_title": "Time Collection Device Setup and Maintenance Tasks",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faitl/time-collection-device-setup-and-maintenance.html",
+  "guide_title": "Implementing Time and Labor",
+  "product": "Time and Labor",
+  "pillar": "HCM"
+}

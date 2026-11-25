@@ -14,6 +14,13 @@ def _clear_circuit_breaker():
     yield
 
 
+@pytest.fixture(autouse=True)
+def _clear_platform_keys_cache():
+    ep.set_platform_keys_cache({})
+    yield
+    ep.set_platform_keys_cache({})
+
+
 def _set_keys(monkeypatch, **provider_keys):
     for provider, env_var in ep._API_KEY_ENVS.items():
         monkeypatch.delenv(env_var, raising=False)
@@ -130,3 +137,49 @@ def test_copilot_query_engine_raises_when_nothing_approved_has_a_key(monkeypatch
     monkeypatch.setenv("GROQ_API_KEY", "gsk-g")
     with pytest.raises(ValueError):
         qe._resolve_provider("groq", "")
+
+
+# ── admin-configured platform keys reach the cascade too (2026-11-24) ───────
+# Before this, a key a super_admin set via POST /api/admin/platform-keys was
+# invisible to get_enterprise_providers() — only an explicit single-provider
+# pick (app.py::_resolve_api_key) ever saw it. PRIV-003/004 decision: a
+# provider is "allowed for customer content" the moment an admin configures a
+# key for it — no separate curated allow-list is required.
+
+
+def test_platform_configured_key_reaches_the_cascade_with_no_env_var_set(monkeypatch):
+    _set_keys(monkeypatch)  # every provider env var cleared, none set
+    assert [p for p, _, _ in ep.get_enterprise_providers()] == []
+    ep.set_platform_key_cache_entry("anthropic", "sk-admin-set")
+    names_and_keys = [(p, k) for p, k, _ in ep.get_enterprise_providers()]
+    assert names_and_keys == [("anthropic", "sk-admin-set")]
+
+
+def test_platform_key_takes_precedence_over_the_env_var(monkeypatch):
+    _set_keys(monkeypatch, anthropic="sk-env")
+    ep.set_platform_key_cache_entry("anthropic", "sk-admin-set")
+    key = dict((p, k) for p, k, _ in ep.get_enterprise_providers())["anthropic"]
+    assert key == "sk-admin-set"
+
+
+def test_clearing_a_platform_key_falls_back_to_the_env_var(monkeypatch):
+    _set_keys(monkeypatch, anthropic="sk-env")
+    ep.set_platform_key_cache_entry("anthropic", "sk-admin-set")
+    ep.clear_platform_key_cache_entry("anthropic")
+    key = dict((p, k) for p, k, _ in ep.get_enterprise_providers())["anthropic"]
+    assert key == "sk-env"
+
+
+def test_platform_key_is_still_filtered_by_an_explicit_allowlist(monkeypatch):
+    monkeypatch.setenv("ALLOWED_LLM_PROVIDERS_CUSTOMER_CONTENT", "gemini")
+    _set_keys(monkeypatch)
+    ep.set_platform_key_cache_entry("anthropic", "sk-admin-set")
+    assert [p for p, _, _ in ep.get_enterprise_providers()] == []
+
+
+def test_set_platform_keys_cache_replaces_the_whole_cache(monkeypatch):
+    _set_keys(monkeypatch)
+    ep.set_platform_key_cache_entry("anthropic", "sk-old")
+    ep.set_platform_keys_cache({"groq": "gsk-new"})
+    names_and_keys = dict((p, k) for p, k, _ in ep.get_enterprise_providers())
+    assert names_and_keys == {"groq": "gsk-new"}

@@ -40,6 +40,12 @@ data/.fernet_key.*
 *.pem
 oci_api_key*
 
+# PRIV-013/G2-15: retention archive key + encrypted audit_log archives, and
+# ad-hoc manual DB backups taken before a schema/trigger change — never commit
+data/.retention_archive_key
+data/retention_archives/
+data/manual_backups/
+
 # Project outputs (generated files — don't commit)
 outputs/
 uploads/
@@ -102,3 +108,6 @@ data/backups/
 vendor/fscr/
 .fscr-venv/
 data/fscr_tokens/
+
+# G3-5: scripts/run_vuln_scan.py's local SLA-tracking state — machine/run-specific, not shared
+data/vuln_scan_state.json

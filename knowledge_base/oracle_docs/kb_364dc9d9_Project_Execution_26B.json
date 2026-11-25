@@ -1,0 +1,34 @@
+{
+  "kb_id": "364dc9d9-cf11-45ea-9e7c-793b4cfa8f01",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T23:01:12.936187+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T23:01:12.936187+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Project Execution",
+    "oracle_release": "26B",
+    "pillar": "Projects",
+    "guide_code": "oapex",
+    "guide_title": "Implementing Project Execution Management",
+    "chapter_title": " Set up Conditions and Import HCM Person",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/oapex/set-up-conditions-and-import-hcm-person.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "oapex",
+    "oracle_docs",
+    "project execution",
+    "projects"
+  ],
+  "content": "Oracle Projects \u2014 Project Execution: Implementing Project Execution Management. Chapter:  Set up Conditions and Import HCM Person. Sections: . Configure conditions to import employees and contingent workers from HCM into the Project Resources and Project Management work areas. You can set up the conditions using the Manage Project Enterprise Labor Resource Maintenance Conditions task in the Setup and Maintenance work area: Offering: Project Execution Management Functional Area: Project Resource Management This image shows you the options for setting up the\nconditions and importing the HCM person records: This table takes you through the process of setting\nup conditions and applying them while importing HCM person. Callout Number UI Element What to do 1 Create Conditions Specify a name and process order\nfor the condition. The process order determines the order in which\nthe Maintain Project Enterprise Labor Resources process applies the\nconditions. Specify HCM person criteria that's imported along with the HCM persons. You can import criteria such as person type, business unit, job, organization, location, and position. Select the Include organization hierarchy check box to include a\nhierarchy under the organization Note: You set up organizations and organization hierarchy\nin the HCM workforce structures implementation. Select the Manage resource availability\nand staffing check box to enable the project enterprise resource for\nstaffing in Project Resource Management. 2 Enable Condition By default all the conditions are enabled. The conditions\nare applied in the process order that you have set while creating\nor editing the condition.. 3 Maintain Project Enterprise\nLabor Resources Select to run the process to import the HCM employees\nand contingent workers. The process applies the conditions that you\nenabled. Run this process: Create resources from employees\nor contingent workers in HCM. Update the existing project enterprise\nlabor resource details with the resource attributes in HCM. Update additional information, such as resource's pool, project role, calendar, or rates based on the selected maintenance condition to keep the resource data accurate. Remove resource availability for\nstaffing from employees who have no active primary assignment in HCM. The application launches the Maintain Project Resource\nSearch Index Job Set process to update the search index that enables\nresources to appear on the Search and Evaluate Resources page when\nsearching for resources to fulfill project resource requests. Alternatively, you can also run the Import HCM Persons\nas Project Enterprise Resources process from Navigator > Scheduled\nProcesses .",
+  "chapter_title": " Set up Conditions and Import HCM Person",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/oapex/set-up-conditions-and-import-hcm-person.html",
+  "guide_title": "Implementing Project Execution Management",
+  "product": "Project Execution",
+  "pillar": "Projects"
+}
