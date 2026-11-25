@@ -20,13 +20,17 @@ ICP = ("For Oracle Fusion implementation, QA and release teams running SIT, UAT 
        "and quarterly regression across ERP, SCM, HCM and Transportation Management.")
 
 def library_proof_strip():
-    """The 9,000+/3,000+ automation-library figures, shared across every phase
-    page (Fusion Testing, Release Validation, FDD Generation, Implementation)
+    """The 6,800+ automation-library figure, shared across every phase page
+    (Fusion Testing, Release Validation, FDD Generation, Implementation)
     rather than restated per-page, since it is one fact about the platform's
-    asset base, not a per-phase measurement."""
+    asset base, not a per-phase measurement. 2026-11-25: was two separate
+    stats (9,000+ "strong script library" / 3,000+ "automated test scripts,
+    ready to run") -- read as two different claims about two different
+    things when it is one script count. Collapsed to one number everywhere
+    the site states a script count (also pages.py's "library" visual and
+    the comparison-page copy below)."""
     return """<div class="lib-proof-strip">
-  <div class="lib-proof-item"><span class="n">9,000+</span><span class="l">strong script library</span></div>
-  <div class="lib-proof-item"><span class="n">3,000+</span><span class="l">automated test scripts, ready to run</span></div>
+  <div class="lib-proof-item"><span class="n">6,800+</span><span class="l">scripts, automated and ready to use</span></div>
 </div>"""
 
 
@@ -80,7 +84,7 @@ VIZ = {
     "library": """
 <rect class="f l" x="40" y="42" width="130" height="86" rx="6"/><rect class="f l" x="28" y="32" width="130" height="86" rx="6"/><rect class="f k" x="16" y="22" width="130" height="86" rx="6"/>
 <path class="r w3" d="M30 42h50"/><path class="l" d="M30 58h100M30 70h86M30 82h94M30 94h60"/>
-<text class="big" x="196" y="82">9,000+</text><text class="t" x="198" y="104">scripts, reused first</text>""",
+<text class="big" x="196" y="82">6,800+</text><text class="t" x="198" y="104">scripts, reused first</text>""",
     "recorder": """
 <rect class="f l" x="12" y="14" width="196" height="122" rx="6"/><path class="l" d="M12 32h196"/><circle class="l" cx="24" cy="23" r="3"/><circle class="l" cx="34" cy="23" r="3"/><circle class="l" cx="44" cy="23" r="3"/>
 <rect class="f r" x="150" y="40" width="48" height="18" rx="9"/><circle class="r" cx="161" cy="49" r="3.5"/><text class="tr" x="169" y="53">REC</text>
@@ -464,6 +468,7 @@ def build_all(g):
     proof, security_teaser, icp = g["proof"], g["security_teaser"], g["icp"]
     testimonials = g["testimonials"]
     comparison, security_ledger = g["comparison"], g["security_ledger"]
+    security_governance = g["security_governance"]
     nav_groups, nav_singles = g["NAV_GROUPS"], g["NAV_SINGLES"]
     rel = g["rel"]
     written = []
@@ -560,7 +565,7 @@ def build_all(g):
          "Coverage comes from your Oracle process taxonomy, and every quarterly release is mapped to your modules.",
          "partial", "partial", True),
         ("Builds the tests for you",
-         "Matching scripts come from a 9,000+ script library first. Only the gaps are generated.",
+         "Matching scripts come from a 6,800+ script library first. Only the gaps are generated.",
          "partial", False, True),
         ("Runs and triages on its own",
          "Runs overnight unattended, and every failure is classified by root cause before anyone opens a log.",
@@ -595,15 +600,17 @@ def build_all(g):
     # / scroll to product) is replaced by a lead-capture row (email + "Talk
     # to an expert"), plus a lighter secondary link straight to the new
     # lifecycle diagram. No local backend exists to receive this on this
-    # static site, same as every other CTA here (cta()'s own href already
-    # goes to the real https://infobeans.ai/contact-us/) -- a plain GET form to
-    # that same real endpoint, honest about not silently "capturing" an
-    # email with nowhere for it to go.
+    # static site, so the form opens a draft email to our own inbox rather
+    # than posting anywhere -- honest about not silently "capturing" an
+    # email with nowhere for it to go. 2026-11-25: was a plain GET form to
+    # the external https://infobeans.ai/contact-us/; replaced so every
+    # contact path on this site leads to oracle.ai@infobeans.com, not off
+    # to InfoBeans' own corporate site.
     hub = f"""<section class="hero-section hero-min">
   <div class="hero-min-inner">
     <h1 class="hero-title hero-title-fit">From requirements to go&nbsp;live&nbsp;to <strong>every release after it</strong></h1>
     <p class="hub-sub">AI agents work across your Oracle Fusion program: requirements, FDDs, configuration and testing through go live, then every quarterly release after it, without starting over each time.</p>
-    <form class="lead-form" action="https://infobeans.ai/contact-us/" method="get">
+    <form class="lead-form" action="mailto:oracle.ai@infobeans.com" method="get">
       <div class="lead-field">
         <svg class="lead-field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
         <input type="email" name="email" class="lead-input" placeholder="Work email" required
@@ -1198,7 +1205,7 @@ def build_all(g):
 
 <section class="offer-zone" style="background:var(--gray-bg)">
   <div class="section-inner">
-    {split("Yes, there are agents in here", '''<p class="prose">We have deliberately stopped leading with that word, because "AI powered" tells an Oracle architect nothing about whether the output can be trusted. So, plainly: agents do the reading and the drafting. They read release documents and requirements, and they draft test cases and FDD sections, working on InfoBeans' own small language model built for Oracle Fusion work.</p>
+    {split("Yes, there are agents in here", '''<p class="prose">We have deliberately stopped leading with that word, because "AI powered" tells an Oracle architect nothing about whether the output can be trusted. So, plainly: agents do the reading and the drafting. They read release documents and requirements, and they draft test cases and FDD sections, running on InfoBeans' own intelligence engine -- tuned specifically for Oracle ERP work, with custom flows built for Oracle Fusion and tailored further by industry.</p>
     <p class="prose">What they do <em>not</em> do is decide what counts as verified. Scope resolution, severity calibration, failure classification and execution are deterministic code working against governed reference data. An agent proposes; the rules and the reference data constrain; a person signs off. That split is the whole design, and it is the reason the rest of this page can make specific promises instead of adjectives.</p>''')}
   </div>
 </section>
@@ -1263,16 +1270,25 @@ def build_all(g):
         ICP) + f"""
 <section class="offer-zone">
   <div class="section-inner">
-    {zone("Straight answers", "The five questions we get asked most", "Asked in roughly this order by every security reviewer so far.")}
+    {zone("Straight answers", "The questions we get asked most", "Asked in roughly this order by every security reviewer so far.")}
     {security_ledger()}
     <p class="sec-foot">This describes how the platform is built today. For a due diligence packet, ask and we will send the real document rather than leaving you to take a web page's word for it.</p>
+  </div>
+</section>
+
+<section class="offer-zone">
+  <div class="section-inner">
+    <div class="gov-band">
+      {zone("", "Built to pass a security review", "The controls a reviewer checks for, named directly rather than implied.")}
+      {security_governance()}
+    </div>
   </div>
 </section>
 
 {proof(1)}
 
 {cta("Send this to your security reviewer",
-     "This page is meant to be forwarded. If your reviewer needs the certificates, the architecture diagram or a completed questionnaire, ask and we will send them.",
+     "This page is meant to be forwarded. If your reviewer needs the architecture diagram or a completed questionnaire, ask and we will send them.",
      "Request the security pack", 1)}
 """
     written.append(build("security", "Security &amp; Architecture | InfoBeans QAVA",
@@ -1512,7 +1528,7 @@ def build_all(g):
       <div class="step-card"><div class="step-ic">{LINE_ICONS["scale"]}</div><div class="step-title">You judge the output</div><div class="step-desc">We walk through what it found, what it missed, and what it flagged for a human. You decide from that whether a pilot is worth it.</div></div>
     </div>
     <div class="contact-row">
-      <a href="https://infobeans.ai/contact-us/" target="_blank" rel="noopener" class="btn btn-red" style="padding:13px 30px;">Contact InfoBeans</a>
+      <a href="mailto:oracle.ai@infobeans.com" class="btn btn-red" style="padding:13px 30px;">Email us at oracle.ai@infobeans.com</a>
       <span class="contact-note">Evaluating for a security review instead? The <a href="../security/">security and architecture page</a> is built to be forwarded.</span>
     </div>
   </div>
@@ -1522,7 +1538,7 @@ def build_all(g):
 
 {cta("Or just send the release notes",
      "If a call is premature, send the readiness document for your next Oracle release and we will come back with the impact analysis.",
-     "Contact InfoBeans", 1, href="https://infobeans.ai/contact-us/")}
+     "Email oracle.ai@infobeans.com", 1, href="mailto:oracle.ai@infobeans.com")}
 """
     written.append(build("contact", "Contact | InfoBeans QAVA",
                          "Talk to the InfoBeans Oracle practice about Fusion test automation, release validation and FDD generation.",

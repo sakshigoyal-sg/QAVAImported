@@ -1087,18 +1087,19 @@
     /* Security ledger */
     .sec-ledger { margin-top: 10px; border-top: 2px solid var(--charcoal); }
     /* Question and answer sit in their own columns so the hairline rule
-       never spans a half-empty row. */
+       never spans a half-empty row. No leading number column (2026-11-25,
+       direct request to drop the 01/02 ledger numbering) -- the red
+       left-rule on .sec-q carries the same "distinct row" signal instead. */
     .sec-row {
-      display: grid; grid-template-columns: 2.2rem 0.95fr 1.6fr;
-      gap: 0 32px; padding: 18px 0;
+      display: grid; grid-template-columns: 0.95fr 1.6fr;
+      gap: 0 32px; padding: 20px 0;
       border-bottom: 1px solid var(--border);
       align-items: start;
     }
-    .sec-num {
-      font-size: 13px; font-weight: 600; color: var(--red);
-      font-variant-numeric: tabular-nums; padding-top: 3px;
+    .sec-q {
+      font-size: 15px; font-weight: 500; color: var(--text);
+      padding-left: 14px; border-left: 2px solid var(--red-soft);
     }
-    .sec-q { font-size: 15px; font-weight: 500; color: var(--text); }
     .sec-a { font-size: 14px; line-height: 1.7; color: var(--text-2); max-width: 70ch; }
     .sec-foot {
       margin-top: 18px; font-size: 13.5px; line-height: 1.65; color: var(--text-2);
@@ -1106,11 +1107,47 @@
     }
     @media (max-width: 860px) {
       .sec-row { grid-template-columns: 1fr; gap: 7px 0; }
-      .sec-num { display: none; }
       .cmp-row { grid-template-columns: 1fr; gap: 6px; }
       .cmp-row:first-child { display: none; }
       .cmp-them::before { content: "Scripting tools: "; color: var(--text); font-weight: 500; }
       .cmp-ours::before { content: "InfoBeans: "; color: var(--red); font-weight: 500; }
+    }
+
+    /* Security & Governance band (security page, 2026-11-25) -- a distinct
+       dark band so the compliance-grade claims (OAuth, encryption, RBAC,
+       audit logging) read as a deliberate, separate statement rather than
+       blending into the lighter Q&A ledger above it. Deliberately its own
+       classes rather than reusing .step-card, which auto-numbers via a CSS
+       counter -- the numbering this section must not have. */
+    .gov-band { background: var(--charcoal); border-radius: var(--radius-md); padding: 48px 44px; color: #fff; }
+    .gov-band .zone-head h2 { color: #fff; }
+    .gov-band .zone-head h2 strong { color: var(--red-soft); }
+    .gov-band .zone-head p { color: rgba(255,255,255,.65); }
+    .gov-chips { display: flex; flex-wrap: wrap; gap: 10px; margin: -6px 0 32px; }
+    .gov-chip {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 8px 14px 8px 11px; border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.18); background: rgba(255,255,255,.04);
+      font-size: 12.5px; font-weight: 500; color: rgba(255,255,255,.85);
+    }
+    .gov-chip svg { width: 14px; height: 14px; flex-shrink: 0; color: var(--red-soft); }
+    .gov-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .gov-card {
+      padding: 24px 22px; border-radius: 12px;
+      border: 1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.035);
+    }
+    .gov-ic {
+      width: 40px; height: 40px; display: grid; place-items: center; margin-bottom: 16px;
+      border: 1px solid rgba(234,27,61,.4); border-radius: 10px;
+      background: rgba(234,27,61,.1); color: var(--red-soft);
+    }
+    .gov-ic svg { width: 20px; height: 20px; }
+    .gov-title { font-size: 15.5px; font-weight: 600; color: #fff; margin-bottom: 6px; }
+    .gov-desc { font-size: 13.5px; line-height: 1.62; color: rgba(255,255,255,.62); }
+    .gov-foot { margin-top: 26px; font-size: 14px; line-height: 1.7; color: rgba(255,255,255,.62); max-width: 86ch; }
+    @media (max-width: 860px) {
+      .gov-band { padding: 36px 24px; }
+      .gov-grid { grid-template-columns: 1fr; }
     }
 
     /* ══════════════════════ UTILITIES ══════════════════════ */

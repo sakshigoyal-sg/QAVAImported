@@ -20,7 +20,7 @@ import re
 # load, including a brand-new tab, because the browser's shared cache (not
 # per-tab) had the old assets/site.css cached from earlier in the session.
 # Bump this string any time site.css changes.
-CSS_VERSION = "20261027b"
+CSS_VERSION = "20261125a"
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
@@ -235,7 +235,7 @@ def footer(depth):
     </div>
     <div class="footer-bottom">
       <span>&copy; 2026 InfoBeans Technologies Ltd. All rights reserved.</span>
-      <span style="opacity:.6">SOC 2 and ISO certified. Certificates and scope available on request. &middot; <a href="{r}sitemap/" style="color:inherit;text-decoration:underline">Sitemap</a></span>
+      <span style="opacity:.6">SOC 2 and ISO certification in progress. Ask for current status. &middot; <a href="{r}sitemap/" style="color:inherit;text-decoration:underline">Sitemap</a></span>
     </div>
   </div>
 </footer>
@@ -538,27 +538,79 @@ def comparison():
 
 
 # ── Security ledger, shared by the security page ──────────────────────────────
+# 2026-11-25: dropped the SOC 2/ISO question outright (not reworded -- removed)
+# rather than keep restating an "in progress" certification on every pass.
 SEC_QA = [
     ("Which model does the platform run on?",
-     "InfoBeans' own custom small language model (SLM), built specifically for Oracle Fusion work: reading release documents and requirements, and drafting test cases and FDD sections. We are building it now and it will be ready soon."),
+     "We don't run a custom LLM. The platform runs on InfoBeans' own intelligence engine, tuned specifically for Oracle ERP work: reading release documents and requirements, and drafting test cases and FDD sections, with custom flows built for Oracle Fusion and tailored further by industry."),
     ("Where does our data go?",
      "Nowhere else. We don't use your data: it is never used to train a model and never shared with another client. Once a project is created, everything in it, from documents and requirements to test cases and results, stays inside that project and is kept separate from every other project."),
     ("Where does a human have to sign off?",
      "Four places. An SME approves scope before generation. Anything classified as a submit, approve, or delete action needs explicit confirmation before it runs. A person reviews results before they count as release sign off. And any locator or script the self healing engine repairs is held for review before a later run is allowed to trust it."),
-    ("Are you SOC 2 or ISO certified?",
-     "Yes. InfoBeans holds current SOC 2 and ISO certification."),
     ("What happens to a test case the platform is not sure about?",
      "It is marked for review rather than guessed. The platform will not invent an Oracle navigation path or a module name it cannot resolve against its own grounded reference data. Unresolved items surface as gaps for an SME, which is the behaviour you want when the alternative is a confident wrong answer."),
 ]
 
 
 def security_ledger():
+    # No row numbering (2026-11-25, direct request) -- .sec-q's left rule
+    # in site.css marks each row instead of a "01/02/03" counter.
     rows = "".join(
-        f'<div class="sec-row"><div class="sec-num">{i:02d}</div>'
-        f'<div class="sec-q">{q}</div><div class="sec-a">{a}</div></div>'
-        for i, (q, a) in enumerate(SEC_QA, 1)
+        f'<div class="sec-row"><div class="sec-q">{q}</div><div class="sec-a">{a}</div></div>'
+        for q, a in SEC_QA
     )
     return f'<div class="sec-ledger">{rows}</div>'
+
+
+# ── Security, Privacy & Governance band, security page (2026-11-25) ───────────
+# Six points, same shape as our internal "Qava Security, Privacy & Governance"
+# slide, so a reviewer who has seen that slide finds the identical claims
+# here, publicly, rather than a weaker or different web version of them.
+# Rendered as its own dark band (.gov-band, site.css) rather than the lighter
+# .step-card grid used elsewhere on the site -- two reasons: .step-card
+# auto-numbers via a CSS counter (the numbering this section must not carry),
+# and a technical reviewer reads "the controls that get checked in an actual
+# review" more readily off a distinct, deliberately separate section than off
+# another light card grid blending into the rest of the page.
+SEC_CHIPS = [
+    ("link", "OAuth 2.0"),
+    ("gate", "AES-256 encryption at rest"),
+    ("cloud", "TLS 1.2+ in transit"),
+    ("user-check", "Role-based access control"),
+    ("table", "Full audit logging"),
+    ("target", "Outbound host allow-listing"),
+]
+
+SEC_GOVERNANCE = [
+    ("gate", "Access security",
+     "SSO, MFA, role-based access control and least-privilege permissions -- every account only sees and does what its role allows."),
+    ("shield", "Data protection",
+     "Encryption in transit and at rest, secrets held in a managed key store, and data minimisation applied before anything reaches a model."),
+    ("link", "Secure integration",
+     "Oracle Fusion access runs through OAuth and approved REST APIs only, with every outbound connection pinned to an approved host -- never a shared static credential."),
+    ("server", "Data governance",
+     "Defined retention and deletion windows, PII masking in logs, and region-based hosting so your data can stay in the geography your policies require."),
+    ("table", "Auditability",
+     "Every privileged action, access attempt and test result is logged, time-stamped and kept for audit -- not just the pass or fail outcome."),
+    ("sparkle", "Responsible AI",
+     "Controlled, approved model access, no training on your data, and a human sign-off before anything the platform drafts is treated as final."),
+]
+
+
+def security_governance():
+    chips = "".join(
+        f'<span class="gov-chip">{LINE_ICONS[ic]}{label}</span>'
+        for ic, label in SEC_CHIPS
+    )
+    tiles = "".join(
+        f'<div class="gov-card"><div class="gov-ic">{LINE_ICONS[ic]}</div>'
+        f'<div class="gov-title">{t}</div><div class="gov-desc">{d}</div></div>'
+        for ic, t, d in SEC_GOVERNANCE
+    )
+    return f"""<div class="gov-chips">{chips}</div>
+<div class="gov-grid">{tiles}</div>
+<p class="gov-foot">We support region-based hosting and data residency, so your data can stay in the jurisdiction your governance policies call for, and the platform is built with GDPR-aligned practices: data minimisation before a document ever reaches a model, defined retention periods, and the ability to export or delete a person's data on request. Security and compliance controls are aligned to your own policies and deployment requirements, not a one-size-fits-all default.</p>
+"""
 
 
 def build(slug, title, desc, body, depth=1, active=None):
