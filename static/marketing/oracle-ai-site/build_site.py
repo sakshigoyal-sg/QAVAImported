@@ -20,7 +20,7 @@ import re
 # load, including a brand-new tab, because the browser's shared cache (not
 # per-tab) had the old assets/site.css cached from earlier in the session.
 # Bump this string any time site.css changes.
-CSS_VERSION = "20261125b"
+CSS_VERSION = "20261125n"
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
@@ -61,7 +61,7 @@ NAV_GROUPS = [
          "Where this sits next to record and playback tools and test management platforms."),
     ]),
 ]
-NAV_SINGLES = [("approach", "Approach")]
+NAV_SINGLES = [("security", "Security"), ("approach", "Approach")]
 
 # Product name used in the nav badge and every <title>. Was "Oracle AI" —
 # changed because it put the site's most AI-forward words on every page, which
@@ -181,6 +181,7 @@ def nav(active, depth):
     <a href="{r}" style="display:flex;align-items:center;gap:16px;text-decoration:none;">
       <img src="{r}assets/qava-logo-white.svg" alt="Qava by InfoBeans" width="138" height="44" style="display:block;" />
     </a>
+    <img src="{r}assets/oracle-partner-badge.png" alt="Oracle Partner" class="nav-partner-badge" width="212" height="52" />
   </div>
   <button type="button" class="nav-burger" data-nav-burger aria-expanded="false" aria-label="Open menu">
     <span></span><span></span><span></span>
@@ -339,8 +340,8 @@ TESTIMONIALS = [
          quote="Testing was one of the biggest workstreams in our Fusion HCM and ERP program. Our full regression used to take close to 11 weeks. We now complete it in about four weeks, and we have seen the same improvement in the releases that followed.",
          role="Head of QA", org="Leading BFSI group"),
     dict(tag="fdd", case=6,
-         metric="Release impact review", short="70% faster",
-         headline="70%", caption="faster review of each quarterly release",
+         metric="Release validation", short="70% faster",
+         headline="70%", caption="faster validation of each quarterly release",
          before="Known after planning had started", after="Known before planning begins",
          quote="Before a release, we now know much earlier what has changed across Financials, Procurement and HCM and what we need to test. Earlier, we often found out how much work was involved only after the release planning had started.",
          role="Director of Applications", org="Public sector agency"),
@@ -562,53 +563,37 @@ def security_ledger():
     return f'<div class="sec-ledger">{rows}</div>'
 
 
-# ── Security, Privacy & Governance band, security page (2026-11-25) ───────────
+# ── Security, Privacy & Governance grid, security page (2026-11-25) ───────────
 # Six points, same shape as our internal "Qava Security, Privacy & Governance"
 # slide, so a reviewer who has seen that slide finds the identical claims
 # here, publicly, rather than a weaker or different web version of them.
-# Rendered as its own dark band (.gov-band, site.css) rather than the lighter
-# .step-card grid used elsewhere on the site -- two reasons: .step-card
-# auto-numbers via a CSS counter (the numbering this section must not carry),
-# and a technical reviewer reads "the controls that get checked in an actual
-# review" more readily off a distinct, deliberately separate section than off
-# another light card grid blending into the rest of the page.
-SEC_CHIPS = [
-    ("link", "OAuth 2.0"),
-    ("gate", "AES-256 encryption at rest"),
-    ("cloud", "TLS 1.2+ in transit"),
-    ("user-check", "Role-based access control"),
-    ("table", "Full audit logging"),
-    ("target", "Outbound host allow-listing"),
-]
-
+# Plain card grid (.gov-card, site.css, same visual treatment as .step-card)
+# -- the chip row this used to carry alongside it was dropped (2026-11-25,
+# direct feedback that the earlier tinted-band + pill-chip version read as
+# generic/templated): every chip duplicated a card already below it.
 SEC_GOVERNANCE = [
     ("gate", "Access security",
-     "SSO, MFA, role-based access control and least-privilege permissions -- every account only sees and does what its role allows."),
+     "SSO, MFA, role-based access control and least-privilege permissions, so every account only sees and does what its role allows."),
     ("shield", "Data protection",
      "Encryption in transit and at rest, secrets held in a managed key store, and data minimisation applied before anything reaches a model."),
     ("link", "Secure integration",
-     "Oracle Fusion access runs through OAuth and approved REST APIs only, with every outbound connection pinned to an approved host -- never a shared static credential."),
+     "Oracle Fusion access runs through OAuth and approved REST APIs only, with every outbound connection pinned to an approved host, never a shared static credential."),
     ("server", "Data governance",
      "Defined retention and deletion windows, PII masking in logs, and region-based hosting so your data can stay in the geography your policies require."),
     ("table", "Auditability",
-     "Every privileged action, access attempt and test result is logged, time-stamped and kept for audit -- not just the pass or fail outcome."),
+     "Every privileged action, access attempt and test result is logged, time-stamped and kept for audit, not just the pass or fail outcome."),
     ("sparkle", "Responsible AI",
      "Controlled, approved model access, no training on your data, and a human sign-off before anything the platform drafts is treated as final."),
 ]
 
 
 def security_governance():
-    chips = "".join(
-        f'<span class="gov-chip">{LINE_ICONS[ic]}{label}</span>'
-        for ic, label in SEC_CHIPS
-    )
     tiles = "".join(
         f'<div class="gov-card"><div class="gov-ic">{LINE_ICONS[ic]}</div>'
         f'<div class="gov-title">{t}</div><div class="gov-desc">{d}</div></div>'
         for ic, t, d in SEC_GOVERNANCE
     )
-    return f"""<div class="gov-chips">{chips}</div>
-<div class="gov-grid">{tiles}</div>
+    return f"""<div class="gov-grid">{tiles}</div>
 <p class="gov-foot">We support region-based hosting and data residency, so your data can stay in the jurisdiction your governance policies call for, and the platform is built with GDPR-aligned practices: data minimisation before a document ever reaches a model, defined retention periods, and the ability to export or delete a person's data on request. Security and compliance controls are aligned to your own policies and deployment requirements, not a one-size-fits-all default.</p>
 """
 

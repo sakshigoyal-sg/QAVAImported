@@ -82,10 +82,10 @@
   var QAVA_URL = "https://infobeans.ai/qava-for-oracle/";
 
   // Reductions published on the marketing site (pages.py hub stats): 70% faster
-  // release impact review, 70% less testing effort. The closing-step figure is an
+  // release validation, 80% less testing effort. The closing-step figure is an
   // illustrative estimate built from these and the effort assumptions below.
   var QAVA_REVIEW_REDUCTION = 0.7;
-  var QAVA_TEST_REDUCTION = 0.7;
+  var QAVA_TEST_REDUCTION = 0.8;
   var EST_HOURS = { triage: 0.5, assess: 4, validate: 3, adopt: 2 };  // per change, illustrative
 
   var state = {
@@ -1042,7 +1042,7 @@
         EST_HOURS.triage * 60 + " minutes to triage each change, " + EST_HOURS.assess + " hours to assess and " + EST_HOURS.validate +
         " hours to plan validation for each high or medium priority change, and " + EST_HOURS.adopt +
         " hours per change needing setup, reduced by the " + Math.round(QAVA_REVIEW_REDUCTION * 100) +
-        "% faster impact review and " + Math.round(QAVA_TEST_REDUCTION * 100) +
+        "% faster release validation and " + Math.round(QAVA_TEST_REDUCTION * 100) +
         "% less testing effort InfoBeans reports from client work. Actual savings depend on your scope and team.</p>";
     } else {
       html += '<div class="evt-gap-note">There are no verified 26D changes to show for your current selections. ' +
