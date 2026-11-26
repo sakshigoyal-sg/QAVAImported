@@ -704,6 +704,23 @@ async def init_db() -> None:
                 SELECT RAISE(ABORT, 'event_leads is append-only — rows are deleted only by retention or an erasure request');
             END;
 
+            -- ── Marketing site lead capture (2026-11-25, marketing_leads) ──────────────
+            -- The public homepage hero's "Work email" field (static/marketing/
+            -- oracle-ai-site/). No project/user, same SYSTEM-domain precedent as
+            -- event_leads above, but deliberately simpler: one field, no consent/
+            -- industry taxonomy, and not append-only (just `notified` gets updated
+            -- once the Gmail notification send is attempted).
+            CREATE TABLE IF NOT EXISTS marketing_leads (
+                id              INTEGER PRIMARY KEY AUTOINCREMENT,
+                work_email      TEXT    NOT NULL,
+                source_page     TEXT    NOT NULL DEFAULT 'homepage-hero',
+                ip_hash         TEXT    NOT NULL DEFAULT '',
+                notified        INTEGER NOT NULL DEFAULT 0,
+                created_at      REAL    NOT NULL
+            );
+            CREATE INDEX IF NOT EXISTS idx_marketing_leads_email ON marketing_leads(work_email);
+            CREATE INDEX IF NOT EXISTS idx_marketing_leads_created ON marketing_leads(created_at);
+
             -- ── Environment profiles (Wave 2 Packet 2.2, ADR-060) ───────────────────────
             -- Project-owned Oracle environment record — the client-declared L0-L4
             -- capability ceiling (ADR-043) lives here, not as a bare field on
@@ -5077,6 +5094,54 @@ async def get_event_leads(since: float = 0) -> list:
         conn.row_factory = aiosqlite.Row
         async with conn.execute(
             "SELECT * FROM event_leads WHERE created_at>=? ORDER BY created_at",
+            (since,),
+        ) as cur:
+            return [dict(r) for r in await cur.fetchall()]
+
+
+# ── Marketing site lead capture (2026-11-25, marketing_leads) ──────────────────
+
+async def create_marketing_lead(work_email: str, source_page: str, ip_hash: str) -> dict:
+    now = time.time()
+    async with _repo.connection(DatabaseDomain.SYSTEM) as conn:
+        conn.row_factory = aiosqlite.Row
+        cur = await conn.execute(
+            "INSERT INTO marketing_leads (work_email, source_page, ip_hash, created_at) "
+            "VALUES (?,?,?,?)",
+            (work_email, source_page, ip_hash, now),
+        )
+        await conn.commit()
+        async with conn.execute(
+            "SELECT * FROM marketing_leads WHERE id=?", (cur.lastrowid,)
+        ) as cur2:
+            return dict(await cur2.fetchone())
+
+
+async def find_recent_duplicate_marketing_lead(work_email: str, since: float) -> Optional[dict]:
+    """Same double-tap dedup pattern as find_recent_duplicate_lead (event booth)."""
+    async with _repo.connection(DatabaseDomain.SYSTEM) as conn:
+        conn.row_factory = aiosqlite.Row
+        async with conn.execute(
+            "SELECT * FROM marketing_leads WHERE work_email=? AND created_at>=? "
+            "ORDER BY created_at DESC LIMIT 1",
+            (work_email, since),
+        ) as cur:
+            row = await cur.fetchone()
+            return dict(row) if row else None
+
+
+async def mark_marketing_lead_notified(lead_id: int) -> None:
+    async with _repo.connection(DatabaseDomain.SYSTEM) as conn:
+        await conn.execute("UPDATE marketing_leads SET notified=1 WHERE id=?", (lead_id,))
+        await conn.commit()
+
+
+async def get_marketing_leads(since: float = 0) -> list:
+    """All captured homepage leads, oldest first."""
+    async with _repo.connection(DatabaseDomain.SYSTEM) as conn:
+        conn.row_factory = aiosqlite.Row
+        async with conn.execute(
+            "SELECT * FROM marketing_leads WHERE created_at>=? ORDER BY created_at",
             (since,),
         ) as cur:
             return [dict(r) for r in await cur.fetchall()]

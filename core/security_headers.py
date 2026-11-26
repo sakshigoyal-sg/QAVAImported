@@ -49,7 +49,11 @@ def security_headers_for(path: str, https: bool) -> Tuple[List[Tuple[str, str]],
     # every other route exactly as locked down as before.
     is_video_bundle = _is_video_bundle_path(path)
     force.append(("X-Frame-Options", "SAMEORIGIN" if is_video_bundle else "DENY"))
-    force.append(("X-XSS-Protection", "1; mode=block"))
+    # Disabled, not enabled (SEC-118): the legacy browser XSS auditor this header
+    # triggers has itself been used as an attack vector (e.g. IE/old Safari's
+    # auditor could be abused to suppress legitimate scripts), and no current
+    # browser still implements it -- current OWASP guidance is "0", not "1".
+    force.append(("X-XSS-Protection", "0"))
     force.append(("Referrer-Policy", "strict-origin-when-cross-origin"))
     force.append(("Permissions-Policy", "geolocation=(), microphone=(), camera=()"))
     # CSP. 'unsafe-inline' for scripts is still required by the SPA's inline
