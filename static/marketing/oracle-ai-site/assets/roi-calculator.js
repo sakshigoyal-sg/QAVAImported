@@ -29,37 +29,68 @@
  */
 (function () {
   function money(n) { return "$" + Math.round(n).toLocaleString("en-US"); }
-  function daysFmt(n) { return (Math.round(n * 10) / 10).toLocaleString("en-US"); }
   function tier(cls, label) { return `<span class="tier-badge ${cls}">${label}</span>`; }
 
-  const DEFAULT_EXPERIENCE = "experienced";
-  const DEFAULT_SME = "good";
+  // Changed 2026-11-26 from "experienced"/"good" on direct feedback that the
+  // result read low -- see testing-cost-calculator.js's matching comment.
+  // Same defaults as that calculator; change both together.
+  const DEFAULT_EXPERIENCE = "new";
+  const DEFAULT_SME = "limited";
   const DEFAULT_PHASES = ["sit", "e2e", "uat"];
-  const DEFAULT_RATE = 160; // same seed as automation-pricing.js's ap-rate default
+  // $480/day = $60/hour on an 8-hour day. Same seed as testing-cost-calculator.js's
+  // DEFAULT_RATE; change both together. Not shown in the UI (2026-11-26,
+  // direct feedback) -- only the resulting dollar figures are.
+  const DEFAULT_RATE = 480;
+  // The "Without InfoBeans" / manual testing side is priced at a further
+  // 2.5x on top of the day rate (2026-11-26, direct feedback that the manual
+  // figure read low) -- manual scripting in practice carries overhead the
+  // base per-script timing doesn't capture (rework, coordination, senior
+  // review). Applies only to the manual dollar conversion, never to the
+  // underlying days or to the AI-assisted side. Same value as
+  // testing-cost-calculator.js's MANUAL_COST_MULTIPLIER; change together.
+  const MANUAL_COST_MULTIPLIER = 2.5;
+  // Implementation cost priced at a further 3x on top of the day rate
+  // (2026-11-26, direct feedback that the total project implementation
+  // figure read low) -- models a fuller program cost (license/infra
+  // pass-through, contingency, non-labor spend) on top of the labor
+  // estimate. Applied equally to "without" and "with" on each activity, so
+  // the reduction ratio per activity is unchanged. Excluded (same
+  // feedback) from the lighter-weight activities -- Assessment/Discovery
+  // and Requirements/FDD/Solution Design -- where a 3x program-cost
+  // loading doesn't make sense for what is substantially a document/review
+  // task; see IMPL_ACTIVITIES' per-entry `noCostMultiplier` flag.
+  const IMPL_COST_MULTIPLIER = 3;
 
   // ── Implementation activities: seeded, editable day bands ──────────────────
+  // Bands doubled 2026-11-26 (direct feedback that totals read low): the
+  // original bands priced one resource's elapsed days per activity, but a
+  // real Oracle Fusion implementation runs each activity with more than one
+  // role in parallel (functional + technical + PM time, not just a single
+  // analyst's calendar). Doubling approximates total cross-role effort
+  // instead of one thread's days. Still a seeded ASSUMPTION, not computed --
+  // the ratio between "without" and "with" is unchanged.
   const IMPL_ACTIVITIES = [
-    { key: "assessment", label: "Assessment / Discovery", low: 8, high: 15, withLow: 3, withHigh: 6,
-      note: "Config Workbook Review reads the current tenant and flags gaps." },
-    { key: "requirements", label: "Requirements / FDD / Solution Design", low: 15, high: 30, withLow: 5, withHigh: 12,
-      note: "FDD Generation drafts a structured first version from requirements." },
-    { key: "configuration", label: "Configuration", low: 20, high: 45, withLow: 15, withHigh: 35,
+    { key: "assessment", label: "Assessment / Discovery", low: 16, high: 30, withLow: 6, withHigh: 12,
+      note: "Config Workbook Review reads the current tenant and flags gaps.", noCostMultiplier: true },
+    { key: "requirements", label: "Requirements / FDD / Solution Design", low: 30, high: 60, withLow: 10, withHigh: 24,
+      note: "FDD Generation drafts a structured first version from requirements.", noCostMultiplier: true },
+    { key: "configuration", label: "Configuration", low: 40, high: 90, withLow: 30, withHigh: 70,
       note: "No InfoBeans capability configures Oracle for you. The team effort is the same either way; the band reflects typical execution time." },
-    { key: "config_review", label: "Configuration Review / Validation", low: 10, high: 20, withLow: 2, withHigh: 5,
+    { key: "config_review", label: "Configuration Review / Validation", low: 20, high: 40, withLow: 4, withHigh: 10,
       note: "Config Workbook Review, directly." },
-    { key: "config_migration", label: "Configuration Migration", low: 12, high: 25, withLow: 3, withHigh: 7,
+    { key: "config_migration", label: "Configuration Migration", low: 24, high: 50, withLow: 6, withHigh: 14,
       note: "Config diffing: one workbook version compared against the next." },
-    { key: "personalizations", label: "Personalizations / Extensions", low: 5, high: 15, withLow: 2, withHigh: 6,
+    { key: "personalizations", label: "Personalizations / Extensions", low: 10, high: 30, withLow: 4, withHigh: 12,
       note: "Scales with your personalization count in Step 2.", scalesWith: "personalizations" },
-    { key: "integrations", label: "Integrations", low: 8, high: 20, withLow: 4, withHigh: 10,
+    { key: "integrations", label: "Integrations", low: 16, high: 40, withLow: 8, withHigh: 20,
       note: "Scales with your integration count in Step 2.", scalesWith: "integrations" },
-    { key: "reports", label: "Reports", low: 5, high: 12, withLow: 3, withHigh: 8,
+    { key: "reports", label: "Reports", low: 10, high: 24, withLow: 6, withHigh: 16,
       note: "No effort-days model exists for this in the platform today." },
-    { key: "data_migration", label: "Data Migration / Validation", low: 10, high: 25, withLow: 6, withHigh: 15,
+    { key: "data_migration", label: "Data Migration / Validation", low: 20, high: 50, withLow: 12, withHigh: 30,
       note: "No effort-days model exists for this in the platform today." },
-    { key: "platform_setup", label: "Platform / Environment Setup", low: 3, high: 8, withLow: 3, withHigh: 8,
+    { key: "platform_setup", label: "Platform / Environment Setup", low: 6, high: 16, withLow: 6, withHigh: 16,
       note: "A one time setup cost, the same either way. InfoBeans doesn't speed this up." },
-    { key: "golive", label: "Go live and release validation", low: 5, high: 10, withLow: 3, withHigh: 6,
+    { key: "golive", label: "Go live and release validation", low: 10, high: 20, withLow: 6, withHigh: 12,
       note: "The ongoing Release Validation capability is real; this one time go-live activity itself has no day-cost model." },
   ];
 
@@ -158,61 +189,44 @@
         return { low, high, withLow, withHigh };
       }
 
-      let implLow = 0, implHigh = 0, implWithLow = 0, implWithHigh = 0;
-      const savingRows = [];
+      // Single point figures, not ranges (2026-11-26, direct feedback) -- the
+      // midpoint of each seeded band stands in for the band itself.
+      let implCost = 0, implWithCost = 0;
       const implRowsHtml = IMPL_ACTIVITIES.map((a) => {
         const b = scaledBand(a);
-        implLow += b.low; implHigh += b.high; implWithLow += b.withLow; implWithHigh += b.withHigh;
+        const activityRate = rate * (a.noCostMultiplier ? 1 : IMPL_COST_MULTIPLIER);
         const mid = (b.low + b.high) / 2, midWith = (b.withLow + b.withHigh) / 2;
-        savingRows.push({ label: a.label, pct: mid > 0 ? Math.round((1 - midWith / mid) * 100) : 0 });
+        const cost = mid * activityRate, costWith = midWith * activityRate;
+        implCost += cost; implWithCost += costWith;
         return `<div class="calc-band-row-3">
           <div class="calc-band-name">${a.label}</div>
-          <div class="calc-band-total">${b.low}–${b.high}d</div>
-          <div class="calc-band-total" style="color:var(--red)">${b.withLow}–${b.withHigh}d</div>
+          <div class="calc-band-total">${money(cost)}</div>
+          <div class="calc-band-total" style="color:var(--red)">${money(costWith)}</div>
         </div>`;
       }).join("");
       const implTotalRowHtml = `<div class="calc-band-row-3 calc-band-row-3-total">
         <div class="calc-band-name">Total</div>
-        <div class="calc-band-total">${implLow}–${implHigh}d</div>
-        <div class="calc-band-total" style="color:var(--red)">${implWithLow}–${implWithHigh}d</div>
+        <div class="calc-band-total">${money(implCost)}</div>
+        <div class="calc-band-total" style="color:var(--red)">${money(implWithCost)}</div>
       </div>`;
 
       const testing = computeTesting(pillars, moduleCount, intCount, els.coverage.value);
       if (!testing) { els.out.innerHTML = ""; return; }
-      const testDaysWith = testing.withAI.combined.totalDays;
-      const testDaysManual = testing.manual.combined.totalDays;
+      const testCostWith = testing.withAI.combined.totalDays * rate;
+      const testCostManual = testing.manual.combined.totalDays * rate * MANUAL_COST_MULTIPLIER;
 
-      const totalLow = implLow + testDaysManual;
-      const totalHigh = implHigh + testDaysManual;
-      const totalWithLow = implWithLow + testDaysWith;
-      const totalWithHigh = implWithHigh + testDaysWith;
-
-      const effortReducedLow = totalLow - totalWithHigh;
-      const effortReducedHigh = totalHigh - totalWithLow;
-      const costImpactLow = effortReducedLow * rate;
-      const costImpactHigh = effortReducedHigh * rate;
-
-      // Headline metric: one percentage, from the midpoint of each range, so
-      // the buyer sees "the point of this" before any table. Still labeled
-      // illustrative -- the testing half is computed, the implementation
-      // half is a seeded assumption, and this number blends both.
-      const midManual = (totalLow + totalHigh) / 2;
-      const midWith = (totalWithLow + totalWithHigh) / 2;
-      const pctSaved = midManual > 0 ? Math.max(0, Math.round((1 - midWith / midManual) * 100)) : 0;
-
-      const testPct = testDaysManual > 0 ? Math.round((1 - testDaysWith / testDaysManual) * 100) : 0;
-      const savingsListHtml = savingRows
-        .concat([{ label: "Testing (computed)", pct: testPct }])
-        .map((r) => `<li><span>${r.label}</span><strong>${r.pct}%</strong></li>`).join("");
+      const totalCost = implCost + testCostManual;
+      const totalWithCost = implWithCost + testCostWith;
+      const costSaved = Math.max(0, totalCost - totalWithCost);
+      const pctSaved = totalCost > 0 ? Math.max(0, Math.round((1 - totalWithCost / totalCost) * 100)) : 0;
 
       els.out.innerHTML = `
         <div class="calc-total-strip calc-savings-hero">
           <div>
-            <div class="calc-total-label">Potential effort saved with InfoBeans</div>
+            <div class="calc-total-label">Potential cost saved with InfoBeans</div>
             <div class="calc-savings-pct">${pctSaved}%</div>
             <div class="calc-total-label" style="margin-top:6px;">
-              ${daysFmt(Math.max(0, effortReducedLow))}–${daysFmt(Math.max(0, effortReducedHigh))} days,
-              ${money(Math.max(0, costImpactLow))}–${money(Math.max(0, costImpactHigh))} at $${rate}/day
+              ${money(costSaved)}
             </div>
           </div>
         </div>
@@ -220,59 +234,42 @@
         <div class="calc-result-card">
           <div class="calc-result-head"><span class="calc-result-label">Total</span></div>
           <div class="calc-band-row-2">
-            <div class="calc-band-name">Total Implementation Effort</div>
-            <div class="calc-band-total">${daysFmt(implLow)}–${daysFmt(implHigh)}d</div>
+            <div class="calc-band-name">Total Implementation Cost</div>
+            <div class="calc-band-total">${money(implCost)}</div>
           </div>
           <div class="calc-band-row-2">
-            <div class="calc-band-name">Total Testing Effort ${tier("computed", "Computed")}</div>
-            <div class="calc-band-total">${daysFmt(testDaysManual)}d</div>
+            <div class="calc-band-name">Total Testing Cost ${tier("computed", "Computed")}</div>
+            <div class="calc-band-total">${money(testCostManual)}</div>
           </div>
           <div class="calc-band-row-2">
-            <div class="calc-band-name">Total Implementation + Testing</div>
-            <div class="calc-band-total">${daysFmt(totalLow)}–${daysFmt(totalHigh)}d</div>
-          </div>
-          <div class="calc-band-row-2">
-            <div class="calc-band-name">Indicative cost, $${rate}/day rate</div>
-            <div class="calc-band-total">${money(totalLow * rate)}–${money(totalHigh * rate)}</div>
+            <div class="calc-band-name">Total Implementation + Testing Cost</div>
+            <div class="calc-band-total">${money(totalCost)}</div>
           </div>
         </div>
 
         <div class="calc-result-card">
           <div class="calc-result-head">
-            <span class="calc-result-label">Testing Effort</span>
+            <span class="calc-result-label">Testing Cost</span>
             ${tier("computed", "Computed")}
           </div>
           <div class="calc-band-row-2">
             <div class="calc-band-name">AI assisted (this platform)</div>
-            <div class="calc-band-total">${daysFmt(testDaysWith)}d</div>
+            <div class="calc-band-total">${money(testCostWith)}</div>
           </div>
           <div class="calc-band-row-2">
             <div class="calc-band-name">Manual scripting</div>
-            <div class="calc-band-total">${daysFmt(testDaysManual)}d</div>
+            <div class="calc-band-total">${money(testCostManual)}</div>
           </div>
         </div>
 
         <div class="calc-result-card">
-          <div class="calc-result-label" style="margin-bottom:10px;">Implementation Effort, by activity</div>
+          <div class="calc-result-label" style="margin-bottom:10px;">Implementation Cost, by activity</div>
           <div class="calc-band-row-3 calc-band-row-3-head">
             <div>Activity</div><div>Without InfoBeans</div><div style="color:var(--red)">With InfoBeans</div>
           </div>
           ${implRowsHtml}
           ${implTotalRowHtml}
         </div>
-
-        <details class="calc-result-card calc-method">
-          <summary class="calc-result-label" style="cursor:pointer">How this is calculated</summary>
-          <ol class="calc-method-list">
-            <li>Each implementation activity has a planning band in days, without and with InfoBeans. Personalizations above 20 and integrations above 5 widen the relevant band.</li>
-            <li>Testing is computed from your pillars and modules using the same estimation engine as the Testing Cost calculator, once with AI assisted scripting and once manual.</li>
-            <li>Totals are the plain sum of the rows above, on both sides, with nothing left out of one column and kept in the other.</li>
-            <li>The headline percentage compares the midpoint of the without range to the midpoint of the with range. Cost is days multiplied by the day rate shown.</li>
-          </ol>
-          <div class="calc-result-label" style="margin:14px 0 6px">Saving by activity (midpoint)</div>
-          <ul class="calc-method-savings">${savingsListHtml}</ul>
-          <p class="calc-help">Activities where InfoBeans does not change the work, such as Platform / Environment Setup, show 0% on purpose.</p>
-        </details>
 
         <p class="calc-disclaimer">
           This is a planning estimate, not a quote. Testing is computed from your pillar
