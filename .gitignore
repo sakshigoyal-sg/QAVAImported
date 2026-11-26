@@ -90,6 +90,7 @@ agent_memory/agent_state.json
 # Server watchdog runtime log
 watchdog.log
 data/backups/
+data/backups_cleanup/
 
 # Ad-hoc marketing/presentation exports and agent scratch work generated at
 # the repo root by unrelated sessions — never part of the shipped app, and

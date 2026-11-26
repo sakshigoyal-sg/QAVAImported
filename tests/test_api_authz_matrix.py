@@ -68,6 +68,7 @@ PUBLIC_ROUTES = {
     ("GET", "/api/event/26d-impact/catalogue"): "event booth: Oracle's published 26D content",
     ("GET", "/api/event/26d-impact/industry-relevance"): "event booth: InfoBeans' public notes",
     ("POST", "/api/event/26d-impact/leads"): "event booth lead form (validated, rate limited, deduped)",
+    ("POST", "/api/marketing/leads"): "marketing homepage lead form (validated, rate limited, deduped)",
     ("GET", "/api/copilot/roles"): "static role labels, no data",
     ("POST", "/api/webhooks/execution"): "HMAC-signed per-source authentication, not a session",
     ("GET", "/"): "marketing landing page",
@@ -121,6 +122,7 @@ REQUIRE_PRIVILEGED = PRIVILEGED_PROJECT_ROUTES | {
 # accounts (which pass require_privileged()) cannot reach them. VAPT-004, 2026-11-10.
 REQUIRE_SUPER_ADMIN = {
     ("GET", "/api/event/26d-impact/leads/export"),
+    ("GET", "/api/marketing/leads/export"),
     ("GET", "/api/admin/platform-keys"),
     ("POST", "/api/admin/platform-keys"),
     ("DELETE", "/api/admin/platform-keys/{provider}"),
