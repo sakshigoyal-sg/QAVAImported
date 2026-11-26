@@ -375,8 +375,8 @@ def lifecycle_diagram():
 #
 # Differences from the export, on purpose:
 #   - Stats: the export's 30% / 70% / 3 days / 1.5 days are replaced with the
-#     figures used everywhere else on the site (70% testing effort, 70%
-#     release impact review, 85% FDD draft), so this section doesn't
+#     figures used everywhere else on the site (80% testing effort, 70%
+#     release validation, 85% FDD turnaround), so this section doesn't
 #     contradict the stats panel directly below it or the methodology page.
 #     Implementation carries 30% faster implementation cycles (direct
 #     request, 2026-09-25): conservative against case study 1's own
@@ -398,7 +398,7 @@ PRODUCT_SOLUTIONS = [
          headline="Agentic test automation, SIT to hypercare",
          body="Reusable scripts from the library, overnight end to end runs, and a proposed fix whenever a screen changes. Nothing is changed until someone on your team approves it.",
          agents=("Test design agent", "Execution agent", "Triage agent"),
-         stat=("70%", "less testing effort"),
+         stat=("80%", "less testing effort"),
          video="assets/videos/fusion-testing.html", dur=26,
          cap="",
          href="implementation-testing/"),
@@ -406,7 +406,7 @@ PRODUCT_SOLUTIONS = [
          headline="Every quarterly update, ready before Production",
          body="Generative AI reads Oracle's readiness document and separates mandatory from opt in changes. Risk is ranked against the modules you run, and a regression suite is built for your team to approve.",
          agents=("Release reading agent", "Impact agent", "Regression planning agent"),
-         stat=("70%", "faster release impact review"),
+         stat=("70%", "faster release validation"),
          video="assets/videos/release-validation.html", dur=20,
          cap="",
          href="release-validation/"),
@@ -414,7 +414,7 @@ PRODUCT_SOLUTIONS = [
          headline="From workshop notes to a traced FDD",
          body="Upload transcripts, requirement sheets and notes. A first draft of every section lands on your template, each line linked to where it came from, ready for your SME to review.",
          agents=("Drafting agent", "Source check agent"),
-         stat=("85%", "faster first FDD draft"),
+         stat=("85%", "faster FDD turnaround"),
          video="assets/videos/fdd-generation.html", dur=20,
          cap="",
          href="fdd-generation/"),
@@ -599,23 +599,23 @@ def build_all(g):
     # the eyebrow line is gone outright, and the two-button CTA (book a call
     # / scroll to product) is replaced by a lead-capture row (email + "Talk
     # to an expert"), plus a lighter secondary link straight to the new
-    # lifecycle diagram. No local backend exists to receive this on this
-    # static site, so the form opens a draft email to our own inbox rather
-    # than posting anywhere -- honest about not silently "capturing" an
-    # email with nowhere for it to go. 2026-11-25: was a plain GET form to
-    # the external https://infobeans.ai/contact-us/; replaced so every
-    # contact path on this site leads to oracle.ai@infobeans.com, not off
-    # to InfoBeans' own corporate site.
+    # lifecycle diagram. 2026-11-25: now backed by a real endpoint
+    # (POST /api/marketing/leads, assets/lead-form.js) instead of a mailto:
+    # link -- the mailto: form only opened a draft email in whatever mail
+    # client the visitor's OS had configured (often nothing, on a work
+    # laptop), so most submissions silently went nowhere. `hp` is a
+    # honeypot field, hidden by CSS, never filled by a real visitor.
     hub = f"""<section class="hero-section hero-min">
   <div class="hero-min-inner">
     <h1 class="hero-title hero-title-fit">From requirements to go&nbsp;live&nbsp;to <strong>every release after it</strong></h1>
     <p class="hub-sub">AI agents work across your Oracle Fusion program: requirements, FDDs, configuration and testing through go live, then every quarterly release after it, without starting over each time.</p>
-    <form class="lead-form" action="mailto:oracle.ai@infobeans.com" method="get">
+    <form class="lead-form">
       <div class="lead-field">
         <svg class="lead-field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
         <input type="email" name="email" class="lead-input" placeholder="Work email" required
                pattern="[^\s@]+@[^\s@]+\.[^\s@]+" title="Enter a full email address, including the domain (e.g. name@company.com)" />
       </div>
+      <input type="text" name="hp" class="lead-hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
       <button type="submit" class="btn btn-red lead-submit">Talk to an expert</button>
     </form>
     <a href="#lifecycle" class="lead-secondary">See QAVA in action &darr;</a>
@@ -647,9 +647,9 @@ def build_all(g):
 <!-- Hub stats: a contained red panel with four outcomes. -->
 <section class="stats-strip">
   <div class="stats-panel">
-    <div class="ss-item"><div class="ss-num">70%</div><div class="ss-label">less testing effort across an Oracle Fusion implementation</div></div>
-    <div class="ss-item"><div class="ss-num">70%</div><div class="ss-label">faster impact review of each quarterly Oracle release</div></div>
-    <div class="ss-item"><div class="ss-num">85%</div><div class="ss-label">faster first draft of a functional design document</div></div>
+    <div class="ss-item"><div class="ss-num">80%</div><div class="ss-label">less testing effort across an Oracle Fusion implementation</div></div>
+    <div class="ss-item"><div class="ss-num">70%</div><div class="ss-label">faster validation of each quarterly Oracle release</div></div>
+    <div class="ss-item"><div class="ss-num">85%</div><div class="ss-label">faster FDD creation, start to finish</div></div>
     <div class="ss-item"><div class="ss-num">6,800+</div><div class="ss-label">prebuilt, reusable test scripts in the library</div></div>
   </div>
 </section>
@@ -660,6 +660,7 @@ def build_all(g):
      "A release to validate, a go live to prepare for, or requirements waiting to become an FDD: whatever it is, we'll show you exactly what we'd do with it on a call, inside a week.",
      "Book a working session", 0)}
 """
+    g["EXTRA_SCRIPTS"][""] = ["assets/lead-form.js"]
     written.append(build("", "Oracle Fusion Assurance, End to End | InfoBeans QAVA",
                          "One platform for the whole Oracle Fusion program: requirements, FDD generation, configuration review, testing and quarterly release validation, built by InfoBeans.",
                          hub, depth=0, active=""))
@@ -703,7 +704,7 @@ def build_all(g):
         dict(id="requirements", icon="doc", name="Requirements &amp; Design",
              title="Requirements in, a structured FDD out",
              desc="Every section of the generated FDD traces back to the requirement that produced it, on your own document templates. Your SME reviews it line by line instead of drafting from a blank page.",
-             stat=("85%", "faster first FDD draft"),
+             stat=("85%", "faster FDD turnaround"),
              media="../assets/variant-fdd-view.png",
              cap=""),
         dict(id="config-review", icon="sliders", name="Configuration Review",
@@ -715,7 +716,7 @@ def build_all(g):
         dict(id="test-automate", icon="play", name="Test &amp; Automate",
              title="Coverage planned, scripts pulled from the library first",
              desc="Coverage is planned against your configured modules from the same taxonomy the FDD used. Matching scripts come from the automation library before anything is generated, and the suite runs unattended overnight.",
-             stat=("70%", "overall testing effort reduction"),
+             stat=("80%", "overall testing effort reduction"),
              media="../assets/product-implementation-view.png",
              cap=""),
         dict(id="estimation", icon="chart", name="Estimate &amp; Plan",
@@ -727,7 +728,7 @@ def build_all(g):
         dict(id="go-live", icon="cycle", name="Go Live &amp; Every Release",
              title="Hypercare, then every quarterly release after it",
              desc="Automated checks keep running against the live system through hypercare, not just at go live. Every quarterly release after that gets read and mapped to the modules you actually run before anyone opens a ticket.",
-             stat=("70%", "faster release impact review"),
+             stat=("70%", "faster release validation"),
              media="../assets/product-release-validation-view.png",
              cap=""),
     ]
@@ -987,7 +988,7 @@ def build_all(g):
       <div class="rail-left">
         <h2>From the testing phase through to <strong>hypercare</strong></h2>
         <div class="rail-stat" style="margin-bottom:24px;">
-          <div class="num">70%</div>
+          <div class="num">80%</div>
           <div class="label">overall testing effort reduction</div>
         </div>
         {library_proof_strip()}
@@ -1017,10 +1018,9 @@ def build_all(g):
         (2, "library", "Prebuilt Oracle test library", "Proven scripts across ERP, SCM, HCM and Transportation Management, reused before anything is generated.", "library"),
         (1, "search", "Test discovery", "Coverage planned against your configured modules and process taxonomy, not a generic checklist.", None),
         (1, "heal", "Self healing execution", "A broken locator is rediscovered and the repair proposed, then held for human review before a later run trusts it.", None),
-        (2, "record", "Record and playback studio", "Capture a flow in the browser, normalise it into reviewable steps, and approve it before it can execute, across Chromium, Firefox or WebKit.", "recorder"),
         (2, "triage", "Failure triage", "Every failure classified as functional, configuration, permissions, integration or environment, so the report arrives already sorted.", "triage"),
-        (1, "camera", "Evidence and traceability", "Screenshots, timings and per step results on every run, linked back to the originating requirement.", None),
-        (1, "flow", "Full scope coverage", "Integrations, extensions, custom reports and multistep processes like procure to pay tested alongside core flows.", None),
+        (2, "camera", "Evidence and traceability", "Screenshots, timings and per step results on every run, linked back to the originating requirement.", None),
+        (2, "flow", "Full scope coverage", "Integrations, extensions, custom reports and multistep processes like procure to pay tested alongside core flows.", None),
         (2, "table", "Data driven runs", "One approved flow executed across a table of test data, each row passing or failing on its own.", "data"),
     ])}
   </div>
@@ -1055,7 +1055,7 @@ def build_all(g):
         <p style="font-size:14.5px; font-weight:300; color:var(--text-2); line-height:1.7; margin-bottom:24px;">They plan, execute and adapt around each release without a human kicking off the run. Release verified is what the four produce together, not a fifth stage.</p>
         <div class="rail-stat">
           <div class="num">70%</div>
-          <div class="label">faster release impact review</div>
+          <div class="label">faster release validation</div>
         </div>
       </div>
       <div class="orbit">
@@ -1097,7 +1097,7 @@ def build_all(g):
 
 <section class="offer-zone">
   <div class="section-inner">
-    {zone("The product", "What a release impact review looks like", "New capabilities, enhancements and retirements mapped to your modules, with the effort broken out by area.")}
+    {zone("The product", "What a release validation pass looks like", "New capabilities, enhancements and retirements mapped to your modules, with the effort broken out by area.")}
     <div class="shot">
       <img src="../assets/product-release-validation-view.png" alt="Release impact analysis screen showing new, enhanced and retiring changes broken down by module, with module coverage and where the testing effort falls" loading="lazy" />
     </div>
@@ -1132,7 +1132,7 @@ def build_all(g):
          and show the arithmetic behind it. -->
     <div class="rail-stat" style="margin-bottom:22px;max-width:420px">
       <div class="num">85%</div>
-      <div class="label">faster first FDD draft</div>
+      <div class="label">faster FDD creation</div>
     </div>
     <div class="lane lane-old">
       <div class="lane-tag">Manual, today</div>
@@ -1263,25 +1263,32 @@ def build_all(g):
                          body))
 
     # ══════════════════════════════════════════════════════════ SECURITY ═════
+    # 2026-11-25 reorder + redesign, direct feedback: the compliance-grade
+    # controls now lead -- a visitor's first impression should be "here's what
+    # we actually do", not a Q&A list -- and the heading carries the
+    # confidence statement itself rather than a neutral description. We don't
+    # have SOC 2/ISO yet (see CLAUDE.md), so this makes a true claim ("live in
+    # the platform today") instead of an implied certification. Second pass,
+    # same day: dropped the tinted band container (read as generic/AI-made)
+    # and shortened the subtitle, which was wrapping to three lines and
+    # leaving the hero visibly empty on a wide screen.
     body = page_head(
         "Security &amp; Architecture",
-        "What the platform is allowed to touch",
-        "The questions a technical evaluator asks before a demo, answered here rather than in the call.",
+        "Enterprise security. Built into every layer.",
+        "QAVA is designed to protect your enterprise data, control who can access it, and secure every connection across your testing lifecycle. From user permissions and data protection to Oracle Fusion integrations, security is built into how the platform operates.",
         ICP) + f"""
 <section class="offer-zone">
+  <div class="section-inner">
+    {zone("", "Security by design. Controls you can see.", "A closer look at the safeguards that help protect your data, govern access and maintain control across your QAVA environment.")}
+    {security_governance()}
+  </div>
+</section>
+
+<section class="offer-zone sec-last-zone">
   <div class="section-inner">
     {zone("Straight answers", "The questions we get asked most", "Asked in roughly this order by every security reviewer so far.")}
     {security_ledger()}
     <p class="sec-foot">This describes how the platform is built today. For a due diligence packet, ask and we will send the real document rather than leaving you to take a web page's word for it.</p>
-  </div>
-</section>
-
-<section class="offer-zone">
-  <div class="section-inner">
-    <div class="gov-band">
-      {zone("", "Built to pass a security review", "The controls a reviewer checks for, named directly rather than implied.")}
-      {security_governance()}
-    </div>
   </div>
 </section>
 
@@ -1714,14 +1721,14 @@ def build_all(g):
             "They used to find out how big a release really was once the plan was already agreed. Now they know before the planning meeting.",
             "Oracle Fusion Financials, Procurement, HCM",
             None,
-            "Quarterly release impact review across three pillars",
+            "Quarterly release validation across three pillars",
             [("Before planning", "release impact known, not after planning has started"),
-             ("70%", "faster release impact review"),
+             ("70%", "faster release validation"),
              ("3 pillars", "Financials, Procurement and HCM mapped every release")],
             "Each quarterly release was reviewed by hand. By the time the team understood what had changed across Financials, Procurement and HCM, release planning had usually started, so the real amount of testing only became clear after dates had been promised. For a public agency with fixed budgets and busy teams, that meant a lot of awkward conversations about scope.",
             "Every quarterly release is now read and mapped to the modules the agency actually runs as soon as Oracle publishes it. The result is a plain list of what changed and what needs testing, ready before anyone sits down to plan.",
             None,
-            "Release impact review is about 70% faster, and the team goes into planning already knowing what changed and how much testing it will take. The plan they agree is one they can actually keep.",
+            "Release validation is about 70% faster, and the team goes into planning already knowing what changed and how much testing it will take. The plan they agree is one they can actually keep.",
             ("Before a release, we now know much earlier what has changed across Financials, Procurement and HCM and what we need to test. Earlier, we often found out how much work was involved only after the release planning had started.",
              "Director of Applications", "Public sector agency"),
         ),
