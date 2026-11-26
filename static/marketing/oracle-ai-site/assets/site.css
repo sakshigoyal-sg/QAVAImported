@@ -1731,6 +1731,10 @@ section { padding: var(--band-y) var(--band-x); }
 .calc-input:focus, .calc-select:focus { outline: none; border-color: var(--red); }
 .calc-input[type="number"] { font-variant-numeric: tabular-nums; }
 .calc-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; }
+/* A 2-up .calc-row field whose label wraps to a second line (e.g. "Number of
+   personalizations / customizations") otherwise pushes its own input down
+   below its single-line neighbor's input, so the row reads misaligned. */
+.calc-row .calc-label { min-height: 36px; line-height: 1.4; }
 .calc-toggle-group { display: flex; gap: 10px; }
 .calc-toggle {
   flex: 1; text-align: center; padding: 11px 14px; border-radius: 8px;
@@ -1869,9 +1873,39 @@ section { padding: var(--band-y) var(--band-x); }
    direct siblings (the panel div sits between them), so the sitewide
    ".offer-zone + .offer-zone { padding-top:0 }" collapse rule never matches
    here -- both sections keep their full 96px band padding, doubling to a
-   real, reported ~190px dead gap under the tabs. Re-establish the collapse
-   across the wrapper. */
-.offer-zone + .roi-tab-panel > section.offer-zone:first-of-type { padding-top: 0; }
+   real, reported ~190px dead gap under the tabs. Re-established directly on
+   every .roi-tab-panel's own first section, not via the adjacent-sibling
+   combinator -- that only ever matched the FIRST tab panel (whose previous
+   sibling really is the tabs' .offer-zone); the second tab panel's previous
+   sibling is the first tab panel div, not an .offer-zone, so it kept its
+   full padding and the gap reappeared only on that tab (2026-11-26, direct
+   feedback). */
+.roi-tab-panel > section.offer-zone:first-of-type { padding-top: 0; }
+
+/* ROI page felt too spacious end to end (user feedback, 2026-11-26): the
+   sitewide 96px --band-y section padding (plus the 88px grey/white seam
+   rule) suits pages with denser content per section, but this page's
+   calculator/output sections are comparatively light, so the same rhythm
+   reads as dead space. Tighten it here only. */
+.roi-page section.offer-zone { padding-top: 48px; padding-bottom: 48px; }
+.roi-page .roi-tab-panel > section.offer-zone:first-of-type,
+.roi-page .offer-zone + .offer-zone { padding-top: 0; }
+.roi-page .zone-head { margin-bottom: 20px; }
+.roi-page .page-hero { padding-bottom: 20px; }
+
+/* Calculator input + live estimate side by side (user feedback, 2026-11-26):
+   the estimate used to sit in its own full-width section below the inputs,
+   so it was out of view until you scrolled past a wide, mostly empty dark
+   banner. A sticky sidebar keeps the estimate in view the moment an input
+   changes, and the narrower column also removes the dead space in
+   .calc-total-strip, which only ever looked empty at full page width. */
+.calc-two-col { display: grid; grid-template-columns: 1.15fr 1fr; gap: 40px; align-items: start; }
+.calc-two-col-output { position: sticky; top: 96px; }
+@media (max-width: 960px) {
+  .calc-two-col { grid-template-columns: 1fr; gap: 28px; }
+  .calc-two-col-output { position: static; }
+}
+.roi-page .page-hero:has(.ph-grid-solo) + .offer-zone { padding-top: 16px; }
 
 /* Total row for the by-activity table -- distinct from an ordinary data row. */
 .calc-band-row-3-total {
