@@ -2247,6 +2247,7 @@ section.offer-zone.hub-product { padding-bottom: 56px; }
 .iba-app b { font: 700 22px/1 'Lexend', sans-serif; letter-spacing: -.5px; color: var(--text); }
 .iba-tool { border: 1px solid #e8e6e6; }
 .iba-tool b { font: 600 17px/1.2 'Lexend', sans-serif; color: var(--text); }
+.iba-tool-icon { margin-bottom: 2px; }
 .iba-tile span { font: 400 13px/1.35 'Lexend', sans-serif; color: #736f6f; }
 .iba-build {
   display: flex; align-items: center; justify-content: space-between; gap: 16px 24px; flex-wrap: wrap;
