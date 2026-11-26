@@ -7029,6 +7029,85 @@ async def event_leads_export(current_user: dict = Depends(require_super_admin())
                      headers={"Content-Disposition": "attachment; filename=event-26d-impact-leads.csv"})
 
 
+class MarketingLeadRequest(BaseModel):
+    work_email: str = Field(..., min_length=3, max_length=255, pattern=r".+@.+\..+")
+    source_page: str = Field(default="homepage-hero", max_length=100)
+    # Honeypot: a real visitor never sees or fills this field (hidden by CSS on
+    # the form); a non-empty value means a bot filled every field it found.
+    hp: str = Field(default="", max_length=200)
+
+
+_marketing_lead_times: dict = {}  # shared sliding-window store for LeadRateLimiter, same pattern as _event_lead_times
+_MARKETING_LEAD_DEDUP_WINDOW_S = 120
+
+
+@app.post("/api/marketing/leads")
+async def marketing_lead_capture(body: MarketingLeadRequest, request: Request):
+    """Store one lead from the public marketing site's homepage hero form, and
+    best-effort email a notification (core.mailer) — no login, same posture as
+    the event-booth lead route above, reusing its rate limiter."""
+    if body.hp:
+        # Bot filled the honeypot. Answer success so it doesn't learn anything,
+        # but store and notify nothing.
+        return {"success": True}
+
+    from core.event_catalogue import LeadRateLimiter, client_ip
+    ip = client_ip(request.client.host if request.client else None, request.headers.get("x-forwarded-for"))
+    now = time.time()
+    limiter = LeadRateLimiter(_marketing_lead_times)
+    refusal = limiter.check_request(ip, "", now)
+    if refusal:
+        raise HTTPException(429, refusal)
+
+    from core.pseudonym import ip_pseudonym
+    ip_hash = ip_pseudonym(ip)
+    work_email = body.work_email.strip().lower()
+
+    from core.database import (create_marketing_lead, find_recent_duplicate_marketing_lead,
+                                mark_marketing_lead_notified)
+    dup = await find_recent_duplicate_marketing_lead(work_email, now - _MARKETING_LEAD_DEDUP_WINDOW_S)
+    if dup:
+        return {"success": True, "lead_id": dup["id"], "deduped": True}
+    refusal = limiter.check_email(work_email, now)
+    if refusal:
+        raise HTTPException(429, refusal)
+
+    try:
+        lead = await create_marketing_lead(work_email=work_email, source_page=body.source_page, ip_hash=ip_hash)
+    except Exception:
+        raise HTTPException(500, "Could not save your details — please try again")
+
+    from core.mailer import send_gmail_notification
+    sent = await asyncio.to_thread(
+        send_gmail_notification,
+        "QAVA site: new lead",
+        f"Work email: {work_email}\nPage: {body.source_page}\nLead id: {lead['id']}",
+    )
+    if sent:
+        await mark_marketing_lead_notified(lead["id"])
+
+    return {"success": True, "lead_id": lead["id"]}
+
+
+@app.get("/api/marketing/leads/export")
+async def marketing_leads_export(current_user: dict = Depends(require_super_admin())):
+    """CSV of every captured homepage lead — same shape as the event booth export."""
+    import csv, io
+    from core.database import get_marketing_leads
+    from core.security_utils import csv_safe
+    rows = await get_marketing_leads()
+    buf = io.StringIO()
+    w = csv.writer(buf)
+    w.writerow(["id", "work_email", "source_page", "notified", "created_at"])
+    for r in rows:
+        w.writerow([csv_safe(v) for v in (r["id"], r["work_email"], r["source_page"], r["notified"], r["created_at"])])
+    from core.audit import audit_log, AuditEvent
+    audit_log(AuditEvent.EXPORT, user_id=current_user["id"], resource_id="marketing_leads",
+              metadata={"rows": len(rows)})
+    return Response(content=buf.getvalue(), media_type="text/csv",
+                     headers={"Content-Disposition": "attachment; filename=marketing-leads.csv"})
+
+
 @app.get("/api/copilot/projects/{project_id}/jobs")
 async def copilot_project_jobs(
     project_id: int,
