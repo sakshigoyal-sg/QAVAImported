@@ -20,7 +20,6 @@
  */
 (function () {
   function money(n) { return "$" + Math.round(n).toLocaleString("en-US"); }
-  function tier(cls, label) { return `<span class="tier-badge ${cls}">${label}</span>`; }
 
   // Fixed defaults for the inputs this calculator no longer asks the user for.
   // Each was a real, wired input before simplification -- keeping a sensible,
@@ -159,7 +158,7 @@
       els.out.innerHTML = `
         <div class="calc-total-strip calc-savings-hero">
           <div>
-            <div class="calc-total-label">Potential cost saved with InfoBeans ${tier("computed", "Computed")}</div>
+            <div class="calc-total-label">Potential cost saved with InfoBeans</div>
             <div class="calc-savings-pct">${reductionPct}%</div>
             <div class="calc-total-label" style="margin-top:6px;">
               ${money(reductionCost)}
@@ -170,7 +169,6 @@
         <div class="calc-result-card">
           <div class="calc-result-head">
             <span class="calc-result-label">Estimated Testing Cost (AI assisted)</span>
-            ${tier("computed", "Computed")}
           </div>
           <div class="calc-result-value accent">${money(aiCost)}</div>
         </div>
@@ -178,7 +176,6 @@
         <div class="calc-result-card">
           <div class="calc-result-head">
             <span class="calc-result-label">Without InfoBeans (same scope, same formula)</span>
-            ${tier("computed", "Computed")}
           </div>
           <div class="calc-result-value">${money(manualCost)}</div>
         </div>
