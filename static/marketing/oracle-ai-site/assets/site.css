@@ -2275,6 +2275,7 @@ section.offer-zone.hub-product { padding-bottom: 56px; }
 .iba-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 28px; }
 .iba-col { display: flex; flex-direction: column; gap: 16px; }
 .iba-lbl { display: flex; align-items: center; justify-content: center; gap: 10px; font: 600 15px 'Lexend', sans-serif; color: #524e4e; }
+.iba-lbl-sub { margin-top: -10px; font: 400 12.5px/1.5 'Lexend', sans-serif; color: #938d8d; text-align: center; }
 .iba-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .iba-tile { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 16px 18px; border-radius: 10px; text-align: center; }
 .iba-app { background: var(--pure-white); }
@@ -2282,7 +2283,13 @@ section.offer-zone.hub-product { padding-bottom: 56px; }
 .iba-tool { border: 1px solid #e8e6e6; }
 .iba-tool b { font: 600 17px/1.2 'Lexend', sans-serif; color: var(--text); }
 .iba-tool-icon { margin-bottom: 2px; }
-.iba-tile span { font: 400 13px/1.35 'Lexend', sans-serif; color: #736f6f; }
+/* The two .iba-grid instances (pillars, tools) are independent grids with
+   independent row heights, so a tile whose subtitle wraps to two lines
+   (e.g. "Financials & procurement") stretches its own grid's row taller
+   than the other grid's matching row, leaving the two columns visibly
+   uneven side by side. Reserve 2 lines of subtitle height on every tile so
+   both grids size their rows the same regardless of which labels wrap. */
+.iba-tile span { display: block; min-height: 35px; font: 400 13px/1.35 'Lexend', sans-serif; color: #736f6f; }
 .iba-build {
   display: flex; align-items: center; justify-content: space-between; gap: 16px 24px; flex-wrap: wrap;
   margin-top: 24px; padding: 18px 24px; border-radius: 10px; background: var(--text);
@@ -2801,10 +2808,10 @@ section.offer-zone[style*="gray-bg"] + section.offer-zone:not([style*="gray-bg"]
   border-radius: var(--radius-md); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
   padding: 28px 0;
 }
-.ss-item { padding: 4px 28px; border-left: 1px solid rgba(255,255,255,.28); }
+.ss-item { padding: 4px 28px; border-left: 1px solid rgba(255,255,255,.28); text-align: center; }
 .ss-item:first-child { border-left: none; }
 .ss-num { font-size: 36px; font-weight: 700; line-height: 1; letter-spacing: -.02em; margin-bottom: 10px; }
-.ss-label { font-size: 13.5px; line-height: 1.5; color: rgba(255,255,255,.9); max-width: 230px; }
+.ss-label { font-size: 13.5px; line-height: 1.5; color: rgba(255,255,255,.9); max-width: 230px; margin: 0 auto; }
 .ss-note { max-width: 1200px; margin: 14px auto 0; font-size: 12.5px; line-height: 1.55; color: var(--text-2); }
 .ss-note a { color: var(--text); font-weight: 500; }
 .stats-strip + .tm-band { padding-top: 72px; }

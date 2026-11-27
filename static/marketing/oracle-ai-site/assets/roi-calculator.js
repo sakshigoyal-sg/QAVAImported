@@ -29,7 +29,6 @@
  */
 (function () {
   function money(n) { return "$" + Math.round(n).toLocaleString("en-US"); }
-  function tier(cls, label) { return `<span class="tier-badge ${cls}">${label}</span>`; }
 
   // Changed 2026-11-26 from "experienced"/"good" on direct feedback that the
   // result read low -- see testing-cost-calculator.js's matching comment.
@@ -238,7 +237,7 @@
             <div class="calc-band-total">${money(implCost)}</div>
           </div>
           <div class="calc-band-row-2">
-            <div class="calc-band-name">Total Testing Cost ${tier("computed", "Computed")}</div>
+            <div class="calc-band-name">Total Testing Cost</div>
             <div class="calc-band-total">${money(testCostManual)}</div>
           </div>
           <div class="calc-band-row-2">
@@ -250,7 +249,6 @@
         <div class="calc-result-card">
           <div class="calc-result-head">
             <span class="calc-result-label">Testing Cost</span>
-            ${tier("computed", "Computed")}
           </div>
           <div class="calc-band-row-2">
             <div class="calc-band-name">AI assisted (this platform)</div>
