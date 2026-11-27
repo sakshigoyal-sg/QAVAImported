@@ -2655,7 +2655,7 @@ section.offer-zone.hub-product { padding-bottom: 56px; }
 
 .tms-picker { display: flex; flex-direction: column; gap: 4px; }
 .tms-pick {
-  position: relative; overflow: hidden; display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 14px;
+  position: relative; overflow: hidden; display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 14px;
   align-items: start; padding: 16px 20px; border: 0; border-radius: 8px; background: transparent;
   text-align: left; cursor: pointer; font-family: inherit; transition: background-color .12s ease;
 }
@@ -2666,7 +2666,23 @@ section.offer-zone.hub-product { padding-bottom: 56px; }
 .tms-pick-k { display: block; font: 500 11px/1.3 'Lexend', sans-serif; letter-spacing: 1px; text-transform: uppercase; color: #a79c8c; }
 .tms-pick-v { display: block; font: 600 17px/1.3 'Lexend', sans-serif; color: var(--text); margin-top: 3px; }
 .tms-pick-o { display: block; font: 400 13px/1.35 'Lexend', sans-serif; color: var(--text-2); margin-top: 2px; }
-.tms-pick.is-active .tms-pick-n, .tms-pick.is-active .tms-pick-v { color: var(--red); }
+.tms-pick.is-active .tms-pick-v { color: var(--red); }
+.tms-pick-ic {
+  width: 40px; height: 40px; border-radius: 11px; display: grid; place-items: center;
+  background: rgba(167,156,140,.14); color: #a79c8c;
+  transition: background-color .25s ease, color .25s ease, box-shadow .25s ease, transform .25s ease;
+}
+.tms-pick-ic svg { width: 20px; height: 20px; }
+.tms-pick:hover .tms-pick-ic { color: var(--red); transform: translateY(-1px); }
+.tms-pick.is-active .tms-pick-ic { background: var(--red); color: #fff; box-shadow: 0 10px 20px -10px rgba(234,27,61,.7); }
+/* Position in the rotation, shown without numbers: the current story is a
+   longer pill that fills in step with the auto-advance timer. */
+.tms-dots { display: flex; align-items: center; gap: 6px; flex: none; }
+.tms-dots i { width: 7px; height: 7px; border-radius: 999px; background: rgba(167,156,140,.32); }
+.tms-dots i.on { position: relative; overflow: hidden; width: 34px; background: var(--red-soft); }
+.tms-dots i.on::after { content: ""; position: absolute; inset: 0; background: var(--red); transform-origin: left center; }
+.tms.is-playing .tms-spot.is-active .tms-dots i.on::after { animation: rdBarGrow var(--tms-dur, 8s) linear both; }
+.tms.is-paused .tms-spot.is-active .tms-dots i.on::after { animation-play-state: paused; }
 .tms-pick-bar { position: absolute; left: 0; bottom: 0; width: 0; height: 3px; background: var(--red); }
 .tms.is-playing .tms-pick.is-active .tms-pick-bar { animation: rdProgress var(--tms-dur, 8s) linear forwards; }
 .tms.is-paused .tms-pick.is-active .tms-pick-bar { animation-play-state: paused; }
@@ -2835,6 +2851,25 @@ section.offer-zone[style*="gray-bg"] + section.offer-zone:not([style*="gray-bg"]
 .case-tile-c4 .case-tile-media { background: var(--purple); }
 .case-tile-c5 .case-tile-media { background: #1f68cc; }
 .case-tile-c6 .case-tile-media { background: var(--green); }
+/* Seventh case: a full-width featured tile above the grid of six, so the
+   3-column grid has no orphan. */
+.case-tile-c7 .case-tile-media { background: #24304a; }
+.case-tile-featured { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); }
+.case-tile-featured .case-tile-media { height: auto; min-height: 300px; padding: 34px 0 0 34px; }
+.case-tile-featured .case-tile-media img { width: 135%; }
+.case-tile-featured .case-tile-body { padding: 34px 36px 30px; }
+.case-tile-featured .case-tile-h { font-size: 23px; line-height: 1.3; }
+.case-tile-featured .case-tile-kpi { display: flex; gap: 36px; }
+.case-tile-featured .case-tile-kpi > div + div { padding-left: 36px; border-left: 1px solid var(--border-soft); }
+@media (max-width: 1000px) {
+  .case-tile-featured { display: flex; }
+  .case-tile-featured .case-tile-media { min-height: 200px; height: 200px; padding: 26px 26px 0; }
+  .case-tile-featured .case-tile-media img { width: 160%; }
+  .case-tile-featured .case-tile-body { padding: 26px 26px 24px; }
+  .case-tile-featured .case-tile-h { font-size: 18px; line-height: 1.38; }
+  .case-tile-featured .case-tile-kpi { gap: 20px; }
+  .case-tile-featured .case-tile-kpi > div + div { padding-left: 20px; }
+}
 
 /* Divider between the lifecycle section and "One platform, connected end to
    end": both sit on the same cream, so without a rule they ran together. */

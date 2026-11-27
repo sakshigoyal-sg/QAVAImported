@@ -20,7 +20,7 @@ import re
 # load, including a brand-new tab, because the browser's shared cache (not
 # per-tab) had the old assets/site.css cached from earlier in the session.
 # Bump this string any time site.css changes.
-CSS_VERSION = "20261125n"
+CSS_VERSION = "20261127a"
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
@@ -54,9 +54,9 @@ NAV_GROUPS = [
     ]),
     ("Resources", [
         ("case-studies", "Case Studies",
-         "Six engagements with the baseline, the work and the result."),
-        ("roi-analysis", "ROI Analysis",
-         "Testing effort and lifecycle cost, computed from your real scope."),
+         "Seven engagements with the baseline, the work and the result."),
+        # ROI Analysis hidden from nav/footer/sitemap (2026-11-27); the page is
+        # still built at roi-analysis/ but nothing links to it.
         ("comparison", "Competitive Positioning",
          "Where this sits next to record and playback tools and test management platforms."),
     ]),
@@ -214,7 +214,6 @@ def footer(depth):
           <a href="{r}implementation-testing/">Fusion Testing</a>
           <a href="{r}release-validation/">Quarterly Release Validation</a>
           <a href="{r}fdd-generation/">FDD Generation</a>
-          <a href="{r}roi-analysis/">ROI Analysis</a>
         </div>
       </div>
       <div>
