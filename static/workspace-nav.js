@@ -75,6 +75,9 @@ function qvPageInRelease(page) { return !!_qvRelease && QV_RELEASE_PAGES.has(pag
 
 function qvLabel(page) {
   if (QV_NAV_LABEL[page]) return QV_NAV_LABEL[page];
+  // The sidebar is the one source of names: a crumb, back link or card says what the entry says.
+  const side = _qvSidebarLabel(page);
+  if (side) return side;
   const meta = (typeof PRODUCT_PAGE_META !== 'undefined' && PRODUCT_PAGE_META[page]) || null;
   return meta ? meta[1] : '';
 }
@@ -104,7 +107,8 @@ function qvPageAllowed(page) {
 /** Set (or clear) the open release. Remembered for this browser tab only, so a
  *  sidebar click into a release page keeps it; the URL is what restores it. */
 function qvSetRelease(code) {
-  _qvRelease = qvValidRelease(code);
+  // A single-project client account has no release workspace: its pages always show everything.
+  _qvRelease = _qvScopedAccount() ? null : qvValidRelease(code);
   try {
     if (_qvRelease) sessionStorage.setItem(QV_RELEASE_STORE, _qvRelease);
     else sessionStorage.removeItem(QV_RELEASE_STORE);
@@ -199,6 +203,7 @@ function _qvSetExpanded(sectionEl, open) {
 
 /** Header click: open or close a workspace group without navigating. */
 function qvToggleSection(id) {
+  if (document.querySelector('.sidebar.nav-flat')) return;   // client accounts: groups are always open
   const sec = document.querySelector(`.sidebar .nav-section[data-section="${id}"]`);
   if (!sec) return;
   const open = !sec.classList.contains('is-open');
@@ -232,6 +237,7 @@ function _qvSyncStudioLinks() {
 
 // Hide a workspace group whose entries are all hidden for this account.
 function qvSyncSections() {
+  if (_qvScopedAccount() && _qvRelease) qvSetRelease(null);
   _qvSyncStudioLinks();
   _qvSections().forEach((sec) => {
     const any = Array.from(sec.querySelectorAll('.nav-item')).some((el) => !el.classList.contains('hidden') && !el.hasAttribute('data-crv-off'));
@@ -279,7 +285,29 @@ function _qvProjectName() {
 function _qvGo(page) { return `_pageCrumbGo(${jsArg(page)});return false`; }
 
 /** Segments for the open page: workspace → release or project → parent → page. */
+// A single-project client account (demo1, demo2) has a flat sidebar with no workspace
+// headers, so its trail is: the project overview, then the page under the name its
+// own sidebar shows. The workspace names would point at groups it cannot see.
+function _qvScopedAccount() { return typeof _scopedAccount !== 'undefined' && !!_scopedAccount; }
+function _qvSidebarLabel(page) {
+  const el = _qvNavEl(page);
+  if (!el) return '';
+  const own = Array.from(el.childNodes).filter((n) => n.nodeType === 3).map((n) => n.textContent).join(' ');
+  return own.replace(/\s+/g, ' ').trim();
+}
+function _qvScopedCrumbs(page) {
+  if (page === 'projects') return [];
+  const segs = [];
+  const project = _qvProjectName();
+  if (project && qvPageAllowed('projects')) segs.push({ label: project, onclick: _qvGo('projects') });
+  const parent = QV_PAGE_PARENT[page];
+  if (parent && qvPageLabel(parent)) segs.push({ label: _qvSidebarLabel(parent) || qvPageLabel(parent), onclick: _qvGo(parent) });
+  segs.push({ label: _qvSidebarLabel(page) || qvPageLabel(page) });
+  return segs;
+}
+
 function qvCrumbSegments(page) {
+  if (_qvScopedAccount()) return _qvScopedCrumbs(page);
   const section = qvPageSection(page);
   const segs = [];
   const label = qvPageLabel(page);
@@ -320,8 +348,10 @@ function qvParentTarget(page) {
   const parent = QV_PAGE_PARENT[page];
   if (parent) {
     const where = parent === 'automation' && _qvRelease ? `Automation · ${_qvRelease}` : qvPageLabel(parent);
-    return { label: `Back to ${where}`, js: _qvGo(parent), allowed: qvPageAllowed(parent) };
+    const name = _qvScopedAccount() ? (_qvSidebarLabel(parent) || where) : where;
+    return { label: `Back to ${name}`, js: _qvGo(parent), allowed: qvPageAllowed(parent) };
   }
+  if (_qvScopedAccount()) return null;   // flat sidebar: no workspace to go back to
   if (section === 'release-validation') {
     if (qvPageInRelease(page)) return { label: `Back to ${_qvRelease}`, js: `qvOpenRelease(${jsArg(_qvRelease)});return false`, allowed: true };
     if (page === 'release-validation') return _qvRelease ? { label: 'Back to all releases', js: 'qvChangeRelease();return false', allowed: true } : null;
@@ -349,7 +379,7 @@ function qvRenderChrome(page) {
   // Child pages that own a back button name their real parent.
   if (page === 'automation-run-detail') {
     const btn = document.getElementById('ard-page-back-btn');
-    if (btn) btn.textContent = `← Back to ${_qvRelease ? `Automation · ${_qvRelease}` : 'Release coverage and comparison'}`;
+    if (btn) btn.textContent = `← Back to ${_qvScopedAccount() ? (_qvSidebarLabel('automation') || 'Automation') : (_qvRelease ? `Automation · ${_qvRelease}` : 'Release coverage and comparison')}`;
   }
 }
 
@@ -466,7 +496,7 @@ function qvOpenStudioArea(area) {
     // Project switch: the Implementation crumb and landing name the project.
     document.addEventListener('qava:project-change', () => {
       if (typeof _currentPage === 'undefined') return;
-      if (qvPageSection(_currentPage) === 'implementation') qvRenderChrome(_currentPage);
+      if (qvPageSection(_currentPage) === 'implementation' || _qvScopedAccount()) qvRenderChrome(_currentPage);
       if (_currentPage === 'implementation') qvRenderImplementationLanding();
     });
   });

@@ -653,6 +653,8 @@ function _applyFeatureScope(user) {
   // Scoped accounts get no lite/enterprise toggle and no "managed by InfoBeans"
   // banner — they just always run against the InfoBeans-managed provider.
   _scopedAccount = allowed.length > 0;
+  // A single-project client account has no release workspace, so no release stays selected.
+  if (_scopedAccount && typeof qvSetRelease === 'function') qvSetRelease(null);
   const modeSwitcher = document.querySelector('.mode-switcher');
   if (modeSwitcher) modeSwitcher.classList.toggle('hidden', _scopedAccount);
   _applyPortalMode(_scopedAccount ? 'enterprise' : getPortalMode());
@@ -670,7 +672,10 @@ function _applyFeatureScope(user) {
   // link that pointed at a different page/tab than the account's default.
   if (allowed.length > 0) {
     const urlRoute = _routeFromPath(location.pathname);
-    const hasDeepLink = urlRoute && allowed.includes(urlRoute.page);
+    // A child page (a run's evidence, an analysis detail) has no sidebar entry of its own;
+    // it is allowed when its parent page is.
+    const routeParent = (typeof QV_PAGE_PARENT !== 'undefined' && urlRoute) ? QV_PAGE_PARENT[urlRoute.page] : null;
+    const hasDeepLink = urlRoute && (allowed.includes(urlRoute.page) || (routeParent && allowed.includes(routeParent)));
     if (!hasDeepLink) {
       _doNavigate(allowed[0]);
       // pdInit() itself skips the project list straight to the Command Center
@@ -769,50 +774,21 @@ function _applyScopedDemoRestrictions() {
   _reorderNavForScopedAccount();
 }
 
-// Phase 5 / Opkey-inspired IA: a client-presentation account should land on
-// and lead with its project overview, not a generation tool — the sidebar's
-// DOM order (not allowed_features' array order, which only controls landing
-// redirect + visibility) is what actually determines visual position, so
-// this physically reorders the nav-items for scoped accounts only. Every
-// other account's sidebar DOM is untouched.
+// Client-presentation accounts (demo1, demo2) land on the project Dashboard and see the same
+// workspace groups as everyone else, trimmed to their allowed pages: always open, headers are
+// plain labels (nothing to collapse for a short list), release and Studio-only entries absent.
+// Group order is the sidebar's own; Dashboard stays first. Updated 2026-11-29: this used to pull
+// the allowed pages into one flat, ungrouped list.
 function _reorderNavForScopedAccount() {
-  // Demo2 gets its own explicit order (product direction, 2026-09-03).
-  // Demo1's own order (2026-10-06): Dashboard, Release Intelligence, Feature
-  // Adoption, Configuration Review (the BU-vs-reference comparison, not the
-  // single-workbook upload page), FDD, Automation, then Generate Tests and
-  // Process Map trailing.
-  // Updated 2026-11-23: Dashboard, Release Intelligence, Feature Adoption, Automation,
-  // Configuration Review, Release Explorer, FDD; the rest trail in their previous order.
-  const DEMO2_ORDER = ['projects', 'impact', 'feature-adoption', 'automation', 'config-review', 'release-explorer',
-                        'fdd', 'video', 'copilot', 'platform-kg',
-                        'config', 'testgen', 'test-mgmt', 'run-history', 'kb', 'platform-review'];
-  const order = _isDemo2Account()
-    ? DEMO2_ORDER
-    : ['projects', 'impact', 'feature-adoption', 'config-review', 'fdd', 'automation', 'testgen', 'platform-kg'];
-  const items = order.map(p => document.querySelector(`.nav-item[data-page="${p}"]`)).filter(Boolean);
-  if (!items.length) return;
-  const anchor = items[0];
-  const parent = anchor.parentElement;
-  // Reuses the FIRST item's own position as the insertion point — everything
-  // else (section labels, dividers, other nav items) stays exactly where it
-  // is; only the items named in `order` get pulled into sequence starting
-  // there.
-  let cursor = anchor;
-  for (let i = 1; i < items.length; i++) {
-    if (items[i] !== cursor.nextElementSibling) {
-      parent.insertBefore(items[i], cursor.nextElementSibling);
-    }
-    cursor = items[i];
-  }
-  // These items no longer live under their original section labels (moved
-  // above), so those labels would otherwise show either empty or mismatched
-  // against what's actually grouped under them — a flat, unlabeled list
-  // reads cleaner for a single-purpose client account than a stale section
-  // header.
   document.querySelectorAll('.sidebar-section-label, .sidebar-divider').forEach(el => el.classList.add('hidden'));
-  // Workspace groups are flattened too: the moved entries sit at the top level
-  // and what is left in each group shows without its collapsible header.
   document.querySelector('.sidebar')?.classList.add('nav-flat');
+  // Headers are labels here, not controls: out of the Tab order and announced as static.
+  document.querySelectorAll('.sidebar .nav-section-toggle').forEach(btn => {
+    btn.tabIndex = -1;
+    btn.setAttribute('aria-disabled', 'true');
+    btn.removeAttribute('aria-expanded');
+  });
+  if (typeof qvSyncSections === 'function') qvSyncSections();
 }
 
 // Phase 5/8: client-facing nav labels for any scoped account (demo1, demo2)

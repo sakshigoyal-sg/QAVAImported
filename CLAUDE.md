@@ -917,7 +917,8 @@ as a labelled fallback; the legacy `automation` page is titled "Release coverage
 The sidebar is Projects plus five collapsible workspaces (Release Validation, Implementation, Automation,
 Knowledge, Administration); only the active one is open. `static/workspace-nav.js` owns the section model,
 the release scope (`/app/release-validation/<release>/<page>`, e.g. `/26D/automation/coverage`), the shared
-breadcrumb and the "Back to <parent>" link; `portal.js` still writes every address. Every older address keeps
+breadcrumb and the "Back to <parent>" link; `portal.js` still writes every address. Client accounts (demo1/demo2) get the same groups trimmed to their pages, always open, no release scope.
+Every older address keeps
 working (a plain `/app/automation/...` shows all releases). A new sidebar page needs an entry in
 `QV_PAGE_SECTION` (and `QV_RELEASE_PAGES` if it works inside one release). Frontend only, no server change.
 Tests: `tests/test_workspace_navigation_ui.py`.

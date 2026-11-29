@@ -29,8 +29,14 @@ field, so Studio screens are not release-scoped (see "Release scope" below).
   is current.
 - Section headers are `<button aria-expanded aria-controls>`. Sidebar entries get `tabindex="0"`,
   `role="link"`, Enter/Space and a visible `:focus-visible` outline.
-- Scoped client accounts (`allowed_features`) keep their flat, reordered list (`.sidebar.nav-flat`):
-  no headers, release entries always shown, the landing pages hidden (not in their feature list).
+- Scoped client accounts (`allowed_features`: demo1, demo2) see the **same groups, trimmed to their pages**
+  (`.sidebar.nav-flat`): Dashboard first, then labelled groups that are always open. Headers are labels, not
+  controls (out of the Tab order). They have no release workspace: release scope is ignored, so their pages
+  and addresses never carry a release. Their crumb reads `<project> / <page as the sidebar names it>`
+  and the project crumb returns to the Dashboard; a child page (Execution Evidence) names its parent as the
+  sidebar does ("Back to Automation"). They land on the project Dashboard.
+- Names: the **sidebar is the one source** for crumbs, back links and landing cards (`qvLabel`).
+- Release pages are indented under the open release with a guide line, also while current.
 - A section whose entries are all hidden for the account is hidden (`qvSyncSections`).
 
 ## Addresses

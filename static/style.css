@@ -582,7 +582,6 @@ body.studio-fullwidth .sidebar { display: none; }
 .nav-section-items { display: none; }
 .nav-section.is-open .nav-section-items { display: block; }
 .nav-section-items .nav-item { padding-top: 9px; padding-bottom: 9px; }
-.nav-subitem { padding-left: 30px; font-size: 13px; }
 .nav-subgroup-label { color: rgba(255,255,255,0.35); font-size: 10px; letter-spacing: 0.1em; padding: 10px 18px 4px; text-transform: uppercase; }
 /* Release pages appear once a release is open; the page on screen always shows. */
 .nav-section[data-has-release="0"] .qv-needs-release:not(.active) { display: none; }
@@ -590,10 +589,16 @@ body.studio-fullwidth .sidebar { display: none; }
 .nav-release { gap: 8px; }
 .nav-release-tag { background: rgba(255,255,255,0.12); border-radius: 3px; font-size: 10px; letter-spacing: .06em; padding: 2px 6px; text-transform: uppercase; }
 .nav-release-name { color: #fff; font-weight: 600; }
-/* Scoped client accounts keep one flat list (portal.js _reorderNavForScopedAccount). */
-.sidebar.nav-flat .nav-section-toggle, .sidebar.nav-flat .nav-subgroup-label { display: none; }
+/* Release pages sit under the open release: indented (also while current), with a guide line down the group. */
+.sidebar .nav-section-items .nav-subitem { padding-left: 30px; font-size: 13px; }
+.sidebar .nav-section-items .nav-subitem::after { background: rgba(255,255,255,0.14); bottom: 0; content: ""; left: 16px; position: absolute; top: 0; width: 1px; }
+/* Client accounts (portal.js _reorderNavForScopedAccount): same groups, always open, labels not controls. */
+.sidebar.nav-flat .nav-section-toggle { cursor: default; pointer-events: none; }
+.sidebar.nav-flat .nav-section-chevron, .sidebar.nav-flat .nav-subgroup-label { display: none; }
 .sidebar.nav-flat .nav-section-items { display: block; }
-.sidebar.nav-flat .nav-subitem { padding-left: 18px; }
+.sidebar.nav-flat .nav-section.is-active-section .nav-section-toggle { color: rgba(255,255,255,0.5); }
+.sidebar.nav-flat .nav-section-items .nav-subitem { padding-left: 12px; font-size: inherit; }
+.sidebar.nav-flat .nav-section-items .nav-subitem::after { display: none; }
 .sidebar.nav-flat .qv-needs-release:not(.nav-release) { display: flex; }
 .sidebar.nav-flat .nav-release:not(.active) { display: none; }
 
@@ -7714,7 +7719,7 @@ body.nav-open .ui-nav-toggle:focus-visible {
 /* Navigation Stage D: one breadcrumb for every portal page that sits under a
    sidebar page (analysis detail, execution evidence, review results ...).
    Rendered by portal.js::_renderPageCrumbs through QavaUI.renderBreadcrumb. */
-.qv-page-crumbs { padding: 18px 32px 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; }
+.qv-page-crumbs { padding: 18px 32px 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; }
 .qv-page-crumbs:empty { display: none; }
 /* The labelled route back to the logical parent (workspace-nav.js). */
 .qv-parent-link { color: var(--ib-charcoal); font-size: 13px; font-weight: 600; text-decoration: none; white-space: nowrap; }
@@ -7736,7 +7741,9 @@ body.nav-open .ui-nav-toggle:focus-visible {
 .qv-ws-card span { color: var(--ib-text-2); font-size: 13px; line-height: 1.45; }
 .qv-ws-release strong { font-size: 18px; }
 .qv-ws-empty { color: var(--ib-text-2); font-size: 13px; }
-@media (max-width: 680px) { .qv-page-crumbs { padding: 14px 16px 0; } .qv-page-crumbs.has-parent-link .qv-crumbs { border-left: 0; padding-left: 0; } }
+@media (max-width: 680px) { .qv-page-crumbs { padding: 14px 20px 10px; } .qv-page-crumbs.has-parent-link .qv-crumbs { border-left: 0; padding-left: 0; } }
+.qv-page-crumbs .qv-crumbs ol { flex-wrap: wrap; row-gap: 2px; }
+.qv-page-crumbs .qv-crumbs li { max-width: 100%; overflow: visible; text-overflow: clip; white-space: normal; }
 body.studio-fullwidth .qv-page-crumbs { display: none; }
 
 /* Account menu (sidebar): change password, log out of all devices, sign out. */

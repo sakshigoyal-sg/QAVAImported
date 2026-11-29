@@ -47,7 +47,10 @@ def _path(page):
 
 
 def _wait_path(page, path):
-    page.wait_for_function("p => location.pathname === p", arg=path, timeout=15000)
+    try:
+        page.wait_for_function("p => location.pathname === p", arg=path, timeout=15000)
+    except Exception:
+        raise AssertionError(f"expected {path}, address is {page.evaluate('location.pathname')}")
 
 
 def _crumbs(page):
@@ -222,8 +225,26 @@ def _journeys(base, token):
         page.wait_for_function("() => document.querySelector('.sidebar').classList.contains('nav-flat')", timeout=10000)
         visible = page.evaluate("""() => Array.from(document.querySelectorAll('.sidebar .nav-item'))
           .filter(e => e.offsetParent !== null).map(e => e.dataset.page || e.dataset.studioArea || e.id)""")
-        assert visible == ["projects", "impact", "fdd", "automation"], visible   # _reorderNavForScopedAccount order
-        assert not page.is_visible(".nav-section-toggle")
+        assert visible == ["projects", "impact", "automation", "fdd"], visible   # Dashboard, then its groups in sidebar order
+        # Groups are always-open labels, not controls: visible, only for groups the account has, out of the Tab order.
+        headers = page.evaluate("""() => Array.from(document.querySelectorAll('.nav-section-toggle'))
+          .filter(b => b.offsetParent !== null).map(b => [b.textContent.trim(), b.tabIndex])""")
+        assert headers == [["Release Validation", -1], ["Implementation", -1]], headers
+        page.click(".nav-section[data-section='implementation'] .nav-section-toggle", force=True)
+        assert page.is_visible(".sidebar .nav-item[data-page='fdd']")      # still open after a click on its label
+        # No entry is indented as if it had a parent the flat list does not show.
+        pads = page.evaluate("""() => Array.from(document.querySelectorAll('.sidebar .nav-item'))
+          .filter(e => e.offsetParent !== null).map(e => getComputedStyle(e).paddingLeft)""")
+        assert len(set(pads)) == 1, pads        # same indent everywhere in the groups
+        # The trail matches that sidebar: the page under its own sidebar name, never a hidden workspace.
+        page.click(".sidebar .nav-item[data-page='impact']")
+        _wait_path(page, "/app/impact")
+        crumb = page.inner_text("#qv-page-crumbs").replace("\n", " ")
+        side = page.evaluate("""() => Array.from(document.querySelector(".sidebar .nav-item[data-page='impact']").childNodes)
+          .filter(n => n.nodeType === 3).map(n => n.textContent).join(' ').replace(/\\s+/g, ' ').trim()""")
+        assert crumb.endswith(side), (crumb, side)
+        assert "Release Validation" not in crumb and "Implementation" not in crumb, crumb
+        assert not page.is_visible("#qv-parent-link")
         _shot(page, "6-scoped-account")
 
         assert not errors, errors
