@@ -913,6 +913,19 @@ as a labelled fallback; the legacy `automation` page is titled "Release coverage
 `/app/automation` unchanged). Legacy files and routes were not deleted. Tests: `tests/test_navigation_stages.py`,
 `tests/test_navigation_studio_ui.py`.
 
+**Workspace navigation (2026-11-29;** as built: [`docs/architecture/navigation/10-workspace-navigation.md`](docs/architecture/navigation/10-workspace-navigation.md)**).**
+Above 820px the shell is an icon rail of workspaces plus a hideable pane for the open one
+(`static/workspace-rail.js`); the workspaces are Release Validation, Implementation, Automation,
+Knowledge, Administration, besides Projects/Dashboard; below that the old drawer with collapsible groups. `static/workspace-nav.js` owns the section model,
+the release scope (`/app/release-validation/<release>/<page>`, e.g. `/26D/automation/coverage`), the shared
+breadcrumb and the "Back to <parent>" link; `portal.js` still writes every address. Client accounts (demo1/demo2) get the same groups trimmed to their pages, always open, no release scope.
+Every older address keeps
+working (a plain `/app/automation/...` shows all releases). A new sidebar page needs an entry in
+`QV_PAGE_SECTION` (and `QV_RELEASE_PAGES` if it works inside one release). Frontend only, no server change.
+Tabs and views inside a page are registered in `QV_SECTIONS` (`static/workspace-sections.js`): they show in the pane and in the
+address (`/app/<page>/<section>`). The generated sitemap is `docs/architecture/navigation/11-sitemap.md` (a test keeps it true).
+Tests: `tests/test_workspace_navigation_ui.py`.
+
 Failure reasons shown in the Automation page and the Project Dashboard attention queue come from
 the execution record's real `failure_type` / notes, or read "Not yet classified" — the old
 hash-of-test-id `_categorizeFailure()` (which invented root causes) was removed 2026-11-04.
@@ -1408,7 +1421,7 @@ Oracle's own screenshots, which are served behind login and shown from blob URLs
   field. Stated on the page.
 - **Known limits:** two Drive PDFs (77 MB and 99 MB) would not read, Oracle's own local text covers them; the 83 added
   features have no type/priority/test classification yet; images are 47 MB under `data/` (check before committing);
-  no per-change deep link yet (the page is in-SPA).
+  a change has its own address `/app/release-explorer/<view>/<change id>` (2026-11-29).
 - Tests: `tests/test_release_explorer.py`.
 
 ## Oracle AI World event booth: 26D Release Impact page (2026-10-25)
