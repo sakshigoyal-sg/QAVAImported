@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="/style.css?v=20261129nav13" />
+<link rel="stylesheet" href="/style.css?v=20261129nav14" />
 <link rel="stylesheet" href="/studio.css?v=20261115lab1" />
 <!-- Flow Builder canvas engine (React + @xyflow/react, self-hosted — see
      static/vendor/flow-canvas/README.md). Scoped to the Automation Studio
@@ -2664,7 +2664,7 @@
   </div>
 
   <!-- ═══ SUB-SECTIONS (tabbed) ═══ -->
-  <div class="input-toggle" style="margin-top:18px;flex-wrap:wrap">
+  <div class="input-toggle" id="qv-auto-tabs" style="margin-top:18px;flex-wrap:wrap">
     <button class="toggle-btn active" id="automation-tab-coverage" onclick="automationTabSelect('coverage')">Automation coverage</button>
     <button class="toggle-btn" id="automation-tab-comparison" onclick="automationTabSelect('comparison')">Release comparison (26B vs 26C)</button>
     <button class="toggle-btn" id="automation-tab-impacted" onclick="automationTabSelect('impacted')">Failed and impacted tests</button>
@@ -3922,7 +3922,7 @@
 <script src="/pages/product-shell.js?v=20261129nav2"></script>
 <script src="/workspace-nav.js?v=20261129k"></script>
 <script src="/workspace-rail.js?v=20261129h"></script>
-<script src="/workspace-sections.js?v=20261129g"></script>
+<script src="/workspace-sections.js?v=20261129h"></script>
 
 <!-- ─── Navigation Warning Modal ─────────────────────────────────── -->
 <div id="nav-warn-modal" class="modal-overlay hidden">

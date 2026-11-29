@@ -278,22 +278,22 @@ def _journeys(base, token):
 
         # ── sections inside a page: listed in the pane, carried in the address, replayed on Back and reload ──
         def section(pg):
-            return pg.evaluate("() => (document.querySelector('.sidebar .qv-section-item.active') || {}).textContent")
+            return pg.evaluate("() => ((document.querySelector('.sidebar .qv-section-item.active') || {}).firstChild || {}).textContent")
         page.goto(base + "/app/platform-knowledge-graph/modules")
-        page.wait_for_function("() => document.querySelector('.sidebar .qv-section-item.active')?.textContent === 'Modules'", timeout=20000)
+        page.wait_for_function("() => document.querySelector('.sidebar .qv-section-item.active')?.firstChild?.textContent === 'Modules'", timeout=20000)
         assert page.eval_on_selector_all(".sidebar .qv-section-item", "els => els.length") == 8
         page.click(".sidebar .qv-section-item:has-text('Business Processes')")
         _wait_path(page, "/app/platform-knowledge-graph/business-processes")
         assert section(page) == "Business Processes"
         page.go_back()
         _wait_path(page, "/app/platform-knowledge-graph/modules")
-        page.wait_for_function("() => document.querySelector('.sidebar .qv-section-item.active')?.textContent === 'Modules'", timeout=10000)
+        page.wait_for_function("() => document.querySelector('.sidebar .qv-section-item.active')?.firstChild?.textContent === 'Modules'", timeout=10000)
         page.reload()
-        page.wait_for_function("() => document.querySelector('.sidebar .qv-section-item.active')?.textContent === 'Modules'", timeout=20000)
+        page.wait_for_function("() => document.querySelector('.sidebar .qv-section-item.active')?.firstChild?.textContent === 'Modules'", timeout=20000)
         assert _path(page) == "/app/platform-knowledge-graph/modules"
 
         page.goto(base + "/app/config-studio/requirements")
-        page.wait_for_function("() => document.querySelector('.sidebar .qv-section-item.active')?.textContent === 'Requirements'", timeout=20000)
+        page.wait_for_function("() => document.querySelector('.sidebar .qv-section-item.active')?.firstChild?.textContent === 'Requirements'", timeout=20000)
         page.click(".sidebar .qv-section-item:has-text('Changes')")
         _wait_path(page, "/app/config-studio/changes")
         assert page.evaluate("cs.tab") == "changes", "the page shows what the pane and the address say"
@@ -303,8 +303,17 @@ def _journeys(base, token):
         _wait_path(page, "/app/config-studio/documents")
 
         page.goto(base + "/app/release-explorer/opt-in")
-        page.wait_for_function("() => document.querySelector('.sidebar .qv-section-item.active')?.textContent === 'Opt-in'", timeout=30000)
+        page.wait_for_function("() => document.querySelector('.sidebar .qv-section-item.active')?.firstChild?.textContent === 'Opt-in'", timeout=30000)
         assert page.evaluate("rx.tab") == "optin"
+        # One place for the views: the pane. The page's own tab strip steps aside while the pane is open
+        # and returns when the pane is hidden (then it is the only way to switch views).
+        assert not page.is_visible("#rx-tabs"), "views are in the pane, not twice"
+        page.click("#qv-pane-hide")
+        page.wait_for_function("() => document.body.classList.contains('qv-pane-hidden')")
+        assert page.is_visible("#rx-tabs"), "with the pane hidden the page keeps its own tabs"
+        page.click("#qv-pane-toggle")
+        page.wait_for_function("() => !document.body.classList.contains('qv-pane-hidden')")
+        assert not page.is_visible("#rx-tabs")
         page.click(".sidebar .qv-section-item:has-text('Geographic')")
         _wait_path(page, "/app/release-explorer/geographic")                # full words, never "geo"
         page.go_back()
@@ -315,7 +324,7 @@ def _journeys(base, token):
         page.focus(".sidebar .qv-section-item:has-text('Geographic')")
         page.keyboard.press("Enter")
         _wait_path(page, "/app/release-explorer/geographic")
-        page.wait_for_function("() => document.activeElement?.classList.contains('qv-section-item') && document.activeElement.textContent === 'Geographic'", timeout=10000)
+        page.wait_for_function("() => document.activeElement?.classList.contains('qv-section-item') && document.activeElement.firstChild.textContent === 'Geographic'", timeout=10000)
 
         # ── FDD Generation: a full-word address; the original /app/fdd still opens it and is rewritten ──
         page.goto(base + "/app/fdd")
@@ -341,16 +350,18 @@ def _journeys(base, token):
         page.route("**/api/jobs/job-aaa111/summary", lambda r: r.fulfill(status=200, content_type="application/json", body=json.dumps(summary)))
         page.route("**/download/job-aaa111?format=json", lambda r: r.fulfill(status=200, content_type="application/json", body=json.dumps({"analysis": analysis})))
         page.goto(base + "/app/impact-detail/job-aaa111/opt-in-changes")
-        page.wait_for_function("() => document.querySelector('.sidebar .qv-section-item.active')?.textContent === 'Opt-in changes'", timeout=30000)
+        page.wait_for_function("() => document.querySelector('.sidebar .qv-section-item.active')?.firstChild?.textContent === 'Opt-in changes'", timeout=30000)
         assert page.eval_on_selector_all(".sidebar .qv-section-item", "els => els.length") == 7
+        assert page.eval_on_selector_all(".sidebar .qv-section-item .qv-count", "els => els.length") == 7, "the page's tab counts moved into the pane"
+        assert not page.is_visible(".iad-tabs")
         assert _rail(page)["active"] == "release-validation"
         page.click(".sidebar .qv-section-item:has-text('Findings')")
         _wait_path(page, "/app/impact-detail/job-aaa111/findings")
         page.go_back()
         _wait_path(page, "/app/impact-detail/job-aaa111/opt-in-changes")
-        page.wait_for_function("() => document.querySelector('.sidebar .qv-section-item.active')?.textContent === 'Opt-in changes'", timeout=30000)
+        page.wait_for_function("() => document.querySelector('.sidebar .qv-section-item.active')?.firstChild?.textContent === 'Opt-in changes'", timeout=30000)
         page.reload()
-        page.wait_for_function("() => document.querySelector('.sidebar .qv-section-item.active')?.textContent === 'Opt-in changes'", timeout=30000)
+        page.wait_for_function("() => document.querySelector('.sidebar .qv-section-item.active')?.firstChild?.textContent === 'Opt-in changes'", timeout=30000)
         page.goto(base + "/app/impact-detail")                                  # the old form has no analysis to show
         _wait_path(page, "/app/impact")
 

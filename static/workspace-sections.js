@@ -56,6 +56,7 @@ Object.assign(QV_SECTIONS, {
     catalog: [['findings', 'Findings'], ['optin', 'Opt-in changes'], ['ai', 'AI capabilities'], ['regression', 'Regression areas'],
       ['actions', 'Actions'], ['changes', 'Redwood and deprecations'], ['gaps', 'Coverage gaps']],
     ready: () => typeof iad !== 'undefined' && !!iad.d,
+    count: (key) => { try { const t = _iadTabs().find((x) => x.key === key); return t ? t.rows.length : null; } catch (e) { return null; } },   // the page's own tab counts
     current: () => iad.tab,
     open: (key) => { const b = document.querySelector(`.iad-tab[data-iad-tab="${key}"]`); if (b) b.click(); },
   },
@@ -72,7 +73,7 @@ function _qvSectionCatalog(page) {
   const def = QV_SECTIONS[page];
   if (!def) return [];
   try {
-    if (def.catalog) return def.catalog.map(([key, label]) => ({ key, label, slug: _qvSlug(label) }));
+    if (def.catalog) return def.catalog.map(([key, label]) => ({ key, label, slug: _qvSlug(label), count: def.count ? def.count(key) : null }));
     return def.items() || [];
   } catch (e) { return []; }   // the page's script has not loaded yet
 }
@@ -152,6 +153,7 @@ function _qvRenderSectionsInner(page) {
     a.setAttribute('role', 'link');
     if (item.key === cur) a.setAttribute('aria-current', 'page');
     a.textContent = item.label;
+    if (item.count != null) { const n = document.createElement('span'); n.className = 'qv-count'; n.textContent = item.count; a.appendChild(n); }
     a.addEventListener('click', () => { QV_SECTIONS[page].open(item.key); qvSectionChanged(page); });
     list.appendChild(a);
   });

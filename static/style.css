@@ -7941,7 +7941,17 @@ body.studio-fullwidth .qv-page-crumbs { display: none; }
   .sidebar .nav-release .nav-release-name { font-size: 13px; line-height: 1.3; }
   /* The project's views live in the pane now; the page keeps them only while the pane is hidden. */
   body:not(.qv-pane-hidden) #pd-tabbar { display: none; }
+  /* One place for a page's views: the pane. Every page's own tab strip steps aside while the pane is open and
+     comes back when the pane is hidden (then it is the only way to switch views). */
+  body:not(.qv-pane-hidden) #rx-tabs,
+  body:not(.qv-pane-hidden) #cs-tabs,
+  body:not(.qv-pane-hidden) #kg-type-tabs,
+  body:not(.qv-pane-hidden) #qv-auto-tabs,
+  body:not(.qv-pane-hidden) .fdd-tabs:not(#est-phase-tabs),
+  body:not(.qv-pane-hidden) .iad-tabs { display: none; }
 }
+.sidebar .qv-section-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.sidebar .qv-count { font-size: 11px; opacity: .65; font-variant-numeric: tabular-nums; }
 
 /* Sections of the open page, listed under its entry (workspace-sections.js). */
 .sidebar .qv-sections { border-left: 1px solid rgba(255,255,255,0.14); margin: 0 0 6px 26px; }

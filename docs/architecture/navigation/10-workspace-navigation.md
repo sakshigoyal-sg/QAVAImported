@@ -116,3 +116,14 @@ group; Implementation → FDD Generation / Configuration Studio → back), reloa
 Forward, compatibility redirects, keyboard focus and Enter, a collapsed section opened by its header, and a
 scoped account's flat list. Structural tests updated: `tests/test_navigation_stages.py`,
 `tests/test_ux1_assurance_shell.py`.
+
+## One place for a page's views (2026-11-29)
+
+Above 820px a page's views (Release Explorer tabs, Configuration Studio tabs, Knowledge Graph types, the
+Automation page's three views, FDD result views, Analysis Detail tabs, the Dashboard's project views) are
+chosen in the navigation pane only. The page's own tab strip is hidden while the pane is open
+(`body:not(.qv-pane-hidden)` rules at the end of the rail block in `style.css`) and returns when the pane is
+hidden, since it is then the only control. Counts the tab strip carried (Analysis Detail) are shown on the
+pane item (`count` in the `QV_SECTIONS` entry). Below 820px the page tabs stay. Record pages (an analysis,
+a run) keep the breadcrumb as the way back; top-level pages still show the trail with the release.
+Not done: the release as a `?release=` filter instead of a path segment (the address still carries it).
