@@ -73,8 +73,8 @@ def _pane_items(page):
 
 
 def _current_nav(page):
-    return page.evaluate("""() => Array.from(document.querySelectorAll('.sidebar .nav-item[aria-current="page"]'))
-      .filter(e => e.offsetParent !== null).map(e => e.textContent.trim().replace(/\\s+/g, ' '))""")
+    return page.evaluate("""() => Array.from(document.querySelectorAll('.sidebar .nav-item[aria-current="page"], .sidebar .nav-item.has-sections[aria-current="true"]'))
+      .filter(e => e.offsetParent !== null && !e.classList.contains('qv-section-item')).map(e => e.textContent.trim().replace(/\\s+/g, ' '))""")
 
 
 def _shot(page, name):
@@ -213,7 +213,7 @@ def _journeys(base, token):
         assert _crumbs(page) == ["Implementation", "Project Alpha", "FDD Generation"]
 
         page.click(".sidebar .nav-item[data-page='config-studio']")
-        _wait_path(page, "/app/config-studio")
+        _wait_path(page, "/app/config-studio/documents")
         assert _crumbs(page) == ["Implementation", "Project Alpha", "Configuration Studio"]
         page.click("#qv-page-crumbs-nav a:has-text('Implementation')")
         _wait_path(page, "/app/implementation")
@@ -275,6 +275,41 @@ def _journeys(base, token):
         page.wait_for_timeout(800)
         assert page.evaluate("_currentProjectTab") == "overview"
 
+        # ── sections inside a page: listed in the pane, carried in the address, replayed on Back and reload ──
+        def section(pg):
+            return pg.evaluate("() => (document.querySelector('.sidebar .qv-section-item.active') || {}).textContent")
+        page.goto(base + "/app/platform-knowledge-graph/modules")
+        page.wait_for_function("() => document.querySelector('.sidebar .qv-section-item.active')?.textContent === 'Modules'", timeout=20000)
+        assert page.eval_on_selector_all(".sidebar .qv-section-item", "els => els.length") == 8
+        page.click(".sidebar .qv-section-item:has-text('Business Processes')")
+        _wait_path(page, "/app/platform-knowledge-graph/business-processes")
+        assert section(page) == "Business Processes"
+        page.go_back()
+        _wait_path(page, "/app/platform-knowledge-graph/modules")
+        page.wait_for_function("() => document.querySelector('.sidebar .qv-section-item.active')?.textContent === 'Modules'", timeout=10000)
+        page.reload()
+        page.wait_for_function("() => document.querySelector('.sidebar .qv-section-item.active')?.textContent === 'Modules'", timeout=20000)
+        assert _path(page) == "/app/platform-knowledge-graph/modules"
+
+        page.goto(base + "/app/config-studio/requirements")
+        page.wait_for_function("() => document.querySelector('.sidebar .qv-section-item.active')?.textContent === 'Requirements'", timeout=20000)
+        page.click(".sidebar .qv-section-item:has-text('Changes')")
+        _wait_path(page, "/app/config-studio/changes")
+        assert page.evaluate("cs.tab") == "changes", "the page shows what the pane and the address say"
+        page.goto(base + "/app/config-studio")                              # no section: the open one is written in
+        _wait_path(page, "/app/config-studio/documents")
+        page.goto(base + "/app/config-studio/not-a-section")                # an unknown one is corrected, not kept
+        _wait_path(page, "/app/config-studio/documents")
+
+        page.goto(base + "/app/release-explorer/opt-in")
+        page.wait_for_function("() => document.querySelector('.sidebar .qv-section-item.active')?.textContent === 'Opt-in'", timeout=30000)
+        assert page.evaluate("rx.tab") == "optin"
+        page.click(".sidebar .qv-section-item:has-text('Geographic')")
+        _wait_path(page, "/app/release-explorer/geographic")                # full words, never "geo"
+        page.go_back()
+        _wait_path(page, "/app/release-explorer/opt-in")
+        assert not page.is_visible(".sidebar .nav-item[data-page='kb'] + .qv-sections"), "only the open page lists sections"
+
         # ── a scoped client account: the same rail and pane, trimmed to its pages ──
         page.goto(base + "/app/fdd")                                         # a client signs in fresh, outside any release
         page.wait_for_selector("#qv-rail", timeout=20000)
@@ -308,3 +343,60 @@ def _journeys(base, token):
         assert not native, native
         br.close()
     assert outline != "none", outline
+
+
+# ── the sitemap document is generated from the live navigation ─────────────────
+
+SITEMAP_DOC = os.path.join(os.path.dirname(__file__), "..", "docs", "architecture", "navigation", "11-sitemap.md")
+SITEMAP_ORDER = [("projects", "Dashboard"), ("release-validation", "Release Validation"), ("implementation", "Implementation"),
+                 ("automation", "Automation"), ("knowledge", "Knowledge"), ("administration", "Administration")]
+
+
+def _render_sitemap(rows):
+    out = []
+    for key, title in SITEMAP_ORDER:
+        mine = [r for r in rows if r["workspace"] == key]
+        if not mine:
+            continue
+        out += [f"### {title}", "", "| Page | Address | Sections |", "|---|---|---|"]
+        for r in mine:
+            if r["sections"]:
+                secs = "<br>".join(f"{x['label']} `{x['path']}`" for x in r["sections"])
+            else:
+                secs = ""
+            out.append(f"| {r['label']} | `{r['path']}` | {secs} |")
+        out.append("")
+    return "\n".join(out).rstrip() + "\n"
+
+
+@needs_browser
+async def test_sitemap_matches_the_live_navigation(qava):
+    owner, token = await _user("super_admin")
+    await create_project(owner["id"], "Project Alpha", "Client", ["AP"])
+    rows = await asyncio.to_thread(_sitemap_rows, qava, token)
+    rendered = _render_sitemap(rows)
+    with open(SITEMAP_DOC, encoding="utf-8") as fh:
+        doc = fh.read()
+    start, end = "<!-- sitemap:start -->\n", "<!-- sitemap:end -->"
+    head, rest = doc.split(start, 1)
+    current, tail = rest.split(end, 1)
+    if os.environ.get("QAVA_WRITE_SITEMAP"):
+        with open(SITEMAP_DOC, "w", encoding="utf-8") as fh:
+            fh.write(head + start + "\n" + rendered + "\n" + end + tail)
+        return
+    assert current.strip() == rendered.strip(), "navigation changed: regenerate docs/architecture/navigation/11-sitemap.md (see its header)"
+    pages = {r["page"] for r in rows}
+    assert {"projects", "impact", "release-explorer", "config-studio", "automation-studio", "platform-kg", "platform-settings"} <= pages
+
+
+def _sitemap_rows(base, token):
+    with sync_playwright() as pw:
+        br = pw.chromium.launch()
+        page = br.new_page(viewport={"width": 1440, "height": 900})
+        page.add_init_script(f"sessionStorage.setItem('portal_token', {token!r});")
+        page.goto(base + "/app/implementation")
+        page.wait_for_selector("#qv-rail", timeout=20000)
+        page.wait_for_selector("#qv-implementation-landing .qv-ws-card", timeout=20000)
+        rows = page.evaluate("qvSitemap()")
+        br.close()
+    return rows

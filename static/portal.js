@@ -974,6 +974,10 @@ function _buildAppPath() {
     // it here and never builds a URL anywhere else (navigation doc 08 §0.2).
     const sub = stRoutePath();
     if (sub) path += '/' + sub;
+  } else if (typeof qvSectionSegment === 'function' && qvSectionSegment(_currentPage)) {
+    // A section inside the page (Configuration Studio tab, Release Explorer view, ...):
+    // the address names it (workspace-sections.js).
+    path += '/' + qvSectionSegment(_currentPage);
   }
   // Release Validation pages opened inside a release carry it in the path:
   // /app/release-validation/<release>/<page>[/...] (workspace-nav.js).
@@ -1134,6 +1138,14 @@ function _applyRoute(route, { isPopstate } = {}) {
     _routingSilent = false;
     if (route.page === 'automation' && AUTOMATION_TABS.includes(route.rest[0])) {
       automationTabSelect(route.rest[0]);
+    }
+    if (route.page !== 'automation' && typeof QV_SECTIONS !== 'undefined' && QV_SECTIONS[route.page] && typeof qvSectionApply === 'function') {
+      // Open the section the address names, then make the address say which one is open
+      // (a replace: an address without a section, or a wrong one, gets no history entry).
+      _routingSilent = true;
+      qvSectionApply(route.page, route.rest[0]);
+      _routingSilent = false;
+      _syncUrl({ replace: true });
     }
     if (route.replaced) _syncUrl({ replace: true });
   }).catch(e => console.error('[routing] failed to apply route', route, e))

@@ -7942,3 +7942,12 @@ body.studio-fullwidth .qv-page-crumbs { display: none; }
   /* The project's views live in the pane now; the page keeps them only while the pane is hidden. */
   body:not(.qv-pane-hidden) #pd-tabbar { display: none; }
 }
+
+/* Sections of the open page, listed under its entry (workspace-sections.js). */
+.sidebar .qv-sections { border-left: 1px solid rgba(255,255,255,0.14); margin: 0 0 6px 26px; }
+.sidebar .nav-subitem.has-sections + .qv-sections { margin-left: 44px; }
+.sidebar .qv-sections .nav-item { font-size: 13px; margin-left: 6px; padding-left: 12px; width: calc(100% - 16px); }
+.sidebar .qv-sections .nav-item::after { display: none; }
+/* The page keeps its place as the parent; the section is the current location. */
+.sidebar .nav-item.active.has-sections { background: transparent; font-weight: 600; }
+.sidebar .nav-item.active.has-sections::before { display: none; }

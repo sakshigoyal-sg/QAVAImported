@@ -279,6 +279,7 @@ function qvNavUpdate(page) {
   }
   _qvApplyReleaseToPage(page);
   qvRenderChrome(page);
+  if (typeof qvRenderSections === 'function') qvRenderSections(page);
   if (typeof qvRailUpdate === 'function') qvRailUpdate(section);
 }
 

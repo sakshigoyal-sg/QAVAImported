@@ -21,6 +21,16 @@ Automation opens Automation Studio full width, which brings its own rail, breadc
 Below 820px the previous drawer with collapsible groups is used. The sidebar is still the one source of labels
 ("Release Analysis" everywhere; it was "Oracle Release Analysis" / "Release Intelligence").
 
+## Sections inside a page (`static/workspace-sections.js`)
+
+A page that switches between tabs or views (Dashboard, Automation, Configuration Studio, Release Explorer,
+Knowledge Graph) lists them in the pane under its entry, the current one marked and the page itself shown
+as their parent. The address carries the section (`/app/release-explorer/opt-in`), so a reload, a shared link and
+Back and Forward all restore it. Choosing a section pushes a history entry; an address with no section or an unknown
+one is corrected in place. The page's own tab strip stays (it carries counts and is the only control while the
+pane is hidden); the Dashboard's strip steps aside while the pane is shown. A new tabbed page is added to `QV_SECTIONS`.
+The full list of pages, sections and addresses is [`11-sitemap.md`](11-sitemap.md), generated from the live navigation.
+
 ## Navigation tree
 
 | Section | Entries (page id) | Notes |

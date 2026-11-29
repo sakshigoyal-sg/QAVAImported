@@ -922,6 +922,8 @@ breadcrumb and the "Back to <parent>" link; `portal.js` still writes every addre
 Every older address keeps
 working (a plain `/app/automation/...` shows all releases). A new sidebar page needs an entry in
 `QV_PAGE_SECTION` (and `QV_RELEASE_PAGES` if it works inside one release). Frontend only, no server change.
+Tabs and views inside a page are registered in `QV_SECTIONS` (`static/workspace-sections.js`): they show in the pane and in the
+address (`/app/<page>/<section>`). The generated sitemap is `docs/architecture/navigation/11-sitemap.md` (a test keeps it true).
 Tests: `tests/test_workspace_navigation_ui.py`.
 
 Failure reasons shown in the Automation page and the Project Dashboard attention queue come from
