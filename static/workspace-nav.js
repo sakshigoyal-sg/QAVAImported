@@ -270,6 +270,7 @@ function qvNavUpdate(page) {
   }
   _qvApplyReleaseToPage(page);
   qvRenderChrome(page);
+  if (typeof qvRailUpdate === 'function') qvRailUpdate(section);
 }
 
 // ── breadcrumb and back link ────────────────────────────────────────────────
@@ -488,6 +489,7 @@ function qvOpenStudioArea(area) {
       if (!el.hasAttribute('role')) el.setAttribute('role', 'link');
     });
     document.querySelector('.sidebar')?.addEventListener('keydown', (e) => {
+      if (e.target.closest && e.target.closest('.qv-group-toggle')) return;   // it handles its own keys
       const el = e.target.closest && e.target.closest('.nav-item');
       if (!el || (e.key !== 'Enter' && e.key !== ' ')) return;
       e.preventDefault();

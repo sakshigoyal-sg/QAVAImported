@@ -914,8 +914,9 @@ as a labelled fallback; the legacy `automation` page is titled "Release coverage
 `tests/test_navigation_studio_ui.py`.
 
 **Workspace navigation (2026-11-29;** as built: [`docs/architecture/navigation/10-workspace-navigation.md`](docs/architecture/navigation/10-workspace-navigation.md)**).**
-The sidebar is Projects plus five collapsible workspaces (Release Validation, Implementation, Automation,
-Knowledge, Administration); only the active one is open. `static/workspace-nav.js` owns the section model,
+Above 820px the shell is an icon rail of workspaces plus a hideable pane for the open one
+(`static/workspace-rail.js`); the workspaces are Release Validation, Implementation, Automation,
+Knowledge, Administration, besides Projects/Dashboard; below that the old drawer with collapsible groups. `static/workspace-nav.js` owns the section model,
 the release scope (`/app/release-validation/<release>/<page>`, e.g. `/26D/automation/coverage`), the shared
 breadcrumb and the "Back to <parent>" link; `portal.js` still writes every address. Client accounts (demo1/demo2) get the same groups trimmed to their pages, always open, no release scope.
 Every older address keeps

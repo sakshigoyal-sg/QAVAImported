@@ -802,7 +802,7 @@ function _applyScopedNavLabels() {
     'test-mgmt': 'Test Management',
     'run-history': 'Run History',
     'automation': 'Automation',
-    'impact': 'Release Intelligence',
+    'impact': 'Release Analysis',
     'config': 'Configuration Review',
     'platform-kg': 'Process Map',
     'testgen': 'Generate Tests',
@@ -9647,7 +9647,7 @@ function _automationRenderImpacted() {
   if (!rows.length) {
     // The pointer is a real link when this account can open that page.
     const where = _pageReachable('impact')
-      ? '<a href="#" onclick="navigateTo(\'impact\');return false">Oracle Release Analysis (release assurance)</a>'
+      ? '<a href="#" onclick="navigateTo(\'impact\');return false">Release Analysis (release assurance)</a>'
       : 'the release assurance view';
     el.innerHTML = `<tr><td colspan="8" style="color:var(--ib-text-2);padding:14px">No impacted tests are listed here. Release-impacted tests for a project are on ${where}.</td></tr>`;
     return;

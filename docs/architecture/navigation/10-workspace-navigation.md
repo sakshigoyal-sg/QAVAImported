@@ -6,6 +6,21 @@ no server route, schema or permission changed. Code: `static/workspace-nav.js` (
 scope, breadcrumb, landing pages), hooks in `static/portal.js` (`_buildAppPath`, `_routeFromPath`,
 `_applyRoute`, `_doNavigate`), markup in `static/index.html`, styles in `static/style.css`.
 
+## Shell: icon rail + pane (2026-11-29, `static/workspace-rail.js`)
+
+Above 820px the navigation has two levels. A 64px **rail** of icons, one per workspace (Dashboard, Release
+Validation, Implementation, Automation, Knowledge, Administration; only those the account has), is always
+there. Beside it a 236px **pane** lists the open workspace's pages and sub-menus under its name, with a hide
+control; hiding it leaves the rail and gives the page the width (remembered in `localStorage`, key
+`qava.navPane`; focus moves to the control that brings it back). A rail icon opens the workspace's landing
+page, or the release that is already open, or the account's first page in it. Names show as tooltips and
+accessible names. Sub-menus: the Dashboard pane lists the project's own views (Health Dashboard, Overview,
+Test Management, Run History, Integrations; the page's tab strip steps aside while the pane is shown);
+an open release's pages collapse under the release entry (the page on screen always stays listed).
+Automation opens Automation Studio full width, which brings its own rail, breadcrumb and Back control (doc 08).
+Below 820px the previous drawer with collapsible groups is used. The sidebar is still the one source of labels
+("Release Analysis" everywhere; it was "Oracle Release Analysis" / "Release Intelligence").
+
 ## Navigation tree
 
 | Section | Entries (page id) | Notes |

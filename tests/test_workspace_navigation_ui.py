@@ -58,10 +58,18 @@ def _crumbs(page):
                                      "els => els.map(e => e.textContent.replace('/', '').trim())")
 
 
-def _section(page, sid):
-    return page.evaluate("""s => { const el = document.querySelector(`.sidebar .nav-section[data-section="${s}"]`);
-      return { open: el.classList.contains('is-open'), active: el.classList.contains('is-active-section'),
-               expanded: el.querySelector('.nav-section-toggle').getAttribute('aria-expanded') }; }""", sid)
+def _rail(page):
+    """The workspace the rail marks as current, the icons shown, and the pane's title."""
+    return page.evaluate("""() => ({
+      active: (document.querySelector('.qv-rail-btn[aria-current]') || {dataset: {}}).dataset.section,
+      shown: Array.from(document.querySelectorAll('.qv-rail-btn[data-section]')).filter(b => b.offsetParent !== null).map(b => b.dataset.section),
+      title: document.getElementById('qv-pane-title').textContent })""")
+
+
+def _pane_items(page):
+    """Pages listed in the pane right now (the open workspace's entries, nothing from other workspaces)."""
+    return page.evaluate("""() => Array.from(document.querySelectorAll('.sidebar .nav-item'))
+      .filter(e => e.offsetParent !== null).map(e => e.dataset.page || e.dataset.studioArea || e.id || e.textContent.trim())""")
 
 
 def _current_nav(page):
@@ -86,8 +94,10 @@ def _journeys(base, token):
         # ── Journey 1: a release, its Automation, one run, and back ──────────
         page.goto(base + "/app/release-validation")
         page.wait_for_selector(".qv-ws-release", timeout=20000)
-        assert _section(page, "release-validation") == {"open": True, "active": True, "expanded": "true"}
-        assert _section(page, "implementation") == {"open": False, "active": False, "expanded": "false"}
+        rail = _rail(page)
+        assert rail["active"] == "release-validation" and rail["title"] == "Release Validation", rail
+        assert rail["shown"] == ["projects", "release-validation", "implementation", "automation", "knowledge", "administration"], rail
+        assert _pane_items(page) == ["release-validation", "platform-intel", "taxonomy-coverage"], _pane_items(page)  # only this workspace
         assert not page.is_visible(".sidebar .nav-item[data-page='automation']")  # no release open yet
         assert _crumbs(page) == [], "a workspace landing has no trail of its own"
         _shot(page, "1-release-list")
@@ -111,7 +121,7 @@ def _journeys(base, token):
         assert _crumbs(page) == ["Release Validation", "26D", "Automation"]
         assert page.inner_text("#qv-parent-link") == "← Back to 26D"
         assert _current_nav(page) == ["Automation"]
-        assert _section(page, "release-validation")["active"]
+        assert _rail(page)["active"] == "release-validation"
         _shot(page, "2-release-automation")
 
         page.click("#automation-runs-tbody tr")
@@ -128,7 +138,7 @@ def _journeys(base, token):
         assert _path(page) == run_path
         assert _crumbs(page) == ["Release Validation", "26D", "Automation", "Execution Evidence"]
         assert page.inner_text("#ard-page-back-btn") == "← Back to Automation · 26D"
-        assert _section(page, "release-validation")["active"]
+        assert _rail(page)["active"] == "release-validation"
 
         page.click("#ard-page-back-btn")
         _wait_path(page, "/app/release-validation/26D/automation/coverage")
@@ -171,22 +181,20 @@ def _journeys(base, token):
         page.goto(base + "/app/release-validation/26D/knowledge-base")
         _wait_path(page, "/app/release-validation/26D")
 
-        # Automation Studio from the sidebar's Automation group (a collapsed section).
+        # The Automation workspace opens Automation Studio (full width, with its own rail and Back control).
         page.goto(base + "/app/implementation")
         page.wait_for_selector("#qv-implementation-landing .qv-ws-card", timeout=20000)
-        assert not page.is_visible(".sidebar .nav-subitem[data-studio-area='runs']")
-        page.click(".nav-section[data-section='automation'] .nav-section-toggle")
-        assert _section(page, "automation") == {"open": True, "active": False, "expanded": "true"}
-        assert _section(page, "implementation")["open"], "the active section stays open"
-        page.click(".sidebar .nav-subitem[data-studio-area='runs']")
-        _wait_path(page, "/app/automation-studio/runs")
-        page.wait_for_function("() => (document.getElementById('st-crumb') || {}).innerText === 'Execution Centre'", timeout=20000)
+        page.click(".qv-rail-btn[data-section='automation']")
+        page.wait_for_function("() => location.pathname.startsWith('/app/automation-studio')", timeout=20000)
+        assert page.evaluate("document.body.classList.contains('studio-fullwidth')")
+        assert not page.is_visible("#qv-rail"), "the Studio brings its own navigation"
 
         # ── Journey 3: Implementation -> FDD Generation / Configuration Studio -> back ──
         page.goto(base + "/app/implementation")
         page.wait_for_selector("#qv-implementation-landing .qv-ws-card", timeout=20000)
         page.wait_for_function("() => document.getElementById('qv-implementation-subtitle').innerText.includes('Project Alpha')", timeout=15000)
-        assert _section(page, "implementation") == {"open": True, "active": True, "expanded": "true"}
+        assert _rail(page)["active"] == "implementation"
+        assert _pane_items(page)[0] == "implementation" and "fdd" in _pane_items(page) and "impact" not in _pane_items(page)
         _shot(page, "4-implementation")
         page.click("#qv-implementation-landing .qv-ws-card:has-text('FDD Generation')")
         _wait_path(page, "/app/fdd")
@@ -208,43 +216,69 @@ def _journeys(base, token):
         page.click("#qv-page-crumbs-nav a:has-text('Implementation')")
         _wait_path(page, "/app/implementation")
 
-        # ── keyboard: a sidebar entry is reachable, visibly focused and opens with Enter ──
+        # ── keyboard: rail icons and pane entries are reachable, visibly focused, and open with Enter ──
         page.focus(".sidebar .nav-item[data-page='implementation']")
         page.keyboard.press("Tab")                                   # keyboard focus, so :focus-visible applies
         assert page.evaluate("() => document.activeElement.dataset.page") == "fdd"
         outline = page.evaluate("() => getComputedStyle(document.activeElement).outlineStyle")
         page.keyboard.press("Enter")
         _wait_path(page, "/app/fdd")
-        assert page.get_attribute(".sidebar .nav-item[data-page='fdd']", "tabindex") == "0"
-        page.focus(".nav-section[data-section='knowledge'] .nav-section-toggle")
+        page.focus(".qv-rail-btn[data-section='knowledge']")
+        assert page.evaluate("() => getComputedStyle(document.activeElement).outlineStyle") != "none"
         page.keyboard.press("Enter")
-        assert _section(page, "knowledge")["expanded"] == "true"
+        page.wait_for_function("() => location.pathname === '/app/copilot'", timeout=15000)
+        assert _rail(page)["active"] == "knowledge" and _rail(page)["title"] == "Knowledge"
 
-        # ── a scoped client account: one flat list of its allowed pages, nothing else ──
+        # ── the pane hides and shows; the rail stays; the page takes the width ──
+        width_open = page.evaluate("() => document.getElementById('main-content').getBoundingClientRect().left")
+        page.click("#qv-pane-hide")
+        assert page.evaluate("document.body.classList.contains('qv-pane-hidden')")
+        assert not page.is_visible(".sidebar") and page.is_visible("#qv-rail")
+        assert page.get_attribute("#qv-pane-toggle", "aria-expanded") == "false"
+        assert page.evaluate("document.activeElement.id") == "qv-pane-toggle", "focus moves to the control that brings it back"
+        assert page.evaluate("() => document.getElementById('main-content').getBoundingClientRect().left") < width_open
+        page.click(".qv-rail-btn[data-section='release-validation']")      # navigation still works with it hidden
+        _wait_path(page, "/app/release-validation/26D")                     # back into the release that is open
+        assert not page.is_visible(".sidebar")
+        page.reload()                                                       # the choice is remembered
+        page.wait_for_selector("#qv-rail", timeout=20000)
+        assert page.evaluate("document.body.classList.contains('qv-pane-hidden')")
+        page.keyboard.press("Tab")
+        page.focus("#qv-pane-toggle")
+        page.keyboard.press("Enter")
+        assert page.is_visible(".sidebar") and page.get_attribute("#qv-pane-toggle", "aria-expanded") == "true"
+
+        # ── a sub-menu collapses; the page on screen always stays listed ──
+        page.goto(base + "/app/release-validation/26D/feature-adoption")
+        page.wait_for_selector(".sidebar .nav-item[data-page='feature-adoption'].active", timeout=20000)
+        assert page.is_visible(".sidebar .nav-item[data-page='automation']")
+        page.click("#qv-nav-release .qv-group-toggle")
+        assert page.get_attribute("#qv-nav-release .qv-group-toggle", "aria-expanded") == "false"
+        assert not page.is_visible(".sidebar .nav-item[data-page='automation']")
+        assert page.is_visible(".sidebar .nav-item[data-page='feature-adoption']"), "the current page stays visible"
+        assert _path(page) == "/app/release-validation/26D/feature-adoption", "collapsing never navigates"
+        page.focus("#qv-nav-release .qv-group-toggle")
+        page.keyboard.press("Enter")
+        assert page.is_visible(".sidebar .nav-item[data-page='automation']")
+
+        # ── a scoped client account: the same rail and pane, trimmed to its pages ──
         page.evaluate("_applyFeatureScope({email: 'client@example.com', allowed_features: ['projects', 'impact', 'automation', 'fdd']})")
         page.wait_for_function("() => document.querySelector('.sidebar').classList.contains('nav-flat')", timeout=10000)
-        visible = page.evaluate("""() => Array.from(document.querySelectorAll('.sidebar .nav-item'))
-          .filter(e => e.offsetParent !== null).map(e => e.dataset.page || e.dataset.studioArea || e.id)""")
-        assert visible == ["projects", "impact", "automation", "fdd"], visible   # Dashboard, then its groups in sidebar order
-        # Groups are always-open labels, not controls: visible, only for groups the account has, out of the Tab order.
-        headers = page.evaluate("""() => Array.from(document.querySelectorAll('.nav-section-toggle'))
-          .filter(b => b.offsetParent !== null).map(b => [b.textContent.trim(), b.tabIndex])""")
-        assert headers == [["Release Validation", -1], ["Implementation", -1]], headers
-        page.click(".nav-section[data-section='implementation'] .nav-section-toggle", force=True)
-        assert page.is_visible(".sidebar .nav-item[data-page='fdd']")      # still open after a click on its label
-        # No entry is indented as if it had a parent the flat list does not show.
-        pads = page.evaluate("""() => Array.from(document.querySelectorAll('.sidebar .nav-item'))
-          .filter(e => e.offsetParent !== null).map(e => getComputedStyle(e).paddingLeft)""")
-        assert len(set(pads)) == 1, pads        # same indent everywhere in the groups
-        # The trail matches that sidebar: the page under its own sidebar name, never a hidden workspace.
-        page.click(".sidebar .nav-item[data-page='impact']")
+        assert _rail(page)["shown"] == ["projects", "release-validation", "implementation"], _rail(page)
+        page.click(".qv-rail-btn[data-section='release-validation']")
         _wait_path(page, "/app/impact")
+        assert _pane_items(page) == ["impact", "automation"], _pane_items(page)   # no release chip, no Releases list
+        assert _rail(page)["title"] == "Release Validation"
         crumb = page.inner_text("#qv-page-crumbs").replace("\n", " ")
         side = page.evaluate("""() => Array.from(document.querySelector(".sidebar .nav-item[data-page='impact']").childNodes)
           .filter(n => n.nodeType === 3).map(n => n.textContent).join(' ').replace(/\\s+/g, ' ').trim()""")
-        assert crumb.endswith(side), (crumb, side)
+        assert side == "Release Analysis", side
+        assert crumb.endswith(side), (crumb, side)                    # the trail uses the sidebar's own name
         assert "Release Validation" not in crumb and "Implementation" not in crumb, crumb
         assert not page.is_visible("#qv-parent-link")
+        page.click(".qv-rail-btn[data-section='implementation']")
+        _wait_path(page, "/app/fdd")
+        assert _pane_items(page) == ["fdd"], _pane_items(page)
         _shot(page, "6-scoped-account")
 
         assert not errors, errors
