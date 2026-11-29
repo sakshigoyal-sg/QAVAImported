@@ -561,6 +561,46 @@ body.studio-fullwidth .sidebar { display: none; }
 .nav-item.active { color: #fff; border-left-color: var(--ib-red); background: rgba(234,27,61,0.1); font-weight: 500; }
 .nav-item svg    { flex-shrink: 0; opacity: 0.7; }
 .nav-item.active svg { opacity: 1; }
+.nav-item:focus-visible { outline: 2px solid #fff; outline-offset: -3px; color: #fff; }
+
+/* ── Workspace sections (workspace-nav.js) ──────────────────────────────────
+   Two distinct states: the ACTIVE SECTION (white header, red marker on the
+   chevron, its group open) and the CURRENT PAGE (.nav-item.active: red left
+   border, tinted background). Other sections stay collapsed unless opened. */
+.nav-section { margin: 2px 0; }
+.nav-section-toggle {
+  align-items: center; background: transparent; border: 0; color: rgba(255,255,255,0.5);
+  cursor: pointer; display: flex; font: inherit; font-size: 11px; font-weight: 600; gap: 8px;
+  letter-spacing: 0.1em; padding: 12px 18px 6px; text-align: left; text-transform: uppercase; width: 100%;
+}
+.nav-section-toggle:hover { color: rgba(255,255,255,0.85); }
+.nav-section-toggle:focus-visible { outline: 2px solid #fff; outline-offset: -3px; }
+.nav-section-chevron { flex-shrink: 0; transition: transform .15s ease; }
+.nav-section.is-open .nav-section-chevron { transform: rotate(90deg); }
+.nav-section.is-active-section .nav-section-toggle { color: #fff; }
+.nav-section.is-active-section .nav-section-chevron { color: var(--ib-red); }
+.nav-section-items { display: none; }
+.nav-section.is-open .nav-section-items { display: block; }
+.nav-section-items .nav-item { padding-top: 9px; padding-bottom: 9px; }
+.nav-subgroup-label { color: rgba(255,255,255,0.35); font-size: 10px; letter-spacing: 0.1em; padding: 10px 18px 4px; text-transform: uppercase; }
+/* Release pages appear once a release is open; the page on screen always shows. */
+.nav-section[data-has-release="0"] .qv-needs-release:not(.active) { display: none; }
+.nav-section .qv-off-release:not(.active) { display: none; }
+.nav-release { gap: 8px; }
+.nav-release-tag { background: rgba(255,255,255,0.12); border-radius: 3px; font-size: 10px; letter-spacing: .06em; padding: 2px 6px; text-transform: uppercase; }
+.nav-release-name { color: #fff; font-weight: 600; }
+/* Release pages sit under the open release: indented (also while current), with a guide line down the group. */
+.sidebar .nav-section-items .nav-subitem { padding-left: 30px; font-size: 13px; }
+.sidebar .nav-section-items .nav-subitem::after { background: rgba(255,255,255,0.14); bottom: 0; content: ""; left: 16px; position: absolute; top: 0; width: 1px; }
+/* Client accounts (portal.js _reorderNavForScopedAccount): same groups, always open, labels not controls. */
+.sidebar.nav-flat .nav-section-toggle { cursor: default; pointer-events: none; }
+.sidebar.nav-flat .nav-section-chevron, .sidebar.nav-flat .nav-subgroup-label { display: none; }
+.sidebar.nav-flat .nav-section-items { display: block; }
+.sidebar.nav-flat .nav-section.is-active-section .nav-section-toggle { color: rgba(255,255,255,0.5); }
+.sidebar.nav-flat .nav-section-items .nav-subitem { padding-left: 12px; font-size: inherit; }
+.sidebar.nav-flat .nav-section-items .nav-subitem::after { display: none; }
+.sidebar.nav-flat .qv-needs-release:not(.nav-release) { display: flex; }
+.sidebar.nav-flat .nav-release:not(.active) { display: none; }
 
 /* ── Mode Switcher ──────────────────────────────────── */
 .mode-switcher {
@@ -1490,7 +1530,7 @@ textarea.field-input { border-radius: var(--radius); }
 ══════════════════════════════════════ */
 
 @media print {
-  .sidebar, .page-header, #ia-idle-state, #ia-progress-state,
+  .sidebar, .qv-rail, .qv-pane-head, .page-header, #ia-idle-state, #ia-progress-state,
   .download-row, .btn-primary, .btn-outline, .btn-ghost,
   #ia-stats-grid ~ .download-row { display: none !important; }
 
@@ -7679,8 +7719,31 @@ body.nav-open .ui-nav-toggle:focus-visible {
 /* Navigation Stage D: one breadcrumb for every portal page that sits under a
    sidebar page (analysis detail, execution evidence, review results ...).
    Rendered by portal.js::_renderPageCrumbs through QavaUI.renderBreadcrumb. */
-.qv-page-crumbs { padding: 18px 32px 0; }
+.qv-page-crumbs { padding: 18px 32px 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; }
 .qv-page-crumbs:empty { display: none; }
+/* The labelled route back to the logical parent (workspace-nav.js). */
+.qv-parent-link { color: var(--ib-charcoal); font-size: 13px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.qv-parent-link:hover { color: var(--ib-red); text-decoration: underline; }
+.qv-parent-link:focus-visible { border-radius: 2px; outline: 2px solid var(--ib-red); outline-offset: 2px; }
+.qv-page-crumbs.has-parent-link .qv-crumbs { border-left: 1px solid var(--border); padding-left: 18px; }
+.qv-scope-note { background: #fff8ec; border: 1px solid var(--border); border-radius: 4px; color: var(--ib-text-2); font-size: 12.5px; margin: 0 0 10px; padding: 6px 10px; }
+/* Workspace landing pages */
+.qv-ws-heading { color: var(--ib-charcoal); font-size: 15px; font-weight: 600; margin: 22px 0 10px; }
+.qv-ws-actions { display: flex; gap: 8px; margin: 4px 0 14px; }
+.qv-ws-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+.qv-ws-card {
+  background: #fff; border: 1px solid var(--border); border-radius: 6px; cursor: pointer; display: flex;
+  flex-direction: column; font: inherit; gap: 6px; padding: 16px; text-align: left;
+}
+.qv-ws-card:hover { border-color: var(--ib-red); }
+.qv-ws-card:focus-visible { outline: 2px solid var(--ib-red); outline-offset: 2px; }
+.qv-ws-card strong { color: var(--ib-charcoal); font-size: 15px; }
+.qv-ws-card span { color: var(--ib-text-2); font-size: 13px; line-height: 1.45; }
+.qv-ws-release strong { font-size: 18px; }
+.qv-ws-empty { color: var(--ib-text-2); font-size: 13px; }
+@media (max-width: 680px) { .qv-page-crumbs { padding: 14px 20px 10px; } .qv-page-crumbs.has-parent-link .qv-crumbs { border-left: 0; padding-left: 0; } }
+.qv-page-crumbs .qv-crumbs ol { flex-wrap: wrap; row-gap: 2px; }
+.qv-page-crumbs .qv-crumbs li { max-width: 100%; overflow: visible; text-overflow: clip; white-space: normal; }
 body.studio-fullwidth .qv-page-crumbs { display: none; }
 
 /* Account menu (sidebar): change password, log out of all devices, sign out. */
@@ -7806,3 +7869,115 @@ body.studio-fullwidth .qv-page-crumbs { display: none; }
 .fdd2-empty:hover { border-color: var(--ib-red); }
 .fdd2-new { font-style: normal; font-size: 10.5px; font-weight: 700; padding: 1px 7px; border-radius: 999px; background: #dcfce7; color: #166534; margin-left: 6px; text-transform: uppercase; letter-spacing: .04em; }
 .fdd2-top-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; font-size: 13px; color: var(--ib-text-2); }
+
+/* ── Two-level navigation: icon rail + hideable pane (workspace-rail.js) ───────────────────
+   Desktop only. Below 820px the existing drawer is used unchanged (rail and pane header hidden). */
+.qv-rail, .qv-pane-head, .qv-pane-projects { display: none; }
+.nav-subitem.is-collapsed:not(.active) { display: none; }
+.qv-group-toggle { align-items: center; border-radius: 4px; color: rgba(255,255,255,0.6); cursor: pointer; display: inline-flex; flex-shrink: 0; height: 22px; justify-content: center; margin-left: auto; width: 22px; }
+.qv-group-toggle:hover { background: rgba(255,255,255,0.12); color: #fff; }
+.qv-group-toggle:focus-visible { outline: 2px solid #fff; outline-offset: 1px; }
+.qv-group-toggle svg { transition: transform .15s ease; }
+.qv-group-toggle[aria-expanded="false"] svg { transform: rotate(-90deg); }
+@media (min-width: 821px) {
+  :root { --qv-rail-w: 76px; --qv-pane-w: 236px; --sidebar-w: calc(var(--qv-rail-w) + var(--qv-pane-w)); }
+  body.qv-pane-hidden { --sidebar-w: var(--qv-rail-w); }
+  body.studio-fullwidth { --sidebar-w: 0px !important; }
+  body.studio-fullwidth .qv-rail { display: none; }
+
+  .qv-rail {
+    background: #25252d; bottom: 0; display: flex; flex-direction: column; left: 0; position: fixed;
+    top: 0; width: var(--qv-rail-w); z-index: 101;
+  }
+  .qv-rail-logo { align-items: center; display: flex; height: 68px; justify-content: center; }
+  .qv-rail-logo img { height: 32px; object-fit: cover; object-position: left center; width: 32px; }
+  /* One hide control: in the pane's header. The rail offers "show menu" only while the pane is hidden. */
+  .qv-rail-pane { display: none; padding-top: 8px; }
+  body.qv-pane-hidden .qv-rail-pane { display: block; }
+  .qv-rail-main { display: flex; flex: 1; flex-direction: column; gap: 6px; padding: 8px 0; }
+  .qv-rail-foot { display: flex; flex-direction: column; gap: 6px; padding: 8px 0 14px; }
+  .qv-rail-btn {
+    align-items: center; background: transparent; border: 0; border-radius: 10px; color: rgba(255,255,255,0.62);
+    cursor: pointer; display: flex; flex-direction: column; gap: 3px; height: 54px; justify-content: center; margin: 0 8px; position: relative; width: 60px;
+  }
+  .qv-rail-label { font-size: 10.5px; font-weight: 500; letter-spacing: .01em; line-height: 1.1; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .qv-rail-user .qv-rail-label { display: none; }
+  .qv-rail-btn.is-active .qv-rail-label { font-weight: 600; }
+  .qv-rail-btn:hover { background: rgba(255,255,255,0.08); color: #fff; }
+  .qv-rail-btn:focus-visible { outline: 2px solid #fff; outline-offset: 1px; }
+  .qv-rail-btn.is-active { background: rgba(255,255,255,0.12); color: #fff; }
+  .qv-rail-btn.is-active::before { background: var(--ib-red); border-radius: 0 3px 3px 0; bottom: 12px; content: ""; left: -8px; position: absolute; top: 10px; width: 3px; }
+  .qv-rail-ico { display: inline-flex; }
+  .qv-rail-user span:first-child { align-items: center; background: var(--ib-red); border-radius: 50%; color: #fff; display: inline-flex; font-size: 13px; font-weight: 600; height: 30px; justify-content: center; width: 30px; }
+  .qv-rail-tip {
+    background: #111; border-radius: 4px; color: #fff; font-size: 12px; left: calc(100% + 8px); opacity: 0; padding: 5px 9px;
+    pointer-events: none; position: absolute; top: 50%; transform: translateY(-50%); transition: opacity .12s ease;
+    white-space: nowrap; z-index: 300;
+  }
+  .qv-rail-btn:hover .qv-rail-tip, .qv-rail-btn:focus-visible .qv-rail-tip { opacity: 1; }
+
+  .sidebar { left: var(--qv-rail-w); width: var(--qv-pane-w); box-shadow: none; border-left: 1px solid rgba(255,255,255,0.06); }
+  body.qv-pane-hidden .sidebar { display: none; }
+  .sidebar .sidebar-logo, .sidebar .mode-switcher, .sidebar .sidebar-divider, .sidebar .sidebar-user, .sidebar .sidebar-footer { display: none; }
+  .sidebar > .nav-item[data-page="projects"] { display: none; }
+  .sidebar .nav-section { margin: 0; }
+  .sidebar .nav-section:not(.is-active-section) { display: none; }
+  .sidebar .nav-section-toggle { display: none; }
+  .sidebar .nav-section-items { display: block; padding-top: 4px; }
+  .qv-pane-head { align-items: center; display: flex; flex-wrap: wrap; gap: 4px 8px; height: auto; padding: 0 10px 0 18px; min-height: 68px; }
+  .qv-pane-title { color: #fff; flex: 1; font-size: 15px; font-weight: 600; margin: 0; }
+  .qv-pane-hide { align-items: center; background: transparent; border: 0; border-radius: 6px; color: rgba(255,255,255,0.6); cursor: pointer; display: inline-flex; height: 32px; justify-content: center; width: 32px; }
+  .qv-pane-hide:hover { background: rgba(255,255,255,0.1); color: #fff; }
+  .qv-pane-hide:focus-visible { outline: 2px solid #fff; outline-offset: 1px; }
+  .qv-pane-project { color: rgba(255,255,255,0.5); flex-basis: 100%; font-size: 12px; margin-top: -10px; padding-bottom: 8px; }
+  .qv-pane-projects { padding: 0 0 6px; }
+  .qv-pane-head, .qv-pane-projects:not(.hidden) { display: flex; }
+  .qv-pane-projects { flex-direction: column; }
+  .qv-pane-projects.hidden { display: none; }
+  .qv-pane-head { }
+  .qv-pane-project.hidden { display: none; }
+  .qv-view { cursor: pointer; }
+  .qv-pane-projects .nav-subitem { padding-left: 12px; font-size: inherit; }
+  .qv-pane-projects .nav-subitem::after { display: none; }
+  .qv-pane-head { background: var(--ib-charcoal); position: sticky; top: 0; z-index: 2; }
+  .sidebar .nav-release-tag { display: none; }
+  .sidebar .nav-release .nav-release-name { font-size: 13px; line-height: 1.3; }
+  /* The project's views live in the pane now; the page keeps them only while the pane is hidden. */
+  body:not(.qv-pane-hidden) #pd-tabbar { display: none; }
+  /* One place for a page's views: the pane. Every page's own tab strip steps aside while the pane is open and
+     comes back when the pane is hidden (then it is the only way to switch views). */
+  body:not(.qv-pane-hidden) #rx-tabs,
+  body:not(.qv-pane-hidden) #cs-tabs,
+  body:not(.qv-pane-hidden) #kg-type-tabs,
+  body:not(.qv-pane-hidden) #qv-auto-tabs,
+  body:not(.qv-pane-hidden) .fdd-tabs:not(#est-phase-tabs),
+  body:not(.qv-pane-hidden) .iad-tabs { display: none; }
+}
+.sidebar .qv-section-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.sidebar .qv-count { font-size: 11px; opacity: .65; font-variant-numeric: tabular-nums; }
+
+/* Sections of the open page, listed under its entry (workspace-sections.js). */
+.sidebar .qv-sections { border-left: 1px solid rgba(255,255,255,0.14); margin: 0 0 6px 26px; }
+.sidebar .nav-subitem.has-sections + .qv-sections { margin-left: 44px; }
+.sidebar .qv-sections .nav-item { font-size: 13px; margin-left: 6px; padding-left: 12px; width: calc(100% - 16px); }
+.sidebar .qv-sections .nav-item::after { display: none; }
+/* The page keeps its place as the parent; the section is the current location. */
+.sidebar .nav-item.active.has-sections { background: transparent; font-weight: 600; }
+.sidebar .nav-item.active.has-sections::before { display: none; }
+
+
+/* Every dropdown: the arrow sits 14px inside the edge, never against it, and the text never runs under it.
+   :where() keeps this at zero specificity, so a control with its own arrow (above) keeps it. */
+:where(select:not([multiple]):not([size])) {
+  -webkit-appearance: none; appearance: none;
+  padding-right: 38px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23676775' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  background-size: 14px;
+  text-overflow: ellipsis;
+}
+.product-context-control select {
+  background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23676775' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") no-repeat right 4px center / 12px;
+  padding-right: 24px;
+}

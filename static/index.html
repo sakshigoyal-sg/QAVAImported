@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="/style.css?v=20261123f" />
+<link rel="stylesheet" href="/style.css?v=20261129nav17" />
 <link rel="stylesheet" href="/studio.css?v=20261115lab1" />
 <!-- Flow Builder canvas engine (React + @xyflow/react, self-hosted — see
      static/vendor/flow-canvas/README.md). Scoped to the Automation Studio
@@ -40,152 +40,183 @@
 
   <div class="sidebar-divider"></div>
 
-  <div class="sidebar-section-label">OVERVIEW</div>
+  <!-- Workspace navigation (2026-11-29, docs/architecture/navigation/10-workspace-navigation.md):
+       top-level entries only; a workspace's pages show while it is active (or opened by hand).
+       Every entry keeps its data-page: feature scope, the command palette and routing read it.
+       Hidden and retired entries stay commented out inside the group they belong to. -->
   <a class="nav-item" onclick="navigateTo('projects'); pdInit();" data-page="projects">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 7v13h18V7"/><path d="M3 7l2-4h14l2 4"/><path d="M9 11h6"/></svg>
     Projects
   </a>
 
-  <div class="sidebar-divider"></div>
-  <div class="sidebar-section-label">RELEASE INTELLIGENCE</div>
-  <a class="nav-item" onclick="navigateTo('impact')" data-page="impact">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-    Oracle Release Analysis
-  </a>
-  <a class="nav-item" onclick="navigateTo('release-explorer'); rxInit();" data-page="release-explorer">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/><path d="M8 11h6M11 8v6"/></svg>
-    Release Explorer
-  </a>
-  <a class="nav-item" onclick="navigateTo('feature-adoption'); faInit();" data-page="feature-adoption">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/><path d="M4 7V5a1 1 0 011-1h3"/></svg>
-    Feature Adoption
-  </a>
-  <a class="nav-item" onclick="navigateTo('config-review'); crvInit();" data-page="config-review" data-crv-off>
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="7" height="16" rx="1"/><rect x="14" y="4" width="7" height="16" rx="1"/><path d="M10 9h4M10 15h4"/></svg>
-    Configuration Review
-  </a>
-  <a class="nav-item" onclick="navigateTo('fdd')" data-page="fdd">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
-    FDD Generator
-  </a>
-  <a class="nav-item" onclick="navigateTo('automation'); automationInit();" data-page="automation">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
-    Release coverage and comparison
-  </a>
-  <a class="nav-item" onclick="navigateTo('platform-intel'); platformIntelInit();" data-page="platform-intel">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-    Release Command Centre
-  </a>
-  <a class="nav-item" onclick="navigateTo('taxonomy-coverage'); platformTaxonomyCoverageInit();" data-page="taxonomy-coverage">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3v18h18"/><path d="M18.7 8l-5.1 5.2-2.8-2.7L7 14.3"/></svg>
-    Business Process Coverage
-  </a>
-
-  <div class="sidebar-divider"></div>
-  <div class="sidebar-section-label">AUTOMATION</div>
-  <a class="nav-item" onclick="navigateTo('automation-studio'); stInit();" data-page="automation-studio">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><path d="M10 6.5h4a2 2 0 012 2V14"/><circle cx="17.5" cy="6.5" r="2.5"/></svg>
-    Automation Studio
-  </a>
-
-  <div class="sidebar-divider"></div>
-  <div class="sidebar-section-label">DESIGN &amp; BUILD</div>
-  <a class="nav-item" onclick="navigateTo('config-studio'); csInit();" data-page="config-studio">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>
-    Configuration Studio
-  </a>
-  <a class="nav-item active" onclick="navigateTo('testgen')" data-page="testgen">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg>
-    Generate Test Cases
-  </a>
-  <a class="nav-item" onclick="navigateTo('test-chat'); testChatInit();" data-page="test-chat">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h1M12 9h4M8 13h6"/></svg>
-    Test Chat
-  </a>
-  <!-- HIDDEN by Shailesh (2026-10-06) — this is the single-workbook upload
-       cross-check, confusingly also named "Configuration Review" next to
-       config-review's BU-vs-reference comparison above. Still reachable
-       (navigateTo('config') from Release Intelligence's "Upload a new
-       workbook" option), just no longer its own sidebar entry.
-  <a class="nav-item" onclick="navigateTo('config')" data-page="config">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
-    Config Workbook Review
-  </a>
-  -->
-  <a class="nav-item" onclick="navigateTo('video')" data-page="video">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
-    Vision Plus
-  </a>
-  <!-- HIDDEN by Shailesh — Next Gen Analysis needs to be refined before re-enabling
-  <a class="nav-item" onclick="navigateTo('nextgen')" data-page="nextgen">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-    Next Gen Analysis
-  </a>
-  -->
-  <a class="nav-item" onclick="navigateTo('est'); estInit();" data-page="est">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/><line x1="7" y1="8" x2="7" y2="13"/><line x1="12" y1="6" x2="12" y2="13"/><line x1="17" y1="10" x2="17" y2="13"/></svg>
-    Test Estimation
-  </a>
-  <a class="nav-item" onclick="navigateTo('automation-pricing'); apInit();" data-page="automation-pricing">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="10" y2="10"/><line x1="12" y1="10" x2="14" y2="10"/><line x1="16" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="10" y2="14"/><line x1="12" y1="14" x2="14" y2="14"/><line x1="16" y1="14" x2="16" y2="14"/><line x1="8" y1="18" x2="10" y2="18"/><line x1="12" y1="18" x2="14" y2="18"/><line x1="16" y1="18" x2="16" y2="18"/></svg>
-    Automation Pricing
-  </a>
-  <!-- RETIRED from the sidebar (2026-11-04, Automation Studio decision D9): the
-       Automation Studio's Flow Builder supersedes it. Since navigation Stage C
-       (2026-11-12) navigateTo('flow-builder') and /app/flow-builder land on the
-       Studio's Test Discovery > Scenario library; the legacy page opens only
-       through legacyFlowBuilderOpen() (the labelled fallback link there).
-  <a class="nav-item" onclick="navigateTo('flow-builder'); fbInit();" data-page="flow-builder">
-    Flow Builder
-  </a>
-  -->
-
-  <div class="sidebar-divider"></div>
-  <div class="sidebar-section-label">KNOWLEDGE &amp; INSIGHT</div>
-  <a class="nav-item" onclick="navigateTo('copilot'); copilotInit();" data-page="copilot">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><line x1="9" y1="10" x2="15" y2="10"/><line x1="12" y1="7" x2="12" y2="13"/></svg>
-    Implementation Copilot
-  </a>
-  <a class="nav-item" onclick="navigateTo('copilot-admin'); copilotAdminInit();" data-page="copilot-admin">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/></svg>
-    Copilot Admin
-  </a>
-  <a class="nav-item" onclick="navigateTo('kb')" data-page="kb">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-    Knowledge Base
-  </a>
-  <a class="nav-item" onclick="navigateTo('platform-kg'); platformKgInit();" data-page="platform-kg">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M12 7v4M8.5 17l3.5-6M15.5 17l-3.5-6"/></svg>
-    Knowledge Graph
-  </a>
-
-  <div class="sidebar-divider"></div>
-  <div class="sidebar-section-label">PLATFORM</div>
-  <a class="nav-item" data-requires-privileged onclick="navigateTo('platform-settings'); platformSettingsInit();" data-page="platform-settings">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 11-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06A1.65 1.65 0 005 15a1.65 1.65 0 00-1.51-1H3a2 2 0 110-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06A1.65 1.65 0 009 4.6a1.65 1.65 0 001-1.51V3a2 2 0 114 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 110 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
-    Settings: Platform Keys
-  </a>
-  <a class="nav-item" onclick="navigateTo('fusion-setup'); fcInit();" data-page="fusion-setup">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 13a5 5 0 007.5.5l3-3a5 5 0 00-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 00-7.5-.5l-3 3a5 5 0 007 7l1.7-1.7"/></svg>
-    Setup: Fusion connections
-  </a>
-  <a class="nav-item" onclick="navigateTo('platform-dash'); platformDashInit();" data-page="platform-dash">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
-    Platform Dashboard
-  </a>
-  <a class="nav-item" onclick="navigateTo('platform-review'); platformReviewInit();" data-page="platform-review">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
-    SME Review Queue
-    <span class="review-nav-badge hidden" id="sidebar-review-badge">0</span>
-  </a>
-  <a class="nav-item" onclick="navigateTo('platform-mesh'); platformMeshInit();" data-page="platform-mesh">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
-    Agent Mesh
-  </a>
-  <a class="nav-item" onclick="navigateTo('history')" data-page="history">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-    Job History
-  </a>
+  <div class="nav-section" data-section="release-validation">
+    <button type="button" class="nav-section-toggle" aria-expanded="false" aria-controls="nav-group-release-validation" onclick="qvToggleSection('release-validation')"><svg class="nav-section-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg><span>Release Validation</span></button>
+    <div class="nav-section-items" id="nav-group-release-validation" role="group" aria-label="Release Validation">
+      <a class="nav-item" onclick="navigateTo('release-validation'); qvReleaseValidationInit();" data-page="release-validation">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="1"/><path d="M3.5 10h17"/><path d="M8 3v4M16 3v4"/><path d="m9.5 15 2 2 3.5-3.5"/></svg>
+        Releases
+      </a>
+      <!-- The open release (workspace-nav.js): its home, then the pages that work inside it. -->
+      <a class="nav-item nav-release qv-needs-release" id="qv-nav-release" onclick="qvOpenRelease(qvRelease())" aria-label="Release home">
+        <span class="nav-release-tag">Release</span><span class="nav-release-name"></span>
+      </a>
+      <a class="nav-item nav-subitem qv-needs-release" onclick="navigateTo('impact')" data-page="impact">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        Release Analysis
+      </a>
+      <a class="nav-item nav-subitem qv-needs-release" onclick="navigateTo('feature-adoption'); faInit();" data-page="feature-adoption">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/><path d="M4 7V5a1 1 0 011-1h3"/></svg>
+        Feature Adoption
+      </a>
+      <a class="nav-item nav-subitem qv-needs-release" onclick="navigateTo('release-explorer'); rxInit();" data-page="release-explorer">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/><path d="M8 11h6M11 8v6"/></svg>
+        Release Explorer
+      </a>
+      <a class="nav-item nav-subitem qv-needs-release" onclick="navigateTo('automation'); automationInit();" data-page="automation">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+        Automation
+      </a>
+      <div class="nav-subgroup-label">Across releases</div>
+      <a class="nav-item" onclick="navigateTo('platform-intel'); platformIntelInit();" data-page="platform-intel">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        Release Command Centre
+      </a>
+      <a class="nav-item" onclick="navigateTo('taxonomy-coverage'); platformTaxonomyCoverageInit();" data-page="taxonomy-coverage">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3v18h18"/><path d="M18.7 8l-5.1 5.2-2.8-2.7L7 14.3"/></svg>
+        Business Process Coverage
+      </a>
+    </div>
+  </div>
+  <div class="nav-section" data-section="implementation">
+    <button type="button" class="nav-section-toggle" aria-expanded="false" aria-controls="nav-group-implementation" onclick="qvToggleSection('implementation')"><svg class="nav-section-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg><span>Implementation</span></button>
+    <div class="nav-section-items" id="nav-group-implementation" role="group" aria-label="Implementation">
+      <a class="nav-item" onclick="navigateTo('implementation'); qvImplementationInit();" data-page="implementation">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13h8V3H3zM13 21h8v-8h-8zM13 3v6h8V3zM3 21h8v-4H3z"/></svg>
+        Overview
+      </a>
+      <a class="nav-item" onclick="navigateTo('fdd')" data-page="fdd">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+        FDD Generation
+      </a>
+      <a class="nav-item" onclick="navigateTo('config-studio'); csInit();" data-page="config-studio">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>
+        Configuration Studio
+      </a>
+      <a class="nav-item" onclick="navigateTo('config-review'); crvInit();" data-page="config-review" data-crv-off>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="7" height="16" rx="1"/><rect x="14" y="4" width="7" height="16" rx="1"/><path d="M10 9h4M10 15h4"/></svg>
+        Configuration Review
+      </a>
+      <a class="nav-item active" onclick="navigateTo('testgen')" data-page="testgen">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg>
+        Generate Test Cases
+      </a>
+      <a class="nav-item" onclick="navigateTo('test-chat'); testChatInit();" data-page="test-chat">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h1M12 9h4M8 13h6"/></svg>
+        Test Chat
+      </a>
+      <a class="nav-item" onclick="navigateTo('video')" data-page="video">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+        Vision Plus
+      </a>
+      <!-- HIDDEN by Shailesh (2026-10-06) — this is the single-workbook upload
+           cross-check, confusingly also named "Configuration Review" next to
+           config-review's BU-vs-reference comparison above. Still reachable
+           (navigateTo('config') from Release Intelligence's "Upload a new
+           workbook" option), just no longer its own sidebar entry.
+      <a class="nav-item" onclick="navigateTo('config')" data-page="config">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+        Config Workbook Review
+      </a>
+      -->
+      <!-- HIDDEN by Shailesh — Next Gen Analysis needs to be refined before re-enabling
+      <a class="nav-item" onclick="navigateTo('nextgen')" data-page="nextgen">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        Next Gen Analysis
+      </a>
+      -->
+      <a class="nav-item" onclick="navigateTo('est'); estInit();" data-page="est">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/><line x1="7" y1="8" x2="7" y2="13"/><line x1="12" y1="6" x2="12" y2="13"/><line x1="17" y1="10" x2="17" y2="13"/></svg>
+        Test Estimation
+      </a>
+      <a class="nav-item" onclick="navigateTo('automation-pricing'); apInit();" data-page="automation-pricing">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="10" y2="10"/><line x1="12" y1="10" x2="14" y2="10"/><line x1="16" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="10" y2="14"/><line x1="12" y1="14" x2="14" y2="14"/><line x1="16" y1="14" x2="16" y2="14"/><line x1="8" y1="18" x2="10" y2="18"/><line x1="12" y1="18" x2="14" y2="18"/><line x1="16" y1="18" x2="16" y2="18"/></svg>
+        Automation Pricing
+      </a>
+    </div>
+  </div>
+  <div class="nav-section" data-section="automation">
+    <button type="button" class="nav-section-toggle" aria-expanded="false" aria-controls="nav-group-automation" onclick="qvToggleSection('automation')"><svg class="nav-section-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg><span>Automation</span></button>
+    <div class="nav-section-items" id="nav-group-automation" role="group" aria-label="Automation">
+      <a class="nav-item" onclick="navigateTo('automation-studio'); stInit();" data-page="automation-studio">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><path d="M10 6.5h4a2 2 0 012 2V14"/><circle cx="17.5" cy="6.5" r="2.5"/></svg>
+        Automation Studio
+      </a>
+      <a class="nav-item nav-subitem" data-studio-link data-studio-area="tests" onclick="qvOpenStudioArea('tests')">Test Repository</a>
+      <a class="nav-item nav-subitem" data-studio-link data-studio-area="suites" onclick="qvOpenStudioArea('suites')">Test Suites</a>
+      <a class="nav-item nav-subitem" data-studio-link data-studio-area="runs" onclick="qvOpenStudioArea('runs')">Execution Centre</a>
+      <a class="nav-item nav-subitem" data-studio-link data-studio-area="reports" onclick="qvOpenStudioArea('reports')">Reports &amp; Analytics</a>
+      <!-- RETIRED from the sidebar (2026-11-04, Automation Studio decision D9): the
+           Automation Studio's Flow Builder supersedes it. Since navigation Stage C
+           (2026-11-12) navigateTo('flow-builder') and /app/flow-builder land on the
+           Studio's Test Discovery > Scenario library; the legacy page opens only
+           through legacyFlowBuilderOpen() (the labelled fallback link there).
+      <a class="nav-item" onclick="navigateTo('flow-builder'); fbInit();" data-page="flow-builder">
+        Flow Builder
+      </a>
+      -->
+    </div>
+  </div>
+  <div class="nav-section" data-section="knowledge">
+    <button type="button" class="nav-section-toggle" aria-expanded="false" aria-controls="nav-group-knowledge" onclick="qvToggleSection('knowledge')"><svg class="nav-section-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg><span>Knowledge</span></button>
+    <div class="nav-section-items" id="nav-group-knowledge" role="group" aria-label="Knowledge">
+      <a class="nav-item" onclick="navigateTo('copilot'); copilotInit();" data-page="copilot">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><line x1="9" y1="10" x2="15" y2="10"/><line x1="12" y1="7" x2="12" y2="13"/></svg>
+        Implementation Copilot
+      </a>
+      <a class="nav-item" onclick="navigateTo('copilot-admin'); copilotAdminInit();" data-page="copilot-admin">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/></svg>
+        Copilot Admin
+      </a>
+      <a class="nav-item" onclick="navigateTo('kb')" data-page="kb">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        Knowledge Base
+      </a>
+      <a class="nav-item" onclick="navigateTo('platform-kg'); platformKgInit();" data-page="platform-kg">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M12 7v4M8.5 17l3.5-6M15.5 17l-3.5-6"/></svg>
+        Knowledge Graph
+      </a>
+    </div>
+  </div>
+  <div class="nav-section" data-section="administration">
+    <button type="button" class="nav-section-toggle" aria-expanded="false" aria-controls="nav-group-administration" onclick="qvToggleSection('administration')"><svg class="nav-section-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg><span>Administration</span></button>
+    <div class="nav-section-items" id="nav-group-administration" role="group" aria-label="Administration">
+      <a class="nav-item" data-requires-privileged onclick="navigateTo('platform-settings'); platformSettingsInit();" data-page="platform-settings">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 11-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06A1.65 1.65 0 005 15a1.65 1.65 0 00-1.51-1H3a2 2 0 110-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06A1.65 1.65 0 009 4.6a1.65 1.65 0 001-1.51V3a2 2 0 114 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 110 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+        Settings: Platform Keys
+      </a>
+      <a class="nav-item" onclick="navigateTo('fusion-setup'); fcInit();" data-page="fusion-setup">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 13a5 5 0 007.5.5l3-3a5 5 0 00-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 00-7.5-.5l-3 3a5 5 0 007 7l1.7-1.7"/></svg>
+        Setup: Fusion connections
+      </a>
+      <a class="nav-item" onclick="navigateTo('platform-dash'); platformDashInit();" data-page="platform-dash">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        Platform Dashboard
+      </a>
+      <a class="nav-item" onclick="navigateTo('platform-review'); platformReviewInit();" data-page="platform-review">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+        SME Review Queue
+        <span class="review-nav-badge hidden" id="sidebar-review-badge">0</span>
+      </a>
+      <a class="nav-item" onclick="navigateTo('platform-mesh'); platformMeshInit();" data-page="platform-mesh">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
+        Agent Mesh
+      </a>
+      <a class="nav-item" onclick="navigateTo('history')" data-page="history">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        Job History
+      </a>
+    </div>
+  </div>
 
   <!-- User info + sign out -->
   <div class="sidebar-user hidden" id="sidebar-user">
@@ -334,6 +365,22 @@
   <!-- Breadcrumb for pages that sit under a sidebar page (navigation Stage D):
        filled by portal.js::_renderPageCrumbs via QavaUI.renderBreadcrumb. -->
   <div id="qv-page-crumbs" class="qv-page-crumbs"></div>
+
+  <!-- ─────────────── WORKSPACE LANDING PAGES (workspace-nav.js) ─────────────── -->
+  <div id="page-release-validation" class="page hidden qv-ws-page">
+    <div class="page-header"><div>
+      <h1 class="page-title" id="qv-release-title">Release Validation</h1>
+      <p class="page-subtitle" id="qv-release-subtitle"></p>
+    </div></div>
+    <div id="qv-release-landing"></div>
+  </div>
+  <div id="page-implementation" class="page hidden qv-ws-page">
+    <div class="page-header"><div>
+      <h1 class="page-title">Implementation</h1>
+      <p class="page-subtitle" id="qv-implementation-subtitle"></p>
+    </div></div>
+    <div id="qv-implementation-landing"></div>
+  </div>
 
   <!-- ─────────────── PAGE: TEST GENERATOR ─────────────── -->
   <div id="page-testgen" class="page active">
@@ -743,12 +790,11 @@
 
     <div class="page-header">
       <div>
-        <h1 class="page-title">Oracle Release Analysis</h1>
+        <h1 class="page-title">Release Analysis</h1>
         <p class="page-subtitle">See what changed in an Oracle release and exactly how it affects your implementation.</p>
       </div>
       <div style="display:flex;gap:10px;align-items:center">
         <button class="btn-outline" onclick="whatsNewOpenLatest()">&#10024; What's New</button>
-        <button class="btn-outline" onclick="releaseDiffToggle()" id="release-diff-toggle-btn">&#8646; Release Diff</button>
         <div class="header-badge impact-badge" id="ia-risk-badge" style="display:none"></div>
       </div>
     </div>
@@ -761,33 +807,6 @@
     <div id="ia-release-assurance-card" class="card hidden">
       <div id="ia-release-assurance-body"><div style="color:var(--ib-text-2);font-size:13px">Loading…</div></div>
     </div>
-
-    <!-- Release-over-Release Diff panel (collapsible) -->
-    <div id="release-diff-panel" class="kb-import-panel hidden">
-      <div style="padding:16px 20px">
-        <div style="display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;margin-bottom:14px">
-          <div class="field-group" style="margin:0">
-            <label class="field-label">From Release</label>
-            <select id="rd-from" class="field-input">
-              <option value="26A">26A</option>
-              <option value="26B">26B</option>
-              <option value="26C" selected>26C</option>
-            </select>
-          </div>
-          <div class="field-group" style="margin:0">
-            <label class="field-label">To Release</label>
-            <select id="rd-to" class="field-input">
-              <option value="26B">26B</option>
-              <option value="26C">26C</option>
-              <option value="26D" selected>26D</option>
-            </select>
-          </div>
-          <button class="btn-primary" onclick="releaseDiffRun()" style="font-size:12px">Compare</button>
-        </div>
-        <div id="release-diff-results"></div>
-      </div>
-    </div>
-
 
     <div class="portal-layout">
 
@@ -1607,7 +1626,7 @@
           <h3 class="ng-compare-heading">Multi-Step Manual Workflow</h3>
           <p class="ng-compare-sub">Using the existing separate tools</p>
           <ol class="ng-compare-steps-list">
-            <li>Navigate to <strong>Oracle Release Analysis</strong></li>
+            <li>Navigate to <strong>Release Analysis</strong></li>
             <li>Upload document, select provider, enter API key</li>
             <li>Wait for impact analysis to complete</li>
             <li>Manually review and note impacted areas</li>
@@ -1931,7 +1950,7 @@
 
     <div class="page-header">
       <div>
-        <h1 class="page-title">FDD Generator</h1>
+        <h1 class="page-title">FDD Generation</h1>
         <p class="page-subtitle">Turn your source files into a polished, 10-section Functional Design Document.</p>
       </div>
     </div>
@@ -2563,7 +2582,8 @@
     </div>
   </div>
 
-  <!-- ═══ DASHBOARD (always visible, top of page) ═══ -->
+  <!-- ═══ DASHBOARD: the Coverage view (charts, suites, execution history); the other two views replace it ═══ -->
+  <div id="automation-dashboard">
 
   <!-- Hero: project summary -->
   <div class="card assurance-context-strip" id="automation-summary-bar" style="display:flex;flex-wrap:wrap;gap:28px">
@@ -2605,6 +2625,7 @@
   <!-- ═══ RUN HISTORY (always visible, directly under the dashboard) ═══ -->
   <div class="card assurance-workspace" style="margin-top:14px">
     <div class="assurance-section-heading"><span class="assurance-section-index" id="automation-history-index">03</span><div><div class="card-title">Execution history</div><p>Most recent evidence first. Each run lists its release, environment and outcome.</p></div></div>
+    <p class="qv-scope-note hidden" id="automation-history-scope" role="status"></p>
     <div style="overflow:auto;max-height:520px;border:1px solid var(--border);border-radius:6px">
       <table class="tc-steps-table" style="width:100%">
         <thead>
@@ -2614,9 +2635,10 @@
       </table>
     </div>
   </div>
+  </div><!-- /automation-dashboard -->
 
   <!-- ═══ SUB-SECTIONS (tabbed) ═══ -->
-  <div class="input-toggle" style="margin-top:18px;flex-wrap:wrap">
+  <div class="input-toggle" id="qv-auto-tabs" style="margin-top:18px;flex-wrap:wrap">
     <button class="toggle-btn active" id="automation-tab-coverage" onclick="automationTabSelect('coverage')">Automation coverage</button>
     <button class="toggle-btn" id="automation-tab-comparison" onclick="automationTabSelect('comparison')">Release comparison (26B vs 26C)</button>
     <button class="toggle-btn" id="automation-tab-impacted" onclick="automationTabSelect('impacted')">Failed and impacted tests</button>
@@ -3422,7 +3444,7 @@
          stat band — the first thing visible when a project opens. -->
     <div class="input-toggle" id="pd-tabbar" style="margin-bottom:14px;flex-wrap:wrap">
       <button class="toggle-btn active" data-pdtab="health"         onclick="pdShowTab('health')">Health Dashboard</button>
-      <button class="toggle-btn"        data-pdtab="overview"         onclick="pdShowTab('overview')">Overview</button>
+      <button class="toggle-btn"        data-pdtab="overview"         onclick="pdShowTab('overview')">Attention Queue</button>
       <button class="toggle-btn"        data-pdtab="testmgmt"         onclick="pdShowTab('testmgmt')">Test Management</button>
       <button class="toggle-btn"        data-pdtab="runhistory"       onclick="pdShowTab('runhistory')">Run History</button>
       <button class="toggle-btn"        data-pdtab="integrations"     onclick="pdShowTab('integrations')">Integrations</button>
@@ -3855,7 +3877,7 @@
 <script src="/ui-kit.js?v=20261107bc"></script>
 <script src="/automation_data.js?v=20260731a"></script>
 <script src="/project-context.js?v=20261107a"></script>
-<script src="/portal.js?v=20261123i"></script>
+<script src="/portal.js?v=20261129nav17"></script>
 <script src="/vendor/flow-canvas/qava-flow-canvas.bundle.js?v=20261105a"></script>
 <script src="/pages/flow-canvas-adapter.js?v=20261105a"></script>
 <script src="/pages/flow-canvas-react.js?v=20261108a11y"></script>
@@ -3866,12 +3888,15 @@
 <script src="/pages/release-cycle.js?v=20261105b"></script>
 <script src="/pages/config-review.js?v=20261105b"></script>
 <script src="/pages/feature-adoption.js?v=20261123a"></script>
-<script src="/pages/release-explorer.js?v=20261123f"></script>
+<script src="/pages/release-explorer.js?v=20261129a"></script>
 <script src="/pages/fdd-demo-data.js?v=20261123b"></script>
 <script src="/pages/fdd-demo.js?v=20261123g"></script>
 <script src="/pages/config-studio.js?v=20261105b"></script>
 <script src="/pages/platform-settings.js?v=20261110a"></script>
-<script src="/pages/product-shell.js?v=20261122a"></script>
+<script src="/pages/product-shell.js?v=20261129nav2"></script>
+<script src="/workspace-nav.js?v=20261129kx"></script>
+<script src="/workspace-rail.js?v=20261129k"></script>
+<script src="/workspace-sections.js?v=20261129k"></script>
 
 <!-- ─── Navigation Warning Modal ─────────────────────────────────── -->
 <div id="nav-warn-modal" class="modal-overlay hidden">

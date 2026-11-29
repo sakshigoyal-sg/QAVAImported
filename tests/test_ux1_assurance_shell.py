@@ -56,8 +56,11 @@ def test_every_page_is_supported_by_the_shared_product_shell():
 
 
 def test_sidebar_is_grouped_by_customer_workflow():
-    for group in ("OVERVIEW", "DESIGN &amp; BUILD", "RELEASE INTELLIGENCE", "KNOWLEDGE &amp; INSIGHT", "PLATFORM"):
-        assert group in INDEX
+    # Workspace navigation (2026-11-29): Projects, then collapsible workspaces.
+    assert 'data-page="projects"' in INDEX
+    for sid, label in (("release-validation", "Release Validation"), ("implementation", "Implementation"),
+                       ("automation", "Automation"), ("knowledge", "Knowledge"), ("administration", "Administration")):
+        assert f'data-section="{sid}"' in INDEX and f"<span>{label}</span>" in INDEX, sid
 
 
 def test_command_palette_uses_visible_authorized_navigation_only():

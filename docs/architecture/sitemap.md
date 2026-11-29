@@ -1,5 +1,8 @@
 # Sitemap
 
+> **Portal pages and sections:** [`navigation/11-sitemap.md`](navigation/11-sitemap.md) is the current, generated sitemap of
+> every portal page, its section and its address. This file keeps the marketing site and the history below.
+
 > Where every page actually lives — real server URLs vs. client-side-only state.
 > Verified against `app.py`'s route mounts and `static/portal.js`'s navigation code
 > on 2026-10-08. Re-check both when adding a page or a marketing route.
