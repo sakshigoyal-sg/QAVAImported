@@ -88,6 +88,8 @@ function qvRailBuild() {
 
 /** Open a workspace from the rail: its landing entry, else the first page this account has in it. */
 function qvRailGo(section) {
+  // Already on the Dashboard with a project open: nothing to reload, and the open view must not reset.
+  if (section === 'projects' && typeof _currentPage !== 'undefined' && _currentPage === 'projects' && window._pdCurrentProjectId) return;
   let target = null;
   const landing = QV_RAIL_LANDING[section];
   if (landing && _qvEntryVisible(_qvNavEl(landing))) target = _qvNavEl(landing);
@@ -237,7 +239,10 @@ function _qvSyncRailUser() {
 
 (function qvRailBoot() {
   document.addEventListener('DOMContentLoaded', () => {
-    try { _qvPaneOpen = localStorage.getItem(QV_PANE_STORE) !== 'hidden'; } catch (e) { _qvPaneOpen = true; }
+    // Remembered choice first; with none, the pane starts hidden on a narrow window so the page keeps its width.
+    let saved = null;
+    try { saved = localStorage.getItem(QV_PANE_STORE); } catch (e) { /* not remembered */ }
+    _qvPaneOpen = saved ? saved !== 'hidden' : window.innerWidth >= 1100;
     qvRailBuild();
     _qvBuildGroups();
     // The project views follow the tab that is open.

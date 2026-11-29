@@ -247,8 +247,16 @@ function qvSyncSections() {
 }
 
 /** Called by _doNavigate for every page change. */
+let _qvLastPage = null;
 function qvNavUpdate(page) {
   const section = qvPageSection(page);
+  // A different page opens at its top, so its heading, breadcrumb and Back control are in view.
+  if (_qvLastPage && _qvLastPage !== page) {
+    window.scrollTo(0, 0);
+    const main = document.getElementById('main-content');
+    if (main) main.scrollTop = 0;
+  }
+  _qvLastPage = page;
   _qvApplyReleaseToSidebar();
   _qvSections().forEach((s) => {
     const active = s.dataset.section === section;

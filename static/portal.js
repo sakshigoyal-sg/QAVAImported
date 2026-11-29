@@ -805,9 +805,12 @@ function _applyScopedNavLabels() {
     'impact': 'Release Analysis',
     'config': 'Configuration Review',
     'platform-kg': 'Process Map',
-    'testgen': 'Generate Tests',
+    'testgen': 'Generate Test Cases',
     'fdd': 'FDD Generation',
   };
+  // The page heading says what the sidebar says (it is "Release coverage and comparison" for everyone else).
+  const autoHeading = document.querySelector('#page-automation .page-title');
+  if (autoHeading) autoHeading.textContent = 'Automation';
   Object.entries(labels).forEach(([page, label]) => {
     const navEl = document.querySelector(`.nav-item[data-page="${page}"]`);
     if (!navEl) return;

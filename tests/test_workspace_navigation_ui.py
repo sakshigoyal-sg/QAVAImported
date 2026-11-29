@@ -124,10 +124,12 @@ def _journeys(base, token):
         assert _rail(page)["active"] == "release-validation"
         _shot(page, "2-release-automation")
 
+        page.evaluate("window.scrollTo(0, 300)")                     # a page opens at its top, not where the last one was left
         page.click("#automation-runs-tbody tr")
         page.wait_for_function("() => /^\\/app\\/release-validation\\/26D\\/automation-run-detail\\/[A-Za-z0-9_-]+$/.test(location.pathname)", timeout=15000)
         run_path = _path(page)
         assert _crumbs(page) == ["Release Validation", "26D", "Automation", "Execution Evidence"]
+        assert page.evaluate("window.scrollY") == 0, "the run opens at its top, with the heading and Back control in view"
         assert page.inner_text("#ard-page-back-btn") == "← Back to Automation · 26D"
         assert _current_nav(page) == ["Automation"], "the run keeps its parent highlighted"
         _shot(page, "3-release-run")
@@ -267,6 +269,10 @@ def _journeys(base, token):
         labels = page.eval_on_selector_all("#qv-pane-projects > *", "els => els.map(e => e.textContent.trim())")
         assert labels[:6] == ["Project views", "Health Dashboard", "Attention Queue", "Test Management", "Run History", "Integrations"], labels
         assert "Go to" in labels and "Release Analysis" in labels and "Automation" in labels, labels
+        page.click("#qv-pane-projects .qv-view:has-text('Attention Queue')")
+        page.click(".qv-rail-btn[data-section='projects']")                # same workspace again: the open view stays
+        page.wait_for_timeout(800)
+        assert page.evaluate("_currentProjectTab") == "overview"
         page.click("#qv-pane-projects [data-go='impact']")
         _wait_path(page, "/app/release-validation/26D/impact")          # release already open: stays in it
         assert _rail(page)["active"] == "release-validation"
@@ -292,6 +298,12 @@ def _journeys(base, token):
         page.click(".qv-rail-btn[data-section='implementation']")
         _wait_path(page, "/app/fdd")
         assert _pane_items(page) == ["fdd"], _pane_items(page)
+        page.click(".qv-rail-btn[data-section='release-validation']")
+        _wait_path(page, "/app/impact")
+        page.click(".sidebar .nav-item[data-page='automation']")
+        _wait_path(page, "/app/automation/coverage")
+        assert page.inner_text("#page-automation .page-title") == "Automation", "heading, sidebar and trail use one name"
+        assert _crumbs(page)[-1] == "Automation"
         _shot(page, "6-scoped-account")
 
         assert not errors, errors
