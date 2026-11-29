@@ -23,7 +23,7 @@ const QV_PAGE_SECTION = {
   'release-explorer': 'release-validation', automation: 'release-validation', 'automation-run-detail': 'release-validation',
   'platform-intel': 'release-validation', 'taxonomy-coverage': 'release-validation',
   implementation: 'implementation', fdd: 'implementation', 'config-studio': 'implementation', 'config-review': 'implementation',
-  config: 'implementation', 'config-results': 'implementation', testgen: 'implementation', 'test-chat': 'implementation',
+  config: 'release-validation', 'config-results': 'release-validation', testgen: 'implementation', 'test-chat': 'implementation',
   video: 'implementation', nextgen: 'implementation', est: 'implementation', 'automation-pricing': 'implementation',
   'automation-studio': 'automation', 'flow-builder': 'automation',
   copilot: 'knowledge', 'copilot-admin': 'knowledge', kb: 'knowledge', 'platform-kg': 'knowledge',
@@ -48,7 +48,7 @@ const QV_RELEASE_EXPLORER_RELEASES = new Set(['26D']);
 // A child page that is not in the sidebar keeps its parent highlighted.
 const QV_PAGE_PARENT = {
   'impact-detail': 'impact', 'regression-suite-review': 'impact', 'automation-run-detail': 'automation',
-  'config-results': 'config', 'release-cycle': 'projects',
+  config: 'impact', 'config-results': 'config', 'release-cycle': 'projects',
 };
 // Labels used inside the workspaces where they differ from the page title
 // (the page keeps its own heading). 'automation' is the release's automation

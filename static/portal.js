@@ -1278,6 +1278,7 @@ const _PAGE_NAV_PARENT = {
   'impact-detail': 'impact',
   'regression-suite-review': 'impact',
   'automation-run-detail': 'automation',
+  config: 'impact',
   'config-results': 'config',
   'release-cycle': 'projects',
 };
@@ -4489,123 +4490,6 @@ async function _kbScopeFacetsToProject() {
     const empty = document.getElementById('kb-empty');
     if (empty) empty.innerHTML = '<div style="font-weight:600;font-size:18px;margin-bottom:8px">Project knowledge is traced in the Process Map</div><div style="color:#625e5c;font-size:14px">Each test case links to the knowledge-base source it was built from. Open the Process Map to follow that traceability by module.</div>';
   } catch (e) { /* facets stay as they were */ }
-}
-
-// ── Release-over-Release Diff ────────────────────────────────────────────────
-
-function releaseDiffToggle() {
-  const panel = document.getElementById('release-diff-panel');
-  if (!panel) return;
-  panel.classList.toggle('hidden');
-}
-
-async function releaseDiffRun() {
-  const from = document.getElementById('rd-from').value;
-  const to = document.getElementById('rd-to').value;
-  const out = document.getElementById('release-diff-results');
-  if (!out) return;
-  if (from === to) { out.innerHTML = '<div style="color:#dc2626;font-size:13px">Pick two different releases.</div>'; return; }
-  out.innerHTML = '<div style="color:#625e5c;font-size:13px">Comparing…</div>';
-  try {
-    const res = await _apiFetch(`/api/impact/release-diff?from_release=${from}&to_release=${to}`);
-    if (!res.ok) { out.innerHTML = '<div style="color:#dc2626;font-size:13px">Comparison failed.</div>'; return; }
-    const d = await res.json();
-    releaseDiffRender(d, out);
-  } catch (e) {
-    out.innerHTML = `<div style="color:#dc2626;font-size:13px">Comparison failed: ${escapeHtml(e.message)}</div>`;
-  }
-}
-
-function releaseDiffRender(d, out) {
-  const notes = (d.notes || []).map(n => `<div class="field-hint" style="color:#b45309;background:#fffbeb;padding:8px;border-radius:4px;margin-bottom:8px">&#9888; ${escapeHtml(n)}</div>`).join('');
-  const vol = d.ingestion_volume || {};
-  const volRows = Object.keys(vol).map(rel => `
-    <tr><td>${escapeHtml(rel)}</td><td>${vol[rel].pages_fetched}</td><td>${vol[rel].chunks_created}</td><td>${vol[rel].kb_entries_saved}</td></tr>
-  `).join('');
-  const mc = d.module_coverage || {};
-  const newDocs = (mc.modules_with_new_documentation || []);
-  const droppedDocs = (mc.modules_no_longer_documented || []);
-  const ai = d.ai_agents || {};
-  const newAgents = ai[`new_agents_in_${d.release_b}`] || [];
-  const removedAgents = ai[`agents_removed_from_${d.release_a}`] || [];
-  const disc = d.discovered_agent_mentions || {};
-  const dep = d.deprecation_signal || {};
-
-  // Primary signal: the structured feature-catalog diff (real, QC'd register
-  // counts) — this is the richest comparison the backend computes and was
-  // previously not rendered at all, making a real diff look empty/broken.
-  const fc = d.feature_catalog || {};
-  let featureCatalogHtml = '';
-  if (fc.available) {
-    const counts = fc.counts || {};
-    const ca = counts[d.release_a] || {};
-    const cb = counts[d.release_b] || {};
-    const countRows = `
-      <tr><td>${escapeHtml(d.release_a)}</td><td>${ca.total ?? 0}</td><td>${ca.opt_in ?? 0}</td><td>${ca.mandatory ?? 0}</td><td>${(fc.ai_related_feature_count || {})[d.release_a] ?? 0}</td></tr>
-      <tr><td>${escapeHtml(d.release_b)}</td><td>${cb.total ?? 0}</td><td>${cb.opt_in ?? 0}</td><td>${cb.mandatory ?? 0}</td><td>${(fc.ai_related_feature_count || {})[d.release_b] ?? 0}</td></tr>
-    `;
-    const newMods = fc.modules_new_in_b || [];
-    const droppedMods = fc.modules_dropped_from_a || [];
-    const changeTypes = fc[`${d.release_b}_change_types`] || {};
-    const ctRow = Object.keys(changeTypes).length
-      ? Object.entries(changeTypes).map(([ct, n]) => `${escapeHtml(ct)}: ${n}`).join(' &nbsp;&middot;&nbsp; ')
-      : 'None';
-    const MAX_SHOWN = 12;
-    const modsPreview = arr => arr.length
-      ? escapeHtml(arr.slice(0, MAX_SHOWN).join(', ')) + (arr.length > MAX_SHOWN ? ` &hellip; and ${arr.length - MAX_SHOWN} more` : '')
-      : 'None';
-
-    const moduleMismatch = !!fc.module_granularity_mismatch;
-    featureCatalogHtml = `
-      <div class="field-label">Feature Catalog (structured, QC'd Oracle register)</div>
-      <table class="data-table" style="margin-bottom:10px"><thead><tr><th>Release</th><th>Total Features</th><th>Opt-in</th><th>Mandatory</th><th>AI-related</th></tr></thead><tbody>${countRows}</tbody></table>
-      <div style="font-size:12px;margin-bottom:14px">
-        ${moduleMismatch
-          ? `<div style="color:#6b6762">Module-level new/dropped comparison skipped — ${escapeHtml(d.release_a)} and ${escapeHtml(d.release_b)} catalogs use different module granularity (see note above).</div>`
-          : `<div><strong>New modules in ${escapeHtml(d.release_b)}:</strong> ${modsPreview(newMods)}</div>
-             ${droppedMods.length ? `<div style="margin-top:4px"><strong>Modules dropped from ${escapeHtml(d.release_a)}:</strong> ${modsPreview(droppedMods)}</div>` : ''}`}
-        <div style="margin-top:4px"><strong>${escapeHtml(d.release_b)} change types:</strong> ${ctRow}</div>
-      </div>
-    `;
-  } else {
-    featureCatalogHtml = `<div class="field-hint" style="margin-bottom:14px">No structured feature catalog ingested yet for one or both releases.</div>`;
-  }
-
-  out.innerHTML = `
-    ${notes}
-    <div style="font-weight:600;font-size:14px;margin-bottom:6px">${escapeHtml(d.release_a)} &rarr; ${escapeHtml(d.release_b)}</div>
-    <div style="font-size:13px;color:#3a3842;margin-bottom:14px">${escapeHtml(d.summary || '')}</div>
-
-    ${featureCatalogHtml}
-
-    <div class="field-label">Ingestion Volume</div>
-    <table class="data-table" style="margin-bottom:14px"><thead><tr><th>Release</th><th>Pages</th><th>Chunks</th><th>KB Entries</th></tr></thead><tbody>${volRows}</tbody></table>
-
-    <div class="field-label">Module Documentation Changes</div>
-    <div style="font-size:12px;margin-bottom:14px">
-      <div><strong>New in ${escapeHtml(d.release_b)}:</strong> ${newDocs.length ? escapeHtml(newDocs.join(', ')) : 'None'}</div>
-      ${droppedDocs.length ? `<div style="margin-top:4px"><strong>No longer documented:</strong> ${escapeHtml(droppedDocs.join(', '))}</div>` : ''}
-    </div>
-
-    <div class="field-label">AI Agents (curated registry)</div>
-    <div style="font-size:12px;margin-bottom:6px">
-      <div><strong>New in ${escapeHtml(d.release_b)}:</strong> ${newAgents.length ? escapeHtml(newAgents.map(a => a.agent_name).join(', ')) : 'None'}</div>
-      ${removedAgents.length ? `<div style="margin-top:4px"><strong>Removed from ${escapeHtml(d.release_a)}:</strong> ${escapeHtml(removedAgents.join(', '))}</div>` : ''}
-      ${ai.curated_registry_note ? `<div style="margin-top:4px;color:#6b6762">${escapeHtml(ai.curated_registry_note)}</div>` : ''}
-    </div>
-
-    <div class="field-label">Discovered Agent Mentions (rough signal)</div>
-    <div style="font-size:12px;margin-bottom:6px">
-      ${escapeHtml(d.release_a)}: ${disc[d.release_a] ?? 0} &nbsp;&middot;&nbsp; ${escapeHtml(d.release_b)}: ${disc[d.release_b] ?? 0}
-      <div style="color:#6b6762;margin-top:2px">${escapeHtml(disc.caveat || '')}</div>
-    </div>
-
-    <div class="field-label">Deprecation Signal</div>
-    <div style="font-size:12px">
-      ${escapeHtml(d.release_a)}: ${dep[d.release_a] ?? 0} flagged chunks &nbsp;&middot;&nbsp; ${escapeHtml(d.release_b)}: ${dep[d.release_b] ?? 0} flagged chunks
-      <div style="margin-top:2px">${escapeHtml(dep.interpretation || '')}</div>
-    </div>
-  `;
 }
 
 // ── SME Review Queue ─────────────────────────────────────────────────────────

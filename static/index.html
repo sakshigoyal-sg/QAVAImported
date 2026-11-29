@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="/style.css?v=20261129nav15" />
+<link rel="stylesheet" href="/style.css?v=20261129nav17" />
 <link rel="stylesheet" href="/studio.css?v=20261115lab1" />
 <!-- Flow Builder canvas engine (React + @xyflow/react, self-hosted — see
      static/vendor/flow-canvas/README.md). Scoped to the Automation Studio
@@ -795,7 +795,6 @@
       </div>
       <div style="display:flex;gap:10px;align-items:center">
         <button class="btn-outline" onclick="whatsNewOpenLatest()">&#10024; What's New</button>
-        <button class="btn-outline" onclick="releaseDiffToggle()" id="release-diff-toggle-btn">&#8646; Release Diff</button>
         <div class="header-badge impact-badge" id="ia-risk-badge" style="display:none"></div>
       </div>
     </div>
@@ -808,33 +807,6 @@
     <div id="ia-release-assurance-card" class="card hidden">
       <div id="ia-release-assurance-body"><div style="color:var(--ib-text-2);font-size:13px">Loading…</div></div>
     </div>
-
-    <!-- Release-over-Release Diff panel (collapsible) -->
-    <div id="release-diff-panel" class="kb-import-panel hidden">
-      <div style="padding:16px 20px">
-        <div style="display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;margin-bottom:14px">
-          <div class="field-group" style="margin:0">
-            <label class="field-label">From Release</label>
-            <select id="rd-from" class="field-input">
-              <option value="26A">26A</option>
-              <option value="26B">26B</option>
-              <option value="26C" selected>26C</option>
-            </select>
-          </div>
-          <div class="field-group" style="margin:0">
-            <label class="field-label">To Release</label>
-            <select id="rd-to" class="field-input">
-              <option value="26B">26B</option>
-              <option value="26C">26C</option>
-              <option value="26D" selected>26D</option>
-            </select>
-          </div>
-          <button class="btn-primary" onclick="releaseDiffRun()" style="font-size:12px">Compare</button>
-        </div>
-        <div id="release-diff-results"></div>
-      </div>
-    </div>
-
 
     <div class="portal-layout">
 
@@ -3905,7 +3877,7 @@
 <script src="/ui-kit.js?v=20261107bc"></script>
 <script src="/automation_data.js?v=20260731a"></script>
 <script src="/project-context.js?v=20261107a"></script>
-<script src="/portal.js?v=20261129nav16"></script>
+<script src="/portal.js?v=20261129nav17"></script>
 <script src="/vendor/flow-canvas/qava-flow-canvas.bundle.js?v=20261105a"></script>
 <script src="/pages/flow-canvas-adapter.js?v=20261105a"></script>
 <script src="/pages/flow-canvas-react.js?v=20261108a11y"></script>
@@ -3922,9 +3894,9 @@
 <script src="/pages/config-studio.js?v=20261105b"></script>
 <script src="/pages/platform-settings.js?v=20261110a"></script>
 <script src="/pages/product-shell.js?v=20261129nav2"></script>
-<script src="/workspace-nav.js?v=20261129k"></script>
+<script src="/workspace-nav.js?v=20261129kx"></script>
 <script src="/workspace-rail.js?v=20261129k"></script>
-<script src="/workspace-sections.js?v=20261129j"></script>
+<script src="/workspace-sections.js?v=20261129k"></script>
 
 <!-- ─── Navigation Warning Modal ─────────────────────────────────── -->
 <div id="nav-warn-modal" class="modal-overlay hidden">

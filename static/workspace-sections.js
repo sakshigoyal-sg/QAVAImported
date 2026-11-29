@@ -146,13 +146,15 @@ function _qvRenderSectionsInner(page) {
   });
   // A record opened from a page that has views (an execution opened from Automation) keeps its parent's
   // views in the pane, so the menu does not vanish when you open it; choosing one goes back to the parent.
-  const parent = QV_PAGE_PARENT[page];
+  // The regression suite review belongs to the analysis it was opened from: it keeps that analysis' views.
+  const viewsParent = page === 'regression-suite-review' && _qvSectionItems('impact-detail').length ? 'impact-detail' : null;
+  const parent = viewsParent || QV_PAGE_PARENT[page];
   const own = _qvSectionItems(page);
   const viaParent = !own.length && parent && QV_SECTIONS[parent] ? parent : null;
   const owner = viaParent || page;
   const items = viaParent ? _qvSectionItems(parent) : own;
   // A page opened from another (Analysis Detail) keeps its sections under the entry it belongs to.
-  const entry = typeof _qvNavEl === 'function' ? (_qvNavEl(page) || _qvNavEl(parent)) : null;
+  const entry = typeof _qvNavEl === 'function' ? (_qvNavEl(page) || _qvNavEl(parent) || _qvNavEl(QV_PAGE_PARENT[page])) : null;
   if (!entry || !items.length || (typeof _qvEntryVisible === 'function' && !_qvEntryVisible(entry))) return;
   const cur = viaParent ? null : _qvSectionCurrent(page);
   const list = document.createElement('div');
