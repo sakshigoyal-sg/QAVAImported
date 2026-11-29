@@ -7880,7 +7880,7 @@ body.studio-fullwidth .qv-page-crumbs { display: none; }
 .qv-group-toggle svg { transition: transform .15s ease; }
 .qv-group-toggle[aria-expanded="false"] svg { transform: rotate(-90deg); }
 @media (min-width: 821px) {
-  :root { --qv-rail-w: 64px; --qv-pane-w: 236px; --sidebar-w: calc(var(--qv-rail-w) + var(--qv-pane-w)); }
+  :root { --qv-rail-w: 76px; --qv-pane-w: 236px; --sidebar-w: calc(var(--qv-rail-w) + var(--qv-pane-w)); }
   body.qv-pane-hidden { --sidebar-w: var(--qv-rail-w); }
   body.studio-fullwidth { --sidebar-w: 0px !important; }
   body.studio-fullwidth .qv-rail { display: none; }
@@ -7898,12 +7898,15 @@ body.studio-fullwidth .qv-page-crumbs { display: none; }
   .qv-rail-foot { display: flex; flex-direction: column; gap: 6px; padding: 8px 0 14px; }
   .qv-rail-btn {
     align-items: center; background: transparent; border: 0; border-radius: 10px; color: rgba(255,255,255,0.62);
-    cursor: pointer; display: flex; height: 44px; justify-content: center; margin: 0 10px; position: relative; width: 44px;
+    cursor: pointer; display: flex; flex-direction: column; gap: 3px; height: 54px; justify-content: center; margin: 0 8px; position: relative; width: 60px;
   }
+  .qv-rail-label { font-size: 10.5px; font-weight: 500; letter-spacing: .01em; line-height: 1.1; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .qv-rail-user .qv-rail-label { display: none; }
+  .qv-rail-btn.is-active .qv-rail-label { font-weight: 600; }
   .qv-rail-btn:hover { background: rgba(255,255,255,0.08); color: #fff; }
   .qv-rail-btn:focus-visible { outline: 2px solid #fff; outline-offset: 1px; }
   .qv-rail-btn.is-active { background: rgba(255,255,255,0.12); color: #fff; }
-  .qv-rail-btn.is-active::before { background: var(--ib-red); border-radius: 0 3px 3px 0; bottom: 10px; content: ""; left: -10px; position: absolute; top: 10px; width: 3px; }
+  .qv-rail-btn.is-active::before { background: var(--ib-red); border-radius: 0 3px 3px 0; bottom: 12px; content: ""; left: -8px; position: absolute; top: 10px; width: 3px; }
   .qv-rail-ico { display: inline-flex; }
   .qv-rail-user span:first-child { align-items: center; background: var(--ib-red); border-radius: 50%; color: #fff; display: inline-flex; font-size: 13px; font-weight: 600; height: 30px; justify-content: center; width: 30px; }
   .qv-rail-tip {

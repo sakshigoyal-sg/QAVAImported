@@ -14,6 +14,8 @@ const QV_RAIL_TITLE = {
   'release-validation': 'Release Validation', implementation: 'Implementation', automation: 'Automation',
   knowledge: 'Knowledge', administration: 'Administration',
 };
+// The word under each icon: short enough for the rail; the pane's title and the tooltip carry the full name.
+const QV_RAIL_SHORT = { 'release-validation': 'Releases', implementation: 'Implement', automation: 'Automate', knowledge: 'Knowledge', administration: 'Admin' };
 // Where a workspace icon goes: its landing entry when this account has it, else its first visible page.
 const QV_RAIL_LANDING = { projects: 'projects', 'release-validation': 'release-validation', implementation: 'implementation', automation: 'automation-studio' };
 const _QV_SVG = (body) => `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
@@ -57,10 +59,10 @@ function qvRailBuild() {
   rail.className = 'qv-rail';
   rail.setAttribute('aria-label', 'Workspaces');
   const buttons = QV_RAIL_ORDER.map((id) =>
-    `<button type="button" class="qv-rail-btn" data-section="${id}" aria-label="${id}">${QV_RAIL_ICON[id]}<span class="qv-rail-tip"></span></button>`).join('');
+    `<button type="button" class="qv-rail-btn" data-section="${id}" aria-label="${id}">${QV_RAIL_ICON[id]}<span class="qv-rail-label"></span><span class="qv-rail-tip"></span></button>`).join('');
   rail.innerHTML = `
     <div class="qv-rail-logo" aria-hidden="true"><img src="/marketing/oracle-ai-site/assets/qava-logo-white.svg" alt="" /></div>
-    <div class="qv-rail-pane"><button type="button" class="qv-rail-btn" id="qv-pane-toggle" aria-controls="qv-pane-head" onclick="qvPaneSet(!_qvPaneOpen)"><span class="qv-rail-ico"></span><span class="qv-rail-tip"></span></button></div>
+    <div class="qv-rail-pane"><button type="button" class="qv-rail-btn" id="qv-pane-toggle" aria-controls="qv-pane-head" onclick="qvPaneSet(!_qvPaneOpen)"><span class="qv-rail-ico"></span><span class="qv-rail-label">Menu</span><span class="qv-rail-tip"></span></button></div>
     <div class="qv-rail-main">${buttons}</div>
     <div class="qv-rail-foot">
       <button type="button" class="qv-rail-btn qv-rail-user hidden" id="qv-rail-user" aria-haspopup="menu" aria-label="Account" onclick="authAccountMenu(this)"><span id="qv-rail-avatar">?</span><span class="qv-rail-tip">Account</span></button>
@@ -109,6 +111,7 @@ function qvRailUpdate(section) {
     const title = _qvRailTitle(id);
     btn.setAttribute('aria-label', title);
     btn.querySelector('.qv-rail-tip').textContent = title;
+    btn.querySelector('.qv-rail-label').textContent = id === 'projects' ? title : (QV_RAIL_SHORT[id] || title);
     if (id === _qvRailSection) btn.setAttribute('aria-current', 'true'); else btn.removeAttribute('aria-current');
     btn.classList.toggle('is-active', id === _qvRailSection);
   });
