@@ -215,7 +215,7 @@ def test_detail_pages_get_the_shared_breadcrumb_and_keep_their_parent_highlighte
                        "config-results": "config", "release-cycle": "projects"}
     for child, parent in parents.items():
         assert f'id="page-{child}"' in INDEX, child                        # every child page exists
-        assert re.search(r'class="nav-item"[^>]*data-page="' + parent + '"', INDEX), parent
+        assert re.search(r'class="nav-item[^"]*"[^>]*data-page="' + parent + '"', INDEX), parent
         assert re.search(r'^\s*"?' + re.escape(child) + r'"?: \[', SHELL, re.M), child
     nav = _fn(PORTAL, "_doNavigate")
     assert "_PAGE_NAV_PARENT[page]" in nav and "aria-current" in nav and "_renderPageCrumbs(page)" in nav

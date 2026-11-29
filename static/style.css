@@ -561,6 +561,41 @@ body.studio-fullwidth .sidebar { display: none; }
 .nav-item.active { color: #fff; border-left-color: var(--ib-red); background: rgba(234,27,61,0.1); font-weight: 500; }
 .nav-item svg    { flex-shrink: 0; opacity: 0.7; }
 .nav-item.active svg { opacity: 1; }
+.nav-item:focus-visible { outline: 2px solid #fff; outline-offset: -3px; color: #fff; }
+
+/* ── Workspace sections (workspace-nav.js) ──────────────────────────────────
+   Two distinct states: the ACTIVE SECTION (white header, red marker on the
+   chevron, its group open) and the CURRENT PAGE (.nav-item.active: red left
+   border, tinted background). Other sections stay collapsed unless opened. */
+.nav-section { margin: 2px 0; }
+.nav-section-toggle {
+  align-items: center; background: transparent; border: 0; color: rgba(255,255,255,0.5);
+  cursor: pointer; display: flex; font: inherit; font-size: 11px; font-weight: 600; gap: 8px;
+  letter-spacing: 0.1em; padding: 12px 18px 6px; text-align: left; text-transform: uppercase; width: 100%;
+}
+.nav-section-toggle:hover { color: rgba(255,255,255,0.85); }
+.nav-section-toggle:focus-visible { outline: 2px solid #fff; outline-offset: -3px; }
+.nav-section-chevron { flex-shrink: 0; transition: transform .15s ease; }
+.nav-section.is-open .nav-section-chevron { transform: rotate(90deg); }
+.nav-section.is-active-section .nav-section-toggle { color: #fff; }
+.nav-section.is-active-section .nav-section-chevron { color: var(--ib-red); }
+.nav-section-items { display: none; }
+.nav-section.is-open .nav-section-items { display: block; }
+.nav-section-items .nav-item { padding-top: 9px; padding-bottom: 9px; }
+.nav-subitem { padding-left: 30px; font-size: 13px; }
+.nav-subgroup-label { color: rgba(255,255,255,0.35); font-size: 10px; letter-spacing: 0.1em; padding: 10px 18px 4px; text-transform: uppercase; }
+/* Release pages appear once a release is open; the page on screen always shows. */
+.nav-section[data-has-release="0"] .qv-needs-release:not(.active) { display: none; }
+.nav-section .qv-off-release:not(.active) { display: none; }
+.nav-release { gap: 8px; }
+.nav-release-tag { background: rgba(255,255,255,0.12); border-radius: 3px; font-size: 10px; letter-spacing: .06em; padding: 2px 6px; text-transform: uppercase; }
+.nav-release-name { color: #fff; font-weight: 600; }
+/* Scoped client accounts keep one flat list (portal.js _reorderNavForScopedAccount). */
+.sidebar.nav-flat .nav-section-toggle, .sidebar.nav-flat .nav-subgroup-label { display: none; }
+.sidebar.nav-flat .nav-section-items { display: block; }
+.sidebar.nav-flat .nav-subitem { padding-left: 18px; }
+.sidebar.nav-flat .qv-needs-release:not(.nav-release) { display: flex; }
+.sidebar.nav-flat .nav-release:not(.active) { display: none; }
 
 /* ── Mode Switcher ──────────────────────────────────── */
 .mode-switcher {
@@ -7679,8 +7714,29 @@ body.nav-open .ui-nav-toggle:focus-visible {
 /* Navigation Stage D: one breadcrumb for every portal page that sits under a
    sidebar page (analysis detail, execution evidence, review results ...).
    Rendered by portal.js::_renderPageCrumbs through QavaUI.renderBreadcrumb. */
-.qv-page-crumbs { padding: 18px 32px 0; }
+.qv-page-crumbs { padding: 18px 32px 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; }
 .qv-page-crumbs:empty { display: none; }
+/* The labelled route back to the logical parent (workspace-nav.js). */
+.qv-parent-link { color: var(--ib-charcoal); font-size: 13px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.qv-parent-link:hover { color: var(--ib-red); text-decoration: underline; }
+.qv-parent-link:focus-visible { border-radius: 2px; outline: 2px solid var(--ib-red); outline-offset: 2px; }
+.qv-page-crumbs.has-parent-link .qv-crumbs { border-left: 1px solid var(--border); padding-left: 18px; }
+.qv-scope-note { background: #fff8ec; border: 1px solid var(--border); border-radius: 4px; color: var(--ib-text-2); font-size: 12.5px; margin: 0 0 10px; padding: 6px 10px; }
+/* Workspace landing pages */
+.qv-ws-heading { color: var(--ib-charcoal); font-size: 15px; font-weight: 600; margin: 22px 0 10px; }
+.qv-ws-actions { display: flex; gap: 8px; margin: 4px 0 14px; }
+.qv-ws-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+.qv-ws-card {
+  background: #fff; border: 1px solid var(--border); border-radius: 6px; cursor: pointer; display: flex;
+  flex-direction: column; font: inherit; gap: 6px; padding: 16px; text-align: left;
+}
+.qv-ws-card:hover { border-color: var(--ib-red); }
+.qv-ws-card:focus-visible { outline: 2px solid var(--ib-red); outline-offset: 2px; }
+.qv-ws-card strong { color: var(--ib-charcoal); font-size: 15px; }
+.qv-ws-card span { color: var(--ib-text-2); font-size: 13px; line-height: 1.45; }
+.qv-ws-release strong { font-size: 18px; }
+.qv-ws-empty { color: var(--ib-text-2); font-size: 13px; }
+@media (max-width: 680px) { .qv-page-crumbs { padding: 14px 16px 0; } .qv-page-crumbs.has-parent-link .qv-crumbs { border-left: 0; padding-left: 0; } }
 body.studio-fullwidth .qv-page-crumbs { display: none; }
 
 /* Account menu (sidebar): change password, log out of all devices, sign out. */

@@ -621,6 +621,7 @@ function _applyFeatureScope(user) {
     if (window._currentUserRole !== 'super_admin') navEl.classList.add('hidden');
   });
   _gateAssuranceJourneySteps(allowed);
+  if (typeof qvSyncSections === 'function') qvSyncSections();
 
   // Section labels ("COPILOT", "LEARN", ...) and their preceding divider aren't
   // tied to a data-page, so hiding nav-items above doesn't hide them — a scoped
@@ -809,6 +810,9 @@ function _reorderNavForScopedAccount() {
   // reads cleaner for a single-purpose client account than a stale section
   // header.
   document.querySelectorAll('.sidebar-section-label, .sidebar-divider').forEach(el => el.classList.add('hidden'));
+  // Workspace groups are flattened too: the moved entries sit at the top level
+  // and what is left in each group shows without its collapsible header.
+  document.querySelector('.sidebar')?.classList.add('nav-flat');
 }
 
 // Phase 5/8: client-facing nav labels for any scoped account (demo1, demo2)
@@ -939,6 +943,8 @@ const _PAGE_INIT_FN = {
   'platform-kg': 'platformKgInit', 'platform-dash': 'platformDashInit',
   'platform-review': 'platformReviewInit', 'platform-mesh': 'platformMeshInit',
   'platform-settings': 'platformSettingsInit',
+  // Workspace landing pages (static/workspace-nav.js).
+  'release-validation': 'qvReleaseValidationInit', implementation: 'qvImplementationInit',
 };
 
 // Internal page/tab ids (_currentPage, data-page attributes, DOM ids like
@@ -979,6 +985,9 @@ function _buildAppPath() {
   let path = '/app/' + _pageToUrlSegment(_currentPage);
   if (_currentPage === 'automation') {
     path += '/' + _currentAutomationTab; // automation tab ids are already full words
+  } else if (_currentPage === 'automation-run-detail' && _ardCurrentRunId && /^[A-Za-z0-9_-]{1,80}$/.test(String(_ardCurrentRunId))) {
+    // The run id the page already shows (an opaque id, never a name or search text).
+    path += '/' + _ardCurrentRunId;
   } else if (_currentPage === 'projects' && window._pdCurrentProjectId) {
     path += '/' + window._pdCurrentProjectId + '/' + _projectTabToUrlSegment(_currentProjectTab);
   } else if (_currentPage === 'automation-studio' && typeof stRoutePath === 'function') {
@@ -986,6 +995,12 @@ function _buildAppPath() {
     // it here and never builds a URL anywhere else (navigation doc 08 §0.2).
     const sub = stRoutePath();
     if (sub) path += '/' + sub;
+  }
+  // Release Validation pages opened inside a release carry it in the path:
+  // /app/release-validation/<release>/<page>[/...] (workspace-nav.js).
+  if (typeof qvBuildPath === 'function') {
+    const scoped = qvBuildPath(_currentPage, path.replace(/^\/app\//, ''));
+    if (scoped) return scoped;
   }
   return path;
 }
@@ -1037,18 +1052,28 @@ function _legacyRedirect(route) {
   if (route.page === 'automation' && route.rest[0] === 'repository') {
     return { page: 'automation-studio', rest: ['tests'], replaced: true };
   }
+  // Execution evidence without a run id (an address from before runs had one)
+  // has nothing to show: land on its list, in the same release.
+  if (route.page === 'automation-run-detail' && !route.rest[0]) {
+    return { page: 'automation', rest: [], release: route.release, replaced: true };
+  }
   return route;
 }
 
 function _routeFromPath(pathname) {
   const parts = pathname.replace(/^\/app\/?/, '').split('/').filter(Boolean);
   if (!parts.length) return null;
+  // Workspace paths: /app/release-validation[/<release>[/<page>...]], /app/implementation.
+  const ws = (typeof qvParsePath === 'function') ? qvParsePath(parts) : null;
+  if (ws) return ws;
   return { page: _urlSegmentToPage(parts[0]), rest: parts.slice(1) };
 }
 
+let _routeApplySeq = 0;  // bumped by every replay that finishes asynchronously
 /** Replays a /app/<page>[/...] URL into the app without re-pushing history. */
 function _applyRoute(route, { isPopstate } = {}) {
   if (!route) return;
+  _routeApplySeq++;
   route = _legacyRedirect(route);
   const pageEl = document.getElementById('page-' + route.page);
   if (!pageEl) return; // unknown page id — leave whatever is currently shown
@@ -1067,6 +1092,14 @@ function _applyRoute(route, { isPopstate } = {}) {
     history.pushState({ seq: _routeSeqNext() }, '', _buildAppPath());
     return;
   }
+
+  // The address decides the release scope: a release path opens that release,
+  // a plain path (/app/automation/coverage, an old bookmark) shows the page
+  // across releases, as it always did.
+  if (typeof qvSetRelease === 'function' && (route.page === 'release-validation' || (typeof qvIsReleasePage === 'function' && qvIsReleasePage(route.page)))) {
+    qvSetRelease(route.release || null);
+  }
+  if (route.page === 'automation-run-detail') _ardCurrentRunId = route.rest[0] || null;
 
   _routingSilent = true;
   _doNavigate(route.page);
@@ -1096,6 +1129,15 @@ function _applyRoute(route, { isPopstate } = {}) {
     initResult = pdInit(true, true).then(() =>
       pdOpenDetail(projectId, route.rest[1] ? _urlSegmentToProjectTab(route.rest[1]) : 'health')
     );
+  } else if (route.page === 'automation-run-detail' && typeof automationInit === 'function') {
+    // Reload or shared link of one run: load the runs, then open it.
+    // Back then Forward quickly: a newer route may have replaced this one while
+    // the runs loaded. Open the run only if this replay is still the latest.
+    const runId = route.rest[0];
+    const seq = ++_routeApplySeq;
+    initResult = Promise.resolve(automationInit()).then(() => {
+      if (seq === _routeApplySeq && location.pathname.includes('/automation-run-detail/')) automationRunDetailOpen(runId);
+    });
   } else if (route.page === 'automation-studio' && typeof stRouteApply === 'function') {
     // Studio replays its own sub-path (area / record id). It corrects a bad
     // path itself, with a replace, once it knows what the record is.
@@ -1114,6 +1156,7 @@ function _applyRoute(route, { isPopstate } = {}) {
     if (route.page === 'automation' && AUTOMATION_TABS.includes(route.rest[0])) {
       automationTabSelect(route.rest[0]);
     }
+    if (route.replaced) _syncUrl({ replace: true });
   }).catch(e => console.error('[routing] failed to apply route', route, e))
     .finally(() => { _routingSilent = false; });
 }
@@ -1221,6 +1264,8 @@ function _renderPageCrumbs(page) {
   const parent = _PAGE_NAV_PARENT[page];
   const parentNav = parent ? document.querySelector(`.nav-item[data-page="${parent}"]`) : null;
   // impact-detail has no title block (its summary box says it all), so no breadcrumb either; Back returns the user
+  // Workspace breadcrumb and parent link for every page (static/workspace-nav.js).
+  if (typeof qvRenderChrome === 'function') { qvRenderChrome(page); return; }
   if (page === 'impact-detail' || !parent || !window.QavaUI || !QavaUI.renderBreadcrumb || !_pageLabel(page) || !_pageLabel(parent)) { mount.innerHTML = ''; return; }
   // Gate, don't hide: a parent this account cannot open is shown but inert.
   const gated = !parentNav || parentNav.classList.contains('hidden');
@@ -1237,7 +1282,9 @@ function _pdUpdateGlobalBackBar(page) {
   // A Studio record view (open test, run, training guide) renders its own
   // "Back to ..." control: never two back controls on screen.
   const studioRecord = page === 'automation-studio' && typeof stIsRecordView === 'function' && stIsRecordView();
-  bar.classList.toggle('hidden', _PD_PAGES_WITHOUT_GLOBAL_BACK.has(page) || !_pdNavStack.length || studioRecord);
+  // A page with a labelled "Back to <parent>" link (workspace-nav.js) shows that one instead.
+  const parentLink = !!document.getElementById('qv-parent-link');
+  bar.classList.toggle('hidden', _PD_PAGES_WITHOUT_GLOBAL_BACK.has(page) || !_pdNavStack.length || studioRecord || parentLink);
 }
 
 function navWarnStay() {
@@ -1292,7 +1339,8 @@ function _doNavigate(page) {
   const navEl = document.querySelector(`.nav-item[data-page="${page}"]`)
     || (_PAGE_NAV_PARENT[page] ? document.querySelector(`.nav-item[data-page="${_PAGE_NAV_PARENT[page]}"]`) : null);
   if (navEl) { navEl.classList.add('active'); navEl.setAttribute('aria-current', 'page'); }
-  _renderPageCrumbs(page);
+  // Workspace sections, release sub-nav, breadcrumb and parent link.
+  if (typeof qvNavUpdate === 'function') qvNavUpdate(page); else _renderPageCrumbs(page);
 
   // Automation Studio renders its own full-height left-hand nav rail
   // (static/pages/studio.js's .st-rail) right next to the global sidebar —
@@ -8495,7 +8543,7 @@ async function automationInit() {
   _automationRenderDataNotice();
   if (window._automationProjectId) {
     try {
-      _automationData = await _buildRealAutomationData(window._automationProjectId);
+      _automationData = await _buildRealAutomationData(window._automationProjectId, (typeof qvRelease === 'function') ? qvRelease() : null);
     } catch (e) {
       console.error('[automation] falling back to sample data:', e);
     }
@@ -8575,7 +8623,11 @@ async function _automationRenderEnvironmentReadiness(projectId) {
 // always "Automated", Browser always "Chromium" — adapter identity
 // (Mock vs. Playwright) is never surfaced here, only in execution_runs.adapter
 // for logs/diagnostics.
-async function _buildRealAutomationData(projectId) {
+// `release` (optional, e.g. '26D'): the release open in Release Validation.
+// Every figure on the page (summary, KPIs, last run, trend, history) is then
+// built from that release's runs only; getHiddenRunCount() says how many runs
+// of other releases were left out.
+async function _buildRealAutomationData(projectId, release) {
   // test-cases now defaults to limit=50 (Phase 7 pagination) — this KPI/
   // repository builder needs every row to compute correct totals/coverage,
   // so it asks for the full set explicitly rather than silently truncating.
@@ -8588,9 +8640,14 @@ async function _buildRealAutomationData(projectId) {
   const project = projectRes.ok ? await projectRes.json() : {};
   const cases = casesRes.ok ? (await casesRes.json()).test_cases || [] : [];
   const execData = execRes.ok ? await execRes.json() : { records: [] };
-  const records = execData.records || [];
   const suites = suitesRes.ok ? await suitesRes.json() : [];
   const pres = project.presentation || {};
+  const allRecords = execData.records || [];
+  const runKey = r => r.run_suite_run_id || `single-${r.run_id || r.id}`;
+  const records = release
+    ? allRecords.filter(r => String(r.run_release || '').toUpperCase() === release)
+    : allRecords;
+  const hiddenRunCount = release ? new Set(allRecords.map(runKey)).size - new Set(records.map(runKey)).size : 0;
 
   const total = cases.length;
   const automated = cases.filter(c => c.automation_status === 'Automated').length;
@@ -8608,7 +8665,7 @@ async function _buildRealAutomationData(projectId) {
   const dashboardSummary = {
     project: project.name || '—',
     environment: pres.environment || 'UAT',
-    current_release: pres.release || '—',
+    current_release: release ? `Oracle ${release}` : (pres.release || '—'),
     last_execution: lastRun ? fmtDateTime(lastRun.executed_at) : 'No runs yet',
     health: 'No runs yet', // set below from the LATEST run (all-time failures never clear)
   };
@@ -8731,6 +8788,7 @@ async function _buildRealAutomationData(projectId) {
     getRegressionSummary: () => null,
     getImpactedTests: () => [],
     getRecentRuns: () => runs,
+    getHiddenRunCount: () => hiddenRunCount,
     getRunDetail: (runId) => runs.find(r => r.run_id === runId) || null,
     // Real runs are started by _automationRunSuiteReal(); this stays a no-op.
     runRegression: () => {},
@@ -9271,7 +9329,13 @@ function _automationRenderInspectorActions() {
 // from so the Back bar returns here.
 function automationOpenStudio(area, arg) {
   if (typeof stOpen !== 'function') return;
-  stOpen(area, arg, { page: 'automation', label: 'Release coverage and comparison' });
+  stOpen(area, arg, { page: 'automation', label: _automationOriginLabel() });
+}
+// Inside a release the way back names it ("Automation · 26D"); navigateTo('automation')
+// then returns to that release, which stays open (workspace-nav.js).
+function _automationOriginLabel() {
+  const rel = (typeof qvRelease === 'function') ? qvRelease() : null;
+  return rel ? `Automation · ${rel}` : 'Release coverage and comparison';
 }
 // A failed or impacted test row: open the execution record for its release
 // when this page has one, else look the test up in the Test Repository.
@@ -9282,7 +9346,7 @@ function automationImpactedOpen(testId, release) {
   automationImpactedFindTest(testId);
 }
 function automationImpactedFindTest(testId) {
-  if (typeof stOpenRepositorySearch === 'function') stOpenRepositorySearch(String(testId || ''), { page: 'automation', label: 'Release coverage and comparison' });
+  if (typeof stOpenRepositorySearch === 'function') stOpenRepositorySearch(String(testId || ''), { page: 'automation', label: _automationOriginLabel() });
 }
 function _pageReachable(page) {
   const nav = document.querySelector(`.nav-item[data-page="${page}"]`);
@@ -9633,7 +9697,24 @@ function _automationRenderImpacted() {
 function _automationRenderRuns() {
   const el = document.getElementById('automation-runs-tbody');
   if (!el) return;
-  const rows = _automationExtraRuns.concat(_automationData.getRecentRuns());
+  let rows = _automationExtraRuns.concat(_automationData.getRecentRuns());
+  // Inside a release (Release Validation → <release> → Automation) the history
+  // shows that release's runs only, and says how many others it left out.
+  const rel = (typeof qvRelease === 'function') ? qvRelease() : null;
+  const note = document.getElementById('automation-history-scope');
+  if (rel) {
+    const all = rows.length;
+    rows = rows.filter(r => String(r.release || '').toUpperCase() === rel);
+    const hidden = (all - rows.length) + (typeof _automationData.getHiddenRunCount === 'function' ? _automationData.getHiddenRunCount() : 0);
+    if (note) {
+      note.textContent = `Release ${rel} only. ${hidden} run${hidden === 1 ? '' : 's'} from other releases not shown.`;
+      note.classList.remove('hidden');
+    }
+    if (!rows.length) {
+      el.innerHTML = `<tr><td colspan="9" style="padding:12px;color:var(--ib-text-2)">No runs recorded for release ${_esc(rel)} yet.</td></tr>`;
+      return;
+    }
+  } else if (note) { note.textContent = ''; note.classList.add('hidden'); }
   el.innerHTML = rows.map(r => {
     const running = r.status === 'Running';
     return `
@@ -10457,7 +10538,7 @@ async function _automationPollSuiteRun(suiteRunId, expectedCount) {
 
       if (realDone && minElapsed) {
         _automationRunInProgress = false;
-        _automationData = await _buildRealAutomationData(window._automationProjectId);
+        _automationData = await _buildRealAutomationData(window._automationProjectId, (typeof qvRelease === 'function') ? qvRelease() : null);
         automationRefresh();
         _automationRenderSuiteRunResults(suiteRunId, finalRecords);
         return;

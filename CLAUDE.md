@@ -913,6 +913,15 @@ as a labelled fallback; the legacy `automation` page is titled "Release coverage
 `/app/automation` unchanged). Legacy files and routes were not deleted. Tests: `tests/test_navigation_stages.py`,
 `tests/test_navigation_studio_ui.py`.
 
+**Workspace navigation (2026-11-29;** as built: [`docs/architecture/navigation/10-workspace-navigation.md`](docs/architecture/navigation/10-workspace-navigation.md)**).**
+The sidebar is Projects plus five collapsible workspaces (Release Validation, Implementation, Automation,
+Knowledge, Administration); only the active one is open. `static/workspace-nav.js` owns the section model,
+the release scope (`/app/release-validation/<release>/<page>`, e.g. `/26D/automation/coverage`), the shared
+breadcrumb and the "Back to <parent>" link; `portal.js` still writes every address. Every older address keeps
+working (a plain `/app/automation/...` shows all releases). A new sidebar page needs an entry in
+`QV_PAGE_SECTION` (and `QV_RELEASE_PAGES` if it works inside one release). Frontend only, no server change.
+Tests: `tests/test_workspace_navigation_ui.py`.
+
 Failure reasons shown in the Automation page and the Project Dashboard attention queue come from
 the execution record's real `failure_type` / notes, or read "Not yet classified" — the old
 hash-of-test-id `_categorizeFailure()` (which invented root causes) was removed 2026-11-04.
