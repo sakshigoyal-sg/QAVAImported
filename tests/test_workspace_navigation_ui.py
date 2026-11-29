@@ -267,15 +267,11 @@ def _journeys(base, token):
         page.click(".qv-rail-btn[data-section='projects']")
         page.wait_for_selector("#qv-pane-projects .qv-view", timeout=20000)
         labels = page.eval_on_selector_all("#qv-pane-projects > *", "els => els.map(e => e.textContent.trim())")
-        assert labels[:6] == ["Project views", "Health Dashboard", "Attention Queue", "Test Management", "Run History", "Integrations"], labels
-        assert "Go to" in labels and "Release Analysis" in labels and "Automation" in labels, labels
+        assert labels == ["Health Dashboard", "Attention Queue", "Test Management", "Run History", "Integrations"], labels  # flat: no headings, no shortcuts
         page.click("#qv-pane-projects .qv-view:has-text('Attention Queue')")
         page.click(".qv-rail-btn[data-section='projects']")                # same workspace again: the open view stays
         page.wait_for_timeout(800)
         assert page.evaluate("_currentProjectTab") == "overview"
-        page.click("#qv-pane-projects [data-go='impact']")
-        _wait_path(page, "/app/release-validation/26D/impact")          # release already open: stays in it
-        assert _rail(page)["active"] == "release-validation"
 
         # ── a scoped client account: the same rail and pane, trimmed to its pages ──
         page.goto(base + "/app/fdd")                                         # a client signs in fresh, outside any release
