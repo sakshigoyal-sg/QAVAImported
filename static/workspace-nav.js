@@ -243,6 +243,7 @@ function qvSyncSections() {
     const any = Array.from(sec.querySelectorAll('.nav-item')).some((el) => !el.classList.contains('hidden') && !el.hasAttribute('data-crv-off'));
     sec.classList.toggle('hidden', !any);
   });
+  if (typeof qvRailUpdate === 'function') qvRailUpdate();   // the rail shows only the workspaces this account has
 }
 
 /** Called by _doNavigate for every page change. */

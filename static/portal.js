@@ -11929,8 +11929,8 @@ async function _pdRenderHealthDashboard(projectId, ctx) {
     _pdKpiCard({ tone: ctx.openAttention > 0 ? 'amber' : 'green', icon: I.alert, label: 'Attention Items',
       value: ctx.openAttention || 0,
       sub: ctx.openAttention > 0
-        ? `Failing or regressed tests${window._pdAttentionTotal > ctx.openAttention ? ` · ${window._pdAttentionTotal} open items on Overview` : ''}`
-        : (window._pdAttentionTotal > 0 ? `No failing tests · ${window._pdAttentionTotal} open items on Overview` : 'No open evidence gaps'),
+        ? `Failing or regressed tests${window._pdAttentionTotal > ctx.openAttention ? ` · ${window._pdAttentionTotal} open items in the Attention Queue` : ''}`
+        : (window._pdAttentionTotal > 0 ? `No failing tests · ${window._pdAttentionTotal} open items in the Attention Queue` : 'No open evidence gaps'),
       onClick: GOTO_OVERVIEW }),
     _pdKpiCard({ tone: 'blue', icon: I.bolt, label: 'Automation Coverage',
       value: total ? `${ctx.automationCoveragePct}%` : '—', pct: total ? ctx.automationCoveragePct : null,

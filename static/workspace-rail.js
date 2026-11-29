@@ -29,6 +29,8 @@ const QV_ICON_PANE_HIDE = _QV_SVG('<rect x="3" y="4" width="18" height="16" rx="
 const QV_ICON_PANE_SHOW = _QV_SVG('<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/><path d="m13 9 3 3-3 3"/>');
 const QV_ICON_CHEVRON = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
 
+// Dashboard's "Go to" shortcuts: the workspaces a project's health leads to.
+const QV_DASH_LINKS = ['impact', 'feature-adoption', 'release-explorer', 'automation', 'config-review'];
 let _qvRailSection = 'projects';   // the workspace the open page belongs to
 let _qvPaneOpen = true;
 const _qvCollapsedGroups = new Set();
@@ -158,11 +160,20 @@ function qvRenderProjectViews() {
     name.classList.toggle('hidden', !(open && project));
   }
   if (!open) { mount.innerHTML = ''; return; }
-  mount.innerHTML = tabs.map((b) => {
+  const views = tabs.map((b) => {
     const tab = b.getAttribute('data-pdtab');
     const current = b.classList.contains('active');
     return `<a class="nav-item nav-subitem qv-view${current ? ' active' : ''}" tabindex="0" role="link"${current ? ' aria-current="page"' : ''} onclick="${`pdShowTab(${jsArg(tab)})`.replace(/"/g, '&quot;')}">${escapeHtml(b.textContent.trim())}</a>`;
   }).join('');
+  // Where to go from the Dashboard: the project's own workspaces, named as the sidebar names them.
+  const go = QV_DASH_LINKS.filter((p) => _qvEntryVisible(_qvNavEl(p))).map((p) =>
+    `<a class="nav-item nav-subitem qv-view" tabindex="0" role="link" data-go="${p}">${escapeHtml(_qvSidebarLabel(p) || qvLabel(p))}</a>`).join('');
+  mount.innerHTML = `<div class="qv-pane-label">Project views</div>${views}`
+    + (go ? `<div class="qv-pane-label">Go to</div>${go}` : '');
+  mount.querySelectorAll('[data-go]').forEach((a) => a.addEventListener('click', () => {
+    const entry = _qvNavEl(a.dataset.go);
+    if (entry) entry.click();
+  }));
 }
 
 // Collapsible groups: the open release's pages, and Automation Studio's areas.

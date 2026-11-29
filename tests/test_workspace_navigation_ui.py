@@ -261,7 +261,20 @@ def _journeys(base, token):
         page.keyboard.press("Enter")
         assert page.is_visible(".sidebar .nav-item[data-page='automation']")
 
+        # ── the Dashboard pane: the project's views, and where to go from the health picture ──
+        page.click(".qv-rail-btn[data-section='projects']")
+        page.wait_for_selector("#qv-pane-projects .qv-view", timeout=20000)
+        labels = page.eval_on_selector_all("#qv-pane-projects > *", "els => els.map(e => e.textContent.trim())")
+        assert labels[:6] == ["Project views", "Health Dashboard", "Attention Queue", "Test Management", "Run History", "Integrations"], labels
+        assert "Go to" in labels and "Release Analysis" in labels and "Automation" in labels, labels
+        page.click("#qv-pane-projects [data-go='impact']")
+        _wait_path(page, "/app/release-validation/26D/impact")          # release already open: stays in it
+        assert _rail(page)["active"] == "release-validation"
+
         # ── a scoped client account: the same rail and pane, trimmed to its pages ──
+        page.goto(base + "/app/fdd")                                         # a client signs in fresh, outside any release
+        page.wait_for_selector("#qv-rail", timeout=20000)
+        page.evaluate("sessionStorage.removeItem('qava.releaseScope')")
         page.evaluate("_applyFeatureScope({email: 'client@example.com', allowed_features: ['projects', 'impact', 'automation', 'fdd']})")
         page.wait_for_function("() => document.querySelector('.sidebar').classList.contains('nav-flat')", timeout=10000)
         assert _rail(page)["shown"] == ["projects", "release-validation", "implementation"], _rail(page)
