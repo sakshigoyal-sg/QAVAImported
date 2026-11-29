@@ -112,7 +112,8 @@ function qvSectionApply(page, slug) {
 
 /** A section was chosen (by a person, or by the page itself): the address and the pane follow. */
 function qvSectionChanged(page) {
-  if (typeof _syncUrl === 'function') _syncUrl();
+  const replace = !!window._qvReplaceNext;
+  if (typeof _syncUrl === 'function') _syncUrl(replace ? { replace: true } : undefined);
   qvRenderSections(page);
 }
 
@@ -120,6 +121,15 @@ function qvSectionChanged(page) {
 
 /** List the open page's sections under its entry in the pane; every other page is shown without. */
 function qvRenderSections(page) {
+  // Rebuilding the list removes the link that has keyboard focus: remember which, and give it back.
+  const focused = document.activeElement && document.activeElement.closest && document.activeElement.closest('.qv-sections') ? document.activeElement.dataset.key : null;
+  _qvRenderSectionsInner(page);
+  if (focused) {
+    const again = Array.from(document.querySelectorAll('.qv-sections .qv-section-item')).find((a) => a.dataset.key === focused);
+    if (again) again.focus({ preventScroll: true });
+  }
+}
+function _qvRenderSectionsInner(page) {
   document.querySelectorAll('.sidebar .qv-sections').forEach((el) => el.remove());
   document.querySelectorAll('.sidebar .nav-item.has-sections').forEach((el) => {
     el.classList.remove('has-sections');
@@ -128,7 +138,7 @@ function qvRenderSections(page) {
   const items = _qvSectionItems(page);
   // A page opened from another (Analysis Detail) keeps its sections under the entry it belongs to.
   const entry = typeof _qvNavEl === 'function' ? (_qvNavEl(page) || _qvNavEl(QV_PAGE_PARENT[page])) : null;
-  if (!entry || !items.length) return;
+  if (!entry || !items.length || (typeof _qvEntryVisible === 'function' && !_qvEntryVisible(entry))) return;
   const cur = _qvSectionCurrent(page);
   const list = document.createElement('div');
   list.className = 'qv-sections';
@@ -138,6 +148,7 @@ function qvRenderSections(page) {
     const a = document.createElement('a');
     a.className = 'nav-item nav-subitem qv-section-item' + (item.key === cur ? ' active' : '');
     a.tabIndex = 0;
+    a.dataset.key = item.key;
     a.setAttribute('role', 'link');
     if (item.key === cur) a.setAttribute('aria-current', 'page');
     a.textContent = item.label;

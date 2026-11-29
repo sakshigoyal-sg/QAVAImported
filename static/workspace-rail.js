@@ -151,7 +151,7 @@ function qvRenderProjectViews() {
   const mount = document.getElementById('qv-pane-projects');
   if (!mount) return;
   const tabs = Array.from(document.querySelectorAll('#pd-tabbar .toggle-btn[data-pdtab]'));
-  const open = _qvRailSection === 'projects' && !!window._pdCurrentProjectId && tabs.length > 0;
+  const open = _qvRailSection === 'projects' && typeof _currentPage !== 'undefined' && _currentPage === 'projects' && !!window._pdCurrentProjectId && tabs.length > 0;
   mount.classList.toggle('hidden', !open);
   const name = document.getElementById('qv-pane-project-name');
   if (name) {
@@ -160,12 +160,14 @@ function qvRenderProjectViews() {
     name.classList.toggle('hidden', !(open && project));
   }
   if (!open) { mount.innerHTML = ''; return; }
+  const hadFocus = document.activeElement && document.activeElement.classList && document.activeElement.classList.contains('qv-view') ? document.activeElement.textContent.trim() : null;
   const views = tabs.map((b) => {
     const tab = b.getAttribute('data-pdtab');
     const current = b.classList.contains('active');
     return `<a class="nav-item nav-subitem qv-view${current ? ' active' : ''}" tabindex="0" role="link"${current ? ' aria-current="page"' : ''} onclick="${`pdShowTab(${jsArg(tab)})`.replace(/"/g, '&quot;')}">${escapeHtml(b.textContent.trim())}</a>`;
   }).join('');
   mount.innerHTML = views;
+  if (hadFocus) { const again = Array.from(mount.querySelectorAll('.qv-view')).find((a) => a.textContent.trim() === hadFocus); if (again) again.focus({ preventScroll: true }); }
 }
 
 // Collapsible groups: the open release's pages, and Automation Studio's areas.

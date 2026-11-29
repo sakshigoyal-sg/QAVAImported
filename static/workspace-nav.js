@@ -116,6 +116,14 @@ function qvSetRelease(code) {
   _qvApplyReleaseToSidebar();
   return _qvRelease;
 }
+/** Sign-out: nothing of the last account's navigation (release scope, opened group, last page) carries over. */
+function qvResetNavState() {
+  _qvRelease = null;
+  _qvExpandedSection = null;
+  _qvLastPage = null;
+  try { sessionStorage.removeItem(QV_RELEASE_STORE); } catch (e) { /* storage unavailable */ }
+  window._pdCurrentProjectId = null;
+}
 function _qvRestoreRelease() {
   try { _qvRelease = qvValidRelease(sessionStorage.getItem(QV_RELEASE_STORE)); } catch (e) { _qvRelease = null; }
 }

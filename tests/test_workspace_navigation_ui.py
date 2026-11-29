@@ -311,6 +311,12 @@ def _journeys(base, token):
         _wait_path(page, "/app/release-explorer/opt-in")
         assert not page.is_visible(".sidebar .nav-item[data-page='kb'] + .qv-sections"), "only the open page lists sections"
 
+        # Keyboard: choosing a section with Enter must not throw focus back to the top of the document.
+        page.focus(".sidebar .qv-section-item:has-text('Geographic')")
+        page.keyboard.press("Enter")
+        _wait_path(page, "/app/release-explorer/geographic")
+        page.wait_for_function("() => document.activeElement?.classList.contains('qv-section-item') && document.activeElement.textContent === 'Geographic'", timeout=10000)
+
         # ── FDD Generation: a full-word address; the original /app/fdd still opens it and is rewritten ──
         page.goto(base + "/app/fdd")
         _wait_path(page, "/app/functional-design-documents")

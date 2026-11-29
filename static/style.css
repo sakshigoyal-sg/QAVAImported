@@ -1530,7 +1530,7 @@ textarea.field-input { border-radius: var(--radius); }
 ══════════════════════════════════════ */
 
 @media print {
-  .sidebar, .page-header, #ia-idle-state, #ia-progress-state,
+  .sidebar, .qv-rail, .qv-pane-head, .page-header, #ia-idle-state, #ia-progress-state,
   .download-row, .btn-primary, .btn-outline, .btn-ghost,
   #ia-stats-grid ~ .download-row { display: none !important; }
 

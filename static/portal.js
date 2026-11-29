@@ -461,6 +461,7 @@ function authLogout(opts) {
   // Stop any job pollers and drop cached lists: they belong to the account that just left.
   ['tgStopAll', 'iaStopAll', 'vcStopAll'].forEach(fn => { try { if (typeof window[fn] === 'function') window[fn](); } catch (_) { /* best effort */ } });
   _bgFinishedPages.clear();
+  if (typeof qvResetNavState === 'function') qvResetNavState();   // release scope, open groups: the next account starts clean
   QavaUI.invalidateCache();
   _showAuthOverlay();
   // Clear provider fields for security
@@ -655,6 +656,7 @@ function _applyFeatureScope(user) {
   _scopedAccount = allowed.length > 0;
   // A single-project client account has no release workspace, so no release stays selected.
   if (_scopedAccount && typeof qvSetRelease === 'function') qvSetRelease(null);
+  if (typeof qvSyncSections === 'function') qvSyncSections();   // now that the account's scope is known
   const modeSwitcher = document.querySelector('.mode-switcher');
   if (modeSwitcher) modeSwitcher.classList.toggle('hidden', _scopedAccount);
   _applyPortalMode(_scopedAccount ? 'enterprise' : getPortalMode());
@@ -1096,8 +1098,8 @@ function _applyRoute(route, { isPopstate } = {}) {
       && !QV_SECTIONS[route.page].ownsUrl && typeof qvSectionApply === 'function' && typeof _qvSectionItems === 'function'
       && _qvSectionItems(route.page).length && (route.page !== 'impact-detail' || route.rest[0] === iad.jobId)) {
     _routingSilent = true;
-    qvSectionApply(route.page, route.page === 'impact-detail' ? route.rest[1] : route.rest[0]);
-    _routingSilent = false;
+    try { qvSectionApply(route.page, route.page === 'impact-detail' ? route.rest[1] : route.rest[0]); }
+    finally { _routingSilent = false; }
     _syncUrl({ replace: true });
     return;
   }
@@ -1160,7 +1162,10 @@ function _applyRoute(route, { isPopstate } = {}) {
     const initFn = _PAGE_INIT_FN[route.page];
     initResult = (typeof window[initFn] === 'function') ? window[initFn]() : null;
   }
+  const _applySeq = _routeApplySeq;   // the value this replay started with (bumped at its start)
   Promise.resolve(initResult).then(() => {
+    // A newer navigation started while this page was initialising: it owns the address and the pane now.
+    if (_applySeq !== _routeApplySeq) return;
     // Reset before the sub-tab select below, not in .finally() — that ran
     // AFTER this callback's body, so automationTabSelect's own _syncUrl()
     // call was firing while _routingSilent was still true and silently
@@ -1173,8 +1178,8 @@ function _applyRoute(route, { isPopstate } = {}) {
       // Open the section the address names, then make the address say which one is open
       // (a replace: an address without a section, or a wrong one, gets no history entry).
       _routingSilent = true;
-      qvSectionApply(route.page, route.rest[0]);
-      _routingSilent = false;
+      try { qvSectionApply(route.page, route.rest[0]); }
+      finally { _routingSilent = false; }
       _syncUrl({ replace: true });
     }
     if (route.replaced) _syncUrl({ replace: true });
@@ -6723,7 +6728,9 @@ function _fddShowResult(result, elapsedSecs) {
   }
 
   _fddRenderApprovalGate(result);
+  window._qvReplaceNext = true;   // showing a result is not a step the person took: no history entry
   fddSwitchTab('preview');
+  window._qvReplaceNext = false;
   fddUpdateButton();
 }
 
@@ -7011,6 +7018,7 @@ function fddResetToIdle() {
   fddJobId       = null;
   fddCurrentData = null;
   fddStartTime   = null;
+  if (typeof qvRenderSections === 'function' && _currentPage === 'fdd') { qvRenderSections('fdd'); _syncUrl({ replace: true }); }   // no result: no result views
 
   document.getElementById('fdd-idle-card')?.classList.remove('hidden');
   document.getElementById('fdd-progress-card')?.classList.add('hidden');
@@ -11431,6 +11439,7 @@ function pdShowList() {
   document.getElementById('pd-detail-view').classList.add('hidden');
   document.getElementById('pd-page-header')?.classList.remove('hidden');
   window._pdCurrentProjectId = null;
+  if (typeof qvRenderProjectViews === 'function') qvRenderProjectViews();
 }
 
 async function pdOpenDetail(projectId, initialTab = 'health') {
