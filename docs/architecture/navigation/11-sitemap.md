@@ -22,11 +22,18 @@ The marketing site and the public event booth are separate trees: see [`../sitem
 - The Dashboard is the one page whose address also carries a record: `/app/projects/<project id>/<view>`.
 - Inside a Oracle release, the Release Validation pages are `/app/release-validation/<release>/<page>[/<section>]`
   (for example `/app/release-validation/26D/automation/comparison`); the same pages outside a release keep their plain address.
-- Child pages have no sidebar entry of their own and are not in the table: Analysis Detail and Regression Suite
-  Review (opened from Release Analysis), Execution Evidence `/app/automation-run-detail/<run id>` (opened from
-  Automation), Release Cycle (opened from a project). Automation Studio owns its own sub-addresses,
-  `/app/automation-studio/<area>[/<record id>]`, with its own navigation (doc 08).
-- Known abbreviation kept for compatibility: `/app/fdd` (FDD Generation).
+- Pages opened from another page have no sidebar entry. **Analysis Detail** is in the table below; its address names
+  the analysis and its open tab, `/app/impact-detail/<analysis id>/<tab>`, and a reload or shared link reloads it
+  (the old `/app/impact-detail` with no analysis lands on Release Analysis). Execution Evidence is
+  `/app/automation-run-detail/<run id>`; Regression Suite Review and Release Cycle are opened from their parent
+  and have no sections. Automation Studio owns its sub-addresses, `/app/automation-studio/<area>[/<record id>]`, with
+  its own navigation (doc 08).
+- **Result views** (Analysis Detail's tabs, FDD Generation's Preview / Test cases / Raw JSON) exist only once there is a
+  result. Until then the pane lists none and the address has no section; a cold load of one that has no result
+  to show falls back to the page's start and the address is corrected.
+- **Not sections:** the suite inspector on the Automation page is a modal dialog, not a place you are in, so its tabs
+  are not in the pane or the address.
+- FDD Generation was `/app/fdd`; that address still opens it and is rewritten to the full-word one.
 
 ## Pages and sections
 
@@ -49,13 +56,14 @@ The marketing site and the public event booth are separate trees: see [`../sitem
 | Automation | `/app/automation` | Coverage `/app/automation/coverage`<br>Release comparison `/app/automation/comparison`<br>Failed and impacted tests `/app/automation/impacted` |
 | Release Command Centre | `/app/platform-intelligence` |  |
 | Business Process Coverage | `/app/taxonomy-coverage` |  |
+| Analysis Detail (opened from Release Analysis) | `/app/impact-detail/<analysis id>` | Findings `/app/impact-detail/<analysis id>/findings`<br>Opt-in changes `/app/impact-detail/<analysis id>/opt-in-changes`<br>AI capabilities `/app/impact-detail/<analysis id>/ai-capabilities`<br>Regression areas `/app/impact-detail/<analysis id>/regression-areas`<br>Actions `/app/impact-detail/<analysis id>/actions`<br>Redwood and deprecations `/app/impact-detail/<analysis id>/redwood-and-deprecations`<br>Coverage gaps `/app/impact-detail/<analysis id>/coverage-gaps` |
 
 ### Implementation
 
 | Page | Address | Sections |
 |---|---|---|
 | Overview | `/app/implementation` |  |
-| FDD Generation | `/app/fdd` |  |
+| FDD Generation | `/app/functional-design-documents` | Preview `/app/functional-design-documents/preview`<br>Test cases `/app/functional-design-documents/test-cases`<br>Raw JSON `/app/functional-design-documents/raw-json` |
 | Configuration Studio | `/app/config-studio` | Documents `/app/config-studio/documents`<br>Requirements `/app/config-studio/requirements`<br>Integrations `/app/config-studio/integrations`<br>Environments `/app/config-studio/environments`<br>Assistant `/app/config-studio/assistant`<br>Changes `/app/config-studio/changes`<br>Readiness `/app/config-studio/readiness` |
 | Generate Test Cases | `/app/test-generation` |  |
 | Test Chat | `/app/test-chat` |  |

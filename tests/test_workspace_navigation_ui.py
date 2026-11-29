@@ -11,6 +11,7 @@ reload() and direct URLs. The three journeys from the brief:
 3. Implementation -> FDD Generation / Configuration Studio -> back to Implementation.
 """
 import asyncio
+import json
 import os
 import re
 
@@ -199,7 +200,7 @@ def _journeys(base, token):
         assert _pane_items(page)[0] == "implementation" and "fdd" in _pane_items(page) and "impact" not in _pane_items(page)
         _shot(page, "4-implementation")
         page.click("#qv-implementation-landing .qv-ws-card:has-text('FDD Generation')")
-        _wait_path(page, "/app/fdd")
+        _wait_path(page, "/app/functional-design-documents")
         assert _crumbs(page) == ["Implementation", "Project Alpha", "FDD Generation"]
         assert page.inner_text("#qv-parent-link") == "← Back to Implementation"
         assert page.is_hidden("#pd-global-back-bar"), "one back control only"
@@ -207,7 +208,7 @@ def _journeys(base, token):
         page.click("#qv-parent-link")
         _wait_path(page, "/app/implementation")
         page.go_back()
-        _wait_path(page, "/app/fdd")
+        _wait_path(page, "/app/functional-design-documents")
         page.reload()
         page.wait_for_function("() => document.querySelectorAll('#qv-page-crumbs-nav li').length === 3", timeout=20000)
         assert _crumbs(page) == ["Implementation", "Project Alpha", "FDD Generation"]
@@ -224,7 +225,7 @@ def _journeys(base, token):
         assert page.evaluate("() => document.activeElement.dataset.page") == "fdd"
         outline = page.evaluate("() => getComputedStyle(document.activeElement).outlineStyle")
         page.keyboard.press("Enter")
-        _wait_path(page, "/app/fdd")
+        _wait_path(page, "/app/functional-design-documents")
         page.focus(".qv-rail-btn[data-section='knowledge']")
         assert page.evaluate("() => getComputedStyle(document.activeElement).outlineStyle") != "none"
         page.keyboard.press("Enter")
@@ -310,8 +311,45 @@ def _journeys(base, token):
         _wait_path(page, "/app/release-explorer/opt-in")
         assert not page.is_visible(".sidebar .nav-item[data-page='kb'] + .qv-sections"), "only the open page lists sections"
 
+        # ── FDD Generation: a full-word address; the original /app/fdd still opens it and is rewritten ──
+        page.goto(base + "/app/fdd")
+        _wait_path(page, "/app/functional-design-documents")
+        page.wait_for_function("() => !_routingSilent", timeout=10000)          # the router has finished replaying the address
+        assert not page.is_visible(".sidebar .qv-sections"), "no result yet: no result views to list"
+        err = page.evaluate("() => { fddCurrentData = {test_cases: []}; try { fddSwitchTab('testcases'); return null; } catch (e) { return String(e); } }")  # a generated result exists
+        assert err is None, err
+        _wait_path(page, "/app/functional-design-documents/test-cases")
+        assert section(page) == "Test cases"
+        page.click(".sidebar .qv-section-item:has-text('Raw JSON')")
+        _wait_path(page, "/app/functional-design-documents/raw-json")
+        page.go_back()
+        _wait_path(page, "/app/functional-design-documents/test-cases")
+        page.goto(base + "/app/functional-design-documents/raw-json")           # no result to show after a cold load
+        _wait_path(page, "/app/functional-design-documents")
+
+        # ── Analysis Detail: restorable by analysis id, with its tab in the address ──
+        analysis = {"impacted_modules": [{"module_name": "Payables", "pillar": "ERP", "severity": "High", "change_type": "New",
+                                          "risk_score": 7, "impact_description": "x"}]}
+        summary = {"job_type": "impact_analysis", "status": "completed", "project_id": None,
+                   "stats": {"release_version": "26D", "overall_risk": "Medium"}}
+        page.route("**/api/jobs/job-aaa111/summary", lambda r: r.fulfill(status=200, content_type="application/json", body=json.dumps(summary)))
+        page.route("**/download/job-aaa111?format=json", lambda r: r.fulfill(status=200, content_type="application/json", body=json.dumps({"analysis": analysis})))
+        page.goto(base + "/app/impact-detail/job-aaa111/opt-in-changes")
+        page.wait_for_function("() => document.querySelector('.sidebar .qv-section-item.active')?.textContent === 'Opt-in changes'", timeout=30000)
+        assert page.eval_on_selector_all(".sidebar .qv-section-item", "els => els.length") == 7
+        assert _rail(page)["active"] == "release-validation"
+        page.click(".sidebar .qv-section-item:has-text('Findings')")
+        _wait_path(page, "/app/impact-detail/job-aaa111/findings")
+        page.go_back()
+        _wait_path(page, "/app/impact-detail/job-aaa111/opt-in-changes")
+        page.wait_for_function("() => document.querySelector('.sidebar .qv-section-item.active')?.textContent === 'Opt-in changes'", timeout=30000)
+        page.reload()
+        page.wait_for_function("() => document.querySelector('.sidebar .qv-section-item.active')?.textContent === 'Opt-in changes'", timeout=30000)
+        page.goto(base + "/app/impact-detail")                                  # the old form has no analysis to show
+        _wait_path(page, "/app/impact")
+
         # ── a scoped client account: the same rail and pane, trimmed to its pages ──
-        page.goto(base + "/app/fdd")                                         # a client signs in fresh, outside any release
+        page.goto(base + "/app/functional-design-documents")                                         # a client signs in fresh, outside any release
         page.wait_for_selector("#qv-rail", timeout=20000)
         page.evaluate("sessionStorage.removeItem('qava.releaseScope')")
         page.evaluate("_applyFeatureScope({email: 'client@example.com', allowed_features: ['projects', 'impact', 'automation', 'fdd']})")
@@ -329,7 +367,7 @@ def _journeys(base, token):
         assert "Release Validation" not in crumb and "Implementation" not in crumb, crumb
         assert not page.is_visible("#qv-parent-link")
         page.click(".qv-rail-btn[data-section='implementation']")
-        _wait_path(page, "/app/fdd")
+        _wait_path(page, "/app/functional-design-documents")
         assert _pane_items(page) == ["fdd"], _pane_items(page)
         page.click(".qv-rail-btn[data-section='release-validation']")
         _wait_path(page, "/app/impact")

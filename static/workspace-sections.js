@@ -45,10 +45,42 @@ const QV_SECTIONS = {
   },
 };
 
+const _qvSlug = (label) => String(label).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+// Result views of a page (Analysis Detail, FDD result): they exist only once there is a result, so an
+// address names one only then. A cold load of such an address has no result to show; it falls back to
+// the page's start (or, for Analysis Detail, to Release Analysis) and the address is corrected.
+Object.assign(QV_SECTIONS, {
+  'impact-detail': {
+    record: '<analysis id>',            // the analysis the page shows, in the address before the tab
+    catalog: [['findings', 'Findings'], ['optin', 'Opt-in changes'], ['ai', 'AI capabilities'], ['regression', 'Regression areas'],
+      ['actions', 'Actions'], ['changes', 'Redwood and deprecations'], ['gaps', 'Coverage gaps']],
+    ready: () => typeof iad !== 'undefined' && !!iad.d,
+    current: () => iad.tab,
+    open: (key) => { const b = document.querySelector(`.iad-tab[data-iad-tab="${key}"]`); if (b) b.click(); },
+  },
+  fdd: {
+    catalog: [['preview', 'Preview'], ['testcases', 'Test cases'], ['rawjson', 'Raw JSON']],
+    ready: () => typeof fddCurrentData !== 'undefined' && !!fddCurrentData,
+    current: () => { const b = document.querySelector('.fdd-tab.active'); return b ? b.id.replace('fdd-tab-', '') : null; },
+    open: (key) => fddSwitchTab(key),
+  },
+});
+
+/** Every section the page can have, whether or not a result exists yet (the sitemap lists these). */
+function _qvSectionCatalog(page) {
+  const def = QV_SECTIONS[page];
+  if (!def) return [];
+  try {
+    if (def.catalog) return def.catalog.map(([key, label]) => ({ key, label, slug: _qvSlug(label) }));
+    return def.items() || [];
+  } catch (e) { return []; }   // the page's script has not loaded yet
+}
 function _qvSectionItems(page) {
   const def = QV_SECTIONS[page];
   if (!def) return [];
-  try { return def.items() || []; } catch (e) { return []; }   // the page's script has not loaded yet
+  try { if (def.ready && !def.ready()) return []; } catch (e) { return []; }
+  return _qvSectionCatalog(page);
 }
 function _qvSectionCurrent(page) {
   try { return QV_SECTIONS[page].current(); } catch (e) { return null; }
@@ -61,6 +93,12 @@ function qvSectionSegment(page) {
   const cur = _qvSectionCurrent(page);
   const item = _qvSectionItems(page).find((i) => i.key === cur);
   return item ? item.slug : '';
+}
+
+/** The section key an address segment names, or null. */
+function qvSectionKeyForSlug(page, slug) {
+  const item = _qvSectionCatalog(page).find((i) => i.slug === slug);
+  return item ? item.key : null;
 }
 
 /** Open the section an address names (after the page itself has initialised). */
@@ -88,7 +126,8 @@ function qvRenderSections(page) {
     if (el.getAttribute('aria-current') === 'true') el.setAttribute('aria-current', 'page');   // back to the current page
   });
   const items = _qvSectionItems(page);
-  const entry = typeof _qvNavEl === 'function' ? _qvNavEl(page) : null;
+  // A page opened from another (Analysis Detail) keeps its sections under the entry it belongs to.
+  const entry = typeof _qvNavEl === 'function' ? (_qvNavEl(page) || _qvNavEl(QV_PAGE_PARENT[page])) : null;
   if (!entry || !items.length) return;
   const cur = _qvSectionCurrent(page);
   const list = document.createElement('div');
@@ -130,6 +169,27 @@ function _qvWrapSectionSetters() {
   wrap('rxGo', 'release-explorer');
   wrap('kgTabSelect', 'platform-kg');
   wrap('automationTabSelect', 'automation');
+  wrap('fddSwitchTab', 'fdd');
+  // The sections of Analysis Detail exist once the analysis is drawn: list them and write the tab into the
+  // address in place (the entry for this analysis was already added when it was opened).
+  const drawn = window._iadRender;
+  if (typeof drawn === 'function' && !drawn._qvWrapped) {
+    window._iadRender = function qvIadRender() {
+      const out = drawn.apply(this, arguments);
+      if (typeof _currentPage !== 'undefined' && _currentPage === 'impact-detail') {
+        qvRenderSections('impact-detail');
+        if (typeof _syncUrl === 'function') _syncUrl({ replace: true });
+      }
+      return out;
+    };
+    window._iadRender._qvWrapped = true;
+  }
+  // Analysis Detail's tabs are changed by a delegated click handler; follow it once it has run.
+  document.addEventListener('click', (e) => {
+    if (e.target.closest && e.target.closest('[data-iad-tab]') && typeof _currentPage !== 'undefined' && _currentPage === 'impact-detail') {
+      setTimeout(() => qvSectionChanged('impact-detail'), 0);
+    }
+  });
 }
 
 // ── sitemap ─────────────────────────────────────────────────────────────────
@@ -143,7 +203,7 @@ function qvSitemap() {
   pages.forEach((el) => {
     const page = el.dataset.page;
     const seg = typeof _pageToUrlSegment === 'function' ? _pageToUrlSegment(page) : page;
-    let sections = _qvSectionItems(page).map((i) => ({ label: i.label, path: `/app/${seg}/${i.slug}` }));
+    let sections = _qvSectionCatalog(page).map((i) => ({ label: i.label, path: `/app/${seg}/${i.slug}` }));
     if (page === 'projects') {
       // The Dashboard's views are the project's tabs; its address carries the project id.
       sections = Array.from(document.querySelectorAll('#pd-tabbar .toggle-btn[data-pdtab]')).map((b) => ({
@@ -159,6 +219,18 @@ function qvSitemap() {
       label: (typeof _qvSidebarLabel === 'function' && _qvSidebarLabel(page)) || el.textContent.trim().replace(/\s+/g, ' '),
       path: page === 'projects' ? `/app/${seg}` : `/app/${seg}`,
       sections,
+    });
+  });
+  // Pages opened from another page: no sidebar entry, but their sections and addresses are part of the map.
+  Object.keys(QV_SECTIONS).forEach((page) => {
+    if (rows.some((r) => r.page === page) || !QV_PAGE_PARENT[page]) return;
+    const seg = typeof _pageToUrlSegment === 'function' ? _pageToUrlSegment(page) : page;
+    const parent = (typeof _qvSidebarLabel === 'function' && _qvSidebarLabel(QV_PAGE_PARENT[page])) || QV_PAGE_PARENT[page];
+    const names = { 'impact-detail': 'Analysis Detail' };
+    rows.push({
+      workspace: qvPageSection(page) || 'projects', page, label: `${names[page] || page} (opened from ${parent})`,
+      path: `/app/${seg}${QV_SECTIONS[page].record ? '/' + QV_SECTIONS[page].record : ''}`,
+      sections: _qvSectionCatalog(page).map((i) => ({ label: i.label, path: `/app/${seg}${QV_SECTIONS[page].record ? '/' + QV_SECTIONS[page].record : ''}/${i.slug}` })),
     });
   });
   return rows;

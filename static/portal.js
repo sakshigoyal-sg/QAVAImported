@@ -938,6 +938,7 @@ const _PAGE_URL_SEGMENT = {
   nextgen: 'next-generation-analysis',
   est: 'test-estimation',
   kb: 'knowledge-base',
+  fdd: 'functional-design-documents',
   config: 'configuration-workbook',
   'platform-intel': 'platform-intelligence',
   'platform-kg': 'platform-knowledge-graph',
@@ -974,6 +975,11 @@ function _buildAppPath() {
     // it here and never builds a URL anywhere else (navigation doc 08 §0.2).
     const sub = stRoutePath();
     if (sub) path += '/' + sub;
+  } else if (_currentPage === 'impact-detail' && typeof iad !== 'undefined' && iad.jobId && /^[A-Za-z0-9_-]{1,80}$/.test(String(iad.jobId))) {
+    // The analysis the page shows (an opaque job id, like a run id), then its open tab.
+    path += '/' + iad.jobId;
+    const tab = typeof qvSectionSegment === 'function' ? qvSectionSegment('impact-detail') : '';
+    if (tab) path += '/' + tab;
   } else if (typeof qvSectionSegment === 'function' && qvSectionSegment(_currentPage)) {
     // A section inside the page (Configuration Studio tab, Release Explorer view, ...):
     // the address names it (workspace-sections.js).
@@ -1022,6 +1028,14 @@ function _confirmLeaveUnsaved(page) {
 // corrected with a replace, so Back never returns to the alias.
 function _legacyRedirect(route) {
   if (!route) return route;
+  // /app/fdd was the original address of FDD Generation; it still opens it and is rewritten in place.
+  if (route.page === 'fdd' && !route.release && /^\/app\/fdd(\/|$)/.test(location.pathname)) {
+    return { page: 'fdd', rest: route.rest, replaced: true };
+  }
+  // An Analysis Detail address without an analysis id (the old form) has nothing to show: land on Release Analysis.
+  if (route.page === 'impact-detail' && !route.rest[0]) {
+    return { page: 'impact', rest: [], release: route.release, replaced: true };
+  }
   // flow-builder  -> Automation Studio, Test Discovery (scenario library tab).
   //                  (Flow Builder page deleted 2026-11-12)
   if (route.page === 'flow-builder') {
@@ -1076,6 +1090,18 @@ function _applyRoute(route, { isPopstate } = {}) {
     return;
   }
 
+  // Back or Forward between two sections of the page already open (a Configuration Studio tab, an FDD
+  // result view): switch the section only. Replaying the page would reload it and drop what it holds.
+  if (isPopstate && route.page === _currentPage && typeof QV_SECTIONS !== 'undefined' && QV_SECTIONS[route.page]
+      && !QV_SECTIONS[route.page].ownsUrl && typeof qvSectionApply === 'function' && typeof _qvSectionItems === 'function'
+      && _qvSectionItems(route.page).length && (route.page !== 'impact-detail' || route.rest[0] === iad.jobId)) {
+    _routingSilent = true;
+    qvSectionApply(route.page, route.page === 'impact-detail' ? route.rest[1] : route.rest[0]);
+    _routingSilent = false;
+    _syncUrl({ replace: true });
+    return;
+  }
+
   // The address decides the release scope: a release path opens that release,
   // a plain path (/app/automation/coverage, an old bookmark) shows the page
   // across releases, as it always did.
@@ -1121,6 +1147,10 @@ function _applyRoute(route, { isPopstate } = {}) {
     initResult = Promise.resolve(automationInit()).then(() => {
       if (seq === _routeApplySeq && location.pathname.includes('/automation-run-detail/')) automationRunDetailOpen(runId);
     });
+  } else if (route.page === 'impact-detail' && typeof iaDetailInit === 'function') {
+    // Reload, shared link, Back or Forward: load the analysis the address names, on the tab it names.
+    const tab = typeof qvSectionKeyForSlug === 'function' ? qvSectionKeyForSlug('impact-detail', route.rest[1]) : null;
+    initResult = iaDetailInit(route.rest[0], tab ? { tab } : undefined);
   } else if (route.page === 'automation-studio' && typeof stRouteApply === 'function') {
     // Studio replays its own sub-path (area / record id). It corrects a bad
     // path itself, with a replace, once it knows what the record is.
