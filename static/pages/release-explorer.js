@@ -166,10 +166,16 @@ async function rxInit() {
   }
 }
 
+// A view chosen while a change is open (from the pane, the address, Back) closes the change first.
+function _rxCloseDetail() {
+  if (!rx.openId) return;
+  rx.openId = null; _rxRelease(); _rxShow('main');
+}
 function rxSetPillar(p) { rx.pillar = p; rx.f.module = ''; rx.f.area = ''; rx.shown = 40; _rxRender(); }
-function rxSetTab(t) { rx.tab = t; rx.shown = 40; _rxResetFacets(); _rxRender(); }
+function rxSetTab(t) { _rxCloseDetail(); rx.tab = t; rx.shown = 40; _rxResetFacets(); _rxRender(); }
 function _rxResetFacets() { Object.keys(rx.f).forEach((k) => { rx.f[k] = ''; }); }
 function rxGo(tab, facet, value) {
+  _rxCloseDetail();
   rx.tab = tab; _rxResetFacets(); rx.shown = 40;
   if (facet) rx.f[facet] = value;
   _rxRender();
@@ -430,6 +436,7 @@ async function rxOpen(id) {
   rx.lastScroll = window.scrollY; rx.openId = id; rx.detailTab = 'summary'; rx.focusTitle = true;
   const row = rx.rows.find((r) => r.id === id);
   _rxShow('detail');
+  if (typeof _syncUrl === 'function') _syncUrl();   // the change has its own address: /app/release-explorer/<view>/<change id>
   window.scrollTo(0, 0);
   _rxEl('rx-view-detail').innerHTML = `<div class="rx-state"><div class="rx-state-text">Loading ${_rxEsc(row ? row.n : 'change')}…</div></div>`;
   try {
@@ -445,6 +452,7 @@ function rxBack() {
   const backId = rx.openId;
   rx.openId = null; _rxRelease();
   _rxShow('main'); _rxRender();
+  if (typeof _syncUrl === 'function') _syncUrl();
   window.scrollTo(0, rx.lastScroll || 0);
   const row = backId && document.querySelector(`#rx-list .rx-rowh[data-id="${CSS.escape(backId)}"]`);
   if (row) row.focus({ preventScroll: true });

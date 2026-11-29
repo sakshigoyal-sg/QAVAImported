@@ -4,8 +4,10 @@
 // backend authorization and project ownership remain enforced by each route.
 const PRODUCT_PAGE_META = {
   projects: ["Overview", "Projects"],
+  "release-validation": ["Release validation", "Release Validation"],
+  implementation: ["Implementation", "Implementation"],
   "platform-intel": ["Release intelligence", "Release Command Centre"],
-  impact: ["Release intelligence", "Oracle Release Analysis"],
+  impact: ["Release intelligence", "Release Analysis"],
   "impact-detail": ["Release intelligence", "Analysis Detail"],
   "release-explorer": ["Release intelligence", "Release Explorer"],
   "feature-adoption": ["Release intelligence", "Feature Adoption"],
@@ -39,8 +41,10 @@ const PRODUCT_PAGE_META = {
 };
 
 const PRODUCT_COMMANDS = [
+  ["Release Validation", "Open an Oracle release and validate it", "release-validation", "qvReleaseValidationInit"],
+  ["Implementation", "FDDs, configuration and test preparation for a project", "implementation", "qvImplementationInit"],
   ["Release Command Centre", "Compare Oracle releases and review material change", "platform-intel", "platformIntelInit"],
-  ["Oracle Release Analysis", "Assess customer-specific impact", "impact", ""],
+  ["Release Analysis", "Assess customer-specific impact", "impact", ""],
   ["Release Explorer", "Browse every Oracle change by pillar and module", "release-explorer", "rxInit"],
   ["Feature Adoption", "See what Oracle's new features mean for a project", "feature-adoption", "faInit"],
   ["Configuration Review", "Compare business-unit configuration with a reference", "config-review", "crvInit"],
