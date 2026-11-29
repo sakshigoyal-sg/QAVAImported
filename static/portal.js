@@ -986,6 +986,8 @@ function _buildAppPath() {
     // A section inside the page (Configuration Studio tab, Release Explorer view, ...):
     // the address names it (workspace-sections.js).
     path += '/' + qvSectionSegment(_currentPage);
+    // A record open inside the page (a Release Explorer change) follows the view.
+    if (_currentPage === 'release-explorer' && typeof rx !== 'undefined' && rx.openId && /^[A-Za-z0-9_-]{1,80}$/.test(String(rx.openId))) path += '/' + rx.openId;
   }
   // Release Validation pages opened inside a release carry it in the path:
   // /app/release-validation/<release>/<page>[/...] (workspace-nav.js).
@@ -1098,8 +1100,10 @@ function _applyRoute(route, { isPopstate } = {}) {
       && !QV_SECTIONS[route.page].ownsUrl && typeof qvSectionApply === 'function' && typeof _qvSectionItems === 'function'
       && _qvSectionItems(route.page).length && (route.page !== 'impact-detail' || route.rest[0] === iad.jobId)) {
     _routingSilent = true;
-    try { qvSectionApply(route.page, route.page === 'impact-detail' ? route.rest[1] : route.rest[0]); }
-    finally { _routingSilent = false; }
+    try {
+      qvSectionApply(route.page, route.page === 'impact-detail' ? route.rest[1] : route.rest[0]);
+      if (typeof qvRecordApply === 'function') qvRecordApply(route.page, route.rest[1]);
+    } finally { _routingSilent = false; }
     _syncUrl({ replace: true });
     return;
   }
@@ -1178,8 +1182,10 @@ function _applyRoute(route, { isPopstate } = {}) {
       // Open the section the address names, then make the address say which one is open
       // (a replace: an address without a section, or a wrong one, gets no history entry).
       _routingSilent = true;
-      try { qvSectionApply(route.page, route.rest[0]); }
-      finally { _routingSilent = false; }
+      try {
+        qvSectionApply(route.page, route.rest[0]);
+        if (typeof qvRecordApply === 'function') qvRecordApply(route.page, route.rest[1]);
+      } finally { _routingSilent = false; }
       _syncUrl({ replace: true });
     }
     if (route.replaced) _syncUrl({ replace: true });
@@ -9523,6 +9529,8 @@ function automationTabSelect(tab) {
     document.getElementById(`automation-panel-${t}`)?.classList.toggle('hidden', t !== tab);
   });
   _currentAutomationTab = tab;
+  // Coverage is the page's overview (charts, suites, execution history). The other two views stand on their own.
+  document.getElementById('automation-dashboard')?.classList.toggle('hidden', tab !== 'coverage');
   if (_currentPage === 'automation') _syncUrl();
 }
 

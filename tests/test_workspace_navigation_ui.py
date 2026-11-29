@@ -135,6 +135,25 @@ def _journeys(base, token):
         assert _current_nav(page) == ["Automation"], "the run keeps its parent highlighted"
         _shot(page, "3-release-run")
 
+        # The Automation views stay in the pane while a run is open, and each one shows its own content.
+        labels = "els => els.map(e => e.firstChild.textContent)"
+        assert page.eval_on_selector_all(".sidebar .qv-section-item", labels) == ["Coverage", "Release comparison", "Failed and impacted tests"]
+        assert not page.is_visible(".sidebar .qv-section-item.active"), "a run belongs to no single view"
+        assert not page.evaluate("document.body.classList.contains('qv-pane-hidden')")
+        page.click(".sidebar .qv-section-item:has-text('Release comparison')")
+        _wait_path(page, "/app/release-validation/26D/automation/comparison")
+        assert page.is_hidden("#automation-dashboard") and page.is_visible("#automation-panel-comparison")
+        assert page.is_hidden("#automation-panel-impacted")
+        page.click(".sidebar .qv-section-item:has-text('Failed and impacted tests')")
+        _wait_path(page, "/app/release-validation/26D/automation/impacted")
+        assert page.is_visible("#automation-panel-impacted") and page.is_hidden("#automation-panel-comparison") and page.is_hidden("#automation-dashboard")
+        page.click(".sidebar .qv-section-item:has-text('Coverage')")
+        _wait_path(page, "/app/release-validation/26D/automation/coverage")
+        assert page.is_visible("#automation-dashboard") and page.is_hidden("#automation-panel-impacted")
+        assert page.is_hidden("#qv-auto-tabs"), "the page's own tab strip steps aside while the pane is open"
+        page.click("#automation-runs-tbody tr")
+        page.wait_for_function("() => /^\\/app\\/release-validation\\/26D\\/automation-run-detail\\/[A-Za-z0-9_-]+$/.test(location.pathname)", timeout=15000)
+
         # Reload and a direct link restore the run, the release and the highlight.
         page.reload()
         page.wait_for_function("() => !document.getElementById('ard-page-body').classList.contains('hidden')", timeout=20000)
@@ -276,6 +295,17 @@ def _journeys(base, token):
         page.wait_for_timeout(800)
         assert page.evaluate("_currentProjectTab") == "overview"
 
+        # A page opened from the Dashboard (Release Cycle) keeps the project's views in the pane; choosing one returns to it.
+        page.evaluate("navigateTo('release-cycle')")
+        page.wait_for_function("() => _currentPage === 'release-cycle'", timeout=15000)
+        page.wait_for_selector("#qv-pane-projects .qv-view", state="visible", timeout=10000)
+        assert page.eval_on_selector_all("#qv-pane-projects .qv-view", "els => els.length") == 5
+        assert page.evaluate("document.querySelectorAll('#qv-pane-projects .qv-view.active').length") == 0
+        page.click("#qv-pane-projects .qv-view:has-text('Test Management')")
+        page.wait_for_function("() => _currentPage === 'projects'", timeout=15000)
+        page.wait_for_function("() => _currentProjectTab !== 'overview'", timeout=15000)
+        assert page.evaluate("!!window._pdCurrentProjectId"), "the project stays open"
+
         # ── sections inside a page: listed in the pane, carried in the address, replayed on Back and reload ──
         def section(pg):
             return pg.evaluate("() => ((document.querySelector('.sidebar .qv-section-item.active') || {}).firstChild || {}).textContent")
@@ -302,6 +332,33 @@ def _journeys(base, token):
         page.goto(base + "/app/config-studio/not-a-section")                # an unknown one is corrected, not kept
         _wait_path(page, "/app/config-studio/documents")
 
+        # Every view of every page with views: choosing it shows content of its own (no two views alike), keeps the
+        # list in the pane, marks the chosen one, and writes it in the address. Nothing throws on the way.
+        errors = []
+        page.on("pageerror", lambda e: errors.append(str(e)))
+        def crawl(path, distinct=True):
+            page.goto(base + path)
+            page.wait_for_selector(".sidebar .qv-section-item", timeout=30000)
+            names = page.eval_on_selector_all(".sidebar .qv-section-item", "els => els.map(e => e.firstChild.textContent)")
+            assert len(names) >= 3, (path, names)
+            seen = {}
+            for name in names:
+                page.click(f".sidebar .qv-section-item:text-is('{name}')")
+                page.wait_for_function("(n) => (document.querySelector('.sidebar .qv-section-item.active') || {firstChild: {}}).firstChild.textContent === n", arg=name, timeout=15000)
+                page.wait_for_timeout(400)
+                assert page.eval_on_selector_all(".sidebar .qv-section-item", "els => els.map(e => e.firstChild.textContent)") == names, (path, name)
+                assert not page.evaluate("document.body.classList.contains('qv-pane-hidden')"), "choosing a view never closes the menu"
+                text = page.evaluate("() => document.getElementById('page-' + _currentPage).innerText")
+                for other, other_text in (seen.items() if distinct else []):
+                    assert text != other_text, f"{path}: '{name}' shows the same as '{other}'"
+                seen[name] = text
+            return names
+        crawl("/app/config-studio", distinct=False)    # this test account has no configuration project: every view shows its empty state
+        crawl("/app/platform-knowledge-graph")
+        crawl("/app/release-explorer")
+        crawl("/app/automation")
+        assert not errors, errors
+
         page.goto(base + "/app/release-explorer/opt-in")
         page.wait_for_function("() => document.querySelector('.sidebar .qv-section-item.active')?.firstChild?.textContent === 'Opt-in'", timeout=30000)
         assert page.evaluate("rx.tab") == "optin"
@@ -319,6 +376,23 @@ def _journeys(base, token):
         page.go_back()
         _wait_path(page, "/app/release-explorer/opt-in")
         assert not page.is_visible(".sidebar .nav-item[data-page='kb'] + .qv-sections"), "only the open page lists sections"
+
+        # A change opened inside Release Explorer has its own address; the pane's views still work while it is open.
+        page.evaluate("document.querySelector('#page-release-explorer [onclick*=\"rxOpen\"]').click()")
+        page.wait_for_function("() => /^\\/app\\/release-explorer\\/opt-in\\/[A-Za-z0-9_-]+$/.test(location.pathname)", timeout=15000)
+        change_path = _path(page)
+        assert page.is_visible("#rx-view-detail")
+        page.click(".sidebar .qv-section-item:has-text('Overview')")
+        _wait_path(page, "/app/release-explorer/overview")
+        assert page.is_hidden("#rx-view-detail") and page.is_visible("#rx-view-main"), "choosing a view closes the open change"
+        page.go_back()
+        _wait_path(page, change_path)
+        page.wait_for_function("() => !document.getElementById('rx-view-detail').classList.contains('hidden')", timeout=15000)
+        page.reload()                                                       # the address restores the change itself
+        page.wait_for_function("() => !document.getElementById('rx-view-detail').classList.contains('hidden') && !!rx.detailCache[rx.openId]", timeout=30000)
+        assert _path(page) == change_path
+        page.go_back()
+        _wait_path(page, "/app/release-explorer/opt-in")
 
         # Keyboard: choosing a section with Enter must not throw focus back to the top of the document.
         page.focus(".sidebar .qv-section-item:has-text('Geographic')")

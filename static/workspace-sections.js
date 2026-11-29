@@ -111,6 +111,14 @@ function qvSectionApply(page, slug) {
   qvRenderSections(page);
 }
 
+/** A record open inside a page, named after the section in the address (a Release Explorer change). */
+function qvRecordApply(page, id) {
+  if (page !== 'release-explorer' || typeof rx === 'undefined') return;
+  const ok = id && /^[A-Za-z0-9_-]{1,80}$/.test(id);
+  if (ok && rx.openId !== id) rxOpen(id);
+  else if (!ok && rx.openId) { _rxCloseDetail(); _rxRender(); }
+}
+
 /** A section was chosen (by a person, or by the page itself): the address and the pane follow. */
 function qvSectionChanged(page) {
   const replace = !!window._qvReplaceNext;
@@ -136,11 +144,17 @@ function _qvRenderSectionsInner(page) {
     el.classList.remove('has-sections');
     if (el.getAttribute('aria-current') === 'true') el.setAttribute('aria-current', 'page');   // back to the current page
   });
-  const items = _qvSectionItems(page);
+  // A record opened from a page that has views (an execution opened from Automation) keeps its parent's
+  // views in the pane, so the menu does not vanish when you open it; choosing one goes back to the parent.
+  const parent = QV_PAGE_PARENT[page];
+  const own = _qvSectionItems(page);
+  const viaParent = !own.length && parent && QV_SECTIONS[parent] ? parent : null;
+  const owner = viaParent || page;
+  const items = viaParent ? _qvSectionItems(parent) : own;
   // A page opened from another (Analysis Detail) keeps its sections under the entry it belongs to.
-  const entry = typeof _qvNavEl === 'function' ? (_qvNavEl(page) || _qvNavEl(QV_PAGE_PARENT[page])) : null;
+  const entry = typeof _qvNavEl === 'function' ? (_qvNavEl(page) || _qvNavEl(parent)) : null;
   if (!entry || !items.length || (typeof _qvEntryVisible === 'function' && !_qvEntryVisible(entry))) return;
-  const cur = _qvSectionCurrent(page);
+  const cur = viaParent ? null : _qvSectionCurrent(page);
   const list = document.createElement('div');
   list.className = 'qv-sections';
   list.setAttribute('role', 'group');
@@ -154,7 +168,16 @@ function _qvRenderSectionsInner(page) {
     if (item.key === cur) a.setAttribute('aria-current', 'page');
     a.textContent = item.label;
     if (item.count != null) { const n = document.createElement('span'); n.className = 'qv-count'; n.textContent = item.count; a.appendChild(n); }
-    a.addEventListener('click', () => { QV_SECTIONS[page].open(item.key); qvSectionChanged(page); });
+    a.addEventListener('click', () => {
+      if (viaParent) {
+        // Back to the parent page, then to the chosen view.
+        if (typeof navigateTo === 'function') navigateTo(parent);
+        QV_SECTIONS[parent].open(item.key);
+        qvSectionChanged(parent);
+        return;
+      }
+      QV_SECTIONS[owner].open(item.key); qvSectionChanged(page);
+    });
     list.appendChild(a);
   });
   entry.after(list);

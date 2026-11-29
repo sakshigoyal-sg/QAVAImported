@@ -1421,7 +1421,7 @@ Oracle's own screenshots, which are served behind login and shown from blob URLs
   field. Stated on the page.
 - **Known limits:** two Drive PDFs (77 MB and 99 MB) would not read, Oracle's own local text covers them; the 83 added
   features have no type/priority/test classification yet; images are 47 MB under `data/` (check before committing);
-  no per-change deep link yet (the page is in-SPA).
+  a change has its own address `/app/release-explorer/<view>/<change id>` (2026-11-29).
 - Tests: `tests/test_release_explorer.py`.
 
 ## Oracle AI World event booth: 26D Release Impact page (2026-10-25)

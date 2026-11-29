@@ -31,6 +31,9 @@ The marketing site and the public event booth are separate trees: see [`../sitem
 - **Result views** (Analysis Detail's tabs, FDD Generation's Preview / Test cases / Raw JSON) exist only once there is a
   result. Until then the pane lists none and the address has no section; a cold load of one that has no result
   to show falls back to the page's start and the address is corrected.
+- **Records inside a page:** a Release Explorer change is `/app/release-explorer/<view>/<change id>` (reload and
+  Back restore it; choosing a view in the pane closes it). An execution opened from Automation
+  (`/app/automation-run-detail/<run id>`) keeps Automation's three views in the pane; choosing one returns to Automation.
 - **Not sections:** the suite inspector on the Automation page is a modal dialog, not a place you are in, so its tabs
   are not in the pane or the address.
 - FDD Generation was `/app/fdd`; that address still opens it and is rewritten to the full-word one.

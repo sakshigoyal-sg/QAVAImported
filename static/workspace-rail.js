@@ -149,12 +149,20 @@ function qvPaneSet(open) {
 
 // ── sub-menus ───────────────────────────────────────────────────────────────
 
+/** A Dashboard view chosen from the pane: from a page opened off the Dashboard it returns to the Dashboard first. */
+function qvOpenProjectView(tab) {
+  if (_currentPage !== 'projects' && typeof navigateTo === 'function') navigateTo('projects');
+  pdShowTab(tab);
+}
+
 // Dashboard's sub-menu: the project's own views (the tabs it shows on the page).
 function qvRenderProjectViews() {
   const mount = document.getElementById('qv-pane-projects');
   if (!mount) return;
   const tabs = Array.from(document.querySelectorAll('#pd-tabbar .toggle-btn[data-pdtab]'));
-  const open = _qvRailSection === 'projects' && typeof _currentPage !== 'undefined' && _currentPage === 'projects' && !!window._pdCurrentProjectId && tabs.length > 0;
+  const shown = _qvLastPage;   // the page being opened (set by qvNavUpdate before the pane is drawn)
+  const onDashboard = shown === 'projects' || QV_PAGE_PARENT[shown] === 'projects';   // a page opened from the Dashboard keeps its views
+  const open = _qvRailSection === 'projects' && onDashboard && !!window._pdCurrentProjectId && tabs.length > 0;
   mount.classList.toggle('hidden', !open);
   const name = document.getElementById('qv-pane-project-name');
   if (name) {
@@ -166,8 +174,8 @@ function qvRenderProjectViews() {
   const hadFocus = document.activeElement && document.activeElement.classList && document.activeElement.classList.contains('qv-view') ? document.activeElement.textContent.trim() : null;
   const views = tabs.map((b) => {
     const tab = b.getAttribute('data-pdtab');
-    const current = b.classList.contains('active');
-    return `<a class="nav-item nav-subitem qv-view${current ? ' active' : ''}" tabindex="0" role="link"${current ? ' aria-current="page"' : ''} onclick="${`pdShowTab(${jsArg(tab)})`.replace(/"/g, '&quot;')}">${escapeHtml(b.textContent.trim())}</a>`;
+    const current = b.classList.contains('active') && shown === 'projects';
+    return `<a class="nav-item nav-subitem qv-view${current ? ' active' : ''}" tabindex="0" role="link"${current ? ' aria-current="page"' : ''} onclick="${`qvOpenProjectView(${jsArg(tab)})`.replace(/"/g, '&quot;')}">${escapeHtml(b.textContent.trim())}</a>`;
   }).join('');
   mount.innerHTML = views;
   if (hadFocus) { const again = Array.from(mount.querySelectorAll('.qv-view')).find((a) => a.textContent.trim() === hadFocus); if (again) again.focus({ preventScroll: true }); }
