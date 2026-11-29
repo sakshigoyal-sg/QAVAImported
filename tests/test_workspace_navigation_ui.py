@@ -236,6 +236,7 @@ def _journeys(base, token):
         page.click("#qv-pane-hide")
         assert page.evaluate("document.body.classList.contains('qv-pane-hidden')")
         assert not page.is_visible(".sidebar") and page.is_visible("#qv-rail")
+        assert page.is_visible("#qv-pane-toggle"), "the way back is at the top of the rail"
         assert page.get_attribute("#qv-pane-toggle", "aria-expanded") == "false"
         assert page.evaluate("document.activeElement.id") == "qv-pane-toggle", "focus moves to the control that brings it back"
         assert page.evaluate("() => document.getElementById('main-content').getBoundingClientRect().left") < width_open
@@ -249,6 +250,7 @@ def _journeys(base, token):
         page.focus("#qv-pane-toggle")
         page.keyboard.press("Enter")
         assert page.is_visible(".sidebar") and page.get_attribute("#qv-pane-toggle", "aria-expanded") == "true"
+        assert not page.is_visible("#qv-pane-toggle"), "one hide control only: the pane's own header has it"
 
         # ── a sub-menu collapses; the page on screen always stays listed ──
         page.goto(base + "/app/release-validation/26D/feature-adoption")

@@ -60,9 +60,9 @@ function qvRailBuild() {
     `<button type="button" class="qv-rail-btn" data-section="${id}" aria-label="${id}">${QV_RAIL_ICON[id]}<span class="qv-rail-tip"></span></button>`).join('');
   rail.innerHTML = `
     <div class="qv-rail-logo" aria-hidden="true"><img src="/marketing/oracle-ai-site/assets/qava-logo-white.svg" alt="" /></div>
+    <div class="qv-rail-pane"><button type="button" class="qv-rail-btn" id="qv-pane-toggle" aria-controls="qv-pane-head" onclick="qvPaneSet(!_qvPaneOpen)"><span class="qv-rail-ico"></span><span class="qv-rail-tip"></span></button></div>
     <div class="qv-rail-main">${buttons}</div>
     <div class="qv-rail-foot">
-      <button type="button" class="qv-rail-btn" id="qv-pane-toggle" aria-controls="qv-pane-head" onclick="qvPaneSet(!_qvPaneOpen)"><span class="qv-rail-ico"></span><span class="qv-rail-tip"></span></button>
       <button type="button" class="qv-rail-btn qv-rail-user hidden" id="qv-rail-user" aria-haspopup="menu" aria-label="Account" onclick="authAccountMenu(this)"><span id="qv-rail-avatar">?</span><span class="qv-rail-tip">Account</span></button>
     </div>`;
   rail.querySelectorAll('.qv-rail-btn[data-section]').forEach((btn) => btn.addEventListener('click', () => qvRailGo(btn.dataset.section)));

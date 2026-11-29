@@ -7891,6 +7891,9 @@ body.studio-fullwidth .qv-page-crumbs { display: none; }
   }
   .qv-rail-logo { align-items: center; display: flex; height: 68px; justify-content: center; }
   .qv-rail-logo img { height: 32px; object-fit: cover; object-position: left center; width: 32px; }
+  /* One hide control: in the pane's header. The rail offers "show menu" only while the pane is hidden. */
+  .qv-rail-pane { display: none; padding-top: 8px; }
+  body.qv-pane-hidden .qv-rail-pane { display: block; }
   .qv-rail-main { display: flex; flex: 1; flex-direction: column; gap: 6px; padding: 8px 0; }
   .qv-rail-foot { display: flex; flex-direction: column; gap: 6px; padding: 8px 0 14px; }
   .qv-rail-btn {
