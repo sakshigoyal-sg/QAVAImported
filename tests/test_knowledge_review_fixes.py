@@ -1339,3 +1339,34 @@ async def test_module_download_never_borrows_another_tenants_steps(routes_env):
                      test_cases=[{"tc_name": "Create Purchase Order Zeta", "steps": steps("TENANT-A-OWN-STEP")}])
         resp = await c.get("/api/knowledge-graph/modules/Purchasing/test-cases/download?fmt=json", headers=_auth(me))
     assert "TENANT-A-OWN-STEP" in resp.text and "TENANT-B-SECRET-STEP" not in resp.text
+
+
+def test_scoped_module_list_holds_only_modules_the_project_has_tests_in(kg_db):
+    """Modules are shared reference entities. A client's Process Map listed every module any project ever
+    created, each at 0%, so a project whose tests were linked showed '0 of 8 modules covered'."""
+    kg = KnowledgeGraph()
+    payroll = kg.add_entity(EntityType.MODULE, "Payroll", props={"pillar": "HCM"}, project_id="", governed_global=True)
+    payables = kg.add_entity(EntityType.MODULE, "Payables", props={"pillar": "Financials"}, project_id="", governed_global=True)
+    marketing = kg.add_entity(EntityType.MODULE, "Marketing", props={"pillar": "CX"}, project_id="", governed_global=True)
+    tc_a = kg.add_entity(EntityType.TEST_CASE, "Run payroll", project_id="A")
+    tc_b = kg.add_entity(EntityType.TEST_CASE, "Pay invoice", project_id="B")
+    kg.add_edge(tc_a, payroll, Relation.BELONGS_TO)
+    kg.add_edge(tc_b, payables, Relation.BELONGS_TO)
+
+    only_a = KnowledgeGraph(visible_project_ids=["A"])
+    assert [m["name"] for m in only_a.get_module_coverage("A")] == ["Payroll"]
+    s = only_a.get_stats()
+    assert s["by_type"]["module"] == 1 and s["coverage_summary"] == {
+        "total_modules": 1, "covered_modules": 1, "gap_modules": 0, "coverage_pct": 100}
+
+    # A project in scope for HCM and Financials lists every module of those pillars (an untested one is a gap)
+    # and no CX module, even one it has tests in.
+    tc_m = kg.add_entity(EntityType.TEST_CASE, "Send campaign", project_id="A")
+    kg.add_edge(tc_m, marketing, Relation.BELONGS_TO)
+    scoped = KnowledgeGraph(visible_project_ids=["A"], scope_pillars=["HCM", "Financials"])
+    cov = {m["name"]: m["tc_count"] for m in scoped.get_module_coverage("A")}
+    assert cov == {"Payroll": 1, "Payables": 0}
+    assert [m["name"] for m in KnowledgeGraph(visible_project_ids=["A"]).get_module_coverage("A")] == ["Marketing", "Payroll"]
+
+    # The unscoped (super_admin) graph is unchanged: every module, tested or not.
+    assert {m["name"] for m in kg.get_module_coverage()} == {"Payroll", "Payables", "Marketing"}

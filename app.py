@@ -11191,7 +11191,34 @@ async def _kg_for_user(current_user: dict, project_id: str = ""):
     visible = await _kg_visible_project_ids(current_user)
     if visible is not None and project_id and str(project_id) not in visible:
         raise HTTPException(status_code=404, detail="Project not found.")
-    return KnowledgeGraph(visible_project_ids=visible)
+    pillars = None
+    if visible is not None:
+        pillars = await _kg_scope_pillars(current_user, project_id)
+    return KnowledgeGraph(visible_project_ids=visible, scope_pillars=pillars)
+
+
+async def _kg_scope_pillars(current_user: dict, project_id: str = "") -> Optional[list]:
+    """Pillars (HCM, Financials, ...) the caller's visible projects are in scope for, so a client's
+    Process Map lists only modules of those pillars. None when any visible project has no recognised
+    scope, which leaves the list unrestricted rather than hiding things."""
+    known = {"hcm": "HCM", "financials": "Financials", "finance": "Financials", "scm": "SCM", "procurement": "SCM",
+             "cx": "CX", "epm": "EPM"}
+    projects = await _db.get_visible_projects(current_user)
+    if project_id:
+        projects = [p for p in projects if str(p["id"]) == str(project_id)]
+    out = []
+    for p in projects:
+        scope = p.get("modules_scope") or []
+        if isinstance(scope, str):
+            try:
+                scope = json.loads(scope)
+            except Exception:
+                scope = []
+        mapped = [known[str(s).strip().lower()] for s in scope if str(s).strip().lower() in known]
+        if not mapped:
+            return None
+        out.extend(mapped)
+    return sorted(set(out)) or None
 
 
 @app.get("/api/knowledge-graph/stats")

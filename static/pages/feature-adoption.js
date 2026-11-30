@@ -363,20 +363,27 @@ function _faDonut(s, keys, total, share, word) {
 }
 
 function _faModuleBars(byModule, prov) {
+  const relevantOf = (c) => (prov ? c.RELEVANT + c.REVIEW_REQUIRED + c.POTENTIALLY_RELEVANT : c.RELEVANT + c.REVIEW_REQUIRED);
+  const total = (c) => Object.values(c).reduce((x, y) => x + y, 0);
   const order = Object.entries(byModule).sort((a, b) => {
     const rel = (m) => m.RELEVANT + m.REVIEW_REQUIRED + m.POTENTIALLY_RELEVANT;
     return rel(b[1]) - rel(a[1]) || a[0].localeCompare(b[0]);
   });
-  return order.map(([module, c]) => {
-    const total = Object.values(c).reduce((x, y) => x + y, 0);
-    const relevant = prov ? c.RELEVANT + c.REVIEW_REQUIRED + c.POTENTIALLY_RELEVANT : c.RELEVANT + c.REVIEW_REQUIRED;
+  const row = ([module, c]) => {
+    const t = total(c), relevant = relevantOf(c);
     const segs = FA_REL_ORDER.filter((k) => c[k]).map((k) =>
       `<span class="fa-seg fa-bg-${FA_REL[k].tone}" style="flex:${c[k]}" title="${_faEsc(FA_REL[k].label)}: ${c[k]}"></span>`).join('');
-    return `<button class="fa-mod-row" onclick="faShowModule(${jsArg(module)})" aria-label="${_faEsc(module)}: ${total} features, ${relevant} relevant. Show them.">
-      <span class="fa-mod-top"><span class="fa-mod-name">${_faEsc(module)}</span><span class="fa-mod-n">${relevant ? `${relevant} ${prov ? 'to review' : 'relevant'}` : (prov ? 'None in scope' : 'None relevant')} <span>of ${total}</span></span></span>
+    return `<button class="fa-mod-row" onclick="faShowModule(${jsArg(module)})" aria-label="${_faEsc(module)}: ${t} features, ${relevant} relevant. Show them.">
+      <span class="fa-mod-top"><span class="fa-mod-name">${_faEsc(module)}</span><span class="fa-mod-n">${relevant} ${prov ? 'to review' : 'relevant'} <span>of ${t}</span></span></span>
       <span class="fa-stack" role="img" aria-label="${_faEsc(module)} features by relevance">${segs}</span>
     </button>`;
-  }).join('');
+  };
+  // A module with nothing relevant is not a row of its own: it would read "None relevant of 2" down the chart.
+  const withHits = order.filter(([, c]) => relevantOf(c) > 0);
+  const empty = order.filter(([, c]) => relevantOf(c) === 0);
+  const emptyNote = empty.length ? `<details class="fa-mod-empty"><summary>${empty.length} other module${empty.length === 1 ? '' : 's'} with ${prov ? 'nothing in scope' : 'nothing relevant'}</summary>
+      <ul>${empty.map(([m, c]) => `<li><button class="fa-leg-row" onclick="faShowModule(${jsArg(m)})">${_faEsc(m)} <span>${total(c)} feature${total(c) === 1 ? '' : 's'}</span></button></li>`).join('')}</ul></details>` : '';
+  return withHits.map(row).join('') + emptyNote;
 }
 
 function _faImpactBars(s) {

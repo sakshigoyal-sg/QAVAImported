@@ -78,6 +78,10 @@ let _isScopedDemoAccount = false;
 // journey's work. Set once in _applyFeatureScope(user) on login.
 let _currentUserEmail = '';
 function _isDemo2Account() { return _currentUserEmail === 'demo2@infobeans.com'; }
+// demo1 shows the HCM implementation project: demo2's journey (26D defaults, sample workbooks, suggested suite)
+// with HCM sample data. The guided FDD (fddDemoActive) serves both demo accounts, each with its own dataset.
+function _isHcmDemoAccount() { return _currentUserEmail === 'demo1@infobeans.com'; }
+function _isDemoJourneyAccount() { return _isDemo2Account() || _isHcmDemoAccount(); }
 
 // Demo pacing = an artificial hold before a FINISHED result is shown (the 20-minute
 // generation floors, the 30 s review animation, the 5-minute suite-run hold). It was
@@ -696,7 +700,7 @@ function _applyFeatureScope(user) {
   // in-page trims, just a different theme_variant).
   _isScopedDemoAccount = _scopedAccount;
   if (_isScopedDemoAccount) _applyScopedDemoRestrictions();
-  if (_isDemo2Account()) _applyDemo2JourneyDefaults();
+  if (_isDemoJourneyAccount()) _applyDemo2JourneyDefaults();
   _applyThemeVariant(user);
 }
 
@@ -710,6 +714,15 @@ function _applyDemo2JourneyDefaults() {
   const iaReleaseSelect = document.getElementById('ia-oracle-release');
   if (iaReleaseSelect) iaReleaseSelect.value = '26D';
   const picker = document.getElementById('cr-sample-workbook-picker');
+  if (picker && _isHcmDemoAccount()) {
+    // HCM sample workbook in place of the Finance one.
+    const hcm = _IA_HCM_WORKBOOK;
+    _IA_WORKBOOKS.splice(0, _IA_WORKBOOKS.length, hcm);
+    const grid = picker.querySelector('div[style*="grid"]');
+    if (grid) grid.innerHTML = `<div class="card cr-workbook-card" onclick="crSelectSampleWorkbook(${jsArg(hcm.url)},${jsArg(hcm.file)})">
+      <div class="cr-workbook-card-icon">👥</div><div class="cr-workbook-card-title">${escapeHtml(hcm.name)}</div>
+      <div class="cr-workbook-card-meta">${escapeHtml(hcm.meta)}</div><div class="cr-workbook-card-desc">${escapeHtml(hcm.desc)}</div></div>`;
+  }
   if (picker) picker.classList.remove('hidden');
 }
 
@@ -6134,7 +6147,7 @@ async function _crLoadSuggestedSuite() {
   const box = document.getElementById('cr-suite-box');
   const triggerBox = document.getElementById('cr-trigger-suite-box');
   if (!box) return;
-  if (!_isDemo2Account()) { box.classList.add('hidden'); if (triggerBox) triggerBox.classList.add('hidden'); return; }
+  if (!_isDemoJourneyAccount()) { box.classList.add('hidden'); if (triggerBox) triggerBox.classList.add('hidden'); return; }
 
   const projectId = (document.getElementById('cr-project-select') || {}).value || '';
   if (!projectId) { box.classList.add('hidden'); if (triggerBox) triggerBox.classList.add('hidden'); return; }
@@ -6224,7 +6237,7 @@ function crReset() {
   if (badge) badge.style.display = 'none';
   // Demo2 defaults to 26D (see _applyDemo2JourneyDefaults) — every other
   // account keeps the existing 26B default.
-  document.getElementById('cr-oracle-release').value = _isDemo2Account() ? '26D' : '26B';
+  document.getElementById('cr-oracle-release').value = _isDemoJourneyAccount() ? '26D' : '26B';
   document.getElementById('cr-release-notes').value = '';
   document.getElementById('cr-gen-tests').checked = true;
   // Reset download bar
@@ -9934,6 +9947,9 @@ const _IA_PILL_NEUTRAL = 'pd-pill-neutral';
 // for the picker — the markup that used to carry these lives in index.html as
 // #ia-quickstart-workbook and is now hidden, since two copies of the same list
 // drift the moment one is edited.
+const _IA_HCM_WORKBOOK = { id: 'hcm', url: '/sample_data/demo2_core_hr_payroll_workbook.xlsx',
+  file: 'demo2_core_hr_payroll_workbook.xlsx', name: 'Core HR and Payroll', meta: '2 sheets · Core HR and Payroll setup',
+  desc: 'Core HR and payroll configuration decisions for the HCM implementation' };
 const _IA_WORKBOOKS = [
   { id: 'fin', url: '/sample_data/project1_fusion_financials_config_workbook.xlsx',
     file: 'Project1_Fusion_Financials_Config_Workbook.xlsx', name: 'Project 1 Fusion Financials',
@@ -10977,7 +10993,7 @@ function _renderKgComposition(stats) {
   const pillarNames = Object.keys(stats.modules_by_pillar || {});
 
   // Node types with descriptions
-  const nodes = [
+  const allNodes = [
     { type: 'module',       icon: '⬡', color: '#2563eb', label: 'Oracle Modules',    count: types.module||0,       desc: `Oracle Cloud modules across ${pillarNames.length || 0} pillar${pillarNames.length === 1 ? '' : 's'}` },
     { type: 'test_case',    icon: '✓',  color: '#ea1b3d', label: 'Test Cases',         count: types.test_case||0,    desc: 'Seeded from KB and Oracle readiness data' },
     { type: 'kb_entry',     icon: '◈',  color: '#7c3aed', label: 'KB Entries',         count: types.kb_entry||0,     desc: 'Knowledge base: test gen, impact analysis, docs' },
@@ -10985,6 +11001,8 @@ function _renderKgComposition(stats) {
     { type: 'release',      icon: '◎',  color: '#0d9488', label: 'Oracle Releases',    count: types.release||0,      desc: 'Release versions with impacted module links' },
     { type: 'pillar',       icon: '▣',  color: '#625e5c', label: 'Product Pillars',    count: types.pillar || pillarNames.length, desc: pillarNames.length ? pillarNames.join(', ') : 'Finance, HCM, SCM, Procurement, Projects, CX…' },
   ];
+  // A row for something this project has none of (no KB entries, no end-to-end scenarios) says nothing; leave it out.
+  const nodes = allNodes.filter(n => n.count > 0 || n.type === 'module' || n.type === 'test_case');
 
   // Edge relations
   const edges = [
@@ -11075,7 +11093,7 @@ async function platformKgRefresh() {
           { val: (types.module    || 0).toLocaleString(), lbl: 'Modules',         color: '#2563eb' },
           { val: (ai.ai_based_test_cases || 0).toLocaleString(), lbl: `Oracle AI Feature TCs${ai.ai_tc_pct ? ' ('+ai.ai_tc_pct+'%)' : ''}`, color: '#9333ea', ai: true },
           { val: (ai.ai_agents_registered || 0).toLocaleString(), lbl: 'Oracle AI Agents', color: '#c026d3', ai: true },
-          { val: (types.e2e_scenario || 0).toLocaleString(), lbl: 'E2E Scenarios', color: '#0891b2' },
+          ...(types.e2e_scenario ? [{ val: types.e2e_scenario.toLocaleString(), lbl: 'E2E Scenarios', color: '#0891b2' }] : []),
           { val: `${covPct}%`,                             lbl: 'Module Coverage', color: covColor  },
         ].map(s => `<div class="stat-card"${s.ai ? ' style="cursor:pointer" onclick="kgShowAITestCases()" title="Test cases that exercise Oracle Fusion AI capabilities (Ledger Agent, Payments Agent, etc.)"' : ''}>
           <div class="stat-value" style="color:${s.color}">${s.ai ? '✨ ' : ''}${s.val}</div>
@@ -11088,7 +11106,7 @@ async function platformKgRefresh() {
       if (pillarStrip) {
         const modsByPillar = stats.modules_by_pillar || {};
         const covByPillar  = stats.coverage_by_pillar || {};
-        const pillarOrder  = ['Finance','HCM','SCM','Procurement','Projects','Manufacturing','CX','Platform'];
+        const pillarOrder  = ['Finance','Financials','HCM','SCM','Procurement','Projects','Manufacturing','CX','EPM','Platform'];
         pillarStrip.innerHTML = pillarOrder.filter(p => modsByPillar[p]).map(p => {
           const color = _PILLAR_COLORS[p] || '#625e5c';
           const c     = covByPillar[p] || {};
@@ -12648,6 +12666,7 @@ async function kgDownloadE2EFlow(scenarioType) {
 
 const _PILLAR_COLORS = {
   'Finance':       '#1d4ed8',
+  'Financials':    '#1d4ed8',
   'HCM':           '#7c3aed',
   'SCM':           '#0891b2',
   'Procurement':   '#d97706',
