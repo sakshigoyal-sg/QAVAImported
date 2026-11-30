@@ -1151,6 +1151,20 @@
     @media (max-width: 860px) {
       .gov-grid { grid-template-columns: 1fr; }
     }
+    /* InfoBeans certifications (security page, 2026-11-30). Same white/bordered card as .gov-card; the mark
+       sits on a fixed-height row so logos of different shapes line up. */
+    .cert-grid { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
+    .cert-card {
+      flex: 0 0 calc(25% - 12px); box-sizing: border-box; display: flex; flex-direction: column; align-items: center; text-align: center;
+      padding: 26px 20px 24px; border-radius: 12px; border: 1px solid var(--border); background: var(--pure-white);
+    }
+    /* One fixed box for every mark, so differently shaped logos share a centre line and a baseline. */
+    .cert-logo-box { width: 100%; height: 96px; display: flex; align-items: center; justify-content: center; margin-bottom: 18px; }
+    .cert-logo { max-width: 120px; max-height: 88px; width: auto; height: auto; object-fit: contain; }
+    .cert-name { font-size: 16px; font-weight: 600; letter-spacing: -.01em; color: var(--text); margin-bottom: 6px; }
+    .cert-desc { font-size: 14px; line-height: 1.55; color: var(--text-2); }
+    @media (max-width: 1000px) { .cert-card { flex-basis: calc(50% - 8px); } }
+    @media (max-width: 560px) { .cert-card { flex-basis: 100%; } }
     /* The Q&A section right before proof() (.sec-last-zone, below) otherwise
        stacks its own 96px bottom padding with proof-band's 96px top padding
        -- ~190px of flat empty space with nothing marking it as intentional. */

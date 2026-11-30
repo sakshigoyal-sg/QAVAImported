@@ -136,7 +136,7 @@ def _scoped_read_conn(visible_project_ids):
 
 class KnowledgeGraph:
 
-    def __init__(self, visible_project_ids=None):
+    def __init__(self, visible_project_ids=None, scope_pillars=None):
         """visible_project_ids=None (the default) is the full, unscoped graph,
         unchanged for every existing caller. A list scopes find_entities(),
         get_module_coverage() and get_stats() to that tenant's projects plus
@@ -144,6 +144,23 @@ class KnowledgeGraph:
         for non-admin users."""
         self._visible_project_ids = (None if visible_project_ids is None
                                      else list(visible_project_ids))
+        # Pillars the visible projects are in scope for (e.g. HCM, Financials). None = no restriction.
+        self._scope_pillars = list(scope_pillars) if scope_pillars else None
+
+    # A tenant's view lists the modules of the pillars its projects are in scope for (all of them: an untested
+    # module is a gap), or, when the scope is unknown, only the modules its own test cases belong to. Modules
+    # are shared reference entities, so without this a client sees every module any project ever created.
+    _HAS_TESTS = ("EXISTS (SELECT 1 FROM kg_edges re JOIN kg_entities rt ON rt.id=re.from_id AND rt.type='test_case' "
+                  "WHERE re.to_id=m.id AND re.relation IN ('TESTS','belongs_to','BELONGS_TO'))")
+
+    def _relevant_modules_clause(self) -> str:
+        if self._visible_project_ids is None:
+            return ""
+        if self._scope_pillars:
+            # Every module of the pillars the project is in scope for, tested or not (an untested one is a gap).
+            quoted = ",".join("'" + str(x).replace("'", "''") + "'" for x in self._scope_pillars)
+            return f" AND json_extract(m.props_json,'$.pillar') IN ({quoted})"
+        return f" AND {self._HAS_TESTS}"
 
     def _read_conn(self):
         if self._visible_project_ids is None:
@@ -773,7 +790,7 @@ class KnowledgeGraph:
             # so a project-filtered call returned no modules at all — the
             # heatmap showed an empty (all-gap) picture for any project.
             tc_project_clause = " AND tc.project_id=?" if project_id else ""
-            filter_clause = ""
+            filter_clause = self._relevant_modules_clause()
             params = [project_id] if project_id else []
             # Exclude pillar-level entities stored as module type (pillar="Other" is the
             # signature — real modules always have a named pillar from _module_pillar())
@@ -827,9 +844,10 @@ class KnowledgeGraph:
                 ).fetchall()
             }
             # Exclude pillar-level entities stored as module type from the module count
+            rel = self._relevant_modules_clause()
             by_type["module"] = conn.execute(
-                "SELECT COUNT(*) FROM kg_entities "
-                "WHERE type='module' AND json_extract(props_json,'$.pillar')!='Other'"
+                "SELECT COUNT(*) FROM kg_entities m "
+                f"WHERE m.type='module' AND json_extract(m.props_json,'$.pillar')!='Other'{rel}"
             ).fetchone()[0]
             total_entities -= (conn.execute(
                 "SELECT COUNT(*) FROM kg_entities "
@@ -838,7 +856,7 @@ class KnowledgeGraph:
             # Module breakdown by pillar with TC counts
             modules_by_pillar: dict = {}
             coverage_by_pillar: dict = {}
-            for r in conn.execute("""
+            for r in conn.execute(f"""
                 SELECT m.props_json,
                        COUNT(DISTINCT e.from_id) as tc_count
                 FROM kg_entities m
@@ -846,7 +864,7 @@ class KnowledgeGraph:
                     AND e.relation IN ('TESTS','belongs_to','BELONGS_TO')
                 LEFT JOIN kg_entities tc ON tc.id=e.from_id AND tc.type='test_case'
                 WHERE m.type='module'
-                  AND json_extract(m.props_json, '$.pillar') != 'Other'
+                  AND json_extract(m.props_json, '$.pillar') != 'Other'{rel}
                 GROUP BY m.id
             """).fetchall():
                 try:
@@ -862,17 +880,14 @@ class KnowledgeGraph:
                 except Exception:
                     pass
 
-            total_modules = conn.execute(
-                "SELECT COUNT(*) FROM kg_entities "
-                "WHERE type='module' AND json_extract(props_json,'$.pillar')!='Other'"
-            ).fetchone()[0]
-            covered_modules = conn.execute("""
+            total_modules = by_type["module"]
+            covered_modules = conn.execute(f"""
                 SELECT COUNT(DISTINCT m.id) FROM kg_entities m
                 JOIN kg_edges e ON e.to_id=m.id
                     AND e.relation IN ('TESTS','belongs_to','BELONGS_TO')
                 JOIN kg_entities tc ON tc.id=e.from_id AND tc.type='test_case'
                 WHERE m.type='module'
-                  AND json_extract(m.props_json,'$.pillar')!='Other'
+                  AND json_extract(m.props_json,'$.pillar')!='Other'{rel}
             """).fetchone()[0]
 
             # ── AI-based test case count (TCs referencing AI agents / capabilities) ──
@@ -944,9 +959,9 @@ def _kb_tc_entity_id(kb_id: str, tc_id_val, tc_name: str) -> str:
     if raw:
         safe = _SAFE_ID_CHARS.sub("_", raw)
         if len(safe) > 48:
-            safe = f"{safe[:24]}_{hashlib.sha1(raw.encode('utf-8')).hexdigest()[:12]}"
+            safe = f"{safe[:24]}_{hashlib.new('sha1', raw.encode('utf-8')).hexdigest()[:12]}"
         return f"tc_{kb8}_{safe}"
-    digest = hashlib.sha1((tc_name or "").strip().lower().encode("utf-8")).hexdigest()[:12]
+    digest = hashlib.new("sha1", (tc_name or "").strip().lower().encode("utf-8")).hexdigest()[:12]
     return f"tc_{kb8}_n{digest}"
 
 
@@ -1062,6 +1077,7 @@ _PILLAR_MAP = {
     "payroll": "HCM", "benefits": "HCM", "absence management": "HCM",
     "talent management": "HCM", "recruiting": "HCM", "learning": "HCM",
     "workforce management": "HCM", "compensation": "HCM",
+    "hcm common": "HCM", "learning and development": "HCM",
     # SCM
     "inventory management": "SCM", "order management": "SCM",
     "manufacturing": "SCM", "cost management": "SCM",

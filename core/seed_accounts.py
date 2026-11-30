@@ -31,6 +31,7 @@ account's password: only an explicitly set variable rotates it.
 """
 import logging
 import os
+from core.env import env_value
 
 logger = logging.getLogger(__name__)
 
@@ -44,17 +45,8 @@ logger = logging.getLogger(__name__)
 # mode" flag needed. Order matters: _applyFeatureScope() now navigates a
 # scoped account to allowed[0] on login (see portal.js), so "projects" must
 # stay first for demo1 to land on the Project Command Center.
-DEMO1_ALLOWED_FEATURES = ",".join([
-    "projects", "test-mgmt", "run-history", "automation", "impact", "config", "platform-kg", "testgen", "fdd",
-    # Added 2026-10-05: Configuration Review's BU-vs-reference comparison and
-    # Feature Adoption (release features vs. this project's scope) both
-    # shipped as real, client-facing capabilities before this list was last
-    # updated, so they were silently hidden from the only two accounts that
-    # read this list at all — every unscoped account already saw them.
-    "config-review", "feature-adoption",
-    # Added 2026-10-26: Release Explorer (every 26D change by pillar/module).
-    "release-explorer",
-])
+# 2026-11-30: demo1 now shows the HCM implementation project (230) and carries demo2's page set, so both
+# client demo accounts have the same menu (assigned right after DEMO2_ALLOWED_FEATURES below).
 
 # demo2's feature scope (Phase 8 — second scoped client-demo account, started
 # as demo1's exact page set; Demo2 Journey extension — 2026-09-03 — adds four
@@ -80,6 +72,8 @@ DEMO2_ALLOWED_FEATURES = ",".join([
 # they MUST stay in different orgs, or one demo account would start seeing the
 # other's projects. The two super_admins bypass org scoping entirely, but keep
 # a populated org for consistency.
+DEMO1_ALLOWED_FEATURES = DEMO2_ALLOWED_FEATURES
+
 CORE_ACCOUNTS = [
     {
         "email": "shailesh.goyal@infobeans.com",
@@ -168,7 +162,7 @@ async def ensure_core_accounts() -> None:
     # local development only. Before this, any environment that merely forgot
     # ENV=production (the default was "development") provisioned the two super_admin
     # accounts with passwords sitting in git, and re-applied them on every restart.
-    env_name = os.environ.get("ENV", "").strip().lower()
+    env_name = env_value()
     defaults_allowed = env_name in _DEFAULT_PASSWORD_ENVS
     for acct in CORE_ACCOUNTS:
         try:
