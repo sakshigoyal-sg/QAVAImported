@@ -235,7 +235,7 @@ def footer(depth):
     </div>
     <div class="footer-bottom">
       <span>&copy; 2026 InfoBeans Technologies Ltd. All rights reserved.</span>
-      <span style="opacity:.6">InfoBeans is ISO 27001, ISO 42001 and SOC 2 Type II aligned. <a href="{r}security/#certifications" style="color:inherit;text-decoration:underline">See certifications</a>. &middot; <a href="{r}sitemap/" style="color:inherit;text-decoration:underline">Sitemap</a></span>
+      <span style="opacity:.6">InfoBeans is ISO 27001, ISO 42001 and SOC 2 Type II certified. <a href="{r}security/#certifications" style="color:inherit;text-decoration:underline">See certifications</a>. &middot; <a href="{r}sitemap/" style="color:inherit;text-decoration:underline">Sitemap</a></span>
     </div>
   </div>
 </footer>
@@ -628,7 +628,7 @@ def security_certifications():
         for slug, name, desc in SEC_CERTS
     )
     return f"""<ul class="cert-grid">{cards}</ul>
-<p class="gov-foot">These are InfoBeans' company-level certifications and alignments. They describe how InfoBeans runs its engineering, quality and information-security practices, including the teams that build and operate QAVA. They are not a separate certification of the QAVA product itself. Ask for a certificate or audit report and we will send it.</p>
+<p class="gov-foot">These are InfoBeans' company-level certifications. They describe how InfoBeans runs its engineering, quality and information-security practices, including the teams that build and operate QAVA. They are not a separate certification of the QAVA product itself. Ask for a certificate or audit report and we will send it.</p>
 """
 
 

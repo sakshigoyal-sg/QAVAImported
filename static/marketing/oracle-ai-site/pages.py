@@ -1280,7 +1280,7 @@ def build_all(g):
         ICP) + f"""
 <section class="offer-zone" id="certifications">
   <div class="section-inner">
-    {zone("", "InfoBeans is certified where it counts.", "Seven management-system and assurance standards cover how InfoBeans secures information, governs AI, delivers quality and looks after people and the environment.")}
+    {zone("", "InfoBeans is certified where it counts.", "InfoBeans is certified to seven management-system and assurance standards covering how InfoBeans secures information, governs AI, delivers quality and looks after people and the environment.")}
     {security_certifications()}
   </div>
 </section>
