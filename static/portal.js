@@ -79,7 +79,7 @@ let _isScopedDemoAccount = false;
 let _currentUserEmail = '';
 function _isDemo2Account() { return _currentUserEmail === 'demo2@infobeans.com'; }
 // demo1 shows the HCM implementation project: demo2's journey (26D defaults, sample workbooks, suggested suite)
-// with HCM sample data. The Finance-specific guided FDD stays demo2-only (fddDemoActive).
+// with HCM sample data. The guided FDD (fddDemoActive) serves both demo accounts, each with its own dataset.
 function _isHcmDemoAccount() { return _currentUserEmail === 'demo1@infobeans.com'; }
 function _isDemoJourneyAccount() { return _isDemo2Account() || _isHcmDemoAccount(); }
 
