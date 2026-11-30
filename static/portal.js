@@ -78,9 +78,9 @@ let _isScopedDemoAccount = false;
 // journey's work. Set once in _applyFeatureScope(user) on login.
 let _currentUserEmail = '';
 function _isDemo2Account() { return _currentUserEmail === 'demo2@infobeans.com'; }
-// The HCM implementation client account: demo2's journey (26D defaults, sample workbooks, suggested suite)
-// with its own HCM sample data. The Finance-specific guided FDD stays demo2-only (fddDemoActive).
-function _isHcmDemoAccount() { return _currentUserEmail === 'hcm@infobeans.com'; }
+// demo1 shows the HCM implementation project: demo2's journey (26D defaults, sample workbooks, suggested suite)
+// with HCM sample data. The Finance-specific guided FDD stays demo2-only (fddDemoActive).
+function _isHcmDemoAccount() { return _currentUserEmail === 'demo1@infobeans.com'; }
 function _isDemoJourneyAccount() { return _isDemo2Account() || _isHcmDemoAccount(); }
 
 // Demo pacing = an artificial hold before a FINISHED result is shown (the 20-minute

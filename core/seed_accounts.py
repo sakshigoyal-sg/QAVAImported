@@ -45,17 +45,8 @@ logger = logging.getLogger(__name__)
 # mode" flag needed. Order matters: _applyFeatureScope() now navigates a
 # scoped account to allowed[0] on login (see portal.js), so "projects" must
 # stay first for demo1 to land on the Project Command Center.
-DEMO1_ALLOWED_FEATURES = ",".join([
-    "projects", "test-mgmt", "run-history", "automation", "impact", "config", "platform-kg", "testgen", "fdd",
-    # Added 2026-10-05: Configuration Review's BU-vs-reference comparison and
-    # Feature Adoption (release features vs. this project's scope) both
-    # shipped as real, client-facing capabilities before this list was last
-    # updated, so they were silently hidden from the only two accounts that
-    # read this list at all — every unscoped account already saw them.
-    "config-review", "feature-adoption",
-    # Added 2026-10-26: Release Explorer (every 26D change by pillar/module).
-    "release-explorer",
-])
+# 2026-11-30: demo1 now shows the HCM implementation project (230) and carries demo2's page set, so both
+# client demo accounts have the same menu (assigned right after DEMO2_ALLOWED_FEATURES below).
 
 # demo2's feature scope (Phase 8 — second scoped client-demo account, started
 # as demo1's exact page set; Demo2 Journey extension — 2026-09-03 — adds four
@@ -81,6 +72,8 @@ DEMO2_ALLOWED_FEATURES = ",".join([
 # they MUST stay in different orgs, or one demo account would start seeing the
 # other's projects. The two super_admins bypass org scoping entirely, but keep
 # a populated org for consistency.
+DEMO1_ALLOWED_FEATURES = DEMO2_ALLOWED_FEATURES
+
 CORE_ACCOUNTS = [
     {
         "email": "shailesh.goyal@infobeans.com",
@@ -136,20 +129,6 @@ CORE_ACCOUNTS = [
         "theme_variant": "opkey",
         "org_name": "InfoBeans GBU",
     },
-    {
-        # Dedicated client-demo account for the HCM implementation project (2026-11-30):
-        # demo2's menu, features and theme, in its own organisation so it sees only that
-        # project (see scripts/assign_project_to_user.py, which moves project 230 to it).
-        # No committed default password: it is created only when HCM_PASSWORD is set.
-        "email": "hcm@infobeans.com",
-        "username": "InfoBeans HCM",
-        "role": "project_admin",
-        "password_env": "HCM_PASSWORD",
-        "default_password": "",
-        "allowed_features": DEMO2_ALLOWED_FEATURES,
-        "theme_variant": "opkey",
-        "org_name": "InfoBeans HCM",
-    },
 ]
 
 
@@ -188,7 +167,7 @@ async def ensure_core_accounts() -> None:
     for acct in CORE_ACCOUNTS:
         try:
             env_password = os.environ.get(acct["password_env"], "").strip()
-            if not env_password and (not defaults_allowed or not acct.get("default_password")):
+            if not env_password and not defaults_allowed:
                 # Skip creation; an existing account keeps whatever password it already has.
                 logger.error("[seed_accounts] %s is not set and ENV=%r is not development/test: NOT "
                              "provisioning %s with the committed default password. Set %s to create "
