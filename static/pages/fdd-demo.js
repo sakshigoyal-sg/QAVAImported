@@ -1,8 +1,10 @@
-/* FDD Generation — guided flow (source selection → generation → full-screen document).
+/* FDD Generation — guided flow (choice → source selection → generation → full-screen document).
  *
- * Shown for the demo2 account only (see fddDemoActive). The document content is prepared in advance from the
- * project's own FDD and test data (scripts/build_fdd_demo_content.py → fdd-demo-data.js); nothing is sent to
- * a model and nothing is stored. Generation takes FDD2_SECONDS to give the flow its real-world feel. */
+ * Shown for the demo accounts (see fddDemoActive): demo2 reads window.FDD_DEMO (Finance, built by
+ * scripts/build_fdd_demo_content.py), demo1 reads window.FDD_DEMO_HCM (HCM, built by
+ * scripts/build_fdd_demo_content_hcm.py). Opening the page first asks whether to continue with the project's
+ * draft or to upload new documents. Nothing is sent to a model and nothing is stored. Generating from new
+ * documents takes FDD2_SECONDS to give the flow its real-world feel. */
 
 const FDD2_SECONDS = 15;
 
@@ -33,9 +35,19 @@ const FDD2_STEPS = [
   { t: 'Assembling the document and the traceability matrix', w: 1.5, d: () => '16 sections · 37 requirements traced to 511 tests' },
 ];
 
-const fddDemo = { stage: 'start', sel: new Set(), src: null, fresh: false, timer: null, startedAt: 0, elapsedTimer: null, generated: null, tocObs: null };
+const fddDemo = { stage: 'choose', key: null, draftMode: false, opener: null, stage0: null, sel: new Set(), src: null, fresh: false, timer: null, startedAt: 0, elapsedTimer: null, generated: null, tocObs: null };
 
-function fddDemoActive() { return typeof _isDemo2Account === 'function' && _isDemo2Account(); }
+function fddDemoActive() {
+  return (typeof _isDemo2Account === 'function' && _isDemo2Account()) || (typeof _isHcmDemoAccount === 'function' && _isHcmDemoAccount());
+}
+function _fddKey() { return (typeof _isHcmDemoAccount === 'function' && _isHcmDemoAccount()) ? 'hcm' : 'fin'; }
+function _fddData() { return _fddKey() === 'hcm' ? window.FDD_DEMO_HCM : window.FDD_DEMO; }
+function _fddSourceList() { const d = _fddData(); return (d && d.sources) || FDD2_SOURCES; }
+function _fddStepList() {
+  const d = _fddData();
+  if (d && d.steps) return d.steps.map((s) => ({ t: s.t, w: s.w, d: (n) => String(s.d).replace('{docs}', n.docs) }));
+  return FDD2_STEPS;
+}
 function _fe(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
 
 function fddDemoInit() {
@@ -47,13 +59,30 @@ function fddDemoInit() {
   if (!root) { root = document.createElement('div'); root.id = 'fdd2-root'; page.appendChild(root); }
   const sub = page.querySelector('.page-subtitle');
   if (sub) sub.textContent = 'Generate the Functional Design Document for this project from its uploaded transcripts and requirements.';
+  if (!_fddData()) return;
+  if (fddDemo.key !== _fddKey()) {   // another account's dataset was shown before: start clean
+    clearInterval(fddDemo.timer); fddDemo.timer = null; fddDemoCloseViewer();
+    fddDemo.key = _fddKey(); fddDemo.stage = 'choose'; fddDemo.src = null; fddDemo.draftMode = false;
+  }
   if (fddDemo.stage === 'run') return;
   if (!fddDemo.src) _fddResetSources();
   _fddRender();
 }
 
+// Moves between stages; the new stage's heading takes keyboard focus so screen readers announce the change.
+function _fddGo(stage) {
+  fddDemo.stage = stage; _fddRender();
+  const h = document.getElementById('fdd2-focus'); if (h) h.focus();
+}
+function fddChooseDraft() { _fddGo('choose'); }
+function fddUploadNew() { _fddResetSources(); fddDemo.draftMode = false; _fddGo('start'); }
+function fddContinueDraft() {
+  if (!fddDemo.src) _fddResetSources();
+  fddDemo.draftMode = true; fddDemo.generated = null; fddDemo.stage = 'done'; _fddRender(); fddDemoOpenViewer();
+}
+
 function _fddResetSources() {
-  fddDemo.src = JSON.parse(JSON.stringify(FDD2_SOURCES)); fddDemo.fresh = false; fddDemo.sel = new Set();
+  fddDemo.src = JSON.parse(JSON.stringify(_fddSourceList())); fddDemo.fresh = false; fddDemo.sel = new Set();
   Object.values(fddDemo.src).forEach((l) => l.forEach((s) => fddDemo.sel.add(s.id)));
 }
 function fddRemoveSource(id) {
@@ -77,9 +106,74 @@ function fddDropFiles(ev, key) { ev.preventDefault(); if (ev.dataTransfer && ev.
 
 function _fddRender() {
   const root = document.getElementById('fdd2-root'); if (!root) return;
-  if (fddDemo.stage === 'start') root.innerHTML = _fddStartHtml();
+  if (fddDemo.stage === 'choose') root.innerHTML = _fddChooseHtml();
+  else if (fddDemo.stage === 'start') root.innerHTML = _fddStartHtml();
   else if (fddDemo.stage === 'run') root.innerHTML = _fddRunHtml();
   else root.innerHTML = _fddDoneHtml();
+}
+
+// ── choice ────────────────────────────────────────────────────────────────────
+
+// Version and date of the dataset's draft: its own "draft" block, else the Version and Date rows of its control table.
+function _fddDraft(d) {
+  const row = (k) => ((d.control || []).find((r) => r[0] === k) || [])[1];
+  if (d.draft) return { version: d.draft.version, status: d.draft.status || 'Draft for review', date: _fddFmtDate(new Date(d.draft.updated + 'T12:00:00')) };
+  return { version: row('Version') || '1.0', status: 'Draft for review', date: row('Date') || '' };
+}
+function _fddTraced(d) { const st = d.stats; return st.traced_tests != null ? st.traced_tests : st.tests; }
+// Versions of the project's document. Finance carries the revision history of its existing FDD; HCM has the one draft.
+function _fddHistory(d) {
+  const dr = _fddDraft(d);
+  if (_fddKey() === 'fin') {
+    return [['1.1', '16 November 2026', 'Integrations, reports and open decisions added', 'Draft for review', true],
+      ['1.0', '28 September 2026', 'Configuration decisions added; requirements baselined', 'Superseded', false],
+      ['0.1', '14 August 2026', 'First draft from the requirements workshops', 'Superseded', false]];
+  }
+  return [[dr.version, dr.date, 'First draft from the mapped processes, Core HR and Payroll workbook and test library', dr.status, true]];
+}
+function _fddChooseHtml() {
+  const d = _fddData(), st = d.stats, dr = _fddDraft(d), src = _fddSourceList();
+  const f = (l, v) => `<div><dt>${_fe(l)}</dt><dd>${_fe(v)}</dd></div>`;
+  const hist = _fddHistory(d);
+  const histRows = hist.map((h) => `<tr><td><b>Version ${_fe(h[0])}</b>${h[4] ? ' <span class="fdd2-chip ok">Current</span>' : ''}</td><td>${_fe(h[1])}</td><td>${_fe(h[2])}</td><td>${_fe(h[3])}</td>
+      <td>${h[4] ? '<button type="button" class="fdd2-link" onclick="fddContinueDraft()">Open</button>' : ''}</td></tr>`).join('');
+  const srcRows = [['Transcripts', src.transcripts], ['Requirements', src.requirements], ['Configuration', src.other]]
+    .flatMap(([kind, list]) => (list || []).map((s) => `<tr><td>${_fe(s.name)}</td><td>${_fe(kind)}</td><td colspan="3">${_fe(s.meta)}</td></tr>`)).join('');
+  const checks = _fddChecks(d).map((c) => `<li><span class="fdd2-chip ${c.status === 'pass' ? 'ok' : 'warn'}">${c.status === 'pass' ? 'Passed' : 'Needs attention'}</span>
+      <div><div class="fdd2-ck-n">${_fe(c.name)}</div><div class="fdd2-ck-d">${_fe(c.summary)}</div></div></li>`).join('');
+  // Modules outside the project's HCM and Financials scope are not part of this document.
+  const outOfScope = _fddKey() === 'hcm' ? ['Marketing', 'Planning and Budgeting', 'Service Request Management', 'Help Desk'] : [];
+  const modules = Object.entries(st.module_tests || {}).filter(([m]) => !outOfScope.includes(m)).sort((x, y) => y[1] - x[1]).slice(0, 6);
+  return `<div class="fdd2-choose" role="group" aria-labelledby="fdd2-focus">
+    <div class="fdd2-choose-main">
+      <h2 id="fdd2-focus" tabindex="-1" class="fdd2-choose-h">How do you want to start?</h2>
+      <div class="fdd2-choose-g">
+        <section class="fdd2-card fdd2-opt" aria-labelledby="fdd2-opt-draft">
+          <div class="fdd2-eyebrow">Existing draft</div>
+          <h3 id="fdd2-opt-draft">Continue with draft</h3>
+          <p class="fdd2-note">${_fe(d.doc.title)} · ${_fe(d.doc.project)}</p>
+          <dl class="fdd2-facts">${f('Version', dr.version + ' (' + dr.status.toLowerCase() + ')')}${f('Last updated', dr.date)}${f('Requirements', st.requirements)}${f('Tests traced', _fddTraced(d))}${f('Open decisions', d.open_decisions.length)}</dl>
+          <button type="button" class="btn-primary fdd2-go" onclick="fddContinueDraft()">Continue with draft</button>
+        </section>
+        <section class="fdd2-card fdd2-opt" aria-labelledby="fdd2-opt-new">
+          <div class="fdd2-eyebrow">New document</div>
+          <h3 id="fdd2-opt-new">Upload new</h3>
+          <p class="fdd2-note">Choose the transcripts, requirement documents and configuration files to use, add your own, and generate a new Functional Design Document.</p>
+          <ul class="fdd2-bul"><li>${(src.transcripts || []).length} transcripts, ${(src.requirements || []).length} requirement documents and ${(src.other || []).length} configuration file${(src.other || []).length === 1 ? '' : 's'} already in this project</li>
+            <li>Drop in more files, or clear the list and start fresh</li><li>The document is checked against the configuration and release 26D</li></ul>
+          <button type="button" class="btn-outline fdd2-go" onclick="fddUploadNew()">Upload new</button>
+        </section>
+      </div>
+      <section class="fdd2-card fdd2-hist" aria-labelledby="fdd2-hist-h">
+        <h3 id="fdd2-hist-h">Documents in this project</h3>
+        <table class="fdd2-table"><thead><tr><th>Document</th><th>Date or type</th><th colspan="2">Detail</th><th></th></tr></thead><tbody>${histRows}${srcRows}</tbody></table>
+      </section>
+    </div>
+    <aside class="fdd2-choose-side" aria-label="About the draft">
+      <section class="fdd2-card"><h3>Checks on the draft</h3><ul class="fdd2-checks">${checks}</ul></section>
+      <section class="fdd2-card"><h3>Tests by module</h3><ul class="fdd2-mods">${modules.map(([m, n]) => `<li><span>${_fe(m)}</span><b>${_fe(n)}</b></li>`).join('')}</ul></section>
+    </aside>
+  </div>`;
 }
 
 // ── start ─────────────────────────────────────────────────────────────────────
@@ -108,6 +202,7 @@ function _fddStartHtml() {
   const n = _fddCounts();
   return `<div class="fdd2-start">
     <div class="fdd2-start-main">
+      <div class="fdd2-top-row"><button type="button" class="fdd2-link" id="fdd2-focus" onclick="fddChooseDraft()">&larr; Back to draft or new</button></div>
       <div class="fdd2-top-row"><span>${fddDemo.fresh ? 'Starting fresh. Add the documents for this design.' : 'Documents already uploaded to this project. Remove any you do not want, or add more.'}</span>
         ${fddDemo.fresh ? '<button type="button" class="fdd2-link" onclick="fddRestoreSources()">Restore project documents</button>' : '<button type="button" class="fdd2-link" onclick="fddStartFresh()">Start fresh</button>'}</div>
       ${_fddGroup('Transcripts', 'Workshop and design-session recordings.', 'transcripts', '.vtt,.srt,.txt,.docx,.pdf,.mp3,.mp4,.m4a,.wav,.mov,.webm')}
@@ -142,9 +237,9 @@ function fddToggleGroup(key) {
 function fddDemoGenerate() {
   const n = _fddCounts(); if (!(n.t + n.r)) return;
   fddDemo.stage = 'run'; fddDemo.startedAt = Date.now(); fddDemo.counts = n;
-  const total = FDD2_STEPS.reduce((a, s) => a + s.w, 0), scale = FDD2_SECONDS / total;
+  const steps = _fddStepList(), total = steps.reduce((a, s) => a + s.w, 0), scale = FDD2_SECONDS / total;
   fddDemo.plan = []; let at = 0;
-  FDD2_STEPS.forEach((s) => { fddDemo.plan.push({ from: at, to: at + s.w * scale }); at += s.w * scale; });
+  steps.forEach((s) => { fddDemo.plan.push({ from: at, to: at + s.w * scale }); at += s.w * scale; });
   _fddRender();
   clearInterval(fddDemo.timer);
   fddDemo.timer = setInterval(_fddTick, 200);
@@ -157,7 +252,7 @@ function _fddRunHtml() {
         <p id="fdd2-msg" class="fdd2-note">Starting…</p></div><span class="fdd2-pill" id="fdd2-el">0s</span></div>
       <div class="fdd2-bar"><div id="fdd2-fill" style="width:0%"></div></div>
       <div class="fdd2-bar-r"><span id="fdd2-pct">0%</span><button type="button" class="fdd2-link" onclick="fddDemoCancel()">Cancel</button></div>
-      <ol class="fdd2-steps">${FDD2_STEPS.map((s, i) => `<li id="fdd2-s${i}" class="pending"><span class="fdd2-dot"></span><div><div class="fdd2-st">${_fe(s.t)}</div><div class="fdd2-sd" id="fdd2-d${i}"></div></div></li>`).join('')}</ol>
+      <ol class="fdd2-steps">${_fddStepList().map((s, i) => `<li id="fdd2-s${i}" class="pending"><span class="fdd2-dot"></span><div><div class="fdd2-st">${_fe(s.t)}</div><div class="fdd2-sd" id="fdd2-d${i}"></div></div></li>`).join('')}</ol>
       <p class="fdd2-note">Using ${n.t} transcript${n.t === 1 ? '' : 's'}, ${n.r} requirement document${n.r === 1 ? '' : 's'}${n.o ? ' and the configuration documents' : ''}.</p>
     </div></div>`;
 }
@@ -175,33 +270,58 @@ function _fddTick() {
     const state = sec >= p.to ? 'done' : sec >= p.from ? 'active' : 'pending';
     if (li.className !== state) {
       li.className = state;
-      if (state !== 'pending') document.getElementById('fdd2-d' + i).textContent = FDD2_STEPS[i].d(fddDemo.counts);
+      if (state !== 'pending') document.getElementById('fdd2-d' + i).textContent = _fddStepList()[i].d(fddDemo.counts);
     }
     if (state === 'active') active = i;
   });
-  const msg = document.getElementById('fdd2-msg'); if (msg && active >= 0) msg.textContent = FDD2_STEPS[active].t + '…';
+  const msg = document.getElementById('fdd2-msg'); if (msg && active >= 0) msg.textContent = _fddStepList()[active].t + '…';
   if (sec >= FDD2_SECONDS) {
     clearInterval(fddDemo.timer); fddDemo.timer = null;
-    fddDemo.stage = 'done'; fddDemo.generated = new Date();
+    fddDemo.stage = 'done'; fddDemo.draftMode = false; fddDemo.generated = new Date();
     _fddRender(); fddDemoOpenViewer();
   }
 }
 function fddDemoCancel() {
   clearInterval(fddDemo.timer); fddDemo.timer = null; fddDemo.stage = 'start'; _fddRender();
 }
+function _fddVer() {
+  const d = _fddData(), v = _fddDraft(d).version;
+  if (fddDemo.draftMode) return v;
+  const p = String(v).split('.'); return p.length === 2 && /^\d+$/.test(p[1]) ? p[0] + '.' + (parseInt(p[1], 10) + 1) : v;
+}
+function _fddDate() { return fddDemo.draftMode ? (_fddDraft(_fddData()).date || _fddFmtDate(new Date())) : _fddFmtDate(fddDemo.generated); }
+function _fddTok(s) { return String(s == null ? '' : s).replace(/\{\{version\}\}/g, _fddVer()).replace(/\{\{date\}\}/g, _fddDate()); }
+
+// The checks the draft shows: from the dataset, or (Finance) built from its own counts.
+function _fddChecks(d) {
+  if (d.checks) return d.checks;
+  const st = d.stats, nd = d.open_decisions.length;
+  return [
+    { name: 'Requirement to test traceability', status: st.covered < st.requirements ? 'warn' : 'pass', summary: `${st.covered} of ${st.requirements} requirements traced to ${st.tests} tests`, detail: `${st.requirements - st.covered} requirements have no test yet and are marked None in the traceability matrix.` },
+    { name: 'Configuration workbook check', status: 'pass', summary: '0 conflicts with the Fusion Financials configuration workbook', detail: 'Ten configuration areas for four business units were compared with the workbook.' },
+    { name: 'Release 26D impact check', status: 'warn', summary: '6 modules affected by 26D · 14 regression areas', detail: 'Assessed before 26D is enabled in the test environment.' },
+    { name: 'Open decisions', status: nd ? 'warn' : 'pass', summary: `${nd} open decisions`, detail: 'Listed in the Open design decisions section.' },
+  ];
+}
+function _fddChecksHtml(d) {
+  return `<h4 class="fdd2-checks-h">Checks on this draft</h4><ul class="fdd2-checks">${_fddChecks(d).map((c) => `<li><span class="fdd2-chip ${c.status === 'pass' ? 'ok' : 'warn'}">${c.status === 'pass' ? 'Passed' : 'Needs attention'}</span>
+    <div><div class="fdd2-ck-n">${_fe(c.name)}</div><div class="fdd2-ck-s">${_fe(c.summary)}</div><div class="fdd2-ck-d">${_fe(c.detail)}</div></div></li>`).join('')}</ul>`;
+}
 function _fddDoneHtml() {
-  const d = window.FDD_DEMO, st = d.stats;
+  const d = _fddData(), st = d.stats, draft = fddDemo.draftMode;
   return `<div class="fdd2-run"><div class="fdd2-card">
-    <div class="fdd2-eyebrow fdd2-ok">Complete</div><h3>Functional Design Document is ready</h3>
-    <p class="fdd2-note">${_fe(d.doc.project)} · ${_fe(d.doc.client)} · generated ${_fe(_fddFmtDate(fddDemo.generated))}</p>
+    <div class="fdd2-eyebrow fdd2-ok">${draft ? 'Draft' : 'Complete'}</div><h3 id="fdd2-focus" tabindex="-1">${draft ? 'Functional Design Document draft' : 'Functional Design Document is ready'}</h3>
+    <p class="fdd2-note">${_fe(d.doc.project)} · ${_fe(d.doc.client)} · version ${_fe(_fddVer())} · ${draft ? 'last updated' : 'generated'} ${_fe(_fddDate())}</p>
     <div class="fdd2-tiles">
-      ${_fddTile('Sections', 16)}${_fddTile('Requirements', st.requirements)}${_fddTile('Open decisions', d.open_decisions.length)}${_fddTile('Integrations', d.integrations.length)}${_fddTile('Tests traced', st.tests)}
+      ${_fddTile('Sections', st.sections || 16)}${_fddTile('Requirements', st.requirements)}${_fddTile('Open decisions', d.open_decisions.length)}${_fddTile('Integrations', d.integrations.length)}${_fddTile('Tests traced', _fddTraced(d))}
     </div>
+    ${_fddChecksHtml(d)}
     <div class="fdd2-actions"><button type="button" class="btn-primary" onclick="fddDemoOpenViewer()">Open document</button>
-      <button type="button" class="btn-outline" onclick="fddDemoNew()">New FDD</button></div>
+      <button type="button" class="btn-outline" onclick="fddDemoNew()">Start from new documents</button>
+      <button type="button" class="fdd2-link" onclick="fddChooseDraft()">Back to draft or new</button></div>
   </div></div>`;
 }
-function fddDemoNew() { fddDemo.stage = 'start'; _fddRender(); }
+function fddDemoNew() { fddUploadNew(); }
 function _fddTile(l, v) { return `<div class="fdd2-tile"><div class="fdd2-tile-v">${_fe(v)}</div><div class="fdd2-tile-l">${_fe(l)}</div></div>`; }
 function _fddFmtDate(d) { return (d || new Date()).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }); }
 
@@ -220,8 +340,30 @@ function _fddTable(head, rows, opts) {
 function _fddP(t) { return `<p>${_fe(t)}</p>`; }
 function _fddUl(items) { return `<ul>${items.map((i) => `<li>${_fe(i)}</li>`).join('')}</ul>`; }
 
+function _fddBlocks(blocks) {
+  return blocks.map((b) => {
+    const k = b[0];
+    if (k === 'p') return _fddP(_fddTok(b[1]));
+    if (k === 'h4') return `<h4${b[2] ? ` id="${_fe(b[2])}"` : ''}>${_fe(_fddTok(b[1]))}</h4>`;
+    if (k === 'ul') return _fddUl(b[1].map(_fddTok));
+    if (k === 'tiles') return `<div class="fdd2-tiles">${b[1].map((t) => _fddTile(t[0], t[1])).join('')}</div>`;
+    if (k === 'table') return _fddTable(b[1].head, b[1].rows.map((r) => r.map(_fddTok)), { chip: b[1].chip });
+    return '';
+  }).join('');
+}
+// Datasets that carry their own structured sections (HCM); the appendix is added here from the selected sources.
+function _fddSectionsGeneric(d) {
+  const sel = [...fddDemo.src.transcripts, ...fddDemo.src.requirements, ...fddDemo.src.other].filter((s) => fddDemo.sel.has(s.id));
+  const S = d.sections.map((s) => [s[0], s[1], _fddBlocks(s[2])]);
+  S.push(['appendix', 'Appendix', `<h4>A. Source documents</h4>${_fddTable(['Source', 'Details'], sel.map((s) => [s.name, s.meta]))}
+    <h4>B. Glossary</h4>${_fddTable(['Term', 'Meaning'], d.glossary || [])}`]);
+  return S;
+}
+
 function _fddSections() {
-  const d = window.FDD_DEMO, st = d.stats, today = _fddFmtDate(fddDemo.generated);
+  const d = _fddData();
+  if (d.sections) return _fddSectionsGeneric(d);
+  const st = d.stats, today = _fddDate(), ver = _fddVer(), draft = fddDemo.draftMode;
   const confirmed = d.requirements.filter((r) => /confirm/i.test(r.status)).length;
   const open = d.requirements.length - confirmed;
   const sel = [...fddDemo.src.transcripts, ...fddDemo.src.requirements, ...fddDemo.src.other].filter((s) => fddDemo.sel.has(s.id));
@@ -229,12 +371,12 @@ function _fddSections() {
 
   S.push(['control', 'Document control', `
     ${_fddTable(['Item', 'Detail'], [['Document', 'Functional Design Document'], ['Project', d.doc.project], ['Client', d.doc.client],
-      ['Application', d.doc.application], ['Version', '1.2 (draft for review)'], ['Date', today], ['Target environment', 'Oracle Fusion Cloud, UAT'],
+      ['Application', d.doc.application], ['Version', ver + ' (draft for review)'], ['Date', today], ['Target environment', 'Oracle Fusion Cloud, UAT'],
       ['Release baseline', '26C in production use; 26D under assessment'], ['Planned go-live', d.doc.go_live], ['Prepared by', 'InfoBeans Finance implementation team'],
       ['Document owner', 'Finance design lead']])}
     <h4>Revision history</h4>
     ${_fddTable(['Version', 'Date', 'Change', 'Status'], [['0.1', '14 August 2026', 'First draft from the requirements workshops', 'Superseded'], ['1.0', '28 September 2026', 'Configuration decisions added; requirements baselined', 'Superseded'],
-      ['1.1', '16 November 2026', 'Integrations, reports and open decisions added', 'Issued'], ['1.2', today, 'Regenerated from the selected sources; release 26D assessment and traceability added', 'Draft for review']], { chip: [3] })}
+      ['1.1', '16 November 2026', 'Integrations, reports and open decisions added', draft ? 'Draft for review' : 'Issued']].concat(draft ? [] : [['1.2', today, 'Regenerated from the selected sources; release 26D assessment and traceability added', 'Draft for review']]), { chip: [3] })}
     <h4>Review and approval</h4>
     ${_fddTable(['Role', 'Responsibility', 'Status'], [['Group Finance Director, Project 1', 'Approves scope and design positions', 'Pending'], ['Financial Controller, Project 1', 'Approves General Ledger, controls and period close design', 'Pending'],
       ['Head of Accounts Payable, Project 1', 'Approves Payables, Payments and Expenses design', 'Pending'], ['Treasury Manager, Project 1', 'Approves Cash Management and bank connectivity design', 'Pending'],
@@ -355,26 +497,28 @@ function _fddSections() {
 }
 
 function fddDemoOpenViewer() {
-  if (!window.FDD_DEMO) return;
+  if (!_fddData()) return;
+  const opener = document.activeElement;
   fddDemoCloseViewer();
-  const d = window.FDD_DEMO, secs = _fddSections(), today = _fddFmtDate(fddDemo.generated);
-  const v = document.createElement('div'); v.id = 'fdd2-viewer'; v.setAttribute('role', 'dialog'); v.setAttribute('aria-label', 'Functional Design Document');
+  fddDemo.opener = opener && opener !== document.body ? opener : null;
+  const d = _fddData(), secs = _fddSections(), today = _fddDate(), ver = _fddVer();
+  const v = document.createElement('div'); v.id = 'fdd2-viewer'; v.setAttribute('role', 'dialog'); v.setAttribute('aria-modal', 'true'); v.setAttribute('aria-label', 'Functional Design Document');
   v.innerHTML = `
     <header class="fdd2-top">
       <button type="button" class="fdd2-back" onclick="fddDemoCloseViewer()">&larr; Back</button>
-      <div class="fdd2-top-t"><div class="fdd2-top-n">${_fe(d.doc.title)} · ${_fe(d.doc.project)}</div><div class="fdd2-top-m">${_fe(d.doc.client)} · Version 1.2 · ${_fe(today)}</div></div>
+      <div class="fdd2-top-t"><div class="fdd2-top-n">${_fe(d.doc.title)} · ${_fe(d.doc.project)}</div><div class="fdd2-top-m">${_fe(d.doc.client)} · Version ${_fe(ver)} · ${_fe(today)}</div></div>
       <span class="fdd2-chip warn">Draft for review</span>
-      <div class="fdd2-top-a"><button type="button" class="btn-outline" onclick="window.print()">Export PDF</button><button type="button" class="btn-primary" onclick="fddDemoCloseViewer();fddDemoNew()">New FDD</button></div>
+      <div class="fdd2-top-a"><button type="button" class="btn-outline" onclick="fddDemoCloseViewer()">Checks</button><button type="button" class="btn-outline" onclick="window.print()">Export PDF</button><button type="button" class="btn-primary" onclick="fddDemoCloseViewer(true);fddDemoNew()">Start from new documents</button></div>
     </header>
     <div class="fdd2-body">
       <nav class="fdd2-toc" aria-label="Sections">${secs.map((s, i) => `<a href="#fdd2-sec-${s[0]}" data-sec="${s[0]}" onclick="return fddDemoGoto(${jsArg(s[0])})"><span>${i + 1}</span>${_fe(s[1])}</a>`).join('')}</nav>
       <main class="fdd2-doc" id="fdd2-doc" tabindex="-1">
         <div class="fdd2-cover">
           <div class="fdd2-cover-k">${_fe(d.doc.client)}</div><h1>${_fe(d.doc.title)}</h1><div class="fdd2-cover-s">${_fe(d.doc.project)} · ${_fe(d.doc.application)}</div>
-          <div class="fdd2-cover-g"><div><span>Version</span>1.2 draft</div><div><span>Date</span>${_fe(today)}</div><div><span>Release</span>${_fe(d.doc.release)}</div><div><span>Go-live</span>${_fe(d.doc.go_live)}</div></div>
+          <div class="fdd2-cover-g"><div><span>Version</span>${_fe(ver)} draft</div><div><span>Date</span>${_fe(today)}</div><div><span>Release</span>${_fe(d.doc.release)}</div><div><span>Go-live</span>${_fe(d.doc.go_live)}</div></div>
         </div>
         ${secs.map((s, i) => `<section class="fdd2-sec" id="fdd2-sec-${s[0]}" data-sec="${s[0]}"><h2><span>${i + 1}</span>${_fe(s[1])}</h2>${s[2]}</section>`).join('')}
-        <footer class="fdd2-foot">${_fe(d.doc.client)} · ${_fe(d.doc.project)} · Functional Design Document v1.2 · ${_fe(today)}</footer>
+        <footer class="fdd2-foot">${_fe(d.doc.client)} · ${_fe(d.doc.project)} · Functional Design Document v${_fe(ver)} · ${_fe(today)}</footer>
       </main>
     </div>`;
   document.body.appendChild(v);
@@ -395,7 +539,12 @@ function fddDemoGoto(id) {
   if (el && doc) doc.scrollTo({ top: el.offsetTop - 16, behavior: 'smooth' });
   return false;
 }
-function fddDemoCloseViewer() {
+function fddDemoCloseViewer(skipFocus) {
   const v = document.getElementById('fdd2-viewer'); if (v) v.remove();
   document.body.style.overflow = ''; document.removeEventListener('keydown', _fddEsc);
+  const o = fddDemo.opener; fddDemo.opener = null;
+  if (v && !skipFocus) {
+    const t = (o && document.contains(o)) ? o : document.getElementById('fdd2-focus');
+    if (t) t.focus();
+  }
 }

@@ -7,9 +7,9 @@
   <title>ROI Analysis | InfoBeans QAVA</title>
   <meta name="description" content="Estimate Oracle Fusion testing effort, or effort and cost across the whole implementation lifecycle, live and computed from your real scope." />
   <link rel="stylesheet" href="../assets/fonts/fonts.css" />
-  <link rel="stylesheet" href="../assets/site.css?v=20261127a" />
+  <link rel="stylesheet" href="../assets/site.css?v=20261130d" />
 </head>
-<body class="roi-page">
+<body>
 <nav class="nav">
   <div class="nav-logo">
     <a href="../" style="display:flex;align-items:center;gap:16px;text-decoration:none;">
@@ -25,7 +25,7 @@
               aria-expanded="false" aria-controls="navmenu-0">Solutions<svg class="nav-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
       <div class="nav-menu" id="navmenu-0"><a class="nav-menu-item" href="../implementation/"><span class="nmi-t">Implementation Assurance</span><span class="nmi-d">Requirements, FDD, configuration and test coverage through to go live.</span></a><a class="nav-menu-item" href="../implementation-testing/"><span class="nmi-t">Fusion Testing</span><span class="nmi-d">Unattended SIT, E2E and UAT with self healing execution.</span></a><a class="nav-menu-item" href="../release-validation/"><span class="nmi-t">Quarterly Release Validation</span><span class="nmi-d">Every Oracle release read and mapped to the modules you run.</span></a><a class="nav-menu-item" href="../fdd-generation/"><span class="nmi-t">FDD Generation</span><span class="nmi-d">Requirements in, a structured first draft out, fully traceable.</span></a></div>
     </div><div class="nav-group" data-nav-group>
-      <button type="button" class="nav-link nav-group-btn is-active"
+      <button type="button" class="nav-link nav-group-btn"
               aria-expanded="false" aria-controls="navmenu-1">Resources<svg class="nav-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
       <div class="nav-menu" id="navmenu-1"><a class="nav-menu-item" href="../case-studies/"><span class="nmi-t">Case Studies</span><span class="nmi-d">Seven engagements with the baseline, the work and the result.</span></a><a class="nav-menu-item" href="../comparison/"><span class="nmi-t">Competitive Positioning</span><span class="nmi-d">Where this sits next to record and playback tools and test management platforms.</span></a></div>
     </div><a href="../security/" class="nav-link">Security</a><a href="../approach/" class="nav-link">Approach</a></div>
@@ -49,8 +49,8 @@
 <section class="offer-zone">
   <div class="section-inner">
     <div class="roi-tabs">
-      <button type="button" class="roi-tab current" data-roi-tab="testing-cost">Testing cost comparison</button>
-      <button type="button" class="roi-tab" data-roi-tab="implementation-roi">Implementation and Testing ROI</button>
+      <button type="button" class="roi-tab current" data-roi-tab="testing-cost">Testing Cost Calculator</button>
+      <button type="button" class="roi-tab" data-roi-tab="implementation-roi">Implementation &amp; Testing ROI</button>
     </div>
   </div>
 </section>
@@ -64,39 +64,40 @@
 </noscript>
 <section class="offer-zone">
   <div class="section-inner">
-    <div class="calc-two-col">
-      <div class="calc-two-col-input">
-        <div class="zone-head"><h2>What you're testing</h2><p>Every field below changes the result. Pick the process areas you actually run.</p></div>
-        <div class="calc-shell" id="tc-calculator">
-          <div class="calc-field">
-            <label class="calc-label">Which Oracle pillars do you run?</label>
-            <div class="calc-pillar-grid" id="tc-pillars"></div>
-          </div>
-          <div class="calc-row">
-            <div class="calc-field">
-              <label class="calc-label" for="tc-modules">How many modules total?</label>
-              <input class="calc-input" type="number" id="tc-modules" value="12" min="0" />
-            </div>
-            <div class="calc-field">
-              <label class="calc-label" for="tc-integrations">Number of integrations</label>
-              <input class="calc-input" type="number" id="tc-integrations" value="3" min="0" />
-            </div>
-          </div>
-          <div class="calc-field">
-            <label class="calc-label" for="tc-coverage">Coverage depth</label>
-            <select class="calc-select" id="tc-coverage" style="max-width:280px;">
-              <option value="full">Full coverage</option>
-              <option value="critical_path">Critical path only</option>
-              <option value="happy_path">Happy path only</option>
-            </select>
-          </div>
+    <div class="zone-head"><h2>What you're testing</h2><p>Every field below changes the result. Pick the process areas you actually run.</p></div>
+    <div class="calc-shell" id="tc-calculator">
+      <div class="calc-field">
+        <label class="calc-label">Which Oracle pillars do you run?</label>
+        <div class="calc-pillar-grid" id="tc-pillars"></div>
+      </div>
+      <div class="calc-row">
+        <div class="calc-field">
+          <label class="calc-label" for="tc-modules">How many modules total?</label>
+          <input class="calc-input" type="number" id="tc-modules" value="12" min="0" />
+          <div class="calc-help">Scales the computed script count against each selected pillar's real module total, so more modules mean proportionally more scripts.</div>
+        </div>
+        <div class="calc-field">
+          <label class="calc-label" for="tc-integrations">Number of integrations</label>
+          <input class="calc-input" type="number" id="tc-integrations" value="3" min="0" />
+          <div class="calc-help">Real Oracle Integration Cloud flow count. It feeds the engine's own integration scenario scripts, not a separate estimate.</div>
         </div>
       </div>
-      <div class="calc-two-col-output">
-        <div class="zone-head"><h2>Your estimate</h2><p>Recalculates live as you change any input.</p></div>
-        <div id="tc-output"></div>
+      <div class="calc-field">
+        <label class="calc-label" for="tc-coverage">Coverage depth</label>
+        <select class="calc-select" id="tc-coverage" style="max-width:280px;">
+          <option value="full">Full coverage</option>
+          <option value="critical_path">Critical path only</option>
+          <option value="happy_path">Happy path only</option>
+        </select>
       </div>
     </div>
+  </div>
+</section>
+
+<section class="offer-zone" style="background:var(--gray-bg)">
+  <div class="section-inner">
+    <div class="zone-head"><h2>Your estimate</h2><p>Recalculates live as you change any input above.</p></div>
+    <div id="tc-output"></div>
   </div>
 </section>
 </div>
@@ -110,60 +111,59 @@
 </noscript>
 <section class="offer-zone">
   <div class="section-inner">
-    <div class="calc-two-col">
-      <div class="calc-two-col-input">
-        <div class="zone-head"><h2>Two quick questions</h2><p>Tell us your Oracle scope and we'll show you where InfoBeans can cut effort. No long form to fill in.</p></div>
-        <div class="calc-shell" id="roi-calculator">
-          <div class="calc-steps-nav">
-            <div class="calc-step-pill">1. Oracle Scope</div>
-            <div class="calc-step-pill">2. Implementation Complexity</div>
-          </div>
+    <div class="zone-head"><h2>Two quick questions</h2><p>Tell us your Oracle scope and we'll show you where InfoBeans can cut effort. No long form to fill in.</p></div>
+    <div class="calc-shell" id="roi-calculator">
+      <div class="calc-steps-nav">
+        <div class="calc-step-pill">1. Oracle Scope</div>
+        <div class="calc-step-pill">2. Implementation Complexity</div>
+      </div>
 
-          <div class="calc-step">
-            <div class="calc-field">
-              <label class="calc-label">Which Oracle pillars do you run?</label>
-              <div class="calc-pillar-grid" id="roi-pillars"></div>
-            </div>
-            <div class="calc-field">
-              <label class="calc-label" for="roi-modules">How many modules total?</label>
-              <input class="calc-input" type="number" id="roi-modules" value="12" min="0" />
-            </div>
-            <div class="calc-field">
-              <label class="calc-label" for="roi-coverage">Coverage depth</label>
-              <select class="calc-select" id="roi-coverage" style="max-width:280px;">
-                <option value="full">Full coverage</option>
-                <option value="critical_path">Critical path only</option>
-                <option value="happy_path">Happy path only</option>
-              </select>
-            </div>
-          </div>
+      <div class="calc-step">
+        <div class="calc-field">
+          <label class="calc-label">Which Oracle pillars do you run?</label>
+          <div class="calc-pillar-grid" id="roi-pillars"></div>
+        </div>
+        <div class="calc-field">
+          <label class="calc-label" for="roi-modules">How many modules total?</label>
+          <input class="calc-input" type="number" id="roi-modules" value="12" min="0" />
+        </div>
+        <div class="calc-field">
+          <label class="calc-label" for="roi-coverage">Coverage depth</label>
+          <select class="calc-select" id="roi-coverage" style="max-width:280px;">
+            <option value="full">Full coverage</option>
+            <option value="critical_path">Critical path only</option>
+            <option value="happy_path">Happy path only</option>
+          </select>
+        </div>
+      </div>
 
-          <div class="calc-step">
-            <div class="calc-row">
-              <div class="calc-field">
-                <label class="calc-label" for="roi-personalizations">Number of personalizations / customizations</label>
-                <input class="calc-input" type="number" id="roi-personalizations" value="10" min="0" />
-                <div class="calc-help">Above 20, the Personalizations activity band scales up. It's a seeded planning band, not a formula per item.</div>
-              </div>
-              <div class="calc-field">
-                <label class="calc-label" for="roi-integrations">Number of integrations</label>
-                <input class="calc-input" type="number" id="roi-integrations" value="3" min="0" />
-                <div class="calc-help">Feeds both the Integrations activity band and the real Testing computation.</div>
-              </div>
-            </div>
+      <div class="calc-step">
+        <div class="calc-row">
+          <div class="calc-field">
+            <label class="calc-label" for="roi-personalizations">Number of personalizations / customizations</label>
+            <input class="calc-input" type="number" id="roi-personalizations" value="10" min="0" />
+            <div class="calc-help">Above 20, the Personalizations activity band scales up. It's a seeded planning band, not a formula per item.</div>
           </div>
-
-          <div class="calc-actions">
-            <button type="button" id="roi-prev" class="btn btn-outline" style="padding:10px 20px;">&larr; Back</button>
-            <button type="button" id="roi-next" class="btn btn-red" style="padding:10px 24px;">Next</button>
+          <div class="calc-field">
+            <label class="calc-label" for="roi-integrations">Number of integrations</label>
+            <input class="calc-input" type="number" id="roi-integrations" value="3" min="0" />
+            <div class="calc-help">Feeds both the Integrations activity band and the real Testing computation.</div>
           </div>
         </div>
       </div>
-      <div class="calc-two-col-output">
-        <div class="zone-head"><h2>Your estimate</h2><p>Recalculates live from every input, on either step.</p></div>
-        <div id="roi-output"></div>
+
+      <div class="calc-actions">
+        <button type="button" id="roi-prev" class="btn btn-outline" style="padding:10px 20px;">&larr; Back</button>
+        <button type="button" id="roi-next" class="btn btn-red" style="padding:10px 24px;">Next</button>
       </div>
     </div>
+  </div>
+</section>
+
+<section class="offer-zone" style="background:var(--gray-bg)">
+  <div class="section-inner">
+    <div class="zone-head"><h2>Your estimate</h2><p>Recalculates live from every input above, on either step.</p></div>
+    <div id="roi-output"></div>
   </div>
 </section>
 </div>
@@ -251,14 +251,14 @@
     </div>
     <div class="footer-bottom">
       <span>&copy; 2026 InfoBeans Technologies Ltd. All rights reserved.</span>
-      <span style="opacity:.6">SOC 2 and ISO certification in progress. Ask for current status. &middot; <a href="../sitemap/" style="color:inherit;text-decoration:underline">Sitemap</a></span>
+      <span style="opacity:.6">InfoBeans is ISO 27001, ISO 42001 and SOC 2 Type II certified. <a href="../security/#certifications" style="color:inherit;text-decoration:underline">See certifications</a>. &middot; <a href="../sitemap/" style="color:inherit;text-decoration:underline">Sitemap</a></span>
     </div>
   </div>
 </footer>
 </body>
 </html>
-<script src="../assets/nav.js?v=20261125n"></script>
-<script src="../assets/estimation-model.js?v=20261125n"></script>
-<script src="../assets/testing-cost-calculator.js?v=20261125n"></script>
-<script src="../assets/roi-calculator.js?v=20261125n"></script>
-<script src="../assets/roi-tabs.js?v=20261125n"></script>
+<script src="../assets/nav.js?v=20261130d"></script>
+<script src="../assets/estimation-model.js?v=20261130d"></script>
+<script src="../assets/testing-cost-calculator.js?v=20261130d"></script>
+<script src="../assets/roi-calculator.js?v=20261130d"></script>
+<script src="../assets/roi-tabs.js?v=20261130d"></script>

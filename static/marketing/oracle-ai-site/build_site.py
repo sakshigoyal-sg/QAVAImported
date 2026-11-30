@@ -20,7 +20,7 @@ import re
 # load, including a brand-new tab, because the browser's shared cache (not
 # per-tab) had the old assets/site.css cached from earlier in the session.
 # Bump this string any time site.css changes.
-CSS_VERSION = "20261127a"
+CSS_VERSION = "20261130d"
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
@@ -235,7 +235,7 @@ def footer(depth):
     </div>
     <div class="footer-bottom">
       <span>&copy; 2026 InfoBeans Technologies Ltd. All rights reserved.</span>
-      <span style="opacity:.6">SOC 2 and ISO certification in progress. Ask for current status. &middot; <a href="{r}sitemap/" style="color:inherit;text-decoration:underline">Sitemap</a></span>
+      <span style="opacity:.6">InfoBeans is ISO 27001, ISO 42001 and SOC 2 Type II certified. <a href="{r}security/#certifications" style="color:inherit;text-decoration:underline">See certifications</a>. &middot; <a href="{r}sitemap/" style="color:inherit;text-decoration:underline">Sitemap</a></span>
     </div>
   </div>
 </footer>
@@ -594,6 +594,41 @@ def security_governance():
     )
     return f"""<div class="gov-grid">{tiles}</div>
 <p class="gov-foot">We support region-based hosting and data residency, so your data can stay in the jurisdiction your governance policies call for, and the platform is built with GDPR-aligned practices: data minimisation before a document ever reaches a model, defined retention periods, and the ability to export or delete a person's data on request. Security and compliance controls are aligned to your own policies and deployment requirements, not a one-size-fits-all default.</p>
+"""
+
+
+# ── InfoBeans certifications (security page, 2026-11-30) ─────────────────────
+# These are the COMPANY's (InfoBeans Technologies) certifications and alignments,
+# not a certification of the QAVA product itself; the page says so. Official
+# marks are the certifying bodies' trademarks: drop the file the body or the
+# auditor issued into assets/certifications/<slug>.svg (or .png / .webp) and the
+# build uses it. Until a file exists the card is name and scope only, never a look-alike logo.
+SEC_CERTS = [
+    ("iso-27001", "ISO/IEC 27001:2022", "Information Security Management System"),
+    ("iso-42001", "ISO/IEC 42001:2023", "AI Management System"),
+    ("soc-2-type-2", "SOC 2 Type II", "Security, availability and confidentiality controls, audited over time"),
+    ("cmmi-5", "CMMI Level 5", "Process maturity for delivery and quality"),
+    ("iso-9001", "ISO 9001:2015", "Quality Management System"),
+    ("iso-14001", "ISO 14001:2015", "Environmental Management System"),
+    ("iso-45001", "ISO 45001:2018", "Occupational Health and Safety Management System"),
+]
+
+
+def _cert_logo(slug, name):
+    for ext in ("svg", "png", "webp"):
+        if os.path.exists(os.path.join(HERE, "assets", "certifications", f"{slug}.{ext}")):
+            return f'<div class="cert-logo-box"><img class="cert-logo" src="../assets/certifications/{slug}.{ext}" alt="{name} certification mark" loading="lazy"></div>'
+    return ""   # no official file yet: the name below carries the card
+
+
+def security_certifications():
+    cards = "".join(
+        f'<li class="cert-card">{_cert_logo(slug, name)}<div class="cert-name">{name}</div>'
+        f'<div class="cert-desc">{desc}</div></li>'
+        for slug, name, desc in SEC_CERTS
+    )
+    return f"""<ul class="cert-grid">{cards}</ul>
+<p class="gov-foot">These are InfoBeans' company-level certifications. They describe how InfoBeans runs its engineering, quality and information-security practices, including the teams that build and operate QAVA. They are not a separate certification of the QAVA product itself. Ask for a certificate or audit report and we will send it.</p>
 """
 
 
