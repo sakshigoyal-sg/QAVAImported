@@ -147,19 +147,20 @@ class KnowledgeGraph:
         # Pillars the visible projects are in scope for (e.g. HCM, Financials). None = no restriction.
         self._scope_pillars = list(scope_pillars) if scope_pillars else None
 
-    # A tenant's view lists only the modules its own test cases belong to. Modules are shared reference
-    # entities, so without this a client sees every module any other project ever created, each at 0%.
+    # A tenant's view lists the modules of the pillars its projects are in scope for (all of them: an untested
+    # module is a gap), or, when the scope is unknown, only the modules its own test cases belong to. Modules
+    # are shared reference entities, so without this a client sees every module any project ever created.
     _HAS_TESTS = ("EXISTS (SELECT 1 FROM kg_edges re JOIN kg_entities rt ON rt.id=re.from_id AND rt.type='test_case' "
                   "WHERE re.to_id=m.id AND re.relation IN ('TESTS','belongs_to','BELONGS_TO'))")
 
     def _relevant_modules_clause(self) -> str:
         if self._visible_project_ids is None:
             return ""
-        clause = f" AND {self._HAS_TESTS}"
         if self._scope_pillars:
+            # Every module of the pillars the project is in scope for, tested or not (an untested one is a gap).
             quoted = ",".join("'" + str(x).replace("'", "''") + "'" for x in self._scope_pillars)
-            clause += f" AND json_extract(m.props_json,'$.pillar') IN ({quoted})"
-        return clause
+            return f" AND json_extract(m.props_json,'$.pillar') IN ({quoted})"
+        return f" AND {self._HAS_TESTS}"
 
     def _read_conn(self):
         if self._visible_project_ids is None:

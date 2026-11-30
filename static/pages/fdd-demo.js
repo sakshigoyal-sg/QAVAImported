@@ -121,26 +121,59 @@ function _fddDraft(d) {
   return { version: row('Version') || '1.0', status: 'Draft for review', date: row('Date') || '' };
 }
 function _fddTraced(d) { const st = d.stats; return st.traced_tests != null ? st.traced_tests : st.tests; }
+// Versions of the project's document. Finance carries the revision history of its existing FDD; HCM has the one draft.
+function _fddHistory(d) {
+  const dr = _fddDraft(d);
+  if (_fddKey() === 'fin') {
+    return [['1.1', '16 November 2026', 'Integrations, reports and open decisions added', 'Draft for review', true],
+      ['1.0', '28 September 2026', 'Configuration decisions added; requirements baselined', 'Superseded', false],
+      ['0.1', '14 August 2026', 'First draft from the requirements workshops', 'Superseded', false]];
+  }
+  return [[dr.version, dr.date, 'First draft from the mapped processes, Core HR and Payroll workbook and test library', dr.status, true]];
+}
 function _fddChooseHtml() {
-  const d = _fddData(), st = d.stats, dr = _fddDraft(d);
+  const d = _fddData(), st = d.stats, dr = _fddDraft(d), src = _fddSourceList();
   const f = (l, v) => `<div><dt>${_fe(l)}</dt><dd>${_fe(v)}</dd></div>`;
+  const hist = _fddHistory(d);
+  const histRows = hist.map((h) => `<tr><td><b>Version ${_fe(h[0])}</b>${h[4] ? ' <span class="fdd2-chip ok">Current</span>' : ''}</td><td>${_fe(h[1])}</td><td>${_fe(h[2])}</td><td>${_fe(h[3])}</td>
+      <td>${h[4] ? '<button type="button" class="fdd2-link" onclick="fddContinueDraft()">Open</button>' : ''}</td></tr>`).join('');
+  const srcRows = [['Transcripts', src.transcripts], ['Requirements', src.requirements], ['Configuration', src.other]]
+    .flatMap(([kind, list]) => (list || []).map((s) => `<tr><td>${_fe(s.name)}</td><td>${_fe(kind)}</td><td colspan="3">${_fe(s.meta)}</td></tr>`)).join('');
+  const checks = _fddChecks(d).map((c) => `<li><span class="fdd2-chip ${c.status === 'pass' ? 'ok' : 'warn'}">${c.status === 'pass' ? 'Passed' : 'Needs attention'}</span>
+      <div><div class="fdd2-ck-n">${_fe(c.name)}</div><div class="fdd2-ck-d">${_fe(c.summary)}</div></div></li>`).join('');
+  // Modules outside the project's HCM and Financials scope are not part of this document.
+  const outOfScope = _fddKey() === 'hcm' ? ['Marketing', 'Planning and Budgeting', 'Service Request Management', 'Help Desk'] : [];
+  const modules = Object.entries(st.module_tests || {}).filter(([m]) => !outOfScope.includes(m)).sort((x, y) => y[1] - x[1]).slice(0, 6);
   return `<div class="fdd2-choose" role="group" aria-labelledby="fdd2-focus">
-    <h2 id="fdd2-focus" tabindex="-1" class="fdd2-choose-h">How do you want to start?</h2>
-    <div class="fdd2-choose-g">
-      <section class="fdd2-card fdd2-opt" aria-labelledby="fdd2-opt-draft">
-        <div class="fdd2-eyebrow">Existing draft</div>
-        <h3 id="fdd2-opt-draft">Continue with draft</h3>
-        <p class="fdd2-note">${_fe(d.doc.title)} · ${_fe(d.doc.project)}</p>
-        <dl class="fdd2-facts">${f('Version', dr.version + ' (' + dr.status.toLowerCase() + ')')}${f('Last updated', dr.date)}${f('Requirements', st.requirements)}${f('Tests traced', _fddTraced(d))}${f('Open decisions', d.open_decisions.length)}</dl>
-        <button type="button" class="btn-primary fdd2-go" onclick="fddContinueDraft()">Continue with draft</button>
+    <div class="fdd2-choose-main">
+      <h2 id="fdd2-focus" tabindex="-1" class="fdd2-choose-h">How do you want to start?</h2>
+      <div class="fdd2-choose-g">
+        <section class="fdd2-card fdd2-opt" aria-labelledby="fdd2-opt-draft">
+          <div class="fdd2-eyebrow">Existing draft</div>
+          <h3 id="fdd2-opt-draft">Continue with draft</h3>
+          <p class="fdd2-note">${_fe(d.doc.title)} · ${_fe(d.doc.project)}</p>
+          <dl class="fdd2-facts">${f('Version', dr.version + ' (' + dr.status.toLowerCase() + ')')}${f('Last updated', dr.date)}${f('Requirements', st.requirements)}${f('Tests traced', _fddTraced(d))}${f('Open decisions', d.open_decisions.length)}</dl>
+          <button type="button" class="btn-primary fdd2-go" onclick="fddContinueDraft()">Continue with draft</button>
+        </section>
+        <section class="fdd2-card fdd2-opt" aria-labelledby="fdd2-opt-new">
+          <div class="fdd2-eyebrow">New document</div>
+          <h3 id="fdd2-opt-new">Upload new</h3>
+          <p class="fdd2-note">Choose the transcripts, requirement documents and configuration files to use, add your own, and generate a new Functional Design Document.</p>
+          <ul class="fdd2-bul"><li>${(src.transcripts || []).length} transcripts, ${(src.requirements || []).length} requirement documents and ${(src.other || []).length} configuration file${(src.other || []).length === 1 ? '' : 's'} already in this project</li>
+            <li>Drop in more files, or clear the list and start fresh</li><li>The document is checked against the configuration and release 26D</li></ul>
+          <button type="button" class="btn-outline fdd2-go" onclick="fddUploadNew()">Upload new</button>
+        </section>
+      </div>
+      <section class="fdd2-card fdd2-hist" aria-labelledby="fdd2-hist-h">
+        <h3 id="fdd2-hist-h">Documents in this project</h3>
+        <table class="fdd2-table"><thead><tr><th>Document</th><th>Date or type</th><th colspan="2">Detail</th><th></th></tr></thead><tbody>${histRows}${srcRows}</tbody></table>
       </section>
-      <section class="fdd2-card fdd2-opt" aria-labelledby="fdd2-opt-new">
-        <div class="fdd2-eyebrow">New document</div>
-        <h3 id="fdd2-opt-new">Upload new</h3>
-        <p class="fdd2-note">Choose the transcripts, requirement documents and configuration files to use, add your own, and generate a new Functional Design Document.</p>
-        <button type="button" class="btn-outline fdd2-go" onclick="fddUploadNew()">Upload new</button>
-      </section>
-    </div></div>`;
+    </div>
+    <aside class="fdd2-choose-side" aria-label="About the draft">
+      <section class="fdd2-card"><h3>Checks on the draft</h3><ul class="fdd2-checks">${checks}</ul></section>
+      <section class="fdd2-card"><h3>Tests by module</h3><ul class="fdd2-mods">${modules.map(([m, n]) => `<li><span>${_fe(m)}</span><b>${_fe(n)}</b></li>`).join('')}</ul></section>
+    </aside>
+  </div>`;
 }
 
 // ── start ─────────────────────────────────────────────────────────────────────

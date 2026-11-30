@@ -1359,11 +1359,13 @@ def test_scoped_module_list_holds_only_modules_the_project_has_tests_in(kg_db):
     assert s["by_type"]["module"] == 1 and s["coverage_summary"] == {
         "total_modules": 1, "covered_modules": 1, "gap_modules": 0, "coverage_pct": 100}
 
-    # A project in scope for HCM and Financials does not list a CX module, even one it has tests in.
+    # A project in scope for HCM and Financials lists every module of those pillars (an untested one is a gap)
+    # and no CX module, even one it has tests in.
     tc_m = kg.add_entity(EntityType.TEST_CASE, "Send campaign", project_id="A")
     kg.add_edge(tc_m, marketing, Relation.BELONGS_TO)
     scoped = KnowledgeGraph(visible_project_ids=["A"], scope_pillars=["HCM", "Financials"])
-    assert [m["name"] for m in scoped.get_module_coverage("A")] == ["Payroll"]
+    cov = {m["name"]: m["tc_count"] for m in scoped.get_module_coverage("A")}
+    assert cov == {"Payroll": 1, "Payables": 0}
     assert [m["name"] for m in KnowledgeGraph(visible_project_ids=["A"]).get_module_coverage("A")] == ["Marketing", "Payroll"]
 
     # The unscoped (super_admin) graph is unchanged: every module, tested or not.
