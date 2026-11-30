@@ -469,6 +469,7 @@ def build_all(g):
     testimonials = g["testimonials"]
     comparison, security_ledger = g["comparison"], g["security_ledger"]
     security_governance = g["security_governance"]
+    security_certifications = g["security_certifications"]
     nav_groups, nav_singles = g["NAV_GROUPS"], g["NAV_SINGLES"]
     rel = g["rel"]
     written = []
@@ -1267,8 +1268,8 @@ def build_all(g):
     # controls now lead -- a visitor's first impression should be "here's what
     # we actually do", not a Q&A list -- and the heading carries the
     # confidence statement itself rather than a neutral description. We don't
-    # have SOC 2/ISO yet (see CLAUDE.md), so this makes a true claim ("live in
-    # the platform today") instead of an implied certification. Second pass,
+    # carried InfoBeans' certifications yet (added 2026-11-30, see SEC_CERTS), so
+    # this makes a true claim ("live in the platform today"). Second pass,
     # same day: dropped the tinted band container (read as generic/AI-made)
     # and shortened the subtitle, which was wrapping to three lines and
     # leaving the hero visibly empty on a wide screen.
@@ -1277,6 +1278,13 @@ def build_all(g):
         "Enterprise security. Built into every layer.",
         "QAVA is designed to protect your enterprise data, control who can access it, and secure every connection across your testing lifecycle. From user permissions and data protection to Oracle Fusion integrations, security is built into how the platform operates.",
         ICP) + f"""
+<section class="offer-zone" id="certifications">
+  <div class="section-inner">
+    {zone("", "InfoBeans is certified where it counts.", "Seven management-system and assurance standards cover how InfoBeans secures information, governs AI, delivers quality and looks after people and the environment.")}
+    {security_certifications()}
+  </div>
+</section>
+
 <section class="offer-zone">
   <div class="section-inner">
     {zone("", "Security by design. Controls you can see.", "A closer look at the safeguards that help protect your data, govern access and maintain control across your QAVA environment.")}
