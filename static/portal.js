@@ -10993,7 +10993,7 @@ function _renderKgComposition(stats) {
   const pillarNames = Object.keys(stats.modules_by_pillar || {});
 
   // Node types with descriptions
-  const nodes = [
+  const allNodes = [
     { type: 'module',       icon: '⬡', color: '#2563eb', label: 'Oracle Modules',    count: types.module||0,       desc: `Oracle Cloud modules across ${pillarNames.length || 0} pillar${pillarNames.length === 1 ? '' : 's'}` },
     { type: 'test_case',    icon: '✓',  color: '#ea1b3d', label: 'Test Cases',         count: types.test_case||0,    desc: 'Seeded from KB and Oracle readiness data' },
     { type: 'kb_entry',     icon: '◈',  color: '#7c3aed', label: 'KB Entries',         count: types.kb_entry||0,     desc: 'Knowledge base: test gen, impact analysis, docs' },
@@ -11001,6 +11001,8 @@ function _renderKgComposition(stats) {
     { type: 'release',      icon: '◎',  color: '#0d9488', label: 'Oracle Releases',    count: types.release||0,      desc: 'Release versions with impacted module links' },
     { type: 'pillar',       icon: '▣',  color: '#625e5c', label: 'Product Pillars',    count: types.pillar || pillarNames.length, desc: pillarNames.length ? pillarNames.join(', ') : 'Finance, HCM, SCM, Procurement, Projects, CX…' },
   ];
+  // A row for something this project has none of (no KB entries, no end-to-end scenarios) says nothing; leave it out.
+  const nodes = allNodes.filter(n => n.count > 0 || n.type === 'module' || n.type === 'test_case');
 
   // Edge relations
   const edges = [
@@ -11091,7 +11093,7 @@ async function platformKgRefresh() {
           { val: (types.module    || 0).toLocaleString(), lbl: 'Modules',         color: '#2563eb' },
           { val: (ai.ai_based_test_cases || 0).toLocaleString(), lbl: `Oracle AI Feature TCs${ai.ai_tc_pct ? ' ('+ai.ai_tc_pct+'%)' : ''}`, color: '#9333ea', ai: true },
           { val: (ai.ai_agents_registered || 0).toLocaleString(), lbl: 'Oracle AI Agents', color: '#c026d3', ai: true },
-          { val: (types.e2e_scenario || 0).toLocaleString(), lbl: 'E2E Scenarios', color: '#0891b2' },
+          ...(types.e2e_scenario ? [{ val: types.e2e_scenario.toLocaleString(), lbl: 'E2E Scenarios', color: '#0891b2' }] : []),
           { val: `${covPct}%`,                             lbl: 'Module Coverage', color: covColor  },
         ].map(s => `<div class="stat-card"${s.ai ? ' style="cursor:pointer" onclick="kgShowAITestCases()" title="Test cases that exercise Oracle Fusion AI capabilities (Ledger Agent, Payments Agent, etc.)"' : ''}>
           <div class="stat-value" style="color:${s.color}">${s.ai ? '✨ ' : ''}${s.val}</div>
@@ -11104,7 +11106,7 @@ async function platformKgRefresh() {
       if (pillarStrip) {
         const modsByPillar = stats.modules_by_pillar || {};
         const covByPillar  = stats.coverage_by_pillar || {};
-        const pillarOrder  = ['Finance','HCM','SCM','Procurement','Projects','Manufacturing','CX','Platform'];
+        const pillarOrder  = ['Finance','Financials','HCM','SCM','Procurement','Projects','Manufacturing','CX','EPM','Platform'];
         pillarStrip.innerHTML = pillarOrder.filter(p => modsByPillar[p]).map(p => {
           const color = _PILLAR_COLORS[p] || '#625e5c';
           const c     = covByPillar[p] || {};
@@ -12664,6 +12666,7 @@ async function kgDownloadE2EFlow(scenarioType) {
 
 const _PILLAR_COLORS = {
   'Finance':       '#1d4ed8',
+  'Financials':    '#1d4ed8',
   'HCM':           '#7c3aed',
   'SCM':           '#0891b2',
   'Procurement':   '#d97706',
