@@ -20,7 +20,7 @@ import re
 # load, including a brand-new tab, because the browser's shared cache (not
 # per-tab) had the old assets/site.css cached from earlier in the session.
 # Bump this string any time site.css changes.
-CSS_VERSION = "20261130c"
+CSS_VERSION = "20261130d"
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
@@ -617,7 +617,7 @@ SEC_CERTS = [
 def _cert_logo(slug, name):
     for ext in ("svg", "png", "webp"):
         if os.path.exists(os.path.join(HERE, "assets", "certifications", f"{slug}.{ext}")):
-            return f'<img class="cert-logo" src="../assets/certifications/{slug}.{ext}" alt="{name} certification mark" loading="lazy">'
+            return f'<div class="cert-logo-box"><img class="cert-logo" src="../assets/certifications/{slug}.{ext}" alt="{name} certification mark" loading="lazy"></div>'
     return ""   # no official file yet: the name below carries the card
 
 
