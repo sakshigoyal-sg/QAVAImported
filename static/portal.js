@@ -78,6 +78,10 @@ let _isScopedDemoAccount = false;
 // journey's work. Set once in _applyFeatureScope(user) on login.
 let _currentUserEmail = '';
 function _isDemo2Account() { return _currentUserEmail === 'demo2@infobeans.com'; }
+// The HCM implementation client account: demo2's journey (26D defaults, sample workbooks, suggested suite)
+// with its own HCM sample data. The Finance-specific guided FDD stays demo2-only (fddDemoActive).
+function _isHcmDemoAccount() { return _currentUserEmail === 'hcm@infobeans.com'; }
+function _isDemoJourneyAccount() { return _isDemo2Account() || _isHcmDemoAccount(); }
 
 // Demo pacing = an artificial hold before a FINISHED result is shown (the 20-minute
 // generation floors, the 30 s review animation, the 5-minute suite-run hold). It was
@@ -696,7 +700,7 @@ function _applyFeatureScope(user) {
   // in-page trims, just a different theme_variant).
   _isScopedDemoAccount = _scopedAccount;
   if (_isScopedDemoAccount) _applyScopedDemoRestrictions();
-  if (_isDemo2Account()) _applyDemo2JourneyDefaults();
+  if (_isDemoJourneyAccount()) _applyDemo2JourneyDefaults();
   _applyThemeVariant(user);
 }
 
@@ -710,6 +714,15 @@ function _applyDemo2JourneyDefaults() {
   const iaReleaseSelect = document.getElementById('ia-oracle-release');
   if (iaReleaseSelect) iaReleaseSelect.value = '26D';
   const picker = document.getElementById('cr-sample-workbook-picker');
+  if (picker && _isHcmDemoAccount()) {
+    // HCM sample workbook in place of the Finance one.
+    const hcm = _IA_HCM_WORKBOOK;
+    _IA_WORKBOOKS.splice(0, _IA_WORKBOOKS.length, hcm);
+    const grid = picker.querySelector('div[style*="grid"]');
+    if (grid) grid.innerHTML = `<div class="card cr-workbook-card" onclick="crSelectSampleWorkbook(${jsArg(hcm.url)},${jsArg(hcm.file)})">
+      <div class="cr-workbook-card-icon">👥</div><div class="cr-workbook-card-title">${escapeHtml(hcm.name)}</div>
+      <div class="cr-workbook-card-meta">${escapeHtml(hcm.meta)}</div><div class="cr-workbook-card-desc">${escapeHtml(hcm.desc)}</div></div>`;
+  }
   if (picker) picker.classList.remove('hidden');
 }
 
@@ -6134,7 +6147,7 @@ async function _crLoadSuggestedSuite() {
   const box = document.getElementById('cr-suite-box');
   const triggerBox = document.getElementById('cr-trigger-suite-box');
   if (!box) return;
-  if (!_isDemo2Account()) { box.classList.add('hidden'); if (triggerBox) triggerBox.classList.add('hidden'); return; }
+  if (!_isDemoJourneyAccount()) { box.classList.add('hidden'); if (triggerBox) triggerBox.classList.add('hidden'); return; }
 
   const projectId = (document.getElementById('cr-project-select') || {}).value || '';
   if (!projectId) { box.classList.add('hidden'); if (triggerBox) triggerBox.classList.add('hidden'); return; }
@@ -6224,7 +6237,7 @@ function crReset() {
   if (badge) badge.style.display = 'none';
   // Demo2 defaults to 26D (see _applyDemo2JourneyDefaults) — every other
   // account keeps the existing 26B default.
-  document.getElementById('cr-oracle-release').value = _isDemo2Account() ? '26D' : '26B';
+  document.getElementById('cr-oracle-release').value = _isDemoJourneyAccount() ? '26D' : '26B';
   document.getElementById('cr-release-notes').value = '';
   document.getElementById('cr-gen-tests').checked = true;
   // Reset download bar
@@ -9934,6 +9947,9 @@ const _IA_PILL_NEUTRAL = 'pd-pill-neutral';
 // for the picker — the markup that used to carry these lives in index.html as
 // #ia-quickstart-workbook and is now hidden, since two copies of the same list
 // drift the moment one is edited.
+const _IA_HCM_WORKBOOK = { id: 'hcm', url: '/sample_data/demo2_core_hr_payroll_workbook.xlsx',
+  file: 'demo2_core_hr_payroll_workbook.xlsx', name: 'Core HR and Payroll', meta: '2 sheets · Core HR and Payroll setup',
+  desc: 'Core HR and payroll configuration decisions for the HCM implementation' };
 const _IA_WORKBOOKS = [
   { id: 'fin', url: '/sample_data/project1_fusion_financials_config_workbook.xlsx',
     file: 'Project1_Fusion_Financials_Config_Workbook.xlsx', name: 'Project 1 Fusion Financials',

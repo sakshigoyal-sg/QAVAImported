@@ -31,6 +31,7 @@ account's password: only an explicitly set variable rotates it.
 """
 import logging
 import os
+from core.env import env_value
 
 logger = logging.getLogger(__name__)
 
@@ -135,6 +136,20 @@ CORE_ACCOUNTS = [
         "theme_variant": "opkey",
         "org_name": "InfoBeans GBU",
     },
+    {
+        # Dedicated client-demo account for the HCM implementation project (2026-11-30):
+        # demo2's menu, features and theme, in its own organisation so it sees only that
+        # project (see scripts/assign_project_to_user.py, which moves project 230 to it).
+        # No committed default password: it is created only when HCM_PASSWORD is set.
+        "email": "hcm@infobeans.com",
+        "username": "InfoBeans HCM",
+        "role": "project_admin",
+        "password_env": "HCM_PASSWORD",
+        "default_password": "",
+        "allowed_features": DEMO2_ALLOWED_FEATURES,
+        "theme_variant": "opkey",
+        "org_name": "InfoBeans HCM",
+    },
 ]
 
 
@@ -168,12 +183,12 @@ async def ensure_core_accounts() -> None:
     # local development only. Before this, any environment that merely forgot
     # ENV=production (the default was "development") provisioned the two super_admin
     # accounts with passwords sitting in git, and re-applied them on every restart.
-    env_name = os.environ.get("ENV", "").strip().lower()
+    env_name = env_value()
     defaults_allowed = env_name in _DEFAULT_PASSWORD_ENVS
     for acct in CORE_ACCOUNTS:
         try:
             env_password = os.environ.get(acct["password_env"], "").strip()
-            if not env_password and not defaults_allowed:
+            if not env_password and (not defaults_allowed or not acct.get("default_password")):
                 # Skip creation; an existing account keeps whatever password it already has.
                 logger.error("[seed_accounts] %s is not set and ENV=%r is not development/test: NOT "
                              "provisioning %s with the committed default password. Set %s to create "
