@@ -383,3 +383,16 @@ needed. (Answer shape: `automation/runner.py` completes a run →
 observation batches → `ingestion.py::submit_observations()` writes via
 `graph.py` → `core/evidence_engine.py` aggregates status on next read →
 surfaced via `get_project_attention_queue()` / Project Dashboard.)
+
+
+### OTM collection projection and rollback
+
+The projection worker shares one SQLite write transaction between the
+collection-owned scenario observations, their edges and the ownership ledger.
+It rechecks the collection generation under that transaction before any owned
+write. Collection rollback takes the same SQLite write lock and commits graph
+removal, ledger cleanup and the generation status together. Shared module and
+reviewed test-case projection retains its own lifecycle. Caller cancellation
+can leave a worker running through commit or rollback. Retrying the same
+registration checks and repairs missing projection records without rewriting
+complete scenario observations.
