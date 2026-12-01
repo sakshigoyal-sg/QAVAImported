@@ -34,6 +34,7 @@ Isolation guarantee (extends, never touches, Packet 1A's guarantees):
 """
 from __future__ import annotations
 
+import asyncio
 import hashlib
 import json
 import logging
@@ -1519,6 +1520,30 @@ async def project_into_knowledge_graph(collection_id: int, actor_id: int) -> dic
     and the 88 test cases are shared graph content, never collection-owned,
     never touched by this collection's rollback. Also runs the idempotent
     quarantined-entity cleanup (not collection-owned, a KB-wide fact)."""
+    scenarios = await list_scenarios(collection_id)
+    # A concurrent registration may hold BEGIN IMMEDIATE until its coroutine
+    # resumes. SQLite's synchronous busy handler must leave that loop free.
+    module_eid, entry_count, owned_entity_ids = await asyncio.to_thread(
+        _project_graph_content, collection_id, scenarios,
+    )
+    now = time.time()
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
+        for eid in owned_entity_ids:
+            await conn.execute(
+                "INSERT INTO otm_scenario_library_graph_projections (collection_id, entity_id, entity_type, created_at) "
+                "VALUES (?,?,?,?) ON CONFLICT(collection_id, entity_id) DO NOTHING",
+                (collection_id, eid, "e2e_scenario", now),
+            )
+        await conn.commit()
+
+    return {
+        "module_entity_id": module_eid,
+        "test_case_entries_projected": entry_count,
+        "scenario_entities_owned": len(owned_entity_ids),
+    }
+
+
+def _project_graph_content(collection_id: int, scenarios: List[dict]):
     from core.knowledge_graph.graph import KnowledgeGraph
     from core.knowledge_graph.entity_types import EntityType as _EntityType
     from core.knowledge_graph.relations import Relation as _Relation
@@ -1579,7 +1604,6 @@ async def project_into_knowledge_graph(collection_id: int, actor_id: int) -> dic
 
     # 3. The 28 scenarios — E2E_SCENARIO entities, PART_OF the module,
     # explicitly non-executable/design-stage.
-    scenarios = await list_scenarios(collection_id)
     owned_entity_ids: List[str] = []
     for s in scenarios:
         identity_key = _scenario_graph_identity_key(s["canonical_id"])
@@ -1613,21 +1637,7 @@ async def project_into_knowledge_graph(collection_id: int, actor_id: int) -> dic
         if scenario_eid:
             owned_entity_ids.append(scenario_eid)
 
-    now = time.time()
-    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
-        for eid in owned_entity_ids:
-            await conn.execute(
-                "INSERT INTO otm_scenario_library_graph_projections (collection_id, entity_id, entity_type, created_at) "
-                "VALUES (?,?,?,?) ON CONFLICT(collection_id, entity_id) DO NOTHING",
-                (collection_id, eid, "e2e_scenario", now),
-            )
-        await conn.commit()
-
-    return {
-        "module_entity_id": module_eid,
-        "test_case_entries_projected": len(test_case_entries),
-        "scenario_entities_owned": len(owned_entity_ids),
-    }
+    return module_eid, len(test_case_entries), owned_entity_ids
 
 
 async def rollback_scenario_library_graph_projection(collection_id: int) -> int:

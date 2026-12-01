@@ -1061,6 +1061,43 @@ async def test_concurrent_registration_produces_exactly_one_collection():
         assert c[0] == 10
 
 
+async def test_registration_projects_all_scenarios_while_another_writer_commits(monkeypatch):
+    from core.knowledge_graph import graph
+
+    loop = asyncio.get_running_loop()
+    write_attempted = asyncio.Event()
+    list_scenarios = otm_lib.list_scenarios
+    execute_write = graph._execute_write
+
+    async with otm_lib._repo.connection(otm_lib.DatabaseDomain.AUTOMATION) as writer:
+        async def hold_write_lock(collection_id):
+            scenarios = await list_scenarios(collection_id)
+            await writer.execute("BEGIN IMMEDIATE")
+
+            def signal_then_write(conn, sql, params):
+                # Bound each busy wait, including when the event loop itself is blocked.
+                conn.execute("PRAGMA busy_timeout=100")
+                loop.call_soon_threadsafe(write_attempted.set)
+                execute_write(conn, sql, params)
+
+            monkeypatch.setattr(graph, "_execute_write", signal_then_write)
+            return scenarios
+
+        async def commit_when_projection_starts():
+            await asyncio.wait_for(write_attempted.wait(), timeout=10)
+            await writer.commit()
+
+        monkeypatch.setattr(otm_lib, "list_scenarios", hold_write_lock)
+        collection, _ = await asyncio.gather(
+            _registered_collection(), commit_when_projection_starts(),
+        )
+        cursor = await writer.execute(
+            "SELECT COUNT(*) FROM otm_scenario_library_graph_projections WHERE collection_id=?",
+            (collection["id"],),
+        )
+        assert (await cursor.fetchone())[0] == len(otm_lib.LIBRARY_SCENARIOS)
+
+
 # ── Classification totals / journey composition (unchanged behavior) ──────
 
 async def test_classification_totals_equal_28():
