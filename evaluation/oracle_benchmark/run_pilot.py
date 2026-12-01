@@ -44,7 +44,8 @@ def main() -> int:
     price = json.loads((HERE / "pricing.json").read_text())[MODEL]
     items = [i for i in json.loads((HERE / "pilot.json").read_text()) if i["split"] == a.split and i.get("status") != "source_pending"]
     if not os.environ.get("OPENAI_API_KEY"):
-        print("OPENAI_API_KEY not set")
+        print("OPENAI_API_KEY is not set (and QAVA has no platform key configured). In YOUR terminal: `read -s OPENAI_API_KEY; export OPENAI_API_KEY`, "
+              "paste the key, press Enter, then run this command again from the same terminal. The key is never printed or written by this script.")
         return 2
     # estimate (assumptions stated in the output; replaced by observed usage after the first calls)
     est_in, est_out = (250, 450) if a.arm == "A" else (3000, 450)
@@ -72,12 +73,14 @@ def main() -> int:
         return r.choices[0].message.content.strip()
     qe._call_openai = counting
     spent = lambda: (usage["in"] - usage["cached"]) * price["input"] / 1e6 + usage["cached"] * price["cached_input"] / 1e6 + usage["out"] * price["output"] / 1e6  # noqa: E731
-    answers, errors = {}, {}
+    answers, errors, per_item = {}, {}, {}
     t0 = time.time()
     for n, it in enumerate(items):
         if n and spent() / n * (n + 1) * 1.2 > a.ceiling:
             print("stopping: projected spend would exceed the ceiling")
             break
+        before = dict(usage)
+        ti = time.time()
         try:
             if a.arm == "A":
                 answers[it["id"]] = counting(GENERIC_SYSTEM, it["question"], MODEL, "functional_consultant")
@@ -85,12 +88,25 @@ def main() -> int:
                 answers[it["id"]] = qe.answer_query(it["question"], role="functional_consultant", provider="openai", model=MODEL)["answer"]
         except Exception as e:  # recorded, not hidden
             errors[it["id"]] = f"{type(e).__name__}: {str(e)[:160]}"
+        per_item[it["id"]] = {"latency_s": round(time.time() - ti, 2), "tokens_in": usage["in"] - before["in"], "tokens_out": usage["out"] - before["out"]}
     qe._call_openai = real
     from evaluation.oracle_benchmark.scorer import aggregate
     agg = aggregate(items, answers)
+    from evaluation.oracle_benchmark.scorer import score_item
+    n_correct = sum(score_item(i, answers[i["id"]])["correct"] for i in items if i["id"] in answers)
+    lat = [v["latency_s"] for v in per_item.values()]
+    agg["avg_latency_s"] = round(sum(lat) / len(lat), 2) if lat else None
+    agg["tokens_per_answer"] = {"in": round(usage["in"] / max(1, len(answers))), "out": round(usage["out"] / max(1, len(answers)))}
+    agg["cost_per_correct_usd"] = round(spent() / n_correct, 4) if n_correct else None
+    import hashlib
+    import subprocess
+    head = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, text=True, capture_output=True).stdout.strip()
+    prov = {"git_head": head, "pilot_sha256": hashlib.sha256((HERE / "pilot.json").read_bytes()).hexdigest()[:16],
+            "oracle_docs_files": len(list((ROOT / "knowledge_base" / "oracle_docs").glob("kb_*.json"))), "chroma_collection": "global_oracle_knowledge",
+            "note": "arm B baseline = runtime as of this commit, before any improvement"}
     out = {"arm": a.arm, "split": a.split, "model": MODEL, "temperature": 0.3, "run_at": time.strftime("%Y-%m-%d %H:%M:%S"), "seconds": round(time.time() - t0),
            "items_requested": len(items), "answered": len(answers), "errors": errors, "usage_tokens": usage, "spend_usd": round(spent(), 4),
-           "pricing": price, "summary": agg, "answers": answers, "sme_review": "pending"}
+           "pricing": price, "provenance": prov, "per_item": per_item, "summary": agg, "answers": answers, "sme_review": "pending"}
     (HERE / "results").mkdir(exist_ok=True)
     stamp = time.strftime("%Y%m%d-%H%M%S")
     (HERE / "results" / f"arm{a.arm}-{a.split}-{stamp}.json").write_text(json.dumps(out, indent=1) + "\n")
