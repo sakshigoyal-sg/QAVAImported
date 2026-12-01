@@ -1,0 +1,218 @@
+{
+ "_meta": {
+  "generated_by": "scripts/validate_kb_dedup_chroma.py",
+  "generated_on": "2026-12-01",
+  "scope": "isolated temp copies; real local embeddings (all-MiniLM-L6-v2 cached model, offline); live KB and primary Chroma only read",
+  "sme_review": "pending"
+ },
+ "live_stores_unchanged": true,
+ "live_before_after": {
+  "before": [
+   6118,
+   1796096482.237538,
+   140914688
+  ],
+  "after": [
+   6118,
+   1796096482.237538,
+   140914688
+  ]
+ },
+ "exact_duplicates_quarantined": 4467,
+ "chunk_reference_resolution": {
+  "unresolved_before": 0,
+  "unresolved_after_quarantine_without_reconcile": 26,
+  "unresolved_after_reconcile": 0
+ },
+ "reconciliation_actions": {
+  "removed_duplicate_of_retained_chunk": 26
+ },
+ "reconciliation_manifest": [
+  {
+   "chunk": "5bcc3f7fc8faf46e39f4",
+   "action": "removed_duplicate_of_retained_chunk",
+   "from": "docs:kb_789eae20_General_Ledger_26B",
+   "retained": "ecf6d695"
+  },
+  {
+   "chunk": "e2eedbc5a366c25ff50e",
+   "action": "removed_duplicate_of_retained_chunk",
+   "from": "docs:kb_789eae20_General_Ledger_26B",
+   "retained": "ecf6d695"
+  },
+  {
+   "chunk": "d64b13433d6c2a1ec33a",
+   "action": "removed_duplicate_of_retained_chunk",
+   "from": "docs:kb_789eae20_General_Ledger_26B",
+   "retained": "ecf6d695"
+  },
+  {
+   "chunk": "9a8440744f442b6198f9",
+   "action": "removed_duplicate_of_retained_chunk",
+   "from": "docs:kb_2e66acae_General_Ledger_26B",
+   "retained": "da1be88d"
+  },
+  {
+   "chunk": "72739b0b7aecf4c7f164",
+   "action": "removed_duplicate_of_retained_chunk",
+   "from": "docs:kb_2e66acae_General_Ledger_26B",
+   "retained": "da1be88d"
+  },
+  {
+   "chunk": "0b7ff15b7927f9c61006",
+   "action": "removed_duplicate_of_retained_chunk",
+   "from": "docs:kb_e09daad1_General_Ledger_26B",
+   "retained": "3d3b42a8"
+  },
+  {
+   "chunk": "5c2ab9ecf42378bde261",
+   "action": "removed_duplicate_of_retained_chunk",
+   "from": "docs:kb_a8724f19_General_Ledger_26B",
+   "retained": "1db317b3"
+  },
+  {
+   "chunk": "3182ee0aa66a041134a0",
+   "action": "removed_duplicate_of_retained_chunk",
+   "from": "docs:kb_a8724f19_General_Ledger_26B",
+   "retained": "1db317b3"
+  },
+  {
+   "chunk": "9c36d105540303284c91",
+   "action": "removed_duplicate_of_retained_chunk",
+   "from": "docs:kb_06e7e069_General_Ledger_26B",
+   "retained": "34a45cff"
+  },
+  {
+   "chunk": "64eb778acb40fadad6b0",
+   "action": "removed_duplicate_of_retained_chunk",
+   "from": "docs:kb_06e7e069_General_Ledger_26B",
+   "retained": "34a45cff"
+  },
+  {
+   "chunk": "e9f88da29db3f3ee4c82",
+   "action": "removed_duplicate_of_retained_chunk",
+   "from": "docs:kb_cfd747aa_General_Ledger_26B",
+   "retained": "942d6ad1"
+  },
+  {
+   "chunk": "b2604b2113c635f2f91d",
+   "action": "removed_duplicate_of_retained_chunk",
+   "from": "docs:kb_cfd747aa_General_Ledger_26B",
+   "retained": "942d6ad1"
+  },
+  {
+   "chunk": "6e2406a451d04df8a629",
+   "action": "removed_duplicate_of_retained_chunk",
+   "from": "docs:kb_485fa3a7_General_Ledger_26B",
+   "retained": "11ce33be"
+  },
+  {
+   "chunk": "573f0488b6bef53bc2d6",
+   "action": "removed_duplicate_of_retained_chunk",
+   "from": "docs:kb_cc8940f7_General_Ledger_26B",
+   "retained": "14f39a93"
+  },
+  {
+   "chunk": "b5e9ef7bf7c9b37680b6",
+   "action": "removed_duplicate_of_retained_chunk",
+   "from": "docs:kb_cc8940f7_General_Ledger_26B",
+   "retained": "14f39a93"
+  },
+  {
+   "chunk": "718f6e69f21d34b5b810",
+   "action": "removed_duplicate_of_retained_chunk",
+   "from": "docs:kb_e1ad5a52_General_Ledger_26B",
+   "retained": "5dd4637f"
+  },
+  {
+   "chunk": "2a59212d862c8b25332b",
+   "action": "removed_duplicate_of_retained_chunk",
+   "from": "docs:kb_e1ad5a52_General_Ledger_26B",
+   "retained": "5dd4637f"
+  },
+  {
+   "chunk": "623160a24ade4db4d77d",
+   "action": "removed_duplicate_of_retained_chunk",
+   "from": "docs:kb_ceeb9c7c_General_Ledger_26B",
+   "retained": "1ea3929a"
+  },
+  {
+   "chunk": "8a0f5598ec242bdac98f",
+   "action": "removed_duplicate_of_retained_chunk",
+   "from": "docs:kb_f3a12019_General_Ledger_26B",
+   "retained": "219a0308"
+  },
+  {
+   "chunk": "15933c80a6b084c9f2be",
+   "action": "removed_duplicate_of_retained_chunk",
+   "from": "docs:kb_f3a12019_General_Ledger_26B",
+   "retained": "219a0308"
+  },
+  {
+   "chunk": "4d829f50b642a86e1226",
+   "action": "removed_duplicate_of_retained_chunk",
+   "from": "docs:kb_f3a12019_General_Ledger_26B",
+   "retained": "219a0308"
+  },
+  {
+   "chunk": "56adbe031434288a1e98",
+   "action": "removed_duplicate_of_retained_chunk",
+   "from": "docs:kb_49a332f6_General_Ledger_26B",
+   "retained": "33571f12"
+  },
+  {
+   "chunk": "c6282fd499aaa8042607",
+   "action": "removed_duplicate_of_retained_chunk",
+   "from": "docs:kb_49a332f6_General_Ledger_26B",
+   "retained": "33571f12"
+  },
+  {
+   "chunk": "f2da213a4552d7bd0670",
+   "action": "removed_duplicate_of_retained_chunk",
+   "from": "docs:kb_4c040a29_General_Ledger_26B",
+   "retained": "fde0ea29"
+  },
+  {
+   "chunk": "c42c7ebe2f4ff782d529",
+   "action": "removed_duplicate_of_retained_chunk",
+   "from": "docs:kb_4c040a29_General_Ledger_26B",
+   "retained": "fde0ea29"
+  },
+  {
+   "chunk": "5a7993f9bf757efd9ab5",
+   "action": "removed_duplicate_of_retained_chunk",
+   "from": "docs:kb_908b8288_General_Ledger_26B",
+   "retained": "46e812ef"
+  }
+ ],
+ "retrieval_before": {
+  "queries": 300,
+  "hit_at_1": 0.607,
+  "hit_at_5": 0.833,
+  "avg_distinct_urls_top5": 3.8,
+  "avg_duplicate_slots_top5": 1.2,
+  "avg_context_chars_top5": 7802,
+  "chunks_in_collection": 7212
+ },
+ "retrieval_after": {
+  "queries": 300,
+  "hit_at_1": 0.607,
+  "hit_at_5": 0.833,
+  "avg_distinct_urls_top5": 3.83,
+  "avg_duplicate_slots_top5": 1.17,
+  "avg_context_chars_top5": 7812,
+  "chunks_in_collection": 7186
+ },
+ "retained_records_present": true,
+ "unreadable_embedding_ids_in_primary_store": [
+  "rel_26c_8bd6e4628f804312_0",
+  "rel_26c_8bd6e4628f804312_1",
+  "rel_26c_f0e73a9b49f9dbb4_1",
+  "rel_26c_8f9d85e69875c882_1",
+  "rel_26c_415c6bd5076669db_0"
+ ],
+ "rollback_exact": {
+  "kb_files_identical": true,
+  "chroma_ids_documents_metadata_embeddings_identical": true
+ }
+}
