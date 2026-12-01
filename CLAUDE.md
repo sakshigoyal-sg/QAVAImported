@@ -168,6 +168,7 @@ Load the matching file before changing that area (path-scoped rules in `.claude/
 
 - `.claude/skills/<name>/SKILL.md` (registered skills; descriptions say when to use) and `.claude/agents/` (read-only reviewers: architecture, security, Oracle accuracy, AI/agent, QA/automation, UX, code, silent failures). Invoke reviewers by risk, with a bounded scope; never all at once. Third-party text: `.claude/THIRD_PARTY_NOTICES.md`.
 - `.claude/rules/*.md` load automatically when files matching their `paths:` are touched.
+- Two agents (Claude Code and Codex) share this file: `AGENTS.md` is a thin adapter, the task board is `/Users/shailesh.goyal/my-project/qava-coordination/` (outside git), worktrees under `/Users/shailesh.goyal/my-project/qava-worktrees/`, one-hop read-only hand-off via `dev/agent_bridge.py`.
 - Choose tests with `python3 dev/select_tests.py` (one grouped batch per logical change; `UNMAPPED` means widen). Docs, skill and memory changes need no application tests.
 
 ---
