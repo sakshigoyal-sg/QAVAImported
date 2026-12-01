@@ -4,6 +4,7 @@
     dev/select_tests.py                 # changed files vs HEAD (+ untracked), print the selection
     dev/select_tests.py --run           # then run it once with pytest
     dev/select_tests.py core/auth.py    # explicit files
+    dev/select_tests.py --base a69a4f4a # files changed in commits since a ref (plus uncommitted ones)
 
 Rules, in order:
   1. A changed test file selects itself.
@@ -34,7 +35,8 @@ CROSS_CUTTING = [
      ["tests/test_schema_snapshot.py", "tests/test_kb_tenant_scoping.py", "tests/test_project_membership.py",
       "tests/test_repository_scope_enforcement.py"]),
     (("static/*.js", "static/pages/*.js", "static/index.html"),
-     ["tests/test_inline_handler_lint.py", "tests/test_workspace_navigation_ui.py"]),
+     ["tests/test_inline_handler_lint.py", "tests/test_workspace_navigation_ui.py", "tests/test_portal_output_xss.py",
+      "tests/test_portal_ui_review.py"]),
     (("core/call_ai*", "core/test_generator.py", "core/enterprise_provider.py", "core/data_minimization.py",
       "core/prompt_safety.py", "core/model_router/*"),
      ["tests/test_testgen_review_fixes.py", "tests/test_customer_content_provider_allowlist.py"]),
@@ -45,9 +47,13 @@ CROSS_CUTTING = [
 NON_CODE = ("docs/", "analysis/", ".claude/", "work/", "knowledge_base/", "security-assessment/", "*.md", "data/")
 
 
-def changed_files() -> list[str]:
+def changed_files(base: str = "") -> list[str]:
     out = subprocess.run(["git", "status", "--porcelain", "-uall"], cwd=ROOT, text=True, capture_output=True).stdout
-    return sorted({l[3:].split(" -> ")[-1] for l in out.splitlines() if l[3:]})
+    files = {l[3:].split(" -> ")[-1] for l in out.splitlines() if l[3:]}
+    if base:
+        diff = subprocess.run(["git", "diff", "--name-only", f"{base}...HEAD"], cwd=ROOT, text=True, capture_output=True).stdout
+        files |= {l for l in diff.splitlines() if l}
+    return sorted(files)
 
 
 def module_names(path: str) -> list[str]:
@@ -87,7 +93,12 @@ def select(files: list[str]) -> tuple[list[str], list[str], list[str]]:
 
 def main(argv: list[str]) -> int:
     run = "--run" in argv
-    files = [a for a in argv if not a.startswith("--")] or changed_files()
+    base = ""
+    if "--base" in argv:
+        i = argv.index("--base")
+        base = argv[i + 1]
+        argv = argv[:i] + argv[i + 2:]
+    files = [a for a in argv if not a.startswith("--")] or changed_files(base)
     tests, unmapped, _ = select(files)
     print(f"changed={len(files)} selected_tests={len(tests)} unmapped_code={len(unmapped)}")
     for u in unmapped[:15]:
