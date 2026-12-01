@@ -136,3 +136,22 @@ def test_internal_caller_without_project_is_quarantined_not_silently_resolved(tm
     kb_id = _app.kb.save_training_upload("test_cases", "Payables", "x.csv", [], "", [])
     entry = next(e for e in _training_entries() if e["kb_id"] == kb_id)
     assert entry["provenance_status"] == "quarantined"
+
+
+async def test_agent_draft_upload_is_quarantined_not_global():
+    """CR-53: an upload flagged as_draft (what the autonomous agent sends) is held for review even
+    when the caller is a platform administrator who could otherwise write a global entry."""
+    admin = await _user("super_admin")
+    resp = await _upload(admin, {"as_draft": "true"})
+    assert resp.status_code == 200, resp.text
+    entries = _training_entries()
+    assert len(entries) == 1
+    assert entries[0]["scope_level"] == "project"
+    assert entries[0]["provenance_status"] == "quarantined"
+    assert not entries[0].get("project_id")
+
+
+async def test_draft_upload_still_needs_the_create_permission():
+    viewer = await _user("viewer")
+    resp = await _upload(viewer, {"as_draft": "true"})
+    assert resp.status_code == 403

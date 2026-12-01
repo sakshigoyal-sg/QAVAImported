@@ -289,6 +289,7 @@ def _row(r) -> Optional[dict]:
 
 
 def _insert(table: str, values: Dict[str, Any]) -> int:
+    _check_idents(table, values)
     cols = ", ".join(values)
     marks = ", ".join("?" for _ in values)
     with _conn() as c:
@@ -306,7 +307,12 @@ def _one(sql: str, params: Iterable = ()) -> Optional[dict]:
     return rows[0] if rows else None
 
 
+
+from core.sql_identifiers import check_idents as _check_idents
+
+
 def _update(table: str, key_sql: str, key_params: Iterable, values: Dict[str, Any]) -> int:
+    _check_idents(table, values)
     sets = ", ".join(f"{k}=?" for k in values)
     with _conn() as c:
         cur = c.execute(f"UPDATE {table} SET {sets} WHERE {key_sql}", (*values.values(), *key_params))

@@ -607,5 +607,5 @@ def build_fdd_docx(fdd_data: dict, output_dir: str, job_id: str) -> str:
     ts = datetime.now().strftime("%Y%m%d_%H%M%S")
     out_path = Path(output_dir) / f"FDD_{job_id[:8]}_{ts}.docx"
     doc.save(str(out_path))
-    logger.info(f"FDD DOCX saved: {out_path}")
+    logger.info("FDD DOCX saved: %s", out_path)
     return str(out_path)

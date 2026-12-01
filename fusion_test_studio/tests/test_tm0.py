@@ -2,15 +2,34 @@ import copy
 import unittest
 
 from fusion_test_studio.contracts import (
-    ContractError, FlowDefinition, LocatorCandidate, PublishedReportManifest, RecordingEvent, flow_from_dict,
-    TestCaseDefinition, TestPlanDefinition, TestSuiteDefinition, ValueBinding,
+    ContractError,
+    FlowDefinition,
+    LocatorCandidate,
+    PublishedReportManifest,
+    RecordingEvent,
+    flow_from_dict,
+    TestCaseDefinition,
+    TestPlanDefinition,
+    TestSuiteDefinition,
+    ValueBinding,
 )
-from fusion_test_studio.locators import build_locator_candidates, locator_score, locator_score_with_context, normalize_accessible_role
+from fusion_test_studio.locators import (
+    build_locator_candidates,
+    locator_score,
+    locator_score_with_context,
+    normalize_accessible_role,
+)
 from fusion_test_studio.healing import propose_healing
 from fusion_test_studio.normalizer import normalize_events
 from fusion_test_studio.package import PackageIntegrityError, export_flow_package, verify_flow_package
 from fusion_test_studio.playback import StepResult, run_flow
-from fusion_test_studio.security import SecurityPolicyError, classify_value, normalize_recording_url, sanitize_attributes, validate_recording_url
+from fusion_test_studio.security import (
+    SecurityPolicyError,
+    classify_value,
+    normalize_recording_url,
+    sanitize_attributes,
+    validate_recording_url,
+)
 from fusion_test_studio.session import RecordingSession
 
 
@@ -19,10 +38,16 @@ KEY = b"k" * 32
 
 def event(seq=1, action="CLICK", binding=None, attributes=None):
     return RecordingEvent(
-        event_id=f"event-{seq}", session_id="session-1", sequence=seq,
-        event_type=action, page_title="Create Purchase Order",
-        url_pattern="/fscmUI/*", ui_profile="REDWOOD", element_role="button",
-        element_name="Submit", element_label="Submit Purchase Order",
+        event_id=f"event-{seq}",
+        session_id="session-1",
+        sequence=seq,
+        event_type=action,
+        page_title="Create Purchase Order",
+        url_pattern="/fscmUI/*",
+        ui_profile="REDWOOD",
+        element_role="button",
+        element_name="Submit",
+        element_label="Submit Purchase Order",
         attributes=attributes or {"id": "pt1:dyn:983747", "data-testid": "po-submit"},
         value_binding=binding or ValueBinding(),
     )
@@ -32,7 +57,9 @@ def flow(review_required=False, action="CLICK"):
     steps = normalize_events([event(action=action)])
     step = steps[0]
     object.__setattr__(step, "review_required", review_required)
-    return FlowDefinition("flow-1", "Create PO", 1, "project-1", "SCM", "Procurement", "Procure to Pay", "REDWOOD", steps, ["phase:SIT"])
+    return FlowDefinition(
+        "flow-1", "Create PO", 1, "project-1", "SCM", "Procurement", "Procure to Pay", "REDWOOD", steps, ["phase:SIT"]
+    )
 
 
 class Driver:
@@ -57,15 +84,24 @@ class TM0Tests(unittest.TestCase):
         self.assertEqual(len(result), 1)
 
     def test_dynamic_id_penalized_and_test_id_wins(self):
-        candidates = build_locator_candidates("button", "Submit", "Submit PO", {"id": "pt1:dyn:983747", "data-testid": "po-submit"})
+        candidates = build_locator_candidates(
+            "button", "Submit", "Submit PO", {"id": "pt1:dyn:983747", "data-testid": "po-submit"}
+        )
         self.assertEqual(candidates[0].strategy, "test_id")
         self.assertFalse(any(candidate.value.startswith("id=") for candidate in candidates))
 
     def test_locator_bundle_contains_stable_and_safe_fallbacks(self):
-        candidates = build_locator_candidates("a", "Enterprise", "", {
-            "data-automation-id": "enterprise-nav", "href": "/product/enterprise/",
-            "placeholder": "Search products", "id": "nav-123456",
-        })
+        candidates = build_locator_candidates(
+            "a",
+            "Enterprise",
+            "",
+            {
+                "data-automation-id": "enterprise-nav",
+                "href": "/product/enterprise/",
+                "placeholder": "Search products",
+                "id": "nav-123456",
+            },
+        )
         values = {(candidate.strategy, candidate.value) for candidate in candidates}
         self.assertIn(("attribute", "data-automation-id=enterprise-nav"), values)
         self.assertIn(("role", "link:Enterprise"), values)
@@ -80,7 +116,10 @@ class TM0Tests(unittest.TestCase):
         plain id/name/placeholder/text fallbacks it would otherwise fall
         back to."""
         candidates = build_locator_candidates(
-            "button", "Edit", "", {"id": "pt1:dyn:99887766"},
+            "button",
+            "Edit",
+            "",
+            {"id": "pt1:dyn:99887766"},
             row_context={"attribute": "data-oj-subid", "value": "row[3]", "cell_index": 2},
         )
         values = {(candidate.strategy, candidate.value): candidate for candidate in (candidates)}
@@ -98,24 +137,32 @@ class TM0Tests(unittest.TestCase):
         self.assertFalse(any(candidate.value.startswith("href=") for candidate in candidates))
 
     def test_normalized_absolute_href_is_added_alongside_raw_relative_candidate(self):
-        candidates = build_locator_candidates("a", "Registration Forms", "", {"href": "/use-cases/registration-forms/"},
-                                               page_url="https://www.surveymonkey.com/")
+        candidates = build_locator_candidates(
+            "a",
+            "Registration Forms",
+            "",
+            {"href": "/use-cases/registration-forms/"},
+            page_url="https://www.surveymonkey.com/",
+        )
         values = {(candidate.strategy, candidate.value) for candidate in candidates}
         self.assertIn(("attribute", "href=/use-cases/registration-forms/"), values)
         self.assertIn(("attribute", "href=https://www.surveymonkey.com/use-cases/registration-forms/"), values)
         raw = next(c for c in candidates if c.value == "href=/use-cases/registration-forms/")
-        normalized = next(c for c in candidates if c.value == "href=https://www.surveymonkey.com/use-cases/registration-forms/")
+        normalized = next(
+            c for c in candidates if c.value == "href=https://www.surveymonkey.com/use-cases/registration-forms/"
+        )
         self.assertGreater(raw.stability, normalized.stability)
 
     def test_absolute_href_gets_no_redundant_normalized_variant(self):
-        candidates = build_locator_candidates("a", "Enterprise", "", {"href": "https://example.com/enterprise"},
-                                               page_url="https://example.com/")
+        candidates = build_locator_candidates(
+            "a", "Enterprise", "", {"href": "https://example.com/enterprise"}, page_url="https://example.com/"
+        )
         hrefs = [c.value for c in candidates if c.strategy == "attribute" and c.value.startswith("href=")]
         self.assertEqual(hrefs, ["href=https://example.com/enterprise"])
 
     def test_ancestor_context_only_breaks_ties_never_outweighs_strategy(self):
-        weak = LocatorCandidate("text", "Registration Forms", .55, .55, .90, "text last resort")
-        strong = LocatorCandidate("role", "link:Registration Forms", .94, .90, .98, "accessible role and name")
+        weak = LocatorCandidate("text", "Registration Forms", 0.55, 0.55, 0.90, "text last resort")
+        strong = LocatorCandidate("role", "link:Registration Forms", 0.94, 0.90, 0.98, "accessible role and name")
         # even a perfect ancestor-context match on the weak candidate must not
         # let it outrank a much stronger strategy-tier candidate with none.
         boosted_weak = locator_score_with_context(weak, ["Solutions"], ["Solutions"])
@@ -124,17 +171,27 @@ class TM0Tests(unittest.TestCase):
         self.assertEqual(locator_score_with_context(weak, None, None), locator_score(weak))
 
     def test_ancestor_context_bonus_is_capped_and_deterministic(self):
-        candidate = LocatorCandidate("text", "Registration Forms", .55, .55, .90, "text")
+        candidate = LocatorCandidate("text", "Registration Forms", 0.55, 0.55, 0.90, "text")
         base = locator_score(candidate)
         one_match = locator_score_with_context(candidate, ["Solutions"], ["Solutions", "Other"])
-        many_matches = locator_score_with_context(candidate, ["Solutions", "Menu", "Nav", "X"], ["Solutions", "Menu", "Nav", "X"])
+        many_matches = locator_score_with_context(
+            candidate, ["Solutions", "Menu", "Nav", "X"], ["Solutions", "Menu", "Nav", "X"]
+        )
         self.assertGreater(one_match, base)
         self.assertLessEqual(round(many_matches - base, 4), 0.06)
 
     def test_page_url_is_threaded_onto_every_semantic_step_not_only_navigate(self):
         event = RecordingEvent(
-            "e1", "s1", 1, "CLICK", "Home", "https://example.com/solutions/", "AUTO",
-            element_role="a", element_name="Registration Forms", attributes={"href": "/registration/"},
+            "e1",
+            "s1",
+            1,
+            "CLICK",
+            "Home",
+            "https://example.com/solutions/",
+            "AUTO",
+            element_role="a",
+            element_name="Registration Forms",
+            attributes={"href": "/registration/"},
         )
         steps = normalize_events([event])
         self.assertEqual(steps[0].page_url, "https://example.com/solutions/")
@@ -159,7 +216,9 @@ class TM0Tests(unittest.TestCase):
         self.assertEqual(result, {"aria-label": "Supplier"})
 
     def test_recording_host_exact_allowlist(self):
-        self.assertEqual(validate_recording_url("https://fusion.example.com/fscmUI", ["fusion.example.com"]), "fusion.example.com")
+        self.assertEqual(
+            validate_recording_url("https://fusion.example.com/fscmUI", ["fusion.example.com"]), "fusion.example.com"
+        )
         with self.assertRaises(SecurityPolicyError):
             validate_recording_url("https://fusion.example.com.attacker.test", ["fusion.example.com"])
 
@@ -247,12 +306,20 @@ class TM0Tests(unittest.TestCase):
 
     def test_drag_and_drop_recording_event_with_target_fields_validates(self):
         drag_event = RecordingEvent(
-            event_id="event-1", session_id="session-1", sequence=1,
-            event_type="DRAG_AND_DROP", page_title="Kanban Board",
-            url_pattern="/fscmUI/*", ui_profile="REDWOOD", element_role="listitem",
-            element_name="Card 1", element_label="Card 1",
+            event_id="event-1",
+            session_id="session-1",
+            sequence=1,
+            event_type="DRAG_AND_DROP",
+            page_title="Kanban Board",
+            url_pattern="/fscmUI/*",
+            ui_profile="REDWOOD",
+            element_role="listitem",
+            element_name="Card 1",
+            element_label="Card 1",
             attributes={"data-testid": "card-1"},
-            target_role="region", target_name="In Progress", target_label="In Progress column",
+            target_role="region",
+            target_name="In Progress",
+            target_label="In Progress column",
             target_attributes={"data-testid": "column-in-progress"},
         )
         drag_event.validate()
@@ -266,12 +333,20 @@ class TM0Tests(unittest.TestCase):
 
     def test_normalize_events_builds_both_source_and_target_locators_for_a_drag(self):
         drag_event = RecordingEvent(
-            event_id="event-1", session_id="session-1", sequence=1,
-            event_type="DRAG_AND_DROP", page_title="Kanban Board",
-            url_pattern="/fscmUI/*", ui_profile="REDWOOD", element_role="listitem",
-            element_name="Card 1", element_label="Card 1",
+            event_id="event-1",
+            session_id="session-1",
+            sequence=1,
+            event_type="DRAG_AND_DROP",
+            page_title="Kanban Board",
+            url_pattern="/fscmUI/*",
+            ui_profile="REDWOOD",
+            element_role="listitem",
+            element_name="Card 1",
+            element_label="Card 1",
             attributes={"data-testid": "card-1"},
-            target_role="region", target_name="In Progress", target_label="In Progress column",
+            target_role="region",
+            target_name="In Progress",
+            target_label="In Progress column",
             target_attributes={"data-testid": "column-in-progress"},
         )
         steps = normalize_events([drag_event])
@@ -289,15 +364,25 @@ class TM0Tests(unittest.TestCase):
         # strong target (a stable data-testid) -- deliberately asymmetric so
         # min(source, target) is unambiguous regardless of which side it is.
         drag_event = RecordingEvent(
-            event_id="event-1", session_id="session-1", sequence=1,
-            event_type="DRAG_AND_DROP", page_title="Kanban Board",
-            url_pattern="/fscmUI/*", ui_profile="REDWOOD", element_role="",
-            element_name="Card 1", element_label="", attributes={},
-            target_role="region", target_name="In Progress", target_label="In Progress column",
+            event_id="event-1",
+            session_id="session-1",
+            sequence=1,
+            event_type="DRAG_AND_DROP",
+            page_title="Kanban Board",
+            url_pattern="/fscmUI/*",
+            ui_profile="REDWOOD",
+            element_role="",
+            element_name="Card 1",
+            element_label="",
+            attributes={},
+            target_role="region",
+            target_name="In Progress",
+            target_label="In Progress column",
             target_attributes={"data-testid": "column-in-progress"},
         )
         step = normalize_events([drag_event])[0]
         from fusion_test_studio.locators import locator_score
+
         source_score = locator_score(step.locator_candidates[0])
         target_score = locator_score(step.target_locator_candidates[0])
         self.assertLess(source_score, target_score)
@@ -306,6 +391,7 @@ class TM0Tests(unittest.TestCase):
 
     def test_every_existing_action_still_normalizes_without_a_keyerror(self):
         from fusion_test_studio.contracts import ALLOWED_ACTIONS
+
         for action in ALLOWED_ACTIONS - {"NAVIGATE", "DRAG_AND_DROP", "MULTI_SELECT"}:
             steps = normalize_events([event(action=action)])
             self.assertEqual(len(steps), 1, action)
@@ -353,8 +439,9 @@ class TM0Tests(unittest.TestCase):
         replayed its recorded literal. Confirms the substitution actually
         reaches the driver, once per row."""
         variable_flow = flow()
-        object.__setattr__(variable_flow.steps[0], "value_binding",
-                            ValueBinding(classification="VARIABLE", reference="supplier_name"))
+        object.__setattr__(
+            variable_flow.steps[0], "value_binding", ValueBinding(classification="VARIABLE", reference="supplier_name")
+        )
         seen_values = []
 
         class RecordingDriver:
@@ -363,16 +450,18 @@ class TM0Tests(unittest.TestCase):
                 locator = step.locator_candidates[0]
                 return StepResult(step.step_id, "PASSED", f"{locator.strategy}:{locator.value}", "done")
 
-        result = run_flow(variable_flow, RecordingDriver(),
-                           data_table=[{"supplier_name": "Acme"}, {"supplier_name": "Globex"}])
+        result = run_flow(
+            variable_flow, RecordingDriver(), data_table=[{"supplier_name": "Acme"}, {"supplier_name": "Globex"}]
+        )
         self.assertEqual(result["status"], "PASSED")
         self.assertEqual(len(result["rows"]), 2)
         self.assertEqual(seen_values, ["Acme", "Globex"])
 
     def test_data_driven_run_fails_that_row_closed_on_missing_variable(self):
         variable_flow = flow()
-        object.__setattr__(variable_flow.steps[0], "value_binding",
-                            ValueBinding(classification="VARIABLE", reference="supplier_name"))
+        object.__setattr__(
+            variable_flow.steps[0], "value_binding", ValueBinding(classification="VARIABLE", reference="supplier_name")
+        )
         result = run_flow(variable_flow, Driver(), data_table=[{"wrong_key": "Acme"}])
         self.assertEqual(result["status"], "FAILED")
         self.assertEqual(result["rows"][0]["status"], "ERROR")
@@ -389,6 +478,7 @@ class TM0Tests(unittest.TestCase):
         already targets -- gets one automatic whole-run retry, clearly
         labeled, since nothing has executed yet and a retry can't
         double-execute a side effect."""
+
         class FlakyOnceDriver:
             def __init__(self):
                 self.calls = 0
@@ -411,6 +501,7 @@ class TM0Tests(unittest.TestCase):
         level -- only the per-action retry inside _resolve_and_act (within
         that single step's own timeout) ever applies there, to avoid
         re-executing steps that already succeeded."""
+
         class FailsOnSecondStepDriver:
             def __init__(self):
                 self.calls = 0
@@ -436,6 +527,7 @@ class TM0Tests(unittest.TestCase):
         """A genuine logic failure (the recorded flow's own assertion) is
         never retried, even on the first step -- retrying would mask a real
         defect rather than route around a flaky environment."""
+
         class AssertionFailsDriver:
             def __init__(self):
                 self.calls = 0
@@ -470,9 +562,17 @@ class TM0Tests(unittest.TestCase):
 
     def test_test_manager_hierarchy_contracts(self):
         case = TestCaseDefinition(
-            "TC-001", "Create purchase order", "project-1", "AUTOMATED",
-            "SCM", "Procurement", "Procure to Pay", "HIGH", "HIGH",
-            ["release:26D", "phase:SIT"], "flow-1",
+            "TC-001",
+            "Create purchase order",
+            "project-1",
+            "AUTOMATED",
+            "SCM",
+            "Procurement",
+            "Procure to Pay",
+            "HIGH",
+            "HIGH",
+            ["release:26D", "phase:SIT"],
+            "flow-1",
         )
         suite = TestSuiteDefinition("SUITE-001", "Procurement regression", "project-1", [case.test_case_id])
         plan = TestPlanDefinition("PLAN-001", "26D validation", "project-1", "26D", "env-test", [suite.suite_id])
@@ -487,8 +587,15 @@ class TM0Tests(unittest.TestCase):
 
     def test_published_report_requires_run_lineage(self):
         report = PublishedReportManifest(
-            "REPORT-1", "RELEASE_SIGN_OFF", "project-1", "PLAN-1", [],
-            "scope-hash", "content-hash", "2026-09-03T00:00:00Z", "user-1",
+            "REPORT-1",
+            "RELEASE_SIGN_OFF",
+            "project-1",
+            "PLAN-1",
+            [],
+            "scope-hash",
+            "content-hash",
+            "2026-09-03T00:00:00Z",
+            "user-1",
         )
         with self.assertRaises(ContractError):
             report.validate()

@@ -88,7 +88,7 @@ def _read(path: Path) -> dict:
     except (OSError, ValueError) as exc:
         # The detail (a server path, a JSON position) belongs in the log, not in an API response.
         logger.error("Feature Adoption could not read %s: %s", path.name, exc)
-        raise FeatureAdoptionError(f"Could not read {path.name}. Check the server log.")
+        raise FeatureAdoptionError(f"Could not read {path.name}. Check the server log.") from exc
 
 
 def _release_path(release: str) -> Path:

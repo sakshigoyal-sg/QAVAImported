@@ -14,7 +14,7 @@ What the pipeline guarantees (and tells the user when it cannot):
 * Facts the pipeline can measure (video duration, frame coverage) are measured, not
   asked of the language model.
 """
-import base64, json, logging, math, time, os, tempfile
+import base64, json, logging, math, time
 from typing import Callable, List, Optional, Tuple
 
 from .test_generator import _strip_json_fences, _call_with_retry
@@ -140,8 +140,8 @@ def extract_frames(video_path: str, interval_secs: float = 2.0, max_frames: int 
     could not be read to its end."""
     try:
         import cv2
-    except ImportError:
-        raise ImportError("opencv-python is required for video analysis. Run: pip install opencv-python")
+    except ImportError as _err:
+        raise ImportError("opencv-python is required for video analysis. Run: pip install opencv-python") from _err
 
     interval_secs = min(MAX_INTERVAL_SECS, max(MIN_INTERVAL_SECS, float(interval_secs)))
     max_frames = min(MAX_FRAMES_CAP, max(1, int(max_frames)))
@@ -166,7 +166,7 @@ def extract_frames(video_path: str, interval_secs: float = 2.0, max_frames: int 
         if total_frames and total_frames / stride > candidate_cap:
             stride = int(math.ceil(total_frames / candidate_cap))
 
-        logger.info(f"Video: {duration_secs:.1f}s, {fps:.1f}fps, stride={stride} frames (base {base_stride})")
+        logger.info("Video: %.1fs, %.1ffps, stride=%s frames (base %s)", duration_secs, fps, stride, base_stride)
 
         # Pass 1: choose distinct-looking sample points from thumbnails only.
         kept: List[int] = []
@@ -232,7 +232,7 @@ def extract_frames(video_path: str, interval_secs: float = 2.0, max_frames: int 
         # We stopped because of the candidate budget, not because the video ended.
         "not_read_to_end": (not reached_end) and (not total_frames or candidates * stride < total_frames - stride),
     })
-    logger.info(f"Extracted {len(frames)} key frames from {total_frames} total frames")
+    logger.info("Extracted %s key frames from %s total frames", len(frames), total_frames)
     return frames
 
 
@@ -400,7 +400,7 @@ def analyze_frames_with_vision(
         if progress_fn:
             progress_fn(batch_idx + 1, total_batches)
 
-        logger.info(f"Analyzing batch {batch_idx+1}/{total_batches} ({len(batch)} frames)")
+        logger.info("Analyzing batch %s/%s (%s frames)", batch_idx+1, total_batches, len(batch))
 
         def _once():
             if provider == "anthropic":
@@ -413,7 +413,7 @@ def analyze_frames_with_vision(
             try:
                 steps = _call_with_retry(_once, retries=3)       # rate limits / 5xx back off
             except (ValueError, KeyError, IndexError, TypeError, AttributeError) as first:
-                logger.warning(f"Batch {batch_idx+1} answer unreadable ({first}); asking once more.")
+                logger.warning("Batch %s answer unreadable (%s); asking once more.", batch_idx+1, first)
                 steps = _call_with_retry(_once, retries=3)
             all_steps.extend(s for s in steps if _is_meaningful(s))
         except Exception as e:
@@ -423,7 +423,7 @@ def analyze_frames_with_vision(
                 reasons.append(reason)
             span = batch[0]["timestamp"] if len(batch) == 1 else f"{batch[0]['timestamp']}–{batch[-1]['timestamp']}"
             gaps.append(span)
-            logger.warning(f"Batch {batch_idx+1} failed ({type(e).__name__}: {e}). Its frames are skipped.")
+            logger.warning("Batch %s failed (%s: %s). Its frames are skipped.", batch_idx+1, type(e).__name__, e)
             if reason in _FATAL_REASONS and not all_steps:
                 # Nothing has worked and this will not fix itself: stop instead of failing every batch.
                 report.update({"total_batches": total_batches, "failed_batches": failed_batches,
@@ -523,7 +523,7 @@ def consolidate_to_test_case(
     client, provider: str, model: str, raw_steps: list, params: dict
 ) -> dict:
     """Consolidate raw vision steps into a clean structured test case."""
-    from .test_generator import call_ai, _strip_json_fences, _parse_json_with_recovery, _call_with_retry
+    from .test_generator import call_ai, _parse_json_with_recovery, _call_with_retry
 
     steps_text, omitted = _compact_steps_for_prompt(raw_steps)
     omitted_note = (f"\n({omitted} of the {len(raw_steps)} steps are not shown to keep this short; they are evenly "
@@ -628,7 +628,7 @@ def analyze_video(
     if not frames:
         raise ValueError("No frames could be extracted from the video. Please check the file is a valid video.")
 
-    logger.info(f"Extracted {len(frames)} frames for analysis")
+    logger.info("Extracted %s frames for analysis", len(frames))
     warnings: List[str] = []
     dur = meta.get("duration_secs") or 0
     if meta.get("widened_interval"):
@@ -661,7 +661,7 @@ def analyze_video(
     if not raw_steps:
         raise ValueError("No test steps could be extracted from the video frames.")
 
-    logger.info(f"Extracted {len(raw_steps)} raw steps from vision analysis")
+    logger.info("Extracted %s raw steps from vision analysis", len(raw_steps))
 
     # Step 3: Consolidate to test case
     if progress_fn:

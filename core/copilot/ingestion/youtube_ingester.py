@@ -4,8 +4,7 @@ Discovers Oracle Fusion videos via search queries, extracts transcripts,
 chunks and embeds them, upserts to ChromaDB.
 Depends on: youtube-transcript-api, yt-dlp, core/copilot/embeddings.py, core/copilot/vector_store.py
 """
-import hashlib, json, logging, re, time
-from datetime import datetime, timezone
+import json, logging, re, time
 from typing import Optional
 import asyncio
 
@@ -353,7 +352,6 @@ def run_youtube_ingestion(incremental: bool = False, max_per_query: int = 10) ->
     incremental=True: only process videos not yet seen.
     Returns summary stats.
     """
-    import asyncio
     from core.database import get_ingested_url_hashes
 
     start     = time.time()
@@ -429,21 +427,12 @@ def run_youtube_ingestion(incremental: bool = False, max_per_query: int = 10) ->
             logger.warning("Video ingestion error for %s: %s", video.get("url", "?"), e)
 
     duration = time.time() - start
-    # Print summary
-    print(f"\n{'='*55}")
-    print(f"YouTube Ingestion Complete")
-    print(f"{'='*55}")
-    print(f"  Videos found:            {stats['sources_found']}")
-    print(f"  Ingested:                {stats['ingested']}")
-    print(f"  Duplicates skipped:      {stats['duplicate']}")
-    print(f"  No captions (skipped):   {stats['no_transcript']}")
-    print(f"  Errors:                  {stats['errors']}")
-    print(f"  Chunks created:          {stats['chunks']}")
-    print(f"  Redwood nav items:       {stats['redwood_items']}")
-    print(f"  Time taken:              {duration:.0f}s")
-    if stats["by_module"]:
-        print(f"  By module:               {stats['by_module']}")
-    print(f"{'='*55}\n")
+    logger.info(
+        "YouTube ingestion complete: videos=%s ingested=%s duplicates=%s no_captions=%s errors=%s "
+        "chunks=%s redwood_items=%s duration=%.0fs by_module=%s",
+        stats["sources_found"], stats["ingested"], stats["duplicate"], stats["no_transcript"],
+        stats["errors"], stats["chunks"], stats["redwood_items"], duration, stats.get("by_module") or {},
+    )
 
     stats["duration_seconds"] = duration
     return stats

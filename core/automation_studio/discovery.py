@@ -22,10 +22,9 @@ match, and leaving clearly-marked "record this step" placeholders otherwise.
 from __future__ import annotations
 
 import io
-import json
 import logging
 import re
-from typing import Dict, List, Optional, Tuple
+from typing import List, Optional, Tuple
 
 from core.automation_studio.locators import text_similarity
 from core.automation_studio.model import SCHEMA, new_node_id
@@ -95,13 +94,13 @@ def extract_text(filename: str, data: bytes) -> str:
                 for row in t.rows:
                     lines.append(" | ".join(c.text.strip() for c in row.cells))
             return "\n".join(lines)
-        except ImportError:
-            raise ValueError("Word documents need python-docx on the server")
+        except ImportError as _err:
+            raise ValueError("Word documents need python-docx on the server") from _err
     if name.endswith(".pdf"):
         try:
             from pypdf import PdfReader
-        except ImportError:
-            raise ValueError("PDF documents need pypdf on the server")
+        except ImportError as _err:
+            raise ValueError("PDF documents need pypdf on the server") from _err
         r = PdfReader(io.BytesIO(data))
         return "\n".join((p.extract_text() or "") for p in r.pages)
     if name.endswith((".txt", ".md", ".csv", ".feature", ".json")) or not name:

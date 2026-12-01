@@ -12,14 +12,17 @@ Small input/output safety helpers shared by routes (2026-11-04 security review).
 from __future__ import annotations
 
 import io
+import os
 import zipfile
 from typing import Any
 
 _ZIP_MAGIC = (b"PK\x03\x04", b"PK\x05\x06")
 
 MAX_ZIP_ENTRIES = 20_000
-MAX_ZIP_TOTAL_UNCOMPRESSED = 768 * 1024 * 1024     # 768 MiB across the whole archive
-MAX_ZIP_ENTRY_UNCOMPRESSED = 512 * 1024 * 1024     # 512 MiB for any single member
+# Defaults are generous because batch uploads can carry large document sets; lower them per
+# deployment with ZIP_MAX_TOTAL_MB / ZIP_MAX_ENTRY_MB (CR-46) once real upload sizes are known.
+MAX_ZIP_TOTAL_UNCOMPRESSED = int(os.environ.get("ZIP_MAX_TOTAL_MB", "768")) * 1024 * 1024    # whole archive
+MAX_ZIP_ENTRY_UNCOMPRESSED = int(os.environ.get("ZIP_MAX_ENTRY_MB", "512")) * 1024 * 1024    # any single member
 MAX_ZIP_RATIO = 1000                               # only applied to members above 10 MiB
 _RATIO_FLOOR = 10 * 1024 * 1024
 

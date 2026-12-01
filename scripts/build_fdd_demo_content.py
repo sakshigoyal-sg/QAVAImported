@@ -11,7 +11,7 @@ Usage:  .venv/bin/python3 scripts/build_fdd_demo_content.py
 """
 import json
 import sqlite3
-from collections import Counter, defaultdict
+from collections import Counter
 from pathlib import Path
 
 import docx
@@ -26,7 +26,7 @@ PROJECT = "1528"
 
 def read_docx():
     d = docx.Document(str(DOCX))
-    blocks, cur = [], None
+    blocks = []
     for ch in d.element.body.iterchildren():
         if ch.tag.endswith("}p"):
             p = Paragraph(ch, d)

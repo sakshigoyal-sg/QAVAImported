@@ -325,9 +325,9 @@ async def cmd_ingest_text(cfg: dict, module: str = ""):
     if not text.strip():
         print("No content provided.")
         return
-    title = input("Enter a title for this knowledge entry: ").strip() or "Manual Oracle Knowledge"
+    title = (await asyncio.to_thread(input, "Enter a title for this knowledge entry: ")).strip() or "Manual Oracle Knowledge"
     if not module:
-        module = input("Module (P2P/O2C/HCM/SCM/Finance/OIC/Security/general): ").strip() or "general"
+        module = (await asyncio.to_thread(input, "Module (P2P/O2C/HCM/SCM/Finance/OIC/Security/general): ")).strip() or "general"
     result = await agent.ingest_text(text, title=title, module=module)
     print(json.dumps(result, indent=2))
 

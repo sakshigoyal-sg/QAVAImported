@@ -5,7 +5,6 @@ parses and structures it, then uploads to the portal KB or agent memory.
 
 from __future__ import annotations
 
-import json
 import logging
 import re
 import time

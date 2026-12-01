@@ -23,7 +23,7 @@ from typing import Dict, Optional
 
 from core.model_router.task_types import TaskType
 from core.model_router.policy import DEFAULT_POLICIES, RoutingPolicy
-from core.model_router.registry import KNOWN_MODELS, get_quality_score
+from core.model_router.registry import KNOWN_MODELS
 
 logger = logging.getLogger(__name__)
 

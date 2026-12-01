@@ -272,7 +272,7 @@ class CostTracker:
                 duration_ms=duration_ms,
             )
         except Exception as e:
-            logger.debug(f"[CostTracker] telemetry persistence skipped: {e}")
+            logger.debug("[CostTracker] telemetry persistence skipped: %s", e)
 
     # ── In-job budget checkpoints (SEC-080) ───────────────────────────────
     # pre_flight() above runs once per request in app.py's cost_and_rate_gate

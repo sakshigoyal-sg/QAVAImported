@@ -14,8 +14,8 @@ from typing import Optional
 
 from .output_builder import (
     ORACLE_RED, ORACLE_BLUE, ORACLE_ORANGE, ORACLE_LIGHT_GRAY,
-    ORACLE_PINK_ALT, ORACLE_BLUE_ALT, INFOBEANS,
-    _today_str, _safe,
+    INFOBEANS,
+    _today_str,
 )
 from .excel_safety import harden_workbook
 from .export_helpers import apply_print_setup, as_text, clean_tree, est_row_height

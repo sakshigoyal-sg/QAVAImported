@@ -75,7 +75,7 @@ Four producers exist today:
 e.g. `from core.knowledge_graph.producers.execution_run import`.)
 
 Adding a new entity type or producer: see
-`.claude/skills/knowledge-graph-change.md`.
+`.claude/skills/knowledge-graph-change/SKILL.md`.
 
 A fifth producer exists (2026-10-04): `producers/release_relationships.py` —
 writes an Oracle release's relationships file (`oracle_fusion_26d_

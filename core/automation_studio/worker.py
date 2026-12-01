@@ -57,7 +57,7 @@ def _scope_check(user_id: int, project_id: int) -> None:
         try:
             await resolve_scope(user, project_id)
         except ScopeDeniedError as e:
-            raise ScopeRevokedError(str(e))
+            raise ScopeRevokedError(str(e)) from e
         # VAPT-008: still allowed to run automation with the role they hold IN this project
         project = await get_project_for_user(project_id, user)
         if not project:

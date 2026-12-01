@@ -27,7 +27,7 @@ sys.path.insert(0, str(Path(__file__).parent.parent))
 from dotenv import load_dotenv
 load_dotenv(Path(__file__).parent.parent / ".env")  # must precede core.settings' first import
 
-from core.database import init_db, get_project_by_id, get_user_by_id, DB_PATH
+from core.database import init_db, get_project_by_id, get_user_by_id
 import core.database as _core_db  # late-bound DB_PATH lookups below (see the KG read)
 from core.repository import DatabaseDomain, router as _repo
 import aiosqlite

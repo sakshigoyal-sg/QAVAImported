@@ -18,7 +18,6 @@ import logging
 import os
 import re
 import tempfile
-import threading
 import time
 from pathlib import Path
 from typing import Optional
@@ -264,7 +263,6 @@ def _extract_ai_agents(text: str, module: str, oracle_release: str, source_url: 
     """Extract AI agent mentions from page text."""
     agents = []
     seen_names = set()
-    text_lower = text.lower()
 
     for pattern in _AI_AGENT_PATTERNS:
         # No IGNORECASE: the whole point of requiring [A-Z]-led words is to

@@ -3,9 +3,12 @@ import { Page } from '@playwright/test';
 // Mirrors tests/test_automation_studio_ui.py's approach: log in through the
 // real UI once, since these are dev-only smoke tests exercising the actual
 // login flow is more representative than injecting a token. Credentials are
-// the repo's own committed local-dev defaults (core/seed_accounts.py), never
-// secrets — see that file's own comments for the production behavior.
-export async function login(page: Page, email = 'shailesh.goyal@infobeans.com', password = 'AHFr0cks!!') {
+// supplied through the environment (QAVA_E2E_EMAIL / QAVA_E2E_PASSWORD); nothing is
+// hard-coded, so no real credential lives in the repo.
+export async function login(page: Page, email = process.env.QAVA_E2E_EMAIL, password = process.env.QAVA_E2E_PASSWORD) {
+  if (!email || !password) {
+    throw new Error('Set QAVA_E2E_EMAIL and QAVA_E2E_PASSWORD before running the Playwright tests.');
+  }
   await page.goto('/app');
   await page.fill('input[type=email]', email);
   await page.fill('input[type=password]', password);

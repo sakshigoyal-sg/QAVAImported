@@ -38,8 +38,7 @@ from core.database import (
     init_db, get_user_by_email, ensure_organization, create_project,
     create_executable_test_definition, create_automation_suite, sync_suite_members,
     create_execution_run, create_execution_step, complete_execution_run,
-    set_run_suite_run_id, set_run_suite_id, create_execution_record, DB_PATH,
-    get_release_cycle, create_release_cycle, update_release_cycle,
+    set_run_suite_run_id, set_run_suite_id, create_execution_record, get_release_cycle, create_release_cycle, update_release_cycle,
     create_opt_in_decision, get_opt_in_decisions, set_suite_last_run,
 )
 import core.database as _core_db  # late-bound DB_PATH (see the kg_edges existence check)

@@ -45,7 +45,7 @@ from core.auth import get_current_user
 from core.capability_gate import authorize_config_action
 from core.config_platform import store
 from core.fscr import paths, registry
-from core.rbac import Permission, has_permission, has_project_permission, is_privileged_user, require_privileged
+from core.rbac import Permission, has_project_permission, is_privileged_user, require_privileged
 
 logger = logging.getLogger(__name__)
 router = APIRouter()
@@ -62,8 +62,8 @@ def _int_field(body: Optional[dict], name: str, default: int) -> int:
         raise HTTPException(422, f"{name} must be a whole number")
     try:
         return int(value)
-    except (TypeError, ValueError):
-        raise HTTPException(422, f"{name} must be a whole number")
+    except (TypeError, ValueError) as _err:
+        raise HTTPException(422, f"{name} must be a whole number") from _err
 
 
 def _exec_enabled() -> bool:
@@ -192,7 +192,7 @@ async def create_connection(body: ConnectionCreate, user: dict = Depends(require
                                          body.scopes)
         iam = fe.validate_https_url(body.iam_domain_url, "Identity domain URL") if body.iam_domain_url else ""
     except fe.ConnectionError_ as e:
-        raise HTTPException(422, str(e))
+        raise HTTPException(422, str(e)) from e
     level = "L4" if body.tier in fe.WRITE_TIERS else "L2"
     classes = ["config_read", "config_write"] if level == "L4" else ["config_read"]
     profile = await _db.create_environment_profile(
@@ -345,15 +345,15 @@ async def upload_design_document(project_id: int, bg: BackgroundTasks, file: Upl
     try:  # a .docx is a ZIP: refuse decompression bombs before python-docx opens it
         check_zip_bomb(data)
     except UnsafeUploadError as e:
-        raise HTTPException(422, str(e))
+        raise HTTPException(422, str(e)) from e
     from core.document_parser import parse_document_units
     with tempfile.NamedTemporaryFile(suffix=suffix, delete=False) as tmp:
         tmp.write(data)
         tmp_path = tmp.name
     try:
         units = await asyncio.to_thread(parse_document_units, tmp_path)
-    except Exception:
-        raise HTTPException(422, "the document could not be read")
+    except Exception as _err:
+        raise HTTPException(422, "the document could not be read") from _err
     finally:
         os.unlink(tmp_path)
     doc = store.create_document(project_id, doc_type, title.strip()[:200], version.strip()[:20],
@@ -427,7 +427,7 @@ async def integrations_transaction(project_id: int, body: TransactionResult, use
     try:
         cid = irr.record_transaction_result(project_id, body.subject, body.status, body.evidence, user["id"])
     except ValueError as e:
-        raise HTTPException(422, str(e))
+        raise HTTPException(422, str(e)) from e
     return {"check_id": cid}
 
 
@@ -445,7 +445,7 @@ async def assistant_chat(project_id: int, body: ChatIn, user: dict = Depends(get
     try:
         return await asyncio.to_thread(config_assistant.chat, project_id, user["id"], body.history, env_ids)
     except ValueError as e:
-        raise HTTPException(422, str(e))
+        raise HTTPException(422, str(e)) from e
 
 
 # ── Project: change requests ───────────────────────────────────────────────────
@@ -484,7 +484,7 @@ def _act(fn, *args, **kw):
     try:
         return fn(*args, **kw)
     except cc.ChangeError as e:
-        raise HTTPException(409, str(e))
+        raise HTTPException(409, str(e)) from e
 
 
 def _audit_transition(user, project_id, r, event=AuditEvent.CONFIG_CHANGE_TRANSITION):
@@ -607,7 +607,7 @@ async def select_tests(project_id: int, request_id: int, user: dict = Depends(ge
     try:
         return await asyncio.to_thread(config_testing.select_tests, _request(project_id, request_id))
     except ValueError as e:
-        raise HTTPException(409, str(e))
+        raise HTTPException(409, str(e)) from e
 
 
 @router.post(_P + "/change-requests/{request_id}/tests/collect")

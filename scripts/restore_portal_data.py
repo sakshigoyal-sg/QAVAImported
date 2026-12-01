@@ -202,8 +202,8 @@ def run_restore(backup: Path, target: Path, passphrase: Optional[str], live_root
             import io
             try:
                 plain = decrypt_blob(sec.read_bytes(), passphrase)
-            except Exception:
-                raise RestoreError("could not decrypt secrets.tar.enc (wrong passphrase or corrupted bundle)")
+            except Exception as _err:
+                raise RestoreError("could not decrypt secrets.tar.enc (wrong passphrase or corrupted bundle)") from _err
             with tarfile.open(fileobj=io.BytesIO(plain)) as tar:
                 members = _safe_members(tar, target)
                 tar.extractall(str(target), members=members)

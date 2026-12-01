@@ -216,7 +216,7 @@ def bucket_modules(pillar, a, m):
 
 def platform_modules(row):
     """Cross-cutting Platform/AI Agents/Redwood modules this change also belongs to."""
-    a, m, n = row["a"], row["m"], row["n"]
+    a, m = row["a"], row["m"]
     hits = []
     if a == "AI Agent Studio" or row.get("ag"):
         hits.append("AI Agent Studio")

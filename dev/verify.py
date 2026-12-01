@@ -37,7 +37,7 @@ import time
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-VENV_PYTHON = REPO_ROOT / ".venv" / "bin" / "python3"
+VENV_PYTHON = (REPO_ROOT / ".venv" / "Scripts" / "python.exe") if os.name == "nt" else (REPO_ROOT / ".venv" / "bin" / "python3")
 PYTHON = str(VENV_PYTHON) if VENV_PYTHON.exists() else sys.executable
 MIN_PYTHON = (3, 10)
 

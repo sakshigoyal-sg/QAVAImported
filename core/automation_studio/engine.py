@@ -39,7 +39,7 @@ from typing import Any, Callable, Dict, List, Optional
 
 from core.automation_studio import adapters as _adapters
 from core.automation_studio import api_step as _api
-from core.automation_studio.model import (ACTIONS, API_ACTIONS, DEFAULT_RESPONSE, ENGINE_ACTIONS, INTERACTION_ACTIONS, MAX_LOOP_ITERATIONS,
+from core.automation_studio.model import (API_ACTIONS, DEFAULT_RESPONSE, ENGINE_ACTIONS, INTERACTION_ACTIONS, MAX_LOOP_ITERATIONS,
                                           action_meta, describe_step, iter_nodes, poll_max_seconds, step_mutating)
 
 MASK = "••••••"
@@ -357,7 +357,7 @@ class Engine:
             try:
                 met = self._eval_condition(cond, scope, missing_is_false=True)
             except _Stop as s:
-                raise self._fail_structural(node, path, iteration, s.reason)
+                raise self._fail_structural(node, path, iteration, s.reason) from s
             elapsed = int(self.ctx.now() - started)
             if met:
                 self._record({"node_id": node.get("id", ""), "path": path, "iteration": iteration, "action": "wait_until",
@@ -547,13 +547,13 @@ class Engine:
             self._record({"node_id": node.get("id", ""), "path": path, "iteration": iteration,
                           "action": node.get("action", ""), "description": self._describe(node),
                           "status": "BLOCKED", "message": msg})
-            raise _Stop("BLOCKED", "Project access was revoked during the run" if revoked else msg)
+            raise _Stop("BLOCKED", "Project access was revoked during the run" if revoked else msg) from e
 
         expanded = None
         try:
             expanded = _adapters.expand_action(node)
         except ValueError as e:
-            raise self._fail_structural(node, path, iteration, str(e))
+            raise self._fail_structural(node, path, iteration, str(e)) from e
         if expanded is not None:
             self._record({"node_id": node.get("id", ""), "path": path, "iteration": iteration,
                           "action": node["action"], "description": self._describe(node), "status": "DONE",
@@ -571,16 +571,16 @@ class Engine:
             self._record({"node_id": node.get("id", ""), "path": path, "iteration": iteration,
                           "action": node.get("action", ""), "description": self._describe(node),
                           "status": "BLOCKED", "message": str(e)})
-            raise _Stop("BLOCKED", str(e))
+            raise _Stop("BLOCKED", str(e)) from e
         except _Stop as s:
-            raise self._fail_structural(node, path, iteration, s.reason)
+            raise self._fail_structural(node, path, iteration, s.reason) from s
         desc = self._subst(self._describe(node), scope, bind)
         to_cands, to_frame = [], ""
         if node["action"] == "drag_drop":
             try:
                 to_cands, to_frame, _ = self._candidates((node.get("params") or {}).get("to"), scope, bind)
             except _Stop as s:
-                raise self._fail_structural(node, path, iteration, s.reason)
+                raise self._fail_structural(node, path, iteration, s.reason) from s
         rs = ResolvedStep(
             node_id=node.get("id", ""), action=node["action"], description=desc, candidates=cands, frame_path=frame,
             value=value, value_is_secret=secret, expected=value if meta.get("is_assertion") else None,
@@ -671,7 +671,7 @@ def _api_step_impl(self: Engine, node: dict, rs: ResolvedStep, scope: dict) -> S
                 request, resp, used = self.ctx.api.send(str(p.get("connection") or ""), **kwargs)
                 break
             except _api.ApiBlocked as e:
-                raise RunBlocked(str(e))
+                raise RunBlocked(str(e)) from e
             except _api.ApiError as e:
                 last_err = str(e)
                 if rs.mutating or attempts >= 2:      # a data-changing call is never sent twice

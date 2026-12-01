@@ -12,7 +12,7 @@ no other file may invent a new action name.
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import Any, List, Optional
+from typing import List
 
 # The entire action vocabulary. Deliberately small and closed — no
 # "run_script"/"eval"/free-form action exists, so nothing downstream of an

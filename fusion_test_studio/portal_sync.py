@@ -1,4 +1,5 @@
 """Bidirectional, project-bound Recorder Agent ↔ Portal synchronization."""
+
 import hashlib
 import hmac
 import json
@@ -35,9 +36,13 @@ class PairingContext:
             raise PortalSyncError("pairing context has expired")
 
 
-def build_recording_delivery(pairing: PairingContext, flow: Dict[str, Any],
-                             test_case: Dict[str, Any], signing_key: bytes,
-                             delivery_id: Optional[str] = None) -> Dict[str, Any]:
+def build_recording_delivery(
+    pairing: PairingContext,
+    flow: Dict[str, Any],
+    test_case: Dict[str, Any],
+    signing_key: bytes,
+    delivery_id: Optional[str] = None,
+) -> Dict[str, Any]:
     pairing.validate()
     if len(signing_key) < 32:
         raise PortalSyncError("agent signing key is too short")
@@ -61,24 +66,31 @@ def build_recording_delivery(pairing: PairingContext, flow: Dict[str, Any],
 
 class PortalSyncClient:
     """Transport-injected client; bearer token is never persisted in a flow."""
-    def __init__(self, pairing: PairingContext,
-                 transport: Callable[[str, str, Dict[str, str], Optional[Dict]], Dict]):
+
+    def __init__(self, pairing: PairingContext, transport: Callable[[str, str, Dict[str, str], Optional[Dict]], Dict]):
         pairing.validate()
         self.pairing = pairing
         self.transport = transport
 
     def pull_context(self) -> Dict[str, Any]:
         return self.transport(
-            "GET", f"{self.pairing.portal_base_url}/api/recorder/sessions/{self.pairing.session_id}/context",
-            self._headers(), None,
+            "GET",
+            f"{self.pairing.portal_base_url}/api/recorder/sessions/{self.pairing.session_id}/context",
+            self._headers(),
+            None,
         )
 
     def push_draft(self, delivery: Dict[str, Any]) -> Dict[str, Any]:
-        if delivery.get("project_id") != self.pairing.project_id or delivery.get("session_id") != self.pairing.session_id:
+        if (
+            delivery.get("project_id") != self.pairing.project_id
+            or delivery.get("session_id") != self.pairing.session_id
+        ):
             raise PortalSyncError("delivery does not match the paired project/session")
         result = self.transport(
-            "POST", f"{self.pairing.portal_base_url}/api/recorder/sessions/{self.pairing.session_id}/drafts",
-            self._headers(), delivery,
+            "POST",
+            f"{self.pairing.portal_base_url}/api/recorder/sessions/{self.pairing.session_id}/drafts",
+            self._headers(),
+            delivery,
         )
         if result.get("status") not in {"DRAFT_CREATED", "IDEMPOTENT_REPLAY"}:
             raise PortalSyncError("portal did not accept the governed draft")
@@ -87,4 +99,3 @@ class PortalSyncClient:
     def _headers(self) -> Dict[str, str]:
         self.pairing.validate()
         return {"Authorization": f"Bearer {self.pairing.exchange_token}", "Content-Type": "application/json"}
-

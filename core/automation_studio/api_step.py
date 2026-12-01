@@ -138,7 +138,7 @@ def xml_path(text: str, path: str) -> str:
     try:
         root = DET.fromstring(text.encode("utf-8") if isinstance(text, str) else text)
     except Exception as e:
-        raise PathError(f"the response is not valid XML ({type(e).__name__})")
+        raise PathError(f"the response is not valid XML ({type(e).__name__})") from e
     for el in root.iter():
         if isinstance(el.tag, str):
             el.tag = _strip_ns(el.tag)
@@ -156,8 +156,8 @@ def xml_path(text: str, path: str) -> str:
             found = root.find(p if p.startswith(".") else ".//" + p if "/" not in p else "./" + p)
             if found is None and "/" in p:
                 found = root.find(".//" + p)
-        except SyntaxError:
-            raise PathError("the XML path is not valid")
+        except SyntaxError as _err:
+            raise PathError("the XML path is not valid") from _err
     if found is None:
         raise PathError(f"'{path}' is not in the response")
     if attr:
@@ -316,7 +316,7 @@ class ApiExecutor:
         try:
             t = resolve_pinned_target(url)
         except UnsafeURLError as e:
-            raise ApiBlocked(f"The API address is not allowed from the QAVA host: {e}")
+            raise ApiBlocked(f"The API address is not allowed from the QAVA host: {e}") from e
         return httpx.Client(follow_redirects=False, verify=True), t.request_url, dict(t.extra_headers), dict(t.extensions)
 
     def _need_secret(self, name: str, what: str) -> str:
@@ -362,7 +362,7 @@ class ApiExecutor:
                 r = client.post(url, data=data, auth=(conn.get("username", ""), client_secret),
                                 headers=extra, extensions=ext, timeout=timeout)
         except Exception as e:
-            raise ApiBlocked(f"Could not get an access token for connection '{conn.get('name')}' ({type(e).__name__})")
+            raise ApiBlocked(f"Could not get an access token for connection '{conn.get('name')}' ({type(e).__name__})") from e
         try:
             body = r.json()
         except ValueError:
@@ -435,6 +435,6 @@ class ApiExecutor:
         except Exception as e:
             name = type(e).__name__
             if "Timeout" in name:
-                raise ApiError(f"Connection problem: the API did not answer within {int(timeout)} seconds")
-            raise ApiError(f"Connection problem: the API could not be reached ({name})")
+                raise ApiError(f"Connection problem: the API did not answer within {int(timeout)} seconds") from e
+            raise ApiError(f"Connection problem: the API could not be reached ({name})") from e
         return request, resp, used

@@ -365,10 +365,10 @@ class RepositoryRouter:
         backend = settings.database_backend_map[domain.value]
         try:
             return self._PROVIDERS[backend]
-        except KeyError:
+        except KeyError as _err:
             raise NotImplementedError(
                 f"database backend {backend!r} for domain {domain.value!r} is not implemented yet"
-            )
+            ) from _err
 
     def connection(self, domain: DatabaseDomain):
         return self._provider_for(domain).connection()

@@ -41,7 +41,7 @@ import re
 import sqlite3
 import time
 import urllib.parse
-from typing import Any, Dict, List, Optional
+from typing import Dict, List, Optional
 
 logger = logging.getLogger(__name__)
 
@@ -694,7 +694,7 @@ async def register_scenario_library(actor_id: int, collection_key: str = COLLECT
 
             await conn.execute("COMMIT")
 
-        except sqlite3.IntegrityError:
+        except sqlite3.IntegrityError as _err:
             try:
                 await conn.execute("ROLLBACK")
             except Exception:
@@ -714,7 +714,7 @@ async def register_scenario_library(actor_id: int, collection_key: str = COLLECT
                     return existing_active
             raise ScenarioLibraryConflictError(
                 f"collection_key {collection_key!r} registration conflict could not be resolved deterministically"
-            )
+            ) from _err
         except Exception:
             try:
                 await conn.execute("ROLLBACK")
@@ -1199,11 +1199,11 @@ async def _write_draft_with_revision(project_id: int, collection_id: int, expect
                     (project_id, org_id, collection_id, json.dumps(new_steps), actor_id, now, actor_id, now),
                 )
                 await conn.commit()
-            except sqlite3.IntegrityError:
+            except sqlite3.IntegrityError as _err:
                 raise DraftRevisionConflictError(
                     f"journey draft for project {project_id} was already customized by another "
                     f"request since revision 0 was read — reload the latest draft and reapply your change"
-                )
+                ) from _err
             new_revision = 1
         else:
             cur = await conn.execute(

@@ -664,7 +664,7 @@ class PlaywrightDriver(Driver):
             if m and m.group(1) != "ERR_BLOCKED_BY_CLIENT":     # BLOCKED_BY_CLIENT = our own host policy
                 code = m.group(1)
                 why = next((t for k, t in _NET_ERR_TEXT.items() if code.startswith(k)), "the network request failed")
-                raise RunBlocked(f"Connection problem: could not reach {urlparse(url).hostname}: {why} ({code})")
+                raise RunBlocked(f"Connection problem: could not reach {urlparse(url).hostname}: {why} ({code})") from e
             raise
 
     def _ok(self, step: ResolvedStep, message: str = "Done", actual: str = "") -> StepOutcome:
@@ -742,7 +742,7 @@ class PlaywrightDriver(Driver):
                 dest, *_ = self._resolve(step.to_candidates, step.to_frame_path, 5.0)
             except _Unresolved as u:
                 raise RuntimeError("The drop target was not found: " + "; ".join(
-                    f"{r.get('strategy')}:{r.get('value')} → {r.get('matches')}" for r in u.report[:3]))
+                    f"{r.get('strategy')}:{r.get('value')} → {r.get('matches')}" for r in u.report[:3])) from u
             loc.drag_to(dest, timeout=5000)
         elif a == "download":
             return self._download(step, loc)
@@ -879,7 +879,7 @@ class PlaywrightDriver(Driver):
         except _Unresolved as u:
             raise RunBlocked("Sign-in problem: the sign-in page did not match the environment's sign-in profile ("
                              + "; ".join(f"{r.get('strategy')}:{r.get('value')} → {r.get('matches')}" for r in u.report[:3])
-                             + ")")
+                             + ")") from u
         try:
             self.page.wait_for_load_state("domcontentloaded", timeout=30000)
         except Exception:

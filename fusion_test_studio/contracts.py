@@ -8,15 +8,34 @@ from . import SCHEMA_VERSION
 
 
 ALLOWED_ACTIONS = {
-    "NAVIGATE", "CLICK", "ENTER_TEXT", "SELECT_VALUE", "SELECT_ROW",
-    "UPLOAD_FILE", "WAIT_FOR", "ASSERT_VALUE", "ASSERT_VISIBLE",
-    "EXTRACT_VALUE", "SUBMIT", "APPROVE", "REJECT", "DELETE", "CANCEL",
-    "DRAG_AND_DROP", "MULTI_SELECT",
+    "NAVIGATE",
+    "CLICK",
+    "ENTER_TEXT",
+    "SELECT_VALUE",
+    "SELECT_ROW",
+    "UPLOAD_FILE",
+    "WAIT_FOR",
+    "ASSERT_VALUE",
+    "ASSERT_VISIBLE",
+    "EXTRACT_VALUE",
+    "SUBMIT",
+    "APPROVE",
+    "REJECT",
+    "DELETE",
+    "CANCEL",
+    "DRAG_AND_DROP",
+    "MULTI_SELECT",
 }
 SENSITIVE_ACTIONS = {"SUBMIT", "APPROVE", "REJECT", "DELETE", "CANCEL"}
 VALUE_CLASSES = {
-    "NONE", "CONSTANT", "VARIABLE", "GENERATED", "EXTRACTED",
-    "ENVIRONMENT_VALUE", "SECRET_REFERENCE", "SENSITIVE_REDACTED",
+    "NONE",
+    "CONSTANT",
+    "VARIABLE",
+    "GENERATED",
+    "EXTRACTED",
+    "ENVIRONMENT_VALUE",
+    "SECRET_REFERENCE",
+    "SENSITIVE_REDACTED",
 }
 # A named, generous bound (no real Fusion flow approaches this) -- fails
 # closed against a pathological/oversized payload the same way every other
@@ -72,7 +91,17 @@ class LocatorCandidate:
     frame_path: str = ""
 
     def validate(self) -> None:
-        if self.strategy not in {"role", "label", "test_id", "attribute", "relative", "text", "css", "xpath", "row_cell"}:
+        if self.strategy not in {
+            "role",
+            "label",
+            "test_id",
+            "attribute",
+            "relative",
+            "text",
+            "css",
+            "xpath",
+            "row_cell",
+        }:
             raise ContractError("unsupported locator strategy")
         if not self.value or len(self.value) > 2000:
             raise ContractError("invalid locator value")
@@ -91,7 +120,10 @@ class ValueBinding:
     def validate(self) -> None:
         if self.classification not in VALUE_CLASSES:
             raise ContractError("unknown value classification")
-        if self.classification in {"SECRET_REFERENCE", "VARIABLE", "GENERATED", "EXTRACTED", "ENVIRONMENT_VALUE"} and not self.reference:
+        if (
+            self.classification in {"SECRET_REFERENCE", "VARIABLE", "GENERATED", "EXTRACTED", "ENVIRONMENT_VALUE"}
+            and not self.reference
+        ):
             raise ContractError("classified value requires a reference")
         if self.classification in {"SECRET_REFERENCE", "SENSITIVE_REDACTED"} and self.value is not None:
             raise ContractError("secret or sensitive values cannot be persisted")
@@ -138,7 +170,9 @@ class RecordingEvent:
             raise ContractError("unsupported UI profile")
         self.value_binding.validate()
         _validate_frame_path(self.frame_path)
-        if len(self.ancestor_context) > 3 or any(not isinstance(item, str) or len(item) > 200 for item in self.ancestor_context):
+        if len(self.ancestor_context) > 3 or any(
+            not isinstance(item, str) or len(item) > 200 for item in self.ancestor_context
+        ):
             raise ContractError("invalid ancestor context")
         if self.bounding_box is not None:
             if set(self.bounding_box.keys()) - BOUNDING_BOX_KEYS:
@@ -200,7 +234,9 @@ class SemanticStep:
         _validate_frame_path(self.frame_path)
         if len(self.page_url) > 1000:
             raise ContractError("invalid page url")
-        if len(self.ancestor_context) > 3 or any(not isinstance(item, str) or len(item) > 200 for item in self.ancestor_context):
+        if len(self.ancestor_context) > 3 or any(
+            not isinstance(item, str) or len(item) > 200 for item in self.ancestor_context
+        ):
             raise ContractError("invalid ancestor context")
         _validate_row_context(self.row_context)
         if self.action == "DRAG_AND_DROP":
@@ -214,7 +250,9 @@ class SemanticStep:
             if self.target_locator_candidates:
                 raise ContractError("MULTI_SELECT does not use target_locator_candidates")
         elif self.target_locator_candidates or self.additional_targets:
-            raise ContractError("target_locator_candidates/additional_targets are only valid for DRAG_AND_DROP/MULTI_SELECT")
+            raise ContractError(
+                "target_locator_candidates/additional_targets are only valid for DRAG_AND_DROP/MULTI_SELECT"
+            )
         for locator in self.target_locator_candidates:
             locator.validate()
         for bundle in self.additional_targets:
@@ -268,29 +306,47 @@ def flow_from_dict(payload: Dict[str, Any]) -> FlowDefinition:
         binding = ValueBinding(**(raw.get("value_binding") or {}))
         locators = [LocatorCandidate(**item) for item in raw.get("locator_candidates", [])]
         target_locators = [LocatorCandidate(**item) for item in raw.get("target_locator_candidates", [])]
-        additional_targets = [[LocatorCandidate(**item) for item in bundle] for bundle in raw.get("additional_targets", [])]
+        additional_targets = [
+            [LocatorCandidate(**item) for item in bundle] for bundle in raw.get("additional_targets", [])
+        ]
         expected = raw.get("expected")
         if raw.get("action") == "NAVIGATE" and not (expected or {}).get("url"):
             legacy_url = re.search(r"https://[^\s]+", str(raw.get("business_description", "")))
             if legacy_url:
                 expected = {"url": legacy_url.group(0)}
-        steps.append(SemanticStep(
-            step_id=raw["step_id"], sequence=raw["sequence"], action=raw["action"],
-            business_description=raw["business_description"], object_key=raw["object_key"],
-            locator_candidates=locators, value_binding=binding, expected=expected,
-            timeout_seconds=raw.get("timeout_seconds", 30),
-            review_required=raw.get("review_required", True), confidence=raw.get("confidence", 0.0),
-            source_event_ids=list(raw.get("source_event_ids", [])),
-            frame_path=raw.get("frame_path", ""), page_url=raw.get("page_url", ""),
-            ancestor_context=list(raw.get("ancestor_context", [])),
-            row_context=raw.get("row_context"),
-            target_locator_candidates=target_locators, additional_targets=additional_targets,
-        ))
+        steps.append(
+            SemanticStep(
+                step_id=raw["step_id"],
+                sequence=raw["sequence"],
+                action=raw["action"],
+                business_description=raw["business_description"],
+                object_key=raw["object_key"],
+                locator_candidates=locators,
+                value_binding=binding,
+                expected=expected,
+                timeout_seconds=raw.get("timeout_seconds", 30),
+                review_required=raw.get("review_required", True),
+                confidence=raw.get("confidence", 0.0),
+                source_event_ids=list(raw.get("source_event_ids", [])),
+                frame_path=raw.get("frame_path", ""),
+                page_url=raw.get("page_url", ""),
+                ancestor_context=list(raw.get("ancestor_context", [])),
+                row_context=raw.get("row_context"),
+                target_locator_candidates=target_locators,
+                additional_targets=additional_targets,
+            )
+        )
     flow = FlowDefinition(
-        flow_id=payload["flow_id"], name=payload["name"], version=payload["version"],
-        project_ref=payload["project_ref"], pillar=payload["pillar"], module=payload["module"],
-        business_process=payload["business_process"], ui_profile=payload["ui_profile"],
-        steps=steps, tags=list(payload.get("tags", [])),
+        flow_id=payload["flow_id"],
+        name=payload["name"],
+        version=payload["version"],
+        project_ref=payload["project_ref"],
+        pillar=payload["pillar"],
+        module=payload["module"],
+        business_process=payload["business_process"],
+        ui_profile=payload["ui_profile"],
+        steps=steps,
+        tags=list(payload.get("tags", [])),
     )
     flow.validate()
     return flow
@@ -358,7 +414,9 @@ class TestPlanDefinition:
             raise ContractError("invalid plan identity")
         if not self.suite_refs and not self.selected_test_case_refs:
             raise ContractError("plan requires at least one suite or selected test case")
-        if len(set(self.suite_refs)) != len(self.suite_refs) or len(set(self.selected_test_case_refs)) != len(self.selected_test_case_refs):
+        if len(set(self.suite_refs)) != len(self.suite_refs) or len(set(self.selected_test_case_refs)) != len(
+            self.selected_test_case_refs
+        ):
             raise ContractError("plan references must be unique")
         if self.evidence_policy not in {"STANDARD", "RELEASE_SIGN_OFF", "REGULATED"}:
             raise ContractError("invalid evidence policy")
@@ -378,8 +436,18 @@ class PublishedReportManifest:
     known_limitations: List[str] = field(default_factory=list)
 
     def validate(self) -> None:
-        if not all((self.report_id, self.report_type, self.project_ref, self.plan_ref,
-                    self.scope_hash, self.content_hash, self.published_at, self.approved_by_ref)):
+        if not all(
+            (
+                self.report_id,
+                self.report_type,
+                self.project_ref,
+                self.plan_ref,
+                self.scope_hash,
+                self.content_hash,
+                self.published_at,
+                self.approved_by_ref,
+            )
+        ):
             raise ContractError("published report manifest is incomplete")
         if not self.run_refs:
             raise ContractError("published report requires execution lineage")

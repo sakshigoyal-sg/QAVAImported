@@ -13,7 +13,7 @@ from pathlib import Path
 
 from core.excel_safety import harden_workbook
 from core.export_helpers import (
-    apply_print_setup, as_lines, as_text, clean_cell, dict_items, est_row_height,
+    apply_print_setup, as_lines, clean_cell, dict_items, est_row_height,
 )
 from generators.fdd_normalize import normalize_fdd_data
 
@@ -186,5 +186,5 @@ def build_fdd_excel(fdd_data: dict, output_dir: str, job_id: str) -> str:
     out_path = Path(output_dir) / f"FDD_TestCases_{job_id[:8]}_{ts}.xlsx"
     harden_workbook(wb)
     wb.save(str(out_path))
-    logger.info(f"FDD Excel saved: {out_path}")
+    logger.info("FDD Excel saved: %s", out_path)
     return str(out_path)

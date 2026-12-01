@@ -162,8 +162,8 @@ async def export_to_jira(
     """
     try:
         import httpx
-    except ImportError:
-        raise ImportError("httpx is required for Jira export. Run: pip install httpx")
+    except ImportError as _err:
+        raise ImportError("httpx is required for Jira export. Run: pip install httpx") from _err
     from core.url_safety import resolve_pinned_target
 
     # DNS resolution blocks, so it runs off the event loop. Pinned to the
@@ -214,14 +214,14 @@ async def export_to_jira(
                     "jira_key": data["key"],
                     "url": f"{base_url}/browse/{data['key']}",
                 })
-                logger.info(f"Jira issue created: {data['key']} for {tc_id}")
+                logger.info("Jira issue created: %s for %s", data['key'], tc_id)
             except httpx.HTTPStatusError as e:
                 errors.append({"tc_id": tc_id, "error": _friendly_http_error(e.response.status_code, e.response.text, project_key)})
-                logger.warning(f"Jira issue creation failed for {tc_id}: {e.response.status_code}")
+                logger.warning("Jira issue creation failed for %s: %s", tc_id, e.response.status_code)
             except Exception as e:
                 # The exception text can carry the request URL; report the kind of failure only.
                 errors.append({"tc_id": tc_id, "error": f"Request to Jira failed ({type(e).__name__})."})
-                logger.warning(f"Jira issue creation error for {tc_id}: {type(e).__name__}")
+                logger.warning("Jira issue creation error for %s: %s", tc_id, type(e).__name__)
 
     if skipped:
         errors.append({"tc_id": "", "error": f"Only the first {MAX_ISSUES_PER_EXPORT} test cases were exported; "

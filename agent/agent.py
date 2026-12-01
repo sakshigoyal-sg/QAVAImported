@@ -8,9 +8,7 @@ from __future__ import annotations
 
 import asyncio
 import logging
-import os
 import time
-from typing import Any
 
 import anthropic
 
@@ -239,8 +237,8 @@ class OracleAgent:
         elif self.provider in ("groq", "openai", "openrouter", "gemini"):
             try:
                 import openai as _openai
-            except ImportError:
-                raise ImportError("openai package not installed. Run: pip install openai")
+            except ImportError as _err:
+                raise ImportError("openai package not installed. Run: pip install openai") from _err
             base_urls = {
                 "groq": "https://api.groq.com/openai/v1",
                 "openrouter": "https://openrouter.ai/api/v1",

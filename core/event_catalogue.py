@@ -58,7 +58,7 @@ def _variants(path: str, mtime: float) -> Tuple[bytes, bytes, str]:
     with open(path, "rb") as f:
         raw = f.read()
     json.loads(raw)  # fail loudly on a truncated or hand-broken file instead of serving it
-    etag = 'W/"%s"' % hashlib.sha1(raw).hexdigest()[:20]
+    etag = 'W/"%s"' % hashlib.new("sha1", raw).hexdigest()[:20]
     return raw, gzip.compress(raw, 6, mtime=0), etag
 
 

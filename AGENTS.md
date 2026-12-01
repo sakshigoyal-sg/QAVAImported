@@ -86,27 +86,27 @@ oracle_test_framework/
 ├── .Codex/                        # Codex configuration
 │   ├── settings.json               # Hooks (syntax check, branch guard, stop summary)
 │   └── skills/                     # On-demand context skills (Layer 2)
-│       ├── run-agent.md
-│       ├── impact-analysis.md
-│       ├── test-generation.md
-│       ├── evaluate-quality.md
-│       ├── kb-ingestion.md
-│       ├── debate-engine.md
-│       ├── providers-models.md
-│       ├── copilot-rag.md
-│       ├── cost-monitoring.md
-│       ├── config-workbook.md
-│       ├── fdd-generation.md
-│       ├── frontend-portal.md
-│       ├── release-ingestion.md
-│       ├── estimation.md
-│       ├── video-analysis.md
-│       ├── workflow-engine.md
-│       ├── feature-development.md  # process skill: how to sequence any new feature
-│       ├── frontend-change.md      # process skill: safe static/ changes
-│       ├── backend-api-change.md   # process skill: safe app.py route changes
-│       ├── knowledge-graph-change.md  # process skill: safe core/knowledge_graph/ changes
-│       └── database-change.md      # process skill: safe core/database.py migrations
+│       ├── run-agent
+│       ├── impact-analysis
+│       ├── test-generation
+│       ├── evaluate-quality
+│       ├── kb-ingestion
+│       ├── debate-engine
+│       ├── providers-models
+│       ├── copilot-rag
+│       ├── cost-monitoring
+│       ├── config-workbook
+│       ├── fdd-generation
+│       ├── frontend-portal
+│       ├── release-ingestion
+│       ├── estimation
+│       ├── video-analysis
+│       ├── workflow-engine
+│       ├── feature-development  # process skill: how to sequence any new feature
+│       ├── frontend-change      # process skill: safe static/ changes
+│       ├── backend-api-change   # process skill: safe app.py route changes
+│       ├── knowledge-graph-change  # process skill: safe core/knowledge_graph/ changes
+│       └── database-change      # process skill: safe core/database.py migrations
 │
 ├── core/                           # Pure business logic — no HTTP, no agents
 │   ├── impact_analyzer.py          ★ Release impact analysis (main workhorse)
@@ -428,7 +428,7 @@ guesses) are correct as of that date.
 | `POST` | `/api/v1/workflows/run` | Execute named workflow |
 | `GET` | `/api/v1/workflows` | List available workflows |
 | `GET` | `/api/copilot/projects` | Org-visibility-aware project list (`get_visible_projects`) |
-| `GET`/`POST` | `/api/copilot/projects/{id}/...` | Large route family — process-map, executions, test-cases, automation-suites, upload, jobs (Analysis History tab); see `backend-api-change.md` skill and `docs/architecture/knowledge-graph.md` before adding to it |
+| `GET`/`POST` | `/api/copilot/projects/{id}/...` | Large route family — process-map, executions, test-cases, automation-suites, upload, jobs (Analysis History tab); see `backend-api-change` skill and `docs/architecture/knowledge-graph.md` before adding to it |
 | `GET` | `/api/releases` | List release codes with a What's New catalog on disk |
 | `GET` | `/api/releases/{release}/whats-new` | Canonical per-release "What's New" catalog (opt-in/mandatory, AI highlights, effort/how-to/benefits) |
 | `GET`/`POST` | `/api/knowledge-graph/*` | Entity/edge queries, coverage heatmap |
