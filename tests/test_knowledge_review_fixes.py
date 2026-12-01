@@ -1370,3 +1370,11 @@ def test_scoped_module_list_holds_only_modules_the_project_has_tests_in(kg_db):
 
     # The unscoped (super_admin) graph is unchanged: every module, tested or not.
     assert {m["name"] for m in kg.get_module_coverage()} == {"Payroll", "Payables", "Marketing"}
+
+
+def test_embedding_dimension_mismatch_is_reported_as_retrieval_failed_never_grounded(copilot_env):
+    from core.copilot.vector_store import EmbeddingMismatchError
+    copilot_env["search_error"] = EmbeddingMismatchError("collection stores 384-dimension vectors but this process produces 1536")
+    result = qe.answer_query("Where is the invoice workbench?")
+    assert result["grounded"] is False and result["grounding_status"] == "retrieval_failed"
+    assert result["sources"] == [] and result["chunks_used"] == 0

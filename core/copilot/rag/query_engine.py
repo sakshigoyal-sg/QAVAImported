@@ -593,7 +593,7 @@ def answer_query(
 
     if embeddings_available():
         try:
-            from core.copilot.vector_store import search_multi, COLLECTION_CLIENT
+            from core.copilot.vector_store import search_multi, COLLECTION_CLIENT, EmbeddingMismatchError
             from core.copilot.rag.intent_classifier import intent_to_content_type_filter
 
             query_embedding     = embed_single(question)
@@ -625,6 +625,8 @@ def answer_query(
                     chunks.extend(client_chunks)
                     chunks.sort(key=lambda x: x["distance"])
                     chunks = chunks[:n_chunks]
+                except EmbeddingMismatchError:
+                    raise
                 except Exception as client_err:
                     logger.warning("Project document search failed for project %s: %s", project_id, client_err)
 
@@ -637,7 +639,7 @@ def answer_query(
         except Exception as emb_err:
             logger.warning("Embedding/vector search failed, using LLM-only mode: %s", emb_err)
             rag_note = "_llm_only"
-            retrieval_failed = True
+            retrieval_failed = True  # includes EmbeddingMismatchError (ADR-099): reported, never shown as "no sources"
     else:
         # No OPENAI_API_KEY — run in LLM-only mode using the model's training knowledge
         logger.info("Embeddings unavailable (no OPENAI_API_KEY) — LLM-only mode for copilot")

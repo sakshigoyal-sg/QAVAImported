@@ -52,12 +52,54 @@ def _is_degenerate_vector(vec) -> bool:
         return True
 
 
+class EmbeddingMismatchError(RuntimeError):
+    """The query/index vectors do not match what the collection stores (ADR-099).
+    Raised instead of returning no chunks, so retrieval cannot look like "nothing matched"."""
+
+
+def _current_embedding_identity() -> tuple:
+    from core.copilot import embeddings as _emb
+    model = _emb.OPENAI_MODEL if _emb._USE_OPENAI else _emb.LOCAL_MODEL_NAME
+    return model, _emb.EMBEDDING_DIM
+
+
+def _stored_dimension(col):
+    """Dimension of the vectors already in the collection, None if empty or unreadable. Not cached: a stale answer after a re-index would be worse than one small read."""
+    name = getattr(col, "name", None)
+    try:
+        got = col.get(limit=1, include=["embeddings"])
+        embs = got.get("embeddings")
+        if embs is not None and len(embs) > 0:
+            return len(embs[0])
+    except Exception as e:  # unreadable store: let the query itself surface the failure
+        logger.warning("Could not read stored embedding dimension of %s: %s", name, e)
+    return None
+
+
+def assert_embedding_compatible(col, vector) -> None:
+    """Raise EmbeddingMismatchError if `vector` cannot be searched in / written to `col`.
+    Checks recorded model identity (collections created after ADR-099 carry it) and the stored dimension."""
+    model, dim = _current_embedding_identity()
+    meta = getattr(col, "metadata", None) or {}
+    recorded = meta.get("embedding_model")
+    if recorded and recorded != model:
+        raise EmbeddingMismatchError(
+            f"collection {getattr(col, 'name', '?')} was built with embedding model {recorded!r} but this process uses {model!r}; "
+            "re-index into a new collection with the intended provider (ADR-099), do not mix")
+    stored = _stored_dimension(col)
+    if stored is not None and len(vector) != stored:
+        raise EmbeddingMismatchError(
+            f"collection {getattr(col, 'name', '?')} stores {stored}-dimension vectors but this process produces {len(vector)} "
+            f"({model}); set EMBEDDING_PROVIDER to match the collection or re-index it (ADR-099)")
+
+
 def get_collection(name: str):
-    """Get or create a ChromaDB collection."""
+    """Get or create a ChromaDB collection. New collections record the embedding model and dimension."""
     client = _get_chroma()
+    model, dim = _current_embedding_identity()
     return client.get_or_create_collection(
         name=name,
-        metadata={"hnsw:space": "cosine"}
+        metadata={"hnsw:space": "cosine", "embedding_model": model, "embedding_dim": dim}
     )
 
 
@@ -84,6 +126,7 @@ def upsert_chunks(collection_name: str, chunks: list[dict]) -> int:
         return 0
     chunks = usable
     col = get_collection(collection_name)
+    assert_embedding_compatible(col, chunks[0]["embedding"])
     ids        = [c["id"]        for c in chunks]
     embeddings = [c["embedding"] for c in chunks]
     documents  = [c["text"]      for c in chunks]
@@ -107,6 +150,7 @@ def search(collection_name: str, query_embedding: list, n_results: int = 6,
         count = col.count()
         if count == 0:
             return []
+        assert_embedding_compatible(col, query_embedding)
         n_results = min(n_results, count)
         kwargs = dict(
             query_embeddings=[query_embedding],
@@ -125,6 +169,8 @@ def search(collection_name: str, query_embedding: list, n_results: int = 6,
                 "id":       result["ids"][0][i],
             })
         return out
+    except EmbeddingMismatchError:
+        raise  # never degrade to "no chunks": the caller reports a retrieval failure
     except Exception as e:
         logger.warning("Vector search error in %s: %s", collection_name, e)
         return []
