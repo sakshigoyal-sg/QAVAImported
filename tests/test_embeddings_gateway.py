@@ -90,3 +90,21 @@ def test_calls_openai_when_provider_is_allowed(monkeypatch):
         emb.embed_texts(["some text"])
 
     fake_client.embeddings.create.assert_called_once()
+
+
+def test_an_openai_chat_key_alone_does_not_switch_embeddings_to_openai(monkeypatch):
+    """ADR-099: stored vectors are 384-dim local; OPENAI_API_KEY (needed for chat) must not change the query embedding dimension."""
+    import importlib
+    import core.copilot.embeddings as emb
+    monkeypatch.setenv("OPENAI_API_KEY", "sk-test-not-real")
+    monkeypatch.delenv("EMBEDDING_PROVIDER", raising=False)
+    try:
+        reloaded = importlib.reload(emb)
+        assert reloaded._USE_OPENAI is False and reloaded.EMBEDDING_DIM == 384
+        monkeypatch.setenv("EMBEDDING_PROVIDER", "openai")
+        reloaded = importlib.reload(emb)
+        assert reloaded._USE_OPENAI is True and reloaded.EMBEDDING_DIM == 1536
+    finally:
+        monkeypatch.delenv("OPENAI_API_KEY", raising=False)
+        monkeypatch.delenv("EMBEDDING_PROVIDER", raising=False)
+        importlib.reload(emb)
