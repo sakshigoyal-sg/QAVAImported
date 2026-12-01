@@ -39,3 +39,11 @@ QAVA runs it only inside a bounded session. Design and safety model: `docs/archi
 ## Tests
 `tests/test_fscr_session_tools.py`, `test_fscr_session.py`, `test_config_change.py`, `test_config_platform_api.py`, `test_design_extraction.py`.
 Run these once per FSCR change batch; they need no Fusion pod.
+
+## Upstream comparison (2026-12-01, text-only; nothing upgraded)
+- FSCR (oracle/Fusion-Setup-Configuration-Registry, UPL-1.0) is **separately released sample/reference material, not a supported Fusion Cloud product feature**; no tags or releases. Local pin `2801695`; upstream `main` HEAD `cab75890` (2026-11-20): 8 commits, 912 files added, 696 modified, 14 removed; skill manifests 1,124 -> 1,205.
+- Notable upstream changes: a validation framework (prevalidation, transactional-validation coordinator, evidence summary), router 0.1.0 -> 0.1.3 requiring prevalidation before Run Book creation (can change session flow), error-handling governance, larger ERP (Payables, Payments, Expenses), SCM and CX coverage, new OAuth onboarding docs.
+- Risk if the pin is bumped: all 183 changed `SKILL.md` files parse and keep unique `skill_id`s (extra front-matter fields are ignored); all 15 classified scripts still exist (4 modified, not fully diffed); the 154 new scripts are unclassified so they default to `side_effect` and are blocked (fail-safe, but read-only reporting scripts would be blocked too); every approval is invalidated by a pin change; the data-loader execution path changed. `vendor/fscr` is absent locally, so no checkout was diffed.
+- Upstream issues are **unverified leads** unless noted: confirmed by a maintainer: #3 (Workforce Deployment disabled by design); #15 (same-name tasks can be legitimate). Unverified: #9, #16 (Data Loader objects not registered), #5 (Payables lookups, flexfields, profile options go to manual tasks), #4, #13 (hardcoded 60/120 s REST timeouts), #18-#20, #7 (no segregation-of-duties validation skill), #8 (Run Book 404 on 26D).
+- Do not upgrade automatically. If upgraded: check out upstream in a scratch directory, run `scripts/check_fscr_upgrade.py`, read and classify the new scripts by hand, re-read the four modified scripts, re-run the FSCR tests, then re-collect approvals.
+- `oracle/skills` has a Fusion folder containing only a placeholder `SKILL.md`; nothing to adopt.

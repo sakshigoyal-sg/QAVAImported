@@ -42,3 +42,11 @@ Pinned commits, licences and modifications: `.claude/THIRD_PARTY_NOTICES.md`; li
 - **Not installed:** claude-md-improver (guidance used on the existing structure only); Trail of Bits differential-review (CC-BY-SA, reference only; `differential-review` is an independent QAVA procedure); code-modernization, VoltAgent packs, mcp-builder, all third-party scripts and hooks.
 - **Written internally from official sources** (research notes, gaps listed in each skill): software-engineering-standards, enterprise-ui-design, ai-engineering, security-data-governance, test-engineering.
 - Confidence threshold: the 80% reporting filter was **not** adopted; reviewers report severity, evidence, impact and certainty, and keep low-certainty security findings.
+
+## Oracle-authored repositories (inspected 2026-12-01, text only, nothing executed)
+| Repo | Pinned commit | Licence | Verdict |
+|---|---|---|---|
+| oracle-samples/fusion-ai-skills | 308e912e4c7fc2952c3fee0361ab97767e8801cf (main) | UPL-1.0 (root and per-skill LICENSE.txt, (c) 2026 Oracle; two skills' frontmatter says Apache-2.0, a contradiction: do not copy those two) | **Adapted:** fusion-release-adoption-advisor method into `impact-analysis/release-adoption-method.md`. **Candidates, not yet adapted (script review first):** fusion-bicc-schema-drift/data-drift/drift-remediation (offline Python; `allowed-tools` grants `Bash(python:*)` and `Bash(sh:*)`), fusion-integration-design-assistant (OIC design template, 14 references). **Reference:** data-definition-architect (live mode asks for a pod token), data-extraction-advisor, resilient-agentic-data-pipeline, bicc-boss-mapper (needs a DECISIONS entry as knowledge source), supplier-onboarding, ai-skills-companion. **Skip:** boss-extract-automation (password-grant OAuth, writes), ateam-fusion-skill-prompt-architect |
+| oracle/fusion-ai-studio | d80de9655e6d9c11d0267982ef305b5cb6ab9677 (release-26D, default and current) | UPL-1.0 (LICENSE.txt) | **Reference:** ATLAS authoring prompts and sample apps feed `oracle-agentic-research`; 4 MB `aistudio.js` and the extension zip unread; no execution or integration |
+| oracle/Fusion-Setup-Configuration-Registry | upstream cab75890 vs local pin 2801695 | UPL-1.0 | **Compared, not upgraded:** see `fscr-config-execution` skill |
+| oracle/skills | n/a | n/a | **Skip:** Fusion folder is a placeholder |

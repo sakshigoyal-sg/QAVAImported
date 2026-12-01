@@ -92,3 +92,5 @@ diffs from — it backs `GET /api/releases/{release}/whats-new` (a per-release
 opt-in/mandatory/AI-capability catalog surfaced on the portal, not derived
 per-job). See `release-ingestion` for how that file gets its structured
 `effort`/`how_to_enable`/`how_to_use`/`benefits` fields populated.
+
+Method notes adapted from Oracle's release adoption advisor (source rules, consolidation, confidence labels, output shape): [release-adoption-method.md](release-adoption-method.md).

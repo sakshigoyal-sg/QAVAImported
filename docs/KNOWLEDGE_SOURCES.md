@@ -100,6 +100,21 @@ needed" rule.
 **Not yet verified, lower priority — confirm exact URL only when a feature actually needs it:**
 Oracle Architecture Center, Oracle Learn, Oracle University, Oracle LiveLabs.
 
+## Authorised for evaluation and permitted acquisition (ADR-095, 2026-12-01) — none ingested yet
+
+Authorised as Tier 1 (official Oracle documentation), **not yet verified or ingested**. Each row moves to the verified table above only after the URL, release, content availability and permitted use are confirmed. HTTP 403 pages stay "inaccessible, unverified"; access restrictions are never bypassed, and Oracle licence and redistribution terms still apply.
+
+| Area | Starting point (to verify) | Status |
+|---|---|---|
+| EPM: FCCS, Planning, ARCS, EDM | `docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/` (incl. `/ebest/index.html`) | Unverified |
+| Oracle Integration Cloud | `docs.oracle.com/en/cloud/paas/application-integration/` | Unverified (HCM adapter URL from research, access 403) |
+| Fusion Data Intelligence | `docs.oracle.com/en/cloud/saas/analytics/` | Unverified (access 403) |
+| Oracle Fusion security | pillar security guides under `docs.oracle.com/en/cloud/saas/` | Unverified; no URL confirmed |
+| Oracle Redwood | official Redwood design guidance | No official URL identified |
+| Oracle Modern Best Practices | `oracle.com/applications/modern-best-practice/` | Unverified |
+| AI Agent Studio, Fusion Agentic Applications | `docs.oracle.com/en/cloud/saas/fusion-ai/` | Unverified (26D guide URL from research, access 403) |
+| Oracle-authored GitHub (Tier 2 additions) | `oracle-samples/fusion-ai-skills` (UPL-1.0), `oracle/fusion-ai-studio` branch `release-26D` (UPL-1.0), `oracle/Fusion-Setup-Configuration-Registry` | Inspected 2026-12-01, text read only; adoption recorded in the skill acquisition register |
+
 ## Source priority when two sources disagree
 
 1. Oracle SaaS documentation (Tier 1)
