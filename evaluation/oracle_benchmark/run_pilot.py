@@ -57,6 +57,10 @@ def main() -> int:
     if not a.yes:
         print("dry run only (add --yes to call the API)")
         return 0
+    # The Chroma store holds 384-dim local embeddings. embeddings.py switches to 1536-dim OpenAI vectors at import when OPENAI_API_KEY is set,
+    # which cannot search that store (Copilot would silently fall to LLM-only). Pin local embeddings so arm B retrieves as the store was built.
+    from core.copilot import embeddings as _emb
+    _emb._USE_OPENAI, _emb.EMBEDDING_DIM = False, 384
     from core.copilot.rag import query_engine as qe
     usage = {"in": 0, "out": 0, "cached": 0}
     real = qe._call_openai
@@ -73,7 +77,7 @@ def main() -> int:
         return r.choices[0].message.content.strip()
     qe._call_openai = counting
     spent = lambda: (usage["in"] - usage["cached"]) * price["input"] / 1e6 + usage["cached"] * price["cached_input"] / 1e6 + usage["out"] * price["output"] / 1e6  # noqa: E731
-    answers, errors, per_item = {}, {}, {}
+    answers, errors, per_item, grounding = {}, {}, {}, {}
     t0 = time.time()
     for n, it in enumerate(items):
         if n and spent() / n * (n + 1) * 1.2 > a.ceiling:
@@ -85,7 +89,9 @@ def main() -> int:
             if a.arm == "A":
                 answers[it["id"]] = counting(GENERIC_SYSTEM, it["question"], MODEL, "functional_consultant")
             else:
-                answers[it["id"]] = qe.answer_query(it["question"], role="functional_consultant", provider="openai", model=MODEL)["answer"]
+                r = qe.answer_query(it["question"], role="functional_consultant", provider="openai", model=MODEL)
+                answers[it["id"]] = r["answer"]
+                grounding[it["id"]] = {"status": r.get("grounding_status"), "chunks": r.get("chunks_used"), "provider": r.get("provider"), "model": r.get("model")}
         except Exception as e:  # recorded, not hidden
             errors[it["id"]] = f"{type(e).__name__}: {str(e)[:160]}"
         per_item[it["id"]] = {"latency_s": round(time.time() - ti, 2), "tokens_in": usage["in"] - before["in"], "tokens_out": usage["out"] - before["out"]}
@@ -103,10 +109,11 @@ def main() -> int:
     head = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, text=True, capture_output=True).stdout.strip()
     prov = {"git_head": head, "pilot_sha256": hashlib.sha256((HERE / "pilot.json").read_bytes()).hexdigest()[:16],
             "oracle_docs_files": len(list((ROOT / "knowledge_base" / "oracle_docs").glob("kb_*.json"))), "chroma_collection": "global_oracle_knowledge",
-            "note": "arm B baseline = runtime as of this commit, before any improvement"}
+            "runtime_default_model": qe.DEFAULT_LLM_MODEL, "model_source": "COPILOT_LLM_MODEL env" if os.environ.get("COPILOT_LLM_MODEL") else "code default (no deployment override set in .env); the chat route also lets a request override it",
+            "embeddings": "local all-MiniLM-L6-v2 (pinned to match the 384-dim store)", "note": "arm B baseline = runtime as of this commit, before any improvement"}
     out = {"arm": a.arm, "split": a.split, "model": MODEL, "temperature": 0.3, "run_at": time.strftime("%Y-%m-%d %H:%M:%S"), "seconds": round(time.time() - t0),
            "items_requested": len(items), "answered": len(answers), "errors": errors, "usage_tokens": usage, "spend_usd": round(spent(), 4),
-           "pricing": price, "provenance": prov, "per_item": per_item, "summary": agg, "answers": answers, "sme_review": "pending"}
+           "pricing": price, "provenance": prov, "per_item": per_item, "grounding": grounding, "grounded_count": sum(1 for g in grounding.values() if g["status"] == "grounded"), "summary": agg, "answers": answers, "sme_review": "pending"}
     (HERE / "results").mkdir(exist_ok=True)
     stamp = time.strftime("%Y%m%d-%H%M%S")
     (HERE / "results" / f"arm{a.arm}-{a.split}-{stamp}.json").write_text(json.dumps(out, indent=1) + "\n")

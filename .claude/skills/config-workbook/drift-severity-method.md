@@ -5,8 +5,9 @@ skills `fusion-bicc-schema-drift-detect`, `fusion-bicc-data-drift-detect`, `fusi
 no shipped script is run. Status: development guidance for reviewing QAVA's own config-snapshot and release-diff features; not a new runtime feature.
 
 1. **Structural drift**: compare two snapshots (baseline vs current) and, where one exists, a target contract. Classify each difference with a
-   policy table instead of ad-hoc judgement: removed required field, data-type change on a key field and nullability change are the severe ones; added optional
-   fields are informational. Keep the severity table in a data file so it can be reviewed.
+   policy table instead of ad-hoc judgement: removed key fields, a type change on a key measure (numeric/date to string) and a required target-contract field missing are the upstream's
+   examples of the most severe class; nullability changes (relaxed or tightened) are a separate drift type whose severity upstream leaves to its policy file (not read);
+   added fields are described as usually additive and low. Five levels: critical, high, medium, low, info. Spot-checked against the upstream references 2026-12-01. Keep the severity table in a data file so it can be reviewed.
 2. **Data drift** (when structure is unchanged): compare profile snapshots (null rate, distinct count, numeric range) against thresholds.
 3. **Remediation plan**: derive actions from the two reports, critical first, mapped to approved actions only. Never auto-apply.
 4. **Safety of the source skills (read 2026-12-01)**: the scripts import only standard-library modules and write only to caller-given output paths
