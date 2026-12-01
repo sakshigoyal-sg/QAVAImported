@@ -1,0 +1,18 @@
+{
+ "_meta": {
+  "generated_on": "2026-12-01",
+  "target_release": "26D",
+  "policy": "data/oracle_knowledge/knowledge_classes.json",
+  "note": "ingestion date not used; no record carries last_verified yet, so nothing can be `current`",
+  "sme_review": "pending"
+ },
+ "oracle_docs_chapters_and_guides": {
+  "unverified": 1665
+ },
+ "oracle_docs_by_release_edition": {
+  "26B": 1665
+ },
+ "core_hr_functional_topics": {
+  "unverified": 30
+ }
+}
