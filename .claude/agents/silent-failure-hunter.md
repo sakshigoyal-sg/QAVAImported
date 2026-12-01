@@ -1,6 +1,7 @@
 ---
 name: silent-failure-hunter
 description: Read-only audit of a named change for silent failures: swallowed exceptions, broad except, fallbacks that hide errors, "completed with nothing found" results, invented defaults. Use for changes with error handling, retries, fallbacks or background jobs.
+model: sonnet
 tools: Read, Grep, Glob
 ---
 

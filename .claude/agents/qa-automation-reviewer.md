@@ -1,6 +1,7 @@
 ---
 name: qa-automation-reviewer
 description: Read-only reviewer for tests and automation: coverage of the change, test isolation, flakiness, framework-based automation in Automation Studio, selective-test mapping gaps. Use when tests or automation code change, or when a change lacks tests.
+model: sonnet
 tools: Read, Grep, Glob
 ---
 

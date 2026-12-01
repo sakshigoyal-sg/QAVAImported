@@ -1,6 +1,7 @@
 ---
 name: code-reviewer
 description: Read-only reviewer for a named diff against CLAUDE.md and project rules: bugs, rule violations, missing error handling, missing tests. Use before commit or PR on non-trivial changes; give it the files or diff scope.
+model: sonnet
 tools: Read, Grep, Glob
 ---
 

@@ -320,6 +320,55 @@ def _extract_chapter_text(html: str, url: str) -> Optional[dict]:
         return None
 
 
+
+# ── Idempotent identity (ADR-096 follow-up, 2026-12-01) ───────────────────────
+# Before this, every run minted uuid4() ids, so five runs left five copies of each chapter. Identity is now
+# (release, canonical URL); a re-run skips unchanged content, updates changed content in place (version-aware) and never adds a copy.
+
+def canonical_url(url: str) -> str:
+    """Stable source identifier: https, lower-case host, no fragment/query, no trailing slash."""
+    from urllib.parse import urlsplit
+    u = urlsplit((url or "").strip())
+    return f"https://{u.netloc.lower()}{u.path.rstrip('/')}" if u.netloc else (url or "").strip()
+
+
+def release_from_url(url: str, default: str = "26B") -> str:
+    """Release edition as published in the URL path (e.g. /26b/ -> 26B); the old constant only if the URL has none."""
+    m = re.search(r"/(\d{2}[a-z])/", url or "")
+    return m.group(1).upper() if m else default
+
+
+def content_hash(text: str) -> str:
+    import hashlib
+    return hashlib.sha256(re.sub(r"\s+", " ", text or "").strip().encode("utf-8")).hexdigest()
+
+
+def stable_kb_id(release: str, url: str) -> str:
+    return str(uuid.uuid5(uuid.NAMESPACE_URL, f"{release}|{canonical_url(url)}"))
+
+
+_INDEX_CACHE: dict = {}
+
+
+def _existing_index(target_dir: Path) -> dict:
+    """canonical_url|release -> list of (path, content_hash). Built once per directory per process; read-only scan."""
+    key = str(target_dir)
+    if key not in _INDEX_CACHE:
+        idx: dict = {}
+        for f in target_dir.glob("kb_*.json") if target_dir.exists() else []:
+            try:
+                d = json.loads(f.read_text(encoding="utf-8"))
+            except Exception:
+                continue
+            url = d.get("chapter_url") or (d.get("meta") or {}).get("chapter_url")
+            if d.get("entry_type") != "oracle_docs_chapter" or not url:
+                continue
+            h = (d.get("meta") or {}).get("content_hash") or content_hash(d.get("content", ""))
+            idx.setdefault(f"{release_from_url(url, d.get('oracle_version', '26B'))}|{canonical_url(url)}", []).append((f, h))
+        _INDEX_CACHE[key] = idx
+    return _INDEX_CACHE[key]
+
+
 # ── KB persistence helper ─────────────────────────────────────────────────────
 
 def _write_kb_json(entry: dict, subdir: str = "oracle_docs") -> None:
@@ -341,7 +390,7 @@ def _save_guide_kb_entry(guide_code: str, guide_title: str, pillar: str,
                           sample_headers: List[str], guide_url: str) -> None:
     """Write a summary KB entry for the ingested guide."""
     now = datetime.now(timezone.utc)
-    kb_id = str(uuid.uuid4())
+    kb_id = stable_kb_id(release_from_url(guide_url), guide_url)   # one guide summary per release+URL, overwritten in place
     topics = "; ".join(sample_headers[:8]) if sample_headers else "N/A"
     entry = {
         "kb_id": kb_id,
@@ -385,21 +434,22 @@ def _save_chapter_kb_entry(guide_code: str, guide_title: str, pillar: str,
     Written even when embeddings are unavailable — powers KB text search.
     """
     now = datetime.now(timezone.utc)
-    kb_id = str(uuid.uuid4())
+    release = release_from_url(chapter["url"])
+    kb_id = stable_kb_id(release, chapter["url"])
     body_excerpt = chapter["text"][:3000]
     entry = {
         "kb_id": kb_id,
         "entry_type": "oracle_docs_chapter",
         "created_at": now.isoformat(),
         "source": "oracle_product_docs_ingester",
-        "oracle_version": "26B",
+        "oracle_version": release,
         "confidence": 0.90,
         "verified_by_human": False,
         "expires_at": (now + timedelta(days=_KB_TTL_DAYS)).isoformat(),
         "usage_count": 0,
         "meta": {
             "module": product,
-            "oracle_release": "26B",
+            "oracle_release": release,
             "pillar": pillar,
             "guide_code": guide_code,
             "guide_title": guide_title,
@@ -422,8 +472,24 @@ def _save_chapter_kb_entry(guide_code: str, guide_title: str, pillar: str,
         "product": product,
         "pillar": pillar,
     }
+    entry["meta"]["content_hash"] = content_hash(entry["content"])
+    entry["meta"]["canonical_url"] = canonical_url(chapter["url"])
+    entry["sme_review"] = "pending"
+    target = _KB_ROOT / "oracle_docs"
+    found = _existing_index(target).get(f"{release}|{canonical_url(chapter['url'])}", [])
+    if any(h == entry["meta"]["content_hash"] for _, h in found):
+        logger.debug("Chapter unchanged, skipped: %s", chapter["url"])
+        return "unchanged"
+    if found:   # same source, new content: version-aware update in place, previous hash kept as provenance
+        entry["meta"]["supersedes_hash"] = found[0][1]
+        entry["kb_id"] = kb_id = json.loads(found[0][0].read_text(encoding="utf-8")).get("kb_id", kb_id)
+        found[0][0].write_text(json.dumps(entry, indent=2, default=str), encoding="utf-8")
+        _existing_index(target)[f"{release}|{canonical_url(chapter['url'])}"] = [(found[0][0], entry["meta"]["content_hash"])]
+        return "updated"
     _write_kb_json(entry, subdir="oracle_docs")
-    logger.debug("Chapter KB entry written: %s — %s", guide_code, chapter["title"][:60])
+    _existing_index(target)[f"{release}|{canonical_url(chapter['url'])}"] = [(
+        target / f"kb_{kb_id[:8]}_{entry['meta']['module'].replace(' ', '_')[:20]}_{release}.json", entry["meta"]["content_hash"])]
+    return "created"
 
 
 # ── Main ingestion logic ──────────────────────────────────────────────────────

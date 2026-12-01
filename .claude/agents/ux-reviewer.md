@@ -1,6 +1,7 @@
 ---
 name: ux-reviewer
 description: Read-only reviewer for enterprise UI/UX of portal changes: task-oriented navigation, one name per concept, accessibility (keyboard, focus, contrast, ARIA), empty and error states, dense-data usability. Use for new or changed pages, navigation or copy.
+model: sonnet
 tools: Read, Grep, Glob
 ---
 
