@@ -43,8 +43,12 @@ LOCK = OUT / ".lock"
 EVENTS = OUT.parent.parent / "evidence" / "bridge-events"
 CODEX_SESSIONS = Path.home() / ".codex" / "sessions"
 CODEX_MODELS = Path.home() / ".codex" / "models_cache.json"
-DEFAULT_CODEX_MODEL = "gpt-6.2-astra"     # what config.toml selected so far; model cost ranking is NOT documented, so only effort varies by tier
-TIERS = {"discover": "low", "standard": "medium", "deep": "high", "max": "xhigh"}
+# Tier -> (Codex model, reasoning effort). All ids are in the local catalog (~/.codex/models_cache.json, checked 2026-12-01). Cost per model is NOT
+# documented there, so the choice follows the catalog descriptions: luna = "fast and affordable, easier tasks", sol = "go-to model for coding",
+# astra = "most capable, complex work". The two Astra runs (191k tokens, no validated fix) are why Astra is now opt-in. A larger task is not a reason to escalate.
+TIER_MODELS = {"discover": ("gpt-6-luna", "low"), "standard": ("gpt-6.2-sol", "medium"), "deep": ("gpt-6.2-sol", "high"), "max": ("gpt-6.2-astra", "high")}
+TIERS = {k: v[1] for k, v in TIER_MODELS.items()}
+DEFAULT_CODEX_MODEL = TIER_MODELS["standard"][0]
 NEEDS_JUSTIFY = {"deep", "max"}
 CLAUDE_MODELS = {"discover": "haiku", "standard": "sonnet", "deep": "sonnet", "max": "opus"}   # aliases accepted by `claude --model`
 MAX_PER_DAY = 12          # invocation limit per tool per day (timeouts are not spend limits)
@@ -105,7 +109,7 @@ def main() -> int:
     if a.tier in NEEDS_JUSTIFY and not (a.justify and len(a.justify) >= 15):
         return refuse(f"tier {a.tier} needs --justify (why a cheaper tier is not enough)")
     effort = TIERS[a.tier]
-    model = a.model or (DEFAULT_CODEX_MODEL if a.tool == "codex" else CLAUDE_MODELS[a.tier])
+    model = a.model or (TIER_MODELS[a.tier][0] if a.tool == "codex" else CLAUDE_MODELS[a.tier])
     if a.tool == "codex":
         err = _check_codex_model(model, effort)
         if err:
