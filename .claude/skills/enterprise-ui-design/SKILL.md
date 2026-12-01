@@ -17,8 +17,8 @@ Rank by importance, few metrics, one colour per dataset; exploration views keep 
 - Status: never colour alone (colour plus symbol or label), 3:1 contrast, highest severity wins when consolidated, skip indicators when no action follows. https://carbondesignsystem.com/patterns/status-indicator-pattern/
 
 ## Accessibility
-- WAI-ARIA: no ARIA is better than bad ARIA; a role promises its keyboard behaviour. Grid pattern only for interactive cells (one tab stop, arrows/Home/End, Enter/F2 edit, Esc back, `aria-sort`, `aria-rowcount` for virtualised); plain table for static data. https://www.w3.org/WAI/ARIA/apg/
-- WCAG 2.2 AA: target size 24x24 CSS px (2.5.8); focused control not hidden by sticky headers, use `scroll-padding` (2.4.11); authentication allows paste and password managers (3.3.8). https://www.w3.org/WAI/WCAG22/Understanding/
+- WAI-ARIA (UNVERIFIED against the cited landing page, which does not state these; verify on the APG "Read Me First" and the grid/data-grid pattern pages before relying on them): no ARIA is better than bad ARIA; a role promises its keyboard behaviour. Grid pattern only for interactive cells (one tab stop, arrows/Home/End, Enter/F2 edit, Esc back, `aria-sort`, `aria-rowcount` for virtualised); plain table for static data. https://www.w3.org/WAI/ARIA/apg/
+- WCAG 2.2 (the cited index page confirms only the criterion numbers and names; sizes and levels must be read on each criterion's own Understanding page, and `scroll-padding` is an implementation tip, not WCAG text): target size 24x24 CSS px (2.5.8); focused control not hidden by sticky headers, use `scroll-padding` (2.4.11); authentication allows paste and password managers (3.3.8). https://www.w3.org/WAI/WCAG22/Understanding/
 - Fluent principles: built for focus (less clutter), inclusive early. https://fluent2.microsoft.design/design-principles
 
 ## QAVA checks
