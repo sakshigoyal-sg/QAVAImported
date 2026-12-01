@@ -24,6 +24,9 @@ if os.environ.get("QAVA_TESTS_USE_REAL_DB", "").lower() != "true":
     import tempfile
     os.environ["POSTGRES_DB"] = os.environ.get("QAVA_TEST_POSTGRES_DB", "portal_test")
     _TEST_SQLITE_DIR = tempfile.mkdtemp(prefix="qava-tests-")
+    # vector_store caches the directory at import, before per-test fixtures run.
+    _TEST_CHROMA_DIR = tempfile.TemporaryDirectory(prefix="chroma-", dir=_TEST_SQLITE_DIR)
+    os.environ["CHROMA_PERSIST_DIR"] = _TEST_CHROMA_DIR.name
 
     def _redirect_real_sqlite():
         import core.database as _core_db
@@ -113,3 +116,24 @@ def _no_real_cost_counter_persistence(request, monkeypatch):
     monkeypatch.setattr(_store, "load_today", lambda utc_day: None)
     monkeypatch.setattr(_store, "save_today", lambda utc_day, cost_usd, tokens: None)
     yield
+
+
+@pytest.fixture(autouse=True)
+def _reset_test_cost_tracker():
+    # Application modules import this singleton by reference. Reset it in
+    # place so they all see the same clean budget and rate window.
+    from core.cost_tracker import cost_tracker
+
+    def reset():
+        with cost_tracker._lock:
+            cost_tracker._day_epoch = cost_tracker._utc_day()
+            cost_tracker._daily_cost_usd = 0.0
+            cost_tracker._daily_tokens = 0
+            cost_tracker._daily_cap_refused = False
+            cost_tracker._request_timestamps.clear()
+
+    reset()
+    try:
+        yield
+    finally:
+        reset()

@@ -763,6 +763,19 @@ def test_semantic_search_pushes_the_project_filter_into_the_vector_query(monkeyp
     assert captured == {}                                  # a caller who sees no project never reaches the store
 
 
+@pytest.mark.skipif(os.environ.get("QAVA_TESTS_USE_REAL_DB", "").lower() == "true",
+                    reason="requires pytest database isolation")
+def test_default_chroma_client_uses_the_session_database_directory():
+    from pathlib import Path
+    from core.copilot import vector_store
+
+    directory = Path(vector_store.CHROMA_DIR).resolve()
+    assert directory.parent == _database.DB_PATH.resolve().parent
+    assert directory.parent != (_database.BASE_DIR / "data").resolve()
+    vector_store._get_chroma()
+    assert (directory / "chroma.sqlite3").is_file()
+
+
 def test_small_tenant_is_not_starved_by_a_global_top_k(tmp_path, monkeypatch):
     """Reproduction on a REAL Chroma collection: 300 vectors across 5 big tenants, the 3 vectors of tenant
     'SMALL' are far from the query. The old code took the global top-40 then filtered -> 0 results."""
@@ -1049,6 +1062,8 @@ async def routes_env(monkeypatch, tmp_path):
     """Full temp database (init_db) + temp KB directories for route tests."""
     monkeypatch.setattr(_database, "DB_PATH", tmp_path / "routes_portal.db")
     monkeypatch.setitem(_settings.settings.database_backend_map, "identity", "sqlite")
+    # User IDs start over in this database, so their request histories must too.
+    monkeypatch.setattr("app._user_request_times", {})
     root = tmp_path / "kb_routes"
     dirs = {}
     for key, attr in (("tg", "SUBDIR_TG"), ("ia", "SUBDIR_IA"), ("va", "SUBDIR_VA"),
