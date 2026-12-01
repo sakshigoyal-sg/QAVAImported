@@ -1,7 +1,9 @@
 """
 Embedding generation for the Oracle Fusion Copilot.
 Primary: local sentence-transformers (all-MiniLM-L6-v2, 384-dim, no API key needed).
-Fallback: OpenAI text-embedding-3-small when OPENAI_API_KEY is set.
+OpenAI text-embedding-3-small only when EMBEDDING_PROVIDER=openai is set explicitly (and OPENAI_API_KEY is present). Having an OpenAI key for chat
+completions is NOT enough: every stored collection is 384-dim local vectors (checked 2026-12-01), and a 1536-dim query against them returns nothing
+(vector_store logs the dimension error and returns no chunks, so Copilot silently answers ungrounded). See ADR-099.
 """
 import logging
 import os
@@ -11,7 +13,8 @@ import time
 logger = logging.getLogger(__name__)
 
 # Use OpenAI if key available, otherwise local model
-_USE_OPENAI       = bool(os.environ.get("OPENAI_API_KEY", "").strip())
+_USE_OPENAI       = (os.environ.get("EMBEDDING_PROVIDER", "").strip().lower() == "openai"
+                     and bool(os.environ.get("OPENAI_API_KEY", "").strip()))
 LOCAL_MODEL_NAME  = os.environ.get("LOCAL_EMBEDDING_MODEL", "all-MiniLM-L6-v2")
 OPENAI_MODEL      = os.environ.get("EMBEDDING_MODEL", "text-embedding-3-small")
 EMBEDDING_DIM     = 1536 if _USE_OPENAI else 384
