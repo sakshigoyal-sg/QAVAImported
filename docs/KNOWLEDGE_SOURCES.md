@@ -140,3 +140,16 @@ A GitHub sample or a client upload never overrides official Oracle documentation
    release-mismatch guard).
 2. Log the addition in `docs/DECISIONS.md` before merging.
 3. Add the row to this file in the same change.
+
+### Update 2026-12-01 (ADR-096): restriction confirmed, expansion paused
+Oracle's Legal Notices page (`https://docs.oracle.com/en/dcommon/html/cpyr.htm`) states that, except as expressly permitted by a licence agreement or allowed by law, documentation may not be copied, reproduced, distributed or published. Consequence: no new ingestion of docs.oracle.com text, no remote push or external distribution of `knowledge_base/oracle_docs/` or verbatim excerpts, until permission is confirmed. Existing content stays in place (no deletion, no history rewrite). Oracle GitHub assets under UPL-1.0 are a separate, permissive category (see the skill acquisition register).
+
+### Duplicate analysis of `knowledge_base/oracle_docs/` (read-only, 2026-12-01)
+`scripts/analyze_kb_duplicates.py` -> `data/oracle_knowledge/kb_duplicate_analysis.json` and a dry-run `kb_dedup_manifest.json` (nothing deleted or moved). Corrects the earlier "4,967 duplicates" (that counted 406 guide summaries).
+- 6,118 entries = 5,712 chapter entries + 406 guide summaries; 1,151 unique chapter URLs; 81 guides; all release 26B.
+- Chapter duplicates: **4,561** = 4,467 exact (identical apart from id and timestamps), 12 overlapping (Jaccard >= 0.8), 82 same URL with different content (review: possible drift; needs a diff). 0 identical-across-releases (only 26B exists), 0 module-specific variants found.
+- Guide summaries: 80 guides have 5 identical copies, 1 has 6 (2 distinct contents).
+- Cause (proven from git and created_at): `oracle_product_docs_ingester` is not idempotent; it regenerated the same ~1,217 entries with new ids on five runs (2026-06-30, 08-02, 10-11, 11-22, 11-29) and each was committed. Commit `b332b082` added the fifth copy. The earlier "no duplicates" statement was a within-batch check and was wrong for the corpus.
+- Impact: 8.8 MB of 11.2 MB chapter characters (79%) are exact duplicates (storage and repo size). Retrieval: ChromaDB `global_oracle_knowledge` holds 7,212 embeddings, of which 1,859 come from these entries; 233 document texts occur more than once (488 extra embeddings), so the retrieval and prompt-token effect is bounded to those, not 4,561. A representative retrieval and accuracy comparison was not run (needs the embedding model and a benchmark); not measured.
+- Proposed reversible approach (not executed): (1) make the ingester idempotent (key on chapter_url + content hash); (2) apply the manifest by moving the 4,467 exact duplicates to `knowledge_base/_quarantine/<date>/` (not deleting), keeping the earliest entry; (3) re-point or re-embed only the 488 duplicated embeddings; (4) compare top-5 retrieval for a fixed query set before/after; (5) restore by moving files back. The 94 non-exact rows stay for review. Requires owner approval; deduplication is moot for distribution while ADR-096 holds.
+
