@@ -179,28 +179,42 @@ class TestContentUpdateAndFreeze:
 
 
 class TestLifecycleTransitions:
-    async def test_full_happy_path_via_routes(self, admin_ctx):
+    async def test_full_happy_path_via_routes(self, admin_ctx, monkeypatch):
+        monkeypatch.delenv("STUDIO_ALLOW_SELF_APPROVAL", raising=False)
+        reviewer = await create_user_with_role(
+            f"reviewer-{uuid.uuid4().hex[:8]}@example.com", "reviewer",
+            "not-a-real-hash", role="project_admin",
+        )
+        reviewer_token = create_access_token(reviewer["id"], reviewer["email"])
+        project_id = admin_ctx["project_id"]
         async with _client() as client:
             created = await _create_flow(client, admin_ctx)
-            version_id = created["version"]["id"]
+            version_url = f"/api/copilot/projects/{project_id}/flow-versions/{created['version']['id']}"
+            author_headers = _auth(admin_ctx["token"])
+            reviewer_headers = _auth(reviewer_token)
 
-            resp = await client.post(
-                f"/api/copilot/projects/{admin_ctx['project_id']}/flow-versions/{version_id}/submit",
-                headers=_auth(admin_ctx["token"]),
-            )
-            assert resp.status_code == 200 and resp.json()["status"] == "IN_REVIEW"
+            resp = await client.post(f"{version_url}/submit", headers=author_headers)
+            assert resp.status_code == 200 and resp.json()["status"] == "IN_REVIEW", resp.text
 
-            resp = await client.post(
-                f"/api/copilot/projects/{admin_ctx['project_id']}/flow-versions/{version_id}/approve",
-                headers=_auth(admin_ctx["token"]),
-            )
-            assert resp.status_code == 200 and resp.json()["status"] == "APPROVED"
+            resp = await client.post(f"{version_url}/approve", headers=author_headers)
+            assert resp.status_code == 409 and "Someone else must approve" in resp.json()["detail"]
+            resp = await client.post(f"{version_url}/approve", headers=reviewer_headers)
+            assert resp.status_code == 404
 
-            resp = await client.post(
-                f"/api/copilot/projects/{admin_ctx['project_id']}/flow-versions/{version_id}/activate",
-                headers=_auth(admin_ctx["token"]),
-            )
-            assert resp.status_code == 200 and resp.json()["status"] == "ACTIVE"
+            await _database.add_project_member(project_id, reviewer["id"], role="viewer")
+            resp = await client.post(f"{version_url}/approve", headers=reviewer_headers)
+            assert resp.status_code == 404
+
+            await _database.add_project_member(project_id, reviewer["id"], role="project_admin", expires_at=1)
+            resp = await client.post(f"{version_url}/approve", headers=reviewer_headers)
+            assert resp.status_code == 404
+
+            await _database.add_project_member(project_id, reviewer["id"], role="project_admin")
+            resp = await client.post(f"{version_url}/approve", headers=reviewer_headers)
+            assert resp.status_code == 200 and resp.json()["status"] == "APPROVED", resp.text
+
+            resp = await client.post(f"{version_url}/activate", headers=author_headers)
+            assert resp.status_code == 200 and resp.json()["status"] == "ACTIVE", resp.text
 
     async def test_analyst_can_submit_but_not_approve(self, analyst_ctx):
         async with _client() as client:

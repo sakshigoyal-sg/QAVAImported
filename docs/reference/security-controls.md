@@ -140,6 +140,8 @@ Rules to keep when touching auth, routes or the SPA. Tests: `tests/test_security
   review. Tracked via a new `updated_by` column on both tables. Explicitly pinned unapproved
   component versions, and the config plan/execution approver being the same person, remain open
   (accepted: the requester already differs from the approver there).
+- **Earlier flow approval** requires account approval permission and project ownership or an active,
+  explicitly granted project-admin membership. The version author remains barred by default.
 - **Cost/rate gate** — `cost_and_rate_gate` middleware covers every POST in `_LLM_ROUTE_PATTERNS`
   (global `RATE_LIMIT_RPM`/`MAX_DAILY_COST_USD` + per-user `RATE_LIMIT_RPM_PER_USER`, default 20).
   Add new LLM-backed routes to that list.

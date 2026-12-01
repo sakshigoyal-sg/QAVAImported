@@ -9050,8 +9050,9 @@ async def copilot_approve_automation_flow_version(
     version_id: int,
     current_user: dict = Depends(require_permission(Permission.APPROVE_AUTOMATION)),
 ):
-    project = await _db.get_project(project_id, current_user["id"])
-    if not project:
+    reviewer_id = current_user["id"]
+    project = await _db.get_project(project_id, reviewer_id)
+    if not project and await _db.get_project_member_role(project_id, reviewer_id) != "project_admin":
         raise HTTPException(404, "Project not found")
     import core.automation_flow_engine as flow_engine
     # VAPT-023: the author of a flow version cannot approve it.
