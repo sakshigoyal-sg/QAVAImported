@@ -4989,14 +4989,16 @@ async def kb_upload(
     # ── PDF / DOCX / TXT: parse as business process context ───────────────
     if ext in (".pdf", ".docx", ".doc", ".txt") or entry_type == "business_process":
         try:
-            import tempfile, os as _os
-            suffix = ext if ext else ".pdf"
-            with tempfile.NamedTemporaryFile(delete=False, suffix=suffix) as tmp:
-                tmp.write(contents)
-                tmp_path = tmp.name
-            parsed = await asyncio.to_thread(parse_document, tmp_path, "AUTO")
-            _os.unlink(tmp_path)
-            process_text = parsed.raw_text
+            if ext == ".txt":
+                process_text = contents.decode("utf-8-sig")
+            else:
+                import tempfile
+
+                with tempfile.TemporaryDirectory() as directory:
+                    path = Path(directory) / f"upload{ext or '.pdf'}"
+                    path.write_bytes(contents)
+                    parsed = await asyncio.to_thread(parse_document, str(path), "AUTO")
+                    process_text = parsed.raw_text
         except Exception as _err:
             raise _server_error(422, 'Could not parse the document.') from _err
 

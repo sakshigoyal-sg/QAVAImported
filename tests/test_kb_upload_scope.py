@@ -155,3 +155,20 @@ async def test_draft_upload_still_needs_the_create_permission():
     viewer = await _user("viewer")
     resp = await _upload(viewer, {"as_draft": "true"})
     assert resp.status_code == 403
+
+
+async def test_portal_client_uploads_json_and_text_as_quarantined_drafts():
+    from agent.portal_client import PortalClient
+
+    admin = await _user("super_admin")
+    portal = PortalClient("http://test", admin["email"], "")
+    portal._token = admin["token"]
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=_app.app)) as client:
+        portal._client = client
+        imported = await portal.upload_kb_json("test_generation", {"meta": {}, "test_cases": []})
+        uploaded = await portal.upload_kb_text("Draft process", "Review the invoice before posting.", module="Payables")
+
+    assert imported["provenance_status"] == "quarantined"
+    entry = next(e for e in _training_entries() if e["kb_id"] == uploaded["kb_id"])
+    assert entry["provenance_status"] == "quarantined"
+    assert not entry.get("project_id")

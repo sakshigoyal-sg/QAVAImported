@@ -135,7 +135,7 @@ class PortalClient:
                 "application/json",
             )
         }
-        data = {"type": entry_type, "as_draft": "true"}   # CR-53: agent writes wait for human approval
+        data = {"entry_type": entry_type, "as_draft": "true"}   # CR-53: agent writes wait for human approval
         if module:
             data["module"] = module
         resp = await self._client.post(
@@ -166,7 +166,7 @@ class PortalClient:
                 "text/plain",
             )
         }
-        data = {"type": "business_process", "as_draft": "true"}   # CR-53
+        data = {"entry_type": "business_process", "as_draft": "true"}   # CR-53
         if module:
             data["module"] = module
         resp = await self._client.post(
