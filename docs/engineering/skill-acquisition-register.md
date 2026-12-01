@@ -50,3 +50,7 @@ Pinned commits, licences and modifications: `.claude/THIRD_PARTY_NOTICES.md`; li
 | oracle/fusion-ai-studio | d80de9655e6d9c11d0267982ef305b5cb6ab9677 (release-26D, default and current) | UPL-1.0 (LICENSE.txt) | **Reference:** ATLAS authoring prompts and sample apps feed `oracle-agentic-research`; 4 MB `aistudio.js` and the extension zip unread; no execution or integration |
 | oracle/Fusion-Setup-Configuration-Registry | upstream cab75890 vs local pin 2801695 | UPL-1.0 | **Compared, not upgraded:** see `fscr-config-execution` skill |
 | oracle/skills | n/a | n/a | **Skip:** Fusion folder is a placeholder |
+
+## Update 2026-12-01 (fusion-ai-skills, files read at the pinned commit, nothing executed)
+- Drift skills (schema, data, remediation): **adapted as method only** into `.claude/skills/config-workbook/drift-severity-method.md`; scripts verified offline (stdlib only, no network/subprocess), not ported; `Bash(python:*)`/`Bash(sh:*)` grants and the test-pack `rm -rf` runner rejected.
+- fusion-integration-design-assistant: reference-only (authored reference cards, UPL-1.0).
