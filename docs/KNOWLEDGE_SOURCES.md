@@ -115,6 +115,14 @@ Authorised as Tier 1 (official Oracle documentation), **not yet verified or inge
 | AI Agent Studio, Fusion Agentic Applications | `docs.oracle.com/en/cloud/saas/fusion-ai/` | Unverified (26D guide URL from research, access 403) |
 | Oracle-authored GitHub (Tier 2 additions) | `oracle-samples/fusion-ai-skills` (UPL-1.0), `oracle/fusion-ai-studio` branch `release-26D` (UPL-1.0), `oracle/Fusion-Setup-Configuration-Registry` | Inspected 2026-12-01, text read only; adoption recorded in the skill acquisition register |
 
+## Licensing status of stored Oracle documentation (reviewed 2026-12-01) — UNRESOLVED
+
+- Fact: the guides on `docs.oracle.com` carry "Copyright (c) 2011, 2026, Oracle and/or its affiliates" (read on the `faigh` index page) and link a "Terms of Use and Privacy" page. The Oracle legal pages (`oracle.com/legal/terms/`, `/copyright/`) returned **HTTP 403** to automated access and were **not read**; access was not bypassed. Whether storing or redistributing documentation excerpts is permitted is therefore **unverified**.
+- What is stored: `knowledge_base/oracle_docs/` (about 6,100 tracked entries, a few KB each, excerpt-sized text with `chapter_url`/`guide_code` provenance, committed in `b332b082` and earlier) and chapter excerpts in `data/oracle_knowledge/*.json` (600 characters per chapter). It is in a private repository used internally; internal use is not the same as redistribution, and neither has been confirmed against Oracle's terms.
+- Required before any push or external distribution: someone with authority reads the Oracle Terms of Use in a browser and records the conclusion here (owner or Legal; not decided by tooling).
+- Compliant options if restrictions apply, none applied yet: (a) keep full text out of git and store only `chapter_url`, title, hash and our own derived summaries; (b) hold the corpus in approved private storage fetched by the ingestion pipeline on demand; (c) limit stored excerpts further and keep attribution; (d) obtain Oracle's written permission. Do not delete files or rewrite history on this basis alone.
+- Oracle-authored GitHub repositories carry UPL-1.0 (verified from their LICENSE files): their licence is permissive, unlike the documentation portal.
+
 ## Source priority when two sources disagree
 
 1. Oracle SaaS documentation (Tier 1)
