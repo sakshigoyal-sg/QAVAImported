@@ -350,6 +350,41 @@ def stable_kb_id(release: str, url: str) -> str:
 _INDEX_CACHE: dict = {}
 
 
+def _atomic_write(path: Path, text: str) -> None:
+    """Write then rename, so an interrupted run never leaves a truncated KB file (the next run simply continues)."""
+    tmp = path.with_name(path.name + ".tmp")
+    tmp.write_text(text, encoding="utf-8")
+    tmp.replace(path)
+
+
+def _history_dir(kb_id: str) -> Path:
+    return _KB_ROOT / "_history" / "oracle_docs" / kb_id
+
+
+def _archive_version(path: Path) -> None:
+    """Keep the full previous record (not just its hash) before an in-place update. Lives outside oracle_docs: no loader reads it."""
+    old = json.loads(path.read_text(encoding="utf-8"))
+    h = (old.get("meta") or {}).get("content_hash") or content_hash(old.get("content", ""))
+    d = _history_dir(old.get("kb_id", path.stem))
+    d.mkdir(parents=True, exist_ok=True)
+    _atomic_write(d / f"{h}.json", json.dumps(old, indent=2, default=str))
+
+
+def restore_version(kb_id: str, hash_: str) -> bool:
+    """Roll a chapter back to an archived version (the current one is archived first, so a rollback is itself reversible)."""
+    src = _history_dir(kb_id) / f"{hash_}.json"
+    if not src.exists():
+        return False
+    for f in (_KB_ROOT / "oracle_docs").glob("kb_*.json"):
+        d = json.loads(f.read_text(encoding="utf-8"))
+        if d.get("kb_id") == kb_id:
+            _archive_version(f)
+            _atomic_write(f, src.read_text(encoding="utf-8"))
+            _INDEX_CACHE.clear()
+            return True
+    return False
+
+
 def _existing_index(target_dir: Path) -> dict:
     """canonical_url|release -> list of (path, content_hash). Built once per directory per process; read-only scan."""
     key = str(target_dir)
@@ -371,7 +406,7 @@ def _existing_index(target_dir: Path) -> dict:
 
 # ── KB persistence helper ─────────────────────────────────────────────────────
 
-def _write_kb_json(entry: dict, subdir: str = "oracle_docs") -> None:
+def _write_kb_json(entry: dict, subdir: str = "oracle_docs") -> bool:
     """Write a KB entry JSON file to knowledge_base/{subdir}/."""
     try:
         kb_id = entry["kb_id"]
@@ -380,9 +415,11 @@ def _write_kb_json(entry: dict, subdir: str = "oracle_docs") -> None:
         target_dir = _KB_ROOT / subdir
         target_dir.mkdir(parents=True, exist_ok=True)
         fname = target_dir / f"kb_{kb_id[:8]}_{module}_{release}.json"
-        fname.write_text(json.dumps(entry, indent=2, default=str), encoding="utf-8")
+        _atomic_write(fname, json.dumps(entry, indent=2, default=str))
+        return True
     except Exception as e:
-        logger.debug("KB JSON write failed: %s", e)
+        logger.warning("KB JSON write failed: %s", e)
+        return False
 
 
 def _save_guide_kb_entry(guide_code: str, guide_title: str, pillar: str,
@@ -481,12 +518,16 @@ def _save_chapter_kb_entry(guide_code: str, guide_title: str, pillar: str,
         logger.debug("Chapter unchanged, skipped: %s", chapter["url"])
         return "unchanged"
     if found:   # same source, new content: version-aware update in place, previous hash kept as provenance
+        prev = json.loads(found[0][0].read_text(encoding="utf-8"))
         entry["meta"]["supersedes_hash"] = found[0][1]
-        entry["kb_id"] = kb_id = json.loads(found[0][0].read_text(encoding="utf-8")).get("kb_id", kb_id)
-        found[0][0].write_text(json.dumps(entry, indent=2, default=str), encoding="utf-8")
+        entry["meta"]["version"] = int((prev.get("meta") or {}).get("version", 1)) + 1
+        entry["kb_id"] = kb_id = prev.get("kb_id", kb_id)
+        _archive_version(found[0][0])
+        _atomic_write(found[0][0], json.dumps(entry, indent=2, default=str))
         _existing_index(target)[f"{release}|{canonical_url(chapter['url'])}"] = [(found[0][0], entry["meta"]["content_hash"])]
         return "updated"
-    _write_kb_json(entry, subdir="oracle_docs")
+    if not _write_kb_json(entry, subdir="oracle_docs"):
+        return "failed"          # not recorded in the index, so the next attempt retries
     _existing_index(target)[f"{release}|{canonical_url(chapter['url'])}"] = [(
         target / f"kb_{kb_id[:8]}_{entry['meta']['module'].replace(' ', '_')[:20]}_{release}.json", entry["meta"]["content_hash"])]
     return "created"

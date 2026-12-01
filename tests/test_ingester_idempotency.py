@@ -56,3 +56,44 @@ def test_legacy_copies_are_not_added_to(tmp_path, monkeypatch):
     ing._INDEX_CACHE.clear()
     assert ing._save_chapter_kb_entry("g", "G", "P", "M", CH) == "unchanged"
     assert len(_files(tmp_path)) == 1
+
+
+def test_update_archives_full_previous_version_and_can_roll_back(tmp_path, monkeypatch):
+    _setup(tmp_path, monkeypatch)
+    ing._save_chapter_kb_entry("g", "G", "P", "M", CH)
+    v1 = json.loads(_files(tmp_path)[0].read_text())
+    ing._save_chapter_kb_entry("g", "G", "P", "M", {**CH, "text": "second " * 30})
+    ing._save_chapter_kb_entry("g", "G", "P", "M", {**CH, "text": "third " * 30})
+    cur = json.loads(_files(tmp_path)[0].read_text())
+    assert cur["meta"]["version"] == 3
+    hist = tmp_path / "_history" / "oracle_docs" / v1["kb_id"]
+    assert len(list(hist.glob("*.json"))) == 2                      # v1 and v2 recoverable, with content
+    assert json.loads((hist / f"{v1['meta']['content_hash']}.json").read_text())["content"] == v1["content"]
+    assert ing.restore_version(v1["kb_id"], v1["meta"]["content_hash"])
+    assert json.loads(_files(tmp_path)[0].read_text())["content"] == v1["content"]
+    assert len(list(hist.glob("*.json"))) == 3                      # the replaced v3 is archived too
+    assert len(_files(tmp_path)) == 1
+
+
+def test_release_specific_identity(tmp_path, monkeypatch):
+    """Same chapter path under a different release edition is a different record, not an update."""
+    _setup(tmp_path, monkeypatch)
+    ing._save_chapter_kb_entry("g", "G", "P", "M", CH)
+    other = {**CH, "url": CH["url"].replace("/26d/", "/26e/")}
+    assert ing._save_chapter_kb_entry("g", "G", "P", "M", other) == "created"
+    assert len(_files(tmp_path)) == 2
+    assert ing.stable_kb_id("26D", CH["url"]) != ing.stable_kb_id("26E", other["url"])
+
+
+def test_interrupted_write_leaves_no_truncated_file_and_rerun_completes(tmp_path, monkeypatch):
+    _setup(tmp_path, monkeypatch)
+    real = ing.Path.replace
+
+    def boom(self, target):
+        raise OSError("disk full / killed")
+    monkeypatch.setattr(ing.Path, "replace", boom)
+    assert ing._save_chapter_kb_entry("g", "G", "P", "M", CH) == "failed"
+    assert _files(tmp_path) == []                                    # no partial *.json visible to loaders
+    monkeypatch.setattr(ing.Path, "replace", real)                   # same process: the failed write must not be remembered as present
+    assert ing._save_chapter_kb_entry("g", "G", "P", "M", CH) == "created"
+    assert len(_files(tmp_path)) == 1
