@@ -942,7 +942,7 @@ def _watchdog_dir(tmp_path, fake_python_body):
     (d / "app.py").write_text("")
     (d / ".venv" / "bin" / "activate").write_text('export PATH="$PWD/.venv/bin:$PATH"\n')
     fake = d / ".venv" / "bin" / "python3"
-    fake.write_text("#!/bin/bash\n" + fake_python_body)
+    fake.write_text('#!/bin/bash\nif [ "$1" = "-c" ]; then exit 0; fi\n' + fake_python_body)
     fake.chmod(0o755)
     return d
 

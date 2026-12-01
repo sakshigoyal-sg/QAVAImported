@@ -65,6 +65,7 @@ def _make_one_eligible_one_quarantined(tg_dir, module="Transportation Management
 
 def test_enforcement_off_returns_everything(_isolated_env, monkeypatch):
     monkeypatch.setattr(_settings_module.settings, "enforce_kb_eligibility", False)
+    monkeypatch.setattr(_settings_module.settings, "kb_eligibility_enforced_modules", [])
     _make_one_eligible_one_quarantined(_isolated_env["tg_dir"])
     results = search_test_cases_sync("Create Sales Order", module="Transportation Management")
     names = {r["tc_name"] for r in results}

@@ -23,18 +23,34 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(__file__)))
 if os.environ.get("QAVA_TESTS_USE_REAL_DB", "").lower() != "true":
     import tempfile
     os.environ["POSTGRES_DB"] = os.environ.get("QAVA_TEST_POSTGRES_DB", "portal_test")
-    _TEST_SQLITE_DIR = tempfile.mkdtemp(prefix="qava-tests-")
-    # vector_store caches the directory at import, before per-test fixtures run.
-    _TEST_CHROMA_DIR = tempfile.TemporaryDirectory(prefix="chroma-", dir=_TEST_SQLITE_DIR)
-    os.environ["CHROMA_PERSIST_DIR"] = _TEST_CHROMA_DIR.name
+    from pathlib import Path
 
-    def _redirect_real_sqlite():
-        import core.database as _core_db
-        _core_db.DB_PATH = type(_core_db.DB_PATH)(_TEST_SQLITE_DIR) / "portal.db"
-    try:
-        _redirect_real_sqlite()
-    except Exception:
-        pass
+    _TEST_FILES = tempfile.TemporaryDirectory(prefix="qava-tests-")
+    _TEST_ROOT = Path(_TEST_FILES.name)
+    # vector_store caches the directory at import, before per-test fixtures run.
+    os.environ["CHROMA_PERSIST_DIR"] = str(_TEST_ROOT / "chroma")
+
+    import core.database as _core_db
+
+    _core_db.DB_PATH = _TEST_ROOT / "portal.db"
+
+    from core.settings import settings as _test_settings
+    from core import evidence_service as _test_evidence
+    from core import kb_design_references as _test_design_references
+    from core import knowledge_base as _test_kb
+
+    _test_settings.output_dir = _TEST_ROOT / "outputs"
+    _test_settings.upload_dir = _TEST_ROOT / "uploads"
+    _test_evidence.STORAGE_ROOT = _test_settings.output_dir / "evidence"
+    os.environ["STUDIO_EVIDENCE_ROOT"] = str(_test_settings.output_dir / "studio_evidence")
+
+    # Generated and uploaded KB entries are mutable. Static Oracle reference
+    # paths and committed fixtures remain available at their normal locations.
+    _test_kb.KB_DIR = _TEST_ROOT / "knowledge_base"
+    for _name in ("SUBDIR_TG", "SUBDIR_IA", "SUBDIR_VA", "SUBDIR_TR", "SUBDIR_RQ"):
+        setattr(_test_kb, _name, _test_kb.KB_DIR / getattr(_test_kb, _name).name)
+    _test_design_references.KB_DIR = _test_kb.KB_DIR
+    _test_design_references.SUBDIR_DR = _test_kb.KB_DIR / "design_references"
 
 
 # ── async fixtures requested by *sync* tests ──────────────────────────────────

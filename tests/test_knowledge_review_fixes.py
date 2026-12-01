@@ -776,6 +776,22 @@ def test_default_chroma_client_uses_the_session_database_directory():
     assert (directory / "chroma.sqlite3").is_file()
 
 
+@pytest.mark.skipif(os.environ.get("QAVA_TESTS_USE_REAL_DB", "").lower() == "true",
+                    reason="requires pytest database isolation")
+def test_default_kb_and_output_paths_use_the_test_session():
+    from core import evidence_service, kb_design_references, knowledge_base
+    from core.settings import settings
+
+    root = _database.DB_PATH.parent
+    assert (settings.output_dir, settings.upload_dir) == (root / "outputs", root / "uploads")
+    assert evidence_service.STORAGE_ROOT == settings.output_dir / "evidence"
+    assert os.environ["STUDIO_EVIDENCE_ROOT"] == str(settings.output_dir / "studio_evidence")
+    assert knowledge_base.KB_DIR == root / "knowledge_base"
+    for path in (knowledge_base.SUBDIR_TG, knowledge_base.SUBDIR_IA, knowledge_base.SUBDIR_VA,
+                 knowledge_base.SUBDIR_TR, knowledge_base.SUBDIR_RQ, kb_design_references.SUBDIR_DR):
+        assert path.parent == knowledge_base.KB_DIR
+
+
 def test_small_tenant_is_not_starved_by_a_global_top_k(tmp_path, monkeypatch):
     """Reproduction on a REAL Chroma collection: 300 vectors across 5 big tenants, the 3 vectors of tenant
     'SMALL' are far from the query. The old code took the global top-40 then filtered -> 0 results."""
