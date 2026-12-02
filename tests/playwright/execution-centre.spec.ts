@@ -4,7 +4,7 @@ import { login, openAutomationStudio, pollUntil } from './helpers';
 test.describe('Execution Centre — redesigned run list and step timeline', () => {
   test('run list renders with the dense table, and opening a run shows the step timeline', async ({ page }) => {
     await login(page);
-    await openAutomationStudio(page, 685);
+    await openAutomationStudio(page);
     await page.evaluate(() => stGo('runs'));
     await pollUntil(page, () => {
       const b = document.getElementById('st-body');

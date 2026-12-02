@@ -1,4 +1,4 @@
-import { Page } from '@playwright/test';
+import type { Page } from '@playwright/test';
 
 // Mirrors tests/test_automation_studio_ui.py's approach: log in through the
 // real UI once, since these are dev-only smoke tests exercising the actual
@@ -16,7 +16,15 @@ export async function login(page: Page, email = process.env.QAVA_E2E_EMAIL, pass
   await page.waitForSelector('#page-testgen, .nav-item.active', { timeout: 20_000 });
 }
 
-export async function openAutomationStudio(page: Page, projectId: number) {
+export function studioProjectId(value = process.env.QAVA_E2E_PROJECT_ID): number {
+  const projectId = Number(value || '685');
+  if (!Number.isSafeInteger(projectId) || projectId <= 0) {
+    throw new Error('QAVA_E2E_PROJECT_ID and A11Y_PROJECT must be positive integer project IDs.');
+  }
+  return projectId;
+}
+
+export async function openAutomationStudio(page: Page, projectId = studioProjectId()) {
   await page.evaluate(() => { navigateTo('automation-studio'); stInit(); });
   await page.waitForTimeout(400);
   await page.evaluate((pid) => stSetProject(String(pid)), projectId);

@@ -6,7 +6,7 @@ test.describe('Stage 1 UI transformation — navigation smoke', () => {
     const errors: string[] = [];
     page.on('pageerror', (e) => errors.push(String(e)));
     await login(page);
-    await openAutomationStudio(page, 685);
+    await openAutomationStudio(page);
 
     const areas = ['overview', 'discovery', 'record', 'tests', 'components', 'objects', 'data', 'suites', 'runs', 'reports', 'environments', 'governance'];
     for (const area of areas) {
@@ -21,7 +21,7 @@ test.describe('Stage 1 UI transformation — navigation smoke', () => {
 
   test('environment and dataset forms show client-side validation', async ({ page }) => {
     await login(page);
-    await openAutomationStudio(page, 685);
+    await openAutomationStudio(page);
     await page.evaluate(() => stGo('environments'));
     const hasRegister = await page.locator("#st-body button:has-text('Register environment')").count();
     if (hasRegister) {
@@ -59,7 +59,7 @@ test.describe('Navigation stages B-D', () => {
     const errors: string[] = [];
     page.on('pageerror', (e) => errors.push(String(e)));
     await login(page);
-    await openAutomationStudio(page, 685);
+    await openAutomationStudio(page);
     const areas = ['discovery', 'record', 'tests', 'components', 'objects', 'data', 'suites', 'runs', 'reports', 'environments', 'governance'];
     for (const area of areas) {
       await page.click(`.st-rail a[data-area='${area}']`);
@@ -83,11 +83,11 @@ test.describe('Navigation stages B-D', () => {
 
   test('opening a test from Test Repository pushes /tests/<id>, names its origin, and Back restores the list', async ({ page }) => {
     await login(page);
-    await openAutomationStudio(page, 685);
+    await openAutomationStudio(page);
     await page.click(".st-rail a[data-area='tests']");
     await heading(page, 'Test Repository');
     const row = page.locator('#st-body tr[data-rec]').first();
-    if (!(await row.count())) test.skip(true, 'project 685 has no tests in the Studio');
+    if (!(await row.count())) test.skip(true, 'configured project has no tests in the Studio');
     const id = await row.getAttribute('data-rec');
     await row.click();
     await page.waitForSelector('#st-back', { timeout: 20_000 });

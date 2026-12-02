@@ -34,3 +34,15 @@ It wraps `pytest tests/` and `tests/sample_run.py` using `.venv/bin/python3`
 explicitly — system `python3`/`python` are not guaranteed to be the right
 interpreter. See `docs/ENGINEERING_BASELINE.md` for the baseline and its own
 docstring for what's deliberately not wired in.
+
+### Playwright portal smoke tests
+
+Use a seeded local test server and a disposable test account. The suite in
+`tests/playwright/` reads `BASE_URL` (default `http://localhost:8000`),
+`QAVA_E2E_EMAIL` and `QAVA_E2E_PASSWORD` from the environment. Set
+`QAVA_E2E_PROJECT_ID` to the seeded project ID. The existing demo convention
+uses project 685 when the override is unset. `A11Y_PROJECT` takes precedence
+for the full accessibility sweep. Because some smoke scenarios write to the
+project, use an isolated test store. To inspect collection without logging in,
+run `npm test -- --list` from `tests/playwright/`.
+

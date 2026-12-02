@@ -10,7 +10,7 @@ test.describe('Flow Builder — React Flow canvas', () => {
     const errors: string[] = [];
     page.on('pageerror', (e) => errors.push(String(e)));
     await login(page);
-    await openAutomationStudio(page, 685);
+    await openAutomationStudio(page);
 
     await page.evaluate(() => stGo('tests'));
     await page.click("#st-body button:has-text('New test')");

@@ -2,7 +2,7 @@ import { test, Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import * as fs from 'fs';
 import * as path from 'path';
-import { login, openAutomationStudio, pollUntil } from './helpers';
+import { login, openAutomationStudio, pollUntil, studioProjectId } from './helpers';
 
 // Full accessibility sweep (Workstream C, VPAT). Not an assertion gate: it
 // records every axe violation per screen into docs/accessibility/evidence/ so
@@ -14,7 +14,7 @@ import { login, openAutomationStudio, pollUntil } from './helpers';
 // documented in the repo — see docs/accessibility/vpat-assessment.md).
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 const OUT = path.resolve(__dirname, '../../docs/accessibility/evidence');
-const PROJECT = Number(process.env.A11Y_PROJECT || 685);
+const PROJECT = studioProjectId(process.env.A11Y_PROJECT || undefined);
 
 type Contrast = { fg: string; bg: string; ratio: number; size: string; weight: string; target: string; html: string };
 type Row = { screen: string; violations: { id: string; impact: string | null; tags: string[]; help: string; nodes: number; targets: string[] }[]; contrast?: Contrast[]; error?: string };

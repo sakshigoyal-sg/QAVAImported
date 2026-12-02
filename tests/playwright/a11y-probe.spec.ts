@@ -64,7 +64,7 @@ test.describe('Keyboard / a11y-tree probe', () => {
     const paletteReturn = await page.evaluate(() => document.activeElement?.id);
     out['dialog:command-palette'] = { focusOnOpen: paletteFocus, focusAfterEscape: paletteReturn };
 
-    await openAutomationStudio(page, 685);
+    await openAutomationStudio(page);
     for (const a of ['overview', 'tests', 'runs', 'environments', 'governance']) {
       await page.evaluate((x) => (window as any).stGo(x), a);
       await page.waitForTimeout(1500);

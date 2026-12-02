@@ -92,7 +92,7 @@ test.describe('Shared breadcrumb (navigation Stage A)', () => {
     // studio.css hides the crumb's root link below 1600px wide (unchanged behaviour).
     await page.setViewportSize({ width: 1700, height: 900 });
     await login(page);
-    await openAutomationStudio(page, 685);
+    await openAutomationStudio(page);
     const crumb = () => page.evaluate(() => {
       const nav = document.getElementById('st-crumbs')!;
       return {
