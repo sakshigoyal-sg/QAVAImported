@@ -187,8 +187,8 @@ def run_execution(run_id: str, executable_test: ExecutableTest, adapter: Automat
     finally:
         try:
             adapter.cleanup()
-        except Exception:
-            pass  # cleanup must never mask the real outcome computed above
+        except Exception as exc:
+            logger.warning("Execution adapter cleanup failed for run %s (%s)", run_id, type(exc).__name__)
 
     return {
         "run_id": run_id,

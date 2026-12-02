@@ -243,19 +243,47 @@ async def test_agent_cannot_report_a_pass_it_did_not_earn_and_lost_lease_is_bloc
 def test_agent_package_runs_without_the_qava_server_code(tmp_path):
     """The Docker image ships only these files; prove they import on their own
     (no core.database, FastAPI, app.py or customer data needed)."""
-    files = ["__init__.py", "agent_cli.py", "engine.py", "playwright_driver.py", "model.py", "adapters.py",
-             "locators.py", "redaction.py", "api_step.py"]
-    dst = tmp_path / "core" / "automation_studio"
-    dst.mkdir(parents=True)
-    (tmp_path / "core" / "__init__.py").write_text("")
-    for f in files:
-        shutil.copy(ROOT / "core" / "automation_studio" / f, dst / f)
-    code = ("import sys; sys.path.insert(0, sys.argv[1]); import core.automation_studio.agent_cli as a, "
-            "core.automation_studio.playwright_driver; "
-            "bad = [m for m in sys.modules if m in ('core.database', 'fastapi', 'app', 'core.automation_studio.store')]; "
-            "assert not bad, bad; assert a.__file__.startswith(sys.argv[1]), a.__file__; print('ok')")
-    out = subprocess.run([sys.executable, "-I", "-c", code, str(tmp_path)], capture_output=True, text=True, timeout=60)
-    assert out.returncode == 0 and out.stdout.strip() == "ok", out.stderr
-    docker = (ROOT / "Dockerfile.agent").read_text()
-    for f in files:
-        assert f in docker, f
+    import shlex
+
+    # Stage the actual COPY inputs so adding a missing dependency to the test
+    # fixture alone cannot hide a packaging regression.
+    docker = (ROOT / "Dockerfile.agent").read_text().replace("\\\n", " ")
+    copied = set()
+    for line in docker.splitlines():
+        if not line.startswith("COPY "):
+            continue
+        *sources, destination = shlex.split(line)[1:]
+        for source in sources:
+            target = tmp_path / destination
+            if destination == "." or destination.endswith("/"):
+                target /= Path(source).name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(ROOT / source, target)
+            copied.add(target.relative_to(tmp_path).as_posix())
+
+    assert "requirements-worker.txt" in copied
+    assert "core/automation_studio/agent_cli.py" in copied
+    assert all(path in {"requirements-worker.txt", "core/__init__.py"} or
+               path.startswith("core/automation_studio/") for path in copied)
+    for forbidden in ("routes.py", "store.py", "worker.py"):
+        assert "core/automation_studio/" + forbidden not in copied
+
+    code = """
+import runpy
+import sys
+
+sys.path.insert(0, sys.argv[1])
+sys.argv = ['agent_cli', '--help']
+try:
+    runpy.run_module('core.automation_studio.agent_cli', run_name='__main__')
+except SystemExit as exc:
+    assert exc.code == 0
+else:
+    raise AssertionError('CLI failed to exit after --help')
+for name in ('core.database', 'fastapi', 'app', 'core.automation_studio.store'):
+    assert name not in sys.modules, name
+print('ok')
+"""
+    out = subprocess.run([sys.executable, "-I", "-c", code, str(tmp_path)], capture_output=True, text=True,
+                         timeout=30, cwd=tmp_path)
+    assert out.returncode == 0 and out.stdout.rstrip().endswith("ok"), out.stderr

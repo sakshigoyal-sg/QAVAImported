@@ -166,13 +166,16 @@ class FusionPlaywrightAdapter(AutomationAdapter):
         pass
 
     def cleanup(self) -> None:
-        if self._browser:
-            self._browser.close()
-        if self._pw:
-            self._pw.stop()
+        browser, playwright = self._browser, self._pw
         self._page = None
         self._browser = None
         self._pw = None
+        try:
+            if browser is not None:
+                browser.close()
+        finally:
+            if playwright is not None:
+                playwright.stop()
 
     def discover_capabilities(self) -> CapabilityDescriptor:
         """Static — no network calls, no dependency on prepare() having run

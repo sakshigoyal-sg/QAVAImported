@@ -326,7 +326,8 @@ class PlaywrightDriver(Driver):
         try:
             self.page.close()
         except Exception:
-            pass
+            if not self.page.is_closed():
+                raise
         self._windows.pop(closing, None)
         self._use(MAIN_WINDOW, self._windows[MAIN_WINDOW])
         return self._ok(step, message=f"Closed window '{closing}'; back in the main window")

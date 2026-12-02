@@ -308,6 +308,37 @@ def test_missing_window_fails_with_a_clear_reason(pages, tmp_path, monkeypatch):
     assert v.status == "FAILED" and "no window named 'nope'" in recs[1]["message"]
 
 
+@pytest.mark.parametrize("closed_despite_error", [False, True])
+def test_close_window_only_forgets_the_alias_if_the_window_is_closed(closed_despite_error):
+    from types import SimpleNamespace
+    from unittest.mock import Mock
+
+    from core.automation_studio.playwright_driver import PlaywrightDriver
+
+    driver = object.__new__(PlaywrightDriver)
+    main = Mock()
+    popup = Mock()
+    popup.close.side_effect = RuntimeError("browser did not acknowledge close")
+    popup.is_closed.side_effect = [False, closed_despite_error]
+    driver._windows = {"main": main, "child": popup}
+    driver._unclaimed = []
+    driver._current = "child"
+    driver.page = popup
+    driver._ok = Mock()
+    step = SimpleNamespace(value="child")
+
+    if closed_despite_error:
+        driver._close_window(step)
+        driver._ok.assert_called_once()
+        assert driver._windows == {"main": main}
+        assert driver._current == "main" and driver.page is main
+    else:
+        with pytest.raises(RuntimeError, match="did not acknowledge"):
+            driver._close_window(step)
+        driver._ok.assert_not_called()
+        assert driver._windows["child"] is popup and driver.page is popup
+
+
 def test_double_click_and_file_upload_are_recorded_as_steps():
     row = _el("Invoice 1001", "td")
     events = [_ev(1, "navigate"), _ev(2, "click", element=row), _ev(3, "click", element=row), _ev(4, "dblclick", element=row),
