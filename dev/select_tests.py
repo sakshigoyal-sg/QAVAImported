@@ -105,8 +105,17 @@ def main(argv: list[str]) -> int:
         print(f"  UNMAPPED {u}")
     if unmapped:
         print("  -> expand: run the wider area or ./dev/verify.py for these")
+    if any(u.startswith("core/api_routes/") for u in unmapped):
+        print("  -> an extracted router is exercised over HTTP, not by import name: also run tests/test_api_authz_matrix.py "
+              "and the tests that call its routes")
+    manual = [f for f in files if f.startswith("tests/playwright/") and not f.endswith("package-lock.json")]
+    for m in manual[:10]:
+        print(f"  MANUAL {m}")
+    if manual:
+        print("  -> TypeScript Playwright smoke suite: not run by this tool or by verify.py. Run `npm test` in tests/playwright "
+              "against a running dev server (QAVA_E2E_EMAIL, QAVA_E2E_PASSWORD), or report it as NOT RUN")
     if not tests:
-        print("no application tests needed for this change set")
+        print("no Python tests selected" + (" (manual suite above is NOT covered)" if manual else ": no application tests needed for this change set"))
         return 0
     if not run:
         print(" ".join(tests))

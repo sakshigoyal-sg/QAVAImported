@@ -16,3 +16,7 @@ description: Use before running tests for a change set: pick one grouped validat
 9. Run one pytest session at a time (shared `portal_test` Postgres). Report: tests selected, result, known pre-existing failures separately, exclusions.
 
 Pre-existing failures are recorded in the execution checkpoint, not fixed here unless asked.
+
+## Known blind spots (found in use by Codex, 2026-12-02; fixed in the tool where possible)
+- `tests/playwright/*.spec.ts` (TypeScript smoke suite) is outside pytest and `./dev/verify.py`. The selector now prints `MANUAL` and "NOT RUN"; run `npm test` in `tests/playwright` against a running dev server with `QAVA_E2E_EMAIL`/`QAVA_E2E_PASSWORD`, or state it was not run. Never report such a change as tested by the Python suite.
+- A router extracted into `core/api_routes/` has no test that imports it by name; the selector prints `UNMAPPED` plus a hint. Run `tests/test_api_authz_matrix.py` and the tests that call its routes.
