@@ -7,7 +7,9 @@ LLM provider (chat) and embedding provider are independent. Chat uses `COPILOT_L
 - `search` and `upsert_chunks` call `assert_embedding_compatible`: a different recorded model or a different dimension raises `EmbeddingMismatchError`. Search no longer returns "no chunks" for this case.
 - The Copilot reports it as `grounding_status = "retrieval_failed"` with the retrieval-failed banner; it is never shown as grounded or as "no sources matched".
 
-**Known limit.** When OpenAI embedding calls fail or the provider is disallowed, `embed_texts` still pads local 384-dim vectors to 1536 (existing behaviour). That passes the dimension check but is not semantically valid against OpenAI-indexed text; it only matters in a deployment that deliberately uses OpenAI embeddings. Replacing the padding with a hard failure is a separate change.
+**Provider failure (updated, no padding).** With `EMBEDDING_PROVIDER=openai`, a failed call (after two bounded attempts), a disallowed provider (`ALLOWED_LLM_PROVIDERS_CUSTOMER_CONTENT`) or a wrong-sized response raises `EmbeddingProviderError`. There is no local fallback and no zero-padding: vectors from different models are not comparable, and no separately maintained local collection exists to fall back to. Copilot reports `retrieval_failed`; indexing jobs fail visibly. In the default local mode a failed encode still yields an all-zero marker vector, which `vector_store` refuses to index or search with.
+
+**Legacy collections.** The four existing collections have no recorded model. `collection_embedding_status` reports `identity_verified: false` with `basis: dimension_only_legacy_unverified_model`: the dimension (384) is checked; the model name is not asserted and no metadata is written to them. Only collections created after this change record `embedding_model` and `embedding_dim`, which are the configured values and, with no fallback, the actual producer.
 
 **Deployments that deliberately use OpenAI embeddings (1536)**
 1. Set `EMBEDDING_PROVIDER=openai` (and the key) in that environment. Without it the server now embeds locally.

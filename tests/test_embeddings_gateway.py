@@ -64,20 +64,56 @@ def test_skips_minimization_when_disabled(monkeypatch):
     assert "jane.doe@example.com" in seen_inputs["input"][0]
 
 
-def test_refuses_to_call_a_disallowed_provider(monkeypatch):
+def test_refuses_to_call_a_disallowed_provider_and_does_not_fall_back_to_local(monkeypatch):
     monkeypatch.setattr(emb, "_USE_OPENAI", True)
     fake_client = MagicMock()
     monkeypatch.setattr(emb, "_get_openai_client", lambda: fake_client)
     fake_local = MagicMock()
-    fake_local.encode.return_value = [[0.5, 0.5]]
     monkeypatch.setattr(emb, "_get_local_model", lambda: fake_local)
 
     with patch("core.enterprise_provider.is_provider_allowed_for_customer_content", return_value=False):
-        result = emb.embed_texts(["some text"])
+        with pytest.raises(emb.EmbeddingProviderError, match="not an allowed provider"):
+            emb.embed_texts(["some text"])
 
     fake_client.embeddings.create.assert_not_called()
-    fake_local.encode.assert_called_once()
-    assert len(result[0]) == 1536  # zero-padded, same shape as the on-failure fallback
+    fake_local.encode.assert_not_called()      # a local vector must never stand in for an OpenAI one (ADR-099)
+
+
+def test_openai_failure_is_bounded_explicit_and_never_padded(monkeypatch):
+    monkeypatch.setattr(emb, "_USE_OPENAI", True)
+    monkeypatch.setattr(emb, "_RETRY_DELAY", 0)
+    fake_client = MagicMock()
+    fake_client.embeddings.create.side_effect = RuntimeError("503")
+    monkeypatch.setattr(emb, "_get_openai_client", lambda: fake_client)
+    fake_local = MagicMock()
+    monkeypatch.setattr(emb, "_get_local_model", lambda: fake_local)
+
+    with patch("core.enterprise_provider.is_provider_allowed_for_customer_content", return_value=True):
+        with pytest.raises(emb.EmbeddingProviderError, match="failed after"):
+            emb.embed_texts(["some text"])
+
+    assert fake_client.embeddings.create.call_count == emb._RETRY_ATTEMPTS   # bounded
+    fake_local.encode.assert_not_called()
+
+
+def test_wrong_sized_openai_vectors_are_refused(monkeypatch):
+    monkeypatch.setattr(emb, "_USE_OPENAI", True)
+    fake_client = MagicMock()
+    fake_client.embeddings.create.return_value = _fake_openai_response([[0.1] * 384])
+    monkeypatch.setattr(emb, "_get_openai_client", lambda: fake_client)
+    with patch("core.enterprise_provider.is_provider_allowed_for_customer_content", return_value=True):
+        with pytest.raises(emb.EmbeddingProviderError, match="1536"):
+            emb.embed_texts(["some text"])
+
+
+def test_a_transient_openai_error_is_retried_then_succeeds(monkeypatch):
+    monkeypatch.setattr(emb, "_USE_OPENAI", True)
+    monkeypatch.setattr(emb, "_RETRY_DELAY", 0)
+    fake_client = MagicMock()
+    fake_client.embeddings.create.side_effect = [RuntimeError("429"), _fake_openai_response([[0.1] * 1536])]
+    monkeypatch.setattr(emb, "_get_openai_client", lambda: fake_client)
+    with patch("core.enterprise_provider.is_provider_allowed_for_customer_content", return_value=True):
+        assert len(emb.embed_texts(["some text"])[0]) == 1536
 
 
 def test_calls_openai_when_provider_is_allowed(monkeypatch):

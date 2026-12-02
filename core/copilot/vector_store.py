@@ -93,6 +93,17 @@ def assert_embedding_compatible(col, vector) -> None:
             f"({model}); set EMBEDDING_PROVIDER to match the collection or re-index it (ADR-099)")
 
 
+def collection_embedding_status(col) -> dict:
+    """What is actually known about a collection's vectors. `identity_verified` is True only when the collection
+    recorded the model that built it; legacy collections (created before ADR-099) have a readable dimension but no
+    provenance, and none is invented for them."""
+    meta = getattr(col, "metadata", None) or {}
+    recorded = meta.get("embedding_model")
+    return {"model": recorded or None, "stored_dimension": _stored_dimension(col),
+            "identity_verified": bool(recorded),
+            "basis": "recorded_model" if recorded else "dimension_only_legacy_unverified_model"}
+
+
 def get_collection(name: str):
     """Get or create a ChromaDB collection. New collections record the embedding model and dimension."""
     client = _get_chroma()

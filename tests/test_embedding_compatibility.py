@@ -36,3 +36,20 @@ def test_recorded_model_mismatch_is_refused(col, monkeypatch):
     monkeypatch.setattr(vs, "_current_embedding_identity", lambda: ("other-model", 384))
     with pytest.raises(vs.EmbeddingMismatchError, match="re-index"):
         vs.search("test_embedding_compat", [0.1] * 384)
+
+
+def test_legacy_collection_reports_dimension_only_never_invented_model(monkeypatch):
+    class Legacy:
+        name = "legacy"
+        metadata = {"hnsw:space": "cosine"}
+        def get(self, **k):
+            return {"embeddings": [[0.0] * 384]}
+    st = vs.collection_embedding_status(Legacy())
+    assert st["stored_dimension"] == 384 and st["identity_verified"] is False and st["model"] is None
+    assert "unverified" in st["basis"]
+
+
+def test_failed_embedding_never_reaches_the_index(col):
+    n = vs.upsert_chunks("test_embedding_compat",
+                         [{"id": "z", "embedding": [0.0] * 384, "text": "t", "metadata": {"k": "v"}}])
+    assert n == 0 and col.count() == 1
