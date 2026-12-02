@@ -85,3 +85,10 @@ The final focused run included all 38 IDs in one process with the dedicated Code
 ## Follow-up to CR-53
 
 The agent's KB upload now sends the required `entry_type` field, and the upload route handles UTF-8 text drafts. A client-to-route regression test verifies that both JSON and text drafts stay quarantined. Commit `466928be`.
+
+## Engineering stabilization closure (2026-12-02)
+
+Integrated on `integration/engineering-excellence` (unpushed): Codex `5ef53f56`, `81ab174b`, `a3a85ca8`, `9e8540bb`, `0600f088`, `5bd2bc4e`, `28dd448c`, `466928be`, `298bcc02` (re-hashed on the branch) plus Claude's ADR-099 commits (`OpenAI embeddings opt-in`, `vector store validates model and dimension`, `no padding or local fallback`).
+Consolidated gate, isolated `portal_test` (temporary SQLite, Chroma, KB, uploads, outputs and evidence), `tests/` excluding `tests/live`, 120 s hang diagnostic, nothing deselected: **2,925 passed, 5 skipped, 2 failed, 813 s**. No hang or faulthandler dump occurred. The two failures (`test_pg_connect_uses_a_bounded_timeout`, `test_import_never_crashes_on_assessment_history_without_postgres[schema_missing]`) failed only because this worktree has no `.env`, so `POSTGRES_PASSWORD` was unset; with the database connection variables supplied through the environment both pass (5 passed). All 38 reconciled IDs and the three baseline regressions are inside the passing set.
+The historical SQLite hang did not recur under the corrected (isolated) test environment; its original lock owner was never identified and is recorded as not reproduced, not explained.
+Residual items stay open in this register: structural CR items, operational decisions, shared reviewed-KB graph seeding is best-effort, rolled-back historical generations not scanned, Flow Builder reject route owner-only (approve now allows an explicit project-admin), knowledge_base pre-existing Chroma integrity items (14 held duplicates, 26 chunk refs, 5 unreadable embeddings), ADR-096 licence decision, SME validation.
