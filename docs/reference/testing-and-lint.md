@@ -44,4 +44,11 @@ Use a seeded local test server and a disposable test account. The suite in
 uses project 685 when the override is unset. `A11Y_PROJECT` takes precedence
 for the full accessibility sweep. Because some smoke scenarios write to the
 project, use an isolated test store. To inspect collection without logging in,
-run `npm test -- --list` from `tests/playwright/`.
+run `npm test -- --list` from `tests/playwright/` after `npm ci`. Use
+`npm test -- --grep @studio --workers=1` for the tagged Studio group on a
+shared disposable project. `@writes-project` marks the canvas round-trip
+that creates a test record. The suite signs in through the UI once per
+worker and passes the resulting session to separate browser contexts in memory.
+Traces are optional and retries default to zero. Set `QAVA_E2E_TRACE=1`
+for a local failure trace. Traces and screenshots can contain authenticated
+page data. Keep them in the ignored artifact directory.

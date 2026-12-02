@@ -1,15 +1,16 @@
-import { test, expect } from '@playwright/test';
-import { login, pollUntil } from './helpers';
+import { expect } from '@playwright/test';
+import { test } from './portal-test';
+import { pollUntil } from './helpers';
 
 // Live wiring smoke for the Stage A project-context contract
 // (static/project-context.js). The contract itself is unit-tested in isolation by
 // tests/test_project_context.py; this only checks it is loaded in the real SPA,
 // mirrors the topbar switcher, and notifies on a user pick without breaking the
 // switcher's existing navigation.
-test('QavaProjectContext mirrors the topbar switcher in the real app', async ({ page }) => {
+test('QavaProjectContext mirrors the topbar switcher in the real app', async ({ page, login }) => {
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(String(e)));
-  await login(page);
+  await login();
   await pollUntil(page, () => (document.getElementById('product-project-context') as HTMLSelectElement | null)?.dataset.loaded === '1');
 
   const state = await page.evaluate(() => {

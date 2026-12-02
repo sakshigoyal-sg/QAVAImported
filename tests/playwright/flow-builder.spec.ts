@@ -1,19 +1,19 @@
-import { test, expect } from '@playwright/test';
-import { login, openAutomationStudio, pollUntil } from './helpers';
+import { expect } from '@playwright/test';
+import { test } from './portal-test';
+import { openAutomationStudio, pollUntil } from './helpers';
 
 // Covers the plan's backward-compatibility requirement: the React Flow canvas
 // must round-trip the exact qava.flow/1 tree shape through save/reload with
 // no human edits, and the canvas itself must actually render (start/end
 // terminals, a real node, React Flow's own controls/minimap/background).
-test.describe('Flow Builder — React Flow canvas', () => {
-  test('renders a real graph, and a flow round-trips unchanged through save + reload', async ({ page }) => {
+test.describe('Flow Builder — React Flow canvas', { tag: ['@studio', '@writes-project'] }, () => {
+  test('renders a real graph, and a flow round-trips unchanged through save + reload', async ({ page, login }) => {
     const errors: string[] = [];
     page.on('pageerror', (e) => errors.push(String(e)));
-    await login(page);
-    await openAutomationStudio(page);
-
-    await page.evaluate(() => stGo('tests'));
-    await page.click("#st-body button:has-text('New test')");
+    await login();
+    const studio = await openAutomationStudio(page);
+    await studio.openArea('tests');
+    await studio.body.getByRole('button', { name: 'New test', exact: true }).click();
     await page.fill('#st-new-name', 'Playwright smoke — canvas round trip');
     await page.click('#st-modal button:has-text("Create")');
     await page.waitForSelector('#fb-canvas .qfc-start', { timeout: 15_000 });
@@ -35,7 +35,7 @@ test.describe('Flow Builder — React Flow canvas', () => {
     await pollUntil(page, () => /Saved version/.test(document.getElementById('st-msg')!.innerText));
 
     const testId = await page.evaluate(() => st.ed.test.id);
-    await page.evaluate(() => stGo('tests'));
+    await studio.openArea('tests');
     await page.evaluate((id) => stGo('builder', id), testId);
     await page.waitForSelector('#fb-canvas .qfc-start', { timeout: 15_000 });
 

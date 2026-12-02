@@ -1,5 +1,6 @@
-import { test, expect, Page } from '@playwright/test';
-import { login, openAutomationStudio, pollUntil } from './helpers';
+import { expect, Page } from '@playwright/test';
+import { test } from './portal-test';
+import { openAutomationStudio, pollUntil } from './helpers';
 
 // Navigation Stage A: the shared QavaUI.renderBreadcrumb component, driven
 // through its two real consumers in the running SPA. The scoped-account case
@@ -31,10 +32,10 @@ async function journeyState(page: Page, pageId: string) {
 }
 
 test.describe('Shared breadcrumb (navigation Stage A)', () => {
-  test('Release assurance journey: full access, click-through to each step', async ({ page }) => {
+  test('Release assurance journey: full access, click-through to each step', async ({ page, login }) => {
     const errors: string[] = [];
     page.on('pageerror', (e) => errors.push(String(e)));
-    await login(page);
+    await login();
     await page.evaluate(() => _gateAssuranceJourneySteps([]));
 
     for (const id of ['platform-intel', 'taxonomy-coverage', 'automation']) {
@@ -59,8 +60,8 @@ test.describe('Shared breadcrumb (navigation Stage A)', () => {
     expect(errors, errors.join('\n')).toHaveLength(0);
   });
 
-  test('Release assurance journey: scoped account sees gated steps disabled, not removed', async ({ page }) => {
-    await login(page);
+  test('Release assurance journey: scoped account sees gated steps disabled, not removed', async ({ page, login }) => {
+    await login();
     await page.evaluate((allowed) => _gateAssuranceJourneySteps(allowed), DEMO1_ALLOWED);
 
     // Taxonomy coverage (reachable only by deep link for demo1): 2 live steps, bar shown,
@@ -88,10 +89,10 @@ test.describe('Shared breadcrumb (navigation Stage A)', () => {
     expect((await journeyState(page, 'automation'))!.hidden).toBe(false);
   });
 
-  test('Automation Studio crumb follows the area and the root returns to Overview', async ({ page }) => {
+  test('Automation Studio crumb follows the area and the root returns to Overview', async ({ page, login }) => {
     // studio.css hides the crumb's root link below 1600px wide (unchanged behaviour).
     await page.setViewportSize({ width: 1700, height: 900 });
-    await login(page);
+    await login();
     await openAutomationStudio(page);
     const crumb = () => page.evaluate(() => {
       const nav = document.getElementById('st-crumbs')!;
