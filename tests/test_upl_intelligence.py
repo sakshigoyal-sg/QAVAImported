@@ -47,3 +47,26 @@ def test_flow_candidates_are_never_presented_as_verified():
     f = _j(UPL / "flow_vendor_skill_candidates.json")
     for rows in f["flows"].values():
         assert all(r["evidence_class"] == "lexical_candidate_requires_sme_confirmation" for r in rows)
+
+
+def test_setup_task_hierarchy_is_complete_and_claims_no_ordering():
+    h = _j(UPL / "setup_task_hierarchy.json")
+    n = 0
+    for offs in h["pillars"].values():
+        for areas in offs.values():
+            for area in areas.values():
+                for t in area["tasks"]:
+                    n += 1
+                    assert t["task_code"] and t["task_name"] and t["path"].endswith("SKILL.md")
+    assert n == h["counts"]["tasks"] == sum(h["counts"]["by_dataloader_mode"].values())
+    assert {"Financials", "Procurement", "Order Management"} <= {o for offs in h["pillars"].values() for o in offs}
+    assert "no inter-task ordering" in h["_meta"]["reading"]
+
+
+def test_implementation_guide_order_is_pointers_only():
+    g = _j(UPL / "implementation_guide_order.json")
+    proc = next(r for r in g["offerings"] if r["offering"] == "procurement")
+    numbered = [c["order"] for c in proc["chapters"] if c["order"]]
+    assert numbered == sorted(numbered) and len(numbered) >= 10
+    assert all(c["url"].startswith("https://") and c["url"].split("/")[2].endswith(("docs.oracle.com", ".oraclecloud.com")) for r in g["offerings"] for c in r["chapters"])
+    assert "no page was fetched" in g["_meta"]["reading"]

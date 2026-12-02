@@ -252,6 +252,59 @@ def core_hr_setup_order(m: dict, deps: dict) -> dict:
             "skills_in_scope": len(core), "layers": [{"level": k, "groups": sorted(v, key=lambda x: x["skills"])} for k, v in sorted(layers.items())]}
 
 
+def setup_task_hierarchy(m: dict) -> dict:
+    """pillar -> offering -> functional area -> setup task, from the task-level SKILL.md frontmatter Oracle publishes (names, codes, load modes)."""
+    repo = "oracle/Fusion-Setup-Configuration-Registry"
+    base = STAGING / repo.replace("/", "__") / "pillars"
+    tree: dict = {}
+    n = 0
+    for p in sorted(base.rglob("SKILL.md")):
+        fm = _frontmatter(p.read_text(errors="replace"))
+        if not fm.get("task_code"):
+            continue
+        n += 1
+        area = tree.setdefault(fm.get("pillar") or "?", {}).setdefault(fm.get("offering") or "?", {}).setdefault(
+            fm.get("functional_area") or "?", {"functional_area_code": fm.get("functional_area_code"), "tasks": []})
+        area["tasks"].append({"task_code": fm["task_code"], "task_name": fm.get("task_name"), "skill_id": fm.get("skill_id"), "dataloader_import_mode": fm.get("dataloader_import_mode") or None,
+                              "export_import": fm.get("export_import_supported_flag"), "csv_export_import": fm.get("csv_export_import_supported_flag"),
+                              "execution_mode": fm.get("execution_mode"), "path": str(p.relative_to(STAGING / repo.replace("/", "__")))})
+    modes = Counter(t["dataloader_import_mode"] for o in tree.values() for f in o.values() for a in f.values() for t in a["tasks"])
+    counts = {"tasks": n, "pillars": len(tree), "offerings": sum(len(o) for o in tree.values()), "functional_areas": sum(len(f) for o in tree.values() for f in o.values()),
+              "by_dataloader_mode": dict(modes)}
+    return {"_meta": _meta("setup_task_hierarchy", "Setup-task hierarchy and the load mode Oracle declares per task (FSM, REST, HDL, FBDI, ESS). The hierarchy is organisational; Oracle publishes "
+                           "no inter-task ordering for ERP/SCM tasks here, so none is claimed.",
+                           {"source_dir": _prov(m, repo, "pillars")}), "counts": counts, "pillars": tree}
+
+
+_GUIDE_ITEM = re.compile(r"(?m)^###\s+(?:(\d+)\s+)?(.+?)\s*$")
+
+
+def implementation_guide_order(m: dict) -> dict:
+    """Oracle's own implementation-guide chapter order per offering (from FSCR product-guidance), as documentation pointers. Nothing is fetched from docs.oracle.com."""
+    repo = "oracle/Fusion-Setup-Configuration-Registry"
+    base = STAGING / repo.replace("/", "__") / "knowledge" / "product-guidance" / "pillars"
+    rows = []
+    for p in sorted(base.rglob("reference.md")):
+        text = p.read_text(errors="replace")
+        parts = re.split(r"(?m)^(?=###\s)", text)
+        chapters = []
+        for part in parts[1:]:
+            h = _GUIDE_ITEM.match(part)
+            url = re.search(r"URL:\s*\[(https?://[^\]\s]+)\]", part)
+            rel = re.search(r"Relevance:\s*(\w+)", part)
+            if not (h and url):
+                continue
+            rm = re.search(r"/saas/[a-z0-9-]+/(\d{2}[a-d])/", url.group(1))
+            chapters.append({"order": int(h.group(1)) if h.group(1) else None, "title": h.group(2), "url": url.group(1), "release_in_url": rm.group(1).upper() if rm else None,
+                             "relevance": rel.group(1) if rel else None})
+        rel_path = p.relative_to(base)
+        rows.append({"pillar": rel_path.parts[0], "offering": rel_path.parts[1] if len(rel_path.parts) > 2 else None, "chapter_count": len(chapters), "chapters": chapters,
+                     "path": f"knowledge/product-guidance/pillars/{rel_path}"})
+    return {"_meta": _meta("implementation_guide_order", "Chapter titles and URLs Oracle lists in FSCR product guidance. Numbered chapters mirror the order of Oracle's implementation guide for that offering; "
+                           "un-numbered entries are additional references. Pointers only: no page was fetched.", {"source_dir": _prov(m, repo, "knowledge/product-guidance/pillars")}),
+            "offerings": rows}
+
+
 def _meta(name: str, reading: str, extra: dict | None = None) -> dict:
     return {"artifact": name, "generated_by": "scripts/build_upl_intelligence.py", "reading": reading,
             "attribution": "Derived from Oracle repositories released under the Universal Permissive License 1.0; each record carries repo, commit, path and copyright. "
@@ -266,13 +319,16 @@ def main() -> dict:
     m = _manifest()
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     arts = {"skill_index": skill_index(m), "hcm_setup_dependencies": hcm_dependencies(m), "setup_task_catalog_summary": setup_catalog(m), "repo_patterns": repo_patterns(m)}
+    arts["setup_task_hierarchy"] = setup_task_hierarchy(m)
+    arts["implementation_guide_order"] = implementation_guide_order(m)
     arts["core_hr_setup_order"] = core_hr_setup_order(m, arts["hcm_setup_dependencies"])
     arts["agentic_workflow_patterns"] = agentic_patterns(m)
     arts["flow_vendor_skill_candidates"] = flow_vendor_links(m, arts["skill_index"]["skills"])
     for k, v in arts.items():
         (OUT_DIR / f"{k}.json").write_text(json.dumps(v, indent=1, ensure_ascii=False) + "\n")
     return {"skills": len(arts["skill_index"]["skills"]), "hcm": arts["hcm_setup_dependencies"]["counts"], "catalog": arts["setup_task_catalog_summary"]["counts"],
-            "repos": len(arts["repo_patterns"]["repos"]), "agentic_workflows": len(arts["agentic_workflow_patterns"]["workflows"]), "flow_candidates": arts["flow_vendor_skill_candidates"]["summary"]}
+            "repos": len(arts["repo_patterns"]["repos"]), "agentic_workflows": len(arts["agentic_workflow_patterns"]["workflows"]), "flow_candidates": arts["flow_vendor_skill_candidates"]["summary"],
+            "task_hierarchy": arts["setup_task_hierarchy"]["counts"], "guide_offerings": len(arts["implementation_guide_order"]["offerings"])}
 
 
 if __name__ == "__main__":
