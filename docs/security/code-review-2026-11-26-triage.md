@@ -35,6 +35,10 @@ CR-01 (split `app.py` into routers), CR-02 (split `portal.js`), CR-03 (migration
 (break up the very long functions), CR-29 (type hints; mypy configured, advisory), CR-21 (lazy log formatting), CR-27 (named limits),
 CR-37 (8 failing tests: see the verification run), CR-10 leftovers (28 unused locals that need a human look).
 
+## Framework refactoring follow-up
+
+CR-01 advanced with the telemetry dashboard extraction into `core/api_routes/`, preserving authentication, project scope, operation name and platform-only access to unscoped aggregates. CR-37's two integration-worktree failures now supply a dummy credential only to the mocked connector tests. The [framework architecture baseline](../engineering/framework-architecture-baseline.md) records measurements and the remaining structural scope.
+
 ## CR-37 and T-001 grouped regression reconciliation
 
 The original grouped run selected against `a69a4f4a` and reported 2,921 passed, 38 failed and one deselected. Earlier isolated results come from the shared coordination evidence. The baseline comparison for the 15 isolated failures used an archive of `a69a4f4a` with local test fixture configuration, without a checked-out baseline. The 23 other failures were not run against that archive.
