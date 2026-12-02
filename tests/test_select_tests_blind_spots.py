@@ -15,9 +15,10 @@ def test_typescript_playwright_change_is_flagged_not_declared_safe(capsys):
 
 
 def test_extracted_router_gets_the_http_coverage_hint(capsys):
-    st.main(["core/api_routes/release_explorer.py"])
+    name = "core/api_routes/" + "zz_unreferenced" + "_router.py"  # built at runtime so no test file names it
+    st.main([name])
     out = capsys.readouterr().out
-    assert "UNMAPPED core/api_routes/release_explorer.py" in out and "test_api_authz_matrix" in out
+    assert f"UNMAPPED {name}" in out and "test_api_authz_matrix" in out
 
 
 def test_docs_only_change_still_needs_no_tests(capsys):
