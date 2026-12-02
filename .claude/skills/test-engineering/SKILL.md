@@ -46,3 +46,7 @@ When a change touches one, name which stack covers it and which stacks do not.
 ## Playwright framework direction (from the measured baseline)
 `docs/engineering/framework-architecture-baseline.md` (Playwright assessment): the TypeScript suite has 7 spec files and 16 tests, shared `login` and Studio navigation helpers, no page-object layer, a mix of CSS selectors, direct portal-global calls and UI actions, zero retries, and no OMBP-based grouping. Direction: reuse the existing helpers first; introduce page or business-process objects only after two supported journeys need the same actions; move selectors to accessible roles and readiness assertions only where the page exposes a stable role and state; keep the Node smoke suite separate from Redwood execution (the Python runtime and Fusion Test Studio own that).
 
+## Browser tests that type credentials (demonstrated gap, `tests/playwright/`, fixed in `d8adc08b`)
+- Credential use is opt-in by origin: default is loopback only; a non-loopback target needs an explicit `QAVA_E2E_ALLOW_REMOTE=1`.
+- Check the origin the page actually landed on (`requirePortalOrigin(page.url(), origin)`) before entering credentials, not the URL you navigated to: a redirect to another host must stop the run before the password is typed.
+- Test the guard itself (allowed, remote without opt-in, redirected origin), without a live server.

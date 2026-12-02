@@ -21,3 +21,6 @@ Data: `data/oracle_knowledge/upl_intelligence/setup_task_hierarchy.json` and `im
 
 ## Related
 `oracle-upl-library` (what was acquired), `oracle-domain-knowledge` (packs, provenance), `oracle-source-authorization` (what may be ingested).
+
+## How QAVA consumes it
+`core/oracle_setup_intelligence.py` looks tasks up for a question (pillar-scoped, at least two matching terms) and `get_context` in `core/knowledge_service.py` carries them as `GroundedContext.setup_intelligence`, rendered in `to_prompt_context` with the no-ordering and not-SME-reviewed labels. It is gated by `oracle_github_upl / runtime_retrieval` in the source registry and returns nothing when the gate blocks or the registry is unreadable. It never makes a context `grounded`. Tests: `tests/test_oracle_setup_intelligence.py`.

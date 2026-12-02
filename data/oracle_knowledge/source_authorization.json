@@ -184,6 +184,32 @@
    "rights_confirmation": null
   },
   {
+   "id": "infobeans_internal_ombp_workbooks",
+   "name": "InfoBeans OMBP workbooks (Navigator_OMBP_Details, OMBP coverage sheets, per-industry OMBP lists)",
+   "basis": "The user's own Drive files, read read-only on 2026-12-02 on the owner's instruction. They combine InfoBeans test counts with OMBP names that originate from Oracle's published OMBP catalog (oracle.com/applications/modern-best-practice); that site's terms were not read. A derived classification map exists for internal analysis (data/oracle_knowledge/ombp_intelligence/); no reuse is assumed.",
+   "routes_to_permission": [
+    "owner confirmation of InfoBeans-owned content",
+    "terms of the Oracle OMBP catalog site read and recorded",
+    "Oracle Legal confirmation for any customer-facing reuse of OMBP names"
+   ],
+   "attribution": "InfoBeans (test counts) + Oracle (OMBP names)",
+   "stored_locally": "derived map only: data/oracle_knowledge/ombp_intelligence/ (not in any vector store)",
+   "notes": "Internal analysis and reporting (core/oracle_ombp.py); not wired into prompts, retrieval or customer output. Executable coverage needs oracleautomationproject read access.",
+   "actions": {
+    "discovery_access": "allowed",
+    "automated_collection": "hold",
+    "local_storage": "hold",
+    "knowledge_extraction": "hold",
+    "embedding_indexing": "hold",
+    "runtime_retrieval": "hold",
+    "commercial_product_use": "hold",
+    "customer_facing_reproduction": "hold",
+    "training_finetuning": "prohibited"
+   },
+   "conditions": [],
+   "rights_confirmation": null
+  },
+  {
    "id": "oracle_github_upl",
    "name": "Oracle-owned GitHub repositories under UPL-1.0 (fusion-ai-studio, Fusion Setup Configuration Registry, fusion-ai-skills, cloud-asset samples)",
    "basis": "Licence read from GitHub's public repository metadata per repo (data/oracle_knowledge/github_licence_check.json): 22 of the 23 listed repos report UPL-1.0; the one community repo has no licence and is excluded. UPL-1.0 is a permissive licence; its text and any repo NOTICE govern the conditions.",
@@ -579,6 +605,12 @@
    "source_id": "oracle_help_center_docs",
    "status": "held_in_place",
    "note": "same basis as Core HR pack"
+  },
+  {
+   "stored": "data/oracle_knowledge/ombp_intelligence/*",
+   "source_id": "infobeans_internal_ombp_workbooks",
+   "status": "held_in_place",
+   "note": "internal analysis only, SME review pending, not ingested"
   },
   {
    "stored": "data/oracle_knowledge/process_models/*",
