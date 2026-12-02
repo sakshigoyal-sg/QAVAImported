@@ -36,3 +36,8 @@ Sources read 2026-12-01 (UNREAD gaps are listed at the end). Project rules in `C
 Classify as prudent/reckless x deliberate/inadvertent; do not repay debt in rarely changed code by default. https://martinfowler.com/bliki/TechnicalDebtQuadrant.html. The CR-01..CR-29 register is the one list.
 
 UNREAD: Postgres multicolumn/partial indexes, C4 notation rules, OpenAPI response rules, OpenTelemetry naming rules.
+
+## QAVA architecture map (verified 2026-12-02)
+- Layering: HTTP only in `app.py` and `core/api_routes/` (thin routes target; `app.py` still holds most of ~150 routes, CR-01); business logic in `core/`; persistence through `core/repository.py` per-domain routing (IDENTITY on Postgres, JOBS/AUTOMATION/KNOWLEDGE/SYSTEM on SQLite); schema steps in `core/schema/` with a regenerated snapshot test. New logic goes in `core/` behind a thin route, never into `app.py`.
+- Cross-cutting chokepoints (do not bypass): `call_ai` (LLM), `resolve_scope` (tenancy), `url_safety` (outbound), `harden_workbook` (Excel), `fence` (untrusted text).
+- Decisions live in `docs/DECISIONS.md` (ADR-001..099); structural debt is the CR-01..CR-29 register. Ownership: Claude owns Oracle intelligence, knowledge, benchmark and AI integration; Codex owns the structured framework architecture and code cleanup; shared decisions are logged in `docs/DECISIONS.md` and the coordination board (`CONTEXT_INDEX.md` section 5).

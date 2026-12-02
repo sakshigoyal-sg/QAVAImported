@@ -19,17 +19,18 @@ Read order for any task: **1 → 4**, then the rows of 2, 3 and 5 that match. Pa
 | Knowledge graph, RAG, release knowledge | `docs/architecture/knowledge-graph.md`, `docs/reference/release-knowledge-layer.md`, skills `copilot-rag`, `knowledge-graph-change` |
 | Automation Studio and framework | `docs/architecture/automation-studio/`, `docs/reference/automation-studio-rules.md`, `.claude/rules/automation-studio.md` |
 | Config execution, FSCR, OMBP, Redwood, Agent Studio, Fusion Claw | `docs/architecture/config-execution.md`, skills `fscr-config-execution`, `oracle-agentic-research`, `config-workbook`; register `docs/engineering/skill-acquisition-register.md` |
+| Oracle module packs (54, verbatim guide statements per module) and technology/domain coverage (what evidence exists, what has none) | `data/oracle_knowledge/modules/`, `data/oracle_knowledge/domain_coverage.json`, `core/oracle_module_intelligence.py`; skills `oracle-domain-knowledge`, `oracle-technical-integration` |
 | Oracle functional knowledge (Core HR, Financials, SCM, Procurement, EPM) | skill `oracle-domain-knowledge`, `data/oracle_knowledge/` (provenance and SME status in each file), `docs/KNOWLEDGE_SOURCES.md`, `docs/engineering/core-hr-sme-review-package.md`; no Oracle claim from model memory |
 | Tests, lint, schema snapshot | `docs/reference/testing-and-lint.md`; `python3 dev/select_tests.py` (UNMAPPED means widen) |
 | Frontend | `.claude/rules/frontend.md`, skills `frontend-change`, `frontend-portal`, `workspace-navigation`, `enterprise-ui-design` |
 
-## 3. Skills (44, `.claude/skills/<name>/SKILL.md`)
+## 3. Skills (45, `.claude/skills/<name>/SKILL.md`)
 Read the SKILL.md whose description matches, **then follow its checklist and apply it to the change** (ignore wording about the Skill tool). Find them: `grep -H '^description:' .claude/skills/*/SKILL.md`.
 Platform and backend: `backend-api-change` `database-change` `feature-development` `refactor-behaviour-preserving` `software-engineering-standards` `systematic-debugging` `run-agent` `workflow-engine` `cost-monitoring` `providers-models` `debate-engine`.
 Security and governance: `owasp-security` `api-security-review` `security-data-governance` `ai-security-testing` `differential-review` `code-review-workflow`.
 Testing and verification: `test-selection` `test-engineering` `evaluate-quality`.
 Frontend: `frontend-change` `frontend-portal` `workspace-navigation` `enterprise-ui-design` `frontend-content-council` `marketing-site`.
-Oracle and AI: `oracle-domain-knowledge` `copilot-rag` `ai-engineering` `kb-ingestion` `release-ingestion` `impact-analysis` `knowledge-graph-change` `knowledge-graph-governance` `fdd-generation` `test-generation` `video-analysis` `estimation` `config-workbook` `fscr-config-execution` `oracle-agentic-research`.
+Oracle and AI: `oracle-domain-knowledge` `oracle-technical-integration` `copilot-rag` `ai-engineering` `kb-ingestion` `release-ingestion` `impact-analysis` `knowledge-graph-change` `knowledge-graph-governance` `fdd-generation` `test-generation` `video-analysis` `estimation` `config-workbook` `fscr-config-execution` `oracle-agentic-research`.
 Meta: `skill-authoring` `context-token-optimization` `demo-account-setup`.
 Reviewer prompts (read-only checklists to apply to a diff, by risk, never all at once): `.claude/agents/*.md`.
 Codex activation evidence: when a task triggers a skill, name it and the checklist items you applied in the handoff.
@@ -45,7 +46,7 @@ Codex activation evidence: when a task triggers a skill, name it and the checkli
 | T-003 hang (SQLite, order-dependent) and failed approaches | `qava-coordination/handoffs/codex-checkpoint-T-003.md`, `tasks/T-003.md`, `handoffs/evidence/`. Not reproduced with the old module under temp-Chroma isolation; to_thread change not proven to be the fix. |
 | Isolation, shared state, 38-failure reconciliation | `handoffs/claude-to-codex-2026-12-01-{platform-stability,isolation-findings}.md`, T-001/T-002/T-004..T-006 |
 | KB dedup, ingestion idempotency, freshness; open Chroma integrity items | `docs/engineering/kb-dedup-and-ingestion-closure.md`, `data/oracle_knowledge/freshness_report.json` |
-| Oracle accuracy benchmark design and readiness | `docs/engineering/oracle-accuracy-benchmark-design.md`, `evaluation/oracle_benchmark/` (60 items, 20 dev / 40 held-out, runs await an OpenAI key; no measured accuracy yet) |
+| Oracle accuracy benchmark design and readiness | `docs/engineering/oracle-accuracy-benchmark-design.md`, `evaluation/oracle_benchmark/` (60 items, 20 dev / 40 held-out, paid runs DEFERRED by owner decision 2026-12-02 (no key, no API spend; not a blocker); no measured accuracy yet) |
 | Model/agent usage | `qava-coordination/handoffs/bridge/ledger.jsonl` |
 
 ## Ownership (independent leads, both able to read the whole platform)

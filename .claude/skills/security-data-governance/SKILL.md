@@ -28,3 +28,9 @@ Sources read 2026-12-01; gaps at the end. **Never present target controls as imp
 OWASP Top 10:2025 (A01 access control, A03 supply-chain failures), LLM Top 10 2025, ASVS 5.0.0 (cite as `v5.0.0-<id>`), NIST 800-53 Rev 5, SLSA levels, OpenSSF Scorecard checks (branch protection, pinned dependencies, read-only workflow tokens, dependency updates).
 
 UNREAD: AWS SaaS Lens practices, NIST 800-88 Rev 2 and 800-122, OWASP data classification (404), ASVS chapters, data-lineage guidance, AI RMF text. Classification, masking, retention and lineage guidance therefore remains thin: treat as a gap.
+
+## Where QAVA enforces this (verified 2026-12-02)
+- Tenant: `core/scope_context.py::resolve_scope` (verified project claim); scoped KB reads in `core/kb_scoped_queries.py`; graph reads through `app.py::_kg_for_user`; IDENTITY tables (`users`, `organizations`, `copilot_projects`, `api_keys`) are on Postgres and must never be joined through a non-IDENTITY connection (CLAUDE.md).
+- Evidence that it holds: `tests/test_api_authz_matrix.py` (every route authenticates; new public routes must be allow-listed), `tests/test_repository_scope_enforcement.py`; tests use a separate `portal_test` Postgres plus a temporary SQLite/Chroma/uploads/outputs/evidence directory (`tests/conftest.py`), so a test never touches the live stores.
+- Outbound: `core/url_safety.py`; files: `core/excel_safety.py::harden_workbook` and `neutralize_text`; prompts: `core/prompt_safety.py::fence`; providers: `core/enterprise_provider.py` allow-list.
+- Open, by owner decision or pending: passwords/ENV/CSP and the secret-history purge are listed in `docs/security/code-review-2026-11-26-triage.md`; Postgres row-level security is target-state only.

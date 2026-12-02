@@ -140,3 +140,9 @@ upsert_chunks(COLLECTION_ORACLE, chunks)
 ## Supporting reference
 
 File lists, verification, pitfalls and operational detail: [reference.md](reference.md).
+
+## Embedding identity (ADR-099, 2026-12-02)
+- Every stored collection is 384-dim local `all-MiniLM-L6-v2`. OpenAI embeddings (1536-dim) are used only with `EMBEDDING_PROVIDER=openai`; a chat key alone never changes the embedding model.
+- `vector_store.get_collection` records `embedding_model` and `embedding_dim` on new collections. `assert_embedding_compatible` refuses to index or search when the recorded model or the stored dimension differs (`EmbeddingMismatchError`); `collection_embedding_status` reports legacy collections as `identity_verified: False` (dimension-only). Nothing is rewritten or rebuilt automatically; a provider change needs a separate compatible collection or a controlled re-index.
+- Provider failure raises `EmbeddingProviderError` after two bounded attempts: no local fallback, no padding. The local path still emits a zero marker vector on encode failure, which the store refuses to index or search with.
+- `query_engine` maps a mismatch to `grounding_status="retrieval_failed"` with the ungrounded banner. Guidance for OpenAI-embedding deployments: `docs/engineering/embedding-provider-migration.md`.
