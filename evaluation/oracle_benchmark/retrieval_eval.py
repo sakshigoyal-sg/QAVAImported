@@ -26,6 +26,33 @@ sys.path.insert(0, str(ROOT))
 KS = (1, 3, 5, 10)
 
 
+import re  # noqa: E402
+
+DOMAIN_FAMILIES = {"core_hr": {"human-resources", "talent-management"}, "financials": {"financials"},
+                   "scm_procurement": {"supply-chain-management", "procurement"}}  # other domains are cross-cutting: not scored for contamination
+
+
+def release_of(url: str) -> str:
+    """Release token in a docs.oracle.com URL (e.g. 26b), or '' when the URL carries none (guides without an edition path)."""
+    m = re.search(r"/(\d{2}[a-d])/", url or "", re.I)
+    return m.group(1).upper() if m else ""
+
+
+def family_of(url: str) -> str:
+    m = re.search(r"/saas/([a-z0-9-]+)/", url or "")
+    return m.group(1) if m else ""
+
+
+def context_quality(urls: list, item: dict) -> dict:
+    """Release applicability and cross-domain contamination of the chunks the model would see (url list)."""
+    rel = [release_of(u) for u in urls if u]
+    known = [r for r in rel if r]
+    fams = DOMAIN_FAMILIES.get(item.get("domain", ""))
+    scored = [family_of(u) for u in urls if u and family_of(u) not in ("", "readiness")] if fams else []
+    return {"chunks": len([u for u in urls if u]), "release_known": len(known), "release_match": sum(1 for r in known if r == (item.get("release") or "").upper()),
+            "release_unknown": len(rel) - len(known), "family_scored": len(scored), "off_family": sum(1 for f in scored if f not in fams) if fams else 0}
+
+
 def first_rank(urls: list, expected: set) -> int:
     """1-based rank of the first returned URL in `expected`, 0 when none."""
     for i, u in enumerate(urls, 1):
@@ -85,13 +112,22 @@ def evaluate(items: list, search_fn, k: int = max(KS), url_map: dict | None = No
         pack_urls = [c["metadata"]["url"] for c in (pack_fn(it["question"]) if pack_fn else [])]
         rows.append({"id": it["id"], "domain": it["domain"], "type": it["type"], "rank": first_rank(urls, expected),
                      "expected_chapters": len(expected), "context_vector_only": bool(set(urls[:context_n]) & expected),
-                     "context_runtime": bool((set(urls[:context_n]) | set(pack_urls)) & expected), "pack_hits": len(pack_urls)})
+                     "context_runtime": bool((set(urls[:context_n]) | set(pack_urls)) & expected), "pack_hits": len(pack_urls),
+                     "quality_vector_only": context_quality(urls[:context_n], it), "quality_runtime": context_quality(urls[:context_n] + pack_urls, it)})
     by = defaultdict(list)
     for r in rows:
         by[r["domain"]].append(r)
     ctx = {"context_hit_vector_only": round(sum(r["context_vector_only"] for r in rows) / max(len(rows), 1), 4),
            "context_hit_runtime_with_pack": round(sum(r["context_runtime"] for r in rows) / max(len(rows), 1), 4),
            "context_n": context_n, "items": len(rows)}
+
+    def agg(key: str) -> dict:
+        s = {k: sum(r[key][k] for r in rows) for k in ("chunks", "release_known", "release_match", "release_unknown", "family_scored", "off_family")}
+        return {**s, "release_match_rate_of_known": round(s["release_match"] / s["release_known"], 4) if s["release_known"] else None,
+                "release_unknown_share": round(s["release_unknown"] / s["chunks"], 4) if s["chunks"] else None,
+                "off_family_rate": round(s["off_family"] / s["family_scored"], 4) if s["family_scored"] else None}
+    ctx["quality"] = {"vector_only": agg("quality_vector_only"), "runtime_with_pack": agg("quality_runtime"),
+                      "reading": "release match uses the release token in the chunk URL (guides without one count as unknown); off_family counts chunks from a different docs.oracle.com product family for domains that map to one (core_hr, financials, scm_procurement); readiness pages are neutral"}
     return {"overall": summarise(rows), "context": ctx, "by_domain": {d: summarise(v) for d, v in sorted(by.items())},
             "by_type": {t: summarise([r for r in rows if r["type"] == t]) for t in sorted({r["type"] for r in rows})},
             "skipped_no_source_or_decline": skipped, "chunks_returned": total_chunks, "chunks_without_resolvable_url": unresolved, "misses": [r["id"] for r in rows if not r["rank"]], "rows": rows}
