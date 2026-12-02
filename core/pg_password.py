@@ -29,3 +29,7 @@ def postgres_dsn() -> str:
     host = os.environ.get("POSTGRES_HOST", "localhost")
     port = os.environ.get("POSTGRES_PORT", "5432")
     return f"postgresql://{user}:{password}@{host}:{port}/{database}"
+
+
+def postgres_connect_timeout() -> float:
+    return float(os.environ.get("POSTGRES_CONNECT_TIMEOUT", "10"))

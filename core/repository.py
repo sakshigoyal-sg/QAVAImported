@@ -37,11 +37,10 @@ backend flipped, proving the shim holds up under real call patterns, not
 just synthetic ones. See ADR-055 for the full design record.
 """
 import itertools
-import os
 import re
 from abc import ABC, abstractmethod
 from enum import Enum
-from core.pg_password import postgres_dsn
+from core.pg_password import postgres_connect_timeout, postgres_dsn
 
 
 class DatabaseDomain(Enum):
@@ -295,7 +294,7 @@ class _PGConnCtx:
         # asyncpg's own default connect timeout is 60 s: with PostgreSQL down, every
         # IDENTITY call (including the user lookup on each authenticated request)
         # hung for a full minute before failing. Fail fast instead.
-        timeout = float(os.environ.get("POSTGRES_CONNECT_TIMEOUT", "10"))
+        timeout = postgres_connect_timeout()
         self._raw = await asyncpg.connect(dsn=self._dsn, timeout=timeout)
         return _PGConn(self._raw)
 
