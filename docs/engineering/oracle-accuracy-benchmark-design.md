@@ -1,6 +1,6 @@
 # Oracle accuracy benchmark: design (T-010, draft 2026-12-01)
 
-Status: design only. No questions are written, nothing has been run, no paid model call has been made. Oracle functional answers stay
+Status 2026-12-02: the 60-item pilot, scorer, baseline and 20/40 dev/held-out split are built and preserved; **paid runtime runs are deferred by owner decision** (no API key, no spend). The deferral is not a blocker for the wider initiative. No accuracy figure exists. Local, free retrieval-only checks run meanwhile (`evaluation/oracle_benchmark/retrieval_eval.py`, dev split only, results labelled retrieval-only). Original status: design only. No questions are written, nothing has been run, no paid model call has been made. Oracle functional answers stay
 `sme_review: pending` until an SME confirms them. Target to measure against: above 80% on the scored set. The target is a
 threshold to report against, never something to tune toward.
 
