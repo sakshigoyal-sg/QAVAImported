@@ -39,6 +39,8 @@ CR-37 (8 failing tests: see the verification run), CR-10 leftovers (28 unused lo
 
 CR-01 advanced with the telemetry dashboard extraction into `core/api_routes/`, preserving authentication, project scope, operation name and platform-only access to unscoped aggregates. CR-37's two integration-worktree failures now supply a dummy credential only to the mocked connector tests. The [framework architecture baseline](../engineering/framework-architecture-baseline.md) records measurements and the remaining structural scope.
 
+Package 2 extends CR-01 with Estimation and named Workflows routers and CR-02 with separately owned Estimation and Config Workbook Review pages. CR-24 retains the no-password-fallback policy while centralizing raw-value URI encoding. The connection bootstrap regression tests exercise failure, cancellation and retry. See the [package 2 measurements](../engineering/framework-architecture-baseline.md#package-2--capability-boundaries-and-shared-infrastructure).
+
 ## CR-37 and T-001 grouped regression reconciliation
 
 The original grouped run selected against `a69a4f4a` and reported 2,921 passed, 38 failed and one deselected. Earlier isolated results come from the shared coordination evidence. The baseline comparison for the 15 isolated failures used an archive of `a69a4f4a` with local test fixture configuration, without a checked-out baseline. The 23 other failures were not run against that archive.
