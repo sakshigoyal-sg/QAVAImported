@@ -5556,7 +5556,7 @@ body[data-portal-mode="enterprise"] #ng-key-panel {
 }
 .pd-chip-k { color: var(--ib-text-2); font-weight: 500; }
 /* Release Readiness verdict, moved into the header chip row from the
-   now-removed hero band (see portal.js's _pdRenderHealthDashboard). */
+   now-removed hero band (see pages/project-health.js). */
 .pd-chip-pass    { background: var(--hd-green-bg, var(--green-soft));  border-color: transparent; color: var(--hd-green, var(--green)); }
 .pd-chip-blocked { background: var(--hd-amber-bg, var(--amber-soft));  border-color: transparent; color: var(--amber); } /* --hd-amber (#d97706) is only 3.2:1 as text */
 .pd-chip-fail    { background: var(--hd-red-bg, var(--danger-bg));     border-color: transparent; color: var(--hd-red, var(--danger)); }
@@ -5571,12 +5571,12 @@ body[data-portal-mode="enterprise"] #ng-key-panel {
   padding: 16px 18px 14px; box-shadow: var(--shadow-sm);
   transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
-.pd-kpi:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(0,0,0,0.08); }
 /* Every Health Dashboard card (KPI tile or donut) that carries an onClick
-   routes to the real page/tab backing its number — see _pdRenderHealthDashboard. */
+   routes to the real page/tab backing its number — see pages/project-health.js. */
 .pd-clickable { cursor: pointer; }
 .pd-clickable:focus-visible { outline: 2px solid var(--ib-red); outline-offset: 2px; }
 .pd-dc.pd-clickable { transition: transform 0.15s ease, box-shadow 0.15s ease; }
+.pd-kpi:hover,
 .pd-dc.pd-clickable:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(0,0,0,0.08); }
 .pd-kpi-green  { --kpi: var(--hd-green);  --kpi-bg: var(--hd-green-bg); }
 .pd-kpi-blue   { --kpi: var(--hd-blue);   --kpi-bg: var(--hd-blue-bg); }

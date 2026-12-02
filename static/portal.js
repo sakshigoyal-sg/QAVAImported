@@ -465,6 +465,7 @@ function authLogout(opts) {
   // Stop any job pollers and drop cached lists: they belong to the account that just left.
   ['tgStopAll', 'iaStopAll', 'vcStopAll'].forEach(fn => { try { if (typeof window[fn] === 'function') window[fn](); } catch (_) { /* best effort */ } });
   _bgFinishedPages.clear();
+  QavaProjectHealth.invalidate();
   if (typeof qvResetNavState === 'function') qvResetNavState();   // release scope, open groups: the next account starts clean
   QavaUI.invalidateCache();
   _showAuthOverlay();
@@ -490,6 +491,7 @@ function _onAuthSuccess(user, savedProviders) {
   // PREVIOUS account's project instead of the new one's. Reset both caches
   // here, the one choke point every login goes through.
   _pdProjectsCache = [];
+  QavaProjectHealth.invalidate();
   const topbarProjectSelect = document.getElementById('product-project-context');
   if (topbarProjectSelect) {
     topbarProjectSelect.innerHTML = '<option value="">All projects</option>';
@@ -9206,7 +9208,7 @@ function _iaRenderCycleStages(d) {
   const riskTone = { Critical: 'red', High: 'red', Medium: 'amber', Low: 'green' }[risk] || 'neutral';
   const SCROLL_QUICKSTART = `document.getElementById('ras-quickstart')?.scrollIntoView({behavior:'smooth'})`;
   const kpis = [
-    _pdKpiCard({
+    QavaDashboardCards.kpiCard({
       tone: ia.available ? riskTone : 'neutral', icon: RA_I.shield, label: 'Release risk',
       value: ia.available ? (risk || 'Unrated') : 'Not run',
       sub: ia.available
@@ -9214,14 +9216,14 @@ function _iaRenderCycleStages(d) {
         : 'Run an impact analysis to see how this release lands',
       onClick: jobId ? `iaDetailInit(${jsArg(jobId)})` : SCROLL_QUICKSTART,
     }),
-    _pdKpiCard({
+    QavaDashboardCards.kpiCard({
       tone: latest ? (runBad ? (latest.pass_rate_pct >= 90 ? 'amber' : 'red') : (latest.blocked ? 'amber' : 'green')) : 'neutral', icon: RA_I.play, label: 'Last run result',
       value: latest ? `${latest.pass_rate_pct}%` : '—',
       sub: latest ? `${latestLabel}: ${latest.passed} of ${latest.executed} passed${runDelta}` : 'No regression run recorded yet',
       pct: latest ? latest.pass_rate_pct : null,
       onClick: `pdGotoAutomation()`,
     }),
-    _pdKpiCard({
+    QavaDashboardCards.kpiCard({
       tone: cr.available ? (crBad ? 'amber' : 'green') : 'neutral', icon: RA_I.book, label: 'Config book',
       value: cr.available ? `${cr.completeness_score || 0}%` : '—',
       sub: cr.available
@@ -9230,7 +9232,7 @@ function _iaRenderCycleStages(d) {
       pct: cr.available ? (cr.completeness_score || 0) : null,
       onClick: cr.available ? OPEN_CONFIG : SCROLL_QUICKSTART,
     }),
-    _pdKpiCard({
+    QavaDashboardCards.kpiCard({
       tone: ia.opt_in_count != null ? 'violet' : 'neutral', icon: RA_I.toggle, label: 'Opt-in changes',
       value: ia.opt_in_count != null ? ia.opt_in_count : '—',
       sub: ia.opt_in_count != null
@@ -9254,7 +9256,7 @@ function _iaRenderCycleStages(d) {
     <div class="pd-dc ra-card">
       <div class="pd-dc-head"><div class="pd-dc-title">${escapeHtml(title)}</div><div class="pd-dc-subtitle">${escapeHtml(subtitle)}</div></div>
       <div class="ra-card-empty">
-        ${_buildDonutSvg([], { size: 124, stroke: 14, center: { value: '—', caption } })}
+        ${QavaDashboardCards.donutSvg([], { size: 124, stroke: 14, center: { value: '—', caption } })}
         <div class="ra-card-empty-msg">${escapeHtml(message)}</div>
         ${cta}
       </div>
@@ -10438,11 +10440,13 @@ function pdShowList() {
   document.getElementById('pd-detail-view').classList.add('hidden');
   document.getElementById('pd-page-header')?.classList.remove('hidden');
   window._pdCurrentProjectId = null;
+  QavaProjectHealth.invalidate();
   if (typeof qvRenderProjectViews === 'function') qvRenderProjectViews();
 }
 
 async function pdOpenDetail(projectId, initialTab = 'health') {
-  window._pdCurrentProjectId = projectId;
+  window._pdCurrentProjectId = Number(projectId);
+  const isCurrent = QavaProjectHealth.begin(window._pdCurrentProjectId);
   document.getElementById('pd-list-view').classList.add('hidden');
   document.getElementById('pd-detail-view').classList.remove('hidden');
 
@@ -10465,6 +10469,7 @@ async function pdOpenDetail(projectId, initialTab = 'health') {
     const res = await _apiFetch(`/api/copilot/projects/${projectId}`);
     if (!res.ok) throw new Error(`Failed to load project (${res.status})`);
     project = await res.json();
+    if (!isCurrent()) return;
     const modules = (project.modules_scope || []).join(', ') || 'None specified';
     metaEl.innerHTML = `
       <div class="card-title">${escapeHtml(project.name)}</div>
@@ -10475,13 +10480,15 @@ async function pdOpenDetail(projectId, initialTab = 'health') {
         <div><strong>Status:</strong> ${escapeHtml(project.status || 'active')}</div>
       </div>`;
   } catch (e) {
+    if (!isCurrent()) return;
     metaEl.innerHTML = QavaUI.errorState(e, { title: 'Could not load this project', retry: () => pdOpenDetail(projectId, initialTab) });
   }
 
   pdShowTab(initialTab);  // reset to the requested tab when opening a project (default: Health Dashboard)
-  await _pdLoadAttentionQueue(projectId);
-  await _pdLoadExecutions(projectId);
-  await _pdRenderCommandCenter(project);
+  await _pdLoadAttentionQueue(projectId, isCurrent);
+  if (!isCurrent()) return;
+  await _pdLoadExecutions(projectId, isCurrent);
+  if (project && isCurrent()) await QavaProjectHealth.render(project, isCurrent);
 }
 
 // Project workspace tabs (Part D). Test Management / Run History are
@@ -10671,363 +10678,6 @@ function igApplyFilter() {
   }).join('');
 }
 
-// Command Center header/status/cards. Phase 7: the project's real test-case
-// count grew from 19 to 1,000+ (see scripts/link_kb_testcases_to_project.py),
-// so this no longer fetches every row just to compute six numbers — it asks
-// the test-cases endpoint for `limit=0` and reads the `total`/`aggregate`
-// fields the backend already computes over the full set before slicing
-// (app.py's copilot_list_test_cases). Full browsing lives on the dedicated
-// Test Management page now, not here.
-async function _pdRenderCommandCenter(project) {
-  const pres = (project && project.presentation) || {};
-  const headerEl = document.getElementById('pd-cc-header');
-
-  let total = 0, automated = 0, passed = 0, failed = 0, blocked = 0, notRun = 0;
-  const tcRes = await _apiFetch(`/api/copilot/projects/${project.id}/test-cases?limit=0`).catch(() => null);
-  try {
-    if (tcRes && tcRes.ok) {
-      const data = await tcRes.json();
-      total = data.total || 0;
-      const agg = data.aggregate || {};
-      automated = agg.automated || 0;
-      passed = agg.passed || 0;
-      failed = agg.failed || 0;
-      blocked = agg.blocked || 0;
-      notRun = agg.not_run || 0;
-    }
-  } catch (e) { /* stat tiles just show zeros — the page still renders */ }
-  const executed = total - notRun;
-  const openAttention = window._pdAttentionCount || 0;
-  const passRate = executed ? Math.round((passed / executed) * 100) : 0;
-  // Distinct wording from the "Attention Required" tile/queue below — that
-  // one is a fixed evidence-gap count (stale evidence, disagreements,
-  // never-executed tests); this pill is the pass/fail readiness state.
-  // Both saying "Attention Required" made them read as one duplicated tile.
-  // A project with no test cases at all has total/failed/blocked/notRun all
-  // zero, which fell through every branch to "Ready" — an empty project was
-  // reporting itself release-ready. Same shape of bug as Release Assurance's
-  // "Complete": absence of evidence rendering as evidence of success.
-  const readiness = total === 0 ? 'No tests yet'
-    : (failed > 0 || blocked > 0 ? 'Failures Present'
-      : (notRun > 0 ? 'In Progress' : 'Ready'));
-  if (typeof productShellSetEnvironment === 'function') productShellSetEnvironment(pres.environment, project.id);
-
-  headerEl.innerHTML = `
-    <div style="display:flex;flex-wrap:wrap;gap:24px;font-size:13px">
-      <div><div style="color:var(--ib-text-2);font-size:11px;text-transform:uppercase">Client</div><div style="font-weight:600">${escapeHtml(project.client_name || '—')}</div></div>
-      <div><div style="color:var(--ib-text-2);font-size:11px;text-transform:uppercase">Project</div><div style="font-weight:600">${escapeHtml(project.name || '—')}</div></div>
-      <div><div style="color:var(--ib-text-2);font-size:11px;text-transform:uppercase">Application</div><div style="font-weight:600">${escapeHtml(pres.application || 'Oracle Fusion Cloud')}</div></div>
-      <div><div style="color:var(--ib-text-2);font-size:11px;text-transform:uppercase">Release</div><div style="font-weight:600">${escapeHtml(pres.release || '—')}</div></div>
-      <div><div style="color:var(--ib-text-2);font-size:11px;text-transform:uppercase">Test Cycle</div><div style="font-weight:600">${escapeHtml(pres.test_cycle || '—')}</div></div>
-      <div><div style="color:var(--ib-text-2);font-size:11px;text-transform:uppercase">Environment</div><div style="font-weight:600">${escapeHtml(pres.environment || 'UAT')}</div></div>
-    </div>`;
-
-  const automationCoveragePct = total ? Math.round((automated / total) * 100) : 0;
-
-  _pdRenderHealthDashboard(project.id, {
-    automationCoveragePct, openAttention, release: pres.release || '',
-    total, automated, passed, failed, blocked, notRun, passRate, readiness,
-  });
-}
-
-// ── Project Health Dashboard ─────────────────────────────────────────────
-// Reuses the exact endpoints already used elsewhere on this page/app
-// (GET .../automation-suites, .../integration-status, .../environments) -
-// no new backend routes, no invented numbers. Any tile with genuinely no
-// data yet renders an honest empty state rather than a placeholder chart
-// with fake values, same discipline used throughout this app.
-// Chart + card builders. Pure SVG/HTML — no external chart library (none
-// exists anywhere in this app, deliberately). Colors come from the
-// --hd-* palette scoped on .pd-health-dashboard in style.css so the same
-// markup renders correctly under both the InfoBeans and Opkey brand tokens.
-function _pdFmtDate(epoch) {
-  return fmtDate(epoch) || '—';
-}
-
-// Ring donut with a light track behind the data arcs and a two-line
-// headline (value + caption) in the center — the chart shape every
-// enterprise QA dashboard (Opkey, Tricentis, Datadog) leads with.
-function _buildDonutSvg(segments, opts) {
-  opts = opts || {};
-  const size = opts.size || 148;
-  const stroke = opts.stroke || 18;
-  const r = (size - stroke) / 2;
-  const cx = size / 2, cy = size / 2;
-  const circumference = 2 * Math.PI * r;
-  const total = segments.reduce((sum, s) => sum + (s.value || 0), 0);
-  const track = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="var(--hd-track)" stroke-width="${stroke}"/>`;
-  let arcs = '';
-  if (total) {
-    const visible = segments.filter(s => s.value > 0);
-    const gap = visible.length > 1 ? 2.5 : 0;
-    let offset = 0;
-    arcs = visible.map(s => {
-      const len = (s.value / total) * circumference;
-      const dash = Math.max(len - gap, 0.5);
-      const el = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${s.color}" stroke-width="${stroke}" stroke-dasharray="${dash.toFixed(2)} ${(circumference - dash).toFixed(2)}" stroke-dashoffset="${(-offset).toFixed(2)}" transform="rotate(-90 ${cx} ${cy})"><title>${escapeHtml(s.label)}: ${s.value}</title></circle>`;
-      offset += len;
-      return el;
-    }).join('');
-  }
-  const center = opts.center
-    ? `<text x="${cx}" y="${cy - 4}" text-anchor="middle" class="pd-donut-center-value">${escapeHtml(String(opts.center.value))}</text>
-       <text x="${cx}" y="${cy + 14}" text-anchor="middle" class="pd-donut-center-caption">${escapeHtml(opts.center.caption || '')}</text>`
-    : '';
-  // Text alternative (WCAG 1.1.1): role="img" needs a name. Summarise the same
-  // numbers the visible legend shows, so a screen-reader user gets the chart's data.
-  const parts = segments.filter(s => s && s.label).map(s => `${s.label} ${s.value || 0}`);
-  const head = opts.center ? `${opts.center.value} ${opts.center.caption || ''}`.trim() : '';
-  const alt = [opts.title, head, parts.join(', ')].filter(Boolean).join('. ') || 'Chart: no data recorded yet';
-  return `<svg class="pd-donut-svg" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" role="img" aria-label="${escapeHtml(alt)}">${track}${arcs}${center}</svg>`;
-}
-
-function _pdKpiCard(o) {
-  const bar = o.pct != null
-    ? `<div class="pd-kpi-bar"><div class="pd-kpi-bar-fill" style="width:${Math.max(0, Math.min(100, o.pct))}%"></div></div>`
-    : '';
-  // o.onClick is always a hardcoded JS call this file constructs, never
-  // user-supplied data — inserted raw (escapeHtml would mangle the quotes
-  // an onclick="..." attribute needs).
-  const clickable = o.onClick ? ` pd-clickable" onclick="${o.onClick}" role="button" tabindex="0"` : '"';
-  return `
-    <div class="pd-kpi pd-kpi-${o.tone}${clickable}>
-      <div class="pd-kpi-top">
-        <div class="pd-kpi-label">${escapeHtml(o.label)}</div>
-        <div class="pd-kpi-icon">${o.icon}</div>
-      </div>
-      <div class="pd-kpi-value">${escapeHtml(String(o.value))}</div>
-      <div class="pd-kpi-sub" title="${escapeHtml(o.sub || '')}">${escapeHtml(o.sub || '')}</div>
-      ${bar}
-    </div>`;
-}
-
-function _pdDonutCard(o) {
-  const total = o.segments.reduce((sum, s) => sum + (s.value || 0), 0);
-  const legend = o.segments.map(s => {
-    const pct = total ? Math.round((s.value / total) * 100) : 0;
-    return `
-      <div class="pd-legend-row">
-        <span class="pd-legend-dot" style="background:${s.color}"></span>
-        <span class="pd-legend-label">${escapeHtml(s.label)}</span>
-        <span class="pd-legend-value">${s.value}</span>
-        <span class="pd-legend-pct">${pct}%</span>
-      </div>`;
-  }).join('');
-  const body = total
-    ? `<div class="pd-dc-body">
-         ${_buildDonutSvg(o.segments, { center: o.center, title: o.title })}
-         <div class="pd-legend">${legend}</div>
-       </div>`
-    : `<div class="pd-dc-empty">${escapeHtml(o.empty || 'No data recorded yet.')}</div>`;
-  // o.onClick is always a hardcoded JS call this file constructs, never
-  // user-supplied data — inserted raw into the attribute.
-  const clickable = o.onClick ? ` pd-clickable" onclick="${o.onClick}" role="button" tabindex="0"` : '"';
-  return `
-    <div class="pd-dc${clickable}>
-      <div class="pd-dc-head">
-        <div class="pd-dc-title">${escapeHtml(o.title)}</div>
-        ${o.subtitle ? `<div class="pd-dc-subtitle">${escapeHtml(o.subtitle)}</div>` : ''}
-      </div>
-      ${body}
-    </div>`;
-}
-
-// A suite row's click destination — Automation Operations' own inspector
-// drawer for that exact suite, not just the generic suite list. Reuses
-// automationInit()/_automationSuitesById as-is (no parallel suite-lookup
-// built here): automationInit() awaits the real data fetch before this
-// function's continuation runs, so the id lookup below only ever races a
-// project that genuinely has no such suite, never a slow load.
-async function _pdSuiteRowOpen(suiteId) {
-  navigateTo('automation');
-  await automationInit();
-  const suite = _automationSuitesById[suiteId];
-  if (suite && typeof automationInspectorOpen === 'function') automationInspectorOpen(suite);
-}
-
-// Per-suite performance table. Status is derived only from real fields
-// (execution_evidence / last_result) — a suite that has never run says so.
-function _pdSuiteTable(suites) {
-  const executed = suites.filter(s => s.last_result);
-  const head = `
-    <div class="pd-dc-head pd-suite-head">
-      <div>
-        <div class="pd-dc-title">Automation Suites</div>
-        <div class="pd-dc-subtitle">${suites.length} suite${suites.length === 1 ? '' : 's'} configured · ${executed.length} with a recorded run</div>
-      </div>
-      <button class="btn-outline pd-suite-link" onclick="pdGotoAutomation()">Open release coverage and comparison &rarr;</button>
-    </div>`;
-  if (!suites.length) {
-    return `<div class="pd-dc pd-suite-card">${head}<div class="pd-dc-empty">No automation suites configured for this project yet.</div></div>`;
-  }
-  const rows = suites
-    .slice()
-    .sort((a, b) => (b.last_run || 0) - (a.last_run || 0))
-    .map(s => {
-      const r = s.last_result;
-      const n = r ? (r.passed || 0) + (r.failed || 0) + (r.blocked || 0) : 0;
-      const pct = n ? Math.round(((r.passed || 0) / n) * 100) : null;
-      const seg = (v, cls) => n && v ? `<span class="pd-stack-seg ${cls}" style="width:${(v / n) * 100}%"></span>` : '';
-      const bar = r
-        ? `<div class="pd-stack">${seg(r.passed, 'pass')}${seg(r.failed, 'fail')}${seg(r.blocked, 'blocked')}</div>`
-        : `<div class="pd-stack pd-stack-empty"></div>`;
-      let pill;
-      if (!r) pill = '<span class="pd-pill pd-pill-neutral">Not run</span>';
-      else if (r.failed > 0) pill = `<span class="pd-pill pd-pill-fail">${r.failed} failed</span>`;
-      else if (r.blocked > 0) pill = `<span class="pd-pill pd-pill-blocked">${r.blocked} blocked</span>`;
-      else pill = '<span class="pd-pill pd-pill-pass">Pass</span>';
-      return `
-        <tr class="pd-suite-row" onclick="_pdSuiteRowOpen(${s.id})" role="button" tabindex="0">
-          <td><div class="pd-suite-name">${escapeHtml(s.name)}</div></td>
-          <td class="pd-td-muted">${escapeHtml(s.scope_label || '—')}</td>
-          <td class="pd-td-num">${s.test_count != null ? s.test_count : '—'}</td>
-          <td class="pd-td-muted">${_pdFmtDate(s.last_run)}</td>
-          <td>${bar}</td>
-          <td class="pd-td-num"><strong>${pct != null ? pct + '%' : '—'}</strong></td>
-          <td>${pill}</td>
-        </tr>`;
-    }).join('');
-  return `
-    <div class="pd-dc pd-suite-card">
-      ${head}
-      <div class="pd-suite-table-wrap">
-        <table class="data-table pd-suite-table">
-          <thead><tr>
-            <th>Suite</th><th>Scope</th><th class="pd-td-num">Tests</th><th>Last Run</th><th style="min-width:160px">Last Result</th><th class="pd-td-num">Pass %</th><th>Status</th>
-          </tr></thead>
-          <tbody>${rows}</tbody>
-        </table>
-      </div>
-    </div>`;
-}
-
-async function _pdRenderHealthDashboard(projectId, ctx) {
-  const statsEl = document.getElementById('pd-health-stats');
-  const chartsEl = document.getElementById('pd-health-charts');
-  const suitesEl = document.getElementById('pd-health-suites');
-  const chipsEl = document.getElementById('pd-health-chips');
-  if (!statsEl || !chartsEl || !suitesEl || !projectId) return;
-
-  statsEl.innerHTML = '<div class="pd-dc-empty" style="grid-column:1/-1">Loading…</div>';
-  chartsEl.innerHTML = '';
-  suitesEl.innerHTML = '';
-  if (chipsEl) chipsEl.innerHTML = '';
-
-  const [suitesRes, integrationRes] = await Promise.all([
-    _apiFetch(`/api/copilot/projects/${projectId}/automation-suites`).catch(() => null),
-    _apiFetch(`/api/copilot/projects/${projectId}/integration-status`).catch(() => null),
-  ]);
-  const suites = (suitesRes && suitesRes.ok) ? await suitesRes.json().catch(() => []) : [];
-  const integration = (integrationRes && integrationRes.ok) ? await integrationRes.json().catch(() => null) : null;
-
-  const runSuites = suites.filter(s => s.last_run);
-  const lastSuite = runSuites.length ? runSuites.reduce((a, b) => (a.last_run > b.last_run ? a : b)) : null;
-  const lr = lastSuite && lastSuite.last_result ? lastSuite.last_result : null;
-  const lrTotal = lr ? (lr.passed || 0) + (lr.failed || 0) + (lr.blocked || 0) : 0;
-  const lrPct = lrTotal ? Math.round(((lr.passed || 0) / lrTotal) * 100) : null;
-
-  const total = ctx.total || 0;
-  const executed = total - (ctx.notRun || 0);
-  const intPct = integration && integration.total ? Math.round((integration.passing / integration.total) * 100) : null;
-
-  if (chipsEl) {
-    // Release Readiness used to be its own tile in a hero band shown above
-    // every tab; that band was dropped as pure duplication once this
-    // dashboard existed (Pass Rate/Coverage/Execution/Failed all render
-    // below already) — the one thing it said that isn't repeated anywhere
-    // else on this page is the verdict itself, so it moves here as a chip.
-    const READINESS_TONE = { 'Failures Present': 'pd-chip-fail', 'In Progress': 'pd-chip-blocked', 'Ready': 'pd-chip-pass', 'No tests yet': 'pd-chip-neutral' };
-    const chips = [];
-    if (ctx.readiness) chips.push(`<span class="pd-chip ${READINESS_TONE[ctx.readiness] || ''}">${escapeHtml(ctx.readiness)}${ctx.openAttention > 0 ? ` · ${ctx.openAttention} to review` : ''}</span>`);
-    if (ctx.release) chips.push(`<span class="pd-chip"><span class="pd-chip-k">Release</span>${escapeHtml(ctx.release)}</span>`);
-    if (lastSuite) chips.push(`<span class="pd-chip"><span class="pd-chip-k">Last run</span>${_pdFmtDate(lastSuite.last_run)}</span>`);
-    chipsEl.innerHTML = chips.join('');
-  }
-
-  const I = {
-    pass: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>',
-    bolt: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>',
-    link: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg>',
-    clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>',
-    alert: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>',
-  };
-
-  // Every card below routes to the real page/tab that actually backs its
-  // number — Automation Operations for anything suite/run-based (same
-  // destination the suite table's own "Open Automation Operations" link
-  // already uses), the in-page Test Management/Integrations tabs (switched
-  // via pdShowTab, no navigateTo — they live on this same Project Overview
-  // page) for per-test-case and per-touchpoint detail, and the Overview tab
-  // for the attention queue backing the Attention Items count.
-  const GOTO_AUTOMATION = `pdGotoAutomation()`;
-  const GOTO_TESTMGMT = `pdShowTab('testmgmt')`;
-  const GOTO_INTEGRATIONS = `pdShowTab('integrations')`;
-  const GOTO_OVERVIEW = `pdShowTab('overview')`;
-
-  statsEl.innerHTML = [
-    _pdKpiCard({ tone: 'green', icon: I.pass, label: 'Latest Pass Rate',
-      value: total ? `${ctx.passRate}%` : '—', pct: total ? ctx.passRate : null,
-      sub: total ? `${ctx.passed} of ${executed} tests passing on their latest result` : 'No test cases in this project yet',
-      onClick: GOTO_AUTOMATION }),
-    _pdKpiCard({ tone: 'violet', icon: I.link, label: 'Integration Health',
-      value: integration ? `${integration.passing}/${integration.total}` : '—', pct: intPct,
-      sub: integration ? (integration.failing
-          ? `${integration.failing} failing — see Integrations tab`
-          : `All ${integration.total} connected`) : 'No integration scan available',
-      onClick: GOTO_INTEGRATIONS }),
-    _pdKpiCard({ tone: lrPct == null ? 'brand' : (lr.failed > 0 ? 'red' : (lr.blocked > 0 ? 'amber' : 'green')), icon: I.clock, label: 'Last Automation Run',
-      value: lastSuite ? _pdFmtDate(lastSuite.last_run) : '—', pct: lrPct,
-      sub: lastSuite ? `${lastSuite.name}${lrPct != null ? ` · ${lrPct}% passed` : ''}` : 'No suite has been run yet',
-      onClick: GOTO_AUTOMATION }),
-    _pdKpiCard({ tone: ctx.openAttention > 0 ? 'amber' : 'green', icon: I.alert, label: 'Attention Items',
-      value: ctx.openAttention || 0,
-      sub: ctx.openAttention > 0
-        ? `Failing or regressed tests${window._pdAttentionTotal > ctx.openAttention ? ` · ${window._pdAttentionTotal} open items in the Attention Queue` : ''}`
-        : (window._pdAttentionTotal > 0 ? `No failing tests · ${window._pdAttentionTotal} open items in the Attention Queue` : 'No open evidence gaps'),
-      onClick: GOTO_OVERVIEW }),
-    _pdKpiCard({ tone: 'blue', icon: I.bolt, label: 'Automation Coverage',
-      value: total ? `${ctx.automationCoveragePct}%` : '—', pct: total ? ctx.automationCoveragePct : null,
-      sub: total ? `${ctx.automated} of ${total} test cases automated (${total - ctx.automated} manual)` : 'No test cases yet',
-      onClick: GOTO_TESTMGMT }),
-  ].join('');
-
-  // Two charts only — the KPI row above already carries Automation Coverage
-  // and the Last Automation Run's own pass percentage as numbers, so a donut
-  // repeating either one was pure duplication. The remaining two cover
-  // distinct ground: the full test-case population (incl. untested work) and
-  // Oracle Fusion touchpoint health. Both centers use the SAME denominator
-  // (total) as their own legend percentages — the previous "Execution
-  // Status" donut centered on "% of executed" while its legend rows showed
-  // "% of total", so a project with untested work showed a 100% center next
-  // to a visible "Not Run" slice, reading as contradictory.
-  const execPct = total ? Math.round(((ctx.passed || 0) / total) * 100) : 0;
-  chartsEl.innerHTML = [
-    _pdDonutCard({
-      title: 'Execution Status', subtitle: `All ${total} test cases in this project`,
-      segments: total ? [
-        { label: 'Passed',  value: ctx.passed || 0,  color: 'var(--hd-green)' },
-        { label: 'Failed',  value: ctx.failed || 0,  color: 'var(--hd-red)' },
-        { label: 'Blocked', value: ctx.blocked || 0, color: 'var(--hd-amber)' },
-        { label: 'Not Run', value: ctx.notRun || 0,  color: 'var(--hd-neutral)' },
-      ] : [],
-      center: { value: `${execPct}%`, caption: 'of all tests' },
-      empty: 'No test cases in this project yet.',
-      onClick: GOTO_TESTMGMT,
-    }),
-    _pdDonutCard({
-      title: 'Integration Health', subtitle: integration ? `${integration.total} Oracle Fusion touchpoints` : 'Oracle Fusion integration touchpoints',
-      segments: integration ? [
-        { label: 'Pass', value: integration.passing || 0, color: 'var(--hd-violet)' },
-        { label: 'Fail', value: integration.failing || 0, color: 'var(--hd-red)' },
-      ] : [],
-      center: { value: intPct != null ? `${intPct}%` : '—', caption: 'connected' },
-      empty: 'No integration scan available.',
-      onClick: GOTO_INTEGRATIONS,
-    }),
-  ].join('');
-
-  suitesEl.innerHTML = _pdSuiteTable(suites);
-}
 
 // ── Test Repository (Phase 5) ────────────────────────────────────────────────
 // Shared row renderer — used only by Test Management now (Phase 7 retired
@@ -11201,12 +10851,13 @@ function pdAttentionToggleGroup(status) {
   if (window._pdAttentionRender) window._pdAttentionRender();
 }
 
-async function _pdLoadAttentionQueue(projectId) {
+async function _pdLoadAttentionQueue(projectId, isCurrent = () => Number(projectId) === window._pdCurrentProjectId) {
   const el = document.getElementById('pd-attention-list');
   try {
     const res = await _apiFetch(`/api/copilot/projects/${projectId}/attention-queue`);
     if (!res.ok) throw new Error(`Failed to load attention queue (${res.status})`);
     const data = await res.json();
+    if (!isCurrent()) return;
     const items = data.items || [];
     // The Release Readiness headline count is meant to read as "how urgent
     // is this," not "how long is the full evidence backlog" — a test case
@@ -11218,6 +10869,7 @@ async function _pdLoadAttentionQueue(projectId) {
     const URGENT_STATUSES = new Set(['UNKNOWN_REQUIRES_REVIEW', 'FAILED_EVIDENCE', 'REGRESSED_EVIDENCE']);
     window._pdAttentionCount = items.filter(i => URGENT_STATUSES.has(i.status)).length;
     window._pdAttentionTotal = items.length;
+    window._pdAttentionRender = null;
     if (!items.length) {
       el.innerHTML = '<div style="color:var(--ib-text-2);font-size:13px;padding:8px">Nothing needs attention right now.</div>';
       return;
@@ -11245,7 +10897,8 @@ async function _pdLoadAttentionQueue(projectId) {
         if (r.result === 'fail' && (!lastFail[r.tc_id] || t > lastFail[r.tc_id].executed_at)) lastFail[r.tc_id] = r;
         if (r.result === 'pass' && (!lastPass[r.tc_id] || t > lastPass[r.tc_id].executed_at)) lastPass[r.tc_id] = r;
       }
-    } catch (e) { /* rows keep the engine's own reason */ }
+    } catch (e) {
+    if (!isCurrent()) return; /* rows keep the engine's own reason */ }
     const cycleOf = (r) => { try { return (JSON.parse(r.run_data_context || '{}').cycle) || ''; } catch (e) { return ''; } };
     const shortCause = (f, info) => {
       const n = String(f.notes || '').replace(/\s+/g, ' ').trim();
@@ -11295,6 +10948,7 @@ async function _pdLoadAttentionQueue(projectId) {
     // Rendering is a named function so a group's "show all" toggle can re-run
     // it without re-fetching anything.
     window._pdAttentionRender = () => {
+      if (!isCurrent()) return;
       const seen = new Set();
       const blocks = [];
       const ordered = _PD_ATTENTION_GROUPS.filter(([st]) => items.some(i => i.status === st));
@@ -11374,12 +11028,13 @@ async function pdRecordExecution(jobId, tcId, tcName, result) {
   }
 }
 
-async function _pdLoadExecutions(projectId) {
+async function _pdLoadExecutions(projectId, isCurrent = () => Number(projectId) === window._pdCurrentProjectId) {
   const el = document.getElementById('pd-executions-list');
   try {
     const res = await _apiFetch(`/api/copilot/projects/${projectId}/executions`);
     if (!res.ok) throw new Error(`Failed to load executions (${res.status})`);
     const data = await res.json();
+    if (!isCurrent()) return;
     const records = data.records || [];
 
     // Rebuild the (job_id:tc_id) -> most-recent-record map. Records arrive
@@ -11422,6 +11077,7 @@ async function _pdLoadExecutions(projectId) {
       </div>`;
     }).join('');
   } catch (e) {
+    if (!isCurrent()) return;
     el.innerHTML = QavaUI.errorState(e, { title: 'Could not load recent executions', retry: () => _pdLoadExecutions(projectId) });
   }
 }

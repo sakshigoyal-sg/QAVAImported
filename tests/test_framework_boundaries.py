@@ -58,3 +58,12 @@ def test_extracted_page_loads_its_own_styles_after_the_shared_stylesheet(page):
     css = (ROOT / "static" / local_stylesheet.lstrip("/")).read_text(encoding="utf-8")
     assert f"#page-{page}" in css
     assert f"#page-{page}" not in (ROOT / "static/style.css").read_text(encoding="utf-8")
+
+
+def test_project_health_and_shared_cards_load_before_portal_consumers():
+    parser = _PageAssets()
+    parser.feed((ROOT / "static/index.html").read_text(encoding="utf-8"))
+    assets = ["/shared-dashboard-cards.js", "/pages/project-health.js", "/portal.js", "/pages/impact-detail.js"]
+    assert all(parser.assets.count(asset) == 1 for asset in assets)
+    order = [parser.assets.index(asset) for asset in assets]
+    assert order == sorted(order)
