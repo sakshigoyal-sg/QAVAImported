@@ -7,7 +7,7 @@ Sources read 2026-12-01 (UNREAD gaps are listed at the end). Project rules in `C
 
 ## Python (PEP 8, asyncio docs)
 - Minimal `try` blocks, never bare `except:`; either every return gives a value or none. https://peps.python.org/pep-0008/
-- Never run blocking or CPU code directly in a coroutine; offload (`run_in_executor`, `asyncio.to_thread`). Await or gather every task or its exception is lost. Test with asyncio debug mode (slow callbacks over 100 ms, never-awaited coroutines). https://docs.python.org/3/library/asyncio-dev.html
+- Never run blocking or CPU code directly in a coroutine; offload (`loop.run_in_executor()` is what the cited page names; `asyncio.to_thread` is its convenience wrapper, documented elsewhere). Await tasks or retrieve their results: an unretrieved exception is only logged at garbage collection ("Task exception was never retrieved"). Test with asyncio debug mode (slow callbacks over 100 ms, never-awaited coroutines). https://docs.python.org/3/library/asyncio-dev.html
 - QAVA: ruff enforces async-blocking `open()`; house style keeps `typing.Optional/List/Dict`.
 
 ## JavaScript (MDN promises)
@@ -20,8 +20,8 @@ Sources read 2026-12-01 (UNREAD gaps are listed at the end). Project rules in `C
 - QAVA: request bodies are Pydantic models (`_validated_body`); new routes go in the authz matrix.
 
 ## Databases
-- SQLite: `foreign_keys=ON` on every connection (off by default), `busy_timeout`, WAL (one writer; long readers stall checkpoints), copy `-wal/-shm` with the file, `user_version` for migrations, verify a pragma took effect. https://www.sqlite.org/wal.html ; https://www.sqlite.org/pragma.html
-- Postgres: Read Committed re-evaluates rows after concurrent updates; use `FOR UPDATE` or Serializable for multi-row invariants and retry the whole transaction on SQLSTATE 40001; keep transactions short; `LIKE '%x'` cannot use a B-tree. https://www.postgresql.org/docs/current/transaction-iso.html ; https://www.postgresql.org/docs/current/indexes-types.html
+- SQLite: set `foreign_keys` explicitly on every connection, outside any transaction (the pragma is a no-op inside one; the OFF default is documented "as of 3.6.19" and may change, so do not rely on it), `busy_timeout`, WAL (one writer; long readers stall checkpoints), keep the `-wal` file with the database when copying or moving it (`-shm` is a wal-index recreated by SQLite), `user_version` is an application-defined integer SQLite does not use (using it as the schema version is a QAVA convention, not stated on the page), verify a pragma took effect. https://www.sqlite.org/wal.html ; https://www.sqlite.org/pragma.html
+- Postgres: Read Committed re-evaluates rows after concurrent updates; use `FOR UPDATE` or Serializable for multi-row invariants and retry the whole transaction on SQLSTATE 40001; include only what integrity needs in one transaction and avoid idle-in-transaction connections; `LIKE '%x'` cannot use a B-tree (only start-anchored patterns can; in a non-C locale `LIKE 'x%'` needs a `text_pattern_ops` operator class). https://www.postgresql.org/docs/current/transaction-iso.html ; https://www.postgresql.org/docs/current/indexes-types.html
 - Row-level security caveats (owners bypass without FORCE, unique/FK checks leak) are in `security-data-governance`.
 
 ## Architecture documentation

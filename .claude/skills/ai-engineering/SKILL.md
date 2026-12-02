@@ -7,7 +7,7 @@ Sources read 2026-12-01; gaps at the end. Do not install eval tools without a de
 
 ## Agents
 - Simplest solution first; add agentic loops only for measured gain. Patterns: chaining, routing, parallelisation, orchestrator-workers, evaluator-optimiser. Set stopping conditions, check ground truth each step, add human checkpoints. https://www.anthropic.com/engineering/building-effective-agents
-- Permissions are enforced in code outside the model: least-privilege identity, no open-ended tools (shell, URL fetch), approval bound to the exact operation and arguments, model output untrusted at each downstream use, log and rate-limit. https://genai.owasp.org/llm-top-10/ (LLM06 excessive agency) ; https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html
+- Permissions are enforced in code outside the model: least-privilege identity, grant each tool only the data and operations it needs (the cited cheat sheet's wording; "no open-ended tools such as shell or URL fetch" is house practice, not stated there), approval bound to the exact operation and arguments, model output untrusted at each downstream use, log and rate-limit. https://genai.owasp.org/llm-top-10/ (LLM06 excessive agency) ; https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html
 - QAVA analogue: the FSCR session boundary (`fscr-config-execution`).
 
 ## Tools and context
@@ -15,7 +15,7 @@ Sources read 2026-12-01; gaps at the end. Do not install eval tools without a de
 - Context is finite: compaction, external notes, sub-agents returning short summaries, just-in-time retrieval. https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents
 
 ## Caching and structured output (Claude API)
-- Static content first, variable last; exact prefix match; max 4 breakpoints; below the model's minimum size it silently does not cache: check `cache_read_input_tokens`. A changed `tool_choice` or schema invalidates the cache. https://platform.claude.com/docs/en/build-with-claude/prompt-caching
+- Static content first, variable last; exact prefix match; max 4 breakpoints; below the model's minimum size it silently does not cache: check `cache_read_input_tokens`. Changing tool definitions invalidates the whole cache; changing `tool_choice` invalidates only the message cache. The minimum cacheable size varies by model (512 to 4,096 tokens). https://platform.claude.com/docs/en/build-with-claude/prompt-caching
 - Structured outputs: `additionalProperties:false`; min/max constraints are not enforced by the API, so validate in code. https://platform.claude.com/docs (structured outputs page, last part UNREAD)
 
 ## RAG

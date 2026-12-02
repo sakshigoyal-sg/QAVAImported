@@ -18,16 +18,16 @@ Sources read 2026-12-01; gaps at the end. Which tests to run for a change: `test
 Consumer-generated contracts replayed against the provider; pin only what consumers use; keep E2E to a few key journeys and push duplicates down. https://docs.pact.io/getting_started/how_pact_works ; https://martinfowler.com/articles/practical-test-pyramid.html. QAVA's `tests/test_api_authz_matrix.py` is the existing route contract.
 
 ## Test selection
-- Facebook: a model of P(test catches regression) ran about a third of tests and caught over 99.9% of regressions (needs history QAVA does not collect). https://engineering.fb.com/2018/11/21/developer-tools/predictive-test-selection/
+- Facebook: a model of P(test catches regression) ran about a third of the tests affected by a change and caught more than 99.9% of regressions (needs history QAVA does not collect). https://engineering.fb.com/2018/11/21/developer-tools/predictive-test-selection/
 - Microsoft TIA: impacted + previously failing + new tests, run everything for unknown file types, periodic full runs, validate by comparing impacted vs all. `dev/select_tests.py` follows this: unknown means widen.
 
 ## Flaky tests
-Quarantine in a separate capped suite; never bare sleeps (poll); inject the clock; stub randomness; doubles for remote services plus periodic contract checks. https://martinfowler.com/articles/nonDeterminism.html
+Quarantine in a separate suite (a cap is optional); never bare sleeps (poll); inject the clock; stub randomness; doubles for remote services plus periodic contract checks. https://martinfowler.com/articles/nonDeterminism.html
 
 ## Golden datasets (AI evaluation)
-Seed from real inputs kept in files; review generated extras before merging; pin the generating model apart from the system under test; hold out a test set; store reference answers/contexts (needed for context precision). https://www.promptfoo.dev/docs/configuration/datasets/
+Seed from real inputs kept in files and pin the generating model apart from the system under test (both on the cited Promptfoo page: https://www.promptfoo.dev/docs/configuration/datasets/). General practice, NOT on that page: review generated extras before merging; hold out a test set; store reference answers/contexts (needed for context precision).
 
 ## Performance
-k6: thresholds encode SLOs and fail CI (non-zero exit); order smoke, average, stress, spike, soak; avoid rollercoaster profiles. Locust: weighted tasks, `name=` to group dynamic URLs, `catch_response=True` to validate bodies. https://grafana.com/docs/k6/latest/using-k6/thresholds/ ; https://docs.locust.io/en/stable/writing-a-locustfile.html
+k6: thresholds encode SLOs and fail CI (non-zero exit); test types smoke, average, stress, spike, soak (see the k6 test-types page; not on the thresholds page). Locust: weighted tasks, `name=` to group dynamic URLs, `catch_response=True` to validate bodies. https://grafana.com/docs/k6/latest/using-k6/thresholds/ ; https://docs.locust.io/en/stable/writing-a-locustfile.html
 
 UNREAD: risk-based testing standards, Pact can-i-deploy, pytest flaky guidance (404), test-data governance and golden-set versioning (no primary source found), Google's flaky post body.

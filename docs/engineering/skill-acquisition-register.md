@@ -50,3 +50,24 @@ Pinned commits, licences and modifications: `.claude/THIRD_PARTY_NOTICES.md`; li
 | oracle/fusion-ai-studio | d80de9655e6d9c11d0267982ef305b5cb6ab9677 (release-26D, default and current) | UPL-1.0 (LICENSE.txt) | **Reference:** ATLAS authoring prompts and sample apps feed `oracle-agentic-research`; 4 MB `aistudio.js` and the extension zip unread; no execution or integration |
 | oracle/Fusion-Setup-Configuration-Registry | upstream cab75890 vs local pin 2801695 | UPL-1.0 | **Compared, not upgraded:** see `fscr-config-execution` skill |
 | oracle/skills | n/a | n/a | **Skip:** Fusion folder is a placeholder |
+
+## Update 2026-12-01 (fusion-ai-skills, files read at the pinned commit, nothing executed)
+- Drift skills (schema, data, remediation): **adapted as method only** into `.claude/skills/config-workbook/drift-severity-method.md`; scripts verified offline (stdlib only, no network/subprocess), not ported; `Bash(python:*)`/`Bash(sh:*)` grants and the test-pack `rm -rf` runner rejected.
+- fusion-integration-design-assistant: reference-only (authored reference cards, UPL-1.0).
+
+## Update 2026-12-01 (fusion-ai-studio and FSCR; text read, nothing executed; agent-reported, spot-check before relying)
+**oracle/fusion-ai-studio @ d80de965 (release-26D), UPL-1.0 confirmed.**
+- ATLAS ("Agentic Testing and Lifecycle Automation Suite", per README): a testing framework for AI Studio workflows and apps, run through the `aistudio` CLI (4 MB `aistudio.js`, not read).
+  Per the README and authoring prompts it offers structural assertions (required/prohibited node paths, contains/notContains, execution counts), semantic judging (local by default), file replay vs live
+  data, recorded-data masking, baseline-vs-candidate runs, per-LLM-node model sweeps and CI reports. It does not claim to test Fusion transactions or business outcomes.
+- Evidence classes: (1) documented capability: README and how-to; ATLAS authoring prompts are instructions to an AI coding assistant, not product docs; (2) sample code only: ~330 `.wf/.bo/.app` samples under `aiapps/`;
+  (3) change log / announcements; binaries unread. Unverified: whether ATLAS runs outside the CLI.
+- QAVA applicability (read-only analysis only): review ATLAS test definitions given to us as data (missing negative/notContains assertions, replay-only suites with no live run); seed release impact from the 26D `aiapps` change log.
+  QAVA must not claim to run ATLAS, to validate agent outcomes (replay skips live services), or any Oracle endorsement. No product feature is started.
+**oracle/Fusion-Setup-Configuration-Registry** pin 2801695 (2026-10-19) vs upstream cab7589 (2026-11-20): 8 "FSCR 26D" commits; 912 files added, 14 removed, 696 changed; licence file byte-identical (UPL-1.0).
+Local `vendor/fscr` is gitignored and absent in this checkout, so the local copy is **unverified**; the comparison is pin-tree vs HEAD. Four scripts that `core/fscr/script_classes.json` classifies changed upstream
+(`upload_and_initiate.py` 177 diff lines, `task_hook.py`, `data_loader_metadata.py`, `xlsx_sample_workbook.py`); only part of the first diff was read. Hundreds of new upstream scripts are unclassified and must not be run.
+`EXECUTABLE_OPERATIONS` is unchanged. **Recommendation: stay on the pin for execution**; upgrade only after `scripts/check_fscr_upgrade.py` and a re-review of the four classified scripts.
+Concrete improvements: (1) an ATLAS test-definition reviewer (read-only); (2) evidence-class labels for ATLAS in KNOWLEDGE_SOURCES.md if ever ingested; (3) run the FSCR upgrade check against cab7589 and record it;
+(4) consider the upstream implementation-validation schema idea for the evidence pack; (5) seed 26D release-impact entries from the `aiapps` change log. None is started.
+FSCR script review follow-up (agent-reported): `task_hook.py` and `data_loader_metadata.py` diffs are 6 lines each (a REST-Framework-Version header note; the second not identified, small); `upload_and_initiate.py` adds an FBDI filename metadata lookup via POST and is classified write-class, so it needs a class re-review before any upgrade; `xlsx_sample_workbook.py` diff still unread. Recommendation unchanged: stay on the pin; re-review those two scripts before any selective port.

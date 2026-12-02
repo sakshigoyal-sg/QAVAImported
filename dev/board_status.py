@@ -9,9 +9,9 @@ Process activity is read from the OS (ps/pgrep), git and file times, never from 
 from __future__ import annotations
 
 import argparse
+import json
 import re
 import subprocess
-import sys
 import time
 from datetime import datetime
 from pathlib import Path
@@ -67,12 +67,60 @@ def task_lines():
     return rows
 
 
+def ledger():
+    f = BOARD / "handoffs" / "bridge" / "ledger.jsonl"
+    rows = []
+    for ln in f.read_text().splitlines() if f.exists() else []:
+        try:
+            rows.append(json.loads(ln))
+        except ValueError:
+            pass
+    return rows
+
+
+def state_of(tool, running, rows, tasks_text):
+    """One of: Running, Waiting for usage allowance, Interrupted, Blocked, Awaiting validation, Idle. Evidence first, declared status second."""
+    mine = [r for r in rows if r.get("tool") == tool]
+    if running:
+        return "Running (OS process present)"
+    if mine:
+        r = mine[-1]
+        if r["status"] == "usage_limit":
+            return f"Waiting for usage allowance (last call {r['at']}, retry {r.get('retry_at') or 'unknown'})"
+        if r["status"] in ("timeout", "failed"):
+            return f"Interrupted (last call {r['at']}: {r['status']}, session {r.get('session') or 'unknown'})"
+        if r["status"] == "ok" and r.get("write"):
+            return "Awaiting validation (last write run finished; check diff and tests)"
+    if "BLOCKED" in tasks_text.upper():
+        return "Blocked (a task declares it)"
+    return "Idle"
+
+
+def usage_table(rows):
+    agg = {}
+    for r in rows:
+        k = (r.get("task"), r.get("tool"), r.get("model") or "-", r.get("effort") or "-")
+        a = agg.setdefault(k, [0, 0, 0, 0])
+        a[0] += 1
+        a[1] += r.get("seconds") or 0
+        a[2] += r.get("tokens") or 0
+        a[3] += r["status"] != "ok"
+    out = ["| Task | Tool | Model | Effort | Calls | Not ok | Seconds | Tokens (reported) |", "|---|---|---|---|---|---|---|---|"]
+    for (t, tool, m, e), (n, sec, tok, bad) in sorted(agg.items(), key=lambda x: str(x)):
+        out.append(f"| {t} | {tool} | {m} | {e} | {n} | {bad} | {sec} | {tok or 'not reported'} |")
+    return out
+
+
 def render():
     now = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     L = [f"# Live status (generated {now} by dev/board_status.py)", "",
          "Evidence comes from the OS and git, not from task fields. A Codex process that is not listed is not running.", "",
          "## Codex (OS processes)"]
     cp = codex_procs()
+    rows = ledger()
+    tt = "\n".join(r for r in task_lines())
+    L.insert(2, f"**Codex state:** {state_of('codex', bool(cp), rows, tt)}  \n**Claude state:** {state_of('claude', False, rows, '')} (Claude work happens in the interactive session, not through the bridge)")
+    L.insert(3, "")
     if cp:
         for pid, et, cpu, stat, cwd, sb in cp:
             L.append(f"- RUNNING pid {pid}, elapsed {et}, cpu {cpu}%, state {stat}, sandbox {sb}, cwd {cwd}")
@@ -85,12 +133,13 @@ def render():
     L += ["", "## Codex uncommitted files"] + [f"- `{l}`" for l in sh(["git", "status", "--short"], WORKTREES['codex']).splitlines()[:15]]
     L += ["", "## Recent commits (since board creation, all branches)"]
     L += [f"- {l}" for l in sh(["git", "log", "--all", "--since=2026-12-01 08:55", "--format=%h %ad %d %s", "--date=format:%H:%M", "-12"], MAIN).splitlines()]
+    L += ["", "## Usage by task, tool, model and effort (from the bridge ledger; Claude interactive usage is not in it)"] + usage_table(rows)
     L += ["", "## Tasks (declared, not proof of activity)", "| Task | Owner | Status |", "|---|---|---|"] + task_lines()
     L += ["", "## Handoffs", *[f"- {p.name}" for p in sorted((BOARD / "handoffs").glob("*.md"))]]
     ho = sorted((BOARD / "handoffs").glob("codex-to-claude*.md"))
     L.append("- Codex report: " + (ho[-1].name if ho else "not written yet"))
     L += ["", "## Where to look", f"- This file: {BOARD}/STATUS.md", f"- Tasks: {BOARD}/tasks/", f"- Handoffs: {BOARD}/handoffs/",
-          f"- Bridge answers: {BOARD}/handoffs/bridge/", "- Codex exec runs ephemeral: it keeps no session log; token usage is printed in its final answer file only.",
+          f"- Bridge answers: {BOARD}/handoffs/bridge/", "- Codex sessions are persistent: ~/.codex/sessions rollout files; ids in ledger.jsonl; redacted events in evidence/bridge-events/; resume with dev/agent_bridge.py --resume <id>.",
           "- Live: `watch -n 30 cat " + str(BOARD) + "/STATUS.md` or `cd <codex worktree> && git status`."]
     (BOARD / "STATUS.md").write_text("\n".join(L) + "\n")
 
