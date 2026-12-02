@@ -1,7 +1,8 @@
-import { test, Page } from '@playwright/test';
+import { Page } from '@playwright/test';
+import { test } from './portal-test';
 import * as fs from 'fs';
 import * as path from 'path';
-import { login, openAutomationStudio } from './helpers';
+import { openAutomationStudio } from './helpers';
 
 // "Automated keyboard / accessibility-tree checks" (NOT screen-reader testing).
 // Records, per screen: the first 60 Tab stops (name, role, whether a visible
@@ -45,9 +46,9 @@ test.describe('Keyboard / a11y-tree probe', () => {
   test.skip(!process.env.A11Y_SCAN, 'Set A11Y_SCAN=1 to run the evidence probe.');
   test.setTimeout(10 * 60_000);
 
-  test('probe representative screens', async ({ page }) => {
+  test('probe representative screens', async ({ page, login }) => {
     const out: Record<string, any> = {};
-    await login(page);
+    await login();
     await page.waitForTimeout(1500);
     for (const p of ['testgen', 'projects', 'impact', 'release-explorer', 'automation', 'copilot', 'kb', 'history']) {
       await page.evaluate((pg) => (document.querySelector(`.nav-item[data-page="${pg}"]`) as HTMLElement)?.click(), p);

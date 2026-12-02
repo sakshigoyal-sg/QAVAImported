@@ -1,8 +1,9 @@
-import { test, Page } from '@playwright/test';
+import { Page } from '@playwright/test';
+import { test } from './portal-test';
 import AxeBuilder from '@axe-core/playwright';
 import * as fs from 'fs';
 import * as path from 'path';
-import { login, openAutomationStudio, pollUntil, studioProjectId } from './helpers';
+import { openAutomationStudio, pollUntil, studioProjectId } from './helpers';
 
 // Full accessibility sweep (Workstream C, VPAT). Not an assertion gate: it
 // records every axe violation per screen into docs/accessibility/evidence/ so
@@ -64,7 +65,7 @@ test.describe('Accessibility sweep (axe-core, WCAG 2.2 A/AA working baseline)', 
   test.skip(!process.env.A11Y_SCAN, 'Set A11Y_SCAN=1 to run the full evidence sweep.');
   test.setTimeout(15 * 60_000);
 
-  test('every sidebar page and every Automation Studio area', async ({ page }) => {
+  test('every sidebar page and every Automation Studio area', async ({ page, login }) => {
     try {
       await scanAll(page);
     } finally {
@@ -80,7 +81,7 @@ async function scanAll(page: Page) {
     await settle(page, 500);
     await scan(page, 'login');
 
-    await login(page);
+    await login();
     await settle(page);
     const pages: string[] = await page.$$eval('nav.sidebar .nav-item[data-page]', (els) =>
       els.filter((e) => (e as HTMLElement).offsetParent !== null).map((e) => (e as HTMLElement).dataset.page!));

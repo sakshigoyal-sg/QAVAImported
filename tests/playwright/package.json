@@ -2,7 +2,7 @@
   "name": "qava-ui-smoke",
   "private": true,
   "version": "1.0.0",
-  "description": "Dev-only Playwright (JS) smoke tests for the Stage 1 UI transformation. Not referenced by app.py, requirements.txt, or dev/verify.py — the Python test suite remains the gate. Run manually: npm install && npx playwright install chromium && npm test (with the dev server already running on :8000, or set BASE_URL).",
+  "description": "Opt-in portal UI smoke tests for an isolated local QAVA server. See docs/reference/testing-and-lint.md.",
   "scripts": {
     "test": "playwright test"
   },
