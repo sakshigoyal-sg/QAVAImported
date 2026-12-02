@@ -64,6 +64,7 @@ from core.rbac import Permission, require_permission, require_privileged, is_pri
 # Attached via the decorator's dependencies=[...] so FastAPI reuses the cached
 # get_current_user result. tests/test_vapt_batch2_roles_config.py pins the set.
 _REQUIRE_CREATE_JOB = Depends(require_permission(Permission.CREATE_JOB))
+from core.http_responses import content_disposition as _content_disposition, server_error
 from core.scope_context import ScopeDeniedError, resolve_scope, visible_project_ids
 from core.excel_safety import harden_workbook
 from core.settings import settings
@@ -328,6 +329,12 @@ class Job:
 JOB_STORE: dict[str, Job] = {}
 
 
+async def _persist_new_job(job: "Job", user_id: int) -> None:
+    """Record jobs that require both live tracking and ordinary job history."""
+    await _track_job(job, user_id)
+    await _db.upsert_job(job, user_id)
+
+
 async def _track_job(job: "Job", user_id: int) -> None:
     """Wave 1 Packet 1.5 (ADR-056): the one place a new job gets registered.
     Adds JOB_STORE (unchanged — still the live source of truth for progress/
@@ -583,14 +590,6 @@ def _halt_if_cost_error(job: Job, exc: BaseException) -> bool:
             break
         cur, seen = (cur.__cause__ or cur.__context__), seen + 1
     return _job_should_stop(job) and job.error == COST_LIMIT_ERROR_CODE
-
-
-def _content_disposition(filename: str) -> str:
-    """VAPT-040: a download filename can come from a path parameter or stored
-    name; only plain filename characters reach the header, so a quote or
-    semicolon cannot add header parameters."""
-    safe = re.sub(r"[^A-Za-z0-9._ ()\-]", "_", str(filename or "download")).strip(" .") or "download"
-    return f'attachment; filename="{safe[:200]}"'
 
 
 DIAGNOSTICS_DIR = BASE_DIR / "logs" / "diagnostics"
@@ -862,11 +861,7 @@ async def _read_upload_limited(file: UploadFile, max_mb: float) -> bytes:
 
 
 def _server_error(status: int, public_msg: str) -> HTTPException:
-    """Log the active exception in full, return a client-safe HTTPException.
-    Raw exception text (paths, SQL, provider responses, config values) stays
-    in the server log instead of being sent to the browser."""
-    logger.exception(public_msg)
-    return HTTPException(status_code=status, detail=public_msg)
+    return server_error(logger, status, public_msg)
 
 
 def _server_error_body(public_msg: str) -> dict:
@@ -2911,40 +2906,14 @@ async def cost_stats(_user=Depends(get_current_user)):
 
 
 # P2: Workflow Engine endpoint
-class WorkflowRunRequest(BaseModel):
-    workflow: str
-    context: dict = Field(default_factory=dict)
+from core.api_routes.workflows import (  # noqa: E402,F401
+    WorkflowRunRequest,
+    list_workflows,
+    router as _workflows_router,
+    run_workflow,
+)
 
-@app.post("/api/v1/workflows/run", dependencies=[_REQUIRE_CREATE_JOB])
-async def run_workflow(req: WorkflowRunRequest, _user=Depends(get_current_user)):
-    """Execute a named workflow. Existing APIs unchanged. Auth required."""
-    # G1-1 Step 2 — req.context is a fully client-supplied dict merged
-    # straight into the workflow's execution context with no validation;
-    # any task node reading a project_id out of it today would be trusting
-    # an unverified claim. Verify it up front, before any task runs, rather
-    # than leaving each task author to remember to check it themselves.
-    if req.context.get("project_id"):
-        try:
-            await resolve_scope(_user, req.context["project_id"])
-        except ScopeDeniedError as _err:
-            raise HTTPException(status_code=404, detail="Project not found.") from _err
-    try:
-        from orchestration.workflow_engine import WorkflowEngine
-        from orchestration.workflow_loader import load_workflow
-        wf = load_workflow(req.workflow)
-        engine = WorkflowEngine()
-        result = await engine.run(wf, context={**req.context, "_user": _user})
-        return result
-    except KeyError as e:
-        raise HTTPException(404, str(e)) from e
-    except Exception as _err:
-        raise _server_error(500, 'Workflow failed.') from _err
-
-@app.get("/api/v1/workflows")
-async def list_workflows(_user=Depends(get_current_user)):
-    """List available workflows."""
-    from orchestration.workflow_loader import list_workflows
-    return {"workflows": list_workflows()}
+app.include_router(_workflows_router)
 
 
 # ── Auth endpoints ─────────────────────────────────────────────────────────────
@@ -6577,8 +6546,7 @@ async def scenario_generate(
               "doc_type": "SCENARIO_BUILDER", "notify_webhook": _clean_webhook(notify_webhook),
               "user_id": current_user["id"]}
     job = Job(job_id=job_id, job_type=JobType.TEST_GENERATION, params=_safe_params(params))
-    await _track_job(job, current_user["id"])
-    await _db.upsert_job(job, current_user["id"])
+    await _persist_new_job(job, current_user["id"])
     background_tasks.add_task(run_scenario_job_with_fallback, job_id, params, current_user["id"])
     logger.info(f"[Job {job_id[:8]}] SCENARIO started — module={module}, objective={objective[:60]}")
     return JSONResponse(status_code=202, content={"job_id": job_id, "status": "queued"})
@@ -6610,8 +6578,7 @@ async def enterprise_scenario_generate(
               "doc_type": "SCENARIO_BUILDER", "notify_webhook": _clean_webhook(notify_webhook),
               "user_id": current_user["id"], "enterprise": True}
     job = Job(job_id=job_id, job_type=JobType.TEST_GENERATION, params=_safe_params(params))
-    await _track_job(job, current_user["id"])
-    await _db.upsert_job(job, current_user["id"])
+    await _persist_new_job(job, current_user["id"])
     background_tasks.add_task(run_enterprise_scenario_job, job_id, params, current_user["id"])
     logger.info(f"[Enterprise {job_id[:8]}] SCENARIO started — module={module}, objective={objective[:60]}")
     return JSONResponse(status_code=202, content={"job_id": job_id, "status": "queued"})
@@ -6639,8 +6606,7 @@ async def nextgen_generate_from_release(
               "doc_type": "RELEASE_KNOWLEDGE", "notify_webhook": _clean_webhook(notify_webhook),
               "user_id": current_user["id"]}
     job = Job(job_id=job_id, job_type=JobType.TEST_GENERATION, params=_safe_params(params))
-    await _track_job(job, current_user["id"])
-    await _db.upsert_job(job, current_user["id"])
+    await _persist_new_job(job, current_user["id"])
     background_tasks.add_task(run_generation_from_release_job, job_id, params, impact_context.strip(), current_user["id"])
     logger.info(f"[Job {job_id[:8]}] RELEASE_TC started — release={oracle_release}, module={module}")
     return JSONResponse(status_code=202, content={"job_id": job_id, "status": "queued"})
@@ -6660,8 +6626,7 @@ async def enterprise_nextgen_generate_from_release(
               "doc_type": "RELEASE_KNOWLEDGE", "notify_webhook": _clean_webhook(notify_webhook),
               "user_id": current_user["id"], "enterprise": True}
     job = Job(job_id=job_id, job_type=JobType.TEST_GENERATION, params=_safe_params(params))
-    await _track_job(job, current_user["id"])
-    await _db.upsert_job(job, current_user["id"])
+    await _persist_new_job(job, current_user["id"])
     background_tasks.add_task(run_enterprise_generation_from_release_job, job_id, params, impact_context.strip(), current_user["id"])
     logger.info(f"[Enterprise {job_id[:8]}] RELEASE_TC started — release={oracle_release}, module={module}")
     return JSONResponse(status_code=202, content={"job_id": job_id, "status": "queued"})
@@ -6669,93 +6634,15 @@ async def enterprise_nextgen_generate_from_release(
 
 # ─── Test Estimation Engine ───────────────────────────────────────────────────
 
-from pydantic import BaseModel as _BaseModel
+from core.api_routes.estimation import (  # noqa: E402,F401
+    _EstimationRequest,
+    estimation_calculate,
+    estimation_export,
+    estimation_taxonomy,
+    router as _estimation_router,
+)
 
-class _EstimationRequest(_BaseModel):
-    selected_scope:      dict
-    phases:              list
-    coverage:            str  = "full"
-    oic_flows:           int  = 0
-    fbdi_objects:        int  = 0
-    ai_assisted:         bool = True
-    team_experience:     str  = "experienced"
-    uat_personas:        int  = 5
-    sme_availability:    str  = "good"
-    uat_cycles:          int  = 1
-    manual_script_count: int  = 0
-
-
-@app.get("/api/estimation/taxonomy")
-async def estimation_taxonomy(current_user: dict = Depends(get_current_user)):
-    """Return the Oracle Fusion process taxonomy for the estimation module selector."""
-    from core.estimation_engine import get_taxonomy_summary
-    return JSONResponse(content=await asyncio.to_thread(get_taxonomy_summary))
-
-
-@app.post("/api/estimation/calculate")
-async def estimation_calculate(
-    payload: _EstimationRequest,
-    current_user: dict = Depends(get_current_user),
-):
-    """Run the estimation engine and return results as JSON (no job queue — pure calculation)."""
-    if not payload.selected_scope:
-        raise HTTPException(422, "selected_scope must not be empty.")
-    valid_phases = {"sit", "e2e", "uat"}
-    bad = [p for p in payload.phases if p not in valid_phases]
-    if bad:
-        raise HTTPException(422, f"Unknown phases: {bad}. Must be sit, e2e, or uat.")
-    from core.estimation_engine import calculate_estimation, EstimationInputError
-    try:
-        result = await asyncio.to_thread(
-            calculate_estimation,
-            payload.selected_scope,
-            payload.phases,
-            payload.coverage,
-            payload.oic_flows,
-            payload.fbdi_objects,
-            payload.ai_assisted,
-            payload.team_experience,
-            payload.uat_personas,
-            payload.sme_availability,
-            payload.uat_cycles,
-            payload.manual_script_count,
-        )
-        return JSONResponse(content=result)
-    except EstimationInputError as exc:
-        raise HTTPException(422, str(exc)) from exc
-    except Exception as exc:
-        logger.error("[Estimation] Calculation error: %s", exc)
-        raise _server_error(500, 'Estimation failed.') from exc
-
-
-@app.post("/api/estimation/export")
-async def estimation_export(
-    payload: dict,
-    current_user: dict = Depends(get_current_user),
-):
-    """Generate and return an Excel workbook from a previously calculated estimation result."""
-    if not isinstance(payload, dict) or "combined" not in payload:
-        raise HTTPException(422, "Invalid estimation result payload.")
-    from core.estimation_output_builder import build_estimation_excel
-    from core.estimation_engine import recalculate_from_result, EstimationInputError
-    try:
-        # Re-derive every figure from the recorded inputs rather than trusting
-        # the numbers the client posted back.
-        payload = await asyncio.to_thread(recalculate_from_result, payload)
-    except EstimationInputError as exc:
-        raise HTTPException(422, str(exc)) from exc
-    try:
-        out_path = await asyncio.to_thread(build_estimation_excel, payload, str(OUTPUT_DIR))
-        filename = Path(out_path).name
-        return FileResponse(
-            path=out_path,
-            media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-            filename=filename,
-            headers={"Content-Disposition": _content_disposition(filename)},
-        )
-    except Exception as exc:
-        logger.error("[Estimation] Excel export error: %s", exc)
-        raise _server_error(500, 'Export failed.') from exc
+app.include_router(_estimation_router)
 
 
 # ─── Oracle Fusion Implementation Copilot ─────────────────────────────────────
