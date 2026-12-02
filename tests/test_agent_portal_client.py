@@ -74,3 +74,40 @@ async def test_failed_initial_login_closes_client(monkeypatch):
             pytest.fail("login should not enter the context")
 
     client.aclose.assert_awaited_once()
+
+
+@pytest.mark.anyio
+@pytest.mark.parametrize("login_failure", [401, 503])
+async def test_concurrent_failed_refresh_does_not_reauthenticate_waiters(login_failure):
+    both_expired = asyncio.Event()
+    expired_requests = 0
+    logins = 0
+
+    async def handle(request):
+        nonlocal logins, expired_requests
+        if request.url.path == "/auth/login":
+            logins += 1
+            if logins == 2:
+                return httpx.Response(login_failure)
+            return httpx.Response(200, json={"access_token": f"token-{logins}"})
+        if request.headers["Authorization"] == "Bearer token-1":
+            expired_requests += 1
+            if expired_requests == 2:
+                both_expired.set()
+            await asyncio.wait_for(both_expired.wait(), timeout=2)
+            return httpx.Response(401)
+        return httpx.Response(200, json={"ok": True})
+
+    portal = PortalClient("http://test", "agent@example.test", "fixture")
+    async with httpx.AsyncClient(transport=httpx.MockTransport(handle)) as client:
+        portal._client = client
+        await portal._login()
+        errors = await asyncio.gather(portal.get_kb_stats(), portal.get_kb_stats(), return_exceptions=True)
+
+        assert all(isinstance(error, httpx.HTTPStatusError) for error in errors)
+        assert sorted(error.response.status_code for error in errors) == sorted([401, login_failure])
+        assert logins == 2
+        assert expired_requests == 2
+
+        assert await portal.get_kb_stats() == {"ok": True}
+        assert logins == 3

@@ -7,11 +7,17 @@ from __future__ import annotations
 
 import asyncio
 import logging
+from dataclasses import dataclass
 from typing import Any
 
 import httpx
 
 logger = logging.getLogger(__name__)
+
+
+@dataclass
+class _RefreshAttempt:
+    failed: bool = False
 
 
 class PortalClient:
@@ -25,7 +31,7 @@ class PortalClient:
         self._token: str | None = None
         self._client: httpx.AsyncClient | None = None
         self._refresh_lock = asyncio.Lock()
-        self._auth_generation = 0
+        self._refresh_attempt = _RefreshAttempt()
 
     # ── Lifecycle ──────────────────────────────────────────────────────────────
 
@@ -50,7 +56,7 @@ class PortalClient:
         resp.raise_for_status()
         body = resp.json()
         self._token = body["access_token"]
-        self._auth_generation += 1
+        self._refresh_attempt = _RefreshAttempt()
         # PRIV-006: the account id, not the email address
         logger.info("[PortalClient] Authenticated as user id %s", (body.get("user") or {}).get("id", "?"))
 
@@ -59,12 +65,21 @@ class PortalClient:
 
     async def _request(self, method: str, path: str, **kwargs) -> Any:
         url = f"{self.base_url}{path}"
-        generation = self._auth_generation
+        attempt = self._refresh_attempt
         response = await self._client.request(method, url, headers=self._headers(), **kwargs)
         if response.status_code == 401:
             async with self._refresh_lock:
-                if generation == self._auth_generation:
-                    await self._login()
+                if attempt.failed:
+                    response.raise_for_status()
+                if attempt is self._refresh_attempt:
+                    try:
+                        await self._login()
+                    except (Exception, asyncio.CancelledError):
+                        # Requests already using this session must not launch
+                        # another login. A later request may try a fresh wave.
+                        attempt.failed = True
+                        self._refresh_attempt = _RefreshAttempt()
+                        raise
             response = await self._client.request(method, url, headers=self._headers(), **kwargs)
         response.raise_for_status()
         return response.json()

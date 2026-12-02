@@ -1,12 +1,14 @@
 import type { Page } from '@playwright/test';
 import { StudioPage } from './studio-page';
+import { requirePortalOrigin } from './portal-origin';
 
 // Sign in through the real portal once per worker using a disposable account.
-export async function signIn(page: Page, email = process.env.QAVA_E2E_EMAIL, password = process.env.QAVA_E2E_PASSWORD) {
+export async function signIn(page: Page, origin: string, email = process.env.QAVA_E2E_EMAIL, password = process.env.QAVA_E2E_PASSWORD) {
   if (!email || !password) {
     throw new Error('Set QAVA_E2E_EMAIL and QAVA_E2E_PASSWORD before running the Playwright tests.');
   }
   await page.goto('/app');
+  requirePortalOrigin(page.url(), origin);
   await page.fill('input[type=email]', email);
   await page.fill('input[type=password]', password);
   await page.click('#auth-login-btn');

@@ -31,6 +31,15 @@ def _run_capabilities(base, token):
 
         module = page.locator('#est-module-selector input[data-l1="Purchasing"]')
         module.check(timeout=20_000)
+        def add_display_text(route):
+            response = route.fetch()
+            data = response.json()
+            data["combined"]["team_composition"][0].update(
+                role="<b>Analyst</b>", count="<b>2</b>", utilization="<b>50%</b>",
+            )
+            route.fulfill(response=response, json=data)
+
+        page.route("**/api/estimation/calculate", add_display_text)
         page.locator("#est-calculate-btn").click()
         expect(page.locator("#est-state-results")).to_be_visible(timeout=20_000)
         expect(page.locator("#est-metric-scripts")).not_to_have_text("—")
@@ -38,6 +47,10 @@ def _run_capabilities(base, token):
         expect(sit).to_be_visible()
         assert sit.locator("th").first.evaluate("(el) => getComputedStyle(el).backgroundColor") == "rgb(252, 248, 241)"
         expect(sit.locator(".est-phase-number").first).to_have_css("text-align", "right")
+        team = page.locator("#est-team-table")
+        expect(team.get_by_role("cell", name="<b>Analyst</b>")).to_be_visible()
+        expect(team.get_by_role("cell", name="<b>2</b>")).to_be_visible()
+        expect(team.get_by_role("cell", name="<b>50%</b>")).to_be_visible()
         with page.expect_download() as download:
             page.get_by_role("button", name="Download Excel").click()
         assert download.value.suggested_filename.endswith(".xlsx")

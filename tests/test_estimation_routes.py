@@ -71,3 +71,18 @@ async def test_estimation_validation_and_safe_server_errors(transport, monkeypat
     assert empty.json()["detail"] == "selected_scope must not be empty."
     assert error.status_code == 500
     assert error.json() == {"detail": "Estimation failed."}
+
+
+@pytest.mark.anyio
+async def test_estimation_export_validates_envelope_and_keeps_legacy_inputs(transport):
+    inputs = {"selected_scope": SCOPE, "phases": ["sit"]}
+    async with httpx.AsyncClient(transport=transport, base_url="http://test") as client:
+        malformed = await client.post(BASE + "/export", json={"inputs": inputs, "combined": "invalid"})
+        missing = await client.post(BASE + "/export", json={"inputs": inputs})
+        legacy = await client.post(BASE + "/export", json={
+            "inputs": inputs, "combined": {"manual_script_count": 27}, "sit": {"ignored": True},
+        })
+
+    assert malformed.status_code == missing.status_code == 422
+    assert missing.json()["detail"] == "Invalid estimation result payload."
+    assert legacy.status_code == 200
