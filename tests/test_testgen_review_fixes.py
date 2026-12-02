@@ -960,6 +960,25 @@ def test_xlsx_hidden_sheet_is_tagged_and_trailing_blank_columns_trimmed(tmp_path
     assert any("hidden" in w for w in parsed.warnings)
 
 
+def test_workbook_dimension_reset_failure_does_not_return_partial_input(tmp_path, monkeypatch):
+    import openpyxl
+    from openpyxl.worksheet._read_only import ReadOnlyWorksheet
+
+    wb = openpyxl.Workbook()
+    wb.active.append(["First row"])
+    wb.active.append(["A row that might be omitted"])
+    path = tmp_path / "requirements.xlsx"
+    wb.save(path)
+
+    def fail_reset(sheet):
+        raise RuntimeError("private parser diagnostic")
+
+    monkeypatch.setattr(ReadOnlyWorksheet, "reset_dimensions", fail_reset)
+    with pytest.raises(DocumentParseError, match="could not be read") as error:
+        parse_document(str(path))
+    assert "private parser diagnostic" not in str(error.value)
+
+
 def test_csv_handles_windows_encoding_and_semicolon_delimiter(tmp_path):
     parsed = parse_document(_write(tmp_path, "cp.csv", "name;qty\ncaf\xe9;1\nth\xe9;2\n".encode("cp1252")))
     assert "café | 1" in parsed.raw_text and "name | qty" in parsed.raw_text
