@@ -281,10 +281,6 @@ class Agent:
             resolve_secret=lambda name: self._secret(run, name),
             resolve_dataset=lambda did: ds if ds and int(ds.get("id", -1)) == int(did) else None,
             revalidate=revalidate, cancelled=lambda: state["cancel"] or self.stop.is_set(), record=record, log=log)
-        allowed = list(env.get("allowed_hosts") or [])
-        host = urlparse(env["base_url"]).hostname
-        if host and host not in allowed:
-            allowed.append(host)
         log(f"Agent {self.name} started run #{rid} ({(run.get('test') or {}).get('test_key', '')}) on {env.get('name', '')} "
             f"[{run['browser']}]" + (" — FIXTURE environment, not a real application" if run.get("is_fixture") else ""))
         driver = None
@@ -293,12 +289,13 @@ class Agent:
             if env.get("credential_mode") == "agent_local" and env.get("username") and not self._password(run):
                 raise RuntimeError(f"No password is configured on this agent for environment {env.get('id')} "
                                    f"(set QAVA_ENV_PASSWORD_{env.get('id')})")
-            from core.automation_studio.engine import LazyDriver
-            driver = LazyDriver(lambda: self.driver_factory(
-                base_url=env["base_url"], allowed_hosts=allowed, evidence_dir=edir,
-                browser=run["browser"], idle_script=env.get("idle_script", ""),
-                login_profile=env.get("login_profile") or {}, username=env.get("username", ""),
-                password_provider=lambda: self._password(run), upload_root=None, log=log))
+            from core.automation_studio.playwright_driver import create_run_driver
+            driver = create_run_driver(
+                self.driver_factory, environment=env, evidence_dir=edir, browser=run["browser"],
+                idle_script=env.get("idle_script", ""), login_profile=env.get("login_profile") or {},
+                username=env.get("username", ""), password_provider=lambda: self._password(run),
+                upload_root=None, log=log,
+            )
             iterations = (ds or {}).get("rows") or None
             verdict = Engine(driver, ctx).run(run["definition"], iterations=iterations)
             status, reason = verdict.status, verdict.reason

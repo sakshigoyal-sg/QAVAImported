@@ -1,6 +1,6 @@
 import { expect } from '@playwright/test';
 import { test } from './portal-test';
-import { openAutomationStudio, pollUntil } from './helpers';
+import { openAutomationStudio } from './helpers';
 
 // Covers the plan's backward-compatibility requirement: the React Flow canvas
 // must round-trip the exact qava.flow/1 tree shape through save/reload with
@@ -32,7 +32,7 @@ test.describe('Flow Builder — React Flow canvas', { tag: ['@studio', '@writes-
     await page.click('#fb-save');
     await page.waitForSelector('.ui-dialog .field-input');
     await page.click('.ui-dialog button.btn-primary');
-    await pollUntil(page, () => /Saved version/.test(document.getElementById('st-msg')!.innerText));
+    await expect(page.locator('#st-msg')).toContainText('Saved version', { timeout: 15_000 });
 
     const testId = await page.evaluate(() => st.ed.test.id);
     await studio.openArea('tests');

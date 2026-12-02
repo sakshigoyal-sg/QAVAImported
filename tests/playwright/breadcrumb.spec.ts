@@ -1,6 +1,6 @@
 import { expect, Page } from '@playwright/test';
 import { test } from './portal-test';
-import { openAutomationStudio, pollUntil } from './helpers';
+import { openAutomationStudio } from './helpers';
 
 // Navigation Stage A: the shared QavaUI.renderBreadcrumb component, driven
 // through its two real consumers in the running SPA. The scoped-account case
@@ -52,11 +52,11 @@ test.describe('Shared breadcrumb (navigation Stage A)', () => {
     // Click through: Automation → step 1 → step 2 → step 3.
     await page.evaluate(() => navigateTo('automation'));
     await page.click('#page-automation .assurance-journey li:nth-child(1) button');
-    await pollUntil(page, () => !document.getElementById('page-platform-intel')!.classList.contains('hidden'));
+    await expect(page.locator('#page-platform-intel')).toBeVisible({ timeout: 15_000 });
     await page.click('#page-platform-intel .assurance-journey li:nth-child(2) button');
-    await pollUntil(page, () => !document.getElementById('page-taxonomy-coverage')!.classList.contains('hidden'));
+    await expect(page.locator('#page-taxonomy-coverage')).toBeVisible({ timeout: 15_000 });
     await page.click('#page-taxonomy-coverage .assurance-journey li:nth-child(3) button');
-    await pollUntil(page, () => !document.getElementById('page-automation')!.classList.contains('hidden'));
+    await expect(page.locator('#page-automation')).toBeVisible({ timeout: 15_000 });
     expect(errors, errors.join('\n')).toHaveLength(0);
   });
 
@@ -113,7 +113,7 @@ test.describe('Shared breadcrumb (navigation Stage A)', () => {
     expect((await crumb()).current).toBe('Training guide');
 
     await page.click('#st-crumbs li:first-child a');
-    await pollUntil(page, () => document.getElementById('st-crumb')?.innerText === 'Overview');
+    await expect(page.locator('#st-crumb')).toHaveText('Overview', { timeout: 15_000 });
     expect(await page.evaluate(() => st.area)).toBe('overview');
   });
 });

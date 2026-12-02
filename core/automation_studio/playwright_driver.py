@@ -27,7 +27,7 @@ from typing import Any, Dict, List, Optional
 import hashlib
 from urllib.parse import unquote, urljoin, urlparse
 
-from core.automation_studio.engine import Driver, ResolvedStep, RunBlocked, StepOutcome
+from core.automation_studio.engine import Driver, LazyDriver, ResolvedStep, RunBlocked, StepOutcome
 from core.automation_studio.locators import is_dynamic_id, normalize_role, text_similarity
 from core.automation_studio.model import DIALOG_VALUE_RE, MAIN_WINDOW, SCROLL_VALUE_RE, WINDOW_ACTIONS
 from core.automation_studio.redaction import host_allowed
@@ -40,6 +40,22 @@ MAX_FRAME_DEPTH = 4
 # percent-encoded. An identity survives a page that reorders or re-creates its frames.
 _FRAME_ID_RE = re.compile(r"^(name|title|src):(.+)$", re.S)
 MAX_DOWNLOAD_MB = 50
+
+
+def create_run_driver(factory, *, environment: dict, browser: str, evidence_dir: Path,
+                      idle_script: str, login_profile: dict, username: str,
+                      password_provider, upload_root: Optional[Path], log) -> LazyDriver:
+    """Share run setup while the caller owns credentials and network policy."""
+    base_url = environment["base_url"]
+    allowed_hosts = list(environment.get("allowed_hosts") or [])
+    host = urlparse(base_url).hostname
+    if host and host not in allowed_hosts:
+        allowed_hosts.append(host)
+    return LazyDriver(lambda: factory(
+        base_url=base_url, allowed_hosts=allowed_hosts, evidence_dir=evidence_dir,
+        browser=browser, idle_script=idle_script, login_profile=login_profile,
+        username=username, password_provider=password_provider, upload_root=upload_root, log=log,
+    ))
 
 
 class _FrameProblem(RuntimeError):
