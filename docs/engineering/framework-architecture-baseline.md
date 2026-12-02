@@ -72,3 +72,19 @@ PostgreSQL environment values should be raw credentials and database names. The 
 The coordination handoff records the direct SDK calls in the optional intent-classification fallback, which both portal RAG paths disable. RAG answers and configuration tool turns already account for estimated usage, but the inspected paths do not carry SDK-reported counts into those records. These provider paths and Oracle business components remain with Claude. Portal smoke tags group application tests. Claude’s technical integration skill records OMBP as `no_local_source`, so verified process grouping awaits authorized source and component evidence. The project has no runtime evidence in this package for Redwood, live Oracle or worker-isolated business data. Candidate dependency removals were left in place.
 
 The native skill check verified discovery through the installed CLI. Claude’s integrity checker still needs its sync mode to explicitly accept the canonical symlink. Preserve existing untracked skill copies before bringing the tracked link into their checkout.
+
+## Package 3 — release and Studio boundaries
+
+Compared with the accepted Codex review fixes at `d8adc08b`.
+
+| Area | Measured change |
+| --- | --- |
+| HTTP composition | Ten operations moved to three capability routers. `app.py` fell from 13,684 to 13,414 lines. The selected OpenAPI operations and two request schemas matched the baseline byte for byte after sorting keys. |
+| Portal CSS | 516 lines of Configuration Review and Feature Adoption styling moved out of the shared stylesheet. The shared file fell from 8,016 to 7,500 lines. Computed styles matched in eight Chrome comparisons across desktop, tablet and mobile widths and both motion settings. |
+| Release I/O | The 26C/26D catalog route went from four JSON reads to two per request. Default assessment went from five release-data reads to three. The same request's catalog supplies the default and the response. There is no new cross-request cache. |
+| Release-cycle persistence | Connection opens for create, unscoped update and verified-scope update changed from 2/2/3 to 1/1/1. A scoped update applies the project predicate in SQL, and the transaction reads back its own write before commit. The benchmark used disposable SQLite. |
+| Studio execution | The hosted runner and customer agent share lazy browser preparation and base-host allowlist assembly. Their launch factories retain their deployment-specific network and credential policies. |
+| Playwright | Six ad hoc polling assertions became locator assertions in three specs. Five changed journeys passed against a loopback portal and a disposable project. |
+| Dependency and architecture checks | Tests check portal asset wiring, authentication and mounting on the moved configuration and adoption routes, shared request-body behavior, the two shared Studio runtime pins and the agent image’s Playwright release. `pip check` passed in the existing environment. |
+
+The measurements count file reads and connection opens directly. Timing was a local 20-invocation spot check and is not a production latency claim. The dependency work checks the current install and cross-runtime pins. A clean image build and fresh package resolution were outside this checkpoint. The provider, knowledge and live Oracle paths did not participate in the validation.
