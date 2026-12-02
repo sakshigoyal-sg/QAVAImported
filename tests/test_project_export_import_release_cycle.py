@@ -183,6 +183,7 @@ async def test_import_never_crashes_on_assessment_history_without_postgres(monke
         return MissingSchema()
 
     monkeypatch.setattr(_settings.settings, "enable_assurance_state_machine", True)
+    monkeypatch.setenv("POSTGRES_PASSWORD", "mock-connection-only")
     monkeypatch.setattr(asyncpg, "connect", connect)
     counts = await import_project(bundle, dry_run=False)
     assert counts["warnings"] == 0

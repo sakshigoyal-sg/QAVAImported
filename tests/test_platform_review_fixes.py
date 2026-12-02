@@ -764,6 +764,7 @@ async def test_pg_connect_uses_a_bounded_timeout(monkeypatch):
         return _Raw()
 
     monkeypatch.setitem(sys.modules, "asyncpg", types.SimpleNamespace(connect=_connect))
+    monkeypatch.setenv("POSTGRES_PASSWORD", "mock-connection-only")
     monkeypatch.delenv("POSTGRES_CONNECT_TIMEOUT", raising=False)
     from core.repository import PostgresConnectionProvider
     async with PostgresConnectionProvider().connection():
