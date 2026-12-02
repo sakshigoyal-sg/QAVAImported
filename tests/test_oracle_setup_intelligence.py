@@ -40,3 +40,16 @@ def test_prompt_context_labels_status_and_does_not_make_context_grounded():
     text = ctx.to_prompt_context(max_chars=4000)
     assert "Absence Plans" in text and "no task ordering is published or implied" in text and "not SME-reviewed" in text
     assert ctx.grounded is False
+
+
+def test_module_setup_map_joins_only_real_registry_areas_and_reports_gaps():
+    import json
+    from pathlib import Path
+    import scripts.build_module_setup_map as M
+    root = Path(M.ROOT)
+    assert json.loads((root / "data/oracle_knowledge/upl_intelligence/module_setup_map.json").read_text()) == json.loads(json.dumps(M.build(), sort_keys=True))
+    pay = S.setup_areas_for_module("Payables")
+    assert pay["task_count"] == 20 and pay["gap"] is None and pay["registry"][0]["functional_areas"] == ["Payables", "Payments"]
+    tax = S.setup_areas_for_module("Tax")
+    assert tax["task_count"] == 0 and "not the same as no setup in Oracle" in tax["gap"]
+    assert S.setup_areas_for_module("No Such Module") is None

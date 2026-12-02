@@ -20,6 +20,7 @@ from collections import Counter
 from pathlib import Path
 from typing import List, Optional
 
+_MAP_FILE = Path(__file__).resolve().parent.parent / "data" / "oracle_knowledge" / "upl_intelligence" / "module_setup_map.json"
 _FILE = Path(__file__).resolve().parent.parent / "data" / "oracle_knowledge" / "upl_intelligence" / "setup_task_hierarchy.json"
 MIN_TERMS = 2
 MIN_SCORE = 5.0
@@ -112,12 +113,24 @@ def find_setup_tasks(query: str, pillar: Optional[str] = None, k: int = 5) -> Li
     return out
 
 
+def setup_areas_for_module(module: str) -> Optional[dict]:
+    """Registry areas, task count and declared load modes for a Fusion module pack (module_setup_map.json); a `gap` row says the pinned
+    registry has no task files for the module, which is not the same as Oracle having no setup for it. None when the module is unknown."""
+    if "map" not in _state:
+        try:
+            _state["map"] = json.loads(_MAP_FILE.read_text(encoding="utf-8")).get("modules", [])
+        except (OSError, ValueError):
+            _state["map"] = []
+    want = re.sub(r"[^a-z0-9]+", " ", (module or "").lower()).strip()
+    return next((r for r in _state["map"] if re.sub(r"[^a-z0-9]+", " ", r["module"].lower()).strip() == want), None) if want else None
+
+
 def get_setup_intelligence(query: str, module: str = "", pillar: Optional[str] = None, k: int = 4) -> Optional[dict]:
     """Compact setup-task context for one generation call, or None when nothing relevant (absence is reported, never invented)."""
     tasks = find_setup_tasks(f"{query} {module}", pillar=pillar, k=k)
     if not tasks:
         return None
     meta = _load()["meta"]
-    return {"tasks": tasks, "source": meta, "ordering": "not_published",
+    return {"tasks": tasks, "module_areas": setup_areas_for_module(module) if _gate_ok() else None, "source": meta, "ordering": "not_published",
             "note": "task names and declared load modes from Oracle's Setup Configuration Registry (UPL-1.0); machine-extracted, not SME-reviewed; "
                     "Oracle publishes no ordering between these tasks here, and the load mode is a test-route hint, not a recommendation"}

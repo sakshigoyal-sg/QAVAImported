@@ -69,3 +69,11 @@ def automation_gaps() -> dict:
 def status() -> dict:
     meta = _load("ombp_catalog.json").get("_meta") or {}
     return {"sme_review": meta.get("sme_review"), "reuse_status": meta.get("reuse_status"), "executable_coverage": meta.get("executable_coverage")}
+
+
+def setup_areas_for_ombp(name: str) -> List[dict]:
+    """Registry setup areas behind an OMBP: OMBP -> keyword-inferred module packs -> module_setup_map. Two inferred joins, so the result is
+    a pointer for a human to review, never a verified dependency. Modules with no registry task files come back with their `gap`."""
+    from core.oracle_setup_intelligence import setup_areas_for_module
+    o = find_ombp(name)
+    return [r for r in (setup_areas_for_module(m) for m in (o["inferred"]["fusion_modules"] if o else [])) if r]
