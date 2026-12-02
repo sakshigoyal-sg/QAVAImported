@@ -49,6 +49,11 @@ def held_by_guide() -> dict:
 
 
 def main() -> int:
+    from core.source_authorization import decision as _auth_decision  # ADR-100: collection needs an allowed/conditional row
+    _d = _auth_decision("oracle_help_center_docs", "automated_collection")
+    if not _d["allowed"]:
+        print("blocked by source authorization (ADR-100): " + _d["reason"])
+        return 2
     ap = argparse.ArgumentParser()
     ap.add_argument("--refresh", action="store_true")
     a = ap.parse_args()

@@ -82,3 +82,25 @@ def test_generated_files_match_the_builder():
     d = b.build()
     assert json.loads((ROOT / "data/oracle_knowledge/source_authorization.json").read_text()) == json.loads(json.dumps(d))
     assert (ROOT / "docs/engineering/source-authorization-matrix.md").read_text() == b.render(d)
+
+
+def test_every_oracle_fetching_entry_point_references_the_gate():
+    """Static guard: a script or ingester that both uses an HTTP client and names docs.oracle.com, YouTube or the readiness
+    site must consult core.source_authorization. Liveness-only and metadata-only callers are listed explicitly."""
+    import re
+    from pathlib import Path
+    root = Path(__file__).resolve().parent.parent
+    http = re.compile(r"\b(httpx|requests|urlopen|aiohttp)\b")
+    target = re.compile(r"docs\.oracle\.com|youtube\.com|youtu\.be|oracle\.com/webfolder|readiness\.oracle")
+    exempt = {"scripts/build_source_authorization.py",   # GitHub licence metadata only
+              "scripts/oracle_source_registry.py",        # GitHub commit metadata for UPL repos
+              "scripts/ops_healthcheck.py"}               # QAVA's own /health
+    missing = []
+    for p in list(root.glob("scripts/*.py")) + list((root / "core/copilot/ingestion").glob("*.py")):
+        rel = str(p.relative_to(root))
+        text = p.read_text(errors="ignore")
+        if rel in exempt or not (http.search(text) and target.search(text)):
+            continue
+        if "source_authorization" not in text:
+            missing.append(rel)
+    assert not missing, f"fetches Oracle/YouTube content without consulting the ADR-100 gate: {missing}"
