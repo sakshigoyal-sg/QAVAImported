@@ -45,4 +45,3 @@ uses project 685 when the override is unset. `A11Y_PROJECT` takes precedence
 for the full accessibility sweep. Because some smoke scenarios write to the
 project, use an isolated test store. To inspect collection without logging in,
 run `npm test -- --list` from `tests/playwright/`.
-
