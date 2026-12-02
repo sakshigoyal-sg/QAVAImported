@@ -289,7 +289,7 @@
     el.innerHTML = `<div style="font-size:11px;font-weight:600;color:#625e5c;text-transform:uppercase;margin-bottom:6px;">Recommended Team</div>
       <table style="width:100%;border-collapse:collapse;">
         <tr><th style="${th}">Role</th><th style="${th}text-align:center;width:50px;">#</th><th style="${th}text-align:center;width:110px;">Utilization</th></tr>
-        ${team.map((t,i)=>`<tr style="${i%2?'background:#fcf8f1;':''}"><td style="${td}">${t.role}</td><td style="${td}text-align:center;">${t.count}</td><td style="${td}text-align:center;">${t.utilization}</td></tr>`).join('')}
+        ${team.map((t,i)=>`<tr style="${i%2?'background:#fcf8f1;':''}"><td style="${td}">${escapeHtml(String(t.role))}</td><td style="${td}text-align:center;">${escapeHtml(String(t.count))}</td><td style="${td}text-align:center;">${escapeHtml(String(t.utilization))}</td></tr>`).join('')}
       </table>`;
   }
 
