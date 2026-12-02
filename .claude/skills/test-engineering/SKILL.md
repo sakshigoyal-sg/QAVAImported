@@ -42,3 +42,7 @@ UNREAD: risk-based testing standards, Pact can-i-deploy, pytest flaky guidance (
 2. **Python browser fixtures**: pytest tests that drive a browser or the app (`tests/test_automation_studio_ui.py`, `tests/test_navigation_studio_ui.py`); these run in the Python suite.
 3. **Product runtime execution and recorder**: `core/automation_studio/` (`playwright_driver.py`, `engine.py`) and `fusion_test_studio/`; this is customer-facing automation, tested by its own pytest files, not a test harness for QAVA's UI.
 When a change touches one, name which stack covers it and which stacks do not.
+
+## Playwright framework direction (from the measured baseline)
+`docs/engineering/framework-architecture-baseline.md` (Playwright assessment): the TypeScript suite has 7 spec files and 16 tests, shared `login` and Studio navigation helpers, no page-object layer, a mix of CSS selectors, direct portal-global calls and UI actions, zero retries, and no OMBP-based grouping. Direction: reuse the existing helpers first; introduce page or business-process objects only after two supported journeys need the same actions; move selectors to accessible roles and readiness assertions only where the page exposes a stable role and state; keep the Node smoke suite separate from Redwood execution (the Python runtime and Fusion Test Studio own that).
+

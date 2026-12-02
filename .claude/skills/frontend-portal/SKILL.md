@@ -144,3 +144,7 @@ const poll = setInterval(async () => {
 ## Supporting reference
 
 File lists, verification, pitfalls and operational detail: [reference.md](reference.md).
+
+## Extracting a page out of `portal.js` (pattern in the tree since 2026-12-02)
+`portal.js` is about 13.5k lines. Two pages were moved out by Codex's framework cleanup: `static/pages/estimation.js` plus `estimation.css`, and `static/pages/config-workbook-review.js`, each loaded from `static/index.html` with a versioned tag (`<script src="/pages/estimation.js?v=1">`; bump `?v=` when the file changes). Page functions stay global because inline handlers and `navigateTo` call them by name. `tests/test_portal_capability_assets.py` drives the moved pages in a real browser (Python Playwright; skipped when it is not installed). Rules: move one page per change, keep behaviour identical, run that test plus `tests/test_portal_ui_review.py`, and do not bundle cosmetic edits. Measured baseline and remaining candidates: `docs/engineering/framework-architecture-baseline.md`.
+
