@@ -272,7 +272,10 @@ def resolve_module(module: str) -> tuple[Optional[str], Optional[str]]:
     if canonical:
         return canonical, modules[canonical]["pillar"]
 
-    # 3. Substring, longest match wins.
+    # 3. Substring, longest match wins. Inputs under 4 characters ('AR', 'AP', 'GL', 'PO', 'FA', 'CM') are codes, not words:
+    # substring-matching them resolved AR to IoT and Smart Manufacturing, AP to Fiscal Document Capture, GL to Global Trade Management.
+    if len(m) < 4:
+        return None, None
     best: Optional[str] = None
     for alias, canon in alias_index.items():
         if (m in alias or alias in m) and (best is None or len(alias) > len(best)):

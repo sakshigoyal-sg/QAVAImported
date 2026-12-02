@@ -21,3 +21,17 @@ On an isolated copy: 4 collections scanned (global_oracle_knowledge 7,212, kg_te
 
 ## What this does not show
 Answer correctness, the quality of any generated text, or behaviour on pillars with no dev items. The paid runtime benchmark remains deferred by owner decision.
+
+## Applicability re-ranking (2026-12-02, dev split, isolated Chroma copy)
+
+`core/copilot/rag/applicability.py` demotes (never drops) chunks whose release differs from the one the question names or whose product family is unrelated and unconnected by a published module relationship. It is wired into `answer_query` and `answer_query_stream` (3x over-retrieval, then trimmed to the normal count); release-mismatched chunks carry a `release_note` attribute in the model context.
+
+| Measure (15 dev items) | Before | After |
+|---|---|---|
+| Context hit, vector only / with Core HR pack | 60% / 93% | 60% / 93% (nothing lost or gained) |
+| Release match of release-tagged chunks | 64.2% | about 68.6% |
+| Off-family chunks | 43% (31% with pack) | unchanged |
+
+Widening the candidate pool to 15 or 30 changed nothing: the store holds no 26B Core HR guides, so those items only retrieve 26C/26D readiness pages or other families. This is a coverage gap, not a ranking problem, so the honest remedy is the caveat in the context, not a claimed fix. These are retrieval measures, not answer accuracy. The held-out split was not touched.
+
+Also fixed: `core.knowledge_service.resolve_module` no longer substring-matches inputs under 4 characters (AR resolved to IoT and Smart Manufacturing, AP to Fiscal Document Capture, GL to Global Trade Management, PO to Local Compliance and Reporting).

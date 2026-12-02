@@ -557,6 +557,19 @@ def _supplement_with_functional_pack(question: str, chunks: list, module: str, l
     return list(chunks) + extra[:limit]
 
 
+_OVERRETRIEVE = 3  # candidates fetched per slot; applicability re-ranking then trims back to n_chunks (never drops on its own)
+
+
+def _apply_applicability(chunks: list, question: str, module: str, n_chunks: int) -> list:
+    """Demote release-mismatched and off-family chunks (never exclude), then trim. Falls back to plain trimming on any error."""
+    try:
+        from core.copilot.rag.applicability import rerank
+        return rerank(chunks, question, module=module if module != "GENERAL" else "", n=n_chunks)
+    except Exception as e:  # noqa: BLE001 - re-ranking is an improvement, never a reason to fail retrieval
+        logger.warning("applicability re-ranking skipped: %s", e)
+        return chunks[:n_chunks]
+
+
 def answer_query(
     question:       str,
     role:           str   = "functional_consultant",
@@ -621,7 +634,7 @@ def answer_query(
 
             chunks = search_multi(
                 query_embedding=query_embedding,
-                n_results=n_chunks,
+                n_results=n_chunks * _OVERRETRIEVE,
                 module_filter=module if module != "GENERAL" else None,
                 prefer_redwood=(ui_type == "redwood"),
             )
@@ -649,6 +662,7 @@ def answer_query(
                 except Exception as client_err:
                     logger.warning("Project document search failed for project %s: %s", project_id, client_err)
 
+            chunks = _apply_applicability(chunks, question, module, n_chunks)
             chunks = _supplement_with_functional_pack(question, chunks, module)
             rag_active = True
             if len(chunks) < MIN_CHUNKS_WARNING:
@@ -809,11 +823,12 @@ def answer_query_stream(
 
     chunks = search_multi(
         query_embedding=query_emb,
-        n_results=MAX_CONTEXT_CHUNKS,
+        n_results=MAX_CONTEXT_CHUNKS * _OVERRETRIEVE,
         module_filter=module if module != "GENERAL" else None,
         prefer_redwood=(ui_type == "redwood"),
     )
 
+    chunks        = _apply_applicability(chunks, question, module, MAX_CONTEXT_CHUNKS)
     chunks        = _supplement_with_functional_pack(question, chunks, module)
     nav_prefix    = build_navigation_prefix(chunks, question)
     context       = format_chunks_as_context(chunks)

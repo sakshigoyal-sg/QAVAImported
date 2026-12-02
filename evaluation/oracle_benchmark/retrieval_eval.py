@@ -95,7 +95,7 @@ def chunk_url(chunk: dict, url_map: dict) -> str:
     return url_map.get(src[len("docs:kb_"):].split("_")[0], "") if src.startswith("docs:kb_") else ""
 
 
-def evaluate(items: list, search_fn, k: int = max(KS), url_map: dict | None = None, pack_fn=None, context_n: int = 6) -> dict:
+def evaluate(items: list, search_fn, k: int = max(KS), url_map: dict | None = None, pack_fn=None, context_n: int = 6, rerank_fn=None) -> dict:
     """pack_fn(question) -> chunks appended after the vector hits by the Copilot runtime (core.oracle_functional_pack).
     `context` metrics ask: is an expected chapter among the chunks the model would actually be shown (top context_n vector
     chunks, plus the pack hits for the runtime arm)?"""
@@ -110,7 +110,17 @@ def evaluate(items: list, search_fn, k: int = max(KS), url_map: dict | None = No
         total_chunks += len(urls)
         unresolved += sum(1 for u in urls if not u)
         pack_urls = [c["metadata"]["url"] for c in (pack_fn(it["question"]) if pack_fn else [])]
-        rows.append({"id": it["id"], "domain": it["domain"], "type": it["type"], "rank": first_rank(urls, expected),
+        rr = {}
+        if rerank_fn:  # applicability re-ranking arm: same candidate chunks, re-ordered; nothing is added or dropped before the top-n cut
+            rchunks = rerank_fn([dict(c) for c in chunks], it)
+            rurls = [chunk_url(c, url_map or {}) for c in rchunks]
+            tags = [a for c in rchunks[:context_n] for a in (c.get("_applicability") or {}).get("adjustments", [])]
+            rr = {"rank_reranked": first_rank(rurls, expected), "context_reranked": bool(set(rurls[:context_n]) & expected),
+                  "context_reranked_runtime": bool((set(rurls[:context_n]) | set(pack_urls)) & expected),
+                  "quality_reranked": context_quality(rurls[:context_n], it), "quality_reranked_runtime": context_quality(rurls[:context_n] + pack_urls, it),
+                  "dependency_chunks_in_context": sum(1 for a in tags if a.startswith("legitimate_dependency")),
+                  "demoted_in_context": sum(1 for a in tags if a.startswith(("release_mismatch", "off_family")))}
+        rows.append({**rr, "id": it["id"], "domain": it["domain"], "type": it["type"], "rank": first_rank(urls, expected),
                      "expected_chapters": len(expected), "context_vector_only": bool(set(urls[:context_n]) & expected),
                      "context_runtime": bool((set(urls[:context_n]) | set(pack_urls)) & expected), "pack_hits": len(pack_urls),
                      "quality_vector_only": context_quality(urls[:context_n], it), "quality_runtime": context_quality(urls[:context_n] + pack_urls, it)})
@@ -126,7 +136,14 @@ def evaluate(items: list, search_fn, k: int = max(KS), url_map: dict | None = No
         return {**s, "release_match_rate_of_known": round(s["release_match"] / s["release_known"], 4) if s["release_known"] else None,
                 "release_unknown_share": round(s["release_unknown"] / s["chunks"], 4) if s["chunks"] else None,
                 "off_family_rate": round(s["off_family"] / s["family_scored"], 4) if s["family_scored"] else None}
+    if rerank_fn:
+        ctx["context_hit_reranked"] = round(sum(r["context_reranked"] for r in rows) / max(len(rows), 1), 4)
+        ctx["context_hit_reranked_runtime_with_pack"] = round(sum(r["context_reranked_runtime"] for r in rows) / max(len(rows), 1), 4)
+        ctx["lost_by_rerank"] = [r["id"] for r in rows if r["context_vector_only"] and not r["context_reranked"]]
+        ctx["gained_by_rerank"] = [r["id"] for r in rows if r["context_reranked"] and not r["context_vector_only"]]
+        ctx["dependency_chunks_kept_in_context"] = sum(r["dependency_chunks_in_context"] for r in rows)
     ctx["quality"] = {"vector_only": agg("quality_vector_only"), "runtime_with_pack": agg("quality_runtime"),
+                      **({"reranked": agg("quality_reranked"), "reranked_with_pack": agg("quality_reranked_runtime")} if rerank_fn else {}),
                       "reading": "release match uses the release token in the chunk URL (guides without one count as unknown); off_family counts chunks from a different docs.oracle.com product family for domains that map to one (core_hr, financials, scm_procurement); readiness pages are neutral"}
     return {"overall": summarise(rows), "context": ctx, "by_domain": {d: summarise(v) for d, v in sorted(by.items())},
             "by_type": {t: summarise([r for r in rows if r["type"] == t]) for t in sorted({r["type"] for r in rows})},
@@ -153,7 +170,12 @@ def main() -> int:
     url_map = build_url_map([ROOT / "knowledge_base" / "oracle_docs", ROOT / "knowledge_base" / "_quarantine"])
     from core import oracle_functional_pack as _pack
     from core.copilot.rag.query_engine import MAX_CONTEXT_CHUNKS
-    res = evaluate(items, search_fn, url_map=url_map, pack_fn=lambda q: _pack.search(q, k=3), context_n=MAX_CONTEXT_CHUNKS)
+    from core.copilot.rag import applicability
+    from core.copilot.rag.query_engine import _detect_module
+
+    def rerank_fn(chunks, it):  # the item's release stands in for the project's release scope; module is detected exactly as the runtime does
+        return applicability.rerank(chunks, it["question"], module=_detect_module(it["question"]), target_release=it.get("release"))
+    res = evaluate(items, search_fn, url_map=url_map, pack_fn=lambda q: _pack.search(q, k=3), context_n=MAX_CONTEXT_CHUNKS, rerank_fn=rerank_fn)
     res["_meta"] = {"kind": "retrieval_only_not_answer_accuracy", "split": "dev", "collection": a.collection,
                     "embedding": f"{embeddings.LOCAL_MODEL_NAME if not embeddings._USE_OPENAI else 'openai'} dim={embeddings.EMBEDDING_DIM}",
                     "items_total_dev": len(items), "paid_api_calls": 0,

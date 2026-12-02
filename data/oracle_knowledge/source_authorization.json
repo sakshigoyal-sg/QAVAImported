@@ -294,11 +294,11 @@
   {
    "id": "oracle_ai_terms",
    "name": "Oracle Artificial Intelligence Terms (oracle-ai-terms.pdf)",
-   "basis": "Document identified (6 pages, effective 2026-09-16). Not read: the PDF would not render as text in the browser. It governs Oracle AI services; whether it bears on QAVA's use of documentation is undetermined.",
+   "basis": "Read in full on 2026-12-02 (6 pages, effective 2026-09-16). It governs a customer's use of AI Functionality in ordered Oracle Cloud Services: output is customer-owned and may be inaccurate, the customer is solely responsible for agentic AI actions, and an acceptable-use policy bans circumventing guardrails. It says nothing about crawling, copying or embedding Oracle documentation and grants no documentation rights. Not legal advice.",
    "routes_to_permission": [],
    "attribution": "n/a",
    "stored_locally": "none",
-   "notes": "A person should read it, or Oracle Legal should confirm scope.",
+   "notes": "Read: it neither grants nor restricts documentation reuse, so every action stays not_determined. Oracle Legal should confirm scope. Relevant when QAVA validates Oracle agents: agentic actions are the customer's responsibility.",
    "actions": {
     "discovery_access": "not_determined",
     "automated_collection": "not_determined",
