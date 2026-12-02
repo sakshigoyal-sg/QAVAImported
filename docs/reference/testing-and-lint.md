@@ -39,7 +39,8 @@ docstring for what's deliberately not wired in.
 
 Use a seeded local test server and a disposable test account. The suite in
 `tests/playwright/` reads `BASE_URL` (default `http://localhost:8000`),
-`QAVA_E2E_EMAIL` and `QAVA_E2E_PASSWORD` from the environment. Set
+`QAVA_E2E_EMAIL` and `QAVA_E2E_PASSWORD` from the environment. Remote portal credentials require explicit
+`QAVA_E2E_ALLOW_REMOTE=1`. The sign-in page must stay on the configured origin. Set
 `QAVA_E2E_PROJECT_ID` to the seeded project ID. The existing demo convention
 uses project 685 when the override is unset. `A11Y_PROJECT` takes precedence
 for the full accessibility sweep. Because some smoke scenarios write to the
