@@ -13,6 +13,7 @@ It cannot judge whether the advice is right; the Oracle-accuracy and code review
 from __future__ import annotations
 
 import glob
+import os
 import re
 import shutil
 import sys
@@ -103,7 +104,13 @@ def check() -> tuple:
     return errors, notes
 
 
-def sync() -> None:
+def sync() -> bool:
+    """Returns True when the mirror is the canonical symlink (a verified no-op); raises SystemExit on any other symlink."""
+    if MIRROR.is_symlink():
+        if MIRROR.resolve() == SKILLS.resolve():
+            print("note: .agents/skills is the canonical symlink to .claude/skills; nothing to sync")
+            return True
+        raise SystemExit(f"refusing to sync: .agents/skills is a symlink to {os.readlink(MIRROR)}, expected ../.claude/skills")
     MIRROR.mkdir(parents=True, exist_ok=True)
     keep = {d.name for d in SKILLS.iterdir() if d.is_dir()}
     for d in SKILLS.iterdir():
@@ -112,6 +119,7 @@ def sync() -> None:
     for old in MIRROR.iterdir():
         if old.is_dir() and old.name not in keep:
             print(f"stale mirror skill left in place (not deleted): {old.name}")
+    return False
 
 
 if __name__ == "__main__":
