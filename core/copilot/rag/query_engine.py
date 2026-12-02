@@ -538,6 +538,25 @@ FOLLOW_UP_QUESTIONS:\n1. [first follow-up question]\n2. [second follow-up questi
 
 # ── Main answer_query function ────────────────────────────────────────────────
 
+def _supplement_with_functional_pack(question: str, chunks: list, module: str, limit: int = 3) -> list:
+    """Append verified Core HR pack quotes (core/oracle_functional_pack.py) after the vector hits.
+
+    The pack's chapters are not in the vector store, so vector retrieval alone cannot ground Core HR functional questions
+    (retrieval-only benchmark, dev split: 0/5 before this). Hits are verbatim Oracle quotes with URLs, appended AFTER the vector
+    results (never displacing them) and only for questions that name Core HR concepts. Off with ENABLE_FUNCTIONAL_PACK=false."""
+    if os.environ.get("ENABLE_FUNCTIONAL_PACK", "true").strip().lower() in ("0", "false", "no", "off"):
+        return chunks
+    try:
+        from core.knowledge_service import resolve_module
+        from core.oracle_functional_pack import search as pack_search
+        _, pillar = resolve_module(module) if module and module != "GENERAL" else (None, None)
+        extra = pack_search(question, k=limit, pillar=pillar)
+    except Exception as e:  # supplementary: never blocks an answer, but the failure is logged
+        logger.warning("Functional pack lookup failed: %s", e)
+        return chunks
+    return list(chunks) + extra[:limit]
+
+
 def answer_query(
     question:       str,
     role:           str   = "functional_consultant",
@@ -630,6 +649,7 @@ def answer_query(
                 except Exception as client_err:
                     logger.warning("Project document search failed for project %s: %s", project_id, client_err)
 
+            chunks = _supplement_with_functional_pack(question, chunks, module)
             rag_active = True
             if len(chunks) < MIN_CHUNKS_WARNING:
                 logger.warning(
@@ -794,6 +814,7 @@ def answer_query_stream(
         prefer_redwood=(ui_type == "redwood"),
     )
 
+    chunks        = _supplement_with_functional_pack(question, chunks, module)
     nav_prefix    = build_navigation_prefix(chunks, question)
     context       = format_chunks_as_context(chunks)
     system_prompt = build_system_prompt(role=role, module=module, ui_type=ui_type, intent=intent)
