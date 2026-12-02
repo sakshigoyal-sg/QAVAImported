@@ -22,6 +22,19 @@ def _get(url, timeout=5):
     return urllib.request.urlopen(urllib.request.Request(url, headers=_AUTH_HEADERS), timeout=timeout)
 
 
+def _cleanup_recording(db_path, title, pairing_id):
+    with sqlite3.connect(db_path) as conn:
+        recording_ids = [
+            row[0] for row in conn.execute("SELECT id FROM extension_recordings WHERE name=?", (title,))
+        ]
+        for recording_id in recording_ids:
+            conn.execute("DELETE FROM extension_events WHERE recording_id=?", (recording_id,))
+        conn.execute("DELETE FROM extension_recordings WHERE name=?", (title,))
+        conn.execute("DELETE FROM extension_pairings WHERE id=?", (pairing_id,))
+        conn.execute("DELETE FROM cases WHERE title=? AND project='workspace-project'", (title,))
+
+
+
 @unittest.skipUnless(os.environ.get("RUN_EXTENSION_TESTS") == "true", "extension runtime test is opt-in")
 class ExtensionRuntimeTests(unittest.TestCase):
     def test_real_extension_pairs_records_and_returns_draft(self):
@@ -47,18 +60,7 @@ class ExtensionRuntimeTests(unittest.TestCase):
             pairing = json.load(response)
         extension = str((Path(__file__).parents[1] / "browser_extension").resolve())
 
-        def cleanup():
-            with sqlite3.connect(db_path) as conn:
-                recording_ids = [
-                    row[0] for row in conn.execute("SELECT id FROM extension_recordings WHERE name=?", (title,))
-                ]
-                for recording_id in recording_ids:
-                    conn.execute("DELETE FROM extension_events WHERE recording_id=?", (recording_id,))
-                conn.execute("DELETE FROM extension_recordings WHERE name=?", (title,))
-                conn.execute("DELETE FROM extension_pairings WHERE id=?", (pairing["pairing_id"],))
-                conn.execute("DELETE FROM cases WHERE title=? AND project='workspace-project'", (title,))
-
-        self.addCleanup(cleanup)
+        self.addCleanup(_cleanup_recording, db_path, title, pairing["pairing_id"])
         with tempfile.TemporaryDirectory() as profile, sync_playwright() as runtime:
             context = runtime.chromium.launch_persistent_context(
                 profile,
@@ -133,18 +135,7 @@ class ExtensionRuntimeTests(unittest.TestCase):
             pairing = json.load(response)
         extension = str((Path(__file__).parents[1] / "browser_extension").resolve())
 
-        def cleanup():
-            with sqlite3.connect(db_path) as conn:
-                recording_ids = [
-                    row[0] for row in conn.execute("SELECT id FROM extension_recordings WHERE name=?", (title,))
-                ]
-                for recording_id in recording_ids:
-                    conn.execute("DELETE FROM extension_events WHERE recording_id=?", (recording_id,))
-                conn.execute("DELETE FROM extension_recordings WHERE name=?", (title,))
-                conn.execute("DELETE FROM extension_pairings WHERE id=?", (pairing["pairing_id"],))
-                conn.execute("DELETE FROM cases WHERE title=? AND project='workspace-project'", (title,))
-
-        self.addCleanup(cleanup)
+        self.addCleanup(_cleanup_recording, db_path, title, pairing["pairing_id"])
         with tempfile.TemporaryDirectory() as profile, sync_playwright() as runtime:
             context = runtime.chromium.launch_persistent_context(
                 profile,
@@ -231,18 +222,7 @@ class ExtensionRuntimeTests(unittest.TestCase):
             pairing = json.load(response)
         extension = str((Path(__file__).parents[1] / "browser_extension").resolve())
 
-        def cleanup():
-            with sqlite3.connect(db_path) as conn:
-                recording_ids = [
-                    row[0] for row in conn.execute("SELECT id FROM extension_recordings WHERE name=?", (title,))
-                ]
-                for recording_id in recording_ids:
-                    conn.execute("DELETE FROM extension_events WHERE recording_id=?", (recording_id,))
-                conn.execute("DELETE FROM extension_recordings WHERE name=?", (title,))
-                conn.execute("DELETE FROM extension_pairings WHERE id=?", (pairing["pairing_id"],))
-                conn.execute("DELETE FROM cases WHERE title=? AND project='workspace-project'", (title,))
-
-        self.addCleanup(cleanup)
+        self.addCleanup(_cleanup_recording, db_path, title, pairing["pairing_id"])
         with tempfile.TemporaryDirectory() as profile, sync_playwright() as runtime:
             context = runtime.chromium.launch_persistent_context(
                 profile,
@@ -315,18 +295,7 @@ class ExtensionRuntimeTests(unittest.TestCase):
             pairing = json.load(response)
         extension = str((Path(__file__).parents[1] / "browser_extension").resolve())
 
-        def cleanup():
-            with sqlite3.connect(db_path) as conn:
-                recording_ids = [
-                    row[0] for row in conn.execute("SELECT id FROM extension_recordings WHERE name=?", (title,))
-                ]
-                for recording_id in recording_ids:
-                    conn.execute("DELETE FROM extension_events WHERE recording_id=?", (recording_id,))
-                conn.execute("DELETE FROM extension_recordings WHERE name=?", (title,))
-                conn.execute("DELETE FROM extension_pairings WHERE id=?", (pairing["pairing_id"],))
-                conn.execute("DELETE FROM cases WHERE title=? AND project='workspace-project'", (title,))
-
-        self.addCleanup(cleanup)
+        self.addCleanup(_cleanup_recording, db_path, title, pairing["pairing_id"])
         with tempfile.TemporaryDirectory() as profile, sync_playwright() as runtime:
             context = runtime.chromium.launch_persistent_context(
                 profile,
@@ -398,18 +367,7 @@ class ExtensionRuntimeTests(unittest.TestCase):
             pairing = json.load(response)
         extension = str((Path(__file__).parents[1] / "browser_extension").resolve())
 
-        def cleanup():
-            with sqlite3.connect(db_path) as conn:
-                recording_ids = [
-                    row[0] for row in conn.execute("SELECT id FROM extension_recordings WHERE name=?", (title,))
-                ]
-                for recording_id in recording_ids:
-                    conn.execute("DELETE FROM extension_events WHERE recording_id=?", (recording_id,))
-                conn.execute("DELETE FROM extension_recordings WHERE name=?", (title,))
-                conn.execute("DELETE FROM extension_pairings WHERE id=?", (pairing["pairing_id"],))
-                conn.execute("DELETE FROM cases WHERE title=? AND project='workspace-project'", (title,))
-
-        self.addCleanup(cleanup)
+        self.addCleanup(_cleanup_recording, db_path, title, pairing["pairing_id"])
         with tempfile.TemporaryDirectory() as profile, sync_playwright() as runtime:
             context = runtime.chromium.launch_persistent_context(
                 profile,

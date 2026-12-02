@@ -5,6 +5,7 @@ Handles JWT auth (login once, refresh on 401), all endpoints the agent needs.
 
 from __future__ import annotations
 
+import asyncio
 import logging
 from typing import Any
 
@@ -23,12 +24,18 @@ class PortalClient:
         self.timeout = timeout
         self._token: str | None = None
         self._client: httpx.AsyncClient | None = None
+        self._refresh_lock = asyncio.Lock()
+        self._auth_generation = 0
 
     # ── Lifecycle ──────────────────────────────────────────────────────────────
 
     async def __aenter__(self):
         self._client = httpx.AsyncClient(timeout=self.timeout)
-        await self._login()
+        try:
+            await self._login()
+        except BaseException:
+            await self._client.aclose()
+            raise
         return self
 
     async def __aexit__(self, *_):
@@ -43,47 +50,33 @@ class PortalClient:
         resp.raise_for_status()
         body = resp.json()
         self._token = body["access_token"]
+        self._auth_generation += 1
         # PRIV-006: the account id, not the email address
         logger.info("[PortalClient] Authenticated as user id %s", (body.get("user") or {}).get("id", "?"))
 
     def _headers(self) -> dict:
         return {"Authorization": f"Bearer {self._token}"}
 
+    async def _request(self, method: str, path: str, **kwargs) -> Any:
+        url = f"{self.base_url}{path}"
+        generation = self._auth_generation
+        response = await self._client.request(method, url, headers=self._headers(), **kwargs)
+        if response.status_code == 401:
+            async with self._refresh_lock:
+                if generation == self._auth_generation:
+                    await self._login()
+            response = await self._client.request(method, url, headers=self._headers(), **kwargs)
+        response.raise_for_status()
+        return response.json()
+
     async def _get(self, path: str, **kwargs) -> Any:
-        resp = await self._client.get(
-            f"{self.base_url}{path}", headers=self._headers(), **kwargs
-        )
-        if resp.status_code == 401:
-            await self._login()
-            resp = await self._client.get(
-                f"{self.base_url}{path}", headers=self._headers(), **kwargs
-            )
-        resp.raise_for_status()
-        return resp.json()
+        return await self._request("GET", path, **kwargs)
 
     async def _post(self, path: str, **kwargs) -> Any:
-        resp = await self._client.post(
-            f"{self.base_url}{path}", headers=self._headers(), **kwargs
-        )
-        if resp.status_code == 401:
-            await self._login()
-            resp = await self._client.post(
-                f"{self.base_url}{path}", headers=self._headers(), **kwargs
-            )
-        resp.raise_for_status()
-        return resp.json()
+        return await self._request("POST", path, **kwargs)
 
     async def _delete(self, path: str) -> Any:
-        resp = await self._client.delete(
-            f"{self.base_url}{path}", headers=self._headers()
-        )
-        if resp.status_code == 401:
-            await self._login()
-            resp = await self._client.delete(
-                f"{self.base_url}{path}", headers=self._headers()
-            )
-        resp.raise_for_status()
-        return resp.json()
+        return await self._request("DELETE", path)
 
     # ── Portal API ─────────────────────────────────────────────────────────────
 
@@ -138,24 +131,7 @@ class PortalClient:
         data = {"entry_type": entry_type, "as_draft": "true"}   # CR-53: agent writes wait for human approval
         if module:
             data["module"] = module
-        resp = await self._client.post(
-            f"{self.base_url}/kb/upload",
-            headers=self._headers(),
-            files=files,
-            data=data,
-            timeout=30.0,
-        )
-        if resp.status_code == 401:
-            await self._login()
-            resp = await self._client.post(
-                f"{self.base_url}/kb/upload",
-                headers=self._headers(),
-                files=files,
-                data=data,
-                timeout=30.0,
-            )
-        resp.raise_for_status()
-        return resp.json()
+        return await self._post("/kb/upload", files=files, data=data, timeout=30.0)
 
     async def upload_kb_text(self, title: str, content: str, module: str = "", source: str = "") -> dict:
         """Upload plain-text training content (business process / oracle knowledge)."""
@@ -169,21 +145,4 @@ class PortalClient:
         data = {"entry_type": "business_process", "as_draft": "true"}   # CR-53
         if module:
             data["module"] = module
-        resp = await self._client.post(
-            f"{self.base_url}/kb/upload",
-            headers=self._headers(),
-            files=files,
-            data=data,
-            timeout=30.0,
-        )
-        if resp.status_code == 401:
-            await self._login()
-            resp = await self._client.post(
-                f"{self.base_url}/kb/upload",
-                headers=self._headers(),
-                files=files,
-                data=data,
-                timeout=30.0,
-            )
-        resp.raise_for_status()
-        return resp.json()
+        return await self._post("/kb/upload", files=files, data=data, timeout=30.0)

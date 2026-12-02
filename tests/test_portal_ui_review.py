@@ -19,6 +19,7 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 PORTAL = (ROOT / "static" / "portal.js").read_text(encoding="utf-8")
+WORKBOOK_REVIEW = (ROOT / "static" / "pages" / "config-workbook-review.js").read_text(encoding="utf-8")
 INDEX = (ROOT / "static" / "index.html").read_text(encoding="utf-8")
 CSS = (ROOT / "static" / "style.css").read_text(encoding="utf-8")
 KIT = (ROOT / "static" / "ui-kit.js").read_text(encoding="utf-8")
@@ -149,7 +150,8 @@ def test_health_status_reflects_the_latest_run_not_all_time_failures():
 
 
 def test_no_simulated_execution_remains():
-    assert "crTriggerSuite" not in PORTAL and "_crCompleteSuiteRun" not in PORTAL
+    assert "crTriggerSuite" not in PORTAL + WORKBOOK_REVIEW
+    assert "_crCompleteSuiteRun" not in PORTAL + WORKBOOK_REVIEW
     assert "cr-suite-run-modal" not in INDEX and "cr-suite-runs-tbody" not in INDEX
     sim = PORTAL.split("function automationRunSimulate()", 1)[1].split("\n}\n", 1)[0]
     assert "runRegression(" not in sim and "_automationExtraRuns.unshift" not in sim
@@ -168,7 +170,7 @@ def test_demo_pacing_applies_to_demo_accounts_only():
     assert tg.index("_demoPacingEnabled()") < tg.index("TG_MIN_FLOOR_MS")
     fdd = PORTAL.split("function _fddRevealWithFloor", 1)[1].split("\n}\n", 1)[0]
     assert fdd.index("_demoPacingEnabled()") < fdd.index("FDD_MIN_FLOOR_MS")
-    review = PORTAL.split("async function crStartReview", 1)[1].split("\nfunction _crSetProgress", 1)[0]
+    review = WORKBOOK_REVIEW.split("async function crStartReview", 1)[1].split("\n  function _crSetProgress", 1)[0]
     assert "const MIN_DURATION_MS = pace ? 30000 : 0;" in review
 
 

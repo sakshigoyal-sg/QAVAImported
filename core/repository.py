@@ -41,7 +41,7 @@ import os
 import re
 from abc import ABC, abstractmethod
 from enum import Enum
-from urllib.parse import quote
+from core.pg_password import postgres_dsn
 
 
 class DatabaseDomain(Enum):
@@ -316,16 +316,7 @@ class PostgresConnectionProvider(ConnectionProvider):
     """
 
     def _dsn(self) -> str:
-        # user / password / db are percent-encoded: a password containing @ / : # or %
-        # otherwise produced a DSN that parsed into the wrong host or failed outright.
-        from core.pg_password import require_postgres_password
-        return (
-            f"postgresql://{quote(os.environ.get('POSTGRES_USER', 'oracle'), safe='')}:"
-            f"{quote(require_postgres_password(), safe='')}@"
-            f"{os.environ.get('POSTGRES_HOST', 'localhost')}:"
-            f"{os.environ.get('POSTGRES_PORT', '5432')}/"
-            f"{quote(os.environ.get('POSTGRES_DB', 'portal'), safe='')}"
-        )
+        return postgres_dsn()
 
     def connection(self):
         return _PGConnCtx(self._dsn())

@@ -74,7 +74,8 @@ Condensed map. Per-file detail (history, invariants, known limitations, ADR link
 entry there before changing a file, and record new detail there, not here.
 
 ```
-app.py                 FastAPI server, every HTTP route (~150)
+app.py                 FastAPI composition root and legacy HTTP routes
+core/api_routes/       Capability routers (Release Explorer, Telemetry, Estimation, Workflows) included by app.py
 run_agent.py           autonomous agent CLI
 .claude/skills/        registered skills: product areas + process skills
                        (feature-development, frontend-change, backend-api-change,
