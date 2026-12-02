@@ -53,3 +53,23 @@ def test_module_setup_map_joins_only_real_registry_areas_and_reports_gaps():
     tax = S.setup_areas_for_module("Tax")
     assert tax["task_count"] == 0 and "not the same as no setup in Oracle" in tax["gap"]
     assert S.setup_areas_for_module("No Such Module") is None
+
+
+def test_business_objects_and_security_codes_are_oracle_named_and_reach_the_prompt():
+    from core.oracle_setup_intelligence import find_setup_tasks, get_setup_intelligence
+    hits = find_setup_tasks("supplier profile change request configuration", "procurement", 3)
+    row = next(t for t in hits if t["task_code"] == "ORA_POZ_CONFIGURE_SUPPLIER_PROFILE_CHANGE_REQUEST")
+    assert row["business_objects"] == ["supplierEntityConfigurations", "supplierOptions"]
+    from core.knowledge_service import GroundedContext
+    ctx = GroundedContext(feature="test_generation", module="Suppliers", release="26B", query="q")
+    ctx.setup_intelligence = get_setup_intelligence("supplier profile change request configuration", "Suppliers", pillar="procurement")
+    assert "Oracle-named business objects: supplierEntityConfigurations" in ctx.to_prompt_context()
+
+
+def test_tasks_without_declared_objects_carry_none_not_invented_ones():
+    import json
+    from pathlib import Path
+    h = json.loads((Path(__file__).resolve().parent.parent / "data/oracle_knowledge/upl_intelligence/setup_task_hierarchy.json").read_text())
+    tasks = [t for o in h["pillars"].values() for f in o.values() for a in f.values() for t in a["tasks"]]
+    assert any(t["business_objects"] for t in tasks) and any(not t["business_objects"] for t in tasks)
+    assert all(t["business_objects"] is None or isinstance(t["business_objects"], list) for t in tasks)

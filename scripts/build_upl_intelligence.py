@@ -49,6 +49,16 @@ def _frontmatter(text: str) -> dict:
     return out
 
 
+def _yaml_frontmatter(text: str) -> dict:
+    import yaml
+    m = FM.match(text)
+    try:
+        d = yaml.safe_load(m.group(1)) if m else None
+    except yaml.YAMLError:
+        return {}
+    return d if isinstance(d, dict) else {}
+
+
 def skill_index(m: dict) -> dict:
     rows = []
     for repo in ("oracle/Fusion-Setup-Configuration-Registry", "oracle-samples/fusion-ai-skills", "oracle/fusion-ai-studio"):
@@ -252,6 +262,10 @@ def core_hr_setup_order(m: dict, deps: dict) -> dict:
             "skills_in_scope": len(core), "layers": [{"level": k, "groups": sorted(v, key=lambda x: x["skills"])} for k, v in sorted(layers.items())]}
 
 
+# Security codes (privileges, duties, job roles) Oracle names in required_privileges text, e.g. "Manage Revision Preferences (FOM_MANAGE_REVISION_PREFERENCES)" or a bare *_PRIV code.
+_PRIV_CODE = re.compile(r"\b([A-Z][A-Z0-9]*_[A-Z0-9_]{3,}(?:_PRIV)?)\b")
+
+
 def setup_task_hierarchy(m: dict) -> dict:
     """pillar -> offering -> functional area -> setup task, from the task-level SKILL.md frontmatter Oracle publishes (names, codes, load modes)."""
     repo = "oracle/Fusion-Setup-Configuration-Registry"
@@ -259,13 +273,17 @@ def setup_task_hierarchy(m: dict) -> dict:
     tree: dict = {}
     n = 0
     for p in sorted(base.rglob("SKILL.md")):
-        fm = _frontmatter(p.read_text(errors="replace"))
+        text = p.read_text(errors="replace")
+        fm = _frontmatter(text)
         if not fm.get("task_code"):
             continue
+        fm = {**fm, **_yaml_frontmatter(text)}  # lists (businessObjects, required_privileges) need a real parser; the flat reader skips them
         n += 1
         area = tree.setdefault(fm.get("pillar") or "?", {}).setdefault(fm.get("offering") or "?", {}).setdefault(
             fm.get("functional_area") or "?", {"functional_area_code": fm.get("functional_area_code"), "tasks": []})
-        area["tasks"].append({"task_code": fm["task_code"], "task_name": fm.get("task_name"), "skill_id": fm.get("skill_id"), "dataloader_import_mode": fm.get("dataloader_import_mode") or None,
+        bos = fm.get("businessObjects") or ([fm["businessObject"]] if fm.get("businessObject") else [])
+        privs = sorted({c for x in (fm.get("required_privileges") or []) for c in _PRIV_CODE.findall(str(x))})
+        area["tasks"].append({"business_objects": [str(b) for b in bos] or None, "security_codes": privs or None, "task_code": fm["task_code"], "task_name": fm.get("task_name"), "skill_id": fm.get("skill_id"), "dataloader_import_mode": fm.get("dataloader_import_mode") or None,
                               "export_import": fm.get("export_import_supported_flag"), "csv_export_import": fm.get("csv_export_import_supported_flag"),
                               "execution_mode": fm.get("execution_mode"), "path": str(p.relative_to(STAGING / repo.replace("/", "__")))})
     modes = Counter(t["dataloader_import_mode"] for o in tree.values() for f in o.values() for a in f.values() for t in a["tasks"])

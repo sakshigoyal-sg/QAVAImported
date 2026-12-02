@@ -109,7 +109,8 @@ def find_setup_tasks(query: str, pillar: Optional[str] = None, k: int = 5) -> Li
         tk = t["task"]
         out.append({"task_code": tk.get("task_code"), "task_name": tk.get("task_name"), "pillar": t["pillar"], "offering": t["offering"],
                     "functional_area": t["area"], "functional_area_code": t["area_code"], "load_mode": tk.get("dataloader_import_mode"),
-                    "execution_mode": tk.get("execution_mode"), "skill_id": tk.get("skill_id"), "path": tk.get("path"), "score": round(s, 3)})
+                    "execution_mode": tk.get("execution_mode"),
+                    "business_objects": tk.get("business_objects"), "security_codes": tk.get("security_codes"), "skill_id": tk.get("skill_id"), "path": tk.get("path"), "score": round(s, 3)})
     return out
 
 

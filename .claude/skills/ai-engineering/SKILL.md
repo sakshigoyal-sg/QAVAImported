@@ -41,3 +41,10 @@ UNREAD: OpenTelemetry GenAI attribute names, NIST AI RMF function text, other re
 - Re-authentication on a 401 is single-flight: one lock, one refresh attempt object per session. Requests that queued behind a refresh reuse its outcome.
 - **A failed refresh is an outcome, not a trigger.** Every request that used the same session fails with its original 401 and sends no further login. Only a later, separate request may start a fresh attempt (otherwise N queued requests become N login calls against a down or locked-out service).
 - Test it with synchronised mocks: concurrent 401s with a login that fails 401 and 503, then recovery on the next request; assert the login call count, not just the final status.
+
+## Direct SDK paths and the call chokepoint
+
+`core.test_generator.call_ai` applies the allow-list, budget, untrusted-data rule, minimisation, trace and usage record. A path that keeps its own SDK call
+(multi-turn tool loops, vision frames, streaming) must call `core.provider_preflight.preflight` before and `record_usage` after, with
+`customer_content=False` only for public Oracle material. Before adding a provider call, grep for the SDK shape and check the controls rather than assuming
+a call is covered; `docs/engineering/provider-path-trace-2026-12-02.md` lists what is covered and what is open (streaming usage).

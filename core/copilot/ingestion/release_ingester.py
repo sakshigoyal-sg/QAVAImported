@@ -361,6 +361,8 @@ def _struct_feature_call_anthropic(user_prompt: str) -> Optional[str]:
         return None
     try:
         import anthropic
+        from core.provider_preflight import preflight, record_usage
+        preflight("anthropic", _STRUCT_FEATURE_MODEL, "release_structured_extraction", _STRUCT_FEATURE_SYSTEM, user_prompt, 4096, customer_content=False)
         client = anthropic.Anthropic(api_key=api_key, timeout=120.0)
         response = client.messages.create(
             model=_STRUCT_FEATURE_MODEL,
@@ -368,6 +370,7 @@ def _struct_feature_call_anthropic(user_prompt: str) -> Optional[str]:
             system=_STRUCT_FEATURE_SYSTEM,
             messages=[{"role": "user", "content": user_prompt}],
         )
+        record_usage("anthropic", _STRUCT_FEATURE_MODEL, response, "release_structured_extraction")
         return response.content[0].text
     except Exception as exc:
         logger.warning("[ReleaseIngester] Claude structured extraction unavailable (%s) — "

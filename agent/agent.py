@@ -371,6 +371,8 @@ class OracleAgent:
             iterations += 1
             logger.debug("[Agent/Anthropic] Iteration %d", iterations)
 
+            from core.provider_preflight import preflight, record_usage
+            preflight("anthropic", self.model, "agent_tool_turn", SYSTEM_PROMPT, str(messages)[-20000:], 4096)
             response = await asyncio.to_thread(
                 self._ai_client.messages.create,
                 model=self.model,
@@ -380,6 +382,7 @@ class OracleAgent:
                 messages=messages,
             )
 
+            record_usage("anthropic", self.model, response, "agent_tool_turn")
             messages.append({"role": "assistant", "content": response.content})
 
             if response.stop_reason == "end_turn":
@@ -474,6 +477,8 @@ class OracleAgent:
             iterations += 1
             logger.debug("[Agent/%s] Iteration %d", self.provider, iterations)
 
+            from core.provider_preflight import preflight, record_usage
+            preflight(self.provider, self.model, "agent_tool_turn", "", str(messages)[-20000:], 4096)
             response = await asyncio.to_thread(
                 self._ai_client.chat.completions.create,
                 model=self.model,
@@ -483,6 +488,7 @@ class OracleAgent:
                 messages=messages,
             )
 
+            record_usage(self.provider, self.model, response, "agent_tool_turn")
             message = response.choices[0].message
             messages.append(message)
 

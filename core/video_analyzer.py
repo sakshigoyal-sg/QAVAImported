@@ -262,6 +262,9 @@ def _parse_steps(raw: str) -> list:
     return [s for s in steps if isinstance(s, dict)]
 
 
+from .provider_preflight import record_usage  # noqa: E402
+
+
 def _call_vision_anthropic(client, model: str, frames: list, step_offset: int) -> list:
     """Analyze a batch of frames using the Anthropic Vision API."""
     content = [{"type": "text", "text": _batch_prompt(len(frames), step_offset)}]
@@ -284,6 +287,7 @@ def _call_vision_anthropic(client, model: str, frames: list, step_offset: int) -
         messages=[{"role": "user", "content": content}]
     )
 
+    record_usage("anthropic", model, response, "video_vision")
     return _patch_timestamps(_parse_steps(response.content[0].text), frames)
 
 
@@ -312,6 +316,7 @@ def _call_vision_openai(client, model: str, frames: list, step_offset: int, is_g
         ]
     )
 
+    record_usage("groq" if is_groq else "openai", model, response, "video_vision")
     return _patch_timestamps(_parse_steps(response.choices[0].message.content), frames)
 
 
@@ -336,6 +341,7 @@ def _call_vision_gemini(client, model: str, frames: list, step_offset: int) -> l
         ),
     )
 
+    record_usage("gemini", model, response, "video_vision")
     return _patch_timestamps(_parse_steps(response.text), frames)
 
 
@@ -403,6 +409,9 @@ def analyze_frames_with_vision(
         logger.info("Analyzing batch %s/%s (%s frames)", batch_idx+1, total_batches, len(batch))
 
         def _once():
+            # frames are customer screenshots: allow-list and budget apply here as they do inside call_ai (~1.5k tokens per image, a stated estimate)
+            from .provider_preflight import preflight
+            preflight(provider, model, "video_vision", "", "", 4096 + 1500 * len(batch))
             if provider == "anthropic":
                 return _call_vision_anthropic(client, model, batch, step_offset)
             if provider == "gemini":
