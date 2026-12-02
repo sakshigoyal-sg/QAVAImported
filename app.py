@@ -83,7 +83,8 @@ from core.test_generator import (
     GenerationCancelled,
 )
 from core.document_parser import DocumentParseError, validate_upload as _validate_upload
-from core.testgen_support import friendly_generation_error, reviewable_cases, relevant_starter_cases
+from core.testgen_support import (friendly_generation_error, relevant_starter_cases, reviewable_cases,
+                                  summarize_published_cases)
 from core.video_analyzer import analyze_video
 from core.video_output_builder import build_video_excel, build_video_json
 from core.config_output_builder import build_config_excel, build_config_word
@@ -1334,26 +1335,7 @@ async def run_generation_job(job_id: str, file_path: str, params: dict, user_id:
         _final_tcs = test_data.get("test_cases", [])
         job.stats = {
             **test_data.get("generation_stats", {}),
-            # Override, not just spread: every count below was computed
-            # inside generate_test_cases() BEFORE the KB-first merge above
-            # (line ~598) appended kb_sourced_tcs to test_data["test_cases"]
-            # — spreading alone left the portal's stat cards showing the
-            # pre-merge AI-only counts (e.g. 51 test cases, Positive/Validation/
-            # Boundary/Security summing to only the AI-generated subset) while
-            # the actual Excel/JSON output correctly had more (e.g. 103, with
-            # every KB-first case hardcoded test_type="Positive"). Not
-            # duplicates — a stale stats snapshot. Recomputed here from the
-            # final merged list so the UI matches the downloaded files.
-            "test_cases_count":      tc_count,
-            "scenarios_count":       sc_count,
-            "positive_count":        sum(1 for tc in _final_tcs if tc.get("test_type") == "Positive"),
-            "negative_count":        sum(1 for tc in _final_tcs if tc.get("test_type") == "Validation"),
-            "boundary_count":        sum(1 for tc in _final_tcs if tc.get("test_type") == "Boundary"),
-            "security_count":        sum(1 for tc in _final_tcs if tc.get("test_type") == "Security"),
-            "integration_count":     sum(1 for tc in _final_tcs if tc.get("test_type") == "Integration"),
-            "reconciliation_count":  sum(1 for tc in _final_tcs if tc.get("test_type") == "Reconciliation"),
-            "resilience_count":      sum(1 for tc in _final_tcs if tc.get("test_type") == "Resilience"),
-            "requirements_covered":  len(set(tc.get("requirement_id", "") for tc in _final_tcs if tc.get("requirement_id"))),
+            **summarize_published_cases(_final_tcs, sc_count),
             "elapsed_seconds": round(elapsed, 1),
             "doc_type": params["doc_type"],
             "char_count": parsed.char_count,
