@@ -400,8 +400,12 @@ def consolidated_integrations(project_id: int) -> List[dict]:
     (_same_integration: source system, interface and target agree) merge. A
     field stays MISSING only if no document states it; every merged field keeps
     the document, page and section it came from."""
+    return consolidate_integration_rows(store.list_integrations(project_id))
+
+
+def consolidate_integration_rows(rows: List[dict]) -> List[dict]:
     by_name: Dict[str, dict] = {}
-    for r in store.list_integrations(project_id):
+    for r in rows:
         g = by_name.setdefault(_norm(r["name"]) or f"row:{r['id']}",
                                {"name": r["name"], "sources": {}, "documents": set(), "requirement_ids": [],
                                 "manual": False})
