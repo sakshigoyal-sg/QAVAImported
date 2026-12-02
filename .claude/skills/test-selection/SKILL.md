@@ -1,6 +1,6 @@
 ---
 name: test-selection
-description: Use before running tests for a change set: pick one grouped validation batch with dev/select_tests.py instead of running tests after every edit or the full gate; also for deciding when ./dev/verify.py is justified.
+description: Use before running tests for a change set, and whenever asked which tests to run after changing a file: pick one grouped validation batch with dev/select_tests.py instead of running tests after every edit or the full gate; also for deciding when ./dev/verify.py is justified.
 ---
 
 # Test selection

@@ -6,7 +6,7 @@ drifted to 1,200+ lines and contradicted the current rules).
 
 ## Start here
 
-**`docs/engineering/CONTEXT_INDEX.md`** is the shared entry point (essential rules, references, 45 skills by area, decisions, current state, ownership, model tiers). Read it first, then only the rows your task needs. If your worktree predates it, read it from the main checkout (`/Users/shailesh.goyal/my-project/oracle_test_framework/`, read-only) and merge `develop` into your branch when convenient.
+**`docs/engineering/CONTEXT_INDEX.md`** is the shared entry point (essential rules, references, 46 skills by area, decisions, current state, ownership, model tiers). Read it first, then only the rows your task needs. If your worktree predates it, read it from the main checkout (`/Users/shailesh.goyal/my-project/oracle_test_framework/`, read-only) and merge `develop` into your branch when convenient.
 
 ## Shared engineering knowledge (read on demand, do not load everything)
 

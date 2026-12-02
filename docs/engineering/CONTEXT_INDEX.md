@@ -20,23 +20,24 @@ Read order for any task: **1 → 4**, then the rows of 2, 3 and 5 that match. Pa
 | Automation Studio and framework | `docs/architecture/automation-studio/`, `docs/reference/automation-studio-rules.md`, `.claude/rules/automation-studio.md` |
 | Config execution, FSCR, OMBP, Redwood, Agent Studio, Fusion Claw | `docs/architecture/config-execution.md`, skills `fscr-config-execution`, `oracle-agentic-research`, `config-workbook`; register `docs/engineering/skill-acquisition-register.md` |
 | Oracle module packs (54, verbatim guide statements per module) and technology/domain coverage (what evidence exists, what has none) | `data/oracle_knowledge/modules/`, `data/oracle_knowledge/domain_coverage.json`, `core/oracle_module_intelligence.py`; skills `oracle-domain-knowledge`, `oracle-technical-integration` |
+| Oracle process models (Core HR lifecycle, R2R/P2P/O2C/Plan-to-Produce, module relationships), consumption audit, internal-asset inventory, source authorization matrix | `data/oracle_knowledge/process_models/`, `core/oracle_process_intelligence.py`, `docs/engineering/oracle-knowledge-consumption.md`, `docs/engineering/internal-intelligence-assets.md`, `docs/engineering/source-authorization-matrix.md`, `core/source_authorization.py` |
 | Oracle functional knowledge (Core HR, Financials, SCM, Procurement, EPM) | skill `oracle-domain-knowledge`, `data/oracle_knowledge/` (provenance and SME status in each file), `docs/KNOWLEDGE_SOURCES.md`, `docs/engineering/core-hr-sme-review-package.md`; no Oracle claim from model memory |
 | Tests, lint, schema snapshot | `docs/reference/testing-and-lint.md`; `python3 dev/select_tests.py` (UNMAPPED means widen) |
 | Frontend | `.claude/rules/frontend.md`, skills `frontend-change`, `frontend-portal`, `workspace-navigation`, `enterprise-ui-design` |
 
-## 3. Skills (45, `.claude/skills/<name>/SKILL.md`)
+## 3. Skills (46, `.claude/skills/<name>/SKILL.md`)
 Read the SKILL.md whose description matches, **then follow its checklist and apply it to the change** (ignore wording about the Skill tool). Find them: `grep -H '^description:' .claude/skills/*/SKILL.md`.
 Platform and backend: `backend-api-change` `database-change` `feature-development` `refactor-behaviour-preserving` `software-engineering-standards` `systematic-debugging` `run-agent` `workflow-engine` `cost-monitoring` `providers-models` `debate-engine`.
 Security and governance: `owasp-security` `api-security-review` `security-data-governance` `ai-security-testing` `differential-review` `code-review-workflow`.
 Testing and verification: `test-selection` `test-engineering` `evaluate-quality`.
 Frontend: `frontend-change` `frontend-portal` `workspace-navigation` `enterprise-ui-design` `frontend-content-council` `marketing-site`.
-Oracle and AI: `oracle-domain-knowledge` `oracle-technical-integration` `copilot-rag` `ai-engineering` `kb-ingestion` `release-ingestion` `impact-analysis` `knowledge-graph-change` `knowledge-graph-governance` `fdd-generation` `test-generation` `video-analysis` `estimation` `config-workbook` `fscr-config-execution` `oracle-agentic-research`.
+Oracle and AI: `oracle-domain-knowledge` `oracle-technical-integration` `oracle-source-authorization` `copilot-rag` `ai-engineering` `kb-ingestion` `release-ingestion` `impact-analysis` `knowledge-graph-change` `knowledge-graph-governance` `fdd-generation` `test-generation` `video-analysis` `estimation` `config-workbook` `fscr-config-execution` `oracle-agentic-research`.
 Meta: `skill-authoring` `context-token-optimization` `demo-account-setup`.
 Reviewer prompts (read-only checklists to apply to a diff, by risk, never all at once): `.claude/agents/*.md`.
 Codex activation evidence: when a task triggers a skill, name it and the checklist items you applied in the handoff.
 
 ## 4. Decisions and registers (extend, never duplicate)
-`docs/DECISIONS.md` (ADR-001..098; recent: 095 knowledge scope, **096 Oracle docs licence hold**, 097 idempotent ingestion, 098 release-aware freshness) · `docs/security/code-review-2026-11-26-triage.md` (CR-01..CR-29/37) · `docs/security/security-remediation-tracker.md` · `docs/KNOWLEDGE_SOURCES.md` · `docs/engineering/skill-acquisition-register.md`.
+`docs/DECISIONS.md` (ADR-001..100; recent: 095 knowledge scope, **096 Oracle docs licence hold**, **100 source-specific authorization gate (supersedes the blanket pause)**, 097 idempotent ingestion, 098 release-aware freshness) · `docs/security/code-review-2026-11-26-triage.md` (CR-01..CR-29/37) · `docs/security/security-remediation-tracker.md` · `docs/KNOWLEDGE_SOURCES.md` · `docs/engineering/skill-acquisition-register.md`.
 
 ## 5. Current state and evidence (check dates; state moves)
 | What | Where |

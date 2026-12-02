@@ -4,6 +4,7 @@ Discovers Oracle Fusion videos via search queries, extracts transcripts,
 chunks and embeds them, upserts to ChromaDB.
 Depends on: youtube-transcript-api, yt-dlp, core/copilot/embeddings.py, core/copilot/vector_store.py
 """
+from core.source_authorization import gated
 import json, logging, re, time
 from typing import Optional
 import asyncio
@@ -346,6 +347,7 @@ def ingest_video(video: dict, already_ingested: set, dry_run: bool = False) -> d
     return result
 
 
+@gated("youtube_oracle_channels")
 def run_youtube_ingestion(incremental: bool = False, max_per_query: int = 10) -> dict:
     """
     Main ingestion entry point. Called by scheduler or manual trigger.

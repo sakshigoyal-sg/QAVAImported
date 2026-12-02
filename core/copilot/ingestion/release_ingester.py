@@ -11,6 +11,7 @@ Pipeline per source URL:
 State is tracked in data/release_ingestion_state.json so re-runs are incremental.
 """
 from __future__ import annotations
+from core.source_authorization import gated
 
 import hashlib
 import json
@@ -567,6 +568,7 @@ def _save_structural_features(release: str, module_features: dict[str, list[dict
 
 # ── Main ingestion function ───────────────────────────────────────────────────
 
+@gated("oracle_readiness")
 def ingest_release(oracle_release: str, force: bool = False) -> dict:
     """
     Ingest Oracle Cloud Readiness pages for a release into ChromaDB and the

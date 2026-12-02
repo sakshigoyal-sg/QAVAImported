@@ -16,6 +16,7 @@ Usage:
     python3 -m core.copilot.ingestion.oracle_product_docs_ingester --guide faugl
     python3 -m core.copilot.ingestion.oracle_product_docs_ingester --dry-run
 """
+from core.source_authorization import gated
 import hashlib
 import json
 import logging
@@ -535,6 +536,7 @@ def _save_chapter_kb_entry(guide_code: str, guide_title: str, pillar: str,
 
 # ── Main ingestion logic ──────────────────────────────────────────────────────
 
+@gated("oracle_help_center_docs")
 def ingest_guide(guide_code: str, client: httpx.Client,
                  dry_run: bool = False) -> dict:
     """
@@ -653,6 +655,7 @@ def ingest_guide(guide_code: str, client: httpx.Client,
     return stats
 
 
+@gated("oracle_help_center_docs")
 def run_product_docs_ingestion(pillar_filter: str = "", guide_filter: str = "",
                                 dry_run: bool = False) -> dict:
     """

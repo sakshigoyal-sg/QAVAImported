@@ -4,6 +4,7 @@ Scrapes Oracle Cloud Saas docs, chunks, embeds, and upserts to ChromaDB.
 Respects robots.txt. Never crashes — all errors logged and skipped.
 Depends on: beautifulsoup4, httpx, core/copilot/embeddings.py, core/copilot/vector_store.py
 """
+from core.source_authorization import gated
 import logging, re, time
 from typing import Optional
 import httpx
@@ -134,6 +135,7 @@ def _find_doc_links(html: str, base_url: str) -> list[str]:
         return []
 
 
+@gated("oracle_help_center_docs")
 def run_oracle_doc_ingestion() -> dict:
     """
     Scrape Oracle official docs, chunk, embed, and store.

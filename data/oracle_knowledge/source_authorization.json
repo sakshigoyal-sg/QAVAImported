@@ -1,0 +1,602 @@
+{
+ "_meta": {
+  "generated_by": "scripts/build_source_authorization.py",
+  "generated_on": "2026-12-02",
+  "supersedes": "ADR-096 blanket pause (ADR-100)",
+  "not_legal_advice": "Reads of published terms, not a legal opinion. No restricted source is declared authorised. Owner/Legal must confirm.",
+  "values": {
+   "allowed": "permitted by the terms read",
+   "conditional": "permitted if every listed condition holds",
+   "hold": "restricted by the terms read; needs rights confirmation",
+   "prohibited": "the terms read prohibit it",
+   "not_determined": "terms not read; treated as hold"
+  },
+  "gate": "core/source_authorization.py: allowed and conditional pass, everything else blocks collection and ingestion",
+  "terms_read": [
+   {
+    "url": "https://www.oracle.com/legal/terms/",
+    "read": true,
+    "date": "2026-12-02"
+   },
+   {
+    "url": "https://www.oracle.com/in/support/supportportalterms.html",
+    "read": true,
+    "date": "2026-12-02"
+   },
+   {
+    "url": "https://www.oracle.com/contracts/",
+    "read": true,
+    "note": "index of agreements (CSA, OMA); contains no documentation-use terms"
+   },
+   {
+    "url": "https://www.oracle.com/contracts/docs/oracle-ai-terms.pdf",
+    "read": false,
+    "note": "6 pages, effective 2026-09-16; not machine-readable here"
+   }
+  ],
+  "automated_fetch_note": "An automated fetch of the same pages returned HTTP 403; they were read in the in-app browser and not retried automatically."
+ },
+ "actions": [
+  "discovery_access",
+  "automated_collection",
+  "local_storage",
+  "knowledge_extraction",
+  "embedding_indexing",
+  "runtime_retrieval",
+  "commercial_product_use",
+  "customer_facing_reproduction",
+  "training_finetuning"
+ ],
+ "sources": [
+  {
+   "id": "oracle_help_center_docs",
+   "name": "Oracle public product documentation, implementation and using guides (docs.oracle.com)",
+   "basis": "Oracle Web Sites Terms of Use (https://www.oracle.com/legal/terms/, last revised 2024-08-10, read 2026-12-02): s.3 lets Materials be downloaded, stored and displayed only for personal, informational, noncommercial purposes, unmodified and not redistributed; s.7 forbids robots, spiders, scrapers or other automated means without Oracle's express written permission; s.1 says area-specific terms take precedence. docs.oracle.com Legal Notices (ADR-096): no copying, reproducing, distributing or displaying except as the licence agreement or law allows. Neither page grants commercial, embedding or AI use; additional permission is the only route found.",
+   "routes_to_permission": [
+    "written permission from Oracle",
+    "a documentation or content licence under a customer cloud-services agreement",
+    "an Oracle PartnerNetwork / partner agreement clause",
+    "Oracle Legal confirmation for the intended QAVA use"
+   ],
+   "attribution": "Oracle copyright; cite chapter URL and edition",
+   "stored_locally": "knowledge_base/oracle_docs (26B excerpts)",
+   "notes": "Human reading is the only allowed action. Existing stored copies are held in place by ADR-096.",
+   "actions": {
+    "discovery_access": "allowed",
+    "automated_collection": "hold",
+    "local_storage": "hold",
+    "knowledge_extraction": "hold",
+    "embedding_indexing": "hold",
+    "runtime_retrieval": "hold",
+    "commercial_product_use": "hold",
+    "customer_facing_reproduction": "hold",
+    "training_finetuning": "hold"
+   },
+   "conditions": [],
+   "rights_confirmation": null
+  },
+  {
+   "id": "oracle_readiness",
+   "name": "Oracle quarterly release readiness (docs.oracle.com/en/cloud/saas/readiness)",
+   "basis": "Oracle Web Sites Terms of Use (https://www.oracle.com/legal/terms/, last revised 2024-08-10, read 2026-12-02): s.3 lets Materials be downloaded, stored and displayed only for personal, informational, noncommercial purposes, unmodified and not redistributed; s.7 forbids robots, spiders, scrapers or other automated means without Oracle's express written permission; s.1 says area-specific terms take precedence. docs.oracle.com Legal Notices (ADR-096): no copying, reproducing, distributing or displaying except as the licence agreement or law allows. Neither page grants commercial, embedding or AI use; additional permission is the only route found. Readiness pages are on the same domain and fall under the same terms as far as read.",
+   "routes_to_permission": [
+    "written permission from Oracle",
+    "a documentation or content licence under a customer cloud-services agreement",
+    "an Oracle PartnerNetwork / partner agreement clause",
+    "Oracle Legal confirmation for the intended QAVA use"
+   ],
+   "attribution": "Oracle copyright; cite release and module",
+   "stored_locally": "knowledge_base/oracle_readiness, data/release_features/*.json (derived)",
+   "notes": "Release features already extracted are derived from this source: held, not removed.",
+   "actions": {
+    "discovery_access": "allowed",
+    "automated_collection": "hold",
+    "local_storage": "hold",
+    "knowledge_extraction": "hold",
+    "embedding_indexing": "hold",
+    "runtime_retrieval": "hold",
+    "commercial_product_use": "hold",
+    "customer_facing_reproduction": "hold",
+    "training_finetuning": "hold"
+   },
+   "conditions": [],
+   "rights_confirmation": null
+  },
+  {
+   "id": "oracle_rest_soap_docs",
+   "name": "Oracle REST and SOAP API documentation (docs.oracle.com)",
+   "basis": "Oracle Web Sites Terms of Use (https://www.oracle.com/legal/terms/, last revised 2024-08-10, read 2026-12-02): s.3 lets Materials be downloaded, stored and displayed only for personal, informational, noncommercial purposes, unmodified and not redistributed; s.7 forbids robots, spiders, scrapers or other automated means without Oracle's express written permission; s.1 says area-specific terms take precedence. docs.oracle.com Legal Notices (ADR-096): no copying, reproducing, distributing or displaying except as the licence agreement or law allows. Neither page grants commercial, embedding or AI use; additional permission is the only route found. API reference pages were not individually inspected.",
+   "routes_to_permission": [
+    "written permission from Oracle",
+    "a documentation or content licence under a customer cloud-services agreement",
+    "an Oracle PartnerNetwork / partner agreement clause",
+    "Oracle Legal confirmation for the intended QAVA use"
+   ],
+   "attribution": "Oracle copyright",
+   "stored_locally": "chapter excerpts inside knowledge_base/oracle_docs where present",
+   "notes": "No payloads or endpoints are written from memory.",
+   "actions": {
+    "discovery_access": "allowed",
+    "automated_collection": "hold",
+    "local_storage": "hold",
+    "knowledge_extraction": "hold",
+    "embedding_indexing": "hold",
+    "runtime_retrieval": "hold",
+    "commercial_product_use": "hold",
+    "customer_facing_reproduction": "hold",
+    "training_finetuning": "hold"
+   },
+   "conditions": [],
+   "rights_confirmation": null
+  },
+  {
+   "id": "oracle_security_refs",
+   "name": "Oracle security references (privilege, role and duty guides on docs.oracle.com)",
+   "basis": "Oracle Web Sites Terms of Use (https://www.oracle.com/legal/terms/, last revised 2024-08-10, read 2026-12-02): s.3 lets Materials be downloaded, stored and displayed only for personal, informational, noncommercial purposes, unmodified and not redistributed; s.7 forbids robots, spiders, scrapers or other automated means without Oracle's express written permission; s.1 says area-specific terms take precedence. docs.oracle.com Legal Notices (ADR-096): no copying, reproducing, distributing or displaying except as the licence agreement or law allows. Neither page grants commercial, embedding or AI use; additional permission is the only route found.",
+   "routes_to_permission": [
+    "written permission from Oracle",
+    "a documentation or content licence under a customer cloud-services agreement",
+    "an Oracle PartnerNetwork / partner agreement clause",
+    "Oracle Legal confirmation for the intended QAVA use"
+   ],
+   "attribution": "Oracle copyright",
+   "stored_locally": "security sentences inside data/oracle_knowledge/modules/*.json (verbatim quotes)",
+   "notes": "Privilege and role codes in module packs derive from stored guide text: held.",
+   "actions": {
+    "discovery_access": "allowed",
+    "automated_collection": "hold",
+    "local_storage": "hold",
+    "knowledge_extraction": "hold",
+    "embedding_indexing": "hold",
+    "runtime_retrieval": "hold",
+    "commercial_product_use": "hold",
+    "customer_facing_reproduction": "hold",
+    "training_finetuning": "hold"
+   },
+   "conditions": [],
+   "rights_confirmation": null
+  },
+  {
+   "id": "oracle_ombp",
+   "name": "Oracle Modern Best Practice (OMBP)",
+   "basis": "Hosting location and applicable terms were not inspected. Treated as held until its terms are read.",
+   "routes_to_permission": [
+    "written permission from Oracle",
+    "a documentation or content licence under a customer cloud-services agreement",
+    "an Oracle PartnerNetwork / partner agreement clause",
+    "Oracle Legal confirmation for the intended QAVA use"
+   ],
+   "attribution": "unknown",
+   "stored_locally": "none",
+   "notes": "domain_coverage.json: no local source.",
+   "actions": {
+    "discovery_access": "allowed",
+    "automated_collection": "not_determined",
+    "local_storage": "not_determined",
+    "knowledge_extraction": "not_determined",
+    "embedding_indexing": "not_determined",
+    "runtime_retrieval": "not_determined",
+    "commercial_product_use": "not_determined",
+    "customer_facing_reproduction": "not_determined",
+    "training_finetuning": "not_determined"
+   },
+   "conditions": [],
+   "rights_confirmation": null
+  },
+  {
+   "id": "oracle_github_upl",
+   "name": "Oracle-owned GitHub repositories under UPL-1.0 (fusion-ai-studio, Fusion Setup Configuration Registry, fusion-ai-skills, cloud-asset samples)",
+   "basis": "Licence read from GitHub's public repository metadata per repo (data/oracle_knowledge/github_licence_check.json): 22 of the 23 listed repos report UPL-1.0; the one community repo has no licence and is excluded. UPL-1.0 is a permissive licence; its text and any repo NOTICE govern the conditions.",
+   "conditions": [
+    "licence verified per repo in github_licence_check.json (UPL-1.0 only)",
+    "copyright and licence notice retained with any reproduced file",
+    "repo pinned to a reviewed commit; GitHub API used within its rate limits, no scraping",
+    "only repos in data/oracle_github_discovery.json with should_ingest true",
+    "Oracle Legal confirmation still advised before customer-facing reproduction"
+   ],
+   "routes_to_permission": [],
+   "attribution": "UPL-1.0 notice + repo URL + reviewed commit",
+   "stored_locally": "READMEs in the vector store; reviewed text only",
+   "notes": "Training and fine-tuning not determined: confirm with Legal before any such use. FSCR is a sample/reference, not a supported product feature.",
+   "actions": {
+    "discovery_access": "allowed",
+    "automated_collection": "conditional",
+    "local_storage": "conditional",
+    "knowledge_extraction": "conditional",
+    "embedding_indexing": "conditional",
+    "runtime_retrieval": "conditional",
+    "commercial_product_use": "conditional",
+    "customer_facing_reproduction": "conditional",
+    "training_finetuning": "not_determined"
+   },
+   "rights_confirmation": null
+  },
+  {
+   "id": "oracle_customer_connect",
+   "name": "Oracle Customer Connect / community",
+   "basis": "Oracle Web Sites Terms of Use (https://www.oracle.com/legal/terms/, last revised 2024-08-10, read 2026-12-02): s.4 limits Community Services to personal, informational, noncommercial use and bars redistribution; s.7 bars automated access without written permission. Customer Connect-specific terms were not read. Tier 4 in docs/KNOWLEDGE_SOURCES.md (excluded).",
+   "routes_to_permission": [
+    "written permission from Oracle",
+    "a documentation or content licence under a customer cloud-services agreement",
+    "an Oracle PartnerNetwork / partner agreement clause",
+    "Oracle Legal confirmation for the intended QAVA use"
+   ],
+   "attribution": "n/a",
+   "stored_locally": "none",
+   "notes": "Stays excluded.",
+   "actions": {
+    "discovery_access": "allowed",
+    "automated_collection": "prohibited",
+    "local_storage": "hold",
+    "knowledge_extraction": "hold",
+    "embedding_indexing": "hold",
+    "runtime_retrieval": "hold",
+    "commercial_product_use": "prohibited",
+    "customer_facing_reproduction": "prohibited",
+    "training_finetuning": "hold"
+   },
+   "conditions": [],
+   "rights_confirmation": null
+  },
+  {
+   "id": "oracle_my_oracle_support",
+   "name": "My Oracle Support",
+   "basis": "Oracle Support Portal Terms of Use (https://www.oracle.com/in/support/supportportalterms.html, last updated 2026-07-10, read 2026-12-02): access for designated support contacts only; Materials only in support of the customer's own authorised use; no robots or automated means; Materials may not be used for services to third parties nor shared with them; confidential to Oracle; explicitly no download, reproduction or use to develop, build, train or fine-tune AI.",
+   "conditions": [
+    "designated support contact reading for own authorised use only"
+   ],
+   "routes_to_permission": [
+    "prior written permission of Oracle (stated in the terms)"
+   ],
+   "attribution": "n/a",
+   "stored_locally": "none",
+   "notes": "Never a QAVA source. Its terms prohibit the intended use outright.",
+   "actions": {
+    "discovery_access": "conditional",
+    "automated_collection": "prohibited",
+    "local_storage": "prohibited",
+    "knowledge_extraction": "prohibited",
+    "embedding_indexing": "prohibited",
+    "runtime_retrieval": "prohibited",
+    "commercial_product_use": "prohibited",
+    "customer_facing_reproduction": "prohibited",
+    "training_finetuning": "prohibited"
+   },
+   "rights_confirmation": null
+  },
+  {
+   "id": "youtube_oracle_channels",
+   "name": "Oracle YouTube channels (video transcripts)",
+   "basis": "YouTube and channel-owner terms were not read.",
+   "routes_to_permission": [
+    "written permission from Oracle",
+    "a documentation or content licence under a customer cloud-services agreement",
+    "an Oracle PartnerNetwork / partner agreement clause",
+    "Oracle Legal confirmation for the intended QAVA use"
+   ],
+   "attribution": "n/a",
+   "stored_locally": "possible transcripts in the vector store",
+   "notes": "Scheduled ingestion is now gated off until the terms are read.",
+   "actions": {
+    "discovery_access": "allowed",
+    "automated_collection": "not_determined",
+    "local_storage": "not_determined",
+    "knowledge_extraction": "not_determined",
+    "embedding_indexing": "not_determined",
+    "runtime_retrieval": "not_determined",
+    "commercial_product_use": "not_determined",
+    "customer_facing_reproduction": "not_determined",
+    "training_finetuning": "not_determined"
+   },
+   "conditions": [],
+   "rights_confirmation": null
+  },
+  {
+   "id": "oracle_ai_terms",
+   "name": "Oracle Artificial Intelligence Terms (oracle-ai-terms.pdf)",
+   "basis": "Document identified (6 pages, effective 2026-09-16). Not read: the PDF would not render as text in the browser. It governs Oracle AI services; whether it bears on QAVA's use of documentation is undetermined.",
+   "routes_to_permission": [],
+   "attribution": "n/a",
+   "stored_locally": "none",
+   "notes": "A person should read it, or Oracle Legal should confirm scope.",
+   "actions": {
+    "discovery_access": "not_determined",
+    "automated_collection": "not_determined",
+    "local_storage": "not_determined",
+    "knowledge_extraction": "not_determined",
+    "embedding_indexing": "not_determined",
+    "runtime_retrieval": "not_determined",
+    "commercial_product_use": "not_determined",
+    "customer_facing_reproduction": "not_determined",
+    "training_finetuning": "not_determined"
+   },
+   "conditions": [],
+   "rights_confirmation": null
+  },
+  {
+   "id": "infobeans_owned_assets",
+   "name": "InfoBeans-owned implementation assets and SME-authored knowledge",
+   "basis": "Rights are InfoBeans' own, but this repository cannot confirm ownership or reuse per asset.",
+   "conditions": [
+    "`rights_confirmed_by` and date recorded per asset or batch",
+    "no customer-specific content (see customer_project_artifacts)",
+    "source provenance and author recorded"
+   ],
+   "routes_to_permission": [],
+   "attribution": "InfoBeans + author",
+   "stored_locally": "to be inventoried (data/oracle_knowledge/internal_assets.json)",
+   "notes": "Training and fine-tuning need a separate decision.",
+   "actions": {
+    "discovery_access": "conditional",
+    "automated_collection": "conditional",
+    "local_storage": "conditional",
+    "knowledge_extraction": "conditional",
+    "embedding_indexing": "conditional",
+    "runtime_retrieval": "conditional",
+    "commercial_product_use": "conditional",
+    "customer_facing_reproduction": "conditional",
+    "training_finetuning": "not_determined"
+   },
+   "rights_confirmation": null
+  },
+  {
+   "id": "customer_project_artifacts",
+   "name": "Customer-specific project artifacts (FDDs, workbooks, test cases, evidence)",
+   "basis": "Tenant-bound by design (docs/reference/tenant-scope.md). Customer agreements and confidentiality govern; none were inspected here.",
+   "conditions": [
+    "use only inside the owning customer's project scope",
+    "never enters shared/global knowledge or training without that customer's written authorisation",
+    "provenance and tenant id preserved"
+   ],
+   "routes_to_permission": [
+    "written customer authorisation"
+   ],
+   "attribution": "customer",
+   "stored_locally": "project-scoped KB/KG only",
+   "may_enter_shared_knowledge": false,
+   "notes": "Shared intelligence derived from customer material needs explicit authorisation.",
+   "actions": {
+    "discovery_access": "conditional",
+    "automated_collection": "conditional",
+    "local_storage": "conditional",
+    "knowledge_extraction": "conditional",
+    "embedding_indexing": "conditional",
+    "runtime_retrieval": "conditional",
+    "commercial_product_use": "conditional",
+    "customer_facing_reproduction": "conditional",
+    "training_finetuning": "prohibited"
+   },
+   "rights_confirmation": null
+  }
+ ],
+ "github_repositories": [
+  {
+   "repo": "oracle-samples/cloud-asset-fusion-serverless-vbcs-sample",
+   "spdx": "UPL-1.0",
+   "should_ingest": true,
+   "archived": false,
+   "fork": false,
+   "eligible": true
+  },
+  {
+   "repo": "oracle-samples/sample-serverless-saas-erp-dataload",
+   "spdx": "UPL-1.0",
+   "should_ingest": true,
+   "archived": false,
+   "fork": false,
+   "eligible": true
+  },
+  {
+   "repo": "oracle-samples/cloud-asset-hcm-dataloading-using-java-samples",
+   "spdx": "UPL-1.0",
+   "should_ingest": true,
+   "archived": false,
+   "fork": false,
+   "eligible": true
+  },
+  {
+   "repo": "oracle-samples/vbcs-oic-fs-identity-propagation-sample",
+   "spdx": "UPL-1.0",
+   "should_ingest": true,
+   "archived": false,
+   "fork": false,
+   "eligible": true
+  },
+  {
+   "repo": "oracle/cloud-asset-integration-oic-parkinglotpattern-sample",
+   "spdx": "UPL-1.0",
+   "should_ingest": true,
+   "archived": true,
+   "fork": false,
+   "eligible": true
+  },
+  {
+   "repo": "oracle/cloud-asset-oda-agent-handover",
+   "spdx": "UPL-1.0",
+   "should_ingest": true,
+   "archived": true,
+   "fork": false,
+   "eligible": true
+  },
+  {
+   "repo": "oracle/cloud-asset-hcm-dataloading-using-soacs-samples",
+   "spdx": "UPL-1.0",
+   "should_ingest": true,
+   "archived": true,
+   "fork": false,
+   "eligible": true
+  },
+  {
+   "repo": "oracle/cloud-asset-erp-dataloading-using-java",
+   "spdx": "UPL-1.0",
+   "should_ingest": true,
+   "archived": true,
+   "fork": false,
+   "eligible": true
+  },
+  {
+   "repo": "Jay-reddy-adv/Employee-Absence-Trends-by-Department-and-Business-Unit---OTBI",
+   "spdx": null,
+   "should_ingest": false,
+   "archived": false,
+   "fork": false,
+   "eligible": false
+  },
+  {
+   "repo": "oracle/cloud-asset-oda-recruitmentbot",
+   "spdx": "UPL-1.0",
+   "should_ingest": true,
+   "archived": true,
+   "fork": false,
+   "eligible": true
+  },
+  {
+   "repo": "oracle/cloud-asset-digital-assistant-smalltalk-bot",
+   "spdx": "UPL-1.0",
+   "should_ingest": true,
+   "archived": true,
+   "fork": false,
+   "eligible": true
+  },
+  {
+   "repo": "oracle-samples/fusion-cloudnative-360-sample",
+   "spdx": "UPL-1.0",
+   "should_ingest": true,
+   "archived": false,
+   "fork": false,
+   "eligible": true
+  },
+  {
+   "repo": "oracle/cloud-asset-fusion-jcs-extension-with-idcs",
+   "spdx": "UPL-1.0",
+   "should_ingest": true,
+   "archived": true,
+   "fork": false,
+   "eligible": true
+  },
+  {
+   "repo": "oracle-samples/bicc-extract-logs-server-sample",
+   "spdx": "UPL-1.0",
+   "should_ingest": false,
+   "archived": false,
+   "fork": false,
+   "eligible": true
+  },
+  {
+   "repo": "oracle/cloud-asset-oci-msfailovercluster",
+   "spdx": "UPL-1.0",
+   "should_ingest": false,
+   "archived": true,
+   "fork": false,
+   "eligible": true
+  },
+  {
+   "repo": "oracle-samples/hcm-onboarding-photo-sample",
+   "spdx": "UPL-1.0",
+   "should_ingest": false,
+   "archived": false,
+   "fork": false,
+   "eligible": true
+  },
+  {
+   "repo": "oracle-samples/oci-streaming-datasync-sample",
+   "spdx": "UPL-1.0",
+   "should_ingest": false,
+   "archived": false,
+   "fork": false,
+   "eligible": true
+  },
+  {
+   "repo": "oracle/cloud-asset-fusion-unifiedtasklist-sample",
+   "spdx": "UPL-1.0",
+   "should_ingest": false,
+   "archived": true,
+   "fork": false,
+   "eligible": true
+  },
+  {
+   "repo": "oracle/cloud-asset-ics-agentkeystore-scripts",
+   "spdx": "UPL-1.0",
+   "should_ingest": false,
+   "archived": true,
+   "fork": false,
+   "eligible": true
+  },
+  {
+   "repo": "oracle-samples/project-task-risk-with-nlp-sample",
+   "spdx": "UPL-1.0",
+   "should_ingest": false,
+   "archived": true,
+   "fork": false,
+   "eligible": true
+  },
+  {
+   "repo": "oracle/fusion-ai-studio",
+   "spdx": "UPL-1.0",
+   "should_ingest": true,
+   "archived": false,
+   "fork": false,
+   "eligible": true
+  },
+  {
+   "repo": "oracle/Fusion-Setup-Configuration-Registry",
+   "spdx": "UPL-1.0",
+   "should_ingest": true,
+   "archived": false,
+   "fork": false,
+   "eligible": true
+  },
+  {
+   "repo": "oracle-samples/fusion-ai-skills",
+   "spdx": "UPL-1.0",
+   "should_ingest": true,
+   "archived": false,
+   "fork": false,
+   "eligible": true
+  }
+ ],
+ "stored_corpus_reconciliation": [
+  {
+   "stored": "knowledge_base/oracle_docs (guide excerpts)",
+   "source_id": "oracle_help_center_docs",
+   "status": "held_in_place",
+   "note": "ADR-096: kept, no new collection, no external distribution"
+  },
+  {
+   "stored": "knowledge_base/oracle_readiness and data/release_features",
+   "source_id": "oracle_readiness",
+   "status": "held_in_place",
+   "note": "derived from readiness pages"
+  },
+  {
+   "stored": "data/oracle_knowledge/core_hr_functional.json (572 short quotes)",
+   "source_id": "oracle_help_center_docs",
+   "status": "held_in_place",
+   "note": "short verbatim quotes kept as provenance; ADR-096 asks owner/Legal to confirm quotation scope"
+  },
+  {
+   "stored": "data/oracle_knowledge/modules/*.json (verbatim sentences)",
+   "source_id": "oracle_help_center_docs",
+   "status": "held_in_place",
+   "note": "same basis as Core HR pack"
+  },
+  {
+   "stored": "data/oracle_knowledge/process_models/*",
+   "source_id": "oracle_help_center_docs",
+   "status": "held_in_place",
+   "note": "derived from the two rows above; same status"
+  },
+  {
+   "stored": "GitHub README text in the vector store",
+   "source_id": "oracle_github_upl",
+   "status": "conditional",
+   "note": "UPL-1.0 verified per repo; attribution to be attached"
+  },
+  {
+   "stored": "YouTube transcripts (if any)",
+   "source_id": "youtube_oracle_channels",
+   "status": "not_determined",
+   "note": "terms not read"
+  }
+ ]
+}
