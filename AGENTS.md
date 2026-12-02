@@ -6,7 +6,9 @@ drifted to 1,200+ lines and contradicted the current rules).
 
 ## Shared engineering knowledge (read on demand, do not load everything)
 
-- **Skills**: `.claude/skills/<name>/SKILL.md`. List them with `grep -H '^description:' .claude/skills/*/SKILL.md`, read only the
+- **Skills**: `.claude/skills/<name>/SKILL.md` is authoritative. Codex discovers these through the tracked
+  `.agents/skills` symlink. Only edit the authoritative source. Worktrees that already have an untracked
+  copy at `.agents/skills` should preserve it separately before taking the link. List the skills with `grep -H '^description:' .claude/skills/*/SKILL.md`, read only the
   ones whose description matches your task, and follow them. Ignore Claude-specific wording such as "invoke via the Skill tool".
 - **Path rules**: `.claude/rules/*.md` have a `paths:` list in the frontmatter. Before you edit a file matching one, read that rule
   (security, tenancy, frontend, oracle-knowledge, automation-studio).
