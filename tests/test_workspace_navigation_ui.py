@@ -287,7 +287,7 @@ def _journeys(base, token):
 
         # ── the Dashboard pane: the project's views, and where to go from the health picture ──
         page.click(".qv-rail-btn[data-section='projects']")
-        page.wait_for_selector("#qv-pane-projects .qv-view", timeout=20000)
+        page.wait_for_selector("#qv-pane-projects .qv-view:has-text('Health Dashboard')", timeout=20000)  # the Projects list link shows first, the views follow once a project opens
         labels = page.eval_on_selector_all("#qv-pane-projects > *", "els => els.map(e => e.textContent.trim())")
         assert labels == ["Health Dashboard", "Attention Queue", "Test Management", "Run History", "Integrations"], labels  # flat: no headings, no shortcuts
         page.click("#qv-pane-projects .qv-view:has-text('Attention Queue')")
