@@ -232,7 +232,7 @@ function _rxTile(label, value, sub, onclick, tone) {
   return `<button type="button" class="rx-tile ${tone || ''}" ${onclick ? `onclick="${onclick}"` : 'disabled'}><span class="rx-tile-l">${_rxEsc(label)}</span><span class="rx-tile-v">${_rxEsc(value)}</span><span class="rx-tile-s">${_rxEsc(sub || '')}</span></button>`;
 }
 function _rxBars(items, mx, onclickFn) {
-  return items.map(([label, n, key]) => `<button type="button" class="rx-bar" ${onclickFn ? `onclick="${onclickFn(key)}"` : 'disabled'}><span class="rx-bar-l">${_rxEsc(label)}</span><span class="rx-bar-t"><span class="rx-bar-f" style="width:${mx ? Math.max(2, Math.round((n / mx) * 100)) : 0}%"></span></span><span class="rx-bar-n">${n}</span></button>`).join('');
+  return items.map(([label, n, key]) => `<button type="button" class="rx-bar" ${onclickFn ? `onclick="${onclickFn(key)}"` : 'disabled'}><span class="rx-bar-l">${_rxEsc(label)}</span><span class="rx-bar-t"><span class="rx-bar-f" style="width:${mx ? (n / mx) * 100 : 0}%"></span></span><span class="rx-bar-n">${n}</span></button>`).join('');
 }
 
 function _rxOverview() {
@@ -277,15 +277,15 @@ function _rxOverview() {
 
   const lenses = [['ai', 'AI and agentic'], ['ox', 'Opt-in ends with 26D'], ['redwood', 'Redwood UI'], ['integ', 'Integration and API'], ['sec', 'Security and roles'], ['report', 'Reporting'], ['workflow', 'Workflow and approvals']]
     .map(([k, l]) => [l, rows.filter((r) => _rxLensHit(r, k)).length, k]);
+  const advisoryNote = nc ? `<p class="rx-note"><b>${nc}</b> of these changes come from Oracle’s advisory pages that our local release notes did not include. They are shown with Oracle’s own wording and are not yet classified by type, action or testing priority.</p>` : '';
   const typeItems = Object.keys(RX_TYPE).filter((k) => type[k]).map((k) => [RX_TYPE[k], type[k], k]);
   const actionItems = Object.keys(RX_ACTION).filter((k) => action[k]).map((k) => [RX_ACTION[k], action[k], k]);
   const routeItems = Object.keys(route).sort((a, b) => route[b] - route[a]).map((k) => [k === 'None' ? 'Switched on for you' : k, route[k], k]);
   h += '<div class="rx-two">';
-  h += `<div><h3 class="rx-h3">By change type</h3><div class="rx-bars">${_rxBars(typeItems, Math.max(...typeItems.map((i) => i[1])), (k) => `rxGo('changes','type',${jsArg(k)})`)}</div></div>`;
+  h += `<div><h3 class="rx-h3">By change type</h3>${advisoryNote}<div class="rx-bars">${_rxBars(typeItems, Math.max(...typeItems.map((i) => i[1])), (k) => `rxGo('changes','type',${jsArg(k)})`)}</div></div>`;
   h += `<div><h3 class="rx-h3">What your team has to do</h3><div class="rx-bars">${_rxBars(actionItems, Math.max(...actionItems.map((i) => i[1])), (k) => `rxGo('changes','action',${jsArg(k)})`)}</div></div>`;
   h += `<div><h3 class="rx-h3">How each change reaches you (Oracle’s enablement)</h3><div class="rx-bars">${_rxBars(routeItems, Math.max(...routeItems.map((i) => i[1])), (k) => `rxGo('changes','route',${jsArg(k)})`)}</div></div>`;
-  h += `<div><h3 class="rx-h3">Cross-cutting lenses</h3><div class="rx-bars">${_rxBars(lenses, Math.max(...lenses.map((i) => i[1])), (k) => `rxGo('changes','lens',${jsArg(k)})`)}</div><p class="rx-note">A change can sit in several lenses, so these do not add up to the total.</p></div>`;
-  if (nc) h += `<p class="rx-note"><b>${nc}</b> of these changes come from Oracle’s advisory pages that our local release notes did not include. They are shown with Oracle’s own wording and are not yet classified by type, action or testing priority.</p>`;
+  h += `<div><h3 class="rx-h3">Cross-cutting lenses</h3><p class="rx-note">A change can sit in several lenses, so these do not add up to the total.</p><div class="rx-bars">${_rxBars(lenses, Math.max(...lenses.map((i) => i[1])), (k) => `rxGo('changes','lens',${jsArg(k)})`)}</div></div>`;
   h += '</div>';
 
   // Impact by module: stacked by testing priority, each row opens that module's changes
