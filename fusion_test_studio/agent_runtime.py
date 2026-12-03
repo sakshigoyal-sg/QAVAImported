@@ -12,6 +12,7 @@ thread (and its now-orphaned browser instance) is abandoned rather than
 allowed to block the whole app forever. A single wedged call now costs one
 abandoned thread, not a permanent outage.
 """
+
 import queue
 import threading
 import time
@@ -44,8 +45,10 @@ class RecorderWorker:
             generation = self._generation
             self._commands = commands
         thread = threading.Thread(
-            target=self._loop, args=(commands, generation),
-            name=f"infobeans-recorder-{generation}", daemon=True,
+            target=self._loop,
+            args=(commands, generation),
+            name=f"infobeans-recorder-{generation}",
+            daemon=True,
         )
         with self._lock:
             self._thread = thread
@@ -71,10 +74,10 @@ class RecorderWorker:
         future = Future()
         try:
             commands.put_nowait((command, args, kwargs, future))
-        except queue.Full:
+        except queue.Full as _err:
             raise WorkerBusyError(
                 f"the recorder worker is at capacity ({MAX_QUEUE_DEPTH} queued commands); try again shortly"
-            )
+            ) from _err
         try:
             return future.result(timeout=timeout)
         except FutureTimeoutError:

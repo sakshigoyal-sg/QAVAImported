@@ -1,12 +1,12 @@
 """
 SQLite persistence for users, API keys, and job history.
 """
-import asyncio, aiosqlite, json, logging, os, re, time, uuid
-from datetime import datetime, timezone
+import asyncio, aiosqlite, json, logging, os, re, time
 from pathlib import Path
 from typing import List, Optional
 from cryptography.fernet import Fernet
 
+from core.env import env_value
 from core.repository import DatabaseDomain, router as _repo
 
 logger = logging.getLogger(__name__)
@@ -42,7 +42,7 @@ def _init_fernet() -> Fernet:
     else:
         # A silently auto-generated key makes every previously stored secret
         # undecryptable without any visible failure, so production refuses.
-        if os.environ.get("ENV", "development").lower() == "production":
+        if env_value("development") == "production":
             raise RuntimeError(
                 f"No Fernet key: set PORTAL_FERNET_KEY or restore {_FERNET_KEY_PATH}. "
                 "Refusing to generate a new one in production (stored secrets would be lost)."
@@ -141,7 +141,7 @@ def is_already_applied_error(exc: BaseException) -> bool:
 
 
 def _schema_errors_are_fatal() -> bool:
-    return os.environ.get("ENV", "").strip().lower() == "production"
+    return env_value() == "production"
 
 
 async def _ensure_schema_ledger(conn) -> None:
@@ -196,1398 +196,58 @@ async def list_schema_migrations() -> List[dict]:
                 for r in await cur.fetchall()]
 
 
+def _schema_connection_hooks() -> dict:
+    """Named structural migrations the schema runner calls on the open connection
+    (resolved at call time so each stays patchable on this module)."""
+    g = globals()
+
+    async def _init_kb_index(conn) -> None:
+        await asyncio.to_thread(g["init_kb_index"])
+
+    return {
+        "rename_otm_scenario_library_tables_if_needed": g["_rename_otm_scenario_library_tables_if_needed"],
+        "repair_otm_scenario_library_stale_fk_references": g["_repair_otm_scenario_library_stale_fk_references"],
+        "migrate_otm_scenario_library_collection_key_value": g["_migrate_otm_scenario_library_collection_key_value"],
+        "migrate_otm_scenario_library_collections_schema": g["_migrate_otm_scenario_library_collections_schema"],
+        "migrate_executable_test_definitions_active_unique_index": g["_migrate_executable_test_definitions_active_unique_index"],
+        "migrate_kg_edges_provenance_columns": g["_migrate_kg_edges_provenance_columns"],
+        "migrate_kg_entities_scope_column": g["_migrate_kg_entities_scope_column"],
+        "migrate_impact_regression_suite_lineage_approval_context_hash": g["_migrate_impact_regression_suite_lineage_approval_context_hash"],
+        "init_kb_index": _init_kb_index,
+    }
+
+
+def _schema_post_connection_hooks() -> dict:
+    async def _config_platform_schema() -> None:
+        from core.config_platform.store import init_schema_sync
+        await asyncio.to_thread(init_schema_sync)
+
+    async def _automation_studio_schema() -> None:
+        from core.automation_studio.store import init_schema_sync as _studio_schema
+        await asyncio.to_thread(_studio_schema)
+
+    return {
+        "config_platform_schema": _config_platform_schema,
+        "automation_studio_schema": _automation_studio_schema,
+        "project_members_expiry_on_identity_backend": globals()["_ensure_project_members_expiry_column_on_identity_backend"],
+    }
+
+
 async def init_db() -> None:
-    """Create tables and indexes. Called at app startup."""
+    """Create tables and indexes. Called at app startup.
+
+    A small runner over the ordered steps in core/schema/steps.py (CR-03): every
+    step is attempted on every start, additive ones are recorded in the
+    schema_migrations ledger by _schema_step."""
+    from core.schema.runner import run_hooks, run_steps
+    from core.schema.steps import CONNECTED_STEPS, POST_CONNECTION_HOOKS
     DB_PATH.parent.mkdir(parents=True, exist_ok=True)
     _init_fernet()
     async with _repo.connection(DatabaseDomain.SYSTEM) as conn:
         await _ensure_schema_ledger(conn)
-        # Must run BEFORE the executescript below — that script's own
-        # `CREATE TABLE IF NOT EXISTS otm_scenario_library_*` statements
-        # would otherwise create empty new-named tables first and make the
-        # rename below impossible (target name already exists). See
-        # _rename_otm_scenario_library_tables_if_needed()'s docstring.
-        await _rename_otm_scenario_library_tables_if_needed(conn)
-        # Repairs a stale FK reference the rename above could leave behind
-        # on a database migrated before its legacy_alter_table fix existed
-        # — must run after the rename (needs the new table names) and
-        # before the executescript. See the function's own docstring.
-        await _repair_otm_scenario_library_stale_fk_references(conn)
-        # Runs after the table rename (needs the new table name to exist)
-        # but still before the executescript, for the same reason — no
-        # functional ordering dependency on the executescript itself.
-        await _migrate_otm_scenario_library_collection_key_value(conn)
-
-        await conn.executescript("""
-            PRAGMA journal_mode=WAL;
-            PRAGMA foreign_keys=ON;
-
-            -- ── Platform: RBAC project membership ─────────────────────────────────────
-            CREATE TABLE IF NOT EXISTS project_members (
-                id          INTEGER PRIMARY KEY AUTOINCREMENT,
-                project_id  INTEGER NOT NULL REFERENCES copilot_projects(id) ON DELETE CASCADE,
-                user_id     INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-                role        TEXT    NOT NULL DEFAULT 'analyst',
-                invited_by  INTEGER REFERENCES users(id) ON DELETE SET NULL,
-                joined_at   REAL    NOT NULL,
-                UNIQUE(project_id, user_id)
-            );
-            CREATE INDEX IF NOT EXISTS idx_pm_project ON project_members(project_id);
-            CREATE INDEX IF NOT EXISTS idx_pm_user    ON project_members(user_id);
-
-            -- ── Retention authorizations (PRIV-013/PRIV-028, approved 2026-11-23) ──────
-            -- The append-only record of which audit_log/event_leads rows were allowed to
-            -- be purged, and why. Must exist before the conditional triggers below, which
-            -- reference it. Same DDL this pass already applied directly to the live
-            -- data/portal.db (core/data_retention.py::RETENTION_AUTHORIZATIONS_DDL) — kept
-            -- in that module as the single source of text; duplicated here only because
-            -- init_db's schema is one executescript and can't import mid-string.
-            CREATE TABLE IF NOT EXISTS retention_authorizations (
-                id              INTEGER PRIMARY KEY AUTOINCREMENT,
-                table_name      TEXT    NOT NULL CHECK (table_name IN ('audit_log', 'event_leads')),
-                reason          TEXT    NOT NULL CHECK (reason IN ('retention', 'erasure_request')),
-                max_row_id      INTEGER,
-                row_id          INTEGER,
-                archive_sha256  TEXT    NOT NULL DEFAULT '',
-                authorized_by   TEXT    NOT NULL DEFAULT '',
-                created_at      REAL    NOT NULL
-            );
-            CREATE TRIGGER IF NOT EXISTS trg_retention_auth_no_update
-            BEFORE UPDATE ON retention_authorizations
-            BEGIN
-                SELECT RAISE(ABORT, 'retention_authorizations is append-only');
-            END;
-            CREATE TRIGGER IF NOT EXISTS trg_retention_auth_no_delete
-            BEFORE DELETE ON retention_authorizations
-            BEGIN
-                SELECT RAISE(ABORT, 'retention_authorizations is append-only');
-            END;
-
-            -- ── Platform: immutable audit log ─────────────────────────────────────────
-            CREATE TABLE IF NOT EXISTS audit_log (
-                id            INTEGER PRIMARY KEY AUTOINCREMENT,
-                event         TEXT    NOT NULL,
-                user_id       INTEGER NOT NULL DEFAULT 0,
-                project_id    TEXT    NOT NULL DEFAULT '',
-                resource_id   TEXT    NOT NULL DEFAULT '',
-                metadata_json TEXT    NOT NULL DEFAULT '{}',
-                created_at    REAL    NOT NULL
-            );
-            CREATE INDEX IF NOT EXISTS idx_al_user    ON audit_log(user_id, created_at DESC);
-            CREATE INDEX IF NOT EXISTS idx_al_project ON audit_log(project_id, created_at DESC);
-            CREATE INDEX IF NOT EXISTS idx_al_event   ON audit_log(event, created_at DESC);
-
-            -- Wave 2 Packet 2.4 (ADR-061): DB-level append-only enforcement —
-            -- same pattern as evidence_metadata's Postgres trigger (ADR-052),
-            -- adapted to SQLite. Holds even against a caller that bypasses
-            -- core/audit.py's Python functions entirely (a direct script, a
-            -- future migration) — the realistic threat model an
-            -- application-layer-only "don't call UPDATE/DELETE" convention
-            -- doesn't protect against.
-            CREATE TRIGGER IF NOT EXISTS trg_audit_log_no_update
-            BEFORE UPDATE ON audit_log
-            BEGIN
-                SELECT RAISE(ABORT, 'audit_log is append-only — rows are never updated');
-            END;
-            -- PRIV-013 (approved 2026-11-23): a row is deletable only under an authorized,
-            -- archived retention run (see retention_authorizations above) — never by an
-            -- ad-hoc DELETE. core/data_retention.py::PROPOSED_TRIGGER_MIGRATION_SQL carries
-            -- the identical trigger body; this is PRIV-028, applying it to every *new*
-            -- database so a fresh environment doesn't need the migration repeated.
-            CREATE TRIGGER IF NOT EXISTS trg_audit_log_no_delete
-            BEFORE DELETE ON audit_log
-            WHEN NOT EXISTS (
-                SELECT 1 FROM retention_authorizations a
-                WHERE a.table_name = 'audit_log' AND a.reason = 'retention'
-                  AND a.archive_sha256 != '' AND OLD.id <= a.max_row_id
-            )
-            BEGIN
-                SELECT RAISE(ABORT, 'audit_log is append-only — rows are deleted only by an archived retention run');
-            END;
-
-            -- ── Platform: prompt versioning ────────────────────────────────────────────
-            CREATE TABLE IF NOT EXISTS prompt_versions (
-                id          TEXT    PRIMARY KEY,
-                name        TEXT    NOT NULL,
-                version     TEXT    NOT NULL DEFAULT 'v1',
-                template    TEXT    NOT NULL,
-                is_active   INTEGER NOT NULL DEFAULT 0,
-                created_by  INTEGER NOT NULL DEFAULT 0,
-                created_at  REAL    NOT NULL,
-                eval_score  REAL,
-                notes       TEXT    NOT NULL DEFAULT ''
-            );
-            CREATE INDEX IF NOT EXISTS idx_pv_name ON prompt_versions(name, is_active);
-
-            -- ── Platform: telemetry events ─────────────────────────────────────────────
-            CREATE TABLE IF NOT EXISTS telemetry_events (
-                id            INTEGER PRIMARY KEY AUTOINCREMENT,
-                event_type    TEXT    NOT NULL,
-                job_type      TEXT    NOT NULL DEFAULT '',
-                project_id    TEXT    NOT NULL DEFAULT '',
-                user_id       INTEGER NOT NULL DEFAULT 0,
-                module        TEXT    NOT NULL DEFAULT '',
-                provider      TEXT    NOT NULL DEFAULT '',
-                model         TEXT    NOT NULL DEFAULT '',
-                duration_ms   INTEGER NOT NULL DEFAULT 0,
-                input_tokens  INTEGER NOT NULL DEFAULT 0,
-                output_tokens INTEGER NOT NULL DEFAULT 0,
-                cost_usd      REAL    NOT NULL DEFAULT 0,
-                quality_score REAL,
-                error         TEXT,
-                created_at    REAL    NOT NULL
-            );
-            CREATE INDEX IF NOT EXISTS idx_te_type    ON telemetry_events(event_type, created_at DESC);
-            CREATE INDEX IF NOT EXISTS idx_te_project ON telemetry_events(project_id, created_at DESC);
-            CREATE INDEX IF NOT EXISTS idx_te_user    ON telemetry_events(user_id, created_at DESC);
-
-            -- ── Phase 1 prep: Knowledge Graph tables ───────────────────────────────────
-            CREATE TABLE IF NOT EXISTS kg_entities (
-                id          TEXT    PRIMARY KEY,
-                type        TEXT    NOT NULL,
-                name        TEXT    NOT NULL,
-                props_json  TEXT    NOT NULL DEFAULT '{}',
-                project_id  TEXT    NOT NULL DEFAULT '',
-                created_at  REAL    NOT NULL
-            );
-            CREATE INDEX IF NOT EXISTS idx_kg_type    ON kg_entities(type);
-            CREATE INDEX IF NOT EXISTS idx_kg_project ON kg_entities(project_id);
-
-            CREATE TABLE IF NOT EXISTS kg_edges (
-                from_id    TEXT NOT NULL,
-                to_id      TEXT NOT NULL,
-                relation   TEXT NOT NULL,
-                weight     REAL NOT NULL DEFAULT 1.0,
-                created_at REAL NOT NULL,
-                PRIMARY KEY (from_id, to_id, relation)
-            );
-            CREATE INDEX IF NOT EXISTS idx_kg_edge_from ON kg_edges(from_id, relation);
-            CREATE INDEX IF NOT EXISTS idx_kg_edge_to   ON kg_edges(to_id, relation);
-
-            CREATE TABLE IF NOT EXISTS users (
-                id           INTEGER PRIMARY KEY AUTOINCREMENT,
-                email        TEXT    NOT NULL UNIQUE,
-                username     TEXT    NOT NULL,
-                hashed_pw    TEXT    NOT NULL,
-                created_at   REAL    NOT NULL,
-                last_login   REAL
-            );
-
-            -- Per-user self-service API key storage (retired 2026-11-05) used to
-            -- be created here. Provider LLM keys are now admin-managed
-            -- platform-wide only — see platform_api_keys below and
-            -- /api/admin/platform-keys in app.py. An existing DB's legacy
-            -- `api_keys` table/rows are removed by
-            -- scripts/remove_legacy_user_api_keys.py, not recreated here.
-            -- `id` is required even though no application code reads it: every
-            -- IDENTITY-domain table needs one because core/repository.py's
-            -- Postgres shim blindly appends `RETURNING id` to any plain
-            -- INSERT (see _needs_returning_id) — a `provider`-only PRIMARY KEY
-            -- makes that `RETURNING id` fail with UndefinedColumnError.
-            CREATE TABLE IF NOT EXISTS platform_api_keys (
-                id            INTEGER PRIMARY KEY AUTOINCREMENT,
-                provider      TEXT    NOT NULL UNIQUE,
-                encrypted_key TEXT    NOT NULL,
-                updated_at    REAL    NOT NULL,
-                updated_by    INTEGER REFERENCES users(id)
-            );
-
-            CREATE TABLE IF NOT EXISTS job_history (
-                id                INTEGER PRIMARY KEY AUTOINCREMENT,
-                job_id            TEXT    NOT NULL UNIQUE,
-                user_id           INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-                job_type          TEXT    NOT NULL,
-                status            TEXT    NOT NULL,
-                progress          INTEGER NOT NULL DEFAULT 0,
-                message           TEXT    NOT NULL DEFAULT '',
-                error             TEXT,
-                created_at        REAL    NOT NULL,
-                completed_at      REAL,
-                params_json       TEXT    NOT NULL DEFAULT '{}',
-                stats_json        TEXT    NOT NULL DEFAULT '{}',
-                output_excel_path TEXT,
-                output_json_path  TEXT,
-                output_word_path  TEXT
-            );
-
-            CREATE INDEX IF NOT EXISTS idx_jh_user ON job_history(user_id, created_at DESC);
-
-            -- ── Copilot: projects ─────────────────────────────────────────────────────
-            CREATE TABLE IF NOT EXISTS copilot_projects (
-                id              INTEGER PRIMARY KEY AUTOINCREMENT,
-                user_id         INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-                name            TEXT    NOT NULL,
-                client_name     TEXT    NOT NULL DEFAULT '',
-                modules_scope   TEXT    NOT NULL DEFAULT '[]',
-                go_live_date    TEXT,
-                status          TEXT    NOT NULL DEFAULT 'active',
-                created_at      REAL    NOT NULL
-            );
-            CREATE INDEX IF NOT EXISTS idx_cp_user ON copilot_projects(user_id);
-
-            -- ── Manual test execution records (append-only) ──────────────────────────
-            -- One row per recorded run of one test case. Append-only, not a mutable
-            -- "current status" field, so real First-run/Last-run and pass/fail history
-            -- can be computed (MIN/MAX/GROUP BY over real rows) instead of fabricated.
-            -- bp_key holds a knowledge-graph PROCESS entity id (kg_entities.id) once
-            -- the test case's node has been ingested (core/knowledge_graph/ingestion.py)
-            -- — a plain string, not an FK, since kg_entities isn't SQLite-FK-friendly
-            -- (see core/knowledge_graph/graph.py) and a record may be created before
-            -- ingestion has run for that job.
-            CREATE TABLE IF NOT EXISTS test_execution_records (
-                id            INTEGER PRIMARY KEY AUTOINCREMENT,
-                project_id    INTEGER NOT NULL REFERENCES copilot_projects(id) ON DELETE CASCADE,
-                job_id        TEXT    NOT NULL,
-                tc_id         TEXT    NOT NULL,
-                tc_name       TEXT    NOT NULL DEFAULT '',
-                bp_key        TEXT    NOT NULL DEFAULT '',
-                result        TEXT    NOT NULL,
-                notes         TEXT    NOT NULL DEFAULT '',
-                failure_type  TEXT    NOT NULL DEFAULT '',
-                root_cause    TEXT    NOT NULL DEFAULT '',
-                executed_by   INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-                executed_at   REAL    NOT NULL,
-                created_at    REAL    NOT NULL
-            );
-            CREATE INDEX IF NOT EXISTS idx_ter_project ON test_execution_records(project_id, executed_at DESC);
-            CREATE INDEX IF NOT EXISTS idx_ter_tc      ON test_execution_records(project_id, job_id, tc_id);
-            CREATE INDEX IF NOT EXISTS idx_ter_bp      ON test_execution_records(project_id, bp_key);
-
-            -- ── Automated execution: approval gate (Phase 4) ──────────────────────────
-            -- A generated test case's free-text steps are never executed directly — a
-            -- human must map them into the small fixed action vocabulary
-            -- (automation/executable_step.py) and approve the mapping. version bumps
-            -- and the prior row flips to SUPERSEDED on re-approval, so there is always
-            -- exactly one ACTIVE definition per test case, never a silent overwrite.
-            CREATE TABLE IF NOT EXISTS executable_test_definitions (
-                id                  INTEGER PRIMARY KEY AUTOINCREMENT,
-                project_id          INTEGER NOT NULL REFERENCES copilot_projects(id) ON DELETE CASCADE,
-                tc_entity_id        TEXT    NOT NULL,
-                job_id              TEXT    NOT NULL,
-                tc_id               TEXT    NOT NULL,
-                steps_json          TEXT    NOT NULL,
-                environment_binding TEXT    NOT NULL DEFAULT '',
-                version             INTEGER NOT NULL DEFAULT 1,
-                status              TEXT    NOT NULL DEFAULT 'ACTIVE',
-                approved_by         INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-                approved_at         REAL    NOT NULL
-            );
-            CREATE INDEX IF NOT EXISTS idx_etd_tc ON executable_test_definitions(project_id, tc_entity_id, status);
-
-            -- ── Automated execution: runs (Phase 4, append-only evidence) ─────────────
-            CREATE TABLE IF NOT EXISTS execution_runs (
-                id                          INTEGER PRIMARY KEY AUTOINCREMENT,
-                run_id                      TEXT    NOT NULL UNIQUE,
-                project_id                  INTEGER NOT NULL REFERENCES copilot_projects(id) ON DELETE CASCADE,
-                tc_entity_id                TEXT    NOT NULL,
-                job_id                      TEXT    NOT NULL,
-                tc_id                       TEXT    NOT NULL,
-                environment                 TEXT    NOT NULL DEFAULT '',
-                oracle_release              TEXT    NOT NULL DEFAULT '',
-                adapter                     TEXT    NOT NULL DEFAULT '',
-                started_at                  REAL    NOT NULL,
-                completed_at                REAL,
-                overall_status              TEXT    NOT NULL DEFAULT 'RUNNING',
-                triggered_by                INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-                data_context_json           TEXT    NOT NULL DEFAULT '{}',
-                page_url                    TEXT    NOT NULL DEFAULT '',
-                observed_message            TEXT    NOT NULL DEFAULT '',
-                failure_classification      TEXT,
-                failure_classification_source TEXT  NOT NULL DEFAULT 'SYSTEM',
-                trace_path                  TEXT    NOT NULL DEFAULT '',
-                log_path                    TEXT    NOT NULL DEFAULT ''
-            );
-            CREATE INDEX IF NOT EXISTS idx_er_project ON execution_runs(project_id, started_at DESC);
-            CREATE INDEX IF NOT EXISTS idx_er_tc      ON execution_runs(project_id, tc_entity_id, started_at DESC);
-
-            -- ── Automated execution: per-step results (Phase 4) ────────────────────────
-            CREATE TABLE IF NOT EXISTS execution_steps (
-                id                  INTEGER PRIMARY KEY AUTOINCREMENT,
-                run_id              TEXT    NOT NULL REFERENCES execution_runs(run_id) ON DELETE CASCADE,
-                step_no             INTEGER NOT NULL,
-                action              TEXT    NOT NULL,
-                target_description  TEXT    NOT NULL DEFAULT '',
-                status              TEXT    NOT NULL DEFAULT 'PENDING',
-                started_at          REAL,
-                completed_at        REAL,
-                error_message       TEXT    NOT NULL DEFAULT '',
-                screenshot_path     TEXT    NOT NULL DEFAULT '',
-                page_url            TEXT    NOT NULL DEFAULT ''
-            );
-            CREATE INDEX IF NOT EXISTS idx_es_run ON execution_steps(run_id, step_no);
-
-            -- ── Automation suites (Phase 5) ────────────────────────────────────────────
-            -- A suite is just a named, described group of already-approved
-            -- executable_test_definitions rows — no new execution semantics, it reuses
-            -- the real approve/execute pipeline entirely (see automation/runner.py).
-            CREATE TABLE IF NOT EXISTS automation_suites (
-                id              INTEGER PRIMARY KEY AUTOINCREMENT,
-                project_id      INTEGER NOT NULL REFERENCES copilot_projects(id) ON DELETE CASCADE,
-                name            TEXT    NOT NULL,
-                description     TEXT    NOT NULL DEFAULT '',
-                scope_label     TEXT    NOT NULL DEFAULT '',
-                last_run_id     TEXT,
-                created_at      REAL    NOT NULL
-            );
-            CREATE INDEX IF NOT EXISTS idx_asu_project ON automation_suites(project_id);
-
-            CREATE TABLE IF NOT EXISTS automation_suite_members (
-                suite_id            INTEGER NOT NULL REFERENCES automation_suites(id) ON DELETE CASCADE,
-                test_definition_id  INTEGER NOT NULL REFERENCES executable_test_definitions(id) ON DELETE CASCADE,
-                UNIQUE(suite_id, test_definition_id)
-            );
-            CREATE INDEX IF NOT EXISTS idx_asm_suite ON automation_suite_members(suite_id);
-
-            -- ── Impact-job -> regression-suite lineage (Wave 3 Packet 1G, ADR-085) ────
-            -- Durable, immutable record of a human's approval turning a Release
-            -- Impact Analysis job's regression predictions into a real
-            -- automation_suite. impact_job_id/project_id/approved_by are plain
-            -- snapshot columns, NOT foreign keys — job_history lives in the JOBS
-            -- domain and copilot_projects/users live in IDENTITY (already
-            -- PostgreSQL for IDENTITY today, per ADR-055), so a cross-domain FK
-            -- would assume a same-database guarantee this codebase's staged
-            -- migration explicitly does not provide. Referential validity for
-            -- those three ids is enforced in application code at write time
-            -- (core/database.py::create_regression_suite_with_lineage), not by
-            -- the schema. automation_suite_id DOES reference automation_suites
-            -- (same AUTOMATION domain) but deliberately carries NO ON DELETE
-            -- CASCADE — retiring or deleting a suite must never erase the
-            -- approval record that produced it; a dangling reference after a
-            -- suite deletion is an accepted, intentional trade-off (the lineage
-            -- row becomes a pure historical record at that point).
-            -- UNIQUE(impact_job_id) is the base idempotency guard; exact
-            -- idempotency (same selection -> same suite, different selection ->
-            -- 409 identifying the existing suite) is enforced in
-            -- core/regression_suite_lineage.py by comparing preview_hash/
-            -- selected_ids_hash against this row on a UNIQUE-constraint conflict.
-            CREATE TABLE IF NOT EXISTS impact_regression_suite_lineage (
-                id                      INTEGER PRIMARY KEY AUTOINCREMENT,
-                impact_job_id           TEXT    NOT NULL,
-                project_id              INTEGER NOT NULL,
-                automation_suite_id     INTEGER NOT NULL REFERENCES automation_suites(id),
-                preview_hash            TEXT    NOT NULL,
-                selected_ids_hash       TEXT    NOT NULL,
-                approval_context_hash   TEXT    NOT NULL DEFAULT '',
-                selection_reason_json   TEXT    NOT NULL,
-                excluded_json           TEXT    NOT NULL DEFAULT '[]',
-                approved_by             INTEGER NOT NULL,
-                approved_at             REAL    NOT NULL
-            );
-            CREATE UNIQUE INDEX IF NOT EXISTS idx_irsl_job ON impact_regression_suite_lineage(impact_job_id);
-            CREATE INDEX IF NOT EXISTS idx_irsl_project ON impact_regression_suite_lineage(project_id);
-
-            -- Immutability enforced at the DB level (mirrors audit_log's
-            -- trg_audit_log_no_update/no_delete, same file, above) — holds
-            -- even against a caller that bypasses
-            -- create_regression_suite_with_lineage() entirely (a direct
-            -- script, a future migration), not just an application-layer
-            -- "don't call UPDATE/DELETE" convention.
-            CREATE TRIGGER IF NOT EXISTS trg_irsl_no_update
-            BEFORE UPDATE ON impact_regression_suite_lineage
-            BEGIN
-                SELECT RAISE(ABORT, 'impact_regression_suite_lineage is append-only — rows are never updated');
-            END;
-            CREATE TRIGGER IF NOT EXISTS trg_irsl_no_delete
-            BEFORE DELETE ON impact_regression_suite_lineage
-            BEGIN
-                SELECT RAISE(ABORT, 'impact_regression_suite_lineage is append-only — rows are never deleted');
-            END;
-
-            -- ── Quarterly release cycle (26D pilot, ADR TBD) ────────────────────────────
-            -- One row per (project_id, release) — the per-project state machine the
-            -- release-cycle UI (static/pages/release-cycle.js) reads/writes as a project
-            -- moves through its quarterly Oracle release: window confirmed -> impact
-            -- analyzed -> opt-ins decided -> suite approved -> run -> triaged -> signed off.
-            -- date_source distinguishes core/release_calendar.py's computed Cohort A
-            -- standard dates from a project's own confirmed pod dates (PUT
-            -- .../release-cycles/{r}/dates) — never overwritten silently by a later
-            -- standard_window() call once a project has confirmed its own dates.
-            -- project_id deliberately carries NO cross-domain foreign key —
-            -- copilot_projects is IDENTITY domain (PostgreSQL, ADR-055) while
-            -- this table is SYSTEM domain (SQLite); a literal SQLite
-            -- REFERENCES here would silently point at a stale legacy SQLite
-            -- copy of copilot_projects instead of the real Postgres row, and
-            -- its ON DELETE CASCADE would never fire on a real deletion.
-            -- Same precedent as impact_regression_suite_lineage.
-            CREATE TABLE IF NOT EXISTS project_release_cycles (
-                id                  INTEGER PRIMARY KEY AUTOINCREMENT,
-                project_id          INTEGER NOT NULL,
-                release             TEXT    NOT NULL,
-                test_pod_date       TEXT    NOT NULL,
-                production_date     TEXT    NOT NULL,
-                date_source         TEXT    NOT NULL DEFAULT 'standard_cohort_a',
-                confirmed_by        INTEGER,
-                confirmed_at        REAL,
-                impact_job_id       TEXT,
-                suite_id            INTEGER REFERENCES automation_suites(id),
-                last_suite_run_id   INTEGER,
-                assessment_id       INTEGER,
-                status              TEXT    NOT NULL DEFAULT 'SETUP',
-                created_at          REAL    NOT NULL,
-                updated_at          REAL    NOT NULL
-            );
-            CREATE UNIQUE INDEX IF NOT EXISTS idx_prc_project_release
-                ON project_release_cycles(project_id, release);
-
-            -- Append-only, same immutability pattern as impact_regression_suite_lineage
-            -- above and audit_log — a decision is never edited or removed in place; a
-            -- changed mind is a NEW row for the same (release_cycle_id, feature_id),
-            -- and the latest row for that pair is the effective decision. This keeps
-            -- the full decision history intact for the evidence pack (Phase 6) without
-            -- a separate history table.
-            -- project_id: same no-cross-domain-FK rule as project_release_cycles
-            -- above. release_cycle_id stays a real FK — project_release_cycles
-            -- is SQLite too, so that reference is safe and enforceable.
-            CREATE TABLE IF NOT EXISTS release_opt_in_decisions (
-                id                  INTEGER PRIMARY KEY AUTOINCREMENT,
-                release_cycle_id    INTEGER NOT NULL REFERENCES project_release_cycles(id) ON DELETE CASCADE,
-                project_id          INTEGER NOT NULL,
-                feature_id          TEXT    NOT NULL,
-                decision            TEXT    NOT NULL,
-                rationale           TEXT    NOT NULL DEFAULT '',
-                decided_by          INTEGER NOT NULL,
-                decided_at          REAL    NOT NULL
-            );
-            CREATE INDEX IF NOT EXISTS idx_roid_cycle ON release_opt_in_decisions(release_cycle_id);
-            CREATE INDEX IF NOT EXISTS idx_roid_project ON release_opt_in_decisions(project_id);
-
-            CREATE TRIGGER IF NOT EXISTS trg_roid_no_update
-            BEFORE UPDATE ON release_opt_in_decisions
-            BEGIN
-                SELECT RAISE(ABORT, 'release_opt_in_decisions is append-only — rows are never updated');
-            END;
-            CREATE TRIGGER IF NOT EXISTS trg_roid_no_delete
-            BEFORE DELETE ON release_opt_in_decisions
-            BEGIN
-                SELECT RAISE(ABORT, 'release_opt_in_decisions is append-only — rows are never deleted');
-            END;
-
-            -- ── Event lead capture (Oracle AI World 2026-10-25, event_leads) ────────────
-            -- Visitor leads from the public, no-login 26D Release Impact event-booth page
-            -- (static/marketing/oracle-ai-site/event/26d-impact/). No project/user — this
-            -- is pre-sales, not a copilot_projects concept, so SYSTEM domain (SQLite), same
-            -- no-cross-domain-FK precedent as project_release_cycles above. Append-only:
-            -- a lead is never edited or deleted in place once captured.
-            CREATE TABLE IF NOT EXISTS event_leads (
-                id                  INTEGER PRIMARY KEY AUTOINCREMENT,
-                full_name           TEXT    NOT NULL,
-                company             TEXT    NOT NULL,
-                work_email          TEXT    NOT NULL,
-                industries          TEXT    NOT NULL DEFAULT '[]',
-                pillars             TEXT    NOT NULL DEFAULT '[]',
-                modules             TEXT    NOT NULL DEFAULT '[]',
-                consent             INTEGER NOT NULL,
-                shown_change_ids    TEXT    NOT NULL DEFAULT '[]',
-                campaign_source     TEXT    NOT NULL DEFAULT 'oracle-ai-world-2026',
-                ip_hash             TEXT    NOT NULL DEFAULT '',
-                created_at          REAL    NOT NULL
-            );
-            CREATE INDEX IF NOT EXISTS idx_event_leads_email ON event_leads(work_email);
-            CREATE INDEX IF NOT EXISTS idx_event_leads_created ON event_leads(created_at);
-
-            CREATE TRIGGER IF NOT EXISTS trg_event_leads_no_update
-            BEFORE UPDATE ON event_leads
-            BEGIN
-                SELECT RAISE(ABORT, 'event_leads is append-only — rows are never updated');
-            END;
-            -- PRIV-013/PRIV-028 (see audit_log above): deletable only via an authorized
-            -- retention run or a specific erasure-request row, never an ad-hoc DELETE.
-            CREATE TRIGGER IF NOT EXISTS trg_event_leads_no_delete
-            BEFORE DELETE ON event_leads
-            WHEN NOT EXISTS (
-                SELECT 1 FROM retention_authorizations a
-                WHERE a.table_name = 'event_leads'
-                  AND ((a.reason = 'retention' AND OLD.id <= a.max_row_id)
-                    OR (a.reason = 'erasure_request' AND a.row_id = OLD.id))
-            )
-            BEGIN
-                SELECT RAISE(ABORT, 'event_leads is append-only — rows are deleted only by retention or an erasure request');
-            END;
-
-            -- ── Marketing site lead capture (2026-11-25, marketing_leads) ──────────────
-            -- The public homepage hero's "Work email" field (static/marketing/
-            -- oracle-ai-site/). No project/user, same SYSTEM-domain precedent as
-            -- event_leads above, but deliberately simpler: one field, no consent/
-            -- industry taxonomy, and not append-only (just `notified` gets updated
-            -- once the Gmail notification send is attempted).
-            CREATE TABLE IF NOT EXISTS marketing_leads (
-                id              INTEGER PRIMARY KEY AUTOINCREMENT,
-                work_email      TEXT    NOT NULL,
-                source_page     TEXT    NOT NULL DEFAULT 'homepage-hero',
-                ip_hash         TEXT    NOT NULL DEFAULT '',
-                notified        INTEGER NOT NULL DEFAULT 0,
-                created_at      REAL    NOT NULL
-            );
-            CREATE INDEX IF NOT EXISTS idx_marketing_leads_email ON marketing_leads(work_email);
-            CREATE INDEX IF NOT EXISTS idx_marketing_leads_created ON marketing_leads(created_at);
-
-            -- ── Environment profiles (Wave 2 Packet 2.2, ADR-060) ───────────────────────
-            -- Project-owned Oracle environment record — the client-declared L0-L4
-            -- capability ceiling (ADR-043) lives here, not as a bare field on
-            -- copilot_projects, because it needs its own approval/expiry/audit
-            -- lifecycle. credential_ref is a REFERENCE only (an id into whatever
-            -- secret store is in use) — this table never stores a raw credential
-            -- value; see core/capability_gate.py for the enforcement it feeds.
-            CREATE TABLE IF NOT EXISTS environment_profiles (
-                id                       INTEGER PRIMARY KEY AUTOINCREMENT,
-                project_id               INTEGER NOT NULL REFERENCES copilot_projects(id) ON DELETE CASCADE,
-                organization_id          INTEGER,
-                name                     TEXT    NOT NULL,
-                environment_type         TEXT    NOT NULL DEFAULT 'test',
-                oracle_base_url          TEXT    NOT NULL DEFAULT '',
-                oracle_release           TEXT    NOT NULL DEFAULT '',
-                credential_ref           TEXT    NOT NULL DEFAULT '',
-                capability_level         TEXT    NOT NULL DEFAULT 'L0',
-                allowed_adapter          TEXT    NOT NULL DEFAULT '',
-                allowed_action_classes_json TEXT NOT NULL DEFAULT '[]',
-                approval_owner_id        INTEGER,
-                approval_expires_at      REAL,
-                connection_test_status   TEXT    NOT NULL DEFAULT 'untested',
-                connection_test_at       REAL,
-                is_active                INTEGER NOT NULL DEFAULT 1,
-                created_by               INTEGER NOT NULL,
-                created_at               REAL    NOT NULL,
-                updated_by               INTEGER,
-                updated_at               REAL    NOT NULL
-            );
-            CREATE INDEX IF NOT EXISTS idx_ep_project ON environment_profiles(project_id, is_active);
-
-            -- ── Automation flows + versions (Wave 3 Packet 3.2, ADR-066) ────────────────
-            -- `automation_flows` is the stable identity a version series hangs off of.
-            -- `automation_flow_versions` holds the actual authored content — steps,
-            -- object/test-data references, environment binding, preconditions,
-            -- assertions, recovery policy — as one JSON blob per field, matching the
-            -- established pattern (executable_test_definitions.steps_json etc.) rather
-            -- than a normalized step table this wave doesn't need yet. AI-generated and
-            -- manually authored flows use the exact same rows — no parallel "ai_flows"
-            -- table. `credential_ref` inside environment_binding_json is a REFERENCE
-            -- only (same discipline as environment_profiles.credential_ref) — never a
-            -- raw secret value. Content mutation is enforced at the application layer
-            -- (core/automation_flow_engine.py) rather than a DB trigger: a DRAFT row's
-            -- content fields may be updated in place (still being authored), but once a
-            -- version leaves DRAFT its content is frozen — any further change creates a
-            -- new version row referencing this one via previous_version_id, never an
-            -- UPDATE of a non-DRAFT row's content.
-            CREATE TABLE IF NOT EXISTS automation_flows (
-                id                INTEGER PRIMARY KEY AUTOINCREMENT,
-                project_id        INTEGER NOT NULL REFERENCES copilot_projects(id) ON DELETE CASCADE,
-                name              TEXT    NOT NULL,
-                module             TEXT    NOT NULL DEFAULT '',
-                created_by        INTEGER NOT NULL,
-                created_at        REAL    NOT NULL
-            );
-            CREATE INDEX IF NOT EXISTS idx_af_project ON automation_flows(project_id);
-
-            CREATE TABLE IF NOT EXISTS automation_flow_versions (
-                id                       INTEGER PRIMARY KEY AUTOINCREMENT,
-                flow_id                  INTEGER NOT NULL REFERENCES automation_flows(id) ON DELETE CASCADE,
-                project_id               INTEGER NOT NULL REFERENCES copilot_projects(id) ON DELETE CASCADE,
-                version_number           INTEGER NOT NULL,
-                status                   TEXT    NOT NULL DEFAULT 'DRAFT',
-                previous_version_id      INTEGER REFERENCES automation_flow_versions(id),
-                steps_json               TEXT    NOT NULL DEFAULT '[]',
-                object_refs_json         TEXT    NOT NULL DEFAULT '[]',
-                locator_candidates_json  TEXT    NOT NULL DEFAULT '[]',
-                test_data_refs_json      TEXT    NOT NULL DEFAULT '[]',
-                environment_binding_json TEXT    NOT NULL DEFAULT '{}',
-                preconditions_json       TEXT    NOT NULL DEFAULT '[]',
-                assertions_json          TEXT    NOT NULL DEFAULT '[]',
-                recovery_policy_json     TEXT    NOT NULL DEFAULT '{}',
-                source                   TEXT    NOT NULL DEFAULT 'manual',
-                created_by               INTEGER NOT NULL,
-                created_at               REAL    NOT NULL,
-                submitted_at             REAL,
-                approved_by              INTEGER,
-                approved_at              REAL,
-                activated_at             REAL,
-                retired_at               REAL,
-                UNIQUE(flow_id, version_number)
-            );
-            CREATE INDEX IF NOT EXISTS idx_afv_flow ON automation_flow_versions(flow_id, version_number DESC);
-            CREATE INDEX IF NOT EXISTS idx_afv_project ON automation_flow_versions(project_id);
-            CREATE INDEX IF NOT EXISTS idx_afv_active ON automation_flow_versions(flow_id, status);
-
-            -- Wave 3 Packet 1D (ADR-082) — durable lineage between one
-            -- automation_flow_version and the governed library content it
-            -- was generated from. UNIQUE(version_id): at most one lineage
-            -- row per version — a version is either library-derived or
-            -- not, never derived from two sources. `source_kind` is a
-            -- discriminator (always 'OTM_SCENARIO_LIBRARY' today) so this
-            -- table isn't literally OTM-coupled at the schema level even
-            -- though only the OTM Scenario Library writes it in this
-            -- packet. project_id is denormalized (also present via the
-            -- flow_id/version_id FK chain) so a readiness check can query
-            -- this table directly, scoped, without a join back through
-            -- automation_flow_versions first.
-            CREATE TABLE IF NOT EXISTS automation_flow_version_lineage (
-                id                                INTEGER PRIMARY KEY AUTOINCREMENT,
-                version_id                        INTEGER NOT NULL UNIQUE REFERENCES automation_flow_versions(id) ON DELETE CASCADE,
-                project_id                        INTEGER NOT NULL REFERENCES copilot_projects(id) ON DELETE CASCADE,
-                flow_id                           INTEGER NOT NULL REFERENCES automation_flows(id) ON DELETE CASCADE,
-                source_kind                       TEXT    NOT NULL DEFAULT 'OTM_SCENARIO_LIBRARY',
-                collection_id                     INTEGER NOT NULL,
-                collection_key                    TEXT    NOT NULL,
-                content_hash                      TEXT    NOT NULL,
-                canonical_id                      TEXT    NOT NULL,
-                scenario_title                    TEXT    NOT NULL,
-                source_snapshot_hash              TEXT    NOT NULL DEFAULT '',
-                oracle_source_refs_json           TEXT    NOT NULL DEFAULT '[]',
-                source_maturity                   TEXT    NOT NULL DEFAULT '',
-                ai_functional_review_status       TEXT    NOT NULL DEFAULT '',
-                automation_design_classification  TEXT    NOT NULL DEFAULT '',
-                generation_outcome                TEXT    NOT NULL DEFAULT '',
-                warnings_json                     TEXT    NOT NULL DEFAULT '[]',
-                coverage_json                     TEXT    NOT NULL DEFAULT '{}',
-                created_by                        INTEGER NOT NULL,
-                created_at                        REAL    NOT NULL
-            );
-            CREATE INDEX IF NOT EXISTS idx_afvl_project ON automation_flow_version_lineage(project_id);
-            CREATE INDEX IF NOT EXISTS idx_afvl_collection ON automation_flow_version_lineage(collection_id, canonical_id);
-
-            -- ── Object repository + locator versions (Wave 3 Packet 3.3, ADR-067) ───────
-            -- `automation_objects` is the stable identity (semantic name, Oracle
-            -- module/page, Redwood/classic applicability, verification state).
-            -- `automation_object_locator_versions` holds the actual locator
-            -- candidates and is APPEND-ONLY (DB-trigger enforced, same pattern as
-            -- audit_log's ADR-061 triggers) — "locator changes create history
-            -- rather than overwriting past evidence" per the packet's own exit
-            -- proof, so an old run's evidence can still be traced to the locator
-            -- that was actually live when it ran. The "current" locator set for an
-            -- object is simply its highest version_number row. No automatic
-            -- locator rewriting/healing lives here — explicitly out of scope per
-            -- the packet text; this table only stores candidates a human or a
-            -- discovery process supplied.
-            CREATE TABLE IF NOT EXISTS automation_objects (
-                id                          INTEGER PRIMARY KEY AUTOINCREMENT,
-                project_id                  INTEGER NOT NULL REFERENCES copilot_projects(id) ON DELETE CASCADE,
-                semantic_name               TEXT    NOT NULL,
-                oracle_module               TEXT    NOT NULL DEFAULT '',
-                oracle_page                 TEXT    NOT NULL DEFAULT '',
-                redwood_applicable          INTEGER NOT NULL DEFAULT 1,
-                classic_applicable          INTEGER NOT NULL DEFAULT 0,
-                source                      TEXT    NOT NULL DEFAULT 'manual',
-                verification_state          TEXT    NOT NULL DEFAULT 'unverified',
-                last_verified_release       TEXT    NOT NULL DEFAULT '',
-                last_successful_execution_at REAL,
-                is_active                   INTEGER NOT NULL DEFAULT 1,
-                created_by                  INTEGER NOT NULL,
-                created_at                  REAL    NOT NULL
-            );
-            CREATE INDEX IF NOT EXISTS idx_ao_project ON automation_objects(project_id, is_active);
-
-            CREATE TABLE IF NOT EXISTS automation_object_locator_versions (
-                id                       INTEGER PRIMARY KEY AUTOINCREMENT,
-                object_id                INTEGER NOT NULL REFERENCES automation_objects(id) ON DELETE CASCADE,
-                project_id               INTEGER NOT NULL REFERENCES copilot_projects(id) ON DELETE CASCADE,
-                version_number           INTEGER NOT NULL,
-                locator_candidates_json  TEXT    NOT NULL DEFAULT '[]',
-                fingerprint_metadata_json TEXT   NOT NULL DEFAULT '{}',
-                created_by               INTEGER NOT NULL,
-                created_at               REAL    NOT NULL,
-                UNIQUE(object_id, version_number)
-            );
-            CREATE INDEX IF NOT EXISTS idx_aolv_object ON automation_object_locator_versions(object_id, version_number DESC);
-            CREATE TRIGGER IF NOT EXISTS trg_aolv_no_update
-            BEFORE UPDATE ON automation_object_locator_versions
-            BEGIN
-                SELECT RAISE(ABORT, 'automation_object_locator_versions is append-only — locator changes create a new version, never an update');
-            END;
-            CREATE TRIGGER IF NOT EXISTS trg_aolv_no_delete
-            BEFORE DELETE ON automation_object_locator_versions
-            BEGIN
-                SELECT RAISE(ABORT, 'automation_object_locator_versions is append-only — rows are never deleted');
-            END;
-
-            -- ── OTM Scenario Library (Wave 3 Packet 1C) ────────────────────────────────
-            -- Governed, AI-functional-reviewed pilot content — a REFERENCE onto the
-            -- existing OTM design-reference library (kb_tc_index, content_class=
-            -- 'DESIGN_REFERENCE'), never a copy of it. otm_scenario_library_scenarios stores only a
-            -- canonical_id (OTM-prefixed) pointer plus normalized review metadata; the
-            -- immutable source content stays exactly where Packet 1A put it. Nothing here
-            -- is inserted into kb_tc_index, so the fail-closed eligibility filter and the
-            -- three canonical retrieval functions remain completely unaware this table
-            -- exists — the same isolation guarantee core/kb_design_references.py already
-            -- established, extended rather than re-implemented.
-            -- status is 'REGISTERED' or 'ROLLED_BACK' (controlled rollback, Packet 1C
-            -- correction pass). The partial unique index below is the actual
-            -- collection_key-is-immutable-identity guarantee: at most one REGISTERED
-            -- row may exist per collection_key at any time, enforced by SQLite itself,
-            -- not just application logic. Deliberately NO composite UNIQUE(collection_
-            -- key, content_hash) here — a rollback is a soft status flip (the row stays,
-            -- see rollback_scenario_library), so registering the SAME content again
-            -- after a rollback must be able to insert a fresh row with that identical
-            -- (key, hash) pair; a composite unique constraint would block exactly that
-            -- legitimate re-registration. Concurrency safety instead comes from
-            -- core/otm_scenario_library.py's BEGIN IMMEDIATE write lock plus this partial
-            -- index as a database-enforced backstop.
-            CREATE TABLE IF NOT EXISTS otm_scenario_library_collections (
-                id              INTEGER PRIMARY KEY AUTOINCREMENT,
-                collection_key  TEXT    NOT NULL,
-                content_hash    TEXT    NOT NULL,
-                status          TEXT    NOT NULL DEFAULT 'REGISTERED',
-                registered_by   INTEGER NOT NULL,
-                registered_at   REAL    NOT NULL,
-                rolled_back_by  INTEGER,
-                rolled_back_at  REAL
-            );
-            CREATE INDEX IF NOT EXISTS idx_oslc_key ON otm_scenario_library_collections(collection_key);
-            -- idx_oslc_key_active (the partial UNIQUE INDEX enforcing "at most one
-            -- REGISTERED row per collection_key") is deliberately NOT created here.
-            -- An environment that already has the OLD Packet 1C draft's table-level
-            -- UNIQUE(collection_key, content_hash) constraint needs that constraint
-            -- physically removed (SQLite has no DROP CONSTRAINT — see
-            -- _migrate_otm_scenario_library_collections_schema below) before this index can be
-            -- safely added; creating it unconditionally here would run against
-            -- whichever schema happens to already exist, bypassing that migration's
-            -- own validation. It is created at the end of
-            -- _migrate_otm_scenario_library_collections_schema(), called further down in this
-            -- same function, after any needed rebuild has succeeded.
-
-            -- title/oracle_source_* columns are a SNAPSHOT resolved at registration
-            -- time from kb_tc_index.oracle_source_refs for the matching canonical_id
-            -- (content_class='DESIGN_REFERENCE') — never a copy of the design-reference
-            -- library's mutable step content, only its title/source citation, frozen
-            -- alongside source_snapshot_hash so a later library change is detectable
-            -- rather than silently reflected. See core/otm_scenario_library.py's
-            -- _resolve_source_snapshot().
-            CREATE TABLE IF NOT EXISTS otm_scenario_library_scenarios (
-                id                             INTEGER PRIMARY KEY AUTOINCREMENT,
-                collection_id                  INTEGER NOT NULL REFERENCES otm_scenario_library_collections(id) ON DELETE CASCADE,
-                canonical_id                   TEXT    NOT NULL,
-                title                          TEXT    NOT NULL DEFAULT '',
-                journey_name                   TEXT    NOT NULL DEFAULT '',
-                source_maturity                TEXT    NOT NULL,
-                ai_functional_review_status    TEXT    NOT NULL,
-                business_outcome               TEXT    NOT NULL DEFAULT 'NOT_DOCUMENTED',
-                otm_status_group               TEXT    NOT NULL DEFAULT 'NOT_DOCUMENTED',
-                otm_status_code                TEXT    NOT NULL DEFAULT 'NOT_DOCUMENTED',
-                integration_response           TEXT    NOT NULL DEFAULT 'NOT_DOCUMENTED',
-                trigger_text                   TEXT    NOT NULL DEFAULT '',
-                evidence_required               TEXT    NOT NULL DEFAULT '',
-                configuration_dependencies_json TEXT   NOT NULL DEFAULT '[]',
-                version_dependency              TEXT,
-                automation_design_classification TEXT  NOT NULL,
-                blocking_reason                 TEXT,
-                oracle_source_refs_json         TEXT    NOT NULL DEFAULT '[]',
-                oracle_source_url               TEXT,
-                oracle_source_title             TEXT,
-                source_release                  TEXT,
-                source_validation_status        TEXT    NOT NULL DEFAULT 'NOT_DOCUMENTED',
-                source_snapshot_hash            TEXT,
-                UNIQUE(collection_id, canonical_id)
-            );
-            CREATE INDEX IF NOT EXISTS idx_osls_collection ON otm_scenario_library_scenarios(collection_id);
-            CREATE INDEX IF NOT EXISTS idx_osls_classification ON otm_scenario_library_scenarios(collection_id, automation_design_classification);
-
-            CREATE TABLE IF NOT EXISTS otm_scenario_library_journey_steps (
-                id             INTEGER PRIMARY KEY AUTOINCREMENT,
-                collection_id  INTEGER NOT NULL REFERENCES otm_scenario_library_collections(id) ON DELETE CASCADE,
-                step_order     INTEGER NOT NULL,
-                step_label     TEXT    NOT NULL,
-                scenario_ref   TEXT,
-                step_type      TEXT    NOT NULL DEFAULT 'SCENARIO',
-                UNIQUE(collection_id, step_order)
-            );
-            CREATE INDEX IF NOT EXISTS idx_osljs_collection ON otm_scenario_library_journey_steps(collection_id, step_order);
-
-            -- project_id is NOT NULL and referenced by convention only (copilot_projects
-            -- lives in the IDENTITY domain, currently PostgreSQL — the same cross-domain
-            -- non-enforced convention automation_flows/automation_objects already use for
-            -- this exact reason). Isolation is structural: every read/write is scoped by
-            -- this column in its WHERE clause, and the app.py route layer independently
-            -- verifies project ownership before calling in, matching automation_flow_engine.
-            -- ON DELETE CASCADE above is declarative only — PRAGMA foreign_keys=ON is not
-            -- set on every connection (ADR-047, a pre-existing, documented gap across this
-            -- whole file), so core/otm_scenario_library.py's rollback function deletes
-            -- dependent rows explicitly rather than relying on cascade.
-            CREATE TABLE IF NOT EXISTS otm_scenario_library_project_overlays (
-                id             INTEGER PRIMARY KEY AUTOINCREMENT,
-                project_id     INTEGER NOT NULL,
-                org_id         INTEGER,
-                collection_id  INTEGER NOT NULL REFERENCES otm_scenario_library_collections(id) ON DELETE CASCADE,
-                overlay_json   TEXT    NOT NULL DEFAULT '{}',
-                updated_by     INTEGER NOT NULL,
-                updated_at     REAL    NOT NULL,
-                UNIQUE(project_id, collection_id)
-            );
-            CREATE INDEX IF NOT EXISTS idx_oslpo_project ON otm_scenario_library_project_overlays(project_id, collection_id);
-
-            -- Project-specific journey DRAFT (Packet 1C correction pass) — the global
-            -- otm_scenario_library_journey_steps rows are never edited; this table holds one
-            -- project's customized copy (add/remove/replace/reorder), initialized from
-            -- the frozen global journey and reset-able back to it. steps_json is the
-            -- whole ordered list — a JSON blob, not normalized rows, because ordering
-            -- and step identity only ever need to be read/written as one atomic unit
-            -- per project, and this avoids a second UNIQUE(project_id, collection_id,
-            -- step_order) surface to keep consistent under reorder.
-            -- revision is the optimistic-concurrency token (Packet 1C correction
-            -- pass): every mutation must supply the revision it last read and the
-            -- write is a single conditional UPDATE ... WHERE revision=? — SQLite's
-            -- serialized-writer model makes that one statement an atomic
-            -- compare-and-swap with no separate locking needed. Starts at 1 the
-            -- instant a project's draft is first materialized (see
-            -- core/otm_scenario_library.py); reads before that return revision=0.
-            -- is_customized is an explicit persisted field (not inferred from row
-            -- existence) because reset() no longer deletes the row — see
-            -- core/otm_scenario_library.py::reset_project_journey_draft(). revision is
-            -- monotonic for the lifetime of a project's draft: once a row exists it
-            -- never returns to 0, including across reset.
-            CREATE TABLE IF NOT EXISTS otm_scenario_library_project_journey_drafts (
-                id             INTEGER PRIMARY KEY AUTOINCREMENT,
-                project_id     INTEGER NOT NULL,
-                org_id         INTEGER,
-                collection_id  INTEGER NOT NULL REFERENCES otm_scenario_library_collections(id) ON DELETE CASCADE,
-                steps_json     TEXT    NOT NULL DEFAULT '[]',
-                is_customized  INTEGER NOT NULL DEFAULT 0,
-                revision       INTEGER NOT NULL DEFAULT 1,
-                created_by     INTEGER NOT NULL,
-                created_at     REAL    NOT NULL,
-                updated_by     INTEGER NOT NULL,
-                updated_at     REAL    NOT NULL,
-                UNIQUE(project_id, collection_id)
-            );
-            CREATE INDEX IF NOT EXISTS idx_osljd_project ON otm_scenario_library_project_journey_drafts(project_id, collection_id);
-
-            -- Ownership ledger for this collection's Knowledge Graph projection
-            -- (core/otm_scenario_library.py's project_into_knowledge_graph()).
-            -- Records ONLY the graph entities this collection generation
-            -- exclusively created (the 28 E2E_SCENARIO entities) — never the
-            -- shared MODULE entity or the 88 TEST_CASE entities, which are
-            -- reused/shared graph content that must survive this collection's
-            -- rollback. Rollback deletes exactly the entity_ids listed here for
-            -- its collection_id, via KnowledgeGraph.remove_entities(), then
-            -- deletes these ledger rows — never guesses ownership from entity
-            -- content or naming.
-            CREATE TABLE IF NOT EXISTS otm_scenario_library_graph_projections (
-                id             INTEGER PRIMARY KEY AUTOINCREMENT,
-                collection_id  INTEGER NOT NULL REFERENCES otm_scenario_library_collections(id) ON DELETE CASCADE,
-                entity_id      TEXT    NOT NULL,
-                entity_type    TEXT    NOT NULL,
-                created_at     REAL    NOT NULL,
-                UNIQUE(collection_id, entity_id)
-            );
-            CREATE INDEX IF NOT EXISTS idx_oslgp_collection ON otm_scenario_library_graph_projections(collection_id);
-
-            -- ── Copilot: chat sessions ────────────────────────────────────────────────
-            CREATE TABLE IF NOT EXISTS copilot_chat_sessions (
-                id          INTEGER PRIMARY KEY AUTOINCREMENT,
-                user_id     INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-                project_id  INTEGER REFERENCES copilot_projects(id) ON DELETE SET NULL,
-                title       TEXT    NOT NULL DEFAULT 'New Conversation',
-                created_at  REAL    NOT NULL,
-                updated_at  REAL    NOT NULL
-            );
-            CREATE INDEX IF NOT EXISTS idx_cs_user ON copilot_chat_sessions(user_id, updated_at DESC);
-
-            -- ── Copilot: chat messages ────────────────────────────────────────────────
-            CREATE TABLE IF NOT EXISTS copilot_chat_messages (
-                id               INTEGER PRIMARY KEY AUTOINCREMENT,
-                session_id       INTEGER NOT NULL REFERENCES copilot_chat_sessions(id) ON DELETE CASCADE,
-                role             TEXT    NOT NULL,
-                content          TEXT    NOT NULL,
-                sources_json     TEXT    NOT NULL DEFAULT '[]',
-                nav_steps_json   TEXT    NOT NULL DEFAULT 'null',
-                feedback         TEXT,
-                user_role        TEXT    NOT NULL DEFAULT 'user',
-                created_at       REAL    NOT NULL
-            );
-            CREATE INDEX IF NOT EXISTS idx_cm_session ON copilot_chat_messages(session_id, created_at ASC);
-
-            -- ── Copilot: knowledge sources (ingestion tracking) ───────────────────────
-            CREATE TABLE IF NOT EXISTS copilot_knowledge_sources (
-                id              INTEGER PRIMARY KEY AUTOINCREMENT,
-                source_type     TEXT    NOT NULL,
-                url             TEXT    NOT NULL UNIQUE,
-                url_hash        TEXT    NOT NULL UNIQUE,
-                title           TEXT    NOT NULL DEFAULT '',
-                channel         TEXT    NOT NULL DEFAULT '',
-                module_tag      TEXT    NOT NULL DEFAULT '',
-                ui_type         TEXT    NOT NULL DEFAULT 'classic',
-                content_type    TEXT    NOT NULL DEFAULT 'general',
-                oracle_release  TEXT    NOT NULL DEFAULT '',
-                chunk_count     INTEGER NOT NULL DEFAULT 0,
-                status          TEXT    NOT NULL DEFAULT 'pending',
-                error_msg       TEXT,
-                ingested_at     REAL,
-                created_at      REAL    NOT NULL
-            );
-            CREATE INDEX IF NOT EXISTS idx_ks_module ON copilot_knowledge_sources(module_tag);
-            CREATE INDEX IF NOT EXISTS idx_ks_status ON copilot_knowledge_sources(status);
-
-            -- ── Copilot: ingestion run logs ───────────────────────────────────────────
-            CREATE TABLE IF NOT EXISTS copilot_ingestion_logs (
-                id                  INTEGER PRIMARY KEY AUTOINCREMENT,
-                run_type            TEXT    NOT NULL,
-                sources_found       INTEGER NOT NULL DEFAULT 0,
-                sources_ingested    INTEGER NOT NULL DEFAULT 0,
-                chunks_created      INTEGER NOT NULL DEFAULT 0,
-                redwood_items       INTEGER NOT NULL DEFAULT 0,
-                errors              INTEGER NOT NULL DEFAULT 0,
-                duration_seconds    REAL    NOT NULL DEFAULT 0,
-                summary_json        TEXT    NOT NULL DEFAULT '{}',
-                started_at          REAL    NOT NULL,
-                completed_at        REAL
-            );
-
-            -- ── Copilot: client documents (per project) ───────────────────────────────
-            CREATE TABLE IF NOT EXISTS copilot_client_documents (
-                id          INTEGER PRIMARY KEY AUTOINCREMENT,
-                project_id  INTEGER NOT NULL REFERENCES copilot_projects(id) ON DELETE CASCADE,
-                user_id     INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-                name        TEXT    NOT NULL,
-                doc_type    TEXT    NOT NULL DEFAULT 'general',
-                file_path   TEXT    NOT NULL,
-                chunk_count INTEGER NOT NULL DEFAULT 0,
-                uploaded_at REAL    NOT NULL
-            );
-            CREATE INDEX IF NOT EXISTS idx_cd_project ON copilot_client_documents(project_id);
-
-            -- ── Execution webhook: source registry (Wave 0 / Packet 0.1 v2, ADR-047) ──
-            -- Replaces a single global shared secret. Each row is one authorized
-            -- sender, scoped to exactly one project + provider — authorization comes
-            -- from THIS row's server-side config, never from a value the caller
-            -- supplies in the request body. Provisioned via scripts/create_webhook_source.py,
-            -- not an API route (no admin UI in Wave 0). secret_encrypted uses the same
-            -- Fernet key as encrypt_api_key/decrypt_api_key. previous_secret_* supports
-            -- rotation with a grace window instead of a hard cutover.
-            CREATE TABLE IF NOT EXISTS webhook_sources (
-                id                          INTEGER PRIMARY KEY AUTOINCREMENT,
-                source_id                   TEXT    NOT NULL UNIQUE,
-                project_id                  INTEGER NOT NULL REFERENCES copilot_projects(id) ON DELETE CASCADE,
-                provider                    TEXT    NOT NULL,
-                secret_encrypted            TEXT    NOT NULL,
-                previous_secret_encrypted   TEXT,
-                previous_secret_expires_at  REAL,
-                status                      TEXT    NOT NULL DEFAULT 'active',
-                created_by                  INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-                created_at                  REAL    NOT NULL,
-                last_used_at                REAL
-            );
-            CREATE INDEX IF NOT EXISTS idx_ws_project ON webhook_sources(project_id);
-
-            -- ── Execution webhook: delivery lifecycle + audit record (ADR-047) ────────
-            -- One row per delivery attempt that passed signature verification (auth
-            -- failures are never written here — see app.py's _webhook_reject docstring
-            -- for why: an unauthenticated caller must not be able to grow this table).
-            -- state is RECEIVED -> PROCESSING -> PROCESSED | FAILED, plus REJECTED for
-            -- payloads that fail schema/lookup validation before processing starts.
-            -- Idempotency is (source_id, delivery_id) — delivery_id is the provider's
-            -- own stable event ID, not derived from the timestamp, so a retry with a
-            -- fresh timestamp is still recognized as the same event. Only a PROCESSED
-            -- row short-circuits a retry as a duplicate; FAILED/PROCESSING rows are
-            -- retried for real (see app.py::execution_webhook).
-            CREATE TABLE IF NOT EXISTS execution_webhook_events (
-                id              INTEGER PRIMARY KEY AUTOINCREMENT,
-                source_id       TEXT    NOT NULL DEFAULT '',
-                delivery_id     TEXT    NOT NULL DEFAULT '',
-                provider        TEXT    NOT NULL DEFAULT '',
-                project_id      INTEGER,
-                tc_id           TEXT    NOT NULL DEFAULT '',
-                run_id          TEXT    NOT NULL DEFAULT '',
-                result          TEXT    NOT NULL DEFAULT '',
-                state           TEXT    NOT NULL DEFAULT 'RECEIVED',
-                reject_reason   TEXT    NOT NULL DEFAULT '',
-                error_message   TEXT    NOT NULL DEFAULT '',
-                retry_count     INTEGER NOT NULL DEFAULT 0,
-                received_at     REAL    NOT NULL,
-                processed_at    REAL,
-                kg_applied      INTEGER NOT NULL DEFAULT 0,
-                kb_applied      INTEGER NOT NULL DEFAULT 0
-            );
-            CREATE UNIQUE INDEX IF NOT EXISTS idx_ewe_source_delivery
-                ON execution_webhook_events(source_id, delivery_id) WHERE delivery_id != '';
-            CREATE INDEX IF NOT EXISTS idx_ewe_received ON execution_webhook_events(received_at DESC);
-            CREATE INDEX IF NOT EXISTS idx_ewe_project  ON execution_webhook_events(project_id, received_at DESC);
-
-            -- ── Release knowledge layer (portal_knowledge_schema.md) ───────────────────
-            -- Structured home for the already-QC'd external Oracle release register
-            -- (`change_register.json`), the durable cross-release pattern doc, verified
-            -- Redwood navigation paths, and the image-evidence layer. Populated by
-            -- core/release_knowledge.py's loaders, never by hand. One row per
-            -- (release, change_id) — re-ingesting the same release is an upsert, not a
-            -- duplicate-row insert, keyed on the UNIQUE index below.
-            CREATE TABLE IF NOT EXISTS release_features (
-                id                              INTEGER PRIMARY KEY AUTOINCREMENT,
-                release                         TEXT    NOT NULL,
-                change_id                       TEXT    NOT NULL,
-                oracle_feature_id               TEXT    NOT NULL DEFAULT '',
-                feature_name                    TEXT    NOT NULL DEFAULT '',
-                pillar                          TEXT    NOT NULL DEFAULT '',
-                module                          TEXT    NOT NULL DEFAULT '',
-                product_area                    TEXT    NOT NULL DEFAULT '',
-                oracle_impact_classification    TEXT    NOT NULL DEFAULT '',
-                oracle_enablement_classification TEXT   NOT NULL DEFAULT '',
-                our_customer_impact             TEXT    NOT NULL DEFAULT '',
-                testing_priority                TEXT    NOT NULL DEFAULT '',
-                testing_coverage                TEXT    NOT NULL DEFAULT '',
-                security_kind                   TEXT    NOT NULL DEFAULT '',
-                integration_change               TEXT   NOT NULL DEFAULT '',
-                redwood_ui_change_kind          TEXT    NOT NULL DEFAULT '',
-                ai_related                      INTEGER NOT NULL DEFAULT 0,
-                agentic_ai                      INTEGER NOT NULL DEFAULT 0,
-                generative_ai                   INTEGER NOT NULL DEFAULT 0,
-                confidence                      TEXT    NOT NULL DEFAULT '',
-                source_files                    TEXT    NOT NULL DEFAULT '',
-                oracle_reference                TEXT    NOT NULL DEFAULT '',
-                full_row_json                   TEXT    NOT NULL DEFAULT '{}',
-                ingested_at                     REAL    NOT NULL,
-                ingestion_source                TEXT    NOT NULL DEFAULT ''
-            );
-            CREATE UNIQUE INDEX IF NOT EXISTS idx_rf_release_change
-                ON release_features(release, change_id);
-            CREATE INDEX IF NOT EXISTS idx_rf_module  ON release_features(module);
-            CREATE INDEX IF NOT EXISTS idx_rf_feature  ON release_features(oracle_feature_id);
-
-            -- Durable, cross-release Oracle Fusion patterns (permanent_oracle_fusion_
-            -- knowledge.json) — explicitly NOT release-scoped. category matches that
-            -- file's top-level keys so a re-ingest can replace one category cleanly.
-            CREATE TABLE IF NOT EXISTS durable_oracle_patterns (
-                id              INTEGER PRIMARY KEY AUTOINCREMENT,
-                category        TEXT    NOT NULL,
-                name            TEXT    NOT NULL,
-                description     TEXT    NOT NULL DEFAULT '',
-                evidence_example TEXT   NOT NULL DEFAULT '',
-                durable         INTEGER NOT NULL DEFAULT 1,
-                derived_from    TEXT    NOT NULL DEFAULT '',
-                ingested_at     REAL    NOT NULL
-            );
-            CREATE UNIQUE INDEX IF NOT EXISTS idx_dop_category_name
-                ON durable_oracle_patterns(category, name);
-
-            -- Verified Oracle Redwood navigation paths — populated only from genuine
-            -- Navigation-Resolver-extracted evidence (core/nav_resolver.py), never
-            -- invented. See portal_retrieval_architecture.md's Knowledge Domain
-            -- Detection step: an exact hit here should outrank a fresh RAG retrieval.
-            CREATE TABLE IF NOT EXISTS oracle_navigation_paths (
-                id                  INTEGER PRIMARY KEY AUTOINCREMENT,
-                module              TEXT    NOT NULL DEFAULT '',
-                work_area           TEXT    NOT NULL DEFAULT '',
-                task                TEXT    NOT NULL DEFAULT '',
-                page                TEXT    NOT NULL DEFAULT '',
-                action              TEXT    NOT NULL DEFAULT '',
-                redwood_equivalent  TEXT    NOT NULL DEFAULT '',
-                source_url          TEXT    NOT NULL DEFAULT '',
-                confidence          TEXT    NOT NULL DEFAULT 'LOW',
-                release_introduced  TEXT    NOT NULL DEFAULT '',
-                observation_count   INTEGER NOT NULL DEFAULT 1,
-                first_observed_at   REAL    NOT NULL,
-                last_observed_at    REAL    NOT NULL
-            );
-            CREATE UNIQUE INDEX IF NOT EXISTS idx_onp_path
-                ON oracle_navigation_paths(work_area, task, page, action);
-
-            -- Image-evidence layer, linked to release_features by (release, change_id)
-            -- — never embedded/vectorized (portal_knowledge_architecture_assessment.md
-            -- §10). Preserves the existing 707-of-2262 evidence-value-driven selection;
-            -- this table does not add new inspections, only persists the existing ones.
-            CREATE TABLE IF NOT EXISTS release_image_evidence (
-                id                  INTEGER PRIMARY KEY AUTOINCREMENT,
-                release             TEXT    NOT NULL,
-                change_id           TEXT    NOT NULL,
-                image_path          TEXT    NOT NULL DEFAULT '',
-                inspected           INTEGER NOT NULL DEFAULT 0,
-                legible             TEXT    NOT NULL DEFAULT '',
-                adds_detail         TEXT    NOT NULL DEFAULT '',
-                contradiction_found INTEGER NOT NULL DEFAULT 0,
-                finding_text        TEXT    NOT NULL DEFAULT '',
-                ingested_at         REAL    NOT NULL
-            );
-            CREATE INDEX IF NOT EXISTS idx_rie_change ON release_image_evidence(release, change_id);
-        """)
-        await conn.commit()
-
-        # Indexes for query shapes that were scanning whole tables (found by tracing every
-        # SQL statement the test-suite issues and reading EXPLAIN QUERY PLAN for each; median
-        # timings on a synthetic DB of 300k telemetry / 200k execution-record / 200k audit /
-        # 100k webhook / 30k job rows: suite rollup 441 ms -> 0.04 ms, webhook lookup
-        # 8.6 ms -> <0.01 ms, audit tail 25 ms -> 0.2 ms, job-window dashboard query
-        # 20 ms -> 1.4 ms, whole telemetry dashboard 258 ms -> 45 ms). All additive; building
-        # them once on an existing large DB took ~1 s.
-        #  - job_history/telemetry_events had only (user|project|type, created_at) indexes, so
-        #    every global time-window or "newest N" query (dashboard, get_all_activity) scanned.
-        #  - test_execution_records had no run_id index: the suite rollup joins on it, which
-        #    scanned the whole table (all projects) once per suite on every suites listing.
-        #  - idx_ewe_source_delivery is a PARTIAL unique index (delivery_id != ''); SQLite can
-        #    not prove a bound `delivery_id = ?` implies that predicate, so every webhook
-        #    claim/mark call fell back to a table scan — a plain index serves the lookups.
-        #  - audit_log: tail and resource_id queries sorted the whole (never pruned) table.
-        #  - kg_entities: "entities of a type for a project, newest first" used the type index
-        #    only and sorted every entity of that type.
-        await conn.executescript("""
-            CREATE INDEX IF NOT EXISTS idx_jh_created ON job_history(created_at);
-            CREATE INDEX IF NOT EXISTS idx_te_created ON telemetry_events(created_at);
-            CREATE INDEX IF NOT EXISTS idx_ewe_source_delivery_lookup
-                ON execution_webhook_events(source_id, delivery_id);
-            CREATE INDEX IF NOT EXISTS idx_al_created ON audit_log(created_at);
-            CREATE INDEX IF NOT EXISTS idx_al_resource ON audit_log(resource_id, created_at);
-            CREATE INDEX IF NOT EXISTS idx_kg_type_project ON kg_entities(type, project_id, created_at);
-        """)
-        await conn.commit()
-
-        # Safe migration: add role column to users if not present
-        await _schema_step(conn, "ALTER TABLE users ADD COLUMN role TEXT NOT NULL DEFAULT 'user'")
-
-        # Safe migration: client_name + allowed_features for scoped client demo views.
-        # allowed_features is a comma-separated list of nav data-page values
-        # (e.g. "testgen,impact,config"); empty string means "all features" (default,
-        # preserves existing behavior for every pre-existing user).
-        await _schema_step(conn, "ALTER TABLE users ADD COLUMN client_name TEXT NOT NULL DEFAULT ''")
-        await _schema_step(conn, "ALTER TABLE users ADD COLUMN allowed_features TEXT NOT NULL DEFAULT ''")
-
-        # Safe migration: theme_variant for scoped client demo views (Phase 8) —
-        # "" (default) means the InfoBeans theme every account has always had;
-        # a named variant (currently only "opkey") switches static/style.css's
-        # :root[data-brand="..."] token override on, client-side, via
-        # _applyThemeVariant() in portal.js. Empty default preserves existing
-        # behavior for every pre-existing user, same pattern as allowed_features.
-        await _schema_step(conn, "ALTER TABLE users ADD COLUMN theme_variant TEXT NOT NULL DEFAULT ''")
-
-        # Safe migration: job_history never tracked PDF outputs (FDD generator
-        # produces a PDF export that had no column to persist to, so it silently
-        # dropped out of history/downloads after any server restart).
-        await _schema_step(conn, "ALTER TABLE job_history ADD COLUMN output_pdf_path TEXT")
-
-        # Safe migration: optional link from a job to a copilot_projects row, so a
-        # test-generation job's extracted knowledge can be ingested into that
-        # project's graph (core/knowledge_graph/ingestion.py) instead of being a
-        # disconnected one-off. NULL for the common case today (no project chosen).
-        await _schema_step(conn, 
-                "ALTER TABLE job_history ADD COLUMN project_id INTEGER REFERENCES copilot_projects(id)"
-            )
-        await _schema_step(conn, 
-                "CREATE INDEX IF NOT EXISTS idx_jh_project ON job_history(project_id, created_at DESC)"
-            )
-
-        # Safe migration: session_type discriminator lets copilot_chat_sessions
-        # host both the existing RAG Q&A copilot ('qa', the default — every
-        # existing/future row from that flow is unaffected) and the new
-        # conversational test-gen chat ('test_gen'), reusing the same
-        # session-list/history/feedback plumbing instead of forking new tables.
-        await _schema_step(conn, "ALTER TABLE copilot_chat_sessions ADD COLUMN session_type TEXT NOT NULL DEFAULT 'qa'")
-
-        # Safe migration: payload_json is a generic structured-data column for
-        # a chat message — the existing sources_json/nav_steps_json columns
-        # are RAG-Q&A-specific (citations, navigation breadcrumbs). The test-gen
-        # chat stores its extracted requirement inventory and generated test
-        # cases here instead, keyed by a "kind" field in the JSON itself.
-        await _schema_step(conn, "ALTER TABLE copilot_chat_messages ADD COLUMN payload_json TEXT NOT NULL DEFAULT 'null'")
-
-        # Safe migration: source distinguishes a human-clicked Pass/Fail/Blocked
-        # (Phase 3) from a real automated run (Phase 4) — both append into this
-        # SAME table so evidence rollups have one source of truth instead of two
-        # parallel tables. run_id links an automated row to its execution_runs
-        # detail (screenshots/steps/trace); NULL for manual rows.
-        await _schema_step(conn, "ALTER TABLE test_execution_records ADD COLUMN source TEXT NOT NULL DEFAULT 'manual'")
-        await _schema_step(conn, "ALTER TABLE test_execution_records ADD COLUMN run_id TEXT")
-        # run_id is joined on by the suite rollup (get_automation_suites) and the
-        # execution-history LEFT JOIN; without this index each suite listing scanned the
-        # whole table across all projects (389 ms at 200k rows -> 0.03 ms). Created after
-        # the ALTER above because the column does not exist yet on a fresh database when
-        # the main CREATE TABLE batch runs.
-        await _schema_step(conn, "CREATE INDEX IF NOT EXISTS idx_ter_run ON test_execution_records(run_id)")
-
-        # Safe migration: an approved definition can optionally carry a deliberate
-        # step-level mismatch (Phase 5 §12's realistic controlled-failure scenario —
-        # e.g. FIN-AP-014's expected-vs-observed validation-text divergence). NULL/0
-        # for every normal definition; MockAdapter only forces a failure when
-        # force_fail_step is non-zero, so this is inert everywhere except the one
-        # seeded row the presentation reset script sets it on.
-        await _schema_step(conn, "ALTER TABLE executable_test_definitions ADD COLUMN force_fail_step INTEGER NOT NULL DEFAULT 0")
-        await _schema_step(conn, "ALTER TABLE executable_test_definitions ADD COLUMN force_fail_message TEXT NOT NULL DEFAULT ''")
-
-        # Safe migration: suite_run_id groups the individual per-test execution_runs
-        # rows that were all triggered by one "Run Suite" action (Phase 5) — the
-        # backend still starts one real execution per test (unchanged pipeline), this
-        # column just lets the frontend re-group child runs under their parent suite
-        # run for progress/results rendering. NULL for every pre-existing / single-
-        # test-run row.
-        await _schema_step(conn, "ALTER TABLE execution_runs ADD COLUMN suite_run_id TEXT")
-        await _schema_step(conn, 
-                "CREATE INDEX IF NOT EXISTS idx_er_suite_run ON execution_runs(suite_run_id)"
-            )
-
-        # Safe migration: suite_id (Packet UX-1 Part 2, Automation Operations) — unlike
-        # suite_run_id above (a random per-batch id, overwritten on the suite's next run
-        # with no history retained), this column persists which automation_suites row a
-        # run belongs to for the LIFE of the row, so a real pass-rate-over-time trend can
-        # be queried later without reconstructing suite membership from scratch each time.
-        # NULL for every pre-existing row and every non-suite (single-test) run; only runs
-        # queued via POST .../automation-suites/{id}/run set it going forward — there is no
-        # way to backfill which suite a historical run belonged to, so trend queries only
-        # ever cover runs from this migration onward, and must show an honest "not enough
-        # run history yet" state rather than a fabricated backfilled trend.
-        await _schema_step(conn, "ALTER TABLE execution_runs ADD COLUMN suite_id INTEGER")
-        await _schema_step(conn, 
-                "CREATE INDEX IF NOT EXISTS idx_er_suite_id ON execution_runs(suite_id, started_at DESC)"
-            )
-
-        # Safe migration: release_phase (Phase 9) — 'pre_release' or 'post_release',
-        # resolved once at run-creation time from the project's go_live_date (never
-        # recomputed on read, so an old run's phase never silently flips after
-        # go-live passes). NULL for a run whose project has no go_live_date set,
-        # or for any pre-existing row — the Release Assurance cycle view shows
-        # those as "not applicable" rather than guessing.
-        await _schema_step(conn, "ALTER TABLE execution_runs ADD COLUMN release_phase TEXT")
-        await _schema_step(conn, 
-                "CREATE INDEX IF NOT EXISTS idx_er_release_phase ON execution_runs(release_phase)"
-            )
-
-        # Safe migration: release_cycle_id (Quarterly Release Cycle pilot,
-        # 2026-09-27) — same additive pattern as suite_id above: NULL for
-        # every pre-existing row and every run not queued through a release
-        # cycle; only copilot_run_automation_suite's release_cycle_id param
-        # sets it going forward. Lets a cycle's "Run" step show only the runs
-        # that actually belong to it, and lets derive_execution_mode() and
-        # get_suite_failure_triage() be filtered to one cycle later without
-        # reconstructing membership from timestamps.
-        await _schema_step(conn, "ALTER TABLE execution_runs ADD COLUMN release_cycle_id INTEGER")
-        await _schema_step(conn, 
-                "CREATE INDEX IF NOT EXISTS idx_er_release_cycle_id ON execution_runs(release_cycle_id)"
-            )
-
-        # Safe migration: organizations (Part A, 2026-08-11) — org-level project
-        # visibility for org_admin/super_admin, replacing the flat single-owner-only
-        # rule. users.org_id and copilot_projects.org_id are both nullable: a user/
-        # project with no org keeps today's owner-only behavior exactly. See
-        # docs/DECISIONS.md for the org-level-grouping-over-project_members choice.
-        await _schema_step(conn, """
-                CREATE TABLE IF NOT EXISTS organizations (
-                    id          INTEGER PRIMARY KEY AUTOINCREMENT,
-                    name        TEXT    NOT NULL UNIQUE,
-                    created_at  REAL    NOT NULL
-                )
-            """)
-        await _schema_step(conn, "ALTER TABLE users ADD COLUMN org_id INTEGER REFERENCES organizations(id)")
-        await _schema_step(conn, "ALTER TABLE copilot_projects ADD COLUMN org_id INTEGER REFERENCES organizations(id)")
-        await _schema_step(conn, "CREATE INDEX IF NOT EXISTS idx_cp_org ON copilot_projects(org_id)")
-        await _schema_step(conn, "CREATE INDEX IF NOT EXISTS idx_users_org ON users(org_id)")
-
-        # Safe migration: kg_applied / kb_applied (ADR-047/048 follow-up) —
-        # track whether THIS delivery's KG counter mutation, and separately
-        # its KB confidence-update step, already landed, independent of the
-        # row's own PROCESSED/FAILED state. Without kg_applied, a delivery
-        # that mutates the KG successfully and then fails later (e.g. the
-        # separate KB step) gets marked FAILED and retried from the top —
-        # re-running the KG increment a second time and double-counting an
-        # execution that only happened once. Without kb_applied, the mirror
-        # bug hits the KB side instead: _update_kb_confidence_for_webhook's
-        # blend (`0.7*old + 0.3*new`) is NOT idempotent — old is read fresh
-        # from the KB file each call, so a retry that re-runs an
-        # already-succeeded KB blend (e.g. because mark_webhook_event_processed
-        # itself then failed) blends the already-blended value a second time,
-        # silently drifting the stored confidence. See claim_webhook_event's
-        # and app.py::execution_webhook's docstrings for how both flags are used.
-        await _schema_step(conn, "ALTER TABLE execution_webhook_events ADD COLUMN kg_applied INTEGER NOT NULL DEFAULT 0")
-        await _schema_step(conn, "ALTER TABLE execution_webhook_events ADD COLUMN kb_applied INTEGER NOT NULL DEFAULT 0")
-
-        # Safe migration: OTM Scenario Library correction pass (Wave 3 Packet 1C) —
-        # rollback tracking + scenario title/Oracle-source-snapshot columns, added
-        # after the table already existed in some environments (CREATE TABLE IF
-        # NOT EXISTS does not retroactively add columns to an existing table).
-        for _otm_alter in (
-            "ALTER TABLE otm_scenario_library_collections ADD COLUMN rolled_back_by INTEGER",
-            "ALTER TABLE otm_scenario_library_collections ADD COLUMN rolled_back_at REAL",
-            "ALTER TABLE otm_scenario_library_scenarios ADD COLUMN title TEXT NOT NULL DEFAULT ''",
-            "ALTER TABLE otm_scenario_library_scenarios ADD COLUMN oracle_source_refs_json TEXT NOT NULL DEFAULT '[]'",
-            "ALTER TABLE otm_scenario_library_scenarios ADD COLUMN oracle_source_url TEXT",
-            "ALTER TABLE otm_scenario_library_scenarios ADD COLUMN oracle_source_title TEXT",
-            "ALTER TABLE otm_scenario_library_scenarios ADD COLUMN source_release TEXT",
-            "ALTER TABLE otm_scenario_library_scenarios ADD COLUMN source_validation_status TEXT NOT NULL DEFAULT 'NOT_DOCUMENTED'",
-            "ALTER TABLE otm_scenario_library_scenarios ADD COLUMN source_snapshot_hash TEXT",
-            "ALTER TABLE otm_scenario_library_project_journey_drafts ADD COLUMN revision INTEGER NOT NULL DEFAULT 1",
-            "ALTER TABLE otm_scenario_library_project_journey_drafts ADD COLUMN is_customized INTEGER NOT NULL DEFAULT 1",
-        ):
-            await _schema_step(conn, _otm_alter)
-
-        # Structural migration (not a simple ADD COLUMN — see function docstring):
-        # removes the OLD Packet 1C draft's table-level UNIQUE(collection_key,
-        # content_hash) constraint from otm_scenario_library_collections where present, then
-        # creates the partial UNIQUE INDEX idx_oslc_key_active. Must run AFTER the
-        # ALTER TABLE loop above so rolled_back_by/rolled_back_at already exist on
-        # any pre-existing table before this rebuilds it. Fails loudly (raises) on
-        # any row-count mismatch rather than silently leaving a bad schema in place.
-        await _migrate_otm_scenario_library_collections_schema(conn)
-
-        # Packet 1G follow-up review, requirement #1 — a partial UNIQUE
-        # INDEX enforcing "at most one ACTIVE executable_test_definitions
-        # row per (project_id, tc_entity_id)" at the schema level. See the
-        # function's own docstring for why this fails closed (skips
-        # creating the index) rather than auto-repairing pre-existing
-        # duplicates.
-        await _migrate_executable_test_definitions_active_unique_index(conn)
-
-        # Packet 1G follow-up review, requirement #2 — KG edge provenance.
-        # ADD COLUMN ... DEFAULT 'UNCLASSIFIED' means every pre-existing edge
-        # (created before this migration, by any path — including direct
-        # producer writes and any future manual/script insert that bypasses
-        # add_edge()) starts UNCLASSIFIED, never auto-promoted to
-        # GOVERNED_GLOBAL or backfilled from its endpoints' current
-        # project_id — a historical edge's provenance genuinely isn't known
-        # here, and guessing it would be exactly the "blank silently means
-        # global" mistake this fix exists to remove. See
-        # core/knowledge_graph/graph.py::add_edge()/_get_neighbors() for how
-        # this column is populated for NEW edges and enforced during
-        # project-scoped traversal.
-        await _migrate_kg_edges_provenance_columns(conn)
-
-        # Third correction pass, same packet — the edge-scope fix above still
-        # let two BLANK-project-id entities be treated as an implicitly
-        # "governed global" pair (project_id='' is also the legacy/default
-        # value a producer gets simply by omitting tenant identity, not proof
-        # of deliberate governance). Entities now carry their OWN explicit
-        # scope classification too, so "blank" and "explicitly governed
-        # global" are no longer conflated at either the entity or the edge
-        # level. See core/knowledge_graph/graph.py::add_entity()/
-        # find_or_create()/_derive_edge_scope() for how this is populated
-        # and enforced.
-        await _migrate_kg_entities_scope_column(conn)
-
-        # Third follow-up review, requirement #3 — see the function's own
-        # docstring: a real, already-deployed database's
-        # impact_regression_suite_lineage table predates the
-        # approval_context_hash column and needs an explicit ADD COLUMN,
-        # since CREATE TABLE IF NOT EXISTS never retroactively alters an
-        # existing table.
-        await _migrate_impact_regression_suite_lineage_approval_context_hash(conn)
-
-        # G2-4 (2026-11-23): time-bound support access — a project_members row
-        # may now carry an expiry, so a support grant can be time-boxed instead
-        # of permanent. NULL (the default, and every pre-existing row) means
-        # "no expiry", unchanged behaviour. core.database.add_project_member's
-        # new optional `expires_at` sets it; core.database.sweep_expired_project_members
-        # (called from app.py::cleanup_old_jobs, same loop as the other
-        # periodic sweeps) revokes rows past their expiry.
-        await _schema_step(conn, "ALTER TABLE project_members ADD COLUMN expires_at REAL")
-        await _schema_step(
-            conn, "CREATE INDEX IF NOT EXISTS idx_pm_expires ON project_members(expires_at) "
-                  "WHERE expires_at IS NOT NULL")
-
-        # REMOVED (2026-07-27): "first registered user becomes super_admin" auto-
-        # promotion. This silently handed super_admin to whoever ended up with the
-        # lowest user id — on a fresh DB that's the first self-registration, and
-        # even after seeding real accounts it stayed a standing landmine (delete
-        # the seeded super_admin, or run any migration that inserts a row before
-        # them, and the next lowest-id 'user' row gets silently promoted on next
-        # boot). Roles are now assigned explicitly and only by
-        # scripts/seed_users.py — self-registration always gets the 'user' role
-        # (see create_user's default) and /auth/register is closed for this
-        # internal deployment (app.py::auth_register).
-
-        await asyncio.to_thread(init_kb_index)
-    # Configuration execution platform tables (docs/architecture/config-execution.md)
-    from core.config_platform.store import init_schema_sync
-    await asyncio.to_thread(init_schema_sync)
-    # QAVA Automation Studio tables (core/automation_studio/store.py)
-    from core.automation_studio.store import init_schema_sync as _studio_schema
-    await asyncio.to_thread(_studio_schema)
-    # G2-4: project_members.expires_at on the real IDENTITY backend — when
-    # that's Postgres (DATABASE_BACKEND_IDENTITY=postgres), the SQLite-side
-    # ALTER TABLE above never touches it, since IDENTITY reads/writes route
-    # through core.repository's PostgresConnectionProvider instead. Best-effort:
-    # IDENTITY being briefly unreachable at startup must not block the whole
-    # app from booting — every project_members call already tolerates a
-    # missing/NULL expires_at (treated as "no expiry").
-    await _ensure_project_members_expiry_column_on_identity_backend()
+        await run_steps(conn, CONNECTED_STEPS, schema_step=_schema_step,
+                        hooks=_schema_connection_hooks())
+    await run_hooks(POST_CONNECTION_HOOKS, _schema_post_connection_hooks())
     logger.info("Database initialised at %s", DB_PATH)
 
 
@@ -1708,7 +368,7 @@ async def _rename_otm_scenario_library_tables_if_needed(conn) -> None:
             try:
                 await conn.execute("ROLLBACK")
             except Exception:
-                pass
+                logger.debug("ignored error in database helper", exc_info=True)
             raise
     finally:
         await conn.execute("PRAGMA legacy_alter_table=ON")
@@ -1865,11 +525,11 @@ async def _repair_otm_scenario_library_stale_fk_references(conn) -> None:
             try:
                 await conn.execute(f"DROP TABLE IF EXISTS {table_name}__fkfix")
             except Exception:
-                pass
+                logger.debug("ignored error in database helper", exc_info=True)
         try:
             await conn.execute("ROLLBACK")
         except Exception:
-            pass
+            logger.debug("ignored error in database helper", exc_info=True)
         raise
     finally:
         await conn.execute(f"PRAGMA foreign_keys={'ON' if original_fk else 'OFF'}")
@@ -1931,7 +591,7 @@ async def _migrate_otm_scenario_library_collection_key_value(conn) -> None:
         try:
             await conn.execute("ROLLBACK")
         except Exception:
-            pass
+            logger.debug("ignored error in database helper", exc_info=True)
         raise
     logger.warning(
         "otm_scenario_library_collections collection_key migration complete: %d row(s) updated",
@@ -2356,12 +1016,12 @@ async def _migrate_otm_scenario_library_collections_schema(conn) -> None:
         try:
             await conn.execute("ROLLBACK")
         except Exception:
-            pass
+            logger.debug("ignored error in database helper", exc_info=True)
         try:
             await conn.execute("DROP TABLE IF EXISTS otm_scenario_library_collections__migrated")
             await conn.commit()
         except Exception:
-            pass
+            logger.debug("ignored error in database helper", exc_info=True)
         raise
     finally:
         # Restored unconditionally — success or failure — and only after
@@ -2370,7 +1030,7 @@ async def _migrate_otm_scenario_library_collections_schema(conn) -> None:
         try:
             await conn.execute(f"PRAGMA foreign_keys={'ON' if original_fk else 'OFF'}")
         except Exception:
-            pass
+            logger.debug("ignored error in database helper", exc_info=True)
 
     logger.warning(
         "otm_scenario_library_collections migration complete and verified: %d collection row(s), "
@@ -2932,8 +1592,9 @@ def init_kb_index() -> None:
     try:
         conn.execute("ALTER TABLE kb_tc_index ADD COLUMN feature_tags TEXT NOT NULL DEFAULT '[]'")
         conn.commit()
-    except Exception:
-        pass  # Column already exists
+    except Exception as _e:
+        if "duplicate column" not in str(_e).lower():
+            logger.warning("schema step failed (ignored): %s", _e)
     # Safe migration: business_context_values (JSON array) — lets the KB match
     # engine (core/knowledge_base.py::find_match_for_requirement) check whether
     # a semantically-similar existing case actually applies to the SAME
@@ -2944,8 +1605,9 @@ def init_kb_index() -> None:
     try:
         conn.execute("ALTER TABLE kb_tc_index ADD COLUMN business_context_values TEXT NOT NULL DEFAULT '[]'")
         conn.commit()
-    except Exception:
-        pass  # Column already exists
+    except Exception as _e:
+        if "duplicate column" not in str(_e).lower():
+            logger.warning("schema step failed (ignored): %s", _e)
     # Safe migration: execution_system — closes the Phase 4 dedup gap where
     # core/knowledge_base.py::_differs_by_context could only compare
     # business_context_value, since this column didn't exist to compare
@@ -2954,8 +1616,9 @@ def init_kb_index() -> None:
     try:
         conn.execute("ALTER TABLE kb_tc_index ADD COLUMN execution_system TEXT NOT NULL DEFAULT ''")
         conn.commit()
-    except Exception:
-        pass  # Column already exists
+    except Exception as _e:
+        if "duplicate column" not in str(_e).lower():
+            logger.warning("schema step failed (ignored): %s", _e)
     # Safe migration: eligibility lifecycle (Wave 3 Packet 1A, ADR-076).
     # DEFAULT 'PENDING_REVIEW' is deliberate — fail closed. New/legacy rows
     # are NOT retrievable until core/kb_eligibility.py explicitly classifies
@@ -2968,18 +1631,21 @@ def init_kb_index() -> None:
             "ALTER TABLE kb_tc_index ADD COLUMN eligibility_status TEXT NOT NULL DEFAULT 'PENDING_REVIEW'"
         )
         conn.commit()
-    except Exception:
-        pass
+    except Exception as _e:
+        if "duplicate column" not in str(_e).lower():
+            logger.warning("schema step failed (ignored): %s", _e)
     try:
         conn.execute("ALTER TABLE kb_tc_index ADD COLUMN eligibility_reason TEXT")
         conn.commit()
-    except Exception:
-        pass
+    except Exception as _e:
+        if "duplicate column" not in str(_e).lower():
+            logger.warning("schema step failed (ignored): %s", _e)
     try:
         conn.execute("ALTER TABLE kb_tc_index ADD COLUMN eligibility_synced_at TEXT")
         conn.commit()
-    except Exception:
-        pass
+    except Exception as _e:
+        if "duplicate column" not in str(_e).lower():
+            logger.warning("schema step failed (ignored): %s", _e)
     # G1-1 Step 1 — tenant-scope columns, additive and orthogonal to
     # eligibility_status above (same relationship as content_class below:
     # eligibility governs review-approval state, these columns govern WHICH
@@ -2995,18 +1661,21 @@ def init_kb_index() -> None:
     try:
         conn.execute("ALTER TABLE kb_tc_index ADD COLUMN kb_project_id TEXT")
         conn.commit()
-    except Exception:
-        pass
+    except Exception as _e:
+        if "duplicate column" not in str(_e).lower():
+            logger.warning("schema step failed (ignored): %s", _e)
     try:
         conn.execute("ALTER TABLE kb_tc_index ADD COLUMN kb_scope_level TEXT NOT NULL DEFAULT 'project'")
         conn.commit()
-    except Exception:
-        pass
+    except Exception as _e:
+        if "duplicate column" not in str(_e).lower():
+            logger.warning("schema step failed (ignored): %s", _e)
     try:
         conn.execute("ALTER TABLE kb_tc_index ADD COLUMN kb_provenance_status TEXT NOT NULL DEFAULT 'quarantined'")
         conn.commit()
-    except Exception:
-        pass
+    except Exception as _e:
+        if "duplicate column" not in str(_e).lower():
+            logger.warning("schema step failed (ignored): %s", _e)
     # New tables for the durable review-sync operation log and the exact
     # per-run migration snapshot used for rollback — see core/kb_eligibility.py.
     conn.executescript("""
@@ -3067,8 +1736,9 @@ def init_kb_index() -> None:
         try:
             conn.execute(f"ALTER TABLE kb_tc_index ADD COLUMN {col_name} {col_type}")
             conn.commit()
-        except Exception:
-            pass
+        except Exception as _e:
+            if "duplicate column" not in str(_e).lower():
+                logger.warning("schema step failed (ignored): %s", _e)
     conn.executescript("""
         CREATE INDEX IF NOT EXISTS idx_kbidx_content_class ON kb_tc_index(content_class);
 
@@ -3105,7 +1775,7 @@ def init_kb_index() -> None:
         )
         conn.commit()
     except Exception:
-        pass  # A prior duplicate-hash row from before this constraint existed; leave as-is, don't fail startup.
+        logger.debug("ignored error in database helper", exc_info=True)
     conn.close()
 
 
@@ -4923,7 +3593,6 @@ async def get_execution_runs_for_release_cycle(release_cycle_id: int) -> list:
             (release_cycle_id,),
         ) as cur:
             return [dict(r) for r in await cur.fetchall()]
-        await conn.commit()
 
 
 # ── Quarterly release cycle (project_release_cycles / release_opt_in_decisions) ──
@@ -4967,8 +3636,10 @@ async def create_release_cycle(project_id: int, release: str, test_pod_date: str
             "VALUES (?,?,?,?,?,'SETUP',?,?)",
             (project_id, release, test_pod_date, production_date, date_source, now, now),
         )
+        async with conn.execute("SELECT * FROM project_release_cycles WHERE id=?", (cur.lastrowid,)) as result:
+            row = await result.fetchone()
         await conn.commit()
-        return await get_release_cycle_by_id(cur.lastrowid)
+        return dict(row)
 
 
 # Every column a caller may update through this generic setter — a fail-closed
@@ -4986,19 +3657,28 @@ async def update_release_cycle(cycle_id: int, *, scope=None, **fields) -> Option
     unknown = set(fields) - _RELEASE_CYCLE_UPDATABLE_FIELDS
     if unknown:
         raise ValueError(f"Not an updatable project_release_cycles column: {sorted(unknown)}")
-    if scope is not None and not await get_release_cycle_by_id(cycle_id, scope=scope):
-        return None
     if not fields:
         return await get_release_cycle_by_id(cycle_id, scope=scope)
+
+    where, params = "id=?", (cycle_id,)
+    if scope is not None:
+        where += " AND project_id=?"
+        params = (cycle_id, _scope_pid(scope, operation="update_release_cycle"))
+
     fields["updated_at"] = time.time()
     set_clause = ", ".join(f"{k}=?" for k in fields)
     async with _repo.connection(DatabaseDomain.SYSTEM) as conn:
+        conn.row_factory = aiosqlite.Row
         await conn.execute(
-            f"UPDATE project_release_cycles SET {set_clause} WHERE id=?",
-            (*fields.values(), cycle_id),
+            f"UPDATE project_release_cycles SET {set_clause} WHERE {where}",
+            (*fields.values(), *params),
         )
+        # Read our own write before releasing the transaction. A second writer
+        # can update this cycle after commit without changing this response.
+        async with conn.execute(f"SELECT * FROM project_release_cycles WHERE {where}", params) as cur:
+            row = await cur.fetchone()
         await conn.commit()
-    return await get_release_cycle_by_id(cycle_id, scope=scope)
+        return dict(row) if row else None
 
 
 _OPT_IN_DECISIONS = {"Adopt", "Defer", "Not applicable"}
@@ -5392,7 +4072,7 @@ async def create_regression_suite_with_lineage(
             try:
                 await conn.execute("ROLLBACK")
             except Exception:
-                pass
+                logger.debug("ignored error in database helper", exc_info=True)
             raise
     return {"suite_id": suite_id, "project_id": project_id, "impact_job_id": impact_job_id,
             "member_count": len(resolved_by_tc), "created_at": now}

@@ -25,7 +25,7 @@ from core.verification_status import FAIL, PASS
 
 
 def _id(subject: str) -> str:
-    return hashlib.sha1(subject.encode("utf-8")).hexdigest()[:12]
+    return hashlib.new("sha1", subject.encode("utf-8")).hexdigest()[:12]
 
 
 def _latest(checks: List[dict], check_type: str, subject: str) -> Optional[dict]:

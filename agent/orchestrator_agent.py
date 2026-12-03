@@ -18,13 +18,12 @@ when USE_NEW_AGENTS=true, falling back to the original pipeline otherwise.
 """
 from __future__ import annotations
 
-import asyncio
 import logging
-import os
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
     from .agent import OracleAgent
+    from .validator_agent import ValidatorAgent
 
 from .sub_agents import SubAgentBase, tool_result_failed
 

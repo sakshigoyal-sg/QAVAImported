@@ -1,7 +1,9 @@
 """
 Embedding generation for the Oracle Fusion Copilot.
 Primary: local sentence-transformers (all-MiniLM-L6-v2, 384-dim, no API key needed).
-Fallback: OpenAI text-embedding-3-small when OPENAI_API_KEY is set.
+OpenAI text-embedding-3-small only when EMBEDDING_PROVIDER=openai is set explicitly (and OPENAI_API_KEY is present). Having an OpenAI key for chat
+completions is NOT enough: every stored collection is 384-dim local vectors (checked 2026-12-01), and a 1536-dim query against them returns nothing
+(vector_store logs the dimension error and returns no chunks, so Copilot silently answers ungrounded). See ADR-099.
 """
 import logging
 import os
@@ -11,10 +13,12 @@ import time
 logger = logging.getLogger(__name__)
 
 # Use OpenAI if key available, otherwise local model
-_USE_OPENAI       = bool(os.environ.get("OPENAI_API_KEY", "").strip())
+_USE_OPENAI       = (os.environ.get("EMBEDDING_PROVIDER", "").strip().lower() == "openai"
+                     and bool(os.environ.get("OPENAI_API_KEY", "").strip()))
 LOCAL_MODEL_NAME  = os.environ.get("LOCAL_EMBEDDING_MODEL", "all-MiniLM-L6-v2")
 OPENAI_MODEL      = os.environ.get("EMBEDDING_MODEL", "text-embedding-3-small")
-EMBEDDING_DIM     = 1536 if _USE_OPENAI else 384
+OPENAI_EMBEDDING_DIM = 1536   # text-embedding-3-small
+EMBEDDING_DIM     = OPENAI_EMBEDDING_DIM if _USE_OPENAI else 384
 _MAX_BATCH        = 64
 _RETRY_ATTEMPTS   = 2
 _RETRY_DELAY      = 1.0
@@ -51,6 +55,48 @@ def _get_openai_client():
     return _openai_client
 
 
+class EmbeddingProviderError(RuntimeError):
+    """The configured embedding provider could not produce valid vectors (ADR-099).
+    Raised instead of substituting another model: vectors from different models are not comparable,
+    so a fallback (or zero-padding) would silently corrupt retrieval or the index."""
+
+
+def _embed_with_openai(texts: list) -> list:
+    """OpenAI embeddings with bounded retries (transient errors only). Any failure, a disallowed provider,
+    or a wrong-sized vector raises EmbeddingProviderError; there is no local fallback and no padding."""
+    # G1-2/G1-6 (2026-11-24): every customer-content dispatch passes the provider allow-list and data minimisation.
+    from core.enterprise_provider import is_provider_allowed_for_customer_content
+    if not is_provider_allowed_for_customer_content("openai"):
+        raise EmbeddingProviderError(
+            "EMBEDDING_PROVIDER=openai but OpenAI is not an allowed provider for customer content "
+            "(ALLOWED_LLM_PROVIDERS_CUSTOMER_CONTENT). Not falling back to the local model: its vectors are not "
+            "comparable with OpenAI-indexed collections (ADR-099).")
+    from core.data_minimization import minimize_text
+    texts = [minimize_text(t) for t in texts]
+    client = _get_openai_client()
+    results = []
+    for i in range(0, len(texts), _MAX_BATCH):
+        batch = texts[i:i + _MAX_BATCH]
+        last = None
+        for attempt in range(_RETRY_ATTEMPTS):
+            try:
+                response = client.embeddings.create(model=OPENAI_MODEL, input=batch)
+                vecs = [item.embedding for item in response.data]
+                break
+            except Exception as e:
+                last = e
+                if attempt < _RETRY_ATTEMPTS - 1:
+                    time.sleep(_RETRY_DELAY * (2 ** attempt))
+        else:
+            raise EmbeddingProviderError(f"OpenAI embeddings failed after {_RETRY_ATTEMPTS} attempts: {last}") from last
+        if len(vecs) != len(batch) or any(len(v) != OPENAI_EMBEDDING_DIM for v in vecs):
+            raise EmbeddingProviderError(
+                f"OpenAI returned vectors that are not {OPENAI_EMBEDDING_DIM}-dimensional or not one per text "
+                f"(model {OPENAI_MODEL}); refusing to index or search with them")
+        results.extend(vecs)
+    return results
+
+
 def embed_texts(texts: list) -> list:
     """
     Embed a list of texts. Returns list of float vectors.
@@ -68,63 +114,22 @@ def embed_texts(texts: list) -> list:
     # fixing it here closes the gap for all of them at once, the same
     # "one chokepoint" approach call_ai() and debate_engine._call_provider()
     # already use.
-    openai_provider_allowed = True
     if _USE_OPENAI:
-        from core.enterprise_provider import is_provider_allowed_for_customer_content
-        openai_provider_allowed = is_provider_allowed_for_customer_content("openai")
-        if not openai_provider_allowed:
-            logger.warning(
-                "OpenAI is not an allowed provider for customer content "
-                "(ALLOWED_LLM_PROVIDERS_CUSTOMER_CONTENT) — using the local "
-                "embedding model instead of OpenAI's embeddings API, same as "
-                "an OpenAI call failure would."
-            )
-
-    if _USE_OPENAI:
-        from core.data_minimization import minimize_text
-        texts = [minimize_text(t) for t in texts]
-        client  = _get_openai_client()
-        results = []
-        for i in range(0, len(texts), _MAX_BATCH):
-            batch = texts[i:i + _MAX_BATCH]
-            if openai_provider_allowed:
-                for attempt in range(_RETRY_ATTEMPTS):
-                    try:
-                        response = client.embeddings.create(model=OPENAI_MODEL, input=batch)
-                        results.extend([item.embedding for item in response.data])
-                        break
-                    except Exception as e:
-                        if attempt < _RETRY_ATTEMPTS - 1:
-                            time.sleep(_RETRY_DELAY * (2 ** attempt))
-                        else:
-                            logger.warning("OpenAI embedding failed, falling back to local: %s", e)
-                            local = _get_local_model()
-                            vecs = local.encode(batch, show_progress_bar=False)
-                            # Pad to 1536 dims if needed
-                            padded = [list(v) + [0.0] * (1536 - len(v)) for v in vecs]
-                            results.extend(padded)
-            else:
-                # Same degradation as an OpenAI call failure above: local model,
-                # zero-padded to match this process's configured EMBEDDING_DIM —
-                # never an actual call to a disallowed provider.
-                local = _get_local_model()
-                vecs = local.encode(batch, show_progress_bar=False)
-                padded = [list(v) + [0.0] * (1536 - len(v)) for v in vecs]
-                results.extend(padded)
-        return results
-    else:
-        model = _get_local_model()
-        all_vecs = []
-        for i in range(0, len(texts), _MAX_BATCH):
-            batch = texts[i:i + _MAX_BATCH]
-            try:
-                vecs = model.encode(batch, show_progress_bar=False)
-                # Convert numpy float32 → plain Python floats for ChromaDB compatibility
-                all_vecs.extend([[float(x) for x in v] for v in vecs])
-            except Exception as e:
-                logger.error("Local embedding failed: %s", e)
-                all_vecs.extend([[0.0] * EMBEDDING_DIM for _ in batch])
-        return all_vecs
+        return _embed_with_openai(texts)
+    model = _get_local_model()
+    all_vecs = []
+    for i in range(0, len(texts), _MAX_BATCH):
+        batch = texts[i:i + _MAX_BATCH]
+        try:
+            vecs = model.encode(batch, show_progress_bar=False)
+            # Convert numpy float32 → plain Python floats for ChromaDB compatibility
+            all_vecs.extend([[float(x) for x in v] for v in vecs])
+        except Exception as e:
+            # All-zero vectors are the existing "no embedding" marker: vector_store refuses to index or search with them
+            # (retrieval then reports retrieval_failed / no sources), so they never enter a collection.
+            logger.error("Local embedding failed: %s", e)
+            all_vecs.extend([[0.0] * EMBEDDING_DIM for _ in batch])
+    return all_vecs
 
 
 def embed_single(text: str) -> list:

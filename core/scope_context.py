@@ -117,8 +117,8 @@ async def _resolve(current_user: dict, requested_project_id: Optional[object]):
     if requested_project_id is not None and str(requested_project_id).strip():
         try:
             pid_int = int(requested_project_id)
-        except (TypeError, ValueError):
-            raise ScopeDeniedError(f"malformed project_id: {requested_project_id!r}")
+        except (TypeError, ValueError) as _err:
+            raise ScopeDeniedError(f"malformed project_id: {requested_project_id!r}") from _err
         project = await _db.get_project_for_user(pid_int, current_user)
         if project is None:
             raise ScopeDeniedError(

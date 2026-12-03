@@ -38,8 +38,7 @@ from core.database import (
     init_db, get_user_by_email, ensure_organization, create_project,
     create_executable_test_definition, create_automation_suite, sync_suite_members,
     create_execution_run, create_execution_step, complete_execution_run,
-    set_run_suite_run_id, set_run_suite_id, create_execution_record, DB_PATH,
-    get_release_cycle, create_release_cycle, update_release_cycle,
+    set_run_suite_run_id, set_run_suite_id, create_execution_record, get_release_cycle, create_release_cycle, update_release_cycle,
     create_opt_in_decision, get_opt_in_decisions, set_suite_last_run,
 )
 import core.database as _core_db  # late-bound DB_PATH (see the kg_edges existence check)
@@ -183,38 +182,42 @@ async def _import_assessment_history(assessment_id, project_id: str, history: li
         return 0
     created = 0
     try:
-        existing_versions = {
-            r["version"] for r in await conn.fetch(
-                "SELECT version FROM assurance_assessments WHERE assessment_id=$1 AND project_id=$2",
-                assessment_id, project_id,
-            )
-        }
-        for v in history:
-            if v["version"] in existing_versions:
-                continue
-            approved_by = await resolve_email(v["approved_by_email"]) if v["approved_by_email"] else None
-            created_by = await resolve_email(v["created_by_email"])
-            if created_by is None:
-                print(f"  WARN: user {v['created_by_email']!r} not found, skipping sign-off "
-                      f"version {v['version']} for {assessment_id}")
-                continue
-            await conn.execute(
-                """
-                INSERT INTO assurance_assessments
-                (assessment_id, version, previous_id, organization_id, project_id, release,
-                 source_job_id, status, citation_tier_summary_json, approved_by, approved_at,
-                 override_reason, created_by, created_at, metadata_json)
-                VALUES ($1,$2,NULL,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14)
-                ON CONFLICT DO NOTHING
-                """,
-                assessment_id, v["version"], v.get("organization_id", ""), project_id, v.get("release", ""),
-                v.get("source_job_id", ""), v["status"], json.dumps(v.get("citation_tier_summary") or {}),
-                approved_by, v.get("approved_at"), v.get("override_reason"), created_by, v["created_at"],
-                json.dumps(v.get("metadata") or {}),
-            )
-            created += 1
+        async with conn.transaction():
+            existing_versions = {
+                r["version"] for r in await conn.fetch(
+                    "SELECT version FROM assurance_assessments WHERE assessment_id=$1 AND project_id=$2",
+                    assessment_id, project_id,
+                )
+            }
+            for v in history:
+                if v["version"] in existing_versions:
+                    continue
+                approved_by = await resolve_email(v["approved_by_email"]) if v["approved_by_email"] else None
+                created_by = await resolve_email(v["created_by_email"])
+                if created_by is None:
+                    print(f"  WARN: user {v['created_by_email']!r} not found, skipping sign-off "
+                          f"version {v['version']} for {assessment_id}")
+                    continue
+                result = await conn.execute(
+                    """
+                    INSERT INTO assurance_assessments
+                    (assessment_id, version, previous_id, organization_id, project_id, release,
+                     source_job_id, status, citation_tier_summary_json, approved_by, approved_at,
+                     override_reason, created_by, created_at, metadata_json)
+                    VALUES ($1,$2,NULL,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14)
+                    ON CONFLICT DO NOTHING
+                    """,
+                    assessment_id, v["version"], v.get("organization_id", ""), project_id, v.get("release", ""),
+                    v.get("source_job_id", ""), v["status"], json.dumps(v.get("citation_tier_summary") or {}),
+                    approved_by, v.get("approved_at"), v.get("override_reason"), created_by, v["created_at"],
+                    json.dumps(v.get("metadata") or {}),
+                )
+                created += int(result == "INSERT 0 1")
         if created:
             note(f"  Sign-off history for {assessment_id}: {created} version(s) replayed")
+    except (asyncpg.PostgresError, asyncpg.InterfaceError, OSError, TimeoutError) as exc:
+        note(f"  (sign-off history for {assessment_id} skipped — replay failed: {type(exc).__name__})")
+        return 0
     finally:
         await conn.close()
     return created

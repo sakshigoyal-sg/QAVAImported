@@ -211,8 +211,8 @@ def configured_days(policy: RetentionPolicy, env: Optional[Mapping[str, str]] = 
         return None
     try:
         days = float(raw)
-    except ValueError:
-        raise RetentionError(f"{policy.env_var} must be a number of days")
+    except ValueError as _err:
+        raise RetentionError(f"{policy.env_var} must be a number of days") from _err
     if days <= 0:
         raise RetentionError(f"{policy.env_var} must be positive")
     return days
@@ -549,8 +549,8 @@ def _lifecycle_days(table: str, env: Mapping[str, str]) -> Optional[float]:
         return None
     try:
         days = float(raw)
-    except ValueError:
-        raise RetentionError(f"{_LIFECYCLE_ENV_VARS[table]} must be a number of days")
+    except ValueError as _err:
+        raise RetentionError(f"{_LIFECYCLE_ENV_VARS[table]} must be a number of days") from _err
     if days <= 0:
         raise RetentionError(f"{_LIFECYCLE_ENV_VARS[table]} must be positive")
     return days

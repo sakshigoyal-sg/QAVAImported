@@ -258,7 +258,7 @@ def _studio_navigation(base, token, pid):
         page.goto(base + "/app/flow-builder")
         _wait_heading(page, "Test Discovery")
         _wait_path(page, STUDIO + "/discovery")
-        assert page.evaluate("document.getElementById('page-flow-builder').classList.contains('hidden')") is True
+        assert page.locator("#page-flow-builder").count() == 0
         page.goto(base + "/app/automation/repository")
         _wait_heading(page, "Test Repository")
         _wait_path(page, STUDIO + "/tests")
@@ -273,6 +273,8 @@ def _studio_navigation(base, token, pid):
         # ── Stage C: the scenario library lives in Test Discovery ──
         page.click("#st-body .st-tabs button:has-text('Scenario library')")
         page.wait_for_function("() => /No scenario library is registered/.test(document.getElementById('st-disc-tab').innerText)", timeout=15000)
+
+        assert page.locator("#st-disc-tab a:has-text('open the earlier Flow Builder')").count() == 0
 
         # with a registered library (the three routes it uses are answered here, in the same shapes the
         # real ones return) a scenario becomes a draft test opened in this Flow Builder
@@ -300,6 +302,7 @@ def _studio_navigation(base, token, pid):
         page.click("#st-scn-table tr:has-text('OTM-002')")
         page.wait_for_selector("#st-scn-create")
         assert page.is_disabled("#st-scn-create") and "No evidence yet" in page.inner_text("#st-scn-detail")
+        assert page.locator("#st-disc-tab a:has-text('open the earlier Flow Builder')").count() == 0
         page.click("#st-scn-table tr:has-text('OTM-001')")
         page.wait_for_function("() => document.querySelector('#st-scn-detail h3').innerText.includes('OTM-001')")
         assert page.get_attribute("#st-scn-detail a[target=_blank]", "href") == "#"   # a non-http source link is neutralised
@@ -313,25 +316,13 @@ def _studio_navigation(base, token, pid):
         assert sent[1][1].endswith("/flow-versions/55/generate-from-otm-scenario")
         page.unroute_all()
 
-        # the labelled fallback is the only way into the legacy page
-        page.click("#st-back")
-        _wait_heading(page, "Test Discovery")
-        page.click("#st-body .st-tabs button:has-text('Scenario library')")
-        page.wait_for_selector("#st-disc-tab a:has-text('open the earlier Flow Builder')")
-        page.click("#st-disc-tab a:has-text('open the earlier Flow Builder')")
-        page.wait_for_function("() => !document.getElementById('page-flow-builder').classList.contains('hidden')", timeout=10000)
-        assert _path(page) == "/app/flow-builder"
-        assert page.inner_text("#qv-page-crumbs").replace("\n", " ").startswith("Automation Studio")
-        assert "Flow Builder (earlier version)" in page.inner_text("#qv-page-crumbs")
-        assert "active" in page.get_attribute(".nav-item[data-page='automation-studio']", "class")
-
         # ── the release coverage page: renamed, no duplicate repository tab, links into the Studio ──
         page.goto(base + "/app/automation")
         page.wait_for_function("() => !document.getElementById('page-automation').classList.contains('hidden')", timeout=15000)
         assert page.inner_text("#page-automation h1.page-title") == "Release coverage and comparison"
         assert page.title() == "Release coverage and comparison · QAVA"
         assert page.query_selector("#automation-tab-repository") is None
-        assert "Release coverage and comparison" in page.inner_text(".nav-item[data-page='automation']")
+        assert page.inner_text(".nav-item[data-page='automation']").strip() == "Automation"
         page.click("#page-automation button:has-text('Reports and analytics in Automation Studio')")
         _wait_heading(page, "Reports & Analytics")
         _wait_path(page, STUDIO + "/reports")
@@ -340,7 +331,7 @@ def _studio_navigation(base, token, pid):
         assert _path(page).startswith("/app/automation")
 
         # ── account menu: change password and log out of all devices (portal dialogs, no native prompt) ──
-        page.click(".sidebar-user button[aria-label='Account']")
+        page.get_by_role("button", name=re.compile(r"^Account: ")).click()
         page.click("#account-menu button:has-text('Change password')")
         page.wait_for_selector("#account-dialog")
         kinds = page.eval_on_selector_all("#account-dialog input", "els => els.map(e => e.type + ':' + e.autocomplete)")
@@ -371,7 +362,7 @@ def _studio_navigation(base, token, pid):
         page.unroute_all()
         out_calls = []
         page.route("**/auth/logout-all", lambda r: (out_calls.append(r.request.method), r.fulfill(status=200, content_type="application/json", body="{}"))[1])
-        page.click(".sidebar-user button[aria-label='Account']")
+        page.get_by_role("button", name=re.compile(r"^Account: ")).click()
         page.click("#account-menu button:has-text('Log out of all devices')")
         page.wait_for_selector(".ui-dialog")
         page.click(".ui-dialog button.btn-danger")

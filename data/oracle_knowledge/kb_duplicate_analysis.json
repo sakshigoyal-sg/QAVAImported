@@ -1,0 +1,43 @@
+{
+  "_meta": {
+    "generated_by": "scripts/analyze_kb_duplicates.py",
+    "generated_on": "2026-12-01",
+    "read_only": true,
+    "note": "Dry-run proposal only. Nothing was deleted, moved or rewritten."
+  },
+  "entries": 6118,
+  "chapter_entries": 5712,
+  "guide_summary_entries": 406,
+  "unique_chapter_urls": 1151,
+  "guide_codes": 81,
+  "guide_summaries_per_guide": {
+    "5": 80,
+    "6": 1
+  },
+  "guide_summaries_distinct_content_per_guide": {
+    "1": 80,
+    "2": 1
+  },
+  "releases_present": {
+    "26B": 6118
+  },
+  "chapter_duplicates_by_class": {
+    "exact_duplicate": 4467,
+    "same_url_different_content_j<0.8 (review: possible release/variant drift)": 82,
+    "overlapping_chunk_j>=0.8": 12
+  },
+  "chapter_duplicate_entries_total": 4561,
+  "chars_in_chapter_entries": 11205466,
+  "chars_in_exact_or_normalized_duplicates": 8818816,
+  "ingestion_batches_by_hour": {
+    "2026-06-30T05": 1241,
+    "2026-08-02T22": 849,
+    "2026-08-02T23": 377,
+    "2026-10-11T22": 271,
+    "2026-10-11T23": 946,
+    "2026-11-22T22": 1033,
+    "2026-11-22T23": 184,
+    "2026-11-29T23": 1217
+  },
+  "arithmetic": "earlier figure 4,967 = 6,118 all entries - 1,151 unique chapters; it wrongly counted 406 guide summaries as chapter duplicates"
+}

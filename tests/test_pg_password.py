@@ -2,7 +2,7 @@
 same literal password documented in .env.example when POSTGRES_PASSWORD was
 unset. Proves the shared guard refuses that silently, and that every real
 DSN builder actually calls it (not just a copy that happens to agree today)."""
-import os
+from urllib.parse import unquote, urlsplit
 
 import pytest
 
@@ -63,3 +63,18 @@ def test_no_source_file_still_hardcodes_the_old_default():
         if "POSTGRES_PASSWORD', 'oracledev'" in text or 'POSTGRES_PASSWORD", "oracledev"' in text:
             offenders.append(rel)
     assert offenders == [], f"hardcoded Postgres password fallback still present in: {offenders}"
+
+
+def test_shared_dsn_round_trips_reserved_characters(monkeypatch):
+    from core.pg_password import postgres_dsn
+
+    monkeypatch.setenv("POSTGRES_USER", "user@host")
+    monkeypatch.setenv("POSTGRES_PASSWORD", "fake@pw:/#%")
+    monkeypatch.setenv("POSTGRES_DB", "test db")
+    monkeypatch.setenv("POSTGRES_HOST", "localhost")
+    monkeypatch.setenv("POSTGRES_PORT", "5433")
+    parts = urlsplit(postgres_dsn())
+    assert (parts.hostname, parts.port) == ("localhost", 5433)
+    assert unquote(parts.username) == "user@host"
+    assert unquote(parts.password) == "fake@pw:/#%"
+    assert unquote(parts.path) == "/test db"

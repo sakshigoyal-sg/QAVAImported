@@ -5,6 +5,7 @@ Supports Anthropic, OpenAI, Oracle GenAI (OCI), and other LLM providers dynamica
 
 import json
 import os
+from core.env import env_value
 import random
 import re
 import socket
@@ -16,7 +17,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import Callable, Optional
 
-from .document_parser import ParsedDocument, truncate_for_llm, split_by_sections, extract_custom_paragraphs
+from .document_parser import ParsedDocument, split_by_sections, extract_custom_paragraphs
 
 # P0: AI Output Validation (no-op when ENABLE_AI_VALIDATION=false)
 try:
@@ -353,15 +354,15 @@ def create_ai_client(provider: str, api_key: str):
         try:
             import anthropic
             return anthropic.Anthropic(api_key=api_key, timeout=_PROVIDER_CALL_TIMEOUT_SECONDS)
-        except ImportError:
-            raise ImportError("anthropic package not installed. Run: pip install anthropic")
+        except ImportError as _err:
+            raise ImportError("anthropic package not installed. Run: pip install anthropic") from _err
 
     elif provider == "openai":
         try:
             import openai
             return openai.OpenAI(api_key=api_key, timeout=_PROVIDER_CALL_TIMEOUT_SECONDS)
-        except ImportError:
-            raise ImportError("openai package not installed. Run: pip install openai")
+        except ImportError as _err:
+            raise ImportError("openai package not installed. Run: pip install openai") from _err
 
     elif provider == "groq":
         try:
@@ -369,22 +370,22 @@ def create_ai_client(provider: str, api_key: str):
             # Groq ToS: API data is never used for model training.
             # No special header needed — confirmed by their data processing agreement.
             return openai.OpenAI(api_key=api_key, base_url="https://api.groq.com/openai/v1", timeout=_PROVIDER_CALL_TIMEOUT_SECONDS)
-        except ImportError:
-            raise ImportError("openai package not installed. Run: pip install openai")
+        except ImportError as _err:
+            raise ImportError("openai package not installed. Run: pip install openai") from _err
 
     elif provider == "cerebras":
         try:
             import openai
             return openai.OpenAI(api_key=api_key, base_url="https://api.cerebras.ai/v1", timeout=_PROVIDER_CALL_TIMEOUT_SECONDS)
-        except ImportError:
-            raise ImportError("openai package not installed. Run: pip install openai")
+        except ImportError as _err:
+            raise ImportError("openai package not installed. Run: pip install openai") from _err
 
     elif provider == "togetherai":
         try:
             import openai
             return openai.OpenAI(api_key=api_key, base_url="https://api.together.xyz/v1", timeout=_PROVIDER_CALL_TIMEOUT_SECONDS)
-        except ImportError:
-            raise ImportError("openai package not installed. Run: pip install openai")
+        except ImportError as _err:
+            raise ImportError("openai package not installed. Run: pip install openai") from _err
 
     elif provider == "openrouter":
         try:
@@ -400,14 +401,14 @@ def create_ai_client(provider: str, api_key: str):
                 },
                 timeout=_PROVIDER_CALL_TIMEOUT_SECONDS,
             )
-        except ImportError:
-            raise ImportError("openai package not installed. Run: pip install openai")
+        except ImportError as _err:
+            raise ImportError("openai package not installed. Run: pip install openai") from _err
 
     elif provider == "oci":
         try:
             import oci  # noqa: F401
-        except ImportError:
-            raise ImportError("oci package not installed. Run: pip install oci")
+        except ImportError as _err:
+            raise ImportError("oci package not installed. Run: pip install oci") from _err
 
         # api_key is a JSON string with OCI config fields
         try:
@@ -429,8 +430,8 @@ def create_ai_client(provider: str, api_key: str):
                 api_key=api_key,
                 http_options=types.HttpOptions(timeout=int(_PROVIDER_CALL_TIMEOUT_SECONDS * 1000)),
             )
-        except ImportError:
-            raise ImportError("google-genai package not installed. Run: pip install google-genai")
+        except ImportError as _err:
+            raise ImportError("google-genai package not installed. Run: pip install google-genai") from _err
 
     else:
         raise ValueError(f"Unsupported AI provider: {provider}. Use 'anthropic', 'openai', 'groq', 'openrouter', 'gemini', 'cerebras', 'togetherai', or 'oci'.")
@@ -474,7 +475,7 @@ def _call_claude_code(model: str, system_prompt: str, user_prompt: str) -> str:
     # login, outside platform keys, budget and provider policy. It is a
     # developer convenience only: refused unless ENV is explicitly a
     # development value, so callers fall through to the metered providers.
-    if os.environ.get("ENV", "").strip().lower() not in ("development", "dev", "test"):
+    if env_value() not in ("development", "dev", "test"):
         raise RuntimeError("Claude Code CLI provider is only available when ENV=development.")
 
     alias = {"claude-opus-4-6": "opus", "claude-sonnet-4-6": "sonnet"}.get(model, model)
@@ -509,8 +510,8 @@ def _call_claude_code(model: str, system_prompt: str, user_prompt: str) -> str:
             cmd, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
             start_new_session=True, cwd=_cwd, env=_env,
         )
-    except FileNotFoundError:
-        raise RuntimeError("Claude Code CLI ('claude') not found on PATH.")
+    except FileNotFoundError as _err:
+        raise RuntimeError("Claude Code CLI ('claude') not found on PATH.") from _err
     finally:
         # The directory only has to exist at spawn time; nothing is written to it.
         try:
@@ -520,13 +521,13 @@ def _call_claude_code(model: str, system_prompt: str, user_prompt: str) -> str:
 
     try:
         stdout, stderr = proc.communicate(input=user_prompt, timeout=_CLAUDE_CODE_TIMEOUT_SECONDS)
-    except subprocess.TimeoutExpired:
+    except subprocess.TimeoutExpired as _err:
         try:
             os.killpg(os.getpgid(proc.pid), signal.SIGKILL)
         except ProcessLookupError:
             pass
         proc.communicate()  # reap now that the pipes are actually closed
-        raise RuntimeError(f"Claude Code CLI timed out after {_CLAUDE_CODE_TIMEOUT_SECONDS}s.")
+        raise RuntimeError(f"Claude Code CLI timed out after {_CLAUDE_CODE_TIMEOUT_SECONDS}s.") from _err
 
     if proc.returncode != 0:
         raise RuntimeError(f"Claude Code CLI exited {proc.returncode}: {stderr[:500]}")
@@ -534,7 +535,7 @@ def _call_claude_code(model: str, system_prompt: str, user_prompt: str) -> str:
     try:
         parsed = _json.loads(stdout)
     except _json.JSONDecodeError as e:
-        raise RuntimeError(f"Claude Code CLI returned non-JSON output: {e}")
+        raise RuntimeError(f"Claude Code CLI returned non-JSON output: {e}") from e
 
     if parsed.get("is_error"):
         raise RuntimeError(f"Claude Code CLI reported an error: {str(parsed.get('result'))[:500]}")
@@ -547,7 +548,6 @@ def _call_claude_code(model: str, system_prompt: str, user_prompt: str) -> str:
 
 def _call_oci(oci_config: dict, model: str, system_prompt: str, user_prompt: str, max_tokens: int) -> str:
     """Make an OCI Generative AI inference call. Creates a fresh client per call (thread-safe)."""
-    import oci
     from oci.generative_ai_inference import GenerativeAiInferenceClient
     from oci.generative_ai_inference.models import (
         ChatDetails,
@@ -665,7 +665,7 @@ def _trace_previews_enabled() -> bool:
     LLM_TRACE_PREVIEWS=true on a non-production host turns them on."""
     import os
     return (os.environ.get("LLM_TRACE_PREVIEWS", "false").strip().lower() == "true"
-            and os.environ.get("ENV", "").strip().lower() in ("development", "dev", "test"))
+            and env_value() in ("development", "dev", "test"))
 
 
 def _trace_text_fields(system_prompt: str, user_prompt: str, result: Optional[str] = None) -> dict:
@@ -3607,75 +3607,61 @@ def generate_test_cases(client, provider: str, model: str, requirements: dict, p
             pass
 
 
-def _generate_test_cases_impl(client, provider: str, model: str, requirements: dict, params: dict,
-                               kb_examples=None, similar_tcs=None, project_config=None,
-                               progress_cb=None, cancel_check=None) -> dict:
-    """
-    Call 2 — Generate full test cases using multi-pass chunking.
-    Supports project_config (ProjectConfig) for:
-      - Section-based chunking (Change 1)
-      - Custom requirement pre-pass (Change 2)
-      - 5-type test mandate (Change 3)
-      - Coverage validation + top-up (Change 4)
-      - Context block prefix (Change 5)
-      - Integration sub-sections (Change 6)
-    """
-    from datetime import date as _date
-    from .project_config import ProjectConfig
+class _GenCtx:
+    """Shared, per-run state for the generate_test_cases phase helpers.
 
-    cfg: ProjectConfig = project_config or ProjectConfig()
+    Holds the immutable inputs/derived prompts plus the thread-safe trace and
+    warning sinks that the chunk workers append to (formerly closure variables
+    of the one big function)."""
 
-    _env_fp = _env_fingerprint(provider, model)
-    _kb_state: dict = {}
-    # Per-chunk/section trace, appended from worker threads (both the
-    # section-based and FR-based chunk paths below) — needs a lock since
-    # both dispatch via ThreadPoolExecutor.
-    _chunk_trace: list = []
-    _chunk_trace_lock = threading.Lock()
+    def __init__(self, client, provider: str, model: str, requirements: dict, params: dict,
+                 cfg, progress_cb, cancel_check) -> None:
+        self.client = client
+        self.provider = provider
+        self.model = model
+        self.requirements = requirements
+        self.params = params
+        self.cfg = cfg
+        self.progress_cb = progress_cb
+        self.cancel_check = cancel_check
+        # Per-chunk/section trace and human-readable completeness notes,
+        # appended from worker threads (both dispatch paths use a
+        # ThreadPoolExecutor), hence the lock.
+        self.chunk_trace: list = []
+        self.warnings: list = []
+        self.lock = threading.Lock()
+        self.llm_trace: list = []
+        self.llm_trace_lock = None
+        # Filled in by _prepare_generation.
+        self.detected_module = "AUTO"
+        self.detected_release = "26B"
+        self.applicability_map: dict = {}
+        self.system_prompt = ""
+        self.module_prefix = "TC"
+        self.kb_block = ""
+        self.today = ""
+        self.matches: dict = {}
+        self.kb_reuse_mode_map: dict = {}
+        self.context_block = ""
+        self.test_type_mandate: Optional[list] = None
+        self.max_expected_cases = _STANDARD_MAX_EXPECTED_CASES
+        self.all_variant_families: list = []
+        self.concurrent_ok = provider.lower() not in _TIGHT_TPM_PROVIDERS
 
-    def _record_chunk(**fields) -> None:
-        with _chunk_trace_lock:
-            _chunk_trace.append(fields)
+    def record_chunk(self, **fields) -> None:
+        """Append one per-chunk/section trace entry (thread-safe)."""
+        with self.lock:
+            self.chunk_trace.append(fields)
 
-    # Human-readable "this suite is not complete / not what you might assume"
-    # notes, surfaced in generation_stats["warnings"] -> job message, live log
-    # and the Excel summary. Thread-safe for the same reason as _chunk_trace.
-    _warnings: list = []
+    def warn(self, message: str) -> None:
+        """Record a de-duplicated completeness warning (thread-safe)."""
+        with self.lock:
+            if message not in self.warnings:
+                self.warnings.append(message)
 
-    def _warn(message: str) -> None:
-        with _chunk_trace_lock:
-            if message not in _warnings:
-                _warnings.append(message)
 
-    # 2026-07-30 — job-scoped LLM call trace (every attempt: provider, model,
-    # duration, prompt/response previews, success/failure) for post-mortem
-    # analysis. Bound on the main thread here; each ThreadPoolExecutor worker
-    # below re-binds it at the start of its own task, since threading.local()
-    # bindings don't cross threads on their own.
-    from . import call_trace as _call_trace_mod
-    _llm_trace, _llm_trace_lock = _call_trace_mod.new_trace()
-    _call_trace_mod.bind_trace(_llm_trace, _llm_trace_lock)
-
-    # `or`, not a dict default: an extraction that found no module/release
-    # leaves the key present-but-empty, and "" then flowed into the prompts
-    # ("MODULE:  |  RELEASE: ") instead of the user's own selection.
-    detected_module = requirements.get("module") or params.get("module") or "AUTO"
-    detected_release = requirements.get("release") or params.get("oracle_release") or "26B"
-    # Implementation-Aware Test Case Generation, Phase 1 — classify every FR's
-    # applicability BEFORE generation so the resulting test cases inherit a
-    # consistent, deterministic classification rather than each guessing its own.
-    applicability_map = _classify_applicability(requirements, detected_module)
-    system_prompt = build_system_prompt(detected_module, detected_release) + TEST_CASES_OUTPUT_SCHEMA_INSTRUCTIONS
-    module_prefix = (detected_module[:3] if detected_module and detected_module != "AUTO" else "TC").upper()
-    kb_block = _build_kb_context(kb_examples or [])
-    similar_block = _build_similar_tc_context(similar_tcs or [])
-    if similar_block:
-        kb_block = similar_block + ("\n" + kb_block if kb_block else "")
-    today = _date.today().strftime("%Y-%m-%d")
-
-    # ── Match Engine: check the KB/KG for existing test cases before asking AI ──
-    # For every requirement: reuse an exact match as-is, hand AI a real case to
-    # adapt for a partial match, or fall through to normal generation for gaps.
+def _run_match_engine(requirements: dict, params: dict, detected_module: str, frs: list) -> tuple:
+    """Match Engine: reuse/adapt existing KB cases per FR. Returns (reuse_tcs, matches, kb_reuse_mode_map, kb_state); never raises."""
     reuse_tcs: list = []
     matches: dict = {}
     # Bound BEFORE the try: it used to be assigned only inside it, so any
@@ -3684,11 +3670,11 @@ def _generate_test_cases_impl(client, provider: str, model: str, requirements: d
     # "NameError: free variable 'kb_reuse_mode_map' referenced before
     # assignment", failing the whole job over an optional optimisation.
     kb_reuse_mode_map: dict = {}
-    frs: list = requirements.get("functional_requirements", [])
+    kb_state: dict = {}
     try:
         from .knowledge_base import KnowledgeBase
         _kb = KnowledgeBase()
-        _kb_state = _kb_state_fingerprint(_kb)
+        kb_state = _kb_state_fingerprint(_kb)
         process_name = requirements.get("process_name", "")
         matches = _kb.find_matches_for_requirements(
             frs, detected_module, process_name,
@@ -3705,7 +3691,7 @@ def _generate_test_cases_impl(client, provider: str, model: str, requirements: d
         # Only usage_count increments + reuse_tcs accumulation happen here,
         # globally, once — the actual reuse/adapt GUIDANCE TEXT sent to the
         # model is built per-chunk now (Phase 3, see _build_match_guidance_block
-        # calls in _process_fr_chunk below), scoped to each chunk's own FRs
+        # calls in _process_fr_chunk), scoped to each chunk's own FRs
         # instead of resending guidance for the whole document's matched FRs
         # into every chunk regardless of relevance.
         _n_reused = _n_modified = 0
@@ -3748,14 +3734,15 @@ def _generate_test_cases_impl(client, provider: str, model: str, requirements: d
             )
     except Exception as e:
         logger.debug(f"[TestGen] Match engine skipped: {e}")
+    return reuse_tcs, matches, kb_reuse_mode_map, kb_state
 
-    # ── Knowledge Service grounding (Phase 3 of the knowledge-layer plan) ──
+
+def _ground_kb_block(kb_block: str, detected_module: str, detected_release: str, requirements: dict) -> tuple:
+    """Supplement the KB few-shot block with Knowledge Service grounding. Returns (kb_block, grounded_or_None); never raises."""
     # Previously: the only external grounding here was the flat-file KB
     # few-shot store (weak, keyword-scored) — no semantic retrieval of real
     # ingested Oracle documentation at all. Supplement (not replace) the
     # existing kb_block with real, cited excerpts when available.
-    # _grounded initialized before the try so the stats block below can
-    # safely reference it even if the import/call fails.
     _grounded = None
     try:
         from .knowledge_service import get_context as _kg_get_context
@@ -3769,29 +3756,67 @@ def _generate_test_cases_impl(client, provider: str, model: str, requirements: d
             kb_block = kb_block + "\n\nGROUNDED CONTEXT (from ingested Oracle documentation):\n" + _grounded.to_prompt_context(max_chars=2000)
     except Exception as e:
         logger.debug(f"[TestGen] KnowledgeService grounding unavailable: {e}")
+    return kb_block, _grounded
+
+
+def _prepare_generation(ctx: _GenCtx, kb_examples, similar_tcs) -> tuple:
+    """Derive prompts, KB/KG context and match results onto ctx. Returns (reuse_tcs, grounded, kb_state, frs)."""
+    from datetime import date as _date
+
+    requirements, params, cfg = ctx.requirements, ctx.params, ctx.cfg
+    # `or`, not a dict default: an extraction that found no module/release
+    # leaves the key present-but-empty, and "" then flowed into the prompts
+    # ("MODULE:  |  RELEASE: ") instead of the user's own selection.
+    ctx.detected_module = requirements.get("module") or params.get("module") or "AUTO"
+    ctx.detected_release = requirements.get("release") or params.get("oracle_release") or "26B"
+    # Implementation-Aware Test Case Generation, Phase 1 — classify every FR's
+    # applicability BEFORE generation so the resulting test cases inherit a
+    # consistent, deterministic classification rather than each guessing its own.
+    ctx.applicability_map = _classify_applicability(requirements, ctx.detected_module)
+    ctx.system_prompt = build_system_prompt(ctx.detected_module, ctx.detected_release) + TEST_CASES_OUTPUT_SCHEMA_INSTRUCTIONS
+    ctx.module_prefix = (ctx.detected_module[:3] if ctx.detected_module and ctx.detected_module != "AUTO" else "TC").upper()
+    kb_block = _build_kb_context(kb_examples or [])
+    similar_block = _build_similar_tc_context(similar_tcs or [])
+    if similar_block:
+        kb_block = similar_block + ("\n" + kb_block if kb_block else "")
+    ctx.today = _date.today().strftime("%Y-%m-%d")
+
+    # ── Match Engine: check the KB/KG for existing test cases before asking AI ──
+    frs: list = requirements.get("functional_requirements", [])
+    reuse_tcs, ctx.matches, ctx.kb_reuse_mode_map, kb_state = _run_match_engine(
+        requirements, params, ctx.detected_module, frs)
+
+    # ── Knowledge Service grounding (Phase 3 of the knowledge-layer plan) ──
+    kb_block, grounded = _ground_kb_block(kb_block, ctx.detected_module, ctx.detected_release, requirements)
+    ctx.kb_block = kb_block
 
     context_block = cfg.context_block
     if cfg.test_data_catalog:
         from .project_config import build_catalog_prompt_block
         context_block = context_block + build_catalog_prompt_block(cfg.test_data_catalog)
-    test_type_mandate = cfg.test_type_mandate or None
+    ctx.context_block = context_block
+    ctx.test_type_mandate = cfg.test_type_mandate or None
     # Requirements per chunk, token/expected-output-aware (Phase 2) instead of
     # a flat FR count — see _pack_frs_by_budget. Providers with tight
     # per-minute token ceilings (Groq/Cerebras, ~12,000 TPM observed) get a
     # smaller expected-case budget per chunk so requests actually fit; every
     # chunk that overshoots gets a hard, non-retryable 413 (the retry loop
     # can't help; the request itself is the problem).
-    _max_expected_cases = (
-        _TIGHT_TPM_MAX_EXPECTED_CASES if provider.lower() in _TIGHT_TPM_PROVIDERS
+    ctx.max_expected_cases = (
+        _TIGHT_TPM_MAX_EXPECTED_CASES if ctx.provider.lower() in _TIGHT_TPM_PROVIDERS
         else _STANDARD_MAX_EXPECTED_CASES
     )
+    # Document-level variant_families (2026-07-30) — used for accurate,
+    # uncapped chunk-size budgeting even though individual later chunks
+    # have their own copy popped (see idx>0 in _process_fr_chunk) to avoid
+    # re-emitting the standalone VARIANT COVERAGE block more than once.
+    ctx.all_variant_families = requirements.get("variant_families", [])
+    return reuse_tcs, grounded, kb_state, frs
 
-    all_test_cases: list = []
-    all_scenarios: list = []
-    # Track which section names got test cases (for coverage check)
-    sections_covered: set = set()
 
-    # ── CHANGE 2: Custom requirement pre-pass ──────────────────────────────
+def _run_custom_prepass(ctx: _GenCtx) -> list:
+    """CHANGE 2: generate dedicated cases for client-specific custom paragraphs (empty when none)."""
+    cfg, requirements = ctx.cfg, ctx.requirements
     custom_tcs: list = []
     if cfg.custom_keywords and requirements.get("_raw_text"):
         raw_text = requirements["_raw_text"]
@@ -3799,630 +3824,637 @@ def _generate_test_cases_impl(client, provider: str, model: str, requirements: d
         if custom_paras:
             logger.info(f"[TestGen] Custom pre-pass: {len(custom_paras)} client-specific paragraphs found")
             custom_tcs = _generate_custom_tcs(
-                client, provider, model, system_prompt,
-                custom_paras, detected_module, detected_release,
-                module_prefix, context_block, cfg.client_name, today
+                ctx.client, ctx.provider, ctx.model, ctx.system_prompt,
+                custom_paras, ctx.detected_module, ctx.detected_release,
+                ctx.module_prefix, ctx.context_block, cfg.client_name, ctx.today
             )
             logger.info(f"[TestGen] Custom pre-pass generated {len(custom_tcs)} test cases")
+    return custom_tcs
 
-    # ── CHANGE 1: Section-based chunking vs FR-based ───────────────────────
-    doc_sections = requirements.get("_doc_sections", [])
-    # Tracks provider-call failures (exceptions) separately from the AI
-    # legitimately generating zero cases for a chunk — see the "no_cases"
-    # misclassification note near the stats dict below.
-    _chunks_attempted = 0
-    _chunks_failed = 0
-    # The actual FR objects (not just a count) behind every failed chunk —
-    # lets the caller retry exactly the missing work instead of re-running
-    # the whole document (and re-spending quota on FRs that already succeeded).
-    _failed_frs: list = []
 
-    if doc_sections:
-        # Section-based: one set of chunks per section
-        logger.info(f"[TestGen] Section-based mode: {len(doc_sections)} sections")
-
-        # CHANGE 6: Expand "Integration Points" into sub-sections
-        expanded_sections = []
-        for sec in doc_sections:
-            if "integration" in sec.get("section_name", "").lower() and cfg.integration_sub_sections:
-                for sub in cfg.integration_sub_sections:
-                    expanded_sections.append({
-                        "section_name": f"{sub['id']}: {sub['name']}",
-                        "content": f"{sub['description']}\n\n{sec.get('content', '')}",
-                        "l2_process": "Integration",
-                        "l3_process": sub["id"],
-                        "index": sec.get("index", 0),
-                    })
-            else:
-                expanded_sections.append(sec)
-
-        def _process_section(sec: dict, is_retry: bool = False) -> dict:
-            """Generate test cases for one document section. Returns a result
-            dict instead of mutating shared state directly — safe to call from
-            a worker thread. See _CHUNK_CONCURRENCY dispatch below; this same
-            function is also called directly (no thread pool) for
-            _TIGHT_TPM_PROVIDERS, so there is exactly one implementation of
-            this logic regardless of dispatch mode."""
-            _call_trace_mod.bind_trace(_llm_trace, _llm_trace_lock)
-            sec_name = sec.get("section_name", "")
-            sec_content = sec.get("content", "")
-            l2 = sec.get("l2_process", sec_name)
-            if _is_cancelled(cancel_check):
-                return {"ok": False, "cancelled": True, "tcs": [], "scenarios": [], "sec_name": sec_name,
-                        "failed_frs": []}
-            if len(sec_content) > _SECTION_CONTENT_WINDOW:
-                # Not silent any more: only this much of a section is sent to the
-                # model, so anything past it contributes no test cases.
-                _warn(f"Section '{sec_name}' is {len(sec_content):,} characters but only its first "
-                      f"{_SECTION_CONTENT_WINDOW:,} were used to generate test cases — later content in "
-                      f"that section is NOT covered.")
-
-            sec_reqs = {
-                "module": detected_module,
-                "oracle_release": detected_release,
-                "business_processes": [{"id": "BP-001", "name": sec_name}],
-                "functional_requirements": [
-                    {"id": "FR-001", "process_id": "BP-001",
-                     "description": sec_content[:_SECTION_CONTENT_WINDOW],
-                     "acceptance_criteria": ""}
-                ],
-            }
-
-            # tc_id_start only seeds the *suggested* TC-ID text inside the
-            # prompt — every case gets renumbered sequentially once the whole
-            # function completes (see the tc_id assignment loop below), so a
-            # static per-worker value is safe here instead of reading the
-            # (concurrently-mutated, if this runs in a pool) shared
-            # all_test_cases length.
-            tc_id_start = 1
-            user_prompt = _build_chunk_prompt(
-                detected_module, detected_release, sec_reqs,
-                tc_id_start, module_prefix, kb_block,
-                section_name=sec_name,
-                context_block=context_block,
-                test_type_mandate=test_type_mandate,
-            )
-
-            logger.info(f"[TestGen] {'Retry: ' if is_retry else ''}Section '{sec_name}'")
-            if progress_cb:
-                _sec_label = f"Retrying section '{sec_name}' (second pass)..." if is_retry else f"Generating test cases for section '{sec_name}'..."
-                progress_cb(_sec_label)
-
-            try:
-                raw = _call_with_provider_fallback(
-                    call_ai, client, provider, model, system_prompt, user_prompt,
-                    max_tokens=8192, allow_tight_tpm=not _section_concurrent_ok, call_purpose="chunk_generation",
-                )
-                result = _parse_json_with_recovery(raw, client, provider, model, system_prompt, max_tokens=8192, user_prompt=user_prompt, list_wrap_key="test_cases")
-            except Exception as e:
-                logger.warning(f"[TestGen] Section '{sec_name}' failed on all providers: {e}. Skipping.")
-                _record_chunk(unit="section", name=sec_name, provider=provider, ok=False,
-                               case_count=0, top_up=False, error=str(e)[:200])
-                return {"ok": False, "tcs": [], "scenarios": [], "sec_name": sec_name,
-                        "failed_frs": sec_reqs["functional_requirements"]}
-
-            tcs = _clean_generated_cases(result.get("test_cases"))
-            failed_frs: list = []
-            first_pass_count = len(tcs)
-            result_scenarios = result.get("test_scenarios") if isinstance(result.get("test_scenarios"), list) else []
-
-            # Top-up if fewer than mandate count
-            mandate_count = len(test_type_mandate) if test_type_mandate else 5
-            if len(tcs) < mandate_count:
-                logger.info(f"[TestGen] Section '{sec_name}' got {len(tcs)}/{mandate_count} — top-up")
-                added, _added_sc, topup_failed = _topup_chunk(
-                    client, provider, model,
-                    chunk_requirements=sec_reqs, frs=sec_reqs["functional_requirements"], tcs=tcs,
-                    expected=mandate_count, got=len(tcs),
-                    detected_module=detected_module, detected_release=detected_release,
-                    module_prefix=module_prefix, kb_block=kb_block, section_name=sec_name,
-                    context_block=context_block, test_type_mandate=test_type_mandate,
-                    fr_matches=None, variant_families=None, tc_id_start=tc_id_start,
-                    system_prompt=system_prompt, allow_tight_tpm=not _section_concurrent_ok,
-                    cancel_check=cancel_check,
-                )
-                tcs = tcs + added
-                result_scenarios = result_scenarios + _added_sc
-                # Partial failure: the section produced SOME cases but the top-up
-                # for the shortfall died. Without this, these FRs were invisible
-                # to the retry-failed endpoint (the outer except never fired), so
-                # under-covered sections could never be retried. Not counted as a
-                # hard failure — the chunk didn't wholly fail.
-                if topup_failed and len(tcs) < mandate_count:
-                    failed_frs.extend(topup_failed)
-
-            if not tcs:
-                _record_chunk(unit="section", name=sec_name, provider=provider, ok=False,
-                               case_count=0, top_up=False, error="no usable test cases in response")
-                return {"ok": False, "tcs": [], "scenarios": [], "sec_name": sec_name,
-                        "failed_frs": sec_reqs["functional_requirements"]}
-
-            _record_chunk(unit="section", name=sec_name, provider=provider, ok=True,
-                           case_count=len(tcs), top_up=first_pass_count < mandate_count,
-                           failed_fr_count=len(failed_frs))
-
-            for tc in tcs:
-                tc.setdefault("created_date", today)
-                tc.setdefault("actual_result", "")
-                tc.setdefault("status", "Not Executed")
-                tc["pillar"] = tc.get("pillar") or _derive_pillar(tc)
-                tc.setdefault("module", detected_module)
-                tc.setdefault("sub_module", "")
-                tc.setdefault("summary", tc.get("tc_name", ""))
-                tc["l2_process"] = l2
-                tc.setdefault("client_specific", "NO")
-                tc.setdefault("tpl_applicable", "YES" if cfg.has_3pl else "NO")
-                tc.setdefault("coverage_status", "OK")
-                _apply_applicability_tags(tc, applicability_map, detected_module, kb_reuse_mode_map)
-
-            return {"ok": True, "tcs": tcs, "scenarios": result_scenarios,
-                    "sec_name": sec_name, "failed_frs": failed_frs}
-
-        # Empty-content sections were `continue`d (never attempted) in the
-        # original loop — filter them out before dispatch so they're excluded
-        # from _chunks_attempted exactly as before.
-        _section_work_items = [sec for sec in expanded_sections if sec.get("content", "").strip()]
-        _section_concurrent_ok = provider.lower() not in _TIGHT_TPM_PROVIDERS
-
-        def _failed_section_result(sec: dict) -> dict:
-            """What a section that crashed (not just failed a provider call)
-            contributes: a failed unit that still names the FR to retry, instead
-            of an empty failed_frs the retry-failed route could never act on."""
-            return {
-                "ok": False, "tcs": [], "scenarios": [],
-                "sec_name": sec.get("section_name", ""),
-                "failed_frs": [{"id": "FR-001", "process_id": "BP-001",
-                                "description": (sec.get("content", "") or "")[:_SECTION_CONTENT_WINDOW],
-                                "acceptance_criteria": ""}],
-            }
-
-        if _section_concurrent_ok and len(_section_work_items) > 1:
-            _max_workers = min(len(_section_work_items), _effective_chunk_concurrency())
-            with ThreadPoolExecutor(max_workers=_max_workers) as pool:
-                _futures = {pool.submit(_process_section, item): idx
-                            for idx, item in enumerate(_section_work_items)}
-                section_results = [None] * len(_section_work_items)
-                _sec_completed = 0
-                for fut in as_completed(_futures):
-                    idx = _futures[fut]
-                    try:
-                        section_results[idx] = fut.result()
-                    except Exception as e:
-                        # Belt-and-suspenders: _process_section already catches its
-                        # own exceptions and returns ok=False, but mirror
-                        # debate_engine.py's per-future isolation in case of a
-                        # truly unexpected error (e.g. a bug in the worker itself)
-                        # so one bad future never kills the rest of the batch.
-                        logger.warning(f"[TestGen] Section worker raised unexpectedly: {e}")
-                        section_results[idx] = _failed_section_result(_section_work_items[idx])
-                    # See the identical completion-based progress note on the
-                    # FR-chunk dispatch loop below — tracks real finished
-                    # work, not dispatch order.
-                    _sec_completed += 1
-                    if progress_cb:
-                        progress_cb(f"Completed section {_sec_completed}/{len(_section_work_items)}...",
-                                    frac=_sec_completed / len(_section_work_items))
+def _expand_sections(doc_sections: list, cfg) -> list:
+    """CHANGE 6: expand 'Integration Points' sections into the configured sub-sections."""
+    expanded_sections = []
+    for sec in doc_sections:
+        if "integration" in sec.get("section_name", "").lower() and cfg.integration_sub_sections:
+            for sub in cfg.integration_sub_sections:
+                expanded_sections.append({
+                    "section_name": f"{sub['id']}: {sub['name']}",
+                    "content": f"{sub['description']}\n\n{sec.get('content', '')}",
+                    "l2_process": "Integration",
+                    "l3_process": sub["id"],
+                    "index": sec.get("index", 0),
+                })
         else:
-            # Sequential fallback — used for Groq/Cerebras (TPM-capped) and for
-            # jobs with 0-1 sections where a thread pool has nothing to gain.
-            # Calls the exact same worker function as the concurrent path.
-            section_results = []
-            for idx, item in enumerate(_section_work_items):
-                # Same per-unit isolation as the pooled path above: one section
-                # raising used to abort the whole run and discard every section
-                # already generated (this branch is the one Groq/Cerebras and
-                # single-section jobs always take).
-                try:
-                    section_results.append(_process_section(item))
-                except Exception as e:
-                    logger.warning(f"[TestGen] Section worker raised unexpectedly: {e}")
-                    section_results.append(_failed_section_result(item))
-                if progress_cb:
-                    progress_cb(f"Completed section {idx + 1}/{len(_section_work_items)}...",
-                                frac=(idx + 1) / len(_section_work_items))
+            expanded_sections.append(sec)
+    return expanded_sections
 
-        # Same in-job second pass as the FR-chunk path below — see the rationale
-        # there. A section lost to a transient throttle costs its whole share of
-        # the suite otherwise.
-        if _is_cancelled(cancel_check):
-            raise GenerationCancelled()
-        _retry_secs = [i for i, r in enumerate(section_results) if r and not r.get("ok")]
-        if _retry_secs and len(_retry_secs) < len(_section_work_items):
-            logger.info(f"[TestGen] Second pass: re-attempting {len(_retry_secs)} failed section(s) "
-                        f"after a {_FAILED_CHUNK_COOLOFF_SECONDS}s cool-off")
-            if progress_cb:
-                progress_cb(f"Re-attempting {len(_retry_secs)} failed section(s)...")
-            time.sleep(_FAILED_CHUNK_COOLOFF_SECONDS)
-            for i in _retry_secs:
-                try:
-                    _second = _process_section(_section_work_items[i], is_retry=True)
-                except Exception as e:
-                    logger.warning(f"[TestGen] Second-pass section raised: {e}")
-                    continue
-                if _second.get("ok"):
-                    logger.info(f"[TestGen] Second pass recovered section "
-                                f"'{_second.get('sec_name', '')}' ({len(_second.get('tcs', []))} case(s))")
-                    section_results[i] = _second
 
-        for outcome in section_results:
-            _chunks_attempted += 1
-            if not outcome["ok"]:
-                _chunks_failed += 1
-            _failed_frs.extend(outcome["failed_frs"])
-            _merge_chunk_scenarios(outcome, all_scenarios, all_test_cases)
-            if outcome["tcs"]:
-                sections_covered.add(outcome["sec_name"])
-
+def _apply_generated_case_defaults(tc: dict, ctx: _GenCtx, l2_process: str, force_l2: bool) -> None:
+    """Fill the standard default fields on a freshly generated case (shared by the section and debate paths)."""
+    tc.setdefault("created_date", ctx.today)
+    tc.setdefault("actual_result", "")
+    tc.setdefault("status", "Not Executed")
+    tc["pillar"] = tc.get("pillar") or _derive_pillar(tc)
+    tc.setdefault("module", ctx.detected_module)
+    tc.setdefault("sub_module", "")
+    tc.setdefault("summary", tc.get("tc_name", ""))
+    if force_l2:
+        tc["l2_process"] = l2_process
     else:
-        # ── FR-based chunking (original behaviour) ─────────────────────────
-        all_frs = requirements.get("functional_requirements", [])
-        all_bps = requirements.get("business_processes", [])
+        tc.setdefault("l2_process", l2_process)
+    tc.setdefault("client_specific", "NO")
+    tc.setdefault("tpl_applicable", "YES" if ctx.cfg.has_3pl else "NO")
+    tc.setdefault("coverage_status", "OK")
 
-        # Document-level variant_families (2026-07-30) — used for accurate,
-        # uncapped chunk-size budgeting even though individual later chunks
-        # have their own copy popped (see idx>0 below) to avoid re-emitting
-        # the standalone VARIANT COVERAGE block more than once.
-        _all_variant_families = requirements.get("variant_families", [])
 
-        chunks = []
-        if all_bps:
-            for bp in all_bps:
-                bp_frs = [fr for fr in all_frs if fr.get("process_id") == bp.get("id")]
-                if not bp_frs:
-                    continue
-                for fr_group in _pack_frs_by_budget(bp_frs, matches, test_type_mandate, _max_expected_cases, _all_variant_families):
-                    chunks.append({
-                        "business_processes": [bp],
-                        "functional_requirements": fr_group,
-                        "section_name": bp.get("name", ""),
-                    })
-        bp_ids = {bp.get("id") for bp in all_bps}
-        orphan_frs = [fr for fr in all_frs if fr.get("process_id") not in bp_ids]
-        for fr_group in _pack_frs_by_budget(orphan_frs, matches, test_type_mandate, _max_expected_cases, _all_variant_families):
-            chunks.append({"business_processes": [], "functional_requirements": fr_group, "section_name": ""})
-        if not chunks:
-            fallback_group = _pack_frs_by_budget(all_frs, matches, test_type_mandate, _max_expected_cases, _all_variant_families)
-            chunks = [{"business_processes": all_bps, "functional_requirements": fallback_group[0] if fallback_group else [], "section_name": ""}]
+def _topup_short_section(ctx: _GenCtx, sec_name: str, sec_reqs: dict, tcs: list, scenarios: list,
+                         mandate_count: int, tc_id_start: int) -> tuple:
+    """Top up a section that produced fewer cases than the mandate. Returns (tcs, scenarios, failed_frs)."""
+    failed_frs: list = []
+    logger.info(f"[TestGen] Section '{sec_name}' got {len(tcs)}/{mandate_count} — top-up")
+    added, _added_sc, topup_failed = _topup_chunk(
+        ctx.client, ctx.provider, ctx.model,
+        chunk_requirements=sec_reqs, frs=sec_reqs["functional_requirements"], tcs=tcs,
+        expected=mandate_count, got=len(tcs),
+        detected_module=ctx.detected_module, detected_release=ctx.detected_release,
+        module_prefix=ctx.module_prefix, kb_block=ctx.kb_block, section_name=sec_name,
+        context_block=ctx.context_block, test_type_mandate=ctx.test_type_mandate,
+        fr_matches=None, variant_families=None, tc_id_start=tc_id_start,
+        system_prompt=ctx.system_prompt, allow_tight_tpm=not ctx.concurrent_ok,
+        cancel_check=ctx.cancel_check,
+    )
+    tcs = tcs + added
+    scenarios = scenarios + _added_sc
+    # Partial failure: the section produced SOME cases but the top-up
+    # for the shortfall died. Without this, these FRs were invisible
+    # to the retry-failed endpoint (the outer except never fired), so
+    # under-covered sections could never be retried. Not counted as a
+    # hard failure — the chunk didn't wholly fail.
+    if topup_failed and len(tcs) < mandate_count:
+        failed_frs.extend(topup_failed)
+    return tcs, scenarios, failed_frs
 
-        logger.info(f"[TestGen] FR-based multi-pass: {len(chunks)} chunk(s) for {len(all_frs)} FRs")
 
-        def _process_fr_chunk(idx: int, chunk: dict, is_retry: bool = False) -> dict:
-            """Generate test cases for one FR chunk. Returns a result dict
-            instead of mutating shared state directly — same rationale and
-            dispatch pattern as _process_section above.
+def _process_section(ctx: _GenCtx, sec: dict, is_retry: bool = False) -> dict:
+    """Generate test cases for one document section; returns a result dict (safe to call from a worker thread)."""
+    from . import call_trace as _call_trace_mod
+    _call_trace_mod.bind_trace(ctx.llm_trace, ctx.llm_trace_lock)
+    sec_name = sec.get("section_name", "")
+    sec_content = sec.get("content", "")
+    l2 = sec.get("l2_process", sec_name)
+    if _is_cancelled(ctx.cancel_check):
+        return {"ok": False, "cancelled": True, "tcs": [], "scenarios": [], "sec_name": sec_name,
+                "failed_frs": []}
+    if len(sec_content) > _SECTION_CONTENT_WINDOW:
+        # Not silent any more: only this much of a section is sent to the
+        # model, so anything past it contributes no test cases.
+        ctx.warn(f"Section '{sec_name}' is {len(sec_content):,} characters but only its first "
+                 f"{_SECTION_CONTENT_WINDOW:,} were used to generate test cases — later content in "
+                 f"that section is NOT covered.")
 
-            Thin wrapper: builds the per-chunk merged requirements dict (still
-            needs the parent `requirements`/`chunks` closure, since only this
-            function knows how to build a chunk from the batch's own chunking
-            pass), then delegates the actual generation to the standalone
-            generate_test_cases_for_chunk() — a pure relocation of what used
-            to be this function's body, extracted so the conversational
-            test-gen chat can call the same logic for a single scoped FR
-            without going through the full batch pipeline. Debate mode stays
-            here rather than in the extracted function (see that function's
-            docstring) — it's the one path not shared with the chat feature.
-            """
-            _call_trace_mod.bind_trace(_llm_trace, _llm_trace_lock)
-            if _is_cancelled(cancel_check):
-                return {"ok": False, "cancelled": True, "tcs": [], "scenarios": [], "failed_frs": []}
-            # Cosmetic-only suggested TC-ID seed for the prompt text (see the
-            # identical note in _process_section) — index-spaced so numbers
-            # don't visually collide across chunks in the prompt, but nothing
-            # downstream depends on this being accurate; real IDs are assigned
-            # sequentially after the whole function completes.
-            tc_id_start = 1 + idx * 100
-            sec_name = chunk.get("section_name", "")
-            chunk_reqs = {
-                **{k: v for k, v in requirements.items() if k not in ("functional_requirements", "business_processes", "_raw_text", "_doc_sections")},
-                "business_processes": chunk["business_processes"],
-                "functional_requirements": chunk["functional_requirements"],
-            }
-            if idx > 0:
-                # Integration cases, the document's own explicit test
-                # scenarios, and named variant families are mandated once
-                # (first chunk) — repeating them in every chunk would
-                # generate duplicates. Index-based, not output-based, so this
-                # stays correct regardless of dispatch order under concurrency.
-                chunk_reqs.pop("integrations", None)
-                chunk_reqs.pop("explicit_test_scenarios", None)
-                chunk_reqs.pop("variant_families", None)
+    sec_reqs = {
+        "module": ctx.detected_module,
+        "oracle_release": ctx.detected_release,
+        "business_processes": [{"id": "BP-001", "name": sec_name}],
+        "functional_requirements": [
+            {"id": "FR-001", "process_id": "BP-001",
+             "description": sec_content[:_SECTION_CONTENT_WINDOW],
+             "acceptance_criteria": ""}
+        ],
+    }
 
-            # Phase 3 (API Token Usage audit) — scope the KB reuse/adapt
-            # guidance to THIS chunk's own FRs instead of the job-global
-            # kb_block carrying guidance for the whole document's matched
-            # FRs into every chunk regardless of relevance.
-            chunk_kb_block = kb_block + _build_match_guidance_block(chunk["functional_requirements"], matches)
+    # tc_id_start only seeds the *suggested* TC-ID text inside the
+    # prompt — every case gets renumbered sequentially once the whole
+    # run completes, so a static per-worker value is safe here.
+    tc_id_start = 1
+    user_prompt = _build_chunk_prompt(
+        ctx.detected_module, ctx.detected_release, sec_reqs,
+        tc_id_start, ctx.module_prefix, ctx.kb_block,
+        section_name=sec_name,
+        context_block=ctx.context_block,
+        test_type_mandate=ctx.test_type_mandate,
+    )
 
-            # 2026-08-02: distinct wording for the second-pass retry — it reuses
-            # this same function at the chunk's original index, and an
-            # unmarked "Generating chunk 1/9" line reads exactly like the job
-            # restarted from scratch instead of retrying just this one
-            # previously-failed chunk (real user confusion, live run).
-            _label = f"Retrying chunk {idx+1}/{len(chunks)} (second pass)" if is_retry else f"Generating chunk {idx+1}/{len(chunks)}"
-            logger.info(f"[TestGen] {'Retry: ' if is_retry else ''}Chunk {idx+1}/{len(chunks)}: {len(chunk['functional_requirements'])} FRs")
-            if progress_cb:
-                progress_cb(f"{_label} ({len(chunk['functional_requirements'])} requirements)...")
+    logger.info(f"[TestGen] {'Retry: ' if is_retry else ''}Section '{sec_name}'")
+    if ctx.progress_cb:
+        _sec_label = f"Retrying section '{sec_name}' (second pass)..." if is_retry else f"Generating test cases for section '{sec_name}'..."
+        ctx.progress_cb(_sec_label)
 
-            # Debate-aware call: when ENABLE_DEBATE_MODE=true, runs parallel
-            # generation + cross-critique + synthesis across providers. This
-            # branch stays fully inline (not delegated to
-            # generate_test_cases_for_chunk, which only ever uses the plain
-            # call_ai + _call_with_provider_fallback path) since debate mode
-            # is its own internal ThreadPoolExecutor fan-out
-            # (core/debate_engine.py) that nests with this function's own
-            # dispatch — see _effective_chunk_concurrency's debate-mode note.
-            #
-            # Phase 4 (API Token Usage audit) — debate is a confirmed 5x
-            # per-call multiplier (2 generate + 2 critique + 1 synthesize for
-            # a 2-role debate). Gated by default (DEBATE_COST_AWARE_GATING,
-            # default true) to only the chunks that actually carry ambiguity
-            # worth a second opinion — see _chunk_is_high_risk — instead of
-            # paying 5x for every chunk including straightforward CRUD/
-            # configuration FRs. Set DEBATE_COST_AWARE_GATING=false to restore
-            # exhaustive debate-on-every-chunk behavior.
-            _debate_wanted = _DEBATE_AVAILABLE and os.environ.get("ENABLE_DEBATE_MODE", "false").lower() in ("1", "true", "yes")
-            if _debate_wanted and os.environ.get("DEBATE_COST_AWARE_GATING", "true").lower() in ("1", "true", "yes"):
-                _debate_wanted = _chunk_is_high_risk(chunk["functional_requirements"], applicability_map, chunk_reqs.get("integrations", []))
-                if _debate_wanted:
-                    logger.info(f"[TestGen] Chunk {idx+1}: high-risk/ambiguous — using debate")
-            if _debate_wanted:
-                user_prompt = _build_chunk_prompt(
-                    detected_module, detected_release, chunk_reqs,
-                    tc_id_start, module_prefix, chunk_kb_block,
-                    section_name=sec_name, context_block=context_block,
-                    test_type_mandate=test_type_mandate,
-                    fr_matches=matches,
-                    all_variant_families=_all_variant_families,
-                )
-                # Same additive navigation-resolver enrichment as the non-debate
-                # path (generate_test_cases_for_chunk) — debate mode bypasses
-                # that function so it needs its own call here.
-                _debate_nav_resolution = None
-                _debate_system_prompt = system_prompt
-                if _nav_resolver_enabled(module=detected_module):
-                    _debate_nav_resolution = _resolve_chunk_navigation(detected_module, chunk_reqs, detected_release)
-                    if _debate_nav_resolution:
-                        _debate_system_prompt = system_prompt + _build_nav_context_block(_debate_nav_resolution)
-                # Computed before the call so max_tokens scales with it —
-                # see _dynamic_chunk_max_tokens.
-                expected = _expected_case_count(chunk["functional_requirements"], matches, test_type_mandate, _all_variant_families)
-                _chunk_max_tokens = _dynamic_chunk_max_tokens(expected)
-                chunk_result = None
+    try:
+        raw = _call_with_provider_fallback(
+            call_ai, ctx.client, ctx.provider, ctx.model, ctx.system_prompt, user_prompt,
+            max_tokens=8192, allow_tight_tpm=not ctx.concurrent_ok, call_purpose="chunk_generation",
+        )
+        result = _parse_json_with_recovery(raw, ctx.client, ctx.provider, ctx.model, ctx.system_prompt, max_tokens=8192, user_prompt=user_prompt, list_wrap_key="test_cases")
+    except Exception as e:
+        logger.warning(f"[TestGen] Section '{sec_name}' failed on all providers: {e}. Skipping.")
+        ctx.record_chunk(unit="section", name=sec_name, provider=ctx.provider, ok=False,
+                         case_count=0, top_up=False, error=str(e)[:200])
+        return {"ok": False, "tcs": [], "scenarios": [], "sec_name": sec_name,
+                "failed_frs": sec_reqs["functional_requirements"]}
+
+    tcs = _clean_generated_cases(result.get("test_cases"))
+    failed_frs: list = []
+    first_pass_count = len(tcs)
+    result_scenarios = result.get("test_scenarios") if isinstance(result.get("test_scenarios"), list) else []
+
+    # Top-up if fewer than mandate count
+    mandate_count = len(ctx.test_type_mandate) if ctx.test_type_mandate else 5
+    if len(tcs) < mandate_count:
+        tcs, result_scenarios, failed_frs = _topup_short_section(
+            ctx, sec_name, sec_reqs, tcs, result_scenarios, mandate_count, tc_id_start)
+
+    if not tcs:
+        ctx.record_chunk(unit="section", name=sec_name, provider=ctx.provider, ok=False,
+                         case_count=0, top_up=False, error="no usable test cases in response")
+        return {"ok": False, "tcs": [], "scenarios": [], "sec_name": sec_name,
+                "failed_frs": sec_reqs["functional_requirements"]}
+
+    ctx.record_chunk(unit="section", name=sec_name, provider=ctx.provider, ok=True,
+                     case_count=len(tcs), top_up=first_pass_count < mandate_count,
+                     failed_fr_count=len(failed_frs))
+
+    for tc in tcs:
+        _apply_generated_case_defaults(tc, ctx, l2, force_l2=True)
+        _apply_applicability_tags(tc, ctx.applicability_map, ctx.detected_module, ctx.kb_reuse_mode_map)
+
+    return {"ok": True, "tcs": tcs, "scenarios": result_scenarios,
+            "sec_name": sec_name, "failed_frs": failed_frs}
+
+
+def _failed_section_result(sec: dict) -> dict:
+    """What a section that crashed (not just failed a provider call) contributes: a failed unit that still names the FR to retry."""
+    return {
+        "ok": False, "tcs": [], "scenarios": [],
+        "sec_name": sec.get("section_name", ""),
+        "failed_frs": [{"id": "FR-001", "process_id": "BP-001",
+                        "description": (sec.get("content", "") or "")[:_SECTION_CONTENT_WINDOW],
+                        "acceptance_criteria": ""}],
+    }
+
+
+def _dispatch_sections(ctx: _GenCtx, work_items: list) -> list:
+    """Run _process_section over every work item (pooled, or sequential for TPM-capped providers), isolating per-unit crashes."""
+    if ctx.concurrent_ok and len(work_items) > 1:
+        _max_workers = min(len(work_items), _effective_chunk_concurrency())
+        with ThreadPoolExecutor(max_workers=_max_workers) as pool:
+            _futures = {pool.submit(_process_section, ctx, item): idx
+                        for idx, item in enumerate(work_items)}
+            section_results: list = [None] * len(work_items)
+            _sec_completed = 0
+            for fut in as_completed(_futures):
+                idx = _futures[fut]
                 try:
-                    _chunk_call_ai = _get_debate_caller(call_ai, provider, model, "test_generation", max_tokens=_chunk_max_tokens)
-                    raw = _call_with_retry(lambda: _chunk_call_ai(client, provider, model, _debate_system_prompt, user_prompt, max_tokens=_chunk_max_tokens, call_purpose="chunk_generation"))
-                    chunk_result = _parse_json_with_recovery(raw, client, provider, model, _debate_system_prompt, max_tokens=_chunk_max_tokens, user_prompt=user_prompt, list_wrap_key="test_cases")
+                    section_results[idx] = fut.result()
                 except Exception as e:
-                    # Debate is an optional quality boost (5 provider calls per
-                    # chunk against the server's env keys). Its failure used to
-                    # cost the whole chunk; now the chunk falls through to the
-                    # normal single-model path below, which has the provider
-                    # fallback chain.
-                    logger.warning(f"[TestGen] Chunk {idx+1}: debate call failed ({e}) — falling back to a single-model call")
-                    _record_chunk(unit="fr_chunk", name=f"chunk_{idx+1}", provider=provider, ok=False,
-                                   case_count=0, top_up=False, debate=True, debate_fallback=True,
-                                   error=str(e)[:200])
-                    chunk_result = None
+                    # Belt-and-suspenders: _process_section already catches its
+                    # own exceptions and returns ok=False, but mirror
+                    # debate_engine.py's per-future isolation in case of a
+                    # truly unexpected error (e.g. a bug in the worker itself)
+                    # so one bad future never kills the rest of the batch.
+                    logger.warning(f"[TestGen] Section worker raised unexpectedly: {e}")
+                    section_results[idx] = _failed_section_result(work_items[idx])
+                # See the identical completion-based progress note on the
+                # FR-chunk dispatch loop — tracks real finished work, not
+                # dispatch order.
+                _sec_completed += 1
+                if ctx.progress_cb:
+                    ctx.progress_cb(f"Completed section {_sec_completed}/{len(work_items)}...",
+                                    frac=_sec_completed / len(work_items))
+        return section_results
+    # Sequential fallback — used for Groq/Cerebras (TPM-capped) and for
+    # jobs with 0-1 sections where a thread pool has nothing to gain.
+    # Calls the exact same worker function as the concurrent path.
+    section_results = []
+    for idx, item in enumerate(work_items):
+        # Same per-unit isolation as the pooled path above: one section
+        # raising used to abort the whole run and discard every section
+        # already generated.
+        try:
+            section_results.append(_process_section(ctx, item))
+        except Exception as e:
+            logger.warning(f"[TestGen] Section worker raised unexpectedly: {e}")
+            section_results.append(_failed_section_result(item))
+        if ctx.progress_cb:
+            ctx.progress_cb(f"Completed section {idx + 1}/{len(work_items)}...",
+                            frac=(idx + 1) / len(work_items))
+    return section_results
 
-                if chunk_result is not None:
-                    chunk_result["test_cases"] = _clean_generated_cases(chunk_result.get("test_cases"))
-                    if not isinstance(chunk_result.get("test_scenarios"), list):
-                        chunk_result["test_scenarios"] = []
-                    got = len(chunk_result["test_cases"])
-                    failed_frs: list = []
-                    if got < expected:
-                        logger.info(f"[TestGen] Chunk {idx+1} got {got}/{expected} — top-up")
-                        added, added_sc, failed_frs = _topup_chunk(
-                            client, provider, model,
-                            chunk_requirements=chunk_reqs, frs=chunk["functional_requirements"],
-                            tcs=chunk_result["test_cases"], expected=expected, got=got,
-                            detected_module=detected_module, detected_release=detected_release,
-                            module_prefix=module_prefix, kb_block=chunk_kb_block, section_name=sec_name,
-                            context_block=context_block, test_type_mandate=test_type_mandate,
-                            fr_matches=matches, variant_families=_all_variant_families,
-                            tc_id_start=tc_id_start, system_prompt=_debate_system_prompt,
-                            allow_tight_tpm=not _fr_concurrent_ok, cancel_check=cancel_check,
-                        )
-                        chunk_result["test_cases"] += added
-                        chunk_result["test_scenarios"] += added_sc
 
-                    if chunk_result["test_cases"]:
-                        _debate_source_text = json.dumps(chunk_reqs, default=str)
-                        for tc in chunk_result.get("test_cases", []):
-                            tc.setdefault("created_date", today)
-                            tc.setdefault("actual_result", "")
-                            tc.setdefault("status", "Not Executed")
-                            tc["pillar"] = tc.get("pillar") or _derive_pillar(tc)
-                            tc.setdefault("module", detected_module)
-                            tc.setdefault("sub_module", "")
-                            tc.setdefault("summary", tc.get("tc_name", ""))
-                            tc.setdefault("l2_process", sec_name or detected_module)
-                            tc.setdefault("client_specific", "NO")
-                            tc.setdefault("tpl_applicable", "YES" if cfg.has_3pl else "NO")
-                            tc.setdefault("coverage_status", "OK")
-                            _apply_applicability_tags(tc, applicability_map, detected_module, kb_reuse_mode_map,
-                                                      kb_match_map=matches, source_text=_debate_source_text)
-                            if _debate_nav_resolution is not None:
-                                _tag_navigation_fields(tc, _debate_nav_resolution)
+def _retry_failed_sections(ctx: _GenCtx, work_items: list, section_results: list) -> None:
+    """In-job second pass over wholly failed sections (after a cool-off); replaces recovered results in place."""
+    # Same in-job second pass as the FR-chunk path — see the rationale
+    # there. A section lost to a transient throttle costs its whole share of
+    # the suite otherwise.
+    if _is_cancelled(ctx.cancel_check):
+        raise GenerationCancelled()
+    _retry_secs = [i for i, r in enumerate(section_results) if r and not r.get("ok")]
+    if _retry_secs and len(_retry_secs) < len(work_items):
+        logger.info(f"[TestGen] Second pass: re-attempting {len(_retry_secs)} failed section(s) "
+                    f"after a {_FAILED_CHUNK_COOLOFF_SECONDS}s cool-off")
+        if ctx.progress_cb:
+            ctx.progress_cb(f"Re-attempting {len(_retry_secs)} failed section(s)...")
+        time.sleep(_FAILED_CHUNK_COOLOFF_SECONDS)
+        for i in _retry_secs:
+            try:
+                _second = _process_section(ctx, work_items[i], is_retry=True)
+            except Exception as e:
+                logger.warning(f"[TestGen] Second-pass section raised: {e}")
+                continue
+            if _second.get("ok"):
+                logger.info(f"[TestGen] Second pass recovered section "
+                            f"'{_second.get('sec_name', '')}' ({len(_second.get('tcs', []))} case(s))")
+                section_results[i] = _second
 
-                        _record_chunk(unit="fr_chunk", name=f"chunk_{idx+1}", provider=provider, ok=True,
-                                       case_count=len(chunk_result.get("test_cases", [])),
-                                       top_up=got < expected, debate=True, failed_fr_count=len(failed_frs))
-                        return {"ok": True, "tcs": chunk_result.get("test_cases", []),
-                                "scenarios": chunk_result.get("test_scenarios", []), "failed_frs": failed_frs}
-                    logger.warning(f"[TestGen] Chunk {idx+1}: debate produced no usable cases — falling back to a single-model call")
 
-            _chunk_res = generate_test_cases_for_chunk(
-                client, provider, model, chunk_reqs,
-                detected_module=detected_module, detected_release=detected_release,
-                system_prompt=system_prompt, module_prefix=module_prefix, kb_block=chunk_kb_block,
-                tc_id_start=tc_id_start, section_name=sec_name, context_block=context_block,
-                test_type_mandate=test_type_mandate, fr_matches=matches, cfg=cfg,
-                allow_tight_tpm=not _fr_concurrent_ok, today=today,
-                applicability_map=applicability_map, kb_reuse_mode_map=kb_reuse_mode_map,
-                all_variant_families=_all_variant_families, cancel_check=cancel_check,
-            )
-            _record_chunk(unit="fr_chunk", name=f"chunk_{idx+1}", provider=provider,
-                           ok=_chunk_res.get("ok", False), case_count=len(_chunk_res.get("tcs", [])),
-                           debate=False, failed_fr_count=len(_chunk_res.get("failed_frs", [])))
-            return _chunk_res
+def _accumulate_outcomes(outcomes: list, all_scenarios: list, all_test_cases: list, failed_frs: list,
+                         sections_covered: Optional[set] = None) -> tuple:
+    """Fold unit outcomes into the running lists. Returns (units_attempted, units_failed)."""
+    attempted = failed = 0
+    for outcome in outcomes:
+        attempted += 1
+        if not outcome["ok"]:
+            failed += 1
+        failed_frs.extend(outcome["failed_frs"])
+        _merge_chunk_scenarios(outcome, all_scenarios, all_test_cases)
+        if sections_covered is not None and outcome["tcs"]:
+            sections_covered.add(outcome["sec_name"])
+    return attempted, failed
 
-        _fr_concurrent_ok = provider.lower() not in _TIGHT_TPM_PROVIDERS
-        if _fr_concurrent_ok and len(chunks) > 1:
-            _max_workers = min(len(chunks), _effective_chunk_concurrency())
-            with ThreadPoolExecutor(max_workers=_max_workers) as pool:
-                _futures = {pool.submit(_process_fr_chunk, idx, chunk): idx
-                            for idx, chunk in enumerate(chunks)}
-                chunk_results = [None] * len(chunks)
-                _completed = 0
-                for fut in as_completed(_futures):
-                    idx = _futures[fut]
-                    try:
-                        chunk_results[idx] = fut.result()
-                    except GenerationCancelled:
-                        chunk_results[idx] = {"ok": False, "cancelled": True, "tcs": [], "scenarios": [],
-                                              "failed_frs": []}
-                    except Exception as e:
-                        logger.warning(f"[TestGen] FR chunk worker raised unexpectedly: {e}")
-                        # Record the chunk's own FRs: an empty failed_frs made
-                        # a crashed chunk invisible to the retry-failed route.
-                        chunk_results[idx] = {"ok": False, "tcs": [], "scenarios": [],
-                                              "failed_frs": list(chunks[idx]["functional_requirements"])}
-                    # Perf finding (2026-07-13): the "starting chunk N" call
-                    # inside _process_fr_chunk fires at dispatch time, not
-                    # completion — under bounded concurrency the first
-                    # _max_workers chunks all "start" almost simultaneously,
-                    # so a caller watching only that message sees the count
-                    # jump ahead of real completion. This is the actual
-                    # completion count instead — it's what app.py maps into
-                    # the job's numeric progress bar, so the bar tracks real
-                    # finished work, not just dispatched work.
-                    _completed += 1
-                    if progress_cb:
-                        progress_cb(f"Completed chunk {_completed}/{len(chunks)}...", frac=_completed / len(chunks))
-        else:
-            # Sequential fallback — Groq/Cerebras (TPM-capped) and single-chunk
-            # jobs. Calls the exact same worker function as the concurrent path.
-            chunk_results = []
-            for idx, chunk in enumerate(chunks):
-                # Same per-chunk isolation as the pooled path: this branch (the
-                # one Groq/Cerebras and single-chunk jobs always take) let any
-                # exception from one chunk abort generate_test_cases and throw
-                # away every chunk already generated.
+
+def _run_section_mode(ctx: _GenCtx, doc_sections: list, all_scenarios: list, all_test_cases: list,
+                      failed_frs: list, sections_covered: set) -> tuple:
+    """CHANGE 1: section-based generation. Returns (units_attempted, units_failed)."""
+    logger.info(f"[TestGen] Section-based mode: {len(doc_sections)} sections")
+    expanded_sections = _expand_sections(doc_sections, ctx.cfg)
+    # Empty-content sections were `continue`d (never attempted) in the
+    # original loop — filter them out before dispatch so they're excluded
+    # from the attempted count exactly as before.
+    work_items = [sec for sec in expanded_sections if sec.get("content", "").strip()]
+    section_results = _dispatch_sections(ctx, work_items)
+    _retry_failed_sections(ctx, work_items, section_results)
+    return _accumulate_outcomes(section_results, all_scenarios, all_test_cases, failed_frs, sections_covered)
+
+
+def _build_fr_chunks(requirements: dict, matches: dict, test_type_mandate, max_expected_cases: int,
+                     all_variant_families: list) -> list:
+    """Split the FRs into token/expected-output-budgeted chunks, grouped by business process."""
+    all_frs = requirements.get("functional_requirements", [])
+    all_bps = requirements.get("business_processes", [])
+    chunks = []
+    if all_bps:
+        for bp in all_bps:
+            bp_frs = [fr for fr in all_frs if fr.get("process_id") == bp.get("id")]
+            if not bp_frs:
+                continue
+            for fr_group in _pack_frs_by_budget(bp_frs, matches, test_type_mandate, max_expected_cases, all_variant_families):
+                chunks.append({
+                    "business_processes": [bp],
+                    "functional_requirements": fr_group,
+                    "section_name": bp.get("name", ""),
+                })
+    bp_ids = {bp.get("id") for bp in all_bps}
+    orphan_frs = [fr for fr in all_frs if fr.get("process_id") not in bp_ids]
+    for fr_group in _pack_frs_by_budget(orphan_frs, matches, test_type_mandate, max_expected_cases, all_variant_families):
+        chunks.append({"business_processes": [], "functional_requirements": fr_group, "section_name": ""})
+    if not chunks:
+        fallback_group = _pack_frs_by_budget(all_frs, matches, test_type_mandate, max_expected_cases, all_variant_families)
+        chunks = [{"business_processes": all_bps, "functional_requirements": fallback_group[0] if fallback_group else [], "section_name": ""}]
+    return chunks
+
+
+def _debate_call(ctx: _GenCtx, idx: int, system_prompt: str, user_prompt: str, expected: int) -> Optional[dict]:
+    """Run the debate-mode LLM call for one chunk; returns the parsed result, or None when it failed."""
+    # Computed before the call so max_tokens scales with expected — see _dynamic_chunk_max_tokens.
+    _chunk_max_tokens = _dynamic_chunk_max_tokens(expected)
+    try:
+        _chunk_call_ai = _get_debate_caller(call_ai, ctx.provider, ctx.model, "test_generation", max_tokens=_chunk_max_tokens)
+        raw = _call_with_retry(lambda: _chunk_call_ai(ctx.client, ctx.provider, ctx.model, system_prompt, user_prompt, max_tokens=_chunk_max_tokens, call_purpose="chunk_generation"))
+        return _parse_json_with_recovery(raw, ctx.client, ctx.provider, ctx.model, system_prompt, max_tokens=_chunk_max_tokens, user_prompt=user_prompt, list_wrap_key="test_cases")
+    except Exception as e:
+        # Debate is an optional quality boost (5 provider calls per
+        # chunk against the server's env keys). Its failure used to
+        # cost the whole chunk; now the chunk falls through to the
+        # normal single-model path, which has the provider fallback chain.
+        logger.warning(f"[TestGen] Chunk {idx+1}: debate call failed ({e}) — falling back to a single-model call")
+        ctx.record_chunk(unit="fr_chunk", name=f"chunk_{idx+1}", provider=ctx.provider, ok=False,
+                         case_count=0, top_up=False, debate=True, debate_fallback=True,
+                         error=str(e)[:200])
+        return None
+
+
+def _debate_chunk_attempt(ctx: _GenCtx, idx: int, chunk: dict, chunk_reqs: dict, chunk_kb_block: str,
+                          tc_id_start: int, sec_name: str) -> Optional[dict]:
+    """Try one FR chunk through debate mode; returns the chunk result dict, or None to fall back to a single-model call."""
+    user_prompt = _build_chunk_prompt(
+        ctx.detected_module, ctx.detected_release, chunk_reqs,
+        tc_id_start, ctx.module_prefix, chunk_kb_block,
+        section_name=sec_name, context_block=ctx.context_block,
+        test_type_mandate=ctx.test_type_mandate,
+        fr_matches=ctx.matches,
+        all_variant_families=ctx.all_variant_families,
+    )
+    # Same additive navigation-resolver enrichment as the non-debate
+    # path (generate_test_cases_for_chunk) — debate mode bypasses
+    # that function so it needs its own call here.
+    detected_module = ctx.detected_module
+    _debate_nav_resolution = None
+    _debate_system_prompt = ctx.system_prompt
+    if _nav_resolver_enabled(module=detected_module):
+        _debate_nav_resolution = _resolve_chunk_navigation(detected_module, chunk_reqs, ctx.detected_release)
+        if _debate_nav_resolution:
+            _debate_system_prompt = ctx.system_prompt + _build_nav_context_block(_debate_nav_resolution)
+    expected = _expected_case_count(chunk["functional_requirements"], ctx.matches, ctx.test_type_mandate, ctx.all_variant_families)
+    chunk_result = _debate_call(ctx, idx, _debate_system_prompt, user_prompt, expected)
+    if chunk_result is None:
+        return None
+
+    chunk_result["test_cases"] = _clean_generated_cases(chunk_result.get("test_cases"))
+    if not isinstance(chunk_result.get("test_scenarios"), list):
+        chunk_result["test_scenarios"] = []
+    got = len(chunk_result["test_cases"])
+    failed_frs: list = []
+    if got < expected:
+        logger.info(f"[TestGen] Chunk {idx+1} got {got}/{expected} — top-up")
+        added, added_sc, failed_frs = _topup_chunk(
+            ctx.client, ctx.provider, ctx.model,
+            chunk_requirements=chunk_reqs, frs=chunk["functional_requirements"],
+            tcs=chunk_result["test_cases"], expected=expected, got=got,
+            detected_module=ctx.detected_module, detected_release=ctx.detected_release,
+            module_prefix=ctx.module_prefix, kb_block=chunk_kb_block, section_name=sec_name,
+            context_block=ctx.context_block, test_type_mandate=ctx.test_type_mandate,
+            fr_matches=ctx.matches, variant_families=ctx.all_variant_families,
+            tc_id_start=tc_id_start, system_prompt=_debate_system_prompt,
+            allow_tight_tpm=not ctx.concurrent_ok, cancel_check=ctx.cancel_check,
+        )
+        chunk_result["test_cases"] += added
+        chunk_result["test_scenarios"] += added_sc
+
+    if chunk_result["test_cases"]:
+        _debate_source_text = json.dumps(chunk_reqs, default=str)
+        for tc in chunk_result.get("test_cases", []):
+            _apply_generated_case_defaults(tc, ctx, sec_name or ctx.detected_module, force_l2=False)
+            _apply_applicability_tags(tc, ctx.applicability_map, ctx.detected_module, ctx.kb_reuse_mode_map,
+                                      kb_match_map=ctx.matches, source_text=_debate_source_text)
+            if _debate_nav_resolution is not None:
+                _tag_navigation_fields(tc, _debate_nav_resolution)
+
+        ctx.record_chunk(unit="fr_chunk", name=f"chunk_{idx+1}", provider=ctx.provider, ok=True,
+                         case_count=len(chunk_result.get("test_cases", [])),
+                         top_up=got < expected, debate=True, failed_fr_count=len(failed_frs))
+        return {"ok": True, "tcs": chunk_result.get("test_cases", []),
+                "scenarios": chunk_result.get("test_scenarios", []), "failed_frs": failed_frs}
+    logger.warning(f"[TestGen] Chunk {idx+1}: debate produced no usable cases — falling back to a single-model call")
+    return None
+
+
+def _debate_wanted_for_chunk(ctx: _GenCtx, idx: int, chunk: dict, chunk_reqs: dict) -> bool:
+    """Whether debate mode applies to this chunk (flag on, and, when cost-aware gating is on, the chunk is high-risk)."""
+    # Phase 4 (API Token Usage audit) — debate is a confirmed 5x
+    # per-call multiplier (2 generate + 2 critique + 1 synthesize for
+    # a 2-role debate). Gated by default (DEBATE_COST_AWARE_GATING,
+    # default true) to only the chunks that actually carry ambiguity
+    # worth a second opinion — see _chunk_is_high_risk — instead of
+    # paying 5x for every chunk including straightforward CRUD/
+    # configuration FRs. Set DEBATE_COST_AWARE_GATING=false to restore
+    # exhaustive debate-on-every-chunk behavior.
+    _debate_wanted = _DEBATE_AVAILABLE and os.environ.get("ENABLE_DEBATE_MODE", "false").lower() in ("1", "true", "yes")
+    if _debate_wanted and os.environ.get("DEBATE_COST_AWARE_GATING", "true").lower() in ("1", "true", "yes"):
+        _debate_wanted = _chunk_is_high_risk(chunk["functional_requirements"], ctx.applicability_map, chunk_reqs.get("integrations", []))
+        if _debate_wanted:
+            logger.info(f"[TestGen] Chunk {idx+1}: high-risk/ambiguous — using debate")
+    return _debate_wanted
+
+
+def _process_fr_chunk(ctx: _GenCtx, chunks: list, idx: int, chunk: dict, is_retry: bool = False) -> dict:
+    """Generate test cases for one FR chunk (debate mode when wanted, else generate_test_cases_for_chunk); returns a result dict."""
+    from . import call_trace as _call_trace_mod
+    _call_trace_mod.bind_trace(ctx.llm_trace, ctx.llm_trace_lock)
+    if _is_cancelled(ctx.cancel_check):
+        return {"ok": False, "cancelled": True, "tcs": [], "scenarios": [], "failed_frs": []}
+    # Cosmetic-only suggested TC-ID seed for the prompt text — index-spaced so
+    # numbers don't visually collide across chunks, but nothing downstream
+    # depends on it; real IDs are assigned sequentially after generation.
+    tc_id_start = 1 + idx * 100
+    sec_name = chunk.get("section_name", "")
+    chunk_reqs = {
+        **{k: v for k, v in ctx.requirements.items() if k not in ("functional_requirements", "business_processes", "_raw_text", "_doc_sections")},
+        "business_processes": chunk["business_processes"],
+        "functional_requirements": chunk["functional_requirements"],
+    }
+    if idx > 0:
+        # Integration cases, the document's own explicit test
+        # scenarios, and named variant families are mandated once
+        # (first chunk) — repeating them in every chunk would
+        # generate duplicates. Index-based, not output-based, so this
+        # stays correct regardless of dispatch order under concurrency.
+        chunk_reqs.pop("integrations", None)
+        chunk_reqs.pop("explicit_test_scenarios", None)
+        chunk_reqs.pop("variant_families", None)
+
+    # Phase 3 (API Token Usage audit) — scope the KB reuse/adapt
+    # guidance to THIS chunk's own FRs instead of the job-global
+    # kb_block carrying guidance for the whole document's matched
+    # FRs into every chunk regardless of relevance.
+    chunk_kb_block = ctx.kb_block + _build_match_guidance_block(chunk["functional_requirements"], ctx.matches)
+
+    # 2026-08-02: distinct wording for the second-pass retry — an unmarked
+    # "Generating chunk 1/9" line reads exactly like the job restarted from
+    # scratch instead of retrying just this one previously-failed chunk.
+    _label = f"Retrying chunk {idx+1}/{len(chunks)} (second pass)" if is_retry else f"Generating chunk {idx+1}/{len(chunks)}"
+    logger.info(f"[TestGen] {'Retry: ' if is_retry else ''}Chunk {idx+1}/{len(chunks)}: {len(chunk['functional_requirements'])} FRs")
+    if ctx.progress_cb:
+        ctx.progress_cb(f"{_label} ({len(chunk['functional_requirements'])} requirements)...")
+
+    # Debate-aware call: stays inline here (not delegated to
+    # generate_test_cases_for_chunk, which only ever uses the plain
+    # call_ai + _call_with_provider_fallback path) since debate mode
+    # is its own internal ThreadPoolExecutor fan-out
+    # (core/debate_engine.py) — see _effective_chunk_concurrency's debate-mode note.
+    if _debate_wanted_for_chunk(ctx, idx, chunk, chunk_reqs):
+        _debate_res = _debate_chunk_attempt(ctx, idx, chunk, chunk_reqs, chunk_kb_block, tc_id_start, sec_name)
+        if _debate_res is not None:
+            return _debate_res
+
+    _chunk_res = generate_test_cases_for_chunk(
+        ctx.client, ctx.provider, ctx.model, chunk_reqs,
+        detected_module=ctx.detected_module, detected_release=ctx.detected_release,
+        system_prompt=ctx.system_prompt, module_prefix=ctx.module_prefix, kb_block=chunk_kb_block,
+        tc_id_start=tc_id_start, section_name=sec_name, context_block=ctx.context_block,
+        test_type_mandate=ctx.test_type_mandate, fr_matches=ctx.matches, cfg=ctx.cfg,
+        allow_tight_tpm=not ctx.concurrent_ok, today=ctx.today,
+        applicability_map=ctx.applicability_map, kb_reuse_mode_map=ctx.kb_reuse_mode_map,
+        all_variant_families=ctx.all_variant_families, cancel_check=ctx.cancel_check,
+    )
+    ctx.record_chunk(unit="fr_chunk", name=f"chunk_{idx+1}", provider=ctx.provider,
+                     ok=_chunk_res.get("ok", False), case_count=len(_chunk_res.get("tcs", [])),
+                     debate=False, failed_fr_count=len(_chunk_res.get("failed_frs", [])))
+    return _chunk_res
+
+
+def _cancelled_chunk_result() -> dict:
+    """Result dict for a chunk skipped because the run was cancelled."""
+    return {"ok": False, "cancelled": True, "tcs": [], "scenarios": [], "failed_frs": []}
+
+
+def _dispatch_fr_chunks(ctx: _GenCtx, chunks: list) -> list:
+    """Run _process_fr_chunk over every chunk (pooled, or sequential for TPM-capped providers), isolating per-unit crashes."""
+    if ctx.concurrent_ok and len(chunks) > 1:
+        _max_workers = min(len(chunks), _effective_chunk_concurrency())
+        with ThreadPoolExecutor(max_workers=_max_workers) as pool:
+            _futures = {pool.submit(_process_fr_chunk, ctx, chunks, idx, chunk): idx
+                        for idx, chunk in enumerate(chunks)}
+            chunk_results: list = [None] * len(chunks)
+            _completed = 0
+            for fut in as_completed(_futures):
+                idx = _futures[fut]
                 try:
-                    chunk_results.append(_process_fr_chunk(idx, chunk))
+                    chunk_results[idx] = fut.result()
                 except GenerationCancelled:
-                    chunk_results.append({"ok": False, "cancelled": True, "tcs": [], "scenarios": [],
-                                          "failed_frs": []})
+                    chunk_results[idx] = _cancelled_chunk_result()
                 except Exception as e:
                     logger.warning(f"[TestGen] FR chunk worker raised unexpectedly: {e}")
-                    chunk_results.append({"ok": False, "tcs": [], "scenarios": [],
-                                          "failed_frs": list(chunk["functional_requirements"])})
-                if progress_cb:
-                    progress_cb(f"Completed chunk {idx + 1}/{len(chunks)}...", frac=(idx + 1) / len(chunks))
+                    # Record the chunk's own FRs: an empty failed_frs made
+                    # a crashed chunk invisible to the retry-failed route.
+                    chunk_results[idx] = {"ok": False, "tcs": [], "scenarios": [],
+                                          "failed_frs": list(chunks[idx]["functional_requirements"])}
+                # Perf finding (2026-07-13): the "starting chunk N" call fires
+                # at dispatch time, not completion — this is the actual
+                # completion count, which app.py maps into the job's numeric
+                # progress bar so it tracks real finished work.
+                _completed += 1
+                if ctx.progress_cb:
+                    ctx.progress_cb(f"Completed chunk {_completed}/{len(chunks)}...", frac=_completed / len(chunks))
+        return chunk_results
+    # Sequential fallback — Groq/Cerebras (TPM-capped) and single-chunk
+    # jobs. Calls the exact same worker function as the concurrent path.
+    chunk_results = []
+    for idx, chunk in enumerate(chunks):
+        # Same per-chunk isolation as the pooled path: this branch let any
+        # exception from one chunk abort generation and throw away every
+        # chunk already generated.
+        try:
+            chunk_results.append(_process_fr_chunk(ctx, chunks, idx, chunk))
+        except GenerationCancelled:
+            chunk_results.append(_cancelled_chunk_result())
+        except Exception as e:
+            logger.warning(f"[TestGen] FR chunk worker raised unexpectedly: {e}")
+            chunk_results.append({"ok": False, "tcs": [], "scenarios": [],
+                                  "failed_frs": list(chunk["functional_requirements"])})
+        if ctx.progress_cb:
+            ctx.progress_cb(f"Completed chunk {idx + 1}/{len(chunks)}...", frac=(idx + 1) / len(chunks))
+    return chunk_results
 
-        if _is_cancelled(cancel_check):
+
+def _retry_failed_chunks(ctx: _GenCtx, chunks: list, chunk_results: list) -> None:
+    """Second pass over chunks that failed outright (sequential, after a cool-off); replaces recovered results in place."""
+    # Incident (2026-07-24): a single failed chunk silently costs its whole
+    # share of the suite — runs of the SAME document produced 41, 42, 26 and 6
+    # cases purely on how many chunks collided with a rate limit. Sequential
+    # (never re-fan-out into the limit we just hit), one extra pass.
+    _retry_idxs = [i for i, r in enumerate(chunk_results) if r and not r.get("ok")]
+    if _retry_idxs and len(_retry_idxs) < len(chunks):
+        logger.info(f"[TestGen] Second pass: re-attempting {len(_retry_idxs)} failed chunk(s) "
+                    f"after a {_FAILED_CHUNK_COOLOFF_SECONDS}s cool-off")
+        if ctx.progress_cb:
+            ctx.progress_cb(f"Re-attempting {len(_retry_idxs)} failed chunk(s)...")
+        time.sleep(_FAILED_CHUNK_COOLOFF_SECONDS)
+        for i in _retry_idxs:
+            if _is_cancelled(ctx.cancel_check):
+                break
+            try:
+                _second = _process_fr_chunk(ctx, chunks, i, chunks[i], is_retry=True)
+            except Exception as e:
+                logger.warning(f"[TestGen] Second-pass chunk {i + 1} raised: {e}")
+                continue
+            if _second.get("ok"):
+                logger.info(f"[TestGen] Second pass recovered chunk {i + 1} "
+                            f"({len(_second.get('tcs', []))} case(s))")
+                chunk_results[i] = _second
+        if _is_cancelled(ctx.cancel_check):
             raise GenerationCancelled()
 
-        # Second pass over chunks that failed outright. Incident (2026-07-24):
-        # a single failed chunk silently costs its whole share of the suite —
-        # runs of the SAME document produced 41, 42, 26 and 6 cases purely on
-        # how many chunks happened to collide with a rate limit, because the
-        # only re-attempt was a separate retry-failed job the user had to
-        # notice and launch. Sequential (never re-fan-out into the limit we
-        # just hit), one extra pass, after a short cool-off.
-        _retry_idxs = [i for i, r in enumerate(chunk_results) if r and not r.get("ok")]
-        if _retry_idxs and len(_retry_idxs) < len(chunks):
-            logger.info(f"[TestGen] Second pass: re-attempting {len(_retry_idxs)} failed chunk(s) "
-                        f"after a {_FAILED_CHUNK_COOLOFF_SECONDS}s cool-off")
-            if progress_cb:
-                progress_cb(f"Re-attempting {len(_retry_idxs)} failed chunk(s)...")
-            time.sleep(_FAILED_CHUNK_COOLOFF_SECONDS)
-            for i in _retry_idxs:
-                if _is_cancelled(cancel_check):
-                    break
-                try:
-                    _second = _process_fr_chunk(i, chunks[i], is_retry=True)
-                except Exception as e:
-                    logger.warning(f"[TestGen] Second-pass chunk {i + 1} raised: {e}")
-                    continue
-                if _second.get("ok"):
-                    logger.info(f"[TestGen] Second pass recovered chunk {i + 1} "
-                                f"({len(_second.get('tcs', []))} case(s))")
-                    chunk_results[i] = _second
-            if _is_cancelled(cancel_check):
-                raise GenerationCancelled()
 
-        for outcome in chunk_results:
-            _chunks_attempted += 1
-            if not outcome["ok"]:
-                _chunks_failed += 1
-            _failed_frs.extend(outcome["failed_frs"])
-            _merge_chunk_scenarios(outcome, all_scenarios, all_test_cases)
+def _run_fr_mode(ctx: _GenCtx, all_scenarios: list, all_test_cases: list, failed_frs: list) -> tuple:
+    """FR-based multi-pass generation (original behaviour). Returns (units_attempted, units_failed)."""
+    chunks = _build_fr_chunks(ctx.requirements, ctx.matches, ctx.test_type_mandate,
+                              ctx.max_expected_cases, ctx.all_variant_families)
+    logger.info(f"[TestGen] FR-based multi-pass: {len(chunks)} chunk(s) for "
+                f"{len(ctx.requirements.get('functional_requirements', []))} FRs")
+    chunk_results = _dispatch_fr_chunks(ctx, chunks)
+    if _is_cancelled(ctx.cancel_check):
+        raise GenerationCancelled()
+    _retry_failed_chunks(ctx, chunks, chunk_results)
+    return _accumulate_outcomes(chunk_results, all_scenarios, all_test_cases, failed_frs)
 
-    # ── Auto-synthesize scenarios if AI returned none ─────────────────────
+
+def _synthesize_scenarios(all_scenarios: list, all_test_cases: list, detected_module: str) -> None:
+    """Auto-synthesize one scenario per l2_process group when the AI returned none (mutates both lists)."""
     # The test-case prompt focuses the model on TCs; scenarios are often skipped.
-    # Build one scenario per distinct l2_process/business-process group.
-    if not all_scenarios and all_test_cases:
-        groups: dict = {}
-        for tc in all_test_cases:
-            label = (
-                tc.get("l2_process")
-                or tc.get("sub_module")
-                or tc.get("module")
-                or "General"
-            )
-            groups.setdefault(label, []).append(tc)
-        for idx, (label, group_tcs) in enumerate(groups.items(), 1):
-            sid = f"TS-{idx:03d}"
-            all_scenarios.append({
-                "scenario_id": sid,
-                "scenario_name": f"{detected_module} — {label}",
-                # The grouping key IS the process; the old "BP-00N" here pointed
-                # at business-process ids that do not exist.
-                "process_id": label,
-                "description": (
-                    f"End-to-end validation of {label} process within {detected_module}"
-                ),
-                # Derived from the grouped cases. This used to hard-code every
-                # scenario as "Regression" and mark ONLY the first one P1 and
-                # the rest P2 regardless of content — an invented priority
-                # presented as a real one.
-                "test_type": _scenario_type_for(group_tcs),
-                "priority": _highest_priority(group_tcs),
-                "estimated_duration_mins": max(20, len(group_tcs) * 5),
-            })
-            for tc in group_tcs:
-                # Without this the Scenarios sheet's "# Test Cases" column was 0
-                # for every synthesized scenario (no case pointed at it).
-                if not tc.get("scenario_id"):
-                    tc["scenario_id"] = sid
-        logger.info(
-            f"[TestGen] Auto-synthesized {len(all_scenarios)} scenario(s) from test case groups"
+    groups: dict = {}
+    for tc in all_test_cases:
+        label = (
+            tc.get("l2_process")
+            or tc.get("sub_module")
+            or tc.get("module")
+            or "General"
         )
+        groups.setdefault(label, []).append(tc)
+    for idx, (label, group_tcs) in enumerate(groups.items(), 1):
+        sid = f"TS-{idx:03d}"
+        all_scenarios.append({
+            "scenario_id": sid,
+            "scenario_name": f"{detected_module} — {label}",
+            # The grouping key IS the process; the old "BP-00N" here pointed
+            # at business-process ids that do not exist.
+            "process_id": label,
+            "description": (
+                f"End-to-end validation of {label} process within {detected_module}"
+            ),
+            # Derived from the grouped cases. This used to hard-code every
+            # scenario as "Regression" and mark ONLY the first one P1 and
+            # the rest P2 regardless of content — an invented priority
+            # presented as a real one.
+            "test_type": _scenario_type_for(group_tcs),
+            "priority": _highest_priority(group_tcs),
+            "estimated_duration_mins": max(20, len(group_tcs) * 5),
+        })
+        for tc in group_tcs:
+            # Without this the Scenarios sheet's "# Test Cases" column was 0
+            # for every synthesized scenario (no case pointed at it).
+            if not tc.get("scenario_id"):
+                tc["scenario_id"] = sid
+    logger.info(
+        f"[TestGen] Auto-synthesized {len(all_scenarios)} scenario(s) from test case groups"
+    )
 
-    # ── Merge KB-reused TCs (exact matches, injected as-is — no AI involved) ──
+
+def _merge_reuse_tcs(ctx: _GenCtx, reuse_tcs: list, all_test_cases: list) -> None:
+    """Merge KB-reused TCs (exact matches, injected as-is — no AI involved) at the front of all_test_cases."""
     for tc in reuse_tcs:
-        tc.setdefault("created_date", today)
+        tc.setdefault("created_date", ctx.today)
         tc.setdefault("actual_result", "")
         tc.setdefault("status", "Not Executed")
         tc["pillar"] = tc.get("pillar") or _derive_pillar(tc)
-        tc.setdefault("module", detected_module)
-        tc.setdefault("l2_process", detected_module)
+        tc.setdefault("module", ctx.detected_module)
+        tc.setdefault("l2_process", ctx.detected_module)
         tc.setdefault("client_specific", "NO")
         tc.setdefault("tpl_applicable", "NO")
         tc.setdefault("coverage_status", "KB_VALIDATED")
         tc.setdefault("summary", tc.get("tc_name", ""))
-        _apply_applicability_tags(tc, applicability_map, detected_module)
+        _apply_applicability_tags(tc, ctx.applicability_map, ctx.detected_module)
     all_test_cases[0:0] = reuse_tcs
 
-    # ── Merge custom TCs ───────────────────────────────────────────────────
+
+def _merge_custom_tcs(ctx: _GenCtx, custom_tcs: list, all_test_cases: list) -> None:
+    """Merge the client-specific custom TCs onto the end of all_test_cases."""
     for tc in custom_tcs:
-        tc.setdefault("created_date", today)
+        tc.setdefault("created_date", ctx.today)
         tc.setdefault("actual_result", "")
         tc.setdefault("status", "Not Executed")
         tc["pillar"] = tc.get("pillar") or _derive_pillar(tc)
-        tc.setdefault("module", detected_module)
+        tc.setdefault("module", ctx.detected_module)
         tc.setdefault("l2_process", "Client Customisation")
         tc["client_specific"] = "YES"
         tc.setdefault("tpl_applicable", "NO")
@@ -4431,56 +4463,38 @@ def _generate_test_cases_impl(client, provider: str, model: str, requirements: d
         tc["oracle_fusion_validity"] = tc.get("oracle_fusion_validity") or "VALID"
         tc["applicability_rule"] = tc.get("applicability_rule") or "Generated from a client-specific custom-design paragraph in the source document."
         tc["traceability_type"] = tc.get("traceability_type") or "DERIVED"
-        tc.setdefault("execution_system", f"Oracle Fusion {detected_module}" if detected_module and detected_module != "AUTO" else "")
+        tc.setdefault("execution_system", f"Oracle Fusion {ctx.detected_module}" if ctx.detected_module and ctx.detected_module != "AUTO" else "")
         tc.setdefault("business_context_type", "")
         tc.setdefault("business_context_value", "")
         tc.setdefault("kb_reuse_mode", "NO_KB_MATCH")
         tc.setdefault("synthetic_test_data", False)
         all_test_cases.append(tc)
 
-    # ── Drop exact duplicates ──────────────────────────────────────────────
-    # Same requirement + type + (normalised) name appearing twice — a chunk and
-    # its second pass, a top-up echoing a case, KB-reuse colliding with a
-    # generated case. Done here (not only in the Excel builder) so the stats,
-    # the JSON export and the Excel all describe the same suite.
-    all_test_cases, _n_dupes = _drop_exact_duplicate_cases(all_test_cases)
-    if _n_dupes:
-        logger.info(f"[TestGen] Dropped {_n_dupes} exact duplicate test case(s)")
 
-    # ── Correct Validation cases whose own outcome describes a success ─────
-    # (2026-08-01) — run before stats are computed below so positive_count/
-    # negative_count/boundary_count reflect the corrected labels, not the
-    # model's raw (sometimes wrong) test_type.
-    _n_reclassified = _reclassify_mislabeled_validations(all_test_cases)
-    if _n_reclassified:
-        logger.info(f"[TestGen] Reclassified {_n_reclassified} Validation case(s) to Boundary "
-                    f"(outcome described a successful transaction, not a rejection)")
-
-    # ── CHANGE 4: Coverage check ───────────────────────────────────────────
-    coverage_report = _coverage_check(
-        expected_sections=[s.get("section_name", "") for s in doc_sections],
-        all_test_cases=all_test_cases,
-    )
-
-    # ── Re-number sequentially ─────────────────────────────────────────────
-    for i, tc in enumerate(all_test_cases):
-        tc["s_no"] = i + 1
-        tc["tc_id"] = f"{module_prefix}-{i + 1:03d}"
-
-    # ── Completeness notes (surfaced in the job message, live log and Excel) ──
+def _collect_completeness_warnings(ctx: _GenCtx, chunks_attempted: int, chunks_failed: int, failed_frs: list) -> None:
+    """Add the 'suite is incomplete' notes (surfaced in the job message, live log and Excel)."""
+    requirements = ctx.requirements
     _ext_failed = int(requirements.get("_extraction_failed_sections") or 0)
     if _ext_failed and not requirements.get("_extraction_all_failed"):
-        _warn(f"{_ext_failed} of {requirements.get('_extraction_total_sections', '?')} document section(s) "
-              f"could not be analysed (provider errors) — requirements in those sections are missing "
-              f"from this suite.")
-    if _chunks_failed:
-        _warn(f"{_chunks_failed} of {_chunks_attempted} requirement group(s) failed during generation "
-              f"and have no test cases.")
-    elif _failed_frs:
-        _warn(f"{len(_failed_frs)} requirement(s) received fewer test cases than planned "
-              f"(the follow-up generation call failed).")
+        ctx.warn(f"{_ext_failed} of {requirements.get('_extraction_total_sections', '?')} document section(s) "
+                 f"could not be analysed (provider errors) — requirements in those sections are missing "
+                 f"from this suite.")
+    if chunks_failed:
+        ctx.warn(f"{chunks_failed} of {chunks_attempted} requirement group(s) failed during generation "
+                 f"and have no test cases.")
+    elif failed_frs:
+        ctx.warn(f"{len(failed_frs)} requirement(s) received fewer test cases than planned "
+                 f"(the follow-up generation call failed).")
 
-    stats = {
+
+def _build_generation_stats(ctx: _GenCtx, all_test_cases: list, all_scenarios: list, frs: list,
+                            custom_tcs: list, reuse_tcs: list, sections_covered: set,
+                            chunks_attempted: int, chunks_failed: int, failed_frs: list,
+                            grounded, kb_state: dict, env_fp: dict) -> dict:
+    """Assemble the generation_stats dict (counts, warnings, knowledge grounding and cross-machine diagnostics)."""
+    matches = ctx.matches
+    llm_trace = ctx.llm_trace
+    return {
         "test_cases_count":      len(all_test_cases),
         # Requirement-extraction is a non-deterministic LLM call — the same
         # document can be split into a different number of FRs run to run,
@@ -4514,51 +4528,149 @@ def _generate_test_cases_impl(client, provider: str, model: str, requirements: d
         # All chunk/section calls raised (provider outage, billing, rate-limit)
         # rather than the AI legitimately returning zero cases — the caller
         # uses this to avoid misreporting a provider failure as "no_cases".
-        "_generation_all_failed": _chunks_attempted > 0 and _chunks_failed == _chunks_attempted,
+        "_generation_all_failed": chunks_attempted > 0 and chunks_failed == chunks_attempted,
         # Partial failure: some (not all) chunks errored out. A job can still
         # produce a non-zero tc_count while silently dropping whole requirement
         # groups this way — the caller surfaces this instead of reporting a
         # clean "complete" for output that's missing real coverage.
-        "chunks_attempted":  _chunks_attempted,
-        "chunks_failed":     _chunks_failed,
+        "chunks_attempted":  chunks_attempted,
+        "chunks_failed":     chunks_failed,
         # Human-readable "this suite is incomplete / not what it seems" notes.
-        "warnings":          list(_warnings),
+        "warnings":          list(ctx.warnings),
         # Capped so a pathological all-failed run on a huge document doesn't
         # bloat the job record — 60 FRs is already several times more than
         # a realistic single retry batch would need.
-        "failed_requirements": _failed_frs[:60],
+        "failed_requirements": failed_frs[:60],
         # Phase 3 of the knowledge-layer plan — honest flag for whether this
         # generation was grounded in ingested Oracle documentation, mirroring
         # the same stat already surfaced by Impact Analyzer/FDD Generator.
-        # Was previously computed but never exposed to the caller/UI.
-        "knowledge_grounded":       bool(_grounded and _grounded.grounded),
-        "knowledge_chunks_used":    len(_grounded.chunks) if _grounded else 0,
-        "knowledge_canonical_module": _grounded.canonical_module if _grounded else None,
+        "knowledge_grounded":       bool(grounded and grounded.grounded),
+        "knowledge_chunks_used":    len(grounded.chunks) if grounded else 0,
+        "knowledge_canonical_module": grounded.canonical_module if grounded else None,
         # Cross-machine diagnostics — see _env_fingerprint()/_kb_state_fingerprint()
         # module docstring. Shareable as-is: one JSON file per run, diffable
         # across teammates' machines to explain divergent case counts on the
-        # same input document (different commit, different flags, different
-        # locally-accumulated KB, or a specific chunk that failed silently).
+        # same input document.
         "diagnostics": {
-            "environment": _env_fp,
-            "kb_state": _kb_state,
-            "chunk_trace": _chunk_trace,
+            "environment": env_fp,
+            "kb_state": kb_state,
+            "chunk_trace": ctx.chunk_trace,
             # 2026-07-30 — every LLM call attempt (chunk generation, top-ups,
             # extraction, JSON-recovery calls) plus every retry/fallback
-            # decision, in chronological order: provider, model, duration,
-            # prompt/response char counts + previews, success/failure. This
-            # is what lets a failed or degraded run be diagnosed after the
-            # fact instead of only knowing "chunk 4 failed" with no further
-            # detail. See core/call_trace.py.
-            "llm_call_trace": _llm_trace,
+            # decision, in chronological order. See core/call_trace.py.
+            "llm_call_trace": llm_trace,
             "llm_call_summary": {
-                "total_calls": sum(1 for c in _llm_trace if "ok" in c),
-                "failed_calls": sum(1 for c in _llm_trace if c.get("ok") is False),
-                "total_duration_ms": sum(c.get("duration_ms", 0) for c in _llm_trace if "ok" in c),
-                "events": sum(1 for c in _llm_trace if "event" in c),
+                "total_calls": sum(1 for c in llm_trace if "ok" in c),
+                "failed_calls": sum(1 for c in llm_trace if c.get("ok") is False),
+                "total_duration_ms": sum(c.get("duration_ms", 0) for c in llm_trace if "ok" in c),
+                "events": sum(1 for c in llm_trace if "event" in c),
             },
         },
     }
+
+
+def _validate_generation_result(result: dict) -> dict:
+    """P0: validate before return (no-op when the flag is off); surfaces _validation_errors, never raises."""
+    _vr = validate_test_output(result)
+    if _vr.warnings:
+        logger.info("[TestGenerator] Validation warnings: %s", _vr.warnings)
+    if not _vr.valid:
+        logger.warning("[TestGenerator] Output failed validation: %s", _vr.errors)
+        result["_validation_errors"] = _vr.errors  # surface in result, never crash
+    return result
+
+
+def _generate_test_cases_impl(client, provider: str, model: str, requirements: dict, params: dict,
+                               kb_examples=None, similar_tcs=None, project_config=None,
+                               progress_cb=None, cancel_check=None) -> dict:
+    """
+    Call 2 — Generate full test cases using multi-pass chunking.
+    Supports project_config (ProjectConfig) for:
+      - Section-based chunking (Change 1)
+      - Custom requirement pre-pass (Change 2)
+      - 5-type test mandate (Change 3)
+      - Coverage validation + top-up (Change 4)
+      - Context block prefix (Change 5)
+      - Integration sub-sections (Change 6)
+
+    Orchestrates the phase helpers above: prepare (prompts, KB match, grounding)
+    -> custom pre-pass -> section- or FR-based generation -> synthesize
+    scenarios -> merge reused/custom cases -> dedupe/reclassify -> renumber ->
+    stats and validation.
+    """
+    from .project_config import ProjectConfig
+
+    cfg: ProjectConfig = project_config or ProjectConfig()
+    _env_fp = _env_fingerprint(provider, model)
+    ctx = _GenCtx(client, provider, model, requirements, params, cfg, progress_cb, cancel_check)
+
+    # 2026-07-30 — job-scoped LLM call trace (every attempt: provider, model,
+    # duration, prompt/response previews, success/failure) for post-mortem
+    # analysis. Bound on the main thread here; each worker re-binds it at the
+    # start of its own task, since threading.local() bindings don't cross threads.
+    from . import call_trace as _call_trace_mod
+    ctx.llm_trace, ctx.llm_trace_lock = _call_trace_mod.new_trace()
+    _call_trace_mod.bind_trace(ctx.llm_trace, ctx.llm_trace_lock)
+
+    reuse_tcs, _grounded, _kb_state, frs = _prepare_generation(ctx, kb_examples, similar_tcs)
+
+    all_test_cases: list = []
+    all_scenarios: list = []
+    # Track which section names got test cases (for coverage check)
+    sections_covered: set = set()
+    # The actual FR objects (not just a count) behind every failed chunk —
+    # lets the caller retry exactly the missing work instead of re-running
+    # the whole document (and re-spending quota on FRs that already succeeded).
+    _failed_frs: list = []
+
+    custom_tcs = _run_custom_prepass(ctx)
+
+    doc_sections = requirements.get("_doc_sections", [])
+    if doc_sections:
+        _chunks_attempted, _chunks_failed = _run_section_mode(
+            ctx, doc_sections, all_scenarios, all_test_cases, _failed_frs, sections_covered)
+    else:
+        _chunks_attempted, _chunks_failed = _run_fr_mode(ctx, all_scenarios, all_test_cases, _failed_frs)
+
+    # ── Auto-synthesize scenarios if AI returned none ─────────────────────
+    if not all_scenarios and all_test_cases:
+        _synthesize_scenarios(all_scenarios, all_test_cases, ctx.detected_module)
+
+    _merge_reuse_tcs(ctx, reuse_tcs, all_test_cases)
+    _merge_custom_tcs(ctx, custom_tcs, all_test_cases)
+
+    # ── Drop exact duplicates ──────────────────────────────────────────────
+    # Same requirement + type + (normalised) name appearing twice — a chunk and
+    # its second pass, a top-up echoing a case, KB-reuse colliding with a
+    # generated case. Done here (not only in the Excel builder) so the stats,
+    # the JSON export and the Excel all describe the same suite.
+    all_test_cases, _n_dupes = _drop_exact_duplicate_cases(all_test_cases)
+    if _n_dupes:
+        logger.info(f"[TestGen] Dropped {_n_dupes} exact duplicate test case(s)")
+
+    # ── Correct Validation cases whose own outcome describes a success ─────
+    # (2026-08-01) — run before stats are computed so positive_count/
+    # negative_count/boundary_count reflect the corrected labels.
+    _n_reclassified = _reclassify_mislabeled_validations(all_test_cases)
+    if _n_reclassified:
+        logger.info(f"[TestGen] Reclassified {_n_reclassified} Validation case(s) to Boundary "
+                    f"(outcome described a successful transaction, not a rejection)")
+
+    # ── CHANGE 4: Coverage check ───────────────────────────────────────────
+    coverage_report = _coverage_check(
+        expected_sections=[s.get("section_name", "") for s in doc_sections],
+        all_test_cases=all_test_cases,
+    )
+
+    # ── Re-number sequentially ─────────────────────────────────────────────
+    for i, tc in enumerate(all_test_cases):
+        tc["s_no"] = i + 1
+        tc["tc_id"] = f"{ctx.module_prefix}-{i + 1:03d}"
+
+    _collect_completeness_warnings(ctx, _chunks_attempted, _chunks_failed, _failed_frs)
+    stats = _build_generation_stats(
+        ctx, all_test_cases, all_scenarios, frs, custom_tcs, reuse_tcs, sections_covered,
+        _chunks_attempted, _chunks_failed, _failed_frs, _grounded, _kb_state, _env_fp)
     _call_trace_mod.unbind_trace()
 
     result = {
@@ -4567,14 +4679,7 @@ def _generate_test_cases_impl(client, provider: str, model: str, requirements: d
         "generation_stats": stats,
         "coverage_report":  coverage_report,
     }
-    # P0: validate before return (no-op when flag off)
-    _vr = validate_test_output(result)
-    if _vr.warnings:
-        logger.info("[TestGenerator] Validation warnings: %s", _vr.warnings)
-    if not _vr.valid:
-        logger.warning("[TestGenerator] Output failed validation: %s", _vr.errors)
-        result["_validation_errors"] = _vr.errors  # surface in result, never crash
-    return result
+    return _validate_generation_result(result)
 
 
 def _generate_custom_tcs(

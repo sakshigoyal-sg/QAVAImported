@@ -38,10 +38,12 @@ from __future__ import annotations
 
 import json
 import logging
-import os
 import time
 import uuid
 from typing import Any, Dict, List, Optional
+
+from core.pg_password import postgres_dsn as _dsn
+from core.postgres_bootstrap import connect_with_schema
 
 logger = logging.getLogger(__name__)
 
@@ -162,17 +164,6 @@ CREATE TRIGGER assurance_assessments_no_delete
 """
 
 
-def _dsn() -> str:
-    from core.pg_password import require_postgres_password
-    return (
-        f"postgresql://{os.environ.get('POSTGRES_USER', 'oracle')}:"
-        f"{require_postgres_password()}@"
-        f"{os.environ.get('POSTGRES_HOST', 'localhost')}:"
-        f"{os.environ.get('POSTGRES_PORT', '5432')}/"
-        f"{os.environ.get('POSTGRES_DB', 'portal')}"
-    )
-
-
 async def _connect():
     """Best-effort, same contract as every other Postgres-backed module
     this Wave: returns None (never raises) if the service is disabled or
@@ -183,11 +174,9 @@ async def _connect():
     if not settings.enable_assurance_state_machine:
         return None
     try:
-        import asyncpg
-        conn = await asyncpg.connect(dsn=_dsn())
-        if not _schema_ready:
-            await conn.execute(DDL)
-            _schema_ready = True
+        statements = () if _schema_ready else (DDL,)
+        conn = await connect_with_schema(_dsn(), statements)
+        _schema_ready = True
         return conn
     except Exception as e:
         logger.warning("assurance_engine: PostgreSQL unavailable: %s", e)

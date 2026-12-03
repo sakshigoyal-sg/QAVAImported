@@ -34,16 +34,17 @@ def test_call_provider_refuses_when_daily_budget_exhausted(monkeypatch):
     monkeypatch.setattr(de, "_call_anthropic", lambda *a, **k: called.__setitem__("n", called["n"] + 1) or "x")
 
     from core.settings import settings
-    from core.cost_tracker import cost_tracker, DailyBudgetExhausted
+    import core.cost_tracker as tracker_module
     monkeypatch.setattr(settings, "max_daily_cost_usd", 0.0001, raising=False)
-    cost_tracker._daily_cost_usd = 10.0  # already over any realistic cap
+    tracker = tracker_module.CostTracker()
+    monkeypatch.setattr(tracker_module, "cost_tracker", tracker)
 
-    try:
-        with pytest.raises(DailyBudgetExhausted):
-            de._call_provider("anthropic", "claude-sonnet-4-6", "system", "user", 4000)
-        assert called["n"] == 0
-    finally:
-        cost_tracker._daily_cost_usd = 0.0  # don't leak state into other tests
+    # The estimate alone exceeds the tiny cap. Check both the immediate refusal
+    # and the latched checkpoint refusal on this test's own tracker.
+    with pytest.raises(tracker_module.DailyBudgetExhausted):
+        de._call_provider("anthropic", "claude-sonnet-4-6", "system", "user", 4000)
+    assert tracker.budget_exhausted()
+    assert called["n"] == 0
 
 
 def test_call_provider_applies_data_minimization_when_enabled(monkeypatch):

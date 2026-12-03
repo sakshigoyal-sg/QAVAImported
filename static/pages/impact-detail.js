@@ -661,7 +661,7 @@ function _iadCharts() {
   const sev = count(F, r => r.severity);
   const sevSegs = _IAD_SEV.filter(s => sev[s]).map(s => ({ label: s, value: sev[s], color: _IAD_SEV_COLOR[s] }));
   const sevCard = _iadCard('Severity mix', `The ${total} findings by severity`,
-    `<div class="iad-donut-wrap">${_buildDonutSvg(sevSegs, { size: 132, stroke: 16, center: { value: total, caption: 'findings' } })}
+    `<div class="iad-donut-wrap">${QavaDashboardCards.donutSvg(sevSegs, { size: 132, stroke: 16, center: { value: total, caption: 'findings' } })}
      <div class="iad-legend">${_IAD_SEV.filter(s => sev[s]).map(s => _iadLegendBtn('findings', 'severity', s, _IAD_SEV_COLOR[s], s, sev[s], total)).join('')}</div></div>
      <div class="iad-total">${kindLine} &middot; total ${total}</div>`);
 

@@ -27,7 +27,7 @@ or test case's own fields.
 """
 from __future__ import annotations
 
-from typing import Dict, List, Optional
+from typing import Dict, List
 
 from ..entity_types import EntityType
 from ..relations import Relation

@@ -30,6 +30,7 @@ def text_similarity(a: str, b: str) -> float:
         return 0.0
     return len(tokens_a & tokens_b) / len(tokens_a | tokens_b)
 
+
 HTML_TAG_TO_ARIA_ROLE = {
     "a": "link",
     "button": "button",
@@ -56,18 +57,40 @@ def normalize_accessible_role(role: str, attributes: Optional[Dict[str, str]] = 
 
 
 SAFE_ATTRIBUTE_KEYS = {
-    "id", "name", "placeholder", "href", "title", "alt", "aria-labelledby",
-    "data-automation-id", "data-testid", "data-test-id", "data-oj-subid",
+    "id",
+    "name",
+    "placeholder",
+    "href",
+    "title",
+    "alt",
+    "aria-labelledby",
+    "data-automation-id",
+    "data-testid",
+    "data-test-id",
+    "data-oj-subid",
 }
 
 
-def _candidate(strategy: str, value: str, stability: float, uniqueness: float, readability: float, reason: str, match_count: Optional[int] = None) -> LocatorCandidate:
+def _candidate(
+    strategy: str,
+    value: str,
+    stability: float,
+    uniqueness: float,
+    readability: float,
+    reason: str,
+    match_count: Optional[int] = None,
+) -> LocatorCandidate:
     return LocatorCandidate(strategy, value, stability, uniqueness, readability, reason, match_count)
 
 
-def build_locator_candidates(role: str, name: str, label: str, attributes: Dict[str, str],
-                              page_url: Optional[str] = None,
-                              row_context: Optional[Dict[str, object]] = None) -> List[LocatorCandidate]:
+def build_locator_candidates(
+    role: str,
+    name: str,
+    label: str,
+    attributes: Dict[str, str],
+    page_url: Optional[str] = None,
+    row_context: Optional[Dict[str, object]] = None,
+) -> List[LocatorCandidate]:
     candidates: List[LocatorCandidate] = []
     role = normalize_accessible_role(role, attributes)
     if role and name:
@@ -83,9 +106,15 @@ def build_locator_candidates(role: str, name: str, label: str, attributes: Dict[
     if element_id and not DYNAMIC_ID_RE.search(element_id):
         candidates.append(_candidate("attribute", f"id={element_id}", 0.72, 0.92, 0.78, "non-dynamic id fallback"))
     if attributes.get("name"):
-        candidates.append(_candidate("attribute", f"name={attributes['name']}", 0.74, 0.80, 0.76, "named control fallback"))
+        candidates.append(
+            _candidate("attribute", f"name={attributes['name']}", 0.74, 0.80, 0.76, "named control fallback")
+        )
     if attributes.get("placeholder"):
-        candidates.append(_candidate("attribute", f"placeholder={attributes['placeholder']}", 0.70, 0.72, 0.88, "placeholder fallback"))
+        candidates.append(
+            _candidate(
+                "attribute", f"placeholder={attributes['placeholder']}", 0.70, 0.72, 0.88, "placeholder fallback"
+            )
+        )
     href = attributes.get("href", "")
     if href and not href.casefold().startswith(("javascript:", "data:")):
         candidates.append(_candidate("attribute", f"href={href}", 0.84, 0.86, 0.82, "recorded relative link target"))
@@ -95,8 +124,11 @@ def build_locator_candidates(role: str, name: str, label: str, attributes: Dict[
                 # Lower stability/uniqueness than the raw literal candidate so it only
                 # gets tried when the raw attribute drifts between relative/absolute form
                 # between recording and playback -- never replaces the primary candidate.
-                candidates.append(_candidate("attribute", f"href={absolute_href}", 0.80, 0.84, 0.78,
-                                              "normalized absolute link target"))
+                candidates.append(
+                    _candidate(
+                        "attribute", f"href={absolute_href}", 0.80, 0.84, 0.78, "normalized absolute link target"
+                    )
+                )
     if name:
         candidates.append(_candidate("text", name, 0.55, 0.55, 0.90, "visible text last resort"))
     if row_context:
@@ -108,8 +140,9 @@ def build_locator_candidates(role: str, name: str, label: str, attributes: Dict[
         # those fallbacks are the only alternative; still below a direct
         # stable-attribute match on the element itself (0.95).
         row_value = f"{row_context['attribute']}={row_context['value']}::{row_context['cell_index']}"
-        candidates.append(_candidate("row_cell", row_value, 0.80, 0.85, 0.65,
-                                      "stable row identity plus relative cell position"))
+        candidates.append(
+            _candidate("row_cell", row_value, 0.80, 0.85, 0.65, "stable row identity plus relative cell position")
+        )
     deduped = {(item.strategy, item.value): item for item in candidates}
     return sorted(deduped.values(), key=locator_score, reverse=True)
 
@@ -129,8 +162,11 @@ _ANCESTOR_CONTEXT_BONUS_PER_MATCH = 0.03
 _ANCESTOR_CONTEXT_BONUS_CAP = 0.06
 
 
-def locator_score_with_context(candidate: LocatorCandidate, recorded_ancestor_context: Optional[List[str]] = None,
-                                current_ancestor_context: Optional[List[str]] = None) -> float:
+def locator_score_with_context(
+    candidate: LocatorCandidate,
+    recorded_ancestor_context: Optional[List[str]] = None,
+    current_ancestor_context: Optional[List[str]] = None,
+) -> float:
     """locator_score() plus a small, deterministic tie-break bonus when the
     ancestor landmark text captured at record time overlaps the current page's
     ancestor context for a live-DOM rediscovery candidate. This is used ONLY by

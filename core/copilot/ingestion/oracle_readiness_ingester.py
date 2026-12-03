@@ -4,6 +4,7 @@ Crawls docs.oracle.com/en/cloud/saas/readiness/ for all What's New guides,
 extracts feature summaries, and persists them as KB entries + RAG documents.
 """
 from __future__ import annotations
+from core.source_authorization import gated
 
 import json
 import logging
@@ -539,6 +540,7 @@ def _save_state(state: dict) -> None:
 
 # ── Main ingestion entry point ──────────────────────────────────────────────
 
+@gated("oracle_readiness")
 def ingest_all_readiness(
     releases: Optional[list[str]] = None,
     pillars:  Optional[list[str]] = None,

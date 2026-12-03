@@ -41,7 +41,7 @@ async def _run(email: str, execute: bool, reassign_to_email: str) -> dict:
     try:
         return await delete_user(user["id"], dry_run=not execute, reassign_to=reassign_to)
     except UserDeletionError as exc:
-        raise SystemExit(str(exc))
+        raise SystemExit(str(exc)) from exc
 
 
 def main(argv=None) -> int:

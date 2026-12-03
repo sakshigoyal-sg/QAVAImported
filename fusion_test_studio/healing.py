@@ -32,11 +32,17 @@ class HealingProposal:
     side: str = "source"
 
 
-def propose_healing(step_id: str, action: str, failed_locator: str,
-                    candidates: List[LocatorCandidate], production_environment: bool = False,
-                    scorer: Optional[Callable[[LocatorCandidate], float]] = None,
-                    page_url: str = "", ancestor_context: Optional[List[str]] = None,
-                    side: str = "source") -> HealingProposal:
+def propose_healing(
+    step_id: str,
+    action: str,
+    failed_locator: str,
+    candidates: List[LocatorCandidate],
+    production_environment: bool = False,
+    scorer: Optional[Callable[[LocatorCandidate], float]] = None,
+    page_url: str = "",
+    ancestor_context: Optional[List[str]] = None,
+    side: str = "source",
+) -> HealingProposal:
     """scorer defaults to locators.locator_score (unchanged behavior for every
     existing caller). A caller doing context-aware rediscovery ranking (see
     browser_agent.py's _attempt_healing) may pass locators.locator_score_with_context
@@ -74,7 +80,15 @@ def propose_healing(step_id: str, action: str, failed_locator: str,
         may_continue = False
         reason = "candidate confidence is below the governed threshold"
     return HealingProposal(
-        step_id, failed_locator, best, confidence, disposition, may_continue,
-        True, reason, page_url, list(ancestor_context or []), side,
+        step_id,
+        failed_locator,
+        best,
+        confidence,
+        disposition,
+        may_continue,
+        True,
+        reason,
+        page_url,
+        list(ancestor_context or []),
+        side,
     )
-

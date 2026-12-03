@@ -8,15 +8,19 @@ import math
 import os
 import re
 from datetime import datetime
-from pathlib import Path
+from typing import Any, Optional
 
 # Reuse color constants from output_builder
 from .output_builder import (
     ORACLE_RED, ORACLE_BLUE, ORACLE_ORANGE, ORACLE_LIGHT_GRAY,
     ORACLE_PINK_ALT, ORACLE_BLUE_ALT, INFOBEANS,
-    _today_str, _now_iso, _safe,
+    _today_str, _now_iso,
 )
 from .excel_safety import harden_workbook
+from .excel_styles import (
+    set_col_widths, solid, style_badge, style_banner, style_data, style_label, thin_border,
+    write_empty_row, write_header_row, write_stat_tile, write_styled_rows,
+)
 from .export_helpers import strip_internal_fields
 
 
@@ -117,116 +121,81 @@ def _confidence_label(value: str) -> str:
     return IMPACT_CONFIDENCE_LABELS.get(value, value)
 
 
-def build_impact_excel(analysis: dict, params: dict, job_id: str, output_dir: str) -> str:
-    """Build 6-sheet Impact Analysis Excel workbook. Returns file path."""
-    from openpyxl import Workbook
-    from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
-    from openpyxl.utils import get_column_letter
+# Citation trust tier — set on findings by core/impact_analyzer.py's
+# _ground_citations_from_kb (VERIFIED/SUPPORTED, real KB match) and
+# _enforce_source_citations (INFERRED, no match — LLM guess only).
+# Older entries predating this field render as INFERRED, which is the
+# correct default: unmatched-until-proven-otherwise, not an error state.
+_TIER_COLORS = {
+    "VERIFIED":  ("1A7A3C", "FFFFFF"),  # green — same-module, high-confidence KB match
+    "SUPPORTED": ("E8520A", "FFFFFF"),  # amber — weaker or cross-module KB match
+    "INFERRED":  ("888888", "FFFFFF"),  # grey — no KB match, verify manually
+}
+_INFERRED_CITATION = "Inferred — verify against Oracle docs"
+_SHEET_HEADER_COLORS = {  # header fill colours of the sheets that do not use a brand constant
+    "dark_red": "8B0000", "green": "1A7A3C", "purple": "7C3AED", "slate": "374151",
+}
 
-    wb = Workbook()
 
-    # ── Style primitives ──
-    red_fill    = PatternFill("solid", fgColor=ORACLE_RED)
-    blue_fill   = PatternFill("solid", fgColor=ORACLE_BLUE)
-    orange_fill = PatternFill("solid", fgColor=ORACLE_ORANGE)
-    gray_fill   = PatternFill("solid", fgColor=ORACLE_LIGHT_GRAY)
-    white_fill  = PatternFill("solid", fgColor="FFFFFF")
-    pink_fill   = PatternFill("solid", fgColor=ORACLE_PINK_ALT)
-    blue_alt    = PatternFill("solid", fgColor=ORACLE_BLUE_ALT)
+# ── Per-column style overrides ───────────────────────────────────────────────
 
-    thin = Border(
-        left=Side(style="thin", color="CCCCCC"),
-        right=Side(style="thin", color="CCCCCC"),
-        top=Side(style="thin", color="CCCCCC"),
-        bottom=Side(style="thin", color="CCCCCC"),
-    )
+def _sev_override(sev: str):
+    """Override that colours a cell by severity (grey for an unknown value)."""
+    fill, font = SEVERITY_COLORS.get(sev, ("CCCCCC", "000000"))
+    return lambda cell: style_badge(cell, fill, font)
 
-    def hdr(cell, fill=None, size=9, color="FFFFFF"):
-        cell.fill = fill or red_fill
-        cell.font = Font(bold=True, size=size, color=color)
-        cell.alignment = Alignment(horizontal="center", vertical="center", wrap_text=True)
-        cell.border = thin
 
-    def dat(cell, fill=None, size=9, bold=False, align="left"):
-        if fill:
-            cell.fill = fill
-        cell.font = Font(size=size, bold=bold)
-        cell.alignment = Alignment(horizontal=align, vertical="top", wrap_text=True)
-        cell.border = thin
+def _tier_override(tier: str):
+    """Override that colours an Evidence cell by citation tier (INFERRED when unknown)."""
+    fill, font = _TIER_COLORS.get(tier, _TIER_COLORS["INFERRED"])
+    return lambda cell: style_badge(cell, fill, font)
 
-    def severity_fill(sev: str) -> PatternFill:
-        c = SEVERITY_COLORS.get(sev, ("CCCCCC", "000000"))
-        return PatternFill("solid", fgColor=c[0])
 
-    def severity_font(sev: str):
-        c = SEVERITY_COLORS.get(sev, ("CCCCCC", "000000"))
-        return Font(bold=True, size=9, color=c[1])
+def _badge_override(color: str, wrap: bool = True):
+    """Override that paints a white-on-`color` badge."""
+    return lambda cell: style_badge(cell, color, wrap=wrap)
 
-    # Citation trust tier — set on findings by core/impact_analyzer.py's
-    # _ground_citations_from_kb (VERIFIED/SUPPORTED, real KB match) and
-    # _enforce_source_citations (INFERRED, no match — LLM guess only).
-    # Older entries predating this field render as INFERRED, which is the
-    # correct default: unmatched-until-proven-otherwise, not an error state.
-    TIER_COLORS = {
-        "VERIFIED":  ("1A7A3C", "FFFFFF"),  # green — same-module, high-confidence KB match
-        "SUPPORTED": ("E8520A", "FFFFFF"),  # amber — weaker or cross-module KB match
-        "INFERRED":  ("888888", "FFFFFF"),  # grey — no KB match, verify manually
-    }
 
-    def tier_fill(tier: str) -> PatternFill:
-        c = TIER_COLORS.get(tier, TIER_COLORS["INFERRED"])
-        return PatternFill("solid", fgColor=c[0])
+def _add_table_sheet(wb, title: str, headers: list, widths: dict, header_color: str, entries: list,
+                     empty_message: str = "No items identified for this release.",
+                     tab_color: Optional[str] = None):
+    """Create a data sheet: frozen header row, header, body rows or the 'no data' row."""
+    ws = wb.create_sheet(title)
+    ws.freeze_panes = "A2"
+    if tab_color:
+        ws.sheet_properties.tabColor = tab_color
+    write_header_row(ws, headers, solid(header_color), widths)
+    if entries:
+        write_styled_rows(ws, entries)
+    else:
+        write_empty_row(ws, len(headers), empty_message)
+    return ws
 
-    def tier_font(tier: str):
-        c = TIER_COLORS.get(tier, TIER_COLORS["INFERRED"])
-        return Font(bold=True, size=9, color=c[1])
 
-    def set_widths(ws, widths: dict):
-        for col, w in widths.items():
-            ws.column_dimensions[get_column_letter(col)].width = w
+# ── Executive Summary sheet ──────────────────────────────────────────────────
 
-    def empty_row(ws, col_count: int, message: str = "No items identified for this release."):
-        """Write a graceful 'no data' row spanning all columns."""
-        ws.merge_cells(start_row=2, start_column=1, end_row=2, end_column=col_count)
-        cell = ws.cell(row=2, column=1, value=message)
-        cell.fill = PatternFill("solid", fgColor="F9F9F9")
-        cell.font = Font(italic=True, size=9, color="888888")
-        cell.alignment = Alignment(horizontal="center", vertical="center", wrap_text=True)
-        cell.border = thin
-        ws.row_dimensions[2].height = 28 if len(message) < 160 else 44
+def _analysis_completeness(analysis: dict) -> tuple:
+    """(analysis_status, analysis_complete) as the report banners need them."""
+    status = analysis.get("analysis_status", "complete")
+    return status, analysis.get("analysis_complete", True) is not False and status == "complete"
 
-    stats = analysis.get("stats", {})
-    modules = analysis.get("impacted_modules", [])
-    configs = analysis.get("impacted_configurations", [])
-    integrations = analysis.get("impacted_integrations", [])
-    regression = analysis.get("regression_test_areas", [])
-    actions = analysis.get("recommended_actions", [])
-    overall_risk = analysis.get("overall_risk", "Medium")
+
+def _write_summary_banners(ws, analysis: dict, params: dict) -> None:
+    """Rows 1-5: title, subtitle, validation flag, overall risk, completeness warning."""
+    from openpyxl.styles import Alignment, Font
     release = params.get("oracle_release", "26A")
-    module_hint = params.get("module", "All")
-
-    risk_color = SEVERITY_COLORS.get(overall_risk, ("CCCCCC", "000000"))[0]
-
-    # ════════════════════════════════════════════════════════
-    # SHEET 1: Executive Summary
-    # ════════════════════════════════════════════════════════
-    ws1 = wb.active
-    ws1.title = "Executive Summary"
-
-    ws1.merge_cells("A1:G1")
-    c = ws1["A1"]
+    ws.merge_cells("A1:G1")
+    c = ws["A1"]
     c.value = f"ORACLE FUSION CLOUD {release} — RELEASE IMPACT ANALYSIS"
-    c.fill = red_fill
-    c.font = Font(bold=True, size=14, color="FFFFFF")
-    c.alignment = Alignment(horizontal="center", vertical="center")
-    ws1.row_dimensions[1].height = 32
+    style_banner(c, ORACLE_RED, 14)
+    ws.row_dimensions[1].height = 32
 
-    ws1.merge_cells("A2:G2")
-    c = ws1["A2"]
-    c.value = f"Module Focus: {module_hint}  |  Analysis Date: {_today_str()}  |  {INFOBEANS}"
+    ws.merge_cells("A2:G2")
+    c = ws["A2"]
+    c.value = f"Module Focus: {params.get('module', 'All')}  |  Analysis Date: {_today_str()}  |  {INFOBEANS}"
     c.font = Font(size=10, color=ORACLE_BLUE)
     c.alignment = Alignment(horizontal="center", vertical="center")
-    ws1.row_dimensions[2].height = 20
+    ws.row_dimensions[2].height = 20
 
     # AI output validation banner — row 3 is otherwise blank whitespace between
     # the subtitle and the risk banner, so this never displaces existing rows.
@@ -234,123 +203,138 @@ def build_impact_excel(analysis: dict, params: dict, job_id: str, output_dir: st
     # only active with ENABLE_AI_VALIDATION=true) flagged this specific result.
     validation_summary = analysis.get("validation_summary") or {}
     if validation_summary and not validation_summary.get("valid", True):
-        ws1.merge_cells("A3:G3")
-        vcell = ws1["A3"]
+        ws.merge_cells("A3:G3")
+        vcell = ws["A3"]
         errs = "; ".join(validation_summary.get("errors", [])) or "See job logs for details"
         vcell.value = (
             f"⚠ AI OUTPUT VALIDATION FLAGGED THIS REPORT — "
             f"Confidence {validation_summary.get('confidence', 0):.2f}. Review before acting: {errs}"
         )
-        vcell.fill = PatternFill("solid", fgColor="C50034")
-        vcell.font = Font(bold=True, size=10, color="FFFFFF")
-        vcell.alignment = Alignment(horizontal="center", vertical="center", wrap_text=True)
-        ws1.row_dimensions[3].height = 26
+        style_banner(vcell, "C50034", 10, wrap=True)
+        ws.row_dimensions[3].height = 26
 
-    # Overall risk banner
-    ws1.merge_cells("A4:G4")
-    risk_cell = ws1["A4"]
+    overall_risk = analysis.get("overall_risk", "Medium")
+    ws.merge_cells("A4:G4")
+    risk_cell = ws["A4"]
     risk_cell.value = f"OVERALL RISK LEVEL: {overall_risk.upper()}"
-    risk_cell.fill = PatternFill("solid", fgColor=risk_color)
-    risk_cell.font = Font(bold=True, size=16, color="FFFFFF")
-    risk_cell.alignment = Alignment(horizontal="center", vertical="center")
-    ws1.row_dimensions[4].height = 36
+    style_banner(risk_cell, SEVERITY_COLORS.get(overall_risk, ("CCCCCC", "000000"))[0], 16)
+    ws.row_dimensions[4].height = 36
 
     # Analysis-completeness banner (row 5 is otherwise blank). A partial or
     # empty analysis must never read as an all-clear: when passes failed or the
     # model returned nothing, say so in red directly under the risk level.
-    analysis_status = analysis.get("analysis_status", "complete")
-    analysis_complete = analysis.get("analysis_complete", True) is not False and analysis_status == "complete"
+    analysis_status, analysis_complete = _analysis_completeness(analysis)
     if not analysis_complete:
-        ws1.merge_cells("A5:G5")
-        pc = ws1["A5"]
+        ws.merge_cells("A5:G5")
+        pc = ws["A5"]
         warnings_text = " ".join(analysis.get("analysis_warnings") or [])
         pc.value = (
             ("⚠ PARTIAL ANALYSIS — " if analysis_status == "partial" else "⚠ NOT ASSESSED — ")
             + (warnings_text or "The analysis did not complete; do not treat missing findings as 'not impacted'.")
         )
-        pc.fill = PatternFill("solid", fgColor="B45309")
-        pc.font = Font(bold=True, size=10, color="FFFFFF")
-        pc.alignment = Alignment(horizontal="center", vertical="center", wrap_text=True)
-        ws1.row_dimensions[5].height = 44
+        style_banner(pc, "B45309", 10, wrap=True)
+        ws.row_dimensions[5].height = 44
 
-    # Stats cards (row 6 labels, row 7 values)
-    stat_data = [
+
+def _write_summary_stat_cards(ws, analysis: dict) -> None:
+    """Rows 6-7 (core counts) and 12-13 (critical / AI / opt-in / Redwood counts)."""
+    stats = analysis.get("stats", {})
+    modules = analysis.get("impacted_modules", [])
+    regression = analysis.get("regression_test_areas", [])
+    actions = analysis.get("recommended_actions", [])
+    core_stats = [
         ("Impacted Modules",    stats.get("total_impacted_modules", len(modules)),    ORACLE_RED),
         ("High Severity",       stats.get("high_severity_count", 0),                  "C50034"),
         ("Breaking Changes",    stats.get("breaking_changes", 0),                     "8B0000"),
         ("Regression Areas",    stats.get("total_regression_areas", len(regression)), ORACLE_BLUE),
-        ("Actions Required",    stats.get("total_actions", len(actions)),              "1A7A3C"),
+        ("Actions Required",    stats.get("total_actions", len(actions)),             "1A7A3C"),
         ("Deprecated Items",    stats.get("deprecated_items", 0),                     ORACLE_ORANGE),
-        ("Document Summary",    "See below",                                           "888888"),
     ]
-    ws1.row_dimensions[6].height = 18
-    ws1.row_dimensions[7].height = 38
-    for col_idx, (label, value, color) in enumerate(stat_data[:6], 1):
-        fill = PatternFill("solid", fgColor=color)
-        lc = ws1.cell(row=6, column=col_idx, value=label)
-        lc.fill = fill
-        lc.font = Font(bold=True, size=9, color="FFFFFF")
-        lc.alignment = Alignment(horizontal="center", vertical="center")
-        lc.border = thin
-        vc = ws1.cell(row=7, column=col_idx, value=value)
-        vc.fill = fill
-        vc.font = Font(bold=True, size=22, color="FFFFFF")
-        vc.alignment = Alignment(horizontal="center", vertical="center")
-        vc.border = thin
+    ws.row_dimensions[6].height = 18
+    ws.row_dimensions[7].height = 38
+    for col_idx, (label, value, color) in enumerate(core_stats, 1):
+        write_stat_tile(ws, col_idx, 6, label, value, solid(color), 22)
 
-    # Executive summary text
-    row_start = 9
-    summary_label = ws1.cell(row=row_start, column=1, value="Executive Summary")
-    summary_label.fill = gray_fill
-    summary_label.font = Font(bold=True, size=9)
-    summary_label.border = thin
-    summary_label.alignment = Alignment(horizontal="left", vertical="top", wrap_text=True)
+    ext_stats = [
+        ("Critical Items", stats.get("critical_count", 0), "8B0000"),
+        ("AI Capabilities", stats.get("ai_capabilities_count", 0), "7C3AED"),
+        ("Opt-In Required", stats.get("opt_in_required_count", 0), ORACLE_ORANGE),
+        ("Redwood Changes", stats.get("redwood_changes_count", 0), ORACLE_BLUE),
+    ]
+    ws.row_dimensions[12].height = 18
+    ws.row_dimensions[13].height = 38
+    for col_idx, (label, value, color) in enumerate(ext_stats, 1):
+        write_stat_tile(ws, col_idx, 12, label, value, solid(color), 22)
 
-    ws1.merge_cells(f"B{row_start}:G{row_start}")
-    summary_cell = ws1.cell(row=row_start, column=2, value=analysis.get("executive_summary", ""))
-    summary_cell.font = Font(size=9)
-    summary_cell.alignment = Alignment(horizontal="left", vertical="top", wrap_text=True)
-    summary_cell.border = thin
-    ws1.row_dimensions[row_start].height = 80
 
-    # Document summary
-    row_start += 1
-    ds_label = ws1.cell(row=row_start, column=1, value="Document Summary")
-    ds_label.fill = gray_fill
-    ds_label.font = Font(bold=True, size=9)
-    ds_label.border = thin
-    ds_label.alignment = Alignment(horizontal="left", vertical="top")
+def _write_summary_text_rows(ws, analysis: dict) -> None:
+    """Rows 9-10: the executive summary and the document summary."""
+    from openpyxl.styles import Alignment, Font
+    gray_fill = solid(ORACLE_LIGHT_GRAY)
+    for row, label, key, wrap_label, height in (
+        (9, "Executive Summary", "executive_summary", True, 80),
+        (10, "Document Summary", "document_summary", None, 50),
+    ):
+        style_label(ws.cell(row=row, column=1, value=label), gray_fill, wrap=wrap_label)
+        ws.merge_cells(f"B{row}:G{row}")
+        cell = ws.cell(row=row, column=2, value=analysis.get(key, ""))
+        cell.font = Font(size=9)
+        cell.alignment = Alignment(horizontal="left", vertical="top", wrap_text=True)
+        cell.border = thin_border()
+        ws.row_dimensions[row].height = height
 
-    ws1.merge_cells(f"B{row_start}:G{row_start}")
-    ds_cell = ws1.cell(row=row_start, column=2, value=analysis.get("document_summary", ""))
-    ds_cell.font = Font(size=9)
-    ds_cell.alignment = Alignment(horizontal="left", vertical="top", wrap_text=True)
-    ds_cell.border = thin
-    ws1.row_dimensions[row_start].height = 50
 
-    set_widths(ws1, {1: 22, 2: 30, 3: 18, 4: 18, 5: 18, 6: 18, 7: 18})
+def _write_summary_list_row(ws, row: int, label: str, lines: list) -> None:
+    """One 'Key Points' / 'What To Do Next' row: grey label, merged B:G text of `lines`."""
+    from openpyxl.styles import Alignment, Font
+    style_label(ws.cell(row=row, column=1, value=label), solid(ORACLE_LIGHT_GRAY), wrap=None)
+    ws.merge_cells(start_row=row, start_column=2, end_row=row, end_column=7)
+    cell = ws.cell(row=row, column=2, value="\n".join(lines))
+    cell.font = Font(size=9)
+    cell.alignment = Alignment(horizontal="left", vertical="top", wrap_text=True)
+    cell.border = thin_border()
 
-    # ════════════════════════════════════════════════════════
-    # SHEET 2: Breaking Changes (consolidated high-visibility tab)
-    # ════════════════════════════════════════════════════════
-    ws_bc = wb.create_sheet("⚠ Breaking Changes")
-    ws_bc.freeze_panes = "A2"
-    ws_bc.sheet_properties.tabColor = "C50034"  # red tab
 
-    bc_headers = ["Category", "Item / Module", "Change Type", "Severity", "Description", "Immediate Action Required"]
-    bc_widths = {1: 18, 2: 28, 3: 14, 4: 12, 5: 55, 6: 50}
-    dark_red_fill = PatternFill("solid", fgColor="8B0000")
-    for col_idx, h in enumerate(bc_headers, 1):
-        hdr(ws_bc.cell(row=1, column=col_idx, value=h), fill=dark_red_fill)
-    ws_bc.row_dimensions[1].height = 28
-    set_widths(ws_bc, bc_widths)
+def _write_summary_key_points(ws, analysis: dict) -> None:
+    """Rows 15+: plain sentences read back from the finished result, ordered by what matters most."""
+    kp_row = 15
+    summary_lines = analysis.get("summary_lines") or []
+    next_steps = analysis.get("next_steps") or []
+    if summary_lines:
+        point_lines = [f"• {line}" for line in summary_lines]
+        _write_summary_list_row(ws, kp_row, "Key Points", point_lines)
+        ws.row_dimensions[kp_row].height = min(
+            300, 16 + 14 * sum(max(1, math.ceil(len(s) / 125)) for s in summary_lines))
+        kp_row += 1
+    if next_steps:
+        lines = []
+        for step in next_steps:
+            owner = f" — {step['owner_role']}" if step.get("owner_role") else ""
+            lines.append(f"{step.get('order')}. [{step.get('priority', '')}] {step.get('title', '')}{owner}")
+        _write_summary_list_row(ws, kp_row, "What To Do Next", lines)
+        ws.row_dimensions[kp_row].height = min(
+            300, 16 + 14 * sum(max(1, math.ceil(len(s) / 125)) for s in lines))
 
-    bc_rows = []
-    # Collect breaking/removed/deprecated integrations
-    for intg in integrations:
+
+def _build_summary_sheet(ws, analysis: dict, params: dict) -> None:
+    """Executive Summary sheet: banners, stat tiles, summaries, key points, next steps."""
+    ws.title = "Executive Summary"
+    _write_summary_banners(ws, analysis, params)
+    _write_summary_stat_cards(ws, analysis)
+    _write_summary_text_rows(ws, analysis)
+    set_col_widths(ws, {1: 22, 2: 30, 3: 18, 4: 18, 5: 18, 6: 18, 7: 18})
+    _write_summary_key_points(ws, analysis)
+
+
+# ── Data sheets ──────────────────────────────────────────────────────────────
+
+def _breaking_change_rows(analysis: dict) -> list:
+    """Breaking/removed/deprecated integrations plus High-severity modules and configurations."""
+    rows = []
+    for intg in analysis.get("impacted_integrations", []):
         ct = intg.get("change_type", "")
         if ct in ("Breaking", "Removed", "Deprecated"):
-            bc_rows.append({
+            rows.append({
                 "category": "Integration / API",
                 "item": intg.get("integration_name", ""),
                 "change_type": ct,
@@ -358,10 +342,9 @@ def build_impact_excel(analysis: dict, params: dict, job_id: str, output_dir: st
                 "description": intg.get("description", ""),
                 "action": intg.get("recommended_action", ""),
             })
-    # Collect High-severity modules
-    for mod in modules:
+    for mod in analysis.get("impacted_modules", []):
         if mod.get("severity") == "High":
-            bc_rows.append({
+            rows.append({
                 "category": "Module",
                 "item": mod.get("module_name", ""),
                 "change_type": "High Impact",
@@ -369,10 +352,9 @@ def build_impact_excel(analysis: dict, params: dict, job_id: str, output_dir: st
                 "description": mod.get("impact_description", ""),
                 "action": "; ".join(mod.get("key_changes", []))[:300],
             })
-    # Collect High-severity configs
-    for cfg in configs:
+    for cfg in analysis.get("impacted_configurations", []):
         if cfg.get("severity") == "High":
-            bc_rows.append({
+            rows.append({
                 "category": "Configuration",
                 "item": cfg.get("config_area", ""),
                 "change_type": "Mandatory",
@@ -380,578 +362,286 @@ def build_impact_excel(analysis: dict, params: dict, job_id: str, output_dir: st
                 "description": cfg.get("description", ""),
                 "action": cfg.get("action_required", ""),
             })
+    return rows
 
-    if bc_rows:
-        for row_idx, bc in enumerate(bc_rows, 2):
-            ct = bc["change_type"]
-            ct_color = CHANGE_TYPE_COLORS.get(ct, "C50034")
-            sev = bc["severity"]
-            row_fill = PatternFill("solid", fgColor="FFF5F5")
-            row_data = [bc["category"], bc["item"], ct, sev, bc["description"], bc["action"]]
-            for col_idx, val in enumerate(row_data, 1):
-                cell = ws_bc.cell(row=row_idx, column=col_idx, value=val)
-                if col_idx == 3:
-                    cell.fill = PatternFill("solid", fgColor=ct_color)
-                    cell.font = Font(bold=True, size=9, color="FFFFFF")
-                    cell.alignment = Alignment(horizontal="center", vertical="top", wrap_text=True)
-                    cell.border = thin
-                elif col_idx == 4:
-                    cell.fill = severity_fill(sev)
-                    cell.font = severity_font(sev)
-                    cell.alignment = Alignment(horizontal="center", vertical="top", wrap_text=True)
-                    cell.border = thin
-                else:
-                    dat(cell, fill=row_fill)
-            ws_bc.row_dimensions[row_idx].height = 45
-    else:
-        # A tick only when the analysis actually completed — after a partial /
-        # empty analysis "none identified" is not evidence of none.
-        empty_row(ws_bc, len(bc_headers),
-                  "No breaking changes identified for this release. ✓" if analysis_complete
-                  else "None identified in the analysed content — analysis was incomplete (see Executive Summary).")
-        ws_bc.cell(row=2, column=1).font = Font(italic=True, size=9, color="1A7A3C" if analysis_complete else "B45309")
 
-    # ════════════════════════════════════════════════════════
-    # SHEET 3: Impacted Modules
-    # ════════════════════════════════════════════════════════
-    ws2 = wb.create_sheet("Impacted Modules")
-    ws2.freeze_panes = "A2"
+def _build_breaking_changes_sheet(wb, analysis: dict, analysis_complete: bool) -> Any:
+    """Consolidated high-visibility tab of everything breaking, removed, deprecated or High."""
+    from openpyxl.styles import Font
+    pink_row = solid("FFF5F5")
+    entries = []
+    for row_idx, bc in enumerate(_breaking_change_rows(analysis), 2):
+        ct, sev = bc["change_type"], bc["severity"]
+        values = [bc["category"], bc["item"], ct, sev, bc["description"], bc["action"]]
+        overrides = {3: _badge_override(CHANGE_TYPE_COLORS.get(ct, "C50034")), 4: _sev_override(sev)}
+        entries.append((row_idx, values, pink_row, 45, overrides))
+    # A tick only when the analysis actually completed — after a partial /
+    # empty analysis "none identified" is not evidence of none.
+    empty_message = ("No breaking changes identified for this release. ✓" if analysis_complete
+                     else "None identified in the analysed content — analysis was incomplete (see Executive Summary).")
+    ws = _add_table_sheet(
+        wb, "⚠ Breaking Changes",
+        ["Category", "Item / Module", "Change Type", "Severity", "Description", "Immediate Action Required"],
+        {1: 18, 2: 28, 3: 14, 4: 12, 5: 55, 6: 50}, _SHEET_HEADER_COLORS["dark_red"], entries,
+        empty_message, tab_color="C50034")
+    if not entries:
+        ws.cell(row=2, column=1).font = Font(italic=True, size=9, color="1A7A3C" if analysis_complete else "B45309")
+    return ws
 
-    client_ctx = analysis.get("client_context", {})
-    has_client_context = bool(client_ctx.get("active_modules"))
+
+def _module_columns(analysis: dict) -> tuple:
+    """(headers, widths, has_client_context, has_confidence, evidence_col) for the modules sheet."""
+    modules = analysis.get("impacted_modules", [])
+    has_client_context = bool((analysis.get("client_context") or {}).get("active_modules"))
     # Additive column, present only when at least one finding carries it —
     # old entries/jobs from before this field existed render unchanged (same
     # discipline as every other conditional column in this codebase).
     has_confidence = any(mod.get("impact_confidence") for mod in modules)
-    m_headers = ["Module Name", "Severity", "Impact Description", "Affected Features", "Effort", "Navigation Path"]
-    m_widths = {1: 22, 2: 12, 3: 50, 4: 40, 5: 12, 6: 45}
+    headers = ["Module Name", "Severity", "Impact Description", "Affected Features", "Effort", "Navigation Path"]
+    widths = {1: 22, 2: 12, 3: 50, 4: 40, 5: 12, 6: 45}
     next_col = 7
     if has_client_context:
-        m_headers.append("Client Relevant")
-        m_widths[next_col] = 16
+        headers.append("Client Relevant")
+        widths[next_col] = 16
         next_col += 1
     if has_confidence:
-        m_headers.append("Impact Confidence")
-        m_widths[next_col] = 20
+        headers.append("Impact Confidence")
+        widths[next_col] = 20
         next_col += 1
-    m_headers += ["Source Citation", "Evidence"]
-    m_widths[next_col] = 45
-    m_widths[next_col + 1] = 14
-    m_citation_col, m_evidence_col = next_col, next_col + 1
-    for col_idx, h in enumerate(m_headers, 1):
-        hdr(ws2.cell(row=1, column=col_idx, value=h))
-    ws2.row_dimensions[1].height = 28
-    set_widths(ws2, m_widths)
+    headers += ["Source Citation", "Evidence"]
+    widths[next_col] = 45
+    widths[next_col + 1] = 14
+    return headers, widths, has_client_context, has_confidence, next_col + 1
 
-    if modules:
-        for row_idx, mod in enumerate(modules, 2):
-            sev = mod.get("severity", "Medium")
-            row_fill = white_fill if row_idx % 2 == 0 else blue_alt
-            features = "\n".join(f"• {f}" for f in mod.get("affected_features", []))
-            impact_desc = mod.get("impact_description", "")
-            if mod.get("cross_pillar_note"):
-                impact_desc = f"{impact_desc}\n\n⚠ {mod['cross_pillar_note']}"
-            tier = mod.get("citation_tier", "INFERRED")
-            row_data = [
-                mod.get("module_name", ""),
-                sev,
-                impact_desc,
-                features,
-                mod.get("effort_estimate", ""),
-                mod.get("navigation_path", ""),
-            ]
-            if has_client_context:
-                row_data.append("✅ Yes" if mod.get("client_relevant") else "— No")
-            if has_confidence:
-                row_data.append(_confidence_label(mod.get("impact_confidence", "")))
-            row_data += [mod.get("source_citation", ""), tier]
-            for col_idx, val in enumerate(row_data, 1):
-                cell = ws2.cell(row=row_idx, column=col_idx, value=val)
-                if col_idx == 2:  # Severity column — color coded
-                    cell.fill = severity_fill(sev)
-                    cell.font = severity_font(sev)
-                    cell.alignment = Alignment(horizontal="center", vertical="top", wrap_text=True)
-                    cell.border = thin
-                elif col_idx == m_evidence_col:
-                    cell.fill = tier_fill(tier)
-                    cell.font = tier_font(tier)
-                    cell.alignment = Alignment(horizontal="center", vertical="top", wrap_text=True)
-                    cell.border = thin
-                else:
-                    dat(cell, fill=row_fill)
-            ws2.row_dimensions[row_idx].height = max(40, len(features.split("\n")) * 14)
-    else:
-        empty_row(ws2, len(m_headers))
 
-    # ════════════════════════════════════════════════════════
-    # SHEET 3: Configurations
-    # ════════════════════════════════════════════════════════
-    ws3 = wb.create_sheet("Configurations")
-    ws3.freeze_panes = "A2"
+def _build_modules_sheet(wb, analysis: dict) -> Any:
+    """Impacted Modules sheet; Client Relevant / Impact Confidence columns appear only with data."""
+    headers, widths, has_client_context, has_confidence, evidence_col = _module_columns(analysis)
+    entries = []
+    for row_idx, mod in enumerate(analysis.get("impacted_modules", []), 2):
+        sev = mod.get("severity", "Medium")
+        features = "\n".join(f"• {f}" for f in mod.get("affected_features", []))
+        impact_desc = mod.get("impact_description", "")
+        if mod.get("cross_pillar_note"):
+            impact_desc = f"{impact_desc}\n\n⚠ {mod['cross_pillar_note']}"
+        tier = mod.get("citation_tier", "INFERRED")
+        values = [mod.get("module_name", ""), sev, impact_desc, features,
+                  mod.get("effort_estimate", ""), mod.get("navigation_path", "")]
+        if has_client_context:
+            values.append("✅ Yes" if mod.get("client_relevant") else "— No")
+        if has_confidence:
+            values.append(_confidence_label(mod.get("impact_confidence", "")))
+        values += [mod.get("source_citation", ""), tier]
+        fill = solid("FFFFFF") if row_idx % 2 == 0 else solid(ORACLE_BLUE_ALT)
+        height = max(40, len(features.split("\n")) * 14)
+        entries.append((row_idx, values, fill, height, {2: _sev_override(sev), evidence_col: _tier_override(tier)}))
+    return _add_table_sheet(wb, "Impacted Modules", headers, widths, ORACLE_RED, entries)
 
-    c_headers = ["Config Area", "Module", "Severity", "Description", "Action Required", "Navigation Path",
-                 "Source Citation", "Evidence"]
-    c_widths = {1: 28, 2: 20, 3: 12, 4: 50, 5: 45, 6: 45, 7: 45, 8: 14}
-    c_evidence_col = 8
-    for col_idx, h in enumerate(c_headers, 1):
-        hdr(ws3.cell(row=1, column=col_idx, value=h), fill=blue_fill)
-    ws3.row_dimensions[1].height = 28
-    set_widths(ws3, c_widths)
 
-    if configs:
-        for row_idx, cfg in enumerate(configs, 2):
-            sev = cfg.get("severity", "Medium")
-            tier = cfg.get("citation_tier", "INFERRED")
-            row_fill = white_fill if row_idx % 2 == 0 else pink_fill
-            row_data = [
-                cfg.get("config_area", ""),
-                cfg.get("module", ""),
-                sev,
-                cfg.get("description", ""),
-                cfg.get("action_required", ""),
-                cfg.get("navigation_path", ""),
-                cfg.get("source_citation", ""),
-                tier,
-            ]
-            for col_idx, val in enumerate(row_data, 1):
-                cell = ws3.cell(row=row_idx, column=col_idx, value=val)
-                if col_idx == 3:
-                    cell.fill = severity_fill(sev)
-                    cell.font = severity_font(sev)
-                    cell.alignment = Alignment(horizontal="center", vertical="top", wrap_text=True)
-                    cell.border = thin
-                elif col_idx == c_evidence_col:
-                    cell.fill = tier_fill(tier)
-                    cell.font = tier_font(tier)
-                    cell.alignment = Alignment(horizontal="center", vertical="top", wrap_text=True)
-                    cell.border = thin
-                else:
-                    dat(cell, fill=row_fill)
-            ws3.row_dimensions[row_idx].height = 40
-    else:
-        empty_row(ws3, len(c_headers))
+def _build_configurations_sheet(wb, analysis: dict) -> Any:
+    """Configurations sheet."""
+    entries = []
+    for row_idx, cfg in enumerate(analysis.get("impacted_configurations", []), 2):
+        sev = cfg.get("severity", "Medium")
+        tier = cfg.get("citation_tier", "INFERRED")
+        values = [cfg.get("config_area", ""), cfg.get("module", ""), sev, cfg.get("description", ""),
+                  cfg.get("action_required", ""), cfg.get("navigation_path", ""),
+                  cfg.get("source_citation", ""), tier]
+        fill = solid("FFFFFF") if row_idx % 2 == 0 else solid(ORACLE_PINK_ALT)
+        entries.append((row_idx, values, fill, 40, {3: _sev_override(sev), 8: _tier_override(tier)}))
+    return _add_table_sheet(
+        wb, "Configurations",
+        ["Config Area", "Module", "Severity", "Description", "Action Required", "Navigation Path",
+         "Source Citation", "Evidence"],
+        {1: 28, 2: 20, 3: 12, 4: 50, 5: 45, 6: 45, 7: 45, 8: 14}, ORACLE_BLUE, entries)
 
-    # ════════════════════════════════════════════════════════
-    # SHEET 4: Integrations
-    # ════════════════════════════════════════════════════════
-    ws4 = wb.create_sheet("Integrations")
-    ws4.freeze_panes = "A2"
 
-    i_headers = ["Integration / API", "Module", "Change Type", "Severity", "Description", "Recommended Action",
-                 "Source Citation", "Evidence"]
-    i_widths = {1: 30, 2: 20, 3: 14, 4: 12, 5: 50, 6: 45, 7: 45, 8: 14}
-    i_evidence_col = 8
-    for col_idx, h in enumerate(i_headers, 1):
-        hdr(ws4.cell(row=1, column=col_idx, value=h), fill=orange_fill)
-    ws4.row_dimensions[1].height = 28
-    set_widths(ws4, i_widths)
+def _build_integrations_sheet(wb, analysis: dict) -> Any:
+    """Integrations sheet."""
+    entries = []
+    for row_idx, intg in enumerate(analysis.get("impacted_integrations", []), 2):
+        sev = intg.get("severity", "Medium")
+        change_type = intg.get("change_type", "Enhanced")
+        tier = intg.get("citation_tier", "INFERRED")
+        values = [intg.get("integration_name", ""), intg.get("module", ""), change_type, sev,
+                  intg.get("description", ""), intg.get("recommended_action", ""),
+                  intg.get("source_citation", ""), tier]
+        fill = solid("FFFFFF") if row_idx % 2 == 0 else solid("FFF3E8")
+        overrides = {3: _badge_override(CHANGE_TYPE_COLORS.get(change_type, "888888")),
+                     4: _sev_override(sev), 8: _tier_override(tier)}
+        entries.append((row_idx, values, fill, 40, overrides))
+    return _add_table_sheet(
+        wb, "Integrations",
+        ["Integration / API", "Module", "Change Type", "Severity", "Description", "Recommended Action",
+         "Source Citation", "Evidence"],
+        {1: 30, 2: 20, 3: 14, 4: 12, 5: 50, 6: 45, 7: 45, 8: 14}, ORACLE_ORANGE, entries)
 
-    if integrations:
-        for row_idx, intg in enumerate(integrations, 2):
-            sev = intg.get("severity", "Medium")
-            change_type = intg.get("change_type", "Enhanced")
-            ct_color = CHANGE_TYPE_COLORS.get(change_type, "888888")
-            tier = intg.get("citation_tier", "INFERRED")
-            row_fill = white_fill if row_idx % 2 == 0 else PatternFill("solid", fgColor="FFF3E8")
-            row_data = [
-                intg.get("integration_name", ""),
-                intg.get("module", ""),
-                change_type,
-                sev,
-                intg.get("description", ""),
-                intg.get("recommended_action", ""),
-                intg.get("source_citation", ""),
-                tier,
-            ]
-            for col_idx, val in enumerate(row_data, 1):
-                cell = ws4.cell(row=row_idx, column=col_idx, value=val)
-                if col_idx == 3:  # Change type
-                    cell.fill = PatternFill("solid", fgColor=ct_color)
-                    cell.font = Font(bold=True, size=9, color="FFFFFF")
-                    cell.alignment = Alignment(horizontal="center", vertical="top", wrap_text=True)
-                    cell.border = thin
-                elif col_idx == 4:  # Severity
-                    cell.fill = severity_fill(sev)
-                    cell.font = severity_font(sev)
-                    cell.alignment = Alignment(horizontal="center", vertical="top", wrap_text=True)
-                    cell.border = thin
-                elif col_idx == i_evidence_col:
-                    cell.fill = tier_fill(tier)
-                    cell.font = tier_font(tier)
-                    cell.alignment = Alignment(horizontal="center", vertical="top", wrap_text=True)
-                    cell.border = thin
-                else:
-                    dat(cell, fill=row_fill)
-            ws4.row_dimensions[row_idx].height = 40
-    else:
-        empty_row(ws4, len(i_headers))
 
-    # ════════════════════════════════════════════════════════
-    # SHEET 5: Regression Test Plan
-    # ════════════════════════════════════════════════════════
-    ws5 = wb.create_sheet("Regression Test Plan")
-    ws5.freeze_panes = "A2"
+def _build_regression_sheet(wb, analysis: dict) -> Any:
+    """Regression Test Plan sheet."""
+    entries = []
+    for row_idx, reg in enumerate(analysis.get("regression_test_areas", []), 2):
+        priority = reg.get("priority", "P2")
+        values = [reg.get("area", ""), reg.get("module", ""), priority, reg.get("test_scope", ""),
+                  reg.get("rationale", ""), reg.get("estimated_cycles", 1), "Not Started"]
+        fill = solid("FFFFFF") if row_idx % 2 == 0 else solid("EDF7F0")
+        entries.append((row_idx, values, fill, 45,
+                        {3: _badge_override(PRIORITY_COLORS.get(priority, "888888"), wrap=False)}))
+    return _add_table_sheet(
+        wb, "Regression Test Plan",
+        ["Test Area", "Module", "Priority", "Test Scope", "Rationale", "Est. Cycles", "Status"],
+        {1: 35, 2: 20, 3: 10, 4: 55, 5: 45, 6: 12, 7: 16}, _SHEET_HEADER_COLORS["green"], entries)
 
-    r_headers = ["Test Area", "Module", "Priority", "Test Scope", "Rationale", "Est. Cycles", "Status"]
-    r_widths = {1: 35, 2: 20, 3: 10, 4: 55, 5: 45, 6: 12, 7: 16}
-    for col_idx, h in enumerate(r_headers, 1):
-        hdr(ws5.cell(row=1, column=col_idx, value=h), fill=PatternFill("solid", fgColor="1A7A3C"))
-    ws5.row_dimensions[1].height = 28
-    set_widths(ws5, r_widths)
 
-    if regression:
-        for row_idx, reg in enumerate(regression, 2):
-            priority = reg.get("priority", "P2")
-            p_color = PRIORITY_COLORS.get(priority, "888888")
-            row_fill = white_fill if row_idx % 2 == 0 else PatternFill("solid", fgColor="EDF7F0")
-            row_data = [
-                reg.get("area", ""),
-                reg.get("module", ""),
-                priority,
-                reg.get("test_scope", ""),
-                reg.get("rationale", ""),
-                reg.get("estimated_cycles", 1),
-                "Not Started",
-            ]
-            for col_idx, val in enumerate(row_data, 1):
-                cell = ws5.cell(row=row_idx, column=col_idx, value=val)
-                if col_idx == 3:
-                    cell.fill = PatternFill("solid", fgColor=p_color)
-                    cell.font = Font(bold=True, size=9, color="FFFFFF")
-                    cell.alignment = Alignment(horizontal="center", vertical="top")
-                    cell.border = thin
-                else:
-                    dat(cell, fill=row_fill)
-            ws5.row_dimensions[row_idx].height = 45
-    else:
-        empty_row(ws5, len(r_headers))
+def _build_action_plan_sheet(wb, analysis: dict) -> Any:
+    """Action Plan sheet."""
+    entries = []
+    for row_idx, act in enumerate(analysis.get("recommended_actions", []), 2):
+        priority = act.get("priority", "Short-Term")
+        pre_go_live = "✓ Yes" if act.get("due_before_go_live", False) else "No"
+        values = [act.get("action_id", ""), act.get("title", ""), priority, act.get("category", ""),
+                  act.get("description", ""), act.get("owner_role", ""), act.get("effort", ""),
+                  pre_go_live, "Open"]
+        fill = solid("FFFFFF") if row_idx % 2 == 0 else solid("F5F0FF")
+        go_live_fill = solid("E8F5EE") if pre_go_live.startswith("✓") else fill
+        overrides = {3: _badge_override(PRIORITY_COLORS.get(priority, "888888"), wrap=False),
+                     8: lambda cell, f=go_live_fill: style_data(cell, fill=f)}
+        entries.append((row_idx, values, fill, 45, overrides))
+    return _add_table_sheet(
+        wb, "Action Plan",
+        ["Action ID", "Title", "Priority", "Category", "Description", "Owner Role", "Effort",
+         "Pre-Go-Live", "Status"],
+        {1: 12, 2: 35, 3: 14, 4: 16, 5: 55, 6: 25, 7: 12, 8: 12, 9: 16},
+        _SHEET_HEADER_COLORS["purple"], entries)
 
-    # ════════════════════════════════════════════════════════
-    # SHEET 6: Action Plan
-    # ════════════════════════════════════════════════════════
-    ws6 = wb.create_sheet("Action Plan")
-    ws6.freeze_panes = "A2"
 
-    a_headers = ["Action ID", "Title", "Priority", "Category", "Description", "Owner Role", "Effort", "Pre-Go-Live", "Status"]
-    a_widths = {1: 12, 2: 35, 3: 14, 4: 16, 5: 55, 6: 25, 7: 12, 8: 12, 9: 16}
-    for col_idx, h in enumerate(a_headers, 1):
-        hdr(ws6.cell(row=1, column=col_idx, value=h), fill=PatternFill("solid", fgColor="7C3AED"))
-    ws6.row_dimensions[1].height = 28
-    set_widths(ws6, a_widths)
+def _build_ai_sheet(wb, analysis: dict) -> Any:
+    """AI Capabilities sheet (detected agentic features)."""
+    entries = []
+    for row_idx, ai in enumerate(analysis.get("ai_capabilities", []), 2):
+        risk = ai.get("risk_level", "High")
+        tier = ai.get("citation_tier", "INFERRED")
+        values = [ai.get("agent_name", ""), ai.get("module", ""), ai.get("enablement", "Opt-in Required"),
+                  ai.get("config_required", ""), ai.get("automation_conflict", ""), risk,
+                  ai.get("source_citation", _INFERRED_CITATION), tier, _ai_source_label(ai)]
+        fill = solid("F5F0FF") if row_idx % 2 == 0 else solid("FFFFFF")
+        entries.append((row_idx, values, fill, 40, {6: _sev_override(risk), 8: _tier_override(tier)}))
+    return _add_table_sheet(
+        wb, "🤖 AI Capabilities",
+        ["Agent / Feature", "Module", "Enablement", "Config Required", "Automation Conflict", "Risk Level",
+         "Source Citation", "Evidence", "Detected By"],
+        {1: 30, 2: 20, 3: 18, 4: 40, 5: 45, 6: 12, 7: 50, 8: 14, 9: 30},
+        _SHEET_HEADER_COLORS["purple"], entries,
+        analysis.get("ai_detection_note") or "No AI/agentic features detected in this release.",
+        tab_color="7C3AED")
 
-    if actions:
-        for row_idx, act in enumerate(actions, 2):
-            priority = act.get("priority", "Short-Term")
-            p_color = PRIORITY_COLORS.get(priority, "888888")
-            row_fill = white_fill if row_idx % 2 == 0 else PatternFill("solid", fgColor="F5F0FF")
-            pre_go_live = "✓ Yes" if act.get("due_before_go_live", False) else "No"
-            row_data = [
-                act.get("action_id", ""),
-                act.get("title", ""),
-                priority,
-                act.get("category", ""),
-                act.get("description", ""),
-                act.get("owner_role", ""),
-                act.get("effort", ""),
-                pre_go_live,
-                "Open",
-            ]
-            for col_idx, val in enumerate(row_data, 1):
-                cell = ws6.cell(row=row_idx, column=col_idx, value=val)
-                if col_idx == 3:
-                    cell.fill = PatternFill("solid", fgColor=p_color)
-                    cell.font = Font(bold=True, size=9, color="FFFFFF")
-                    cell.alignment = Alignment(horizontal="center", vertical="top")
-                    cell.border = thin
-                elif col_idx == 8:
-                    dat(cell, fill=PatternFill("solid", fgColor="E8F5EE") if pre_go_live.startswith("✓") else row_fill)
-                else:
-                    dat(cell, fill=row_fill)
-            ws6.row_dimensions[row_idx].height = 45
-    else:
-        empty_row(ws6, len(a_headers))
 
-    # ════════════════════════════════════════════════════════
-    # SHEET 7: AI Capabilities (new — detected agentic features)
-    # ════════════════════════════════════════════════════════
-    ai_capabilities = analysis.get("ai_capabilities", [])
-    ws_ai = wb.create_sheet("🤖 AI Capabilities")
-    ws_ai.freeze_panes = "A2"
-    ws_ai.sheet_properties.tabColor = "7C3AED"  # purple tab
+def _build_opt_in_sheet(wb, analysis: dict) -> Any:
+    """Opt-In Tracker sheet."""
+    entries = []
+    for row_idx, oi in enumerate(analysis.get("opt_in_tracker", []), 2):
+        tier = oi.get("citation_tier", "INFERRED")
+        required = "✓ Yes" if oi.get("opt_in_required") else "No"
+        values = [oi.get("feature", ""), oi.get("module", ""), required, oi.get("business_impact", ""),
+                  oi.get("action_required", ""), oi.get("effort", "Medium"), oi.get("upgrade_dependency", ""),
+                  oi.get("source_citation", _INFERRED_CITATION), tier]
+        fill = solid("FFF3E8") if row_idx % 2 == 0 else solid("FFFFFF")
+        required_color = "C50034" if required.startswith("✓") else "1A7A3C"
+        entries.append((row_idx, values, fill, 40,
+                        {3: _badge_override(required_color, wrap=False), 9: _tier_override(tier)}))
+    return _add_table_sheet(
+        wb, "⚙ Opt-In Tracker",
+        ["Feature", "Module", "Opt-In Required", "Business Impact", "Action Required", "Effort",
+         "Upgrade Dependency", "Source Citation", "Evidence"],
+        {1: 30, 2: 20, 3: 14, 4: 45, 5: 45, 6: 10, 7: 35, 8: 50, 9: 14}, ORACLE_ORANGE, entries,
+        "No opt-in required features detected.", tab_color="E8520A")
 
-    ai_headers = ["Agent / Feature", "Module", "Enablement", "Config Required",
-                  "Automation Conflict", "Risk Level", "Source Citation", "Evidence", "Detected By"]
-    ai_widths = {1: 30, 2: 20, 3: 18, 4: 40, 5: 45, 6: 12, 7: 50, 8: 14, 9: 30}
-    ai_evidence_col = 8
-    purple_fill = PatternFill("solid", fgColor="7C3AED")
-    for col_idx, h in enumerate(ai_headers, 1):
-        hdr(ws_ai.cell(row=1, column=col_idx, value=h), fill=purple_fill)
-    ws_ai.row_dimensions[1].height = 28
-    set_widths(ws_ai, ai_widths)
 
-    if ai_capabilities:
-        for row_idx, ai in enumerate(ai_capabilities, 2):
-            risk = ai.get("risk_level", "High")
-            tier = ai.get("citation_tier", "INFERRED")
-            row_fill = PatternFill("solid", fgColor="F5F0FF") if row_idx % 2 == 0 else white_fill
-            row_data = [
-                ai.get("agent_name", ""),
-                ai.get("module", ""),
-                ai.get("enablement", "Opt-in Required"),
-                ai.get("config_required", ""),
-                ai.get("automation_conflict", ""),
-                risk,
-                ai.get("source_citation", "Inferred — verify against Oracle docs"),
-                tier,
-                _ai_source_label(ai),
-            ]
-            for col_idx, val in enumerate(row_data, 1):
-                cell = ws_ai.cell(row=row_idx, column=col_idx, value=val)
-                if col_idx == 6:
-                    cell.fill = severity_fill(risk)
-                    cell.font = severity_font(risk)
-                    cell.alignment = Alignment(horizontal="center", vertical="top", wrap_text=True)
-                    cell.border = thin
-                elif col_idx == ai_evidence_col:
-                    cell.fill = tier_fill(tier)
-                    cell.font = tier_font(tier)
-                    cell.alignment = Alignment(horizontal="center", vertical="top", wrap_text=True)
-                    cell.border = thin
-                else:
-                    dat(cell, fill=row_fill)
-            ws_ai.row_dimensions[row_idx].height = 40
-    else:
-        empty_row(ws_ai, len(ai_headers),
-                  analysis.get("ai_detection_note") or "No AI/agentic features detected in this release.")
-
-    # ════════════════════════════════════════════════════════
-    # SHEET 8: Opt-In Tracker
-    # ════════════════════════════════════════════════════════
-    opt_in_tracker = analysis.get("opt_in_tracker", [])
-    ws_oi = wb.create_sheet("⚙ Opt-In Tracker")
-    ws_oi.freeze_panes = "A2"
-    ws_oi.sheet_properties.tabColor = "E8520A"
-
-    oi_headers = ["Feature", "Module", "Opt-In Required", "Business Impact",
-                  "Action Required", "Effort", "Upgrade Dependency", "Source Citation", "Evidence"]
-    oi_widths = {1: 30, 2: 20, 3: 14, 4: 45, 5: 45, 6: 10, 7: 35, 8: 50, 9: 14}
-    oi_evidence_col = 9
-    for col_idx, h in enumerate(oi_headers, 1):
-        hdr(ws_oi.cell(row=1, column=col_idx, value=h), fill=orange_fill)
-    ws_oi.row_dimensions[1].height = 28
-    set_widths(ws_oi, oi_widths)
-
-    if opt_in_tracker:
-        for row_idx, oi in enumerate(opt_in_tracker, 2):
-            row_fill = PatternFill("solid", fgColor="FFF3E8") if row_idx % 2 == 0 else white_fill
-            tier = oi.get("citation_tier", "INFERRED")
-            row_data = [
-                oi.get("feature", ""),
-                oi.get("module", ""),
-                "✓ Yes" if oi.get("opt_in_required") else "No",
-                oi.get("business_impact", ""),
-                oi.get("action_required", ""),
-                oi.get("effort", "Medium"),
-                oi.get("upgrade_dependency", ""),
-                oi.get("source_citation", "Inferred — verify against Oracle docs"),
-                tier,
-            ]
-            for col_idx, val in enumerate(row_data, 1):
-                cell = ws_oi.cell(row=row_idx, column=col_idx, value=val)
-                if col_idx == 3:
-                    cell.fill = PatternFill("solid", fgColor="C50034") if val.startswith("✓") else PatternFill("solid", fgColor="1A7A3C")
-                    cell.font = Font(bold=True, size=9, color="FFFFFF")
-                    cell.alignment = Alignment(horizontal="center", vertical="top")
-                    cell.border = thin
-                elif col_idx == oi_evidence_col:
-                    cell.fill = tier_fill(tier)
-                    cell.font = tier_font(tier)
-                    cell.alignment = Alignment(horizontal="center", vertical="top", wrap_text=True)
-                    cell.border = thin
-                else:
-                    dat(cell, fill=row_fill)
-            ws_oi.row_dimensions[row_idx].height = 40
-    else:
-        empty_row(ws_oi, len(oi_headers), "No opt-in required features detected.")
-
-    # ════════════════════════════════════════════════════════
-    # SHEET 9: Redwood Impact
-    # ════════════════════════════════════════════════════════
-    redwood_impacts = analysis.get("redwood_impacts", [])
-    ws_rw = wb.create_sheet("🎨 Redwood Impact")
-    ws_rw.freeze_panes = "A2"
-    ws_rw.sheet_properties.tabColor = "1E3C78"
-
-    rw_headers = ["Feature", "Module", "UI Change Type", "Navigation Change",
-                  "Impacted Roles", "Training Required", "Productivity Impact", "Source Citation", "Evidence"]
-    rw_widths = {1: 30, 2: 20, 3: 22, 4: 40, 5: 35, 6: 16, 7: 18, 8: 50, 9: 14}
-    rw_evidence_col = 9
-    for col_idx, h in enumerate(rw_headers, 1):
-        hdr(ws_rw.cell(row=1, column=col_idx, value=h), fill=blue_fill)
-    ws_rw.row_dimensions[1].height = 28
-    set_widths(ws_rw, rw_widths)
-
-    if redwood_impacts:
-        for row_idx, rw in enumerate(redwood_impacts, 2):
-            row_fill = blue_alt if row_idx % 2 == 0 else white_fill
-            roles = rw.get("impacted_roles", [])
-            roles_str = "\n".join(f"• {r}" for r in roles) if isinstance(roles, list) else str(roles)
-            training = rw.get("training_required", "Yes")
-            prod_impact = rw.get("productivity_impact", "Medium")
-            tier = rw.get("citation_tier", "INFERRED")
-            row_data = [
-                rw.get("feature", ""),
-                rw.get("module", ""),
-                rw.get("ui_change_type", ""),
-                rw.get("navigation_change", ""),
-                roles_str,
-                training,
-                prod_impact,
-                rw.get("source_citation", "Inferred — verify against Oracle docs"),
-                tier,
-            ]
-            for col_idx, val in enumerate(row_data, 1):
-                cell = ws_rw.cell(row=row_idx, column=col_idx, value=val)
-                if col_idx == 6:
-                    cell.fill = PatternFill("solid", fgColor="C50034") if training == "Yes" else PatternFill("solid", fgColor="1A7A3C")
-                    cell.font = Font(bold=True, size=9, color="FFFFFF")
-                    cell.alignment = Alignment(horizontal="center", vertical="top")
-                    cell.border = thin
-                elif col_idx == 7:
-                    color_map = {"High": "C50034", "Medium": "E8520A", "Low": "1A7A3C"}
-                    cell.fill = PatternFill("solid", fgColor=color_map.get(prod_impact, "888888"))
-                    cell.font = Font(bold=True, size=9, color="FFFFFF")
-                    cell.alignment = Alignment(horizontal="center", vertical="top")
-                    cell.border = thin
-                elif col_idx == rw_evidence_col:
-                    cell.fill = tier_fill(tier)
-                    cell.font = tier_font(tier)
-                    cell.alignment = Alignment(horizontal="center", vertical="top", wrap_text=True)
-                    cell.border = thin
-                else:
-                    dat(cell, fill=row_fill)
-            ws_rw.row_dimensions[row_idx].height = max(40, len(roles) * 14 + 12)
-    else:
-        empty_row(ws_rw, len(rw_headers), "No Redwood UI changes detected in this release.")
-
-    # ════════════════════════════════════════════════════════
-    # SHEET 10: Coverage Gaps (pillar validation)
-    # ════════════════════════════════════════════════════════
-    coverage_gaps = analysis.get("coverage_gaps", [])
-    ws_cg = wb.create_sheet("📊 Coverage Gaps")
-    ws_cg.freeze_panes = "A2"
-
-    cg_headers = ["Pillar", "Status", "Reason", "Recommendation", "Risk Assessment"]
-    cg_widths = {1: 18, 2: 16, 3: 45, 4: 50, 5: 30}
-    slate_fill = PatternFill("solid", fgColor="374151")
-    for col_idx, h in enumerate(cg_headers, 1):
-        hdr(ws_cg.cell(row=1, column=col_idx, value=h), fill=slate_fill)
-    ws_cg.row_dimensions[1].height = 28
-    set_widths(ws_cg, cg_widths)
-
-    if coverage_gaps:
-        status_colors = {
-            "Not Analyzed": "C50034",
-            "Not In Scope": "888888",
-            "Covered": "1A7A3C",
+def _build_redwood_sheet(wb, analysis: dict) -> Any:
+    """Redwood Impact sheet."""
+    productivity_colors = {"High": "C50034", "Medium": "E8520A", "Low": "1A7A3C"}
+    entries = []
+    for row_idx, rw in enumerate(analysis.get("redwood_impacts", []), 2):
+        roles = rw.get("impacted_roles", [])
+        roles_str = "\n".join(f"• {r}" for r in roles) if isinstance(roles, list) else str(roles)
+        training = rw.get("training_required", "Yes")
+        prod_impact = rw.get("productivity_impact", "Medium")
+        tier = rw.get("citation_tier", "INFERRED")
+        values = [rw.get("feature", ""), rw.get("module", ""), rw.get("ui_change_type", ""),
+                  rw.get("navigation_change", ""), roles_str, training, prod_impact,
+                  rw.get("source_citation", _INFERRED_CITATION), tier]
+        fill = solid(ORACLE_BLUE_ALT) if row_idx % 2 == 0 else solid("FFFFFF")
+        overrides = {
+            6: _badge_override("C50034" if training == "Yes" else "1A7A3C", wrap=False),
+            7: _badge_override(productivity_colors.get(prod_impact, "888888"), wrap=False),
+            9: _tier_override(tier),
         }
-        for row_idx, gap in enumerate(coverage_gaps, 2):
-            status = gap.get("status", "Not In Scope")
-            s_color = status_colors.get(status, "888888")
-            row_fill = PatternFill("solid", fgColor="FFF5F5") if status == "Not Analyzed" else PatternFill("solid", fgColor="F9F9F9")
-            row_data = [gap.get("pillar", ""), status, gap.get("reason", ""),
-                        gap.get("recommendation", ""), gap.get("risk", "")]
-            for col_idx, val in enumerate(row_data, 1):
-                cell = ws_cg.cell(row=row_idx, column=col_idx, value=val)
-                if col_idx == 2:
-                    cell.fill = PatternFill("solid", fgColor=s_color)
-                    cell.font = Font(bold=True, size=9, color="FFFFFF")
-                    cell.alignment = Alignment(horizontal="center", vertical="top")
-                    cell.border = thin
-                else:
-                    dat(cell, fill=row_fill)
-            ws_cg.row_dimensions[row_idx].height = 36
-    else:
-        empty_row(ws_cg, len(cg_headers), "All pillars covered in this analysis. ✓")
+        entries.append((row_idx, values, fill, max(40, len(roles) * 14 + 12), overrides))
+    return _add_table_sheet(
+        wb, "🎨 Redwood Impact",
+        ["Feature", "Module", "UI Change Type", "Navigation Change", "Impacted Roles", "Training Required",
+         "Productivity Impact", "Source Citation", "Evidence"],
+        {1: 30, 2: 20, 3: 22, 4: 40, 5: 35, 6: 16, 7: 18, 8: 50, 9: 14}, ORACLE_BLUE, entries,
+        "No Redwood UI changes detected in this release.", tab_color="1E3C78")
 
-    # Update Executive Summary sheet with new stats
-    # Add AI/Opt-In/Redwood stats row to Sheet 1
-    ai_count = stats.get("ai_capabilities_count", 0)
-    opt_count = stats.get("opt_in_required_count", 0)
-    rw_count  = stats.get("redwood_changes_count", 0)
-    cr_count  = stats.get("critical_count", 0)
 
-    ext_stats = [
-        ("Critical Items", cr_count, "8B0000"),
-        ("AI Capabilities", ai_count, "7C3AED"),
-        ("Opt-In Required", opt_count, ORACLE_ORANGE),
-        ("Redwood Changes", rw_count, ORACLE_BLUE),
-    ]
-    ws1.row_dimensions[12].height = 18
-    ws1.row_dimensions[13].height = 38
-    for col_idx, (label, value, color) in enumerate(ext_stats, 1):
-        fill = PatternFill("solid", fgColor=color)
-        lc = ws1.cell(row=12, column=col_idx, value=label)
-        lc.fill = fill
-        lc.font = Font(bold=True, size=9, color="FFFFFF")
-        lc.alignment = Alignment(horizontal="center", vertical="center")
-        lc.border = thin
-        vc = ws1.cell(row=13, column=col_idx, value=value)
-        vc.fill = fill
-        vc.font = Font(bold=True, size=22, color="FFFFFF")
-        vc.alignment = Alignment(horizontal="center", vertical="center")
-        vc.border = thin
+def _build_coverage_gaps_sheet(wb, analysis: dict) -> Any:
+    """Coverage Gaps sheet (pillar validation)."""
+    status_colors = {"Not Analyzed": "C50034", "Not In Scope": "888888", "Covered": "1A7A3C"}
+    entries = []
+    for row_idx, gap in enumerate(analysis.get("coverage_gaps", []), 2):
+        status = gap.get("status", "Not In Scope")
+        values = [gap.get("pillar", ""), status, gap.get("reason", ""), gap.get("recommendation", ""),
+                  gap.get("risk", "")]
+        fill = solid("FFF5F5") if status == "Not Analyzed" else solid("F9F9F9")
+        entries.append((row_idx, values, fill, 36,
+                        {2: _badge_override(status_colors.get(status, "888888"), wrap=False)}))
+    return _add_table_sheet(
+        wb, "📊 Coverage Gaps", ["Pillar", "Status", "Reason", "Recommendation", "Risk Assessment"],
+        {1: 18, 2: 16, 3: 45, 4: 50, 5: 30}, _SHEET_HEADER_COLORS["slate"], entries,
+        "All pillars covered in this analysis. ✓")
 
-    # Key points + "what to do next" (rows 15+ of the Executive Summary): plain
-    # sentences read back from the finished result, ordered by what matters most.
-    kp_row = 15
-    summary_lines = analysis.get("summary_lines") or []
-    next_steps = analysis.get("next_steps") or []
-    if summary_lines:
-        kp_label = ws1.cell(row=kp_row, column=1, value="Key Points")
-        kp_label.fill = gray_fill
-        kp_label.font = Font(bold=True, size=9)
-        kp_label.border = thin
-        kp_label.alignment = Alignment(horizontal="left", vertical="top")
-        ws1.merge_cells(start_row=kp_row, start_column=2, end_row=kp_row, end_column=7)
-        kp_cell = ws1.cell(row=kp_row, column=2, value="\n".join(f"• {line}" for line in summary_lines))
-        kp_cell.font = Font(size=9)
-        kp_cell.alignment = Alignment(horizontal="left", vertical="top", wrap_text=True)
-        kp_cell.border = thin
-        ws1.row_dimensions[kp_row].height = min(300, 16 + 14 * sum(max(1, math.ceil(len(s) / 125)) for s in summary_lines))
-        kp_row += 1
-    if next_steps:
-        ns_label = ws1.cell(row=kp_row, column=1, value="What To Do Next")
-        ns_label.fill = gray_fill
-        ns_label.font = Font(bold=True, size=9)
-        ns_label.border = thin
-        ns_label.alignment = Alignment(horizontal="left", vertical="top")
-        ws1.merge_cells(start_row=kp_row, start_column=2, end_row=kp_row, end_column=7)
-        lines = []
-        for step in next_steps:
-            owner = f" — {step['owner_role']}" if step.get("owner_role") else ""
-            lines.append(f"{step.get('order')}. [{step.get('priority', '')}] {step.get('title', '')}{owner}")
-        ns_cell = ws1.cell(row=kp_row, column=2, value="\n".join(lines))
-        ns_cell.font = Font(size=9)
-        ns_cell.alignment = Alignment(horizontal="left", vertical="top", wrap_text=True)
-        ns_cell.border = thin
-        ws1.row_dimensions[kp_row].height = min(300, 16 + 14 * sum(max(1, math.ceil(len(s) / 125)) for s in lines))
 
-    # Usability pass over the data sheets: wrapped-text row heights, header filters,
-    # and print setup (landscape, one page wide, header row repeated) — the sheets
-    # are 8-9 columns wide and used to print across several pages sideways.
-    for ws_ in (ws_bc, ws2, ws3, ws4, ws5, ws6, ws_ai, ws_oi, ws_rw, ws_cg):
+def _finish_workbook(wb, data_sheets: tuple) -> None:
+    """Usability pass: wrapped-text row heights, header filters and print setup (landscape,
+    one page wide, header row repeated) — the sheets are 8-9 columns wide and used to print
+    across several pages sideways."""
+    from openpyxl.worksheet.properties import PageSetupProperties
+    for ws_ in data_sheets:
         _autosize_rows(ws_)
         _add_filter(ws_, ws_.max_column)
         ws_.print_title_rows = "1:1"
-    from openpyxl.worksheet.properties import PageSetupProperties
     for ws_ in wb.worksheets:
         ws_.page_setup.orientation = "landscape"
         ws_.page_setup.fitToWidth = 1
         ws_.page_setup.fitToHeight = 0
         ws_.sheet_properties.pageSetUpPr = PageSetupProperties(fitToPage=True)
 
+
+def build_impact_excel(analysis: dict, params: dict, job_id: str, output_dir: str) -> str:
+    """Build 6-sheet Impact Analysis Excel workbook. Returns file path."""
+    from openpyxl import Workbook
+
+    wb = Workbook()
+    _build_summary_sheet(wb.active, analysis, params)
+    _, analysis_complete = _analysis_completeness(analysis)
+    data_sheets = (
+        _build_breaking_changes_sheet(wb, analysis, analysis_complete),
+        _build_modules_sheet(wb, analysis),
+        _build_configurations_sheet(wb, analysis),
+        _build_integrations_sheet(wb, analysis),
+        _build_regression_sheet(wb, analysis),
+        _build_action_plan_sheet(wb, analysis),
+        _build_ai_sheet(wb, analysis),
+        _build_opt_in_sheet(wb, analysis),
+        _build_redwood_sheet(wb, analysis),
+        _build_coverage_gaps_sheet(wb, analysis),
+    )
+    _finish_workbook(wb, data_sheets)
+
     # Save
+    release = params.get("oracle_release", "26A")
+    module_hint = params.get("module", "All")
     os.makedirs(output_dir, exist_ok=True)
     timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
     filename = f"ReleaseImpact_{_file_part(release, '26A')}_{_file_part(module_hint)}_{timestamp}.xlsx"

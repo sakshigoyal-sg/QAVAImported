@@ -176,6 +176,11 @@ def _write_catalog(release: str, modules: dict) -> None:
 
 
 def main() -> int:
+    from core.source_authorization import decision as _auth_decision  # ADR-100: collection needs an allowed/conditional row
+    _d = _auth_decision("oracle_readiness", "automated_collection")
+    if not _d["allowed"]:
+        print("blocked by source authorization (ADR-100): " + _d["reason"])
+        return 2
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("releases", nargs="*", help="releases to backfill (default: all existing)")
     ap.add_argument("--dry-run", action="store_true", help="report counts without writing")

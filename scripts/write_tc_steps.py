@@ -609,7 +609,6 @@ def build_steps_negative(tc_name: str, module: str, meta: dict) -> list:
     action = detect_action(tc_name)
     feature = extract_feature(tc_name)
     nav = get_nav_path(module, tc_name, meta)
-    fields = meta.get("fields", {})
     obj = meta.get("key_object", "record")
     role = meta.get("role", "Application User")
 
@@ -641,7 +640,6 @@ def build_steps_negative(tc_name: str, module: str, meta: dict) -> list:
 def build_steps_boundary(tc_name: str, module: str, meta: dict) -> list:
     feature = extract_feature(tc_name)
     nav = get_nav_path(module, tc_name, meta)
-    fields = meta.get("fields", {})
     obj = meta.get("key_object", "record")
     role = meta.get("role", "Application User")
 
@@ -720,9 +718,6 @@ def build_tc_steps(tc_name: str, module: str) -> dict:
 
     scenario = detect_scenario_type(tc_name)
     feature = extract_feature(tc_name)
-    nav = get_nav_path(module, tc_name, meta)
-    obj = meta.get("key_object", "record")
-
     if scenario == "negative":
         steps = build_steps_negative(tc_name, module, meta)
     elif scenario == "boundary":
@@ -751,9 +746,10 @@ def build_tc_steps(tc_name: str, module: str) -> dict:
 # ─────────────────────────────────────────────────────────────────────────────
 
 def main():
-    tc_file = Path("/tmp/all_tcs.json")
+    import os
+    tc_file = Path(os.environ.get("TC_EXTRACT_FILE") or (Path(__file__).resolve().parent.parent / "data" / "all_tcs.json"))
     if not tc_file.exists():
-        print("ERROR: /tmp/all_tcs.json not found. Run the extract first.")
+        print(f"ERROR: {tc_file} not found. Run the extract first (or set TC_EXTRACT_FILE).")
         sys.exit(1)
 
     by_module = json.loads(tc_file.read_text())

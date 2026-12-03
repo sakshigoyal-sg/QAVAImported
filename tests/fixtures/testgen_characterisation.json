@@ -1,0 +1,3248 @@
+{
+ "debate": {
+  "coverage_report": {},
+  "generation_stats": {
+   "_generation_all_failed": false,
+   "boundary_count": 1,
+   "chunks_attempted": 1,
+   "chunks_failed": 0,
+   "custom_count": 0,
+   "diagnostics": {
+    "chunk_trace": [
+     {
+      "case_count": 6,
+      "debate": true,
+      "failed_fr_count": 0,
+      "name": "chunk_1",
+      "ok": true,
+      "provider": "anthropic",
+      "top_up": false,
+      "unit": "fr_chunk"
+     }
+    ],
+    "environment": "E",
+    "kb_state": "K",
+    "llm_call_summary": {
+     "events": 0,
+     "failed_calls": 0,
+     "total_calls": 0,
+     "total_duration_ms": 0
+    },
+    "llm_call_trace": 0
+   },
+   "failed_requirements": [],
+   "integration_count": 1,
+   "kb_match_triage": {
+    "generate": 0,
+    "modify": 0,
+    "reuse": 0
+   },
+   "kb_reused_count": 0,
+   "knowledge_canonical_module": null,
+   "knowledge_chunks_used": 0,
+   "knowledge_grounded": false,
+   "negative_count": 1,
+   "positive_count": 2,
+   "reconciliation_count": 0,
+   "requirements_covered": 2,
+   "requirements_extracted_count": 2,
+   "resilience_count": 0,
+   "scenarios_count": 1,
+   "sections_covered": 0,
+   "security_count": 1,
+   "test_cases_count": 6,
+   "warnings": []
+  },
+  "test_cases": [
+   {
+    "actual_result": "",
+    "applicability_rule": "Traces directly to FR-001 in the source document.",
+    "business_context_type": "",
+    "business_context_value": "",
+    "client_specific": "NO",
+    "coverage_status": "OK",
+    "created_date": "D",
+    "execution_system": "Oracle Fusion Payables",
+    "expected_final_outcome": "Done chunk_generation fc1135 case 0",
+    "implementation_applicability": "CORE",
+    "kb_reuse_mode": "NO_KB_MATCH",
+    "l2_process": "Process 1",
+    "module": "Payables",
+    "oracle_fusion_validity": "VALID",
+    "pillar": "Functional",
+    "priority": "P2",
+    "quality_gate_reasons": [
+     "Only 1 step(s) \u2014 likely incomplete for a real scenario."
+    ],
+    "quality_gate_verdict": "UNKNOWN_REQUIRES_REVIEW",
+    "requirement_id": "FR-001",
+    "s_no": 1,
+    "scenario_id": "TS-001",
+    "status": "Not Executed",
+    "steps": [
+     {
+      "action": "Do chunk_generation fc1135 case 0",
+      "expected_result": "ok",
+      "step_no": 1
+     }
+    ],
+    "sub_module": "",
+    "summary": "chunk_generation fc1135 case 0",
+    "synthetic_test_data": false,
+    "tc_id": "PAY-001",
+    "tc_name": "chunk_generation fc1135 case 0",
+    "test_data_source": "DOCUMENT",
+    "test_type": "Positive",
+    "tpl_applicable": "NO",
+    "traceability_type": "DIRECT"
+   },
+   {
+    "actual_result": "",
+    "applicability_rule": "Traces directly to FR-002 in the source document.",
+    "business_context_type": "",
+    "business_context_value": "",
+    "client_specific": "NO",
+    "coverage_status": "OK",
+    "created_date": "D",
+    "execution_system": "Oracle Fusion Payables",
+    "expected_final_outcome": "Done chunk_generation fc1135 case 1",
+    "implementation_applicability": "CORE",
+    "kb_reuse_mode": "NO_KB_MATCH",
+    "l2_process": "Process 1",
+    "module": "Payables",
+    "oracle_fusion_validity": "VALID",
+    "pillar": "Functional",
+    "priority": "P2",
+    "quality_gate_reasons": [
+     "Only 1 step(s) \u2014 likely incomplete for a real scenario."
+    ],
+    "quality_gate_verdict": "UNKNOWN_REQUIRES_REVIEW",
+    "requirement_id": "FR-002",
+    "s_no": 2,
+    "scenario_id": "TS-001",
+    "status": "Not Executed",
+    "steps": [
+     {
+      "action": "Do chunk_generation fc1135 case 1",
+      "expected_result": "ok",
+      "step_no": 1
+     }
+    ],
+    "sub_module": "",
+    "summary": "chunk_generation fc1135 case 1",
+    "synthetic_test_data": false,
+    "tc_id": "PAY-002",
+    "tc_name": "chunk_generation fc1135 case 1",
+    "test_data_source": "DOCUMENT",
+    "test_type": "Validation",
+    "tpl_applicable": "NO",
+    "traceability_type": "DIRECT"
+   },
+   {
+    "actual_result": "",
+    "applicability_rule": "Traces directly to FR-001 in the source document.",
+    "business_context_type": "",
+    "business_context_value": "",
+    "client_specific": "NO",
+    "coverage_status": "OK",
+    "created_date": "D",
+    "execution_system": "Oracle Fusion Payables",
+    "expected_final_outcome": "Done chunk_generation fc1135 case 2",
+    "implementation_applicability": "CORE",
+    "kb_reuse_mode": "NO_KB_MATCH",
+    "l2_process": "Process 1",
+    "module": "Payables",
+    "oracle_fusion_validity": "VALID",
+    "pillar": "Functional",
+    "priority": "P2",
+    "quality_gate_reasons": [
+     "Only 1 step(s) \u2014 likely incomplete for a real scenario."
+    ],
+    "quality_gate_verdict": "UNKNOWN_REQUIRES_REVIEW",
+    "requirement_id": "FR-001",
+    "s_no": 3,
+    "scenario_id": "TS-001",
+    "status": "Not Executed",
+    "steps": [
+     {
+      "action": "Do chunk_generation fc1135 case 2",
+      "expected_result": "ok",
+      "step_no": 1
+     }
+    ],
+    "sub_module": "",
+    "summary": "chunk_generation fc1135 case 2",
+    "synthetic_test_data": false,
+    "tc_id": "PAY-003",
+    "tc_name": "chunk_generation fc1135 case 2",
+    "test_data_source": "DOCUMENT",
+    "test_type": "Boundary",
+    "tpl_applicable": "NO",
+    "traceability_type": "DIRECT"
+   },
+   {
+    "actual_result": "",
+    "applicability_rule": "Traces directly to FR-002 in the source document.",
+    "business_context_type": "",
+    "business_context_value": "",
+    "client_specific": "NO",
+    "coverage_status": "OK",
+    "created_date": "D",
+    "execution_system": "Oracle Fusion Payables",
+    "expected_final_outcome": "Done chunk_generation fc1135 case 3",
+    "implementation_applicability": "CORE",
+    "kb_reuse_mode": "NO_KB_MATCH",
+    "l2_process": "Process 1",
+    "module": "Payables",
+    "oracle_fusion_validity": "VALID",
+    "pillar": "Security",
+    "priority": "P2",
+    "quality_gate_reasons": [
+     "Only 1 step(s) \u2014 likely incomplete for a real scenario."
+    ],
+    "quality_gate_verdict": "UNKNOWN_REQUIRES_REVIEW",
+    "requirement_id": "FR-002",
+    "s_no": 4,
+    "scenario_id": "TS-001",
+    "status": "Not Executed",
+    "steps": [
+     {
+      "action": "Do chunk_generation fc1135 case 3",
+      "expected_result": "ok",
+      "step_no": 1
+     }
+    ],
+    "sub_module": "",
+    "summary": "chunk_generation fc1135 case 3",
+    "synthetic_test_data": false,
+    "tc_id": "PAY-004",
+    "tc_name": "chunk_generation fc1135 case 3",
+    "test_data_source": "DOCUMENT",
+    "test_type": "Security",
+    "tpl_applicable": "NO",
+    "traceability_type": "DIRECT"
+   },
+   {
+    "actual_result": "",
+    "applicability_rule": "Traces directly to FR-001 in the source document.",
+    "business_context_type": "",
+    "business_context_value": "",
+    "client_specific": "NO",
+    "coverage_status": "OK",
+    "created_date": "D",
+    "execution_system": "Oracle Fusion Payables",
+    "expected_final_outcome": "Done chunk_generation fc1135 case 4",
+    "implementation_applicability": "CORE",
+    "kb_reuse_mode": "NO_KB_MATCH",
+    "l2_process": "Process 1",
+    "module": "Payables",
+    "oracle_fusion_validity": "VALID",
+    "pillar": "Integration",
+    "priority": "P2",
+    "quality_gate_reasons": [
+     "Only 1 step(s) \u2014 likely incomplete for a real scenario."
+    ],
+    "quality_gate_verdict": "UNKNOWN_REQUIRES_REVIEW",
+    "requirement_id": "FR-001",
+    "s_no": 5,
+    "scenario_id": "TS-001",
+    "status": "Not Executed",
+    "steps": [
+     {
+      "action": "Do chunk_generation fc1135 case 4",
+      "expected_result": "ok",
+      "step_no": 1
+     }
+    ],
+    "sub_module": "",
+    "summary": "chunk_generation fc1135 case 4",
+    "synthetic_test_data": false,
+    "tc_id": "PAY-005",
+    "tc_name": "chunk_generation fc1135 case 4",
+    "test_data_source": "DOCUMENT",
+    "test_type": "Integration",
+    "tpl_applicable": "NO",
+    "traceability_type": "DIRECT"
+   },
+   {
+    "actual_result": "",
+    "applicability_rule": "Traces directly to FR-002 in the source document.",
+    "business_context_type": "",
+    "business_context_value": "",
+    "client_specific": "NO",
+    "coverage_status": "OK",
+    "created_date": "D",
+    "execution_system": "Oracle Fusion Payables",
+    "expected_final_outcome": "Done chunk_generation fc1135 case 5",
+    "implementation_applicability": "CORE",
+    "kb_reuse_mode": "NO_KB_MATCH",
+    "l2_process": "Process 1",
+    "module": "Payables",
+    "oracle_fusion_validity": "VALID",
+    "pillar": "Functional",
+    "priority": "P2",
+    "quality_gate_reasons": [
+     "Only 1 step(s) \u2014 likely incomplete for a real scenario."
+    ],
+    "quality_gate_verdict": "UNKNOWN_REQUIRES_REVIEW",
+    "requirement_id": "FR-002",
+    "s_no": 6,
+    "scenario_id": "TS-001",
+    "status": "Not Executed",
+    "steps": [
+     {
+      "action": "Do chunk_generation fc1135 case 5",
+      "expected_result": "ok",
+      "step_no": 1
+     }
+    ],
+    "sub_module": "",
+    "summary": "chunk_generation fc1135 case 5",
+    "synthetic_test_data": false,
+    "tc_id": "PAY-006",
+    "tc_name": "chunk_generation fc1135 case 5",
+    "test_data_source": "DOCUMENT",
+    "test_type": "Positive",
+    "tpl_applicable": "NO",
+    "traceability_type": "DIRECT"
+   }
+  ],
+  "test_scenarios": [
+   {
+    "description": "End-to-end validation of Process 1 process within Payables",
+    "estimated_duration_mins": 30,
+    "priority": "P2",
+    "process_id": "Process 1",
+    "scenario_id": "TS-001",
+    "scenario_name": "Payables \u2014 Process 1",
+    "test_type": "Functional"
+   }
+  ]
+ },
+ "fr_mode": {
+  "coverage_report": {},
+  "generation_stats": {
+   "_generation_all_failed": false,
+   "boundary_count": 2,
+   "chunks_attempted": 2,
+   "chunks_failed": 0,
+   "custom_count": 0,
+   "diagnostics": {
+    "chunk_trace": [
+     {
+      "case_count": 6,
+      "debate": false,
+      "failed_fr_count": 0,
+      "name": "chunk_1",
+      "ok": true,
+      "provider": "anthropic",
+      "unit": "fr_chunk"
+     },
+     {
+      "case_count": 6,
+      "debate": false,
+      "failed_fr_count": 0,
+      "name": "chunk_2",
+      "ok": true,
+      "provider": "anthropic",
+      "unit": "fr_chunk"
+     }
+    ],
+    "environment": "E",
+    "kb_state": "K",
+    "llm_call_summary": {
+     "events": 0,
+     "failed_calls": 0,
+     "total_calls": 0,
+     "total_duration_ms": 0
+    },
+    "llm_call_trace": 0
+   },
+   "failed_requirements": [],
+   "integration_count": 2,
+   "kb_match_triage": {
+    "generate": 0,
+    "modify": 0,
+    "reuse": 0
+   },
+   "kb_reused_count": 0,
+   "knowledge_canonical_module": null,
+   "knowledge_chunks_used": 0,
+   "knowledge_grounded": false,
+   "negative_count": 2,
+   "positive_count": 4,
+   "reconciliation_count": 0,
+   "requirements_covered": 4,
+   "requirements_extracted_count": 4,
+   "resilience_count": 0,
+   "scenarios_count": 2,
+   "sections_covered": 0,
+   "security_count": 2,
+   "test_cases_count": 12,
+   "warnings": []
+  },
+  "test_cases": [
+   {
+    "actual_result": "",
+    "applicability_rule": "Traces directly to FR-001 in the source document.",
+    "business_context_type": "",
+    "business_context_value": "",
+    "client_specific": "NO",
+    "coverage_status": "OK",
+    "created_date": "D",
+    "execution_system": "Oracle Fusion Payables",
+    "expected_final_outcome": "Done chunk_generation 61281d case 0",
+    "implementation_applicability": "CORE",
+    "kb_reuse_mode": "NO_KB_MATCH",
+    "l2_process": "Process 1",
+    "module": "Payables",
+    "oracle_fusion_validity": "VALID",
+    "pillar": "Functional",
+    "priority": "P2",
+    "quality_gate_reasons": [
+     "Only 1 step(s) \u2014 likely incomplete for a real scenario."
+    ],
+    "quality_gate_verdict": "UNKNOWN_REQUIRES_REVIEW",
+    "requirement_id": "FR-001",
+    "s_no": 1,
+    "scenario_id": "TS-001",
+    "status": "Not Executed",
+    "steps": [
+     {
+      "action": "Do chunk_generation 61281d case 0",
+      "expected_result": "ok",
+      "step_no": 1
+     }
+    ],
+    "sub_module": "",
+    "summary": "chunk_generation 61281d case 0",
+    "synthetic_test_data": false,
+    "tc_id": "PAY-001",
+    "tc_name": "chunk_generation 61281d case 0",
+    "test_data_source": "DOCUMENT",
+    "test_type": "Positive",
+    "tpl_applicable": "NO",
+    "traceability_type": "DIRECT"
+   },
+   {
+    "actual_result": "",
+    "applicability_rule": "Traces directly to FR-003 in the source document.",
+    "business_context_type": "",
+    "business_context_value": "",
+    "client_specific": "NO",
+    "coverage_status": "OK",
+    "created_date": "D",
+    "execution_system": "Oracle Fusion Payables",
+    "expected_final_outcome": "Done chunk_generation 61281d case 1",
+    "implementation_applicability": "CORE",
+    "kb_reuse_mode": "NO_KB_MATCH",
+    "l2_process": "Process 1",
+    "module": "Payables",
+    "oracle_fusion_validity": "VALID",
+    "pillar": "Functional",
+    "priority": "P2",
+    "quality_gate_reasons": [
+     "Only 1 step(s) \u2014 likely incomplete for a real scenario."
+    ],
+    "quality_gate_verdict": "UNKNOWN_REQUIRES_REVIEW",
+    "requirement_id": "FR-003",
+    "s_no": 2,
+    "scenario_id": "TS-001",
+    "status": "Not Executed",
+    "steps": [
+     {
+      "action": "Do chunk_generation 61281d case 1",
+      "expected_result": "ok",
+      "step_no": 1
+     }
+    ],
+    "sub_module": "",
+    "summary": "chunk_generation 61281d case 1",
+    "synthetic_test_data": false,
+    "tc_id": "PAY-002",
+    "tc_name": "chunk_generation 61281d case 1",
+    "test_data_source": "DOCUMENT",
+    "test_type": "Validation",
+    "tpl_applicable": "NO",
+    "traceability_type": "DIRECT"
+   },
+   {
+    "actual_result": "",
+    "applicability_rule": "Traces directly to FR-001 in the source document.",
+    "business_context_type": "",
+    "business_context_value": "",
+    "client_specific": "NO",
+    "coverage_status": "OK",
+    "created_date": "D",
+    "execution_system": "Oracle Fusion Payables",
+    "expected_final_outcome": "Done chunk_generation 61281d case 2",
+    "implementation_applicability": "CORE",
+    "kb_reuse_mode": "NO_KB_MATCH",
+    "l2_process": "Process 1",
+    "module": "Payables",
+    "oracle_fusion_validity": "VALID",
+    "pillar": "Functional",
+    "priority": "P2",
+    "quality_gate_reasons": [
+     "Only 1 step(s) \u2014 likely incomplete for a real scenario."
+    ],
+    "quality_gate_verdict": "UNKNOWN_REQUIRES_REVIEW",
+    "requirement_id": "FR-001",
+    "s_no": 3,
+    "scenario_id": "TS-001",
+    "status": "Not Executed",
+    "steps": [
+     {
+      "action": "Do chunk_generation 61281d case 2",
+      "expected_result": "ok",
+      "step_no": 1
+     }
+    ],
+    "sub_module": "",
+    "summary": "chunk_generation 61281d case 2",
+    "synthetic_test_data": false,
+    "tc_id": "PAY-003",
+    "tc_name": "chunk_generation 61281d case 2",
+    "test_data_source": "DOCUMENT",
+    "test_type": "Boundary",
+    "tpl_applicable": "NO",
+    "traceability_type": "DIRECT"
+   },
+   {
+    "actual_result": "",
+    "applicability_rule": "Traces directly to FR-003 in the source document.",
+    "business_context_type": "",
+    "business_context_value": "",
+    "client_specific": "NO",
+    "coverage_status": "OK",
+    "created_date": "D",
+    "execution_system": "Oracle Fusion Payables",
+    "expected_final_outcome": "Done chunk_generation 61281d case 3",
+    "implementation_applicability": "CORE",
+    "kb_reuse_mode": "NO_KB_MATCH",
+    "l2_process": "Process 1",
+    "module": "Payables",
+    "oracle_fusion_validity": "VALID",
+    "pillar": "Security",
+    "priority": "P2",
+    "quality_gate_reasons": [
+     "Only 1 step(s) \u2014 likely incomplete for a real scenario."
+    ],
+    "quality_gate_verdict": "UNKNOWN_REQUIRES_REVIEW",
+    "requirement_id": "FR-003",
+    "s_no": 4,
+    "scenario_id": "TS-001",
+    "status": "Not Executed",
+    "steps": [
+     {
+      "action": "Do chunk_generation 61281d case 3",
+      "expected_result": "ok",
+      "step_no": 1
+     }
+    ],
+    "sub_module": "",
+    "summary": "chunk_generation 61281d case 3",
+    "synthetic_test_data": false,
+    "tc_id": "PAY-004",
+    "tc_name": "chunk_generation 61281d case 3",
+    "test_data_source": "DOCUMENT",
+    "test_type": "Security",
+    "tpl_applicable": "NO",
+    "traceability_type": "DIRECT"
+   },
+   {
+    "actual_result": "",
+    "applicability_rule": "Traces directly to FR-001 in the source document.",
+    "business_context_type": "",
+    "business_context_value": "",
+    "client_specific": "NO",
+    "coverage_status": "OK",
+    "created_date": "D",
+    "execution_system": "Oracle Fusion Payables",
+    "expected_final_outcome": "Done chunk_generation 61281d case 4",
+    "implementation_applicability": "CORE",
+    "kb_reuse_mode": "NO_KB_MATCH",
+    "l2_process": "Process 1",
+    "module": "Payables",
+    "oracle_fusion_validity": "VALID",
+    "pillar": "Integration",
+    "priority": "P2",
+    "quality_gate_reasons": [
+     "Only 1 step(s) \u2014 likely incomplete for a real scenario."
+    ],
+    "quality_gate_verdict": "UNKNOWN_REQUIRES_REVIEW",
+    "requirement_id": "FR-001",
+    "s_no": 5,
+    "scenario_id": "TS-001",
+    "status": "Not Executed",
+    "steps": [
+     {
+      "action": "Do chunk_generation 61281d case 4",
+      "expected_result": "ok",
+      "step_no": 1
+     }
+    ],
+    "sub_module": "",
+    "summary": "chunk_generation 61281d case 4",
+    "synthetic_test_data": false,
+    "tc_id": "PAY-005",
+    "tc_name": "chunk_generation 61281d case 4",
+    "test_data_source": "DOCUMENT",
+    "test_type": "Integration",
+    "tpl_applicable": "NO",
+    "traceability_type": "DIRECT"
+   },
+   {
+    "actual_result": "",
+    "applicability_rule": "Traces directly to FR-003 in the source document.",
+    "business_context_type": "",
+    "business_context_value": "",
+    "client_specific": "NO",
+    "coverage_status": "OK",
+    "created_date": "D",
+    "execution_system": "Oracle Fusion Payables",
+    "expected_final_outcome": "Done chunk_generation 61281d case 5",
+    "implementation_applicability": "CORE",
+    "kb_reuse_mode": "NO_KB_MATCH",
+    "l2_process": "Process 1",
+    "module": "Payables",
+    "oracle_fusion_validity": "VALID",
+    "pillar": "Functional",
+    "priority": "P2",
+    "quality_gate_reasons": [
+     "Only 1 step(s) \u2014 likely incomplete for a real scenario."
+    ],
+    "quality_gate_verdict": "UNKNOWN_REQUIRES_REVIEW",
+    "requirement_id": "FR-003",
+    "s_no": 6,
+    "scenario_id": "TS-001",
+    "status": "Not Executed",
+    "steps": [
+     {
+      "action": "Do chunk_generation 61281d case 5",
+      "expected_result": "ok",
+      "step_no": 1
+     }
+    ],
+    "sub_module": "",
+    "summary": "chunk_generation 61281d case 5",
+    "synthetic_test_data": false,
+    "tc_id": "PAY-006",
+    "tc_name": "chunk_generation 61281d case 5",
+    "test_data_source": "DOCUMENT",
+    "test_type": "Positive",
+    "tpl_applicable": "NO",
+    "traceability_type": "DIRECT"
+   },
+   {
+    "actual_result": "",
+    "applicability_rule": "Traces directly to FR-002 in the source document.",
+    "business_context_type": "",
+    "business_context_value": "",
+    "client_specific": "NO",
+    "coverage_status": "OK",
+    "created_date": "D",
+    "execution_system": "Oracle Fusion Payables",
+    "expected_final_outcome": "Done chunk_generation c57ea5 case 0",
+    "implementation_applicability": "CORE",
+    "kb_reuse_mode": "NO_KB_MATCH",
+    "l2_process": "Process 2",
+    "module": "Payables",
+    "oracle_fusion_validity": "VALID",
+    "pillar": "Functional",
+    "priority": "P2",
+    "quality_gate_reasons": [
+     "Only 1 step(s) \u2014 likely incomplete for a real scenario."
+    ],
+    "quality_gate_verdict": "UNKNOWN_REQUIRES_REVIEW",
+    "requirement_id": "FR-002",
+    "s_no": 7,
+    "scenario_id": "TS-002",
+    "status": "Not Executed",
+    "steps": [
+     {
+      "action": "Do chunk_generation c57ea5 case 0",
+      "expected_result": "ok",
+      "step_no": 1
+     }
+    ],
+    "sub_module": "",
+    "summary": "chunk_generation c57ea5 case 0",
+    "synthetic_test_data": false,
+    "tc_id": "PAY-007",
+    "tc_name": "chunk_generation c57ea5 case 0",
+    "test_data_source": "DOCUMENT",
+    "test_type": "Positive",
+    "tpl_applicable": "NO",
+    "traceability_type": "DIRECT"
+   },
+   {
+    "actual_result": "",
+    "applicability_rule": "Traces directly to FR-004 in the source document.",
+    "business_context_type": "",
+    "business_context_value": "",
+    "client_specific": "NO",
+    "coverage_status": "OK",
+    "created_date": "D",
+    "execution_system": "Oracle Fusion Payables",
+    "expected_final_outcome": "Done chunk_generation c57ea5 case 1",
+    "implementation_applicability": "CORE",
+    "kb_reuse_mode": "NO_KB_MATCH",
+    "l2_process": "Process 2",
+    "module": "Payables",
+    "oracle_fusion_validity": "VALID",
+    "pillar": "Functional",
+    "priority": "P2",
+    "quality_gate_reasons": [
+     "Only 1 step(s) \u2014 likely incomplete for a real scenario."
+    ],
+    "quality_gate_verdict": "UNKNOWN_REQUIRES_REVIEW",
+    "requirement_id": "FR-004",
+    "s_no": 8,
+    "scenario_id": "TS-002",
+    "status": "Not Executed",
+    "steps": [
+     {
+      "action": "Do chunk_generation c57ea5 case 1",
+      "expected_result": "ok",
+      "step_no": 1
+     }
+    ],
+    "sub_module": "",
+    "summary": "chunk_generation c57ea5 case 1",
+    "synthetic_test_data": false,
+    "tc_id": "PAY-008",
+    "tc_name": "chunk_generation c57ea5 case 1",
+    "test_data_source": "DOCUMENT",
+    "test_type": "Validation",
+    "tpl_applicable": "NO",
+    "traceability_type": "DIRECT"
+   },
+   {
+    "actual_result": "",
+    "applicability_rule": "Traces directly to FR-002 in the source document.",
+    "business_context_type": "",
+    "business_context_value": "",
+    "client_specific": "NO",
+    "coverage_status": "OK",
+    "created_date": "D",
+    "execution_system": "Oracle Fusion Payables",
+    "expected_final_outcome": "Done chunk_generation c57ea5 case 2",
+    "implementation_applicability": "CORE",
+    "kb_reuse_mode": "NO_KB_MATCH",
+    "l2_process": "Process 2",
+    "module": "Payables",
+    "oracle_fusion_validity": "VALID",
+    "pillar": "Functional",
+    "priority": "P2",
+    "quality_gate_reasons": [
+     "Only 1 step(s) \u2014 likely incomplete for a real scenario."
+    ],
+    "quality_gate_verdict": "UNKNOWN_REQUIRES_REVIEW",
+    "requirement_id": "FR-002",
+    "s_no": 9,
+    "scenario_id": "TS-002",
+    "status": "Not Executed",
+    "steps": [
+     {
+      "action": "Do chunk_generation c57ea5 case 2",
+      "expected_result": "ok",
+      "step_no": 1
+     }
+    ],
+    "sub_module": "",
+    "summary": "chunk_generation c57ea5 case 2",
+    "synthetic_test_data": false,
+    "tc_id": "PAY-009",
+    "tc_name": "chunk_generation c57ea5 case 2",
+    "test_data_source": "DOCUMENT",
+    "test_type": "Boundary",
+    "tpl_applicable": "NO",
+    "traceability_type": "DIRECT"
+   },
+   {
+    "actual_result": "",
+    "applicability_rule": "Traces directly to FR-004 in the source document.",
+    "business_context_type": "",
+    "business_context_value": "",
+    "client_specific": "NO",
+    "coverage_status": "OK",
+    "created_date": "D",
+    "execution_system": "Oracle Fusion Payables",
+    "expected_final_outcome": "Done chunk_generation c57ea5 case 3",
+    "implementation_applicability": "CORE",
+    "kb_reuse_mode": "NO_KB_MATCH",
+    "l2_process": "Process 2",
+    "module": "Payables",
+    "oracle_fusion_validity": "VALID",
+    "pillar": "Security",
+    "priority": "P2",
+    "quality_gate_reasons": [
+     "Only 1 step(s) \u2014 likely incomplete for a real scenario."
+    ],
+    "quality_gate_verdict": "UNKNOWN_REQUIRES_REVIEW",
+    "requirement_id": "FR-004",
+    "s_no": 10,
+    "scenario_id": "TS-002",
+    "status": "Not Executed",
+    "steps": [
+     {
+      "action": "Do chunk_generation c57ea5 case 3",
+      "expected_result": "ok",
+      "step_no": 1
+     }
+    ],
+    "sub_module": "",
+    "summary": "chunk_generation c57ea5 case 3",
+    "synthetic_test_data": false,
+    "tc_id": "PAY-010",
+    "tc_name": "chunk_generation c57ea5 case 3",
+    "test_data_source": "DOCUMENT",
+    "test_type": "Security",
+    "tpl_applicable": "NO",
+    "traceability_type": "DIRECT"
+   },
+   {
+    "actual_result": "",
+    "applicability_rule": "Traces directly to FR-002 in the source document.",
+    "business_context_type": "",
+    "business_context_value": "",
+    "client_specific": "NO",
+    "coverage_status": "OK",
+    "created_date": "D",
+    "execution_system": "Oracle Fusion Payables",
+    "expected_final_outcome": "Done chunk_generation c57ea5 case 4",
+    "implementation_applicability": "CORE",
+    "kb_reuse_mode": "NO_KB_MATCH",
+    "l2_process": "Process 2",
+    "module": "Payables",
+    "oracle_fusion_validity": "VALID",
+    "pillar": "Integration",
+    "priority": "P2",
+    "quality_gate_reasons": [
+     "Only 1 step(s) \u2014 likely incomplete for a real scenario."
+    ],
+    "quality_gate_verdict": "UNKNOWN_REQUIRES_REVIEW",
+    "requirement_id": "FR-002",
+    "s_no": 11,
+    "scenario_id": "TS-002",
+    "status": "Not Executed",
+    "steps": [
+     {
+      "action": "Do chunk_generation c57ea5 case 4",
+      "expected_result": "ok",
+      "step_no": 1
+     }
+    ],
+    "sub_module": "",
+    "summary": "chunk_generation c57ea5 case 4",
+    "synthetic_test_data": false,
+    "tc_id": "PAY-011",
+    "tc_name": "chunk_generation c57ea5 case 4",
+    "test_data_source": "DOCUMENT",
+    "test_type": "Integration",
+    "tpl_applicable": "NO",
+    "traceability_type": "DIRECT"
+   },
+   {
+    "actual_result": "",
+    "applicability_rule": "Traces directly to FR-004 in the source document.",
+    "business_context_type": "",
+    "business_context_value": "",
+    "client_specific": "NO",
+    "coverage_status": "OK",
+    "created_date": "D",
+    "execution_system": "Oracle Fusion Payables",
+    "expected_final_outcome": "Done chunk_generation c57ea5 case 5",
+    "implementation_applicability": "CORE",
+    "kb_reuse_mode": "NO_KB_MATCH",
+    "l2_process": "Process 2",
+    "module": "Payables",
+    "oracle_fusion_validity": "VALID",
+    "pillar": "Functional",
+    "priority": "P2",
+    "quality_gate_reasons": [
+     "Only 1 step(s) \u2014 likely incomplete for a real scenario."
+    ],
+    "quality_gate_verdict": "UNKNOWN_REQUIRES_REVIEW",
+    "requirement_id": "FR-004",
+    "s_no": 12,
+    "scenario_id": "TS-002",
+    "status": "Not Executed",
+    "steps": [
+     {
+      "action": "Do chunk_generation c57ea5 case 5",
+      "expected_result": "ok",
+      "step_no": 1
+     }
+    ],
+    "sub_module": "",
+    "summary": "chunk_generation c57ea5 case 5",
+    "synthetic_test_data": false,
+    "tc_id": "PAY-012",
+    "tc_name": "chunk_generation c57ea5 case 5",
+    "test_data_source": "DOCUMENT",
+    "test_type": "Positive",
+    "tpl_applicable": "NO",
+    "traceability_type": "DIRECT"
+   }
+  ],
+  "test_scenarios": [
+   {
+    "description": "End-to-end validation of Process 1 process within Payables",
+    "estimated_duration_mins": 30,
+    "priority": "P2",
+    "process_id": "Process 1",
+    "scenario_id": "TS-001",
+    "scenario_name": "Payables \u2014 Process 1",
+    "test_type": "Functional"
+   },
+   {
+    "description": "End-to-end validation of Process 2 process within Payables",
+    "estimated_duration_mins": 30,
+    "priority": "P2",
+    "process_id": "Process 2",
+    "scenario_id": "TS-002",
+    "scenario_name": "Payables \u2014 Process 2",
+    "test_type": "Functional"
+   }
+  ]
+ },
+ "fr_mode_sequential_with_failure": {
+  "coverage_report": {},
+  "generation_stats": {
+   "_generation_all_failed": false,
+   "boundary_count": 3,
+   "chunks_attempted": 4,
+   "chunks_failed": 1,
+   "custom_count": 0,
+   "diagnostics": {
+    "chunk_trace": [
+     {
+      "case_count": 0,
+      "debate": false,
+      "failed_fr_count": 1,
+      "name": "chunk_3",
+      "ok": false,
+      "provider": "groq",
+      "unit": "fr_chunk"
+     },
+     {
+      "case_count": 0,
+      "debate": false,
+      "failed_fr_count": 1,
+      "name": "chunk_3",
+      "ok": false,
+      "provider": "groq",
+      "unit": "fr_chunk"
+     },
+     {
+      "case_count": 6,
+      "debate": false,
+      "failed_fr_count": 0,
+      "name": "chunk_1",
+      "ok": true,
+      "provider": "groq",
+      "unit": "fr_chunk"
+     },
+     {
+      "case_count": 6,
+      "debate": false,
+      "failed_fr_count": 0,
+      "name": "chunk_2",
+      "ok": true,
+      "provider": "groq",
+      "unit": "fr_chunk"
+     },
+     {
+      "case_count": 6,
+      "debate": false,
+      "failed_fr_count": 0,
+      "name": "chunk_4",
+      "ok": true,
+      "provider": "groq",
+      "unit": "fr_chunk"
+     }
+    ],
+    "environment": "E",
+    "kb_state": "K",
+    "llm_call_summary": {
+     "events": 8,
+     "failed_calls": 0,
+     "total_calls": 0,
+     "total_duration_ms": 0
+    },
+    "llm_call_trace": 8
+   },
+   "failed_requirements": [
+    {
+     "description": "Requirement 3",
+     "id": "FR-003",
+     "process_id": "BP-3"
+    }
+   ],
+   "integration_count": 3,
+   "kb_match_triage": {
+    "generate": 0,
+    "modify": 0,
+    "reuse": 0
+   },
+   "kb_reused_count": 0,
+   "knowledge_canonical_module": null,
+   "knowledge_chunks_used": 0,
+   "knowledge_grounded": false,
+   "negative_count": 3,
+   "positive_count": 6,
+   "reconciliation_count": 0,
+   "requirements_covered": 3,
+   "requirements_extracted_count": 4,
+   "resilience_count": 0,
+   "scenarios_count": 3,
+   "sections_covered": 0,
+   "security_count": 3,
+   "test_cases_count": 18,
+   "warnings": [
+    "1 of 4 requirement group(s) failed during generation and have no test cases."
+   ]
+  },
+  "test_cases": [
+   {
+    "actual_result": "",
+    "applicability_rule": "Traces directly to FR-001 in the source document.",
+    "business_context_type": "",
+    "business_context_value": "",
+    "client_specific": "NO",
+    "coverage_status": "OK",
+    "created_date": "D",
+    "execution_system": "Oracle Fusion Payables",
+    "expected_final_outcome": "Done chunk_generation c88917 case 0",
+    "implementation_applicability": "CORE",
+    "kb_reuse_mode": "NO_KB_MATCH",
+    "l2_process": "Process 1",
+    "module": "Payables",
+    "oracle_fusion_validity": "VALID",
+    "pillar": "Functional",
+    "priority": "P2",
+    "quality_gate_reasons": [
+     "Only 1 step(s) \u2014 likely incomplete for a real scenario."
+    ],
+    "quality_gate_verdict": "UNKNOWN_REQUIRES_REVIEW",
+    "requirement_id": "FR-001",
+    "s_no": 1,
+    "scenario_id": "TS-001",
+    "status": "Not Executed",
+    "steps": [
+     {
+      "action": "Do chunk_generation c88917 case 0",
+      "expected_result": "ok",
+      "step_no": 1
+     }
+    ],
+    "sub_module": "",
+    "summary": "chunk_generation c88917 case 0",
+    "synthetic_test_data": false,
+    "tc_id": "PAY-001",
+    "tc_name": "chunk_generation c88917 case 0",
+    "test_data_source": "DOCUMENT",
+    "test_type": "Positive",
+    "tpl_applicable": "NO",
+    "traceability_type": "DIRECT"
+   },
+   {
+    "actual_result": "",
+    "applicability_rule": "Traces directly to FR-001 in the source document.",
+    "business_context_type": "",
+    "business_context_value": "",
+    "client_specific": "NO",
+    "coverage_status": "OK",
+    "created_date": "D",
+    "execution_system": "Oracle Fusion Payables",
+    "expected_final_outcome": "Done chunk_generation c88917 case 1",
+    "implementation_applicability": "CORE",
+    "kb_reuse_mode": "NO_KB_MATCH",
+    "l2_process": "Process 1",
+    "module": "Payables",
+    "oracle_fusion_validity": "VALID",
+    "pillar": "Functional",
+    "priority": "P2",
+    "quality_gate_reasons": [
+     "Only 1 step(s) \u2014 likely incomplete for a real scenario."
+    ],
+    "quality_gate_verdict": "UNKNOWN_REQUIRES_REVIEW",
+    "requirement_id": "FR-001",
+    "s_no": 2,
+    "scenario_id": "TS-001",
+    "status": "Not Executed",
+    "steps": [
+     {
+      "action": "Do chunk_generation c88917 case 1",
+      "expected_result": "ok",
+      "step_no": 1
+     }
+    ],
+    "sub_module": "",
+    "summary": "chunk_generation c88917 case 1",
+    "synthetic_test_data": false,
+    "tc_id": "PAY-002",
+    "tc_name": "chunk_generation c88917 case 1",
+    "test_data_source": "DOCUMENT",
+    "test_type": "Validation",
+    "tpl_applicable": "NO",
+    "traceability_type": "DIRECT"
+   },
+   {
+    "actual_result": "",
+    "applicability_rule": "Traces directly to FR-001 in the source document.",
+    "business_context_type": "",
+    "business_context_value": "",
+    "client_specific": "NO",
+    "coverage_status": "OK",
+    "created_date": "D",
+    "execution_system": "Oracle Fusion Payables",
+    "expected_final_outcome": "Done chunk_generation c88917 case 2",
+    "implementation_applicability": "CORE",
+    "kb_reuse_mode": "NO_KB_MATCH",
+    "l2_process": "Process 1",
+    "module": "Payables",
+    "oracle_fusion_validity": "VALID",
+    "pillar": "Functional",
+    "priority": "P2",
+    "quality_gate_reasons": [
+     "Only 1 step(s) \u2014 likely incomplete for a real scenario."
+    ],
+    "quality_gate_verdict": "UNKNOWN_REQUIRES_REVIEW",
+    "requirement_id": "FR-001",
+    "s_no": 3,
+    "scenario_id": "TS-001",
+    "status": "Not Executed",
+    "steps": [
+     {
+      "action": "Do chunk_generation c88917 case 2",
+      "expected_result": "ok",
+      "step_no": 1
+     }
+    ],
+    "sub_module": "",
+    "summary": "chunk_generation c88917 case 2",
+    "synthetic_test_data": false,
+    "tc_id": "PAY-003",
+    "tc_name": "chunk_generation c88917 case 2",
+    "test_data_source": "DOCUMENT",
+    "test_type": "Boundary",
+    "tpl_applicable": "NO",
+    "traceability_type": "DIRECT"
+   },
+   {
+    "actual_result": "",
+    "applicability_rule": "Traces directly to FR-001 in the source document.",
+    "business_context_type": "",
+    "business_context_value": "",
+    "client_specific": "NO",
+    "coverage_status": "OK",
+    "created_date": "D",
+    "execution_system": "Oracle Fusion Payables",
+    "expected_final_outcome": "Done chunk_generation c88917 case 3",
+    "implementation_applicability": "CORE",
+    "kb_reuse_mode": "NO_KB_MATCH",
+    "l2_process": "Process 1",
+    "module": "Payables",
+    "oracle_fusion_validity": "VALID",
+    "pillar": "Security",
+    "priority": "P2",
+    "quality_gate_reasons": [
+     "Only 1 step(s) \u2014 likely incomplete for a real scenario."
+    ],
+    "quality_gate_verdict": "UNKNOWN_REQUIRES_REVIEW",
+    "requirement_id": "FR-001",
+    "s_no": 4,
+    "scenario_id": "TS-001",
+    "status": "Not Executed",
+    "steps": [
+     {
+      "action": "Do chunk_generation c88917 case 3",
+      "expected_result": "ok",
+      "step_no": 1
+     }
+    ],
+    "sub_module": "",
+    "summary": "chunk_generation c88917 case 3",
+    "synthetic_test_data": false,
+    "tc_id": "PAY-004",
+    "tc_name": "chunk_generation c88917 case 3",
+    "test_data_source": "DOCUMENT",
+    "test_type": "Security",
+    "tpl_applicable": "NO",
+    "traceability_type": "DIRECT"
+   },
+   {
+    "actual_result": "",
+    "applicability_rule": "Traces directly to FR-001 in the source document.",
+    "business_context_type": "",
+    "business_context_value": "",
+    "client_specific": "NO",
+    "coverage_status": "OK",
+    "created_date": "D",
+    "execution_system": "Oracle Fusion Payables",
+    "expected_final_outcome": "Done chunk_generation c88917 case 4",
+    "implementation_applicability": "CORE",
+    "kb_reuse_mode": "NO_KB_MATCH",
+    "l2_process": "Process 1",
+    "module": "Payables",
+    "oracle_fusion_validity": "VALID",
+    "pillar": "Integration",
+    "priority": "P2",
+    "quality_gate_reasons": [
+     "Only 1 step(s) \u2014 likely incomplete for a real scenario."
+    ],
+    "quality_gate_verdict": "UNKNOWN_REQUIRES_REVIEW",
+    "requirement_id": "FR-001",
+    "s_no": 5,
+    "scenario_id": "TS-001",
+    "status": "Not Executed",
+    "steps": [
+     {
+      "action": "Do chunk_generation c88917 case 4",
+      "expected_result": "ok",
+      "step_no": 1
+     }
+    ],
+    "sub_module": "",
+    "summary": "chunk_generation c88917 case 4",
+    "synthetic_test_data": false,
+    "tc_id": "PAY-005",
+    "tc_name": "chunk_generation c88917 case 4",
+    "test_data_source": "DOCUMENT",
+    "test_type": "Integration",
+    "tpl_applicable": "NO",
+    "traceability_type": "DIRECT"
+   },
+   {
+    "actual_result": "",
+    "applicability_rule": "Traces directly to FR-001 in the source document.",
+    "business_context_type": "",
+    "business_context_value": "",
+    "client_specific": "NO",
+    "coverage_status": "OK",
+    "created_date": "D",
+    "execution_system": "Oracle Fusion Payables",
+    "expected_final_outcome": "Done chunk_generation c88917 case 5",
+    "implementation_applicability": "CORE",
+    "kb_reuse_mode": "NO_KB_MATCH",
+    "l2_process": "Process 1",
+    "module": "Payables",
+    "oracle_fusion_validity": "VALID",
+    "pillar": "Functional",
+    "priority": "P2",
+    "quality_gate_reasons": [
+     "Only 1 step(s) \u2014 likely incomplete for a real scenario."
+    ],
+    "quality_gate_verdict": "UNKNOWN_REQUIRES_REVIEW",
+    "requirement_id": "FR-001",
+    "s_no": 6,
+    "scenario_id": "TS-001",
+    "status": "Not Executed",
+    "steps": [
+     {
+      "action": "Do chunk_generation c88917 case 5",
+      "expected_result": "ok",
+      "step_no": 1
+     }
+    ],
+    "sub_module": "",
+    "summary": "chunk_generation c88917 case 5",
+    "synthetic_test_data": false,
+    "tc_id": "PAY-006",
+    "tc_name": "chunk_generation c88917 case 5",
+    "test_data_source": "DOCUMENT",
+    "test_type": "Positive",
+    "tpl_applicable": "NO",
+    "traceability_type": "DIRECT"
+   },
+   {
+    "actual_result": "",
+    "applicability_rule": "Traces directly to FR-002 in the source document.",
+    "business_context_type": "",
+    "business_context_value": "",
+    "client_specific": "NO",
+    "coverage_status": "OK",
+    "created_date": "D",
+    "execution_system": "Oracle Fusion Payables",
+    "expected_final_outcome": "Done chunk_generation 7c41c7 case 0",
+    "implementation_applicability": "CORE",
+    "kb_reuse_mode": "NO_KB_MATCH",
+    "l2_process": "Process 2",
+    "module": "Payables",
+    "oracle_fusion_validity": "VALID",
+    "pillar": "Functional",
+    "priority": "P2",
+    "quality_gate_reasons": [
+     "Only 1 step(s) \u2014 likely incomplete for a real scenario."
+    ],
+    "quality_gate_verdict": "UNKNOWN_REQUIRES_REVIEW",
+    "requirement_id": "FR-002",
+    "s_no": 7,
+    "scenario_id": "TS-002",
+    "status": "Not Executed",
+    "steps": [
+     {
+      "action": "Do chunk_generation 7c41c7 case 0",
+      "expected_result": "ok",
+      "step_no": 1
+     }
+    ],
+    "sub_module": "",
+    "summary": "chunk_generation 7c41c7 case 0",
+    "synthetic_test_data": false,
+    "tc_id": "PAY-007",
+    "tc_name": "chunk_generation 7c41c7 case 0",
+    "test_data_source": "DOCUMENT",
+    "test_type": "Positive",
+    "tpl_applicable": "NO",
+    "traceability_type": "DIRECT"
+   },
+   {
+    "actual_result": "",
+    "applicability_rule": "Traces directly to FR-002 in the source document.",
+    "business_context_type": "",
+    "business_context_value": "",
+    "client_specific": "NO",
+    "coverage_status": "OK",
+    "created_date": "D",
+    "execution_system": "Oracle Fusion Payables",
+    "expected_final_outcome": "Done chunk_generation 7c41c7 case 1",
+    "implementation_applicability": "CORE",
+    "kb_reuse_mode": "NO_KB_MATCH",
+    "l2_process": "Process 2",
+    "module": "Payables",
+    "oracle_fusion_validity": "VALID",
+    "pillar": "Functional",
+    "priority": "P2",
+    "quality_gate_reasons": [
+     "Only 1 step(s) \u2014 likely incomplete for a real scenario."
+    ],
+    "quality_gate_verdict": "UNKNOWN_REQUIRES_REVIEW",
+    "requirement_id": "FR-002",
+    "s_no": 8,
+    "scenario_id": "TS-002",
+    "status": "Not Executed",
+    "steps": [
+     {
+      "action": "Do chunk_generation 7c41c7 case 1",
+      "expected_result": "ok",
+      "step_no": 1
+     }
+    ],
+    "sub_module": "",
+    "summary": "chunk_generation 7c41c7 case 1",
+    "synthetic_test_data": false,
+    "tc_id": "PAY-008",
+    "tc_name": "chunk_generation 7c41c7 case 1",
+    "test_data_source": "DOCUMENT",
+    "test_type": "Validation",
+    "tpl_applicable": "NO",
+    "traceability_type": "DIRECT"
+   },
+   {
+    "actual_result": "",
+    "applicability_rule": "Traces directly to FR-002 in the source document.",
+    "business_context_type": "",
+    "business_context_value": "",
+    "client_specific": "NO",
+    "coverage_status": "OK",
+    "created_date": "D",
+    "execution_system": "Oracle Fusion Payables",
+    "expected_final_outcome": "Done chunk_generation 7c41c7 case 2",
+    "implementation_applicability": "CORE",
+    "kb_reuse_mode": "NO_KB_MATCH",
+    "l2_process": "Process 2",
+    "module": "Payables",
+    "oracle_fusion_validity": "VALID",
+    "pillar": "Functional",
+    "priority": "P2",
+    "quality_gate_reasons": [
+     "Only 1 step(s) \u2014 likely incomplete for a real scenario."
+    ],
+    "quality_gate_verdict": "UNKNOWN_REQUIRES_REVIEW",
+    "requirement_id": "FR-002",
+    "s_no": 9,
+    "scenario_id": "TS-002",
+    "status": "Not Executed",
+    "steps": [
+     {
+      "action": "Do chunk_generation 7c41c7 case 2",
+      "expected_result": "ok",
+      "step_no": 1
+     }
+    ],
+    "sub_module": "",
+    "summary": "chunk_generation 7c41c7 case 2",
+    "synthetic_test_data": false,
+    "tc_id": "PAY-009",
+    "tc_name": "chunk_generation 7c41c7 case 2",
+    "test_data_source": "DOCUMENT",
+    "test_type": "Boundary",
+    "tpl_applicable": "NO",
+    "traceability_type": "DIRECT"
+   },
+   {
+    "actual_result": "",
+    "applicability_rule": "Traces directly to FR-002 in the source document.",
+    "business_context_type": "",
+    "business_context_value": "",
+    "client_specific": "NO",
+    "coverage_status": "OK",
+    "created_date": "D",
+    "execution_system": "Oracle Fusion Payables",
+    "expected_final_outcome": "Done chunk_generation 7c41c7 case 3",
+    "implementation_applicability": "CORE",
+    "kb_reuse_mode": "NO_KB_MATCH",
+    "l2_process": "Process 2",
+    "module": "Payables",
+    "oracle_fusion_validity": "VALID",
+    "pillar": "Security",
+    "priority": "P2",
+    "quality_gate_reasons": [
+     "Only 1 step(s) \u2014 likely incomplete for a real scenario."
+    ],
+    "quality_gate_verdict": "UNKNOWN_REQUIRES_REVIEW",
+    "requirement_id": "FR-002",
+    "s_no": 10,
+    "scenario_id": "TS-002",
+    "status": "Not Executed",
+    "steps": [
+     {
+      "action": "Do chunk_generation 7c41c7 case 3",
+      "expected_result": "ok",
+      "step_no": 1
+     }
+    ],
+    "sub_module": "",
+    "summary": "chunk_generation 7c41c7 case 3",
+    "synthetic_test_data": false,
+    "tc_id": "PAY-010",
+    "tc_name": "chunk_generation 7c41c7 case 3",
+    "test_data_source": "DOCUMENT",
+    "test_type": "Security",
+    "tpl_applicable": "NO",
+    "traceability_type": "DIRECT"
+   },
+   {
+    "actual_result": "",
+    "applicability_rule": "Traces directly to FR-002 in the source document.",
+    "business_context_type": "",
+    "business_context_value": "",
+    "client_specific": "NO",
+    "coverage_status": "OK",
+    "created_date": "D",
+    "execution_system": "Oracle Fusion Payables",
+    "expected_final_outcome": "Done chunk_generation 7c41c7 case 4",
+    "implementation_applicability": "CORE",
+    "kb_reuse_mode": "NO_KB_MATCH",
+    "l2_process": "Process 2",
+    "module": "Payables",
+    "oracle_fusion_validity": "VALID",
+    "pillar": "Integration",
+    "priority": "P2",
+    "quality_gate_reasons": [
+     "Only 1 step(s) \u2014 likely incomplete for a real scenario."
+    ],
+    "quality_gate_verdict": "UNKNOWN_REQUIRES_REVIEW",
+    "requirement_id": "FR-002",
+    "s_no": 11,
+    "scenario_id": "TS-002",
+    "status": "Not Executed",
+    "steps": [
+     {
+      "action": "Do chunk_generation 7c41c7 case 4",
+      "expected_result": "ok",
+      "step_no": 1
+     }
+    ],
+    "sub_module": "",
+    "summary": "chunk_generation 7c41c7 case 4",
+    "synthetic_test_data": false,
+    "tc_id": "PAY-011",
+    "tc_name": "chunk_generation 7c41c7 case 4",
+    "test_data_source": "DOCUMENT",
+    "test_type": "Integration",
+    "tpl_applicable": "NO",
+    "traceability_type": "DIRECT"
+   },
+   {
+    "actual_result": "",
+    "applicability_rule": "Traces directly to FR-002 in the source document.",
+    "business_context_type": "",
+    "business_context_value": "",
+    "client_specific": "NO",
+    "coverage_status": "OK",
+    "created_date": "D",
+    "execution_system": "Oracle Fusion Payables",
+    "expected_final_outcome": "Done chunk_generation 7c41c7 case 5",
+    "implementation_applicability": "CORE",
+    "kb_reuse_mode": "NO_KB_MATCH",
+    "l2_process": "Process 2",
+    "module": "Payables",
+    "oracle_fusion_validity": "VALID",
+    "pillar": "Functional",
+    "priority": "P2",
+    "quality_gate_reasons": [
+     "Only 1 step(s) \u2014 likely incomplete for a real scenario."
+    ],
+    "quality_gate_verdict": "UNKNOWN_REQUIRES_REVIEW",
+    "requirement_id": "FR-002",
+    "s_no": 12,
+    "scenario_id": "TS-002",
+    "status": "Not Executed",
+    "steps": [
+     {
+      "action": "Do chunk_generation 7c41c7 case 5",
+      "expected_result": "ok",
+      "step_no": 1
+     }
+    ],
+    "sub_module": "",
+    "summary": "chunk_generation 7c41c7 case 5",
+    "synthetic_test_data": false,
+    "tc_id": "PAY-012",
+    "tc_name": "chunk_generation 7c41c7 case 5",
+    "test_data_source": "DOCUMENT",
+    "test_type": "Positive",
+    "tpl_applicable": "NO",
+    "traceability_type": "DIRECT"
+   },
+   {
+    "actual_result": "",
+    "applicability_rule": "Traces directly to FR-004 in the source document.",
+    "business_context_type": "",
+    "business_context_value": "",
+    "client_specific": "NO",
+    "coverage_status": "OK",
+    "created_date": "D",
+    "execution_system": "Oracle Fusion Payables",
+    "expected_final_outcome": "Done chunk_generation 5116ae case 0",
+    "implementation_applicability": "CORE",
+    "kb_reuse_mode": "NO_KB_MATCH",
+    "l2_process": "Process 4",
+    "module": "Payables",
+    "oracle_fusion_validity": "VALID",
+    "pillar": "Functional",
+    "priority": "P2",
+    "quality_gate_reasons": [
+     "Only 1 step(s) \u2014 likely incomplete for a real scenario."
+    ],
+    "quality_gate_verdict": "UNKNOWN_REQUIRES_REVIEW",
+    "requirement_id": "FR-004",
+    "s_no": 13,
+    "scenario_id": "TS-003",
+    "status": "Not Executed",
+    "steps": [
+     {
+      "action": "Do chunk_generation 5116ae case 0",
+      "expected_result": "ok",
+      "step_no": 1
+     }
+    ],
+    "sub_module": "",
+    "summary": "chunk_generation 5116ae case 0",
+    "synthetic_test_data": false,
+    "tc_id": "PAY-013",
+    "tc_name": "chunk_generation 5116ae case 0",
+    "test_data_source": "DOCUMENT",
+    "test_type": "Positive",
+    "tpl_applicable": "NO",
+    "traceability_type": "DIRECT"
+   },
+   {
+    "actual_result": "",
+    "applicability_rule": "Traces directly to FR-004 in the source document.",
+    "business_context_type": "",
+    "business_context_value": "",
+    "client_specific": "NO",
+    "coverage_status": "OK",
+    "created_date": "D",
+    "execution_system": "Oracle Fusion Payables",
+    "expected_final_outcome": "Done chunk_generation 5116ae case 1",
+    "implementation_applicability": "CORE",
+    "kb_reuse_mode": "NO_KB_MATCH",
+    "l2_process": "Process 4",
+    "module": "Payables",
+    "oracle_fusion_validity": "VALID",
+    "pillar": "Functional",
+    "priority": "P2",
+    "quality_gate_reasons": [
+     "Only 1 step(s) \u2014 likely incomplete for a real scenario."
+    ],
+    "quality_gate_verdict": "UNKNOWN_REQUIRES_REVIEW",
+    "requirement_id": "FR-004",
+    "s_no": 14,
+    "scenario_id": "TS-003",
+    "status": "Not Executed",
+    "steps": [
+     {
+      "action": "Do chunk_generation 5116ae case 1",
+      "expected_result": "ok",
+      "step_no": 1
+     }
+    ],
+    "sub_module": "",
+    "summary": "chunk_generation 5116ae case 1",
+    "synthetic_test_data": false,
+    "tc_id": "PAY-014",
+    "tc_name": "chunk_generation 5116ae case 1",
+    "test_data_source": "DOCUMENT",
+    "test_type": "Validation",
+    "tpl_applicable": "NO",
+    "traceability_type": "DIRECT"
+   },
+   {
+    "actual_result": "",
+    "applicability_rule": "Traces directly to FR-004 in the source document.",
+    "business_context_type": "",
+    "business_context_value": "",
+    "client_specific": "NO",
+    "coverage_status": "OK",
+    "created_date": "D",
+    "execution_system": "Oracle Fusion Payables",
+    "expected_final_outcome": "Done chunk_generation 5116ae case 2",
+    "implementation_applicability": "CORE",
+    "kb_reuse_mode": "NO_KB_MATCH",
+    "l2_process": "Process 4",
+    "module": "Payables",
+    "oracle_fusion_validity": "VALID",
+    "pillar": "Functional",
+    "priority": "P2",
+    "quality_gate_reasons": [
+     "Only 1 step(s) \u2014 likely incomplete for a real scenario."
+    ],
+    "quality_gate_verdict": "UNKNOWN_REQUIRES_REVIEW",
+    "requirement_id": "FR-004",
+    "s_no": 15,
+    "scenario_id": "TS-003",
+    "status": "Not Executed",
+    "steps": [
+     {
+      "action": "Do chunk_generation 5116ae case 2",
+      "expected_result": "ok",
+      "step_no": 1
+     }
+    ],
+    "sub_module": "",
+    "summary": "chunk_generation 5116ae case 2",
+    "synthetic_test_data": false,
+    "tc_id": "PAY-015",
+    "tc_name": "chunk_generation 5116ae case 2",
+    "test_data_source": "DOCUMENT",
+    "test_type": "Boundary",
+    "tpl_applicable": "NO",
+    "traceability_type": "DIRECT"
+   },
+   {
+    "actual_result": "",
+    "applicability_rule": "Traces directly to FR-004 in the source document.",
+    "business_context_type": "",
+    "business_context_value": "",
+    "client_specific": "NO",
+    "coverage_status": "OK",
+    "created_date": "D",
+    "execution_system": "Oracle Fusion Payables",
+    "expected_final_outcome": "Done chunk_generation 5116ae case 3",
+    "implementation_applicability": "CORE",
+    "kb_reuse_mode": "NO_KB_MATCH",
+    "l2_process": "Process 4",
+    "module": "Payables",
+    "oracle_fusion_validity": "VALID",
+    "pillar": "Security",
+    "priority": "P2",
+    "quality_gate_reasons": [
+     "Only 1 step(s) \u2014 likely incomplete for a real scenario."
+    ],
+    "quality_gate_verdict": "UNKNOWN_REQUIRES_REVIEW",
+    "requirement_id": "FR-004",
+    "s_no": 16,
+    "scenario_id": "TS-003",
+    "status": "Not Executed",
+    "steps": [
+     {
+      "action": "Do chunk_generation 5116ae case 3",
+      "expected_result": "ok",
+      "step_no": 1
+     }
+    ],
+    "sub_module": "",
+    "summary": "chunk_generation 5116ae case 3",
+    "synthetic_test_data": false,
+    "tc_id": "PAY-016",
+    "tc_name": "chunk_generation 5116ae case 3",
+    "test_data_source": "DOCUMENT",
+    "test_type": "Security",
+    "tpl_applicable": "NO",
+    "traceability_type": "DIRECT"
+   },
+   {
+    "actual_result": "",
+    "applicability_rule": "Traces directly to FR-004 in the source document.",
+    "business_context_type": "",
+    "business_context_value": "",
+    "client_specific": "NO",
+    "coverage_status": "OK",
+    "created_date": "D",
+    "execution_system": "Oracle Fusion Payables",
+    "expected_final_outcome": "Done chunk_generation 5116ae case 4",
+    "implementation_applicability": "CORE",
+    "kb_reuse_mode": "NO_KB_MATCH",
+    "l2_process": "Process 4",
+    "module": "Payables",
+    "oracle_fusion_validity": "VALID",
+    "pillar": "Integration",
+    "priority": "P2",
+    "quality_gate_reasons": [
+     "Only 1 step(s) \u2014 likely incomplete for a real scenario."
+    ],
+    "quality_gate_verdict": "UNKNOWN_REQUIRES_REVIEW",
+    "requirement_id": "FR-004",
+    "s_no": 17,
+    "scenario_id": "TS-003",
+    "status": "Not Executed",
+    "steps": [
+     {
+      "action": "Do chunk_generation 5116ae case 4",
+      "expected_result": "ok",
+      "step_no": 1
+     }
+    ],
+    "sub_module": "",
+    "summary": "chunk_generation 5116ae case 4",
+    "synthetic_test_data": false,
+    "tc_id": "PAY-017",
+    "tc_name": "chunk_generation 5116ae case 4",
+    "test_data_source": "DOCUMENT",
+    "test_type": "Integration",
+    "tpl_applicable": "NO",
+    "traceability_type": "DIRECT"
+   },
+   {
+    "actual_result": "",
+    "applicability_rule": "Traces directly to FR-004 in the source document.",
+    "business_context_type": "",
+    "business_context_value": "",
+    "client_specific": "NO",
+    "coverage_status": "OK",
+    "created_date": "D",
+    "execution_system": "Oracle Fusion Payables",
+    "expected_final_outcome": "Done chunk_generation 5116ae case 5",
+    "implementation_applicability": "CORE",
+    "kb_reuse_mode": "NO_KB_MATCH",
+    "l2_process": "Process 4",
+    "module": "Payables",
+    "oracle_fusion_validity": "VALID",
+    "pillar": "Functional",
+    "priority": "P2",
+    "quality_gate_reasons": [
+     "Only 1 step(s) \u2014 likely incomplete for a real scenario."
+    ],
+    "quality_gate_verdict": "UNKNOWN_REQUIRES_REVIEW",
+    "requirement_id": "FR-004",
+    "s_no": 18,
+    "scenario_id": "TS-003",
+    "status": "Not Executed",
+    "steps": [
+     {
+      "action": "Do chunk_generation 5116ae case 5",
+      "expected_result": "ok",
+      "step_no": 1
+     }
+    ],
+    "sub_module": "",
+    "summary": "chunk_generation 5116ae case 5",
+    "synthetic_test_data": false,
+    "tc_id": "PAY-018",
+    "tc_name": "chunk_generation 5116ae case 5",
+    "test_data_source": "DOCUMENT",
+    "test_type": "Positive",
+    "tpl_applicable": "NO",
+    "traceability_type": "DIRECT"
+   }
+  ],
+  "test_scenarios": [
+   {
+    "description": "End-to-end validation of Process 1 process within Payables",
+    "estimated_duration_mins": 30,
+    "priority": "P2",
+    "process_id": "Process 1",
+    "scenario_id": "TS-001",
+    "scenario_name": "Payables \u2014 Process 1",
+    "test_type": "Functional"
+   },
+   {
+    "description": "End-to-end validation of Process 2 process within Payables",
+    "estimated_duration_mins": 30,
+    "priority": "P2",
+    "process_id": "Process 2",
+    "scenario_id": "TS-002",
+    "scenario_name": "Payables \u2014 Process 2",
+    "test_type": "Functional"
+   },
+   {
+    "description": "End-to-end validation of Process 4 process within Payables",
+    "estimated_duration_mins": 30,
+    "priority": "P2",
+    "process_id": "Process 4",
+    "scenario_id": "TS-003",
+    "scenario_name": "Payables \u2014 Process 4",
+    "test_type": "Functional"
+   }
+  ]
+ },
+ "kb_reuse": {
+  "coverage_report": {},
+  "generation_stats": {
+   "_generation_all_failed": false,
+   "boundary_count": 2,
+   "chunks_attempted": 2,
+   "chunks_failed": 0,
+   "custom_count": 0,
+   "diagnostics": {
+    "chunk_trace": [
+     {
+      "case_count": 6,
+      "debate": false,
+      "failed_fr_count": 0,
+      "name": "chunk_1",
+      "ok": true,
+      "provider": "anthropic",
+      "unit": "fr_chunk"
+     },
+     {
+      "case_count": 6,
+      "debate": false,
+      "failed_fr_count": 0,
+      "name": "chunk_2",
+      "ok": true,
+      "provider": "anthropic",
+      "unit": "fr_chunk"
+     }
+    ],
+    "environment": "E",
+    "kb_state": "K",
+    "llm_call_summary": {
+     "events": 0,
+     "failed_calls": 0,
+     "total_calls": 0,
+     "total_duration_ms": 0
+    },
+    "llm_call_trace": 0
+   },
+   "failed_requirements": [],
+   "integration_count": 2,
+   "kb_match_triage": {
+    "generate": 0,
+    "modify": 1,
+    "reuse": 1
+   },
+   "kb_reused_count": 1,
+   "knowledge_canonical_module": null,
+   "knowledge_chunks_used": 0,
+   "knowledge_grounded": false,
+   "negative_count": 2,
+   "positive_count": 5,
+   "reconciliation_count": 0,
+   "requirements_covered": 4,
+   "requirements_extracted_count": 4,
+   "resilience_count": 0,
+   "scenarios_count": 2,
+   "sections_covered": 0,
+   "security_count": 2,
+   "test_cases_count": 13,
+   "warnings": []
+  },
+  "test_cases": [
+   {
+    "actual_result": "",
+    "applicability_rule": "Traces directly to FR-001 in the source document.",
+    "business_context_type": "",
+    "business_context_value": "",
+    "client_specific": "NO",
+    "coverage_status": "KB_VALIDATED",
+    "created_date": "D",
+    "execution_system": "Oracle Fusion Payables",
+    "expected_final_outcome": "Saved",
+    "implementation_applicability": "CORE",
+    "kb_reuse_mode": "REUSE_AS_IS",
+    "l2_process": "Payables",
+    "match_score": 0.95,
+    "module": "Payables",
+    "oracle_fusion_validity": "VALID",
+    "pillar": "Functional",
+    "preconditions": "",
+    "priority": "P1",
+    "quality_gate_reasons": [
+     "At least one step has no expected_result."
+    ],
+    "quality_gate_verdict": "UNKNOWN_REQUIRES_REVIEW",
+    "requirement_id": "FR-001",
+    "s_no": 1,
+    "source": "KB_REUSED",
+    "status": "Not Executed",
+    "steps": [
+     {
+      "action": "1. Open\n2. Save",
+      "expected_result": "",
+      "navigation_path": "",
+      "step_no": 1
+     }
+    ],
+    "summary": "Reused invoice case",
+    "synthetic_test_data": false,
+    "tc_id": "PAY-001",
+    "tc_name": "Reused invoice case",
+    "test_data_setup": "",
+    "test_data_source": "KB_ADAPTED",
+    "test_type": "Positive",
+    "tpl_applicable": "NO",
+    "traceability_type": "DIRECT"
+   },
+   {
+    "actual_result": "",
+    "applicability_rule": "Traces directly to FR-001 in the source document.",
+    "business_context_type": "",
+    "business_context_value": "",
+    "client_specific": "NO",
+    "coverage_status": "OK",
+    "created_date": "D",
+    "execution_system": "Oracle Fusion Payables",
+    "expected_final_outcome": "Done chunk_generation d65dc7 case 0",
+    "implementation_applicability": "CORE",
+    "kb_reuse_mode": "REUSE_AS_IS",
+    "l2_process": "Process 1",
+    "module": "Payables",
+    "oracle_fusion_validity": "VALID",
+    "pillar": "Functional",
+    "priority": "P2",
+    "quality_gate_reasons": [
+     "Only 1 step(s) \u2014 likely incomplete for a real scenario."
+    ],
+    "quality_gate_verdict": "UNKNOWN_REQUIRES_REVIEW",
+    "requirement_id": "FR-001",
+    "s_no": 2,
+    "scenario_id": "TS-001",
+    "status": "Not Executed",
+    "steps": [
+     {
+      "action": "Do chunk_generation d65dc7 case 0",
+      "expected_result": "ok",
+      "step_no": 1
+     }
+    ],
+    "sub_module": "",
+    "summary": "chunk_generation d65dc7 case 0",
+    "synthetic_test_data": false,
+    "tc_id": "PAY-002",
+    "tc_name": "chunk_generation d65dc7 case 0",
+    "test_data_source": "KB_ADAPTED",
+    "test_type": "Positive",
+    "tpl_applicable": "NO",
+    "traceability_type": "DIRECT"
+   },
+   {
+    "actual_result": "",
+    "applicability_rule": "Traces directly to FR-003 in the source document.",
+    "business_context_type": "",
+    "business_context_value": "",
+    "client_specific": "NO",
+    "coverage_status": "OK",
+    "created_date": "D",
+    "execution_system": "Oracle Fusion Payables",
+    "expected_final_outcome": "Done chunk_generation d65dc7 case 1",
+    "implementation_applicability": "CORE",
+    "kb_reuse_mode": "NO_KB_MATCH",
+    "l2_process": "Process 1",
+    "module": "Payables",
+    "oracle_fusion_validity": "VALID",
+    "pillar": "Functional",
+    "priority": "P2",
+    "quality_gate_reasons": [
+     "Only 1 step(s) \u2014 likely incomplete for a real scenario."
+    ],
+    "quality_gate_verdict": "UNKNOWN_REQUIRES_REVIEW",
+    "requirement_id": "FR-003",
+    "s_no": 3,
+    "scenario_id": "TS-001",
+    "status": "Not Executed",
+    "steps": [
+     {
+      "action": "Do chunk_generation d65dc7 case 1",
+      "expected_result": "ok",
+      "step_no": 1
+     }
+    ],
+    "sub_module": "",
+    "summary": "chunk_generation d65dc7 case 1",
+    "synthetic_test_data": false,
+    "tc_id": "PAY-003",
+    "tc_name": "chunk_generation d65dc7 case 1",
+    "test_data_source": "DOCUMENT",
+    "test_type": "Validation",
+    "tpl_applicable": "NO",
+    "traceability_type": "DIRECT"
+   },
+   {
+    "actual_result": "",
+    "applicability_rule": "Traces directly to FR-001 in the source document.",
+    "business_context_type": "",
+    "business_context_value": "",
+    "client_specific": "NO",
+    "coverage_status": "OK",
+    "created_date": "D",
+    "execution_system": "Oracle Fusion Payables",
+    "expected_final_outcome": "Done chunk_generation d65dc7 case 2",
+    "implementation_applicability": "CORE",
+    "kb_reuse_mode": "REUSE_AS_IS",
+    "l2_process": "Process 1",
+    "module": "Payables",
+    "oracle_fusion_validity": "VALID",
+    "pillar": "Functional",
+    "priority": "P2",
+    "quality_gate_reasons": [
+     "Only 1 step(s) \u2014 likely incomplete for a real scenario."
+    ],
+    "quality_gate_verdict": "UNKNOWN_REQUIRES_REVIEW",
+    "requirement_id": "FR-001",
+    "s_no": 4,
+    "scenario_id": "TS-001",
+    "status": "Not Executed",
+    "steps": [
+     {
+      "action": "Do chunk_generation d65dc7 case 2",
+      "expected_result": "ok",
+      "step_no": 1
+     }
+    ],
+    "sub_module": "",
+    "summary": "chunk_generation d65dc7 case 2",
+    "synthetic_test_data": false,
+    "tc_id": "PAY-004",
+    "tc_name": "chunk_generation d65dc7 case 2",
+    "test_data_source": "KB_ADAPTED",
+    "test_type": "Boundary",
+    "tpl_applicable": "NO",
+    "traceability_type": "DIRECT"
+   },
+   {
+    "actual_result": "",
+    "applicability_rule": "Traces directly to FR-003 in the source document.",
+    "business_context_type": "",
+    "business_context_value": "",
+    "client_specific": "NO",
+    "coverage_status": "OK",
+    "created_date": "D",
+    "execution_system": "Oracle Fusion Payables",
+    "expected_final_outcome": "Done chunk_generation d65dc7 case 3",
+    "implementation_applicability": "CORE",
+    "kb_reuse_mode": "NO_KB_MATCH",
+    "l2_process": "Process 1",
+    "module": "Payables",
+    "oracle_fusion_validity": "VALID",
+    "pillar": "Security",
+    "priority": "P2",
+    "quality_gate_reasons": [
+     "Only 1 step(s) \u2014 likely incomplete for a real scenario."
+    ],
+    "quality_gate_verdict": "UNKNOWN_REQUIRES_REVIEW",
+    "requirement_id": "FR-003",
+    "s_no": 5,
+    "scenario_id": "TS-001",
+    "status": "Not Executed",
+    "steps": [
+     {
+      "action": "Do chunk_generation d65dc7 case 3",
+      "expected_result": "ok",
+      "step_no": 1
+     }
+    ],
+    "sub_module": "",
+    "summary": "chunk_generation d65dc7 case 3",
+    "synthetic_test_data": false,
+    "tc_id": "PAY-005",
+    "tc_name": "chunk_generation d65dc7 case 3",
+    "test_data_source": "DOCUMENT",
+    "test_type": "Security",
+    "tpl_applicable": "NO",
+    "traceability_type": "DIRECT"
+   },
+   {
+    "actual_result": "",
+    "applicability_rule": "Traces directly to FR-001 in the source document.",
+    "business_context_type": "",
+    "business_context_value": "",
+    "client_specific": "NO",
+    "coverage_status": "OK",
+    "created_date": "D",
+    "execution_system": "Oracle Fusion Payables",
+    "expected_final_outcome": "Done chunk_generation d65dc7 case 4",
+    "implementation_applicability": "CORE",
+    "kb_reuse_mode": "REUSE_AS_IS",
+    "l2_process": "Process 1",
+    "module": "Payables",
+    "oracle_fusion_validity": "VALID",
+    "pillar": "Integration",
+    "priority": "P2",
+    "quality_gate_reasons": [
+     "Only 1 step(s) \u2014 likely incomplete for a real scenario."
+    ],
+    "quality_gate_verdict": "UNKNOWN_REQUIRES_REVIEW",
+    "requirement_id": "FR-001",
+    "s_no": 6,
+    "scenario_id": "TS-001",
+    "status": "Not Executed",
+    "steps": [
+     {
+      "action": "Do chunk_generation d65dc7 case 4",
+      "expected_result": "ok",
+      "step_no": 1
+     }
+    ],
+    "sub_module": "",
+    "summary": "chunk_generation d65dc7 case 4",
+    "synthetic_test_data": false,
+    "tc_id": "PAY-006",
+    "tc_name": "chunk_generation d65dc7 case 4",
+    "test_data_source": "KB_ADAPTED",
+    "test_type": "Integration",
+    "tpl_applicable": "NO",
+    "traceability_type": "DIRECT"
+   },
+   {
+    "actual_result": "",
+    "applicability_rule": "Traces directly to FR-003 in the source document.",
+    "business_context_type": "",
+    "business_context_value": "",
+    "client_specific": "NO",
+    "coverage_status": "OK",
+    "created_date": "D",
+    "execution_system": "Oracle Fusion Payables",
+    "expected_final_outcome": "Done chunk_generation d65dc7 case 5",
+    "implementation_applicability": "CORE",
+    "kb_reuse_mode": "NO_KB_MATCH",
+    "l2_process": "Process 1",
+    "module": "Payables",
+    "oracle_fusion_validity": "VALID",
+    "pillar": "Functional",
+    "priority": "P2",
+    "quality_gate_reasons": [
+     "Only 1 step(s) \u2014 likely incomplete for a real scenario."
+    ],
+    "quality_gate_verdict": "UNKNOWN_REQUIRES_REVIEW",
+    "requirement_id": "FR-003",
+    "s_no": 7,
+    "scenario_id": "TS-001",
+    "status": "Not Executed",
+    "steps": [
+     {
+      "action": "Do chunk_generation d65dc7 case 5",
+      "expected_result": "ok",
+      "step_no": 1
+     }
+    ],
+    "sub_module": "",
+    "summary": "chunk_generation d65dc7 case 5",
+    "synthetic_test_data": false,
+    "tc_id": "PAY-007",
+    "tc_name": "chunk_generation d65dc7 case 5",
+    "test_data_source": "DOCUMENT",
+    "test_type": "Positive",
+    "tpl_applicable": "NO",
+    "traceability_type": "DIRECT"
+   },
+   {
+    "actual_result": "",
+    "applicability_rule": "Traces directly to FR-002 in the source document.",
+    "business_context_type": "",
+    "business_context_value": "",
+    "client_specific": "NO",
+    "coverage_status": "OK",
+    "created_date": "D",
+    "execution_system": "Oracle Fusion Payables",
+    "expected_final_outcome": "Done chunk_generation dd853f case 0",
+    "implementation_applicability": "CORE",
+    "kb_reuse_mode": "ADAPT_TO_IMPLEMENTATION",
+    "l2_process": "Process 2",
+    "module": "Payables",
+    "oracle_fusion_validity": "VALID",
+    "pillar": "Functional",
+    "priority": "P2",
+    "quality_gate_reasons": [
+     "Only 1 step(s) \u2014 likely incomplete for a real scenario."
+    ],
+    "quality_gate_verdict": "UNKNOWN_REQUIRES_REVIEW",
+    "requirement_id": "FR-002",
+    "s_no": 8,
+    "scenario_id": "TS-002",
+    "status": "Not Executed",
+    "steps": [
+     {
+      "action": "Do chunk_generation dd853f case 0",
+      "expected_result": "ok",
+      "step_no": 1
+     }
+    ],
+    "sub_module": "",
+    "summary": "chunk_generation dd853f case 0",
+    "synthetic_test_data": false,
+    "tc_id": "PAY-008",
+    "tc_name": "chunk_generation dd853f case 0",
+    "test_data_source": "KB_ADAPTED",
+    "test_type": "Positive",
+    "tpl_applicable": "NO",
+    "traceability_type": "DIRECT"
+   },
+   {
+    "actual_result": "",
+    "applicability_rule": "Traces directly to FR-004 in the source document.",
+    "business_context_type": "",
+    "business_context_value": "",
+    "client_specific": "NO",
+    "coverage_status": "OK",
+    "created_date": "D",
+    "execution_system": "Oracle Fusion Payables",
+    "expected_final_outcome": "Done chunk_generation dd853f case 1",
+    "implementation_applicability": "CORE",
+    "kb_reuse_mode": "NO_KB_MATCH",
+    "l2_process": "Process 2",
+    "module": "Payables",
+    "oracle_fusion_validity": "VALID",
+    "pillar": "Functional",
+    "priority": "P2",
+    "quality_gate_reasons": [
+     "Only 1 step(s) \u2014 likely incomplete for a real scenario."
+    ],
+    "quality_gate_verdict": "UNKNOWN_REQUIRES_REVIEW",
+    "requirement_id": "FR-004",
+    "s_no": 9,
+    "scenario_id": "TS-002",
+    "status": "Not Executed",
+    "steps": [
+     {
+      "action": "Do chunk_generation dd853f case 1",
+      "expected_result": "ok",
+      "step_no": 1
+     }
+    ],
+    "sub_module": "",
+    "summary": "chunk_generation dd853f case 1",
+    "synthetic_test_data": false,
+    "tc_id": "PAY-009",
+    "tc_name": "chunk_generation dd853f case 1",
+    "test_data_source": "DOCUMENT",
+    "test_type": "Validation",
+    "tpl_applicable": "NO",
+    "traceability_type": "DIRECT"
+   },
+   {
+    "actual_result": "",
+    "applicability_rule": "Traces directly to FR-002 in the source document.",
+    "business_context_type": "",
+    "business_context_value": "",
+    "client_specific": "NO",
+    "coverage_status": "OK",
+    "created_date": "D",
+    "execution_system": "Oracle Fusion Payables",
+    "expected_final_outcome": "Done chunk_generation dd853f case 2",
+    "implementation_applicability": "CORE",
+    "kb_reuse_mode": "ADAPT_TO_IMPLEMENTATION",
+    "l2_process": "Process 2",
+    "module": "Payables",
+    "oracle_fusion_validity": "VALID",
+    "pillar": "Functional",
+    "priority": "P2",
+    "quality_gate_reasons": [
+     "Only 1 step(s) \u2014 likely incomplete for a real scenario."
+    ],
+    "quality_gate_verdict": "UNKNOWN_REQUIRES_REVIEW",
+    "requirement_id": "FR-002",
+    "s_no": 10,
+    "scenario_id": "TS-002",
+    "status": "Not Executed",
+    "steps": [
+     {
+      "action": "Do chunk_generation dd853f case 2",
+      "expected_result": "ok",
+      "step_no": 1
+     }
+    ],
+    "sub_module": "",
+    "summary": "chunk_generation dd853f case 2",
+    "synthetic_test_data": false,
+    "tc_id": "PAY-010",
+    "tc_name": "chunk_generation dd853f case 2",
+    "test_data_source": "KB_ADAPTED",
+    "test_type": "Boundary",
+    "tpl_applicable": "NO",
+    "traceability_type": "DIRECT"
+   },
+   {
+    "actual_result": "",
+    "applicability_rule": "Traces directly to FR-004 in the source document.",
+    "business_context_type": "",
+    "business_context_value": "",
+    "client_specific": "NO",
+    "coverage_status": "OK",
+    "created_date": "D",
+    "execution_system": "Oracle Fusion Payables",
+    "expected_final_outcome": "Done chunk_generation dd853f case 3",
+    "implementation_applicability": "CORE",
+    "kb_reuse_mode": "NO_KB_MATCH",
+    "l2_process": "Process 2",
+    "module": "Payables",
+    "oracle_fusion_validity": "VALID",
+    "pillar": "Security",
+    "priority": "P2",
+    "quality_gate_reasons": [
+     "Only 1 step(s) \u2014 likely incomplete for a real scenario."
+    ],
+    "quality_gate_verdict": "UNKNOWN_REQUIRES_REVIEW",
+    "requirement_id": "FR-004",
+    "s_no": 11,
+    "scenario_id": "TS-002",
+    "status": "Not Executed",
+    "steps": [
+     {
+      "action": "Do chunk_generation dd853f case 3",
+      "expected_result": "ok",
+      "step_no": 1
+     }
+    ],
+    "sub_module": "",
+    "summary": "chunk_generation dd853f case 3",
+    "synthetic_test_data": false,
+    "tc_id": "PAY-011",
+    "tc_name": "chunk_generation dd853f case 3",
+    "test_data_source": "DOCUMENT",
+    "test_type": "Security",
+    "tpl_applicable": "NO",
+    "traceability_type": "DIRECT"
+   },
+   {
+    "actual_result": "",
+    "applicability_rule": "Traces directly to FR-002 in the source document.",
+    "business_context_type": "",
+    "business_context_value": "",
+    "client_specific": "NO",
+    "coverage_status": "OK",
+    "created_date": "D",
+    "execution_system": "Oracle Fusion Payables",
+    "expected_final_outcome": "Done chunk_generation dd853f case 4",
+    "implementation_applicability": "CORE",
+    "kb_reuse_mode": "ADAPT_TO_IMPLEMENTATION",
+    "l2_process": "Process 2",
+    "module": "Payables",
+    "oracle_fusion_validity": "VALID",
+    "pillar": "Integration",
+    "priority": "P2",
+    "quality_gate_reasons": [
+     "Only 1 step(s) \u2014 likely incomplete for a real scenario."
+    ],
+    "quality_gate_verdict": "UNKNOWN_REQUIRES_REVIEW",
+    "requirement_id": "FR-002",
+    "s_no": 12,
+    "scenario_id": "TS-002",
+    "status": "Not Executed",
+    "steps": [
+     {
+      "action": "Do chunk_generation dd853f case 4",
+      "expected_result": "ok",
+      "step_no": 1
+     }
+    ],
+    "sub_module": "",
+    "summary": "chunk_generation dd853f case 4",
+    "synthetic_test_data": false,
+    "tc_id": "PAY-012",
+    "tc_name": "chunk_generation dd853f case 4",
+    "test_data_source": "KB_ADAPTED",
+    "test_type": "Integration",
+    "tpl_applicable": "NO",
+    "traceability_type": "DIRECT"
+   },
+   {
+    "actual_result": "",
+    "applicability_rule": "Traces directly to FR-004 in the source document.",
+    "business_context_type": "",
+    "business_context_value": "",
+    "client_specific": "NO",
+    "coverage_status": "OK",
+    "created_date": "D",
+    "execution_system": "Oracle Fusion Payables",
+    "expected_final_outcome": "Done chunk_generation dd853f case 5",
+    "implementation_applicability": "CORE",
+    "kb_reuse_mode": "NO_KB_MATCH",
+    "l2_process": "Process 2",
+    "module": "Payables",
+    "oracle_fusion_validity": "VALID",
+    "pillar": "Functional",
+    "priority": "P2",
+    "quality_gate_reasons": [
+     "Only 1 step(s) \u2014 likely incomplete for a real scenario."
+    ],
+    "quality_gate_verdict": "UNKNOWN_REQUIRES_REVIEW",
+    "requirement_id": "FR-004",
+    "s_no": 13,
+    "scenario_id": "TS-002",
+    "status": "Not Executed",
+    "steps": [
+     {
+      "action": "Do chunk_generation dd853f case 5",
+      "expected_result": "ok",
+      "step_no": 1
+     }
+    ],
+    "sub_module": "",
+    "summary": "chunk_generation dd853f case 5",
+    "synthetic_test_data": false,
+    "tc_id": "PAY-013",
+    "tc_name": "chunk_generation dd853f case 5",
+    "test_data_source": "DOCUMENT",
+    "test_type": "Positive",
+    "tpl_applicable": "NO",
+    "traceability_type": "DIRECT"
+   }
+  ],
+  "test_scenarios": [
+   {
+    "description": "End-to-end validation of Process 1 process within Payables",
+    "estimated_duration_mins": 30,
+    "priority": "P2",
+    "process_id": "Process 1",
+    "scenario_id": "TS-001",
+    "scenario_name": "Payables \u2014 Process 1",
+    "test_type": "Functional"
+   },
+   {
+    "description": "End-to-end validation of Process 2 process within Payables",
+    "estimated_duration_mins": 30,
+    "priority": "P2",
+    "process_id": "Process 2",
+    "scenario_id": "TS-002",
+    "scenario_name": "Payables \u2014 Process 2",
+    "test_type": "Functional"
+   }
+  ]
+ },
+ "section_mode_custom_integration": {
+  "coverage_report": {
+   "missing": 1,
+   "ok": 2,
+   "rows": [
+    {
+     "expected": 5,
+     "generated": 6,
+     "section": "Invoice Entry",
+     "status": "OK"
+    },
+    {
+     "expected": 5,
+     "generated": 6,
+     "section": "Integration Points",
+     "status": "OK"
+    },
+    {
+     "expected": 5,
+     "generated": 0,
+     "section": "Empty",
+     "status": "MISSING"
+    }
+   ],
+   "total_generated": 12,
+   "warns": 0
+  },
+  "generation_stats": {
+   "_generation_all_failed": false,
+   "boundary_count": 2,
+   "chunks_attempted": 2,
+   "chunks_failed": 0,
+   "custom_count": 6,
+   "diagnostics": {
+    "chunk_trace": [
+     {
+      "case_count": 6,
+      "failed_fr_count": 0,
+      "name": "INT-1: Bank",
+      "ok": true,
+      "provider": "anthropic",
+      "top_up": false,
+      "unit": "section"
+     },
+     {
+      "case_count": 6,
+      "failed_fr_count": 0,
+      "name": "Invoice Entry",
+      "ok": true,
+      "provider": "anthropic",
+      "top_up": false,
+      "unit": "section"
+     }
+    ],
+    "environment": "E",
+    "kb_state": "K",
+    "llm_call_summary": {
+     "events": 0,
+     "failed_calls": 0,
+     "total_calls": 0,
+     "total_duration_ms": 0
+    },
+    "llm_call_trace": 0
+   },
+   "failed_requirements": [],
+   "integration_count": 2,
+   "kb_match_triage": {
+    "generate": 0,
+    "modify": 0,
+    "reuse": 0
+   },
+   "kb_reused_count": 0,
+   "knowledge_canonical_module": null,
+   "knowledge_chunks_used": 0,
+   "knowledge_grounded": false,
+   "negative_count": 2,
+   "positive_count": 4,
+   "reconciliation_count": 0,
+   "requirements_covered": 1,
+   "requirements_extracted_count": 4,
+   "resilience_count": 0,
+   "scenarios_count": 2,
+   "sections_covered": 2,
+   "security_count": 2,
+   "test_cases_count": 18,
+   "warnings": []
+  },
+  "test_cases": [
+   {
+    "actual_result": "",
+    "applicability_rule": "Traces directly to FR-001 in the source document.",
+    "business_context_type": "",
+    "business_context_value": "",
+    "client_specific": "NO",
+    "coverage_status": "OK",
+    "created_date": "D",
+    "execution_system": "Oracle Fusion Payables",
+    "expected_final_outcome": "Done chunk_generation e61f2e case 0",
+    "implementation_applicability": "CORE",
+    "kb_reuse_mode": "NO_KB_MATCH",
+    "l2_process": "Invoice Entry",
+    "module": "Payables",
+    "oracle_fusion_validity": "VALID",
+    "pillar": "Functional",
+    "priority": "P2",
+    "quality_gate_reasons": [
+     "Only 1 step(s) \u2014 likely incomplete for a real scenario."
+    ],
+    "quality_gate_verdict": "UNKNOWN_REQUIRES_REVIEW",
+    "requirement_id": "FR-001",
+    "s_no": 1,
+    "scenario_id": "TS-001",
+    "status": "Not Executed",
+    "steps": [
+     {
+      "action": "Do chunk_generation e61f2e case 0",
+      "expected_result": "ok",
+      "step_no": 1
+     }
+    ],
+    "sub_module": "",
+    "summary": "chunk_generation e61f2e case 0",
+    "synthetic_test_data": false,
+    "tc_id": "PAY-001",
+    "tc_name": "chunk_generation e61f2e case 0",
+    "test_data_source": "DOCUMENT",
+    "test_type": "Positive",
+    "tpl_applicable": "YES",
+    "traceability_type": "DIRECT"
+   },
+   {
+    "actual_result": "",
+    "applicability_rule": "Traces directly to FR-001 in the source document.",
+    "business_context_type": "",
+    "business_context_value": "",
+    "client_specific": "NO",
+    "coverage_status": "OK",
+    "created_date": "D",
+    "execution_system": "Oracle Fusion Payables",
+    "expected_final_outcome": "Done chunk_generation e61f2e case 1",
+    "implementation_applicability": "CORE",
+    "kb_reuse_mode": "NO_KB_MATCH",
+    "l2_process": "Invoice Entry",
+    "module": "Payables",
+    "oracle_fusion_validity": "VALID",
+    "pillar": "Functional",
+    "priority": "P2",
+    "quality_gate_reasons": [
+     "Only 1 step(s) \u2014 likely incomplete for a real scenario."
+    ],
+    "quality_gate_verdict": "UNKNOWN_REQUIRES_REVIEW",
+    "requirement_id": "FR-001",
+    "s_no": 2,
+    "scenario_id": "TS-001",
+    "status": "Not Executed",
+    "steps": [
+     {
+      "action": "Do chunk_generation e61f2e case 1",
+      "expected_result": "ok",
+      "step_no": 1
+     }
+    ],
+    "sub_module": "",
+    "summary": "chunk_generation e61f2e case 1",
+    "synthetic_test_data": false,
+    "tc_id": "PAY-002",
+    "tc_name": "chunk_generation e61f2e case 1",
+    "test_data_source": "DOCUMENT",
+    "test_type": "Validation",
+    "tpl_applicable": "YES",
+    "traceability_type": "DIRECT"
+   },
+   {
+    "actual_result": "",
+    "applicability_rule": "Traces directly to FR-001 in the source document.",
+    "business_context_type": "",
+    "business_context_value": "",
+    "client_specific": "NO",
+    "coverage_status": "OK",
+    "created_date": "D",
+    "execution_system": "Oracle Fusion Payables",
+    "expected_final_outcome": "Done chunk_generation e61f2e case 2",
+    "implementation_applicability": "CORE",
+    "kb_reuse_mode": "NO_KB_MATCH",
+    "l2_process": "Invoice Entry",
+    "module": "Payables",
+    "oracle_fusion_validity": "VALID",
+    "pillar": "Functional",
+    "priority": "P2",
+    "quality_gate_reasons": [
+     "Only 1 step(s) \u2014 likely incomplete for a real scenario."
+    ],
+    "quality_gate_verdict": "UNKNOWN_REQUIRES_REVIEW",
+    "requirement_id": "FR-001",
+    "s_no": 3,
+    "scenario_id": "TS-001",
+    "status": "Not Executed",
+    "steps": [
+     {
+      "action": "Do chunk_generation e61f2e case 2",
+      "expected_result": "ok",
+      "step_no": 1
+     }
+    ],
+    "sub_module": "",
+    "summary": "chunk_generation e61f2e case 2",
+    "synthetic_test_data": false,
+    "tc_id": "PAY-003",
+    "tc_name": "chunk_generation e61f2e case 2",
+    "test_data_source": "DOCUMENT",
+    "test_type": "Boundary",
+    "tpl_applicable": "YES",
+    "traceability_type": "DIRECT"
+   },
+   {
+    "actual_result": "",
+    "applicability_rule": "Traces directly to FR-001 in the source document.",
+    "business_context_type": "",
+    "business_context_value": "",
+    "client_specific": "NO",
+    "coverage_status": "OK",
+    "created_date": "D",
+    "execution_system": "Oracle Fusion Payables",
+    "expected_final_outcome": "Done chunk_generation e61f2e case 3",
+    "implementation_applicability": "CORE",
+    "kb_reuse_mode": "NO_KB_MATCH",
+    "l2_process": "Invoice Entry",
+    "module": "Payables",
+    "oracle_fusion_validity": "VALID",
+    "pillar": "Security",
+    "priority": "P2",
+    "quality_gate_reasons": [
+     "Only 1 step(s) \u2014 likely incomplete for a real scenario."
+    ],
+    "quality_gate_verdict": "UNKNOWN_REQUIRES_REVIEW",
+    "requirement_id": "FR-001",
+    "s_no": 4,
+    "scenario_id": "TS-001",
+    "status": "Not Executed",
+    "steps": [
+     {
+      "action": "Do chunk_generation e61f2e case 3",
+      "expected_result": "ok",
+      "step_no": 1
+     }
+    ],
+    "sub_module": "",
+    "summary": "chunk_generation e61f2e case 3",
+    "synthetic_test_data": false,
+    "tc_id": "PAY-004",
+    "tc_name": "chunk_generation e61f2e case 3",
+    "test_data_source": "DOCUMENT",
+    "test_type": "Security",
+    "tpl_applicable": "YES",
+    "traceability_type": "DIRECT"
+   },
+   {
+    "actual_result": "",
+    "applicability_rule": "Traces directly to FR-001 in the source document.",
+    "business_context_type": "",
+    "business_context_value": "",
+    "client_specific": "NO",
+    "coverage_status": "OK",
+    "created_date": "D",
+    "execution_system": "Oracle Fusion Payables",
+    "expected_final_outcome": "Done chunk_generation e61f2e case 4",
+    "implementation_applicability": "CORE",
+    "kb_reuse_mode": "NO_KB_MATCH",
+    "l2_process": "Invoice Entry",
+    "module": "Payables",
+    "oracle_fusion_validity": "VALID",
+    "pillar": "Integration",
+    "priority": "P2",
+    "quality_gate_reasons": [
+     "Only 1 step(s) \u2014 likely incomplete for a real scenario."
+    ],
+    "quality_gate_verdict": "UNKNOWN_REQUIRES_REVIEW",
+    "requirement_id": "FR-001",
+    "s_no": 5,
+    "scenario_id": "TS-001",
+    "status": "Not Executed",
+    "steps": [
+     {
+      "action": "Do chunk_generation e61f2e case 4",
+      "expected_result": "ok",
+      "step_no": 1
+     }
+    ],
+    "sub_module": "",
+    "summary": "chunk_generation e61f2e case 4",
+    "synthetic_test_data": false,
+    "tc_id": "PAY-005",
+    "tc_name": "chunk_generation e61f2e case 4",
+    "test_data_source": "DOCUMENT",
+    "test_type": "Integration",
+    "tpl_applicable": "YES",
+    "traceability_type": "DIRECT"
+   },
+   {
+    "actual_result": "",
+    "applicability_rule": "Traces directly to FR-001 in the source document.",
+    "business_context_type": "",
+    "business_context_value": "",
+    "client_specific": "NO",
+    "coverage_status": "OK",
+    "created_date": "D",
+    "execution_system": "Oracle Fusion Payables",
+    "expected_final_outcome": "Done chunk_generation e61f2e case 5",
+    "implementation_applicability": "CORE",
+    "kb_reuse_mode": "NO_KB_MATCH",
+    "l2_process": "Invoice Entry",
+    "module": "Payables",
+    "oracle_fusion_validity": "VALID",
+    "pillar": "Functional",
+    "priority": "P2",
+    "quality_gate_reasons": [
+     "Only 1 step(s) \u2014 likely incomplete for a real scenario."
+    ],
+    "quality_gate_verdict": "UNKNOWN_REQUIRES_REVIEW",
+    "requirement_id": "FR-001",
+    "s_no": 6,
+    "scenario_id": "TS-001",
+    "status": "Not Executed",
+    "steps": [
+     {
+      "action": "Do chunk_generation e61f2e case 5",
+      "expected_result": "ok",
+      "step_no": 1
+     }
+    ],
+    "sub_module": "",
+    "summary": "chunk_generation e61f2e case 5",
+    "synthetic_test_data": false,
+    "tc_id": "PAY-006",
+    "tc_name": "chunk_generation e61f2e case 5",
+    "test_data_source": "DOCUMENT",
+    "test_type": "Positive",
+    "tpl_applicable": "YES",
+    "traceability_type": "DIRECT"
+   },
+   {
+    "actual_result": "",
+    "applicability_rule": "Traces directly to FR-001 in the source document.",
+    "business_context_type": "",
+    "business_context_value": "",
+    "client_specific": "NO",
+    "coverage_status": "OK",
+    "created_date": "D",
+    "execution_system": "Oracle Fusion Payables",
+    "expected_final_outcome": "Done chunk_generation 497eb0 case 0",
+    "implementation_applicability": "CORE",
+    "kb_reuse_mode": "NO_KB_MATCH",
+    "l2_process": "Integration",
+    "module": "Payables",
+    "oracle_fusion_validity": "VALID",
+    "pillar": "Functional",
+    "priority": "P2",
+    "quality_gate_reasons": [
+     "Only 1 step(s) \u2014 likely incomplete for a real scenario."
+    ],
+    "quality_gate_verdict": "UNKNOWN_REQUIRES_REVIEW",
+    "requirement_id": "FR-001",
+    "s_no": 7,
+    "scenario_id": "TS-002",
+    "status": "Not Executed",
+    "steps": [
+     {
+      "action": "Do chunk_generation 497eb0 case 0",
+      "expected_result": "ok",
+      "step_no": 1
+     }
+    ],
+    "sub_module": "",
+    "summary": "chunk_generation 497eb0 case 0",
+    "synthetic_test_data": false,
+    "tc_id": "PAY-007",
+    "tc_name": "chunk_generation 497eb0 case 0",
+    "test_data_source": "DOCUMENT",
+    "test_type": "Positive",
+    "tpl_applicable": "YES",
+    "traceability_type": "DIRECT"
+   },
+   {
+    "actual_result": "",
+    "applicability_rule": "Traces directly to FR-001 in the source document.",
+    "business_context_type": "",
+    "business_context_value": "",
+    "client_specific": "NO",
+    "coverage_status": "OK",
+    "created_date": "D",
+    "execution_system": "Oracle Fusion Payables",
+    "expected_final_outcome": "Done chunk_generation 497eb0 case 1",
+    "implementation_applicability": "CORE",
+    "kb_reuse_mode": "NO_KB_MATCH",
+    "l2_process": "Integration",
+    "module": "Payables",
+    "oracle_fusion_validity": "VALID",
+    "pillar": "Functional",
+    "priority": "P2",
+    "quality_gate_reasons": [
+     "Only 1 step(s) \u2014 likely incomplete for a real scenario."
+    ],
+    "quality_gate_verdict": "UNKNOWN_REQUIRES_REVIEW",
+    "requirement_id": "FR-001",
+    "s_no": 8,
+    "scenario_id": "TS-002",
+    "status": "Not Executed",
+    "steps": [
+     {
+      "action": "Do chunk_generation 497eb0 case 1",
+      "expected_result": "ok",
+      "step_no": 1
+     }
+    ],
+    "sub_module": "",
+    "summary": "chunk_generation 497eb0 case 1",
+    "synthetic_test_data": false,
+    "tc_id": "PAY-008",
+    "tc_name": "chunk_generation 497eb0 case 1",
+    "test_data_source": "DOCUMENT",
+    "test_type": "Validation",
+    "tpl_applicable": "YES",
+    "traceability_type": "DIRECT"
+   },
+   {
+    "actual_result": "",
+    "applicability_rule": "Traces directly to FR-001 in the source document.",
+    "business_context_type": "",
+    "business_context_value": "",
+    "client_specific": "NO",
+    "coverage_status": "OK",
+    "created_date": "D",
+    "execution_system": "Oracle Fusion Payables",
+    "expected_final_outcome": "Done chunk_generation 497eb0 case 2",
+    "implementation_applicability": "CORE",
+    "kb_reuse_mode": "NO_KB_MATCH",
+    "l2_process": "Integration",
+    "module": "Payables",
+    "oracle_fusion_validity": "VALID",
+    "pillar": "Functional",
+    "priority": "P2",
+    "quality_gate_reasons": [
+     "Only 1 step(s) \u2014 likely incomplete for a real scenario."
+    ],
+    "quality_gate_verdict": "UNKNOWN_REQUIRES_REVIEW",
+    "requirement_id": "FR-001",
+    "s_no": 9,
+    "scenario_id": "TS-002",
+    "status": "Not Executed",
+    "steps": [
+     {
+      "action": "Do chunk_generation 497eb0 case 2",
+      "expected_result": "ok",
+      "step_no": 1
+     }
+    ],
+    "sub_module": "",
+    "summary": "chunk_generation 497eb0 case 2",
+    "synthetic_test_data": false,
+    "tc_id": "PAY-009",
+    "tc_name": "chunk_generation 497eb0 case 2",
+    "test_data_source": "DOCUMENT",
+    "test_type": "Boundary",
+    "tpl_applicable": "YES",
+    "traceability_type": "DIRECT"
+   },
+   {
+    "actual_result": "",
+    "applicability_rule": "Traces directly to FR-001 in the source document.",
+    "business_context_type": "",
+    "business_context_value": "",
+    "client_specific": "NO",
+    "coverage_status": "OK",
+    "created_date": "D",
+    "execution_system": "Oracle Fusion Payables",
+    "expected_final_outcome": "Done chunk_generation 497eb0 case 3",
+    "implementation_applicability": "CORE",
+    "kb_reuse_mode": "NO_KB_MATCH",
+    "l2_process": "Integration",
+    "module": "Payables",
+    "oracle_fusion_validity": "VALID",
+    "pillar": "Security",
+    "priority": "P2",
+    "quality_gate_reasons": [
+     "Only 1 step(s) \u2014 likely incomplete for a real scenario."
+    ],
+    "quality_gate_verdict": "UNKNOWN_REQUIRES_REVIEW",
+    "requirement_id": "FR-001",
+    "s_no": 10,
+    "scenario_id": "TS-002",
+    "status": "Not Executed",
+    "steps": [
+     {
+      "action": "Do chunk_generation 497eb0 case 3",
+      "expected_result": "ok",
+      "step_no": 1
+     }
+    ],
+    "sub_module": "",
+    "summary": "chunk_generation 497eb0 case 3",
+    "synthetic_test_data": false,
+    "tc_id": "PAY-010",
+    "tc_name": "chunk_generation 497eb0 case 3",
+    "test_data_source": "DOCUMENT",
+    "test_type": "Security",
+    "tpl_applicable": "YES",
+    "traceability_type": "DIRECT"
+   },
+   {
+    "actual_result": "",
+    "applicability_rule": "Traces directly to FR-001 in the source document.",
+    "business_context_type": "",
+    "business_context_value": "",
+    "client_specific": "NO",
+    "coverage_status": "OK",
+    "created_date": "D",
+    "execution_system": "Oracle Fusion Payables",
+    "expected_final_outcome": "Done chunk_generation 497eb0 case 4",
+    "implementation_applicability": "CORE",
+    "kb_reuse_mode": "NO_KB_MATCH",
+    "l2_process": "Integration",
+    "module": "Payables",
+    "oracle_fusion_validity": "VALID",
+    "pillar": "Integration",
+    "priority": "P2",
+    "quality_gate_reasons": [
+     "Only 1 step(s) \u2014 likely incomplete for a real scenario."
+    ],
+    "quality_gate_verdict": "UNKNOWN_REQUIRES_REVIEW",
+    "requirement_id": "FR-001",
+    "s_no": 11,
+    "scenario_id": "TS-002",
+    "status": "Not Executed",
+    "steps": [
+     {
+      "action": "Do chunk_generation 497eb0 case 4",
+      "expected_result": "ok",
+      "step_no": 1
+     }
+    ],
+    "sub_module": "",
+    "summary": "chunk_generation 497eb0 case 4",
+    "synthetic_test_data": false,
+    "tc_id": "PAY-011",
+    "tc_name": "chunk_generation 497eb0 case 4",
+    "test_data_source": "DOCUMENT",
+    "test_type": "Integration",
+    "tpl_applicable": "YES",
+    "traceability_type": "DIRECT"
+   },
+   {
+    "actual_result": "",
+    "applicability_rule": "Traces directly to FR-001 in the source document.",
+    "business_context_type": "",
+    "business_context_value": "",
+    "client_specific": "NO",
+    "coverage_status": "OK",
+    "created_date": "D",
+    "execution_system": "Oracle Fusion Payables",
+    "expected_final_outcome": "Done chunk_generation 497eb0 case 5",
+    "implementation_applicability": "CORE",
+    "kb_reuse_mode": "NO_KB_MATCH",
+    "l2_process": "Integration",
+    "module": "Payables",
+    "oracle_fusion_validity": "VALID",
+    "pillar": "Functional",
+    "priority": "P2",
+    "quality_gate_reasons": [
+     "Only 1 step(s) \u2014 likely incomplete for a real scenario."
+    ],
+    "quality_gate_verdict": "UNKNOWN_REQUIRES_REVIEW",
+    "requirement_id": "FR-001",
+    "s_no": 12,
+    "scenario_id": "TS-002",
+    "status": "Not Executed",
+    "steps": [
+     {
+      "action": "Do chunk_generation 497eb0 case 5",
+      "expected_result": "ok",
+      "step_no": 1
+     }
+    ],
+    "sub_module": "",
+    "summary": "chunk_generation 497eb0 case 5",
+    "synthetic_test_data": false,
+    "tc_id": "PAY-012",
+    "tc_name": "chunk_generation 497eb0 case 5",
+    "test_data_source": "DOCUMENT",
+    "test_type": "Positive",
+    "tpl_applicable": "YES",
+    "traceability_type": "DIRECT"
+   },
+   {
+    "actual_result": "",
+    "applicability_rule": "Generated from a client-specific custom-design paragraph in the source document.",
+    "business_context_type": "",
+    "business_context_value": "",
+    "client_specific": "YES",
+    "coverage_status": "OK",
+    "created_date": "D",
+    "execution_system": "Oracle Fusion Payables",
+    "expected_final_outcome": "Done custom_tcs 4397a6 case 0",
+    "implementation_applicability": "CUSTOM",
+    "kb_reuse_mode": "NO_KB_MATCH",
+    "l2_process": "Client Customisation",
+    "module": "Payables",
+    "oracle_fusion_validity": "VALID",
+    "pillar": "Functional",
+    "priority": "P2",
+    "requirement_id": "FR-001",
+    "s_no": 13,
+    "status": "Not Executed",
+    "steps": [
+     {
+      "action": "Do custom_tcs 4397a6 case 0",
+      "expected_result": "ok",
+      "step_no": 1
+     }
+    ],
+    "synthetic_test_data": false,
+    "tc_id": "PAY-013",
+    "tc_name": "custom_tcs 4397a6 case 0",
+    "test_type": "Custom Design Decision",
+    "tpl_applicable": "NO",
+    "traceability_type": "DERIVED"
+   },
+   {
+    "actual_result": "",
+    "applicability_rule": "Generated from a client-specific custom-design paragraph in the source document.",
+    "business_context_type": "",
+    "business_context_value": "",
+    "client_specific": "YES",
+    "coverage_status": "OK",
+    "created_date": "D",
+    "execution_system": "Oracle Fusion Payables",
+    "expected_final_outcome": "Done custom_tcs 4397a6 case 1",
+    "implementation_applicability": "CUSTOM",
+    "kb_reuse_mode": "NO_KB_MATCH",
+    "l2_process": "Client Customisation",
+    "module": "Payables",
+    "oracle_fusion_validity": "VALID",
+    "pillar": "Functional",
+    "priority": "P2",
+    "requirement_id": "FR-001",
+    "s_no": 14,
+    "status": "Not Executed",
+    "steps": [
+     {
+      "action": "Do custom_tcs 4397a6 case 1",
+      "expected_result": "ok",
+      "step_no": 1
+     }
+    ],
+    "synthetic_test_data": false,
+    "tc_id": "PAY-014",
+    "tc_name": "custom_tcs 4397a6 case 1",
+    "test_type": "Custom Design Decision",
+    "tpl_applicable": "NO",
+    "traceability_type": "DERIVED"
+   },
+   {
+    "actual_result": "",
+    "applicability_rule": "Generated from a client-specific custom-design paragraph in the source document.",
+    "business_context_type": "",
+    "business_context_value": "",
+    "client_specific": "YES",
+    "coverage_status": "OK",
+    "created_date": "D",
+    "execution_system": "Oracle Fusion Payables",
+    "expected_final_outcome": "Done custom_tcs 4397a6 case 2",
+    "implementation_applicability": "CUSTOM",
+    "kb_reuse_mode": "NO_KB_MATCH",
+    "l2_process": "Client Customisation",
+    "module": "Payables",
+    "oracle_fusion_validity": "VALID",
+    "pillar": "Functional",
+    "priority": "P2",
+    "requirement_id": "FR-001",
+    "s_no": 15,
+    "status": "Not Executed",
+    "steps": [
+     {
+      "action": "Do custom_tcs 4397a6 case 2",
+      "expected_result": "ok",
+      "step_no": 1
+     }
+    ],
+    "synthetic_test_data": false,
+    "tc_id": "PAY-015",
+    "tc_name": "custom_tcs 4397a6 case 2",
+    "test_type": "Custom Design Decision",
+    "tpl_applicable": "NO",
+    "traceability_type": "DERIVED"
+   },
+   {
+    "actual_result": "",
+    "applicability_rule": "Generated from a client-specific custom-design paragraph in the source document.",
+    "business_context_type": "",
+    "business_context_value": "",
+    "client_specific": "YES",
+    "coverage_status": "OK",
+    "created_date": "D",
+    "execution_system": "Oracle Fusion Payables",
+    "expected_final_outcome": "Done custom_tcs 4397a6 case 3",
+    "implementation_applicability": "CUSTOM",
+    "kb_reuse_mode": "NO_KB_MATCH",
+    "l2_process": "Client Customisation",
+    "module": "Payables",
+    "oracle_fusion_validity": "VALID",
+    "pillar": "Functional",
+    "priority": "P2",
+    "requirement_id": "FR-001",
+    "s_no": 16,
+    "status": "Not Executed",
+    "steps": [
+     {
+      "action": "Do custom_tcs 4397a6 case 3",
+      "expected_result": "ok",
+      "step_no": 1
+     }
+    ],
+    "synthetic_test_data": false,
+    "tc_id": "PAY-016",
+    "tc_name": "custom_tcs 4397a6 case 3",
+    "test_type": "Custom Design Decision",
+    "tpl_applicable": "NO",
+    "traceability_type": "DERIVED"
+   },
+   {
+    "actual_result": "",
+    "applicability_rule": "Generated from a client-specific custom-design paragraph in the source document.",
+    "business_context_type": "",
+    "business_context_value": "",
+    "client_specific": "YES",
+    "coverage_status": "OK",
+    "created_date": "D",
+    "execution_system": "Oracle Fusion Payables",
+    "expected_final_outcome": "Done custom_tcs 4397a6 case 4",
+    "implementation_applicability": "CUSTOM",
+    "kb_reuse_mode": "NO_KB_MATCH",
+    "l2_process": "Client Customisation",
+    "module": "Payables",
+    "oracle_fusion_validity": "VALID",
+    "pillar": "Functional",
+    "priority": "P2",
+    "requirement_id": "FR-001",
+    "s_no": 17,
+    "status": "Not Executed",
+    "steps": [
+     {
+      "action": "Do custom_tcs 4397a6 case 4",
+      "expected_result": "ok",
+      "step_no": 1
+     }
+    ],
+    "synthetic_test_data": false,
+    "tc_id": "PAY-017",
+    "tc_name": "custom_tcs 4397a6 case 4",
+    "test_type": "Custom Design Decision",
+    "tpl_applicable": "NO",
+    "traceability_type": "DERIVED"
+   },
+   {
+    "actual_result": "",
+    "applicability_rule": "Generated from a client-specific custom-design paragraph in the source document.",
+    "business_context_type": "",
+    "business_context_value": "",
+    "client_specific": "YES",
+    "coverage_status": "OK",
+    "created_date": "D",
+    "execution_system": "Oracle Fusion Payables",
+    "expected_final_outcome": "Done custom_tcs 4397a6 case 5",
+    "implementation_applicability": "CUSTOM",
+    "kb_reuse_mode": "NO_KB_MATCH",
+    "l2_process": "Client Customisation",
+    "module": "Payables",
+    "oracle_fusion_validity": "VALID",
+    "pillar": "Functional",
+    "priority": "P2",
+    "requirement_id": "FR-001",
+    "s_no": 18,
+    "status": "Not Executed",
+    "steps": [
+     {
+      "action": "Do custom_tcs 4397a6 case 5",
+      "expected_result": "ok",
+      "step_no": 1
+     }
+    ],
+    "synthetic_test_data": false,
+    "tc_id": "PAY-018",
+    "tc_name": "custom_tcs 4397a6 case 5",
+    "test_type": "Custom Design Decision",
+    "tpl_applicable": "NO",
+    "traceability_type": "DERIVED"
+   }
+  ],
+  "test_scenarios": [
+   {
+    "description": "End-to-end validation of Invoice Entry process within Payables",
+    "estimated_duration_mins": 30,
+    "priority": "P2",
+    "process_id": "Invoice Entry",
+    "scenario_id": "TS-001",
+    "scenario_name": "Payables \u2014 Invoice Entry",
+    "test_type": "Functional"
+   },
+   {
+    "description": "End-to-end validation of Integration process within Payables",
+    "estimated_duration_mins": 30,
+    "priority": "P2",
+    "process_id": "Integration",
+    "scenario_id": "TS-002",
+    "scenario_name": "Payables \u2014 Integration",
+    "test_type": "Functional"
+   }
+  ]
+ }
+}

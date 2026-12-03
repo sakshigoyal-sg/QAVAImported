@@ -1,0 +1,231 @@
+{
+ "_meta": {
+  "artifact": "core_hr_setup_order",
+  "generated_by": "scripts/build_upl_intelligence.py",
+  "reading": "Order in which Oracle's Global Human Resources setup skills depend on each other (level 0 has no prerequisite inside this group). Derived from Oracle-published depends-on edges between setup skills; it is a guided-setup order, not a statement about runtime behaviour, and level numbers carry no timing. Direction follows Oracle's from->to depends-on exactly; some results (e.g. Enterprise listed as depending on Employment Actions Framework) look counter-intuitive to a functional reader and need SME confirmation before anyone relies on the order.",
+  "attribution": "Derived from Oracle repositories released under the Universal Permissive License 1.0; each record carries repo, commit, path and copyright. Licence text must accompany any redistribution of the source files themselves.",
+  "licence_check": "text check at the pinned commit (scripts/acquire_upl_repos.py); not legal advice",
+  "live_store_written": false,
+  "verification_level": "machine_extracted_from_vendor_file",
+  "sme_review": "pending",
+  "evidence_class": "vendor_published_dependency",
+  "source_artifact": "hcm_setup_dependencies.json"
+ },
+ "skills_in_scope": 15,
+ "layers": [
+  {
+   "level": 0,
+   "groups": [
+    {
+     "skills": [
+      "employment-actions-framework"
+     ],
+     "mutually_dependent": false,
+     "prerequisites_in_group_scope": [],
+     "outside_group_dependencies": [
+      "hcm.hcm-tool.approval-rules-skill"
+     ]
+    },
+    {
+     "skills": [
+      "person-record"
+     ],
+     "mutually_dependent": false,
+     "prerequisites_in_group_scope": [],
+     "outside_group_dependencies": []
+    }
+   ]
+  },
+  {
+   "level": 1,
+   "groups": [
+    {
+     "skills": [
+      "enterprise"
+     ],
+     "mutually_dependent": false,
+     "prerequisites_in_group_scope": [
+      "employment-actions-framework"
+     ],
+     "outside_group_dependencies": []
+    },
+    {
+     "skills": [
+      "legal-and-legislative-organizations",
+      "locations"
+     ],
+     "mutually_dependent": true,
+     "prerequisites_in_group_scope": [
+      "employment-actions-framework"
+     ],
+     "outside_group_dependencies": []
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "groups": [
+    {
+     "skills": [
+      "departments"
+     ],
+     "mutually_dependent": false,
+     "prerequisites_in_group_scope": [
+      "employment-actions-framework",
+      "legal-and-legislative-organizations",
+      "locations"
+     ],
+     "outside_group_dependencies": []
+    },
+    {
+     "skills": [
+      "grades"
+     ],
+     "mutually_dependent": false,
+     "prerequisites_in_group_scope": [
+      "employment-actions-framework",
+      "legal-and-legislative-organizations"
+     ],
+     "outside_group_dependencies": []
+    },
+    {
+     "skills": [
+      "supplementary-organizations"
+     ],
+     "mutually_dependent": false,
+     "prerequisites_in_group_scope": [
+      "employment-actions-framework",
+      "locations"
+     ],
+     "outside_group_dependencies": []
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "groups": [
+    {
+     "skills": [
+      "collective-agreements"
+     ],
+     "mutually_dependent": false,
+     "prerequisites_in_group_scope": [
+      "legal-and-legislative-organizations",
+      "supplementary-organizations"
+     ],
+     "outside_group_dependencies": []
+    },
+    {
+     "skills": [
+      "document-types"
+     ],
+     "mutually_dependent": false,
+     "prerequisites_in_group_scope": [
+      "departments",
+      "enterprise",
+      "legal-and-legislative-organizations",
+      "locations"
+     ],
+     "outside_group_dependencies": []
+    },
+    {
+     "skills": [
+      "jobs"
+     ],
+     "mutually_dependent": false,
+     "prerequisites_in_group_scope": [
+      "employment-actions-framework",
+      "grades",
+      "legal-and-legislative-organizations"
+     ],
+     "outside_group_dependencies": []
+    }
+   ]
+  },
+  {
+   "level": 4,
+   "groups": [
+    {
+     "skills": [
+      "positions"
+     ],
+     "mutually_dependent": false,
+     "prerequisites_in_group_scope": [
+      "collective-agreements",
+      "departments",
+      "employment-actions-framework",
+      "enterprise",
+      "grades",
+      "jobs",
+      "legal-and-legislative-organizations",
+      "locations",
+      "supplementary-organizations"
+     ],
+     "outside_group_dependencies": []
+    }
+   ]
+  },
+  {
+   "level": 5,
+   "groups": [
+    {
+     "skills": [
+      "hcm-trees"
+     ],
+     "mutually_dependent": false,
+     "prerequisites_in_group_scope": [
+      "departments",
+      "legal-and-legislative-organizations",
+      "positions",
+      "supplementary-organizations"
+     ],
+     "outside_group_dependencies": []
+    },
+    {
+     "skills": [
+      "seniority-dates"
+     ],
+     "mutually_dependent": false,
+     "prerequisites_in_group_scope": [
+      "collective-agreements",
+      "departments",
+      "employment-actions-framework",
+      "grades",
+      "jobs",
+      "legal-and-legislative-organizations",
+      "locations",
+      "positions",
+      "supplementary-organizations"
+     ],
+     "outside_group_dependencies": [
+      "hcm.global-payroll.payroll-tools-skill"
+     ]
+    }
+   ]
+  },
+  {
+   "level": 6,
+   "groups": [
+    {
+     "skills": [
+      "hcm-responsibilities"
+     ],
+     "mutually_dependent": false,
+     "prerequisites_in_group_scope": [
+      "departments",
+      "grades",
+      "hcm-trees",
+      "jobs",
+      "locations",
+      "positions",
+      "supplementary-organizations"
+     ],
+     "outside_group_dependencies": [
+      "hcm.benefits-configuration.benefits-general-configuration",
+      "hcm.global-payroll.payroll-definition-and-calendar"
+     ]
+    }
+   ]
+  }
+ ]
+}

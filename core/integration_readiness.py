@@ -52,53 +52,66 @@ def _subject(it: dict) -> str:
 
 
 def assess(project_id: int, run_connectivity: bool = False, probe: Callable = _probe) -> List[Dict]:
-    checks = store.list_checks(project_id)
+    integrations = consolidated_integrations(project_id)
+    if not run_connectivity:
+        return assess_recorded_results(integrations, store.list_checks(project_id))
+
     out = []
-    for it in consolidated_integrations(project_id):
+    for it in integrations:
         subject = _subject(it)
         endpoint = it["endpoint"]
-        if run_connectivity:
-            if endpoint == "MISSING" or not endpoint.lower().startswith(("http://", "https://")):
-                store.add_check(project_id, None, "integration_connectivity", subject, BLOCKED, executed=False,
-                                note="no documented HTTP endpoint to check")
-            else:
-                r = probe(endpoint)
-                store.add_check(project_id, None, "integration_connectivity", subject, r["status"],
-                                executed=r["executed"], actual={"endpoint": endpoint}, note=r["note"])
-            checks = store.list_checks(project_id)
-        conn = _latest(checks, "integration_connectivity", subject)
-        txn = _latest(checks, "integration_transaction", subject)
-        missing = it["missing_fields"]
-        readiness = _classify(it, conn, txn)
-        out.append({
-            **it,
-            "subject": subject,
-            "connectivity": _brief(conn),
-            "transaction": _brief(txn),
-            "readiness": readiness,
-            "questions": {
-                "identified_in_design": True,
-                "architecture_documented": it["interface"] != "MISSING" and it["direction"] != "MISSING",
-                "source_system_available": "unknown",
-                "target_system_available": "unknown",
-                "endpoint_configured": "documented" if endpoint != "MISSING" else "missing",
-                "credentials_configured": "unknown (QAVA never stores integration credentials)",
-                "mappings_complete": "documented" if it["data_mapping"] != "MISSING" else "missing",
-                "triggers_and_schedule": "documented" if it["schedule"] != "MISSING" else "missing",
-                "error_handling_defined": "unknown",
-                "connectivity_verified": (conn or {}).get("status", NOT_EXECUTED),
-                "integration_test_executed": (txn or {}).get("status", NOT_EXECUTED),
-            },
-            "outstanding": [f"document the {f.replace('_', ' ')}" for f in missing]
-                           + ([] if conn and conn["status"] == PASS else ["verify connectivity"])
-                           + ([] if txn and txn["status"] == PASS else ["run an end-to-end integration test"]),
-        })
+        if endpoint == "MISSING" or not endpoint.lower().startswith(("http://", "https://")):
+            store.add_check(project_id, None, "integration_connectivity", subject, BLOCKED, executed=False,
+                            note="no documented HTTP endpoint to check")
+        else:
+            r = probe(endpoint)
+            store.add_check(project_id, None, "integration_connectivity", subject, r["status"],
+                            executed=r["executed"], actual={"endpoint": endpoint}, note=r["note"])
+        checks = store.list_checks(project_id)
+        out.extend(assess_recorded_results([it], checks))
     return out
 
 
-def _latest(checks: List[dict], check_type: str, subject: str) -> Optional[dict]:
-    hits = [c for c in checks if c["check_type"] == check_type and c["subject"] == subject]
-    return hits[-1] if hits else None
+def assess_recorded_results(integrations: List[dict], checks: List[dict]) -> List[dict]:
+    """Evaluate recorded checks for the same snapshot as the integration definitions."""
+    latest = {(check["check_type"], check["subject"]): check for check in checks}
+    reports = []
+    for integration in integrations:
+        subject = _subject(integration)
+        reports.append(_assessment(
+            integration, subject, latest.get(("integration_connectivity", subject)),
+            latest.get(("integration_transaction", subject)),
+        ))
+    return reports
+
+
+def _assessment(it: dict, subject: str, conn: Optional[dict], txn: Optional[dict]) -> dict:
+    endpoint = it["endpoint"]
+    missing = it["missing_fields"]
+    readiness = _classify(it, conn, txn)
+    return {
+        **it,
+        "subject": subject,
+        "connectivity": _brief(conn),
+        "transaction": _brief(txn),
+        "readiness": readiness,
+        "questions": {
+            "identified_in_design": True,
+            "architecture_documented": it["interface"] != "MISSING" and it["direction"] != "MISSING",
+            "source_system_available": "unknown",
+            "target_system_available": "unknown",
+            "endpoint_configured": "documented" if endpoint != "MISSING" else "missing",
+            "credentials_configured": "unknown (QAVA never stores integration credentials)",
+            "mappings_complete": "documented" if it["data_mapping"] != "MISSING" else "missing",
+            "triggers_and_schedule": "documented" if it["schedule"] != "MISSING" else "missing",
+            "error_handling_defined": "unknown",
+            "connectivity_verified": (conn or {}).get("status", NOT_EXECUTED),
+            "integration_test_executed": (txn or {}).get("status", NOT_EXECUTED),
+        },
+        "outstanding": [f"document the {f.replace('_', ' ')}" for f in missing]
+                       + ([] if conn and conn["status"] == PASS else ["verify connectivity"])
+                       + ([] if txn and txn["status"] == PASS else ["run an end-to-end integration test"]),
+    }
 
 
 def _brief(c: Optional[dict]) -> Dict:

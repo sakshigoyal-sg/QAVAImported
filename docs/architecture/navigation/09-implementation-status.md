@@ -12,7 +12,7 @@
 |---|---|---|
 | A — foundation | Shipped (`f6d82782`) | — |
 | B — broken journeys | Shipped | Nothing |
-| C — legacy consolidation | Safe part shipped: port, redirects, rename, duplicate entries removed | Deleting `static/pages/flow-builder.js`; removing the earlier suite-run pipeline; removing the legacy backend routes |
+| C — legacy consolidation | Safe part shipped: port, redirects, rename, duplicate entries removed | Removing the earlier suite-run pipeline; removing the legacy backend routes |
 | D — consistent experience | Shipped for routing, breadcrumbs, active state, dialogs | Drill-down from Feature Adoption / Configuration Review to a test (gap F9): no test or execution id exists in those pages' data |
 
 ## Stage B — what shipped
@@ -74,9 +74,9 @@ Business Process Coverage) the portal's Back bar is what returns the user.
   server route was needed.
 - **Legacy Flow Builder entry points redirect.** `navigateTo('flow-builder')` and
   `/app/flow-builder` land on Test Discovery (address replaced). The command-palette row is removed.
-  The page opens only through `legacyFlowBuilderOpen()`, used by the labelled link "open the earlier
-  Flow Builder (kept as a fallback)" in the Scenario library tab; there it is titled "Flow Builder
-  (earlier version)" under an `Automation Studio /` breadcrumb.
+  The earlier editor has been removed. Scenario Library offers governed draft creation in Studio,
+  and flows already created in the earlier editor can be brought into the Test Repository through
+  Import older tests.
 - **Legacy `automation` page renamed "Release coverage and comparison"** (sidebar, page title, tab
   title, command palette, journey step "Coverage and comparison"). The page id and the
   `/app/automation` address are unchanged, so bookmarks keep working. Its duplicate Test Repository
@@ -91,9 +91,8 @@ Business Process Coverage) the portal's Back bar is what returns the user.
 
 | Not done | Why | What unblocks it |
 |---|---|---|
-| Delete `static/pages/flow-builder.js`, its page container and script tag | Roadmap gate: the port must be validated against real project OTM data and observed for a period first. The port is verified here only with the three routes answered by the test; no project with the governed library registered was available. The legacy page is also still the only editor for the project journey draft and the environment-mapping overlay. | Run the Scenario library hand-off against a project with the library registered; port or retire the journey-draft and overlay editors; then remove the fallback link, then the file. |
 | Remove the earlier suite-run pipeline from the page | The suites listed there were created by the earlier pipeline and do not exist in the Studio, so removing the control would remove the only way to run them. No usage data was available. | Decide whether those suites are migrated into Studio suites or retired. |
-| Delete the legacy backend routes (`/automation-suites*`, legacy `/flows`) | Out of scope by the roadmap's own rule; the fallback and the scenario generation still call them. | A separate, explicit decision. |
+| Delete the legacy backend routes (`/automation-suites*`, legacy `/flows`) | Out of scope by the roadmap's own rule; the suite-run fallback and scenario generation still call them. | A separate, explicit decision. |
 | Move the page to a new "Analyse" sidebar section | No such section exists and the roadmap adds none; the page stays in Release intelligence with cross-links to the Studio's Reports & Analytics. | — |
 
 ## Stage D — what shipped

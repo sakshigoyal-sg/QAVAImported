@@ -7,6 +7,7 @@ core/evidence_service.py, scripts/migrate_identity_to_postgres.py) instead
 of each repeating the same raise.
 """
 import os
+from urllib.parse import quote
 
 
 def require_postgres_password() -> str:
@@ -18,3 +19,17 @@ def require_postgres_password() -> str:
             "(or the environment) before connecting to PostgreSQL."
         )
     return password
+
+
+def postgres_dsn() -> str:
+    """Build an asyncpg DSN from raw environment values at connection time."""
+    user = quote(os.environ.get("POSTGRES_USER", "oracle"), safe="")
+    password = quote(require_postgres_password(), safe="")
+    database = quote(os.environ.get("POSTGRES_DB", "portal"), safe="")
+    host = os.environ.get("POSTGRES_HOST", "localhost")
+    port = os.environ.get("POSTGRES_PORT", "5432")
+    return f"postgresql://{user}:{password}@{host}:{port}/{database}"
+
+
+def postgres_connect_timeout() -> float:
+    return float(os.environ.get("POSTGRES_CONNECT_TIMEOUT", "10"))

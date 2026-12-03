@@ -40,7 +40,9 @@ def validate_recording_url(url: str, allowed_hosts: Iterable[str]) -> str:
     return parsed.hostname.casefold()
 
 
-def classify_value(field_name: str, value: Optional[str], declared_secret_ref: Optional[str] = None) -> Dict[str, Optional[str]]:
+def classify_value(
+    field_name: str, value: Optional[str], declared_secret_ref: Optional[str] = None
+) -> Dict[str, Optional[str]]:
     if declared_secret_ref:
         return {"classification": "SECRET_REFERENCE", "reference": declared_secret_ref, "value": None}
     text = "" if value is None else str(value)

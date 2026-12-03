@@ -10,10 +10,13 @@ def pairing(project=7, token="t" * 40):
 class PortalSyncTests(unittest.TestCase):
     def test_pull_and_push_remain_project_bound(self):
         calls = []
+
         def transport(method, url, headers, body):
             calls.append((method, url, headers, body))
             return {"status": "DRAFT_CREATED", "test_case_id": "TC-1", "flow_version_id": 8}
-        p = pairing(); client = PortalSyncClient(p, transport)
+
+        p = pairing()
+        client = PortalSyncClient(p, transport)
         client.pull_context()
         delivery = build_recording_delivery(p, {"steps": []}, {"title": "Recorded"}, b"k" * 32, "delivery-1")
         result = client.push_draft(delivery)
@@ -42,4 +45,3 @@ class PortalSyncTests(unittest.TestCase):
         second = build_recording_delivery(pairing(), {"steps": [1]}, {"title": "T"}, b"k" * 32, "same")
         self.assertEqual(first, second)
         self.assertEqual(first["import_disposition"], "DRAFT_ONLY")
-

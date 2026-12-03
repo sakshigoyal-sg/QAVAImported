@@ -19,6 +19,7 @@ from __future__ import annotations
 import json
 import logging
 import os
+from core.env import env_value
 import re
 from typing import Any, Optional
 
@@ -27,7 +28,7 @@ logger = logging.getLogger(__name__)
 _ENABLED = os.environ.get("ENABLE_REDIS", "false").lower() in ("1", "true", "yes")
 _REDIS_URL = os.environ.get("REDIS_URL", "redis://localhost:6379")
 _TTL = int(os.environ.get("REDIS_TTL_SECONDS", 86400))
-_ENV_PREFIX = os.environ.get("ENV", "development")[:4]  # "dev:" or "prod:"
+_ENV_PREFIX = os.environ.get("REDIS_KEY_PREFIX") or env_value("development")[:4]  # explicit REDIS_KEY_PREFIX wins
 _KEY = f"{_ENV_PREFIX}:agent:state"
 _NAMESPACE_RE = re.compile(r"^(global|project:[1-9][0-9]{0,17})$")
 

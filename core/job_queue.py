@@ -36,24 +36,16 @@ import json
 import logging
 import os
 import time
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List
 
 from core.durable_jobs import DDL
+
+from core.pg_password import postgres_dsn as _dsn
+from core.postgres_bootstrap import connect_with_schema
 
 logger = logging.getLogger(__name__)
 
 _schema_ready = False
-
-
-def _dsn() -> str:
-    from core.pg_password import require_postgres_password
-    return (
-        f"postgresql://{os.environ.get('POSTGRES_USER', 'oracle')}:"
-        f"{require_postgres_password()}@"
-        f"{os.environ.get('POSTGRES_HOST', 'localhost')}:"
-        f"{os.environ.get('POSTGRES_PORT', '5432')}/"
-        f"{os.environ.get('POSTGRES_DB', 'portal')}"
-    )
 
 
 async def _connect():
@@ -76,14 +68,9 @@ async def _connect():
     if not settings.enable_durable_job_queue:
         return None
     try:
-        import asyncpg
-        conn = await asyncpg.connect(dsn=_dsn())
-        if not _schema_ready:
-            for stmt in DDL.strip().split(";\n\n"):
-                stmt = stmt.strip()
-                if stmt:
-                    await conn.execute(stmt + ";")
-            _schema_ready = True
+        statements = (stmt.strip() + ";" for stmt in DDL.strip().split(";\n\n") if stmt.strip()) if not _schema_ready else ()
+        conn = await connect_with_schema(_dsn(), statements)
+        _schema_ready = True
         return conn
     except Exception as e:
         logger.warning("job_queue: PostgreSQL unavailable, durable job envelope disabled for this call: %s", e)

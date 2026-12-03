@@ -51,7 +51,6 @@ exactly what, if anything, still needs a legal decision (PRIV-022's own
 from __future__ import annotations
 
 import logging
-import time
 from typing import Optional
 
 logger = logging.getLogger(__name__)

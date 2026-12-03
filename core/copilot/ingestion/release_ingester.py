@@ -11,6 +11,7 @@ Pipeline per source URL:
 State is tracked in data/release_ingestion_state.json so re-runs are incremental.
 """
 from __future__ import annotations
+from core.source_authorization import gated
 
 import hashlib
 import json
@@ -18,7 +19,6 @@ import logging
 import os
 import re
 import tempfile
-import threading
 import time
 from pathlib import Path
 from typing import Optional
@@ -264,7 +264,6 @@ def _extract_ai_agents(text: str, module: str, oracle_release: str, source_url: 
     """Extract AI agent mentions from page text."""
     agents = []
     seen_names = set()
-    text_lower = text.lower()
 
     for pattern in _AI_AGENT_PATTERNS:
         # No IGNORECASE: the whole point of requiring [A-Z]-led words is to
@@ -362,6 +361,8 @@ def _struct_feature_call_anthropic(user_prompt: str) -> Optional[str]:
         return None
     try:
         import anthropic
+        from core.provider_preflight import preflight, record_usage
+        preflight("anthropic", _STRUCT_FEATURE_MODEL, "release_structured_extraction", _STRUCT_FEATURE_SYSTEM, user_prompt, 4096, customer_content=False)
         client = anthropic.Anthropic(api_key=api_key, timeout=120.0)
         response = client.messages.create(
             model=_STRUCT_FEATURE_MODEL,
@@ -369,6 +370,7 @@ def _struct_feature_call_anthropic(user_prompt: str) -> Optional[str]:
             system=_STRUCT_FEATURE_SYSTEM,
             messages=[{"role": "user", "content": user_prompt}],
         )
+        record_usage("anthropic", _STRUCT_FEATURE_MODEL, response, "release_structured_extraction")
         return response.content[0].text
     except Exception as exc:
         logger.warning("[ReleaseIngester] Claude structured extraction unavailable (%s) — "
@@ -569,6 +571,7 @@ def _save_structural_features(release: str, module_features: dict[str, list[dict
 
 # ── Main ingestion function ───────────────────────────────────────────────────
 
+@gated("oracle_readiness")
 def ingest_release(oracle_release: str, force: bool = False) -> dict:
     """
     Ingest Oracle Cloud Readiness pages for a release into ChromaDB and the

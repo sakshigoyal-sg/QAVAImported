@@ -6,6 +6,7 @@ import logging, os, secrets
 from datetime import datetime, timedelta, timezone
 from typing import Optional
 
+from core.env import env_value
 from fastapi import Depends, HTTPException, status, Request
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 import jwt
@@ -17,7 +18,7 @@ logger = logging.getLogger(__name__)
 # ── JWT config ────────────────────────────────────────────────────────────────
 _raw_secret = os.environ.get("PORTAL_JWT_SECRET", "").strip()
 if not _raw_secret:
-    if os.environ.get("ENV", "development").lower() == "production":
+    if env_value("development") == "production":
         raise RuntimeError(
             "PORTAL_JWT_SECRET environment variable is required in production. "
             "Generate one with: python -c \"import secrets; print(secrets.token_hex(32))\""
@@ -197,8 +198,8 @@ async def get_current_user(
 
     try:
         user_id = int(payload["sub"])
-    except (KeyError, ValueError):
-        raise _reject("bad_subject")
+    except (KeyError, ValueError) as _err:
+        raise _reject("bad_subject") from _err
 
     try:
         issued_at = float(payload.get("iatf") or payload.get("iat") or 0)

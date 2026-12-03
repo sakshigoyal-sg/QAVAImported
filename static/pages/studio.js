@@ -778,7 +778,7 @@ async function stScenarioLibrary() {
     el.innerHTML = (e.status === 404
       ? stEmpty('No scenario library is registered', 'A platform administrator registers the governed scenario library. Until then, discover tests from your own documents in the first tab.', '', 'doc')
       : `<div class="st-msg show bad st-notice">${esc(e.message)}</div>`)
-      + '<p class="st-help" style="margin-top:12px">Flows made in the earlier Flow Builder can be copied into the Test Repository with Import older tests. To view them where they were made, <a href="#" onclick="legacyFlowBuilderOpen();return false">open the earlier Flow Builder (kept as a fallback)</a>.</p>';
+      + '<p class="st-help" style="margin-top:12px">Flows made in the earlier Flow Builder can be copied into the Test Repository with Import older tests.</p>';
     return;
   }
   if (st.discTab !== 'scenarios' || !_stEl('st-disc-tab')) return;
@@ -810,7 +810,7 @@ function stScenarioRender() {
         <span id="st-scn-status" class="st-muted" role="status">${!rd.allowed ? esc(rd.reason) : ''}</span></div></div>`;
   }
   el.innerHTML = `
-    <div class="st-msg show info st-notice">Governed business scenarios for Oracle Transportation Management. Pick one to start a draft test from it. To edit this project's journey draft or environment mapping, <a href="#" onclick="legacyFlowBuilderOpen();return false">open the earlier Flow Builder (kept as a fallback)</a>.</div>
+    <div class="st-msg show info st-notice">Governed business scenarios for Oracle Transportation Management. Pick one to start a draft test from it.</div>
     <div class="st-split"><div class="st-card"><div class="st-card-head"><h3>Scenarios <span class="st-muted">${rows.length}</span></h3>
         <select aria-label="Filter by journey" title="Filter by journey" onchange="st.scn.journey=this.value;stScenarioRender()"><option value="">All journeys</option>${journeys.map((j) => `<option value="${esc(j)}" ${st.scn.journey === j ? 'selected' : ''}>${esc(j)}</option>`).join('')}</select></div>
       ${rows.length ? `<div class="st-scroll" style="max-height:62vh"><table class="st-table" id="st-scn-table">${rows.map((x) => `<tr class="click ${x.canonical_id === st.scn.sel ? 'st-row-return' : ''}" tabindex="0" onclick="st.scn.sel=${jsArg(x.canonical_id)};stScenarioRender()" onkeydown="if(event.key==='Enter')this.click()">

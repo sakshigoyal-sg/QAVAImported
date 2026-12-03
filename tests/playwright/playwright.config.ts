@@ -14,6 +14,7 @@ export default defineConfig({
     headless: true,
     viewport: { width: 1440, height: 900 },
     screenshot: 'only-on-failure',
+    trace: process.env.QAVA_E2E_TRACE === '1' ? 'retain-on-failure' : 'off',
   },
   reporter: [['list']],
   outputDir: '.artifacts', // gitignored; not committed

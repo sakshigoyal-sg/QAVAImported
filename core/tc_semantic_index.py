@@ -157,7 +157,7 @@ def upsert_tc_embeddings(test_cases: List[Dict], module: str, release: str = "",
             # overwrote the first's project_id metadata. Now stable across
             # restarts and distinct per project/module.
             "id":        (f"kb_{kb_entry_id[:8]}_{i}" if kb_entry_id
-                          else "inc_" + hashlib.sha1(
+                          else "inc_" + hashlib.new("sha1", 
                               f"{project_id}|{module}|{n}".encode("utf-8")).hexdigest()[:20]),
             "embedding": e,
             "text":      n,

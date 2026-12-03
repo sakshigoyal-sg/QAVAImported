@@ -26,7 +26,6 @@ Usage:
     ps.rollback("test_generation_system")
 """
 import contextlib
-import json
 import logging
 import sqlite3
 import time

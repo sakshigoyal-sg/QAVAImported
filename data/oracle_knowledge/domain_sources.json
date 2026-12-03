@@ -1,0 +1,546 @@
+{
+  "_meta": {
+    "generated_by": "scripts/build_oracle_domain_sources.py",
+    "generated_on": "2026-12-01",
+    "approved_roots": "docs/KNOWLEDGE_SOURCES.md",
+    "sme_review": "pending",
+    "extension_policy": "Do not add a guide from memory; each entry is from the ingester catalog or a recorded research URL."
+  },
+  "approved_and_ingested": {
+    "CX": [
+      {
+        "guide_code": "faaca",
+        "title": "Using Core Application \u2014 Field Service",
+        "module": "Field Service",
+        "url": "https://docs.oracle.com/en/cloud/saas/field-service/faaca/index.html"
+      },
+      {
+        "guide_code": "faadu",
+        "title": "Administering Oracle Fusion Field Service",
+        "module": "Field Service",
+        "url": "https://docs.oracle.com/en/cloud/saas/field-service/faadu/index.html"
+      },
+      {
+        "guide_code": "fagsf",
+        "title": "Getting Started with Oracle Fusion Field Service",
+        "module": "Field Service",
+        "url": "https://docs.oracle.com/en/cloud/saas/field-service/fagsf/index.html"
+      },
+      {
+        "guide_code": "faiku",
+        "title": "Implementing Knowledge Advanced",
+        "module": "B2C Service",
+        "url": "https://docs.oracle.com/en/cloud/saas/b2c-service/faika/index.html"
+      },
+      {
+        "guide_code": "famug",
+        "title": "Using B2C Service",
+        "module": "B2C Service",
+        "url": "https://docs.oracle.com/en/cloud/saas/b2c-service/famug/index.html"
+      },
+      {
+        "guide_code": "farhd",
+        "title": "Implementing Help Desk",
+        "module": "Help Desk",
+        "url": "https://docs.oracle.com/en/cloud/saas/fusion-service/farhd/index.html"
+      },
+      {
+        "guide_code": "fauka",
+        "title": "Using Knowledge Advanced",
+        "module": "B2C Service",
+        "url": "https://docs.oracle.com/en/cloud/saas/b2c-service/fauka/index.html"
+      },
+      {
+        "guide_code": "faurd",
+        "title": "Using Help Desk",
+        "module": "Help Desk",
+        "url": "https://docs.oracle.com/en/cloud/saas/fusion-service/faurd/index.html"
+      }
+    ],
+    "Financials": [
+      {
+        "guide_code": "faaac",
+        "title": "Implementing Accounting Hub",
+        "module": "Accounting Hub",
+        "url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faiac/index.html"
+      },
+      {
+        "guide_code": "faalm",
+        "title": "Using Assets",
+        "module": "Fixed Assets",
+        "url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faalm/index.html"
+      },
+      {
+        "guide_code": "facsf",
+        "title": "Getting Started with Your Financials Implementation",
+        "module": "Financials Common",
+        "url": "https://docs.oracle.com/en/cloud/saas/financials/26b/facsf/index.html"
+      },
+      {
+        "guide_code": "fafcf",
+        "title": "Implementing Common Features for Financials",
+        "module": "Financials Common",
+        "url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fafcf/index.html"
+      },
+      {
+        "guide_code": "fafrm",
+        "title": "Using Revenue Management",
+        "module": "Revenue Management",
+        "url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fafrm/index.html"
+      },
+      {
+        "guide_code": "faibs",
+        "title": "Implementing Budgetary Control and Encumbrance Accounting",
+        "module": "Budgetary Control",
+        "url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faibs/index.html"
+      },
+      {
+        "guide_code": "faigl",
+        "title": "Implementing Enterprise Structures and General Ledger",
+        "module": "General Ledger",
+        "url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faigl/index.html"
+      },
+      {
+        "guide_code": "faipp",
+        "title": "Implementing Payables Invoice to Pay",
+        "module": "Payables",
+        "url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faipp/index.html"
+      },
+      {
+        "guide_code": "fairp",
+        "title": "Implementing Receivables Credit to Cash",
+        "module": "Receivables",
+        "url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fairp/index.html"
+      },
+      {
+        "guide_code": "faofc",
+        "title": "Using Receivables Credit to Cash",
+        "module": "Receivables",
+        "url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faofc/index.html"
+      },
+      {
+        "guide_code": "fappp",
+        "title": "Using Payables Invoice to Pay",
+        "module": "Payables",
+        "url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fappp/index.html"
+      },
+      {
+        "guide_code": "faugl",
+        "title": "Using General Ledger",
+        "module": "General Ledger",
+        "url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faugl/index.html"
+      },
+      {
+        "guide_code": "fautx",
+        "title": "Using Tax",
+        "module": "Tax",
+        "url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fautx/index.html"
+      },
+      {
+        "guide_code": "fawde",
+        "title": "Using Expenses",
+        "module": "Expenses",
+        "url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fawde/index.html"
+      },
+      {
+        "guide_code": "occar",
+        "title": "Using Cash Management",
+        "module": "Cash Management",
+        "url": "https://docs.oracle.com/en/cloud/saas/financials/26b/occar/index.html"
+      }
+    ],
+    "HCM": [
+      {
+        "guide_code": "faagp",
+        "title": "Administering Global Payroll",
+        "module": "Payroll",
+        "url": "https://docs.oracle.com/en/cloud/saas/human-resources/faagp/index.html"
+      },
+      {
+        "guide_code": "facmb",
+        "title": "Using Benefits",
+        "module": "Benefits",
+        "url": "https://docs.oracle.com/en/cloud/saas/human-resources/facmb/index.html"
+      },
+      {
+        "guide_code": "facmc",
+        "title": "Using Compensation",
+        "module": "Compensation",
+        "url": "https://docs.oracle.com/en/cloud/saas/human-resources/facmc/index.html"
+      },
+      {
+        "guide_code": "fahdl",
+        "title": "HCM Data Loader",
+        "module": "HCM Integration",
+        "url": "https://docs.oracle.com/en/cloud/saas/human-resources/fahdl/index.html"
+      },
+      {
+        "guide_code": "fahex",
+        "title": "HCM Extracts",
+        "module": "HCM Integration",
+        "url": "https://docs.oracle.com/en/cloud/saas/human-resources/fahex/index.html"
+      },
+      {
+        "guide_code": "faiam",
+        "title": "Implementing Absence Management",
+        "module": "Absence Management",
+        "url": "https://docs.oracle.com/en/cloud/saas/human-resources/faiam/index.html"
+      },
+      {
+        "guide_code": "faibf",
+        "title": "Implementing Benefits",
+        "module": "Benefits",
+        "url": "https://docs.oracle.com/en/cloud/saas/human-resources/faibf/index.html"
+      },
+      {
+        "guide_code": "faigh",
+        "title": "Implementing Global Human Resources",
+        "module": "Global Human Resources",
+        "url": "https://docs.oracle.com/en/cloud/saas/human-resources/faigh/index.html"
+      },
+      {
+        "guide_code": "faigm",
+        "title": "Implementing Goal Management",
+        "module": "Goal Management",
+        "url": "https://docs.oracle.com/en/cloud/saas/talent-management/faigm/index.html"
+      },
+      {
+        "guide_code": "faigp",
+        "title": "Implementing Global Payroll",
+        "module": "Payroll",
+        "url": "https://docs.oracle.com/en/cloud/saas/human-resources/faigp/index.html"
+      },
+      {
+        "guide_code": "faijh",
+        "title": "Implementing and Using Journeys",
+        "module": "Journeys",
+        "url": "https://docs.oracle.com/en/cloud/saas/human-resources/faijh/index.html"
+      },
+      {
+        "guide_code": "faimh",
+        "title": "Implementing Recruiting",
+        "module": "Recruiting",
+        "url": "https://docs.oracle.com/en/cloud/saas/talent-management/faimh/index.html"
+      },
+      {
+        "guide_code": "faiml",
+        "title": "Implementing Learning",
+        "module": "Learning",
+        "url": "https://docs.oracle.com/en/cloud/saas/talent-management/faiml/index.html"
+      },
+      {
+        "guide_code": "faipm",
+        "title": "Implementing Performance Management",
+        "module": "Performance Management",
+        "url": "https://docs.oracle.com/en/cloud/saas/talent-management/faipm/index.html"
+      },
+      {
+        "guide_code": "faitl",
+        "title": "Implementing Time and Labor",
+        "module": "Time and Labor",
+        "url": "https://docs.oracle.com/en/cloud/saas/human-resources/faitl/index.html"
+      },
+      {
+        "guide_code": "faiwc",
+        "title": "Implementing Compensation",
+        "module": "Compensation",
+        "url": "https://docs.oracle.com/en/cloud/saas/human-resources/faiwc/index.html"
+      },
+      {
+        "guide_code": "fatrs",
+        "title": "Implementing Talent Review and Succession Management",
+        "module": "Succession Planning",
+        "url": "https://docs.oracle.com/en/cloud/saas/talent-management/fatrs/index.html"
+      },
+      {
+        "guide_code": "fatul",
+        "title": "Using Learning",
+        "module": "Learning",
+        "url": "https://docs.oracle.com/en/cloud/saas/talent-management/fatul/index.html"
+      },
+      {
+        "guide_code": "fauam",
+        "title": "Using Absence Management",
+        "module": "Absence Management",
+        "url": "https://docs.oracle.com/en/cloud/saas/human-resources/fauam/index.html"
+      },
+      {
+        "guide_code": "fauat",
+        "title": "Administering and Using Oracle Me Applications",
+        "module": "Oracle Me",
+        "url": "https://docs.oracle.com/en/cloud/saas/human-resources/fauat/index.html"
+      },
+      {
+        "guide_code": "faucd",
+        "title": "Using Career Development",
+        "module": "Career Development",
+        "url": "https://docs.oracle.com/en/cloud/saas/talent-management/faucd/index.html"
+      },
+      {
+        "guide_code": "faudy",
+        "title": "Using Dynamic Skills",
+        "module": "Skills",
+        "url": "https://docs.oracle.com/en/cloud/saas/talent-management/faudy/index.html"
+      },
+      {
+        "guide_code": "faugm",
+        "title": "Using Goal Management",
+        "module": "Goal Management",
+        "url": "https://docs.oracle.com/en/cloud/saas/talent-management/faugm/index.html"
+      },
+      {
+        "guide_code": "faupm",
+        "title": "Using Performance Management",
+        "module": "Performance Management",
+        "url": "https://docs.oracle.com/en/cloud/saas/talent-management/faupm/index.html"
+      },
+      {
+        "guide_code": "faush",
+        "title": "Using Recruiting",
+        "module": "Recruiting",
+        "url": "https://docs.oracle.com/en/cloud/saas/talent-management/faush/index.html"
+      },
+      {
+        "guide_code": "fautl",
+        "title": "Using Time and Labor",
+        "module": "Time and Labor",
+        "url": "https://docs.oracle.com/en/cloud/saas/human-resources/fautl/index.html"
+      },
+      {
+        "guide_code": "fautr",
+        "title": "Using Talent Review and Succession Management",
+        "module": "Succession Planning",
+        "url": "https://docs.oracle.com/en/cloud/saas/talent-management/fautr/index.html"
+      },
+      {
+        "guide_code": "fawhr",
+        "title": "Using Global Human Resources",
+        "module": "Global Human Resources",
+        "url": "https://docs.oracle.com/en/cloud/saas/human-resources/fawhr/index.html"
+      },
+      {
+        "guide_code": "oapay",
+        "title": "Using Global Payroll for Employees",
+        "module": "Payroll",
+        "url": "https://docs.oracle.com/en/cloud/saas/human-resources/oapay/index.html"
+      }
+    ],
+    "Procurement": [
+      {
+        "guide_code": "oaprc",
+        "title": "Using Procurement",
+        "module": "Procurement",
+        "url": "https://docs.oracle.com/en/cloud/saas/procurement/26b/oaprc/index.html"
+      },
+      {
+        "guide_code": "oapro",
+        "title": "Implementing Procurement",
+        "module": "Procurement",
+        "url": "https://docs.oracle.com/en/cloud/saas/procurement/26b/oapro/index.html"
+      }
+    ],
+    "Projects": [
+      {
+        "guide_code": "fapfm",
+        "title": "Getting Started with Your Project Management Implementation",
+        "module": "Project Management",
+        "url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/fapfm/index.html"
+      },
+      {
+        "guide_code": "faugr",
+        "title": "Using Grants Management",
+        "module": "Grants Management",
+        "url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/faugr/index.html"
+      },
+      {
+        "guide_code": "oapem",
+        "title": "Using Project Execution Management",
+        "module": "Project Execution",
+        "url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/oapem/index.html"
+      },
+      {
+        "guide_code": "oapex",
+        "title": "Implementing Project Execution Management",
+        "module": "Project Execution",
+        "url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/oapex/index.html"
+      },
+      {
+        "guide_code": "oapfm",
+        "title": "Implementing Project Financial Management and Grants Management",
+        "module": "Project Management",
+        "url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/oapfm/index.html"
+      },
+      {
+        "guide_code": "oapjb",
+        "title": "Using Project Revenue and Billing",
+        "module": "Project Billing",
+        "url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/oapjb/index.html"
+      },
+      {
+        "guide_code": "oapjc",
+        "title": "Using Project Costing",
+        "module": "Project Costing",
+        "url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/oapjc/index.html"
+      },
+      {
+        "guide_code": "oapjs",
+        "title": "Using Project Performance Reporting",
+        "module": "Project Reporting",
+        "url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/oapjs/index.html"
+      }
+    ],
+    "SCM": [
+      {
+        "guide_code": "faims",
+        "title": "Implementing Manufacturing and Supply Chain Materials Management",
+        "module": "Manufacturing",
+        "url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faims/index.html"
+      },
+      {
+        "guide_code": "faiom",
+        "title": "Implementing Order Management",
+        "module": "Order Management",
+        "url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faiom/index.html"
+      },
+      {
+        "guide_code": "faivc",
+        "title": "Implementing Supply Chain Planning",
+        "module": "Supply Chain Planning",
+        "url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faivc/index.html"
+      },
+      {
+        "guide_code": "famli",
+        "title": "Using Receiving",
+        "module": "Receiving",
+        "url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/famli/index.html"
+      },
+      {
+        "guide_code": "famlo",
+        "title": "Using Shipping",
+        "module": "Shipping",
+        "url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/famlo/index.html"
+      },
+      {
+        "guide_code": "fammi",
+        "title": "Getting Started with Manufacturing and Supply Chain Implementation",
+        "module": "SCM Common",
+        "url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fammi/index.html"
+      },
+      {
+        "guide_code": "famml",
+        "title": "Using Inventory Management",
+        "module": "Inventory Management",
+        "url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/famml/index.html"
+      },
+      {
+        "guide_code": "fapim",
+        "title": "Using Product Master Data Management",
+        "module": "Product Management",
+        "url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fapim/index.html"
+      },
+      {
+        "guide_code": "fapma",
+        "title": "Using Supply Chain Cost Management",
+        "module": "Cost Management",
+        "url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fapma/index.html"
+      },
+      {
+        "guide_code": "fascp",
+        "title": "Using Order Promising",
+        "module": "Order Promising",
+        "url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fascp/index.html"
+      },
+      {
+        "guide_code": "fasdm",
+        "title": "Using Demand Management",
+        "module": "Demand Management",
+        "url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fasdm/index.html"
+      },
+      {
+        "guide_code": "faucc",
+        "title": "Using Supply Chain Collaboration",
+        "module": "Supply Chain Collaboration",
+        "url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faucc/index.html"
+      },
+      {
+        "guide_code": "faumf",
+        "title": "Using Manufacturing",
+        "module": "Manufacturing",
+        "url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faumf/index.html"
+      },
+      {
+        "guide_code": "faumm",
+        "title": "Using Maintenance",
+        "module": "Maintenance",
+        "url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faumm/index.html"
+      },
+      {
+        "guide_code": "fauom",
+        "title": "Using Order Management",
+        "module": "Order Management",
+        "url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fauom/index.html"
+      },
+      {
+        "guide_code": "faupd",
+        "title": "Using Product Development",
+        "module": "Product Development",
+        "url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faupd/index.html"
+      },
+      {
+        "guide_code": "fauqm",
+        "title": "Using Quality Management",
+        "module": "Quality Management",
+        "url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fauqm/index.html"
+      },
+      {
+        "guide_code": "faurp",
+        "title": "Using Replenishment Planning",
+        "module": "Replenishment Planning",
+        "url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faurp/index.html"
+      },
+      {
+        "guide_code": "fausp",
+        "title": "Using Supply Planning",
+        "module": "Supply Planning",
+        "url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fausp/index.html"
+      }
+    ]
+  },
+  "candidates_not_ingested": {
+    "status": "unverified access (HTTP 403 to research agent); needs a docs/DECISIONS.md entry before ingestion",
+    "items": {
+      "Core HR REST (Workers API)": [
+        "https://docs.oracle.com/en/cloud/saas/human-resources/farws/Quick_Start.html",
+        "https://docs.oracle.com/en/cloud/saas/human-resources/api.html"
+      ],
+      "SOAP (HCM business object services, 20b edition)": [
+        "https://docs.oracle.com/en/cloud/saas/human-resources/20b/oeswh/business-object-services.html"
+      ],
+      "OIC (HCM adapter)": [
+        "https://docs.oracle.com/en/cloud/paas/application-integration/hcm-adapter/oracle-hcm-cloud-adapter-capabilities.html"
+      ],
+      "FDI (Administering Fusion Data Intelligence)": [
+        "https://docs.oracle.com/en/cloud/saas/analytics/26r1/fawag/administering-oracle-fusion-data-intelligence.pdf"
+      ],
+      "EPM (Administering Data Integration)": [
+        "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/diepm/integrations_about_110x65a03764.html"
+      ],
+      "AI Agent Studio (26D guide)": [
+        "https://docs.oracle.com/en/cloud/saas/fusion-ai/26d/aiaas/how-do-i-use-ai-agent-studio.pdf"
+      ],
+      "Fusion Claw (26D What's New, Ledger)": [
+        "https://docs.oracle.com/en/cloud/saas/readiness/erp/26d/fins26d/26D-fin-wn-f51915.htm"
+      ],
+      "Fusion AI SCM matrix": [
+        "https://docs.oracle.com/en/cloud/saas/fusion-ai/aiafl/ai-scm.html"
+      ]
+    }
+  },
+  "no_official_source_identified": [
+    "Oracle Modern Best Practices",
+    "Redwood design guidance (official)",
+    "Oracle application security guide (Securing HCM link not confirmed)",
+    "General EPM administration guide",
+    "General OIC 3 guide"
+  ]
+}

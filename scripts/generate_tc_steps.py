@@ -11,7 +11,6 @@ Run:
 
 import json, os, sys, time, argparse, sqlite3
 from pathlib import Path
-from typing import Optional
 
 BASE = Path(__file__).parent.parent
 sys.path.insert(0, str(BASE))

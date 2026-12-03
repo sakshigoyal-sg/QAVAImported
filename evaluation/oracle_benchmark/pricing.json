@@ -1,0 +1,2 @@
+{"_meta": {"source": "https://developers.openai.com/api/docs/pricing (redirect of platform.openai.com/docs/pricing), Standard tier, read 2026-12-01; the page shows no last-updated date", "unit": "USD per 1M tokens"},
+ "gpt-4o": {"input": 2.50, "cached_input": 1.25, "output": 10.00}}
