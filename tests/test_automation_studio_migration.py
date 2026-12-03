@@ -15,7 +15,7 @@ import core.automation_flow_engine as flows
 import core.automation_object_repository as legacy_objects
 import core.database as db
 from core.automation_studio import migration, store
-from test_automation_studio_e2e import _client, _drain, _explain, _isolated, _setup, fixture_url  # noqa: F401
+from test_automation_studio_e2e import _approve, _client, _drain, _explain, _isolated, _setup, fixture_url  # noqa: F401
 
 pytestmark = pytest.mark.anyio
 
@@ -103,7 +103,7 @@ async def test_full_migration_runs_passed_on_the_qava_runtime(fixture_url):
         # importing again returns the same test
         again = (await c.post(base + "/migration/import", headers=h, json={"format": "flow_version", "id": v["id"]})).json()
         assert again["result"] == "ALREADY_IMPORTED" and again["test"]["id"] == t["id"]
-        assert (await c.post(base + f"/tests/{t['id']}/state", headers=h, json={"action": "approve"})).status_code == 200
+        assert (await _approve(c, base, h, p, owner, t["id"])).status_code == 200
         run = (await c.post(base + f"/tests/{t['id']}/run", headers=h, json={"environment_id": env["id"]})).json()["run"]
     assert await _drain() == ["PASSED"], _explain(p["id"], run["id"])
 

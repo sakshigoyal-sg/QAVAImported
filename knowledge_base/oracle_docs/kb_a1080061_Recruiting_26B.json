@@ -1,0 +1,35 @@
+{
+  "kb_id": "a1080061-6090-4f64-be59-a4dde52f4c76",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:44:57.704303+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:44:57.704303+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Recruiting",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faimh",
+    "guide_title": "Implementing Recruiting",
+    "chapter_title": "Overview of Implementing Recruiting",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faimh/overview-of-implementing-recruiting.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "before you start",
+    "chapter",
+    "faimh",
+    "hcm",
+    "oracle_docs",
+    "recruiting"
+  ],
+  "content": "Oracle HCM \u2014 Recruiting: Implementing Recruiting. Chapter: Overview of Implementing Recruiting. Sections: Before You Start. This guide describes the implementation and setup tasks of Oracle Fusion Cloud Recruiting. It's primarily for implementors and application administrators. Using the tasks described in the guide, you can set up and configure the complete hiring process, which includes the configuration of career sites, job application flows, candidate selection processes, job requisitions, job offers, job application questionnaires, interview questionnaires, recruiting campaigns, candidate pools, agency hiring, and much more. Oracle Recruiting is part of Oracle Cloud HCM. To start the Oracle Recruiting implementation, someone with the Application Implementation Consultant role (ORA_ASM_APPLICATION_IMPLEMENTATION_CONSULTANT_JOB) must opt in to the offerings applicable to your business requirements. Refer to the Oracle Fusion Cloud Applications - Using Functional Setup Manager guide to manage the opt-in and setup of your offerings. Before You Start You need to implement either of these products: Oracle Fusion Global Human Resources Cloud Service Oracle Fusion Talent Management Cloud Service You're also required to configure other applications and elements. The table lists sources of information and a description of what they contain, to help you set up the configuration that fits your business needs and processes. Source Contents Oracle Fusion Cloud Talent Management - Implementing Talent Management Base Describes how to use the task lists and tasks in the Workforce Deployment offering to implement Oracle Fusion Cloud Talent Management Base. Oracle Fusion Cloud Human Resources - Implementing Global Human Resources Describes how to use the task lists and tasks in the Workforce Deployment offering to implement Oracle Fusion Cloud Global Human Resources. Human Capital Management Cloud - HCM Integrations Describes the ways in which you can integrate applications with Oracle HCM Cloud. Oracle HCM Cloud is a complete solution for HR processes from hire to retire including global HR, talent management, workforce management, and payroll. Oracle Fusion Cloud HCM - Securing HCM Describes Human Capital Management Cloud security, types of roles and how to create them, managing user accounts, types of security profiles and managing them and Oracle Fusion Transactional Business Intelligence and Business Intelligence Publisher security. Note: Recruiting is intended for and tested with users with a person ID. It's required for recruiting users to have a person ID assigned to their role (except for agency flows).",
+  "chapter_title": "Overview of Implementing Recruiting",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faimh/overview-of-implementing-recruiting.html",
+  "guide_title": "Implementing Recruiting",
+  "product": "Recruiting",
+  "pillar": "HCM"
+}

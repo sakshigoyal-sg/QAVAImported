@@ -64,7 +64,22 @@ function _rxKeep(el, fn) { if (window.F2UI) F2UI.keepFocus(el, fn); else fn(); }
 // separate buckets and 7 changes fell out of the Overview's three scale tiles. This is the same
 // normalisation the public export applies.
 const RX_SCALE_FIX = { 'small scale': 'Small scale', 'large scale': 'Larger scale', 'larger scale': 'Larger scale' };
-function _rxNormalize(r) { const k = String(r.oi || '').toLowerCase(); if (RX_SCALE_FIX[k]) r.oi = RX_SCALE_FIX[k]; }
+// Changes Oracle's advisory pages list without a pillar arrive tagged to ERP, SCM and HCM at once, which put
+// Manufacturing under ERP. Give those the pillar their product area belongs to.
+const RX_EXT_PILLAR = {
+  'Inventory Management': ['SCM'], 'Advanced Inventory Management': ['SCM'], 'Manufacturing': ['SCM'], 'Maintenance': ['SCM'],
+  'Pricing': ['SCM'], 'Supply Chain Financial Orchestration': ['SCM'], 'E-Signatures and E-Records': ['SCM'],
+  'Planning, Scheduling, and Forecasting': ['ERP'], 'Resource Management': ['ERP'], 'Asset Acquisition, Maintenance, and Lease': ['ERP'],
+  'Common Procurement': ['SCM'],
+};
+// Oracle's register files Procurement, Sourcing and Supplier changes under ERP as well as SCM, but they are not
+// finance: Oracle's own readiness notes keep them with Supply Chain. The ERP view is for financial, project and
+// risk changes only, so these stay under SCM.
+const RX_NOT_ERP_AREAS = { 'Procurement': 1, 'Self Service Procurement': 1, 'Common Procurement': 1 };
+function _rxNormalize(r) {
+  if (r.sh === 'ext' && r.p && r.p.length === 3 && RX_EXT_PILLAR[r.a]) r.p = RX_EXT_PILLAR[r.a].slice();
+  if (RX_NOT_ERP_AREAS[r.a] && r.p.indexOf('ERP') > -1) { r.p = r.p.filter((x) => x !== 'ERP'); if (r.p.indexOf('SCM') < 0) r.p.push('SCM'); }
+  const k = String(r.oi || '').toLowerCase(); if (RX_SCALE_FIX[k]) r.oi = RX_SCALE_FIX[k]; }
 
 // ── data helpers ─────────────────────────────────────────────────────────────
 
@@ -136,6 +151,7 @@ async function rxInit() {
   if (rx.loaded && rx.rows.length) { if (rx.openId) return _rxShow('detail'); _rxShow('main'); return _rxRender(); }
   _rxShow('loading');
   try {
+    // Release-wide reference: always every change in the release (project-relevant views are Release Analysis and Feature Adoption).
     const d = await _rxJson(`/api/release-explorer/${RX_RELEASE}`);
     rx.rows = d.rows; rx.rows.forEach(_rxNormalize); rx.loaded = true;
   } catch (e) {
@@ -150,10 +166,16 @@ async function rxInit() {
   }
 }
 
+// A view chosen while a change is open (from the pane, the address, Back) closes the change first.
+function _rxCloseDetail() {
+  if (!rx.openId) return;
+  rx.openId = null; _rxRelease(); _rxShow('main');
+}
 function rxSetPillar(p) { rx.pillar = p; rx.f.module = ''; rx.f.area = ''; rx.shown = 40; _rxRender(); }
-function rxSetTab(t) { rx.tab = t; rx.shown = 40; _rxResetFacets(); _rxRender(); }
+function rxSetTab(t) { _rxCloseDetail(); rx.tab = t; rx.shown = 40; _rxResetFacets(); _rxRender(); }
 function _rxResetFacets() { Object.keys(rx.f).forEach((k) => { rx.f[k] = ''; }); }
 function rxGo(tab, facet, value) {
+  _rxCloseDetail();
   rx.tab = tab; _rxResetFacets(); rx.shown = 40;
   if (facet) rx.f[facet] = value;
   _rxRender();
@@ -296,6 +318,9 @@ function _rxFacetOpts(skip, keyFn, labelFn, selected, order) {
   const keys = order || Object.keys(c).sort((a, b) => c[b] - c[a]);
   return keys.filter((k) => c[k] || k === selected).map((k) => `<option value="${_rxEsc(k)}"${k === selected ? ' selected' : ''}>${_rxEsc(labelFn ? labelFn(k) : k)} (${c[k] || 0})</option>`).join('');
 }
+function _rxAlpha(skip, keyFn) {
+  return Object.keys(_rxCount(rx.rows.filter((r) => _rxMatch(r, skip)), keyFn)).sort((a, b) => a.localeCompare(b));
+}
 function _rxSel(label, key, opts) {
   return `<select aria-label="${_rxEsc(label)}" data-f2-key="facet-${_rxEsc(key)}" onchange="rxFacet(${jsArg(key)}, this.value)"><option value="">${_rxEsc(label)}</option>${opts}</select>`;
 }
@@ -306,14 +331,14 @@ function _rxRenderFacetBar() {
   const lensCount = (k) => rx.rows.filter((r) => _rxMatch(r, 'lens') && _rxLensHit(r, k)).length;
   const lensOpts = lensKeys.map((k) => `<option value="${k}"${f.lens === k ? ' selected' : ''}>${RX_LENS[k]} (${lensCount(k)})</option>`).join('');
   _rxKeep(el, () => { el.innerHTML = `<input type="search" id="rx-q" placeholder="Search changes" value="${_rxEsc(f.q)}" oninput="rxSearch(this.value)" aria-label="Search changes">` +
-    _rxSel('Any type', 'type', _rxFacetOpts('type', (r) => r.t, (k) => RX_TYPE[k] || k, f.type, Object.keys(RX_TYPE))) +
-    _rxSel('Any action', 'action', _rxFacetOpts('action', (r) => r.ca, (k) => RX_ACTION[k] || k, f.action, Object.keys(RX_ACTION))) +
-    _rxSel('Any testing priority', 'prio', _rxFacetOpts('prio', (r) => r.tp, (k) => RX_PRIO[k] || k, f.prio, ['high', 'medium', 'low', 'none', 'unrated'])) +
+    _rxSel('All types', 'type', _rxFacetOpts('type', (r) => r.t, (k) => RX_TYPE[k] || k, f.type, Object.keys(RX_TYPE))) +
+    _rxSel('All actions', 'action', _rxFacetOpts('action', (r) => r.ca, (k) => RX_ACTION[k] || k, f.action, Object.keys(RX_ACTION))) +
+    _rxSel('All priorities', 'prio', _rxFacetOpts('prio', (r) => r.tp, (k) => RX_PRIO[k] || k, f.prio, ['high', 'medium', 'low', 'none', 'unrated'])) +
     _rxSel('All lenses', 'lens', lensOpts) +
-    _rxSel('Any module', 'module', _rxFacetOpts('module', (r) => r.m, null, f.module)) +
-    _rxSel('Any product area', 'area', _rxFacetOpts('area', (r) => r.a, null, f.area)) +
-    _rxSel('Any enablement route', 'route', _rxFacetOpts('route', (r) => r.oe, (k) => (k === 'None' ? 'Switched on for you' : k), f.route)) +
-    _rxSel('Any Oracle impact scale', 'scale', _rxFacetOpts('scale', (r) => r.oi, null, f.scale)) +
+    _rxSel('All product areas', 'area', _rxFacetOpts('area', (r) => r.a, null, f.area, _rxAlpha('area', (r) => r.a))) +
+    _rxSel('All modules', 'module', _rxFacetOpts('module', (r) => r.m, null, f.module, _rxAlpha('module', (r) => r.m))) +
+    _rxSel('All enablement routes', 'route', _rxFacetOpts('route', (r) => r.oe, (k) => (k === 'None' ? 'Switched on for you' : k), f.route)) +
+    _rxSel('All impact scales', 'scale', _rxFacetOpts('scale', (r) => r.oi, null, f.scale)) +
     `<button type="button" class="rx-clear" onclick="rxClear()">Clear</button>` +
     `<button type="button" class="rx-clear" onclick="rxExportCsv()">Export CSV</button>`; });
 }
@@ -411,6 +436,7 @@ async function rxOpen(id) {
   rx.lastScroll = window.scrollY; rx.openId = id; rx.detailTab = 'summary'; rx.focusTitle = true;
   const row = rx.rows.find((r) => r.id === id);
   _rxShow('detail');
+  if (typeof _syncUrl === 'function') _syncUrl();   // the change has its own address: /app/release-explorer/<view>/<change id>
   window.scrollTo(0, 0);
   _rxEl('rx-view-detail').innerHTML = `<div class="rx-state"><div class="rx-state-text">Loading ${_rxEsc(row ? row.n : 'change')}…</div></div>`;
   try {
@@ -426,6 +452,7 @@ function rxBack() {
   const backId = rx.openId;
   rx.openId = null; _rxRelease();
   _rxShow('main'); _rxRender();
+  if (typeof _syncUrl === 'function') _syncUrl();
   window.scrollTo(0, rx.lastScroll || 0);
   const row = backId && document.querySelector(`#rx-list .rx-rowh[data-id="${CSS.escape(backId)}"]`);
   if (row) row.focus({ preventScroll: true });
@@ -433,9 +460,38 @@ function rxBack() {
 
 function rxDetailTab(t) { rx.detailTab = t; _rxRenderDetail(); }
 
+// Oracle's tables reach us flattened onto one line ("| A | B | | --- | --- | | x | y |"). Rebuild them as real
+// tables; anything before or after the table stays as text.
+function _rxTable(text) {
+  if (!/\|\s*:?-{3,}:?\s*\|/.test(text)) return null;
+  const at = text.indexOf('|');
+  const before = text.slice(0, at).trim();
+  const cells = text.slice(at).split('|').map((x) => x.trim());
+  if (cells[0] === '') cells.shift();
+  // Text after the last pipe is not a cell: Oracle's own "+ point" notes follow some tables.
+  let after = '';
+  if (!/\|\s*$/.test(text) && cells.length) after = cells.pop();
+  const n = cells.filter((x) => /^:?-{3,}:?$/.test(x)).length;
+  if (n < 1 || cells.length < n * 2) return null;
+  let i = 0;
+  const row = () => { const r = cells.slice(i, i + n); i += n; if (cells[i] === '') i += 1; return r; };
+  const head = row();
+  const sep = row();
+  if (!sep.every((x) => /^:?-{3,}:?$/.test(x))) return null;
+  const body = [];
+  while (i < cells.length && cells.slice(i).some((x) => x !== '')) {
+    const r = row();
+    if (r.length < n) { body.push(r.concat(Array(n - r.length).fill(''))); break; }
+    body.push(r);
+  }
+  const html = '<div class="rx-tablewrap"><table class="rx-table"><thead><tr>' + head.map((c) => `<th>${_rxEsc(c)}</th>`).join('') +
+    '</tr></thead><tbody>' + body.map((r) => '<tr>' + r.map((c) => `<td>${_rxEsc(c)}</td>`).join('') + '</tr>').join('') + '</tbody></table></div>';
+  const notes = after.split(/(?:^|\s)\+\s/).map((x) => x.replace(/\s*\+\s*$/, '').trim()).filter(Boolean);
+  return (before ? `<p>${_rxEsc(before)}</p>` : '') + html + (notes.length ? `<ul>${notes.map((x) => `<li>${_rxEsc(x)}</li>`).join('')}</ul>` : '');
+}
 function _rxBlocks(list) {
   return list.map((b) => {
-    if (b[0] === 'p') return `<p>${_rxEsc(b[1])}</p>`;
+    if (b[0] === 'p') return _rxTable(b[1]) || `<p>${_rxEsc(b[1])}</p>`;
     if (b[0] === 'h') return `<h5>${_rxEsc(b[1])}</h5>`;
     if (b[0] === 'ol') return `<ol>${b[1].map((x) => `<li>${_rxEsc(x)}</li>`).join('')}</ol>`;
     if (b[0] === 'ul') return `<ul>${b[1].map((x) => `<li>${_rxEsc(x)}</li>`).join('')}</ul>`;

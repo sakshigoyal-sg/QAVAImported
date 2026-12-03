@@ -14,16 +14,19 @@ You need **GitLab access** to clone this repo. Contact your InfoBeans project le
 
 | Requirement | Minimum version | How to install |
 |---|---|---|
-| Python | 3.9+ | See below |
+| Python | 3.10 (3.12 recommended) | See below |
 | Git | any | macOS: `brew install git` · Windows: https://git-scm.com/download/win |
 
 ### Install Python
+
+Python 3.9 is end-of-life and no longer supported: `requirements.txt` pins releases that need
+Python 3.10 or newer. Python 3.12 is the version the test suite is run on.
 
 **macOS**
 ```bash
 # Option A — Homebrew (recommended)
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
-brew install python@3.11
+brew install python@3.12
 
 # Option B — download the installer from https://python.org/downloads
 ```
@@ -51,7 +54,8 @@ Git will prompt for your GitLab username and password. If your organisation uses
 
 **macOS / Linux**
 ```bash
-python3 -m venv .venv
+# Use the 3.12 interpreter explicitly: on macOS plain `python3` can still be the system 3.9.
+python3.12 -m venv .venv
 source .venv/bin/activate
 # Your prompt will show (.venv) when active
 ```
@@ -200,12 +204,24 @@ The agent will connect to the portal using the `AGENT_PORTAL_EMAIL` and `AGENT_P
 
 If you want the server to keep running after you close the terminal:
 
-**macOS / Linux**
+**macOS / Linux** — use the watchdog scripts, which restart the process if it exits and rotate its log:
 ```bash
-nohup python3 app.py > server.log 2>&1 &
-echo $! > server.pid          # saves the process ID
-# To stop it later:
+nohup bash start_server.sh > watchdog.log 2>&1 &
+echo $! > server.pid          # the watchdog's process ID
+# Automation Studio runs and schedules need the worker too:
+nohup bash start_studio_worker.sh > studio_watchdog.log 2>&1 &
+# To stop the portal later (this also stops the app it started):
 kill $(cat server.pid)
+```
+The portal writes `app.log` (rotated by size: `LOG_MAX_MB`, default 50, keeping `LOG_BACKUP_COUNT`, default 10, older files). Neither script survives a reboot on its own.
+
+**Production Linux hosts (OPS-016)** — install the systemd units in `deploy/systemd/` instead of using `nohup` by hand: they run the same watchdog scripts above (so the `WATCHDOG_*` backoff/restart behavior is unchanged), start at boot, and get restarted by systemd itself if the watchdog process ever dies outright.
+```bash
+sudo cp deploy/systemd/qava-portal.service deploy/systemd/qava-studio-worker.service /etc/systemd/system/
+# edit WorkingDirectory/User in both files for the real deployment path and account first
+sudo systemctl daemon-reload
+sudo systemctl enable --now qava-portal qava-studio-worker
+journalctl -u qava-portal -f   # tail logs
 ```
 
 **Windows — using Start-Process (PowerShell)**
@@ -266,7 +282,13 @@ Select **"Desktop development with C++"** and retry.
 These are non-fatal — the copilot search degrades gracefully if ChromaDB hasn't been populated yet. The portal's core features (test generation, impact analysis, FDD, config review) do not require ChromaDB.
 
 ### Database migration errors after `git pull`
-If you see SQLite errors after updating, the schema may have changed. The server auto-migrates on startup — just restart it. If errors persist, delete `data/portal.db` (you will lose job history but not knowledge base entries) and restart.
+If you see SQLite errors after updating, the schema may have changed. The server auto-migrates on startup — just restart it.
+
+If errors persist, **do not delete `data/portal.db`.** It holds far more than job history: the append-only audit log, Automation Studio tests and evidence index, configuration-platform records, the knowledge graph, release-cycle sign-offs and event leads. Deleting it cannot be undone. Instead:
+
+1. Take a backup first: `python3 scripts/backup_portal_data.py --out <backup directory>` (see `python3 scripts/backup_portal_data.py --help`).
+2. Keep the full error output from `app.log`. Failed schema steps are logged at ERROR as `Schema step <id> failed`, and the steps a database already carries are listed in its `schema_migrations` table.
+3. If the upgrade cannot be completed, go back to the previous code version and restore the backup taken before the upgrade with `scripts/restore_portal_data.py` (runbook: `docs/operations/operational-readiness-assessment.md`, section 5).
 
 ---
 

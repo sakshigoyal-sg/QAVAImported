@@ -1,0 +1,13 @@
+{
+  "name": "qava-ui-smoke",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Opt-in portal UI smoke tests for an isolated local QAVA server. See docs/reference/testing-and-lint.md.",
+  "scripts": {
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.10.1",
+    "@playwright/test": "1.55.1"
+  }
+}

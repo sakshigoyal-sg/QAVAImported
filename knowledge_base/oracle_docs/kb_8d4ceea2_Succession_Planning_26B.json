@@ -1,0 +1,36 @@
+{
+  "kb_id": "8d4ceea2-7439-4d5e-8b2e-69982869f4e0",
+  "entry_type": "oracle_docs_guide",
+  "created_at": "2026-11-22T22:48:36.134610+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:48:36.134610+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Succession Planning",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "fatrs",
+    "guide_title": "Implementing Talent Review and Succession Management",
+    "guide_url": "https://docs.oracle.com/en/cloud/saas/talent-management/fatrs/index.html",
+    "chapters_ingested": 15,
+    "source_type": "oracle_docs"
+  },
+  "keywords": [
+    "documentation",
+    "fatrs",
+    "hcm",
+    "oracle_docs",
+    "succession planning"
+  ],
+  "summary": {
+    "guide_title": "Implementing Talent Review and Succession Management",
+    "product": "Succession Planning",
+    "pillar": "HCM",
+    "chapters_ingested": 15,
+    "topics_covered": "Prerequisites; Workforce Development Offering; Security Reference; Security Reference; Security Reference; Introduction; Activate Oracle AI Apps for Talent Management; Talent Review",
+    "guide_url": "https://docs.oracle.com/en/cloud/saas/talent-management/fatrs/index.html"
+  }
+}

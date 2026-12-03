@@ -19,8 +19,7 @@ from __future__ import annotations
 import asyncio
 import json
 import logging
-import time
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
     from .agent import OracleAgent
@@ -202,6 +201,8 @@ class SubAgentBase:
                 self.__class__.__name__, self._parent.provider, iterations,
             )
 
+            from core.provider_preflight import preflight, record_usage
+            preflight(self._parent.provider, self._parent.model, "agent_sub_turn", "", str(messages)[-20000:], 4096)
             response = await asyncio.to_thread(
                 self._parent._ai_client.chat.completions.create,
                 model=self._parent.model,
@@ -211,6 +212,7 @@ class SubAgentBase:
                 messages=messages,
             )
 
+            record_usage(self._parent.provider, self._parent.model, response, "agent_sub_turn")
             message = response.choices[0].message
             messages.append(message)
 

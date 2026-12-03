@@ -12,6 +12,7 @@ instead this proves importing a bundle THAT CARRIES assessment history never
 crashes or blocks the rest of the import when that service is unavailable,
 matching core/assurance_engine.py's own best-effort contract.
 """
+from contextlib import asynccontextmanager
 import uuid
 
 import pytest
@@ -29,6 +30,11 @@ pytestmark = pytest.mark.anyio
 
 
 async def _fresh_db(monkeypatch, tmp_path, name: str):
+    from core import project_config
+    from scripts import import_project as project_import
+
+    monkeypatch.setattr(project_import, "ROOT", tmp_path)
+    monkeypatch.setattr(project_config, "_PRESENTATION_DIR", tmp_path / "presentation")
     db_path = tmp_path / f"{name}.db"
     monkeypatch.setattr(_database, "DB_PATH", db_path)
     monkeypatch.setitem(_settings.settings.database_backend_map, "identity", "sqlite")
@@ -132,7 +138,9 @@ async def _find_project_id(name: str) -> int:
             return row["id"]
 
 
-async def test_import_never_crashes_on_assessment_history_without_postgres(monkeypatch, tmp_path):
+@pytest.mark.parametrize("failure", ["offline", "schema_missing"])
+async def test_import_never_crashes_on_assessment_history_without_postgres(monkeypatch, tmp_path, capsys, failure):
+    import asyncpg
     # A bundle that carries assessment_history but the target environment has
     # no reachable Postgres / ENABLE_ASSURANCE_STATE_MACHINE off (the default)
     # — the whole import must still complete cleanly, same contract as every
@@ -155,5 +163,29 @@ async def test_import_never_crashes_on_assessment_history_without_postgres(monke
     await _fresh_db(monkeypatch, tmp_path, "target_portal2")
     await create_user_with_role(owner["email"], "owner2", "not-a-real-hash", role="project_admin")
 
+    closed = False
+
+    class MissingSchema:
+        @asynccontextmanager
+        async def transaction(self):
+            yield
+
+        async def fetch(self, *_):
+            raise asyncpg.UndefinedTableError("assurance_assessments missing")
+
+        async def close(self):
+            nonlocal closed
+            closed = True
+
+    async def connect(**_):
+        if failure == "offline":
+            raise OSError("test connection unavailable")
+        return MissingSchema()
+
+    monkeypatch.setattr(_settings.settings, "enable_assurance_state_machine", True)
+    monkeypatch.setenv("POSTGRES_PASSWORD", "mock-connection-only")
+    monkeypatch.setattr(asyncpg, "connect", connect)
     counts = await import_project(bundle, dry_run=False)
     assert counts["warnings"] == 0
+    assert "sign-off history for asr-doesnotexist skipped" in capsys.readouterr().out
+    assert closed is (failure == "schema_missing")

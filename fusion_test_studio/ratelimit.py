@@ -7,6 +7,7 @@ by the authenticated actor's API key when present, falling back to the
 client's remote address for the handful of pre-auth routes (extension
 pairing status/claim).
 """
+
 import os
 import threading
 import time

@@ -100,6 +100,29 @@ needed" rule.
 **Not yet verified, lower priority — confirm exact URL only when a feature actually needs it:**
 Oracle Architecture Center, Oracle Learn, Oracle University, Oracle LiveLabs.
 
+## Authorised for evaluation and permitted acquisition (ADR-095, 2026-12-01) — none ingested yet
+
+Authorised as Tier 1 (official Oracle documentation), **not yet verified or ingested**. Each row moves to the verified table above only after the URL, release, content availability and permitted use are confirmed. HTTP 403 pages stay "inaccessible, unverified"; access restrictions are never bypassed, and Oracle licence and redistribution terms still apply.
+
+| Area | Starting point (to verify) | Status |
+|---|---|---|
+| EPM: FCCS, Planning, ARCS, EDM | `docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/` (incl. `/ebest/index.html`) | Unverified |
+| Oracle Integration Cloud | `docs.oracle.com/en/cloud/paas/application-integration/` | Unverified (HCM adapter URL from research, access 403) |
+| Fusion Data Intelligence | `docs.oracle.com/en/cloud/saas/analytics/` | Unverified (access 403) |
+| Oracle Fusion security | pillar security guides under `docs.oracle.com/en/cloud/saas/` | Unverified; no URL confirmed |
+| Oracle Redwood | official Redwood design guidance | No official URL identified |
+| Oracle Modern Best Practices | `oracle.com/applications/modern-best-practice/` | Unverified |
+| AI Agent Studio, Fusion Agentic Applications | `docs.oracle.com/en/cloud/saas/fusion-ai/` | Unverified (26D guide URL from research, access 403) |
+| Oracle-authored GitHub (Tier 2 additions) | `oracle-samples/fusion-ai-skills` (UPL-1.0), `oracle/fusion-ai-studio` branch `release-26D` (UPL-1.0), `oracle/Fusion-Setup-Configuration-Registry` | Inspected 2026-12-01, text read only; adoption recorded in the skill acquisition register |
+
+## Licensing status of stored Oracle documentation (reviewed 2026-12-01) — UNRESOLVED
+
+- Fact: the guides on `docs.oracle.com` carry "Copyright (c) 2011, 2026, Oracle and/or its affiliates" (read on the `faigh` index page) and link a "Terms of Use and Privacy" page. The Oracle legal pages (`oracle.com/legal/terms/`, `/copyright/`) returned **HTTP 403** to automated access and were **not read**; access was not bypassed. Whether storing or redistributing documentation excerpts is permitted is therefore **unverified**.
+- What is stored: `knowledge_base/oracle_docs/` (about 6,100 tracked entries, a few KB each, excerpt-sized text with `chapter_url`/`guide_code` provenance, committed in `b332b082` and earlier) and chapter excerpts in `data/oracle_knowledge/*.json` (600 characters per chapter). It is in a private repository used internally; internal use is not the same as redistribution, and neither has been confirmed against Oracle's terms.
+- Required before any push or external distribution: someone with authority reads the Oracle Terms of Use in a browser and records the conclusion here (owner or Legal; not decided by tooling).
+- Compliant options if restrictions apply, none applied yet: (a) keep full text out of git and store only `chapter_url`, title, hash and our own derived summaries; (b) hold the corpus in approved private storage fetched by the ingestion pipeline on demand; (c) limit stored excerpts further and keep attribution; (d) obtain Oracle's written permission. Do not delete files or rewrite history on this basis alone.
+- Oracle-authored GitHub repositories carry UPL-1.0 (verified from their LICENSE files): their licence is permissive, unlike the documentation portal.
+
 ## Source priority when two sources disagree
 
 1. Oracle SaaS documentation (Tier 1)
@@ -117,3 +140,33 @@ A GitHub sample or a client upload never overrides official Oracle documentation
    release-mismatch guard).
 2. Log the addition in `docs/DECISIONS.md` before merging.
 3. Add the row to this file in the same change.
+
+### Update 2026-12-01 (ADR-096): restriction confirmed, expansion paused
+Oracle's Legal Notices page (`https://docs.oracle.com/en/dcommon/html/cpyr.htm`) states that, except as expressly permitted by a licence agreement or allowed by law, documentation may not be copied, reproduced, distributed or published. Consequence: no new ingestion of docs.oracle.com text, no remote push or external distribution of `knowledge_base/oracle_docs/` or verbatim excerpts, until permission is confirmed. Existing content stays in place (no deletion, no history rewrite). Oracle GitHub assets under UPL-1.0 are a separate, permissive category (see the skill acquisition register).
+
+### Duplicate analysis of `knowledge_base/oracle_docs/` (read-only, 2026-12-01)
+`scripts/analyze_kb_duplicates.py` -> `data/oracle_knowledge/kb_duplicate_analysis.json` and a dry-run `kb_dedup_manifest.json` (nothing deleted or moved). Corrects the earlier "4,967 duplicates" (that counted 406 guide summaries).
+- 6,118 entries = 5,712 chapter entries + 406 guide summaries; 1,151 unique chapter URLs; 81 guides; all release 26B.
+- Chapter duplicates: **4,561** = 4,467 exact (identical apart from id and timestamps), 12 overlapping (Jaccard >= 0.8), 82 same URL with different content (review: possible drift; needs a diff). 0 identical-across-releases (only 26B exists), 0 module-specific variants found.
+- Guide summaries: 80 guides have 5 identical copies, 1 has 6 (2 distinct contents).
+- Cause (proven from git and created_at): `oracle_product_docs_ingester` is not idempotent; it regenerated the same ~1,217 entries with new ids on five runs (2026-06-30, 08-02, 10-11, 11-22, 11-29) and each was committed. Commit `b332b082` added the fifth copy. The earlier "no duplicates" statement was a within-batch check and was wrong for the corpus.
+- Impact: 8.8 MB of 11.2 MB chapter characters (79%) are exact duplicates (storage and repo size). Retrieval: ChromaDB `global_oracle_knowledge` holds 7,212 embeddings, of which 1,859 come from these entries; 233 document texts occur more than once (488 extra embeddings), so the retrieval and prompt-token effect is bounded to those, not 4,561. A representative retrieval and accuracy comparison was not run (needs the embedding model and a benchmark); not measured.
+- Proposed reversible approach (not executed): (1) make the ingester idempotent (key on chapter_url + content hash); (2) apply the manifest by moving the 4,467 exact duplicates to `knowledge_base/_quarantine/<date>/` (not deleting), keeping the earliest entry; (3) re-point or re-embed only the 488 duplicated embeddings; (4) compare top-5 retrieval for a fixed query set before/after; (5) restore by moving files back. The 94 non-exact rows stay for review. Requires owner approval; deduplication is moot for distribution while ADR-096 holds.
+
+
+## Controlled local datasets (not published to git)
+
+Derived datasets that quote docs.oracle.com text (ADR-096) or originate from the internal OMBP workbooks (ADR-100, reuse on hold) are
+produced and used locally but are not in the shared repository. They are listed in `data/oracle_knowledge/controlled_datasets.json`
+(module packs, process models, domain coverage, Core HR functional pack, OMBP intelligence, the Oracle benchmark pilot, the dedup
+quarantine). Where one is absent the runtime returns its explicit unavailable/ungrounded result (no substitute is invented), tests that need
+it skip with the reason stated (`tests/_controlled_data.py`), and `dev/check_skills.py` reports cited-but-absent controlled paths as a note.
+A dataset leaves the list only through a recorded authorization decision (`source_authorization.json`) and an ADR note.
+
+How the gate stays honest: a test may skip only for a path registered in `controlled_datasets.json`, only when the whole registered
+dataset is absent, and never on a partial or damaged install (it then runs and fails); `tests/_controlled_data.py` enforces this and
+`tests/test_controlled_data_gating.py` tests it. Assertions about shipped data (for example `upl_intelligence/module_setup_map.json`) are never
+gated. The OMBP processing code (`scripts/build_ombp_intelligence.py`, `core/oracle_ombp.py`) is generic and tested on synthetic fixtures;
+its workbook-derived tables live in the controlled local `ombp_intelligence/builder_config.json`, and the assertions about the actual
+workbook content in the git-ignored `tests/controlled/test_ombp_workbook_facts.py`.
+

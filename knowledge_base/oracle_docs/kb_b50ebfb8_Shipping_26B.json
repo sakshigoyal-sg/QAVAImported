@@ -1,0 +1,34 @@
+{
+  "kb_id": "b50ebfb8-66b9-4151-8862-37ef278b3e6d",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:54:22.770642+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:54:22.770642+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Shipping",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "famlo",
+    "guide_title": "Using Shipping",
+    "chapter_title": "Pick Release Logs",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/famlo/pick-release-logs.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "famlo",
+    "oracle_docs",
+    "scm",
+    "shipping"
+  ],
+  "content": "Oracle SCM \u2014 Shipping: Using Shipping. Chapter: Pick Release Logs. Sections: . Use the pick release logs to view details about your submitted pick wave process. These logs also give you a quick and easy way to identify which lines were excluded from being released to your warehouse for picking and why they were omitted. The log messages are created when pick release is performed using the Schedule Pick Wave scheduled process or the Release Pick Wave scheduled process (submitted by the Add to Release Schedule option on the Create Pick Wave page). You can find the log file as an attachment in the Process details section of the scheduled process: From the Scheduled Process page, select your pick wave process. Go to the Process Details section. Under the Log and Output heading, click the link to open the Attachments window. Click the file name to download the log output file. The logs provide you with the following information: Pick release demand selection criteria Pick release processing parameters Pick release sequence Dynamic SQL statement used Overall count of the shipment lines that we excluded from selection with the reason those lines were excluded In addition, you can also view the exact shipment line numbers that were excluded if you set the Enable Pick Release Detailed profile option (ORA_WSH_PICK_RELEASE_ESS_DETAIL_LOGGING) to Y . This option is set to N by default.",
+  "chapter_title": "Pick Release Logs",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/famlo/pick-release-logs.html",
+  "guide_title": "Using Shipping",
+  "product": "Shipping",
+  "pillar": "SCM"
+}

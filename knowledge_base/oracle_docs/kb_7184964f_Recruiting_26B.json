@@ -1,0 +1,34 @@
+{
+  "kb_id": "7184964f-3739-4918-a6bf-cd0ed7468828",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:44:32.556185+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:44:32.556185+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Recruiting",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faush",
+    "guide_title": "Using Recruiting",
+    "chapter_title": "Job Requisition Phases and States",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faush/job-requisition-phases-and-states.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faush",
+    "hcm",
+    "oracle_docs",
+    "recruiting"
+  ],
+  "content": "Oracle HCM \u2014 Recruiting: Using Recruiting. Chapter: Job Requisition Phases and States. Sections: . A job requisition goes through different phases and states during its creation. You can see the phase and state of a job requisition on the Requisitions list and also within the job requisition, in the Overview and Progress tabs. The table lists the phases and states of a job requisition. Phase State Draft In Progress Approval Pending Rejected Canceled Job Formatting In Progress Canceled Posting In Progress Canceled Open Not Posted Scheduled Posted Expired Unposted Suspended Filled Canceled",
+  "chapter_title": "Job Requisition Phases and States",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faush/job-requisition-phases-and-states.html",
+  "guide_title": "Using Recruiting",
+  "product": "Recruiting",
+  "pillar": "HCM"
+}

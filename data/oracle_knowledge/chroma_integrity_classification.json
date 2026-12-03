@@ -1,0 +1,123 @@
+{
+ "_meta": {
+  "generated_on": "2026-12-02",
+  "scope": "isolated copy; live store never opened",
+  "sme_review": "n/a"
+ },
+ "collections": {
+  "global_oracle_redwood": {
+   "records": 75,
+   "unreadable_embeddings": 0,
+   "by_source_type": {},
+   "records_detail": []
+  },
+  "client_1528": {
+   "records": 6,
+   "unreadable_embeddings": 0,
+   "by_source_type": {},
+   "records_detail": []
+  },
+  "global_oracle_knowledge": {
+   "records": 7212,
+   "unreadable_embeddings": 5,
+   "by_source_type": {
+    "oracle_readiness": 5
+   },
+   "records_detail": [
+    {
+     "id": "rel_26c_8bd6e4628f804312_0",
+     "error": "Error executing plan: Internal error: Error getting embedding",
+     "document_readable": true,
+     "document_chars": 2700,
+     "source_type": "oracle_readiness",
+     "release": "26C",
+     "module": "Finance",
+     "url": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26c/fins26c/26C-fin-wn-f50121.htm",
+     "repair_on_copy": {
+      "updated": true,
+      "readable_after": true,
+      "retrievable_by_own_text": true,
+      "embedding_dim": 384
+     }
+    },
+    {
+     "id": "rel_26c_8bd6e4628f804312_1",
+     "error": "Error executing plan: Internal error: Error getting embedding",
+     "document_readable": true,
+     "document_chars": 2700,
+     "source_type": "oracle_readiness",
+     "release": "26C",
+     "module": "Finance",
+     "url": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26c/fins26c/26C-fin-wn-f50121.htm",
+     "repair_on_copy": {
+      "updated": true,
+      "readable_after": true,
+      "retrievable_by_own_text": true,
+      "embedding_dim": 384
+     }
+    },
+    {
+     "id": "rel_26c_f0e73a9b49f9dbb4_1",
+     "error": "Error executing plan: Internal error: Error getting embedding",
+     "document_readable": true,
+     "document_chars": 2581,
+     "source_type": "oracle_readiness",
+     "release": "26C",
+     "module": "Finance",
+     "url": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26c/ssfin26c/26C-ssfin-wn-f50451.htm",
+     "repair_on_copy": {
+      "updated": true,
+      "readable_after": true,
+      "retrievable_by_own_text": true,
+      "embedding_dim": 384
+     }
+    },
+    {
+     "id": "rel_26c_8f9d85e69875c882_1",
+     "error": "Error executing plan: Internal error: Error getting embedding",
+     "document_readable": true,
+     "document_chars": 1426,
+     "source_type": "oracle_readiness",
+     "release": "26C",
+     "module": "Finance",
+     "url": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26c/ssfin26c/26C-ssfin-wn-f49974.htm",
+     "repair_on_copy": {
+      "updated": true,
+      "readable_after": true,
+      "retrievable_by_own_text": true,
+      "embedding_dim": 384
+     }
+    },
+    {
+     "id": "rel_26c_415c6bd5076669db_0",
+     "error": "Error executing plan: Internal error: Error getting embedding",
+     "document_readable": true,
+     "document_chars": 1838,
+     "source_type": "oracle_readiness",
+     "release": "26C",
+     "module": "Finance",
+     "url": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26c/risk26c/26C-risk-wn-t73211.htm",
+     "repair_on_copy": {
+      "updated": true,
+      "readable_after": true,
+      "retrievable_by_own_text": true,
+      "embedding_dim": 384
+     }
+    }
+   ]
+  },
+  "kg_test_cases": {
+   "records": 4503,
+   "unreadable_embeddings": 0,
+   "by_source_type": {},
+   "records_detail": []
+  },
+  "client_230": {
+   "records": 0,
+   "unreadable_embeddings": 0,
+   "by_source_type": {},
+   "records_detail": []
+  }
+ },
+ "classification": "Embedding vectors are unreadable while document text and metadata are intact: an index/segment defect for those ids, not content loss. Such records cannot be found by vector search. Repair on a copy = re-embed the stored text with the local model and update."
+}

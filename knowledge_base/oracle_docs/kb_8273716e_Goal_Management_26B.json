@@ -1,0 +1,37 @@
+{
+  "kb_id": "8273716e-a80c-48ac-b5de-50ec1a7ce036",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:46:52.027781+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:46:52.027781+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Goal Management",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faigm",
+    "guide_title": "Implementing Goal Management",
+    "chapter_title": "Goal Management Profile Options",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faigm/goal-management-profile-options.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faigm",
+    "goal management",
+    "hcm",
+    "oracle_docs",
+    "profile options for goal\nactions",
+    "profile options for goal\ncomponents",
+    "profile options for responsive\ngoal management"
+  ],
+  "content": "Oracle HCM \u2014 Goal Management: Implementing Goal Management. Chapter: Goal Management Profile Options. Sections: Profile Options for Responsive\nGoal Management, Profile Options for Goal\nComponents, Profile Options for Goal\nActions, Profile Options for Goal\nFeatures, Profile Option for Editing\na Completed Goal. Use the profile options of Goal Management\nto control how your organization uses this functional area. To configure\nthe profile options, navigate to the Setup and Maintenance work area\nand use the Manage Administrator Profile Values task. Specify appropriate values for the different profile\noptions of Goal Management to do these configurations: Enable responsive pages. Enable or disable Goal Management\ncomponents such as goal plan sets and organization goals. Enable or disable different actions\nsuch as sharing and alignment of performance goals. Enable or disable different features\nsuch as target outcomes and goal measurements. Control editing of completed performance\ngoals. Optimize performance during assignment\nof goals and goal plans. This topic lists the various profile options of Goal\nManagement grouped according to their purpose. The tables in this\ntopic describe the effects of enabling and disabling these profile\noptions. Profile Options for Responsive\nGoal Management Profile Option Code Profile Option Display Name Default Effect of Enabling Effect of Disabling HRG_GOALS_RESPONSIVE_ENABLED Mobile-Responsive Goals Pages Enabled Y You can view the responsive Goal Management pages\nand features. You can't view the responsive goal pages and features. Profile Options for Goal\nComponents Profile Option Code Profile Option Display Name Default Effect of Enabling Effect of Disabling HRG_ENABLE_GOAL_LIBRARY Goal Library Enabled Yes HR specialists\ncan create goals in the central repository. This can be reused by\nother workers in the organization. A goal library can't be created or used. Users must\ncreate performance goals individually. This also applies to goals\nadded to performance documents or a talent review. Note: Users can edit performance goals that were previously\nadded from the goal library. ORA_HRG_RESTRICT_LIB_GOAL Restrict Library Goals Enabled N Workers and their managers can see only library goals that are relevant to their business unit, department, legal entity, and job family. Workers and their managers can see all library goals. HRG_ENABLE_ORGANIZATION_GOAL Organization Goals Enabled Yes Makes organization goals available to use. Users can't access existing organization goals or\nadd new ones. HRG_USE_GOAL_PLAN_SET Goal Plan Sets Enabled No HR specialists can create a goal plan set, add goal\nplans to the set, and assign the set to workers who report to them\nor who they have access to. The goal plan set feature isn't available for use. Profile Options for Goal\nActions Profile Option Code Profile Option Display Name Default Effect of Enabling Effect of Disabling HRG_ENABLE_GOAL_ALIGN Goal Alignment Enabled Yes Workers and managers can align their own goals with\nthose of their managers, colleagues, or the organization. Prevents any new goal alignment. Note: Existing goal alignments are retained. HRG_ENABLE_GRANT_ACCESS Goal Sharing Enabled Yes Workers and managers can share their goals with others\nin the organization. Prevents any new go",
+  "chapter_title": "Goal Management Profile Options",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faigm/goal-management-profile-options.html",
+  "guide_title": "Implementing Goal Management",
+  "product": "Goal Management",
+  "pillar": "HCM"
+}

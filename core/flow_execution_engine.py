@@ -34,10 +34,8 @@ through, per automation/adapter_base.py's whole point of existing.
 from __future__ import annotations
 
 import logging
-import time
-import uuid
 from dataclasses import asdict
-from typing import Any, Dict, Optional
+from typing import Any, Dict
 
 import core.automation_flow_engine as flow_engine
 import core.database as db

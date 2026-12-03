@@ -20,7 +20,6 @@ The intent influences:
 
 import logging
 import os
-import re
 from typing import Optional
 
 logger = logging.getLogger(__name__)
@@ -155,6 +154,8 @@ def _classify_with_llm(question: str, model_provider: str = "openai") -> str:
     )
 
     try:
+        from core.provider_preflight import preflight, record_usage
+        preflight(model_provider, "gpt-4o-mini" if model_provider == "openai" else "claude-haiku-3-5", "intent_classification", "", prompt, 10)
         if model_provider == "openai":
             from openai import OpenAI
             client = OpenAI(api_key=os.environ.get("OPENAI_API_KEY", ""))
@@ -164,6 +165,7 @@ def _classify_with_llm(question: str, model_provider: str = "openai") -> str:
                 max_tokens=10,
                 temperature=0,
             )
+            record_usage("openai", "gpt-4o-mini", resp, "intent_classification")
             raw = resp.choices[0].message.content.strip().lower()
         elif model_provider == "anthropic":
             import anthropic
@@ -173,6 +175,7 @@ def _classify_with_llm(question: str, model_provider: str = "openai") -> str:
                 max_tokens=10,
                 messages=[{"role": "user", "content": prompt}],
             )
+            record_usage("anthropic", "claude-haiku-3-5", resp, "intent_classification")
             raw = resp.content[0].text.strip().lower()
         else:
             return DEFAULT_INTENT

@@ -69,12 +69,12 @@ class TestSuiteFailureTriage:
         suite = await _new_suite(project["id"], user["id"], n_members=3)
         suite_run_id = f"suiterun_{uuid.uuid4().hex[:10]}"
 
-        # One AUTOMATION_LOCATOR failure ("Mapping issue"), one CONFIGURATION
+        # One AUTOMATION_LOCATOR failure ("Mapping issue"), one ENVIRONMENT
         # failure ("Environment mismatch"), one EXPECTED_BEHAVIOR_CHANGED
         # failure ("Real failure") — each a distinct bucket.
         specs = [
             ("run_a", "AUTOMATION_LOCATOR", "FAILED"),
-            ("run_b", "CONFIGURATION", "ERROR"),
+            ("run_b", "ENVIRONMENT", "ERROR"),
             ("run_c", "EXPECTED_BEHAVIOR_CHANGED", "FAILED"),
         ]
         for run_id, classification, status in specs:

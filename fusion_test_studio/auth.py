@@ -13,6 +13,7 @@ token (extension_bridge.py) -- that authenticates a paired browser-extension
 instance to one recording session, not a human operator, and is already
 single-use/expiring/scoped.
 """
+
 import os
 from dataclasses import dataclass
 from fastapi import Header, HTTPException
@@ -74,7 +75,9 @@ def require_role(min_role: str):
                 },
             )
         if not authorization.startswith("Bearer "):
-            raise HTTPException(401, {"message": "Bearer token required", "hint": "Pass Authorization: Bearer <api-key>."})
+            raise HTTPException(
+                401, {"message": "Bearer token required", "hint": "Pass Authorization: Bearer <api-key>."}
+            )
         key = authorization[7:]
         actor = _API_KEYS.get(key)
         if actor is None:

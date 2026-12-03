@@ -55,7 +55,12 @@ def _approved_repos() -> list[dict]:
     """Load the fixed, pre-vetted ingest list. Never calls the GitHub search API —
     that's the whole point of ADR-021's narrow reopening."""
     from core.source_catalog import SourceCatalog
-    return SourceCatalog().github_repos(should_ingest_only=True)
+    from core.source_authorization import decision, eligible_repos
+    if not decision("oracle_github_upl", "automated_collection")["allowed"]:
+        return []
+    # ADR-100: only repos whose licence was verified as UPL-1.0 (data/oracle_knowledge/github_licence_check.json)
+    eligible = set(eligible_repos())
+    return [r for r in SourceCatalog().github_repos(should_ingest_only=True) if r.get("repository_name") in eligible]
 
 
 def _fetch_readme(full_name: str, client: httpx.Client) -> Optional[str]:

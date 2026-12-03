@@ -8,10 +8,10 @@ and what to do — never a raw library exception that quotes a server temp path.
 """
 
 import logging
-import os
 import re
 from dataclasses import dataclass, field
 from pathlib import Path
+from typing import Optional
 
 logger = logging.getLogger(__name__)
 
@@ -87,8 +87,42 @@ def _check_signature(ext: str, head: bytes) -> None:
 def validate_upload(filename: str, data: bytes) -> None:
     """Cheap pre-queue check for /upload and /batch/upload: rejects an
     unreadable file with an immediate, actionable 422 instead of queueing a job
-    that fails a minute later. Looks only at the first bytes — no parsing."""
+    that fails a minute later. Looks only at the first bytes — no parsing —
+    plus the ZIP central directory of an Office/ZIP upload (VAPT-007: a
+    decompression bomb is refused here, before any parser inflates it), plus
+    a content scan (G2-13: EICAR signature always, ClamAV when
+    ENABLE_CLAMAV_SCAN=true and installed)."""
     _check_signature(Path(filename or "").suffix.lower(), bytes(data[:2048]))
+    _refuse_zip_bomb(bytes_data=data)
+    _refuse_unsafe_content(data=data, filename=filename)
+
+
+def _refuse_unsafe_content(*, data: Optional[bytes] = None, path: Optional[str] = None,
+                            filename: str = "") -> None:
+    """Re-raise core.upload_scan's content-scan verdict as a DocumentParseError
+    so every existing caller (already mapping DocumentParseError to a 422)
+    keeps working unchanged."""
+    from core.upload_scan import UnsafeUploadContentError, scan_upload, scan_upload_file
+    try:
+        if path is not None:
+            scan_upload_file(path, filename=filename)
+        elif data is not None:
+            scan_upload(data, filename=filename)
+    except UnsafeUploadContentError as exc:
+        raise DocumentParseError(str(exc)) from exc
+
+
+def _refuse_zip_bomb(bytes_data: Optional[bytes] = None, path: Optional[str] = None) -> None:
+    """Re-raise core.security_utils' zip-bomb verdict as a DocumentParseError so
+    every caller that already maps DocumentParseError to a 422 keeps working."""
+    from core.security_utils import UnsafeUploadError, check_zip_bomb, check_zip_bomb_file
+    try:
+        if path is not None:
+            check_zip_bomb_file(path)
+        elif bytes_data is not None:
+            check_zip_bomb(bytes_data)
+    except UnsafeUploadError as exc:
+        raise DocumentParseError(str(exc)) from exc
 
 
 def _translate_parse_error(exc: Exception, ext: str) -> DocumentParseError:
@@ -124,6 +158,7 @@ def parse_document(file_path: str, doc_type_hint: str = "AUTO") -> ParsedDocumen
     try:
         with open(file_path, "rb") as fh:
             _check_signature(ext, fh.read(2048))
+        _refuse_zip_bomb(path=file_path)
         if ext == ".pdf":
             parsed = _parse_pdf(file_path)
         elif ext in (".docx", ".doc"):
@@ -157,8 +192,8 @@ def parse_document(file_path: str, doc_type_hint: str = "AUTO") -> ParsedDocumen
 def _parse_pdf(file_path: str) -> ParsedDocument:
     try:
         import pdfplumber
-    except ImportError:
-        raise ImportError("pdfplumber not installed. Run: pip install pdfplumber")
+    except ImportError as _err:
+        raise ImportError("pdfplumber not installed. Run: pip install pdfplumber") from _err
 
     text_parts = []
     sections = []
@@ -281,8 +316,8 @@ def _docx_table_text(table) -> str:
 def _parse_docx(file_path: str) -> ParsedDocument:
     try:
         from docx import Document
-    except ImportError:
-        raise ImportError("python-docx not installed. Run: pip install python-docx")
+    except ImportError as _err:
+        raise ImportError("python-docx not installed. Run: pip install python-docx") from _err
 
     doc = Document(file_path)
     text_parts = []
@@ -340,8 +375,8 @@ def _parse_docx(file_path: str) -> ParsedDocument:
 def _parse_excel(file_path: str) -> ParsedDocument:
     try:
         import openpyxl
-    except ImportError:
-        raise ImportError("openpyxl not installed. Run: pip install openpyxl")
+    except ImportError as _err:
+        raise ImportError("openpyxl not installed. Run: pip install openpyxl") from _err
 
     wb = openpyxl.load_workbook(file_path, read_only=True, data_only=True)
     text_parts = []
@@ -355,12 +390,9 @@ def _parse_excel(file_path: str) -> ParsedDocument:
         for ws in wb.worksheets:
             sheet_name = ws.title
             hidden = str(getattr(ws, "sheet_state", "visible") or "visible") != "visible"
-            try:
-                # Read-only mode trusts the sheet's declared <dimension>; files
-                # written by some tools declare A1 and only ONE row came back.
-                ws.reset_dimensions()
-            except Exception:
-                pass
+            # Read-only mode trusts the declared dimension. Reject a reset
+            # failure via the parser's error boundary to avoid partial input.
+            ws.reset_dimensions()
             rows_text = []
             row_count = 0
             capped = False
@@ -668,6 +700,7 @@ def parse_document_units(file_path: str) -> list:
     None and provenance relies on section_path. Markdown/TXT honour explicit
     `--- Page N ---` markers (the format the PDF parser itself emits)."""
     ext = Path(file_path).suffix.lower()
+    _refuse_zip_bomb(path=file_path)
     if ext == ".pdf":
         import pdfplumber
 

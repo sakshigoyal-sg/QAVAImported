@@ -1,0 +1,34 @@
+{
+  "kb_id": "e4ab9994-6d86-4463-8027-07f3bc3f9c94",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:45:03.885287+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:45:03.885287+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Recruiting",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faimh",
+    "guide_title": "Implementing Recruiting",
+    "chapter_title": "Deep Links",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faimh/deep-links.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faimh",
+    "hcm",
+    "oracle_docs",
+    "recruiting"
+  ],
+  "content": "Oracle HCM \u2014 Recruiting: Implementing Recruiting. Chapter: Deep Links. Sections: . You can use deep links to provide easy navigation directly to a page in the HCM Cloud application. You can also use deep links for mobile responsive pages on your intranet, custom and third-party applications, or in a document. This helps people run transactions in the HCM cloud and provides quick access to their HR information. Go to Navigator > Tools > Deep Links . Copy the URL for a deep link then paste it in the appropriate location. What to do next When you open Deep Links, you find a list of all available deep links.",
+  "chapter_title": "Deep Links",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faimh/deep-links.html",
+  "guide_title": "Implementing Recruiting",
+  "product": "Recruiting",
+  "pillar": "HCM"
+}

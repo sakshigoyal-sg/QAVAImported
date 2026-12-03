@@ -531,5 +531,9 @@
       "source_citation": "Oracle Readiness: Oracle Fusion 26B Financials What's New"
     }
   ],
-  "executive_summary": "The Oracle Fusion 26B release introduces significant changes to the HCM, Procurement, and Financials modules, with a focus on AI-driven benefits enrollment recommendations, enhanced procurement capabilities, and updated financial reporting. The overall risk of this release is High, due to the potential impact on business processes and integrations. Critical actions include reviewing and updating HCM benefits enrollment processes, testing and validating procurement 3-way match validation, and updating financial reporting and controls. The estimated testing effort is Medium, and it is recommended to perform thorough testing before go-live."
+  "executive_summary": "The Oracle Fusion 26B release introduces significant changes to the HCM, Procurement, and Financials modules, with a focus on AI-driven benefits enrollment recommendations, enhanced procurement capabilities, and updated financial reporting. The overall risk of this release is High, due to the potential impact on business processes and integrations. Critical actions include reviewing and updating HCM benefits enrollment processes, testing and validating procurement 3-way match validation, and updating financial reporting and controls. The estimated testing effort is Medium, and it is recommended to perform thorough testing before go-live.",
+  "project_id": null,
+  "scope_level": "project",
+  "knowledge_tier": "private",
+  "provenance_status": "quarantined"
 }

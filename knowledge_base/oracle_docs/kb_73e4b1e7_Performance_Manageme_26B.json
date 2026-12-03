@@ -1,0 +1,36 @@
+{
+  "kb_id": "73e4b1e7-fa83-45d6-81ae-21c5cba213b6",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:45:27.856314+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:45:27.856314+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Performance Management",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faupm",
+    "guide_title": "Using Performance Management",
+    "chapter_title": "Create Standard Performance Documents",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faupm/create-standard-performance-documents.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "create standard performance documents for a group of workers",
+    "create standard performance documents for specific workers",
+    "faupm",
+    "hcm",
+    "oracle_docs",
+    "performance management"
+  ],
+  "content": "Oracle HCM \u2014 Performance Management: Using Performance Management. Chapter: Create Standard Performance Documents. Sections: Create Standard Performance Documents for Specific Workers, Create Standard Performance Documents for a Group of Workers. As an HR specialist, you can create standard performance documents in different ways: By using the Create Performance Document administration task for specific workers By using the Process Mass Actions for Performance Documents task for groups of workers While running the eligibility batch process (only if an eligibility profile is associated with the performance document period in the performance template) By using HCM Data Loader for multiple workers at the same time If you don\u2019t choose to create performance documents while running the eligibility process, you can create them later using the other methods. When you create the document, goals and competencies may be added depending on the configuration. Note: When you create a performance document using the Create Performance Document administration task, the manager and worker receive a notification about it, if notifications are enabled. The other methods of creating performance documents do not trigger notifications. Create Standard Performance Documents for Specific Workers Here\u2019s how you create standard performance documents for specific workers by using the Create Performance Document administration task: Go to My Client Groups > Performance > Performance Documents . Click Create Document . Search for eligible workers by specifying a review period and performance document name. Then, type the name of a worker, manager, or department to start the search. Select the workers for whom you want to create performance documents. Click Continue . (Optional) Change the dates, if required. These must be within the document period start and end dates defined in the performance template. (Optional) Select the manager of the performance document. The manager must have access to the worker to manage the document. (Optional) Specify a reason for creating the document. Click Submit . Create Standard Performance Documents for a Group of Workers Here\u2019s how you create standard performance documents for groups of workers at once using the Process Mass Actions for Performance Documents task: Go to My Client Groups > Performance > Process Mass Actions for Performance Documents . Click Add , and select Create Performance Documents . Select the review period for which you want to create the performance documents. Select a name from the preconfigured list of performance documents. (Optional) Provide a reason for creating the performance documents. (Optional) Select the business unit, department, manager, or worker for whom you want to create the performance documents. Click Submit .",
+  "chapter_title": "Create Standard Performance Documents",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faupm/create-standard-performance-documents.html",
+  "guide_title": "Using Performance Management",
+  "product": "Performance Management",
+  "pillar": "HCM"
+}

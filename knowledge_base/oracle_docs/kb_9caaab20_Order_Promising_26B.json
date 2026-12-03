@@ -1,0 +1,36 @@
+{
+  "kb_id": "9caaab20-4351-471f-97fc-abe7652c0a51",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:52:53.048424+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:52:53.048424+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Order Promising",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "fascp",
+    "guide_title": "Using Order Promising",
+    "chapter_title": "Collect Data for Global Order Promising",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fascp/refresh-the-global-order-promising-server.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "collect data",
+    "fascp",
+    "more",
+    "oracle_docs",
+    "order promising",
+    "scm"
+  ],
+  "content": "Oracle SCM \u2014 Order Promising: Using Order Promising. Chapter: Collect Data for Global Order Promising. Sections: Collect Data, More. You must collect setup details, supply data, and demand data into the planning repository. Collect Data You must collect data so Promising can use the latest setup, supply, and demand details in your supply chain and accurately promise your item. Here are some examples of when you need to collect: You create or modify an assignment set, sourcing rule, ATP rule, or profile option. The reference data that your sourcing rules use change, such as organizations, items, regions, and so on. You create or modify work definitions, item structures, resources, organizations, or transit times that affect a bill of resources. You create or modify a work definition and item structure for a configured item. Your bill of materials or routing details change. Before you do various actions, such as the Aggregate Batch Scheduling Metrics action, Promising Supply Availability action, and so on. You ship or cancel a sales order. This topic provides a high level summary of collecting, but there's lots more to know. For details, see Overview of Data Collections for Supply Chain Planning . Try it. Go to the Plan Inputs work area. Click Tasks > Collect Planning Data , then collect the entities that you need. Here are some examples of the entities that you might need to collect. They'll be different depending on that changes that you've made: Items Item Structures Work Definitions Organizations Resources Shipping Methods Suppliers More Consume Supply for Draft Orders When Collecting Data",
+  "chapter_title": "Collect Data for Global Order Promising",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fascp/refresh-the-global-order-promising-server.html",
+  "guide_title": "Using Order Promising",
+  "product": "Order Promising",
+  "pillar": "SCM"
+}

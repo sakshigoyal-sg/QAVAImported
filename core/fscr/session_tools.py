@@ -345,6 +345,8 @@ def _validate_args(ctx: SessionContext, args: List[str]) -> Dict[str, str]:
         value = a.split("=", 1)[1] if a.startswith("--") and "=" in a else a
         if a.startswith("-") and "=" not in a:
             continue
+        # VAPT-042: a Windows-style path (backslashes) is a path too.
+        value = value.replace("\\", "/")
         if "/" not in value and not value.endswith((".json", ".zip", ".dat", ".xlsx", ".csv")):
             continue
         p = Path(value)

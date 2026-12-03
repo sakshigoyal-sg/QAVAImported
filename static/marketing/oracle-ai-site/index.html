@@ -6,10 +6,8 @@
   <meta name="robots" content="noindex, nofollow">
   <title>Oracle Fusion Assurance, End to End | InfoBeans QAVA</title>
   <meta name="description" content="One platform for the whole Oracle Fusion program: requirements, FDD generation, configuration review, testing and quarterly release validation, built by InfoBeans." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@200;300;400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/site.css?v=20261027b" />
+  <link rel="stylesheet" href="assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="assets/site.css?v=20261130d" />
 </head>
 <body>
 <nav class="nav">
@@ -17,6 +15,7 @@
     <a href="" style="display:flex;align-items:center;gap:16px;text-decoration:none;">
       <img src="assets/qava-logo-white.svg" alt="Qava by InfoBeans" width="138" height="44" style="display:block;" />
     </a>
+    <img src="assets/oracle-partner-badge.png" alt="Oracle Partner" class="nav-partner-badge" width="212" height="52" />
   </div>
   <button type="button" class="nav-burger" data-nav-burger aria-expanded="false" aria-label="Open menu">
     <span></span><span></span><span></span>
@@ -28,8 +27,8 @@
     </div><div class="nav-group" data-nav-group>
       <button type="button" class="nav-link nav-group-btn"
               aria-expanded="false" aria-controls="navmenu-1">Resources<svg class="nav-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
-      <div class="nav-menu" id="navmenu-1"><a class="nav-menu-item" href="case-studies/"><span class="nmi-t">Case Studies</span><span class="nmi-d">Six engagements with the baseline, the work and the result.</span></a><a class="nav-menu-item" href="roi-analysis/"><span class="nmi-t">ROI Analysis</span><span class="nmi-d">Testing effort and lifecycle cost, computed from your real scope.</span></a><a class="nav-menu-item" href="comparison/"><span class="nmi-t">Competitive Positioning</span><span class="nmi-d">Where this sits next to record and playback tools and test management platforms.</span></a></div>
-    </div><a href="approach/" class="nav-link">Approach</a></div>
+      <div class="nav-menu" id="navmenu-1"><a class="nav-menu-item" href="case-studies/"><span class="nmi-t">Case Studies</span><span class="nmi-d">Seven engagements with the baseline, the work and the result.</span></a><a class="nav-menu-item" href="comparison/"><span class="nmi-t">Competitive Positioning</span><span class="nmi-d">Where this sits next to record and playback tools and test management platforms.</span></a></div>
+    </div><a href="security/" class="nav-link">Security</a><a href="approach/" class="nav-link">Approach</a></div>
   <div class="nav-actions" style="display:flex;align-items:center;gap:10px;">
     <a href="/app" class="btn btn-outline" style="padding:8px 18px;font-size:13.5px;">Sign in</a>
     <a href="contact/" class="btn btn-red" style="padding:8px 18px;font-size:13.5px;">Talk to us</a>
@@ -39,12 +38,13 @@
   <div class="hero-min-inner">
     <h1 class="hero-title hero-title-fit">From requirements to go&nbsp;live&nbsp;to <strong>every release after it</strong></h1>
     <p class="hub-sub">AI agents work across your Oracle Fusion program: requirements, FDDs, configuration and testing through go live, then every quarterly release after it, without starting over each time.</p>
-    <form class="lead-form" action="https://infobeans.ai/contact-us/" method="get">
+    <form class="lead-form">
       <div class="lead-field">
         <svg class="lead-field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
         <input type="email" name="email" class="lead-input" placeholder="Work email" required
                pattern="[^\s@]+@[^\s@]+\.[^\s@]+" title="Enter a full email address, including the domain (e.g. name@company.com)" />
       </div>
+      <input type="text" name="hp" class="lead-hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
       <button type="submit" class="btn btn-red lead-submit">Talk to an expert</button>
     </form>
     <a href="#lifecycle" class="lead-secondary">See QAVA in action &darr;</a>
@@ -164,7 +164,7 @@
     <div class="zone-head"><span class="ai-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 17v4M17 19h4"/></svg>Agentic AI</span><h2>One platform, connected end to end</h2><p>Generative AI and agents across implementation, testing, quarterly releases and FDDs, each shown in a short walkthrough.</p></div>
     <div class="ibs" data-ibs>
       <div class="ibs-tabs" role="tablist" aria-label="QAVA solutions"><button type="button" class="ibs-tab" role="tab" id="ibs-tab-0" aria-controls="ibs-info-0" aria-selected="true" tabindex="0" data-dur="20">Implementation Assurance<span class="ibs-prog" aria-hidden="true"><i></i></span></button><button type="button" class="ibs-tab" role="tab" id="ibs-tab-1" aria-controls="ibs-info-1" aria-selected="false" tabindex="-1" data-dur="26">Fusion Testing<span class="ibs-prog" aria-hidden="true"><i></i></span></button><button type="button" class="ibs-tab" role="tab" id="ibs-tab-2" aria-controls="ibs-info-2" aria-selected="false" tabindex="-1" data-dur="20">Quarterly Release Validation<span class="ibs-prog" aria-hidden="true"><i></i></span></button><button type="button" class="ibs-tab" role="tab" id="ibs-tab-3" aria-controls="ibs-info-3" aria-selected="false" tabindex="-1" data-dur="20">FDD Generation<span class="ibs-prog" aria-hidden="true"><i></i></span></button></div>
-      <div class="ibs-stage"><iframe class="ibs-frame is-active" src="assets/videos/implementation-assurance.html?v=20261027b" title="Implementation Assurance animation" tabindex="-1" aria-hidden="true" scrolling="no"></iframe><iframe class="ibs-frame" src="assets/videos/fusion-testing.html?v=20261027b" title="Fusion Testing animation" tabindex="-1" aria-hidden="true" scrolling="no"></iframe><iframe class="ibs-frame" src="assets/videos/release-validation.html?v=20261027b" title="Quarterly Release Validation animation" tabindex="-1" aria-hidden="true" scrolling="no"></iframe><iframe class="ibs-frame" src="assets/videos/fdd-generation.html?v=20261027b" title="FDD Generation animation" tabindex="-1" aria-hidden="true" scrolling="no"></iframe></div>
+      <div class="ibs-stage"><iframe class="ibs-frame is-active" src="assets/videos/implementation-assurance.html?v=20261130d" title="Implementation Assurance animation" tabindex="-1" aria-hidden="true" scrolling="no"></iframe><iframe class="ibs-frame" src="assets/videos/fusion-testing.html?v=20261130d" title="Fusion Testing animation" tabindex="-1" aria-hidden="true" scrolling="no"></iframe><iframe class="ibs-frame" src="assets/videos/release-validation.html?v=20261130d" title="Quarterly Release Validation animation" tabindex="-1" aria-hidden="true" scrolling="no"></iframe><iframe class="ibs-frame" src="assets/videos/fdd-generation.html?v=20261130d" title="FDD Generation animation" tabindex="-1" aria-hidden="true" scrolling="no"></iframe></div>
       <div class="ibs-infos" aria-live="polite"><div class="ibs-info" id="ibs-info-0" role="tabpanel" aria-labelledby="ibs-tab-0">
         <h3>Agents that know what changed, where, and what it could break</h3>
         <p>When a requirement or a configuration workbook changes, agents trace it through the FDD, the setup and the tests that depend on it, and flag what is likely to fail before SIT finds it. Your leads decide what happens next.</p>
@@ -175,21 +175,21 @@
       </div><div class="ibs-info" id="ibs-info-1" role="tabpanel" aria-labelledby="ibs-tab-1" hidden>
         <h3>Agentic test automation, SIT to hypercare</h3>
         <p>Reusable scripts from the library, overnight end to end runs, and a proposed fix whenever a screen changes. Nothing is changed until someone on your team approves it.</p>
-        <div class="ibs-stat"><b>70%</b><span>less testing effort</span></div>
+        <div class="ibs-stat"><b>80%</b><span>less testing effort</span></div>
         <div class="ibs-cta"><a href="implementation-testing/" aria-label="Explore Fusion Testing">Explore<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
         <div class="ibs-agents"><span class="ibs-agents-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 17v4M17 19h4"/></svg>Agents on this</span><span class="ibs-agent">Test design agent</span><span class="ibs-agent">Execution agent</span><span class="ibs-agent">Triage agent</span></div>
         
       </div><div class="ibs-info" id="ibs-info-2" role="tabpanel" aria-labelledby="ibs-tab-2" hidden>
         <h3>Every quarterly update, ready before Production</h3>
         <p>Generative AI reads Oracle's readiness document and separates mandatory from opt in changes. Risk is ranked against the modules you run, and a regression suite is built for your team to approve.</p>
-        <div class="ibs-stat"><b>70%</b><span>faster release impact review</span></div>
+        <div class="ibs-stat"><b>70%</b><span>faster release validation</span></div>
         <div class="ibs-cta"><a href="release-validation/" aria-label="Explore Quarterly Release Validation">Explore<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
         <div class="ibs-agents"><span class="ibs-agents-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 17v4M17 19h4"/></svg>Agents on this</span><span class="ibs-agent">Release reading agent</span><span class="ibs-agent">Impact agent</span><span class="ibs-agent">Regression planning agent</span></div>
         
       </div><div class="ibs-info" id="ibs-info-3" role="tabpanel" aria-labelledby="ibs-tab-3" hidden>
         <h3>From workshop notes to a traced FDD</h3>
         <p>Upload transcripts, requirement sheets and notes. A first draft of every section lands on your template, each line linked to where it came from, ready for your SME to review.</p>
-        <div class="ibs-stat"><b>85%</b><span>faster first FDD draft</span></div>
+        <div class="ibs-stat"><b>85%</b><span>faster FDD turnaround</span></div>
         <div class="ibs-cta"><a href="fdd-generation/" aria-label="Explore FDD Generation">Explore<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
         <div class="ibs-agents"><span class="ibs-agents-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 17v4M17 19h4"/></svg>Agents on this</span><span class="ibs-agent">Drafting agent</span><span class="ibs-agent">Source check agent</span></div>
         
@@ -208,10 +208,10 @@
 <!-- Hub stats: a contained red panel with four outcomes. -->
 <section class="stats-strip">
   <div class="stats-panel">
-    <div class="ss-item"><div class="ss-num">70%</div><div class="ss-label">less testing effort across an Oracle Fusion implementation</div></div>
-    <div class="ss-item"><div class="ss-num">70%</div><div class="ss-label">faster impact review of each quarterly Oracle release</div></div>
-    <div class="ss-item"><div class="ss-num">85%</div><div class="ss-label">faster first draft of a functional design document</div></div>
-    <div class="ss-item"><div class="ss-num">10,000+</div><div class="ss-label">prebuilt, reusable test scripts in the library</div></div>
+    <div class="ss-item"><div class="ss-num">80%</div><div class="ss-label">less testing effort across an Oracle Fusion implementation</div></div>
+    <div class="ss-item"><div class="ss-num">70%</div><div class="ss-label">faster validation of each quarterly Oracle release</div></div>
+    <div class="ss-item"><div class="ss-num">85%</div><div class="ss-label">faster FDD creation, start to finish</div></div>
+    <div class="ss-item"><div class="ss-num">6,800+</div><div class="ss-label">prebuilt, reusable test scripts in the library</div></div>
   </div>
 </section>
 
@@ -275,9 +275,9 @@
           <a class="tms-case" href="case-studies/#case-5">Read the case study <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </div>
       </article><article class="tms-spot" id="tms-spot-5" role="tabpanel" aria-labelledby="tms-pick-5" data-tms-spot="5" hidden>
-        <div class="tms-top"><span class="tms-label">Release impact review</span><span class="tms-num">06 / 06</span></div>
+        <div class="tms-top"><span class="tms-label">Release validation</span><span class="tms-num">06 / 06</span></div>
         <div class="tms-metric">
-          <div class="tms-big"><b>70%</b><span>faster review of each quarterly release</span></div>
+          <div class="tms-big"><b>70%</b><span>faster validation of each quarterly release</span></div>
           <dl class="tms-ba"><div><dt>Before</dt><dd>Known after planning had started</dd></div><div><dt>After</dt><dd>Known before planning begins</dd></div></dl>
         </div>
         <blockquote class="tms-quote">Before a release, we now know much earlier what has changed across Financials, Procurement and HCM and what we need to test. Earlier, we often found out how much work was involved only after the release planning had started.</blockquote>
@@ -308,7 +308,7 @@
         <span class="tms-pick-bar"></span>
       </button><button type="button" class="tms-pick" id="tms-pick-5" role="tab" aria-controls="tms-spot-5" aria-selected="false" aria-pressed="false" data-tms-pick="5">
         <span class="tms-pick-n">06</span>
-        <span class="tms-pick-body"><span class="tms-pick-k">Release impact review</span><span class="tms-pick-v">70% faster</span><span class="tms-pick-o">Public sector agency</span></span>
+        <span class="tms-pick-body"><span class="tms-pick-k">Release validation</span><span class="tms-pick-v">70% faster</span><span class="tms-pick-o">Public sector agency</span></span>
         <span class="tms-pick-bar"></span>
       </button></div>
     </div>
@@ -342,7 +342,6 @@
           <a href="implementation-testing/">Fusion Testing</a>
           <a href="release-validation/">Quarterly Release Validation</a>
           <a href="fdd-generation/">FDD Generation</a>
-          <a href="roi-analysis/">ROI Analysis</a>
         </div>
       </div>
       <div>
@@ -364,10 +363,11 @@
     </div>
     <div class="footer-bottom">
       <span>&copy; 2026 InfoBeans Technologies Ltd. All rights reserved.</span>
-      <span style="opacity:.6">SOC 2 and ISO certified. Certificates and scope available on request. &middot; <a href="sitemap/" style="color:inherit;text-decoration:underline">Sitemap</a></span>
+      <span style="opacity:.6">InfoBeans is ISO 27001, ISO 42001 and SOC 2 Type II certified. <a href="security/#certifications" style="color:inherit;text-decoration:underline">See certifications</a>. &middot; <a href="sitemap/" style="color:inherit;text-decoration:underline">Sitemap</a></span>
     </div>
   </div>
 </footer>
 </body>
 </html>
-<script src="assets/nav.js?v=20261027b"></script>
+<script src="assets/nav.js?v=20261130d"></script>
+<script src="assets/lead-form.js?v=20261130d"></script>

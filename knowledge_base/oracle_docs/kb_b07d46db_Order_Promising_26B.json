@@ -1,0 +1,37 @@
+{
+  "kb_id": "b07d46db-15b9-497d-b822-9e7cb7310fc5",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:53:11.240362+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:53:11.240362+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Order Promising",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "fascp",
+    "guide_title": "Using Order Promising",
+    "chapter_title": "Add Lead Time So You Can Pick and Pack",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fascp/add-lead-time-so-you-can-pick-and-pack.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fascp",
+    "guidelines",
+    "oracle_docs",
+    "order promising",
+    "scm",
+    "supply pick date",
+    "try it"
+  ],
+  "content": "Oracle SCM \u2014 Order Promising: Using Order Promising. Chapter: Add Lead Time So You Can Pick and Pack. Sections: Try It, Guidelines, Supply Pick Date, Supply\u2019s Currently Available in Inventory, Capable-to-Promise. Use the Pick and Pack Lead Time attribute to add flexibility between the date when supply becomes available at your fulfillment organization and the time when you ship it. You can add lead time to your scheduled shipment date and scheduled delivery date. Use the lead time to do various activities, such as label and package your item, or prepare the shipment. Oracle Global Order Promising typically schedules order lines to ship on the day that supply becomes available at the fulfillment location. It delays fulfillment only if it receives an availability check or a scheduling request on the same day that it must ship and after the value in the network model's Order Shipment Cutoff Time attribute. You might need more time to package and label the item, arrange for transportation, or do quality checks before you ship. You can add extra pick and pack lead time for these activities and you can adjust that time according to the fulfillment organization, carrier, and destination. The lead time that you specify will offset the promised shipment and delivery date for each order line. Use this feature to realize these benefits: Include the time that you need to package and label your shipment, and to prepare for transportation in your promising calculations. Offset lead times before you ship and at different levels of your network to meet your specific requirements. Add pick and pack lead time to your available-to-promise, buy, make, or transfer supply. Here\u2019s a summary of how it works. Note Start the promising horizon. The promising horizon is the number of days that Promising considers when it promises your item, such as the number of days to look at in your calendar or in the lead time, the availability for the item's supply, resources, supplier capacity, and so on. For more about the horizon, see Manage Promising Profiles . If you\u2019re using supply that\u2019s already on hand in inventory, then Promising sets the Supply Pick Date to the date when it finds that supply is available in inventory and ready to pick. If you\u2019re using a buy or transfer flow, then Promising applies your preprocessing lead time, processing lead time, and postprocessing lead time to determine the Supply Pick Date. If you\u2019re using a make flow, then Promising applies your processing and postprocessing lead times. Either way, Promising uses your organization\u2019s calendar to help determine the Supply Pick Date. The Supply Pick Date indicates the earliest date that supply is available to pick. Promising uses the value that you set in Pick and Pack Lead Time attribute to determine how much time to add so you can pick and pack the item. You can use this time for a variety of reasons according to your specific requirements, such as to do a quality assurance process, package and label the item, arrange for special transportation, and so on. Promising calculates the scheduled ship date as the Supply Pick Date plus the pick and pack lead time. Promising also considers the transit time needed to ship ",
+  "chapter_title": "Add Lead Time So You Can Pick and Pack",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fascp/add-lead-time-so-you-can-pick-and-pack.html",
+  "guide_title": "Using Order Promising",
+  "product": "Order Promising",
+  "pillar": "SCM"
+}

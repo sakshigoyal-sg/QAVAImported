@@ -38,7 +38,7 @@ Usage:
 """
 import logging
 import re
-from typing import List, Optional, Dict
+from typing import List, Dict
 
 logger = logging.getLogger(__name__)
 

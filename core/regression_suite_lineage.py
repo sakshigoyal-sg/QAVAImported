@@ -32,8 +32,7 @@ from __future__ import annotations
 import asyncio
 import hashlib
 import json
-import time
-from typing import Any, Dict, List, Optional
+from typing import Any, List
 
 import aiosqlite
 
@@ -300,4 +299,4 @@ async def approve_regression_suite(
             "A regression suite was already created from this impact job with a different selection, "
             "name, or description.",
             existing=existing,
-        )
+        ) from e

@@ -1,0 +1,36 @@
+{
+  "kb_id": "96e7ac95-73af-49af-9062-4da58064d02d",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:46:54.905548+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:46:54.905548+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Goal Management",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faigm",
+    "guide_title": "Implementing Goal Management",
+    "chapter_title": "Goal Lookups",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faigm/goal-lookups.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "common lookups",
+    "faigm",
+    "goal management",
+    "hcm",
+    "oracle_docs",
+    "worker goal setting lookups"
+  ],
+  "content": "Oracle HCM \u2014 Goal Management: Implementing Goal Management. Chapter: Goal Lookups. Sections: Worker Goal Setting Lookups, Common Lookups. Lookups in Oracle Fusion Cloud Goal Management and Oracle Fusion Cloud Career Development have different configuration levels. You can use these tasks in the Setup and Maintenance work area to manage lookups for Oracle Fusion Cloud Goal Management and Oracle Fusion Cloud Career Development: Worker Goal Setting Lookups Manage Common Lookups You can update lookups that have an extensible configuration\nlevel to suit your organization's requirements. Worker Goal Setting Lookups This table describes the goal lookups that you manage\nusing the Worker Goal Setting Lookups task and the work areas that\nuse them. Lookup Type Description Configuration Level Used By HRG_DEV_GOAL_CATEGORY Categories of development goals, such as short-term,\nmedium-term, and long-term. User Oracle Career Development HRG_GOAL_SOURCE The source from which the goal was added, such as\ngoal library, worker goals, or organization goals. Extensible Oracle Goal Management and Oracle Career Development HRG_GOAL_TASK_TYPE Type of goal task, such as coaching, project, and research. Extensible Oracle Goal Management and Oracle Career Development HRG_PRIORITY Priorities of goals, such as high, medium, and low. Extensible Oracle Goal Management and Oracle Career Development HRG_APPROVAL_STATUS Goal approval status: Pending approval Approved Rejected Draft System Oracle Goal Management and Oracle Career Development Common Lookups This table describes the goal lookups that you manage using the Manage Common Lookups task and the work areas that use them. Tip: Type HRG in\nthe Lookup Type field to find\nthese lookups. Lookup Type Description Configuration Level Used By HRG_APPROVAL_STATUS Goal approval status: Pending approval Approved Rejected Draft System Oracle Goal Management and Oracle Career Development HRG_COMPL_GOAL_EDIT_OPTIONS Specifies if you can edit a completed goal: Never : Can't edit a completed goal Always open : Users can always edit completed goals. Reopen : Users can edit completed goals only when the goal is reopened. System Oracle Goal Management and Oracle Career Development HRG_DEV_GOAL_CATEGORY Category of development goals, such as short-term,\nmedium-term, or long-term. User Oracle Career Development HRG_GOAL_ACCESS_LEVELS Specifies who can access a goal in the goal library\nor goal plan: HR specialist HR specialist and manager HR specialist, manager, and worker System Oracle Goal Management and Oracle Career Development HRG_GOAL_ASGN_SOURCE_TYPE Specifies the source of goal assignment: HR specialist Manager Matrix manager Organization owner Talent review Worker System Oracle Goal Management and Oracle Career Development HRG_GOAL_MEASUREMENT_LEVEL Levels of goal measurement, such as Target and Stretch . Extensible Oracle Goal Management and Oracle Career Development HRG_GOAL_PLAN_SET_ASSGN_STATUS Statuses for goal plan set assignment such as Active and Pending . System Oracle Goal Management and Oracle Career Development HRG_GOAL_PLAN_TMPL_STATUS Status of the goal plan tem",
+  "chapter_title": "Goal Lookups",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faigm/goal-lookups.html",
+  "guide_title": "Implementing Goal Management",
+  "product": "Goal Management",
+  "pillar": "HCM"
+}

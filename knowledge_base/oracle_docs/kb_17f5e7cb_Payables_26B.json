@@ -1,0 +1,36 @@
+{
+  "kb_id": "17f5e7cb-b21f-4336-b3ff-a607e5f8a7aa",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:35:13.068541+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:35:13.068541+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Payables",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "faipp",
+    "guide_title": "Implementing Payables Invoice to Pay",
+    "chapter_title": "Considerations for Accruing Expense Items",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faipp/considerations-for-accruing-expense-items.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "at receipt",
+    "chapter",
+    "faipp",
+    "financials",
+    "oracle_docs",
+    "payables",
+    "period end"
+  ],
+  "content": "Oracle Financials \u2014 Payables: Implementing Payables Invoice to Pay. Chapter: Considerations for Accruing Expense Items. Sections: At Receipt, Period End. Set the Accrue Expense\nItems option on the Manage Common Options for Payables\nand Procurement page to indicate when to accrue for expense items. At Receipt Accrue when receipts are created. You can override\nthis setting on the PO schedule for expense destination types. Note: Inventory items are always accrued at receipt. Period End Accrue at the end of a period. During period close,\nexpense accruals are created for all receipts that don't have invoices.\nAccrual entries are reversed when the next period is opened.",
+  "chapter_title": "Considerations for Accruing Expense Items",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faipp/considerations-for-accruing-expense-items.html",
+  "guide_title": "Implementing Payables Invoice to Pay",
+  "product": "Payables",
+  "pillar": "Financials"
+}

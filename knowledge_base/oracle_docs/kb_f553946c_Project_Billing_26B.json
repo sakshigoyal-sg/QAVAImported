@@ -1,0 +1,37 @@
+{
+  "kb_id": "f553946c-6e74-47ec-b605-dc5b73811fd7",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:58:54.142394+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:58:54.142394+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Project Billing",
+    "oracle_release": "26B",
+    "pillar": "Projects",
+    "guide_code": "oapjb",
+    "guide_title": "Using Project Revenue and Billing",
+    "chapter_title": "Project Billing Options for Contract Types",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/oapjb/project-billing-options-for-contract-types.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "billing controls",
+    "chapter",
+    "intercompany",
+    "interproject",
+    "oapjb",
+    "oracle_docs",
+    "project billing",
+    "projects"
+  ],
+  "content": "Oracle Projects \u2014 Project Billing: Using Project Revenue and Billing. Chapter: Project Billing Options for Contract Types. Sections: Intercompany, Interproject, Billing Controls. Select the features on a contract type that\nyou want to use for project billing. When enabled, these features\nare available on contracts that are used to create invoices and recognize\nrevenue. The options you can select for project billing are: Intercompany Interproject Billing controls Intercompany Enable the intercompany option on a contract\ntype for contracts designed to invoice internal parties and recognize\nintercompany revenue between two different business units for project-related\nwork. The work is charged to a single project, which is associated\nto both an external and intercompany contract. Project transactions\nidentified as intercompany are processed twice, once for the external\ncontract and once for the intercompany contract. Internal billing\nfeatures are available on contracts enabled for intercompany billing. Interproject Enable the interproject option on a contract\ntype for contracts designed to invoice internal parties and recognize\ninterproject revenue between two different business units for project-related\nwork. The external work is charged to one project, which is associated\nwith an external contract. The interproject work is charged to a separate\nreceiver project, which is associated with an interproject contract.\nProject transactions identified as interproject are processed once\nfor the interproject contract. The interproject invoice is imported\ninto Oracle Fusion Project Costing as a separate cost transaction\nfor the receiver project. Internal billing features are available\non contracts enabled for interproject billing. Billing Controls If you enable billing controls for a contract\ntype, you can control the amounts, resources, and dates for transactions\nassociated with contracts of that type. Specify whether the contract\nline amount is a hard limit or a soft limit. If you specify the billing\nlimit type as hard limit then you can only edit the soft limit. If\nyou specify the limit type as soft limit then you can only edit the\nhard limit. When you create a contract line, a default billing control\nis added with a hard limit or soft limit, as specified in the contract\ntype.",
+  "chapter_title": "Project Billing Options for Contract Types",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/oapjb/project-billing-options-for-contract-types.html",
+  "guide_title": "Using Project Revenue and Billing",
+  "product": "Project Billing",
+  "pillar": "Projects"
+}

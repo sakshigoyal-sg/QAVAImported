@@ -23,7 +23,7 @@ from typing import Dict, Optional
 
 from core.model_router.task_types import TaskType
 from core.model_router.policy import DEFAULT_POLICIES, RoutingPolicy
-from core.model_router.registry import KNOWN_MODELS, get_quality_score
+from core.model_router.registry import KNOWN_MODELS
 
 logger = logging.getLogger(__name__)
 
@@ -52,7 +52,15 @@ class ModelRouter:
 
         candidates = []
 
+        # PRIV-004: skip a provider that is not on the customer-content
+        # allow-list (ALLOWED_LLM_PROVIDERS_CUSTOMER_CONTENT; unset = every
+        # provider, no behaviour change) — same rule as
+        # core.enterprise_provider.get_enterprise_providers().
+        from core.enterprise_provider import is_provider_allowed_for_customer_content
+
         for provider in policy.preferred_providers:
+            if not is_provider_allowed_for_customer_content(provider):
+                continue
             api_key = available_providers.get(provider)
             if not api_key:
                 continue  # provider not available

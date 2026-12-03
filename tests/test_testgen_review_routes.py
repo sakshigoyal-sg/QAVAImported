@@ -350,3 +350,21 @@ async def test_batch_zip_bomb_member_is_skipped(monkeypatch):
                            files={"file": ("batch.zip", buf.getvalue())}, headers=_hdr(token))
     assert res.status_code == 422
     assert "per-file limit" in res.json()["detail"]
+
+
+def test_published_case_stats_use_the_final_merged_population():
+    from core.testgen_support import summarize_published_cases
+
+    cases = [
+        {"test_type": "Positive", "source": "KB", "requirement_id": "R1"},
+        {"test_type": "Validation", "requirement_id": "R1"},
+        {"test_type": "Negative", "requirement_id": ""},
+        {"test_type": ["legacy unsupported shape"], "requirement_id": "R2"},
+        {"test_type": "Reconciliation"},
+    ]
+    assert summarize_published_cases(cases, 2) == {
+        "test_cases_count": 5, "scenarios_count": 2, "positive_count": 1,
+        "negative_count": 1, "boundary_count": 0, "security_count": 0,
+        "integration_count": 0, "reconciliation_count": 1, "resilience_count": 0,
+        "requirements_covered": 2,
+    }

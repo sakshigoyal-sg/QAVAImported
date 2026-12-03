@@ -634,5 +634,9 @@
       "citation_confidence": 0.53
     }
   ],
-  "executive_summary": "The Oracle Fusion Cloud 26B release introduces significant changes to the HCM, Financials, Procurement, and SCM pillars. The overall risk is High due to the potential impact on existing workflows and integrations. The top 3 risk areas are the Functional Setup Manager, budgeting and forecasting capabilities, and purchasing capabilities. Critical actions include updating the Functional Setup Manager, testing budgeting and forecasting, and testing purchasing capabilities. The estimated testing effort is Medium, and the go/no-go recommendation is to proceed with caution."
+  "executive_summary": "The Oracle Fusion Cloud 26B release introduces significant changes to the HCM, Financials, Procurement, and SCM pillars. The overall risk is High due to the potential impact on existing workflows and integrations. The top 3 risk areas are the Functional Setup Manager, budgeting and forecasting capabilities, and purchasing capabilities. Critical actions include updating the Functional Setup Manager, testing budgeting and forecasting, and testing purchasing capabilities. The estimated testing effort is Medium, and the go/no-go recommendation is to proceed with caution.",
+  "project_id": null,
+  "scope_level": "project",
+  "knowledge_tier": "private",
+  "provenance_status": "quarantined"
 }

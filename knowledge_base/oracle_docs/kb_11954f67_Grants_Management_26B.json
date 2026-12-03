@@ -1,0 +1,36 @@
+{
+  "kb_id": "11954f67-d0a9-45c9-ad44-200e2add3101",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T23:00:12.436288+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T23:00:12.436288+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Grants Management",
+    "oracle_release": "26B",
+    "pillar": "Projects",
+    "guide_code": "faugr",
+    "guide_title": "Using Grants Management",
+    "chapter_title": "Import Awards",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/faugr/import-awards.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faugr",
+    "grants management",
+    "oracle_docs",
+    "output reports",
+    "parameters for load interface file for import\nprocess",
+    "projects"
+  ],
+  "content": "Oracle Projects \u2014 Grants Management: Using Grants Management. Chapter: Import Awards. Sections: Parameters for Load Interface File for Import\nProcess, Output Reports. You can import awards, award projects, award funding, and other award details from third-party applications into the Awards work area by using the Import Awards macro-enabled Excel workbook template and running a few scheduled processes. The Excel template is part of the External Data Integration Services for Oracle Cloud feature. For more information on the Import Awards Excel workbook template, see the File-Based Data Import for Project Management guide. To import the awards: Prepare your data in the ImportAwards\nmacro-enabled Excel workbook template. Note: If you enter all the billing attributes or derive them from the grants business unit implementation options or Manage Sponsors page, then the contract line and bill plan details are created for the award. While importing the awards, you can review the Instructions sheet in the excel file on loading data and certain business rules. Click Generate CSV File in the\ntemplate to create a comma-separated values file of awards. Navigate to the Scheduled Processes\npage. Submit the Load Interface File for Import process to load the awards data from your CSV file into the applications-related open interface tables. Submit the Import Awards process\nto bring the data into the Awards work area from the open interface\ntables. Note: You can import awards with or without the award-related\nobjects, but you can't import the award-related objects separately. Parameters for Load Interface File for Import\nProcess From Award Number The first award number in the range of awards provided\nfor importing and processing awards and award-related objects. To Award Number The last award number in the range of awards provided\nfor importing and processing awards and award-related objects. Report Success Details Indicates whether to include the successfully imported\nawards and award-related objects in the Import Award Report output\nreport. Output Reports After the Import Awards process is complete, the\nImport Awards: Generate Reports process automatically runs and creates\nthe following output reports: Import Award Report: Lists the\nsuccessfully imported awards and award-related objects and the awards\nthat failed the validations. Import Awards Rejections: Provides\ndetails about the awards that failed the validations. The application\ngenerates this report only if the process results in errors. Review the output reports and repeat the following\nsteps until you import all the required award data successfully: Correct the errors in the Import\nAwards Rejections report. Generate CSV files for the corrected\nawards and award-related objects. Upload the CSV files into the open\ninterface tables. Submit the Import Awards process.",
+  "chapter_title": "Import Awards",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/faugr/import-awards.html",
+  "guide_title": "Using Grants Management",
+  "product": "Grants Management",
+  "pillar": "Projects"
+}

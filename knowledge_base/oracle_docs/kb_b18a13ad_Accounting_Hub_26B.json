@@ -1,0 +1,35 @@
+{
+  "kb_id": "b18a13ad-a13b-4434-b5a7-aa19126e8866",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:38:28.551343+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:38:28.551343+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Accounting Hub",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "faaac",
+    "guide_title": "Implementing Accounting Hub",
+    "chapter_title": "Overview of Define Oracle Fusion Accounting Hub Configuration for Rapid Implementation",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faiac/overview-of-define-oracle-fusion-accounting-hub-configuration.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "accounting hub",
+    "chapter",
+    "faaac",
+    "financials",
+    "oracle_docs",
+    "task lists"
+  ],
+  "content": "Oracle Financials \u2014 Accounting Hub: Implementing Accounting Hub. Chapter: Overview of Define Oracle Fusion Accounting Hub Configuration for Rapid Implementation. Sections: Task Lists. Use the Define Oracle\nFusion Accounting Hub Configuration for Rapid Implementation task list to streamline your setup configurations. The rapid implementation\ntask list minimizes the time used to complete your key configurations\nand enables the day-to-day use of Oracle Accounting Hub Cloud applications. The rapid implementation task list includes tasks\nthat are: Critical setup tasks. Setup steps that are required by\nmost users. To create an implementation project that includes\nthe Define Accounting Entry Configuration\nfor Rapid Implementation task list, use the Manage Implementation Projects page in the Setup and Maintenance work area. You can\nmodify the task list as needed and assign and track each task. Note: You are not restricted to only the setup configuration\nin the rapid implementation task list. You can manually add the standard\nOracle Fusion Accounting Hub offering task lists and tasks to your\nrapid implementation project. Task Lists This table contains the task lists included\nin the Define Oracle Fusion Accounting Hub\nConfiguration for Rapid Implementation task list. Task List Description Define Enterprise Structures Configuration for Rapid\nImplementation Define the enterprise structures configuration that\nincludes financial and enterprise structures. Define Financials Security Configuration for Rapid\nImplementation Define the configuration for user and data roles set\nup. Define Accounting Entry Configuration for Rapid Implementation Define the accounting entry configuration that includes\naccounting transformation rules for transactions sourced from external\napplications. Define Ledger Configuration for Rapid Implementation Define the configuration that includes general ledger\nand intercompany. Define Financial Reporting Center Configuration for\nRapid Implementation Define the configuration that includes set up for\nfinancial reporting and integration with planning and financial management\napplications. Note: The Open First Period task is a required task and\nis part of the task list.",
+  "chapter_title": "Overview of Define Oracle Fusion Accounting Hub Configuration for Rapid Implementation",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faiac/overview-of-define-oracle-fusion-accounting-hub-configuration.html",
+  "guide_title": "Implementing Accounting Hub",
+  "product": "Accounting Hub",
+  "pillar": "Financials"
+}

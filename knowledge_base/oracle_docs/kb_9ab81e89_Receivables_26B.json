@@ -1,0 +1,37 @@
+{
+  "kb_id": "9ab81e89-7da1-4ffa-8c1d-f273df48f34d",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:31:40.002617+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:31:40.002617+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Receivables",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "faofc",
+    "guide_title": "Using Receivables Credit to Cash",
+    "chapter_title": "Overview of the Transaction Details Report",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faofc/overview-of-the-transaction-details-report.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faofc",
+    "financials",
+    "frequently asked questions",
+    "key insights",
+    "oracle_docs",
+    "overview",
+    "receivables"
+  ],
+  "content": "Oracle Financials \u2014 Receivables: Using Receivables Credit to Cash. Chapter: Overview of the Transaction Details Report. Sections: Overview, Key Insights, Frequently Asked Questions. This topic contains summary information about\nthe Transaction Details Report. Overview The Transaction Details Report lists all of the information\nthat was entered for each of your transactions. Key Insights The report provides, for each transaction, complete\nheader and line information, tax information, freight information,\nsales credits, revenue accounting, account sets, and transaction flexfield. Frequently Asked Questions The following table lists frequently asked questions\nabout the Transaction Details Report. FAQ Answer How do I find this report? Reports and Analytics pane - Shared Folders - Financials\n- Receivables - Billing Who uses this report? Financial Specialist during transaction reviews. When do I use this report? When you need to see all the details related to specific\ntransactions. What can I do with this report? Schedule as needed. What type of report is this? Oracle Business Intelligence Publisher",
+  "chapter_title": "Overview of the Transaction Details Report",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faofc/overview-of-the-transaction-details-report.html",
+  "guide_title": "Using Receivables Credit to Cash",
+  "product": "Receivables",
+  "pillar": "Financials"
+}

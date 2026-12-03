@@ -52,9 +52,20 @@ from urllib.parse import urlparse
 import httpx
 
 from core.automation_studio.engine import Engine, EngineContext
+from core.automation_studio.playwright_driver import browser_self_test
 
 AGENT_VERSION = "1.0.0"
 logger = logging.getLogger("qava.agent")
+
+
+def _rejected(r) -> str:
+    """Why QAVA refused the token: unknown/revoked, expired (VAPT-032: tokens
+    have a lifetime; rotate in QAVA > Runners), or its registrant lost access."""
+    try:
+        detail = str(r.json().get("detail") or "")[:300]
+    except Exception:
+        detail = ""
+    return "QAVA rejected the agent token (unknown or revoked)" + (f": {detail}" if detail else "")
 
 
 class AgentConfigError(Exception):
@@ -84,7 +95,8 @@ def _check_url(url: str, env: Dict[str, str]) -> str:
 class Agent:
     def __init__(self, url: str, token: str, *, name: str = "", work_dir: Optional[str] = None,
                  transport: Optional[httpx.BaseTransport] = None, driver_factory: Optional[Callable[..., Any]] = None,
-                 env: Optional[Dict[str, str]] = None, headless: bool = True):
+                 env: Optional[Dict[str, str]] = None, headless: bool = True,
+                 self_test: Optional[Callable[[], dict]] = None):
         if not token or not token.startswith("qwa_"):
             raise AgentConfigError("QAVA_AGENT_TOKEN is missing or is not an agent token (it starts with qwa_)")
         self.env = env if env is not None else dict(os.environ)
@@ -97,6 +109,10 @@ class Agent:
         self.work_dir = Path(work_dir or self.env.get("QAVA_AGENT_WORK_DIR") or tempfile.gettempdir()) / "qava-agent"
         self.driver_factory = driver_factory or self._playwright_factory
         self.headless = headless
+        # Real browser launch/close on this machine; reported to QAVA as the
+        # agent's health. An agent whose self-test fails takes no runs.
+        self.self_test = self_test or (lambda: browser_self_test(headless=self.headless))
+        self.health: Optional[dict] = None
         self.stop = threading.Event()
         self.current_run: Optional[int] = None
 
@@ -115,17 +131,49 @@ class Agent:
         raise ConnectionError(f"QAVA could not be reached ({type(last).__name__})")
 
     def heartbeat(self, status: str = "IDLE") -> dict:
+        from core.automation_studio.model import ENGINE_CAPABILITY
+        caps = {"version": AGENT_VERSION, "engine": ENGINE_CAPABILITY, "hostname": socket.gethostname(), "platform": platform.platform(),
+                "python": platform.python_version(), "browsers": self._browsers(), "concurrency": 1}
+        if self.health is not None:
+            caps["health"] = self.health
         r = self._post("/api/studio/agent/heartbeat", json={
-            "status": status, "current_run_id": self.current_run,
-            "capabilities": {"version": AGENT_VERSION, "hostname": socket.gethostname(), "platform": platform.platform(),
-                             "python": platform.python_version(), "browsers": self._browsers(), "concurrency": 1}})
+            "status": status, "current_run_id": self.current_run, "capabilities": caps})
         if r.status_code == 401:
-            raise AgentConfigError("QAVA rejected the agent token (unknown or revoked)")
+            raise AgentConfigError(_rejected(r))
         r.raise_for_status()
         return r.json()
 
-    @staticmethod
-    def _browsers() -> List[str]:
+    def ensure_health(self, force: bool = False) -> dict:
+        """Run the browser self-test at start, when QAVA asks, and every 60 s while failing."""
+        h = self.health
+        if force or h is None or (not h.get("ok") and time.time() - (h.get("checked_at") or 0) > 60):
+            # a re-check can take longer than QAVA's offline threshold: keep reporting in meanwhile
+            done = threading.Event()
+
+            def _alive():
+                while h is not None and not done.wait(10):
+                    try:
+                        self.heartbeat(self._status())
+                    except Exception:
+                        pass
+            threading.Thread(target=_alive, daemon=True).start()
+            try:
+                self.health = self.self_test()
+            finally:
+                done.set()
+            if self.health.get("ok"):
+                logger.info("browser self-test passed: %s %s", self.health.get("browser"), self.health.get("version"))
+            else:
+                logger.error("browser self-test FAILED: %s", self.health.get("error"))
+        return self.health
+
+    def _status(self) -> str:
+        return "IDLE" if (self.health or {}).get("ok") else "ERROR"
+
+    def _browsers(self) -> List[str]:
+        installed = (self.health or {}).get("installed")
+        if isinstance(installed, dict):
+            return [k for k, v in installed.items() if v]
         out = ["chromium", "firefox", "webkit"]
         if shutil.which("msedge") or Path(r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe").exists():
             out.append("msedge")
@@ -136,7 +184,7 @@ class Agent:
         """Claim and execute at most one run. Returns its final status, or None."""
         r = self._post("/api/studio/agent/claim")
         if r.status_code == 401:
-            raise AgentConfigError("QAVA rejected the agent token (unknown or revoked)")
+            raise AgentConfigError(_rejected(r))
         r.raise_for_status()
         run = r.json().get("run")
         if not run:
@@ -221,17 +269,18 @@ class Agent:
         comps = {int(k): v for k, v in (run.get("components") or {}).items()}
         objs = {int(k): v for k, v in (run.get("objects") or {}).items()}
         ds = run.get("dataset")
+        from core.automation_studio.api_step import ApiExecutor
+        conns = run.get("connections") or {}
+        # The agent runs inside the customer's network: no public-address pinning, same as its browser.
+        api = ApiExecutor(lambda name: conns.get(name), lambda name: self._secret(run, name), pin_public=False)
         ctx = EngineContext(
+            api=api,
             project_id=0, application=(run.get("definition") or {}).get("application", ""),
             resolve_component=lambda cid, ver: comps.get(int(cid)),
             resolve_object=lambda oid: objs.get(int(oid)),
             resolve_secret=lambda name: self._secret(run, name),
             resolve_dataset=lambda did: ds if ds and int(ds.get("id", -1)) == int(did) else None,
             revalidate=revalidate, cancelled=lambda: state["cancel"] or self.stop.is_set(), record=record, log=log)
-        allowed = list(env.get("allowed_hosts") or [])
-        host = urlparse(env["base_url"]).hostname
-        if host and host not in allowed:
-            allowed.append(host)
         log(f"Agent {self.name} started run #{rid} ({(run.get('test') or {}).get('test_key', '')}) on {env.get('name', '')} "
             f"[{run['browser']}]" + (" — FIXTURE environment, not a real application" if run.get("is_fixture") else ""))
         driver = None
@@ -240,10 +289,13 @@ class Agent:
             if env.get("credential_mode") == "agent_local" and env.get("username") and not self._password(run):
                 raise RuntimeError(f"No password is configured on this agent for environment {env.get('id')} "
                                    f"(set QAVA_ENV_PASSWORD_{env.get('id')})")
-            driver = self.driver_factory(base_url=env["base_url"], allowed_hosts=allowed, evidence_dir=edir,
-                                         browser=run["browser"], idle_script=env.get("idle_script", ""),
-                                         login_profile=env.get("login_profile") or {}, username=env.get("username", ""),
-                                         password_provider=lambda: self._password(run), upload_root=None, log=log)
+            from core.automation_studio.playwright_driver import create_run_driver
+            driver = create_run_driver(
+                self.driver_factory, environment=env, evidence_dir=edir, browser=run["browser"],
+                idle_script=env.get("idle_script", ""), login_profile=env.get("login_profile") or {},
+                username=env.get("username", ""), password_provider=lambda: self._password(run),
+                upload_root=None, log=log,
+            )
             iterations = (ds or {}).get("rows") or None
             verdict = Engine(driver, ctx).run(run["definition"], iterations=iterations)
             status, reason = verdict.status, verdict.reason
@@ -291,18 +343,29 @@ class Agent:
 
     def _playwright_factory(self, **kw):
         from core.automation_studio.playwright_driver import PlaywrightDriver
+        # VAPT-026: deliberately WITHOUT block_private_network. This agent runs
+        # inside the customer's own network precisely so it can reach private
+        # test environments; the private-address guard applies only to the
+        # QAVA-hosted runner (worker.py), which sits on QAVA's network.
         return PlaywrightDriver(headless=self.headless, **kw)
 
     # ── loop ────────────────────────────────────────────────────────────────
     def run_forever(self, poll: float = 5.0) -> None:
-        hello = self.heartbeat()
+        self.ensure_health()
+        hello = self.heartbeat(self._status())
         logger.info("QAVA agent %s connected to %s as '%s' (project %s); environments: %s", AGENT_VERSION, self.url,
                     hello["worker"]["name"], hello["worker"]["project_id"],
                     ", ".join(f"{e['name']} ({e['tier']})" for e in hello["environments"]) or "none assigned yet")
         backoff = poll
         while not self.stop.is_set():
             try:
-                self.heartbeat("IDLE")
+                hb = self.heartbeat(self._status())
+                self.ensure_health(force=bool(hb.get("health_check_requested")))
+                if hb.get("health_check_requested"):
+                    self.heartbeat(self._status())
+                if not self.health.get("ok"):
+                    self.stop.wait(poll)
+                    continue
                 status = self.run_once()
                 backoff = poll
                 if status is not None:
@@ -339,7 +402,11 @@ def main(argv: Optional[List[str]] = None) -> int:
         signal.signal(signal.SIGTERM, lambda *a: agent.stop.set())
     try:
         if args.once:
-            agent.heartbeat()
+            health = agent.ensure_health()
+            agent.heartbeat(agent._status())
+            if not health.get("ok"):
+                print(f"qava-agent: browser self-test failed: {health.get('error')}", file=sys.stderr)
+                return 4
             st = agent.run_once()
             print(st or "no run waiting")
             return 0

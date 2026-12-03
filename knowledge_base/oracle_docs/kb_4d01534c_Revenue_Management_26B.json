@@ -1,0 +1,34 @@
+{
+  "kb_id": "4d01534c-3a7f-47e7-b30f-dcb4a06377af",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:33:04.416574+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:33:04.416574+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Revenue Management",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "fafrm",
+    "guide_title": "Using Revenue Management",
+    "chapter_title": "Update the Freeze Date for Revenue Accounting Contracts",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fafrm/update-the-freeze-date-for-revenue-accounting-contracts.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fafrm",
+    "financials",
+    "oracle_docs",
+    "revenue management"
+  ],
+  "content": "Oracle Financials \u2014 Revenue Management: Using Revenue Management. Chapter: Update the Freeze Date for Revenue Accounting Contracts. Sections: . The freeze date is the date when the revenue accounting contract includes all of the performance obligations and is ready for the application to determine the transaction price. To update the freeze date: Update the freeze date manually in the Edit Customer Contract page. Select multiple contracts in the Manage Customer Contracts page and select the Freeze action to update the freeze date for all of the selected contracts. When you update the freeze date for multiple contracts, all contracts are set to the same freeze date. You can update the freeze date for open revenue accounting contracts for up to 1000 contracts in a single request quickly and efficiently. Search for contracts in the Manage Customer Contracts page that are pending allocation or that have an allocation pending reason of Awaiting Contract Freeze. Further refine your search results by using the various search criteria available in the Manage Customer Contracts page. Freeze open contracts in bulk and then process them during period-end processing when there are large numbers of contracts that are closed before the contract freeze date. You can update the freeze date to either the current date or a future date. Select the current date to: Freeze the selected contracts immediately. Process the contracts to determine the transaction price. Allocate the transaction price across the performance obligations. Recognize revenue. Perform additional accounting procedures. Change the freeze date to a date in the future when you expect that all of the performance obligations will be finalized. The selected contracts will freeze on this date. The contract identification rule that you used to create the revenue contract determines the freeze date based on freeze period. The contract is ready for processing when the application determines the final transaction price and the freeze date is on or before the current date.",
+  "chapter_title": "Update the Freeze Date for Revenue Accounting Contracts",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fafrm/update-the-freeze-date-for-revenue-accounting-contracts.html",
+  "guide_title": "Using Revenue Management",
+  "product": "Revenue Management",
+  "pillar": "Financials"
+}

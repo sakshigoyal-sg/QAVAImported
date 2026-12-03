@@ -1,0 +1,35 @@
+{
+  "kb_id": "021dbb86-fc7a-44f9-bc32-fa0522d4e36e",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:50:27.983777+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:50:27.983777+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Order Management",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "faiom",
+    "guide_title": "Implementing Order Management",
+    "chapter_title": "How Data Flows Through Order Management",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faiom/how-data-flows-through-order-management.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faiom",
+    "interface",
+    "oracle_docs",
+    "order management",
+    "scm"
+  ],
+  "content": "Oracle SCM \u2014 Order Management: Implementing Order Management. Chapter: How Data Flows Through Order Management. Sections: Interface. Order Management uses processes and tasks to fulfill each source order that it receives from a source system. Note Capture\norders . A source system that resides outside of Order\nManagement sends a source order to Order Management. The terminals and databases in step 1 in the diagram represent different\nchannels that your deployment can use as source systems. For example,\na legacy system, or some other channel. The flow for a sales order that the Order Entry Specialist creates in the Order Management work area is similar, except it\ntypically starts with orchestration at step 3. Transform orders . Transformation separates the source order into a hierarchy that Order Management can use and process. Transformation finishes, then assignment rules assign\nan orchestration\nprocess to the sales order. Orchestrate\norders . One or more orchestration processes contain steps\nthat do fulfillment tasks. Each fulfillment request starts here. Do tasks . Task services send a request to the fulfillment system to run\nthe fulfillment task, such as ship the item or invoice the item. A\nsystem that resides outside of Order Management can also send a request\nto a task service. Integrate . Here's what the interface does: Cross-references data that the\nrequest contains. Uses routing rules to identify the fulfillment system that fulfills each order line. For details, see Route Requests from Order Management to Fulfillment Systems Without Cross-References . A connector sends the request to the\nfulfillment system. Fulfill . The fulfillment system processes the request: The fulfillment system accepts the\nrequest then sends a reply. The interface converts the reply from the fulfillment system. The task service processes the reply\nfrom the fulfillment system. The orchestration process runs the\nnext orchestration process step. Interface The interface manages communication between Order Management and your fulfillment system: The fulfillment system doesn't communicate directly with the orchestration process. Instead, the interface provides an intermediary that Order Management uses to route requests. Order Management uses a web service\nto route each request from the task service to the fulfillment system,\nand then from the fulfillment system to the task service. The connector modifies the structure\nand content of the outbound message so it matches the inbound interface\nthat the fulfillment system uses. You can set up each web service and routing rule, then register the connector web service. This set up integrates the fulfillment system with the interface. The interface provides benefits: Keeps the source system or fulfillment\nsystem that resides outside of Order Management separate from the\norchestration process so it isn't necessary to modify the orchestration\nprocess every time you integrate another source system or fulfillment\nsystem. Provides a flexible integration\nthat you can use in a Service Oriented Architecture (SOA) with a system\nor application that resides outside of O",
+  "chapter_title": "How Data Flows Through Order Management",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faiom/how-data-flows-through-order-management.html",
+  "guide_title": "Implementing Order Management",
+  "product": "Order Management",
+  "pillar": "SCM"
+}

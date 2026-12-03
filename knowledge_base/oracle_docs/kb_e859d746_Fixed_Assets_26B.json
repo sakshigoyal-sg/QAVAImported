@@ -1,0 +1,36 @@
+{
+  "kb_id": "e859d746-931e-4206-a328-ea50753867cc",
+  "entry_type": "oracle_docs_guide",
+  "created_at": "2026-11-22T22:32:19.834672+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:32:19.834672+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Fixed Assets",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "faalm",
+    "guide_title": "Using Assets",
+    "guide_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faalm/index.html",
+    "chapters_ingested": 15,
+    "source_type": "oracle_docs"
+  },
+  "keywords": [
+    "documentation",
+    "faalm",
+    "financials",
+    "fixed assets",
+    "oracle_docs"
+  ],
+  "summary": {
+    "guide_title": "Using Assets",
+    "product": "Fixed Assets",
+    "pillar": "Financials",
+    "chapters_ingested": 15,
+    "topics_covered": "Integrate with Payables; Integrate with Maintenance and Receiving; Integrate with Maintenance Management and Installed Base; Integrate with Project Costing; Integrate with Subledger Accounting; Additions; Adjustments; Transfers",
+    "guide_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faalm/index.html"
+  }
+}

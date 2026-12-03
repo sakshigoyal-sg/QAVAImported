@@ -1,6 +1,7 @@
 """Unit tests for the enterprise-hardening pass pieces that don't need a
 real browser or the FastAPI app: the flow step-count cap, evidence
 retention/pruning, and the rate limiter's token-bucket behavior."""
+
 import os
 import tempfile
 import time
@@ -15,12 +16,16 @@ from fusion_test_studio.tests.test_tm0 import event
 class FlowStepCapTests(unittest.TestCase):
     def test_a_flow_within_the_cap_validates(self):
         steps = normalize_events([event(seq=i) for i in range(1, MAX_STEPS_PER_FLOW + 1)])
-        flow = FlowDefinition("flow-cap-ok", "At the cap", 1, "project-1", "SCM", "Procurement", "P2P", "REDWOOD", steps)
+        flow = FlowDefinition(
+            "flow-cap-ok", "At the cap", 1, "project-1", "SCM", "Procurement", "P2P", "REDWOOD", steps
+        )
         flow.validate()  # must not raise
 
     def test_a_flow_beyond_the_cap_is_rejected(self):
         steps = normalize_events([event(seq=i) for i in range(1, MAX_STEPS_PER_FLOW + 2)])
-        flow = FlowDefinition("flow-cap-over", "Over the cap", 1, "project-1", "SCM", "Procurement", "P2P", "REDWOOD", steps)
+        flow = FlowDefinition(
+            "flow-cap-over", "Over the cap", 1, "project-1", "SCM", "Procurement", "P2P", "REDWOOD", steps
+        )
         with self.assertRaises(ContractError):
             flow.validate()
 

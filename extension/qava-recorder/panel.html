@@ -40,6 +40,13 @@
     <button data-pick="value" title="Click a field whose value must match">Field value</button>
     <button id="b-cancel-pick" class="ghost" hidden>Cancel</button>
   </div>
+  <div class="row checks"><span class="help">Add step:</span>
+    <button id="b-add-api" title="Call a REST or SOAP API between the recorded actions">API request</button>
+    <button id="b-add-check" title="Verify a value in the last API response">API check</button>
+    <button id="b-add-save" title="Save a value from the API response for later steps">Save API value</button>
+  </div>
+  <div id="adder" class="editor adder" hidden></div>
+  <div id="notice" class="warn" hidden></div>
   <div id="warnings"></div>
   <ol id="steps" class="steps"></ol>
   <div class="save">

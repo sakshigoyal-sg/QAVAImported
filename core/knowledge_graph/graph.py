@@ -27,6 +27,7 @@ Usage:
     at_risk = kg.impact_propagation("26B", "General Ledger")
 """
 import hashlib
+from contextlib import contextmanager
 import json
 import logging
 import re
@@ -92,12 +93,13 @@ def _conn():
     return c
 
 
-def _execute_write(conn, sql: str, params: tuple) -> None:
+def _execute_write(conn, sql: str, params: tuple, *, commit: bool = True) -> None:
     """Thin execute+commit wrapper — exists so add_entity()/add_edge() share
     one call shape, not because it retries (it doesn't; see _conn()'s
     docstring for why not)."""
     conn.execute(sql, params)
-    conn.commit()
+    if commit:
+        conn.commit()
 
 
 # Entity types that are shared Oracle reference data rather than any one
@@ -136,19 +138,53 @@ def _scoped_read_conn(visible_project_ids):
 
 class KnowledgeGraph:
 
-    def __init__(self, visible_project_ids=None):
+    def __init__(self, visible_project_ids=None, scope_pillars=None, *, transaction: Optional[sqlite3.Connection] = None):
         """visible_project_ids=None (the default) is the full, unscoped graph,
         unchanged for every existing caller. A list scopes find_entities(),
         get_module_coverage() and get_stats() to that tenant's projects plus
         shared reference entities — used by the /api/knowledge-graph/* routes
-        for non-admin users."""
+        for non-admin users. A caller may bind an active, unscoped SQLite
+        transaction for producer entity/edge writes, entity lookups and
+        owned-entity removal. That caller owns commit, rollback and close.
+        """
+        if transaction is not None and (visible_project_ids is not None or not transaction.in_transaction):
+            raise ValueError("Graph transaction must be active and unscoped")
+        self._transaction = transaction
         self._visible_project_ids = (None if visible_project_ids is None
                                      else list(visible_project_ids))
+        # Pillars the visible projects are in scope for (e.g. HCM, Financials). None = no restriction.
+        self._scope_pillars = list(scope_pillars) if scope_pillars else None
+
+    # A tenant's view lists the modules of the pillars its projects are in scope for (all of them: an untested
+    # module is a gap), or, when the scope is unknown, only the modules its own test cases belong to. Modules
+    # are shared reference entities, so without this a client sees every module any project ever created.
+    _HAS_TESTS = ("EXISTS (SELECT 1 FROM kg_edges re JOIN kg_entities rt ON rt.id=re.from_id AND rt.type='test_case' "
+                  "WHERE re.to_id=m.id AND re.relation IN ('TESTS','belongs_to','BELONGS_TO'))")
+
+    def _relevant_modules_clause(self) -> str:
+        if self._visible_project_ids is None:
+            return ""
+        if self._scope_pillars:
+            # Every module of the pillars the project is in scope for, tested or not (an untested one is a gap).
+            quoted = ",".join("'" + str(x).replace("'", "''") + "'" for x in self._scope_pillars)
+            return f" AND json_extract(m.props_json,'$.pillar') IN ({quoted})"
+        return f" AND {self._HAS_TESTS}"
 
     def _read_conn(self):
         if self._visible_project_ids is None:
             return _conn()
         return _scoped_read_conn(self._visible_project_ids)
+
+    @contextmanager
+    def _write_connection(self):
+        if self._transaction is not None:
+            yield self._transaction
+            return
+        conn = _conn()
+        try:
+            yield conn
+        finally:
+            conn.close()
 
     # ── Entity CRUD ────────────────────────────────────────────────────────────
 
@@ -212,37 +248,35 @@ class KnowledgeGraph:
             entity_scope = "GOVERNED_GLOBAL"
         else:
             entity_scope = "UNCLASSIFIED"
-        conn = _conn()
-        try:
-            _execute_write(conn, """
-                INSERT INTO kg_entities (id, type, name, props_json, project_id, created_at, entity_scope)
-                VALUES (?,?,?,?,?,?,?)
-                ON CONFLICT(id) DO UPDATE SET
-                    name = excluded.name,
-                    entity_scope = excluded.entity_scope,
-                    props_json = json_set(
-                        json_patch(kg_entities.props_json, excluded.props_json),
-                        '$._meta.observation_count',
-                        COALESCE(json_extract(kg_entities.props_json, '$._meta.observation_count'), 0) + 1,
-                        '$._meta.first_observed_at',
-                        COALESCE(json_extract(kg_entities.props_json, '$._meta.first_observed_at'), ?),
-                        '$._meta.last_observed_at', ?,
-                        '$._meta.confidence',
-                        max(
-                            COALESCE(json_extract(kg_entities.props_json, '$._meta.confidence'), 0),
-                            COALESCE(json_extract(excluded.props_json, '$._meta.confidence'), 0)
+        with self._write_connection() as conn:
+            try:
+                _execute_write(conn, """
+                    INSERT INTO kg_entities (id, type, name, props_json, project_id, created_at, entity_scope)
+                    VALUES (?,?,?,?,?,?,?)
+                    ON CONFLICT(id) DO UPDATE SET
+                        name = excluded.name,
+                        entity_scope = excluded.entity_scope,
+                        props_json = json_set(
+                            json_patch(kg_entities.props_json, excluded.props_json),
+                            '$._meta.observation_count',
+                            COALESCE(json_extract(kg_entities.props_json, '$._meta.observation_count'), 0) + 1,
+                            '$._meta.first_observed_at',
+                            COALESCE(json_extract(kg_entities.props_json, '$._meta.first_observed_at'), ?),
+                            '$._meta.last_observed_at', ?,
+                            '$._meta.confidence',
+                            max(
+                                COALESCE(json_extract(kg_entities.props_json, '$._meta.confidence'), 0),
+                                COALESCE(json_extract(excluded.props_json, '$._meta.confidence'), 0)
+                            )
                         )
-                    )
-            """, (eid, entity_type.value, name, props_json, project_id, now, entity_scope, now, now))
-        except Exception as e:
-            raise KGWriteError(f"add_entity failed for {entity_type.value}:{name[:60]!r}: {e}") from e
-        finally:
-            conn.close()
+                """, (eid, entity_type.value, name, props_json, project_id, now, entity_scope, now, now),
+                    commit=self._transaction is None)
+            except Exception as e:
+                raise KGWriteError(f"add_entity failed for {entity_type.value}:{name[:60]!r}: {e}") from e
         return eid
 
     def get_entity(self, entity_id: str) -> Optional[dict]:
-        conn = _conn()
-        try:
+        with self._write_connection() as conn:
             row = conn.execute(
                 "SELECT * FROM kg_entities WHERE id=?", (entity_id,)
             ).fetchone()
@@ -251,8 +285,6 @@ class KnowledgeGraph:
             d = dict(row)
             d["props"] = json.loads(d.get("props_json") or "{}")
             return d
-        finally:
-            conn.close()
 
     def remove_entities(self, entity_ids: List[str]) -> int:
         """Hard delete — the ONE deliberate exception to this graph's
@@ -274,23 +306,49 @@ class KnowledgeGraph:
         was never a real entity, is silently a no-op, not an error)."""
         if not entity_ids:
             return 0
-        conn = _conn()
+        with self._write_connection() as conn:
+            try:
+                placeholders = ",".join("?" for _ in entity_ids)
+                conn.execute(
+                    f"DELETE FROM kg_edges WHERE from_id IN ({placeholders}) OR to_id IN ({placeholders})",
+                    (*entity_ids, *entity_ids),
+                )
+                cur = conn.execute(
+                    f"DELETE FROM kg_entities WHERE id IN ({placeholders})", tuple(entity_ids)
+                )
+                if self._transaction is None:
+                    conn.commit()
+                return cur.rowcount
+            except Exception as e:
+                if self._transaction is None:
+                    conn.rollback()
+                raise KGWriteError(f"remove_entities failed for {len(entity_ids)} id(s): {e}") from e
+
+    def remove_kb_entry(self, kb_id: str) -> int:
+        """Cascade delete for one KB entry (knowledge_base.py's delete_entry):
+        before this, deleting a KB entry's JSON/SQL/vector copies left its
+        seed_from_kb_entry() graph nodes behind forever, so the KG kept
+        serving a test case's name/module links after the entry itself was
+        gone. Only removes entities that seed_from_kb_entry() creates
+        EXCLUSIVELY for this one kb_id - the KB_ENTRY node itself
+        (id f"kb_{kb_id[:12]}") and its TEST_CASE nodes (id prefix
+        f"tc_{kb_id[:8]}_", per _kb_tc_entity_id) - never the shared,
+        governed_global MODULE/RELEASE entities it links to, which other
+        KB entries and producers still reference."""
+        if not kb_id:
+            return 0
+        kb_eid = f"kb_{kb_id[:12]}"
+        tc_prefix = f"tc_{kb_id[:8]}_"
+        conn = self._read_conn()
         try:
-            placeholders = ",".join("?" for _ in entity_ids)
-            conn.execute(
-                f"DELETE FROM kg_edges WHERE from_id IN ({placeholders}) OR to_id IN ({placeholders})",
-                (*entity_ids, *entity_ids),
-            )
-            cur = conn.execute(
-                f"DELETE FROM kg_entities WHERE id IN ({placeholders})", tuple(entity_ids)
-            )
-            conn.commit()
-            return cur.rowcount
-        except Exception as e:
-            conn.rollback()
-            raise KGWriteError(f"remove_entities failed for {len(entity_ids)} id(s): {e}") from e
+            rows = conn.execute(
+                "SELECT id FROM kg_entities WHERE id = ? OR id LIKE ? ESCAPE '\\'",
+                (kb_eid, tc_prefix.replace("_", "\\_") + "%"),
+            ).fetchall()
         finally:
             conn.close()
+        ids = [r[0] for r in rows]
+        return self.remove_entities(ids) if ids else 0
 
     def find_entities(self, entity_type: EntityType, name_contains: str = "",
                       project_id: str = "", limit: int = 100,
@@ -403,8 +461,7 @@ class KnowledgeGraph:
         touches entity_scope. A plain re-fetch of an already-correctly-
         classified row (the common case after the first reclassifying
         write) skips the upsert entirely — no unnecessary write per call."""
-        conn = _conn()
-        try:
+        with self._write_connection() as conn:
             row = conn.execute(
                 "SELECT id, entity_scope FROM kg_entities WHERE type=? AND name=? LIMIT 1",
                 (entity_type.value, name)
@@ -414,8 +471,6 @@ class KnowledgeGraph:
                     return self.add_entity(entity_type, name, props, project_id,
                                             entity_id=row["id"], governed_global=governed_global)
                 return row["id"]
-        finally:
-            conn.close()
         return self.add_entity(entity_type, name, props, project_id, governed_global=governed_global)
 
     # ── Edge CRUD ─────────────────────────────────────────────────────────────
@@ -447,23 +502,22 @@ class KnowledgeGraph:
         Raises KGWriteError if the write genuinely fails to persist — see
         add_entity()'s docstring for the same contract — or if the
         endpoints don't exist, or belong to two different real projects."""
-        conn = _conn()
-        try:
-            scope, owner_project_id = self._derive_edge_scope(conn, from_id, to_id)
-            _execute_write(conn, """
-                INSERT INTO kg_edges (from_id, to_id, relation, weight, created_at, edge_scope, edge_project_id)
-                VALUES (?,?,?,?,?,?,?)
-                ON CONFLICT(from_id, to_id, relation) DO UPDATE SET
-                    weight = kg_edges.weight + excluded.weight,
-                    edge_scope = excluded.edge_scope,
-                    edge_project_id = excluded.edge_project_id
-            """, (from_id, to_id, relation.value, weight, time.time(), scope, owner_project_id))
-        except KGWriteError:
-            raise
-        except Exception as e:
-            raise KGWriteError(f"add_edge failed for {from_id}->{to_id} ({relation.value}): {e}") from e
-        finally:
-            conn.close()
+        with self._write_connection() as conn:
+            try:
+                scope, owner_project_id = self._derive_edge_scope(conn, from_id, to_id)
+                _execute_write(conn, """
+                    INSERT INTO kg_edges (from_id, to_id, relation, weight, created_at, edge_scope, edge_project_id)
+                    VALUES (?,?,?,?,?,?,?)
+                    ON CONFLICT(from_id, to_id, relation) DO UPDATE SET
+                        weight = kg_edges.weight + excluded.weight,
+                        edge_scope = excluded.edge_scope,
+                        edge_project_id = excluded.edge_project_id
+                """, (from_id, to_id, relation.value, weight, time.time(), scope, owner_project_id),
+                    commit=self._transaction is None)
+            except KGWriteError:
+                raise
+            except Exception as e:
+                raise KGWriteError(f"add_edge failed for {from_id}->{to_id} ({relation.value}): {e}") from e
 
     @staticmethod
     def _derive_edge_scope(conn, from_id: str, to_id: str):
@@ -747,7 +801,7 @@ class KnowledgeGraph:
             # so a project-filtered call returned no modules at all — the
             # heatmap showed an empty (all-gap) picture for any project.
             tc_project_clause = " AND tc.project_id=?" if project_id else ""
-            filter_clause = ""
+            filter_clause = self._relevant_modules_clause()
             params = [project_id] if project_id else []
             # Exclude pillar-level entities stored as module type (pillar="Other" is the
             # signature — real modules always have a named pillar from _module_pillar())
@@ -801,9 +855,10 @@ class KnowledgeGraph:
                 ).fetchall()
             }
             # Exclude pillar-level entities stored as module type from the module count
+            rel = self._relevant_modules_clause()
             by_type["module"] = conn.execute(
-                "SELECT COUNT(*) FROM kg_entities "
-                "WHERE type='module' AND json_extract(props_json,'$.pillar')!='Other'"
+                "SELECT COUNT(*) FROM kg_entities m "
+                f"WHERE m.type='module' AND json_extract(m.props_json,'$.pillar')!='Other'{rel}"
             ).fetchone()[0]
             total_entities -= (conn.execute(
                 "SELECT COUNT(*) FROM kg_entities "
@@ -812,7 +867,7 @@ class KnowledgeGraph:
             # Module breakdown by pillar with TC counts
             modules_by_pillar: dict = {}
             coverage_by_pillar: dict = {}
-            for r in conn.execute("""
+            for r in conn.execute(f"""
                 SELECT m.props_json,
                        COUNT(DISTINCT e.from_id) as tc_count
                 FROM kg_entities m
@@ -820,7 +875,7 @@ class KnowledgeGraph:
                     AND e.relation IN ('TESTS','belongs_to','BELONGS_TO')
                 LEFT JOIN kg_entities tc ON tc.id=e.from_id AND tc.type='test_case'
                 WHERE m.type='module'
-                  AND json_extract(m.props_json, '$.pillar') != 'Other'
+                  AND json_extract(m.props_json, '$.pillar') != 'Other'{rel}
                 GROUP BY m.id
             """).fetchall():
                 try:
@@ -836,17 +891,14 @@ class KnowledgeGraph:
                 except Exception:
                     pass
 
-            total_modules = conn.execute(
-                "SELECT COUNT(*) FROM kg_entities "
-                "WHERE type='module' AND json_extract(props_json,'$.pillar')!='Other'"
-            ).fetchone()[0]
-            covered_modules = conn.execute("""
+            total_modules = by_type["module"]
+            covered_modules = conn.execute(f"""
                 SELECT COUNT(DISTINCT m.id) FROM kg_entities m
                 JOIN kg_edges e ON e.to_id=m.id
                     AND e.relation IN ('TESTS','belongs_to','BELONGS_TO')
                 JOIN kg_entities tc ON tc.id=e.from_id AND tc.type='test_case'
                 WHERE m.type='module'
-                  AND json_extract(m.props_json,'$.pillar')!='Other'
+                  AND json_extract(m.props_json,'$.pillar')!='Other'{rel}
             """).fetchone()[0]
 
             # ── AI-based test case count (TCs referencing AI agents / capabilities) ──
@@ -918,9 +970,9 @@ def _kb_tc_entity_id(kb_id: str, tc_id_val, tc_name: str) -> str:
     if raw:
         safe = _SAFE_ID_CHARS.sub("_", raw)
         if len(safe) > 48:
-            safe = f"{safe[:24]}_{hashlib.sha1(raw.encode('utf-8')).hexdigest()[:12]}"
+            safe = f"{safe[:24]}_{hashlib.new('sha1', raw.encode('utf-8')).hexdigest()[:12]}"
         return f"tc_{kb8}_{safe}"
-    digest = hashlib.sha1((tc_name or "").strip().lower().encode("utf-8")).hexdigest()[:12]
+    digest = hashlib.new("sha1", (tc_name or "").strip().lower().encode("utf-8")).hexdigest()[:12]
     return f"tc_{kb8}_n{digest}"
 
 
@@ -1036,6 +1088,7 @@ _PILLAR_MAP = {
     "payroll": "HCM", "benefits": "HCM", "absence management": "HCM",
     "talent management": "HCM", "recruiting": "HCM", "learning": "HCM",
     "workforce management": "HCM", "compensation": "HCM",
+    "hcm common": "HCM", "learning and development": "HCM",
     # SCM
     "inventory management": "SCM", "order management": "SCM",
     "manufacturing": "SCM", "cost management": "SCM",

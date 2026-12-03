@@ -222,7 +222,6 @@ def expiry_code(text):
 
 
 def load_testcases():
-    from hashlib import md5
     seen, out = set(), []
     for f in sorted(glob.glob(os.path.join(KB, "*.json"))):
         try:

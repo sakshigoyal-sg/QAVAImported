@@ -47,12 +47,78 @@ async def test_no_direct_sqlite_connections_remain_in_audit_module():
 async def test_audit_log_write_then_read_round_trips(_temp_db):
     await init_db()
     audit_log(AuditEvent.LOGIN, user_id=42, project_id="proj-1",
-              resource_id="res-1", metadata={"email": "a@b.com"})
+              resource_id="res-1", metadata={"email": "a@b.com", "module": "Finance"})
 
     entries = await get_audit_log(user_id=42)
     assert len(entries) == 1
     assert entries[0]["event"] == "login"
-    assert entries[0]["metadata"]["email"] == "a@b.com"
+    assert entries[0]["metadata"]["module"] == "Finance"
+    # PRIV-022: a raw email is never stored in the append-only log; with an
+    # account id present the id is the actor reference and nothing else is kept.
+    assert "email" not in entries[0]["metadata"]
+    assert "a@b.com" not in entries[0]["metadata_json"]
+
+
+async def test_audit_log_pseudonymises_email_when_no_account_id(_temp_db):
+    """PRIV-022: no account id (unknown address) -> keyed pseudonym, stable per
+    address, and an email-shaped resource_id is replaced too."""
+    from core.pseudonym import email_pseudonym
+    await init_db()
+    audit_log(AuditEvent.LOGIN_FAILED, metadata={"email": "Typo@Example.com ", "detail": "bad credentials"})
+    audit_log(AuditEvent.EVENT_LEAD_CAPTURED, resource_id="lead@example.com")
+
+    rows = await get_audit_log()
+    raw = " ".join(r["metadata_json"] + r["resource_id"] for r in rows).lower()
+    assert "@" not in raw
+    failed = [r for r in rows if r["event"] == "login_failed"][0]
+    assert failed["metadata"]["email_hmac"] == email_pseudonym("typo@example.com")
+    assert len(failed["metadata"]["email_hmac"]) == 16
+    lead = [r for r in rows if r["event"] == "event_lead_captured"][0]
+    assert lead["resource_id"] == "email_hmac:" + email_pseudonym("lead@example.com")
+
+
+async def test_email_pseudonym_is_keyed(monkeypatch):
+    import hashlib
+    from core import pseudonym
+    monkeypatch.setenv("AUDIT_PSEUDONYM_KEY", "key-one")
+    one = pseudonym.email_pseudonym("a@b.com")
+    monkeypatch.setenv("AUDIT_PSEUDONYM_KEY", "key-two")
+    two = pseudonym.email_pseudonym("a@b.com")
+    assert one != two
+    assert one != hashlib.sha256(b"a@b.com").hexdigest()[:16]
+    assert pseudonym.email_pseudonym("") == ""
+    assert pseudonym.actor_ref(7, "a@b.com") == "user:7"
+    assert pseudonym.actor_ref(0, "a@b.com") == "email_hmac:" + two
+
+
+async def test_attach_actor_emails_resolves_at_read_time(_temp_db, monkeypatch):
+    """PRIV-022: GET /api/audit stays useful - the id is resolved to an email
+    when the log is read, only for accounts the viewer may see."""
+    import core.settings as _settings
+    from core.audit import attach_actor_emails
+    from core.database import create_user_with_role, ensure_organization
+    monkeypatch.setitem(_settings.settings.database_backend_map, "identity", "sqlite")
+    await init_db()
+    org_a = await ensure_organization("Org A")
+    org_b = await ensure_organization("Org B")
+    alice = await create_user_with_role("alice@a.example", "alice", "x", "org_admin", org_id=org_a)
+    bob = await create_user_with_role("bob@b.example", "bob", "x", "analyst", org_id=org_b)
+    root = await create_user_with_role("root@a.example", "root", "x", "super_admin", org_id=org_a)
+    audit_log(AuditEvent.LOGIN, user_id=alice["id"])
+    audit_log(AuditEvent.LOGIN, user_id=bob["id"])
+    audit_log(AuditEvent.LOGIN, user_id=987654)  # account no longer exists
+
+    def by_uid(rows):
+        return {r["user_id"]: r["actor_email"] for r in rows}
+
+    seen_by_root = by_uid(await attach_actor_emails(await get_audit_log(), {**root, "role": "super_admin"}))
+    assert seen_by_root[alice["id"]] == "alice@a.example"
+    assert seen_by_root[bob["id"]] == "bob@b.example"
+    assert seen_by_root[987654] is None
+
+    seen_by_alice = by_uid(await attach_actor_emails(await get_audit_log(), {**alice, "role": "org_admin"}))
+    assert seen_by_alice[alice["id"]] == "alice@a.example"
+    assert seen_by_alice[bob["id"]] is None   # another organisation
 
 
 async def test_audit_log_filters_by_project_id(_temp_db):

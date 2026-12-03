@@ -10,11 +10,18 @@ from fusion_test_studio.manager import TestManager
 
 def event(event_id="evt-1", sequence=1, kind="CLICK", value=None, label="Create"):
     return {
-        "event_id": event_id, "sequence": sequence, "kind": kind,
-        "title": "Orders", "url": "https://orders.example.test/create?token=never-store",
-        "ui_profile": "AUTO", "role": "button", "name": "Create",
-        "label": label, "attributes": {"data-testid": "create-order"},
-        "classification": "CONSTANT" if value is not None else "NONE", "value": value,
+        "event_id": event_id,
+        "sequence": sequence,
+        "kind": kind,
+        "title": "Orders",
+        "url": "https://orders.example.test/create?token=never-store",
+        "ui_profile": "AUTO",
+        "role": "button",
+        "name": "Create",
+        "label": label,
+        "attributes": {"data-testid": "create-order"},
+        "classification": "CONSTANT" if value is not None else "NONE",
+        "value": value,
     }
 
 
@@ -32,7 +39,10 @@ class ExtensionBridgeTests(unittest.TestCase):
         self.temp.cleanup()
 
     def start(self):
-        return self.bridge.start(self.token, {"name": "Create order", "pillar": "SCM", "module": "Order Management", "process": "Order to Cash"})
+        return self.bridge.start(
+            self.token,
+            {"name": "Create order", "pillar": "SCM", "module": "Order Management", "process": "Order to Cash"},
+        )
 
     def test_pairing_code_is_one_time_and_project_bound(self):
         pairing = self.bridge.create_pairing("project-b")
@@ -103,7 +113,8 @@ class ExtensionBridgeTests(unittest.TestCase):
 
     def test_invalid_url_and_oversized_batches_fail_closed(self):
         recording = self.start()
-        bad = event(); bad["url"] = "javascript:alert(1)"
+        bad = event()
+        bad["url"] = "javascript:alert(1)"
         with self.assertRaises(ExtensionBridgeError):
             self.bridge.append_events(self.token, recording["recording_id"], [bad])
         with self.assertRaises(ExtensionBridgeError):
@@ -114,7 +125,14 @@ class ExtensionBridgeTests(unittest.TestCase):
         rich_event = event()
         rich_event["frame_path"] = "0"
         rich_event["ancestor_context"] = ["Solutions"]
-        rich_event["bounding_box"] = {"x": 10, "y": 20, "width": 200, "height": 40, "viewport_width": 1280, "viewport_height": 900}
+        rich_event["bounding_box"] = {
+            "x": 10,
+            "y": 20,
+            "width": 200,
+            "height": 40,
+            "viewport_width": 1280,
+            "viewport_height": 900,
+        }
         self.bridge.append_events(self.token, recording["recording_id"], [rich_event])
         result = self.bridge.finish(self.token, recording["recording_id"])
         step = result["flow"]["steps"][0]

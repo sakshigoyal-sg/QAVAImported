@@ -1,0 +1,25 @@
+# Passive observation (HEAD request + index tag), UTC 20261116T173601Z, from operator laptop; no auth, no payloads
+## HEAD /
+HTTP/2 404 
+alt-svc: h3=":443"; ma=2592000
+content-security-policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://infobeans.ai; media-src 'self' data: blob:; connect-src 'self'; frame-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https://infobeans.ai; frame-ancestors 'none'
+date: Mon, 16 Nov 2026 17:36:00 GMT
+permissions-policy: geolocation=(), microphone=(), camera=()
+referrer-policy: strict-origin-when-cross-origin
+strict-transport-security: max-age=31536000; includeSubDomains
+via: 1.1 Caddy
+x-content-type-options: nosniff
+x-frame-options: DENY
+x-robots-tag: noindex, nofollow
+x-xss-protection: 1; mode=block
+content-length: 0
+
+## index.html cache tag
+?v=20261027b
+## GET /health
+{"status":"ok"}
+## HEAD /api/docs -> 200
+## HEAD /openapi.json -> 200
+## HEAD /api/redoc -> 200
+## DNS A
+43.254.29.198

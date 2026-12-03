@@ -205,4 +205,4 @@ The test generator and impact analyzer have knowledge of Oracle Fusion quarterly
 
 ---
 
-*InfoBeans QAVA — InfoBeans Technologies — v1.0.0*
+*InfoBeans QAVA — InfoBeans Technologies — version: see the `VERSION` file*

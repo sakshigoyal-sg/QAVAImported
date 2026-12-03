@@ -68,6 +68,7 @@ PUBLIC_ROUTES = {
     ("GET", "/api/event/26d-impact/catalogue"): "event booth: Oracle's published 26D content",
     ("GET", "/api/event/26d-impact/industry-relevance"): "event booth: InfoBeans' public notes",
     ("POST", "/api/event/26d-impact/leads"): "event booth lead form (validated, rate limited, deduped)",
+    ("POST", "/api/marketing/leads"): "marketing homepage lead form (validated, rate limited, deduped)",
     ("GET", "/api/copilot/roles"): "static role labels, no data",
     ("POST", "/api/webhooks/execution"): "HMAC-signed per-source authentication, not a session",
     ("GET", "/"): "marketing landing page",
@@ -113,11 +114,48 @@ REQUIRE_PRIVILEGED = PRIVILEGED_PROJECT_ROUTES | {
     ("GET", "/api/config-platform/connections"),
     ("POST", "/api/config-platform/connections"),
     ("DELETE", "/kb/entries/{kb_id}"),
-    ("POST", "/kb/upload"),
-    ("POST", "/api/kb/smart-ingest"),
-    ("GET", "/api/event/26d-impact/leads/export"),
     ("POST", "/api/knowledge-graph/reindex"),
     ("POST", "/api/agents/mesh/dispatch"),
+}
+
+# Routes with platform-wide effect on every tenant: super_admin ROLE only, so the demo
+# accounts (which pass require_privileged()) cannot reach them. VAPT-004, 2026-11-10.
+REQUIRE_SUPER_ADMIN = {
+    ("GET", "/api/event/26d-impact/leads/export"),
+    ("GET", "/api/marketing/leads/export"),
+    ("GET", "/api/admin/platform-keys"),
+    ("POST", "/api/admin/platform-keys"),
+    ("DELETE", "/api/admin/platform-keys/{provider}"),
+    # VAPT-017: the platform detail /health used to disclose anonymously.
+    ("GET", "/api/admin/platform-info"),
+    # VAPT-012: platform-global ingestion and the shared OTM scenario library
+    # (rollback wipes every tenant's overlays) - not an org_admin (tenant) action.
+    ("POST", "/api/copilot/admin/ingest/trigger"),
+    ("POST", "/api/copilot/admin/ingest/product-docs"),
+    ("GET", "/api/copilot/admin/ingest/logs"),
+    ("POST", "/api/release-ingestion/trigger"),
+    ("GET", "/api/copilot/admin/sources"),
+    ("GET", "/api/admin/kb/design-references"),
+    ("POST", "/api/admin/otm-scenario-library/register"),
+    ("GET", "/api/admin/otm-scenario-library/inspect-dependents"),
+    ("POST", "/api/admin/otm-scenario-library/rollback"),
+    # PRE-008 (2026-11-13): resetting another user's password is a platform-admin action.
+    ("POST", "/api/admin/users/{user_id}/reset-password"),
+}
+
+# VAPT-013: POST routes in app._LLM_ROUTE_PATTERNS that are gated by something
+# other than require_permission(CREATE_JOB) - every other one must carry CREATE_JOB.
+LLM_ROUTES_OTHER_GATE = {
+    ("POST", "/kb/upload"): "CREATE_KB (or privileged) inside _resolve_kb_upload_scope",
+    ("POST", "/api/kb/smart-ingest"): "CREATE_KB (or privileged) inside _resolve_kb_upload_scope",
+    ("POST", "/api/agents/mesh/dispatch"): "require_privileged",
+    ("POST", "/api/config-platform/projects/{project_id}/design-documents"): "PLAN_CONFIG_CHANGE in _project()",
+    ("POST", "/api/config-platform/projects/{project_id}/assistant/chat"): "PLAN_CONFIG_CHANGE in _project()",
+    # VAPT-020: FSCR agent sessions, now inside the cost gate
+    ("POST", "/api/config-platform/projects/{project_id}/snapshots"): "PLAN_CONFIG_CHANGE in _gate()",
+    ("POST", "/api/config-platform/projects/{project_id}/change-requests/{request_id}/prepare"):
+        "APPLY_CONFIG_CHANGE in _gate()",
+    ("POST", "/api/config-platform/projects/{project_id}/connections/{env_id}/preflight"): "require_privileged",
 }
 
 # POST handlers that reach LLM-provider code but are deliberately outside the cost gate.
@@ -255,6 +293,8 @@ def no_rate_limit(monkeypatch):
     from core.cost_tracker import cost_tracker
     monkeypatch.setattr(app_module, "_PER_USER_RPM", 100000)
     monkeypatch.setattr(app_module, "_user_request_times", {})
+    monkeypatch.setattr(app_module, "_LOGIN_IP_RATE_LIMIT_PER_MIN", 100000)
+    monkeypatch.setattr(app_module, "_login_ip_attempt_times", {})
     monkeypatch.setattr(cost_tracker, "pre_flight", lambda *a, **k: None)
 
 
@@ -349,6 +389,13 @@ def test_sensitive_routes_require_a_platform_administrator():
         f"{sorted(have - REQUIRE_PRIVILEGED)}")
 
 
+def test_platform_wide_routes_require_the_super_admin_role():
+    have = {(r.method, r.path) for r in MATRIX if "require_super_admin" in r.rbac}
+    assert REQUIRE_SUPER_ADMIN <= have, f"lost require_super_admin(): {sorted(REQUIRE_SUPER_ADMIN - have)}"
+    assert have <= REQUIRE_SUPER_ADMIN, (
+        f"new super_admin-only route(s) - add to REQUIRE_SUPER_ADMIN: {sorted(have - REQUIRE_SUPER_ADMIN)}")
+
+
 @pytest.mark.anyio
 async def test_platform_assets_need_a_platform_administrator(isolated_db, no_rate_limit):
     """Checks that live inside the handler (not visible as a dependency)."""
@@ -385,6 +432,20 @@ def test_every_post_route_that_can_reach_an_llm_is_inside_the_cost_gate():
     assert missing == [], (
         f"POST route(s) that can start model calls but are not in app._LLM_ROUTE_PATTERNS "
         f"(no per-user / global rate or cost limit applies): {missing}")
+
+
+def test_every_llm_post_route_requires_create_job():
+    """VAPT-013: the viewer role is read-only - every POST the cost gate treats as an
+    LLM route carries require_permission(CREATE_JOB) unless listed in LLM_ROUTES_OTHER_GATE."""
+    missing = []
+    for r in MATRIX:
+        if r.method != "POST" or not r.llm_gated or (r.method, r.path) in LLM_ROUTES_OTHER_GATE:
+            continue
+        if "require_create_job" not in r.rbac:
+            missing.append(r.path)
+    assert missing == [], f"LLM POST route(s) a viewer can call (no CREATE_JOB): {missing}"
+    assert "require_create_job" in next(r.rbac for r in MATRIX
+                                        if (r.method, r.path) == ("POST", "/api/copilot/projects"))
 
 
 # ── 6. error text ─────────────────────────────────────────────────────────────

@@ -1,0 +1,34 @@
+{
+  "kb_id": "e59715fd-a8f2-462b-8638-945e45f7d555",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T23:04:05.974465+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T23:04:05.974465+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Help Desk",
+    "oracle_release": "26B",
+    "pillar": "CX",
+    "guide_code": "faurd",
+    "guide_title": "Using Help Desk",
+    "chapter_title": "Switch to a Different Saved Search",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/fusion-service/faurd/switch-to-a-different-saved-search.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "cx",
+    "faurd",
+    "help desk",
+    "oracle_docs"
+  ],
+  "content": "Oracle CX \u2014 Help Desk: Using Help Desk. Chapter: Switch to a Different Saved Search. Sections: . When you navigate to a list page, the application\ndisplays the records associated with your default saved search. Here's\nhow you can switch to another saved search: Click in the Search bar. Select the new search from the\nlist of saved searches. Here's an example of the saved searches available for help desk requests .",
+  "chapter_title": "Switch to a Different Saved Search",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/fusion-service/faurd/switch-to-a-different-saved-search.html",
+  "guide_title": "Using Help Desk",
+  "product": "Help Desk",
+  "pillar": "CX"
+}

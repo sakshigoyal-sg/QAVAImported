@@ -1,0 +1,185 @@
+{
+ "_meta": {
+  "generated_by": "scripts/inventory_internal_assets.py",
+  "generated_on": "2026-12-02",
+  "sme_review": "pending",
+  "rule": "Classification is an engineering proposal: confirm with the owner before any shared reuse. No customer identifier is copied into shared knowledge."
+ },
+ "assets": [
+  {
+   "path": "data/oracle_taxonomy.json",
+   "what": "Oracle process classification (14 processes, L1 to L3)",
+   "provenance": "project reference data (Tier 3)",
+   "reuse": "shared_reusable",
+   "why": "Structure only, no customer content; already consumed by grounding and used as the stage list of the process models.",
+   "evidence": {
+    "processes": 14
+   }
+  },
+  {
+   "path": "data/entity_registry.json",
+   "what": "Canonical module and entity names",
+   "provenance": "project reference data",
+   "reuse": "shared_reusable",
+   "why": "Names, no customer content.",
+   "evidence": {}
+  },
+  {
+   "path": "data/fdd_role_report_catalog.json",
+   "what": "Standard security roles and reports per module",
+   "provenance": "Inventory Management entry transcribed from a named customer's consulting design document",
+   "reuse": "shared_reusable_after_review",
+   "why": "Roles are Oracle-published, but the stated provenance is a named customer document. Verify against Oracle's own role reference, then remove the customer name from shared metadata. Coverage is one module.",
+   "evidence": {
+    "coverage": [
+     "Inventory Management"
+    ]
+   }
+  },
+  {
+   "path": "data/config_field_catalog.json",
+   "what": "Mandatory configuration fields per module",
+   "provenance": "tuned against real client configuration workbooks, no single Oracle source",
+   "reuse": "structure_only",
+   "why": "Heuristic derived from customer workbooks: usable as a completeness aid inside the reviewer, not as Oracle fact; do not publish into shared knowledge without confirming the derivation is aggregate and non-identifying.",
+   "evidence": {}
+  },
+  {
+   "path": "data/integration_catalog.json",
+   "what": "Integration touchpoints per module (3PL, payment, EDI, OIC patterns)",
+   "provenance": "authored reference; no source citations",
+   "reuse": "structure_only",
+   "why": "Plausible patterns, not verified against Oracle text. Useful to enumerate test variations; must not be quoted as Oracle behaviour.",
+   "evidence": {}
+  },
+  {
+   "path": "data/oracle_modules.json",
+   "what": "Module context: navigation, roles, test data, notes (release 26A)",
+   "provenance": "authored; no source field",
+   "reuse": "blocked",
+   "why": "No provenance; contains navigation and roles that the knowledge rules forbid from memory. Do not feed shared intelligence until each entry is sourced or SME-reviewed.",
+   "evidence": {
+    "modules": 48
+   }
+  },
+  {
+   "path": "data/otm_capability_map.json",
+   "what": "OTM capability map anchored to the taxonomy, with per-item provenance flags",
+   "provenance": "internal authored; each sub-capability carries a provenance flag",
+   "reuse": "shared_reusable_after_review",
+   "why": "Only items flagged ORACLE_DOCUMENTATION are a candidate, and they still need a source citation check; UNVERIFIED items stay out. The only OTM structure in the repo, since no OTM source text is stored locally.",
+   "evidence": {
+    "sub_capabilities": 68,
+    "by_provenance": {
+     "ORACLE_DOCUMENTATION": 50,
+     "CONFIGURATION_DEPENDENT": 6,
+     "UNVERIFIED_FLAG_FOR_SME": 4,
+     "INTEGRATION_DEPENDENT": 6,
+     "OPTIONAL_ADDON": 2
+    }
+   }
+  },
+  {
+   "path": "data/p2p_golden_pack.json",
+   "what": "Curated Source-to-Pay test set (53 tests)",
+   "provenance": "curated from generated KB entries; human_verified per test; Redwood UI status assumed",
+   "reuse": "shared_reusable_after_review",
+   "why": "Useful as test-design evidence for P2P flows (taxonomy-linked). Entries derive from generated content, UI status is an explicit assumption.",
+   "evidence": {
+    "tests": 53,
+    "gaps": 7
+   }
+  },
+  {
+   "path": "knowledge_base/test_generation",
+   "what": "Generated test-case entries (auto-saved)",
+   "provenance": "model-generated; all quarantined and private",
+   "reuse": "blocked",
+   "why": "Every entry is quarantined and private; generated text is not an Oracle source. Usable only as coverage statistics (taxonomy L3 links), never as knowledge.",
+   "evidence": {
+    "tier=private|provenance=quarantined|project_bound=False": 438
+   }
+  },
+  {
+   "path": "knowledge_base/impact_analysis",
+   "what": "Saved impact-analysis outputs",
+   "provenance": "model-generated; mostly quarantined; some project-bound",
+   "reuse": "tenant_bound",
+   "why": "Project-bound and generated; not Oracle source text.",
+   "evidence": {
+    "tier=private|provenance=quarantined|project_bound=False": 916,
+    "tier=private|provenance=resolved|project_bound=False": 32,
+    "tier=private|provenance=resolved|project_bound=True": 43
+   }
+  },
+  {
+   "path": "knowledge_base/video_analysis",
+   "what": "Video-derived test steps",
+   "provenance": "model-generated; quarantined, private",
+   "reuse": "tenant_bound",
+   "why": "Derived from customer recordings.",
+   "evidence": {
+    "tier=private|provenance=quarantined|project_bound=False": 3
+   }
+  },
+  {
+   "path": "knowledge_base/test_steps, e2e_flows, design_references, review_queue",
+   "what": "Seeded flows, step libraries, design references, review items",
+   "provenance": "mixed; no tier or provenance fields",
+   "reuse": "structure_only",
+   "why": "No provenance metadata to reuse safely; structure and counts only.",
+   "evidence": {
+    "test_steps": 93,
+    "e2e_flows": 5,
+    "design_references": 10,
+    "review_queue": 16
+   }
+  },
+  {
+   "path": "data/configuration_review/project_*.json, data/feature_adoption/project_*.json, data/test_data_tailoring/project_*.json, data/project_documents, data/project_exports, data/project_presentation",
+   "what": "Per-project configuration, adoption, tailoring, documents and demo bundles",
+   "provenance": "customer or demo project data",
+   "reuse": "tenant_bound",
+   "why": "Never into shared intelligence. Reusable only inside the owning project; shared derivatives need that customer's written authorisation.",
+   "evidence": {
+    "project_files": 5
+   }
+  },
+  {
+   "path": "data/discovered_agents_26A.json .. 26D.json",
+   "what": "AI agents found in readiness material per release",
+   "provenance": "derived from Oracle readiness pages",
+   "reuse": "blocked",
+   "why": "Derived from held source (oracle_readiness); same status until rights are confirmed.",
+   "evidence": {
+    "26D": 303
+   }
+  },
+  {
+   "path": "tests/playwright/*.spec.ts",
+   "what": "QAVA's own portal smoke and accessibility tests (TypeScript)",
+   "provenance": "QAVA product tests",
+   "reuse": "not_oracle_intelligence",
+   "why": "They test the QAVA portal, not Oracle Fusion. No OMBP suites or tags exist in this repository or in the fusion_test_studio checkout (searched).",
+   "evidence": {
+    "specs": 7
+   }
+  },
+  {
+   "path": "OMBP test suites and tags",
+   "what": "Oracle Modern Best Practice suites and tags",
+   "provenance": "not found",
+   "reuse": "blocked",
+   "why": "No local asset. The domain coverage map reports no local source. Needs a source decision (see source-authorization-matrix: oracle_ombp not read).",
+   "evidence": {}
+  },
+  {
+   "path": "project knowledge graph (database)",
+   "what": "Project-scoped entities and relations; GOVERNED_GLOBAL release entities",
+   "provenance": "produced by QAVA from project work and release files",
+   "reuse": "tenant_bound",
+   "why": "Project entities are tenant-scoped; GOVERNED_GLOBAL release entities derive from release relationships (held source). Read through scoped helpers only.",
+   "evidence": {}
+  }
+ ]
+}

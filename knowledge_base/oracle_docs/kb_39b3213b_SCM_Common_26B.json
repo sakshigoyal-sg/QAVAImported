@@ -1,0 +1,37 @@
+{
+  "kb_id": "39b3213b-d435-4d24-8323-d470c27cd119",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:57:01.811998+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:57:01.811998+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "SCM Common",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "fammi",
+    "guide_title": "Getting Started with Manufacturing and Supply Chain Implementation",
+    "chapter_title": "Purpose and Scope",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fammi/purpose-and-scope.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "about the conference room pilot implementation",
+    "chapter",
+    "fammi",
+    "oracle_docs",
+    "references and help",
+    "scm",
+    "scm common",
+    "scope of this guide"
+  ],
+  "content": "Oracle SCM \u2014 SCM Common: Getting Started with Manufacturing and Supply Chain Implementation. Chapter: Purpose and Scope. Sections: About the Conference Room Pilot Implementation, Scope of This Guide, References and Help. This guide describes the use of simplified\nsetups as a basis to help you with a conference room pilot or a similar\nexercise that includes primarily a manufacturing business process. About the Conference Room Pilot Implementation As part of the conference room pilot exercise\nused in this guide, you implement a subset of features involving Manufacturing,\nMaterials Management and Cost Accounting that are part of the Manufacturing\nand Supply Chain Materials Management (MSCMM) Offering. After you\nfinish the minimum set of setup tasks listed, you are ready to perform\nthe following: Define items. Define a basic item structure. Define basic costs for material\nand resources. Complete your first manufacturing\nwork order transaction. Scope of This Guide This Quick Start guide covers the steps required\nto help you complete a simple work order and do the costing for the\nwork order completion transaction. This guide does not include all the tasks that are\nrequired for a full implementation of the MSCMM offering. It does\nnot include all setup and security tasks that are appropriate for\na complete implementation. References and Help This guide has references to other guides\nwherever required. You can access help from the Oracle Fusion Applications\nHelp portal or from the Oracle Cloud Documentation Library, unless\nspecified otherwise. For more information about the full implementation\nof an offering and implementing advanced features within the offering,\nsee Oracle SCM Cloud Implementing Manufacturing and Supply Chain Materials\nManagement guide. For more information about subscribing to an Oracle\nCloud Service trial, see Getting Started with Oracle Cloud guide.",
+  "chapter_title": "Purpose and Scope",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fammi/purpose-and-scope.html",
+  "guide_title": "Getting Started with Manufacturing and Supply Chain Implementation",
+  "product": "SCM Common",
+  "pillar": "SCM"
+}

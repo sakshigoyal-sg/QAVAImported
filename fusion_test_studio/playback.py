@@ -27,8 +27,7 @@ class StepResult:
 
 
 class PlaybackDriver(Protocol):
-    def execute(self, step: SemanticStep) -> StepResult:
-        ...
+    def execute(self, step: SemanticStep) -> StepResult: ...
 
 
 def readiness_errors(flow: FlowDefinition, approved_for_sensitive_actions: bool = False) -> List[str]:
@@ -70,8 +69,12 @@ def _run_once(steps: List[SemanticStep], driver: PlaybackDriver) -> Dict[str, ob
             break
     healing_events = list(getattr(driver, "healing_events", []))[start:]
     status = "PASSED" if results and all(result.status == "PASSED" for result in results) else "FAILED"
-    return {"status": status, "readiness_errors": [], "steps": [result.__dict__ for result in results],
-            "healing_events": healing_events}
+    return {
+        "status": status,
+        "readiness_errors": [],
+        "steps": [result.__dict__ for result in results],
+        "healing_events": healing_events,
+    }
 
 
 # Deliberately an ALLOWlist, not a denylist: "TimeoutError" is Playwright's
@@ -109,8 +112,12 @@ def _run_once_with_retry(steps: List[SemanticStep], driver: PlaybackDriver) -> D
     return result
 
 
-def run_flow(flow: FlowDefinition, driver: PlaybackDriver, approved_for_sensitive_actions: bool = False,
-             data_table: Optional[List[Dict[str, str]]] = None) -> Dict[str, object]:
+def run_flow(
+    flow: FlowDefinition,
+    driver: PlaybackDriver,
+    approved_for_sensitive_actions: bool = False,
+    data_table: Optional[List[Dict[str, str]]] = None,
+) -> Dict[str, object]:
     errors = readiness_errors(flow, approved_for_sensitive_actions)
     if errors:
         return {"status": "BLOCKED", "readiness_errors": errors, "steps": [], "healing_events": []}
@@ -123,13 +130,23 @@ def run_flow(flow: FlowDefinition, driver: PlaybackDriver, approved_for_sensitiv
         try:
             resolved_steps = [_resolve_step_for_row(step, row) for step in flow.steps]
         except DataRowError as exc:
-            row_results.append({"row_index": row_index, "status": "ERROR", "readiness_errors": [str(exc)],
-                                 "steps": [], "healing_events": []})
+            row_results.append(
+                {
+                    "row_index": row_index,
+                    "status": "ERROR",
+                    "readiness_errors": [str(exc)],
+                    "steps": [],
+                    "healing_events": [],
+                }
+            )
             continue
         row_result = _run_once_with_retry(resolved_steps, driver)
         row_result["row_index"] = row_index
         row_results.append(row_result)
     overall_status = "PASSED" if row_results and all(row["status"] == "PASSED" for row in row_results) else "FAILED"
-    return {"status": overall_status, "readiness_errors": [], "rows": row_results,
-            "healing_events": [event for row in row_results for event in row.get("healing_events", [])]}
-
+    return {
+        "status": overall_status,
+        "readiness_errors": [],
+        "rows": row_results,
+        "healing_events": [event for row in row_results for event in row.get("healing_events", [])],
+    }

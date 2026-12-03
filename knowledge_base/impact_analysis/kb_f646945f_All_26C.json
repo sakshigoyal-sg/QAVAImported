@@ -1468,5 +1468,9 @@
       "citation_tier": "VERIFIED"
     }
   ],
-  "executive_summary": "Oracle Fusion Cloud 26C introduces AI\u2011driven assistants across Procurement, Projects and Financials, expands Redwood UI, and deprecates the mobile Expenses apps. Key themes are AI Expansion, Financial Modernization, and Redwood UX Transformation. The release adds new intake\u2011to\u2011procurement flow, AI assistants for contract reconciliation and change orders, and enhanced Payables and Payments agents."
+  "executive_summary": "Oracle Fusion Cloud 26C introduces AI\u2011driven assistants across Procurement, Projects and Financials, expands Redwood UI, and deprecates the mobile Expenses apps. Key themes are AI Expansion, Financial Modernization, and Redwood UX Transformation. The release adds new intake\u2011to\u2011procurement flow, AI assistants for contract reconciliation and change orders, and enhanced Payables and Payments agents.",
+  "project_id": null,
+  "scope_level": "project",
+  "knowledge_tier": "private",
+  "provenance_status": "quarantined"
 }

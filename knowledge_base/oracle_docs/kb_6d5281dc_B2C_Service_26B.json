@@ -1,0 +1,34 @@
+{
+  "kb_id": "6d5281dc-c42d-4465-a657-a6d18831f389",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T23:01:52.972853+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T23:01:52.972853+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "B2C Service",
+    "oracle_release": "26B",
+    "pillar": "CX",
+    "guide_code": "famug",
+    "guide_title": "Using B2C Service",
+    "chapter_title": "Navigation Sets, Profiles, and Staff Accounts",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/b2c-service/famug/t-Navigation-sets-profiles-and-staff-accounts-am1139018.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "b2c service",
+    "chapter",
+    "cx",
+    "famug",
+    "oracle_docs"
+  ],
+  "content": "Oracle CX \u2014 B2C Service: Using B2C Service. Chapter: Navigation Sets, Profiles, and Staff Accounts. Sections: . Navigation sets control the navigation lists and buttons that staff members see on the console navigation pane. Staff members need a navigation set to work in your application. You can create unique navigation sets for staff members who have any combination of responsibilities. This can be working with incidents, maintaining answers in your knowledge base, and creating mailings. You must assign staff members a profile to give them permission to add and edit reports, records, and other items. You can create as many profiles as you need based on the areas that staff members will work in and the functionality they need to access. You must assign a default navigation set to each profile during setup. Note: It\u2019s important to consider the security of your site when granting staff member permissions. See Administration Interface Configuration for information about protecting your site when assigning profile permissions. To learn how you can develop a security plan that fits the needs of your organization, see How You Develop a Security Plan . The final element all staff members need is a staff account, which contains the login information they\u2019ll need to access the application. Configure the initial setup for your staff in this order: Create navigation sets consisting of navigation buttons\nand their associated navigation lists. Create profiles and assign a navigation set to each profile. Create a staff account for each staff member and assign\na profile to each staff account. Since you need access to all functionality, the first navigation set and profile you\u2019ll create is your own. See Create a Navigation Set for the Administrator . Then, add a staff account for yourself and begin using your new login information. Tip: If you intend to use custom workspaces instead of the default standard workspaces, you should create your custom workspaces before creating profiles, since you assign the workspaces staff members use in their profiles. If you decide to create your profiles and staff accounts first, you can always update profiles later with the custom workspaces. See Overview of Workspaces .",
+  "chapter_title": "Navigation Sets, Profiles, and Staff Accounts",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/b2c-service/famug/t-Navigation-sets-profiles-and-staff-accounts-am1139018.html",
+  "guide_title": "Using B2C Service",
+  "product": "B2C Service",
+  "pillar": "CX"
+}

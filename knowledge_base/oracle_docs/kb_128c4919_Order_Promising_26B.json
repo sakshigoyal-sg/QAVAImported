@@ -1,0 +1,36 @@
+{
+  "kb_id": "128c4919-7783-43b5-86d2-40ecf88ecb53",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:53:01.740646+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:53:01.740646+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Order Promising",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "fascp",
+    "guide_title": "Using Order Promising",
+    "chapter_title": "Manage Promising Profiles",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fascp/set-the-promising-horizon.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fascp",
+    "manage administrator profile values",
+    "manage planning profile options",
+    "oracle_docs",
+    "order promising",
+    "scm"
+  ],
+  "content": "Oracle SCM \u2014 Order Promising: Using Order Promising. Chapter: Manage Promising Profiles. Sections: Manage Planning Profile Options, Manage Administrator Profile Values. Use promising profiles to manage various ways that Global Order Promising promises your item. Manage Planning Profile Options Go to the Setup and Maintenance work area, then go to the Manage Planning Profile Options task. On the Manage Planning Profile Options page, search for the value: Profile Display Name Description Catalog for Sourcing Assignments In the search results, set the Profile Value to the catalog you want to use. For details, see Specify Catalogs for Assignment Sets . For details, see Manage Planning Profile Options . More You can also set a profile option in Get Promising Dates in Real Time . Manage Administrator Profile Values Try it. Go to the Setup and Maintenance work area, then click Tasks > Search . Search for and open the Manage Administrator Profile Values task. On the Manage Administrator Profile Values page, search for the value: Profile Option Code Description MSP_GOP_HORIZON_DAYS Specify the promising horizon. The promising horizon is the number of days that Promising considers when it promises your item, such as the number of days to look at in your calendar or in the lead time, the availability for the item's supply, resources, supplier capacity, and so on: Comes predefined to use 960 days. If you don't enter a value, then Promising will use 960. If you enter a value, then enter a value that's equal to or less than 960. Promising will only use values that are equal to or less than 960. See: See How Promising Estimates Availability Update Data for Your Rules MSP_DEFAULT_ASSIGNMENT_SET See: Consider Your Sourcing Hierarchy and Assignment Set Hierarchy See How Promising Estimates Availability Consider Your Sourcing Hierarchy and Assignment Set Hierarchy",
+  "chapter_title": "Manage Promising Profiles",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fascp/set-the-promising-horizon.html",
+  "guide_title": "Using Order Promising",
+  "product": "Order Promising",
+  "pillar": "SCM"
+}

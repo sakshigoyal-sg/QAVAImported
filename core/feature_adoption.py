@@ -88,7 +88,7 @@ def _read(path: Path) -> dict:
     except (OSError, ValueError) as exc:
         # The detail (a server path, a JSON position) belongs in the log, not in an API response.
         logger.error("Feature Adoption could not read %s: %s", path.name, exc)
-        raise FeatureAdoptionError(f"Could not read {path.name}. Check the server log.")
+        raise FeatureAdoptionError(f"Could not read {path.name}. Check the server log.") from exc
 
 
 def _release_path(release: str) -> Path:
@@ -113,7 +113,7 @@ def list_releases() -> List[dict]:
     return out
 
 
-def default_release() -> Optional[str]:
+def default_release(releases: Optional[List[dict]] = None) -> Optional[str]:
     """The last Oracle release that's actually shipped and has published content
     here, else the newest published release, else the newest of any.
 
@@ -123,7 +123,8 @@ def default_release() -> Optional[str]:
     quarter just because its catalogue has already been ingested and curated.
     Picking a specific release via ?release= still shows it regardless.
     """
-    releases = list_releases()
+    if releases is None:
+        releases = list_releases()
     published = [r for r in releases if r["status"] == "published"]
     pick = published or releases
     if not pick:
@@ -304,6 +305,10 @@ def _classify(feature: dict, scope: List[str], profile: dict, playbook: dict) ->
     if module not in scope:
         return {"relevance": NOT_RELEVANT, "reason": f"{module} is not part of the current implementation scope.",
                 "state": None, "state_note": None}
+    if (fstate or {}).get("not_relevant"):
+        # The profile says this specific feature does not apply to the project (its own reason is shown).
+        return {"relevance": NOT_RELEVANT, "reason": note or f"{feature['name']} does not apply to this project.",
+                "state": None, "state_note": None}
     if state == "ALREADY_ADOPTED":
         return {"relevance": ALREADY_ADOPTED, "reason": note or f"{area} already covers this capability.",
                 "state": state, "state_note": note}
@@ -349,12 +354,10 @@ def _impact(feature: dict, playbook: dict, facts: dict, dims: List[dict]) -> dic
             levels[key] = _max_level(levels[key], level)
     score = sum(_lvl(v) for v in levels.values())
     highs = sum(1 for v in levels.values() if v == "High")
-    if highs >= 2 or (highs >= 1 and score >= 10) or score >= 15:
-        overall = "High"
-    elif highs >= 1 or score >= 7:
-        overall = "Medium"
-    else:
-        overall = "Low"
+    top = "None"
+    for v in levels.values():
+        top = _max_level(top, v)
+    overall = top if top in ("High", "Medium") else "Low"   # the overall level is the highest level of any part
     return {"levels": levels, "overall": overall, "score": score,
             "counts": {"integrations": n_int, "reports": n_rep, "extensions": n_ext, "personalizations": n_per}}
 
@@ -529,7 +532,14 @@ def _priority(relevance: str, impact: Optional[dict], state: Optional[str], coun
 
 # ── assessment ───────────────────────────────────────────────────────────────
 
+_OVERRIDABLE = ("name", "description", "config_steps", "test_areas")
+
+
 def assess_feature(feature: dict, scope: List[str], profile: dict, playbooks: dict, provisional: bool = False) -> dict:
+    override = (profile.get("feature_overrides") or {}).get(feature["id"])
+    if override:
+        # Project-specific wording and guidance for one feature; the shared release dataset is untouched.
+        feature = {**feature, **{k: v for k, v in override.items() if k in _OVERRIDABLE}}
     key = f"{feature['module']}::{feature['area']}"
     playbook = playbooks["areas"][key]
     facts = (profile.get("areas") or {}).get(key, {})
@@ -556,6 +566,9 @@ def assess_feature(feature: dict, scope: List[str], profile: dict, playbooks: di
         imp = _impact(feature, playbook, facts, playbooks["impact_dimensions"])
         eff = _effort(feature, playbook, imp["counts"], state, playbooks)
         procs = _processes(playbook, facts, value)
+        for p_ in procs:
+            if _lvl(p_["level"]) > _lvl(imp["overall"]) and p_["level"] in ("High", "Medium"):
+                imp["overall"] = p_["level"]
         scope_rows = _test_scope(imp["levels"], procs, imp["counts"], imp["overall"])
         risk = _risk(imp["levels"], procs, imp["counts"], scope_rows)
         out.update({
@@ -617,7 +630,13 @@ def analyze(release: str, scope_modules: List[str], profile: Optional[dict] = No
     if scope_assumed:
         scope = sorted({f["module"] for f in data["features"]})
     profile = profile or {}
-    features = sorted((assess_feature(f, scope, profile, playbooks, provisional) for f in data["features"]), key=_sort_key)
+    candidates = list(data["features"])
+    known = {f["id"] for f in candidates}
+    candidates += [f for f in (profile.get("extra_features") or []) if f["id"] not in known]  # project-only register rows
+    if profile.get("hide_out_of_scope_modules") and not scope_assumed:
+        # The project's view lists only the modules it implements (opt-in, per profile).
+        candidates = [f for f in candidates if f["module"] in scope]
+    features = sorted((assess_feature(f, scope, profile, playbooks, provisional) for f in candidates), key=_sort_key)
     summary = summarize(features, provisional)
     if scope_assumed:
         # A project-level effort total built on a scope we assumed (every module) is not a plan:

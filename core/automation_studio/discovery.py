@@ -22,10 +22,9 @@ match, and leaving clearly-marked "record this step" placeholders otherwise.
 from __future__ import annotations
 
 import io
-import json
 import logging
 import re
-from typing import Dict, List, Optional, Tuple
+from typing import List, Optional, Tuple
 
 from core.automation_studio.locators import text_similarity
 from core.automation_studio.model import SCHEMA, new_node_id
@@ -56,6 +55,13 @@ _DECISION_RE = re.compile(r"\b(if|when|otherwise|else|approv\w*|reject\w*|exceed
 _NEGATIVE_RE = re.compile(r"\b(must not|cannot|can't|should not|error|invalid|reject\w*|blocked|duplicate|exceeds?|missing)\b", re.I)
 _BOUNDARY_RE = re.compile(r"\b(limit|threshold|maximum|minimum|max|min|up to|at least|at most|more than|less than|"
                           r"tolerance|exceeds?|exceeding|above|below|over|under)\b[^.]{0,40}\d", re.I)
+# Whole-heading match only, so "Approve Expense Reports" stays a process.
+_NP = (r"business rules?|rules|requirements?|validations?|integrations?|interfaces?|reports?|reporting|extensions?|"
+       r"customi[sz]ations?|assumptions?|open (?:questions?|issues?|points?)|questions?|dependenc(?:y|ies)|roles?|"
+       r"glossary|scope|out of scope|revision history|document control|references?|sign-?off")
+NON_PROCESS_SECTIONS = re.compile(
+    rf"^\s*(?:key |additional |general |functional |non-functional |system |business )?(?:{_NP})"
+    rf"(?:\s*(?:and|&|/)\s*(?:{_NP}))?\s*:?\s*$", re.I)
 _TXN_RE = re.compile(r"\b(create|submit|approve|enter|post|validate|pay|receive|cancel|update|search|record|hire|book|close)\b", re.I)
 
 
@@ -63,6 +69,11 @@ _TXN_RE = re.compile(r"\b(create|submit|approve|enter|post|validate|pay|receive|
 
 def extract_text(filename: str, data: bytes) -> str:
     name = (filename or "").lower()
+    # VAPT-007: a .docx is a ZIP — refuse a decompression bomb before python-docx
+    # inflates it. UnsafeUploadError is a ValueError, which the /sources route
+    # already turns into a 422 with this message.
+    from core.security_utils import check_zip_bomb
+    check_zip_bomb(data)
     if name.endswith(".docx"):
         try:
             import docx  # python-docx
@@ -83,13 +94,13 @@ def extract_text(filename: str, data: bytes) -> str:
                 for row in t.rows:
                     lines.append(" | ".join(c.text.strip() for c in row.cells))
             return "\n".join(lines)
-        except ImportError:
-            raise ValueError("Word documents need python-docx on the server")
+        except ImportError as _err:
+            raise ValueError("Word documents need python-docx on the server") from _err
     if name.endswith(".pdf"):
         try:
             from pypdf import PdfReader
-        except ImportError:
-            raise ValueError("PDF documents need pypdf on the server")
+        except ImportError as _err:
+            raise ValueError("PDF documents need pypdf on the server") from _err
         r = PdfReader(io.BytesIO(data))
         return "\n".join((p.extract_text() or "") for p in r.pages)
     if name.endswith((".txt", ".md", ".csv", ".feature", ".json")) or not name:
@@ -123,6 +134,7 @@ def extract_processes_rules(sources: List[dict]) -> List[dict]:
     for src in sources:
         lines = (src.get("text") or "").splitlines()
         current: Optional[dict] = None
+        skip = False
 
         def close():
             if current and len(current["steps"]) >= 2:
@@ -137,8 +149,14 @@ def extract_processes_rules(sources: List[dict]) -> List[dict]:
             if m_head and len(line.split()) <= 12 and not line.strip().endswith("."):
                 close()
                 title = m_head.group(1).strip()
-                current = {"name": title, "steps": [], "source_ids": [src["id"]],
-                           "heading_ref": {"source_id": src["id"], "line": ln, "quote": line.strip()[:200]}}
+                # Lists under "Business Rules", "Integrations", "Open questions" and
+                # similar are requirements, not the steps of a process.
+                skip = bool(NON_PROCESS_SECTIONS.search(title))
+                current = None if skip else {
+                    "name": title, "steps": [], "source_ids": [src["id"]],
+                    "heading_ref": {"source_id": src["id"], "line": ln, "quote": line.strip()[:200]}}
+                continue
+            if m_step and skip:
                 continue
             if m_step:
                 if current is None:
@@ -210,12 +228,28 @@ _AI_TOOL = {
 }
 
 
+def fenced_sources(sources: List[dict], cap: int = 60000) -> str:
+    """The documents as ``<source id=.. title=..>`` blocks for a model prompt
+    (VAPT-030). Uploaded text is data: any ``<source`` / ``</source`` inside a
+    document or its title is defused with core.prompt_safety.neutralise (the
+    same step fence() applies), so a document cannot close its own block early
+    or forge another source id. The id/title attributes are kept because the
+    model must cite the source id."""
+    from core.prompt_safety import neutralise
+    out = []
+    for s in sources:
+        title = neutralise(str(s.get("title") or ""), "source").replace('"', "'").replace("\n", " ")[:200]
+        out.append(f"<source id=\"{int(s['id'])}\" title=\"{title}\">\n"
+                   f"{neutralise((s.get('text') or '')[:cap], 'source')}\n</source>")
+    return "\n\n".join(out)
+
+
 def extract_processes_ai(sources: List[dict], llm=None) -> Tuple[List[dict], dict]:
     """Returns (processes, stats). Raises RuntimeError if no provider answered."""
     if llm is None:
         from core.config_platform.tool_llm import chat_turn
         llm = chat_turn
-    doc = "\n\n".join(f"<source id=\"{s['id']}\" title=\"{s['title']}\">\n{s['text'][:60000]}\n</source>" for s in sources)
+    doc = fenced_sources(sources, 60000)
     system = ("You analyse enterprise business documents for test discovery. Report only processes and steps the "
               "documents actually describe. Every step must include a quote copied exactly from the source. Never add "
               "navigation paths, screen names, configuration values or business rules that are not in the text.")

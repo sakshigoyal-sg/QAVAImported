@@ -1,0 +1,34 @@
+{
+  "kb_id": "e862ef5b-2dc1-43d3-968d-068e71feeea0",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:47:54.006496+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:47:54.006496+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Succession Planning",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "fautr",
+    "guide_title": "Using Talent Review and Succession Management",
+    "chapter_title": "Overview of Talent Profiles",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/fautr/overview-of-talent-profiles.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fautr",
+    "hcm",
+    "oracle_docs",
+    "succession planning"
+  ],
+  "content": "Oracle HCM \u2014 Succession Planning: Using Talent Review and Succession Management. Chapter: Overview of Talent Profiles. Sections: . Managers and HR specialists can maintain information within person profiles about the skills, qualifications, accomplishments, and career preferences of their workers. They can also maintain information in model profiles about the targeted skills and qualifications of the jobs and positions within the company. Workers can manage their own careers by keeping their talent profiles current so that their skills, qualifications, accomplishments, and career preferences reflect their current performance and future career goals. You manage a worker's talent profile on the worker's\nperson spotlight. Depending on your role, to open a worker's person\nspotlight: Select Directory > Directory , search for the worker, and click the worker's name\nin the search results Select My Team > My Team and click the worker's name on the My Team page Select My Team > Team Talent and click the worker's name on the Team Talent page Select My Team > Team Compensation and click the worker's name on the Team Compensation\npage Open the person smart navigation\nwindow from application pages This table lists the talent profile-related pages\nin person spotlight and their key features available to managers,\nHR specialists, and workers. Workers can open each page from the Me work area in the Navigator. Pages Features for Managers and HR Specialists Features for Workers Skills and Qualifications Use the competency gaps chart to\ncompare the competencies of a worker to that of a job from the worker's\ninterest list, to identify if the worker is a suitable candidate for\nthe job or needs further training. Review areas of expertise and other\nqualifications for workers. Use the competency gaps chart to\ncompare their competencies to that of a job from their interest list,\nto identify whether they are suitable for a job or to identify training\nneeds. Identify areas of expertise, such\nas a specific software package. Maintain competencies, degrees, and\nother accomplishments. Career Planning Add jobs or positions to the interest\nlists of their workers. Review career preference information\nfor workers, such as job or job family of their next career move. Review and edit talent ratings such\nas performance and potential of workers, and the risk and impact of\nlosing them. Add jobs or positions to their interest\nlists. View the suggestions list and determine\nwhether to add any of the suggested jobs or positions to their interest\nlist. Identify career preferences such\nas the job or job family of their next career move. Managing talent-profile information in job and position\nprofiles includes both creating the job and position profiles based\non profile types, and editing the profiles when business requirements\nchange. Job and position profiles identify the required skills, degrees,\nqualifications, and work requirements for each job and position within\nyour enterprise. Note: You must upgrade to enhanced talent profiles prior\nto HCM Cloud release 20B. In the enhanced talent profile feature, the display\nof ",
+  "chapter_title": "Overview of Talent Profiles",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/fautr/overview-of-talent-profiles.html",
+  "guide_title": "Using Talent Review and Succession Management",
+  "product": "Succession Planning",
+  "pillar": "HCM"
+}

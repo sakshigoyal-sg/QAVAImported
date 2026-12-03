@@ -71,7 +71,8 @@ regression, not a flaky baseline.
 
 - System `python3`/`python` are not the right interpreters for this repo —
   `python` resolves via `pyenv` to 3.13 (no dependencies installed);
-  `.venv/bin/python3` (3.9.6, matching CLAUDE.md's "Target: Python 3.9+") is
-  the correct one and is what actually has `pytest`/`openpyxl`/etc. installed.
+  `.venv/bin/python3` is the correct one (3.9.6 when this baseline was taken; the
+  runtime is Python 3.12, minimum 3.10, since 2026-11-13 — see
+  `security-assessment/python-upgrade-report.md`) and is what actually has `pytest`/`openpyxl`/etc. installed.
   `dev/verify.py` (E2) must invoke `.venv/bin/python3` explicitly, not assume
   `python3` on `PATH` resolves correctly.

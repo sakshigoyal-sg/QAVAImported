@@ -1,4 +1,5 @@
 """Installation/readiness check for the bundled managed-browser runtime."""
+
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from typing import Dict
@@ -14,7 +15,7 @@ def check_browser_runtime() -> Dict[str, object]:
             page = browser.new_page()
             markup = (
                 '<label>Supplier<input aria-label="Supplier"></label>'
-                '<button>Submit</button><output></output>'
+                "<button>Submit</button><output></output>"
                 '<script>document.querySelector("button").onclick=()=>'
                 'document.querySelector("output").textContent="Saved"</script>'
             )

@@ -1,0 +1,36 @@
+{
+  "kb_id": "b9aacd57-489d-4866-ab37-b3e501c1d3a1",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:32:33.899986+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:32:33.899986+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Expenses",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "fawde",
+    "guide_title": "Using Expenses",
+    "chapter_title": "Example of Itemizing a Hotel Bill",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fawde/example-of-itemizing-a-hotel-bill.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "expenses",
+    "fawde",
+    "financials",
+    "itemizing a hotel bill",
+    "oracle_docs",
+    "prerequisites"
+  ],
+  "content": "Oracle Financials \u2014 Expenses: Using Expenses. Chapter: Example of Itemizing a Hotel Bill. Sections: Prerequisites, Itemizing a Hotel Bill. This example demonstrates how an employee\ncreates and itemizes business and personal expenses after returning\nfrom a business trip. One expense is shared between two cost centers. Enterprises typically implement one of the following\npractices: Corporate cards are implemented and\nthe corporate card charge feed is imported into the application. Based\non setup, card charges come in as a single line. In this case, employees\nmust itemize expenses manually. Corporate cards are implemented and\nthe corporate card charge feed is imported into the application. Based\non setup, card charges come in as individual items. In this case,\nan indicator of the itemizations appears in the Expense Items infotile\nand employees don't have to itemize expenses manually. Corporate cards aren't implemented.\nConsequently, employees must create cash expense types and itemize\nexpenses manually. The following table lists key questions to ask and\nanswer for this scenario. Decisions to Consider In this Example Do you want to classify expenses as business or personal? Both business and personal expenses are available\nto itemize. Should expenses be shared between or assigned to different\ncost centers, projects, or tasks? Yes. Prerequisites During implementation, enterprises decide whether\nexpense itemization should be set up as: Enabled Required Disabled Itemizing a Hotel Bill Using receipts from your one-day\nstrategy conference trip, create and itemize business and personal\nexpenses. From the Expense Items infotile, click Create to open the initial view of the Create\nExpense Item page. Note: You can also itemize by clicking Create Expense Item from within a new or\nexisting expense report available in the Expense Reports infotile. In the Create Expense Item dialog box, complete the fields as shown in the following table.\nUse the default values except where indicated. Field Value Date Any Expense Template Travel Expense Type Hotel Expense Class Business Amount 275.00 Merchant Name Hilton Hotel Description One night's stay during the Strategy Conference Taxpayer ID 95-07438241 Click Itemize to open the Itemizations tab on the Create Expense Item page. In the Create Expense Item dialog box, complete the fields as shown in the following table. Field Value Date Any Expense Template Any Expense Type Room Charge Amount 100 Company 01 Department 520 Click Create to create an itemization line. On the Create Expense Items page, complete the fields\nas shown in the following table. Field Value Date Any Expense Template Any Expense Type Room Charge Amount 95 Company 02 Department 680 Click Create . In the Create Expense\nItem dialog box, complete the fields as shown in the following\ntable. Field Value Expense Type Meals Amount 70 Click Add Line . In the Create Expense Item dialog box, complete the fields as shown in the following table. Note: As you itemize each expense, the remaining itemization\nbalance in the itemization summary section decreases as you itemize\neach additional expense. Field V",
+  "chapter_title": "Example of Itemizing a Hotel Bill",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fawde/example-of-itemizing-a-hotel-bill.html",
+  "guide_title": "Using Expenses",
+  "product": "Expenses",
+  "pillar": "Financials"
+}

@@ -1,0 +1,34 @@
+{
+ "_meta": {
+  "generated_by": "scripts/plan_kb_dedup.py",
+  "generated_on": "2026-12-01",
+  "scope": "temp copy only; BM25 lexical retrieval over the `content` field, 150 seeded chapter-title queries (chapters that have duplicates). This measures duplicate slots and context size, not the production embedding retrieval; the embedding comparison needs a separate isolated Chroma copy.",
+  "sme_review": "pending"
+ },
+ "corpus": {
+  "chapter_entries_before": 5712,
+  "chapter_entries_after": 1245,
+  "bytes_before": 18712825,
+  "bytes_after": 4419372,
+  "bytes_saved": 14293453
+ },
+ "retrieval_before": {
+  "queries": 150,
+  "avg_distinct_urls_in_top5": 1.11,
+  "avg_duplicate_slots_in_top5": 3.89,
+  "hit_at_1": 0.82,
+  "hit_at_5": 0.827,
+  "avg_context_chars_top5": 9136,
+  "avg_context_tokens_est_top5": 2284
+ },
+ "retrieval_after": {
+  "queries": 150,
+  "avg_distinct_urls_in_top5": 4.88,
+  "avg_duplicate_slots_in_top5": 0.12,
+  "hit_at_1": 0.82,
+  "hit_at_5": 0.98,
+  "avg_context_chars_top5": 10633,
+  "avg_context_tokens_est_top5": 2658
+ },
+ "reversible": true
+}

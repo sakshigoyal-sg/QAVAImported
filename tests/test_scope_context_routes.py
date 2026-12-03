@@ -113,7 +113,10 @@ async def test_audit_route_excludes_cross_org_rows_for_non_privileged_org_admin(
 # ── Mesh dispatch ────────────────────────────────────────────────────────────
 
 @pytest.mark.anyio
-async def test_mesh_dispatch_rejects_cross_tenant_project_for_demo_account():
+async def test_mesh_dispatch_rejects_demo_account_entirely():
+    """VAPT-004 (2026-11-13): /api/agents/mesh/dispatch is require_privileged()
+    (platform-admin only). Demo accounts (project_admin by role) no longer
+    pass that gate at all, cross-tenant project or not."""
     owner = await _make_user(role="project_admin")  # not the demo account — owns the project
     demo = await _make_user(role="project_admin", email="demo1@infobeans.com")
     project = await create_project(owner["id"], f"P-{_suffix()}", "Client Co", [])
@@ -126,15 +129,13 @@ async def test_mesh_dispatch_rejects_cross_tenant_project_for_demo_account():
                   "payload": {"project_id": str(project["id"])}},
             headers={"Authorization": f"Bearer {token}"},
         )
-    # demo1 is privileged for is_privileged_user() (route gate passes), but
-    # NOT the project owner and not org_admin/super_admin, so
-    # get_project_for_user denies — the new generalized check must 404, not
-    # silently dispatch on an unverified cross-tenant project_id.
-    assert resp.status_code == 404
+    assert resp.status_code == 403
 
 
 @pytest.mark.anyio
-async def test_mesh_dispatch_allows_own_project_for_demo_account():
+async def test_mesh_dispatch_rejects_demo_account_even_for_its_own_project():
+    """Same rule for a demo account's own project — require_privileged() is
+    checked before the project is even looked at."""
     demo = await _make_user(role="project_admin", email="demo2@infobeans.com")
     project = await create_project(demo["id"], f"P-{_suffix()}", "Client Co", [])
     token = _token(demo)
@@ -146,7 +147,7 @@ async def test_mesh_dispatch_allows_own_project_for_demo_account():
                   "payload": {"project_id": str(project["id"])}},
             headers={"Authorization": f"Bearer {token}"},
         )
-    assert resp.status_code == 200
+    assert resp.status_code == 403
 
 
 # ── Workflow run ─────────────────────────────────────────────────────────────

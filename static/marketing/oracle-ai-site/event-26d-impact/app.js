@@ -82,10 +82,10 @@
   var QAVA_URL = "https://infobeans.ai/qava-for-oracle/";
 
   // Reductions published on the marketing site (pages.py hub stats): 70% faster
-  // release impact review, 70% less testing effort. The closing-step figure is an
+  // release validation, 80% less testing effort. The closing-step figure is an
   // illustrative estimate built from these and the effort assumptions below.
   var QAVA_REVIEW_REDUCTION = 0.7;
-  var QAVA_TEST_REDUCTION = 0.7;
+  var QAVA_TEST_REDUCTION = 0.8;
   var EST_HOURS = { triage: 0.5, assess: 4, validate: 3, adopt: 2 };  // per change, illustrative
 
   var state = {
@@ -675,7 +675,7 @@
     var submitting = state.submitState === "submitting";
     return (
       '<h1 class="evt-h1" id="evt-heading" tabindex="-1">Almost there</h1>' +
-      '<p class="evt-sub">Your personalised 26D impact view opens on the next screen. InfoBeans may follow up using this address.</p>' +
+      '<p class="evt-sub">Your personalised 26D impact view opens on the next screen.</p>' +
       '<form id="evt-lead-form" novalidate' + (submitting ? ' aria-busy="true"' : "") + ">" +
       '<div class="evt-form-field" id="evt-field-work_email">' +
       '<label for="evt-work_email">Work email</label>' +
@@ -683,7 +683,7 @@
       'autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" maxlength="255" aria-describedby="evt-err-work_email" aria-invalid="false">' +
       '<div class="evt-field-error" id="evt-err-work_email"></div></div>' +
       '<div class="evt-consent-block" id="evt-field-consent"><div class="evt-consent-row"><input type="checkbox" id="evt-consent" aria-describedby="evt-err-consent"' + (state.consent ? " checked" : "") + " />" +
-      '<label for="evt-consent">I agree to receive this summary and relevant follow-up from InfoBeans about Oracle Fusion. ' +
+      '<label for="evt-consent">I agree that InfoBeans may contact me at this email address about Oracle Fusion and QAVA. ' +
       'See our <a href="privacy.html" target="_blank" rel="noopener">privacy notice<span class="evt-sr-only"> (opens in a new tab)</span></a>.</label></div>' +
       '<div class="evt-field-error" id="evt-err-consent"></div></div>' +
       '<div class="evt-submit-error" id="evt-submit-error" role="alert"></div>' +
@@ -724,7 +724,7 @@
     var email = state.lead.work_email.trim();
     var errs = {};
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) errs.work_email = "Enter a valid work email address, for example name@company.com.";
-    if (!state.consent) errs.consent = "Tick the box so we can follow up. We only use your email for that.";
+    if (!state.consent) errs.consent = "Tick the box to continue.";
     state.fieldErrors = errs;
     setFieldError("work_email", errs.work_email || "");
     setFieldError("consent", errs.consent || "");
@@ -807,6 +807,11 @@
     var ready = state.dataStatus === "loading" ? state.dataPromise : Promise.resolve();
     ready.then(function () { return postLead(buildLeadPayload(), 20000); }).then(function () {
       state.submitState = "success";
+      // VAPT-038: the lead is saved, so the contact details are dropped from
+      // memory as well as from sessionStorage; Back on a kiosk shows an empty form.
+      state.lead = { work_email: "" };
+      state.consent = false;
+      state.fieldErrors = {};
       persist();
       go(5);
     }).catch(function (err) {
@@ -1037,7 +1042,7 @@
         EST_HOURS.triage * 60 + " minutes to triage each change, " + EST_HOURS.assess + " hours to assess and " + EST_HOURS.validate +
         " hours to plan validation for each high or medium priority change, and " + EST_HOURS.adopt +
         " hours per change needing setup, reduced by the " + Math.round(QAVA_REVIEW_REDUCTION * 100) +
-        "% faster impact review and " + Math.round(QAVA_TEST_REDUCTION * 100) +
+        "% faster release validation and " + Math.round(QAVA_TEST_REDUCTION * 100) +
         "% less testing effort InfoBeans reports from client work. Actual savings depend on your scope and team.</p>";
     } else {
       html += '<div class="evt-gap-note">There are no verified 26D changes to show for your current selections. ' +
@@ -1514,10 +1519,62 @@
     go(1);
   }
 
+  // ── Idle reset (VAPT-038) ─────────────────────────────────────────────────
+  // On a shared booth device a visitor can walk away mid-journey with their work
+  // email typed but not yet submitted; it sits in sessionStorage for the next
+  // person. After IDLE_MS without any interaction the journey is cleared
+  // (selection, email, consent, saved state) and the welcome step is shown.
+  // The clock is a timestamp, not only a timer, so a tablet that slept is
+  // cleared as soon as it wakes.
+  var IDLE_MS = 3 * 60 * 1000;
+  var idle = { last: Date.now(), timer: 0 };
+  function hasVisitorState() {
+    return state.step > 0 || !!state.lead.work_email || state.consent || state.industries.size > 0 || state.pillars.size > 0;
+  }
+  function idleReset() {
+    state.industries = new Set();
+    state.pillars = new Set();
+    state.modulesByPillar = {};
+    state.lead = { work_email: "" };
+    state.consent = false;
+    state.fieldErrors = {};
+    state.submitState = "idle";
+    state.submitError = "";
+    state.resultsFilter = null;
+    state.detailChangeId = null;
+    state.shown = {};
+    state.modbarAll = false;
+    state.sharedNote = "";
+    memo.sig = null;
+    clearStore();
+    go(0);
+    clearStore();   // go() persists the (now empty) snapshot; leave nothing behind
+  }
+  // Returns true when it cleared the journey. `now` is injectable for tests.
+  function idleCheck(now) {
+    var t = typeof now === "number" ? now : Date.now();
+    if (t - idle.last < IDLE_MS) return false;
+    idle.last = t;
+    if (!hasVisitorState()) { clearStore(); return false; }
+    idleReset();
+    return true;
+  }
+  function idleArm() {
+    if (idle.timer) window.clearTimeout(idle.timer);
+    idle.timer = window.setTimeout(function () { idleCheck(); idleArm(); }, IDLE_MS + 1000);
+  }
+  function idleTouch() { idle.last = Date.now(); idleArm(); }
+  ["click", "input", "keydown", "touchstart", "scroll"].forEach(function (ev) {
+    document.addEventListener(ev, idleTouch, { passive: true, capture: true });
+  });
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) { idleCheck(); idleArm(); } });
+  idleArm();
+
   // Test hook, inert in production: a test harness sets window.__EVT_TEST__ = {} before this file
   // runs so it can reach the pure helpers without a browser (tests/js/booth_harness.js).
   if (window.__EVT_TEST__) {
     window.__EVT_TEST__.api = {
+      idleCheck: idleCheck, idleTouch: idleTouch, IDLE_MS: IDLE_MS, idleLast: function () { return idle.last; },
       state: state, prioritize: prioritize, needsAction: needsAction, safeUrl: safeUrl, esc: esc,
       selectionToHash: selectionToHash, parseSelectionHash: parseSelectionHash, applySelection: applySelection,
       formatApiError: formatApiError, relevanceFor: relevanceFor, modulesWithRows: modulesWithRows,

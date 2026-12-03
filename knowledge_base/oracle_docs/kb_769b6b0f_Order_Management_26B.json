@@ -1,0 +1,34 @@
+{
+  "kb_id": "769b6b0f-8b6c-4890-875e-1f61e87313b4",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:50:25.117909+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:50:25.117909+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Order Management",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "faiom",
+    "guide_title": "Implementing Order Management",
+    "chapter_title": "Use Order Management to Fulfill Different Types of Sales Orders",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faiom/use-order-management-to-fulfill-different-types-of-sales-orders.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faiom",
+    "oracle_docs",
+    "order management",
+    "scm"
+  ],
+  "content": "Oracle SCM \u2014 Order Management: Implementing Order Management. Chapter: Use Order Management to Fulfill Different Types of Sales Orders. Sections: . Use Order Management to fulfill a range of\norder types. Order a physical item that you\nship, such as desktop computer. Order a nonphysical item that you\ndon't ship, such as a subscription or warranty. Change an existing order, such\nas adding an item to an order or changing the quantity. Transfer an item between different\nparts of the same organization. You create a transfer order in Supply\nChain Orchestration and import into Order Management. Return an item. Order Management can work with your fulfillment system\nin different fulfillment flows: Note Flow Value Back-to-back Global Order Promising reserves supply against each\nsales order until you ship it. Drop\nshipment Your supplier ships the sales order directly to your\ncustomer, bypassing your factory, warehouse, and distribution system.\nThe shipper for a drop shipment that happens outside of your organization\nis usually a 3rd party supplier. The shipper for a drop shipment that\nhappens inside of your organization is another business unit. Transfer order Transfer an item between two different parts of the same organization. For example, transfer the AS54888 desktop computer from the Vision Incorporated factory to the Vision Incorporated warehouse. Global Order Promising can promise a transfer order and prioritize supply across sales orders.",
+  "chapter_title": "Use Order Management to Fulfill Different Types of Sales Orders",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faiom/use-order-management-to-fulfill-different-types-of-sales-orders.html",
+  "guide_title": "Implementing Order Management",
+  "product": "Order Management",
+  "pillar": "SCM"
+}

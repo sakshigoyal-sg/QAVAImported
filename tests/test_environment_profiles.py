@@ -1,6 +1,6 @@
 """
 Wave 2 / Packet 2.2 (ADR-043/060) — environment_profiles CRUD (core/database.py)
-and the /api/copilot/projects/{id}/environments route family (app.py).
+and the /api/copilot/projects/{id}/environments route family (core/api_routes/environment_profiles.py).
 
 Runs against an isolated temporary SQLite DB (monkeypatch core.database.DB_PATH)
 — same isolation pattern as tests/test_webhook_security.py. Never touches

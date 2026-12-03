@@ -1,0 +1,34 @@
+{
+  "kb_id": "47351a9e-1fae-464b-88ba-ec58b83b10cc",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:56:08.899167+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:56:08.899167+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Replenishment Planning",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "faurp",
+    "guide_title": "Using Replenishment Planning",
+    "chapter_title": "Create a Data Access Set and Define Its Conditions",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faurp/create-a-data-access-set-and-define-its-conditions.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faurp",
+    "oracle_docs",
+    "replenishment planning",
+    "scm"
+  ],
+  "content": "Oracle SCM \u2014 Replenishment Planning: Using Replenishment Planning. Chapter: Create a Data Access Set and Define Its Conditions. Sections: . You create data access sets to determine who can do what for specific data. You use the Administer Planning Security task to create a data access set and define its conditions. Steps to create a new data access set: In the Plan Inputs work area, select the Administer Planning Security task. On the Administer Planning Security page, click the Add Row icon in the Search Results region. In the Data Access Set , enter a unique name. In Description , enter the description for the data access set. Click the Job Role icon. Select the required job roles per your design in the Select Job Roles dialog box and then click OK . In the data access set region, click Actions and then select Add Row. Select an entity from the Entity drop-down list. Select a level from the Level drop-down list. By default, the Enable Write check box is selected. Deselect the check box to provide only read access to the data. Search or create conditions using the Condition Name drop-down list. Save the data access set to apply data security using the defined conditions.",
+  "chapter_title": "Create a Data Access Set and Define Its Conditions",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faurp/create-a-data-access-set-and-define-its-conditions.html",
+  "guide_title": "Using Replenishment Planning",
+  "product": "Replenishment Planning",
+  "pillar": "SCM"
+}

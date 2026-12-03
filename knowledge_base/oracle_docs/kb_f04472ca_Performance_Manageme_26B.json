@@ -1,0 +1,34 @@
+{
+  "kb_id": "f04472ca-01f2-4ab7-9699-6405ba166291",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:45:44.904582+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:45:44.904582+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Performance Management",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faupm",
+    "guide_title": "Using Performance Management",
+    "chapter_title": "Submit Manager All-in-One Evaluations and Calculate Ratings",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faupm/submit-manager-all-in-one-evaluations.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faupm",
+    "hcm",
+    "oracle_docs",
+    "performance management"
+  ],
+  "content": "Oracle HCM \u2014 Performance Management: Using Performance Management. Chapter: Submit Manager All-in-One Evaluations and Calculate Ratings. Sections: . As a manager if you don't complete all your evaluations at the same time, you can individually select the performance documents you want to submit. If you don't select any row, then all performance documents are submitted for evaluation. If submission isn't completed for performance documents because they have warnings or errors that need reviewing, then you can review these on the All-in-One Evaluations page. For performance documents with warnings, you can choose to edit the evaluations again or ignore the warning and complete the submission. For performance documents with errors, you must fix these, and then submit the manager evaluations again. If concurrent evaluations are configured where the employee self-evaluation needs to be completed first, you can provide your evaluation but can only submit it when the employee self-evaluation is complete. You can use Calculate Ratings to recalculate the calculated ratings displayed in the performance document. Additionally, you can select Bypass Employee Self-Evaluation if the employee self-evaluation task is ready or in-progress. You can use Return Self-Evaluation to Employee if the self-evaluation task is complete. If a guided journey is configured, then managers can use that to complete tasks on the page. The Configure the Maximum Number of Documents Allowed to Process in Real Time for All-in-One Evaluations (ORA_HRA_MAX_DOCUMENT_SUBMIT_REAL_TIME) profile option determines the maximum number of performance documents each manager is allowed to submit or calculate ratings for a real-time process. Setting the profile option to a lower number improves the time for processing. If the number of performance documents is above the number allowed for real-time processing, the system defers processing the manager evaluations and calculated ratings to when the scheduled All-in-One Evaluations for Performance Documents process runs. Schedule the All-in-One Evaluations for Performance Documents process to run daily or more frequently to allow managers to see the results of submitted manager evaluations or rating calculations.",
+  "chapter_title": "Submit Manager All-in-One Evaluations and Calculate Ratings",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faupm/submit-manager-all-in-one-evaluations.html",
+  "guide_title": "Using Performance Management",
+  "product": "Performance Management",
+  "pillar": "HCM"
+}

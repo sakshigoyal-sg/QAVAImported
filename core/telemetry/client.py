@@ -19,7 +19,6 @@ Usage:
     # Fire-and-forget event:
     t.record_error("impact_analysis", "Timeout after 120s", user_id=3)
 """
-import json
 import logging
 import sqlite3
 import time
@@ -264,7 +263,6 @@ class Telemetry:
 
         # Platform error rate excludes API-config failures (bad keys, rate limits)
         platform_failed = total_failed - config_errors
-        total_attempted = total_jobs + total_failed
         platform_attempted = total_jobs + platform_failed
         error_rate = round(platform_failed / platform_attempted, 3) if platform_attempted > 0 else \
                      (round(tel_error_count / total_events, 3) if total_events > 0 else 0.0)

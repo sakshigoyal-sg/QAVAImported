@@ -1,0 +1,34 @@
+{
+  "kb_id": "813aec71-9dd6-41fc-8daf-1dc883355f42",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:53:33.501190+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:53:33.501190+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Quality Management",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "fauqm",
+    "guide_title": "Using Quality Management",
+    "chapter_title": "Inspection Plans",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fauqm/inspection-plans.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fauqm",
+    "oracle_docs",
+    "quality management",
+    "scm"
+  ],
+  "content": "Oracle SCM \u2014 Quality Management: Using Quality Management. Chapter: Inspection Plans. Sections: . An inspection plan contains inspection\nelements that represent the specific data that you want to collect\nand report on. It also contains information about when and how often\nyou collect that data. The following table lists the five types of inspection plans and their use: Plan Type Used to Collect Data and Report On Receiving Items received at the warehouse Resource Equipment or machinery in Shop Floor Inventory Items in your inventory Work in Process Work order execution Asset Assets, asset groups; items, and item categories While creating an inspection plan, you must specify\nthe plan details, specifications, and criteria. You can specify target values and limits for inspection plan characteristics. If the actual results entered aren't within the limits, a quality issue is created based on the action rule that you\u2019ve defined.",
+  "chapter_title": "Inspection Plans",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fauqm/inspection-plans.html",
+  "guide_title": "Using Quality Management",
+  "product": "Quality Management",
+  "pillar": "SCM"
+}

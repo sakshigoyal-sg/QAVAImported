@@ -14,6 +14,7 @@ from pathlib import Path
 from core.excel_safety import harden_workbook
 from core.export_helpers import (
     apply_print_setup, as_list, as_text, clean_cell, dict_items, est_row_height,
+    strip_internal_fields,
 )
 
 logger = logging.getLogger(__name__)
@@ -234,7 +235,7 @@ def build_video_excel(test_case: dict, params: dict, job_id: str, output_dir: st
     path = str(Path(output_dir) / filename)
     harden_workbook(wb)
     wb.save(path)
-    logger.info(f"Video Excel saved: {path}")
+    logger.info("Video Excel saved: %s", path)
     return path
 
 
@@ -251,8 +252,8 @@ def build_video_json(test_case: dict, params: dict, output_dir: str, elapsed: fl
             "source_file": params.get("filename", ""),
             "analysis_warnings": as_list(test_case.get("analysis_warnings")),
         },
-        "test_case": {k: v for k, v in test_case.items() if k != "raw_steps"},
-        "raw_vision_steps": test_case.get("raw_steps", []),
+        "test_case": strip_internal_fields({k: v for k, v in test_case.items() if k != "raw_steps"}),
+        "raw_vision_steps": strip_internal_fields(test_case.get("raw_steps", [])),
     }
     Path(output_dir).mkdir(parents=True, exist_ok=True)
     # The random suffix keeps two jobs finishing in the same second from overwriting each
@@ -261,5 +262,5 @@ def build_video_json(test_case: dict, params: dict, output_dir: str, elapsed: fl
     path = str(Path(output_dir) / filename)
     with open(path, "w", encoding="utf-8") as f:
         json.dump(output, f, indent=2, ensure_ascii=False, default=str)
-    logger.info(f"Video JSON saved: {path}")
+    logger.info("Video JSON saved: %s", path)
     return path

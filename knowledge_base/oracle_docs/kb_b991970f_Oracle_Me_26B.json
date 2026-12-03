@@ -1,0 +1,34 @@
+{
+  "kb_id": "b991970f-6dbe-485e-998c-8af15349c1ee",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:43:19.005330+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:43:19.005330+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Oracle Me",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "fauat",
+    "guide_title": "Administering and Using Oracle Me Applications",
+    "chapter_title": "Send Recognition to a Person",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/fauat/send-recognition-to-a-person.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fauat",
+    "hcm",
+    "oracle me",
+    "oracle_docs"
+  ],
+  "content": "Oracle HCM \u2014 Oracle Me: Administering and Using Oracle Me Applications. Chapter: Send Recognition to a Person. Sections: . You can use the Oracle Celebrate work area to appreciate someone you worked with. You can also view and respond to the recognitions happening in your organization. You can edit or remove your own recognitions and comments. Here\u2019s how you recognize others: Navigator > Me > Show More > Celebrate . You can find the page under the Celebrate section. Click the Recognize button and follow the prompts. You can also click the image under the Quick recognize section to recognize by using a prefilled template. You can use AI Assist to help you in writing the message for a recognition. The AI tool considers the name of the person that you are recognizing, the core values you have selected, and the draft message you have entered to provide a revised version of the headline and congratulatory message.",
+  "chapter_title": "Send Recognition to a Person",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/fauat/send-recognition-to-a-person.html",
+  "guide_title": "Administering and Using Oracle Me Applications",
+  "product": "Oracle Me",
+  "pillar": "HCM"
+}

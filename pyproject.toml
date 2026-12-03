@@ -1,0 +1,35 @@
+# Tooling configuration (CR-38). The application itself is not packaged; this file only configures
+# ruff, pytest, coverage and mypy so local runs, pre-commit and CI agree.
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+extend-exclude = ["vendor", "static", "data", "knowledge_base", "outputs", "uploads", "chroma_db", "node_modules", "security-assessment", "work", "prototypes"]
+
+[tool.ruff.lint]
+# Rules the code already satisfies; CI fails if a new violation appears.
+select = ["F821", "F811", "F401", "E722", "B904", "B006", "ASYNC230"]
+
+[tool.ruff.lint.per-file-ignores]
+"__init__.py" = ["F401"]                          # re-exports
+"generators/fdd_pdf_export.py" = ["F401"]         # availability probe imports
+"run_agent.py" = ["ASYNC230"]                     # CLI script, blocking file read is fine
+"tests/*" = ["F401", "F811", "B006", "B904", "ASYNC230"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.coverage.run]
+source = ["core", "agent", "generators", "validation", "orchestration", "plugins"]
+omit = ["*/tests/*", "*/__pycache__/*"]
+
+[tool.coverage.report]
+skip_empty = true
+show_missing = false
+
+[tool.mypy]
+# Non-strict, advisory: start with core/ and tighten gradually.
+python_version = "3.10"
+ignore_missing_imports = true
+check_untyped_defs = false
+files = ["core"]

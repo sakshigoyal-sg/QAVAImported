@@ -16,7 +16,7 @@ Future: swap _evaluate_rules() for an LLM judge (P2+).
 from __future__ import annotations
 
 import logging
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
     from .agent import OracleAgent

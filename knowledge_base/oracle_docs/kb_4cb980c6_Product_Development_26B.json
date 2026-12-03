@@ -1,0 +1,37 @@
+{
+  "kb_id": "4cb980c6-880e-4dc7-8cc2-7fd9ac1cbc93",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:54:45.825200+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:54:45.825200+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Product Development",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "faupd",
+    "guide_title": "Using Product Development",
+    "chapter_title": "Search Region",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faupd/search-region.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "autocomplete and suggestions",
+    "chapter",
+    "faupd",
+    "keyword search",
+    "oracle_docs",
+    "product development",
+    "scm",
+    "suggested filters"
+  ],
+  "content": "Oracle SCM \u2014 Product Development: Using Product Development. Chapter: Search Region. Sections: Autocomplete and Suggestions, Suggested Filters, Keyword Search, Search Using Special Characters, Search Using Operators. You can enter all search queries in the Search text box. This text box combines user entered search data as a query. When you start typing in the Search text box, the search provides suggestions based on the data entered. Clicking on a suggestion performs the search. Autocomplete and Suggestions Autocomplete provides type-ahead suggestions similar to autosuggest. Autocomplete reduces the number of clicks. The suggestions are presented as you type within the Search text box. By default, a set of attributes for each object is configured for autocomplete and keyword search. For example, in item search, the item number and item description attributes are configured for autocomplete and keyword search to support cases where you search for an item number or search for an item using terms within the item description. Note: Autocomplete and suggestions are enabled by default for Item Number and Item Description attributes. Autocomplete can provide suggestions for up to the first 20 characters you've typed. If the autocomplete or autosuggest search option provides a suggested match that might not actually be what you're searching for and it\u2019s difficult to select a different value, you can disable the autocomplete or autosuggest search option by setting the Disable Redwood Search AutoComplete (ORA_EGP_RW_SEARCH_DISABLE_AUTOCOMPLETE) profile option to Yes . To enable this option, set it to No . Suggested Filters You can refine the search by selecting filters and values based on the data in the search results. The first five to seven suggested filters are displayed beneath the Search text box. The other suggested filters are available by clicking on the Filters action. These are displayed based on the display order in the view. Suggested filters can be enabled only for date and text attributes. Note: You can\u2019t enable suggested filters for long text attributes. To apply a suggested filter, click it to edit the suggested filter. Click the suggested filter the second time to display a set of values for the filter that you can select. Search and select a value and click anywhere on the page. The suggested filter is applied on the search results and the table refreshes to display the result based on the applied filter. Note: The counts show how often a specific value occurs. The values are provided through aggregation of the data in the database for the attribute. The suggested filter might allow you to select another value, or sometimes you can select one or more values. For example, to search for items for manufacturers Aero Tech and Tech Space , you can select both and the search results are filtered based on your selection. The following table provides the various suggested filters. Filter Type Filter Name Description Filters for Dates/Time Rolling Period This filter allows the user to select one or more periods when the view is configured. The periods include: Previous hour Previous 2 hours Previous 24 hours Previous 48 hours Previous week Previous 2 weeks P",
+  "chapter_title": "Search Region",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faupd/search-region.html",
+  "guide_title": "Using Product Development",
+  "product": "Product Development",
+  "pillar": "SCM"
+}

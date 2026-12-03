@@ -161,3 +161,50 @@ def search_test_cases(query_text: str, module: str = "", limit: int = 10,
             scored.append((score, dict(r)))
     scored.sort(key=lambda x: -x[0])
     return [r for _, r in scored[:limit]]
+
+
+def scope_clause_for_projects(project_ids: Optional[object]) -> Tuple[str, list]:
+    """STRICT predicate for a caller who may see SEVERAL projects (VAPT-006).
+
+    ``project_ids`` follows ``core.scope_context.visible_project_ids``: ``None``
+    = unrestricted (privileged caller) — still never quarantined rows; a list
+    (possibly empty) = only ``global``/``infobeans`` rows plus rows owned by one
+    of those projects. Same rule as ``KnowledgeBase._entry_visible_to``."""
+    base = " AND kb_provenance_status <> 'quarantined'"
+    if project_ids is None:
+        return base, []
+    pids = sorted({str(p).strip() for p in project_ids if str(p).strip()})
+    if not pids:
+        return base + " AND kb_scope_level IN ('global','infobeans')", []
+    marks = ",".join("?" * len(pids))
+    return base + f" AND (kb_scope_level IN ('global','infobeans') OR kb_project_id IN ({marks}))", pids
+
+
+def find_tests_by_feature_tags(module: str, feature_ids: list, limit: int = 20,
+                               project_ids: Optional[object] = ()) -> List[dict]:
+    """Scope-aware sibling of ``core.database.find_tests_by_feature_tags_sync``
+    (VAPT-006): same tag match, eligibility filter and design-reference
+    exclusion, plus :func:`scope_clause_for_projects` in the SQL ``WHERE``.
+    The default ``project_ids=()`` fails closed to shared (global/infobeans)
+    rows only; pass ``None`` explicitly for a privileged caller."""
+    feature_ids = [f for f in (feature_ids or []) if f]
+    if not feature_ids:
+        return []
+    elig, elig_params = eligibility_sql_filter()
+    scope, scope_params = scope_clause_for_projects(project_ids)
+    conn = _db._kb_sync_conn()
+    try:
+        clauses = " OR ".join(["feature_tags LIKE ?"] * len(feature_ids))
+        params = [f'%"{fid}"%' for fid in feature_ids] + elig_params + scope_params
+        query = f"SELECT * FROM kb_tc_index WHERE ({clauses}){elig}{_db._DESIGN_REF_EXCLUSION}{scope}"
+        if module and module not in ("AUTO", "All", "Other", ""):
+            query += " AND module=?"
+            params.append(module)
+        query += " ORDER BY created_at DESC LIMIT ?"
+        params.append(limit)
+        return [dict(r) for r in conn.execute(query, params).fetchall()]
+    except Exception as e:
+        logger.debug("find_tests_by_feature_tags (scoped) failed: %s", e)
+        return []
+    finally:
+        conn.close()

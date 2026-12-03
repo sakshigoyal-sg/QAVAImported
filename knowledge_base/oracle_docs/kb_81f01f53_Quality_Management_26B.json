@@ -1,0 +1,34 @@
+{
+  "kb_id": "81f01f53-cf02-44f4-b3f3-c1202afaa53b",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:53:35.016968+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:53:35.016968+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Quality Management",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "fauqm",
+    "guide_title": "Using Quality Management",
+    "chapter_title": "Overview of Inspection Plan Details",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fauqm/overview-of-inspection-plan-details.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fauqm",
+    "oracle_docs",
+    "quality management",
+    "scm"
+  ],
+  "content": "Oracle SCM \u2014 Quality Management: Using Quality Management. Chapter: Overview of Inspection Plan Details. Sections: . Specify the plan details like the plan type, status, organization, item or item catalog, and so on. These plan details are useful to automatically match\nand associate a plan with an inspection. Note: If you are creating the inspection plan for an item catalog, then select the catalog associated with one of these functional areas: Inventory, Purchasing, Planning, or Quality Inspection Management. For receiving and work in process in-line inspections, when there are applicable plans defined against more than one functional area, the priority sequence of selection will be: Receiving: Quality Inspection Management, Purchasing, Inventory, and then Planning. Work In Process: Quality Inspection Management, Planning, Inventory, and then Purchasing. On the Redwood UI, while defining the plan usage parameters, you can invoke generative AI by clicking the AI Assist button to automatically create the description for the inspection plan version based on the preliminary information. You can then either edit the description or click the AI Assist button again to regenerate the description. Note: The AI Assist button to automatically generate the description suggestions for the inspection plan version isn\u2019t enabled by default. Your administrator needs to make this button visible using Visual Builder Studio. For more information on using Visual Builder Studio, see the Overview of Using Visual Builder Studio topic on Oracle Help Center.",
+  "chapter_title": "Overview of Inspection Plan Details",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fauqm/overview-of-inspection-plan-details.html",
+  "guide_title": "Using Quality Management",
+  "product": "Quality Management",
+  "pillar": "SCM"
+}

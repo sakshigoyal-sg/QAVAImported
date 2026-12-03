@@ -1,0 +1,123 @@
+{
+  "_meta": {
+    "purpose": "Lightweight maintenance registry for authorised Oracle sources. Records provenance and change-detection state; never ingests by itself.",
+    "governance": "docs/KNOWLEDGE_SOURCES.md and ADR-095 in docs/DECISIONS.md",
+    "script": "scripts/oracle_source_registry.py (status | check)",
+    "on_change": "inspect the changed content, verify, identify affected assets, deduplicate, update only those assets, run the affected evaluations, record version and provenance. Upstream content is never authoritative without review.",
+    "no_recurring_jobs": true
+  },
+  "sources": [
+    {
+      "id": "docs-faigh",
+      "kind": "docs_guide",
+      "title": "Implementing Global Human Resources",
+      "publisher": "Oracle",
+      "licence": "Oracle copyright; terms unverified (Terms of Use returned HTTP 403)",
+      "release": "docs.oracle.com current edition (G34712-12 seen 2026-12-01)",
+      "url": "https://docs.oracle.com/en/cloud/saas/human-resources/faigh/toc.htm",
+      "last_retrieved": "2026-12-01",
+      "content_hash": "b6d9eba87e78bedc56e7e0cec06e389dc565bf0f09dea6f4f70e1d858628c02f",
+      "verification": "retrieved and read",
+      "sme_status": "pending",
+      "affects": [
+        "data/oracle_knowledge/core_hr_functional.json",
+        "knowledge_base/oracle_docs",
+        ".claude/skills/oracle-domain-knowledge"
+      ],
+      "runtime_applicable": true,
+      "watch": true,
+      "last_checked": "2026-12-01"
+    },
+    {
+      "id": "docs-fawhr",
+      "kind": "docs_guide",
+      "title": "Using Global Human Resources",
+      "publisher": "Oracle",
+      "licence": "Oracle copyright; terms unverified",
+      "release": "docs.oracle.com current edition",
+      "url": "https://docs.oracle.com/en/cloud/saas/human-resources/fawhr/toc.htm",
+      "last_retrieved": "2026-12-01",
+      "content_hash": "e6bdd0a77f9464519aaf353c593720d2ba00cffb9226ca429121ca804e5dfa81",
+      "verification": "retrieved and read",
+      "sme_status": "pending",
+      "affects": [
+        "data/oracle_knowledge/core_hr_functional.json",
+        "knowledge_base/oracle_docs"
+      ],
+      "runtime_applicable": true,
+      "watch": true,
+      "last_checked": "2026-12-01"
+    },
+    {
+      "id": "gh-fusion-ai-skills",
+      "kind": "github",
+      "repo": "oracle-samples/fusion-ai-skills",
+      "publisher": "Oracle (A-Team)",
+      "licence": "UPL-1.0",
+      "release": "n/a (samples)",
+      "reviewed_commit": "308e912e4c7fc2952c3fee0361ab97767e8801cf",
+      "branch": "main",
+      "last_retrieved": "2026-12-01",
+      "verification": "text inspected, nothing executed",
+      "sme_status": "n/a",
+      "affects": [
+        ".claude/skills/impact-analysis/release-adoption-method.md"
+      ],
+      "runtime_applicable": false,
+      "watch": true,
+      "last_checked": "2026-12-01"
+    },
+    {
+      "id": "gh-fusion-ai-studio",
+      "kind": "github",
+      "repo": "oracle/fusion-ai-studio",
+      "publisher": "Oracle",
+      "licence": "UPL-1.0",
+      "release": "release-26D",
+      "reviewed_commit": "d80de9655e6d9c11d0267982ef305b5cb6ab9677",
+      "branch": "release-26D",
+      "last_retrieved": "2026-12-01",
+      "verification": "text inspected; aistudio.js and extension zip unread",
+      "sme_status": "n/a",
+      "affects": [
+        ".claude/skills/oracle-agentic-research"
+      ],
+      "runtime_applicable": false,
+      "watch": true,
+      "last_checked": "2026-12-01"
+    },
+    {
+      "id": "gh-fscr",
+      "kind": "github",
+      "repo": "oracle/Fusion-Setup-Configuration-Registry",
+      "publisher": "Oracle (sample/reference, not a supported product feature)",
+      "licence": "UPL-1.0",
+      "release": "none (no tags)",
+      "reviewed_commit": "cab75890fcb954a553fa0e6fc3c8d3239d867c3a",
+      "pinned_local_commit": "2801695703b909891753790b60a694d2b270724e",
+      "branch": "main",
+      "last_retrieved": "2026-12-01",
+      "verification": "compared by tree; not upgraded",
+      "sme_status": "n/a",
+      "affects": [
+        "core/fscr/paths.py",
+        ".claude/skills/fscr-config-execution"
+      ],
+      "runtime_applicable": true,
+      "watch": true,
+      "last_checked": "2026-12-01"
+    },
+    {
+      "id": "docs-epm-oic-fdi-security-redwood-mbp-agentic",
+      "kind": "candidate_group",
+      "title": "EPM, OIC, FDI, security, Redwood, Modern Best Practices, AI Agent Studio, Agentic Applications",
+      "publisher": "Oracle",
+      "licence": "unverified",
+      "verification": "UNVERIFIED: urls not confirmed or access 403; authorised for evaluation only (ADR-095)",
+      "sme_status": "n/a",
+      "affects": [],
+      "runtime_applicable": false,
+      "watch": false
+    }
+  ]
+}

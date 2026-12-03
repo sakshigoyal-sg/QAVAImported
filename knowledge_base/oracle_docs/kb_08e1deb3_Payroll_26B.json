@@ -1,0 +1,37 @@
+{
+  "kb_id": "08e1deb3-7883-4c53-a241-f06d279758b9",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:41:20.159026+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:41:20.159026+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Payroll",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "oapay",
+    "guide_title": "Using Global Payroll for Employees",
+    "chapter_title": "View and Update Pay Info for the US",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/oapay/view-and-update-pay-info-for-the-us.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "document delivery preferences",
+    "hcm",
+    "oapay",
+    "oracle_docs",
+    "payment methods",
+    "payroll",
+    "payslips"
+  ],
+  "content": "Oracle HCM \u2014 Payroll: Using Global Payroll for Employees. Chapter: View and Update Pay Info for the US. Sections: Document Delivery Preferences, Payslips, Payment Methods, Year-End Documents, Tax Withholding. Use the pages in Pay to view and update your pay info. From your Me page, click Pay to view these pages. Document Delivery Preferences Payslips Payment Methods Year-End Documents Tax Withholding Document Delivery Preferences Document Delivery Preferences enables you to access and edit your document delivery preferences. Use this page to access and edit your document delivery preferences. On this page, from the list of document types, select a document type to set its preferences. Your employer has set which document types you're allowed to view. The following are the common document types. W_2 W_2c Payslip 1095-C If you think any are missing, contact your administrator. Payslips My Payslips enables you to access your payslips. You can also use Details to set how many payslips you want to view. Payment Methods Payment Methods enables you to access and edit your payment method details. Year-End Documents Year-End Documents enables you to access your year-end documents, such as Forms W-2 and 1095-C. You can also use Details to set how many documents you want to view. Tax Withholding From this page, you can: Access and edit your tax withholding info Print the PDF version of your tax\nform by clicking the federal or state name link When you click one of these links, the appropriate PDF file generates\nand you can print it as needed.",
+  "chapter_title": "View and Update Pay Info for the US",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/oapay/view-and-update-pay-info-for-the-us.html",
+  "guide_title": "Using Global Payroll for Employees",
+  "product": "Payroll",
+  "pillar": "HCM"
+}

@@ -1,4 +1,5 @@
 """Managed InfoBeans Recorder Agent backed by a bundled Playwright browser."""
+
 import json
 import os
 import re
@@ -67,6 +68,7 @@ def prune_evidence(retention_days: Optional[int] = None) -> Dict[str, Any]:
                 kept.append(name)
     log.info("evidence_pruned", deleted=len(deleted), kept=len(kept), errors=len(errors), retention_days=retention_days)
     return {"deleted": deleted, "kept": kept, "errors": errors, "retention_days": retention_days}
+
 
 # Playback-side bound on nested-iframe depth. Capture (content.js/CAPTURE_SCRIPT) and
 # contracts.py's FRAME_PATH_RE are already unbounded -- this is the only place depth is
@@ -216,6 +218,7 @@ CAPTURE_SCRIPT = r"""
 
 class ManagedRecorderAgent:
     """One local recording at a time; browser state never leaves this process."""
+
     def __init__(self, recorder: Optional[RecorderService] = None):
         self.recorder = recorder or RecorderService()
         self._runtime = self._browser = self._context = self._page = None
@@ -231,13 +234,15 @@ class ManagedRecorderAgent:
         self._ephemeral_storage_state_at = 0.0
         self._lock = threading.Lock()
 
-    def start(self, session_id: str, project_ref: str, start_url: str,
-              allowed_hosts: List[str], headless: bool = False) -> Dict[str, Any]:
+    def start(
+        self, session_id: str, project_ref: str, start_url: str, allowed_hosts: List[str], headless: bool = False
+    ) -> Dict[str, Any]:
         if self._session_id:
             raise RuntimeError("another recording is already active")
         start_url = normalize_recording_url(start_url)
         validate_recording_url(start_url, allowed_hosts)
         from playwright.sync_api import sync_playwright
+
         try:
             self.recorder.create(session_id, project_ref, start_url, allowed_hosts)
             self._runtime = sync_playwright().start()
@@ -245,7 +250,9 @@ class ManagedRecorderAgent:
             self._context = self._browser.new_context()
             self._session_id, self._allowed_hosts, self._sequence = session_id, allowed_hosts, 0
             self._policy_violations, self._visited_hosts, self._closing = [], [], False
-            self._context.expose_binding("__ibCapture", lambda source, payload: self._capture(payload, source.get("page")))
+            self._context.expose_binding(
+                "__ibCapture", lambda source, payload: self._capture(payload, source.get("page"))
+            )
             self._context.add_init_script(CAPTURE_SCRIPT)
             self._context.route("**/*", self._route_request)
             self._context.on("page", self._attach_page)
@@ -284,11 +291,13 @@ class ManagedRecorderAgent:
             self._guard_url(request.url)
         except SecurityPolicyError as exc:
             parsed = urlparse(request.url)
-            self._policy_violations.append({
-                "type": "UNAUTHORIZED_MAIN_FRAME_NAVIGATION",
-                "host": parsed.hostname or "unknown",
-                "message": str(exc),
-            })
+            self._policy_violations.append(
+                {
+                    "type": "UNAUTHORIZED_MAIN_FRAME_NAVIGATION",
+                    "host": parsed.hostname or "unknown",
+                    "message": str(exc),
+                }
+            )
             route.abort("blockedbyclient")
             return
         route.continue_()
@@ -303,11 +312,20 @@ class ManagedRecorderAgent:
         host = urlparse(frame.url).hostname
         if host and host.casefold() not in self._visited_hosts:
             self._visited_hosts.append(host.casefold())
-        self._capture({
-            "kind": "NAVIGATE", "title": frame.page.title(), "url": frame.url,
-            "role": "page", "name": host or "page", "label": frame.url,
-            "attributes": {}, "field_type": "", "value": None,
-        }, frame.page)
+        self._capture(
+            {
+                "kind": "NAVIGATE",
+                "title": frame.page.title(),
+                "url": frame.url,
+                "role": "page",
+                "name": host or "page",
+                "label": frame.url,
+                "attributes": {},
+                "field_type": "",
+                "value": None,
+            },
+            frame.page,
+        )
 
     @property
     def policy_violations(self) -> List[Dict[str, str]]:
@@ -331,14 +349,19 @@ class ManagedRecorderAgent:
             if frame_path and not re.fullmatch(r"[0-9]+(?:/[0-9]+)*", frame_path):
                 frame_path = ""
             raw_ancestors = payload.get("ancestor_context") or []
-            ancestor_context = [str(item)[:200] for item in raw_ancestors][:3] if isinstance(raw_ancestors, list) else []
+            ancestor_context = (
+                [str(item)[:200] for item in raw_ancestors][:3] if isinstance(raw_ancestors, list) else []
+            )
             raw_box = payload.get("bounding_box")
             bounding_box = None
             if isinstance(raw_box, dict):
                 try:
                     bounding_box = {
-                        key: float(raw_box[key]) for key in ("x", "y", "width", "height", "viewport_width", "viewport_height")
-                        if key in raw_box and isinstance(raw_box[key], (int, float)) and not isinstance(raw_box[key], bool)
+                        key: float(raw_box[key])
+                        for key in ("x", "y", "width", "height", "viewport_width", "viewport_height")
+                        if key in raw_box
+                        and isinstance(raw_box[key], (int, float))
+                        and not isinstance(raw_box[key], bool)
                     } or None
                 except (TypeError, ValueError):
                     bounding_box = None
@@ -346,28 +369,47 @@ class ManagedRecorderAgent:
             row_context = None
             if isinstance(raw_row, dict):
                 attribute, value, cell_index = raw_row.get("attribute"), raw_row.get("value"), raw_row.get("cell_index")
-                if (attribute in ROW_CONTEXT_ATTRIBUTE_KEYS and isinstance(value, str) and value
-                        and isinstance(cell_index, int) and not isinstance(cell_index, bool) and 0 <= cell_index < 200):
+                if (
+                    attribute in ROW_CONTEXT_ATTRIBUTE_KEYS
+                    and isinstance(value, str)
+                    and value
+                    and isinstance(cell_index, int)
+                    and not isinstance(cell_index, bool)
+                    and 0 <= cell_index < 200
+                ):
                     row_context = {"attribute": attribute, "value": value[:300], "cell_index": cell_index}
             event = RecordingEvent(
-                event_id=f"{self._session_id}-{self._sequence}", session_id=self._session_id or "",
-                sequence=self._sequence, event_type=payload.get("kind", "CLICK"),
-                page_title=str(payload.get("title", ""))[:300], url_pattern=self._safe_url(payload.get("url", "")),
-                ui_profile="AUTO", element_role=str(payload.get("role", ""))[:100],
-                element_name=str(payload.get("name", ""))[:200], element_label=str(payload.get("label", ""))[:200],
-                attributes=sanitize_attributes(payload.get("attributes") or {}), value_binding=binding,
-                frame_path=frame_path, ancestor_context=ancestor_context, bounding_box=bounding_box,
+                event_id=f"{self._session_id}-{self._sequence}",
+                session_id=self._session_id or "",
+                sequence=self._sequence,
+                event_type=payload.get("kind", "CLICK"),
+                page_title=str(payload.get("title", ""))[:300],
+                url_pattern=self._safe_url(payload.get("url", "")),
+                ui_profile="AUTO",
+                element_role=str(payload.get("role", ""))[:100],
+                element_name=str(payload.get("name", ""))[:200],
+                element_label=str(payload.get("label", ""))[:200],
+                attributes=sanitize_attributes(payload.get("attributes") or {}),
+                value_binding=binding,
+                frame_path=frame_path,
+                ancestor_context=ancestor_context,
+                bounding_box=bounding_box,
                 row_context=row_context,
             )
             self.recorder.capture(self._session_id or "", event)
 
     def status(self) -> Dict[str, Any]:
         active = bool(self._session_id)
-        events = self.recorder.sessions[self._session_id].events if active and self._session_id in self.recorder.sessions else []
+        events = (
+            self.recorder.sessions[self._session_id].events
+            if active and self._session_id in self.recorder.sessions
+            else []
+        )
         return {
             "session_id": self._session_id,
             "status": "RECORDING" if active else "IDLE",
-            "browser": "chromium", "event_count": len(events),
+            "browser": "chromium",
+            "event_count": len(events),
             "open_pages": len([page for page in self._pages if not page.is_closed()]) if active else 0,
             "visited_hosts": list(self._visited_hosts),
             "policy_violations": self.policy_violations,
@@ -378,7 +420,9 @@ class ManagedRecorderAgent:
         parsed = urlparse(url)
         return f"{parsed.scheme}://{parsed.hostname}{parsed.path}" if parsed.hostname else ""
 
-    def finish(self, session_id: str, name: str, pillar: str, module: str, process: str, tags: Optional[List[str]] = None):
+    def finish(
+        self, session_id: str, name: str, pillar: str, module: str, process: str, tags: Optional[List[str]] = None
+    ):
         if not self._session_id or session_id != self._session_id:
             raise RuntimeError("no active recording")
         for page in self._pages:
@@ -393,13 +437,19 @@ class ManagedRecorderAgent:
         flow = self.recorder.finish(self._session_id, name, pillar, module, process, tags)
         self._last_completion = {
             "event_count": len(self.recorder.sessions[self._session_id].events),
-            "step_count": len(flow.steps), "visited_hosts": list(self._visited_hosts),
+            "step_count": len(flow.steps),
+            "visited_hosts": list(self._visited_hosts),
             "policy_violations": self.policy_violations,
             "test_data": [
-                {"step_id": step.step_id, "object_key": step.object_key,
-                 "classification": step.value_binding.classification,
-                 "reference": step.value_binding.reference, "value": step.value_binding.value}
-                for step in flow.steps if step.value_binding.classification != "NONE"
+                {
+                    "step_id": step.step_id,
+                    "object_key": step.object_key,
+                    "classification": step.value_binding.classification,
+                    "reference": step.value_binding.reference,
+                    "value": step.value_binding.value,
+                }
+                for step in flow.steps
+                if step.value_binding.classification != "NONE"
             ],
         }
         self.close()
@@ -409,23 +459,38 @@ class ManagedRecorderAgent:
     def last_completion(self) -> Dict[str, Any]:
         return dict(self._last_completion)
 
-    def playback(self, flow_payload: Dict[str, Any], allowed_hosts: List[str], headless: bool = True,
-                 enable_healing: bool = False, production_environment: bool = False,
-                 approved_for_sensitive_actions: bool = False,
-                 data_table: Optional[List[Dict[str, str]]] = None, browser_type: str = "chromium") -> Dict[str, Any]:
+    def playback(
+        self,
+        flow_payload: Dict[str, Any],
+        allowed_hosts: List[str],
+        headless: bool = True,
+        enable_healing: bool = False,
+        production_environment: bool = False,
+        approved_for_sensitive_actions: bool = False,
+        data_table: Optional[List[Dict[str, str]]] = None,
+        browser_type: str = "chromium",
+    ) -> Dict[str, Any]:
         if self._session_id:
             raise RuntimeError("finish the active recording before execution")
         flow = flow_from_dict(flow_payload)
-        storage_state = self._ephemeral_storage_state if time.monotonic() - self._ephemeral_storage_state_at <= 900 else None
+        storage_state = (
+            self._ephemeral_storage_state if time.monotonic() - self._ephemeral_storage_state_at <= 900 else None
+        )
         if storage_state is None:
             self._ephemeral_storage_state = None
-        driver = _ManagedBrowserPlaybackDriver(allowed_hosts, headless, storage_state,
-                                                enable_healing=enable_healing, production_environment=production_environment,
-                                                browser_type=browser_type)
+        driver = _ManagedBrowserPlaybackDriver(
+            allowed_hosts,
+            headless,
+            storage_state,
+            enable_healing=enable_healing,
+            production_environment=production_environment,
+            browser_type=browser_type,
+        )
         log.info("playback_started", flow_id=flow.flow_id, browser=browser_type, step_count=len(flow.steps))
         try:
-            result = run_flow(flow, driver, approved_for_sensitive_actions=approved_for_sensitive_actions,
-                               data_table=data_table)
+            result = run_flow(
+                flow, driver, approved_for_sensitive_actions=approved_for_sensitive_actions, data_table=data_table
+            )
             result["mode"] = "MANAGED_BROWSER"
             result["browser"] = browser_type
             result["visited_hosts"] = driver.visited_hosts
@@ -441,14 +506,18 @@ class ManagedRecorderAgent:
     @staticmethod
     def _serialize_healing_proposal(proposal) -> Dict[str, Any]:
         from dataclasses import asdict
+
         return asdict(proposal)
 
     def close(self) -> None:
         self._closing = True
         try:
-            if self._context: self._context.close()
-            if self._browser: self._browser.close()
-            if self._runtime: self._runtime.stop()
+            if self._context:
+                self._context.close()
+            if self._browser:
+                self._browser.close()
+            if self._runtime:
+                self._runtime.stop()
         finally:
             self._runtime = self._browser = self._context = self._page = None
             self._pages = []
@@ -460,8 +529,15 @@ SUPPORTED_BROWSER_TYPES = {"chromium", "firefox", "webkit"}
 
 
 class _ManagedBrowserPlaybackDriver:
-    def __init__(self, allowed_hosts: List[str], headless: bool, storage_state: Optional[Dict[str, Any]] = None,
-                 enable_healing: bool = False, production_environment: bool = False, browser_type: str = "chromium"):
+    def __init__(
+        self,
+        allowed_hosts: List[str],
+        headless: bool,
+        storage_state: Optional[Dict[str, Any]] = None,
+        enable_healing: bool = False,
+        production_environment: bool = False,
+        browser_type: str = "chromium",
+    ):
         # Playback/execution only -- recording (ManagedRecorderAgent above, and
         # the separate browser-extension path) stays Chromium-only: recording
         # is about building good locators against one reference browser, not
@@ -470,8 +546,11 @@ class _ManagedBrowserPlaybackDriver:
         # FrameLocator are identical across chromium/firefox/webkit in
         # Playwright's sync API.
         if browser_type not in SUPPORTED_BROWSER_TYPES:
-            raise ValueError(f"unsupported browser_type {browser_type!r}; must be one of {sorted(SUPPORTED_BROWSER_TYPES)}")
+            raise ValueError(
+                f"unsupported browser_type {browser_type!r}; must be one of {sorted(SUPPORTED_BROWSER_TYPES)}"
+            )
         from playwright.sync_api import sync_playwright
+
         self.allowed_hosts = allowed_hosts
         self.runtime = sync_playwright().start()
         self.browser = getattr(self.runtime, browser_type).launch(headless=headless)
@@ -492,11 +571,14 @@ class _ManagedBrowserPlaybackDriver:
     def _route_request(self, route):
         request = route.request
         if not request.is_navigation_request() or request.frame != request.frame.page.main_frame:
-            route.continue_();return
-        try:validate_recording_url(request.url, self.allowed_hosts)
+            route.continue_()
+            return
+        try:
+            validate_recording_url(request.url, self.allowed_hosts)
         except SecurityPolicyError:
             self.policy_violations.append(urlparse(request.url).hostname or "unknown")
-            route.abort("blockedbyclient");return
+            route.abort("blockedbyclient")
+            return
         route.continue_()
 
     def _frame_scope(self, frame_path: str):
@@ -511,7 +593,9 @@ class _ManagedBrowserPlaybackDriver:
             return self.page
         segments = frame_path.split("/")
         if len(segments) > MAX_FRAME_DEPTH:
-            raise RuntimeError(f"nested frame depth {len(segments)} beyond {MAX_FRAME_DEPTH} is not supported for playback; step requires manual review")
+            raise RuntimeError(
+                f"nested frame depth {len(segments)} beyond {MAX_FRAME_DEPTH} is not supported for playback; step requires manual review"
+            )
         scope = self.page
         for segment in segments:
             if not segment.isdigit():
@@ -544,8 +628,10 @@ class _ManagedBrowserPlaybackDriver:
 
     def _locator(self, candidate, scope=None):
         scope = self.page if scope is None else scope
-        if candidate.strategy == "test_id": return scope.get_by_test_id(candidate.value)
-        if candidate.strategy == "label": return scope.get_by_label(candidate.value)
+        if candidate.strategy == "test_id":
+            return scope.get_by_test_id(candidate.value)
+        if candidate.strategy == "label":
+            return scope.get_by_label(candidate.value)
         if candidate.strategy == "role":
             role, name = candidate.value.split(":", 1)
             role = normalize_accessible_role(role)
@@ -555,7 +641,8 @@ class _ManagedBrowserPlaybackDriver:
             if not re.fullmatch(r"[a-zA-Z][a-zA-Z0-9_-]{0,63}", key):
                 raise RuntimeError("recorded attribute name is unsafe")
             return scope.locator(f"[{key}={json.dumps(value)}]")
-        if candidate.strategy == "text": return scope.get_by_text(candidate.value)
+        if candidate.strategy == "text":
+            return scope.get_by_text(candidate.value)
         if candidate.strategy == "row_cell":
             key, rest = candidate.value.split("=", 1)
             if not re.fullmatch(r"[a-zA-Z][a-zA-Z0-9_-]{0,63}", key):
@@ -569,7 +656,8 @@ class _ManagedBrowserPlaybackDriver:
             # thing on both ends. See contracts.py's ROW_CONTEXT_ATTRIBUTE_KEYS.
             row = scope.locator(f"[{key}={json.dumps(row_value)}]")
             return row.locator(":scope > *").nth(int(index_str))
-        if candidate.strategy in {"css", "xpath"}: return scope.locator(candidate.value)
+        if candidate.strategy in {"css", "xpath"}:
+            return scope.locator(candidate.value)
         raise RuntimeError("recorded locator strategy is not executable")
 
     def _resolve_recorded_locator(self, candidates, timeout_seconds=30, frame_path=""):
@@ -593,11 +681,17 @@ class _ManagedBrowserPlaybackDriver:
                     count = locator.count()
                     if count == 1:
                         return locator, candidate, candidate_index, count
-                    visible = [locator.nth(match_index) for match_index in range(count) if locator.nth(match_index).is_visible()]
+                    visible = [
+                        locator.nth(match_index)
+                        for match_index in range(count)
+                        if locator.nth(match_index).is_visible()
+                    ]
                     if len(visible) == 1:
                         return visible[0], candidate, candidate_index, count
                     waiting_for_visibility = waiting_for_visibility or count == 0 or (count > 1 and not visible)
-                    failures.append(f"{candidate.strategy}:{candidate.value} matched {count} element(s), {len(visible)} visible")
+                    failures.append(
+                        f"{candidate.strategy}:{candidate.value} matched {count} element(s), {len(visible)} visible"
+                    )
                 except Exception as exc:
                     failures.append(f"{candidate.strategy}:{candidate.value} could not resolve ({type(exc).__name__})")
             if not waiting_for_visibility or time.monotonic() >= deadline:
@@ -612,17 +706,23 @@ class _ManagedBrowserPlaybackDriver:
         because a transient overlay currently intercepts the hit-test point);
         the caller is responsible for deciding whether to retry.
         """
-        if step.action == "ENTER_TEXT": locator.fill(binding, timeout=5000)
-        elif step.action == "SELECT_VALUE": locator.select_option(binding, timeout=5000)
+        if step.action == "ENTER_TEXT":
+            locator.fill(binding, timeout=5000)
+        elif step.action == "SELECT_VALUE":
+            locator.select_option(binding, timeout=5000)
         # SUBMIT/APPROVE/REJECT/DELETE/CANCEL are governed business actions
         # (readiness_errors() already fail-closed-gates them behind explicit
         # approved_for_sensitive_actions), but mechanically they are still a
         # single click on the recorded control -- no separate adapter needed.
-        elif step.action in {"CLICK", "SELECT_ROW"} | SENSITIVE_ACTIONS: locator.click(timeout=5000)
-        elif step.action == "ASSERT_VISIBLE": locator.wait_for(state="visible", timeout=5000)
+        elif step.action in {"CLICK", "SELECT_ROW"} | SENSITIVE_ACTIONS:
+            locator.click(timeout=5000)
+        elif step.action == "ASSERT_VISIBLE":
+            locator.wait_for(state="visible", timeout=5000)
         elif step.action == "ASSERT_VALUE":
-            if locator.get_attribute("value") != binding:raise AssertionError("recorded value did not match")
-        else:raise RuntimeError(f"{step.action} requires a specialized playback adapter")
+            if locator.get_attribute("value") != binding:
+                raise AssertionError("recorded value did not match")
+        else:
+            raise RuntimeError(f"{step.action} requires a specialized playback adapter")
 
     def _resolve_and_act(self, step):
         """Resolve the step's locator and perform its action, re-resolving and
@@ -679,7 +779,8 @@ class _ManagedBrowserPlaybackDriver:
         try:
             remaining = max(0.1, deadline - time.monotonic())
             source, source_candidate, source_index, source_count = self._resolve_recorded_locator(
-                step.locator_candidates, remaining, step.frame_path)
+                step.locator_candidates, remaining, step.frame_path
+            )
         except Exception as exc:
             proposal = self._attempt_healing(step, f"drag source could not be resolved: {exc}"[:300], side="source")
             if not proposal or proposal.disposition != "RUNTIME_RECOVERY":
@@ -689,13 +790,15 @@ class _ManagedBrowserPlaybackDriver:
             source_candidate, source_index, source_count = proposal.candidate, 0, 1
             remaining = max(0.1, deadline - time.monotonic())
             target, _tc, _ti, _tcount = self._resolve_recorded_locator(
-                step.target_locator_candidates, remaining, step.frame_path)
+                step.target_locator_candidates, remaining, step.frame_path
+            )
             source.drag_to(target, timeout=5000)
             return source_candidate, source_index, source_count, True
         try:
             remaining = max(0.1, deadline - time.monotonic())
             target, _target_candidate, _target_index, _target_count = self._resolve_recorded_locator(
-                step.target_locator_candidates, remaining, step.frame_path)
+                step.target_locator_candidates, remaining, step.frame_path
+            )
         except Exception as exc:
             proposal = self._attempt_healing(step, f"drag target could not be resolved: {exc}"[:300], side="target")
             if not proposal or proposal.disposition != "RUNTIME_RECOVERY":
@@ -725,9 +828,12 @@ class _ManagedBrowserPlaybackDriver:
             remaining = max(0.1, deadline - time.monotonic())
             try:
                 locator, candidate, candidate_index, count = self._resolve_recorded_locator(
-                    bundle, remaining, step.frame_path)
+                    bundle, remaining, step.frame_path
+                )
             except Exception as exc:
-                raise RuntimeError(f"multi-select target {index + 1} of {len(bundles)} could not be resolved: {exc}") from exc
+                raise RuntimeError(
+                    f"multi-select target {index + 1} of {len(bundles)} could not be resolved: {exc}"
+                ) from exc
             resolved.append((locator, candidate, candidate_index, count))
         for locator, _candidate, _candidate_index, _count in resolved:
             locator.click(timeout=5000)
@@ -802,6 +908,7 @@ class _ManagedBrowserPlaybackDriver:
         from functools import partial
         from .healing import propose_healing
         from .locators import build_locator_candidates, locator_score_with_context, text_similarity
+
         target_frame = self._frame_object(step.frame_path)
         if target_frame is None:
             return None
@@ -828,9 +935,13 @@ class _ManagedBrowserPlaybackDriver:
             return max(text_similarity(name, target_text), text_similarity(name, object_key))
 
         plausible = sorted(
-            (item for item in elements if len(item.get("name", "")) > 1
-             and _plausibility(item["name"]) >= _PLAUSIBILITY_THRESHOLD),
-            key=lambda item: _plausibility(item["name"]), reverse=True,
+            (
+                item
+                for item in elements
+                if len(item.get("name", "")) > 1 and _plausibility(item["name"]) >= _PLAUSIBILITY_THRESHOLD
+            ),
+            key=lambda item: _plausibility(item["name"]),
+            reverse=True,
         )[:5]
         if not plausible:
             return None
@@ -839,14 +950,16 @@ class _ManagedBrowserPlaybackDriver:
         except RuntimeError:
             return None
         from dataclasses import replace as _replace
+
         # Per-candidate ancestor context, keyed by (strategy, value) -- every
         # candidate built from one plausible element shares that element's own
         # recorded-time-comparable ancestor context.
         candidate_ancestor_context: Dict[tuple, List[str]] = {}
         scored_candidates = []
         for item in plausible:
-            item_candidates = build_locator_candidates(item["role"], item["name"], "", item.get("attributes") or {},
-                                                         page_url=target_frame.url)
+            item_candidates = build_locator_candidates(
+                item["role"], item["name"], "", item.get("attributes") or {}, page_url=target_frame.url
+            )
             for candidate in item_candidates:
                 try:
                     count = self._locator(candidate, scope).count()
@@ -863,9 +976,16 @@ class _ManagedBrowserPlaybackDriver:
             ),
             recorded=step.ancestor_context,
         )
-        proposal = propose_healing(step.step_id, step.action, failed_locator, scored_candidates,
-                                    production_environment=self.production_environment, scorer=scorer,
-                                    page_url=target_frame.url, side=side)
+        proposal = propose_healing(
+            step.step_id,
+            step.action,
+            failed_locator,
+            scored_candidates,
+            production_environment=self.production_environment,
+            scorer=scorer,
+            page_url=target_frame.url,
+            side=side,
+        )
         best_ancestor_context = candidate_ancestor_context.get(
             (proposal.candidate.strategy, proposal.candidate.value), []
         )
@@ -899,7 +1019,8 @@ class _ManagedBrowserPlaybackDriver:
                 validate_recording_url(url, self.allowed_hosts)
                 self.page.goto(url)
                 host = urlparse(url).hostname or ""
-                if host and host not in self.visited_hosts:self.visited_hosts.append(host)
+                if host and host not in self.visited_hosts:
+                    self.visited_hosts.append(host)
                 screenshot = self._capture_evidence(step.step_id)
                 duration_ms = (time.monotonic() - start) * 1000
                 return StepResult(step.step_id, "PASSED", "navigation", f"Opened {host}", screenshot, duration_ms)
@@ -938,14 +1059,24 @@ class _ManagedBrowserPlaybackDriver:
                 message = "Completed"
             screenshot = self._capture_evidence(step.step_id)
             duration_ms = (time.monotonic() - start) * 1000
-            return StepResult(step.step_id, "PASSED", f"{candidate_used.strategy}:{candidate_used.value}", message,
-                               screenshot, duration_ms)
+            return StepResult(
+                step.step_id,
+                "PASSED",
+                f"{candidate_used.strategy}:{candidate_used.value}",
+                message,
+                screenshot,
+                duration_ms,
+            )
         except Exception as exc:
             screenshot = self._capture_evidence(step.step_id)
             duration_ms = (time.monotonic() - start) * 1000
-            return StepResult(step.step_id, "FAILED", "", f"{type(exc).__name__}: {str(exc)[:300]}",
-                               screenshot, duration_ms)
+            return StepResult(
+                step.step_id, "FAILED", "", f"{type(exc).__name__}: {str(exc)[:300]}", screenshot, duration_ms
+            )
 
     def close(self):
-        try:self.context.close();self.browser.close()
-        finally:self.runtime.stop()
+        try:
+            self.context.close()
+            self.browser.close()
+        finally:
+            self.runtime.stop()

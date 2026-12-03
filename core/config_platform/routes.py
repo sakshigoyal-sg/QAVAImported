@@ -45,7 +45,7 @@ from core.auth import get_current_user
 from core.capability_gate import authorize_config_action
 from core.config_platform import store
 from core.fscr import paths, registry
-from core.rbac import Permission, has_permission, is_privileged_user, require_privileged
+from core.rbac import Permission, has_project_permission, is_privileged_user, require_privileged
 
 logger = logging.getLogger(__name__)
 router = APIRouter()
@@ -62,8 +62,8 @@ def _int_field(body: Optional[dict], name: str, default: int) -> int:
         raise HTTPException(422, f"{name} must be a whole number")
     try:
         return int(value)
-    except (TypeError, ValueError):
-        raise HTTPException(422, f"{name} must be a whole number")
+    except (TypeError, ValueError) as _err:
+        raise HTTPException(422, f"{name} must be a whole number") from _err
 
 
 def _exec_enabled() -> bool:
@@ -74,7 +74,10 @@ async def _project(project_id: int, user: dict, perm: Optional[Permission] = Non
     project = await _db.get_project_for_user(project_id, user)
     if not project:
         raise HTTPException(404, "Project not found")
-    if perm and not has_permission(user, perm):
+    # VAPT-008: an explicit member acts with the lower of the account role and
+    # the membership role, never with the bare account role.
+    await _db.attach_effective_role(project, user)
+    if perm and not has_project_permission(user, project, perm):
         raise HTTPException(403, f"'{perm.value}' is required for this action")
     return project
 
@@ -99,7 +102,7 @@ async def write_approval_problem(profile: dict) -> Optional[str]:
                 "a platform administrator must approve it again on the Setup page")
     approver = await _db.get_user_by_id(profile.get("approval_owner_id") or 0)
     if not approver or not is_privileged_user(approver):
-        return ("the environment was not approved for writes by a platform administrator; approve it on the "
+        return ("the environment was not approved by a platform administrator; approve it on the "
                 "Setup page")
     return None
 
@@ -110,13 +113,20 @@ async def _gate(project_id: int, environment_id: int, action: str, user: dict) -
     if not profile:
         raise HTTPException(404, "Environment not found for this project")
     perm = Permission.APPLY_CONFIG_CHANGE if action == "config_write" else Permission.PLAN_CONFIG_CHANGE
-    r = authorize_config_action(profile, conn, action, has_permission(user, perm), _exec_enabled())
+    project = await _db.get_project_for_user(project_id, user)
+    if not project:
+        raise HTTPException(404, "Project not found")
+    await _db.attach_effective_role(project, user)
+    r = authorize_config_action(profile, conn, action, has_project_permission(user, project, perm),
+                                _exec_enabled())
     if not r.ok:
         raise HTTPException(403, r.reason)
-    if action == "config_write":
-        problem = await write_approval_problem(profile)
-        if problem:
-            raise HTTPException(403, problem)
+    # VAPT-011: reads of a live Fusion pod need the same platform-administrator,
+    # bounded approval as writes. Checked for every action class, at the one
+    # place every Fusion action passes.
+    problem = await write_approval_problem(profile)
+    if problem:
+        raise HTTPException(403, problem)
     return conn
 
 
@@ -159,7 +169,13 @@ async def fscr_status(user: dict = Depends(get_current_user)):
 @router.get("/api/config-platform/connections")
 async def list_all_connections(user: dict = Depends(require_privileged())):
     out = []
+    # SEC-041: a privileged account that is not super_admin (the demo accounts)
+    # sees only connections of projects it can see, like every other route.
+    visible = None if user.get("role") == "super_admin" else \
+        {int(p["id"]) for p in await _db.get_visible_projects(user)}
     for c in store.list_connections():
+        if visible is not None and int(c["project_id"]) not in visible:
+            continue
         c.pop("last_preflight_json", None)
         c["login_state"] = fe.login_status(c)
         out.append(c)
@@ -176,7 +192,7 @@ async def create_connection(body: ConnectionCreate, user: dict = Depends(require
                                          body.scopes)
         iam = fe.validate_https_url(body.iam_domain_url, "Identity domain URL") if body.iam_domain_url else ""
     except fe.ConnectionError_ as e:
-        raise HTTPException(422, str(e))
+        raise HTTPException(422, str(e)) from e
     level = "L4" if body.tier in fe.WRITE_TIERS else "L2"
     classes = ["config_read", "config_write"] if level == "L4" else ["config_read"]
     profile = await _db.create_environment_profile(
@@ -204,6 +220,7 @@ async def approve_connection(project_id: int, env_id: int, body: dict, user: dic
     days = _int_field(body, "days", 90)
     if not 1 <= days <= MAX_WRITE_APPROVAL_DAYS:
         raise HTTPException(422, f"approval must be 1 to {MAX_WRITE_APPROVAL_DAYS} days")
+    await _project(project_id, user)  # SEC-041: a platform admin still needs to see the project
     _conn_or_404(project_id, env_id)
     profile = await _db.approve_environment_profile(project_id=project_id, profile_id=env_id,
                                                     approval_owner_id=user["id"],
@@ -215,6 +232,7 @@ async def approve_connection(project_id: int, env_id: int, body: dict, user: dic
 
 @router.post(_P + "/connections/{env_id}/connect")
 async def connect(project_id: int, env_id: int, user: dict = Depends(require_privileged())):
+    await _project(project_id, user)  # SEC-041
     c = _conn_or_404(project_id, env_id)
     enrolled = await asyncio.to_thread(fe.enroll_trust, c)
     if not enrolled.get("ok") and "already" not in (enrolled.get("output") or "").lower():
@@ -228,6 +246,7 @@ async def connect(project_id: int, env_id: int, user: dict = Depends(require_pri
 
 @router.get(_P + "/connections/{env_id}/status")
 async def connection_status(project_id: int, env_id: int, user: dict = Depends(require_privileged())):
+    await _project(project_id, user)  # SEC-041
     c = _conn_or_404(project_id, env_id)
     state = fe.login_status(c)
     if state != c["connection_state"]:
@@ -241,6 +260,7 @@ async def connection_status(project_id: int, env_id: int, user: dict = Depends(r
 
 @router.post(_P + "/connections/{env_id}/preflight")
 async def preflight(project_id: int, env_id: int, bg: BackgroundTasks, user: dict = Depends(require_privileged())):
+    await _project(project_id, user)  # SEC-041
     c = await _gate(project_id, env_id, "config_read", user)
     bg.add_task(_bg, fe.run_preflight, project_id, c, user["id"])
     audit_log(AuditEvent.FUSION_PREFLIGHT, user_id=user["id"], project_id=str(project_id), resource_id=str(env_id))
@@ -249,6 +269,7 @@ async def preflight(project_id: int, env_id: int, bg: BackgroundTasks, user: dic
 
 @router.post(_P + "/connections/{env_id}/disconnect")
 async def disconnect(project_id: int, env_id: int, user: dict = Depends(require_privileged())):
+    await _project(project_id, user)  # SEC-041
     c = _conn_or_404(project_id, env_id)
     fe.disconnect(c)
     store.update_connection(project_id, env_id, connection_state="NOT_CONNECTED", disconnected_by=user["id"],
@@ -324,15 +345,15 @@ async def upload_design_document(project_id: int, bg: BackgroundTasks, file: Upl
     try:  # a .docx is a ZIP: refuse decompression bombs before python-docx opens it
         check_zip_bomb(data)
     except UnsafeUploadError as e:
-        raise HTTPException(422, str(e))
+        raise HTTPException(422, str(e)) from e
     from core.document_parser import parse_document_units
     with tempfile.NamedTemporaryFile(suffix=suffix, delete=False) as tmp:
         tmp.write(data)
         tmp_path = tmp.name
     try:
         units = await asyncio.to_thread(parse_document_units, tmp_path)
-    except Exception:
-        raise HTTPException(422, "the document could not be read")
+    except Exception as _err:
+        raise HTTPException(422, "the document could not be read") from _err
     finally:
         os.unlink(tmp_path)
     doc = store.create_document(project_id, doc_type, title.strip()[:200], version.strip()[:20],
@@ -406,7 +427,7 @@ async def integrations_transaction(project_id: int, body: TransactionResult, use
     try:
         cid = irr.record_transaction_result(project_id, body.subject, body.status, body.evidence, user["id"])
     except ValueError as e:
-        raise HTTPException(422, str(e))
+        raise HTTPException(422, str(e)) from e
     return {"check_id": cid}
 
 
@@ -424,7 +445,7 @@ async def assistant_chat(project_id: int, body: ChatIn, user: dict = Depends(get
     try:
         return await asyncio.to_thread(config_assistant.chat, project_id, user["id"], body.history, env_ids)
     except ValueError as e:
-        raise HTTPException(422, str(e))
+        raise HTTPException(422, str(e)) from e
 
 
 # ── Project: change requests ───────────────────────────────────────────────────
@@ -463,7 +484,7 @@ def _act(fn, *args, **kw):
     try:
         return fn(*args, **kw)
     except cc.ChangeError as e:
-        raise HTTPException(409, str(e))
+        raise HTTPException(409, str(e)) from e
 
 
 def _audit_transition(user, project_id, r, event=AuditEvent.CONFIG_CHANGE_TRANSITION):
@@ -586,7 +607,7 @@ async def select_tests(project_id: int, request_id: int, user: dict = Depends(ge
     try:
         return await asyncio.to_thread(config_testing.select_tests, _request(project_id, request_id))
     except ValueError as e:
-        raise HTTPException(409, str(e))
+        raise HTTPException(409, str(e)) from e
 
 
 @router.post(_P + "/change-requests/{request_id}/tests/collect")

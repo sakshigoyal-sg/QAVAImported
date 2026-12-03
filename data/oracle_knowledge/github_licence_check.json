@@ -1,0 +1,213 @@
+{
+ "checked_on": "2026-12-02",
+ "source": "api.github.com/repos/<repo> license.spdx_id (public metadata)",
+ "repos": [
+  {
+   "repo": "oracle-samples/cloud-asset-fusion-serverless-vbcs-sample",
+   "should_ingest": true,
+   "spdx": "UPL-1.0",
+   "archived": false,
+   "fork": false,
+   "default_branch": "main",
+   "pushed_at": "2024-03-15T14:26:13Z"
+  },
+  {
+   "repo": "oracle-samples/sample-serverless-saas-erp-dataload",
+   "should_ingest": true,
+   "spdx": "UPL-1.0",
+   "archived": false,
+   "fork": false,
+   "default_branch": "main",
+   "pushed_at": "2023-08-24T09:13:15Z"
+  },
+  {
+   "repo": "oracle-samples/cloud-asset-hcm-dataloading-using-java-samples",
+   "should_ingest": true,
+   "spdx": "UPL-1.0",
+   "archived": false,
+   "fork": false,
+   "default_branch": "main",
+   "pushed_at": "2023-08-24T13:52:19Z"
+  },
+  {
+   "repo": "oracle-samples/vbcs-oic-fs-identity-propagation-sample",
+   "should_ingest": true,
+   "spdx": "UPL-1.0",
+   "archived": false,
+   "fork": false,
+   "default_branch": "main",
+   "pushed_at": "2024-03-15T14:26:07Z"
+  },
+  {
+   "repo": "oracle/cloud-asset-integration-oic-parkinglotpattern-sample",
+   "should_ingest": true,
+   "spdx": "UPL-1.0",
+   "archived": true,
+   "fork": false,
+   "default_branch": "master",
+   "pushed_at": "2020-08-30T15:35:07Z"
+  },
+  {
+   "repo": "oracle/cloud-asset-oda-agent-handover",
+   "should_ingest": true,
+   "spdx": "UPL-1.0",
+   "archived": true,
+   "fork": false,
+   "default_branch": "master",
+   "pushed_at": "2023-03-01T14:53:26Z"
+  },
+  {
+   "repo": "oracle/cloud-asset-hcm-dataloading-using-soacs-samples",
+   "should_ingest": true,
+   "spdx": "UPL-1.0",
+   "archived": true,
+   "fork": false,
+   "default_branch": "master",
+   "pushed_at": "2020-03-12T16:36:46Z"
+  },
+  {
+   "repo": "oracle/cloud-asset-erp-dataloading-using-java",
+   "should_ingest": true,
+   "spdx": "UPL-1.0",
+   "archived": true,
+   "fork": false,
+   "default_branch": "master",
+   "pushed_at": "2022-08-26T14:54:52Z"
+  },
+  {
+   "repo": "Jay-reddy-adv/Employee-Absence-Trends-by-Department-and-Business-Unit---OTBI",
+   "should_ingest": false,
+   "spdx": null,
+   "archived": false,
+   "fork": false,
+   "default_branch": "main",
+   "pushed_at": "2025-07-18T18:01:48Z"
+  },
+  {
+   "repo": "oracle/cloud-asset-oda-recruitmentbot",
+   "should_ingest": true,
+   "spdx": "UPL-1.0",
+   "archived": true,
+   "fork": false,
+   "default_branch": "master",
+   "pushed_at": "2020-01-09T18:28:12Z"
+  },
+  {
+   "repo": "oracle/cloud-asset-digital-assistant-smalltalk-bot",
+   "should_ingest": true,
+   "spdx": "UPL-1.0",
+   "archived": true,
+   "fork": false,
+   "default_branch": "master",
+   "pushed_at": "2023-09-22T17:56:00Z"
+  },
+  {
+   "repo": "oracle-samples/fusion-cloudnative-360-sample",
+   "should_ingest": true,
+   "spdx": "UPL-1.0",
+   "archived": false,
+   "fork": false,
+   "default_branch": "main",
+   "pushed_at": "2023-08-22T09:43:39Z"
+  },
+  {
+   "repo": "oracle/cloud-asset-fusion-jcs-extension-with-idcs",
+   "should_ingest": true,
+   "spdx": "UPL-1.0",
+   "archived": true,
+   "fork": false,
+   "default_branch": "master",
+   "pushed_at": "2019-11-28T10:42:23Z"
+  },
+  {
+   "repo": "oracle-samples/bicc-extract-logs-server-sample",
+   "should_ingest": false,
+   "spdx": "UPL-1.0",
+   "archived": false,
+   "fork": false,
+   "default_branch": "main",
+   "pushed_at": "2024-11-25T20:29:38Z"
+  },
+  {
+   "repo": "oracle/cloud-asset-oci-msfailovercluster",
+   "should_ingest": false,
+   "spdx": "UPL-1.0",
+   "archived": true,
+   "fork": false,
+   "default_branch": "master",
+   "pushed_at": "2020-07-14T04:43:48Z"
+  },
+  {
+   "repo": "oracle-samples/hcm-onboarding-photo-sample",
+   "should_ingest": false,
+   "spdx": "UPL-1.0",
+   "archived": false,
+   "fork": false,
+   "default_branch": "main",
+   "pushed_at": "2023-10-13T17:56:46Z"
+  },
+  {
+   "repo": "oracle-samples/oci-streaming-datasync-sample",
+   "should_ingest": false,
+   "spdx": "UPL-1.0",
+   "archived": false,
+   "fork": false,
+   "default_branch": "main",
+   "pushed_at": "2023-08-24T08:08:28Z"
+  },
+  {
+   "repo": "oracle/cloud-asset-fusion-unifiedtasklist-sample",
+   "should_ingest": false,
+   "spdx": "UPL-1.0",
+   "archived": true,
+   "fork": false,
+   "default_branch": "master",
+   "pushed_at": "2020-12-01T05:21:41Z"
+  },
+  {
+   "repo": "oracle/cloud-asset-ics-agentkeystore-scripts",
+   "should_ingest": false,
+   "spdx": "UPL-1.0",
+   "archived": true,
+   "fork": false,
+   "default_branch": "master",
+   "pushed_at": "2018-11-29T22:00:45Z"
+  },
+  {
+   "repo": "oracle-samples/project-task-risk-with-nlp-sample",
+   "should_ingest": false,
+   "spdx": "UPL-1.0",
+   "archived": true,
+   "fork": false,
+   "default_branch": "main",
+   "pushed_at": "2023-08-24T10:15:19Z"
+  },
+  {
+   "repo": "oracle/fusion-ai-studio",
+   "should_ingest": true,
+   "spdx": "UPL-1.0",
+   "archived": false,
+   "fork": false,
+   "default_branch": "release-26D",
+   "pushed_at": "2026-11-25T18:09:09Z"
+  },
+  {
+   "repo": "oracle/Fusion-Setup-Configuration-Registry",
+   "should_ingest": true,
+   "spdx": "UPL-1.0",
+   "archived": false,
+   "fork": false,
+   "default_branch": "main",
+   "pushed_at": "2026-11-20T23:01:22Z"
+  },
+  {
+   "repo": "oracle-samples/fusion-ai-skills",
+   "should_ingest": true,
+   "spdx": "UPL-1.0",
+   "archived": false,
+   "fork": false,
+   "default_branch": "main",
+   "pushed_at": "2026-09-09T12:50:50Z"
+  }
+ ]
+}

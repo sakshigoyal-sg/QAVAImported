@@ -37,11 +37,10 @@ backend flipped, proving the shim holds up under real call patterns, not
 just synthetic ones. See ADR-055 for the full design record.
 """
 import itertools
-import os
 import re
 from abc import ABC, abstractmethod
 from enum import Enum
-from urllib.parse import quote
+from core.pg_password import postgres_connect_timeout, postgres_dsn
 
 
 class DatabaseDomain(Enum):
@@ -295,7 +294,7 @@ class _PGConnCtx:
         # asyncpg's own default connect timeout is 60 s: with PostgreSQL down, every
         # IDENTITY call (including the user lookup on each authenticated request)
         # hung for a full minute before failing. Fail fast instead.
-        timeout = float(os.environ.get("POSTGRES_CONNECT_TIMEOUT", "10"))
+        timeout = postgres_connect_timeout()
         self._raw = await asyncpg.connect(dsn=self._dsn, timeout=timeout)
         return _PGConn(self._raw)
 
@@ -316,15 +315,7 @@ class PostgresConnectionProvider(ConnectionProvider):
     """
 
     def _dsn(self) -> str:
-        # user / password / db are percent-encoded: a password containing @ / : # or %
-        # otherwise produced a DSN that parsed into the wrong host or failed outright.
-        return (
-            f"postgresql://{quote(os.environ.get('POSTGRES_USER', 'oracle'), safe='')}:"
-            f"{quote(os.environ.get('POSTGRES_PASSWORD', 'oracledev'), safe='')}@"
-            f"{os.environ.get('POSTGRES_HOST', 'localhost')}:"
-            f"{os.environ.get('POSTGRES_PORT', '5432')}/"
-            f"{quote(os.environ.get('POSTGRES_DB', 'portal'), safe='')}"
-        )
+        return postgres_dsn()
 
     def connection(self):
         return _PGConnCtx(self._dsn())
@@ -364,10 +355,10 @@ class RepositoryRouter:
         backend = settings.database_backend_map[domain.value]
         try:
             return self._PROVIDERS[backend]
-        except KeyError:
+        except KeyError as _err:
             raise NotImplementedError(
                 f"database backend {backend!r} for domain {domain.value!r} is not implemented yet"
-            )
+            ) from _err
 
     def connection(self, domain: DatabaseDomain):
         return self._provider_for(domain).connection()

@@ -1,0 +1,34 @@
+{
+  "kb_id": "499f0627-3eca-4511-9388-8ea72ece309e",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:42:39.025705+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:42:39.025705+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Time and Labor",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faitl",
+    "guide_title": "Implementing Time and Labor",
+    "chapter_title": "Workforce Management Profile Options",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faitl/workforce-management-profile-options.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faitl",
+    "hcm",
+    "oracle_docs",
+    "time and labor"
+  ],
+  "content": "Oracle HCM \u2014 Time and Labor: Implementing Time and Labor. Chapter: Workforce Management Profile Options. Sections: . To enable various features, including whether people use classic, responsive, or enhanced time cards and Oracle Search, use these profile options. To edit the site-level profile values, go to Setup and Maintenance > Tasks panel > Search > Manage Administrator Profile Values . Profile Option Code Description Default Value HWM_MANAGER_RESPONSIVE_PAGES_ENABLED Enable the mobile-responsive time card pages for managers. Y HWM_MANAGER_SCHEDULES_RESPONSIVE_PAGES_ENABLED Enable the mobile-responsive team schedule and worker calendar pages for managers. Y HWM_TIME_AND_LABOR_MANAGER_RESPONSIVE_PAGES_ENABLED Enable the mobile-responsive pages for time and labor managers and administrators. Y HWM_TIME_AND_LABOR_MANAGER_SCHEDULES_RESPONSIVE_PAGES_ENABLED Enable the mobile-responsive team schedule and worker calendar pages for time and labor managers. N HWM_WORKER_RESPONSIVE_PAGES_ENABLED Enable the mobile-responsive time card pages for workers. Y HWM_WORKER_SCHEDULES_RESPONSIVE_PAGES_ENABLED Enable the mobile-responsive calendar and team schedule pages for workers. Y ORA_HWM_DECIMAL_ROUNDING_LIMIT Specify the decimal precision that Workforce Management apps use in time calculations. 3 ORA_HWM_ELASTIC_SEARCH_ENABLED Enable the use of Oracle Search on time card pages. For people to see search results, when you enable elastic search, you need to also define an HXT data security policy. If you don\u2019t enable elastic search, the HXT data security policy isn't required. But if you use Oracle Search for persons and the HR person LOV, you need to enable the ORA_HXT_TM_DSP profile option. No ORA_HWM_ELASTIC_SEARCH_INITIAL_TC_INGEST_RGE Pull all previous time cards with periods during the specified range, in months and up to 12, into the time card search index. Also pull any applicable current and future time cards. 12 ORA_HWM_EVENT_INLINE_THRESHOLD The maximum number of time record groups handled in a request for inline processing of the related time record events. 3 ORA_HWM_INTERNAL_TEST_FLAGS Set internal flags to enable various processes in time repository. Change the value only when directed to by Oracle Support. WFM_TM_CACHE_JSERIAL_DISABLE To delay the transfer of deleted time entries until the corresponding time card is approved for the time consumer, set the value to: WFM_TM_CACHE_JSERIAL_DISABLE WFM_XFR_DEL_ENTRY_ON_APPR_ENABLED Note: There's a space separating the two WFM_ terms. ORA_HWM_MANAGER_VBCS_TC_SEARCH_ENABLED Enable line managers to use the Visual Builder Studio time card search page. No ORA_HWM_PJC_VALIDATE_ONLY_UPDATED_ENTRIES Identify which project costing time card entries to validate. No validates all entries. Yes validates only entries that changed since the last time card validation. No ORA_HWM_REQUEST_TIME_CHANGES_REDWOOD_PAGE_ENABLED Enable the Redwood request time changes page. No ORA_HWM_RULES_LOG_LEVEL Set the logging level for the processing of fast formulas in time repository rules. The default level is 300, which is the finest level. In",
+  "chapter_title": "Workforce Management Profile Options",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faitl/workforce-management-profile-options.html",
+  "guide_title": "Implementing Time and Labor",
+  "product": "Time and Labor",
+  "pillar": "HCM"
+}

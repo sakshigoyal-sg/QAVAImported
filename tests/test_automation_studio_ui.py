@@ -127,6 +127,21 @@ def _api(base, token):
     return httpx.Client(base_url=base, headers={"Authorization": f"Bearer {token}"}, timeout=30)
 
 
+async def _reviewer(base, proj, owner):
+    """VAPT-023: an approval comes from someone other than the test's author and
+    submitter. Returns an API client for a second project_admin member."""
+    u, token = await _user("project_admin")
+    await add_project_member(proj["id"], u["id"], "project_admin", owner["id"])
+    return _api(base, token)
+
+
+def _submit_and_approve(author, reviewer, P, test_id):
+    """Author submits for review; the reviewer approves. Returns the approval response."""
+    r = author.post(P + f"/tests/{test_id}/state", json={"action": "submit"})
+    assert r.status_code == 200, r.text
+    return reviewer.post(P + f"/tests/{test_id}/state", json={"action": "approve"})
+
+
 def _drain_until_idle(max_runs=10):
     """Run the real worker on its own thread (as a separate worker process
     would): the test's own Playwright already owns this thread's event loop."""
@@ -149,10 +164,11 @@ async def test_full_authoring_journey_through_the_ui(qava, fixture_url):
     owner, token = await _user("project_admin")
     proj = await create_project(owner["id"], "UI Journey", "Client", ["AP"])
     pid = proj["id"]
-    await asyncio.to_thread(_journey, qava, fixture_url, token, pid)
+    reviewer = await _reviewer(qava, proj, owner)
+    await asyncio.to_thread(_journey, qava, fixture_url, token, pid, reviewer)
 
 
-def _journey(base, fixture_url, token, pid):
+def _journey(base, fixture_url, token, pid, reviewer):
     api = _api(base, token)
     P = f"/api/studio/projects/{pid}"
     with sync_playwright() as pw:
@@ -169,13 +185,22 @@ def _journey(base, fixture_url, token, pid):
         assert headings["overview"].endswith("Automation overview")
         assert headings["environments"] == "Environments" and headings["governance"] == "Settings & Governance"
         assert headings["builder"] == "Flow Builder"                        # empty state when no test is open
-        # Overview empty state offers the three getting-started links
+        # Overview: the getting-started checklist reflects real project state (nothing done yet)
         ui.go("overview")
-        assert "Get started in three steps" in page.inner_text("#st-body")
+        body = page.inner_text("#st-body")
+        assert "Get started" in body and "0 of 4 done" in body
+        # shell: breadcrumb follows the area, the rail collapses and remembers it
+        assert page.inner_text("#st-crumb") == "Overview"
+        page.click(".st-rail-collapse")
+        assert "collapsed" in page.get_attribute("#st-shell", "class")
+        page.click(".st-rail-collapse")
+        assert "collapsed" not in page.get_attribute("#st-shell", "class")
 
         # ── Environments: register through the form ──
         ui.go("environments")
         page.click("#st-body button:has-text('Register environment')")
+        # dialogs live outside the Studio page: their design tokens must still resolve (solid panel)
+        assert page.evaluate("getComputedStyle(document.querySelector('.st-modal')).backgroundColor") == "rgb(255, 255, 255)"
         page.fill("#en-name", "Fixture TEST")
         page.select_option("#en-app", "oracle_fusion")
         page.fill("#en-url", fixture_url)
@@ -192,7 +217,7 @@ def _journey(base, fixture_url, token, pid):
         assert len(envs) == 1 and envs[0]["has_password"] and envs[0]["login_profile"]["start_path"] == "login.html"
         env_id = envs[0]["id"]
         # PROD is refused at registration time? No: PROD can be registered but never recorded/run. Check the run dialog later.
-        page.click("#st-body button:has-text('Check reachability')")
+        page.click("#st-body button:has-text('Check connection')")
         page.wait_for_function("() => /Reachable/.test(document.getElementById('st-msg').innerText)", timeout=15000)
 
         # ── Test Data: data set through the grid editor, then a secret ──
@@ -236,43 +261,66 @@ def _journey(base, fixture_url, token, pid):
         page.fill("#st-new-name", "Sign-in page shows fields")
         page.fill("#st-new-folder", "Smoke")
         ui.modal_click("Create")
-        page.wait_for_selector("#fb-canvas .fb2-start")
+        page.wait_for_selector("#fb-canvas .qfc-start")
         tid = page.evaluate("st.ed.test.id")
         # 1) double-click to append "Open page", set its URL in the inspector
         page.dblclick(".fb2-pi[data-new='navigate']")
         page.fill("#fbv-value", "login.html")
-        # 2) real drag and drop of a Stage onto the canvas (first drop zone)
-        page.drag_and_drop(".fb2-pi[data-new='@group']", "#fb-canvas > .fb2-drop[data-index='1']")
+        # 2) "Open page" is selected (a step, not a container), so double-clicking
+        # Stage inserts it right after — the React Flow canvas auto-lays-out
+        # rather than accepting drops at an exact position, so the old canvas's
+        # per-container drop zones are replaced by "selection decides where the
+        # next palette item lands" (see fbAppend in static/pages/studio.js).
+        page.dblclick(".fb2-pi[data-new='@group']")
         assert page.evaluate("st.ed.defn.nodes.map(n => n.type)") == ["step", "group"]
         page.fill("#fbi-name", "Check the page")
-        # 3) drop a verification INTO the stage, bound to the repository object
-        page.drag_and_drop(".fb2-pi[data-new='assert_visible']", ".fb2-group .fb2-drop[data-key='children']")
+        # 3) the empty Stage is now selected, so the next item lands INSIDE it
+        page.dblclick(".fb2-pi[data-new='assert_visible']")
         page.select_option("#fb-inspector .st-field select", "object")
         assert page.evaluate("st.ed.defn.nodes[1].children[0].target.object_id") == obj["id"]
-        # 4) a decision with a typed-locator verification in its Then branch
+        # 4) deselect (back to root level), then a decision with a typed-locator
+        # verification in its Then branch
+        page.evaluate("fbSelect(null)")
         page.dblclick(".fb2-pi[data-new='@if']")
         page.fill("#fbi-desc", "Password field shown?")
         page.click("#fb-inspector button:has-text('+ Locator')")
         page.select_option("#fb-inspector .fb2-cand select", "label")
         page.fill("#fb-inspector .fb2-cand input", "Password")
-        page.drag_and_drop(".fb2-pi[data-new='assert_visible']", ".fb2-if .fb2-branch:first-child .fb2-drop")
+        # the decision is selected -> the next item lands in its Then branch
+        page.dblclick(".fb2-pi[data-new='assert_visible']")
         page.click("#fb-inspector button:has-text('+ Locator')")
         page.select_option("#fb-inspector .fb2-cand select", "role")
         page.fill("#fb-inspector .fb2-cand input", "button:Sign In")
-        # 5) a loop over the data set containing a screenshot
+        # 5) deselect (back to root level), then a loop over the data set
+        # containing a screenshot
+        page.evaluate("fbSelect(null)")
         page.dblclick(".fb2-pi[data-new='@loop']")
         page.select_option("#fb-inspector .st-field select", "rows")
         page.select_option("#fb-inspector .st-field:nth-of-type(2) select", str(ds[0]["id"]))
-        page.drag_and_drop(".fb2-pi[data-new='screenshot']", ".fb2-group.loop .fb2-drop[data-key='children']")
+        page.dblclick(".fb2-pi[data-new='screenshot']")
         # 6) reorder: move the decision above the stage with the Up button
         if_id = page.evaluate("st.ed.defn.nodes[2].id")
         page.evaluate("(id) => fbSelect(id)", if_id)
         page.click("#fb-inspector button:has-text('↑ Up')")
         assert page.evaluate("st.ed.defn.nodes.map(n => n.type)") == ["step", "if", "group", "loop"]
         assert "Unsaved changes" in page.inner_text("#fb-dirty")
-        # 7) navigating away with unsaved changes asks first (dialog accepted -> handled), so save now
-        ui.dialog_answers.append("Built in the UI test")
+        # undo / redo (toolbar and keyboard) restore the exact definition
+        page.click(".fb2-toolbar button[aria-label='Undo']")
+        assert page.evaluate("st.ed.defn.nodes.map(n => n.type)") == ["step", "group", "if", "loop"]
+        page.keyboard.press("Control+y")
+        assert page.evaluate("st.ed.defn.nodes.map(n => n.type)") == ["step", "if", "group", "loop"]
+        # the action library filters as you type
+        page.fill("#fb-pal-q", "verify text")
+        visible = page.eval_on_selector_all(".fb2-pi:not(.hide)", "xs => xs.map(x => x.dataset.new)")
+        assert "assert_text" in visible and "click" not in visible
+        page.fill("#fb-pal-q", "")
+        # 7) Save version: fbSave now shows ui-kit's own prompt dialog (never a
+        # native prompt()), so fill and confirm it directly instead of the
+        # Studio helper's native-dialog auto-accept.
         page.click("#fb-save")
+        page.wait_for_selector(".ui-dialog .field-input")
+        page.fill(".ui-dialog .field-input", "Built in the UI test")
+        page.click(".ui-dialog button.btn-primary")
         page.wait_for_function("() => /Saved version 2/.test(document.getElementById('st-msg').innerText)", timeout=15000)
         saved = api.get(P + f"/tests/{tid}").json()
         assert saved["latest_version"] == 2 and saved["errors"] == [], saved["errors"]
@@ -288,7 +336,7 @@ def _journey(base, fixture_url, token, pid):
         # 8) reopen from the repository: the canvas shows the saved flow
         ui.go("tests")
         page.click(f"#st-body tr.click:has-text('Sign-in page shows fields')")
-        page.wait_for_selector("#fb-canvas .fb2-if")
+        page.wait_for_selector("#fb-canvas .qfc-decision")
         assert page.evaluate("st.ed.defn.nodes.length") == 4 and "Saved" == page.inner_text("#fb-dirty")
         # 9) step list and technical view render the same definition
         page.click(".fb2-toolbar button:has-text('Step list')")
@@ -305,9 +353,19 @@ def _journey(base, fixture_url, token, pid):
         page.wait_for_selector("#fb-cmp .st-card")
         assert "Added" in page.inner_text("#fb-cmp")
         ui.modal_click("Close")
-        # 11) approve through the More menu
-        page.select_option("select[aria-label='More actions']", "approve")
-        page.wait_for_function("() => /Approved/.test(document.getElementById('st-msg').innerText)", timeout=15000)
+        # 11) submit for review through the More menu; the author cannot approve their
+        #     own test (VAPT-023), so the UI reports the refusal and a second person approves
+        page.select_option("select[aria-label='More actions']", "submit")
+        page.wait_for_function("() => /In review/.test(document.getElementById('st-msg').innerText)", timeout=15000)
+        assert api.get(P + f"/tests/{tid}").json()["state"] == "IN_REVIEW"
+        # the UI does not offer the author an Approve it knows will be refused: the option is
+        # disabled and the reason is on screen; the server still refuses a direct call
+        page.wait_for_selector("#fb-self-approval")
+        assert "someone else has to approve it" in page.inner_text("#fb-self-approval")
+        assert page.is_disabled("select[aria-label='More actions'] option[value='approve']")
+        refused = api.post(P + f"/tests/{tid}/state", json={"action": "approve"})
+        assert refused.status_code in (403, 409), refused.text
+        assert reviewer.post(P + f"/tests/{tid}/state", json={"action": "approve"}).status_code == 200
         assert api.get(P + f"/tests/{tid}").json()["state"] == "APPROVED"
 
         # ── Run from the builder, worker executes, result page shows real step rows ──
@@ -355,10 +413,16 @@ def _journey(base, fixture_url, token, pid):
         ui.go("overview")
         assert "Get started" not in page.inner_text("#st-body")
 
-        # ── Governance renders policies and the audit trail of what we just did ──
+        # ── Governance: tabs for access, rules and the audit trail of what we just did ──
         ui.go("governance")
-        g = page.inner_text("#st-body")
-        assert "Rules QAVA enforces" in g and "STUDIO_" in g
+        assert "Project access" in page.inner_text("#st-body")
+        page.click(".st-tabs button:has-text('Rules')")
+        page.wait_for_selector("#st-body h3:has-text('Rules QAVA enforces')")
+        page.click(".st-tabs button:has-text('Audit trail')")
+        page.wait_for_selector("#gov-audit")
+        assert "studio_" in page.inner_text("#gov-audit").lower()
+        page.fill("#gov-q", "zz-no-such-event")
+        assert page.eval_on_selector_all("#gov-audit tr:not([hidden])", "rs => rs.length") == 1   # header only
 
         # ── 375 px: no horizontal page scroll on any area ──
         page.set_viewport_size({"width": 375, "height": 812})
@@ -430,6 +494,34 @@ def _perm_checks(base, atoken, vtoken, xtoken, tid, env_id):
         page.goto(base + "/app/automation-studio")
         page.wait_for_selector("#st-body .st-empty", timeout=20000)
         assert "No projects yet" in page.inner_text("#st-body")
+        # Every module in the rail must keep saying so, never call the API with
+        # a missing project id ("Input should be a valid integer" regression)
+        studio_calls = []
+        page.on("request", lambda r: "/api/studio/projects/" in r.url and studio_calls.append(r.url))
+        for area in ("tests", "components", "objects", "data", "suites", "runs", "reports", "environments", "governance"):
+            page.click(f".st-rail a[data-area='{area}']")
+            page.wait_for_timeout(150)
+            body = page.inner_text("#st-body")
+            assert "No projects yet" in body and "valid integer" not in body, (area, body)
+        assert not studio_calls, studio_calls
+        assert not ui.errors, ui.errors
+        page.close()
+        # A module clicked while the project list is still loading opens once it
+        # arrives, instead of failing with a request for project "null"
+        page = br.new_page(viewport={"width": 1280, "height": 900})
+        ui = Studio(page, base)
+        bad = []
+        page.on("response", lambda r: "/api/studio/" in r.url and r.status >= 400 and bad.append((r.status, r.url)))
+        # Delay only the project list, in the page, so the click lands mid-load
+        page.add_init_script("""(() => { const f = window.fetch; window.fetch = async (u, o) => {
+            if (String(u).endsWith('/api/copilot/projects')) await new Promise((r) => setTimeout(r, 1500));
+            return f(u, o); }; })();""")
+        page.add_init_script(f"sessionStorage.setItem('portal_token', {atoken!r});")
+        page.goto(base + "/app/automation-studio")
+        page.wait_for_selector(".st-rail a[data-area='runs']", timeout=20000)
+        page.click(".st-rail a[data-area='runs']")
+        page.wait_for_function("() => { const h = document.querySelector('#st-body h1'); return h && h.innerText.includes('Execution Centre'); }", timeout=20000)
+        assert not bad, bad
         assert not ui.errors, ui.errors
         br.close()
 
@@ -450,9 +542,10 @@ def _error_states(base, token, pid):
         page.remove_listener("dialog", ui._dialog)
         page.on("dialog", lambda d: (alerts.append(d.message), d.accept()))
         ui.open(token)
-        # Run is disabled without an environment; Record says to register one
+        # Without an environment, Record & Create explains what to do instead of offering a dead button
         ui.go("record")
-        assert page.is_disabled("#st-body button:has-text('Start recording')")
+        assert page.query_selector("#st-body button:has-text('Start recording')") is None
+        assert "Register an environment first" in page.inner_text("#st-body")
         # Approving a test with no verification is refused, and the reason is shown
         ui.go("tests")
         page.click("#st-body button:has-text('New test')")
@@ -462,10 +555,16 @@ def _error_states(base, token, pid):
         page.dblclick(".fb2-pi[data-new='navigate']")
         page.fill("#fbv-value", "login.html")
         page.click("#fb-save")
+        page.wait_for_selector(".ui-dialog .field-input")
+        page.click(".ui-dialog button.btn-primary")
         page.wait_for_function("() => /Saved version/.test(document.getElementById('st-msg').innerText)", timeout=15000)
-        page.select_option("select[aria-label='More actions']", "approve")
-        page.wait_for_function("() => document.getElementById('st-msg').className.includes('bad')", timeout=15000)
-        assert "verification" in ui.msg().lower() or "check" in ui.msg().lower(), ui.msg()
+        # a draft is never offered Approve (it must be submitted for review first) ...
+        assert page.query_selector("select[aria-label='More actions'] option[value='approve']") is None
+        # ... and once submitted, its own author is told why Approve is not available to them
+        # (the no-verification refusal itself is a server rule: tests/test_automation_studio_e2e.py)
+        page.select_option("select[aria-label='More actions']", "submit")
+        page.wait_for_selector("#fb-self-approval", timeout=15000)
+        assert page.is_disabled("select[aria-label='More actions'] option[value='approve']")
         # A data set with an invalid column name is rejected with the server's message
         ui.go("data")
         page.click("#st-body button:has-text('New data set')")
@@ -473,7 +572,9 @@ def _error_states(base, token, pid):
         page.fill("#ds-grid th input", "bad column!")
         page.press("#ds-grid th input", "Tab")
         ui.modal_click("Save")
-        page.wait_for_timeout(800)
-        assert alerts, "invalid data set saved without an error"
+        # shown inside the dialog (never a native alert), and the dialog stays open
+        page.wait_for_selector("#st-modal .st-modal-err", timeout=10000)
+        assert page.inner_text("#st-modal .st-modal-err").strip(), "invalid data set saved without an error"
+        assert not alerts, alerts
         assert not ui.errors, ui.errors
         br.close()

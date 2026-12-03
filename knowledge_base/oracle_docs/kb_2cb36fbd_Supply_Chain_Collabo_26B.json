@@ -1,0 +1,34 @@
+{
+  "kb_id": "2cb36fbd-4d77-4e43-9362-e2e79e097e54",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:56:29.574700+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:56:29.574700+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Supply Chain Collaboration",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "faucc",
+    "guide_title": "Using Supply Chain Collaboration",
+    "chapter_title": "Vendor-Managed Inventory User Roles",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faucc/vendor-managed-inventory-user-roles.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faucc",
+    "oracle_docs",
+    "scm",
+    "supply chain collaboration"
+  ],
+  "content": "Oracle SCM \u2014 Supply Chain Collaboration: Using Supply Chain Collaboration. Chapter: Vendor-Managed Inventory User Roles. Sections: . The following table describes the vendor-managed\ninventory (VMI) user roles: User Role Description Vendor-Managed Inventory Analyst An enterprise user who can perform the following tasks using Oracle Supply Chain Collaboration work area and REST services: Monitor replenishment status using\nthe Manage Inventory page and infolets View on-hand quantities for replenishment\nitems View min-max inventory thresholds Review replenishment item transactions Monitor replenishment requests\nusing the Manage Replenishment Requests page and the Replenishment\nRequests infolet Monitor the replenishment life\ncycle by viewing replenishment item transactions and the Replenishment\nLife Cycle infolet Supply Chain Application Administrator An enterprise user who can perform the following\ntasks: Manage VMI network relationships Manage VMI analysts Manage network and enterprise user\ndata security using REST services Supplier Inventory Manager A supplier user who can perform the following tasks using Oracle Supplier Portal work area and REST services: Monitor replenishment status using\nthe Manage Inventory page View on-hand quantities for replenishment\nitems View and provide minimum and maximum\ninventory thresholds Create replenishment requests Monitor the replenishment life\ncycle by viewing replenishment item transactions",
+  "chapter_title": "Vendor-Managed Inventory User Roles",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faucc/vendor-managed-inventory-user-roles.html",
+  "guide_title": "Using Supply Chain Collaboration",
+  "product": "Supply Chain Collaboration",
+  "pillar": "SCM"
+}

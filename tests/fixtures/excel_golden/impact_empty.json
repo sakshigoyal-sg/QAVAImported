@@ -1,0 +1,2887 @@
+{
+ "sheets": [
+  {
+   "cells": {
+    "A1": {
+     "align": [
+      "center",
+      "center",
+      null
+     ],
+     "border": null,
+     "fill": [
+      "solid",
+      "00C50034"
+     ],
+     "font": [
+      true,
+      false,
+      14.0,
+      "00FFFFFF"
+     ],
+     "v": "ORACLE FUSION CLOUD 26A — RELEASE IMPACT ANALYSIS"
+    },
+    "A10": {
+     "align": [
+      "left",
+      "top",
+      null
+     ],
+     "border": [
+      "thin",
+      "00CCCCCC"
+     ],
+     "fill": [
+      "solid",
+      "00F5F5F5"
+     ],
+     "font": [
+      true,
+      false,
+      9.0,
+      null
+     ],
+     "v": "Document Summary"
+    },
+    "A12": {
+     "align": [
+      "center",
+      "center",
+      null
+     ],
+     "border": [
+      "thin",
+      "00CCCCCC"
+     ],
+     "fill": [
+      "solid",
+      "008B0000"
+     ],
+     "font": [
+      true,
+      false,
+      9.0,
+      "00FFFFFF"
+     ],
+     "v": "Critical Items"
+    },
+    "A13": {
+     "align": [
+      "center",
+      "center",
+      null
+     ],
+     "border": [
+      "thin",
+      "00CCCCCC"
+     ],
+     "fill": [
+      "solid",
+      "008B0000"
+     ],
+     "font": [
+      true,
+      false,
+      22.0,
+      "00FFFFFF"
+     ],
+     "v": 0
+    },
+    "A2": {
+     "align": [
+      "center",
+      "center",
+      null
+     ],
+     "border": null,
+     "fill": null,
+     "font": [
+      false,
+      false,
+      10.0,
+      "001E3C78"
+     ],
+     "v": "Module Focus: All  |  Analysis Date: 01-Jan-2026  |  InfoBeans Technologies"
+    },
+    "A4": {
+     "align": [
+      "center",
+      "center",
+      null
+     ],
+     "border": null,
+     "fill": [
+      "solid",
+      "00E8520A"
+     ],
+     "font": [
+      true,
+      false,
+      16.0,
+      "00FFFFFF"
+     ],
+     "v": "OVERALL RISK LEVEL: MEDIUM"
+    },
+    "A6": {
+     "align": [
+      "center",
+      "center",
+      null
+     ],
+     "border": [
+      "thin",
+      "00CCCCCC"
+     ],
+     "fill": [
+      "solid",
+      "00C50034"
+     ],
+     "font": [
+      true,
+      false,
+      9.0,
+      "00FFFFFF"
+     ],
+     "v": "Impacted Modules"
+    },
+    "A7": {
+     "align": [
+      "center",
+      "center",
+      null
+     ],
+     "border": [
+      "thin",
+      "00CCCCCC"
+     ],
+     "fill": [
+      "solid",
+      "00C50034"
+     ],
+     "font": [
+      true,
+      false,
+      22.0,
+      "00FFFFFF"
+     ],
+     "v": 0
+    },
+    "A9": {
+     "align": [
+      "left",
+      "top",
+      true
+     ],
+     "border": [
+      "thin",
+      "00CCCCCC"
+     ],
+     "fill": [
+      "solid",
+      "00F5F5F5"
+     ],
+     "font": [
+      true,
+      false,
+      9.0,
+      null
+     ],
+     "v": "Executive Summary"
+    },
+    "B10": {
+     "align": [
+      "left",
+      "top",
+      true
+     ],
+     "border": [
+      "thin",
+      "00CCCCCC"
+     ],
+     "fill": null,
+     "font": [
+      false,
+      false,
+      9.0,
+      null
+     ],
+     "v": null
+    },
+    "B12": {
+     "align": [
+      "center",
+      "center",
+      null
+     ],
+     "border": [
+      "thin",
+      "00CCCCCC"
+     ],
+     "fill": [
+      "solid",
+      "007C3AED"
+     ],
+     "font": [
+      true,
+      false,
+      9.0,
+      "00FFFFFF"
+     ],
+     "v": "AI Capabilities"
+    },
+    "B13": {
+     "align": [
+      "center",
+      "center",
+      null
+     ],
+     "border": [
+      "thin",
+      "00CCCCCC"
+     ],
+     "fill": [
+      "solid",
+      "007C3AED"
+     ],
+     "font": [
+      true,
+      false,
+      22.0,
+      "00FFFFFF"
+     ],
+     "v": 0
+    },
+    "B6": {
+     "align": [
+      "center",
+      "center",
+      null
+     ],
+     "border": [
+      "thin",
+      "00CCCCCC"
+     ],
+     "fill": [
+      "solid",
+      "00C50034"
+     ],
+     "font": [
+      true,
+      false,
+      9.0,
+      "00FFFFFF"
+     ],
+     "v": "High Severity"
+    },
+    "B7": {
+     "align": [
+      "center",
+      "center",
+      null
+     ],
+     "border": [
+      "thin",
+      "00CCCCCC"
+     ],
+     "fill": [
+      "solid",
+      "00C50034"
+     ],
+     "font": [
+      true,
+      false,
+      22.0,
+      "00FFFFFF"
+     ],
+     "v": 0
+    },
+    "B9": {
+     "align": [
+      "left",
+      "top",
+      true
+     ],
+     "border": [
+      "thin",
+      "00CCCCCC"
+     ],
+     "fill": null,
+     "font": [
+      false,
+      false,
+      9.0,
+      null
+     ],
+     "v": null
+    },
+    "C12": {
+     "align": [
+      "center",
+      "center",
+      null
+     ],
+     "border": [
+      "thin",
+      "00CCCCCC"
+     ],
+     "fill": [
+      "solid",
+      "00E8520A"
+     ],
+     "font": [
+      true,
+      false,
+      9.0,
+      "00FFFFFF"
+     ],
+     "v": "Opt-In Required"
+    },
+    "C13": {
+     "align": [
+      "center",
+      "center",
+      null
+     ],
+     "border": [
+      "thin",
+      "00CCCCCC"
+     ],
+     "fill": [
+      "solid",
+      "00E8520A"
+     ],
+     "font": [
+      true,
+      false,
+      22.0,
+      "00FFFFFF"
+     ],
+     "v": 0
+    },
+    "C6": {
+     "align": [
+      "center",
+      "center",
+      null
+     ],
+     "border": [
+      "thin",
+      "00CCCCCC"
+     ],
+     "fill": [
+      "solid",
+      "008B0000"
+     ],
+     "font": [
+      true,
+      false,
+      9.0,
+      "00FFFFFF"
+     ],
+     "v": "Breaking Changes"
+    },
+    "C7": {
+     "align": [
+      "center",
+      "center",
+      null
+     ],
+     "border": [
+      "thin",
+      "00CCCCCC"
+     ],
+     "fill": [
+      "solid",
+      "008B0000"
+     ],
+     "font": [
+      true,
+      false,
+      22.0,
+      "00FFFFFF"
+     ],
+     "v": 0
+    },
+    "D12": {
+     "align": [
+      "center",
+      "center",
+      null
+     ],
+     "border": [
+      "thin",
+      "00CCCCCC"
+     ],
+     "fill": [
+      "solid",
+      "001E3C78"
+     ],
+     "font": [
+      true,
+      false,
+      9.0,
+      "00FFFFFF"
+     ],
+     "v": "Redwood Changes"
+    },
+    "D13": {
+     "align": [
+      "center",
+      "center",
+      null
+     ],
+     "border": [
+      "thin",
+      "00CCCCCC"
+     ],
+     "fill": [
+      "solid",
+      "001E3C78"
+     ],
+     "font": [
+      true,
+      false,
+      22.0,
+      "00FFFFFF"
+     ],
+     "v": 0
+    },
+    "D6": {
+     "align": [
+      "center",
+      "center",
+      null
+     ],
+     "border": [
+      "thin",
+      "00CCCCCC"
+     ],
+     "fill": [
+      "solid",
+      "001E3C78"
+     ],
+     "font": [
+      true,
+      false,
+      9.0,
+      "00FFFFFF"
+     ],
+     "v": "Regression Areas"
+    },
+    "D7": {
+     "align": [
+      "center",
+      "center",
+      null
+     ],
+     "border": [
+      "thin",
+      "00CCCCCC"
+     ],
+     "fill": [
+      "solid",
+      "001E3C78"
+     ],
+     "font": [
+      true,
+      false,
+      22.0,
+      "00FFFFFF"
+     ],
+     "v": 0
+    },
+    "E6": {
+     "align": [
+      "center",
+      "center",
+      null
+     ],
+     "border": [
+      "thin",
+      "00CCCCCC"
+     ],
+     "fill": [
+      "solid",
+      "001A7A3C"
+     ],
+     "font": [
+      true,
+      false,
+      9.0,
+      "00FFFFFF"
+     ],
+     "v": "Actions Required"
+    },
+    "E7": {
+     "align": [
+      "center",
+      "center",
+      null
+     ],
+     "border": [
+      "thin",
+      "00CCCCCC"
+     ],
+     "fill": [
+      "solid",
+      "001A7A3C"
+     ],
+     "font": [
+      true,
+      false,
+      22.0,
+      "00FFFFFF"
+     ],
+     "v": 0
+    },
+    "F6": {
+     "align": [
+      "center",
+      "center",
+      null
+     ],
+     "border": [
+      "thin",
+      "00CCCCCC"
+     ],
+     "fill": [
+      "solid",
+      "00E8520A"
+     ],
+     "font": [
+      true,
+      false,
+      9.0,
+      "00FFFFFF"
+     ],
+     "v": "Deprecated Items"
+    },
+    "F7": {
+     "align": [
+      "center",
+      "center",
+      null
+     ],
+     "border": [
+      "thin",
+      "00CCCCCC"
+     ],
+     "fill": [
+      "solid",
+      "00E8520A"
+     ],
+     "font": [
+      true,
+      false,
+      22.0,
+      "00FFFFFF"
+     ],
+     "v": 0
+    }
+   },
+   "dimensions": "A1:G13",
+   "filter": null,
+   "freeze": null,
+   "heights": {
+    "1": 32.0,
+    "10": 50.0,
+    "12": 18.0,
+    "13": 38.0,
+    "2": 20.0,
+    "4": 36.0,
+    "6": 18.0,
+    "7": 38.0,
+    "9": 80.0
+   },
+   "merged": [
+    "A1:G1",
+    "A2:G2",
+    "A4:G4",
+    "B10:G10",
+    "B9:G9"
+   ],
+   "page": [
+    "landscape",
+    1,
+    0,
+    true
+   ],
+   "print_titles": null,
+   "tab": null,
+   "title": "Executive Summary",
+   "widths": {
+    "A": 22.0,
+    "B": 30.0,
+    "C": 18.0,
+    "D": 18.0,
+    "E": 18.0,
+    "F": 18.0,
+    "G": 18.0
+   }
+  },
+  {
+   "cells": {
+    "A1": {
+     "align": [
+      "center",
+      "center",
+      true
+     ],
+     "border": [
+      "thin",
+      "00CCCCCC"
+     ],
+     "fill": [
+      "solid",
+      "008B0000"
+     ],
+     "font": [
+      true,
+      false,
+      9.0,
+      "00FFFFFF"
+     ],
+     "v": "Category"
+    },
+    "A2": {
+     "align": [
+      "center",
+      "center",
+      true
+     ],
+     "border": [
+      "thin",
+      "00CCCCCC"
+     ],
+     "fill": [
+      "solid",
+      "00F9F9F9"
+     ],
+     "font": [
+      false,
+      true,
+      9.0,
+      "001A7A3C"
+     ],
+     "v": "No breaking changes identified for this release. ✓"
+    },
+    "B1": {
+     "align": [
+      "center",
+      "center",
+      true
+     ],
+     "border": [
+      "thin",
+      "00CCCCCC"
+     ],
+     "fill": [
+      "solid",
+      "008B0000"
+     ],
+     "font": [
+      true,
+      false,
+      9.0,
+      "00FFFFFF"
+     ],
+     "v": "Item / Module"
+    },
+    "C1": {
+     "align": [
+      "center",
+      "center",
+      true
+     ],
+     "border": [
+      "thin",
+      "00CCCCCC"
+     ],
+     "fill": [
+      "solid",
+      "008B0000"
+     ],
+     "font": [
+      true,
+      false,
+      9.0,
+      "00FFFFFF"
+     ],
+     "v": "Change Type"
+    },
+    "D1": {
+     "align": [
+      "center",
+      "center",
+      true
+     ],
+     "border": [
+      "thin",
+      "00CCCCCC"
+     ],
+     "fill": [
+      "solid",
+      "008B0000"
+     ],
+     "font": [
+      true,
+      false,
+      9.0,
+      "00FFFFFF"
+     ],
+     "v": "Severity"
+    },
+    "E1": {
+     "align": [
+      "center",
+      "center",
+      true
+     ],
+     "border": [
+      "thin",
+      "00CCCCCC"
+     ],
+     "fill": [
+      "solid",
+      "008B0000"
+     ],
+     "font": [
+      true,
+      false,
+      9.0,
+      "00FFFFFF"
+     ],
+     "v": "Description"
+    },
+    "F1": {
+     "align": [
+      "center",
+      "center",
+      true
+     ],
+     "border": [
+      "thin",
+      "00CCCCCC"
+     ],
+     "fill": [
+      "solid",
+      "008B0000"
+     ],
+     "font": [
+      true,
+      false,
+      9.0,
+      "00FFFFFF"
+     ],
+     "v": "Immediate Action Required"
+    }
+   },
+   "dimensions": "A1:F2",
+   "filter": null,
+   "freeze": "A2",
+   "heights": {
+    "1": 28.0,
+    "2": 28.0
+   },
+   "merged": [
+    "A2:F2"
+   ],
+   "page": [
+    "landscape",
+    1,
+    0,
+    true
+   ],
+   "print_titles": "$1:$1",
+   "tab": "00C50034",
+   "title": "⚠ Breaking Changes",
+   "widths": {
+    "A": 18.0,
+    "B": 28.0,
+    "C": 14.0,
+    "D": 12.0,
+    "E": 55.0,
+    "F": 50.0
+   }
+  },
+  {
+   "cells": {
+    "A1": {
+     "align": [
+      "center",
+      "center",
+      true
+     ],
+     "border": [
+      "thin",
+      "00CCCCCC"
+     ],
+     "fill": [
+      "solid",
+      "00C50034"
+     ],
+     "font": [
+      true,
+      false,
+      9.0,
+      "00FFFFFF"
+     ],
+     "v": "Module Name"
+    },
+    "A2": {
+     "align": [
+      "center",
+      "center",
+      true
+     ],
+     "border": [
+      "thin",
+      "00CCCCCC"
+     ],
+     "fill": [
+      "solid",
+      "00F9F9F9"
+     ],
+     "font": [
+      false,
+      true,
+      9.0,
+      "00888888"
+     ],
+     "v": "No items identified for this release."
+    },
+    "B1": {
+     "align": [
+      "center",
+      "center",
+      true
+     ],
+     "border": [
+      "thin",
+      "00CCCCCC"
+     ],
+     "fill": [
+      "solid",
+      "00C50034"
+     ],
+     "font": [
+      true,
+      false,
+      9.0,
+      "00FFFFFF"
+     ],
+     "v": "Severity"
+    },
+    "C1": {
+     "align": [
+      "center",
+      "center",
+      true
+     ],
+     "border": [
+      "thin",
+      "00CCCCCC"
+     ],
+     "fill": [
+      "solid",
+      "00C50034"
+     ],
+     "font": [
+      true,
+      false,
+      9.0,
+      "00FFFFFF"
+     ],
+     "v": "Impact Description"
+    },
+    "D1": {
+     "align": [
+      "center",
+      "center",
+      true
+     ],
+     "border": [
+      "thin",
+      "00CCCCCC"
+     ],
+     "fill": [
+      "solid",
+      "00C50034"
+     ],
+     "font": [
+      true,
+      false,
+      9.0,
+      "00FFFFFF"
+     ],
+     "v": "Affected Features"
+    },
+    "E1": {
+     "align": [
+      "center",
+      "center",
+      true
+     ],
+     "border": [
+      "thin",
+      "00CCCCCC"
+     ],
+     "fill": [
+      "solid",
+      "00C50034"
+     ],
+     "font": [
+      true,
+      false,
+      9.0,
+      "00FFFFFF"
+     ],
+     "v": "Effort"
+    },
+    "F1": {
+     "align": [
+      "center",
+      "center",
+      true
+     ],
+     "border": [
+      "thin",
+      "00CCCCCC"
+     ],
+     "fill": [
+      "solid",
+      "00C50034"
+     ],
+     "font": [
+      true,
+      false,
+      9.0,
+      "00FFFFFF"
+     ],
+     "v": "Navigation Path"
+    },
+    "G1": {
+     "align": [
+      "center",
+      "center",
+      true
+     ],
+     "border": [
+      "thin",
+      "00CCCCCC"
+     ],
+     "fill": [
+      "solid",
+      "00C50034"
+     ],
+     "font": [
+      true,
+      false,
+      9.0,
+      "00FFFFFF"
+     ],
+     "v": "Source Citation"
+    },
+    "H1": {
+     "align": [
+      "center",
+      "center",
+      true
+     ],
+     "border": [
+      "thin",
+      "00CCCCCC"
+     ],
+     "fill": [
+      "solid",
+      "00C50034"
+     ],
+     "font": [
+      true,
+      false,
+      9.0,
+      "00FFFFFF"
+     ],
+     "v": "Evidence"
+    }
+   },
+   "dimensions": "A1:H2",
+   "filter": null,
+   "freeze": "A2",
+   "heights": {
+    "1": 28.0,
+    "2": 28.0
+   },
+   "merged": [
+    "A2:H2"
+   ],
+   "page": [
+    "landscape",
+    1,
+    0,
+    true
+   ],
+   "print_titles": "$1:$1",
+   "tab": null,
+   "title": "Impacted Modules",
+   "widths": {
+    "A": 22.0,
+    "B": 12.0,
+    "C": 50.0,
+    "D": 40.0,
+    "E": 12.0,
+    "F": 45.0,
+    "G": 45.0,
+    "H": 14.0
+   }
+  },
+  {
+   "cells": {
+    "A1": {
+     "align": [
+      "center",
+      "center",
+      true
+     ],
+     "border": [
+      "thin",
+      "00CCCCCC"
+     ],
+     "fill": [
+      "solid",
+      "001E3C78"
+     ],
+     "font": [
+      true,
+      false,
+      9.0,
+      "00FFFFFF"
+     ],
+     "v": "Config Area"
+    },
+    "A2": {
+     "align": [
+      "center",
+      "center",
+      true
+     ],
+     "border": [
+      "thin",
+      "00CCCCCC"
+     ],
+     "fill": [
+      "solid",
+      "00F9F9F9"
+     ],
+     "font": [
+      false,
+      true,
+      9.0,
+      "00888888"
+     ],
+     "v": "No items identified for this release."
+    },
+    "B1": {
+     "align": [
+      "center",
+      "center",
+      true
+     ],
+     "border": [
+      "thin",
+      "00CCCCCC"
+     ],
+     "fill": [
+      "solid",
+      "001E3C78"
+     ],
+     "font": [
+      true,
+      false,
+      9.0,
+      "00FFFFFF"
+     ],
+     "v": "Module"
+    },
+    "C1": {
+     "align": [
+      "center",
+      "center",
+      true
+     ],
+     "border": [
+      "thin",
+      "00CCCCCC"
+     ],
+     "fill": [
+      "solid",
+      "001E3C78"
+     ],
+     "font": [
+      true,
+      false,
+      9.0,
+      "00FFFFFF"
+     ],
+     "v": "Severity"
+    },
+    "D1": {
+     "align": [
+      "center",
+      "center",
+      true
+     ],
+     "border": [
+      "thin",
+      "00CCCCCC"
+     ],
+     "fill": [
+      "solid",
+      "001E3C78"
+     ],
+     "font": [
+      true,
+      false,
+      9.0,
+      "00FFFFFF"
+     ],
+     "v": "Description"
+    },
+    "E1": {
+     "align": [
+      "center",
+      "center",
+      true
+     ],
+     "border": [
+      "thin",
+      "00CCCCCC"
+     ],
+     "fill": [
+      "solid",
+      "001E3C78"
+     ],
+     "font": [
+      true,
+      false,
+      9.0,
+      "00FFFFFF"
+     ],
+     "v": "Action Required"
+    },
+    "F1": {
+     "align": [
+      "center",
+      "center",
+      true
+     ],
+     "border": [
+      "thin",
+      "00CCCCCC"
+     ],
+     "fill": [
+      "solid",
+      "001E3C78"
+     ],
+     "font": [
+      true,
+      false,
+      9.0,
+      "00FFFFFF"
+     ],
+     "v": "Navigation Path"
+    },
+    "G1": {
+     "align": [
+      "center",
+      "center",
+      true
+     ],
+     "border": [
+      "thin",
+      "00CCCCCC"
+     ],
+     "fill": [
+      "solid",
+      "001E3C78"
+     ],
+     "font": [
+      true,
+      false,
+      9.0,
+      "00FFFFFF"
+     ],
+     "v": "Source Citation"
+    },
+    "H1": {
+     "align": [
+      "center",
+      "center",
+      true
+     ],
+     "border": [
+      "thin",
+      "00CCCCCC"
+     ],
+     "fill": [
+      "solid",
+      "001E3C78"
+     ],
+     "font": [
+      true,
+      false,
+      9.0,
+      "00FFFFFF"
+     ],
+     "v": "Evidence"
+    }
+   },
+   "dimensions": "A1:H2",
+   "filter": null,
+   "freeze": "A2",
+   "heights": {
+    "1": 28.0,
+    "2": 28.0
+   },
+   "merged": [
+    "A2:H2"
+   ],
+   "page": [
+    "landscape",
+    1,
+    0,
+    true
+   ],
+   "print_titles": "$1:$1",
+   "tab": null,
+   "title": "Configurations",
+   "widths": {
+    "A": 28.0,
+    "B": 20.0,
+    "C": 12.0,
+    "D": 50.0,
+    "E": 45.0,
+    "F": 45.0,
+    "G": 45.0,
+    "H": 14.0
+   }
+  },
+  {
+   "cells": {
+    "A1": {
+     "align": [
+      "center",
+      "center",
+      true
+     ],
+     "border": [
+      "thin",
+      "00CCCCCC"
+     ],
+     "fill": [
+      "solid",
+      "00E8520A"
+     ],
+     "font": [
+      true,
+      false,
+      9.0,
+      "00FFFFFF"
+     ],
+     "v": "Integration / API"
+    },
+    "A2": {
+     "align": [
+      "center",
+      "center",
+      true
+     ],
+     "border": [
+      "thin",
+      "00CCCCCC"
+     ],
+     "fill": [
+      "solid",
+      "00F9F9F9"
+     ],
+     "font": [
+      false,
+      true,
+      9.0,
+      "00888888"
+     ],
+     "v": "No items identified for this release."
+    },
+    "B1": {
+     "align": [
+      "center",
+      "center",
+      true
+     ],
+     "border": [
+      "thin",
+      "00CCCCCC"
+     ],
+     "fill": [
+      "solid",
+      "00E8520A"
+     ],
+     "font": [
+      true,
+      false,
+      9.0,
+      "00FFFFFF"
+     ],
+     "v": "Module"
+    },
+    "C1": {
+     "align": [
+      "center",
+      "center",
+      true
+     ],
+     "border": [
+      "thin",
+      "00CCCCCC"
+     ],
+     "fill": [
+      "solid",
+      "00E8520A"
+     ],
+     "font": [
+      true,
+      false,
+      9.0,
+      "00FFFFFF"
+     ],
+     "v": "Change Type"
+    },
+    "D1": {
+     "align": [
+      "center",
+      "center",
+      true
+     ],
+     "border": [
+      "thin",
+      "00CCCCCC"
+     ],
+     "fill": [
+      "solid",
+      "00E8520A"
+     ],
+     "font": [
+      true,
+      false,
+      9.0,
+      "00FFFFFF"
+     ],
+     "v": "Severity"
+    },
+    "E1": {
+     "align": [
+      "center",
+      "center",
+      true
+     ],
+     "border": [
+      "thin",
+      "00CCCCCC"
+     ],
+     "fill": [
+      "solid",
+      "00E8520A"
+     ],
+     "font": [
+      true,
+      false,
+      9.0,
+      "00FFFFFF"
+     ],
+     "v": "Description"
+    },
+    "F1": {
+     "align": [
+      "center",
+      "center",
+      true
+     ],
+     "border": [
+      "thin",
+      "00CCCCCC"
+     ],
+     "fill": [
+      "solid",
+      "00E8520A"
+     ],
+     "font": [
+      true,
+      false,
+      9.0,
+      "00FFFFFF"
+     ],
+     "v": "Recommended Action"
+    },
+    "G1": {
+     "align": [
+      "center",
+      "center",
+      true
+     ],
+     "border": [
+      "thin",
+      "00CCCCCC"
+     ],
+     "fill": [
+      "solid",
+      "00E8520A"
+     ],
+     "font": [
+      true,
+      false,
+      9.0,
+      "00FFFFFF"
+     ],
+     "v": "Source Citation"
+    },
+    "H1": {
+     "align": [
+      "center",
+      "center",
+      true
+     ],
+     "border": [
+      "thin",
+      "00CCCCCC"
+     ],
+     "fill": [
+      "solid",
+      "00E8520A"
+     ],
+     "font": [
+      true,
+      false,
+      9.0,
+      "00FFFFFF"
+     ],
+     "v": "Evidence"
+    }
+   },
+   "dimensions": "A1:H2",
+   "filter": null,
+   "freeze": "A2",
+   "heights": {
+    "1": 28.0,
+    "2": 28.0
+   },
+   "merged": [
+    "A2:H2"
+   ],
+   "page": [
+    "landscape",
+    1,
+    0,
+    true
+   ],
+   "print_titles": "$1:$1",
+   "tab": null,
+   "title": "Integrations",
+   "widths": {
+    "A": 30.0,
+    "B": 20.0,
+    "C": 14.0,
+    "D": 12.0,
+    "E": 50.0,
+    "F": 45.0,
+    "G": 45.0,
+    "H": 14.0
+   }
+  },
+  {
+   "cells": {
+    "A1": {
+     "align": [
+      "center",
+      "center",
+      true
+     ],
+     "border": [
+      "thin",
+      "00CCCCCC"
+     ],
+     "fill": [
+      "solid",
+      "001A7A3C"
+     ],
+     "font": [
+      true,
+      false,
+      9.0,
+      "00FFFFFF"
+     ],
+     "v": "Test Area"
+    },
+    "A2": {
+     "align": [
+      "center",
+      "center",
+      true
+     ],
+     "border": [
+      "thin",
+      "00CCCCCC"
+     ],
+     "fill": [
+      "solid",
+      "00F9F9F9"
+     ],
+     "font": [
+      false,
+      true,
+      9.0,
+      "00888888"
+     ],
+     "v": "No items identified for this release."
+    },
+    "B1": {
+     "align": [
+      "center",
+      "center",
+      true
+     ],
+     "border": [
+      "thin",
+      "00CCCCCC"
+     ],
+     "fill": [
+      "solid",
+      "001A7A3C"
+     ],
+     "font": [
+      true,
+      false,
+      9.0,
+      "00FFFFFF"
+     ],
+     "v": "Module"
+    },
+    "C1": {
+     "align": [
+      "center",
+      "center",
+      true
+     ],
+     "border": [
+      "thin",
+      "00CCCCCC"
+     ],
+     "fill": [
+      "solid",
+      "001A7A3C"
+     ],
+     "font": [
+      true,
+      false,
+      9.0,
+      "00FFFFFF"
+     ],
+     "v": "Priority"
+    },
+    "D1": {
+     "align": [
+      "center",
+      "center",
+      true
+     ],
+     "border": [
+      "thin",
+      "00CCCCCC"
+     ],
+     "fill": [
+      "solid",
+      "001A7A3C"
+     ],
+     "font": [
+      true,
+      false,
+      9.0,
+      "00FFFFFF"
+     ],
+     "v": "Test Scope"
+    },
+    "E1": {
+     "align": [
+      "center",
+      "center",
+      true
+     ],
+     "border": [
+      "thin",
+      "00CCCCCC"
+     ],
+     "fill": [
+      "solid",
+      "001A7A3C"
+     ],
+     "font": [
+      true,
+      false,
+      9.0,
+      "00FFFFFF"
+     ],
+     "v": "Rationale"
+    },
+    "F1": {
+     "align": [
+      "center",
+      "center",
+      true
+     ],
+     "border": [
+      "thin",
+      "00CCCCCC"
+     ],
+     "fill": [
+      "solid",
+      "001A7A3C"
+     ],
+     "font": [
+      true,
+      false,
+      9.0,
+      "00FFFFFF"
+     ],
+     "v": "Est. Cycles"
+    },
+    "G1": {
+     "align": [
+      "center",
+      "center",
+      true
+     ],
+     "border": [
+      "thin",
+      "00CCCCCC"
+     ],
+     "fill": [
+      "solid",
+      "001A7A3C"
+     ],
+     "font": [
+      true,
+      false,
+      9.0,
+      "00FFFFFF"
+     ],
+     "v": "Status"
+    }
+   },
+   "dimensions": "A1:G2",
+   "filter": null,
+   "freeze": "A2",
+   "heights": {
+    "1": 28.0,
+    "2": 28.0
+   },
+   "merged": [
+    "A2:G2"
+   ],
+   "page": [
+    "landscape",
+    1,
+    0,
+    true
+   ],
+   "print_titles": "$1:$1",
+   "tab": null,
+   "title": "Regression Test Plan",
+   "widths": {
+    "A": 35.0,
+    "B": 20.0,
+    "C": 10.0,
+    "D": 55.0,
+    "E": 45.0,
+    "F": 12.0,
+    "G": 16.0
+   }
+  },
+  {
+   "cells": {
+    "A1": {
+     "align": [
+      "center",
+      "center",
+      true
+     ],
+     "border": [
+      "thin",
+      "00CCCCCC"
+     ],
+     "fill": [
+      "solid",
+      "007C3AED"
+     ],
+     "font": [
+      true,
+      false,
+      9.0,
+      "00FFFFFF"
+     ],
+     "v": "Action ID"
+    },
+    "A2": {
+     "align": [
+      "center",
+      "center",
+      true
+     ],
+     "border": [
+      "thin",
+      "00CCCCCC"
+     ],
+     "fill": [
+      "solid",
+      "00F9F9F9"
+     ],
+     "font": [
+      false,
+      true,
+      9.0,
+      "00888888"
+     ],
+     "v": "No items identified for this release."
+    },
+    "B1": {
+     "align": [
+      "center",
+      "center",
+      true
+     ],
+     "border": [
+      "thin",
+      "00CCCCCC"
+     ],
+     "fill": [
+      "solid",
+      "007C3AED"
+     ],
+     "font": [
+      true,
+      false,
+      9.0,
+      "00FFFFFF"
+     ],
+     "v": "Title"
+    },
+    "C1": {
+     "align": [
+      "center",
+      "center",
+      true
+     ],
+     "border": [
+      "thin",
+      "00CCCCCC"
+     ],
+     "fill": [
+      "solid",
+      "007C3AED"
+     ],
+     "font": [
+      true,
+      false,
+      9.0,
+      "00FFFFFF"
+     ],
+     "v": "Priority"
+    },
+    "D1": {
+     "align": [
+      "center",
+      "center",
+      true
+     ],
+     "border": [
+      "thin",
+      "00CCCCCC"
+     ],
+     "fill": [
+      "solid",
+      "007C3AED"
+     ],
+     "font": [
+      true,
+      false,
+      9.0,
+      "00FFFFFF"
+     ],
+     "v": "Category"
+    },
+    "E1": {
+     "align": [
+      "center",
+      "center",
+      true
+     ],
+     "border": [
+      "thin",
+      "00CCCCCC"
+     ],
+     "fill": [
+      "solid",
+      "007C3AED"
+     ],
+     "font": [
+      true,
+      false,
+      9.0,
+      "00FFFFFF"
+     ],
+     "v": "Description"
+    },
+    "F1": {
+     "align": [
+      "center",
+      "center",
+      true
+     ],
+     "border": [
+      "thin",
+      "00CCCCCC"
+     ],
+     "fill": [
+      "solid",
+      "007C3AED"
+     ],
+     "font": [
+      true,
+      false,
+      9.0,
+      "00FFFFFF"
+     ],
+     "v": "Owner Role"
+    },
+    "G1": {
+     "align": [
+      "center",
+      "center",
+      true
+     ],
+     "border": [
+      "thin",
+      "00CCCCCC"
+     ],
+     "fill": [
+      "solid",
+      "007C3AED"
+     ],
+     "font": [
+      true,
+      false,
+      9.0,
+      "00FFFFFF"
+     ],
+     "v": "Effort"
+    },
+    "H1": {
+     "align": [
+      "center",
+      "center",
+      true
+     ],
+     "border": [
+      "thin",
+      "00CCCCCC"
+     ],
+     "fill": [
+      "solid",
+      "007C3AED"
+     ],
+     "font": [
+      true,
+      false,
+      9.0,
+      "00FFFFFF"
+     ],
+     "v": "Pre-Go-Live"
+    },
+    "I1": {
+     "align": [
+      "center",
+      "center",
+      true
+     ],
+     "border": [
+      "thin",
+      "00CCCCCC"
+     ],
+     "fill": [
+      "solid",
+      "007C3AED"
+     ],
+     "font": [
+      true,
+      false,
+      9.0,
+      "00FFFFFF"
+     ],
+     "v": "Status"
+    }
+   },
+   "dimensions": "A1:I2",
+   "filter": null,
+   "freeze": "A2",
+   "heights": {
+    "1": 28.0,
+    "2": 28.0
+   },
+   "merged": [
+    "A2:I2"
+   ],
+   "page": [
+    "landscape",
+    1,
+    0,
+    true
+   ],
+   "print_titles": "$1:$1",
+   "tab": null,
+   "title": "Action Plan",
+   "widths": {
+    "A": 12.0,
+    "B": 35.0,
+    "C": 14.0,
+    "D": 16.0,
+    "E": 55.0,
+    "F": 25.0,
+    "G": 12.0,
+    "H": 12.0,
+    "I": 16.0
+   }
+  },
+  {
+   "cells": {
+    "A1": {
+     "align": [
+      "center",
+      "center",
+      true
+     ],
+     "border": [
+      "thin",
+      "00CCCCCC"
+     ],
+     "fill": [
+      "solid",
+      "007C3AED"
+     ],
+     "font": [
+      true,
+      false,
+      9.0,
+      "00FFFFFF"
+     ],
+     "v": "Agent / Feature"
+    },
+    "A2": {
+     "align": [
+      "center",
+      "center",
+      true
+     ],
+     "border": [
+      "thin",
+      "00CCCCCC"
+     ],
+     "fill": [
+      "solid",
+      "00F9F9F9"
+     ],
+     "font": [
+      false,
+      true,
+      9.0,
+      "00888888"
+     ],
+     "v": "No AI/agentic features detected in this release."
+    },
+    "B1": {
+     "align": [
+      "center",
+      "center",
+      true
+     ],
+     "border": [
+      "thin",
+      "00CCCCCC"
+     ],
+     "fill": [
+      "solid",
+      "007C3AED"
+     ],
+     "font": [
+      true,
+      false,
+      9.0,
+      "00FFFFFF"
+     ],
+     "v": "Module"
+    },
+    "C1": {
+     "align": [
+      "center",
+      "center",
+      true
+     ],
+     "border": [
+      "thin",
+      "00CCCCCC"
+     ],
+     "fill": [
+      "solid",
+      "007C3AED"
+     ],
+     "font": [
+      true,
+      false,
+      9.0,
+      "00FFFFFF"
+     ],
+     "v": "Enablement"
+    },
+    "D1": {
+     "align": [
+      "center",
+      "center",
+      true
+     ],
+     "border": [
+      "thin",
+      "00CCCCCC"
+     ],
+     "fill": [
+      "solid",
+      "007C3AED"
+     ],
+     "font": [
+      true,
+      false,
+      9.0,
+      "00FFFFFF"
+     ],
+     "v": "Config Required"
+    },
+    "E1": {
+     "align": [
+      "center",
+      "center",
+      true
+     ],
+     "border": [
+      "thin",
+      "00CCCCCC"
+     ],
+     "fill": [
+      "solid",
+      "007C3AED"
+     ],
+     "font": [
+      true,
+      false,
+      9.0,
+      "00FFFFFF"
+     ],
+     "v": "Automation Conflict"
+    },
+    "F1": {
+     "align": [
+      "center",
+      "center",
+      true
+     ],
+     "border": [
+      "thin",
+      "00CCCCCC"
+     ],
+     "fill": [
+      "solid",
+      "007C3AED"
+     ],
+     "font": [
+      true,
+      false,
+      9.0,
+      "00FFFFFF"
+     ],
+     "v": "Risk Level"
+    },
+    "G1": {
+     "align": [
+      "center",
+      "center",
+      true
+     ],
+     "border": [
+      "thin",
+      "00CCCCCC"
+     ],
+     "fill": [
+      "solid",
+      "007C3AED"
+     ],
+     "font": [
+      true,
+      false,
+      9.0,
+      "00FFFFFF"
+     ],
+     "v": "Source Citation"
+    },
+    "H1": {
+     "align": [
+      "center",
+      "center",
+      true
+     ],
+     "border": [
+      "thin",
+      "00CCCCCC"
+     ],
+     "fill": [
+      "solid",
+      "007C3AED"
+     ],
+     "font": [
+      true,
+      false,
+      9.0,
+      "00FFFFFF"
+     ],
+     "v": "Evidence"
+    },
+    "I1": {
+     "align": [
+      "center",
+      "center",
+      true
+     ],
+     "border": [
+      "thin",
+      "00CCCCCC"
+     ],
+     "fill": [
+      "solid",
+      "007C3AED"
+     ],
+     "font": [
+      true,
+      false,
+      9.0,
+      "00FFFFFF"
+     ],
+     "v": "Detected By"
+    }
+   },
+   "dimensions": "A1:I2",
+   "filter": null,
+   "freeze": "A2",
+   "heights": {
+    "1": 28.0,
+    "2": 28.0
+   },
+   "merged": [
+    "A2:I2"
+   ],
+   "page": [
+    "landscape",
+    1,
+    0,
+    true
+   ],
+   "print_titles": "$1:$1",
+   "tab": "007C3AED",
+   "title": "🤖 AI Capabilities",
+   "widths": {
+    "A": 30.0,
+    "B": 20.0,
+    "C": 18.0,
+    "D": 40.0,
+    "E": 45.0,
+    "F": 12.0,
+    "G": 50.0,
+    "H": 14.0,
+    "I": 30.0
+   }
+  },
+  {
+   "cells": {
+    "A1": {
+     "align": [
+      "center",
+      "center",
+      true
+     ],
+     "border": [
+      "thin",
+      "00CCCCCC"
+     ],
+     "fill": [
+      "solid",
+      "00E8520A"
+     ],
+     "font": [
+      true,
+      false,
+      9.0,
+      "00FFFFFF"
+     ],
+     "v": "Feature"
+    },
+    "A2": {
+     "align": [
+      "center",
+      "center",
+      true
+     ],
+     "border": [
+      "thin",
+      "00CCCCCC"
+     ],
+     "fill": [
+      "solid",
+      "00F9F9F9"
+     ],
+     "font": [
+      false,
+      true,
+      9.0,
+      "00888888"
+     ],
+     "v": "No opt-in required features detected."
+    },
+    "B1": {
+     "align": [
+      "center",
+      "center",
+      true
+     ],
+     "border": [
+      "thin",
+      "00CCCCCC"
+     ],
+     "fill": [
+      "solid",
+      "00E8520A"
+     ],
+     "font": [
+      true,
+      false,
+      9.0,
+      "00FFFFFF"
+     ],
+     "v": "Module"
+    },
+    "C1": {
+     "align": [
+      "center",
+      "center",
+      true
+     ],
+     "border": [
+      "thin",
+      "00CCCCCC"
+     ],
+     "fill": [
+      "solid",
+      "00E8520A"
+     ],
+     "font": [
+      true,
+      false,
+      9.0,
+      "00FFFFFF"
+     ],
+     "v": "Opt-In Required"
+    },
+    "D1": {
+     "align": [
+      "center",
+      "center",
+      true
+     ],
+     "border": [
+      "thin",
+      "00CCCCCC"
+     ],
+     "fill": [
+      "solid",
+      "00E8520A"
+     ],
+     "font": [
+      true,
+      false,
+      9.0,
+      "00FFFFFF"
+     ],
+     "v": "Business Impact"
+    },
+    "E1": {
+     "align": [
+      "center",
+      "center",
+      true
+     ],
+     "border": [
+      "thin",
+      "00CCCCCC"
+     ],
+     "fill": [
+      "solid",
+      "00E8520A"
+     ],
+     "font": [
+      true,
+      false,
+      9.0,
+      "00FFFFFF"
+     ],
+     "v": "Action Required"
+    },
+    "F1": {
+     "align": [
+      "center",
+      "center",
+      true
+     ],
+     "border": [
+      "thin",
+      "00CCCCCC"
+     ],
+     "fill": [
+      "solid",
+      "00E8520A"
+     ],
+     "font": [
+      true,
+      false,
+      9.0,
+      "00FFFFFF"
+     ],
+     "v": "Effort"
+    },
+    "G1": {
+     "align": [
+      "center",
+      "center",
+      true
+     ],
+     "border": [
+      "thin",
+      "00CCCCCC"
+     ],
+     "fill": [
+      "solid",
+      "00E8520A"
+     ],
+     "font": [
+      true,
+      false,
+      9.0,
+      "00FFFFFF"
+     ],
+     "v": "Upgrade Dependency"
+    },
+    "H1": {
+     "align": [
+      "center",
+      "center",
+      true
+     ],
+     "border": [
+      "thin",
+      "00CCCCCC"
+     ],
+     "fill": [
+      "solid",
+      "00E8520A"
+     ],
+     "font": [
+      true,
+      false,
+      9.0,
+      "00FFFFFF"
+     ],
+     "v": "Source Citation"
+    },
+    "I1": {
+     "align": [
+      "center",
+      "center",
+      true
+     ],
+     "border": [
+      "thin",
+      "00CCCCCC"
+     ],
+     "fill": [
+      "solid",
+      "00E8520A"
+     ],
+     "font": [
+      true,
+      false,
+      9.0,
+      "00FFFFFF"
+     ],
+     "v": "Evidence"
+    }
+   },
+   "dimensions": "A1:I2",
+   "filter": null,
+   "freeze": "A2",
+   "heights": {
+    "1": 28.0,
+    "2": 28.0
+   },
+   "merged": [
+    "A2:I2"
+   ],
+   "page": [
+    "landscape",
+    1,
+    0,
+    true
+   ],
+   "print_titles": "$1:$1",
+   "tab": "00E8520A",
+   "title": "⚙ Opt-In Tracker",
+   "widths": {
+    "A": 30.0,
+    "B": 20.0,
+    "C": 14.0,
+    "D": 45.0,
+    "E": 45.0,
+    "F": 10.0,
+    "G": 35.0,
+    "H": 50.0,
+    "I": 14.0
+   }
+  },
+  {
+   "cells": {
+    "A1": {
+     "align": [
+      "center",
+      "center",
+      true
+     ],
+     "border": [
+      "thin",
+      "00CCCCCC"
+     ],
+     "fill": [
+      "solid",
+      "001E3C78"
+     ],
+     "font": [
+      true,
+      false,
+      9.0,
+      "00FFFFFF"
+     ],
+     "v": "Feature"
+    },
+    "A2": {
+     "align": [
+      "center",
+      "center",
+      true
+     ],
+     "border": [
+      "thin",
+      "00CCCCCC"
+     ],
+     "fill": [
+      "solid",
+      "00F9F9F9"
+     ],
+     "font": [
+      false,
+      true,
+      9.0,
+      "00888888"
+     ],
+     "v": "No Redwood UI changes detected in this release."
+    },
+    "B1": {
+     "align": [
+      "center",
+      "center",
+      true
+     ],
+     "border": [
+      "thin",
+      "00CCCCCC"
+     ],
+     "fill": [
+      "solid",
+      "001E3C78"
+     ],
+     "font": [
+      true,
+      false,
+      9.0,
+      "00FFFFFF"
+     ],
+     "v": "Module"
+    },
+    "C1": {
+     "align": [
+      "center",
+      "center",
+      true
+     ],
+     "border": [
+      "thin",
+      "00CCCCCC"
+     ],
+     "fill": [
+      "solid",
+      "001E3C78"
+     ],
+     "font": [
+      true,
+      false,
+      9.0,
+      "00FFFFFF"
+     ],
+     "v": "UI Change Type"
+    },
+    "D1": {
+     "align": [
+      "center",
+      "center",
+      true
+     ],
+     "border": [
+      "thin",
+      "00CCCCCC"
+     ],
+     "fill": [
+      "solid",
+      "001E3C78"
+     ],
+     "font": [
+      true,
+      false,
+      9.0,
+      "00FFFFFF"
+     ],
+     "v": "Navigation Change"
+    },
+    "E1": {
+     "align": [
+      "center",
+      "center",
+      true
+     ],
+     "border": [
+      "thin",
+      "00CCCCCC"
+     ],
+     "fill": [
+      "solid",
+      "001E3C78"
+     ],
+     "font": [
+      true,
+      false,
+      9.0,
+      "00FFFFFF"
+     ],
+     "v": "Impacted Roles"
+    },
+    "F1": {
+     "align": [
+      "center",
+      "center",
+      true
+     ],
+     "border": [
+      "thin",
+      "00CCCCCC"
+     ],
+     "fill": [
+      "solid",
+      "001E3C78"
+     ],
+     "font": [
+      true,
+      false,
+      9.0,
+      "00FFFFFF"
+     ],
+     "v": "Training Required"
+    },
+    "G1": {
+     "align": [
+      "center",
+      "center",
+      true
+     ],
+     "border": [
+      "thin",
+      "00CCCCCC"
+     ],
+     "fill": [
+      "solid",
+      "001E3C78"
+     ],
+     "font": [
+      true,
+      false,
+      9.0,
+      "00FFFFFF"
+     ],
+     "v": "Productivity Impact"
+    },
+    "H1": {
+     "align": [
+      "center",
+      "center",
+      true
+     ],
+     "border": [
+      "thin",
+      "00CCCCCC"
+     ],
+     "fill": [
+      "solid",
+      "001E3C78"
+     ],
+     "font": [
+      true,
+      false,
+      9.0,
+      "00FFFFFF"
+     ],
+     "v": "Source Citation"
+    },
+    "I1": {
+     "align": [
+      "center",
+      "center",
+      true
+     ],
+     "border": [
+      "thin",
+      "00CCCCCC"
+     ],
+     "fill": [
+      "solid",
+      "001E3C78"
+     ],
+     "font": [
+      true,
+      false,
+      9.0,
+      "00FFFFFF"
+     ],
+     "v": "Evidence"
+    }
+   },
+   "dimensions": "A1:I2",
+   "filter": null,
+   "freeze": "A2",
+   "heights": {
+    "1": 28.0,
+    "2": 28.0
+   },
+   "merged": [
+    "A2:I2"
+   ],
+   "page": [
+    "landscape",
+    1,
+    0,
+    true
+   ],
+   "print_titles": "$1:$1",
+   "tab": "001E3C78",
+   "title": "🎨 Redwood Impact",
+   "widths": {
+    "A": 30.0,
+    "B": 20.0,
+    "C": 22.0,
+    "D": 40.0,
+    "E": 35.0,
+    "F": 16.0,
+    "G": 18.0,
+    "H": 50.0,
+    "I": 14.0
+   }
+  },
+  {
+   "cells": {
+    "A1": {
+     "align": [
+      "center",
+      "center",
+      true
+     ],
+     "border": [
+      "thin",
+      "00CCCCCC"
+     ],
+     "fill": [
+      "solid",
+      "00374151"
+     ],
+     "font": [
+      true,
+      false,
+      9.0,
+      "00FFFFFF"
+     ],
+     "v": "Pillar"
+    },
+    "A2": {
+     "align": [
+      "center",
+      "center",
+      true
+     ],
+     "border": [
+      "thin",
+      "00CCCCCC"
+     ],
+     "fill": [
+      "solid",
+      "00F9F9F9"
+     ],
+     "font": [
+      false,
+      true,
+      9.0,
+      "00888888"
+     ],
+     "v": "All pillars covered in this analysis. ✓"
+    },
+    "B1": {
+     "align": [
+      "center",
+      "center",
+      true
+     ],
+     "border": [
+      "thin",
+      "00CCCCCC"
+     ],
+     "fill": [
+      "solid",
+      "00374151"
+     ],
+     "font": [
+      true,
+      false,
+      9.0,
+      "00FFFFFF"
+     ],
+     "v": "Status"
+    },
+    "C1": {
+     "align": [
+      "center",
+      "center",
+      true
+     ],
+     "border": [
+      "thin",
+      "00CCCCCC"
+     ],
+     "fill": [
+      "solid",
+      "00374151"
+     ],
+     "font": [
+      true,
+      false,
+      9.0,
+      "00FFFFFF"
+     ],
+     "v": "Reason"
+    },
+    "D1": {
+     "align": [
+      "center",
+      "center",
+      true
+     ],
+     "border": [
+      "thin",
+      "00CCCCCC"
+     ],
+     "fill": [
+      "solid",
+      "00374151"
+     ],
+     "font": [
+      true,
+      false,
+      9.0,
+      "00FFFFFF"
+     ],
+     "v": "Recommendation"
+    },
+    "E1": {
+     "align": [
+      "center",
+      "center",
+      true
+     ],
+     "border": [
+      "thin",
+      "00CCCCCC"
+     ],
+     "fill": [
+      "solid",
+      "00374151"
+     ],
+     "font": [
+      true,
+      false,
+      9.0,
+      "00FFFFFF"
+     ],
+     "v": "Risk Assessment"
+    }
+   },
+   "dimensions": "A1:E2",
+   "filter": null,
+   "freeze": "A2",
+   "heights": {
+    "1": 28.0,
+    "2": 28.0
+   },
+   "merged": [
+    "A2:E2"
+   ],
+   "page": [
+    "landscape",
+    1,
+    0,
+    true
+   ],
+   "print_titles": "$1:$1",
+   "tab": null,
+   "title": "📊 Coverage Gaps",
+   "widths": {
+    "A": 18.0,
+    "B": 16.0,
+    "C": 45.0,
+    "D": 50.0,
+    "E": 30.0
+   }
+  }
+ ]
+}

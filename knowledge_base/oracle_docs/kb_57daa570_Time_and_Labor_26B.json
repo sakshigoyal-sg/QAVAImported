@@ -1,0 +1,34 @@
+{
+  "kb_id": "57daa570-752c-4bb5-b9cc-da7eef789194",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:42:23.074700+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:42:23.074700+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Time and Labor",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "fautl",
+    "guide_title": "Using Time and Labor",
+    "chapter_title": "Default Scheduler Profile Configuration",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/fautl/default-scheduler-profile-configuration.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fautl",
+    "hcm",
+    "oracle_docs",
+    "time and labor"
+  ],
+  "content": "Oracle HCM \u2014 Time and Labor: Using Time and Labor. Chapter: Default Scheduler Profile Configuration. Sections: . If you have the Time and Labor Manager role, you're automatically linked to the default scheduler profile, which has this configuration. Property Configured Value Scheduling Group Type Group Manager First Day of the Week Sunday Shift With Defined Limits Short name Shift Without Defined Limits Start to end or duration You can't see or edit the default scheduler profile.",
+  "chapter_title": "Default Scheduler Profile Configuration",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/fautl/default-scheduler-profile-configuration.html",
+  "guide_title": "Using Time and Labor",
+  "product": "Time and Labor",
+  "pillar": "HCM"
+}

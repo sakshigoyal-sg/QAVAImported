@@ -1,0 +1,35 @@
+{
+  "kb_id": "d3c86756-3109-40ae-a988-4fe0e1938860",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:45:50.733544+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:45:50.733544+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Performance Management",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faipm",
+    "guide_title": "Implementing Performance Management",
+    "chapter_title": "Setup Tasks for Implementing Performance Management",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faipm/setup-tasks-for-implementing-performance-management.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faipm",
+    "hcm",
+    "oracle_docs",
+    "performance management",
+    "security reference"
+  ],
+  "content": "Oracle HCM \u2014 Performance Management: Implementing Performance Management. Chapter: Setup Tasks for Implementing Performance Management. Sections: Security Reference. To implement Oracle Fusion Cloud Performance Management, you must have the Application Implementation Consultant role (ORA_ASM_APPLICATION_IMPLEMENTATION_CONSULTANT_JOB). Oracle Fusion Cloud Performance Management is part of the Workforce Development offering of Oracle Fusion Cloud Human Capital Management. Review the tasks listed in this table before you set up Performance Management. Task Name Description Recommended Help Manage Participant Feedback Create questionnaire templates, questionnaires, and questions for a performance evaluation. Participant Feedback Performance Descriptive Flexfields Describes the available flexfields for Performance Management and where they're used. Descriptive Flexfields for Performance Management Performance Profile Option Values Describes how to configure the profile options for Performance Management and the effects of the settings. Performance Management Profile Options Performance Process Flows Create process flows for performance evaluations to determine which tasks to include, and the order to perform them. Options for Performance Process Flow Setup Talent Performance Notifications Enable or disable Performance Management notifications. Overview of Notifications Performance Roles Define roles to expand the scope of the performance evaluations to include feedback from participants other than the worker and their manager. Performance Roles Eligibility Profiles Create and update combinations of criteria to determine eligibility for performance documents. Examples of Using Eligibility Profiles with Performance Documents Performance Template Sections Create sections to include in the performance document template. Considerations for Creating Performance Template Sections Performance Document Types Create performance document types to differentiate types of performance evaluations, such as annual or project-specific. Overview of Performance Document Types Questions Create questions and format question types to use in questionnaires. Guidelines for Loading Questions, Questionnaire Templates, and Questionnaires Questionnaire Templates Define questionnaire templates from which to create questionnaires to use to solicit feedback. How You Configure Questionnaire Templates Questionnaires Define questionnaires to determine the layout, and add questions and sections to use to solicit performance feedback. Questionnaires Participant Feedback Performance Templates Create templates for performance documents, including the structure, processing rules, content, and periods. Guidelines for Setting Up Performance Templates Eligibility Batch Process Determine which performance documents a population of workers is eligible to use for their performance evaluation. Eligibility Batch Process for Performance Documents and Check-In Templates Use these actions of Transaction Design Studio (TDS) to configure Performance Management pages: Performance Document Performance Management Performance Spotlight For more information about configu",
+  "chapter_title": "Setup Tasks for Implementing Performance Management",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faipm/setup-tasks-for-implementing-performance-management.html",
+  "guide_title": "Implementing Performance Management",
+  "product": "Performance Management",
+  "pillar": "HCM"
+}

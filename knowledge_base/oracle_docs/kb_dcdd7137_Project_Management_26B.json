@@ -1,0 +1,37 @@
+{
+  "kb_id": "dcdd7137-c3d2-415e-b3d2-693bd9784e92",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T23:01:40.235960+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T23:01:40.235960+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Project Management",
+    "oracle_release": "26B",
+    "pillar": "Projects",
+    "guide_code": "fapfm",
+    "guide_title": "Getting Started with Your Project Management Implementation",
+    "chapter_title": "Create Expenditure Types",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/fapfm/create-expenditure-types.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "assigning sets",
+    "chapter",
+    "entering basic expenditure type information",
+    "fapfm",
+    "oracle_docs",
+    "project management",
+    "projects",
+    "selecting expenditure type classes"
+  ],
+  "content": "Oracle Projects \u2014 Project Management: Getting Started with Your Project Management Implementation. Chapter: Create Expenditure Types. Sections: Entering Basic Expenditure Type Information, Selecting Expenditure Type Classes, Assigning Sets, Selecting Tax Classification Codes. Create expenditure types to classify the cost\nof each expenditure item. Use expenditure types for processing requirements,\nsuch as calculating raw costs, to classify costs, and to plan, budget,\nforecast, and report on projects. The following sections describe how to create expenditure\ntypes. Note: After you save an expenditure type, you can't subsequently\nupdate the following attributes: Expenditure and revenue categories Unit of measure Rate required option Expenditure type class If a change is required, you must enter a To Date\nto make the expenditure type unavailable and create another one. Entering Basic Expenditure Type Information To create an expenditure type: Click Navigator > Setup\nand Maintenance , and search for the Manage Expenditure Types task. Click the Manage Expenditure Types link. Use\nthe Manage Expenditure Types page to define expenditure types and\nto review or edit existing expenditure types and the associated expenditure\ntype classes, assigned sets, and tax classification codes. Click the Add Row icon to create an expenditure type. Enter a name in the Expenditure Type column. Optionally, enter\na description. The following table lists the decisions\nyou need to take. Option Name Decision Expenditure Category Determine the kind of costs, for example, labor or\noverhead, that you plan to capture using this expenditure type. Note: Create expenditure categories using the Manage Expenditure\nCategories page before creating expenditure types. Revenue Category Determine the source of revenue, for example, fees\nor other payments, you plan to capture using this expenditure type. Note: Create revenue categories using the standard lookup PJF_REVENUE_CATEGORY before creating expenditure\ntypes. You can update the lookup from the Manage Revenue Categories\npage or the Manage Standard Lookups page. Unit of Measure Determine the default UOM for costing and planning\ntransactions associated with this expenditure type. Note: Use Hours as the\nUOM for labor expenditure types. Rate Required Determine whether cost rates must be provided for\nexpenditure items associated with this expenditure type. Proceeds of Sale Determine whether cost rates must be provided for\nexpenditure items associated with this expenditure type. Indicate\nwhether the expenditure type is used to track the proceeds of sale\nfor a capital project. Select a date from which the expenditure\ntype is available for use. Optionally, select a date to which the\nexpenditure type is available. Selecting Expenditure Type Classes Assign the expenditure type to one or more predefined\nexpenditure type classes to determine how related expenditure items\nare processed. For example, an expenditure item with the expenditure\ntype Materials can have the expenditure\ntype class Supplier Invoice if\nit originated in Oracle Fusion Payables or it can have the expenditure\ntype class Inventory if it originated\nin Oracle Fusion Inventory. In other words, you can use the same expenditure type\nfor expenditures with dif",
+  "chapter_title": "Create Expenditure Types",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/fapfm/create-expenditure-types.html",
+  "guide_title": "Getting Started with Your Project Management Implementation",
+  "product": "Project Management",
+  "pillar": "Projects"
+}

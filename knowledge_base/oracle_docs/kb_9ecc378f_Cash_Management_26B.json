@@ -1,0 +1,36 @@
+{
+  "kb_id": "9ecc378f-3bf5-49e1-95a7-14f735175573",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:37:25.163107+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:37:25.163107+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Cash Management",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "occar",
+    "guide_title": "Using Cash Management",
+    "chapter_title": "How User Preferred Currency Exchange Works",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/occar/how-user-preferred-currency-exchange-works.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "cash management",
+    "chapter",
+    "financials",
+    "occar",
+    "oracle_docs",
+    "user preferred currency using advanced currency\nmanagement",
+    "user preferred currency using simple currency\nmanagement"
+  ],
+  "content": "Oracle Financials \u2014 Cash Management: Using Cash Management. Chapter: How User Preferred Currency Exchange Works. Sections: User Preferred Currency using Simple Currency\nManagement, User Preferred Currency using Advanced Currency\nManagement. The simple and advanced user-preferred currency choices determine how and when your currency exchange rates are calculated. For both simple and advanced currency management, when you save or close a report, the exchange rate is set at that time. The option you choose impacts how quickly your reports are generated at run time. Each case includes trade-offs, as detailed in the examples. User Preferred Currency using Simple Currency\nManagement The advantage of this option is performance - the\napplication doesn't have to look up the rate for each transaction\nbecause when you close or save a record, the application converts\nit to your corporate currency at that day's rate. When you run the\nopportunity report, the application multiplies that value by your\npreferred currency exchange rate for the date you run the report.\nThis eliminates the need for the application to cycle through each\nrecord, and calculate the corresponding exchange rate to your preferred\nexchange rate at the time that record was closed or last saved. It\nsimply takes the value on record for the original transaction exchange\nto corporate currency, and multiplies it by your preferred currency\nexchange rate at the time your run the report. As an example of user preferred currency using simple\ncurrency management, a user updates and saves or closes an opportunity\nrecord with associated revenue of one million Indian Rupees on January\n31st with an exchange rate of 0.01401 Rupees to one US Dollar. The\nuser then runs an opportunity report in US Dollars on March 31st.\nIn the report, the US Dollar Corporate Currency is set at the January\n31st rate it was saved at, in this case reporting as $14,010, or one\nmillion multiplied by 0.01401. Finally, an opportunity report on March\n31st in Euros uses the March 31st conversion rate for US Dollars to\nEuros of 0.75017 to convert the recorded US Dollar amount into Euros,\nin this example one million multiplied by 0.01401, which is the January\n31st Rupee to US Dollar exchange rate, multiplied by 0.75013, which\nis the March 31st rate for Euros. This requires less processing, because\nthe January 31st Rupee to US Dollar exchange rate, while not exact\non March 31st, is used as the basis for the calculation of the March\n31st opportunity revenue conversion to Euros at the later exchange\nrate. The following figure describes an example of user\npreferred currency using simple currency management. User Preferred Currency using Advanced Currency\nManagement This option provides a more precise exchange rate,\nsince it goes through each record to determine the rate on the date\nthe record was updated or closed. The downside of this option is performance.\nYour reports will take longer to run. The application has to cycle\nthrough each record and match currency exchange rates to the date\nthe record was closed or updated and saved. As an example of user preferred currency using advanced\ncurrency management, a user updates and saves or closes an opportunity\nrecord with associat",
+  "chapter_title": "How User Preferred Currency Exchange Works",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/occar/how-user-preferred-currency-exchange-works.html",
+  "guide_title": "Using Cash Management",
+  "product": "Cash Management",
+  "pillar": "Financials"
+}

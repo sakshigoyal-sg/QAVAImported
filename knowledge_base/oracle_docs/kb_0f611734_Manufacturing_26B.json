@@ -1,0 +1,34 @@
+{
+  "kb_id": "0f611734-4506-48cf-a0d5-a065dabf171b",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:50:50.294985+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:50:50.294985+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Manufacturing",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "faumf",
+    "guide_title": "Using Manufacturing",
+    "chapter_title": "Overview of Manufacturing in Supply Chain Management Business Processes",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faumf/overview-of-manufacturing-in-supply-chain-management-business.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faumf",
+    "manufacturing",
+    "oracle_docs",
+    "scm"
+  ],
+  "content": "Oracle SCM \u2014 Manufacturing: Using Manufacturing. Chapter: Overview of Manufacturing in Supply Chain Management Business Processes. Sections: . Being a part of the Oracle Fusion Cloud Supply Chain Management, Oracle Manufacturing plays an important role in supporting the following cross-functional and advanced fulfillment processes: Plan-to-Produce Plan-to-produce refers to scenarios where products\nare manufactured based on a forecast. Sales orders are typically filled\nfrom existing stock, and work orders are created to replenish that\nstock based on planning recommendations. The plan-to-produce process starts with running the plan in Oracle Supply Chain Planning, and releasing the planned order recommendations for work execution. This leads to the creation of supply orders in Oracle Supply Chain Orchestration, which then initiates the creation of work orders in Manufacturing. Once created, the work orders are released to the shop floor for production. After reporting product completion at the final operation,\nthe finished goods inventory is updated, and work orders are finally\nclosed. Note: Plan-to-produce flow is currently supported for both\ndiscrete and process manufacturing (constraint-based supply planning). For more information about plan-to-produce process, refer to the Oracle Supply Chain Management Using Supply Planning guide. Back-to-Back Back-to-back order fulfillment flow refers to scenarios\nwhere the supply for fulfilling a sales order is created only after\nthe order is booked. And in some cases, the demand is fulfilled by\nmanufacturing the product representing a build to order scenario. The back-to-back process begins with order capture, and scheduling of the sales order in Oracle Order Management. Once scheduled, Oracle Global Order Promising promises the back-to-back orders, and releases supply recommendations or the supply picture to Supply Chain Orchestration. Once the sales order fulfillment line is scheduled, Order Management releases fulfillment line information or the demand picture to Supply Chain Orchestration. Supply Chain Orchestration processes the demand picture from Order Management, and the supply picture from Global Order Processing, to create a supply order in Supply Chain Orchestration. In a scenario where the product must be manufactured\nto fulfill the order, the supply document is a work order, and Supply\nChain Orchestration initiates the creation of the work order in Manufacturing.\nAs soon as the work order is created in Manufacturing, it's tied to\nthe back-to-back sales order in the form of a reservation in Oracle\nFusion Inventory Management. Production activities are reported for the work order and the final operation completion transaction yields finished goods to inventory, which are then shipped to the customer to fulfill the back-to-back sales order. For the back-to-back fulfillment flow to retain existing functionality, the work definition of item shouldn\u2019t have yield values, and the Include operation yield in material and resource requirements plant parameter should not be selected. For more information about back-to-back order fulfillment, refe",
+  "chapter_title": "Overview of Manufacturing in Supply Chain Management Business Processes",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faumf/overview-of-manufacturing-in-supply-chain-management-business.html",
+  "guide_title": "Using Manufacturing",
+  "product": "Manufacturing",
+  "pillar": "SCM"
+}

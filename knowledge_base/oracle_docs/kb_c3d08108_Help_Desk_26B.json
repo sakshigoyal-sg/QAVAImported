@@ -1,0 +1,34 @@
+{
+  "kb_id": "c3d08108-ea56-46bb-9878-74bf7c547587",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T23:03:42.260575+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T23:03:42.260575+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Help Desk",
+    "oracle_release": "26B",
+    "pillar": "CX",
+    "guide_code": "faurd",
+    "guide_title": "Using Help Desk",
+    "chapter_title": "Related Guides",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/fusion-service/faurd/related-guides.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "cx",
+    "faurd",
+    "help desk",
+    "oracle_docs"
+  ],
+  "content": "Oracle CX \u2014 Help Desk: Using Help Desk. Chapter: Related Guides. Sections: . The following table is a list of guides related to Help Desk. Title Description Oracle Fusion Cloud Applications Implementing Help Desk Contains information and procedures needed by your administrators to implement and extend the Help Desk Center application. Oracle Fusion Service Using Knowledge Management This guide is intended for authors, agents, and self-service users working with knowledge management features and components. Oracle Fusion Service Implementing Knowledge Management Describes how to set up Knowledge Management. Oracle Fusion Cloud Applications Using Common Features This guide is for anyone who's using the application. Use it to learn how to do general tasks that apply to some or all product families. If you're looking for product-specific information, refer to the product-specific guides. Oracle Fusion Cloud Applications Creating and Administering Analytics and Reports This guide shows how you can create analyses in the Reports and Analytics work area, personalize the infolets on your home page, or configure flexfields for use in analytics.",
+  "chapter_title": "Related Guides",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/fusion-service/faurd/related-guides.html",
+  "guide_title": "Using Help Desk",
+  "product": "Help Desk",
+  "pillar": "CX"
+}

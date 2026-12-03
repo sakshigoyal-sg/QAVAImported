@@ -23,15 +23,20 @@ def routes(monkeypatch):
 USER = {"id": 1, "visible": (685, 12)}
 
 
+def _shipped():
+    from core import release_calendar
+    return release_calendar.current_verified_release()["release"]
+
+
 def test_releases_list_has_a_default(routes):
     data = routes(app.feature_adoption_releases(USER))
     assert [r["release"] for r in data["releases"]][:2] == ["26C", "26D"]
-    assert data["default"] == "26C"
+    assert data["default"] == _shipped()      # the last release Oracle has shipped, per the calendar
 
 
 def test_assessment_defaults_to_the_published_release(routes):
     data = routes(app.feature_adoption_assessment(685, None, USER))
-    assert data["release"]["code"] == "26C"
+    assert data["release"]["code"] == _shipped()
     assert data["project"]["id"] == 685
     assert data["summary"]["total_features"] == len(data["features"])
     assert [r["release"] for r in data["releases"]] == ["26C", "26D"]
@@ -73,3 +78,25 @@ def test_each_project_is_judged_on_its_own_scope_and_profile(routes):
     assert all(f["relevance"] == "NOT_RELEVANT" for f in other["features"] if f["module"] != "HCM")
     assert not any(f["relevance"] == "RELEVANT" for f in other["features"])
     assert mine["summary"]["relevant_to_project"] > other["summary"]["relevant_to_project"]
+
+
+
+@pytest.mark.parametrize("endpoint", ["catalog", "default_assessment"])
+def test_default_view_lists_the_release_catalog_once(routes, monkeypatch, endpoint):
+    from core import feature_adoption as fa
+
+    original = fa.list_releases
+    calls = []
+
+    def list_releases():
+        calls.append(None)
+        return original()
+
+    monkeypatch.setattr(fa, "list_releases", list_releases)
+    if endpoint == "catalog":
+        result = routes(app.feature_adoption_releases(USER))
+        assert result["default"] in {row["release"] for row in result["releases"]}
+    else:
+        result = routes(app.feature_adoption_assessment(685, None, USER))
+        assert result["releases"]
+    assert len(calls) == 1

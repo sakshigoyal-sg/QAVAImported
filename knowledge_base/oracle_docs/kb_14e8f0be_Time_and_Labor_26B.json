@@ -1,0 +1,37 @@
+{
+  "kb_id": "14e8f0be-97e7-4399-a189-877ecc812b04",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:42:18.540166+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:42:18.540166+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Time and Labor",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "fautl",
+    "guide_title": "Using Time and Labor",
+    "chapter_title": "Manager-Specific Options on WFM Team Schedules",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/fautl/manager-specific-options-on-wfm-team-schedules.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "display filters",
+    "fautl",
+    "hcm",
+    "oracle_docs",
+    "planned and published schedules",
+    "searches",
+    "time and labor"
+  ],
+  "content": "Oracle HCM \u2014 Time and Labor: Using Time and Labor. Chapter: Manager-Specific Options on WFM Team Schedules. Sections: Searches, Display Filters, Planned and Published Schedules, Read-Only Access. As a manager, you can use filters to identify the shifts you want to see on your team schedule. You can also plan and publish schedules. Searches If you're a manager, you can filter the shifts on your team schedule by searching with partial or full names for shifts or people. For example, you want to see everyone scheduled to work the Morning 6a to 11a shift, so you search with the partial name Morn . Display Filters Display filters let you decide what you see on the team schedule. To see the schedule for all your organization and your delegated reports, deselect your Display filters. The weekly team schedule loads all the schedules for the week together. You can't load a subset of shifts and then load more. If you manage a large organization, clearing your Display filters might cause performance issues. Before you clear the filters, you might want to select another filter, such as Manager or Department . Or you might want to use a predefined saved search. Planned and Published Schedules Shifts for planned schedules appear in orange, and published schedules appear in blue. The two schedules aren't in sync until the publish schedule process finishes successfully. After they're in sync, you can see the history of any changes. Click the ellipses icon between the person's name and the first day of the week. For consistency, if you're viewing the weekly schedule on a larger-screen device, the history page shows changes for the entire week. If you're viewing the daily schedule on a small-screen device, the history page shows changes for just that day. Read-Only Access If you've read-only access to the team schedule, you can see only the published schedule. This happens in situations such as when your organization has Oracle Global Human Resources Cloud but not Oracle Time and Labor Cloud.",
+  "chapter_title": "Manager-Specific Options on WFM Team Schedules",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/fautl/manager-specific-options-on-wfm-team-schedules.html",
+  "guide_title": "Using Time and Labor",
+  "product": "Time and Labor",
+  "pillar": "HCM"
+}

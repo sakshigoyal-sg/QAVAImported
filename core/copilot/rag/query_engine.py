@@ -72,7 +72,13 @@ _FALLBACK_ORDER = ["anthropic", "groq", "gemini", "openrouter", "together", "cer
 
 def _has_key(provider: str) -> bool:
     env_key = _KEY_MAP.get(provider, "")
-    return bool(os.environ.get(env_key, "").strip())
+    if not os.environ.get(env_key, "").strip():
+        return False
+    # PRIV-004: the Copilot answer carries retrieved project/KB context —
+    # customer content — so it is subject to the same allow-list as every
+    # other customer-content LLM call (unset = every provider, no change).
+    from core.enterprise_provider import is_provider_allowed_for_customer_content
+    return is_provider_allowed_for_customer_content(provider)
 
 
 def _is_billing_error(exc: Exception) -> bool:
@@ -100,6 +106,12 @@ def _resolve_provider(requested_provider: str, requested_model: str) -> tuple[st
             logger.info("Provider '%s' has no API key — falling back to '%s'", requested_provider, fallback)
             return fallback, _MODEL_DEFAULTS[fallback]
 
+    from core.enterprise_provider import is_provider_allowed_for_customer_content
+    if not is_provider_allowed_for_customer_content(requested_provider):
+        raise ValueError(
+            f"No LLM provider on the approved customer-content allow-list "
+            f"(ALLOWED_LLM_PROVIDERS_CUSTOMER_CONTENT) has an API key configured."
+        )
     return requested_provider, requested_model or _MODEL_DEFAULTS.get(requested_provider, "")
 
 
@@ -313,8 +325,28 @@ def _call_llm(system: str, user: str, provider: str, model: str, role: str = "")
             return _call_oci(system, user, m, role)
         raise ValueError(f"Unknown LLM provider: {p}")
 
+    # VAPT-021: Copilot answers count against MAX_DAILY_COST_USD like every
+    # other model call: refused when the day's spend has reached the cap, and
+    # recorded afterwards (estimated from text size).
+    from core.cost_tracker import cost_tracker, CostLimitError, DailyBudgetExhausted
+    _reason = cost_tracker.budget_exhausted()
+    if _reason:
+        raise DailyBudgetExhausted(_reason)
+
+    def _record(p: str, m: str, answer: str) -> None:
+        try:
+            cost_tracker.record_llm_call(
+                p, m or "", input_tokens=(len(system or "") + len(user or "")) // 4,
+                output_tokens=len(answer or "") // 4, call_purpose="copilot_answer", job_type="copilot")
+        except Exception:
+            logger.debug("copilot usage not recorded", exc_info=True)
+
     try:
-        return _try(provider, model)
+        _answer = _try(provider, model)
+        _record(provider, model, _answer)
+        return _answer
+    except CostLimitError:
+        raise
     except Exception as first_err:
         if not _is_billing_error(first_err):
             raise
@@ -328,6 +360,7 @@ def _call_llm(system: str, user: str, provider: str, model: str, role: str = "")
                 logger.info("Copilot: retrying with provider '%s'", fallback)
                 result = _try(fallback, _MODEL_DEFAULTS[fallback])
                 logger.info("Copilot: fallback to '%s' succeeded", fallback)
+                _record(fallback, _MODEL_DEFAULTS[fallback], result)
                 return result
             except Exception as fallback_err:
                 logger.warning("Fallback provider '%s' also failed: %s", fallback, fallback_err)
@@ -505,6 +538,38 @@ FOLLOW_UP_QUESTIONS:\n1. [first follow-up question]\n2. [second follow-up questi
 
 # ── Main answer_query function ────────────────────────────────────────────────
 
+def _supplement_with_functional_pack(question: str, chunks: list, module: str, limit: int = 3) -> list:
+    """Append verified Core HR pack quotes (core/oracle_functional_pack.py) after the vector hits.
+
+    The pack's chapters are not in the vector store, so vector retrieval alone cannot ground Core HR functional questions
+    (retrieval-only benchmark, dev split: 0/5 before this). Hits are verbatim Oracle quotes with URLs, appended AFTER the vector
+    results (never displacing them) and only for questions that name Core HR concepts. Off with ENABLE_FUNCTIONAL_PACK=false."""
+    if os.environ.get("ENABLE_FUNCTIONAL_PACK", "true").strip().lower() in ("0", "false", "no", "off"):
+        return chunks
+    try:
+        from core.knowledge_service import resolve_module
+        from core.oracle_functional_pack import search as pack_search
+        _, pillar = resolve_module(module) if module and module != "GENERAL" else (None, None)
+        extra = pack_search(question, k=limit, pillar=pillar)
+    except Exception as e:  # supplementary: never blocks an answer, but the failure is logged
+        logger.warning("Functional pack lookup failed: %s", e)
+        return chunks
+    return list(chunks) + extra[:limit]
+
+
+_OVERRETRIEVE = 3  # candidates fetched per slot; applicability re-ranking then trims back to n_chunks (never drops on its own)
+
+
+def _apply_applicability(chunks: list, question: str, module: str, n_chunks: int) -> list:
+    """Demote release-mismatched and off-family chunks (never exclude), then trim. Falls back to plain trimming on any error."""
+    try:
+        from core.copilot.rag.applicability import rerank
+        return rerank(chunks, question, module=module if module != "GENERAL" else "", n=n_chunks)
+    except Exception as e:  # noqa: BLE001 - re-ranking is an improvement, never a reason to fail retrieval
+        logger.warning("applicability re-ranking skipped: %s", e)
+        return chunks[:n_chunks]
+
+
 def answer_query(
     question:       str,
     role:           str   = "functional_consultant",
@@ -560,7 +625,7 @@ def answer_query(
 
     if embeddings_available():
         try:
-            from core.copilot.vector_store import search_multi, COLLECTION_CLIENT
+            from core.copilot.vector_store import search_multi, COLLECTION_CLIENT, EmbeddingMismatchError
             from core.copilot.rag.intent_classifier import intent_to_content_type_filter
 
             query_embedding     = embed_single(question)
@@ -569,7 +634,7 @@ def answer_query(
 
             chunks = search_multi(
                 query_embedding=query_embedding,
-                n_results=n_chunks,
+                n_results=n_chunks * _OVERRETRIEVE,
                 module_filter=module if module != "GENERAL" else None,
                 prefer_redwood=(ui_type == "redwood"),
             )
@@ -592,9 +657,13 @@ def answer_query(
                     chunks.extend(client_chunks)
                     chunks.sort(key=lambda x: x["distance"])
                     chunks = chunks[:n_chunks]
+                except EmbeddingMismatchError:
+                    raise
                 except Exception as client_err:
                     logger.warning("Project document search failed for project %s: %s", project_id, client_err)
 
+            chunks = _apply_applicability(chunks, question, module, n_chunks)
+            chunks = _supplement_with_functional_pack(question, chunks, module)
             rag_active = True
             if len(chunks) < MIN_CHUNKS_WARNING:
                 logger.warning(
@@ -604,7 +673,7 @@ def answer_query(
         except Exception as emb_err:
             logger.warning("Embedding/vector search failed, using LLM-only mode: %s", emb_err)
             rag_note = "_llm_only"
-            retrieval_failed = True
+            retrieval_failed = True  # includes EmbeddingMismatchError (ADR-099): reported, never shown as "no sources"
     else:
         # No OPENAI_API_KEY — run in LLM-only mode using the model's training knowledge
         logger.info("Embeddings unavailable (no OPENAI_API_KEY) — LLM-only mode for copilot")
@@ -672,6 +741,9 @@ def answer_query(
     try:
         raw_answer = _call_llm(system=system_prompt, user=user_prompt, provider=provider, model=model, role=role)
     except Exception as e:
+        from core.cost_tracker import CostLimitError as _CLE
+        if isinstance(e, _CLE):
+            raise
         logger.error("LLM call failed (provider=%s, model=%s): %s", provider, model, e)
         raise RuntimeError(f"LLM call failed: {e}") from e
 
@@ -751,11 +823,13 @@ def answer_query_stream(
 
     chunks = search_multi(
         query_embedding=query_emb,
-        n_results=MAX_CONTEXT_CHUNKS,
+        n_results=MAX_CONTEXT_CHUNKS * _OVERRETRIEVE,
         module_filter=module if module != "GENERAL" else None,
         prefer_redwood=(ui_type == "redwood"),
     )
 
+    chunks        = _apply_applicability(chunks, question, module, MAX_CONTEXT_CHUNKS)
+    chunks        = _supplement_with_functional_pack(question, chunks, module)
     nav_prefix    = build_navigation_prefix(chunks, question)
     context       = format_chunks_as_context(chunks)
     system_prompt = build_system_prompt(role=role, module=module, ui_type=ui_type, intent=intent)

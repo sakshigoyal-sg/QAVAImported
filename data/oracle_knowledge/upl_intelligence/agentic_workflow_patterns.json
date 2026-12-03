@@ -1,0 +1,2302 @@
+{
+ "_meta": {
+  "artifact": "agentic_workflow_patterns",
+  "generated_by": "scripts/build_upl_intelligence.py",
+  "reading": "Counts from the .wf workflow files in oracle/fusion-ai-studio aiapps/. Node types are the uppercase `type`/`nodeType` values found in each file; counts are of occurrences, not of distinct executions.",
+  "attribution": "Derived from Oracle repositories released under the Universal Permissive License 1.0; each record carries repo, commit, path and copyright. Licence text must accompany any redistribution of the source files themselves.",
+  "licence_check": "text check at the pinned commit (scripts/acquire_upl_repos.py); not legal advice",
+  "live_store_written": false,
+  "verification_level": "machine_extracted_from_vendor_file",
+  "sme_review": "pending",
+  "source": {
+   "repo": "oracle/fusion-ai-studio",
+   "commit": "d80de9655e6d9c11d0267982ef305b5cb6ab9677",
+   "path": "aiapps",
+   "licence": "UPL-1.0",
+   "copyright": "Copyright (c) 2022 Oracle and/or its affiliates."
+  }
+ },
+ "artifact_kinds": {
+  ".app": 5,
+  ".bo": 97,
+  ".wf": 144,
+  ".dl": 1,
+  ".tool": 1,
+  ".policy": 2,
+  ".policyTemplate": 2
+ },
+ "areas": {
+  "fin/ledger-insights": {
+   ".app": 1,
+   ".bo": 13,
+   ".wf": 9
+  },
+  "hcm/absences": {
+   ".bo": 1,
+   ".wf": 2
+  },
+  "hcm/benefits": {
+   ".bo": 1,
+   ".wf": 1
+  },
+  "hcm/career-development": {
+   ".bo": 1,
+   ".wf": 3
+  },
+  "hcm/compensation": {
+   ".bo": 4,
+   ".wf": 15
+  },
+  "hcm/employment": {
+   ".app": 1,
+   ".bo": 3,
+   ".dl": 1,
+   ".tool": 1,
+   ".wf": 8
+  },
+  "hcm/human-resources": {
+   ".app": 1,
+   ".bo": 28,
+   ".policy": 2,
+   ".policyTemplate": 2,
+   ".wf": 52
+  },
+  "hcm/journeys": {
+   ".bo": 4,
+   ".wf": 7
+  },
+  "hcm/learning": {
+   ".bo": 3,
+   ".wf": 4
+  },
+  "hcm/recruiting": {
+   ".bo": 1,
+   ".wf": 1
+  },
+  "hcm/succession-management": {
+   ".app": 2,
+   ".bo": 10,
+   ".wf": 14
+  },
+  "hcm/talent-management": {
+   ".bo": 5,
+   ".wf": 8
+  },
+  "hcm/time-and-labor": {
+   ".bo": 5,
+   ".wf": 3
+  },
+  "prc/purchasing": {
+   ".bo": 4,
+   ".wf": 6
+  },
+  "scm/cost-management": {
+   ".bo": 2,
+   ".wf": 2
+  },
+  "scm/inventory": {
+   ".bo": 6,
+   ".wf": 3
+  },
+  "scm/maintenance": {
+   ".bo": 6,
+   ".wf": 6
+  }
+ },
+ "workflow_node_types": {
+  "CODE": 1162,
+  "BO_FUNCTION": 578,
+  "CONDITION": 488,
+  "LLM": 386,
+  "RETURN": 311,
+  "START": 184,
+  "END": 184,
+  "SWITCH": 146,
+  "REST": 140,
+  "SET_FIELDS": 84,
+  "EMAIL": 70,
+  "WORKFLOW": 42,
+  "LOOP": 34,
+  "TOOL": 32,
+  "PARALLEL": 23,
+  "WHILE": 6,
+  "CAPABILITY": 4,
+  "POLICY": 3,
+  "ADD": 1,
+  "DOCUMENT_PROCESSOR": 1
+ },
+ "workflows": [
+  {
+   "workflow": "XX_FIN_GL_ACCOUNTING_EXCEPTIONS_WORKFLOW",
+   "path": "aiapps/fin/ledger-insights/workflows/xx_fin_gl_accounting_exceptions_workflow.wf",
+   "node_types": {
+    "START": 1,
+    "CODE": 12,
+    "SWITCH": 4,
+    "LLM": 9,
+    "BO_FUNCTION": 5,
+    "CONDITION": 2,
+    "WORKFLOW": 1,
+    "END": 1,
+    "EMAIL": 1,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_FIN_GL_CLEARING_ACCOUNT_WORKFLOW",
+   "path": "aiapps/fin/ledger-insights/workflows/xx_fin_gl_clearing_account_workflow.wf",
+   "node_types": {
+    "START": 1,
+    "CODE": 26,
+    "WORKFLOW": 2,
+    "SET_FIELDS": 5,
+    "SWITCH": 3,
+    "BO_FUNCTION": 10,
+    "LLM": 13,
+    "CONDITION": 3,
+    "PARALLEL": 2,
+    "END": 1,
+    "EMAIL": 1,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_FIN_GL_CONTROLS_COMPLIANCE_WORKFLOW",
+   "path": "aiapps/fin/ledger-insights/workflows/xx_fin_gl_controls_compliance_workflow.wf",
+   "node_types": {
+    "START": 1,
+    "CODE": 23,
+    "WORKFLOW": 2,
+    "SET_FIELDS": 3,
+    "SWITCH": 3,
+    "BO_FUNCTION": 9,
+    "LLM": 11,
+    "CONDITION": 2,
+    "PARALLEL": 2,
+    "END": 1,
+    "EMAIL": 1,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_FIN_GL_LEDGER_CLOSURE_WORKFLOW",
+   "path": "aiapps/fin/ledger-insights/workflows/xx_fin_gl_ledger_closure_workflow.wf",
+   "node_types": {
+    "START": 1,
+    "WORKFLOW": 6,
+    "CODE": 1,
+    "SWITCH": 1,
+    "PARALLEL": 1,
+    "LLM": 1,
+    "RETURN": 1,
+    "END": 1,
+    "EMAIL": 1,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_FIN_GL_LEDGER_INSIGHTS_CONTEXT_WORKFLOW",
+   "path": "aiapps/fin/ledger-insights/workflows/xx_fin_gl_ledger_insights_context_workflow.wf",
+   "node_types": {
+    "START": 1,
+    "PARALLEL": 1,
+    "CODE": 12,
+    "BO_FUNCTION": 10,
+    "LLM": 2,
+    "CONDITION": 4,
+    "END": 1,
+    "EMAIL": 1,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_FIN_GL_LEDGER_INSIGHTS_QUERY_HELPER",
+   "path": "aiapps/fin/ledger-insights/workflows/xx_fin_gl_ledger_insights_query_helper.wf",
+   "node_types": {
+    "START": 1,
+    "CODE": 7,
+    "END": 1,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_FIN_GL_LEDGER_SWITCH_WORKFLOW",
+   "path": "aiapps/fin/ledger-insights/workflows/xx_fin_gl_ledger_switch_workflow.wf",
+   "node_types": {
+    "START": 1,
+    "WORKFLOW": 1,
+    "CODE": 3,
+    "CONDITION": 5,
+    "LLM": 4,
+    "BO_FUNCTION": 1,
+    "END": 1,
+    "EMAIL": 1,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_FIN_GL_PERIOD_STATUS_WORKFLOW",
+   "path": "aiapps/fin/ledger-insights/workflows/xx_fin_gl_period_status_workflow.wf",
+   "node_types": {
+    "START": 1,
+    "WORKFLOW": 1,
+    "CODE": 2,
+    "SWITCH": 1,
+    "LLM": 1,
+    "PARALLEL": 1,
+    "BO_FUNCTION": 1,
+    "END": 1,
+    "EMAIL": 1,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_FIN_GL_VARIANCE_ANALYSIS_WORKFLOW",
+   "path": "aiapps/fin/ledger-insights/workflows/xx_fin_gl_variance_analysis_workflow.wf",
+   "node_types": {
+    "START": 1,
+    "CODE": 16,
+    "WORKFLOW": 1,
+    "SET_FIELDS": 3,
+    "SWITCH": 3,
+    "BO_FUNCTION": 6,
+    "LLM": 9,
+    "END": 1,
+    "EMAIL": 1,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_MY_UPCOMING_ABSENCES",
+   "path": "aiapps/hcm/absences/workflows/xx_my_upcoming_absences.wf",
+   "node_types": {
+    "START": 1,
+    "SWITCH": 1,
+    "CODE": 2,
+    "CONDITION": 1,
+    "BO_FUNCTION": 1,
+    "LLM": 3,
+    "END": 1
+   }
+  },
+  {
+   "workflow": "XX_TEAM_UPCOMING_ABSENCES",
+   "path": "aiapps/hcm/absences/workflows/xx_team_upcoming_absences.wf",
+   "node_types": {
+    "START": 2,
+    "SWITCH": 1,
+    "CODE": 6,
+    "CONDITION": 1,
+    "BO_FUNCTION": 3,
+    "LOOP": 1,
+    "END": 2,
+    "LLM": 4,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_BENEFITS_PERSON_LIFE_EVENTS",
+   "path": "aiapps/hcm/benefits/workflows/xx_benefits_person_life_events.wf",
+   "node_types": {
+    "START": 1,
+    "BO_FUNCTION": 1,
+    "LLM": 2,
+    "SWITCH": 1,
+    "END": 1,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_MY_CAREER_DEVELOPMENT_TASKS",
+   "path": "aiapps/hcm/career-development/workflows/xx_my_career_development_tasks.wf",
+   "node_types": {
+    "START": 1,
+    "BO_FUNCTION": 1,
+    "CODE": 1,
+    "LLM": 1,
+    "END": 1,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_MY_CURRENT_LEARNING",
+   "path": "aiapps/hcm/career-development/workflows/xx_my_current_learning.wf",
+   "node_types": {
+    "START": 1,
+    "SWITCH": 1,
+    "BO_FUNCTION": 1,
+    "CODE": 1,
+    "LLM": 2,
+    "END": 1,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_MY_SELF_DEVELOPING_SKILLS",
+   "path": "aiapps/hcm/career-development/workflows/xx_my_self_developing_skills.wf",
+   "node_types": {
+    "START": 1,
+    "SWITCH": 1,
+    "CODE": 2,
+    "CONDITION": 1,
+    "BO_FUNCTION": 1,
+    "LLM": 2,
+    "END": 1,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_DIRECT_REPORTS_BELOW_COMPA_RATIO",
+   "path": "aiapps/hcm/compensation/workflows/xx_direct_reports_below_compa_ratio.wf",
+   "node_types": {
+    "START": 1,
+    "BO_FUNCTION": 2,
+    "CODE": 2,
+    "LLM": 2,
+    "CONDITION": 1,
+    "END": 1,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_TEAM_COMPENSATION_DETAILS_BY_EMPLOYEE_CURRENCY",
+   "path": "aiapps/hcm/compensation/workflows/xx_team_compensation_details_by_employee_currency.wf",
+   "node_types": {
+    "START": 4,
+    "CODE": 37,
+    "CONDITION": 33,
+    "BO_FUNCTION": 14,
+    "LOOP": 3,
+    "END": 4,
+    "RETURN": 11,
+    "SWITCH": 1,
+    "LLM": 2,
+    "SET_FIELDS": 1,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_TEAM_COMPENSATION_DETAILS_IN_PREFERRED_CURRENCY",
+   "path": "aiapps/hcm/compensation/workflows/xx_team_compensation_details_in_preferred_currency.wf",
+   "node_types": {
+    "START": 4,
+    "CODE": 38,
+    "CONDITION": 31,
+    "BO_FUNCTION": 15,
+    "LOOP": 3,
+    "END": 4,
+    "LLM": 2,
+    "SET_FIELDS": 2,
+    "SWITCH": 1,
+    "RETURN": 10,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_TEAM_COMPENSATION_DISTRIBUTION_BY_GRADE",
+   "path": "aiapps/hcm/compensation/workflows/xx_team_compensation_distribution_by_grade.wf",
+   "node_types": {
+    "START": 3,
+    "CODE": 35,
+    "CONDITION": 32,
+    "BO_FUNCTION": 15,
+    "LOOP": 2,
+    "END": 3,
+    "LLM": 2,
+    "SET_FIELDS": 1,
+    "SWITCH": 1,
+    "RETURN": 9,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_TEAM_COMPENSATION_SPEND_DISTRIBUTION",
+   "path": "aiapps/hcm/compensation/workflows/xx_team_compensation_spend_distribution.wf",
+   "node_types": {
+    "START": 4,
+    "CODE": 30,
+    "CONDITION": 23,
+    "BO_FUNCTION": 15,
+    "LOOP": 3,
+    "END": 4,
+    "SET_FIELDS": 2,
+    "SWITCH": 1,
+    "LLM": 2,
+    "RETURN": 9,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_TEAM_COMPENSATION_SUMMARY",
+   "path": "aiapps/hcm/compensation/workflows/xx_team_compensation_summary.wf",
+   "node_types": {
+    "START": 3,
+    "CODE": 51,
+    "CONDITION": 39,
+    "BO_FUNCTION": 13,
+    "LOOP": 2,
+    "END": 3,
+    "RETURN": 19,
+    "LLM": 3,
+    "SET_FIELDS": 1,
+    "SWITCH": 1,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_TEAM_OVERDUE_SALARY_REVIEWS",
+   "path": "aiapps/hcm/compensation/workflows/xx_team_overdue_salary_reviews.wf",
+   "node_types": {
+    "START": 1,
+    "BO_FUNCTION": 2,
+    "CODE": 2,
+    "CONDITION": 1,
+    "LLM": 2,
+    "END": 1,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_WORKER_BONUS_HISTORY",
+   "path": "aiapps/hcm/compensation/workflows/xx_worker_bonus_history.wf",
+   "node_types": {
+    "START": 1,
+    "CODE": 26,
+    "CONDITION": 19,
+    "BO_FUNCTION": 9,
+    "SWITCH": 1,
+    "LLM": 2,
+    "RETURN": 8,
+    "END": 1,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_WORKER_BONUS_HISTORY_CHART",
+   "path": "aiapps/hcm/compensation/workflows/xx_worker_bonus_history_chart.wf",
+   "node_types": {
+    "START": 1,
+    "CODE": 26,
+    "CONDITION": 19,
+    "BO_FUNCTION": 9,
+    "SWITCH": 1,
+    "LLM": 2,
+    "RETURN": 8,
+    "END": 1,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_WORKER_COMPENSATION_HISTORY_BUNDLE",
+   "path": "aiapps/hcm/compensation/workflows/xx_worker_compensation_history_bundle.wf",
+   "node_types": {
+    "START": 2,
+    "CODE": 23,
+    "CONDITION": 15,
+    "BO_FUNCTION": 9,
+    "PARALLEL": 1,
+    "SWITCH": 1,
+    "LLM": 2,
+    "RETURN": 11,
+    "LOOP": 1,
+    "END": 2,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_WORKER_COMPENSATION_QUERY",
+   "path": "aiapps/hcm/compensation/workflows/xx_worker_compensation_query.wf",
+   "node_types": {
+    "START": 1,
+    "CODE": 16,
+    "CONDITION": 12,
+    "BO_FUNCTION": 8,
+    "SWITCH": 1,
+    "LLM": 2,
+    "RETURN": 8,
+    "END": 1,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_WORKER_SALARY_HISTORY",
+   "path": "aiapps/hcm/compensation/workflows/xx_worker_salary_history.wf",
+   "node_types": {
+    "START": 1,
+    "CODE": 14,
+    "CONDITION": 14,
+    "BO_FUNCTION": 6,
+    "TOOL": 1,
+    "SWITCH": 1,
+    "LLM": 3,
+    "RETURN": 9,
+    "END": 1,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_WORKER_SALARY_HISTORY_INCREMENT_CHART",
+   "path": "aiapps/hcm/compensation/workflows/xx_worker_salary_history_increment_chart.wf",
+   "node_types": {
+    "START": 1,
+    "CODE": 12,
+    "CONDITION": 12,
+    "BO_FUNCTION": 5,
+    "SWITCH": 1,
+    "LLM": 3,
+    "RETURN": 9,
+    "END": 1,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_WORKER_STOCK_HISTORY",
+   "path": "aiapps/hcm/compensation/workflows/xx_worker_stock_history.wf",
+   "node_types": {
+    "START": 1,
+    "CODE": 20,
+    "CONDITION": 17,
+    "BO_FUNCTION": 8,
+    "TOOL": 1,
+    "SWITCH": 1,
+    "LLM": 2,
+    "RETURN": 8,
+    "END": 1,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_WORKER_STOCK_HISTORY_CHART",
+   "path": "aiapps/hcm/compensation/workflows/xx_worker_stock_history_chart.wf",
+   "node_types": {
+    "START": 1,
+    "CODE": 20,
+    "CONDITION": 17,
+    "BO_FUNCTION": 8,
+    "TOOL": 1,
+    "SWITCH": 1,
+    "LLM": 2,
+    "RETURN": 8,
+    "END": 1,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_ATTRITION_ADVISOR",
+   "path": "aiapps/hcm/employment/workflows/xx_attrition_advisor.wf",
+   "node_types": {
+    "START": 1,
+    "WORKFLOW": 1,
+    "LLM": 1,
+    "RETURN": 1,
+    "CONDITION": 1,
+    "CODE": 1,
+    "END": 1,
+    "EMAIL": 1,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_ATTRITION_SUMMARY",
+   "path": "aiapps/hcm/employment/workflows/xx_attrition_summary.wf",
+   "node_types": {
+    "START": 1,
+    "BO_FUNCTION": 3,
+    "CODE": 5,
+    "SWITCH": 1,
+    "LLM": 2,
+    "RETURN": 1,
+    "END": 1,
+    "EMAIL": 1,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_SMARTANSWERSEXPERT",
+   "path": "aiapps/hcm/employment/workflows/xx_smartanswersexpert.wf",
+   "node_types": {
+    "START": 1,
+    "BO_FUNCTION": 2,
+    "LLM": 1,
+    "SET_FIELDS": 1,
+    "CODE": 2,
+    "END": 1,
+    "EMAIL": 1,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_TOP_LEAVERS_BY_JOB",
+   "path": "aiapps/hcm/employment/workflows/xx_top_leavers_by_job.wf",
+   "node_types": {
+    "START": 1,
+    "BO_FUNCTION": 6,
+    "CODE": 17,
+    "SWITCH": 3,
+    "CONDITION": 5,
+    "LLM": 8,
+    "RETURN": 5,
+    "TOOL": 2,
+    "END": 1,
+    "EMAIL": 1,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_TOP_LEAVERS_BY_LOCATION",
+   "path": "aiapps/hcm/employment/workflows/xx_top_leavers_by_location.wf",
+   "node_types": {
+    "START": 1,
+    "BO_FUNCTION": 6,
+    "CODE": 16,
+    "CONDITION": 5,
+    "RETURN": 5,
+    "SWITCH": 3,
+    "LLM": 8,
+    "TOOL": 2,
+    "END": 1,
+    "EMAIL": 1,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_TOP_LEAVERS_BY_MANAGER",
+   "path": "aiapps/hcm/employment/workflows/xx_top_leavers_by_manager.wf",
+   "node_types": {
+    "START": 1,
+    "BO_FUNCTION": 5,
+    "CODE": 12,
+    "SWITCH": 3,
+    "LLM": 6,
+    "RETURN": 2,
+    "TOOL": 2,
+    "END": 1,
+    "EMAIL": 1,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_TOP_LEAVERS_BY_REASON",
+   "path": "aiapps/hcm/employment/workflows/xx_top_leavers_by_reason.wf",
+   "node_types": {
+    "START": 1,
+    "BO_FUNCTION": 11,
+    "CODE": 32,
+    "SWITCH": 5,
+    "CONDITION": 5,
+    "RETURN": 5,
+    "LLM": 10,
+    "TOOL": 4,
+    "END": 1,
+    "EMAIL": 1,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_TOP_LEAVERS_BY_TENURE",
+   "path": "aiapps/hcm/employment/workflows/xx_top_leavers_by_tenure.wf",
+   "node_types": {
+    "START": 1,
+    "BO_FUNCTION": 6,
+    "CODE": 15,
+    "SWITCH": 3,
+    "CONDITION": 4,
+    "LLM": 7,
+    "RETURN": 4,
+    "TOOL": 2,
+    "END": 1,
+    "EMAIL": 1,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_DIRECT_REPORT_DETAILS",
+   "path": "aiapps/hcm/human-resources/workflows/xx_direct_report_details.wf",
+   "node_types": {
+    "START": 1,
+    "CODE": 3,
+    "CONDITION": 2,
+    "BO_FUNCTION": 2,
+    "END": 1,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_EPM_FORECAST_SIGNAL_INSIGHTS",
+   "path": "aiapps/hcm/human-resources/workflows/xx_epm_forecast_signal_insights.wf",
+   "node_types": {
+    "START": 2,
+    "CODE": 8,
+    "SWITCH": 3,
+    "BO_FUNCTION": 6,
+    "LLM": 10,
+    "SET_FIELDS": 3,
+    "CONDITION": 1,
+    "LOOP": 1,
+    "END": 2,
+    "RETURN": 3,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_EPM_FORECAST_SIGNALS_POLICY_HELPER_WORKFLOW",
+   "path": "aiapps/hcm/human-resources/workflows/xx_epm_forecast_signals_policy_helper_workflow.wf",
+   "node_types": {
+    "START": 2,
+    "CAPABILITY": 4,
+    "POLICY": 3,
+    "RETURN": 3,
+    "SET_FIELDS": 2,
+    "LOOP": 1,
+    "CODE": 1,
+    "END": 2
+   }
+  },
+  {
+   "workflow": "XX_PER_ADDRESSES",
+   "path": "aiapps/hcm/human-resources/workflows/xx_per_addresses.wf",
+   "node_types": {
+    "START": 2,
+    "CODE": 10,
+    "SET_FIELDS": 2,
+    "WHILE": 1,
+    "BO_FUNCTION": 2,
+    "END": 2,
+    "TOOL": 1,
+    "CONDITION": 2,
+    "SWITCH": 1,
+    "LLM": 4,
+    "RETURN": 4,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_PER_CITIZENSHIPS",
+   "path": "aiapps/hcm/human-resources/workflows/xx_per_citizenships.wf",
+   "node_types": {
+    "START": 2,
+    "CODE": 10,
+    "SET_FIELDS": 2,
+    "WHILE": 1,
+    "BO_FUNCTION": 2,
+    "END": 2,
+    "TOOL": 1,
+    "CONDITION": 2,
+    "SWITCH": 1,
+    "LLM": 4,
+    "RETURN": 4,
+    "EMAIL": 1,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_PER_DRIVER_LICENSES",
+   "path": "aiapps/hcm/human-resources/workflows/xx_per_driver_licenses.wf",
+   "node_types": {
+    "START": 1,
+    "CODE": 6,
+    "SWITCH": 1,
+    "LLM": 2,
+    "BO_FUNCTION": 3,
+    "SET_FIELDS": 1,
+    "PARALLEL": 1,
+    "TOOL": 2,
+    "CONDITION": 1,
+    "RETURN": 1,
+    "END": 1,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_PER_EMAILS",
+   "path": "aiapps/hcm/human-resources/workflows/xx_per_emails.wf",
+   "node_types": {
+    "START": 1,
+    "CODE": 3,
+    "TOOL": 1,
+    "CONDITION": 1,
+    "BO_FUNCTION": 2,
+    "SWITCH": 1,
+    "LLM": 2,
+    "RETURN": 2,
+    "END": 1,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_PER_PASSPORTS",
+   "path": "aiapps/hcm/human-resources/workflows/xx_per_passports.wf",
+   "node_types": {
+    "START": 1,
+    "CODE": 6,
+    "SWITCH": 1,
+    "LLM": 2,
+    "BO_FUNCTION": 3,
+    "SET_FIELDS": 1,
+    "PARALLEL": 1,
+    "TOOL": 2,
+    "CONDITION": 1,
+    "RETURN": 1,
+    "END": 1,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_PER_PHONES",
+   "path": "aiapps/hcm/human-resources/workflows/xx_per_phones.wf",
+   "node_types": {
+    "START": 2,
+    "CODE": 10,
+    "SET_FIELDS": 2,
+    "WHILE": 1,
+    "BO_FUNCTION": 2,
+    "END": 2,
+    "TOOL": 1,
+    "CONDITION": 2,
+    "SWITCH": 1,
+    "LLM": 4,
+    "RETURN": 4,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_PER_VISAS_PERMITS",
+   "path": "aiapps/hcm/human-resources/workflows/xx_per_visas_permits.wf",
+   "node_types": {
+    "START": 1,
+    "CODE": 6,
+    "SWITCH": 1,
+    "PARALLEL": 1,
+    "TOOL": 2,
+    "CONDITION": 1,
+    "BO_FUNCTION": 3,
+    "LLM": 2,
+    "RETURN": 2,
+    "END": 1,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_TEAM_DOCUMENT_RECORDS_NEAR_EXPIRY",
+   "path": "aiapps/hcm/human-resources/workflows/xx_team_document_records_near_expiry.wf",
+   "node_types": {
+    "START": 2,
+    "CODE": 12,
+    "BO_FUNCTION": 5,
+    "CONDITION": 1,
+    "LOOP": 1,
+    "END": 2,
+    "LLM": 2,
+    "RETURN": 4,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_WORKER_ABOUTME",
+   "path": "aiapps/hcm/human-resources/workflows/xx_worker_aboutme.wf",
+   "node_types": {
+    "START": 1,
+    "CODE": 25,
+    "SWITCH": 2,
+    "BO_FUNCTION": 9,
+    "CONDITION": 4,
+    "LLM": 5,
+    "RETURN": 9,
+    "SET_FIELDS": 1,
+    "TOOL": 1,
+    "END": 1,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_WORKER_ACHIEVEMENTS",
+   "path": "aiapps/hcm/human-resources/workflows/xx_worker_achievements.wf",
+   "node_types": {
+    "START": 1,
+    "CODE": 15,
+    "CONDITION": 9,
+    "SWITCH": 1,
+    "BO_FUNCTION": 14,
+    "PARALLEL": 2,
+    "RETURN": 6,
+    "LLM": 2,
+    "SET_FIELDS": 1,
+    "END": 1,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_WORKER_ADDRESS_BY_PERSON",
+   "path": "aiapps/hcm/human-resources/workflows/xx_worker_address_by_person.wf",
+   "node_types": {
+    "START": 1,
+    "CODE": 4,
+    "SWITCH": 1,
+    "BO_FUNCTION": 2,
+    "RETURN": 1,
+    "END": 1,
+    "EMAIL": 1,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_WORKER_ASG_HISTORY_BY_PERSON",
+   "path": "aiapps/hcm/human-resources/workflows/xx_worker_asg_history_by_person.wf",
+   "node_types": {
+    "START": 1,
+    "CODE": 5,
+    "CONDITION": 2,
+    "BO_FUNCTION": 2,
+    "RETURN": 1,
+    "END": 1,
+    "EMAIL": 1,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_WORKER_ASG_INFO_BY_PERSON",
+   "path": "aiapps/hcm/human-resources/workflows/xx_worker_asg_info_by_person.wf",
+   "node_types": {
+    "START": 1,
+    "CODE": 2,
+    "BO_FUNCTION": 1,
+    "RETURN": 1,
+    "END": 1,
+    "EMAIL": 1,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_WORKER_CARD",
+   "path": "aiapps/hcm/human-resources/workflows/xx_worker_card.wf",
+   "node_types": {
+    "START": 1,
+    "CODE": 15,
+    "PARALLEL": 1,
+    "SWITCH": 1,
+    "BO_FUNCTION": 6,
+    "LLM": 3,
+    "RETURN": 4,
+    "END": 1,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_WORKER_CNT_BY_BU",
+   "path": "aiapps/hcm/human-resources/workflows/xx_worker_cnt_by_bu.wf",
+   "node_types": {
+    "START": 1,
+    "CODE": 2,
+    "CONDITION": 1,
+    "BO_FUNCTION": 1,
+    "RETURN": 1,
+    "END": 1,
+    "EMAIL": 1,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_WORKER_CNT_BY_DEPT",
+   "path": "aiapps/hcm/human-resources/workflows/xx_worker_cnt_by_dept.wf",
+   "node_types": {
+    "START": 1,
+    "CODE": 2,
+    "CONDITION": 1,
+    "BO_FUNCTION": 1,
+    "RETURN": 1,
+    "END": 1,
+    "EMAIL": 1,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_WORKER_CNT_BY_GRD",
+   "path": "aiapps/hcm/human-resources/workflows/xx_worker_cnt_by_grd.wf",
+   "node_types": {
+    "START": 1,
+    "CODE": 2,
+    "SWITCH": 1,
+    "BO_FUNCTION": 2,
+    "RETURN": 1,
+    "END": 1,
+    "EMAIL": 1,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_WORKER_CNT_BY_JOB",
+   "path": "aiapps/hcm/human-resources/workflows/xx_worker_cnt_by_job.wf",
+   "node_types": {
+    "START": 1,
+    "CODE": 2,
+    "SWITCH": 1,
+    "BO_FUNCTION": 2,
+    "RETURN": 1,
+    "END": 1,
+    "EMAIL": 1,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_WORKER_CNT_BY_LOCATION",
+   "path": "aiapps/hcm/human-resources/workflows/xx_worker_cnt_by_location.wf",
+   "node_types": {
+    "START": 1,
+    "CODE": 2,
+    "SWITCH": 1,
+    "BO_FUNCTION": 2,
+    "RETURN": 1,
+    "END": 1,
+    "EMAIL": 1,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_WORKER_CNT_BY_POS",
+   "path": "aiapps/hcm/human-resources/workflows/xx_worker_cnt_by_pos.wf",
+   "node_types": {
+    "START": 1,
+    "CODE": 2,
+    "SWITCH": 1,
+    "BO_FUNCTION": 2,
+    "RETURN": 1,
+    "END": 1,
+    "EMAIL": 1,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_WORKER_CNT_BY_WORKSTR",
+   "path": "aiapps/hcm/human-resources/workflows/xx_worker_cnt_by_workstr.wf",
+   "node_types": {
+    "START": 1,
+    "CODE": 3,
+    "BO_FUNCTION": 1,
+    "RETURN": 2,
+    "END": 1,
+    "EMAIL": 1,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_WORKER_CNT_GRD_BY_MGR",
+   "path": "aiapps/hcm/human-resources/workflows/xx_worker_cnt_grd_by_mgr.wf",
+   "node_types": {
+    "START": 1,
+    "CODE": 4,
+    "CONDITION": 1,
+    "BO_FUNCTION": 2,
+    "RETURN": 1,
+    "END": 1,
+    "EMAIL": 1,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_WORKER_CNT_JOB_BY_MGR",
+   "path": "aiapps/hcm/human-resources/workflows/xx_worker_cnt_job_by_mgr.wf",
+   "node_types": {
+    "START": 1,
+    "CODE": 4,
+    "CONDITION": 1,
+    "BO_FUNCTION": 2,
+    "RETURN": 1,
+    "END": 1,
+    "EMAIL": 1,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_WORKER_CNT_LOC_BY_MGR",
+   "path": "aiapps/hcm/human-resources/workflows/xx_worker_cnt_loc_by_mgr.wf",
+   "node_types": {
+    "START": 1,
+    "END": 1,
+    "CODE": 4,
+    "CONDITION": 1,
+    "BO_FUNCTION": 2,
+    "RETURN": 1,
+    "EMAIL": 1,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_WORKER_DIRECTS",
+   "path": "aiapps/hcm/human-resources/workflows/xx_worker_directs.wf",
+   "node_types": {
+    "START": 3,
+    "CODE": 42,
+    "SWITCH": 3,
+    "CONDITION": 7,
+    "BO_FUNCTION": 18,
+    "LLM": 4,
+    "RETURN": 11,
+    "WORKFLOW": 1,
+    "SET_FIELDS": 3,
+    "LOOP": 2,
+    "END": 3,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_WORKER_DOCUMENT_RECORD_EXPIRY",
+   "path": "aiapps/hcm/human-resources/workflows/xx_worker_document_record_expiry.wf",
+   "node_types": {
+    "START": 1,
+    "CODE": 9,
+    "BO_FUNCTION": 2,
+    "CONDITION": 1,
+    "LLM": 2,
+    "RETURN": 4,
+    "END": 1,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_WORKER_EMAIL_BY_PERSON",
+   "path": "aiapps/hcm/human-resources/workflows/xx_worker_email_by_person.wf",
+   "node_types": {
+    "START": 1,
+    "CODE": 4,
+    "SWITCH": 1,
+    "BO_FUNCTION": 2,
+    "RETURN": 1,
+    "END": 1,
+    "EMAIL": 1,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_WORKER_EMERGENCY_CONTACTS",
+   "path": "aiapps/hcm/human-resources/workflows/xx_worker_emergency_contacts.wf",
+   "node_types": {
+    "START": 2,
+    "CODE": 10,
+    "SET_FIELDS": 2,
+    "WHILE": 1,
+    "BO_FUNCTION": 2,
+    "END": 2,
+    "TOOL": 1,
+    "CONDITION": 2,
+    "SWITCH": 1,
+    "LLM": 4,
+    "RETURN": 4,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_WORKER_EMPLOYMENT_HISTORY",
+   "path": "aiapps/hcm/human-resources/workflows/xx_worker_employment_history.wf",
+   "node_types": {
+    "START": 1,
+    "CODE": 7,
+    "CONDITION": 3,
+    "BO_FUNCTION": 3,
+    "SWITCH": 1,
+    "LLM": 2,
+    "RETURN": 3,
+    "TOOL": 1,
+    "END": 1,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_WORKER_FAVOURITE_LINKS",
+   "path": "aiapps/hcm/human-resources/workflows/xx_worker_favourite_links.wf",
+   "node_types": {
+    "START": 1,
+    "CODE": 24,
+    "CONDITION": 7,
+    "SWITCH": 2,
+    "BO_FUNCTION": 6,
+    "LLM": 4,
+    "RETURN": 11,
+    "SET_FIELDS": 1,
+    "END": 1,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_WORKER_FEEDBACK",
+   "path": "aiapps/hcm/human-resources/workflows/xx_worker_feedback.wf",
+   "node_types": {
+    "START": 1,
+    "CODE": 15,
+    "CONDITION": 10,
+    "RETURN": 12,
+    "SWITCH": 2,
+    "LLM": 6,
+    "BO_FUNCTION": 5,
+    "TOOL": 1,
+    "SET_FIELDS": 1,
+    "END": 1,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_WORKER_LIST_BY_BU",
+   "path": "aiapps/hcm/human-resources/workflows/xx_worker_list_by_bu.wf",
+   "node_types": {
+    "START": 1,
+    "CODE": 3,
+    "SWITCH": 1,
+    "BO_FUNCTION": 2,
+    "END": 1,
+    "RETURN": 1,
+    "EMAIL": 1,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_WORKER_LIST_BY_DEPT",
+   "path": "aiapps/hcm/human-resources/workflows/xx_worker_list_by_dept.wf",
+   "node_types": {
+    "START": 1,
+    "CODE": 2,
+    "CONDITION": 1,
+    "BO_FUNCTION": 1,
+    "END": 1,
+    "RETURN": 1,
+    "EMAIL": 1,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_WORKER_LIST_BY_GRD",
+   "path": "aiapps/hcm/human-resources/workflows/xx_worker_list_by_grd.wf",
+   "node_types": {
+    "START": 1,
+    "CODE": 3,
+    "SWITCH": 1,
+    "BO_FUNCTION": 3,
+    "END": 1,
+    "RETURN": 1,
+    "EMAIL": 1,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_WORKER_LIST_BY_JOB",
+   "path": "aiapps/hcm/human-resources/workflows/xx_worker_list_by_job.wf",
+   "node_types": {
+    "START": 1,
+    "CODE": 3,
+    "SWITCH": 1,
+    "BO_FUNCTION": 3,
+    "END": 1,
+    "RETURN": 1,
+    "EMAIL": 1,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_WORKER_LIST_BY_LOCATION",
+   "path": "aiapps/hcm/human-resources/workflows/xx_worker_list_by_location.wf",
+   "node_types": {
+    "START": 1,
+    "CODE": 3,
+    "SWITCH": 1,
+    "BO_FUNCTION": 3,
+    "END": 1,
+    "RETURN": 1,
+    "EMAIL": 1,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_WORKER_LIST_BY_POS",
+   "path": "aiapps/hcm/human-resources/workflows/xx_worker_list_by_pos.wf",
+   "node_types": {
+    "START": 1,
+    "END": 1,
+    "CODE": 3,
+    "SWITCH": 1,
+    "BO_FUNCTION": 3,
+    "RETURN": 1,
+    "EMAIL": 1,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_WORKER_LIST_BY_WORKSTR",
+   "path": "aiapps/hcm/human-resources/workflows/xx_worker_list_by_workstr.wf",
+   "node_types": {
+    "START": 1,
+    "CODE": 3,
+    "BO_FUNCTION": 1,
+    "END": 1,
+    "RETURN": 1,
+    "EMAIL": 1,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_WORKER_MANAGER_BY_PERSON",
+   "path": "aiapps/hcm/human-resources/workflows/xx_worker_manager_by_person.wf",
+   "node_types": {
+    "START": 1,
+    "END": 1,
+    "BO_FUNCTION": 2,
+    "CODE": 4,
+    "CONDITION": 1,
+    "ADD": 1,
+    "RETURN": 1,
+    "EMAIL": 1,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_WORKER_MNGR_HIERARCHY_BY_PERSON",
+   "path": "aiapps/hcm/human-resources/workflows/xx_worker_mngr_hierarchy_by_person.wf",
+   "node_types": {
+    "START": 1,
+    "CODE": 5,
+    "BO_FUNCTION": 2,
+    "CONDITION": 1,
+    "RETURN": 1,
+    "END": 1,
+    "EMAIL": 1,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_WORKER_ORG_SEARCH",
+   "path": "aiapps/hcm/human-resources/workflows/xx_worker_org_search.wf",
+   "node_types": {
+    "START": 1,
+    "SWITCH": 2,
+    "LLM": 2,
+    "CONDITION": 3,
+    "CODE": 6,
+    "BO_FUNCTION": 6,
+    "RETURN": 5,
+    "SET_FIELDS": 1,
+    "END": 1,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_WORKER_OTHER_COMMUNICATION_ACCOUNTS",
+   "path": "aiapps/hcm/human-resources/workflows/xx_worker_other_communication_accounts.wf",
+   "node_types": {
+    "START": 1,
+    "CODE": 5,
+    "SWITCH": 1,
+    "LLM": 2,
+    "BO_FUNCTION": 2,
+    "SET_FIELDS": 1,
+    "PARALLEL": 1,
+    "RETURN": 1,
+    "TOOL": 1,
+    "END": 1,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_WORKER_PHONE_BY_PERSON",
+   "path": "aiapps/hcm/human-resources/workflows/xx_worker_phone_by_person.wf",
+   "node_types": {
+    "START": 1,
+    "CODE": 4,
+    "SWITCH": 1,
+    "BO_FUNCTION": 2,
+    "END": 1,
+    "RETURN": 1,
+    "EMAIL": 1,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_WORKER_REPS",
+   "path": "aiapps/hcm/human-resources/workflows/xx_worker_reps.wf",
+   "node_types": {
+    "START": 4,
+    "CODE": 42,
+    "SWITCH": 3,
+    "BO_FUNCTION": 15,
+    "CONDITION": 5,
+    "LLM": 5,
+    "RETURN": 11,
+    "LOOP": 3,
+    "END": 4,
+    "SET_FIELDS": 1,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_WORKER_SEARCH",
+   "path": "aiapps/hcm/human-resources/workflows/xx_worker_search.wf",
+   "node_types": {
+    "START": 3,
+    "CODE": 50,
+    "CONDITION": 17,
+    "SET_FIELDS": 4,
+    "SWITCH": 7,
+    "BO_FUNCTION": 22,
+    "RETURN": 5,
+    "LLM": 20,
+    "WHILE": 2,
+    "END": 3,
+    "PARALLEL": 1,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_WORKER_SENR_INFO_BY_MGR",
+   "path": "aiapps/hcm/human-resources/workflows/xx_worker_senr_info_by_mgr.wf",
+   "node_types": {
+    "START": 1,
+    "BO_FUNCTION": 1,
+    "CODE": 2,
+    "END": 1,
+    "RETURN": 1,
+    "EMAIL": 1,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_WORKER_SENR_INFO_BY_PERSON",
+   "path": "aiapps/hcm/human-resources/workflows/xx_worker_senr_info_by_person.wf",
+   "node_types": {
+    "START": 1,
+    "BO_FUNCTION": 1,
+    "CODE": 2,
+    "END": 1,
+    "RETURN": 1,
+    "EMAIL": 1,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_WORKER_SRCH_BY_NAME",
+   "path": "aiapps/hcm/human-resources/workflows/xx_worker_srch_by_name.wf",
+   "node_types": {
+    "START": 1,
+    "END": 1,
+    "BO_FUNCTION": 1,
+    "CODE": 1,
+    "RETURN": 1,
+    "EMAIL": 1,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_WORKER_WRK_LOC_WEATHER",
+   "path": "aiapps/hcm/human-resources/workflows/xx_worker_wrk_loc_weather.wf",
+   "node_types": {
+    "START": 1,
+    "CODE": 6,
+    "BO_FUNCTION": 1,
+    "LLM": 1,
+    "RETURN": 3,
+    "END": 1,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_ADD_TO_COLLECTION",
+   "path": "aiapps/hcm/journeys/workflows/xx_add_to_collection.wf",
+   "node_types": {
+    "START": 1,
+    "CODE": 4,
+    "CONDITION": 3,
+    "LLM": 5,
+    "RETURN": 4,
+    "BO_FUNCTION": 1,
+    "TOOL": 1,
+    "END": 1,
+    "EMAIL": 1,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_DISPLAY_INSIGHTS",
+   "path": "aiapps/hcm/journeys/workflows/xx_display_insights.wf",
+   "node_types": {
+    "START": 2,
+    "BO_FUNCTION": 2,
+    "CODE": 2,
+    "LOOP": 1,
+    "TOOL": 1,
+    "SET_FIELDS": 1,
+    "END": 2,
+    "SWITCH": 1,
+    "LLM": 1,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_OVERDUE_ONBOARDING_TEAM_JOURNEYS",
+   "path": "aiapps/hcm/journeys/workflows/xx_overdue_onboarding_team_journeys.wf",
+   "node_types": {
+    "START": 1,
+    "BO_FUNCTION": 1,
+    "SWITCH": 1,
+    "LLM": 1,
+    "END": 1,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_OVERDUE_ONBOARDING_TEAM_JOURNEYS_TASKS",
+   "path": "aiapps/hcm/journeys/workflows/xx_overdue_onboarding_team_journeys_tasks.wf",
+   "node_types": {
+    "START": 1,
+    "BO_FUNCTION": 1,
+    "SWITCH": 1,
+    "LLM": 2,
+    "CODE": 1,
+    "END": 1,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_OVERDUE_TEAM_JOURNEY_TASKS",
+   "path": "aiapps/hcm/journeys/workflows/xx_overdue_team_journey_tasks.wf",
+   "node_types": {
+    "START": 1,
+    "BO_FUNCTION": 1,
+    "SWITCH": 1,
+    "LLM": 1,
+    "CODE": 1,
+    "END": 1,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_OVERDUE_TEAM_JOURNEYS",
+   "path": "aiapps/hcm/journeys/workflows/xx_overdue_team_journeys.wf",
+   "node_types": {
+    "START": 1,
+    "BO_FUNCTION": 1,
+    "SWITCH": 1,
+    "LLM": 2,
+    "END": 1,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_TEAM_JOURNEY_AGGREGATION_CHART",
+   "path": "aiapps/hcm/journeys/workflows/xx_team_journey_aggregation_chart.wf",
+   "node_types": {
+    "START": 1,
+    "BO_FUNCTION": 1,
+    "SWITCH": 1,
+    "LLM": 1,
+    "END": 1,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_TEAM_LEARNING_ITEM_RECOMMENDATIONS",
+   "path": "aiapps/hcm/learning/workflows/xx_team_learning_item_recommendations.wf",
+   "node_types": {
+    "START": 1,
+    "BO_FUNCTION": 2,
+    "CODE": 3,
+    "LLM": 2,
+    "CONDITION": 1,
+    "END": 1,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_TEAM_LEARNING_STATUS",
+   "path": "aiapps/hcm/learning/workflows/xx_team_learning_status.wf",
+   "node_types": {
+    "START": 1,
+    "SWITCH": 1,
+    "BO_FUNCTION": 1,
+    "CODE": 1,
+    "LLM": 2,
+    "END": 1,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_TEAM_OVERDUE_LEARNERS",
+   "path": "aiapps/hcm/learning/workflows/xx_team_overdue_learners.wf",
+   "node_types": {
+    "START": 1,
+    "SWITCH": 1,
+    "BO_FUNCTION": 1,
+    "CODE": 1,
+    "LLM": 2,
+    "END": 1,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_TEAM_OVERDUE_LEARNING_ITEMS",
+   "path": "aiapps/hcm/learning/workflows/xx_team_overdue_learning_items.wf",
+   "node_types": {
+    "START": 1,
+    "SWITCH": 1,
+    "BO_FUNCTION": 2,
+    "LLM": 4,
+    "SET_FIELDS": 1,
+    "CODE": 4,
+    "CONDITION": 1,
+    "END": 1,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_EXPIRED_JOB_REQUISITION_ASSISTANT",
+   "path": "aiapps/hcm/recruiting/workflows/xx_expired_job_requisition_assistant.wf",
+   "node_types": {
+    "START": 1,
+    "SWITCH": 1,
+    "BO_FUNCTION": 1,
+    "LLM": 2,
+    "END": 1,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_BOTTOM_TALENT_ADVISOR",
+   "path": "aiapps/hcm/succession-management/workflows/xx_bottom_talent_advisor.wf",
+   "node_types": {
+    "START": 1,
+    "BO_FUNCTION": 2,
+    "SWITCH": 1,
+    "WORKFLOW": 2,
+    "LLM": 2,
+    "CODE": 2,
+    "END": 1,
+    "EMAIL": 1,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_COMPENSATION_ADVISOR",
+   "path": "aiapps/hcm/succession-management/workflows/xx_compensation_advisor.wf",
+   "node_types": {
+    "START": 1,
+    "SWITCH": 1,
+    "WORKFLOW": 2,
+    "LLM": 2,
+    "BO_FUNCTION": 2,
+    "CODE": 4,
+    "END": 1,
+    "EMAIL": 1,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_COMPENSATION_ANALYSIS",
+   "path": "aiapps/hcm/succession-management/workflows/xx_compensation_analysis.wf",
+   "node_types": {
+    "START": 1,
+    "SET_FIELDS": 1,
+    "BO_FUNCTION": 3,
+    "CODE": 3,
+    "LLM": 2,
+    "CONDITION": 2,
+    "END": 1,
+    "EMAIL": 1,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_FETCH_COMPENSATION_DETAILS",
+   "path": "aiapps/hcm/succession-management/workflows/xx_fetch_compensation_details.wf",
+   "node_types": {
+    "START": 1,
+    "BO_FUNCTION": 3,
+    "CODE": 4,
+    "SET_FIELDS": 1,
+    "SWITCH": 1,
+    "LLM": 2,
+    "CONDITION": 1,
+    "END": 1,
+    "EMAIL": 1,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_FETCH_PERFORMERS",
+   "path": "aiapps/hcm/succession-management/workflows/xx_fetch_performers.wf",
+   "node_types": {
+    "START": 1,
+    "BO_FUNCTION": 3,
+    "CODE": 5,
+    "SET_FIELDS": 1,
+    "SWITCH": 1,
+    "LLM": 2,
+    "CONDITION": 1,
+    "END": 1,
+    "EMAIL": 1,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_IMPACT_OF_LOSS_ADVISOR",
+   "path": "aiapps/hcm/succession-management/workflows/xx_impact_of_loss_advisor.wf",
+   "node_types": {
+    "START": 1,
+    "BO_FUNCTION": 1,
+    "SWITCH": 1,
+    "WORKFLOW": 2,
+    "LLM": 2,
+    "END": 1,
+    "CODE": 2,
+    "EMAIL": 1,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_IMPACT_OF_LOSS_ANALYSIS",
+   "path": "aiapps/hcm/succession-management/workflows/xx_impact_of_loss_analysis.wf",
+   "node_types": {
+    "START": 1,
+    "SET_FIELDS": 1,
+    "SWITCH": 1,
+    "BO_FUNCTION": 3,
+    "WORKFLOW": 1,
+    "LLM": 3,
+    "CODE": 2,
+    "CONDITION": 2,
+    "END": 1,
+    "EMAIL": 1,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_POTENTIAL_SUCCESSION_CANDIDATES",
+   "path": "aiapps/hcm/succession-management/workflows/xx_potential_succession_candidates.wf",
+   "node_types": {
+    "START": 7,
+    "BO_FUNCTION": 12,
+    "SET_FIELDS": 1,
+    "CODE": 2,
+    "CONDITION": 1,
+    "LLM": 3,
+    "LOOP": 6,
+    "END": 7,
+    "SWITCH": 1,
+    "DOCUMENT_PROCESSOR": 1,
+    "EMAIL": 1,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_RISK_OF_LOSS_ADVISOR",
+   "path": "aiapps/hcm/succession-management/workflows/xx_risk_of_loss_advisor.wf",
+   "node_types": {
+    "START": 1,
+    "BO_FUNCTION": 1,
+    "SWITCH": 1,
+    "WORKFLOW": 2,
+    "LLM": 2,
+    "END": 1,
+    "CODE": 2,
+    "EMAIL": 1,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_RISK_OF_LOSS_ANALYSIS",
+   "path": "aiapps/hcm/succession-management/workflows/xx_risk_of_loss_analysis.wf",
+   "node_types": {
+    "START": 1,
+    "SET_FIELDS": 1,
+    "SWITCH": 1,
+    "BO_FUNCTION": 3,
+    "WORKFLOW": 1,
+    "LLM": 3,
+    "CODE": 2,
+    "CONDITION": 2,
+    "END": 1,
+    "EMAIL": 1,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_SUCCESSION_ANALYSIS",
+   "path": "aiapps/hcm/succession-management/workflows/xx_succession_analysis.wf",
+   "node_types": {
+    "START": 1,
+    "BO_FUNCTION": 6,
+    "SWITCH": 1,
+    "WORKFLOW": 1,
+    "LLM": 3,
+    "CODE": 3,
+    "CONDITION": 2,
+    "SET_FIELDS": 1,
+    "END": 1,
+    "EMAIL": 1,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_SUCCESSION_OVERVIEW_ADVISOR",
+   "path": "aiapps/hcm/succession-management/workflows/xx_succession_overview_advisor.wf",
+   "node_types": {
+    "START": 1,
+    "BO_FUNCTION": 14,
+    "SWITCH": 3,
+    "WORKFLOW": 8,
+    "CODE": 22,
+    "LLM": 17,
+    "CONDITION": 6,
+    "END": 1,
+    "EMAIL": 1,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_SUCCESSION_OVERVIEW_AGENT_TEAM",
+   "path": "aiapps/hcm/succession-management/workflows/xx_succession_overview_agent_team.wf",
+   "node_types": {
+    "START": 1,
+    "BO_FUNCTION": 2,
+    "LLM": 5,
+    "SWITCH": 1,
+    "CODE": 3,
+    "END": 1,
+    "EMAIL": 1,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_TOP_TALENT_ADVISOR",
+   "path": "aiapps/hcm/succession-management/workflows/xx_top_talent_advisor.wf",
+   "node_types": {
+    "START": 1,
+    "SWITCH": 1,
+    "LLM": 2,
+    "BO_FUNCTION": 2,
+    "WORKFLOW": 2,
+    "END": 1,
+    "CODE": 2,
+    "EMAIL": 1,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_TEAM_HIGHEST_AND_LOWEST_ACHIEVED_SKILLS",
+   "path": "aiapps/hcm/talent-management/workflows/xx_team_highest_and_lowest_achieved_skills.wf",
+   "node_types": {
+    "START": 1,
+    "BO_FUNCTION": 10,
+    "SWITCH": 1,
+    "LLM": 2,
+    "CONDITION": 1,
+    "CODE": 2,
+    "PARALLEL": 2,
+    "END": 1,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_TEAM_SKILL_DETAILS",
+   "path": "aiapps/hcm/talent-management/workflows/xx_team_skill_details.wf",
+   "node_types": {
+    "START": 3,
+    "BO_FUNCTION": 4,
+    "WORKFLOW": 2,
+    "CODE": 7,
+    "SWITCH": 1,
+    "LLM": 3,
+    "CONDITION": 3,
+    "LOOP": 2,
+    "END": 3,
+    "SET_FIELDS": 1,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_TEAM_SKILL_OVERVIEW",
+   "path": "aiapps/hcm/talent-management/workflows/xx_team_skill_overview.wf",
+   "node_types": {
+    "START": 1,
+    "BO_FUNCTION": 6,
+    "CODE": 3,
+    "LLM": 2,
+    "CONDITION": 1,
+    "SWITCH": 1,
+    "END": 1,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_TEAM_SKILLS_SUMMARY",
+   "path": "aiapps/hcm/talent-management/workflows/xx_team_skills_summary.wf",
+   "node_types": {
+    "START": 2,
+    "BO_FUNCTION": 8,
+    "PARALLEL": 3,
+    "SWITCH": 1,
+    "LLM": 2,
+    "CONDITION": 2,
+    "SET_FIELDS": 2,
+    "CODE": 8,
+    "WORKFLOW": 1,
+    "LOOP": 1,
+    "END": 2,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_TEAM_UNSCHEDULED_CHECK_INS",
+   "path": "aiapps/hcm/talent-management/workflows/xx_team_unscheduled_check_ins.wf",
+   "node_types": {
+    "START": 1,
+    "BO_FUNCTION": 2,
+    "SET_FIELDS": 1,
+    "CODE": 1,
+    "LLM": 1,
+    "SWITCH": 1,
+    "RETURN": 1,
+    "END": 1,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_WORKER_CURRENT_AND_FUTURE_ROLE_SKILLS_GAP",
+   "path": "aiapps/hcm/talent-management/workflows/xx_worker_current_and_future_role_skills_gap.wf",
+   "node_types": {
+    "START": 1,
+    "CODE": 8,
+    "CONDITION": 6,
+    "BO_FUNCTION": 8,
+    "SWITCH": 1,
+    "LLM": 2,
+    "RETURN": 3,
+    "END": 1,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_WORKER_SKILLS_DETAILS",
+   "path": "aiapps/hcm/talent-management/workflows/xx_worker_skills_details.wf",
+   "node_types": {
+    "START": 1,
+    "CODE": 3,
+    "CONDITION": 2,
+    "BO_FUNCTION": 1,
+    "SWITCH": 1,
+    "LLM": 2,
+    "RETURN": 1,
+    "END": 1,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_WORKER_SKILLS_SUMMARY",
+   "path": "aiapps/hcm/talent-management/workflows/xx_worker_skills_summary.wf",
+   "node_types": {
+    "START": 1,
+    "CODE": 3,
+    "CONDITION": 2,
+    "BO_FUNCTION": 1,
+    "SWITCH": 1,
+    "LLM": 2,
+    "RETURN": 1,
+    "END": 1,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_TEAM_UNDER_REPORTED_TIME_CARDS",
+   "path": "aiapps/hcm/time-and-labor/workflows/xx_team_under_reported_timecards.wf",
+   "node_types": {
+    "START": 1,
+    "CODE": 3,
+    "CONDITION": 1,
+    "LLM": 2,
+    "BO_FUNCTION": 1,
+    "END": 1,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_TIME_CARD_EXCEPTION_SUMMARY",
+   "path": "aiapps/hcm/time-and-labor/workflows/xx_time_card_exception_summary.wf",
+   "node_types": {
+    "START": 1,
+    "CODE": 7,
+    "SWITCH": 1,
+    "CONDITION": 2,
+    "LLM": 4,
+    "BO_FUNCTION": 2,
+    "END": 1,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_TIME_CARD_STATUS_AGGREGATION",
+   "path": "aiapps/hcm/time-and-labor/workflows/xx_time_card_status_aggregation.wf",
+   "node_types": {
+    "START": 1,
+    "CODE": 3,
+    "CONDITION": 1,
+    "LLM": 2,
+    "BO_FUNCTION": 2,
+    "END": 1,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_COMPLIANCE_CHECKLIST",
+   "path": "aiapps/prc/purchasing/workflows/xx_compliance_checklist.wf",
+   "node_types": {
+    "START": 1,
+    "SWITCH": 1,
+    "BO_FUNCTION": 1,
+    "CODE": 1,
+    "LLM": 2,
+    "END": 1,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_MY_RECENT_PURCHASE_REQUISITIONS",
+   "path": "aiapps/prc/purchasing/workflows/xx_my_recent_purchase_requisitions.wf",
+   "node_types": {
+    "START": 1,
+    "BO_FUNCTION": 1,
+    "CODE": 1,
+    "SWITCH": 1,
+    "LLM": 2,
+    "END": 1,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_PURCHASE_AGREEMENT_STATUS_DISTRIBUTION",
+   "path": "aiapps/prc/purchasing/workflows/xx_purchase_agreement_status_distribution.wf",
+   "node_types": {
+    "START": 1,
+    "BO_FUNCTION": 1,
+    "LLM": 2,
+    "CODE": 1,
+    "SWITCH": 1,
+    "END": 1,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_PURCHASE_AGREEMENTS",
+   "path": "aiapps/prc/purchasing/workflows/xx_purchase_agreements.wf",
+   "node_types": {
+    "START": 1,
+    "CODE": 4,
+    "SWITCH": 2,
+    "SET_FIELDS": 1,
+    "LLM": 3,
+    "BO_FUNCTION": 6,
+    "CONDITION": 1,
+    "RETURN": 1,
+    "PARALLEL": 1,
+    "END": 1,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_PURCHASE_ORDER_STATUS_DISTRIBUTION",
+   "path": "aiapps/prc/purchasing/workflows/xx_purchase_order_status_distribution.wf",
+   "node_types": {
+    "START": 1,
+    "BO_FUNCTION": 1,
+    "LLM": 2,
+    "CODE": 1,
+    "SWITCH": 1,
+    "END": 1,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_PURCHASE_ORDERS",
+   "path": "aiapps/prc/purchasing/workflows/xx_purchase_orders.wf",
+   "node_types": {
+    "START": 1,
+    "CODE": 4,
+    "SWITCH": 2,
+    "BO_FUNCTION": 5,
+    "SET_FIELDS": 1,
+    "LLM": 3,
+    "CONDITION": 1,
+    "RETURN": 1,
+    "END": 1,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_INVENTORY_VALUATION_COMPARISON_ADVISOR",
+   "path": "aiapps/scm/cost-management/workflows/xx_inventory_valuation_comparison_advisor.wf",
+   "node_types": {
+    "START": 1,
+    "CONDITION": 3,
+    "LLM": 5,
+    "CODE": 2,
+    "BO_FUNCTION": 7,
+    "SET_FIELDS": 1,
+    "PARALLEL": 1,
+    "END": 1,
+    "EMAIL": 1
+   }
+  },
+  {
+   "workflow": "XX_PERIOD_VALIDATION_EXCEPTIONS_ADVISOR",
+   "path": "aiapps/scm/cost-management/workflows/xx_period_validation_exceptions_advisor.wf",
+   "node_types": {
+    "START": 1,
+    "CONDITION": 3,
+    "LLM": 5,
+    "CODE": 1,
+    "BO_FUNCTION": 2,
+    "SET_FIELDS": 1,
+    "END": 1,
+    "EMAIL": 1
+   }
+  },
+  {
+   "workflow": "XX_INVENTORY_ORGANIZATION_CONTEXT_SWITCHER",
+   "path": "aiapps/scm/inventory/workflows/xx_inventory_context_switcher.wf",
+   "node_types": {
+    "START": 1,
+    "SWITCH": 1,
+    "SET_FIELDS": 1,
+    "CONDITION": 5,
+    "BO_FUNCTION": 6,
+    "CODE": 5,
+    "LLM": 5,
+    "RETURN": 1,
+    "END": 1,
+    "EMAIL": 1,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_INVENTORY_ITEM_SHORTAGE_MONITOR",
+   "path": "aiapps/scm/inventory/workflows/xx_inventory_item_shortage_monitor.wf",
+   "node_types": {
+    "START": 1,
+    "CODE": 2,
+    "BO_FUNCTION": 2,
+    "SWITCH": 1,
+    "LLM": 1,
+    "SET_FIELDS": 1,
+    "WORKFLOW": 1,
+    "CONDITION": 1,
+    "RETURN": 1,
+    "END": 1,
+    "EMAIL": 1,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_INVENTORY_ITEM_STOCKOUT_MONITOR",
+   "path": "aiapps/scm/inventory/workflows/xx_inventory_item_stockout_monitor.wf",
+   "node_types": {
+    "START": 1,
+    "CODE": 2,
+    "BO_FUNCTION": 2,
+    "SWITCH": 1,
+    "LLM": 1,
+    "SET_FIELDS": 1,
+    "WORKFLOW": 1,
+    "CONDITION": 1,
+    "RETURN": 1,
+    "END": 1,
+    "EMAIL": 1,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_MAINTENANCE_MATERIAL_READINESS",
+   "path": "aiapps/scm/maintenance/workflows/xx_maintenance_material_readiness.wf",
+   "node_types": {
+    "START": 1,
+    "SET_FIELDS": 4,
+    "CODE": 3,
+    "CONDITION": 3,
+    "SWITCH": 1,
+    "BO_FUNCTION": 2,
+    "LLM": 5,
+    "END": 1,
+    "EMAIL": 1,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_MAINTENANCE_MATERIAL_SHORTAGE",
+   "path": "aiapps/scm/maintenance/workflows/xx_maintenance_material_shortage.wf",
+   "node_types": {
+    "START": 2,
+    "SET_FIELDS": 4,
+    "CODE": 8,
+    "CONDITION": 3,
+    "BO_FUNCTION": 4,
+    "LLM": 5,
+    "LOOP": 1,
+    "END": 2,
+    "SWITCH": 1,
+    "EMAIL": 1,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_WORK_EXECUTION_EXCEPTIONS",
+   "path": "aiapps/scm/maintenance/workflows/xx_work_execution_exceptions.wf",
+   "node_types": {
+    "START": 1,
+    "SET_FIELDS": 2,
+    "CODE": 3,
+    "CONDITION": 2,
+    "LLM": 3,
+    "BO_FUNCTION": 1,
+    "END": 1,
+    "EMAIL": 1,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_WORK_ORDER_CURRENT",
+   "path": "aiapps/scm/maintenance/workflows/xx_work_order_current.wf",
+   "node_types": {
+    "START": 1,
+    "SET_FIELDS": 2,
+    "CODE": 3,
+    "CONDITION": 2,
+    "LLM": 3,
+    "BO_FUNCTION": 1,
+    "END": 1,
+    "EMAIL": 1,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_WORK_ORDER_FUTURE",
+   "path": "aiapps/scm/maintenance/workflows/xx_work_order_future.wf",
+   "node_types": {
+    "START": 1,
+    "SET_FIELDS": 2,
+    "CODE": 3,
+    "CONDITION": 2,
+    "LLM": 3,
+    "BO_FUNCTION": 1,
+    "END": 1,
+    "EMAIL": 1,
+    "REST": 1
+   }
+  },
+  {
+   "workflow": "XX_WORK_ORDER_OVERDUE",
+   "path": "aiapps/scm/maintenance/workflows/xx_work_order_overdue.wf",
+   "node_types": {
+    "START": 1,
+    "SET_FIELDS": 2,
+    "CODE": 3,
+    "CONDITION": 2,
+    "LLM": 3,
+    "BO_FUNCTION": 1,
+    "END": 1,
+    "EMAIL": 1,
+    "REST": 1
+   }
+  }
+ ]
+}

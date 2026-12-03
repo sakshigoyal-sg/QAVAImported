@@ -7,9 +7,13 @@ import json
 import os
 import re
 from datetime import datetime
-from pathlib import Path
 
 from core.excel_safety import harden_workbook
+from core.excel_styles import (
+    filter_ref, set_col_widths, solid, style_banner, style_data, style_label, thin_border,
+    write_header_row, write_stat_tile,
+)
+from core.export_helpers import strip_internal_fields
 
 # ─── Constants ────────────────────────────────────────────────────────────────
 
@@ -198,157 +202,66 @@ def _coverage_pct_label(items: list, core_tcs: list, is_integration: bool = Fals
 
 # ─── Excel Builder ────────────────────────────────────────────────────────────
 
-def build_excel(requirements: dict, test_data: dict, params: dict, job_id: str, output_dir: str) -> str:
-    """Build a professional 5-sheet Excel workbook. Returns file path."""
-    from openpyxl import Workbook
-    from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
-    from openpyxl.utils import get_column_letter
+_SUMMARY_STAT_LABELS = ["Total Scenarios", "Total Test Cases", "Positive", "Validation", "Boundary",
+                        "Security", "Integration", "Reconciliation", "Resilience", "Req. Covered"]
+# One tile colour per label above (red, blue, green, dark red, dark gold, orange, purple, teal,
+# brown, blue); every category _recompute_stats tracks gets its own tile.
+_SUMMARY_STAT_COLORS = [ORACLE_RED, ORACLE_BLUE, "1A7A3C", "8B1A1A", "7A5C1A", ORACLE_ORANGE,
+                        "4A2E6B", "1A5C5C", "6B4A2E", ORACLE_BLUE]
 
-    wb = Workbook()
+_TC_HEADERS = [
+    "TC ID", "Scenario ID", "Pillar", "Req. ID", "Test Case Name", "Module",
+    "L2 Process", "Test Type", "Priority", "Preconditions",
+    "Step No.", "Action", "Navigation Path", "UI Element",
+    "Test Data", "Expected Result", "Actual Result",
+    "Pass / Fail", "Executed By", "Execution Date", "Comments",
+    "Client-Specific", "3PL Applicable", "Coverage Status",
+    "Business Context Type", "Business Context Value", "Implementation Applicability",
+    "Oracle Fusion Validity", "Traceability Type", "Execution System",
+    "KB Reuse Mode", "Synthetic Test Data", "Test Data Source", "Quality Gate Verdict",
+]
+_TC_WIDTHS = {
+    1: 14, 2: 13, 3: 16, 4: 12, 5: 35, 6: 16, 7: 25, 8: 22, 9: 10, 10: 35,
+    11: 8, 12: 45, 13: 45, 14: 28, 15: 28, 16: 45,
+    17: 25, 18: 12, 19: 18, 20: 16, 21: 25,
+    22: 16, 23: 15, 24: 16,
+    25: 22, 26: 24, 27: 22, 28: 18, 29: 16, 30: 22,
+    31: 18, 32: 16, 33: 18, 34: 20,
+}
+_NAV_HEADERS = ["Navigation Confidence", "Navigation Source", "Navigation Drift", "Navigation Conflict"]
+_NAV_WIDTHS = {35: 18, 36: 16, 37: 14, 38: 16}
 
-    # Style helpers
-    red_fill = PatternFill("solid", fgColor=ORACLE_RED)
-    blue_fill = PatternFill("solid", fgColor=ORACLE_BLUE)
-    orange_fill = PatternFill("solid", fgColor=ORACLE_ORANGE)
-    gray_fill = PatternFill("solid", fgColor=ORACLE_LIGHT_GRAY)
-    pink_fill = PatternFill("solid", fgColor=ORACLE_PINK_ALT)
-    blue_alt_fill = PatternFill("solid", fgColor=ORACLE_BLUE_ALT)
-    white_fill = PatternFill("solid", fgColor="FFFFFF")
-    green_fill = PatternFill("solid", fgColor="1A7A3C")
-    dark_red_fill = PatternFill("solid", fgColor="8B1A1A")
-    dark_gold_fill = PatternFill("solid", fgColor="7A5C1A")
-    peach_fill = PatternFill("solid", fgColor="FFF3E8")
-    critical_fill = PatternFill("solid", fgColor="FFD6D6")
 
-    thin = Border(
-        left=Side(style="thin", color="CCCCCC"),
-        right=Side(style="thin", color="CCCCCC"),
-        top=Side(style="thin", color="CCCCCC"),
-        bottom=Side(style="thin", color="CCCCCC"),
-    )
+def _dedupe_test_cases(test_data: dict) -> list:
+    """Test cases with content duplicates removed.
 
-    def hdr(cell, fill=None, size=9, bold=True):
-        cell.fill = fill or red_fill
-        cell.font = Font(bold=bold, size=size, color="FFFFFF")
-        cell.alignment = Alignment(horizontal="center", vertical="center", wrap_text=True)
-        cell.border = thin
-
-    def dat(cell, fill=None, size=9, bold=False, align="left"):
-        if fill:
-            cell.fill = fill
-        cell.font = Font(size=size, bold=bold)
-        cell.alignment = Alignment(horizontal=align, vertical="top", wrap_text=True)
-        cell.border = thin
-
-    def set_col_widths(ws, widths: dict):
-        for col, width in widths.items():
-            ws.column_dimensions[get_column_letter(col)].width = width
-
-    stats = test_data.get("generation_stats", {})
-    # Dedup by content (tc_name + test_type + requirement_id), not tc_id —
-    # tc_id is assigned sequentially by position after all chunks/KB-reuse/
-    # custom cases are merged, so two entries with identical content (e.g.
-    # a case that landed in the merged list twice) would still get distinct
-    # tc_ids and pass a tc_id-only dedup. Every sheet below must reflect only
-    # what was actually generated, not an inflated count from an upstream
-    # merge duplicate.
-    _seen_tc = set()
+    Dedup by content (tc_name + test_type + requirement_id), not tc_id — tc_id is assigned
+    sequentially by position after all chunks/KB-reuse/custom cases are merged, so two entries
+    with identical content (e.g. a case that landed in the merged list twice) would still get
+    distinct tc_ids and pass a tc_id-only dedup. Every sheet must reflect only what was
+    actually generated, not an inflated count from an upstream merge duplicate."""
+    seen = set()
     test_cases = []
     for tc in test_data.get("test_cases", []):
         key = (str(tc.get("tc_name", "")).strip().lower(), tc.get("test_type", ""), tc.get("requirement_id", ""))
-        if key in _seen_tc:
+        if key in seen:
             continue
-        _seen_tc.add(key)
+        seen.add(key)
         test_cases.append(tc)
+    return test_cases
 
-    # Production Readiness plan, Step 1 — split the customer implementation
-    # suite from generic "Optional Standard Oracle Fusion Coverage" (KB-first
-    # library entries, kb_reuse_mode=OPTIONAL_STANDARD_FUSION) instead of
-    # interleaving them in one flat list. Confirmed live: a 103-case suite
-    # was ~50% KB-first content with no FDD requirement_id — leaving a
-    # reviewer to infer from a tag column which rows are actually about
-    # their implementation, rather than seeing the split explicitly.
-    optional_tcs = [tc for tc in test_cases if tc.get("kb_reuse_mode") == "OPTIONAL_STANDARD_FUSION"]
-    core_tcs = [tc for tc in test_cases if tc.get("kb_reuse_mode") != "OPTIONAL_STANDARD_FUSION"]
-    stats = _recompute_stats(stats, test_cases)
 
-    scenarios = test_data.get("test_scenarios", [])
+def _summary_details(requirements: dict, params: dict, stats: dict, test_cases: list,
+                     core_tcs: list, optional_tcs: list) -> list:
+    """(label, value) rows of the Summary sheet's details table."""
     module = params.get("module", "Oracle")
-    release = params.get("oracle_release", "26A")
-    doc_type = params.get("doc_type", "FDD")
-    source_file = params.get("filename", "")
     process_name = requirements.get("process_name", module + " Process")
-
-    # ─────────────────────────────────────────────────────────────────────────
-    # SHEET 1: Summary Dashboard
-    # ─────────────────────────────────────────────────────────────────────────
-    ws1 = wb.active
-    ws1.title = "Summary"
-
-    ws1.merge_cells("A1:J1")
-    c = ws1["A1"]
-    c.value = "ORACLE FUSION CLOUD — TEST CASE GENERATION REPORT"
-    c.fill = red_fill
-    c.font = Font(bold=True, size=14, color="FFFFFF")
-    c.alignment = Alignment(horizontal="center", vertical="center")
-    ws1.row_dimensions[1].height = 32
-
-    ws1.merge_cells("A2:J2")
-    c = ws1["A2"]
-    c.value = _xl(process_name)
-    c.font = Font(bold=True, size=11, color=ORACLE_BLUE)
-    c.alignment = Alignment(horizontal="center", vertical="center")
-    ws1.row_dimensions[2].height = 22
-
-    # Stats cards row — every category _recompute_stats tracks gets its own
-    # tile so the row always sums to Total Test Cases. Previously only
-    # Positive/Validation/Boundary were shown, silently dropping Security/
-    # Integration/Reconciliation/Resilience cases from the visible total
-    # (invisible on documents with none of those, but confirmed live on a
-    # 47-case run where the 3 visible tiles summed to 41, not 47).
-    dark_purple_fill = PatternFill("solid", fgColor="4A2E6B")
-    dark_teal_fill = PatternFill("solid", fgColor="1A5C5C")
-    stat_labels = ["Total Scenarios", "Total Test Cases", "Positive", "Validation", "Boundary",
-                   "Security", "Integration", "Reconciliation", "Resilience", "Req. Covered"]
-    stat_values = [
-        stats.get("scenarios_count", len(scenarios)),
-        stats.get("test_cases_count", len(test_cases)),
-        stats.get("positive_count", 0),
-        stats.get("negative_count", 0),
-        stats.get("boundary_count", 0),
-        stats.get("security_count", 0),
-        stats.get("integration_count", 0),
-        stats.get("reconciliation_count", 0),
-        stats.get("resilience_count", 0),
-        stats.get("requirements_covered", 0),
-    ]
-    dark_brown_fill = PatternFill("solid", fgColor="6B4A2E")
-    fills = [red_fill, blue_fill, green_fill, dark_red_fill, dark_gold_fill,
-             orange_fill, dark_purple_fill, dark_teal_fill, dark_brown_fill, blue_fill]
-    set_col_widths(ws1, {i: 15 for i in range(3, 11)})
-
-    ws1.row_dimensions[4].height = 20
-    ws1.row_dimensions[5].height = 35
-    for col_idx, (label, value, fill) in enumerate(zip(stat_labels, stat_values, fills), 1):
-        lc = ws1.cell(row=4, column=col_idx, value=label)
-        lc.fill = fill
-        lc.font = Font(bold=True, size=9, color="FFFFFF")
-        lc.alignment = Alignment(horizontal="center", vertical="center")
-        lc.border = thin
-
-        vc = ws1.cell(row=5, column=col_idx, value=value)
-        vc.fill = fill
-        vc.font = Font(bold=True, size=20, color="FFFFFF")
-        vc.alignment = Alignment(horizontal="center", vertical="center")
-        vc.border = thin
-
-    # Details table
     details = [
         ("Project", process_name),
         ("Module", module),
-        ("Oracle Release", release),
-        ("Document Type", doc_type),
-        ("Source Document", source_file),
+        ("Oracle Release", params.get("oracle_release", "26A")),
+        ("Document Type", params.get("doc_type", "FDD")),
+        ("Source Document", params.get("filename", "")),
         ("Generated Date", _today_str()),
         ("Generated By", f"{INFOBEANS} — Oracle Fusion Test Case Framework"),
         ("Total Test Steps", str(sum(len(tc.get("steps", [])) for tc in test_cases))),
@@ -381,53 +294,98 @@ def build_excel(requirements: dict, test_data: dict, params: dict, job_id: str, 
     warning_lines = [str(w) for w in (stats.get("warnings") or []) if w]
     if warning_lines:
         details.insert(-1, ("Generation Warnings", "\n".join(f"• {w}" for w in warning_lines)))
+    return details
 
+
+def _write_summary_title(ws, process_name: str) -> None:
+    """Rows 1-2 of the Summary sheet: report title and process name."""
+    from openpyxl.styles import Alignment, Font
+    ws.merge_cells("A1:J1")
+    c = ws["A1"]
+    c.value = "ORACLE FUSION CLOUD — TEST CASE GENERATION REPORT"
+    style_banner(c, ORACLE_RED, 14)
+    ws.row_dimensions[1].height = 32
+
+    ws.merge_cells("A2:J2")
+    c = ws["A2"]
+    c.value = _xl(process_name)
+    c.font = Font(bold=True, size=11, color=ORACLE_BLUE)
+    c.alignment = Alignment(horizontal="center", vertical="center")
+    ws.row_dimensions[2].height = 22
+
+
+def _write_summary_stats(ws, stats: dict, scenarios: list, test_cases: list) -> None:
+    """Row 4-5 stat tiles. Every category _recompute_stats tracks gets its own tile so the row
+    always sums to Total Test Cases (previously Security/Integration/Reconciliation/Resilience
+    cases were silently dropped from the visible total)."""
+    stat_values = [
+        stats.get("scenarios_count", len(scenarios)),
+        stats.get("test_cases_count", len(test_cases)),
+        stats.get("positive_count", 0),
+        stats.get("negative_count", 0),
+        stats.get("boundary_count", 0),
+        stats.get("security_count", 0),
+        stats.get("integration_count", 0),
+        stats.get("reconciliation_count", 0),
+        stats.get("resilience_count", 0),
+        stats.get("requirements_covered", 0),
+    ]
+    set_col_widths(ws, {i: 15 for i in range(3, 11)})
+    ws.row_dimensions[4].height = 20
+    ws.row_dimensions[5].height = 35
+    for col_idx, (label, value, color) in enumerate(
+            zip(_SUMMARY_STAT_LABELS, stat_values, _SUMMARY_STAT_COLORS), 1):
+        write_stat_tile(ws, col_idx, 4, label, value, solid(color), 20)
+
+
+def _write_summary_details(ws, details: list) -> None:
+    """Details table from row 7: grey label, merged B:F value."""
+    from openpyxl.styles import Alignment, Font
+    gray_fill = solid(ORACLE_LIGHT_GRAY)
     for row_num, (label, value) in enumerate(details, start=7):
-        lc = ws1.cell(row=row_num, column=1, value=label)
-        lc.fill = gray_fill
-        lc.font = Font(bold=True, size=9)
-        lc.border = thin
-        lc.alignment = Alignment(horizontal="left", vertical="top", wrap_text=True)
-
-        ws1.merge_cells(f"B{row_num}:F{row_num}")
-        vc = ws1.cell(row=row_num, column=2, value=_xl(value))
+        style_label(ws.cell(row=row_num, column=1, value=label), gray_fill)
+        ws.merge_cells(f"B{row_num}:F{row_num}")
+        vc = ws.cell(row=row_num, column=2, value=_xl(value))
         vc.font = Font(size=9, bold=(label == "Generation Warnings"),
                        color=("9B1C1C" if label == "Generation Warnings" else None))
-        vc.border = thin
+        vc.border = thin_border()
         vc.alignment = Alignment(horizontal="left", vertical="top", wrap_text=True)
         if label == "Generation Warnings":
             # merged B:F is ~110 width units wide; merged cells never auto-fit
-            ws1.row_dimensions[row_num].height = _est_row_height([(2, value)], {2: 110})
+            ws.row_dimensions[row_num].height = _est_row_height([(2, value)], {2: 110})
         else:
-            ws1.row_dimensions[row_num].height = 18 if label != "Summary" else 40
+            ws.row_dimensions[row_num].height = 18 if label != "Summary" else 40
+    set_col_widths(ws, {1: 25, 2: 40, 3: 15, 4: 15, 5: 15, 6: 15})
 
-    set_col_widths(ws1, {1: 25, 2: 40, 3: 15, 4: 15, 5: 15, 6: 15})
 
-    # ─────────────────────────────────────────────────────────────────────────
-    # SHEET 2: Test Scenarios
-    # ─────────────────────────────────────────────────────────────────────────
-    ws2 = wb.create_sheet("Test Scenarios")
-    ws2.freeze_panes = "A2"
+def _build_summary_sheet(ws, requirements: dict, test_data: dict, params: dict, stats: dict,
+                         test_cases: list, core_tcs: list, optional_tcs: list) -> None:
+    """Summary Dashboard sheet: title, stat tiles and details table."""
+    ws.title = "Summary"
+    module = params.get("module", "Oracle")
+    _write_summary_title(ws, requirements.get("process_name", module + " Process"))
+    _write_summary_stats(ws, stats, test_data.get("test_scenarios", []), test_cases)
+    _write_summary_details(ws, _summary_details(requirements, params, stats, test_cases, core_tcs, optional_tcs))
 
-    s_headers = ["Scenario ID", "Scenario Name", "Process", "Test Type", "Priority",
-                 "Description", "# Test Cases", "Est. Duration (mins)", "Status"]
-    s_widths = {1: 14, 2: 35, 3: 25, 4: 16, 5: 10, 6: 55, 7: 12, 8: 18, 9: 16}
 
-    for col_idx, header in enumerate(s_headers, 1):
-        hdr(ws2.cell(row=1, column=col_idx, value=header))
-    ws2.row_dimensions[1].height = 28
-    set_col_widths(ws2, s_widths)
+def _build_scenarios_sheet(wb, scenarios: list, test_cases: list) -> None:
+    """Test Scenarios sheet, with the number of generated cases per scenario."""
+    ws = wb.create_sheet("Test Scenarios")
+    ws.freeze_panes = "A2"
+    headers = ["Scenario ID", "Scenario Name", "Process", "Test Type", "Priority",
+               "Description", "# Test Cases", "Est. Duration (mins)", "Status"]
+    widths = {1: 14, 2: 35, 3: 25, 4: 16, 5: 10, 6: 55, 7: 12, 8: 18, 9: 16}
+    write_header_row(ws, headers, solid(ORACLE_RED), widths)
 
-    # Build scenario → test case count map
-    sc_tc_count = {}
+    tc_count: dict = {}
     for tc in test_cases:
         sid = tc.get("scenario_id", "")
-        sc_tc_count[sid] = sc_tc_count.get(sid, 0) + 1
+        tc_count[sid] = tc_count.get(sid, 0) + 1
 
     for row_idx, sc in enumerate(scenarios, 2):
         if not isinstance(sc, dict):
             continue
-        fill = white_fill if row_idx % 2 == 0 else blue_alt_fill
+        fill = solid("FFFFFF") if row_idx % 2 == 0 else solid(ORACLE_BLUE_ALT)
         row_data = [
             sc.get("scenario_id", ""),
             sc.get("scenario_name", ""),
@@ -435,160 +393,140 @@ def build_excel(requirements: dict, test_data: dict, params: dict, job_id: str, 
             sc.get("test_type", ""),
             sc.get("priority", ""),
             sc.get("description", ""),
-            sc_tc_count.get(sc.get("scenario_id", ""), 0),
+            tc_count.get(sc.get("scenario_id", ""), 0),
             # No invented default: a scenario the model gave no estimate for
             # shows blank, not a made-up "15".
             sc.get("estimated_duration_mins", ""),
             "Not Started",
         ]
         for col_idx, val in enumerate(row_data, 1):
-            cell = ws2.cell(row=row_idx, column=col_idx, value=_xl(val))
-            dat(cell, fill=fill)
+            cell = ws.cell(row=row_idx, column=col_idx, value=_xl(val))
+            style_data(cell, fill=fill)
             if col_idx == 5:
                 _style_priority_cell(cell, val)
-        ws2.row_dimensions[row_idx].height = _est_row_height(list(enumerate(row_data, 1)), s_widths, min_h=24.0)
+        ws.row_dimensions[row_idx].height = _est_row_height(list(enumerate(row_data, 1)), widths, min_h=24.0)
     if scenarios:
-        ws2.auto_filter.ref = f"A1:{get_column_letter(len(s_headers))}{len(scenarios) + 1}"
+        ws.auto_filter.ref = filter_ref(len(headers), len(scenarios) + 1)
 
-    # ─────────────────────────────────────────────────────────────────────────
-    # SHEET 3: Test Cases (Main Sheet) — customer implementation suite only.
-    # KB-first "Optional Standard Oracle Fusion Coverage" cases get their own
-    # sheet below (Production Readiness plan, Step 1) instead of being
-    # interleaved here, so this sheet is never diluted with generic,
-    # non-FDD-grounded content.
-    # ─────────────────────────────────────────────────────────────────────────
-    tc_headers = [
-        "TC ID", "Scenario ID", "Pillar", "Req. ID", "Test Case Name", "Module",
-        "L2 Process", "Test Type", "Priority", "Preconditions",
-        "Step No.", "Action", "Navigation Path", "UI Element",
-        "Test Data", "Expected Result", "Actual Result",
-        "Pass / Fail", "Executed By", "Execution Date", "Comments",
-        "Client-Specific", "3PL Applicable", "Coverage Status",
-        "Business Context Type", "Business Context Value", "Implementation Applicability",
-        "Oracle Fusion Validity", "Traceability Type", "Execution System",
-        "KB Reuse Mode", "Synthetic Test Data", "Test Data Source", "Quality Gate Verdict",
+
+def _test_case_columns(test_cases: list) -> tuple:
+    """(headers, widths, has_nav_fields) of the Test Cases sheets.
+
+    Navigation columns are additive-only: appended when at least one test case in this job
+    carries navigation-resolver fields (ENABLE_NAV_RESOLVER) — jobs generated with the flag
+    off keep today's exact column set."""
+    has_nav_fields = any(tc.get("navigation_confidence") for tc in test_cases)
+    if not has_nav_fields:
+        return list(_TC_HEADERS), dict(_TC_WIDTHS), False
+    return _TC_HEADERS + _NAV_HEADERS, {**_TC_WIDTHS, **_NAV_WIDTHS}, True
+
+
+def _test_case_row(tc: dict, step: dict, step_idx: int, module: str, preconditions: str,
+                   has_nav_fields: bool) -> list:
+    """Values of one Test Cases row; case-level columns are filled on the first step only."""
+    first = step_idx == 0
+
+    def only_first(value):
+        return value if first else ""
+
+    row_data = [
+        only_first(tc.get("tc_id", "")),
+        only_first(tc.get("scenario_id", "")),
+        only_first(tc.get("pillar", "Functional")),
+        only_first(tc.get("requirement_id", "")),
+        only_first(tc.get("tc_name", "")),
+        only_first(module),
+        only_first(tc.get("l2_process", "")),
+        only_first(tc.get("test_type", "")),
+        only_first(tc.get("priority", "")),
+        only_first(preconditions),
+        # Numbered by position: the model's own step_no is sometimes
+        # duplicated (every step "1") or a string.
+        step_idx + 1,
+        _safe(step.get("action")),
+        _safe(step.get("navigation_path")),
+        _safe(step.get("ui_element")),
+        _safe(step.get("test_data")),
+        _safe(step.get("expected_result")),
+        "", "", "", "", "",  # blank execution columns
+        only_first(tc.get("client_specific", "NO")),
+        only_first(tc.get("tpl_applicable", "NO")),
+        only_first(tc.get("coverage_status", "OK")),
+        only_first(tc.get("business_context_type", "")),
+        only_first(tc.get("business_context_value", "")),
+        only_first(tc.get("implementation_applicability", "")),
+        only_first(tc.get("oracle_fusion_validity", "")),
+        only_first(tc.get("traceability_type", "")),
+        only_first(tc.get("execution_system", "")),
+        only_first(tc.get("kb_reuse_mode", "")),
+        only_first("YES" if tc.get("synthetic_test_data") else "NO"),
+        only_first(tc.get("test_data_source", "")),
+        only_first(tc.get("quality_gate_verdict", "")),
     ]
-    tc_widths = {
-        1: 14, 2: 13, 3: 16, 4: 12, 5: 35, 6: 16, 7: 25, 8: 22, 9: 10, 10: 35,
-        11: 8, 12: 45, 13: 45, 14: 28, 15: 28, 16: 45,
-        17: 25, 18: 12, 19: 18, 20: 16, 21: 25,
-        22: 16, 23: 15, 24: 16,
-        25: 22, 26: 24, 27: 22, 28: 18, 29: 16, 30: 22,
-        31: 18, 32: 16, 33: 18, 34: 20,
-    }
-    # Additive-only: only appended when at least one test case in this job
-    # actually carries navigation-resolver fields (ENABLE_NAV_RESOLVER) — jobs
-    # generated with the flag off keep today's exact column set.
-    _has_nav_fields = any(tc.get("navigation_confidence") for tc in test_cases)
-    if _has_nav_fields:
-        tc_headers = tc_headers + ["Navigation Confidence", "Navigation Source",
-                                    "Navigation Drift", "Navigation Conflict"]
-        tc_widths[35] = 18
-        tc_widths[36] = 16
-        tc_widths[37] = 14
-        tc_widths[38] = 16
+    if has_nav_fields:
+        row_data += [
+            only_first(tc.get("navigation_confidence", "")),
+            only_first(tc.get("navigation_source", "")),
+            only_first("YES" if tc.get("navigation_drift") else ""),
+            only_first("YES" if tc.get("navigation_conflict") else ""),
+        ]
+    return row_data
 
-    def _write_test_cases_sheet(ws, tcs: list) -> None:
-        """Shared writer for the Test Cases sheet and the Optional Standard
-        Coverage sheet — same columns, same formatting, different TC list."""
-        ws.freeze_panes = "A2"
-        for col_idx, header in enumerate(tc_headers, 1):
-            hdr(ws.cell(row=1, column=col_idx, value=header))
-        ws.row_dimensions[1].height = 28
-        set_col_widths(ws, tc_widths)
 
-        current_row = 2
-        for tc_idx, tc in enumerate(tcs):
-            steps = tc.get("steps", [])
-            if not steps:
-                steps = [{"step_no": 1, "action": tc.get("tc_name", ""), "navigation_path": "",
-                          "ui_element": "", "test_data": "", "expected_result": ""}]
+def _write_test_cases_sheet(ws, tcs: list, module: str, headers: list, widths: dict,
+                            has_nav_fields: bool) -> None:
+    """Shared writer for the Test Cases sheet and the Optional Standard Coverage sheet —
+    same columns, same formatting, different TC list."""
+    ws.freeze_panes = "A2"
+    write_header_row(ws, headers, solid(ORACLE_RED), widths)
+    critical_fill = solid("FFD6D6")
 
-            is_critical = tc.get("priority", "") == "Critical"
-            # Critical-priority cases must stand out from the routine alternating stripe —
-            # otherwise a reader scanning hundreds of rows has no way to spot the ones
-            # that actually gate go-live without reading the Priority column cell by cell.
-            fill = critical_fill if is_critical else (white_fill if tc_idx % 2 == 0 else pink_fill)
-            preconditions = _preconditions_text(tc.get("preconditions"))
+    current_row = 2
+    for tc_idx, tc in enumerate(tcs):
+        steps = tc.get("steps", [])
+        if not steps:
+            steps = [{"step_no": 1, "action": tc.get("tc_name", ""), "navigation_path": "",
+                      "ui_element": "", "test_data": "", "expected_result": ""}]
 
-            for step_idx, step in enumerate(steps):
-                # Normalize: KB-sourced steps may be plain strings
-                if isinstance(step, str):
-                    step = {"step_no": step_idx + 1, "action": step, "expected_result": ""}
-                row_data = [
-                    tc.get("tc_id", "") if step_idx == 0 else "",
-                    tc.get("scenario_id", "") if step_idx == 0 else "",
-                    tc.get("pillar", "Functional") if step_idx == 0 else "",
-                    tc.get("requirement_id", "") if step_idx == 0 else "",
-                    tc.get("tc_name", "") if step_idx == 0 else "",
-                    module if step_idx == 0 else "",
-                    tc.get("l2_process", "") if step_idx == 0 else "",
-                    tc.get("test_type", "") if step_idx == 0 else "",
-                    tc.get("priority", "") if step_idx == 0 else "",
-                    preconditions if step_idx == 0 else "",
-                    # Numbered by position: the model's own step_no is sometimes
-                    # duplicated (every step "1") or a string.
-                    step_idx + 1,
-                    _safe(step.get("action")),
-                    _safe(step.get("navigation_path")),
-                    _safe(step.get("ui_element")),
-                    _safe(step.get("test_data")),
-                    _safe(step.get("expected_result")),
-                    "", "", "", "", "",  # blank execution columns
-                    tc.get("client_specific", "NO") if step_idx == 0 else "",
-                    tc.get("tpl_applicable", "NO") if step_idx == 0 else "",
-                    tc.get("coverage_status", "OK") if step_idx == 0 else "",
-                    tc.get("business_context_type", "") if step_idx == 0 else "",
-                    tc.get("business_context_value", "") if step_idx == 0 else "",
-                    tc.get("implementation_applicability", "") if step_idx == 0 else "",
-                    tc.get("oracle_fusion_validity", "") if step_idx == 0 else "",
-                    tc.get("traceability_type", "") if step_idx == 0 else "",
-                    tc.get("execution_system", "") if step_idx == 0 else "",
-                    tc.get("kb_reuse_mode", "") if step_idx == 0 else "",
-                    ("YES" if tc.get("synthetic_test_data") else "NO") if step_idx == 0 else "",
-                    tc.get("test_data_source", "") if step_idx == 0 else "",
-                    tc.get("quality_gate_verdict", "") if step_idx == 0 else "",
-                ]
-                if _has_nav_fields:
-                    row_data += [
-                        tc.get("navigation_confidence", "") if step_idx == 0 else "",
-                        tc.get("navigation_source", "") if step_idx == 0 else "",
-                        ("YES" if tc.get("navigation_drift") else "") if step_idx == 0 else "",
-                        ("YES" if tc.get("navigation_conflict") else "") if step_idx == 0 else "",
-                    ]
-                for col_idx, val in enumerate(row_data, 1):
-                    cell = ws.cell(row=current_row, column=col_idx, value=_xl(val))
-                    dat(cell, fill=fill)
-                    if col_idx == 9 and step_idx == 0:
-                        _style_priority_cell(cell, tc.get("priority"))
-                ws.row_dimensions[current_row].height = _est_row_height(
-                    list(enumerate(row_data, 1)), tc_widths, min_h=28.0)
-                current_row += 1
+        # Critical-priority cases must stand out from the routine alternating stripe —
+        # otherwise a reader scanning hundreds of rows has no way to spot the ones
+        # that actually gate go-live without reading the Priority column cell by cell.
+        is_critical = tc.get("priority", "") == "Critical"
+        fill = critical_fill if is_critical else (solid("FFFFFF") if tc_idx % 2 == 0 else solid(ORACLE_PINK_ALT))
+        preconditions = _preconditions_text(tc.get("preconditions"))
 
-    ws3 = wb.create_sheet("Test Cases")
-    _write_test_cases_sheet(ws3, core_tcs)
+        for step_idx, step in enumerate(steps):
+            # Normalize: KB-sourced steps may be plain strings
+            if isinstance(step, str):
+                step = {"step_no": step_idx + 1, "action": step, "expected_result": ""}
+            row_data = _test_case_row(tc, step, step_idx, module, preconditions, has_nav_fields)
+            for col_idx, val in enumerate(row_data, 1):
+                cell = ws.cell(row=current_row, column=col_idx, value=_xl(val))
+                style_data(cell, fill=fill)
+                if col_idx == 9 and step_idx == 0:
+                    _style_priority_cell(cell, tc.get("priority"))
+            ws.row_dimensions[current_row].height = _est_row_height(
+                list(enumerate(row_data, 1)), widths, min_h=28.0)
+            current_row += 1
 
-    if optional_tcs:
-        ws3b = wb.create_sheet("Optional Standard Coverage")
-        _write_test_cases_sheet(ws3b, optional_tcs)
 
-    # ─────────────────────────────────────────────────────────────────────────
-    # SHEET 4: Test Data Guide
-    # ─────────────────────────────────────────────────────────────────────────
-    ws5 = wb.create_sheet("Test Data Guide")
-    ws5.freeze_panes = "A2"
+def _data_requirements(tc: dict) -> str:
+    """The test case's own data requirements as 'key: value; ...' text."""
+    tc_data = tc.get("test_data", {})
+    return "; ".join(f"{k}: {v}" for k, v in tc_data.items() if v) if isinstance(tc_data, dict) else _safe(tc_data)
 
-    td_headers = ["TC ID", "Test Case Name", "Test Type", "Data Requirements",
-                  "Valid Values / Examples", "Invalid Values (for Validation)", "Automation Notes"]
-    td_widths = {1: 14, 2: 35, 3: 13, 4: 40, 5: 35, 6: 35, 7: 35}
 
-    for col_idx, header in enumerate(td_headers, 1):
-        hdr(ws5.cell(row=1, column=col_idx, value=header), fill=orange_fill)
-    ws5.row_dimensions[1].height = 28
-    set_col_widths(ws5, td_widths)
+def _build_test_data_sheet(wb, test_cases: list) -> None:
+    """Test Data Guide sheet."""
+    ws = wb.create_sheet("Test Data Guide")
+    ws.freeze_panes = "A2"
+    headers = ["TC ID", "Test Case Name", "Test Type", "Data Requirements",
+               "Valid Values / Examples", "Invalid Values (for Validation)", "Automation Notes"]
+    widths = {1: 14, 2: 35, 3: 13, 4: 40, 5: 35, 6: 35, 7: 35}
+    write_header_row(ws, headers, solid(ORACLE_ORANGE), widths)
 
     for td_row, tc in enumerate(test_cases, 2):
-        fill = white_fill if td_row % 2 == 0 else peach_fill
+        fill = solid("FFFFFF") if td_row % 2 == 0 else solid("FFF3E8")
         test_type = tc.get("test_type", "")
         # Bug fix, 2026-07-23: steps carry their value under "test_data_value"
         # (TEST_CASES_SCHEMA), not "test_data" — that key only exists on the
@@ -602,8 +540,7 @@ def build_excel(requirements: dict, test_data: dict, params: dict, job_id: str, 
             _safe(s.get("test_data_value")) for s in (tc.get("steps") or [])
             if isinstance(s, dict) and s.get("test_data_value")
         )
-        tc_data = tc.get("test_data", {})
-        data_requirements = "; ".join(f"{k}: {v}" for k, v in tc_data.items() if v) if isinstance(tc_data, dict) else _safe(tc_data)
+        data_requirements = _data_requirements(tc)
         valid_examples = step_values or data_requirements
         row_data = [
             tc.get("tc_id", ""),
@@ -615,37 +552,18 @@ def build_excel(requirements: dict, test_data: dict, params: dict, job_id: str, 
             _safe(tc.get("oracle_notes")),
         ]
         for col_idx, val in enumerate(row_data, 1):
-            dat(ws5.cell(row=td_row, column=col_idx, value=_xl(val)), fill=fill)
-        ws5.row_dimensions[td_row].height = _est_row_height(list(enumerate(row_data, 1)), td_widths, min_h=24.0)
+            style_data(ws.cell(row=td_row, column=col_idx, value=_xl(val)), fill=fill)
+        ws.row_dimensions[td_row].height = _est_row_height(list(enumerate(row_data, 1)), widths, min_h=24.0)
     if test_cases:
-        ws5.auto_filter.ref = f"A1:{get_column_letter(len(td_headers))}{len(test_cases) + 1}"
+        ws.auto_filter.ref = filter_ref(len(headers), len(test_cases) + 1)
 
-    # ─────────────────────────────────────────────────────────────────────────
-    # SHEET 5: Traceability Matrix — Requirement → Implementation Applicability
-    #   → Test Case IDs. Scoped to test-generation (separate from and not
-    #   reusing the FDD Generator's own Traceability Matrix sheet in
-    #   generators/fdd_excel_export.py, which is FR/BP-coverage-percentage
-    #   based, not applicability-based).
-    # ─────────────────────────────────────────────────────────────────────────
-    ws6 = wb.create_sheet("Traceability Matrix")
-    ws6.freeze_panes = "A2"
 
-    rtm_headers = [
-        "Req. ID", "Requirement", "Business Context Type", "Business Context Value",
-        "Implementation Applicability", "Oracle Fusion Validity", "Execution System",
-        "Test Case IDs", "Test Case Count",
-    ]
-    rtm_widths = {1: 12, 2: 45, 3: 20, 4: 22, 5: 22, 6: 16, 7: 20, 8: 30, 9: 12}
+def _group_by_requirement(core_tcs: list) -> dict:
+    """Core-suite test cases grouped by requirement id ('(unlinked)' when none).
 
-    for col_idx, header in enumerate(rtm_headers, 1):
-        hdr(ws6.cell(row=1, column=col_idx, value=header), fill=blue_fill)
-    ws6.row_dimensions[1].height = 28
-    set_col_widths(ws6, rtm_widths)
-
-    # Core suite only — Optional Standard Coverage cases have no requirement_id
-    # by construction and would only ever collapse into a noisy "(unlinked)"
-    # row here; traceability is meaningless for content not derived from this
-    # document's own requirements.
+    Core suite only — Optional Standard Coverage cases have no requirement_id by construction
+    and would only ever collapse into a noisy '(unlinked)' row; traceability is meaningless for
+    content not derived from this document's own requirements."""
     by_req: dict = {}
     for tc in core_tcs:
         req_id = tc.get("requirement_id", "") or "(unlinked)"
@@ -659,13 +577,32 @@ def build_excel(requirements: dict, test_data: dict, params: dict, job_id: str, 
         })
         if tc.get("tc_id"):
             entry["tc_ids"].append(tc["tc_id"])
+    return by_req
 
+
+def _build_traceability_sheet(wb, requirements: dict, core_tcs: list) -> None:
+    """Traceability Matrix: requirement -> implementation applicability -> test case ids.
+
+    Scoped to test-generation (separate from and not reusing the FDD Generator's own
+    Traceability Matrix sheet in generators/fdd_excel_export.py, which is FR/BP-coverage-
+    percentage based, not applicability-based)."""
+    ws = wb.create_sheet("Traceability Matrix")
+    ws.freeze_panes = "A2"
+    headers = [
+        "Req. ID", "Requirement", "Business Context Type", "Business Context Value",
+        "Implementation Applicability", "Oracle Fusion Validity", "Execution System",
+        "Test Case IDs", "Test Case Count",
+    ]
+    widths = {1: 12, 2: 45, 3: 20, 4: 22, 5: 22, 6: 16, 7: 20, 8: 30, 9: 12}
+    write_header_row(ws, headers, solid(ORACLE_BLUE), widths)
+
+    by_req = _group_by_requirement(core_tcs)
     frs_all = [fr for fr in (requirements.get("functional_requirements") or []) if isinstance(fr, dict)]
     req_text_by_id = {fr.get("id", ""): fr.get("description", "") for fr in frs_all}
 
     rtm_row = 2
     for req_id, entry in sorted(by_req.items()):
-        fill = white_fill if rtm_row % 2 == 0 else blue_alt_fill
+        fill = solid("FFFFFF") if rtm_row % 2 == 0 else solid(ORACLE_BLUE_ALT)
         row_data = [
             req_id,
             req_text_by_id.get(req_id, ""),
@@ -678,8 +615,8 @@ def build_excel(requirements: dict, test_data: dict, params: dict, job_id: str, 
             len(entry["tc_ids"]),
         ]
         for col_idx, val in enumerate(row_data, 1):
-            dat(ws6.cell(row=rtm_row, column=col_idx, value=_xl(val)), fill=fill)
-        ws6.row_dimensions[rtm_row].height = _est_row_height(list(enumerate(row_data, 1)), rtm_widths, min_h=24.0)
+            style_data(ws.cell(row=rtm_row, column=col_idx, value=_xl(val)), fill=fill)
+        ws.row_dimensions[rtm_row].height = _est_row_height(list(enumerate(row_data, 1)), widths, min_h=24.0)
         rtm_row += 1
 
     # Requirements with NO generated case. A traceability matrix that lists only
@@ -691,12 +628,50 @@ def build_excel(requirements: dict, test_data: dict, params: dict, job_id: str, 
         row_data = [fr.get("id"), fr.get("description", ""), "", "", "", "", "",
                     "NOT COVERED — no test case was generated for this requirement", 0]
         for col_idx, val in enumerate(row_data, 1):
-            cell = ws6.cell(row=rtm_row, column=col_idx, value=_xl(val))
-            dat(cell, fill=critical_fill, bold=(col_idx in (1, 8)))
-        ws6.row_dimensions[rtm_row].height = _est_row_height(list(enumerate(row_data, 1)), rtm_widths, min_h=24.0)
+            cell = ws.cell(row=rtm_row, column=col_idx, value=_xl(val))
+            style_data(cell, fill=solid("FFD6D6"), bold=(col_idx in (1, 8)))
+        ws.row_dimensions[rtm_row].height = _est_row_height(list(enumerate(row_data, 1)), widths, min_h=24.0)
         rtm_row += 1
     if rtm_row > 2:
-        ws6.auto_filter.ref = f"A1:{get_column_letter(len(rtm_headers))}{rtm_row - 1}"
+        ws.auto_filter.ref = filter_ref(len(headers), rtm_row - 1)
+
+
+def build_excel(requirements: dict, test_data: dict, params: dict, job_id: str, output_dir: str) -> str:
+    """Build a professional 5-sheet Excel workbook. Returns file path."""
+    from openpyxl import Workbook
+
+    wb = Workbook()
+    test_cases = _dedupe_test_cases(test_data)
+
+    # Production Readiness plan, Step 1 — split the customer implementation
+    # suite from generic "Optional Standard Oracle Fusion Coverage" (KB-first
+    # library entries, kb_reuse_mode=OPTIONAL_STANDARD_FUSION) instead of
+    # interleaving them in one flat list. Confirmed live: a 103-case suite
+    # was ~50% KB-first content with no FDD requirement_id — leaving a
+    # reviewer to infer from a tag column which rows are actually about
+    # their implementation, rather than seeing the split explicitly.
+    optional_tcs = [tc for tc in test_cases if tc.get("kb_reuse_mode") == "OPTIONAL_STANDARD_FUSION"]
+    core_tcs = [tc for tc in test_cases if tc.get("kb_reuse_mode") != "OPTIONAL_STANDARD_FUSION"]
+    stats = _recompute_stats(test_data.get("generation_stats", {}), test_cases)
+
+    module = params.get("module", "Oracle")
+    release = params.get("oracle_release", "26A")
+    doc_type = params.get("doc_type", "FDD")
+
+    _build_summary_sheet(wb.active, requirements, test_data, params, stats, test_cases, core_tcs, optional_tcs)
+    _build_scenarios_sheet(wb, test_data.get("test_scenarios", []), test_cases)
+
+    # Customer implementation suite only; KB-first "Optional Standard Oracle Fusion Coverage"
+    # cases get their own sheet instead of being interleaved, so the Test Cases sheet is never
+    # diluted with generic, non-FDD-grounded content.
+    headers, widths, has_nav_fields = _test_case_columns(test_cases)
+    _write_test_cases_sheet(wb.create_sheet("Test Cases"), core_tcs, module, headers, widths, has_nav_fields)
+    if optional_tcs:
+        _write_test_cases_sheet(wb.create_sheet("Optional Standard Coverage"), optional_tcs, module,
+                                headers, widths, has_nav_fields)
+
+    _build_test_data_sheet(wb, test_cases)
+    _build_traceability_sheet(wb, requirements, core_tcs)
 
     # Save
     os.makedirs(output_dir, exist_ok=True)
@@ -928,7 +903,9 @@ def build_json(requirements: dict, test_data: dict, params: dict, output_dir: st
             "business_context_type": requirements.get("business_context_type", ""),
             "business_context_values": requirements.get("business_context_values", []),
         },
-        "analysis": requirements,
+        # SEC-081: never the full source document (_raw_text / _doc_sections)
+        # or internal diagnostics in a customer-facing export.
+        "analysis": strip_internal_fields(requirements),
         "test_scenarios": test_data.get("test_scenarios", []),
         # "test_cases" stays the full combined list (backward compatible for
         # existing consumers, e.g. scripts/audit_test_suite.py). Production
@@ -941,7 +918,7 @@ def build_json(requirements: dict, test_data: dict, params: dict, output_dir: st
             tc for tc in test_data.get("test_cases", [])
             if tc.get("kb_reuse_mode") == "OPTIONAL_STANDARD_FUSION"
         ],
-        "statistics": stats,
+        "statistics": strip_internal_fields(stats),
     }
 
     os.makedirs(output_dir, exist_ok=True)

@@ -1,0 +1,34 @@
+{
+  "kb_id": "3e88624c-1c59-4382-b1fd-b7eb8ad6908d",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T23:04:57.176551+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T23:04:57.176551+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Field Service",
+    "oracle_release": "26B",
+    "pillar": "CX",
+    "guide_code": "faaca",
+    "guide_title": "Using Core Application \u2014 Field Service",
+    "chapter_title": "Offline Mode Tasks",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/field-service/faaca/c-the-offline-mode.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "cx",
+    "faaca",
+    "field service",
+    "oracle_docs"
+  ],
+  "content": "Oracle CX \u2014 Field Service: Using Core Application \u2014 Field Service. Chapter: Offline Mode Tasks. Sections: . You can access the application features offline, only if you have subscribed to Oracle Fusion Field Service Professional, Enterprise, and/or Mobility Cloud Service. This table lists the tasks that you can and cannot perform offline: Tasks You Can Perform Offline Tasks You Cannot Perform Offline For the route, you can: Activate/deactivate/reactivate route Browse the activities list Print the route Add activities Send resource requests Browse the resource-request list Browse resource-request details For scheduled activities, you can: Change activity order/position in the route Browse activity details Edit activity details Set an activity to started/completed/canceled/delayed/suspended/not done Delay/adjust time Create/complete/delay pre-work Send activity requests Browse the activity-request list Browse activity-request details For non-scheduled activities, you can: Send activity requests Cancel activities Browse activity details Edit activity details For inventory, you can: Browse the inventory list Browse/edit inventory details Add/edit/install/deinstall/exchange inventory Send inventory requests Browse the inventory-request list Browse inventory-request details For other tasks, you can: Manage activity links (with some constraints) Search the Parts Catalog (if provisioned and cached) Work with segmentable activities (however, the number of segments cannot be calculated correctly) Fusion Inventory Support in offline mode : Fusion inventory search and selection from Debrief is available offline only after the inventory data has been displayed to the device during sign-in. If the device is offline before the data load completes, Fusion inventory search may not be available until the next successful sign-in and load. For resources, you cannot: Log in/log out Note: If you close and then reopen your browser during the time you are offline but are within the session expiration time, the browser restarts and the offline session resumes. Enter the URL of any page to access the Restore page. Change your password View maps, directions, or map layers View calendars Select a resource or change users Change options Manage activities not on today\u2019s route Add a teamwork activity Reschedule an activity View nearby activities View activity history Download and view thumbnails of files, images, and signatures Note: You can add new files to the activity when you are offline, but they are synchronized only when you are back online. By design Filter restrictions are applied only when you are online. When you are offline, you can only use the options that were loaded in the filter till the time the device went offline. Preview files that are already on the server Use buttons that are only available for online use Use Oracle Fusion Field Service Collaboration Service Use Oracle Fusion Field Service Smart Location Field managers cannot: Note: These tasks are in addition to the ones listed above. Move an activity to another resource (when move within a user\u2019s route is en",
+  "chapter_title": "Offline Mode Tasks",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/field-service/faaca/c-the-offline-mode.html",
+  "guide_title": "Using Core Application \u2014 Field Service",
+  "product": "Field Service",
+  "pillar": "CX"
+}

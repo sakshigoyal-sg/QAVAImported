@@ -42,9 +42,8 @@ existing core/automation_object_repository.py::validate_object_refs.
 from __future__ import annotations
 
 import re
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List
 
-import core.database as db
 from core.flow_kb_draft import _expand_abbreviations, _is_configuration_flavored
 from core.knowledge_base import KnowledgeBase
 

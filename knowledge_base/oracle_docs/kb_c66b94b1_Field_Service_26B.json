@@ -1,0 +1,36 @@
+{
+  "kb_id": "c66b94b1-b182-4571-af8c-3a141d18cf0a",
+  "entry_type": "oracle_docs_guide",
+  "created_at": "2026-11-22T23:05:52.789613+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T23:05:52.789613+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Field Service",
+    "oracle_release": "26B",
+    "pillar": "CX",
+    "guide_code": "fagsf",
+    "guide_title": "Getting Started with Oracle Fusion Field Service",
+    "guide_url": "https://docs.oracle.com/en/cloud/saas/field-service/fagsf/index.html",
+    "chapters_ingested": 15,
+    "source_type": "oracle_docs"
+  },
+  "keywords": [
+    "cx",
+    "documentation",
+    "fagsf",
+    "field service",
+    "oracle_docs"
+  ],
+  "summary": {
+    "guide_title": "Getting Started with Oracle Fusion Field Service",
+    "product": "Field Service",
+    "pillar": "CX",
+    "chapters_ingested": 15,
+    "topics_covered": "N/A",
+    "guide_url": "https://docs.oracle.com/en/cloud/saas/field-service/fagsf/index.html"
+  }
+}

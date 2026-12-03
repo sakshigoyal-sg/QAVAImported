@@ -1,0 +1,35 @@
+{
+  "kb_id": "0381dc87-14b1-47c1-8fd0-bb037f698ce8",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:59:40.555313+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:59:40.555313+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Project Reporting",
+    "oracle_release": "26B",
+    "pillar": "Projects",
+    "guide_code": "oapjs",
+    "guide_title": "Using Project Performance Reporting",
+    "chapter_title": "Example of KPI Thresholds with Different Currencies",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/oapjs/example-of-kpi-thresholds-with-different-currencies.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "example of threshold levels with different currencies",
+    "oapjs",
+    "oracle_docs",
+    "project reporting",
+    "projects"
+  ],
+  "content": "Oracle Projects \u2014 Project Reporting: Using Project Performance Reporting. Chapter: Example of KPI Thresholds with Different Currencies. Sections: Example of Threshold Levels with Different Currencies. You can set up different threshold ranges\nfor each currency for currency-based KPIs to ensure that the thresholds\napply for a particular currency amount. Example of Threshold Levels with Different Currencies The following example describes setting up of different\nthreshold levels for each currency. Vision Corporation sells and installs human resource\nsoftware. A standard KPI used for installation projects is Period-to-Date\n(PTD) Invoice Amount. Projects are executed in different countries\nhaving different project and ledger currencies, such as United States\ndollars (USD), Japanese yen (JPY), and Indian rupees (INR). The PTD invoice amount for projects with a ledger\ncurrency of USD is critical if the value is between 0 and 3,000 USD.\nThe PTD invoice amount for projects with a ledger currency of INR\nis critical if the value is between 0 and 50,000 INR. The currency\nthresholds are independent of currency conversion.",
+  "chapter_title": "Example of KPI Thresholds with Different Currencies",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/oapjs/example-of-kpi-thresholds-with-different-currencies.html",
+  "guide_title": "Using Project Performance Reporting",
+  "product": "Project Reporting",
+  "pillar": "Projects"
+}

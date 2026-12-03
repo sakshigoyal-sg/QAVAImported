@@ -1,0 +1,34 @@
+{
+  "kb_id": "67ddee44-3146-49ff-ad50-9db95211626a",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:42:44.760448+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:42:44.760448+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Time and Labor",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faitl",
+    "guide_title": "Implementing Time and Labor",
+    "chapter_title": "Time Rule Classification Lookup",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faitl/time-rule-classification-lookup.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faitl",
+    "hcm",
+    "oracle_docs",
+    "time and labor"
+  ],
+  "content": "Oracle HCM \u2014 Time and Labor: Implementing Time and Labor. Chapter: Time Rule Classification Lookup. Sections: . You can identify the purpose of each time rule template using the Rule Classification list. Here are some example purposes: Threshold Shift premium Meal or break You can add classifications that support your time policies using the HWM_RULE_CLASSIFICATION lookup type. The tag for each lookup code identify which template list includes the classification. Tag Template with the Classification TAR Time audit rule TCR Time calculation rule TDR Time device rule TER Time entry rule TSR Time submission rule WCR Workforce compliance rule You can't edit the rule-level classification, because\nit's inherited from the template.",
+  "chapter_title": "Time Rule Classification Lookup",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faitl/time-rule-classification-lookup.html",
+  "guide_title": "Implementing Time and Labor",
+  "product": "Time and Labor",
+  "pillar": "HCM"
+}

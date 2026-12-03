@@ -1,0 +1,4147 @@
+{
+ "_meta": {
+  "artifact": "hcm_setup_dependencies",
+  "generated_by": "scripts/build_upl_intelligence.py",
+  "reading": "Oracle-published dependency graph between HCM setup skills. Edge semantics are Oracle's 'depends-on' between guided setup units; this is not proof of a runtime dependency in a given pod.",
+  "attribution": "Derived from Oracle repositories released under the Universal Permissive License 1.0; each record carries repo, commit, path and copyright. Licence text must accompany any redistribution of the source files themselves.",
+  "licence_check": "text check at the pinned commit (scripts/acquire_upl_repos.py); not legal advice",
+  "live_store_written": false,
+  "verification_level": "machine_extracted_from_vendor_file",
+  "sme_review": "pending",
+  "source_file": {
+   "repo": "oracle/Fusion-Setup-Configuration-Registry",
+   "commit": "cab75890fcb954a553fa0e6fc3c8d3239d867c3a",
+   "path": "knowledge/dependency-graphs/hcm-dependency-graph.json",
+   "licence": "UPL-1.0",
+   "copyright": "Copyright (c) 2026 Oracle and/or its affiliates."
+  },
+  "evidence_class": "vendor_published_dependency"
+ },
+ "counts": {
+  "nodes": 86,
+  "edges": 281,
+  "dangling_edges": 0,
+  "sequence_status": {
+   "complete": 41,
+   "partial": 31,
+   "missing": 13,
+   "not-applicable": 1
+  },
+  "global_human_resources_nodes": 15,
+  "edges_touching_global_human_resources": 139
+ },
+ "nodes": [
+  {
+   "id": "hcm.benefits-configuration.benefits-billing",
+   "label": "Benefits Billing Setup Skill",
+   "area": "benefits-configuration",
+   "sequence_status": "complete",
+   "ordered_tasks": [
+    {
+     "order": 1,
+     "code": "BEN_MANAGE_PROGRAMS_PLAN_YEARS",
+     "label": "Year Periods and Billing Calendars",
+     "depends_on": []
+    }
+   ],
+   "unsequenced_task_count": 0
+  },
+  {
+   "id": "hcm.benefits-configuration.benefits-eligibility",
+   "label": "Benefits Eligibility Setup Skill",
+   "area": "benefits-configuration",
+   "sequence_status": "partial",
+   "ordered_tasks": [
+    {
+     "order": 1,
+     "code": "BEN_MANAGE_ELIGIBILITY_PROFILES",
+     "label": "Eligibility Profiles",
+     "depends_on": []
+    },
+    {
+     "order": 2,
+     "code": "BEN_MANAGE_DERIVED_FACTORS",
+     "label": "Derived Factors",
+     "depends_on": [
+      "task:BEN_MANAGE_ELIGIBILITY_PROFILES"
+     ]
+    },
+    {
+     "order": 3,
+     "code": "BEN_MANAGE_BENEFIT_SERVICE_AREA",
+     "label": "Benefit Service Areas",
+     "depends_on": [
+      "task:BEN_MANAGE_DERIVED_FACTORS"
+     ]
+    },
+    {
+     "order": 4,
+     "code": "BEN_MANAGE_USER_DEFINED_CRITERIA",
+     "label": "User-Defined Criteria",
+     "depends_on": [
+      "task:BEN_MANAGE_BENEFIT_SERVICE_AREA"
+     ]
+    }
+   ],
+   "unsequenced_task_count": 2
+  },
+  {
+   "id": "hcm.benefits-configuration.benefits-general-configuration",
+   "label": "Benefits General Configuration Setup Skill",
+   "area": "benefits-configuration",
+   "sequence_status": "partial",
+   "ordered_tasks": [
+    {
+     "order": 1,
+     "code": "BEN_MANAGE_REGULATIONS",
+     "label": "Regulations",
+     "depends_on": []
+    },
+    {
+     "order": 2,
+     "code": "BEN_MANAGE_BENEFIT_GROUPS",
+     "label": "Benefit Groups",
+     "depends_on": [
+      "task:BEN_MANAGE_REGULATIONS"
+     ]
+    },
+    {
+     "order": 3,
+     "code": "BEN_MANAGE_BENEFIT_REPORTING_GROUPS",
+     "label": "Benefit Reporting Groups",
+     "depends_on": [
+      "task:BEN_MANAGE_BENEFIT_GROUPS"
+     ]
+    },
+    {
+     "order": 4,
+     "code": "BEN_MANAGE_BENEFIT_BALANCE",
+     "label": "Benefit Balances",
+     "depends_on": [
+      "task:BEN_MANAGE_BENEFIT_REPORTING_GROUPS"
+     ]
+    },
+    {
+     "order": 5,
+     "code": "BEN_MANAGE_BENEFICIARY_ORGANIZATION",
+     "label": "Manage Beneficiary Organizations",
+     "depends_on": [
+      "task:BEN_MANAGE_BENEFIT_BALANCE"
+     ]
+    },
+    {
+     "order": 6,
+     "code": "BEN_MANAGE_BENEFIT_CARRIER",
+     "label": "Manage Benefit Carriers",
+     "depends_on": [
+      "task:BEN_MANAGE_BENEFICIARY_ORGANIZATION"
+     ]
+    },
+    {
+     "order": 7,
+     "code": "BEN_MANAGE_LEGAL_ENTITY_INFORMATION",
+     "label": "Configure Default Benefits Relationships",
+     "depends_on": [
+      "task:BEN_MANAGE_BENEFIT_CARRIER"
+     ]
+    },
+    {
+     "order": 8,
+     "code": "BEN_MANAGE_THIRD_PARTY_ADMINISTRATOR",
+     "label": "Manage Third-Party Administrators",
+     "depends_on": [
+      "task:BEN_MANAGE_LEGAL_ENTITY_INFORMATION"
+     ]
+    },
+    {
+     "order": 9,
+     "code": "BEN_MANAGE_REGULATORY_BODY",
+     "label": "Manage Regulatory Bodies",
+     "depends_on": [
+      "task:BEN_MANAGE_THIRD_PARTY_ADMINISTRATOR"
+     ]
+    },
+    {
+     "order": 10,
+     "code": "BEN_MANAGE_BENEFIT_PROVIDER_ORG",
+     "label": "Manage Benefit Providers",
+     "depends_on": [
+      "task:BEN_MANAGE_REGULATORY_BODY"
+     ]
+    },
+    {
+     "order": 11,
+     "code": "BEN_MANAGE_PROGRAMS_PLAN_YEARS",
+     "label": "Year Periods and Billing Calendars",
+     "depends_on": [
+      "task:BEN_MANAGE_BENEFIT_PROVIDER_ORG"
+     ]
+    },
+    {
+     "order": 12,
+     "code": "BEN_MANAGE_PLAN_GROUPING",
+     "label": "Configure Plan Type Groups",
+     "depends_on": [
+      "task:BEN_MANAGE_PROGRAMS_PLAN_YEARS"
+     ]
+    },
+    {
+     "order": 13,
+     "code": "BEN_MANAGE_AUTHORIZATION",
+     "label": "Enrollment Authorizations",
+     "depends_on": [
+      "task:BEN_MANAGE_PLAN_GROUPING"
+     ]
+    },
+    {
+     "order": 14,
+     "code": "BEN_MANAGE_GROUP_SPACE",
+     "label": "Benefit Self-Service Configuration",
+     "depends_on": [
+      "task:BEN_MANAGE_AUTHORIZATION"
+     ]
+    },
+    {
+     "order": 15,
+     "code": "ORA_CONFIGURE_FEATURE_PREFERENCES",
+     "label": "Configure Benefits Feature Preferences",
+     "depends_on": [
+      "task:BEN_MANAGE_GROUP_SPACE"
+     ]
+    }
+   ],
+   "unsequenced_task_count": 9
+  },
+  {
+   "id": "hcm.benefits-configuration.benefits-program-and-plan-hierarchy",
+   "label": "Benefits Program and Plan Hierarchy Setup Skill",
+   "area": "benefits-configuration",
+   "sequence_status": "partial",
+   "ordered_tasks": [
+    {
+     "order": 1,
+     "code": "BEN_MANAGE_ENROLLMENT_ACTION_ITEMS",
+     "label": "Configure Enrollment Action Items",
+     "depends_on": []
+    },
+    {
+     "order": 2,
+     "code": "BEN_MANAGE_BENEFIT_LIFE_EVENTS",
+     "label": "Benefit Life Events",
+     "depends_on": [
+      "task:BEN_MANAGE_ENROLLMENT_ACTION_ITEMS"
+     ]
+    },
+    {
+     "order": 3,
+     "code": "BEN_MANAGE_BENEFIT_PLAN_TYPES",
+     "label": "Benefit Plan Types",
+     "depends_on": [
+      "task:BEN_MANAGE_BENEFIT_LIFE_EVENTS"
+     ]
+    },
+    {
+     "order": 4,
+     "code": "BEN_MANAGE_BENEFIT_OPTION",
+     "label": "Benefit Options",
+     "depends_on": [
+      "task:BEN_MANAGE_BENEFIT_PLAN_TYPES"
+     ]
+    },
+    {
+     "order": 5,
+     "code": "BEN_MANAGE_BENEFIT_PLAN_DETAILS",
+     "label": "Benefit Plans",
+     "depends_on": [
+      "task:BEN_MANAGE_BENEFIT_OPTION"
+     ]
+    },
+    {
+     "order": 6,
+     "code": "BEN_MANAGE_BENEFIT_PROGRAMS_DETAILS",
+     "label": "Benefit Programs",
+     "depends_on": [
+      "task:BEN_MANAGE_BENEFIT_PLAN_DETAILS"
+     ]
+    },
+    {
+     "order": 7,
+     "code": "BEN_MANAGE_COVERAGE_ACROSS_PLAN_TYPES",
+     "label": "Coverages Across Plan Types",
+     "depends_on": [
+      "task:BEN_MANAGE_BENEFIT_PROGRAMS_DETAILS"
+     ]
+    },
+    {
+     "order": 8,
+     "code": "BEN_MANAGE_BENEFIT_PLAN_COVERAGE",
+     "label": "Benefit Plan Coverages",
+     "depends_on": [
+      "task:BEN_MANAGE_COVERAGE_ACROSS_PLAN_TYPES"
+     ]
+    },
+    {
+     "order": 9,
+     "code": "ORA_BEN_MANAGE_FLEX_CREDITS",
+     "label": "Flex Credits Configuration",
+     "depends_on": [
+      "task:BEN_MANAGE_BENEFIT_PLAN_COVERAGE"
+     ]
+    },
+    {
+     "order": 10,
+     "code": "ORA_RATE_AND_COVERAGE_USER_VALUES",
+     "label": "Rate and Coverage User Values",
+     "depends_on": [
+      "task:ORA_BEN_MANAGE_FLEX_CREDITS"
+     ]
+    },
+    {
+     "order": 11,
+     "code": "ORA_BENEFIT_PLAN_COMPARE_LOOKUP",
+     "label": "Configure Plan Comparison Values",
+     "depends_on": [
+      "task:ORA_RATE_AND_COVERAGE_USER_VALUES"
+     ]
+    },
+    {
+     "order": 12,
+     "code": "ORA_BENEFIT_PLAN_COMPARE_TEMPLATE_AND_DEFINITION",
+     "label": "Configure Benefit Plans for Comparison",
+     "depends_on": [
+      "task:ORA_BENEFIT_PLAN_COMPARE_LOOKUP"
+     ]
+    }
+   ],
+   "unsequenced_task_count": 9
+  },
+  {
+   "id": "hcm.benefits-configuration.benefits-rates",
+   "label": "Benefits Rates Setup Skill",
+   "area": "benefits-configuration",
+   "sequence_status": "partial",
+   "ordered_tasks": [
+    {
+     "order": 1,
+     "code": "BEN_MANAGE_BENEFIT_RATES",
+     "label": "Benefit Rates",
+     "depends_on": []
+    }
+   ],
+   "unsequenced_task_count": 2
+  },
+  {
+   "id": "hcm.compensation.compensation-data-and-batch-controls-skill",
+   "label": "Compensation Data and Batch Controls Skill",
+   "area": "compensation",
+   "sequence_status": "complete",
+   "ordered_tasks": [
+    {
+     "order": 1,
+     "code": "CMP_CONFIGURE_COMPENSATION_BATCH_PARAMETERS",
+     "label": "Configure Compensation Batch Parameters",
+     "depends_on": []
+    },
+    {
+     "order": 2,
+     "code": "ORA_CMP_MANAGE_EXTERNAL_COMPENSATION_DATA_LOOKUPS",
+     "label": "Manage External Compensation Data Lookups",
+     "depends_on": [
+      "task:CMP_CONFIGURE_COMPENSATION_BATCH_PARAMETERS"
+     ]
+    }
+   ],
+   "unsequenced_task_count": 0
+  },
+  {
+   "id": "hcm.compensation.grade-step-progression",
+   "label": "Grade Step Progression Setup Skill",
+   "area": "compensation",
+   "sequence_status": "partial",
+   "ordered_tasks": [
+    {
+     "order": 1,
+     "code": "ORA_CMP_MANAGE_COMPENSATION_GRADE_LADDER",
+     "label": "Progression Grade Ladders",
+     "depends_on": []
+    }
+   ],
+   "unsequenced_task_count": 2
+  },
+  {
+   "id": "hcm.compensation.individual-compensation-plans-and-history-skill",
+   "label": "Individual Compensation Plans and History Skill",
+   "area": "compensation",
+   "sequence_status": "complete",
+   "ordered_tasks": [
+    {
+     "order": 1,
+     "code": "CMP_MANAGE_INDIVIDUAL_COMPENSATION_PLANS",
+     "label": "Individual Compensation Plans",
+     "depends_on": []
+    },
+    {
+     "order": 2,
+     "code": "CMP_MANAGE_COMPENSATION_HISTORY",
+     "label": "Configure Compensation History",
+     "depends_on": [
+      "task:CMP_MANAGE_INDIVIDUAL_COMPENSATION_PLANS"
+     ]
+    },
+    {
+     "order": 3,
+     "code": "ORA_CMP_MAP_THIRD_PARTY_COMPENSATION_PLANS",
+     "label": "Map Third-Party Compensation Plans",
+     "depends_on": [
+      "task:CMP_MANAGE_COMPENSATION_HISTORY"
+     ]
+    }
+   ],
+   "unsequenced_task_count": 0
+  },
+  {
+   "id": "hcm.compensation.salary-and-base-pay",
+   "label": "Salary and Base Pay Setup Skill",
+   "area": "compensation",
+   "sequence_status": "complete",
+   "ordered_tasks": [
+    {
+     "order": 1,
+     "code": "CMP_MANAGE_BASE_PAY_LOOKUPS",
+     "label": "Manage Base Pay Lookups",
+     "depends_on": []
+    },
+    {
+     "order": 2,
+     "code": "CMP_MANAGE_SALARY_BASIS",
+     "label": "Salary Basis",
+     "depends_on": [
+      "task:CMP_MANAGE_BASE_PAY_LOOKUPS"
+     ]
+    }
+   ],
+   "unsequenced_task_count": 0
+  },
+  {
+   "id": "hcm.compensation.total-rewards-statement-skill",
+   "label": "Total Rewards Statement Skill",
+   "area": "compensation",
+   "sequence_status": "complete",
+   "ordered_tasks": [
+    {
+     "order": 1,
+     "code": "CMS_MANAGE_COMPENSATION_ITEMS",
+     "label": "Compensation Items",
+     "depends_on": []
+    },
+    {
+     "order": 2,
+     "code": "CMS_MANAGE_COMPENSATION_CATEGORIES",
+     "label": "Compensation Categories",
+     "depends_on": [
+      "task:CMS_MANAGE_COMPENSATION_ITEMS"
+     ]
+    },
+    {
+     "order": 3,
+     "code": "CMS_MANAGE_STATEMENT_DEFINITIONS",
+     "label": "Statement Definitions",
+     "depends_on": [
+      "task:CMS_MANAGE_COMPENSATION_CATEGORIES"
+     ]
+    },
+    {
+     "order": 4,
+     "code": "CMS_MANAGE_GLOBAL_OPTIONS",
+     "label": "Configure Global Settings",
+     "depends_on": [
+      "task:CMS_MANAGE_STATEMENT_DEFINITIONS"
+     ]
+    }
+   ],
+   "unsequenced_task_count": 0
+  },
+  {
+   "id": "hcm.compensation.workforce-compensation-plan",
+   "label": "Workforce Compensation Plan Setup Skill",
+   "area": "compensation",
+   "sequence_status": "complete",
+   "ordered_tasks": [
+    {
+     "order": 1,
+     "code": "CMP_MANAGE_GLOBAL_COMPENSATION_OPTIONS",
+     "label": "Configure Global Compensation Settings",
+     "depends_on": []
+    },
+    {
+     "order": 2,
+     "code": "CMP_MANAGE_COMPENSATION_BUDGET_LOOKUPS",
+     "label": "Manage Workforce Compensation Lookups",
+     "depends_on": [
+      "task:CMP_MANAGE_GLOBAL_COMPENSATION_OPTIONS"
+     ]
+    },
+    {
+     "order": 3,
+     "code": "CMP_MANAGE_COMPENSATION_PLANS",
+     "label": "Workforce Compensation Plans",
+     "depends_on": [
+      "task:CMP_MANAGE_COMPENSATION_BUDGET_LOOKUPS"
+     ]
+    }
+   ],
+   "unsequenced_task_count": 0
+  },
+  {
+   "id": "hcm.global-human-resources.collective-agreements",
+   "label": "Collective Agreements Setup Skill",
+   "area": "global-human-resources",
+   "sequence_status": "partial",
+   "ordered_tasks": [
+    {
+     "order": 1,
+     "code": "ORA_MANAGE_COLLECTIVE_AGGREMENTS",
+     "label": "Manage Collective Agreements",
+     "depends_on": []
+    }
+   ],
+   "unsequenced_task_count": 2
+  },
+  {
+   "id": "hcm.global-human-resources.departments",
+   "label": "Departments Setup Skill",
+   "area": "global-human-resources",
+   "sequence_status": "partial",
+   "ordered_tasks": [
+    {
+     "order": 1,
+     "code": "PER_MANAGE_DEPARTMENT",
+     "label": "Manage Departments",
+     "depends_on": []
+    }
+   ],
+   "unsequenced_task_count": 2
+  },
+  {
+   "id": "hcm.global-human-resources.document-types",
+   "label": "Document Types Setup Skill",
+   "area": "global-human-resources",
+   "sequence_status": "partial",
+   "ordered_tasks": [
+    {
+     "order": 1,
+     "code": "PER_MANAGE_EXTENDED_LOOKUP_CODE",
+     "label": "Manage Extended Lookup Codes",
+     "depends_on": []
+    },
+    {
+     "order": 2,
+     "code": "PER_DEFINE_DOCUMENT_TYPE",
+     "label": "Document Types",
+     "depends_on": [
+      "task:PER_MANAGE_EXTENDED_LOOKUP_CODE"
+     ]
+    }
+   ],
+   "unsequenced_task_count": 3
+  },
+  {
+   "id": "hcm.global-human-resources.employment-actions-framework",
+   "label": "Employment Actions Framework Setup Skill",
+   "area": "global-human-resources",
+   "sequence_status": "partial",
+   "ordered_tasks": [
+    {
+     "order": 1,
+     "code": "PER_MANAGE_ACTIONS_AND_REASONS",
+     "label": "Manage Actions",
+     "depends_on": []
+    },
+    {
+     "order": 2,
+     "code": "PER_MANAGE_ACTION_REASONS",
+     "label": "Manage Action Reasons",
+     "depends_on": [
+      "task:PER_MANAGE_ACTIONS_AND_REASONS"
+     ]
+    },
+    {
+     "order": 3,
+     "code": "PER_MANAGE_ASSIGNMENT_STATUS",
+     "label": "Manage Assignment Status",
+     "depends_on": [
+      "task:PER_MANAGE_ACTION_REASONS"
+     ]
+    }
+   ],
+   "unsequenced_task_count": 1
+  },
+  {
+   "id": "hcm.global-human-resources.enterprise",
+   "label": "Enterprise Setup Skill",
+   "area": "global-human-resources",
+   "sequence_status": "complete",
+   "ordered_tasks": [
+    {
+     "order": 1,
+     "code": "PER_MANAGE_ENTERPRISE_HCM_INFORMATION",
+     "label": "Manage Enterprise HCM Information",
+     "depends_on": []
+    }
+   ],
+   "unsequenced_task_count": 0
+  },
+  {
+   "id": "hcm.global-human-resources.grades",
+   "label": "Grades Setup Skill",
+   "area": "global-human-resources",
+   "sequence_status": "partial",
+   "ordered_tasks": [
+    {
+     "order": 1,
+     "code": "PER_MANAGE_GRADE",
+     "label": "Manage Grades",
+     "depends_on": []
+    },
+    {
+     "order": 2,
+     "code": "PER_MANAGE_GRADE_RATE",
+     "label": "Manage Grade Rates",
+     "depends_on": [
+      "task:PER_MANAGE_GRADE"
+     ]
+    },
+    {
+     "order": 3,
+     "code": "PER_MANAGE_GRADE_LADDER",
+     "label": "Manage Grade Ladders",
+     "depends_on": [
+      "task:PER_MANAGE_GRADE_RATE"
+     ]
+    }
+   ],
+   "unsequenced_task_count": 8
+  },
+  {
+   "id": "hcm.global-human-resources.hcm-responsibilities",
+   "label": "HCM Responsibilities Setup Skill",
+   "area": "global-human-resources",
+   "sequence_status": "missing",
+   "ordered_tasks": [],
+   "unsequenced_task_count": 2
+  },
+  {
+   "id": "hcm.global-human-resources.hcm-trees",
+   "label": "HCM Trees Setup Skill",
+   "area": "global-human-resources",
+   "sequence_status": "partial",
+   "ordered_tasks": [
+    {
+     "order": 1,
+     "code": "PER_MANAGE_DEPARTMENT_TREE",
+     "label": "Manage Department Trees",
+     "depends_on": []
+    },
+    {
+     "order": 2,
+     "code": "PER_MANAGE_ORGANIZATION_TREE",
+     "label": "Manage Organization Trees",
+     "depends_on": [
+      "task:PER_MANAGE_DEPARTMENT_TREE"
+     ]
+    },
+    {
+     "order": 3,
+     "code": "PER_MANAGE_POSITION_TREE",
+     "label": "Manage Position Trees",
+     "depends_on": [
+      "task:PER_MANAGE_ORGANIZATION_TREE"
+     ]
+    }
+   ],
+   "unsequenced_task_count": 8
+  },
+  {
+   "id": "hcm.global-human-resources.jobs",
+   "label": "Jobs Setup Skill",
+   "area": "global-human-resources",
+   "sequence_status": "partial",
+   "ordered_tasks": [
+    {
+     "order": 1,
+     "code": "PER_MANAGE_JOB",
+     "label": "Manage Job",
+     "depends_on": []
+    },
+    {
+     "order": 2,
+     "code": "PER_MANAGE_JOB_FAMILY",
+     "label": "Manage Job Families",
+     "depends_on": [
+      "task:PER_MANAGE_JOB"
+     ]
+    }
+   ],
+   "unsequenced_task_count": 4
+  },
+  {
+   "id": "hcm.global-human-resources.legal-and-legislative-organizations",
+   "label": "Legal and Legislative Organizations Setup Skill",
+   "area": "global-human-resources",
+   "sequence_status": "complete",
+   "ordered_tasks": [
+    {
+     "order": 1,
+     "code": "PER_MANAGE_LEGAL_ENTITY_HCM_INFORMATION",
+     "label": "Manage Legal Entity HCM Information",
+     "depends_on": []
+    },
+    {
+     "order": 2,
+     "code": "PER_MANAGE_LEGISLATIVE_DATA_GROUPS",
+     "label": "Manage Legislative Data Groups",
+     "depends_on": [
+      "task:PER_MANAGE_LEGAL_ENTITY_HCM_INFORMATION"
+     ]
+    },
+    {
+     "order": 3,
+     "code": "PER_MANAGE_LEGAL_REPORTING_UNIT_HCM_INFORMATION",
+     "label": "Manage Legal Reporting Unit HCM Information",
+     "depends_on": [
+      "task:PER_MANAGE_LEGISLATIVE_DATA_GROUPS"
+     ]
+    }
+   ],
+   "unsequenced_task_count": 0
+  },
+  {
+   "id": "hcm.global-human-resources.locations",
+   "label": "Locations Setup Skill",
+   "area": "global-human-resources",
+   "sequence_status": "partial",
+   "ordered_tasks": [
+    {
+     "order": 1,
+     "code": "PER_MANAGE_LOCATIONS",
+     "label": "Manage Locations",
+     "depends_on": []
+    }
+   ],
+   "unsequenced_task_count": 2
+  },
+  {
+   "id": "hcm.global-human-resources.person-record",
+   "label": "Person Record Setup Skill",
+   "area": "global-human-resources",
+   "sequence_status": "partial",
+   "ordered_tasks": [
+    {
+     "order": 1,
+     "code": "PER_MANAGE_PERSON_TYPES",
+     "label": "Manage Person Types",
+     "depends_on": []
+    },
+    {
+     "order": 2,
+     "code": "PER_MANAGE_PERSON_NAME_FORMATS",
+     "label": "Manage Person Name Formats",
+     "depends_on": [
+      "task:PER_MANAGE_PERSON_TYPES"
+     ]
+    },
+    {
+     "order": 3,
+     "code": "ORA_PER_MANAGE_PERSON_NAME_STYLES",
+     "label": "Manage Person Name Styles",
+     "depends_on": [
+      "task:PER_MANAGE_PERSON_NAME_FORMATS"
+     ]
+    }
+   ],
+   "unsequenced_task_count": 1
+  },
+  {
+   "id": "hcm.global-human-resources.positions",
+   "label": "Positions Setup Skill",
+   "area": "global-human-resources",
+   "sequence_status": "partial",
+   "ordered_tasks": [
+    {
+     "order": 1,
+     "code": "PER_MANAGE_POSITION",
+     "label": "Manage Positions",
+     "depends_on": []
+    },
+    {
+     "order": 2,
+     "code": "ORA_PER_MANAGE_HCM_POSITION_HIERARCHY",
+     "label": "Manage HCM Position Hierarchy",
+     "depends_on": [
+      "task:PER_MANAGE_POSITION"
+     ]
+    },
+    {
+     "order": 3,
+     "code": "ORA_PER_MANAGE_ASSIGNMENT_FLEXFIELD_MAPPING",
+     "label": "Manage Assignment Flexfield Mapping",
+     "depends_on": [
+      "task:ORA_PER_MANAGE_HCM_POSITION_HIERARCHY"
+     ]
+    }
+   ],
+   "unsequenced_task_count": 6
+  },
+  {
+   "id": "hcm.global-human-resources.seniority-dates",
+   "label": "Seniority Dates Setup Skill",
+   "area": "global-human-resources",
+   "sequence_status": "complete",
+   "ordered_tasks": [
+    {
+     "order": 1,
+     "code": "ORA_CONFIGURE_SENIORITY_DATES",
+     "label": "Configure Seniority Dates",
+     "depends_on": []
+    }
+   ],
+   "unsequenced_task_count": 0
+  },
+  {
+   "id": "hcm.global-human-resources.supplementary-organizations",
+   "label": "Supplementary Organizations Setup Skill",
+   "area": "global-human-resources",
+   "sequence_status": "complete",
+   "ordered_tasks": [
+    {
+     "order": 1,
+     "code": "PER_MANAGE_DIVISION",
+     "label": "Manage Divisions",
+     "depends_on": []
+    },
+    {
+     "order": 2,
+     "code": "PER_MANAGE_DISABILITY_ORGANIZATION",
+     "label": "Manage Disability Organizations",
+     "depends_on": [
+      "task:PER_MANAGE_DIVISION"
+     ]
+    },
+    {
+     "order": 3,
+     "code": "ORA_PER_MANAGE_WORKER_UNIONS",
+     "label": "Manage Worker Unions",
+     "depends_on": [
+      "task:PER_MANAGE_DISABILITY_ORGANIZATION"
+     ]
+    }
+   ],
+   "unsequenced_task_count": 0
+  },
+  {
+   "id": "hcm.global-payroll.calculation-cards-and-calculation-values-skill",
+   "label": "Calculation Cards and Calculation Values Skill",
+   "area": "global-payroll",
+   "sequence_status": "partial",
+   "ordered_tasks": [
+    {
+     "order": 1,
+     "code": "PAY_MANAGE_DEDUCTION_RANGES",
+     "label": "Calculation Value Definitions",
+     "depends_on": []
+    },
+    {
+     "order": 2,
+     "code": "PAY_MANAGE_PAYROLL_DEDUCTIONS",
+     "label": "Payroll Calculation Information",
+     "depends_on": [
+      "task:PAY_MANAGE_DEDUCTION_RANGES"
+     ]
+    },
+    {
+     "order": 3,
+     "code": "PAY_MANAGE_DEDUCTION_GROUP_RULES",
+     "label": "Component Group Rules",
+     "depends_on": [
+      "task:PAY_MANAGE_PAYROLL_DEDUCTIONS"
+     ]
+    }
+   ],
+   "unsequenced_task_count": 1
+  },
+  {
+   "id": "hcm.global-payroll.elements-earnings-and-deductions-skill",
+   "label": "Elements, Earnings and Deductions Skill",
+   "area": "global-payroll",
+   "sequence_status": "complete",
+   "ordered_tasks": [
+    {
+     "order": 1,
+     "code": "PAY_MANAGE_ELEMENT_CLASSIFICATIONS",
+     "label": "Element Classifications",
+     "depends_on": []
+    },
+    {
+     "order": 2,
+     "code": "PAY_MANAGE_ELEMENTS",
+     "label": "Elements",
+     "depends_on": [
+      "task:PAY_MANAGE_ELEMENT_CLASSIFICATIONS"
+     ]
+    }
+   ],
+   "unsequenced_task_count": 0
+  },
+  {
+   "id": "hcm.global-payroll.hcm-extract-skill",
+   "label": "HCM Extract Skill",
+   "area": "global-payroll",
+   "sequence_status": "complete",
+   "ordered_tasks": [
+    {
+     "order": 1,
+     "code": "PER_MANAGE_EXTRACT_LOOKUPS",
+     "label": "Manage HCM Extract Lookups",
+     "depends_on": []
+    },
+    {
+     "order": 2,
+     "code": "PER_MANAGE_EXTRACT_DEFINITION",
+     "label": "Manage HCM Extract Definitions",
+     "depends_on": [
+      "task:PER_MANAGE_EXTRACT_LOOKUPS"
+     ]
+    }
+   ],
+   "unsequenced_task_count": 0
+  },
+  {
+   "id": "hcm.global-payroll.legislation-and-country-extension-skill",
+   "label": "Legislation and Country Extension Skill",
+   "area": "global-payroll",
+   "sequence_status": "partial",
+   "ordered_tasks": [
+    {
+     "order": 1,
+     "code": "PAY_CONFIGURE_LEGISLATIONS_FOR_HUMAN_RESOURCES",
+     "label": "Configure Legislations for Human Resources",
+     "depends_on": []
+    },
+    {
+     "order": 2,
+     "code": "PAY_CONFIGURE_PAYROLL_LEGISLATION",
+     "label": "Configure Payroll Legislations",
+     "depends_on": [
+      "task:PAY_CONFIGURE_LEGISLATIONS_FOR_HUMAN_RESOURCES"
+     ]
+    }
+   ],
+   "unsequenced_task_count": 1
+  },
+  {
+   "id": "hcm.global-payroll.payroll-balances",
+   "label": "Payroll Balances Setup Skill",
+   "area": "global-payroll",
+   "sequence_status": "partial",
+   "ordered_tasks": [
+    {
+     "order": 1,
+     "code": "PAY_MANAGE_BALANCE_DEFINITIONS",
+     "label": "Balance Definitions",
+     "depends_on": []
+    },
+    {
+     "order": 2,
+     "code": "ORA_PAY_MANAGE_BALANCE_GROUPS",
+     "label": "Balance Groups",
+     "depends_on": [
+      "task:PAY_MANAGE_BALANCE_DEFINITIONS"
+     ]
+    },
+    {
+     "order": 3,
+     "code": "ORA_PAY_MANAGE_BALANCE_GROUP_USAGES",
+     "label": "Balance Group Usages",
+     "depends_on": [
+      "task:ORA_PAY_MANAGE_BALANCE_GROUPS"
+     ]
+    },
+    {
+     "order": 4,
+     "code": "PAY_MANAGE_BALANCE_EXCEPTIONS",
+     "label": "Balance Exceptions",
+     "depends_on": [
+      "task:ORA_PAY_MANAGE_BALANCE_GROUP_USAGES"
+     ]
+    },
+    {
+     "order": 5,
+     "code": "PAY_MANAGE_BALANCE_EXCEPTION_REPORTS",
+     "label": "Balance Exception Reports",
+     "depends_on": [
+      "task:PAY_MANAGE_BALANCE_EXCEPTIONS"
+     ]
+    }
+   ],
+   "unsequenced_task_count": 2
+  },
+  {
+   "id": "hcm.global-payroll.payroll-cost-accounting",
+   "label": "Payroll Cost Accounting Setup Skill",
+   "area": "global-payroll",
+   "sequence_status": "complete",
+   "ordered_tasks": [
+    {
+     "order": 1,
+     "code": "ORA_PAY_PAYROLL_COSTING_VALUE_SETS",
+     "label": "Payroll Costing Value Sets",
+     "depends_on": []
+    },
+    {
+     "order": 2,
+     "code": "PAY_MANAGE_KEY_FLEXFIELD_FOR_COST_ALLOCATION",
+     "label": "Cost Allocation Key Flexfield",
+     "depends_on": [
+      "task:ORA_PAY_PAYROLL_COSTING_VALUE_SETS"
+     ]
+    },
+    {
+     "order": 3,
+     "code": "PAY_MANAGE_PAYROLL_COSTING",
+     "label": "Costing of Payrolls",
+     "depends_on": [
+      "task:PAY_MANAGE_KEY_FLEXFIELD_FOR_COST_ALLOCATION"
+     ]
+    },
+    {
+     "order": 4,
+     "code": "PAY_MANAGE_ELEMENT_CRITERIA_COSTING",
+     "label": "Costing of Elements",
+     "depends_on": [
+      "task:PAY_MANAGE_PAYROLL_COSTING"
+     ]
+    },
+    {
+     "order": 5,
+     "code": "PAY_MANAGE_PAYMENT_SOURCE_COSTING",
+     "label": "Costing of Payment Sources",
+     "depends_on": [
+      "task:PAY_MANAGE_ELEMENT_CRITERIA_COSTING"
+     ]
+    },
+    {
+     "order": 6,
+     "code": "PAY_MANAGE_DEPARTMENT_COSTING",
+     "label": "Costing of Departments",
+     "depends_on": [
+      "task:PAY_MANAGE_PAYMENT_SOURCE_COSTING"
+     ]
+    },
+    {
+     "order": 7,
+     "code": "PAY_MANAGE_JOB_COSTING",
+     "label": "Costing of Jobs",
+     "depends_on": [
+      "task:PAY_MANAGE_DEPARTMENT_COSTING"
+     ]
+    },
+    {
+     "order": 8,
+     "code": "PAY_MANAGE_POSITION_COSTING",
+     "label": "Costing of Positions",
+     "depends_on": [
+      "task:PAY_MANAGE_JOB_COSTING"
+     ]
+    },
+    {
+     "order": 9,
+     "code": "ORA_COSTING_OF_LOCATIONS",
+     "label": "Costing of Locations",
+     "depends_on": [
+      "task:PAY_MANAGE_POSITION_COSTING"
+     ]
+    }
+   ],
+   "unsequenced_task_count": 0
+  },
+  {
+   "id": "hcm.global-payroll.payroll-definition-and-calendar",
+   "label": "Payroll Definition and Calendar Setup Skill",
+   "area": "global-payroll",
+   "sequence_status": "partial",
+   "ordered_tasks": [
+    {
+     "order": 1,
+     "code": "PAY_MANAGE_CONSOLIDATION_SETS",
+     "label": "Consolidation Groups",
+     "depends_on": []
+    },
+    {
+     "order": 2,
+     "code": "PAY_MANAGE_PAYROLL_DEFINITIONS",
+     "label": "Payroll Definitions",
+     "depends_on": [
+      "task:PAY_MANAGE_CONSOLIDATION_SETS"
+     ]
+    },
+    {
+     "order": 3,
+     "code": "PAY_MANAGE_TIME_DEFINITIONS",
+     "label": "Time Definitions",
+     "depends_on": [
+      "task:PAY_MANAGE_PAYROLL_DEFINITIONS"
+     ]
+    }
+   ],
+   "unsequenced_task_count": 2
+  },
+  {
+   "id": "hcm.global-payroll.payroll-events-and-retroactivity",
+   "label": "Payroll Events and Retroactivity Setup Skill",
+   "area": "global-payroll",
+   "sequence_status": "missing",
+   "ordered_tasks": [],
+   "unsequenced_task_count": 3
+  },
+  {
+   "id": "hcm.global-payroll.payroll-organization-cards-skill",
+   "label": "Payroll Organization Cards Skill",
+   "area": "global-payroll",
+   "sequence_status": "complete",
+   "ordered_tasks": [
+    {
+     "order": 1,
+     "code": "PAY_MANAGE_LEGAL_ENTITY_DEDUCTION_RECORDS",
+     "label": "Legal Entity Calculation Cards",
+     "depends_on": []
+    },
+    {
+     "order": 2,
+     "code": "PAY_MANAGE_LEGAL_REPORTING_UNIT_DEDUCTION_RECORDS",
+     "label": "Legal Reporting Unit Calculation Cards",
+     "depends_on": [
+      "task:PAY_MANAGE_LEGAL_ENTITY_DEDUCTION_RECORDS"
+     ]
+    }
+   ],
+   "unsequenced_task_count": 0
+  },
+  {
+   "id": "hcm.global-payroll.payroll-payments-and-payslip",
+   "label": "Payroll Payments and Payslip Setup Skill",
+   "area": "global-payroll",
+   "sequence_status": "partial",
+   "ordered_tasks": [
+    {
+     "order": 1,
+     "code": "PAY_MANAGE_ORGANIZATION_PAYMENT_METHODS",
+     "label": "Organization Payment Methods",
+     "depends_on": []
+    }
+   ],
+   "unsequenced_task_count": 2
+  },
+  {
+   "id": "hcm.global-payroll.payroll-process-rule-and-flow",
+   "label": "Payroll Process Rule and Flow Setup Skill",
+   "area": "global-payroll",
+   "sequence_status": "partial",
+   "ordered_tasks": [
+    {
+     "order": 1,
+     "code": "PAY_MANAGE_PAYROLL_FLOW_PATTERNS",
+     "label": "Payroll Flow Patterns",
+     "depends_on": []
+    }
+   ],
+   "unsequenced_task_count": 1
+  },
+  {
+   "id": "hcm.global-payroll.payroll-rates-and-values",
+   "label": "Payroll Rates and Values Setup Skill",
+   "area": "global-payroll",
+   "sequence_status": "complete",
+   "ordered_tasks": [
+    {
+     "order": 1,
+     "code": "ORA_PAY_MANAGE_VALUE_BY_CRITERIA",
+     "label": "Values Defined by Criteria",
+     "depends_on": []
+    },
+    {
+     "order": 2,
+     "code": "ORA_PAY_MANAGE_RATE_DEFINITIONS",
+     "label": "Rate Definitions",
+     "depends_on": [
+      "task:ORA_PAY_MANAGE_VALUE_BY_CRITERIA"
+     ]
+    }
+   ],
+   "unsequenced_task_count": 0
+  },
+  {
+   "id": "hcm.global-payroll.payroll-tools-skill",
+   "label": "Payroll Tools Skill",
+   "area": "global-payroll",
+   "sequence_status": "complete",
+   "ordered_tasks": [
+    {
+     "order": 1,
+     "code": "PAY_MANAGE_FAST_FORMULA",
+     "label": "Fast Formulas",
+     "depends_on": []
+    },
+    {
+     "order": 2,
+     "code": "PAY_MANAGE_USER-DEFINED_TABLES",
+     "label": "User-Defined Tables",
+     "depends_on": [
+      "task:PAY_MANAGE_FAST_FORMULA"
+     ]
+    }
+   ],
+   "unsequenced_task_count": 0
+  },
+  {
+   "id": "hcm.goal-management.development-library-goals",
+   "label": "Development Library Goals Setup Skill",
+   "area": "goal-management",
+   "sequence_status": "complete",
+   "ordered_tasks": [
+    {
+     "order": 1,
+     "code": "HRG_MANAGE_GOAL_LIBRARY",
+     "label": "Goal Library",
+     "depends_on": []
+    }
+   ],
+   "unsequenced_task_count": 0
+  },
+  {
+   "id": "hcm.goal-management.goal-plan",
+   "label": "Goal Plan Setup Skill",
+   "area": "goal-management",
+   "sequence_status": "complete",
+   "ordered_tasks": [
+    {
+     "order": 1,
+     "code": "HRG_MANAGE_WORKER_GOAL_SETTING_LOOKUPS",
+     "label": "Worker Goal Setting Lookups",
+     "depends_on": []
+    },
+    {
+     "order": 2,
+     "code": "HRG_MANAGE_GOALS_VALUE_SETS",
+     "label": "Goals Value Sets",
+     "depends_on": [
+      "task:HRG_MANAGE_WORKER_GOAL_SETTING_LOOKUPS"
+     ]
+    },
+    {
+     "order": 3,
+     "code": "HRG_MANAGE_WORKFORCE_GOALS_DESCRIPTIVE_FLEXFIELD",
+     "label": "Worker Goal Descriptive Flexfields",
+     "depends_on": [
+      "task:HRG_MANAGE_GOALS_VALUE_SETS"
+     ]
+    },
+    {
+     "order": 4,
+     "code": "HRG_MANAGE_WORKER_GOAL_SETTING_PROFILE_OPTIONS",
+     "label": "Worker Goal Setting Profile Option Values",
+     "depends_on": [
+      "task:HRG_MANAGE_WORKFORCE_GOALS_DESCRIPTIVE_FLEXFIELD"
+     ]
+    },
+    {
+     "order": 5,
+     "code": "HRG_MANAGE_GOAL_PLANS",
+     "label": "Goal Plans",
+     "depends_on": [
+      "task:HRG_MANAGE_WORKER_GOAL_SETTING_PROFILE_OPTIONS"
+     ]
+    }
+   ],
+   "unsequenced_task_count": 0
+  },
+  {
+   "id": "hcm.goal-management.performance-library-goals",
+   "label": "Performance Library Goals Setup Skill",
+   "area": "goal-management",
+   "sequence_status": "complete",
+   "ordered_tasks": [
+    {
+     "order": 1,
+     "code": "HRG_MANAGE_GOAL_LIBRARY",
+     "label": "Goal Library",
+     "depends_on": []
+    }
+   ],
+   "unsequenced_task_count": 0
+  },
+  {
+   "id": "hcm.goal-management.review-period",
+   "label": "Review Period Setup Skill",
+   "area": "goal-management",
+   "sequence_status": "complete",
+   "ordered_tasks": [
+    {
+     "order": 1,
+     "code": "ORA_HRG_MANAGE_REVIEW_PERIODS",
+     "label": "Review Periods",
+     "depends_on": []
+    }
+   ],
+   "unsequenced_task_count": 0
+  },
+  {
+   "id": "hcm.hcm-communicate.employee-communications",
+   "label": "Employee Communications Setup Skill",
+   "area": "hcm-communicate",
+   "sequence_status": "complete",
+   "ordered_tasks": [
+    {
+     "order": 1,
+     "code": "ORA_IRC_DESIGN_EMP_CAMPAIGN_EMAIL_TEMPLATES",
+     "label": "Manage Email Templates",
+     "depends_on": []
+    },
+    {
+     "order": 2,
+     "code": "ORA_IRC_EMP_CAMP_DEEP_LINKS",
+     "label": "Manage Predefined Links",
+     "depends_on": [
+      "task:ORA_IRC_DESIGN_EMP_CAMPAIGN_EMAIL_TEMPLATES"
+     ]
+    },
+    {
+     "order": 3,
+     "code": "ORA_IRC_EMP_CAMP_VANITY_CONFIG",
+     "label": "Manage Email Profiles",
+     "depends_on": [
+      "task:ORA_IRC_EMP_CAMP_DEEP_LINKS"
+     ]
+    },
+    {
+     "order": 4,
+     "code": "ORA_IRC_EMP_CAMP_ELIGIBILITY_PROFILE",
+     "label": "Manage Predefined Audience Criteria",
+     "depends_on": [
+      "task:ORA_IRC_EMP_CAMP_VANITY_CONFIG"
+     ]
+    },
+    {
+     "order": 5,
+     "code": "ORA_IRC_EMP_CAMP_COMM_TEAMS",
+     "label": "Manage Communication Teams",
+     "depends_on": [
+      "task:ORA_IRC_EMP_CAMP_ELIGIBILITY_PROFILE"
+     ]
+    },
+    {
+     "order": 6,
+     "code": "ORA_IRC_EMP_CAMP_SMS_CONFIG",
+     "label": "Manage SMS Configuration",
+     "depends_on": [
+      "task:ORA_IRC_EMP_CAMP_COMM_TEAMS"
+     ]
+    },
+    {
+     "order": 7,
+     "code": "ORA_IRC_EMP_CAMP_INFORMATION",
+     "label": "Manage Communicate Info",
+     "depends_on": [
+      "task:ORA_IRC_EMP_CAMP_SMS_CONFIG"
+     ]
+    },
+    {
+     "order": 8,
+     "code": "ORA_IRC_COMMUNICATE_LOOKUPS",
+     "label": "Manage Communicate Lookups",
+     "depends_on": [
+      "task:ORA_IRC_EMP_CAMP_INFORMATION"
+     ]
+    },
+    {
+     "order": 9,
+     "code": "ORA_IRC_EMP_EXT_INTEGRATIONS",
+     "label": "Manage External Integrations",
+     "depends_on": [
+      "task:ORA_IRC_COMMUNICATE_LOOKUPS"
+     ]
+    }
+   ],
+   "unsequenced_task_count": 0
+  },
+  {
+   "id": "hcm.hcm-security.configure-public-workers-for-oracle-search-skill",
+   "label": "Configure Public Workers for Oracle Search Skill",
+   "area": "hcm-security",
+   "sequence_status": "complete",
+   "ordered_tasks": [
+    {
+     "order": 1,
+     "code": "ORA_PER_CONFIGURE_PUBLIC_WORKER_ACCESS",
+     "label": "Configure Public Worker Access",
+     "depends_on": []
+    }
+   ],
+   "unsequenced_task_count": 0
+  },
+  {
+   "id": "hcm.hcm-security.hcm-data-role",
+   "label": "HCM Data Role Setup Skill",
+   "area": "hcm-security",
+   "sequence_status": "complete",
+   "ordered_tasks": [
+    {
+     "order": 1,
+     "code": "ORA_PER_ASSIGN_SECURITY_PROFILES_TO_ROLE",
+     "label": "Assign Security Profiles to Role",
+     "depends_on": []
+    }
+   ],
+   "unsequenced_task_count": 0
+  },
+  {
+   "id": "hcm.hcm-security.hcm-security-profile",
+   "label": "HCM Security Profile Setup Skill",
+   "area": "hcm-security",
+   "sequence_status": "partial",
+   "ordered_tasks": [
+    {
+     "order": 1,
+     "code": "ORA_PER_MANAGE_HCM_EXCLUSION_RULES",
+     "label": "Manage HCM Exclusion Rules",
+     "depends_on": []
+    },
+    {
+     "order": 2,
+     "code": "PER_MANAGE_LEGISLATIVE_DATA_GROUP_SECURITY_PROFILE",
+     "label": "Manage Legislative Data Group Security Profile",
+     "depends_on": [
+      "task:ORA_PER_MANAGE_HCM_EXCLUSION_RULES"
+     ]
+    },
+    {
+     "order": 3,
+     "code": "PER_MANAGE_ORGANIZATION_SECURITY_PROFILE",
+     "label": "Manage Organization Security Profile",
+     "depends_on": [
+      "task:PER_MANAGE_LEGISLATIVE_DATA_GROUP_SECURITY_PROFILE"
+     ]
+    },
+    {
+     "order": 4,
+     "code": "PER_MANAGE_COUNTRY_SECURITY_PROFILE",
+     "label": "Manage Country Security Profile",
+     "depends_on": [
+      "task:PER_MANAGE_ORGANIZATION_SECURITY_PROFILE"
+     ]
+    },
+    {
+     "order": 5,
+     "code": "PER_MANAGE_POSITION_SECURITY_PROFILE",
+     "label": "Manage Position Security Profile",
+     "depends_on": [
+      "task:PER_MANAGE_COUNTRY_SECURITY_PROFILE"
+     ]
+    },
+    {
+     "order": 6,
+     "code": "PER_MANAGE_DOCUMENT_TYPE_SECURITY_PROFILE",
+     "label": "Manage Document Type Security Profile",
+     "depends_on": [
+      "task:PER_MANAGE_POSITION_SECURITY_PROFILE"
+     ]
+    },
+    {
+     "order": 7,
+     "code": "PAY_MANAGE_PAYROLL_FLOW_SECURITY_PROFILE",
+     "label": "Payroll Flow Security Profile",
+     "depends_on": [
+      "task:PER_MANAGE_DOCUMENT_TYPE_SECURITY_PROFILE"
+     ]
+    },
+    {
+     "order": 8,
+     "code": "ORA_PAY_ELEMENT_SECURITY_PROFILE",
+     "label": "Element Security Profile",
+     "depends_on": [
+      "task:PAY_MANAGE_PAYROLL_FLOW_SECURITY_PROFILE"
+     ]
+    },
+    {
+     "order": 9,
+     "code": "PAY_MANAGE_PAYROLL_SECURITY_PROFILE",
+     "label": "Payroll Security Profile",
+     "depends_on": [
+      "task:ORA_PAY_ELEMENT_SECURITY_PROFILE"
+     ]
+    },
+    {
+     "order": 10,
+     "code": "PER_MANAGE_PERSON_AND_ASSIGNMENT_SECURITY_PROFILE",
+     "label": "Manage Person Security Profile",
+     "depends_on": [
+      "task:PAY_MANAGE_PAYROLL_SECURITY_PROFILE"
+     ]
+    },
+    {
+     "order": 11,
+     "code": "ORA_IRC_MANAGE_JOB_REQUISITION_SECURITY_PROFILE",
+     "label": "Job Requisition Security Profiles",
+     "depends_on": [
+      "task:PER_MANAGE_PERSON_AND_ASSIGNMENT_SECURITY_PROFILE"
+     ]
+    },
+    {
+     "order": 12,
+     "code": "ORA_IRC_CAND_SRCH_SEC_PROFILES",
+     "label": "Candidate Security Profiles",
+     "depends_on": [
+      "task:ORA_IRC_MANAGE_JOB_REQUISITION_SECURITY_PROFILE"
+     ]
+    },
+    {
+     "order": 13,
+     "code": "ORA_HRM_TALENT_POOL_SECURITY_PROFILE",
+     "label": "Talent Pool Security Profile",
+     "depends_on": [
+      "task:ORA_IRC_CAND_SRCH_SEC_PROFILES"
+     ]
+    }
+   ],
+   "unsequenced_task_count": 1
+  },
+  {
+   "id": "hcm.hcm-tool.alert",
+   "label": "Alert Foundation Skill",
+   "area": "hcm-tool",
+   "sequence_status": "missing",
+   "ordered_tasks": [],
+   "unsequenced_task_count": 1
+  },
+  {
+   "id": "hcm.hcm-tool.approval-rules-skill",
+   "label": "Approval Rules Skill",
+   "area": "hcm-tool",
+   "sequence_status": "partial",
+   "ordered_tasks": [
+    {
+     "order": 1,
+     "code": "ORA_PER_MANAGE_APPROVAL_TRANSACTIONS",
+     "label": "Manage Approval Transactions for Human Capital Management",
+     "depends_on": []
+    }
+   ],
+   "unsequenced_task_count": 1
+  },
+  {
+   "id": "hcm.hcm-tool.approval-task-skill",
+   "label": "Approval Task Skill",
+   "area": "hcm-tool",
+   "sequence_status": "partial",
+   "ordered_tasks": [
+    {
+     "order": 1,
+     "code": "ORA_PER_MANAGE_APPROVAL_TRANSACTIONS",
+     "label": "Manage Approval Transactions for Human Capital Management",
+     "depends_on": []
+    }
+   ],
+   "unsequenced_task_count": 1
+  },
+  {
+   "id": "hcm.hcm-tool.hcm-filtered-lists",
+   "label": "HCM Filtered Lists Foundation Skill",
+   "area": "hcm-tool",
+   "sequence_status": "missing",
+   "ordered_tasks": [],
+   "unsequenced_task_count": 1
+  },
+  {
+   "id": "hcm.hcm-tool.person-notes-visibility-skill",
+   "label": "Person Notes Visibility Skill",
+   "area": "hcm-tool",
+   "sequence_status": "complete",
+   "ordered_tasks": [
+    {
+     "order": 1,
+     "code": "ORA_HRT_MANAGE_FEEDBACK_VISIBILITY",
+     "label": "Manage Feedback Visibility",
+     "depends_on": []
+    }
+   ],
+   "unsequenced_task_count": 0
+  },
+  {
+   "id": "hcm.hcm-tool.profile-management-content-library-configuration-skill",
+   "label": "Profile Management Content Library Configuration Skill",
+   "area": "hcm-tool",
+   "sequence_status": "complete",
+   "ordered_tasks": [
+    {
+     "order": 1,
+     "code": "HRT_MANAGE_EDUCATIONAL_ESTABLISHMENTS",
+     "label": "Educational Establishments",
+     "depends_on": []
+    },
+    {
+     "order": 2,
+     "code": "HRT_MANAGE_PROFILE_CONTENT_TYPES",
+     "label": "Content Types",
+     "depends_on": [
+      "task:HRT_MANAGE_EDUCATIONAL_ESTABLISHMENTS"
+     ]
+    },
+    {
+     "order": 3,
+     "code": "HRT_MANAGE_PROFILE_CONTENT_ITEMS",
+     "label": "Content Items",
+     "depends_on": [
+      "task:HRT_MANAGE_PROFILE_CONTENT_TYPES"
+     ]
+    },
+    {
+     "order": 4,
+     "code": "HRT_MANAGE_INSTANCE_QUALIFIERS",
+     "label": "Instance Qualifiers",
+     "depends_on": [
+      "task:HRT_MANAGE_PROFILE_CONTENT_ITEMS"
+     ]
+    },
+    {
+     "order": 5,
+     "code": "ORA_MANAGE_PROFILE_ITEM_CATALOG",
+     "label": "Item Catalogs",
+     "depends_on": [
+      "task:HRT_MANAGE_INSTANCE_QUALIFIERS"
+     ]
+    }
+   ],
+   "unsequenced_task_count": 0
+  },
+  {
+   "id": "hcm.hcm-tool.profile-management-data-load-migration-and-maintenance-skill",
+   "label": "Profile Management Data Load, Migration, and Maintenance Skill",
+   "area": "hcm-tool",
+   "sequence_status": "missing",
+   "ordered_tasks": [],
+   "unsequenced_task_count": 10
+  },
+  {
+   "id": "hcm.hcm-tool.profile-rating-model-configuration-skill",
+   "label": "Profile Rating Model Configuration Skill",
+   "area": "hcm-tool",
+   "sequence_status": "partial",
+   "ordered_tasks": [
+    {
+     "order": 1,
+     "code": "HRT_MANAGE_PROFILE_RATING_MODELS",
+     "label": "Profile Rating Models",
+     "depends_on": []
+    }
+   ],
+   "unsequenced_task_count": 1
+  },
+  {
+   "id": "hcm.hcm-tool.profile-types-and-content-section-configuration-skill",
+   "label": "Profile Types and Content Section Configuration Skill",
+   "area": "hcm-tool",
+   "sequence_status": "partial",
+   "ordered_tasks": [
+    {
+     "order": 1,
+     "code": "HRT_MANAGE_CONTENT_SUBSCRIBERS",
+     "label": "Content Subscribers",
+     "depends_on": []
+    },
+    {
+     "order": 2,
+     "code": "HRT_MANAGE_PROFILE_TYPES",
+     "label": "Profile Types",
+     "depends_on": [
+      "task:HRT_MANAGE_CONTENT_SUBSCRIBERS"
+     ]
+    }
+   ],
+   "unsequenced_task_count": 5
+  },
+  {
+   "id": "hcm.hcm-tool.questionnaire",
+   "label": "Questionnaire Foundation Skill",
+   "area": "hcm-tool",
+   "sequence_status": "complete",
+   "ordered_tasks": [
+    {
+     "order": 1,
+     "code": "HRT_MANAGE_QUESTIONS",
+     "label": "Question Library",
+     "depends_on": []
+    },
+    {
+     "order": 2,
+     "code": "HRT_MANAGE_QUESTIONNAIRE_TEMPLATES",
+     "label": "Questionnaire Templates",
+     "depends_on": [
+      "task:HRT_MANAGE_QUESTIONS"
+     ]
+    },
+    {
+     "order": 3,
+     "code": "HRT_MANAGE_QUESTIONNAIRES",
+     "label": "Questionnaires",
+     "depends_on": [
+      "task:HRT_MANAGE_QUESTIONNAIRE_TEMPLATES"
+     ]
+    }
+   ],
+   "unsequenced_task_count": 0
+  },
+  {
+   "id": "hcm.hcm-tool.talent-profile-notifications-and-alerts-configuration-skill",
+   "label": "Talent Profile Notifications and Alerts Configuration Skill",
+   "area": "hcm-tool",
+   "sequence_status": "complete",
+   "ordered_tasks": [
+    {
+     "order": 1,
+     "code": "HRT_MANAGE_TALENT_NOTIFICATIONS",
+     "label": "Talent Notifications",
+     "depends_on": []
+    }
+   ],
+   "unsequenced_task_count": 0
+  },
+  {
+   "id": "hcm.learning-management.external-providers",
+   "label": "External Providers Setup Skill",
+   "area": "learning-management",
+   "sequence_status": "missing",
+   "ordered_tasks": [],
+   "unsequenced_task_count": 3
+  },
+  {
+   "id": "hcm.learning-management.learning-assignment",
+   "label": "Learning Assignment Setup Skill",
+   "area": "learning-management",
+   "sequence_status": "missing",
+   "ordered_tasks": [],
+   "unsequenced_task_count": 3
+  },
+  {
+   "id": "hcm.learning-management.learning-audience",
+   "label": "Learning Audience Setup Skill",
+   "area": "learning-management",
+   "sequence_status": "missing",
+   "ordered_tasks": [],
+   "unsequenced_task_count": 6
+  },
+  {
+   "id": "hcm.learning-management.learning-catalog",
+   "label": "Learning Catalog Setup Skill",
+   "area": "learning-management",
+   "sequence_status": "missing",
+   "ordered_tasks": [],
+   "unsequenced_task_count": 17
+  },
+  {
+   "id": "hcm.learning-management.learning-configurations",
+   "label": "Learning Configurations Setup Skill",
+   "area": "learning-management",
+   "sequence_status": "missing",
+   "ordered_tasks": [],
+   "unsequenced_task_count": 6
+  },
+  {
+   "id": "hcm.learning-management.learning-resources",
+   "label": "Learning Resources Setup Skill",
+   "area": "learning-management",
+   "sequence_status": "missing",
+   "ordered_tasks": [],
+   "unsequenced_task_count": 9
+  },
+  {
+   "id": "hcm.learning-management.recommendations",
+   "label": "Recommendations Setup Skill",
+   "area": "learning-management",
+   "sequence_status": "missing",
+   "ordered_tasks": [],
+   "unsequenced_task_count": 3
+  },
+  {
+   "id": "hcm.performance-management.check-in-template",
+   "label": "Check-in Template Setup Skill",
+   "area": "performance-management",
+   "sequence_status": "complete",
+   "ordered_tasks": [
+    {
+     "order": 1,
+     "code": "ORA_MANAGE_CHECK_IN_TEMPLATES",
+     "label": "Check-In Templates",
+     "depends_on": []
+    }
+   ],
+   "unsequenced_task_count": 0
+  },
+  {
+   "id": "hcm.performance-management.performance-document-type",
+   "label": "Performance Document Type Setup Skill",
+   "area": "performance-management",
+   "sequence_status": "complete",
+   "ordered_tasks": [
+    {
+     "order": 1,
+     "code": "HRA_MANAGE_DOCUMENT_TYPES",
+     "label": "Performance Document Types",
+     "depends_on": []
+    }
+   ],
+   "unsequenced_task_count": 0
+  },
+  {
+   "id": "hcm.performance-management.performance-process-flow",
+   "label": "Performance Process Flow Setup Skill",
+   "area": "performance-management",
+   "sequence_status": "complete",
+   "ordered_tasks": [
+    {
+     "order": 1,
+     "code": "HRA_MANAGE_PROCESS_FLOW_DEFINITIONS",
+     "label": "Performance Process Flows",
+     "depends_on": []
+    }
+   ],
+   "unsequenced_task_count": 0
+  },
+  {
+   "id": "hcm.performance-management.performance-role",
+   "label": "Performance Role Setup Skill",
+   "area": "performance-management",
+   "sequence_status": "complete",
+   "ordered_tasks": [
+    {
+     "order": 1,
+     "code": "HRA_MANAGE_PERFORMANCE_ROLES",
+     "label": "Performance Roles",
+     "depends_on": []
+    }
+   ],
+   "unsequenced_task_count": 0
+  },
+  {
+   "id": "hcm.performance-management.performance-template",
+   "label": "Performance Template Setup Skill",
+   "area": "performance-management",
+   "sequence_status": "partial",
+   "ordered_tasks": [
+    {
+     "order": 1,
+     "code": "HRA_MANAGE_PERFORMANCE_TEMPLATES",
+     "label": "Performance Templates",
+     "depends_on": []
+    }
+   ],
+   "unsequenced_task_count": 1
+  },
+  {
+   "id": "hcm.performance-management.performance-template-section",
+   "label": "Performance Template Section Setup Skill",
+   "area": "performance-management",
+   "sequence_status": "complete",
+   "ordered_tasks": [
+    {
+     "order": 1,
+     "code": "HRA_MANAGE_SECTIONS",
+     "label": "Performance Template Sections",
+     "depends_on": []
+    }
+   ],
+   "unsequenced_task_count": 0
+  },
+  {
+   "id": "hcm.performance-management.request-feedback-template-skill",
+   "label": "Request Feedback Template Skill",
+   "area": "performance-management",
+   "sequence_status": "not-applicable",
+   "ordered_tasks": [],
+   "unsequenced_task_count": 0
+  },
+  {
+   "id": "hcm.performance-management.requested-feedback-template-skill",
+   "label": "Requested Feedback Template Skill",
+   "area": "performance-management",
+   "sequence_status": "complete",
+   "ordered_tasks": [
+    {
+     "order": 1,
+     "code": "ORA_HRA_FEEDBACK_TEMPLATES",
+     "label": "Feedback Templates",
+     "depends_on": []
+    }
+   ],
+   "unsequenced_task_count": 0
+  },
+  {
+   "id": "hcm.recruiting.candidate-experience",
+   "label": "Candidate Experience Setup Skill",
+   "area": "recruiting",
+   "sequence_status": "complete",
+   "ordered_tasks": [
+    {
+     "order": 1,
+     "code": "ORA_IRC_CONFIGURE_CAREER_SITE",
+     "label": "Career Sites Configuration",
+     "depends_on": []
+    },
+    {
+     "order": 2,
+     "code": "ORA_IRC_APPLY_FLOW_CONFIGURATION",
+     "label": "Job Application Flow Configuration",
+     "depends_on": [
+      "task:ORA_IRC_CONFIGURE_CAREER_SITE"
+     ]
+    },
+    {
+     "order": 3,
+     "code": "ORA_IRC_DOI_MANAGEMENT",
+     "label": "Double Opt In Management",
+     "depends_on": [
+      "task:ORA_IRC_APPLY_FLOW_CONFIGURATION"
+     ]
+    },
+    {
+     "order": 4,
+     "code": "ORA_IRC_CAPTCHA_PROVIDER_CONFIGURATION",
+     "label": "Configure Candidate Experience CAPTCHA Provider",
+     "depends_on": [
+      "task:ORA_IRC_DOI_MANAGEMENT"
+     ]
+    }
+   ],
+   "unsequenced_task_count": 0
+  },
+  {
+   "id": "hcm.recruiting.recruiting-configuration",
+   "label": "Recruiting Configuration Setup Skill",
+   "area": "recruiting",
+   "sequence_status": "complete",
+   "ordered_tasks": [
+    {
+     "order": 1,
+     "code": "ORA_IRC_MANAGE_ENTERPRISE_RECRUITING_AND_CANDIDATE_EXPERIENCE_INFORMATION",
+     "label": "Enterprise Recruiting and Candidate Experience Information",
+     "depends_on": []
+    },
+    {
+     "order": 2,
+     "code": "ORA_IRC_MANAGE_RECRUITING_AND_CANDIDATE_EXPERIENCE_PROFILE_OPTION_VALUES",
+     "label": "Recruiting and Candidate Experience Profile Option Values",
+     "depends_on": [
+      "task:ORA_IRC_MANAGE_ENTERPRISE_RECRUITING_AND_CANDIDATE_EXPERIENCE_INFORMATION"
+     ]
+    },
+    {
+     "order": 3,
+     "code": "ORA_IRC_MESSAGING_CONFIGURATION",
+     "label": "Recruiting Messaging Configuration",
+     "depends_on": [
+      "task:ORA_IRC_MANAGE_RECRUITING_AND_CANDIDATE_EXPERIENCE_PROFILE_OPTION_VALUES"
+     ]
+    },
+    {
+     "order": 4,
+     "code": "ORA_IRC_MP_SITE_CONFIGURATION",
+     "label": "Opportunity Marketplace Jobs Configurations",
+     "depends_on": [
+      "task:ORA_IRC_MESSAGING_CONFIGURATION"
+     ]
+    },
+    {
+     "order": 5,
+     "code": "ORA_IRC_MP_ELIGIBILITY_PROFILE",
+     "label": "Opportunity Marketplace Eligibility Profiles",
+     "depends_on": [
+      "task:ORA_IRC_MP_SITE_CONFIGURATION"
+     ]
+    },
+    {
+     "order": 6,
+     "code": "ORA_IRC_MP_SITE_GIG_CONFIGURATION",
+     "label": "Opportunity Marketplace Gigs Configurations",
+     "depends_on": [
+      "task:ORA_IRC_MP_ELIGIBILITY_PROFILE"
+     ]
+    },
+    {
+     "order": 7,
+     "code": "ORA_IRC_MANAGE_OM_GIG_DESCRIPTIVE_FLEXFIELDS",
+     "label": "Gig Descriptive Flexfields",
+     "depends_on": [
+      "task:ORA_IRC_MP_SITE_GIG_CONFIGURATION"
+     ]
+    },
+    {
+     "order": 8,
+     "code": "ORA_IRC_MANAGE_JOB_REQUISITION_DESCRIPTIVE_FLEXFIELDS",
+     "label": "Job Requisition Descriptive Flexfields",
+     "depends_on": [
+      "task:ORA_IRC_MANAGE_OM_GIG_DESCRIPTIVE_FLEXFIELDS"
+     ]
+    },
+    {
+     "order": 9,
+     "code": "ORA_IRC_MANAGE_JOB_OFFERS_DESCRIPTIVE_FLEXFIELD",
+     "label": "Job Offers Descriptive Flexfields",
+     "depends_on": [
+      "task:ORA_IRC_MANAGE_JOB_REQUISITION_DESCRIPTIVE_FLEXFIELDS"
+     ]
+    },
+    {
+     "order": 10,
+     "code": "ORA_IRC_REFERRAL_DESCRIPTIVE_FLEXFIELD",
+     "label": "Referral Descriptive Flexfields",
+     "depends_on": [
+      "task:ORA_IRC_MANAGE_JOB_OFFERS_DESCRIPTIVE_FLEXFIELD"
+     ]
+    }
+   ],
+   "unsequenced_task_count": 0
+  },
+  {
+   "id": "hcm.recruiting.recruiting-content",
+   "label": "Recruiting Content Setup Skill",
+   "area": "recruiting",
+   "sequence_status": "partial",
+   "ordered_tasks": [
+    {
+     "order": 1,
+     "code": "ORA_IRC_MANAGE_ORGANIZATION_DESCRIPTION_LIBRARY",
+     "label": "Recruiting Content Library",
+     "depends_on": []
+    },
+    {
+     "order": 2,
+     "code": "ORA_IRC_WHATSAPP_TEMPLATE_LIB",
+     "label": "WhatsApp Notification Template Library",
+     "depends_on": [
+      "task:ORA_IRC_MANAGE_ORGANIZATION_DESCRIPTION_LIBRARY"
+     ]
+    },
+    {
+     "order": 3,
+     "code": "ORA_IRC_DESIGN_CAMPAIGN_EMAIL_TEMPLATES",
+     "label": "Manage HTML Email Templates",
+     "depends_on": [
+      "task:ORA_IRC_WHATSAPP_TEMPLATE_LIB"
+     ]
+    },
+    {
+     "order": 4,
+     "code": "ORA_IRC_CANDIDATE_SELECTION_PROCESS_CONFIGURATION",
+     "label": "Candidate Selection Process Configuration",
+     "depends_on": [
+      "task:ORA_IRC_DESIGN_CAMPAIGN_EMAIL_TEMPLATES"
+     ]
+    },
+    {
+     "order": 5,
+     "code": "ORA_IRC_MANAGE_CSP_REASONS",
+     "label": "Candidate Selection Process Reasons",
+     "depends_on": [
+      "task:ORA_IRC_CANDIDATE_SELECTION_PROCESS_CONFIGURATION"
+     ]
+    },
+    {
+     "order": 6,
+     "code": "ORA_IRC_COMPUTED_FIELDS_CONFIGURATION",
+     "label": "Job Application Computed Fields Configuration",
+     "depends_on": [
+      "task:ORA_IRC_MANAGE_CSP_REASONS"
+     ]
+    },
+    {
+     "order": 7,
+     "code": "ORA_IRC_CANDIDATE_POOL_PROCESS_CONFIGURATION",
+     "label": "Candidate Pool Management Process Configuration",
+     "depends_on": [
+      "task:ORA_IRC_COMPUTED_FIELDS_CONFIGURATION"
+     ]
+    },
+    {
+     "order": 8,
+     "code": "ORA_IRC_MANAGE_AGENCIES",
+     "label": "Recruiting Agencies",
+     "depends_on": [
+      "task:ORA_IRC_CANDIDATE_POOL_PROCESS_CONFIGURATION"
+     ]
+    }
+   ],
+   "unsequenced_task_count": 1
+  },
+  {
+   "id": "hcm.recruiting.recruiting-foundation",
+   "label": "Recruiting Foundation Setup Skill",
+   "area": "recruiting",
+   "sequence_status": "complete",
+   "ordered_tasks": [
+    {
+     "order": 1,
+     "code": "ORA_IRC_GEO_HRCHY_STRUCTURE",
+     "label": "Geography Hierarchy Structure",
+     "depends_on": []
+    },
+    {
+     "order": 2,
+     "code": "ORA_IRC_MANAGE_RECRUITING_AND_CANDIDATE_EXPERIENCE_LOOKUPS",
+     "label": "Recruiting and Candidate Experience Lookups",
+     "depends_on": [
+      "task:ORA_IRC_GEO_HRCHY_STRUCTURE"
+     ]
+    },
+    {
+     "order": 3,
+     "code": "ORA_IRC_MANAGE_RECRUITING_AND_CANDIDATE_EXPERIENCE_VALUE_SETS",
+     "label": "Recruiting and Candidate Experience Value Sets",
+     "depends_on": [
+      "task:ORA_IRC_MANAGE_RECRUITING_AND_CANDIDATE_EXPERIENCE_LOOKUPS"
+     ]
+    },
+    {
+     "order": 4,
+     "code": "ORA_IRC_CONFIGURE_RECRUITING_INTERACTION_CATEGORIES",
+     "label": "Configure Recruiting Interaction Categories",
+     "depends_on": [
+      "task:ORA_IRC_MANAGE_RECRUITING_AND_CANDIDATE_EXPERIENCE_VALUE_SETS"
+     ]
+    },
+    {
+     "order": 5,
+     "code": "ORA_IRC_GEO_HRCHY",
+     "label": "Geography Hierarchies",
+     "depends_on": [
+      "task:ORA_IRC_CONFIGURE_RECRUITING_INTERACTION_CATEGORIES"
+     ]
+    },
+    {
+     "order": 6,
+     "code": "ORA_MANAGE_CANDIDATE_DIMENSION_SOURCE_NAMES",
+     "label": "Candidate Dimension Source Names",
+     "depends_on": [
+      "task:ORA_IRC_GEO_HRCHY"
+     ]
+    },
+    {
+     "order": 7,
+     "code": "ORA_IRC_MANAGE_LABELS",
+     "label": "Manage Recruiting Labels",
+     "depends_on": [
+      "task:ORA_MANAGE_CANDIDATE_DIMENSION_SOURCE_NAMES"
+     ]
+    },
+    {
+     "order": 8,
+     "code": "ORA_IRC_REC_CAMP_MEDIA_ASSETS",
+     "label": "Manage Recruiting Media",
+     "depends_on": [
+      "task:ORA_IRC_MANAGE_LABELS"
+     ]
+    }
+   ],
+   "unsequenced_task_count": 0
+  },
+  {
+   "id": "hcm.workforce-absence-management.absence",
+   "label": "Absence Setup Skill",
+   "area": "workforce-absence-management",
+   "sequence_status": "complete",
+   "ordered_tasks": [
+    {
+     "order": 1,
+     "code": "ORA_ANC_MANAGE_ABSENCE_REASONS",
+     "label": "Absence Reasons",
+     "depends_on": []
+    },
+    {
+     "order": 2,
+     "code": "ORA_ANC_MANAGE_ABSENCE_PLANS",
+     "label": "Absence Plans",
+     "depends_on": [
+      "task:ORA_ANC_MANAGE_ABSENCE_REASONS"
+     ]
+    },
+    {
+     "order": 3,
+     "code": "ORA_ANC_MANAGE_ABSENCE_TYPES",
+     "label": "Absence Types",
+     "depends_on": [
+      "task:ORA_ANC_MANAGE_ABSENCE_PLANS"
+     ]
+    },
+    {
+     "order": 4,
+     "code": "ORA_ANC_MANAGE_ABSENCE_CATEGORIES",
+     "label": "Absence Categories",
+     "depends_on": [
+      "task:ORA_ANC_MANAGE_ABSENCE_TYPES"
+     ]
+    }
+   ],
+   "unsequenced_task_count": 0
+  },
+  {
+   "id": "hcm.workforce-absence-management.absences-additional",
+   "label": "Absences Additional Setup Skill",
+   "area": "workforce-absence-management",
+   "sequence_status": "complete",
+   "ordered_tasks": [
+    {
+     "order": 1,
+     "code": "ORA_ANC_MANAGE_ABSENCE_CERTIFICATIONS",
+     "label": "Absence Certifications",
+     "depends_on": []
+    },
+    {
+     "order": 2,
+     "code": "ORA_ANC_MANAGE_LEAVE_AGREEMENTS",
+     "label": "Leave Agreements",
+     "depends_on": [
+      "task:ORA_ANC_MANAGE_ABSENCE_CERTIFICATIONS"
+     ]
+    }
+   ],
+   "unsequenced_task_count": 0
+  },
+  {
+   "id": "hcm.workforce-scheduling-management.scheduling",
+   "label": "Scheduling Setup Skill",
+   "area": "workforce-scheduling-management",
+   "sequence_status": "partial",
+   "ordered_tasks": [
+    {
+     "order": 1,
+     "code": "ORA_HTS_MANAGE_SCHED_GEN_PROFILES",
+     "label": "Workforce Schedule Generation Profiles",
+     "depends_on": []
+    }
+   ],
+   "unsequenced_task_count": 2
+  },
+  {
+   "id": "hcm.workforce-scheduling-management.wfm-common",
+   "label": "WFM Common Setup Skill",
+   "area": "workforce-scheduling-management",
+   "sequence_status": "partial",
+   "ordered_tasks": [
+    {
+     "order": 1,
+     "code": "PER_MANAGE_CALENDAR_EVENT",
+     "label": "Manage Calendar Events",
+     "depends_on": []
+    },
+    {
+     "order": 2,
+     "code": "ORA_HWM_MANAGE_REPEATING_PERIODS",
+     "label": "Repeating Time Periods",
+     "depends_on": [
+      "task:PER_MANAGE_CALENDAR_EVENT"
+     ]
+    },
+    {
+     "order": 3,
+     "code": "ORA_HWM_MANAGE_WFM_RULE_SETS",
+     "label": "Workforce Management Rule Sets",
+     "depends_on": [
+      "task:ORA_HWM_MANAGE_REPEATING_PERIODS"
+     ]
+    },
+    {
+     "order": 4,
+     "code": "ORA_HTS_MANAGE_SHIFTS",
+     "label": "Enterprise Shifts",
+     "depends_on": [
+      "task:ORA_HWM_MANAGE_WFM_RULE_SETS"
+     ]
+    },
+    {
+     "order": 5,
+     "code": "ORA_HTS_WORK_PATTERN_TEMPLATES",
+     "label": "Work Pattern Templates",
+     "depends_on": [
+      "task:ORA_HTS_MANAGE_SHIFTS"
+     ]
+    }
+   ],
+   "unsequenced_task_count": 1
+  },
+  {
+   "id": "hcm.workforce-time-management.time-and-labor",
+   "label": "Time and Labor Foundation Skill",
+   "area": "workforce-time-management",
+   "sequence_status": "complete",
+   "ordered_tasks": [
+    {
+     "order": 1,
+     "code": "ORA_HXT_MANAGE_TIMECARD_FIELDS",
+     "label": "Time Entry Layout Components",
+     "depends_on": []
+    },
+    {
+     "order": 2,
+     "code": "ORA_HXT_MANAGE_LAYOUT_SETS",
+     "label": "Time Layout Sets",
+     "depends_on": [
+      "task:ORA_HXT_MANAGE_TIMECARD_FIELDS"
+     ]
+    },
+    {
+     "order": 3,
+     "code": "ORA_HWM_MANAGE_TIME_CATEGORIES",
+     "label": "Time Categories",
+     "depends_on": [
+      "task:ORA_HXT_MANAGE_LAYOUT_SETS"
+     ]
+    },
+    {
+     "order": 4,
+     "code": "ORA_HWM_MANAGE_TIME_C0NSUMER_SETS",
+     "label": "Time Consumer Sets",
+     "depends_on": [
+      "task:ORA_HWM_MANAGE_TIME_CATEGORIES"
+     ]
+    },
+    {
+     "order": 5,
+     "code": "ORA_HWM_MANAGE_GROUPS",
+     "label": "HCM Groups",
+     "depends_on": [
+      "task:ORA_HWM_MANAGE_TIME_C0NSUMER_SETS"
+     ]
+    },
+    {
+     "order": 6,
+     "code": "ORA_HXT_TIME_PROFILES",
+     "label": "Time Profiles",
+     "depends_on": [
+      "task:ORA_HWM_MANAGE_GROUPS"
+     ]
+    }
+   ],
+   "unsequenced_task_count": 0
+  },
+  {
+   "id": "hcm.workforce-time-management.time-and-labor-additional",
+   "label": "Time and Labor Additional Setup Skill",
+   "area": "workforce-time-management",
+   "sequence_status": "complete",
+   "ordered_tasks": [
+    {
+     "order": 1,
+     "code": "ORA_HWM_MANAGE_WORK_DAY_DEFINITIONS",
+     "label": "WorkDay Definitions",
+     "depends_on": []
+    },
+    {
+     "order": 2,
+     "code": "ORA_HWM_MANAGE_CUSTOM_TIME_ATTRIBUTES",
+     "label": "Custom Time Attributes",
+     "depends_on": [
+      "task:ORA_HWM_MANAGE_WORK_DAY_DEFINITIONS"
+     ]
+    },
+    {
+     "order": 3,
+     "code": "ORA_HWM_MANAGE_ATTESTATION_SETS",
+     "label": "Time Attestation Sets",
+     "depends_on": [
+      "task:ORA_HWM_MANAGE_CUSTOM_TIME_ATTRIBUTES"
+     ]
+    },
+    {
+     "order": 4,
+     "code": "ORA_HWM_MANAGE_TIME_BALANCE_DIMENSIONS",
+     "label": "Time Balance Dimensions",
+     "depends_on": [
+      "task:ORA_HWM_MANAGE_ATTESTATION_SETS"
+     ]
+    },
+    {
+     "order": 5,
+     "code": "ORA_HWM_MANAGE_TIME_BALANCE_DEFINITIONS",
+     "label": "Time Balance Definitions",
+     "depends_on": [
+      "task:ORA_HWM_MANAGE_TIME_BALANCE_DIMENSIONS"
+     ]
+    },
+    {
+     "order": 6,
+     "code": "ORA_HWM_MANAGE_TIME_ALLOCATIONS",
+     "label": "Time Allocations",
+     "depends_on": [
+      "task:ORA_HWM_MANAGE_TIME_BALANCE_DEFINITIONS"
+     ]
+    }
+   ],
+   "unsequenced_task_count": 0
+  },
+  {
+   "id": "hcm.workforce-time-management.time-and-labor-rules-skill",
+   "label": "Time and Labor Rules Skill",
+   "area": "workforce-time-management",
+   "sequence_status": "complete",
+   "ordered_tasks": [
+    {
+     "order": 1,
+     "code": "ORA_HWM_MANAGE_RULE_TEMPLATES",
+     "label": "Time Rule Templates",
+     "depends_on": []
+    },
+    {
+     "order": 2,
+     "code": "ORA_HWM_MANAGE_RULES",
+     "label": "Time Rules",
+     "depends_on": [
+      "task:ORA_HWM_MANAGE_RULE_TEMPLATES"
+     ]
+    },
+    {
+     "order": 3,
+     "code": "ORA_HWM_MANAGE_RULE_SETS",
+     "label": "Time Rule Sets",
+     "depends_on": [
+      "task:ORA_HWM_MANAGE_RULES"
+     ]
+    }
+   ],
+   "unsequenced_task_count": 0
+  },
+  {
+   "id": "hcm.workforce-time-management.time-clock-device",
+   "label": "Time Clock Device Setup Skill",
+   "area": "workforce-time-management",
+   "sequence_status": "partial",
+   "ordered_tasks": [
+    {
+     "order": 1,
+     "code": "ORA_HWM_MANAGE_TIME_DEVICE_EVENT_MAPPING",
+     "label": "Time Device Event Mappings",
+     "depends_on": []
+    },
+    {
+     "order": 2,
+     "code": "ORA_HWM_MANAGE_TIME_DEVICE_EVENT_MAPPING_SETS",
+     "label": "Time Device Event Mapping Sets",
+     "depends_on": [
+      "task:ORA_HWM_MANAGE_TIME_DEVICE_EVENT_MAPPING"
+     ]
+    },
+    {
+     "order": 3,
+     "code": "ORA_HWM_MANAGE_TIME_DEVICE_EXPORT_DATA",
+     "label": "Time Device Export Data",
+     "depends_on": [
+      "task:ORA_HWM_MANAGE_TIME_DEVICE_EVENT_MAPPING_SETS"
+     ]
+    }
+   ],
+   "unsequenced_task_count": 1
+  },
+  {
+   "id": "hcm.workforce-time-management.wfm-processes-skill",
+   "label": "WFM Processes Skill",
+   "area": "workforce-time-management",
+   "sequence_status": "missing",
+   "ordered_tasks": [],
+   "unsequenced_task_count": 1
+  }
+ ],
+ "edges": [
+  {
+   "from": "hcm.benefits-configuration.benefits-billing",
+   "to": "hcm.benefits-configuration.benefits-program-and-plan-hierarchy",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.benefits-configuration.benefits-billing",
+   "to": "hcm.benefits-configuration.benefits-rates",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.benefits-configuration.benefits-eligibility",
+   "to": "hcm.compensation.salary-and-base-pay",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.benefits-configuration.benefits-eligibility",
+   "to": "hcm.global-human-resources.collective-agreements",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.benefits-configuration.benefits-eligibility",
+   "to": "hcm.global-human-resources.document-types",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.benefits-configuration.benefits-eligibility",
+   "to": "hcm.global-human-resources.employment-actions-framework",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.benefits-configuration.benefits-eligibility",
+   "to": "hcm.global-human-resources.enterprise",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.benefits-configuration.benefits-eligibility",
+   "to": "hcm.global-human-resources.grades",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.benefits-configuration.benefits-eligibility",
+   "to": "hcm.global-human-resources.hcm-responsibilities",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.benefits-configuration.benefits-eligibility",
+   "to": "hcm.global-human-resources.hcm-trees",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.benefits-configuration.benefits-eligibility",
+   "to": "hcm.global-human-resources.jobs",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.benefits-configuration.benefits-eligibility",
+   "to": "hcm.global-human-resources.legal-and-legislative-organizations",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.benefits-configuration.benefits-eligibility",
+   "to": "hcm.global-human-resources.locations",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.benefits-configuration.benefits-eligibility",
+   "to": "hcm.global-human-resources.person-record",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.benefits-configuration.benefits-eligibility",
+   "to": "hcm.global-human-resources.positions",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.benefits-configuration.benefits-eligibility",
+   "to": "hcm.global-human-resources.seniority-dates",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.benefits-configuration.benefits-eligibility",
+   "to": "hcm.global-human-resources.supplementary-organizations",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.benefits-configuration.benefits-eligibility",
+   "to": "hcm.hcm-security.hcm-data-role",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.benefits-configuration.benefits-eligibility",
+   "to": "hcm.hcm-security.hcm-security-profile",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.benefits-configuration.benefits-general-configuration",
+   "to": "hcm.global-human-resources.collective-agreements",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.benefits-configuration.benefits-general-configuration",
+   "to": "hcm.global-human-resources.departments",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.benefits-configuration.benefits-general-configuration",
+   "to": "hcm.global-human-resources.document-types",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.benefits-configuration.benefits-general-configuration",
+   "to": "hcm.global-human-resources.employment-actions-framework",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.benefits-configuration.benefits-general-configuration",
+   "to": "hcm.global-human-resources.enterprise",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.benefits-configuration.benefits-general-configuration",
+   "to": "hcm.global-human-resources.grades",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.benefits-configuration.benefits-general-configuration",
+   "to": "hcm.global-human-resources.hcm-responsibilities",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.benefits-configuration.benefits-general-configuration",
+   "to": "hcm.global-human-resources.hcm-trees",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.benefits-configuration.benefits-general-configuration",
+   "to": "hcm.global-human-resources.jobs",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.benefits-configuration.benefits-general-configuration",
+   "to": "hcm.global-human-resources.legal-and-legislative-organizations",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.benefits-configuration.benefits-general-configuration",
+   "to": "hcm.global-human-resources.locations",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.benefits-configuration.benefits-general-configuration",
+   "to": "hcm.global-human-resources.person-record",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.benefits-configuration.benefits-general-configuration",
+   "to": "hcm.global-human-resources.positions",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.benefits-configuration.benefits-general-configuration",
+   "to": "hcm.global-human-resources.seniority-dates",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.benefits-configuration.benefits-general-configuration",
+   "to": "hcm.global-human-resources.supplementary-organizations",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.benefits-configuration.benefits-general-configuration",
+   "to": "hcm.hcm-security.hcm-data-role",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.benefits-configuration.benefits-general-configuration",
+   "to": "hcm.hcm-security.hcm-security-profile",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.benefits-configuration.benefits-program-and-plan-hierarchy",
+   "to": "hcm.benefits-configuration.benefits-eligibility",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.benefits-configuration.benefits-program-and-plan-hierarchy",
+   "to": "hcm.benefits-configuration.benefits-general-configuration",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.benefits-configuration.benefits-program-and-plan-hierarchy",
+   "to": "hcm.global-human-resources.document-types",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.benefits-configuration.benefits-program-and-plan-hierarchy",
+   "to": "hcm.global-human-resources.employment-actions-framework",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.benefits-configuration.benefits-program-and-plan-hierarchy",
+   "to": "hcm.global-human-resources.enterprise",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.benefits-configuration.benefits-program-and-plan-hierarchy",
+   "to": "hcm.global-human-resources.legal-and-legislative-organizations",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.benefits-configuration.benefits-program-and-plan-hierarchy",
+   "to": "hcm.global-human-resources.person-record",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.benefits-configuration.benefits-program-and-plan-hierarchy",
+   "to": "hcm.global-payroll.elements-earnings-and-deductions-skill",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.benefits-configuration.benefits-program-and-plan-hierarchy",
+   "to": "hcm.global-payroll.payroll-balances",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.benefits-configuration.benefits-program-and-plan-hierarchy",
+   "to": "hcm.global-payroll.payroll-tools-skill",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.benefits-configuration.benefits-program-and-plan-hierarchy",
+   "to": "hcm.workforce-absence-management.absence",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.benefits-configuration.benefits-program-and-plan-hierarchy",
+   "to": "hcm.workforce-time-management.time-and-labor",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.benefits-configuration.benefits-rates",
+   "to": "hcm.benefits-configuration.benefits-program-and-plan-hierarchy",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.compensation.grade-step-progression",
+   "to": "hcm.benefits-configuration.benefits-eligibility",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.compensation.grade-step-progression",
+   "to": "hcm.compensation.compensation-data-and-batch-controls-skill",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.compensation.grade-step-progression",
+   "to": "hcm.compensation.salary-and-base-pay",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.compensation.grade-step-progression",
+   "to": "hcm.global-human-resources.employment-actions-framework",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.compensation.grade-step-progression",
+   "to": "hcm.global-human-resources.grades",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.compensation.individual-compensation-plans-and-history-skill",
+   "to": "hcm.global-human-resources.document-types",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.compensation.individual-compensation-plans-and-history-skill",
+   "to": "hcm.global-human-resources.employment-actions-framework",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.compensation.individual-compensation-plans-and-history-skill",
+   "to": "hcm.global-payroll.elements-earnings-and-deductions-skill",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.compensation.individual-compensation-plans-and-history-skill",
+   "to": "hcm.global-payroll.payroll-tools-skill",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.compensation.salary-and-base-pay",
+   "to": "hcm.global-human-resources.employment-actions-framework",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.compensation.salary-and-base-pay",
+   "to": "hcm.global-human-resources.grades",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.compensation.salary-and-base-pay",
+   "to": "hcm.global-payroll.elements-earnings-and-deductions-skill",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.compensation.salary-and-base-pay",
+   "to": "hcm.global-payroll.payroll-rates-and-values",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.compensation.total-rewards-statement-skill",
+   "to": "hcm.compensation.compensation-data-and-batch-controls-skill",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.compensation.total-rewards-statement-skill",
+   "to": "hcm.compensation.individual-compensation-plans-and-history-skill",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.compensation.total-rewards-statement-skill",
+   "to": "hcm.compensation.salary-and-base-pay",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.compensation.total-rewards-statement-skill",
+   "to": "hcm.global-payroll.elements-earnings-and-deductions-skill",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.compensation.total-rewards-statement-skill",
+   "to": "hcm.global-payroll.payroll-balances",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.compensation.total-rewards-statement-skill",
+   "to": "hcm.global-payroll.payroll-tools-skill",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.global-human-resources.collective-agreements",
+   "to": "hcm.global-human-resources.legal-and-legislative-organizations",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.global-human-resources.collective-agreements",
+   "to": "hcm.global-human-resources.supplementary-organizations",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.global-human-resources.departments",
+   "to": "hcm.global-human-resources.employment-actions-framework",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.global-human-resources.departments",
+   "to": "hcm.global-human-resources.legal-and-legislative-organizations",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.global-human-resources.departments",
+   "to": "hcm.global-human-resources.locations",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.global-human-resources.document-types",
+   "to": "hcm.global-human-resources.departments",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.global-human-resources.document-types",
+   "to": "hcm.global-human-resources.enterprise",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.global-human-resources.document-types",
+   "to": "hcm.global-human-resources.legal-and-legislative-organizations",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.global-human-resources.document-types",
+   "to": "hcm.global-human-resources.locations",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.global-human-resources.employment-actions-framework",
+   "to": "hcm.hcm-tool.approval-rules-skill",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.global-human-resources.enterprise",
+   "to": "hcm.global-human-resources.employment-actions-framework",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.global-human-resources.grades",
+   "to": "hcm.global-human-resources.employment-actions-framework",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.global-human-resources.grades",
+   "to": "hcm.global-human-resources.legal-and-legislative-organizations",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.global-human-resources.hcm-responsibilities",
+   "to": "hcm.benefits-configuration.benefits-general-configuration",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.global-human-resources.hcm-responsibilities",
+   "to": "hcm.global-human-resources.departments",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.global-human-resources.hcm-responsibilities",
+   "to": "hcm.global-human-resources.grades",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.global-human-resources.hcm-responsibilities",
+   "to": "hcm.global-human-resources.hcm-trees",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.global-human-resources.hcm-responsibilities",
+   "to": "hcm.global-human-resources.jobs",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.global-human-resources.hcm-responsibilities",
+   "to": "hcm.global-human-resources.locations",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.global-human-resources.hcm-responsibilities",
+   "to": "hcm.global-human-resources.positions",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.global-human-resources.hcm-responsibilities",
+   "to": "hcm.global-human-resources.supplementary-organizations",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.global-human-resources.hcm-responsibilities",
+   "to": "hcm.global-payroll.payroll-definition-and-calendar",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.global-human-resources.hcm-trees",
+   "to": "hcm.global-human-resources.departments",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.global-human-resources.hcm-trees",
+   "to": "hcm.global-human-resources.legal-and-legislative-organizations",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.global-human-resources.hcm-trees",
+   "to": "hcm.global-human-resources.positions",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.global-human-resources.hcm-trees",
+   "to": "hcm.global-human-resources.supplementary-organizations",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.global-human-resources.jobs",
+   "to": "hcm.global-human-resources.employment-actions-framework",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.global-human-resources.jobs",
+   "to": "hcm.global-human-resources.grades",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.global-human-resources.jobs",
+   "to": "hcm.global-human-resources.legal-and-legislative-organizations",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.global-human-resources.legal-and-legislative-organizations",
+   "to": "hcm.global-human-resources.employment-actions-framework",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.global-human-resources.legal-and-legislative-organizations",
+   "to": "hcm.global-human-resources.locations",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.global-human-resources.locations",
+   "to": "hcm.global-human-resources.employment-actions-framework",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.global-human-resources.locations",
+   "to": "hcm.global-human-resources.legal-and-legislative-organizations",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.global-human-resources.positions",
+   "to": "hcm.global-human-resources.collective-agreements",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.global-human-resources.positions",
+   "to": "hcm.global-human-resources.departments",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.global-human-resources.positions",
+   "to": "hcm.global-human-resources.employment-actions-framework",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.global-human-resources.positions",
+   "to": "hcm.global-human-resources.enterprise",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.global-human-resources.positions",
+   "to": "hcm.global-human-resources.grades",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.global-human-resources.positions",
+   "to": "hcm.global-human-resources.jobs",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.global-human-resources.positions",
+   "to": "hcm.global-human-resources.legal-and-legislative-organizations",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.global-human-resources.positions",
+   "to": "hcm.global-human-resources.locations",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.global-human-resources.positions",
+   "to": "hcm.global-human-resources.supplementary-organizations",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.global-human-resources.seniority-dates",
+   "to": "hcm.global-human-resources.collective-agreements",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.global-human-resources.seniority-dates",
+   "to": "hcm.global-human-resources.departments",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.global-human-resources.seniority-dates",
+   "to": "hcm.global-human-resources.employment-actions-framework",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.global-human-resources.seniority-dates",
+   "to": "hcm.global-human-resources.grades",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.global-human-resources.seniority-dates",
+   "to": "hcm.global-human-resources.jobs",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.global-human-resources.seniority-dates",
+   "to": "hcm.global-human-resources.legal-and-legislative-organizations",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.global-human-resources.seniority-dates",
+   "to": "hcm.global-human-resources.locations",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.global-human-resources.seniority-dates",
+   "to": "hcm.global-human-resources.positions",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.global-human-resources.seniority-dates",
+   "to": "hcm.global-human-resources.supplementary-organizations",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.global-human-resources.seniority-dates",
+   "to": "hcm.global-payroll.payroll-tools-skill",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.global-human-resources.supplementary-organizations",
+   "to": "hcm.global-human-resources.employment-actions-framework",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.global-human-resources.supplementary-organizations",
+   "to": "hcm.global-human-resources.locations",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.global-payroll.calculation-cards-and-calculation-values-skill",
+   "to": "hcm.global-human-resources.enterprise",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.global-payroll.calculation-cards-and-calculation-values-skill",
+   "to": "hcm.global-human-resources.legal-and-legislative-organizations",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.global-payroll.calculation-cards-and-calculation-values-skill",
+   "to": "hcm.hcm-security.hcm-data-role",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.global-payroll.calculation-cards-and-calculation-values-skill",
+   "to": "hcm.hcm-security.hcm-security-profile",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.global-payroll.elements-earnings-and-deductions-skill",
+   "to": "hcm.global-human-resources.enterprise",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.global-payroll.elements-earnings-and-deductions-skill",
+   "to": "hcm.global-human-resources.legal-and-legislative-organizations",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.global-payroll.hcm-extract-skill",
+   "to": "hcm.global-payroll.legislation-and-country-extension-skill",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.global-payroll.hcm-extract-skill",
+   "to": "hcm.global-payroll.payroll-process-rule-and-flow",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.global-payroll.hcm-extract-skill",
+   "to": "hcm.global-payroll.payroll-tools-skill",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.global-payroll.payroll-balances",
+   "to": "hcm.global-human-resources.enterprise",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.global-payroll.payroll-balances",
+   "to": "hcm.global-human-resources.legal-and-legislative-organizations",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.global-payroll.payroll-cost-accounting",
+   "to": "hcm.global-human-resources.enterprise",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.global-payroll.payroll-cost-accounting",
+   "to": "hcm.global-human-resources.legal-and-legislative-organizations",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.global-payroll.payroll-definition-and-calendar",
+   "to": "hcm.global-human-resources.enterprise",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.global-payroll.payroll-definition-and-calendar",
+   "to": "hcm.global-human-resources.legal-and-legislative-organizations",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.global-payroll.payroll-events-and-retroactivity",
+   "to": "hcm.global-human-resources.enterprise",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.global-payroll.payroll-events-and-retroactivity",
+   "to": "hcm.global-human-resources.legal-and-legislative-organizations",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.global-payroll.payroll-organization-cards-skill",
+   "to": "hcm.global-human-resources.enterprise",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.global-payroll.payroll-organization-cards-skill",
+   "to": "hcm.global-human-resources.legal-and-legislative-organizations",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.global-payroll.payroll-payments-and-payslip",
+   "to": "hcm.global-human-resources.enterprise",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.global-payroll.payroll-payments-and-payslip",
+   "to": "hcm.global-human-resources.legal-and-legislative-organizations",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.global-payroll.payroll-process-rule-and-flow",
+   "to": "hcm.global-human-resources.enterprise",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.global-payroll.payroll-process-rule-and-flow",
+   "to": "hcm.global-human-resources.legal-and-legislative-organizations",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.global-payroll.payroll-rates-and-values",
+   "to": "hcm.global-human-resources.enterprise",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.global-payroll.payroll-rates-and-values",
+   "to": "hcm.global-human-resources.legal-and-legislative-organizations",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.goal-management.development-library-goals",
+   "to": "hcm.benefits-configuration.benefits-eligibility",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.goal-management.development-library-goals",
+   "to": "hcm.global-human-resources.departments",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.goal-management.development-library-goals",
+   "to": "hcm.global-human-resources.jobs",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.goal-management.development-library-goals",
+   "to": "hcm.global-human-resources.locations",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.goal-management.development-library-goals",
+   "to": "hcm.global-human-resources.positions",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.goal-management.development-library-goals",
+   "to": "hcm.hcm-security.hcm-data-role",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.goal-management.development-library-goals",
+   "to": "hcm.hcm-security.hcm-security-profile",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.goal-management.development-library-goals",
+   "to": "hcm.hcm-tool.alert",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.goal-management.development-library-goals",
+   "to": "hcm.hcm-tool.approval-rules-skill",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.goal-management.development-library-goals",
+   "to": "hcm.hcm-tool.person-notes-visibility-skill",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.goal-management.development-library-goals",
+   "to": "hcm.hcm-tool.profile-management-content-library-configuration-skill",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.goal-management.development-library-goals",
+   "to": "hcm.hcm-tool.profile-management-data-load-migration-and-maintenance-skill",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.goal-management.goal-plan",
+   "to": "hcm.benefits-configuration.benefits-eligibility",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.goal-management.goal-plan",
+   "to": "hcm.hcm-security.hcm-data-role",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.goal-management.goal-plan",
+   "to": "hcm.hcm-security.hcm-security-profile",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.goal-management.goal-plan",
+   "to": "hcm.hcm-tool.alert",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.goal-management.goal-plan",
+   "to": "hcm.hcm-tool.approval-rules-skill",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.goal-management.goal-plan",
+   "to": "hcm.hcm-tool.person-notes-visibility-skill",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.goal-management.goal-plan",
+   "to": "hcm.hcm-tool.profile-management-content-library-configuration-skill",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.goal-management.goal-plan",
+   "to": "hcm.hcm-tool.profile-management-data-load-migration-and-maintenance-skill",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.goal-management.goal-plan",
+   "to": "hcm.hcm-tool.questionnaire",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.goal-management.goal-plan",
+   "to": "hcm.performance-management.performance-document-type",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.goal-management.goal-plan",
+   "to": "hcm.performance-management.request-feedback-template-skill",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.goal-management.performance-library-goals",
+   "to": "hcm.benefits-configuration.benefits-eligibility",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.goal-management.performance-library-goals",
+   "to": "hcm.global-human-resources.departments",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.goal-management.performance-library-goals",
+   "to": "hcm.global-human-resources.jobs",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.goal-management.performance-library-goals",
+   "to": "hcm.global-human-resources.locations",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.goal-management.performance-library-goals",
+   "to": "hcm.global-human-resources.positions",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.goal-management.performance-library-goals",
+   "to": "hcm.hcm-security.hcm-data-role",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.goal-management.performance-library-goals",
+   "to": "hcm.hcm-security.hcm-security-profile",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.goal-management.performance-library-goals",
+   "to": "hcm.hcm-tool.profile-management-content-library-configuration-skill",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.goal-management.performance-library-goals",
+   "to": "hcm.hcm-tool.profile-management-data-load-migration-and-maintenance-skill",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.goal-management.review-period",
+   "to": "hcm.hcm-security.hcm-data-role",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.goal-management.review-period",
+   "to": "hcm.hcm-security.hcm-security-profile",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.hcm-communicate.employee-communications",
+   "to": "hcm.benefits-configuration.benefits-eligibility",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.hcm-security.hcm-data-role",
+   "to": "hcm.hcm-security.hcm-security-profile",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.hcm-security.hcm-security-profile",
+   "to": "hcm.global-human-resources.document-types",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.hcm-security.hcm-security-profile",
+   "to": "hcm.global-payroll.elements-earnings-and-deductions-skill",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.hcm-security.hcm-security-profile",
+   "to": "hcm.global-payroll.payroll-definition-and-calendar",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.hcm-security.hcm-security-profile",
+   "to": "hcm.recruiting.recruiting-foundation",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.learning-management.learning-assignment",
+   "to": "hcm.hcm-security.hcm-data-role",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.learning-management.learning-assignment",
+   "to": "hcm.hcm-security.hcm-security-profile",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.learning-management.learning-assignment",
+   "to": "hcm.hcm-tool.hcm-filtered-lists",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.learning-management.learning-audience",
+   "to": "hcm.hcm-tool.hcm-filtered-lists",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.learning-management.learning-catalog",
+   "to": "hcm.hcm-security.hcm-data-role",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.learning-management.learning-catalog",
+   "to": "hcm.hcm-security.hcm-security-profile",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.learning-management.learning-catalog",
+   "to": "hcm.hcm-tool.hcm-filtered-lists",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.learning-management.learning-catalog",
+   "to": "hcm.hcm-tool.questionnaire",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.learning-management.learning-configurations",
+   "to": "hcm.hcm-tool.alert",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.learning-management.learning-configurations",
+   "to": "hcm.hcm-tool.approval-rules-skill",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.learning-management.learning-configurations",
+   "to": "hcm.hcm-tool.approval-task-skill",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.learning-management.learning-resources",
+   "to": "hcm.global-human-resources.locations",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.learning-management.learning-resources",
+   "to": "hcm.hcm-security.hcm-data-role",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.learning-management.learning-resources",
+   "to": "hcm.hcm-security.hcm-security-profile",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.learning-management.recommendations",
+   "to": "hcm.hcm-security.hcm-data-role",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.learning-management.recommendations",
+   "to": "hcm.hcm-security.hcm-security-profile",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.learning-management.recommendations",
+   "to": "hcm.hcm-tool.hcm-filtered-lists",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.performance-management.check-in-template",
+   "to": "hcm.benefits-configuration.benefits-eligibility",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.performance-management.check-in-template",
+   "to": "hcm.goal-management.performance-library-goals",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.performance-management.check-in-template",
+   "to": "hcm.goal-management.review-period",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.performance-management.check-in-template",
+   "to": "hcm.hcm-tool.alert",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.performance-management.check-in-template",
+   "to": "hcm.hcm-tool.profile-management-content-library-configuration-skill",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.performance-management.check-in-template",
+   "to": "hcm.hcm-tool.profile-rating-model-configuration-skill",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.performance-management.check-in-template",
+   "to": "hcm.hcm-tool.profile-types-and-content-section-configuration-skill",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.performance-management.performance-template",
+   "to": "hcm.benefits-configuration.benefits-eligibility",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.performance-management.performance-template",
+   "to": "hcm.global-payroll.payroll-tools-skill",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.performance-management.performance-template",
+   "to": "hcm.goal-management.performance-library-goals",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.performance-management.performance-template",
+   "to": "hcm.goal-management.review-period",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.performance-management.performance-template",
+   "to": "hcm.hcm-tool.alert",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.performance-management.performance-template",
+   "to": "hcm.hcm-tool.approval-rules-skill",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.performance-management.performance-template",
+   "to": "hcm.hcm-tool.approval-task-skill",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.performance-management.performance-template",
+   "to": "hcm.hcm-tool.profile-management-content-library-configuration-skill",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.performance-management.performance-template",
+   "to": "hcm.hcm-tool.profile-management-data-load-migration-and-maintenance-skill",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.performance-management.performance-template",
+   "to": "hcm.hcm-tool.profile-rating-model-configuration-skill",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.performance-management.performance-template",
+   "to": "hcm.hcm-tool.profile-types-and-content-section-configuration-skill",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.performance-management.performance-template",
+   "to": "hcm.hcm-tool.questionnaire",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.performance-management.performance-template",
+   "to": "hcm.hcm-tool.talent-profile-notifications-and-alerts-configuration-skill",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.performance-management.performance-template",
+   "to": "hcm.performance-management.performance-document-type",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.performance-management.performance-template",
+   "to": "hcm.performance-management.performance-process-flow",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.performance-management.performance-template",
+   "to": "hcm.performance-management.performance-role",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.performance-management.performance-template",
+   "to": "hcm.performance-management.performance-template-section",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.performance-management.performance-template-section",
+   "to": "hcm.goal-management.performance-library-goals",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.performance-management.performance-template-section",
+   "to": "hcm.hcm-tool.profile-management-content-library-configuration-skill",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.performance-management.performance-template-section",
+   "to": "hcm.hcm-tool.profile-management-data-load-migration-and-maintenance-skill",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.performance-management.performance-template-section",
+   "to": "hcm.hcm-tool.profile-rating-model-configuration-skill",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.performance-management.performance-template-section",
+   "to": "hcm.hcm-tool.profile-types-and-content-section-configuration-skill",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.performance-management.requested-feedback-template-skill",
+   "to": "hcm.hcm-tool.alert",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.performance-management.requested-feedback-template-skill",
+   "to": "hcm.hcm-tool.questionnaire",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.recruiting.candidate-experience",
+   "to": "hcm.global-human-resources.jobs",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.recruiting.candidate-experience",
+   "to": "hcm.global-human-resources.locations",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.recruiting.candidate-experience",
+   "to": "hcm.hcm-security.hcm-security-profile",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.recruiting.candidate-experience",
+   "to": "hcm.hcm-tool.questionnaire",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.recruiting.candidate-experience",
+   "to": "hcm.recruiting.recruiting-foundation",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.recruiting.recruiting-configuration",
+   "to": "hcm.benefits-configuration.benefits-eligibility",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.recruiting.recruiting-configuration",
+   "to": "hcm.recruiting.recruiting-foundation",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.recruiting.recruiting-content",
+   "to": "hcm.global-human-resources.hcm-trees",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.recruiting.recruiting-content",
+   "to": "hcm.global-human-resources.jobs",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.recruiting.recruiting-content",
+   "to": "hcm.global-payroll.payroll-tools-skill",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.recruiting.recruiting-content",
+   "to": "hcm.hcm-tool.questionnaire",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.recruiting.recruiting-content",
+   "to": "hcm.recruiting.recruiting-configuration",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.recruiting.recruiting-content",
+   "to": "hcm.recruiting.recruiting-foundation",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.recruiting.recruiting-foundation",
+   "to": "hcm.hcm-security.hcm-security-profile",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.workforce-absence-management.absence",
+   "to": "hcm.benefits-configuration.benefits-eligibility",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.workforce-absence-management.absence",
+   "to": "hcm.global-human-resources.enterprise",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.workforce-absence-management.absence",
+   "to": "hcm.global-human-resources.legal-and-legislative-organizations",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.workforce-absence-management.absence",
+   "to": "hcm.global-payroll.elements-earnings-and-deductions-skill",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.workforce-absence-management.absence",
+   "to": "hcm.global-payroll.payroll-rates-and-values",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.workforce-absence-management.absence",
+   "to": "hcm.global-payroll.payroll-tools-skill",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.workforce-absence-management.absence",
+   "to": "hcm.workforce-scheduling-management.wfm-common",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.workforce-scheduling-management.scheduling",
+   "to": "hcm.global-human-resources.person-record",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.workforce-scheduling-management.scheduling",
+   "to": "hcm.hcm-tool.approval-rules-skill",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.workforce-scheduling-management.scheduling",
+   "to": "hcm.hcm-tool.approval-task-skill",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.workforce-scheduling-management.scheduling",
+   "to": "hcm.workforce-scheduling-management.wfm-common",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.workforce-scheduling-management.wfm-common",
+   "to": "hcm.global-human-resources.employment-actions-framework",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.workforce-scheduling-management.wfm-common",
+   "to": "hcm.global-human-resources.enterprise",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.workforce-scheduling-management.wfm-common",
+   "to": "hcm.global-human-resources.legal-and-legislative-organizations",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.workforce-scheduling-management.wfm-common",
+   "to": "hcm.global-human-resources.person-record",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.workforce-scheduling-management.wfm-common",
+   "to": "hcm.hcm-security.hcm-data-role",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.workforce-scheduling-management.wfm-common",
+   "to": "hcm.hcm-security.hcm-security-profile",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.workforce-time-management.time-and-labor",
+   "to": "hcm.global-human-resources.employment-actions-framework",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.workforce-time-management.time-and-labor",
+   "to": "hcm.global-human-resources.enterprise",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.workforce-time-management.time-and-labor",
+   "to": "hcm.global-human-resources.legal-and-legislative-organizations",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.workforce-time-management.time-and-labor",
+   "to": "hcm.global-human-resources.person-record",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.workforce-time-management.time-and-labor",
+   "to": "hcm.global-payroll.elements-earnings-and-deductions-skill",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.workforce-time-management.time-and-labor",
+   "to": "hcm.hcm-tool.approval-rules-skill",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.workforce-time-management.time-and-labor",
+   "to": "hcm.workforce-scheduling-management.wfm-common",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.workforce-time-management.time-and-labor",
+   "to": "hcm.workforce-time-management.wfm-processes-skill",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.workforce-time-management.time-and-labor-additional",
+   "to": "hcm.hcm-tool.questionnaire",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.workforce-time-management.time-and-labor-additional",
+   "to": "hcm.workforce-scheduling-management.wfm-common",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.workforce-time-management.time-and-labor-additional",
+   "to": "hcm.workforce-time-management.time-and-labor",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.workforce-time-management.time-and-labor-rules-skill",
+   "to": "hcm.global-payroll.payroll-tools-skill",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.workforce-time-management.time-and-labor-rules-skill",
+   "to": "hcm.workforce-scheduling-management.wfm-common",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.workforce-time-management.time-and-labor-rules-skill",
+   "to": "hcm.workforce-time-management.time-and-labor",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  },
+  {
+   "from": "hcm.workforce-time-management.time-clock-device",
+   "to": "hcm.workforce-time-management.wfm-processes-skill",
+   "relationship": "depends-on",
+   "evidence_class": "vendor_published_dependency"
+  }
+ ]
+}

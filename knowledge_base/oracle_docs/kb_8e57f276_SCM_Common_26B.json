@@ -1,0 +1,37 @@
+{
+  "kb_id": "8e57f276-9455-47b3-a3cd-efb3b24ca545",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:57:03.232286+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:57:03.232286+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "SCM Common",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "fammi",
+    "guide_title": "Getting Started with Manufacturing and Supply Chain Implementation",
+    "chapter_title": "How to Use This Guide",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fammi/how-to-use-this-guide.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "assumptions",
+    "chapter",
+    "fammi",
+    "optional implementation",
+    "oracle_docs",
+    "prerequisites",
+    "scm",
+    "scm common"
+  ],
+  "content": "Oracle SCM \u2014 SCM Common: Getting Started with Manufacturing and Supply Chain Implementation. Chapter: How to Use This Guide. Sections: Prerequisites, Assumptions, Optional Implementation. This section explains the prerequisites and\nother details in this guide. Prerequisites Before performing the setups described in\nthis guide, you must set up the common enterprise structure objects.\nIf you have already implemented Oracle Financials Cloud on your instance,\nthen your enterprise structure setup is complete. For more information, see the Implementing Common\nFeatures for Oracle SCM Cloud guide and the Oracle Financials Cloud\nImplementing Common Features guide. Assumptions The tasks described in this guide assume\nyou have a valid user name and password to sign in to the application\nand access the work areas. Optional Implementation Implementing Oracle Product Hub is optional for the purpose of the conference room pilot exercise described in this guide. If you are also implementing Product Hub, you may have to implement item class security. For more information, see the Implementing Product Management guide.",
+  "chapter_title": "How to Use This Guide",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fammi/how-to-use-this-guide.html",
+  "guide_title": "Getting Started with Manufacturing and Supply Chain Implementation",
+  "product": "SCM Common",
+  "pillar": "SCM"
+}

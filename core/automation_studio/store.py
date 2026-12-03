@@ -22,6 +22,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import secrets as _secrets
 import sqlite3
 import time
@@ -70,6 +71,61 @@ CREATE TABLE IF NOT EXISTS studio_secrets (
     updated_at REAL NOT NULL,
     UNIQUE(project_id, name)
 );
+
+-- API connections of an environment: where an "api_request" step may call.
+-- The credential is a REFERENCE to a studio_secrets name, never a value.
+CREATE TABLE IF NOT EXISTS studio_connections (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    project_id INTEGER NOT NULL,
+    environment_id INTEGER NOT NULL,
+    name TEXT NOT NULL,
+    kind TEXT NOT NULL DEFAULT 'rest',
+    base_url TEXT NOT NULL,
+    auth_type TEXT NOT NULL DEFAULT 'none',
+    username TEXT NOT NULL DEFAULT '',
+    secret_name TEXT NOT NULL DEFAULT '',
+    token_url TEXT NOT NULL DEFAULT '',
+    scopes_json TEXT NOT NULL DEFAULT '[]',
+    api_key_header TEXT NOT NULL DEFAULT '',
+    headers_json TEXT NOT NULL DEFAULT '{}',
+    description TEXT NOT NULL DEFAULT '',
+    created_by INTEGER NOT NULL,
+    created_at REAL NOT NULL,
+    updated_at REAL NOT NULL,
+    UNIQUE(project_id, environment_id, name)
+);
+CREATE INDEX IF NOT EXISTS idx_sconn_env ON studio_connections(project_id, environment_id);
+
+-- Which documented integrations (core.integration_readiness subjects) a test verifies.
+CREATE TABLE IF NOT EXISTS studio_integration_links (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    project_id INTEGER NOT NULL,
+    test_id INTEGER NOT NULL,
+    subject TEXT NOT NULL,
+    created_by INTEGER NOT NULL,
+    created_at REAL NOT NULL,
+    UNIQUE(project_id, test_id, subject)
+);
+CREATE INDEX IF NOT EXISTS idx_sil_project ON studio_integration_links(project_id, subject);
+
+-- Live pick: after a run failed on an ambiguous element the runner keeps its browser open for a short, bounded
+-- window. A 'session' row says the window is open; 'snapshot' / 'click' / 'close' rows are requests from the
+-- person fixing the step, answered by the runner (result_json). Nothing here outlives the window.
+CREATE TABLE IF NOT EXISTS studio_live_picks (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    run_id INTEGER NOT NULL,
+    project_id INTEGER NOT NULL,
+    kind TEXT NOT NULL,
+    x REAL,
+    y REAL,
+    status TEXT NOT NULL DEFAULT 'PENDING',
+    result_json TEXT NOT NULL DEFAULT '{}',
+    requested_by INTEGER,
+    created_at REAL NOT NULL,
+    expires_at REAL,
+    done_at REAL
+);
+CREATE INDEX IF NOT EXISTS idx_slp_run ON studio_live_picks(run_id, id);
 
 CREATE TABLE IF NOT EXISTS studio_tests (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -354,6 +410,103 @@ CREATE TABLE IF NOT EXISTS studio_healing (
     decided_at REAL,
     created_at REAL NOT NULL
 );
+
+-- Phase 3 test intelligence (2026-11-10). One row per discovery run: what was
+-- found across the selected documents (modules, roles, integrations, reports,
+-- extensions, dependencies, unclear or missing information), each item citing
+-- its source line.
+CREATE TABLE IF NOT EXISTS studio_discoveries (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    project_id INTEGER NOT NULL,
+    source_ids_json TEXT NOT NULL DEFAULT '[]',
+    mode TEXT NOT NULL DEFAULT 'rules',
+    summary_json TEXT NOT NULL DEFAULT '{}',
+    stats_json TEXT NOT NULL DEFAULT '{}',
+    created_by INTEGER NOT NULL,
+    created_at REAL NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_sdisc_project ON studio_discoveries(project_id, id);
+
+-- Requirements and business rules found in a document. The original quote is
+-- kept even after a person edits the wording.
+CREATE TABLE IF NOT EXISTS studio_requirements (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    project_id INTEGER NOT NULL,
+    req_key TEXT NOT NULL,
+    source_id INTEGER,
+    process_id INTEGER,
+    discovery_id INTEGER,
+    kind TEXT NOT NULL DEFAULT 'requirement',
+    text TEXT NOT NULL,
+    module TEXT NOT NULL DEFAULT '',
+    functional_area TEXT NOT NULL DEFAULT '',
+    conditions_json TEXT NOT NULL DEFAULT '[]',
+    source_ref_json TEXT NOT NULL DEFAULT '{}',
+    meta_json TEXT NOT NULL DEFAULT '{}',
+    fingerprint TEXT NOT NULL,
+    generated_by TEXT NOT NULL DEFAULT 'rules',
+    review_status TEXT NOT NULL DEFAULT 'NEEDS_REVIEW',
+    reviewed_by INTEGER,
+    created_by INTEGER NOT NULL,
+    created_at REAL NOT NULL,
+    updated_at REAL NOT NULL,
+    UNIQUE(project_id, fingerprint),
+    UNIQUE(project_id, req_key)
+);
+CREATE INDEX IF NOT EXISTS idx_sreq_project ON studio_requirements(project_id, process_id);
+
+-- Generated test cases awaiting review. Saving an approved one creates a DRAFT
+-- test in the repository (test_id); the design row is kept as the record of
+-- what was generated and from which source lines.
+CREATE TABLE IF NOT EXISTS studio_test_designs (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    project_id INTEGER NOT NULL,
+    design_key TEXT NOT NULL,
+    process_id INTEGER,
+    name TEXT NOT NULL,
+    module TEXT NOT NULL DEFAULT '',
+    test_type TEXT NOT NULL,
+    priority TEXT NOT NULL DEFAULT 'MEDIUM',
+    requirement_ids_json TEXT NOT NULL DEFAULT '[]',
+    preconditions_json TEXT NOT NULL DEFAULT '[]',
+    test_data_json TEXT NOT NULL DEFAULT '[]',
+    steps_json TEXT NOT NULL DEFAULT '[]',
+    dependencies_json TEXT NOT NULL DEFAULT '[]',
+    source_refs_json TEXT NOT NULL DEFAULT '[]',
+    assumptions_json TEXT NOT NULL DEFAULT '[]',
+    missing_info_json TEXT NOT NULL DEFAULT '[]',
+    overlaps_json TEXT NOT NULL DEFAULT '[]',
+    tags_json TEXT NOT NULL DEFAULT '[]',
+    duplicate_of INTEGER,
+    fingerprint TEXT NOT NULL,
+    generated_by TEXT NOT NULL DEFAULT 'rules',
+    status TEXT NOT NULL DEFAULT 'PROPOSED',
+    edited INTEGER NOT NULL DEFAULT 0,
+    test_id INTEGER,
+    reviewed_by INTEGER,
+    created_by INTEGER NOT NULL,
+    created_at REAL NOT NULL,
+    updated_at REAL NOT NULL,
+    UNIQUE(project_id, fingerprint),
+    UNIQUE(project_id, design_key)
+);
+CREATE INDEX IF NOT EXISTS idx_std_project ON studio_test_designs(project_id, process_id);
+
+-- Requirement <-> test traceability. Links are by test id, so they survive new
+-- versions of the test; removing a link keeps the row (removed_at) for history.
+CREATE TABLE IF NOT EXISTS studio_trace_links (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    project_id INTEGER NOT NULL,
+    requirement_id INTEGER NOT NULL,
+    test_id INTEGER NOT NULL,
+    origin TEXT NOT NULL DEFAULT 'manual',
+    test_version INTEGER,
+    created_by INTEGER NOT NULL,
+    created_at REAL NOT NULL,
+    removed_by INTEGER,
+    removed_at REAL
+);
+CREATE INDEX IF NOT EXISTS idx_stl_project ON studio_trace_links(project_id, requirement_id);
 """
 
 _TRIGGERS = [
@@ -383,9 +536,36 @@ def init_schema_sync() -> None:
 
 
 _ADDED_COLUMNS = [
+    # VAPT-023: last editor of a process / requirement (may not approve it)
+    ("studio_processes", "updated_by", "INTEGER"),
+    ("studio_requirements", "updated_by", "INTEGER"),
     # recorder side-panel edits (reorder/remove/override), applied after normalisation
     ("studio_recorder_sessions", "edits_json", "TEXT NOT NULL DEFAULT '{}'"),
     ("studio_recorder_sessions", "paused", "INTEGER NOT NULL DEFAULT 0"),
+    # environment switched off by an admin: kept, listed, editable, but no new
+    # recording or run may use it (``active`` stays the removed/not-removed flag)
+    ("studio_environments", "enabled", "INTEGER NOT NULL DEFAULT 1"),
+    # a deleted test: hidden everywhere, its versions and events kept (both are
+    # append-only by trigger), its key never reused (keys count every row)
+    ("studio_tests", "deleted_at", "REAL"),
+    # Phase 3: a process's Oracle/business module, the discovery run that found
+    # it, and its editable business process flow (separate from any test)
+    ("studio_processes", "module", "TEXT NOT NULL DEFAULT ''"),
+    ("studio_processes", "functional_area", "TEXT NOT NULL DEFAULT ''"),
+    ("studio_processes", "discovery_id", "INTEGER"),
+    ("studio_processes", "flow_json", "TEXT NOT NULL DEFAULT '{}'"),
+    ("studio_processes", "meta_json", "TEXT NOT NULL DEFAULT '{}'"),
+    # VAPT-032: runner tokens expire. NULL on a row created before the column
+    # existed means "not stamped yet": worker_token_lookup() stamps it with a
+    # full TTL the first time the token is seen, so no existing runner is locked out.
+    ("studio_workers", "token_issued_at", "REAL"),
+    ("studio_workers", "token_expires_at", "REAL"),
+    # OPS-015: running total of schedule firings missed while no worker was
+    # running to claim them (service.record_missed_schedules, called at worker
+    # start) — visible, never silently dropped.
+    ("studio_schedules", "missed_run_count", "INTEGER NOT NULL DEFAULT 0"),
+    # unified model: window alias or a redacted API request/response of one step
+    ("studio_run_steps", "detail_json", "TEXT"),
 ]
 
 
@@ -405,10 +585,13 @@ _JSON_COLS = {"allowed_hosts_json", "login_profile_json", "last_check_json", "oi
               "columns_json", "rows_json", "members_json", "browsers_json", "summary_json", "rca_json",
               "depends_on_run_ids_json", "candidates_report_json", "capabilities_json", "steps_json",
               "scenarios_json", "actors_json", "source_ids_json", "current_json", "proposed_json", "evidence_json",
-              "edits_json"}
+              "edits_json", "stats_json", "flow_json", "meta_json", "conditions_json", "source_ref_json",
+              "requirement_ids_json", "preconditions_json", "test_data_json", "dependencies_json", "assumptions_json",
+              "missing_info_json", "overlaps_json", "scopes_json", "headers_json", "result_json"}
 _HIDDEN_COLS = {"credential_secret_enc", "value_enc", "token_hash"}
 _BOOL_COLS = {"is_fixture", "active", "is_system", "needs_review", "sensitive", "enabled", "revoked",
-              "cancel_requested", "is_assertion", "mutating", "is_fixture_environment", "stop_on_failure", "paused"}
+              "cancel_requested", "is_assertion", "mutating", "is_fixture_environment", "stop_on_failure", "paused",
+              "edited"}
 
 
 def _row(r) -> Optional[dict]:
@@ -434,7 +617,12 @@ def _j(v: Any) -> str:
     return json.dumps(v if v is not None else None, ensure_ascii=False)
 
 
+
+from core.sql_identifiers import check_idents as _check_idents
+
+
 def _insert(table: str, values: Dict[str, Any]) -> int:
+    _check_idents(table, values)
     cols = ", ".join(values)
     with _conn() as c:
         cur = c.execute(f"INSERT INTO {table} ({cols}) VALUES ({', '.join('?' * len(values))})", list(values.values()))
@@ -454,6 +642,7 @@ def _one(sql: str, params: Iterable = ()) -> Optional[dict]:
 def _update(table: str, where: str, params: Iterable, values: Dict[str, Any]) -> int:
     if not values:
         return 0
+    _check_idents(table, values)
     sets = ", ".join(f"{k}=?" for k in values)
     with _conn() as c:
         return c.execute(f"UPDATE {table} SET {sets} WHERE {where}", list(values.values()) + list(params)).rowcount
@@ -538,6 +727,33 @@ def deactivate_environment(project_id: int, env_id: int) -> bool:
                    {"active": 0, "credential_secret_enc": "", "updated_at": time.time()}) > 0
 
 
+def set_environment_enabled(project_id: int, env_id: int, enabled: bool) -> bool:
+    return _update("studio_environments", "project_id=? AND id=? AND active=1", (project_id, env_id),
+                   {"enabled": 1 if enabled else 0, "updated_at": time.time()}) > 0
+
+
+def environment_dependencies(project_id: int, env_id: int) -> Dict[str, List[dict]]:
+    """What still uses this environment. Removal is refused while anything here
+    is non-empty; finished runs are history and never block it."""
+    with _conn() as c:
+        runs = [dict(r) for r in c.execute(
+            "SELECT id, status FROM studio_runs WHERE project_id=? AND environment_id=? AND status IN ('QUEUED','RUNNING') "
+            "ORDER BY id", (project_id, env_id)).fetchall()]
+        suites = [dict(r) for r in c.execute(
+            "SELECT id, name FROM studio_suites WHERE project_id=? AND environment_id=? ORDER BY name",
+            (project_id, env_id)).fetchall()]
+        schedules = [dict(r) for r in c.execute(
+            "SELECT id, name FROM studio_schedules WHERE project_id=? AND environment_id=? AND enabled=1 ORDER BY name",
+            (project_id, env_id)).fetchall()]
+        recordings = [dict(r) for r in c.execute(
+            "SELECT id, status FROM studio_recorder_sessions WHERE project_id=? AND environment_id=? "
+            "AND status IN ('WAITING_FOR_EXTENSION','RECORDING') AND expires_at > ? ORDER BY id",
+            (project_id, env_id, time.time())).fetchall()]
+    agents = [{"id": w["id"], "name": w["name"]} for w in list_workers(project_id)
+              if w.get("kind") != "local" and env_id in ((w.get("capabilities") or {}).get("environment_ids") or [])]
+    return {"active_runs": runs, "suites": suites, "schedules": schedules, "recordings": recordings, "agents": agents}
+
+
 def set_environment_status(project_id: int, env_id: int, status: str, check: dict) -> None:
     _update("studio_environments", "project_id=? AND id=?", (project_id, env_id),
             {"status": status, "last_check_json": _j(check), "updated_at": time.time()})
@@ -549,6 +765,65 @@ def environment_password(project_id: int, env_id: int) -> str:
         r = c.execute("SELECT credential_secret_enc FROM studio_environments WHERE project_id=? AND id=? AND active=1",
                       (project_id, env_id)).fetchone()
     return _dec(r[0]) if r and r[0] else ""
+
+
+# ── Integration links (a test verifies a documented integration) ─────────────
+
+def list_integration_links(project_id: int, test_id: Optional[int] = None) -> List[dict]:
+    if test_id is None:
+        return _select("SELECT * FROM studio_integration_links WHERE project_id=? ORDER BY id", (project_id,))
+    return _select("SELECT * FROM studio_integration_links WHERE project_id=? AND test_id=? ORDER BY id",
+                   (project_id, test_id))
+
+
+def set_integration_links(project_id: int, test_id: int, user_id: int, subjects: List[str]) -> List[dict]:
+    now = time.time()
+    with _conn() as c:
+        c.execute("DELETE FROM studio_integration_links WHERE project_id=? AND test_id=?", (project_id, test_id))
+        for s in dict.fromkeys(subjects):
+            c.execute("INSERT INTO studio_integration_links (project_id, test_id, subject, created_by, created_at) "
+                      "VALUES (?,?,?,?,?)", (project_id, test_id, s, user_id, now))
+    return list_integration_links(project_id, test_id)
+
+
+# ── API connections ──────────────────────────────────────────────────────────
+
+_CONN_FIELDS = ("name", "kind", "base_url", "auth_type", "username", "secret_name", "token_url", "api_key_header",
+                "description")
+
+
+def list_connections(project_id: int, env_id: Optional[int] = None) -> List[dict]:
+    if env_id is None:
+        return _select("SELECT * FROM studio_connections WHERE project_id=? ORDER BY environment_id, name", (project_id,))
+    return _select("SELECT * FROM studio_connections WHERE project_id=? AND environment_id=? ORDER BY name",
+                   (project_id, env_id))
+
+
+def get_connection(project_id: int, conn_id: int) -> Optional[dict]:
+    return _one("SELECT * FROM studio_connections WHERE project_id=? AND id=?", (project_id, conn_id))
+
+
+def connection_by_name(project_id: int, env_id: int, name: str) -> Optional[dict]:
+    return _one("SELECT * FROM studio_connections WHERE project_id=? AND environment_id=? AND name=?",
+                (project_id, env_id, name))
+
+
+def save_connection(project_id: int, env_id: int, user_id: int, data: dict, conn_id: Optional[int] = None) -> dict:
+    now = time.time()
+    vals = {k: str(data.get(k) or "") for k in _CONN_FIELDS}
+    vals.update({"scopes_json": _j(data.get("scopes") or []), "headers_json": _j(data.get("headers") or {}),
+                 "updated_at": now})
+    if conn_id:
+        _update("studio_connections", "project_id=? AND environment_id=? AND id=?", (project_id, env_id, conn_id), vals)
+        return get_connection(project_id, conn_id)
+    vals.update({"project_id": project_id, "environment_id": env_id, "created_by": user_id, "created_at": now})
+    return get_connection(project_id, _insert("studio_connections", vals))
+
+
+def delete_connection(project_id: int, env_id: int, conn_id: int) -> bool:
+    with _conn() as c:
+        return c.execute("DELETE FROM studio_connections WHERE project_id=? AND environment_id=? AND id=?",
+                         (project_id, env_id, conn_id)).rowcount > 0
 
 
 # ── Project secrets ──────────────────────────────────────────────────────────
@@ -631,12 +906,12 @@ def add_version(project_id: int, test_id: int, user_id: int, definition: dict, c
 
 
 def get_test(project_id: int, test_id: int) -> Optional[dict]:
-    return _one("SELECT * FROM studio_tests WHERE project_id=? AND id=?", (project_id, test_id))
+    return _one("SELECT * FROM studio_tests WHERE project_id=? AND id=? AND deleted_at IS NULL", (project_id, test_id))
 
 
 def list_tests(project_id: int, kind: Optional[str] = None, q: str = "", state: str = "", folder: str = "",
                application: str = "") -> List[dict]:
-    sql, p = "SELECT * FROM studio_tests WHERE project_id=?", [project_id]
+    sql, p = "SELECT * FROM studio_tests WHERE project_id=? AND deleted_at IS NULL", [project_id]
     if kind:
         sql += " AND kind=?"; p.append(kind)
     if q:
@@ -680,6 +955,45 @@ def get_version(project_id: int, test_id: int, version: Optional[int] = None) ->
                 (project_id, test_id, version))
 
 
+def test_delete_blockers(project_id: int, test_id: int) -> List[str]:
+    """Why a test may not be deleted (empty = it may). A test with history, an
+    approval, or anything that depends on it is retired instead, never deleted."""
+    t = get_test(project_id, test_id)
+    if not t:
+        return []
+    out = []
+    if t["is_system"]:
+        out.append("it is a built-in component")
+    if t["approved_version"] or t["state"] in ("APPROVED", "IN_REVIEW"):
+        out.append("it has been submitted for review or approved")
+    with _conn() as c:
+        n_runs = c.execute("SELECT COUNT(*) FROM studio_runs WHERE project_id=? AND test_id=?",
+                           (project_id, test_id)).fetchone()[0]
+    if n_runs:
+        out.append(f"it has execution history ({n_runs} run{'s' if n_runs != 1 else ''})")
+    suites = suites_containing(project_id, test_id)
+    if suites:
+        out.append("it is a member of suite(s) " + ", ".join(s["name"] for s in suites[:5]))
+    users = tests_using_component(project_id, test_id) if t["kind"] == "component" else []
+    if users:
+        out.append("it is used by " + ", ".join(u["test_key"] for u in users[:5]))
+    return out
+
+
+def delete_test(project_id: int, test_id: int, user_id: int) -> bool:
+    """Soft delete (see test_delete_blockers, which the caller checks first)."""
+    n = _update("studio_tests", "project_id=? AND id=? AND deleted_at IS NULL", (project_id, test_id),
+                {"deleted_at": time.time(), "updated_at": time.time()})
+    if n:
+        log_test_event(project_id, test_id, user_id, "DELETED")
+    return n > 0
+
+
+def suites_containing(project_id: int, test_id: int) -> List[dict]:
+    return [{"id": s["id"], "name": s["name"]} for s in list_suites(project_id)
+            if any(int(m.get("test_id", 0)) == test_id for m in (s.get("members") or []))]
+
+
 def list_versions(project_id: int, test_id: int) -> List[dict]:
     return _select("SELECT id, test_id, version, change_note, created_by, created_at FROM studio_test_versions "
                    "WHERE project_id=? AND test_id=? ORDER BY version DESC", (project_id, test_id))
@@ -693,6 +1007,13 @@ def log_test_event(project_id: int, test_id: int, user_id: int, event: str, deta
 def list_test_events(project_id: int, test_id: int) -> List[dict]:
     return _select("SELECT * FROM studio_test_events WHERE project_id=? AND test_id=? ORDER BY id DESC",
                    (project_id, test_id))
+
+
+def recent_test_events(project_id: int, limit: int = 12) -> List[dict]:
+    """Latest authoring activity across the project (Overview's activity feed)."""
+    return _select("SELECT e.*, t.test_key, t.name AS test_name, t.kind AS test_kind FROM studio_test_events e "
+                   "JOIN studio_tests t ON t.id=e.test_id AND t.project_id=e.project_id "
+                   "WHERE e.project_id=? ORDER BY e.id DESC LIMIT ?", (project_id, int(limit)))
 
 
 def tests_using_component(project_id: int, component_id: int) -> List[dict]:
@@ -1038,6 +1359,11 @@ def add_run_step(run_id: int, project_id: int, rec: dict) -> int:
     vals.update({"run_id": run_id, "project_id": project_id, "is_assertion": 1 if rec.get("is_assertion") else 0,
                  "mutating": 1 if rec.get("mutating") else 0,
                  "candidates_report_json": _j(rec.get("candidates_report") or [])})
+    detail = rec.get("detail")
+    if isinstance(detail, dict) and detail:
+        from core.automation_studio.redaction import scrub_text
+        raw = scrub_text(_j(detail))
+        vals["detail_json"] = raw if len(raw) <= 64000 else _j({"kind": detail.get("kind", ""), "truncated": True})
     return _insert("studio_run_steps", vals)
 
 
@@ -1074,6 +1400,14 @@ def due_schedules(now: float) -> List[dict]:
     return _select("SELECT * FROM studio_schedules WHERE enabled=1 AND next_run_at IS NOT NULL AND next_run_at <= ?", (now,))
 
 
+def all_enabled_schedules() -> List[dict]:
+    """Every enabled schedule regardless of next_run_at — OPS-015's missed-run
+    check needs to see one that is overdue by more than one interval, not just
+    "due now" (due_schedules() above is still what run_due_schedules() itself
+    uses to decide what to actually enqueue)."""
+    return _select("SELECT * FROM studio_schedules WHERE enabled=1 AND next_run_at IS NOT NULL")
+
+
 def update_schedule(project_id: int, schedule_id: int, values: dict) -> None:
     _update("studio_schedules", "project_id=? AND id=?", (project_id, schedule_id), values)
 
@@ -1085,18 +1419,79 @@ def delete_schedule(project_id: int, schedule_id: int) -> bool:
 
 # ── Workers / agents ─────────────────────────────────────────────────────────
 
+RUNNER_TOKEN_TTL_DAYS_DEFAULT = 90
+
+
+def runner_token_ttl_seconds() -> float:
+    """VAPT-032: lifetime of a runner (agent) token. STUDIO_RUNNER_TOKEN_TTL_DAYS,
+    default 90; a missing, unparseable or non-positive value falls back to the default."""
+    try:
+        days = float(os.environ.get("STUDIO_RUNNER_TOKEN_TTL_DAYS", "") or RUNNER_TOKEN_TTL_DAYS_DEFAULT)
+    except ValueError:
+        days = RUNNER_TOKEN_TTL_DAYS_DEFAULT
+    if days <= 0:
+        days = RUNNER_TOKEN_TTL_DAYS_DEFAULT
+    return days * 86400.0
+
+
 def register_worker(name: str, kind: str, project_id: Optional[int], user_id: int, capabilities: dict) -> tuple:
     token = "qwa_" + _secrets.token_urlsafe(32)
+    now = time.time()
     wid = _insert("studio_workers", {"project_id": project_id, "name": name, "kind": kind,
                                      "token_hash": _hash(token), "capabilities_json": _j(capabilities),
-                                     "created_by": user_id, "created_at": time.time()})
+                                     "created_by": user_id, "created_at": now,
+                                     "token_issued_at": now, "token_expires_at": now + runner_token_ttl_seconds()})
     return _one("SELECT * FROM studio_workers WHERE id=?", (wid,)), token
 
 
-def worker_by_token(token: str) -> Optional[dict]:
+def rotate_worker_token(project_id: int, worker_id: int, user_id: int) -> Optional[tuple]:
+    """VAPT-032: replace a runner's token (the old one stops working at once)
+    and restart its lifetime. The rotating user becomes the runner's
+    accountable registrant. Returns (worker, new_token) or None."""
+    token = "qwa_" + _secrets.token_urlsafe(32)
+    now = time.time()
+    n = _update("studio_workers", "id=? AND project_id=? AND revoked=0 AND kind IN ('agent','cloud')",
+                (worker_id, project_id),
+                {"token_hash": _hash(token), "token_issued_at": now,
+                 "token_expires_at": now + runner_token_ttl_seconds(), "created_by": user_id})
+    if not n:
+        return None
+    return _one("SELECT * FROM studio_workers WHERE id=?", (worker_id,)), token
+
+
+def worker_token_lookup(token: str) -> tuple:
+    """(worker, status) for a runner token; status is "ok", "expired" or
+    "unknown" (worker is None unless "ok"). A row whose expiry was never stamped
+    (created before VAPT-032) is treated as issued now and given a full lifetime."""
+    if not token:
+        return None, "unknown"
+    now = time.time()
     with _conn() as c:
-        r = c.execute("SELECT * FROM studio_workers WHERE token_hash=? AND revoked=0", (_hash(token or ""),)).fetchone()
-    return _row(r)
+        r = c.execute("SELECT * FROM studio_workers WHERE token_hash=? AND revoked=0 AND token_hash!=''",
+                      (_hash(token),)).fetchone()
+        if r is None:
+            return None, "unknown"
+        if r["token_expires_at"] is None:
+            c.execute("UPDATE studio_workers SET token_issued_at=COALESCE(token_issued_at, ?), token_expires_at=? "
+                      "WHERE id=? AND token_expires_at IS NULL", (now, now + runner_token_ttl_seconds(), r["id"]))
+            r = c.execute("SELECT * FROM studio_workers WHERE id=?", (r["id"],)).fetchone()
+    if float(r["token_expires_at"]) <= now:
+        return None, "expired"
+    return _row(r), "ok"
+
+
+def worker_by_token(token: str) -> Optional[dict]:
+    return worker_token_lookup(token)[0]
+
+
+def approval_parties(project_id: int, test_id: int, version: int) -> Dict[str, Optional[int]]:
+    """VAPT-023: who may NOT approve this version: its author (the person who
+    saved it, i.e. the last editor) and whoever submitted it for review."""
+    v = _one("SELECT created_by FROM studio_test_versions WHERE project_id=? AND test_id=? AND version=?",
+             (project_id, test_id, version))
+    sub = _one("SELECT user_id FROM studio_test_events WHERE project_id=? AND test_id=? AND event='SUBMIT' "
+               "ORDER BY id DESC LIMIT 1", (project_id, test_id))
+    return {"last_edited_by": (v or {}).get("created_by"), "submitted_by": (sub or {}).get("user_id")}
 
 
 def touch_worker(worker_id: int, status: str, current_run_id: Optional[int] = None,
@@ -1113,6 +1508,43 @@ def touch_worker(worker_id: int, status: str, current_run_id: Optional[int] = No
     _update("studio_workers", "id=?", (worker_id,), vals)
 
 
+def touch_worker_seen(worker_id: int) -> None:
+    """Liveness only (status untouched): used while a long browser self-test runs."""
+    _update("studio_workers", "id=?", (worker_id,), {"last_seen_at": time.time()})
+
+
+def set_worker_health(worker_id: int, health: dict) -> None:
+    """The runner's own browser self-test result (see worker.browser_self_test)."""
+    w = _one("SELECT capabilities_json FROM studio_workers WHERE id=?", (worker_id,)) or {}
+    caps = dict(w.get("capabilities") or {})
+    caps["health"] = health
+    if isinstance(health.get("installed"), dict):
+        # report the engines actually installed, not a hard-coded list
+        caps["browsers"] = [k for k, v in health["installed"].items() if v]
+    if (health.get("checked_at") or 0) >= (caps.get("health_requested_at") or 0):
+        caps.pop("health_requested_at", None)
+    _update("studio_workers", "id=?", (worker_id,), {"capabilities_json": _j(caps)})
+
+
+def request_worker_health_check(project_id: int, worker_id: int) -> Optional[dict]:
+    """Ask a runner this project can see to launch and close a browser now. The
+    runner does it on its next poll and reports the result; QAVA never infers it."""
+    w = _one("SELECT * FROM studio_workers WHERE id=? AND (project_id IS NULL OR project_id=?) AND revoked=0",
+             (worker_id, project_id))
+    if not w:
+        return None
+    caps = dict(w.get("capabilities") or {})
+    caps["health_requested_at"] = time.time()
+    _update("studio_workers", "id=?", (worker_id,), {"capabilities_json": _j(caps)})
+    return _one("SELECT * FROM studio_workers WHERE id=?", (worker_id,))
+
+
+def worker_health_requested(worker_id: int) -> bool:
+    w = _one("SELECT capabilities_json FROM studio_workers WHERE id=?", (worker_id,)) or {}
+    caps = w.get("capabilities") or {}
+    return bool(caps.get("health_requested_at")) and (caps.get("health_requested_at") or 0) > ((caps.get("health") or {}).get("checked_at") or 0)
+
+
 def set_worker_environments(project_id: int, worker_id: int, environment_ids: List[int]) -> bool:
     w = _one("SELECT capabilities_json FROM studio_workers WHERE id=? AND project_id=?", (worker_id, project_id))
     if not w:
@@ -1125,11 +1557,12 @@ def set_worker_environments(project_id: int, worker_id: int, environment_ids: Li
 def upsert_local_worker(name: str, capabilities: dict) -> dict:
     w = _one("SELECT * FROM studio_workers WHERE kind='local' AND name=?", (name,))
     if w:
+        # STARTING until its browser self-test reports (see worker.run_forever)
         _update("studio_workers", "id=?", (w["id"],), {"capabilities_json": _j(capabilities), "last_seen_at": time.time(),
-                                                      "status": "IDLE"})
+                                                      "status": "STARTING"})
         return _one("SELECT * FROM studio_workers WHERE id=?", (w["id"],))
     wid = _insert("studio_workers", {"project_id": None, "name": name, "kind": "local", "capabilities_json": _j(capabilities),
-                                     "status": "IDLE", "last_seen_at": time.time(), "created_at": time.time()})
+                                     "status": "STARTING", "last_seen_at": time.time(), "created_at": time.time()})
     return _one("SELECT * FROM studio_workers WHERE id=?", (wid,))
 
 
@@ -1256,8 +1689,13 @@ def save_process(project_id: int, user_id: int, data: dict, process_id: Optional
             "steps_json": _j(data.get("steps") or []), "scenarios_json": _j(data.get("scenarios") or []),
             "actors_json": _j(data.get("actors") or []), "source_ids_json": _j(data.get("source_ids") or []),
             "confidence": float(data.get("confidence") or 0), "generated_by": data.get("generated_by", "rules"),
-            "review_status": data.get("review_status", "NEEDS_REVIEW"), "updated_at": now}
+            "review_status": data.get("review_status", "NEEDS_REVIEW"), "updated_at": now,
+            "module": data.get("module") or "", "functional_area": data.get("functional_area") or "",
+            "meta_json": _j(data.get("meta") or {})}
+    if data.get("discovery_id"):
+        vals["discovery_id"] = int(data["discovery_id"])
     if process_id:
+        vals["updated_by"] = user_id
         _update("studio_processes", "project_id=? AND id=?", (project_id, process_id), vals)
         return get_process(project_id, process_id)
     vals.update({"project_id": project_id, "created_by": user_id, "created_at": now})
@@ -1309,9 +1747,269 @@ def decide_healing(project_id: int, healing_id: int, status: str, user_id: int) 
             {"status": status, "decided_by": user_id, "decided_at": time.time()})
 
 
+# ── Phase 3: discovery runs, requirements, generated test cases, traceability ─
+
+def set_process_flow(project_id: int, process_id: int, flow: dict) -> Optional[dict]:
+    _update("studio_processes", "project_id=? AND id=?", (project_id, process_id),
+            {"flow_json": _j(flow or {}), "updated_at": time.time()})
+    return get_process(project_id, process_id)
+
+
+def add_discovery(project_id: int, user_id: int, source_ids: list, mode: str, summary: dict, stats: dict) -> dict:
+    did = _insert("studio_discoveries", {"project_id": project_id, "source_ids_json": _j(source_ids), "mode": mode,
+                                         "summary_json": _j(summary), "stats_json": _j(stats),
+                                         "created_by": user_id, "created_at": time.time()})
+    return get_discovery(project_id, did)
+
+
+def get_discovery(project_id: int, discovery_id: int) -> Optional[dict]:
+    return _one("SELECT * FROM studio_discoveries WHERE project_id=? AND id=?", (project_id, discovery_id))
+
+
+def list_discoveries(project_id: int, limit: int = 20) -> List[dict]:
+    return _select("SELECT * FROM studio_discoveries WHERE project_id=? ORDER BY id DESC LIMIT ?", (project_id, int(limit)))
+
+
+def _next_seq_key(table: str, col: str, project_id: int, prefix: str) -> str:
+    with _conn() as c:
+        n = c.execute(f"SELECT COUNT(*) FROM {table} WHERE project_id=?", (project_id,)).fetchone()[0]
+    return f"{prefix}-{n + 1:04d}"
+
+
+def upsert_requirement(project_id: int, user_id: int, data: dict) -> dict:
+    """Insert a discovered requirement, or return the existing one with the same
+    fingerprint (re-running discovery never duplicates or resets a reviewed one)."""
+    fp = data["fingerprint"]
+    existing = _one("SELECT * FROM studio_requirements WHERE project_id=? AND fingerprint=?", (project_id, fp))
+    if existing:
+        existing["existing"] = True
+        return existing
+    now = time.time()
+    for _ in range(5):
+        try:
+            rid = _insert("studio_requirements", {
+                "project_id": project_id, "req_key": _next_seq_key("studio_requirements", "req_key", project_id, "REQ"),
+                "source_id": data.get("source_id"), "process_id": data.get("process_id"),
+                "discovery_id": data.get("discovery_id"), "kind": data.get("kind", "requirement"),
+                "text": data["text"][:2000], "module": data.get("module") or "",
+                "functional_area": data.get("functional_area") or "", "conditions_json": _j(data.get("conditions") or []),
+                "source_ref_json": _j(data.get("source_ref") or {}), "meta_json": _j(data.get("meta") or {}),
+                "fingerprint": fp, "generated_by": data.get("generated_by", "rules"),
+                "created_by": user_id, "created_at": now, "updated_at": now})
+            return get_requirement(project_id, rid)
+        except sqlite3.IntegrityError:
+            existing = _one("SELECT * FROM studio_requirements WHERE project_id=? AND fingerprint=?", (project_id, fp))
+            if existing:
+                existing["existing"] = True
+                return existing
+            time.sleep(0.01)
+    raise RuntimeError("could not allocate a requirement key")
+
+
+def get_requirement(project_id: int, requirement_id: int) -> Optional[dict]:
+    return _one("SELECT * FROM studio_requirements WHERE project_id=? AND id=?", (project_id, requirement_id))
+
+
+def list_requirements(project_id: int, kind: str = "", process_id: Optional[int] = None, status: str = "") -> List[dict]:
+    sql, p = "SELECT * FROM studio_requirements WHERE project_id=?", [project_id]
+    if kind:
+        sql += " AND kind=?"; p.append(kind)
+    if process_id:
+        sql += " AND process_id=?"; p.append(int(process_id))
+    if status:
+        sql += " AND review_status=?"; p.append(status)
+    return _select(sql + " ORDER BY id", p)
+
+
+def update_requirement(project_id: int, requirement_id: int, values: dict,
+                       user_id: Optional[int] = None) -> Optional[dict]:
+    vals: Dict[str, Any] = {}
+    for k in ("text", "kind", "module", "functional_area"):
+        if k in values and values[k] is not None:
+            vals[k] = str(values[k])[:2000]
+    if "process_id" in values:
+        vals["process_id"] = values["process_id"]
+    if vals:
+        vals.update({"review_status": "NEEDS_REVIEW", "updated_at": time.time()})
+        if user_id is not None:
+            vals["updated_by"] = user_id
+        _update("studio_requirements", "project_id=? AND id=?", (project_id, requirement_id), vals)
+    return get_requirement(project_id, requirement_id)
+
+
+def set_requirement_review(project_id: int, requirement_id: int, status: str, user_id: int) -> None:
+    _update("studio_requirements", "project_id=? AND id=?", (project_id, requirement_id),
+            {"review_status": status, "reviewed_by": user_id, "updated_at": time.time()})
+
+
+def add_design(project_id: int, user_id: int, data: dict) -> dict:
+    """A generated test case. Same fingerprint already generated -> the existing
+    row is returned (marked ``existing``), never a second copy."""
+    fp = data["fingerprint"]
+    existing = _one("SELECT * FROM studio_test_designs WHERE project_id=? AND fingerprint=?", (project_id, fp))
+    if existing:
+        existing["existing"] = True
+        return existing
+    now = time.time()
+    for _ in range(5):
+        try:
+            did = _insert("studio_test_designs", {
+                "project_id": project_id, "design_key": _next_seq_key("studio_test_designs", "design_key", project_id, "TD"),
+                "process_id": data.get("process_id"), "name": data["name"][:200], "module": data.get("module") or "",
+                "test_type": data["test_type"], "priority": data.get("priority", "MEDIUM"),
+                "requirement_ids_json": _j(data.get("requirement_ids") or []),
+                "preconditions_json": _j(data.get("preconditions") or []), "test_data_json": _j(data.get("test_data") or []),
+                "steps_json": _j(data.get("steps") or []), "dependencies_json": _j(data.get("dependencies") or []),
+                "source_refs_json": _j(data.get("source_refs") or []), "assumptions_json": _j(data.get("assumptions") or []),
+                "missing_info_json": _j(data.get("missing_info") or []), "overlaps_json": _j(data.get("overlaps") or []),
+                "tags_json": _j(data.get("tags") or []), "duplicate_of": data.get("duplicate_of"), "fingerprint": fp,
+                "generated_by": data.get("generated_by", "rules"), "created_by": user_id, "created_at": now,
+                "updated_at": now})
+            return get_design(project_id, did)
+        except sqlite3.IntegrityError:
+            existing = _one("SELECT * FROM studio_test_designs WHERE project_id=? AND fingerprint=?", (project_id, fp))
+            if existing:
+                existing["existing"] = True
+                return existing
+            time.sleep(0.01)
+    raise RuntimeError("could not allocate a test case key")
+
+
+def get_design(project_id: int, design_id: int) -> Optional[dict]:
+    return _one("SELECT * FROM studio_test_designs WHERE project_id=? AND id=?", (project_id, design_id))
+
+
+def list_designs(project_id: int, process_id: Optional[int] = None, status: str = "") -> List[dict]:
+    sql, p = "SELECT * FROM studio_test_designs WHERE project_id=?", [project_id]
+    if process_id:
+        sql += " AND process_id=?"; p.append(int(process_id))
+    if status:
+        sql += " AND status=?"; p.append(status)
+    return _select(sql + " ORDER BY id", p)
+
+
+_DESIGN_EDITABLE = {"name": None, "module": None, "test_type": None, "priority": None, "requirement_ids": "requirement_ids_json",
+                    "preconditions": "preconditions_json", "test_data": "test_data_json", "steps": "steps_json",
+                    "dependencies": "dependencies_json", "assumptions": "assumptions_json",
+                    "missing_info": "missing_info_json"}
+
+
+def update_design(project_id: int, design_id: int, values: dict) -> Optional[dict]:
+    vals: Dict[str, Any] = {}
+    for k, col in _DESIGN_EDITABLE.items():
+        if k in values and values[k] is not None:
+            vals[col or k] = _j(values[k]) if col else values[k]
+    if vals:
+        # an edit sends the case back for review
+        vals.update({"edited": 1, "status": "PROPOSED", "updated_at": time.time()})
+        _update("studio_test_designs", "project_id=? AND id=? AND status!='SAVED'", (project_id, design_id), vals)
+    return get_design(project_id, design_id)
+
+
+def set_design_status(project_id: int, design_id: int, status: str, user_id: int, test_id: Optional[int] = None) -> None:
+    vals: Dict[str, Any] = {"status": status, "reviewed_by": user_id, "updated_at": time.time()}
+    if test_id:
+        vals["test_id"] = test_id
+    _update("studio_test_designs", "project_id=? AND id=?", (project_id, design_id), vals)
+
+
+def link_requirement(project_id: int, requirement_id: int, test_id: int, user_id: int, origin: str = "manual",
+                     test_version: Optional[int] = None) -> dict:
+    existing = _one("SELECT * FROM studio_trace_links WHERE project_id=? AND requirement_id=? AND test_id=? "
+                    "AND removed_at IS NULL", (project_id, requirement_id, test_id))
+    if existing:
+        existing["existing"] = True
+        return existing
+    lid = _insert("studio_trace_links", {"project_id": project_id, "requirement_id": requirement_id, "test_id": test_id,
+                                         "origin": origin, "test_version": test_version, "created_by": user_id,
+                                         "created_at": time.time()})
+    return _one("SELECT * FROM studio_trace_links WHERE id=?", (lid,))
+
+
+def unlink_requirement(project_id: int, requirement_id: int, test_id: int, user_id: int) -> bool:
+    return _update("studio_trace_links", "project_id=? AND requirement_id=? AND test_id=? AND removed_at IS NULL",
+                   (project_id, requirement_id, test_id), {"removed_by": user_id, "removed_at": time.time()}) > 0
+
+
+def list_links(project_id: int, requirement_id: Optional[int] = None, test_id: Optional[int] = None,
+               include_removed: bool = False) -> List[dict]:
+    sql, p = "SELECT * FROM studio_trace_links WHERE project_id=?", [project_id]
+    if requirement_id:
+        sql += " AND requirement_id=?"; p.append(int(requirement_id))
+    if test_id:
+        sql += " AND test_id=?"; p.append(int(test_id))
+    if not include_removed:
+        sql += " AND removed_at IS NULL"
+    return _select(sql + " ORDER BY id", p)
+
+
+def run_steps_since(project_id: int, since: float, object_id: Optional[int] = None, node_id: str = "") -> List[dict]:
+    """Step results recorded after ``since`` for one object or one inline step
+    (healing verification). Joined to finished runs only."""
+    sql = ("SELECT s.*, r.test_id AS run_test_id, r.status AS run_status, r.finished_at AS run_finished_at "
+           "FROM studio_run_steps s JOIN studio_runs r ON r.id=s.run_id "
+           "WHERE s.project_id=? AND r.project_id=? AND r.finished_at IS NOT NULL AND r.created_at > ?")
+    p: List[Any] = [project_id, project_id, since]
+    if object_id:
+        sql += " AND s.object_id=?"; p.append(int(object_id))
+    elif node_id:
+        sql += " AND s.node_id=?"; p.append(node_id)
+    else:
+        return []
+    return _select(sql + " ORDER BY s.run_id DESC, s.seq", p)
+
+
+# ── live pick (runner keeps a failed browser open briefly so a person can point at the right element) ──
+
+def open_live_session(run_id: int, project_id: int, expires_at: float) -> int:
+    return _insert("studio_live_picks", {"run_id": run_id, "project_id": project_id, "kind": "session",
+                                         "status": "OPEN", "created_at": time.time(), "expires_at": expires_at})
+
+
+def extend_live_session(run_id: int, expires_at: float) -> None:
+    _update("studio_live_picks", "run_id=? AND kind='session' AND status='OPEN'", (run_id,), {"expires_at": expires_at})
+
+
+def close_live_session(run_id: int) -> None:
+    _update("studio_live_picks", "run_id=? AND kind='session' AND status='OPEN'", (run_id,),
+            {"status": "CLOSED", "done_at": time.time()})
+    # anything still waiting for an answer will never get one
+    _update("studio_live_picks", "run_id=? AND kind!='session' AND status='PENDING'", (run_id,),
+            {"status": "FAILED", "result_json": _j({"error": "The live window closed."}), "done_at": time.time()})
+
+
+def live_session(run_id: int) -> Optional[dict]:
+    r = _one("SELECT * FROM studio_live_picks WHERE run_id=? AND kind='session' ORDER BY id DESC LIMIT 1", (run_id,))
+    if r and r["status"] == "OPEN" and (r.get("expires_at") or 0) > time.time():
+        return r
+    return None
+
+
+def add_live_request(run_id: int, project_id: int, kind: str, user_id: int, x: Optional[float] = None,
+                     y: Optional[float] = None) -> int:
+    return _insert("studio_live_picks", {"run_id": run_id, "project_id": project_id, "kind": kind, "x": x, "y": y,
+                                         "requested_by": user_id, "created_at": time.time()})
+
+
+def pending_live_requests(run_id: int) -> List[dict]:
+    return _select("SELECT * FROM studio_live_picks WHERE run_id=? AND kind!='session' AND status='PENDING' "
+                   "ORDER BY id", (run_id,))
+
+
+def finish_live_request(request_id: int, status: str, result: dict) -> None:
+    _update("studio_live_picks", "id=?", (request_id,),
+            {"status": status, "result_json": _j(result), "done_at": time.time()})
+
+
+def get_live_request(project_id: int, run_id: int, request_id: int) -> Optional[dict]:
+    return _one("SELECT * FROM studio_live_picks WHERE project_id=? AND run_id=? AND id=? AND kind!='session'",
+                (project_id, run_id, request_id))
+
+
 def count(table: str, project_id: int, where: str = "", params: Iterable = ()) -> int:
     if table not in {"studio_tests", "studio_runs", "studio_objects", "studio_suites", "studio_datasets",
-                     "studio_processes", "studio_healing", "studio_environments", "studio_sources"}:
+                     "studio_processes", "studio_healing", "studio_environments", "studio_sources",
+                     "studio_requirements", "studio_test_designs", "studio_trace_links", "studio_discoveries"}:
         raise ValueError(table)
     with _conn() as c:
         return int(c.execute(f"SELECT COUNT(*) FROM {table} WHERE project_id=?{(' AND ' + where) if where else ''}",
