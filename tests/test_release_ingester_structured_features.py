@@ -24,7 +24,16 @@ credentials — out of scope for a fast unit test):
 """
 import json
 
+import pytest
+
 from core.copilot.ingestion import release_ingester as ri
+
+
+@pytest.fixture(autouse=True)
+def _gate_open(monkeypatch):
+    """These tests exercise extraction logic with mocked fetches; the source gate (ADR-100) is tested in test_source_authorization.py."""
+    from core import source_authorization as sa
+    monkeypatch.setattr(sa, "decision", lambda *a, **k: {"allowed": True, "value": "allowed", "conditions": [], "reason": ""})
 
 
 def test_save_structural_features_dedupes_by_feature_id(tmp_path, monkeypatch):

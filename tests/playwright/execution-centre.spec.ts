@@ -1,25 +1,22 @@
-import { test, expect } from '@playwright/test';
-import { login, openAutomationStudio, pollUntil } from './helpers';
+import { expect } from '@playwright/test';
+import { test } from './portal-test';
+import { openAutomationStudio } from './helpers';
 
-test.describe('Execution Centre — redesigned run list and step timeline', () => {
-  test('run list renders with the dense table, and opening a run shows the step timeline', async ({ page }) => {
-    await login(page);
-    await openAutomationStudio(page, 685);
-    await page.evaluate(() => stGo('runs'));
-    await pollUntil(page, () => {
-      const b = document.getElementById('st-body');
-      return !!b && !/^\s*Loading…\s*$/.test(b.innerText || '');
-    });
+test.describe('Execution Centre — redesigned run list and step timeline', { tag: '@studio' }, () => {
+  test('run list renders with the dense table, and opening a run shows the step timeline', async ({ page, login }) => {
+    await login();
+    const studio = await openAutomationStudio(page);
+    await studio.openArea('runs');
 
-    const runRow = page.locator('.ib-table-dense tr.clickable').first();
+    const runRow = studio.body.locator('#st-run-table tr[data-rec]').first();
     const hasRuns = (await runRow.count()) > 0;
     test.skip(!hasRuns, 'No runs exist yet in this project to open — seed one first.');
 
     await runRow.click();
-    await page.waitForSelector('.st-timeline, .st-muted', { timeout: 15_000 });
-    const hasTimeline = (await page.locator('.st-timeline-item').count()) > 0;
-    if (hasTimeline) {
-      await expect(page.locator('.st-timeline-dot').first()).toBeVisible();
+    await expect(studio.body.getByRole('heading', { name: /Run #/ })).toBeVisible();
+    await expect(studio.body.getByRole('heading', { name: /^Steps/ })).toBeVisible();
+    if (await studio.body.locator('.st-timeline').count()) {
+      await expect(studio.body.locator('.st-timeline-dot').first()).toBeVisible();
     }
   });
 });

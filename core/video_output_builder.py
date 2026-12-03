@@ -235,7 +235,7 @@ def build_video_excel(test_case: dict, params: dict, job_id: str, output_dir: st
     path = str(Path(output_dir) / filename)
     harden_workbook(wb)
     wb.save(path)
-    logger.info(f"Video Excel saved: {path}")
+    logger.info("Video Excel saved: %s", path)
     return path
 
 
@@ -262,5 +262,5 @@ def build_video_json(test_case: dict, params: dict, output_dir: str, elapsed: fl
     path = str(Path(output_dir) / filename)
     with open(path, "w", encoding="utf-8") as f:
         json.dump(output, f, indent=2, ensure_ascii=False, default=str)
-    logger.info(f"Video JSON saved: {path}")
+    logger.info("Video JSON saved: %s", path)
     return path

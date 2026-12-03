@@ -1,0 +1,1814 @@
+{
+ "ai_capabilities": [
+  {
+   "agent_name": "Payables — AI Feature",
+   "automation_conflict": "Assess conflict with existing RPA/automation scripts before enabling",
+   "citation_tier": "INFERRED",
+   "config_required": "Review Oracle Readiness for configuration prerequisites",
+   "description": "Payables changed.",
+   "detection_source": "llm_flag",
+   "enablement": "Auto-enabled",
+   "module": "Payables",
+   "risk_level": "High",
+   "source_citation": "Inferred — verify against Oracle docs"
+  },
+  {
+   "agent_name": "Payables Agent is a new AI",
+   "automation_conflict": "Assess conflict with existing RPA/automation scripts before enabling",
+   "citation_tier": "INFERRED",
+   "config_required": "Review Oracle Readiness for configuration prerequisites",
+   "description": "Payables Agent is a new AI agent",
+   "detection_source": "release_text_scan",
+   "enablement": "Auto-enabled",
+   "module": "Financials",
+   "risk_level": "High",
+   "source_citation": "Detected in release notes — verify against Oracle Readiness"
+  },
+  {
+   "agent_name": "None Setup Required Payables Agent",
+   "automation_conflict": "Validate against existing customisations and integrations",
+   "citation_tier": "INFERRED",
+   "config_required": "See Oracle Cloud Readiness for configuration steps",
+   "description": "master data upload for bulk maintenance of banks and bank branches in Japan Idea Lab Small scale Potential Setup Manage Tax Partners Exclusion of Receivables transactions from tax partner integration None Setup Required Payables Agent Payables Agent for invoice ingestion, compliance and control AI a",
+   "detection_source": "discovered_agents_file",
+   "discovered_from": "release_ingester",
+   "enablement": "Opt-in Required",
+   "mentioned_in_release_text": false,
+   "module": "Finance",
+   "risk_level": "Medium",
+   "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26d/fins26d/26D-fin-wn-t78734.htm"
+  },
+  {
+   "agent_name": "Payables Agent",
+   "automation_conflict": "Validate against existing customisations and integrations",
+   "citation_tier": "INFERRED",
+   "config_required": "See Oracle Cloud Readiness for configuration steps",
+   "description": "ance of banks and bank branches in Japan Idea Lab Small scale Potential Setup Manage Tax Partners Exclusion of Receivables transactions from tax partner integration None Setup Required Payables Agent Payables Agent for invoice ingestion, compliance and control AI agent Redwood Platform None Opt In P",
+   "detection_source": "discovered_agents_file",
+   "discovered_from": "release_ingester",
+   "enablement": "Opt-in Required",
+   "mentioned_in_release_text": true,
+   "module": "Finance",
+   "risk_level": "Medium",
+   "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26d/fins26d/26D-fin-wn-t78734.htm"
+  },
+  {
+   "agent_name": "None Opt In Payables Agent",
+   "automation_conflict": "Validate against existing customisations and integrations",
+   "citation_tier": "INFERRED",
+   "config_required": "See Oracle Cloud Readiness for configuration steps",
+   "description": "x Partners Exclusion of Receivables transactions from tax partner integration None Setup Required Payables Agent Payables Agent for invoice ingestion, compliance and control AI agent Redwood Platform None Opt In Payables Agent Payables Period Close Workspace Agentic app Larger scale None Payables In",
+   "detection_source": "discovered_agents_file",
+   "discovered_from": "release_ingester",
+   "enablement": "Opt-in Required",
+   "mentioned_in_release_text": false,
+   "module": "Finance",
+   "risk_level": "Medium",
+   "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26d/fins26d/26D-fin-wn-t78734.htm"
+  },
+  {
+   "agent_name": "Oracle Erp Cloud Payables Agent",
+   "automation_conflict": "Validate against existing customisations and integrations",
+   "citation_tier": "INFERRED",
+   "config_required": "See Oracle Cloud Readiness for configuration steps",
+   "description": "target environment contains training that is newer or different from the source. Key resources Security Reference for Financials: Payments and Payables duties and privileges – Configuring Security in Oracle ERP Cloud Payables Agent for Invoice Ingestion, Compliance and Control 26C What's New Access ",
+   "detection_source": "discovered_agents_file",
+   "discovered_from": "release_ingester",
+   "enablement": "Auto-enabled",
+   "mentioned_in_release_text": false,
+   "module": "Finance",
+   "risk_level": "Medium",
+   "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26d/fins26d/26D-fin-wn-f51289.htm"
+  },
+  {
+   "agent_name": "Page Yes Na Payables Agent",
+   "automation_conflict": "Validate against existing customisations and integrations",
+   "citation_tier": "INFERRED",
+   "config_required": "See Oracle Cloud Readiness for configuration steps",
+   "description": "Yes No Payables Invoice Processing Duty Invoice List Yes Yes (Limited actions) Invoice (Classic Page) Yes Yes Payables Invoice Inquiry Duty Invoice List Yes No Invoice (Classic Page) Yes No Overview Page Yes NA Payables Agent Insights Duty Insights Yes NA Payables Agent Monitoring Prompt Management ",
+   "detection_source": "discovered_agents_file",
+   "discovered_from": "release_ingester",
+   "enablement": "Auto-enabled",
+   "mentioned_in_release_text": false,
+   "module": "Finance",
+   "risk_level": "Medium",
+   "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26d/fins26d/26D-fin-wn-f51289.htm"
+  },
+  {
+   "agent_name": "Insights Yes Na Payables Agent",
+   "automation_conflict": "Validate against existing customisations and integrations",
+   "citation_tier": "INFERRED",
+   "config_required": "See Oracle Cloud Readiness for configuration steps",
+   "description": "Invoice List Yes Yes (Limited actions) Invoice (Classic Page) Yes Yes Payables Invoice Inquiry Duty Invoice List Yes No Invoice (Classic Page) Yes No Overview Page Yes NA Payables Agent Insights Duty Insights Yes NA Payables Agent Monitoring Prompt Management Duty Insights Monitoring Prompts Yes Yes",
+   "detection_source": "discovered_agents_file",
+   "discovered_from": "release_ingester",
+   "enablement": "Auto-enabled",
+   "mentioned_in_release_text": false,
+   "module": "Finance",
+   "risk_level": "Medium",
+   "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26d/fins26d/26D-fin-wn-f51289.htm"
+  },
+  {
+   "agent_name": "Procurement Intake Request Creation Assistant",
+   "automation_conflict": "Validate against existing customisations and integrations",
+   "citation_tier": "INFERRED",
+   "config_required": "See Oracle Cloud Readiness for configuration steps",
+   "description": "onfigure procurement business functions Redwood Platform None Opt In plus Setup Common Procurement Create intake requests for procurement contracts Redwood Platform Small scale Potential Setup Common Procurement Intake Request Creation Assistant - Create and review with enhanced features AI agent No",
+   "detection_source": "discovered_agents_file",
+   "discovered_from": "release_ingester",
+   "enablement": "Opt-in Required",
+   "mentioned_in_release_text": false,
+   "module": "Procurement",
+   "risk_level": "Medium",
+   "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26d/proc26d/26D-procurement-wn-t78744.htm"
+  },
+  {
+   "agent_name": "Supplier Portal Supplier Portal Advisor",
+   "automation_conflict": "Validate against existing customisations and integrations",
+   "citation_tier": "INFERRED",
+   "config_required": "See Oracle Cloud Readiness for configuration steps",
+   "description": "d feature. 30 SEP 2026 Sourcing Simulate award scenarios in the Sourcing Command Center Added feature. 30 SEP 2026 Sourcing View negotiation line details in Supplier Portal Added feature. 30 SEP 2026 Supplier Portal Supplier Portal Advisor - Improve response time and quality Added feature. 04 SEP 20",
+   "detection_source": "discovered_agents_file",
+   "discovered_from": "release_ingester",
+   "enablement": "Auto-enabled",
+   "mentioned_in_release_text": false,
+   "module": "Procurement",
+   "risk_level": "Medium",
+   "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26d/proc26d/26D-procurement-wn-t75123.htm"
+  },
+  {
+   "agent_name": "View Conversation Agent",
+   "automation_conflict": "Validate against existing customisations and integrations",
+   "citation_tier": "INFERRED",
+   "config_required": "See Oracle Cloud Readiness for configuration steps",
+   "description": "versation on each applicable page: In Fusion, open each applicable procurement or intake request page. Select Edit Page in Visual Builder Studio. Select Configure Page Properties . Under Header , set View Conversation Agent to Procurement Conversation Assistant . Publish the extension. Repeat these ",
+   "detection_source": "discovered_agents_file",
+   "discovered_from": "release_ingester",
+   "enablement": "Auto-enabled",
+   "mentioned_in_release_text": false,
+   "module": "Procurement",
+   "risk_level": "Medium",
+   "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26d/proc26d/26D-procurement-wn-f50533.htm"
+  },
+  {
+   "agent_name": "Prc Intelligent Agent",
+   "automation_conflict": "Validate against existing customisations and integrations",
+   "citation_tier": "INFERRED",
+   "config_required": "See Oracle Cloud Readiness for configuration steps",
+   "description": "equirements Users need all of the following duty roles to access Oracle AI Agent Studio for Fusion Applications and manage PRC AI agents: Duty role status Duty role name and code Previously delivered PRC Intelligent Agent Management Duty ORA_PO_PRC_AI_AGENT_MANAGEMENT_DUTY Previously delivered PRC I",
+   "detection_source": "discovered_agents_file",
+   "discovered_from": "release_ingester",
+   "enablement": "Auto-enabled",
+   "mentioned_in_release_text": false,
+   "module": "Procurement",
+   "risk_level": "Medium",
+   "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26d/proc26d/26D-procurement-wn-f50533.htm"
+  },
+  {
+   "agent_name": "Procurement Conversation Assistant",
+   "automation_conflict": "Validate against existing customisations and integrations",
+   "citation_tier": "INFERRED",
+   "config_required": "See Oracle Cloud Readiness for configuration steps",
+   "description": "nable and configure Configure Microsoft Entra and Microsoft Graph: In the Microsoft Entra admin center, register an application under App registrations . Enter a descriptive application name, such as Procurement Conversation Assistant . This name is displayed in Microsoft Teams system messages when ",
+   "detection_source": "discovered_agents_file",
+   "discovered_from": "release_ingester",
+   "enablement": "Auto-enabled",
+   "mentioned_in_release_text": false,
+   "module": "Procurement",
+   "risk_level": "Medium",
+   "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26d/proc26d/26D-procurement-wn-f50533.htm"
+  },
+  {
+   "agent_name": "Intake Request Creation Assistant",
+   "automation_conflict": "Validate against existing customisations and integrations",
+   "citation_tier": "INFERRED",
+   "config_required": "See Oracle Cloud Readiness for configuration steps",
+   "description": "emplate - allowed outcomes Create a contract request using the intake request creation assistant Use the existing Create action on the Intake Requests page to open a chat drawer and interact with the Intake Request Creation Assistant and provide the procurement contract request details. Create intak",
+   "detection_source": "discovered_agents_file",
+   "discovered_from": "release_ingester",
+   "enablement": "Auto-enabled",
+   "mentioned_in_release_text": false,
+   "module": "Procurement",
+   "risk_level": "Medium",
+   "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26d/proc26d/26D-procurement-wn-f50314.htm"
+  },
+  {
+   "agent_name": "Intake Request Summarization Agent",
+   "automation_conflict": "Validate against existing customisations and integrations",
+   "citation_tier": "INFERRED",
+   "config_required": "See Oracle Cloud Readiness for configuration steps",
+   "description": "an intake request, the system automatically invokes the AI Summary feature (if enabled via profile options): Summary generation trigger — On submit, the system checks the value for the profile option Intake Request Summarization Agent . If set to Intake Request Summary Assistant , the summary is gen",
+   "detection_source": "discovered_agents_file",
+   "discovered_from": "release_ingester",
+   "enablement": "Auto-enabled",
+   "mentioned_in_release_text": false,
+   "module": "Procurement",
+   "risk_level": "Medium",
+   "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26d/proc26d/26D-procurement-wn-f50312.htm"
+  },
+  {
+   "agent_name": "Intake Request Summary Assistant",
+   "automation_conflict": "Validate against existing customisations and integrations",
+   "citation_tier": "INFERRED",
+   "config_required": "See Oracle Cloud Readiness for configuration steps",
+   "description": "okes the AI Summary feature (if enabled via profile options): Summary generation trigger — On submit, the system checks the value for the profile option Intake Request Summarization Agent . If set to Intake Request Summary Assistant , the summary is generated. Summary content — The generated summary",
+   "detection_source": "discovered_agents_file",
+   "discovered_from": "release_ingester",
+   "enablement": "Auto-enabled",
+   "mentioned_in_release_text": false,
+   "module": "Procurement",
+   "risk_level": "Medium",
+   "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26d/proc26d/26D-procurement-wn-f50312.htm"
+  },
+  {
+   "agent_name": "Self Service Procurement Ai Agent",
+   "automation_conflict": "Validate against existing customisations and integrations",
+   "citation_tier": "INFERRED",
+   "config_required": "See Oracle Cloud Readiness for configuration steps",
+   "description": "to enable and configure\n\nTo enable the Procurement Request Concierge AI agent, follow these steps:\n\n* In Oracle Visual Builder Studio, navigate to Self Service Procurement - Home > Page Properties > Self Service Procurement AI Agent Code and specify the agent code as **ORA\\_PROCUREMENT\\_REQUEST\\_CON",
+   "detection_source": "discovered_agents_file",
+   "discovered_from": "release_ingester_local_corpus",
+   "enablement": "Auto-enabled",
+   "feature_ids": "26D-F50397",
+   "mentioned_in_release_text": false,
+   "module": "Self Service Procurement",
+   "risk_level": "Medium",
+   "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26d/ssproc26d/26D-ssproc-wn-f50397.htm",
+   "source_file": "Enterprise Resource Planning/Self Service Procurement Whats New/Self Service Procurement/Procurement Request Concierge.md"
+  },
+  {
+   "agent_name": "Procurement Policy Advisor",
+   "automation_conflict": "Validate against existing customisations and integrations",
+   "citation_tier": "INFERRED",
+   "config_required": "See Oracle Cloud Readiness for configuration steps",
+   "description": "scm/26c/ssproc26c/26C-ssproc-wn-f43319.htm) features, *available in the Oracle Fusion Cloud Self Service Procurement What's New*, update 26B and update 26C respectively.\n* For more details about the *Procurement Policy Advisor* agent, refer to the [AI Agent: Procurement Policy Advisor](https://docs.",
+   "detection_source": "discovered_agents_file",
+   "discovered_from": "release_ingester_local_corpus",
+   "enablement": "Auto-enabled",
+   "feature_ids": "26D-F50397",
+   "mentioned_in_release_text": false,
+   "module": "Self Service Procurement",
+   "risk_level": "Medium",
+   "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26d/ssproc26d/26D-ssproc-wn-f50397.htm",
+   "source_file": "Enterprise Resource Planning/Self Service Procurement Whats New/Self Service Procurement/Procurement Request Concierge.md"
+  },
+  {
+   "agent_name": "Purchase Requisition Status Advisor",
+   "automation_conflict": "Validate against existing customisations and integrations",
+   "citation_tier": "INFERRED",
+   "config_required": "See Oracle Cloud Readiness for configuration steps",
+   "description": "oracle.com/en/cloud/saas/readiness/scm/26c/ssproc26c/26C-ssproc-wn-f46551.htm) feature, *available in the Oracle Fusion Cloud Procurement Common What's New*, update 26C.\n* For more details about the *Purchase Requisition Status Advisor* agent, refer to the [AI Agent: Purchase Requisition Status Advi",
+   "detection_source": "discovered_agents_file",
+   "discovered_from": "release_ingester_local_corpus",
+   "enablement": "Auto-enabled",
+   "feature_ids": "26D-F50397",
+   "mentioned_in_release_text": false,
+   "module": "Self Service Procurement",
+   "risk_level": "Medium",
+   "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26d/ssproc26d/26D-ssproc-wn-f50397.htm",
+   "source_file": "Enterprise Resource Planning/Self Service Procurement Whats New/Self Service Procurement/Procurement Request Concierge.md"
+  },
+  {
+   "agent_name": "Purchase Requisition Assistant",
+   "automation_conflict": "Validate against existing customisations and integrations",
+   "citation_tier": "INFERRED",
+   "config_required": "See Oracle Cloud Readiness for configuration steps",
+   "description": "input context is missing, empty, or malformed, the Homepage Ask AI experience continues to load and uses the standard availability behavior.\n\n## Key resources\n\n* For more details about the *Quote to Purchase Requisition Assistant* agent, refer to the [AI Agent: Quote to Purchase Requisition Assistan",
+   "detection_source": "discovered_agents_file",
+   "discovered_from": "release_ingester_local_corpus",
+   "enablement": "Auto-enabled",
+   "feature_ids": "26D-F50397",
+   "mentioned_in_release_text": false,
+   "module": "Self Service Procurement",
+   "risk_level": "Medium",
+   "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26d/ssproc26d/26D-ssproc-wn-f50397.htm",
+   "source_file": "Enterprise Resource Planning/Self Service Procurement Whats New/Self Service Procurement/Procurement Request Concierge.md"
+  },
+  {
+   "agent_name": "Purchase Requisition Chat Assistant",
+   "automation_conflict": "Validate against existing customisations and integrations",
+   "citation_tier": "INFERRED",
+   "config_required": "See Oracle Cloud Readiness for configuration steps",
+   "description": "loud/saas/readiness/scm/25d/ssproc25d/25D-ssproc-wn-f40074.htm) feature, *available in the Oracle Fusion Cloud Self Service Procurement What's New*, update 25D.\n* For more details about the *Quote to Purchase Requisition Chat Assistant* agent, refer to the [AI Agent: Quote to Purchase Requisition Ch",
+   "detection_source": "discovered_agents_file",
+   "discovered_from": "release_ingester_local_corpus",
+   "enablement": "Auto-enabled",
+   "feature_ids": "26D-F50397",
+   "mentioned_in_release_text": false,
+   "module": "Self Service Procurement",
+   "risk_level": "Medium",
+   "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26d/ssproc26d/26D-ssproc-wn-f50397.htm",
+   "source_file": "Enterprise Resource Planning/Self Service Procurement Whats New/Self Service Procurement/Procurement Request Concierge.md"
+  },
+  {
+   "agent_name": "Purchase Requisition Agent",
+   "automation_conflict": "Validate against existing customisations and integrations",
+   "citation_tier": "INFERRED",
+   "config_required": "See Oracle Cloud Readiness for configuration steps",
+   "description": "OR\\_DUTY |\n\nTo interact with AI agents in product pages, users must be assigned a custom job role that contains these duty roles:\n\n| Duty role status | Duty role name and code |\n| --- | --- |\n| New | Purchase Requisition Agent Runtime Duty  ORA\\_POR\\_REQUISITION\\_AGENT\\_RUNTIME\\_DUTY |\n| Existing | ",
+   "detection_source": "discovered_agents_file",
+   "discovered_from": "release_ingester_local_corpus",
+   "enablement": "Auto-enabled",
+   "feature_ids": "26D-F47411",
+   "mentioned_in_release_text": false,
+   "module": "Self Service Procurement",
+   "risk_level": "Medium",
+   "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26d/ssproc26d/26D-ssproc-wn-f47411.htm",
+   "source_file": "Enterprise Resource Planning/Self Service Procurement Whats New/Self Service Procurement/Purchase Requisition Creation Guide.md"
+  }
+ ],
+ "analysis_complete": true,
+ "analysis_status": "complete",
+ "analysis_warnings": [],
+ "citation_tier_summary": {
+  "inferred": 64,
+  "supported": 0,
+  "total": 64,
+  "verified": 0
+ },
+ "citations_grounded_count": 0,
+ "client_context": {
+  "active_modules": [
+   "Payables"
+  ],
+  "active_modules_source": "kg_test_coverage (proxy — no explicit client footprint supplied)",
+  "non_relevant_findings_count": 4,
+  "note": "Active modules sourced from: kg_test_coverage (proxy — no explicit client footprint supplied). Findings tagged client_relevant=true when they overlap the client's footprint — this reorders attention, it does not hide anything.",
+  "relevant_findings_count": 1
+ },
+ "coverage_gaps": [
+  {
+   "canonical_module": "Absence Management",
+   "pillar": "HCM",
+   "reason": "Absence Management not referenced in the provided release notes.",
+   "recommendation": "Confirm Absence Management is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+   "risk": "Low — no evidence of change in this release",
+   "status": "Not In Scope"
+  },
+  {
+   "canonical_module": "Backlog Management",
+   "pillar": "SCM",
+   "reason": "Backlog Management not referenced in the provided release notes.",
+   "recommendation": "Confirm Backlog Management is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+   "risk": "Low — no evidence of change in this release",
+   "status": "Not In Scope"
+  },
+  {
+   "canonical_module": "Benefits",
+   "pillar": "HCM",
+   "reason": "Benefits not referenced in the provided release notes.",
+   "recommendation": "Confirm Benefits is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+   "risk": "Low — no evidence of change in this release",
+   "status": "Not In Scope"
+  },
+  {
+   "canonical_module": "Compensation",
+   "pillar": "HCM",
+   "reason": "Compensation not referenced in the provided release notes.",
+   "recommendation": "Confirm Compensation is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+   "risk": "Low — no evidence of change in this release",
+   "status": "Not In Scope"
+  },
+  {
+   "canonical_module": "Configure to Order",
+   "pillar": "SCM",
+   "reason": "Configure to Order not referenced in the provided release notes.",
+   "recommendation": "Confirm Configure to Order is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+   "risk": "Low — no evidence of change in this release",
+   "status": "Not In Scope"
+  },
+  {
+   "canonical_module": "Cost Management",
+   "pillar": "SCM",
+   "reason": "Cost Management not referenced in the provided release notes.",
+   "recommendation": "Confirm Cost Management is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+   "risk": "Low — no evidence of change in this release",
+   "status": "Not In Scope"
+  },
+  {
+   "canonical_module": "Demand Management",
+   "pillar": "SCM",
+   "reason": "Demand Management not referenced in the provided release notes.",
+   "recommendation": "Confirm Demand Management is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+   "risk": "Low — no evidence of change in this release",
+   "status": "Not In Scope"
+  },
+  {
+   "canonical_module": "Document Records",
+   "pillar": "HCM",
+   "reason": "Document Records not referenced in the provided release notes.",
+   "recommendation": "Confirm Document Records is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+   "risk": "Low — no evidence of change in this release",
+   "status": "Not In Scope"
+  },
+  {
+   "canonical_module": "Dynamic Skills",
+   "pillar": "HCM",
+   "reason": "Dynamic Skills not referenced in the provided release notes.",
+   "recommendation": "Confirm Dynamic Skills is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+   "risk": "Low — no evidence of change in this release",
+   "status": "Not In Scope"
+  },
+  {
+   "canonical_module": "Employment",
+   "pillar": "HCM",
+   "reason": "Employment not referenced in the provided release notes.",
+   "recommendation": "Confirm Employment is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+   "risk": "Low — no evidence of change in this release",
+   "status": "Not In Scope"
+  },
+  {
+   "canonical_module": "Fiscal Document Capture",
+   "pillar": "SCM",
+   "reason": "Fiscal Document Capture not referenced in the provided release notes.",
+   "recommendation": "Confirm Fiscal Document Capture is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+   "risk": "Low — no evidence of change in this release",
+   "status": "Not In Scope"
+  },
+  {
+   "canonical_module": "Global Trade Management",
+   "pillar": "SCM",
+   "reason": "Global Trade Management not referenced in the provided release notes.",
+   "recommendation": "Confirm Global Trade Management is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+   "risk": "Low — no evidence of change in this release",
+   "status": "Not In Scope"
+  },
+  {
+   "canonical_module": "Goal Management",
+   "pillar": "HCM",
+   "reason": "Goal Management not referenced in the provided release notes.",
+   "recommendation": "Confirm Goal Management is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+   "risk": "Low — no evidence of change in this release",
+   "status": "Not In Scope"
+  },
+  {
+   "canonical_module": "HCM Common",
+   "pillar": "HCM",
+   "reason": "HCM Common not referenced in the provided release notes.",
+   "recommendation": "Confirm HCM Common is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+   "risk": "Low — no evidence of change in this release",
+   "status": "Not In Scope"
+  },
+  {
+   "canonical_module": "HCM Data Loader",
+   "pillar": "HCM",
+   "reason": "HCM Data Loader not referenced in the provided release notes.",
+   "recommendation": "Confirm HCM Data Loader is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+   "risk": "Low — no evidence of change in this release",
+   "status": "Not In Scope"
+  },
+  {
+   "canonical_module": "Journeys",
+   "pillar": "HCM",
+   "reason": "Journeys not referenced in the provided release notes.",
+   "recommendation": "Confirm Journeys is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+   "risk": "Low — no evidence of change in this release",
+   "status": "Not In Scope"
+  },
+  {
+   "canonical_module": "Learning and Development",
+   "pillar": "HCM",
+   "reason": "Learning and Development not referenced in the provided release notes.",
+   "recommendation": "Confirm Learning and Development is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+   "risk": "Low — no evidence of change in this release",
+   "status": "Not In Scope"
+  },
+  {
+   "canonical_module": "Maintenance",
+   "pillar": "SCM",
+   "reason": "Maintenance not referenced in the provided release notes.",
+   "recommendation": "Confirm Maintenance is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+   "risk": "Low — no evidence of change in this release",
+   "status": "Not In Scope"
+  },
+  {
+   "canonical_module": "Opportunity Marketplace",
+   "pillar": "HCM",
+   "reason": "Opportunity Marketplace not referenced in the provided release notes.",
+   "recommendation": "Confirm Opportunity Marketplace is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+   "risk": "Low — no evidence of change in this release",
+   "status": "Not In Scope"
+  },
+  {
+   "canonical_module": "Oracle Me Employee Experience",
+   "pillar": "HCM",
+   "reason": "Oracle Me Employee Experience not referenced in the provided release notes.",
+   "recommendation": "Confirm Oracle Me Employee Experience is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+   "risk": "Low — no evidence of change in this release",
+   "status": "Not In Scope"
+  },
+  {
+   "canonical_module": "Order Management",
+   "pillar": "SCM",
+   "reason": "Order Management not referenced in the provided release notes.",
+   "recommendation": "Confirm Order Management is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+   "risk": "Low — no evidence of change in this release",
+   "status": "Not In Scope"
+  },
+  {
+   "canonical_module": "Payroll",
+   "pillar": "HCM",
+   "reason": "Payroll not referenced in the provided release notes.",
+   "recommendation": "Confirm Payroll is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+   "risk": "Low — no evidence of change in this release",
+   "status": "Not In Scope"
+  },
+  {
+   "canonical_module": "Performance Management",
+   "pillar": "HCM",
+   "reason": "Performance Management not referenced in the provided release notes.",
+   "recommendation": "Confirm Performance Management is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+   "risk": "Low — no evidence of change in this release",
+   "status": "Not In Scope"
+  },
+  {
+   "canonical_module": "Person Management",
+   "pillar": "HCM",
+   "reason": "Person Management not referenced in the provided release notes.",
+   "recommendation": "Confirm Person Management is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+   "risk": "Low — no evidence of change in this release",
+   "status": "Not In Scope"
+  },
+  {
+   "canonical_module": "Product Lifecycle Management",
+   "pillar": "SCM",
+   "reason": "Product Lifecycle Management not referenced in the provided release notes.",
+   "recommendation": "Confirm Product Lifecycle Management is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+   "risk": "Low — no evidence of change in this release",
+   "status": "Not In Scope"
+  },
+  {
+   "canonical_module": "Production Scheduling",
+   "pillar": "SCM",
+   "reason": "Production Scheduling not referenced in the provided release notes.",
+   "recommendation": "Confirm Production Scheduling is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+   "risk": "Low — no evidence of change in this release",
+   "status": "Not In Scope"
+  },
+  {
+   "canonical_module": "Profile Management",
+   "pillar": "HCM",
+   "reason": "Profile Management not referenced in the provided release notes.",
+   "recommendation": "Confirm Profile Management is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+   "risk": "Low — no evidence of change in this release",
+   "status": "Not In Scope"
+  },
+  {
+   "canonical_module": "Receiving",
+   "pillar": "SCM",
+   "reason": "Receiving not referenced in the provided release notes.",
+   "recommendation": "Confirm Receiving is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+   "risk": "Low — no evidence of change in this release",
+   "status": "Not In Scope"
+  },
+  {
+   "canonical_module": "Recruiting",
+   "pillar": "HCM",
+   "reason": "Recruiting not referenced in the provided release notes.",
+   "recommendation": "Confirm Recruiting is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+   "risk": "Low — no evidence of change in this release",
+   "status": "Not In Scope"
+  },
+  {
+   "canonical_module": "Replenishment Planning",
+   "pillar": "SCM",
+   "reason": "Replenishment Planning not referenced in the provided release notes.",
+   "recommendation": "Confirm Replenishment Planning is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+   "risk": "Low — no evidence of change in this release",
+   "status": "Not In Scope"
+  },
+  {
+   "canonical_module": "Sales and Operations Planning",
+   "pillar": "SCM",
+   "reason": "Sales and Operations Planning not referenced in the provided release notes.",
+   "recommendation": "Confirm Sales and Operations Planning is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+   "risk": "Low — no evidence of change in this release",
+   "status": "Not In Scope"
+  },
+  {
+   "canonical_module": "Service Logistics",
+   "pillar": "SCM",
+   "reason": "Service Logistics not referenced in the provided release notes.",
+   "recommendation": "Confirm Service Logistics is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+   "risk": "Low — no evidence of change in this release",
+   "status": "Not In Scope"
+  },
+  {
+   "canonical_module": "Shipping",
+   "pillar": "SCM",
+   "reason": "Shipping not referenced in the provided release notes.",
+   "recommendation": "Confirm Shipping is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+   "risk": "Low — no evidence of change in this release",
+   "status": "Not In Scope"
+  },
+  {
+   "canonical_module": "Succession Management",
+   "pillar": "HCM",
+   "reason": "Succession Management not referenced in the provided release notes.",
+   "recommendation": "Confirm Succession Management is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+   "risk": "Low — no evidence of change in this release",
+   "status": "Not In Scope"
+  },
+  {
+   "canonical_module": "Supply Chain Collaboration",
+   "pillar": "SCM",
+   "reason": "Supply Chain Collaboration not referenced in the provided release notes.",
+   "recommendation": "Confirm Supply Chain Collaboration is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+   "risk": "Low — no evidence of change in this release",
+   "status": "Not In Scope"
+  },
+  {
+   "canonical_module": "Supply Chain Orchestration",
+   "pillar": "SCM",
+   "reason": "Supply Chain Orchestration not referenced in the provided release notes.",
+   "recommendation": "Confirm Supply Chain Orchestration is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+   "risk": "Low — no evidence of change in this release",
+   "status": "Not In Scope"
+  },
+  {
+   "canonical_module": "Supply Planning",
+   "pillar": "SCM",
+   "reason": "Supply Planning not referenced in the provided release notes.",
+   "recommendation": "Confirm Supply Planning is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+   "risk": "Low — no evidence of change in this release",
+   "status": "Not In Scope"
+  },
+  {
+   "canonical_module": "Talent Management",
+   "pillar": "HCM",
+   "reason": "Talent Management not referenced in the provided release notes.",
+   "recommendation": "Confirm Talent Management is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+   "risk": "Low — no evidence of change in this release",
+   "status": "Not In Scope"
+  },
+  {
+   "canonical_module": "Transportation Management",
+   "pillar": "SCM",
+   "reason": "Transportation Management not referenced in the provided release notes.",
+   "recommendation": "Confirm Transportation Management is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+   "risk": "Low — no evidence of change in this release",
+   "status": "Not In Scope"
+  },
+  {
+   "canonical_module": "Warehouse Management",
+   "pillar": "SCM",
+   "reason": "Warehouse Management not referenced in the provided release notes.",
+   "recommendation": "Confirm Warehouse Management is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+   "risk": "Low — no evidence of change in this release",
+   "status": "Not In Scope"
+  },
+  {
+   "canonical_module": "Workforce Directory",
+   "pillar": "HCM",
+   "reason": "Workforce Directory not referenced in the provided release notes.",
+   "recommendation": "Confirm Workforce Directory is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+   "risk": "Low — no evidence of change in this release",
+   "status": "Not In Scope"
+  },
+  {
+   "canonical_module": "Workforce Management",
+   "pillar": "HCM",
+   "reason": "Workforce Management not referenced in the provided release notes.",
+   "recommendation": "Confirm Workforce Management is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+   "risk": "Low — no evidence of change in this release",
+   "status": "Not In Scope"
+  },
+  {
+   "canonical_module": "Workforce Structures",
+   "pillar": "HCM",
+   "reason": "Workforce Structures not referenced in the provided release notes.",
+   "recommendation": "Confirm Workforce Structures is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+   "risk": "Low — no evidence of change in this release",
+   "status": "Not In Scope"
+  }
+ ],
+ "deprecated_features": [
+  {
+   "action_required": "migrate",
+   "citation_tier": "INFERRED",
+   "deadline": "Verify end-of-support date in Oracle Lifetime Support Policy",
+   "deprecation_type": "Removed",
+   "description": "gone",
+   "feature_name": "Legacy SOAP",
+   "module": "Payables",
+   "replacement": "migrate",
+   "source_citation": "Inferred — verify against Oracle docs"
+  },
+  {
+   "action_required": "Plan migration away from deprecated feature. No direct replacement specified — contact Oracle Support",
+   "citation_tier": "INFERRED",
+   "deadline": "Verify in Oracle Lifetime Support Policy",
+   "deprecation_type": "Removed",
+   "description": "The legacy SOAP API is deprecated and removed",
+   "feature_name": "The legacy SOAP API",
+   "module": "Platform",
+   "replacement": "No direct replacement specified — contact Oracle Support",
+   "source_citation": "Inferred from release notes — verify against Oracle MOS/Readiness"
+  }
+ ],
+ "document_summary": "Docs.",
+ "executive_summary": "Docs.",
+ "failed_groups": [],
+ "groups_succeeded": 2,
+ "groups_total": 2,
+ "impacted_configurations": [
+  {
+   "action_required": "a",
+   "citation_tier": "INFERRED",
+   "client_relevant": true,
+   "config_area": "Approvals",
+   "description": "d",
+   "evidence": {
+    "applicability_status": "POTENTIAL",
+    "customer_scope_evidence": {
+     "matched_provenance_sources": [],
+     "matched_values": []
+    },
+    "decision_evidence": [
+     {
+      "checked_value": "Finance",
+      "result": "empty",
+      "source": "user_selected_modules"
+     },
+     {
+      "checked_value": "Finance",
+      "result": "empty",
+      "source": "project_selected_modules"
+     },
+     {
+      "checked_value": "Finance",
+      "result": "empty",
+      "source": "workbook_detected_modules"
+     }
+    ],
+    "decision_reason": "No overlap found between this finding's module/pillar and any declared customer scope.",
+    "integration": {
+     "evidence_source": "",
+     "source_type": "",
+     "status": "NOT_REQUIRED"
+    },
+    "linked_coverage_gap_modules": [],
+    "linked_regression_tests": {
+     "available": false,
+     "reason": "PROJECT_SCOPING_REQUIRED"
+    },
+    "match_strength": "NO_MATCH",
+    "needs_scope_review": false,
+    "release_feature_label": "Approvals",
+    "resolution_status": "RESOLVED_MODULE"
+   },
+   "impact_confidence": "CONFIGURATION_DEPENDENT",
+   "module": "Payables",
+   "severity": "High",
+   "severity_basis": "llm",
+   "source_citation": "Inferred — verify against https://www.oracle.com/erp/cloud/readiness/26d/"
+  }
+ ],
+ "impacted_integrations": [
+  {
+   "change_type": "Removed",
+   "citation_tier": "INFERRED",
+   "client_relevant": true,
+   "description": "gone",
+   "evidence": {
+    "applicability_status": "POTENTIAL",
+    "customer_scope_evidence": {
+     "matched_provenance_sources": [],
+     "matched_values": []
+    },
+    "decision_evidence": [
+     {
+      "checked_value": "Finance",
+      "result": "empty",
+      "source": "user_selected_modules"
+     },
+     {
+      "checked_value": "Finance",
+      "result": "empty",
+      "source": "project_selected_modules"
+     },
+     {
+      "checked_value": "Finance",
+      "result": "empty",
+      "source": "workbook_detected_modules"
+     }
+    ],
+    "decision_reason": "No overlap found between this finding's module/pillar and any declared customer scope.",
+    "integration": {
+     "evidence_source": "",
+     "source_type": "",
+     "status": "REQUIRED_NOT_CONFIRMED"
+    },
+    "linked_coverage_gap_modules": [],
+    "linked_regression_tests": {
+     "available": false,
+     "reason": "PROJECT_SCOPING_REQUIRED"
+    },
+    "match_strength": "NO_MATCH",
+    "needs_scope_review": false,
+    "release_feature_label": "Legacy SOAP",
+    "resolution_status": "RESOLVED_MODULE"
+   },
+   "impact_confidence": "INTEGRATION",
+   "integration_name": "Legacy SOAP",
+   "module": "Payables",
+   "recommended_action": "migrate",
+   "severity": "High",
+   "severity_basis": "forced:API Breaking/Removed",
+   "source_citation": "Inferred — verify against https://www.oracle.com/erp/cloud/readiness/26d/"
+  }
+ ],
+ "impacted_modules": [
+  {
+   "affected_features": [
+    "Payables screen"
+   ],
+   "ai_impact": true,
+   "change_type": "Breaking",
+   "citation_tier": "INFERRED",
+   "client_relevant": true,
+   "evidence": {
+    "applicability_status": "POTENTIAL",
+    "customer_scope_evidence": {
+     "matched_provenance_sources": [],
+     "matched_values": []
+    },
+    "decision_evidence": [
+     {
+      "checked_value": "Finance",
+      "result": "empty",
+      "source": "user_selected_modules"
+     },
+     {
+      "checked_value": "Finance",
+      "result": "empty",
+      "source": "project_selected_modules"
+     },
+     {
+      "checked_value": "Finance",
+      "result": "empty",
+      "source": "workbook_detected_modules"
+     }
+    ],
+    "decision_reason": "No overlap found between this finding's module/pillar and any declared customer scope.",
+    "integration": {
+     "evidence_source": "",
+     "source_type": "",
+     "status": "NOT_REQUIRED"
+    },
+    "linked_coverage_gap_modules": [],
+    "linked_regression_tests": {
+     "available": false,
+     "reason": "PROJECT_SCOPING_REQUIRED"
+    },
+    "match_strength": "NO_MATCH",
+    "needs_scope_review": false,
+    "release_feature_label": "Payables screen",
+    "resolution_status": "RESOLVED_MODULE"
+   },
+   "financial_impact": "Low",
+   "impact_confidence": "CONFIGURATION_DEPENDENT",
+   "impact_description": "Payables changed.",
+   "integration_impact": false,
+   "key_changes": [
+    "Payables change"
+   ],
+   "module_name": "Payables",
+   "pillar": "Financials",
+   "risk_level": "Critical",
+   "risk_score": 5,
+   "risk_score_label": "5/5 — Critical",
+   "severity": "High",
+   "severity_basis": "forced:API Breaking/Removed",
+   "severity_justification": "API breaking change or removal — immediate integration remediation required",
+   "source_citation": "Inferred — verify against Oracle docs",
+   "transaction_impact": "Medium",
+   "ui_impact": "High"
+  },
+  {
+   "affected_features": [
+    "General Ledger screen"
+   ],
+   "ai_impact": false,
+   "change_type": "Enhancement",
+   "citation_tier": "INFERRED",
+   "client_relevant": false,
+   "evidence": {
+    "applicability_status": "POTENTIAL",
+    "customer_scope_evidence": {
+     "matched_provenance_sources": [],
+     "matched_values": []
+    },
+    "decision_evidence": [
+     {
+      "checked_value": "Finance",
+      "result": "empty",
+      "source": "user_selected_modules"
+     },
+     {
+      "checked_value": "Finance",
+      "result": "empty",
+      "source": "project_selected_modules"
+     },
+     {
+      "checked_value": "Finance",
+      "result": "empty",
+      "source": "workbook_detected_modules"
+     }
+    ],
+    "decision_reason": "No overlap found between this finding's module/pillar and any declared customer scope.",
+    "integration": {
+     "evidence_source": "",
+     "source_type": "",
+     "status": "NOT_REQUIRED"
+    },
+    "linked_coverage_gap_modules": [],
+    "linked_regression_tests": {
+     "available": false,
+     "reason": "PROJECT_SCOPING_REQUIRED"
+    },
+    "match_strength": "NO_MATCH",
+    "needs_scope_review": false,
+    "release_feature_label": "General Ledger screen",
+    "resolution_status": "RESOLVED_MODULE"
+   },
+   "financial_impact": "Low",
+   "impact_confidence": "NOT_APPLICABLE",
+   "impact_description": "General Ledger changed.",
+   "integration_impact": false,
+   "key_changes": [
+    "General Ledger change"
+   ],
+   "module_name": "General Ledger",
+   "pillar": "Financials",
+   "risk_level": "High",
+   "risk_score": 4,
+   "risk_score_label": "4/5 — High",
+   "severity": "High",
+   "severity_basis": "upgraded:Financial Core Impact",
+   "severity_justification": "Financial/accounting impact — compliance and audit risk requires High priority",
+   "source_citation": "Inferred — verify against Oracle docs",
+   "transaction_impact": "Medium",
+   "ui_impact": "Low"
+  },
+  {
+   "affected_features": [
+    "Inventory Management screen"
+   ],
+   "ai_impact": false,
+   "change_type": "Enhancement",
+   "citation_tier": "INFERRED",
+   "client_relevant": false,
+   "evidence": {
+    "applicability_status": "POTENTIAL",
+    "customer_scope_evidence": {
+     "matched_provenance_sources": [],
+     "matched_values": []
+    },
+    "decision_evidence": [
+     {
+      "checked_value": "SCM",
+      "result": "empty",
+      "source": "user_selected_modules"
+     },
+     {
+      "checked_value": "SCM",
+      "result": "empty",
+      "source": "project_selected_modules"
+     },
+     {
+      "checked_value": "SCM",
+      "result": "empty",
+      "source": "workbook_detected_modules"
+     }
+    ],
+    "decision_reason": "No overlap found between this finding's module/pillar and any declared customer scope.",
+    "integration": {
+     "evidence_source": "",
+     "source_type": "",
+     "status": "NOT_REQUIRED"
+    },
+    "linked_coverage_gap_modules": [],
+    "linked_regression_tests": {
+     "available": false,
+     "reason": "PROJECT_SCOPING_REQUIRED"
+    },
+    "match_strength": "NO_MATCH",
+    "needs_scope_review": false,
+    "release_feature_label": "Inventory Management screen",
+    "resolution_status": "RESOLVED_MODULE"
+   },
+   "financial_impact": "Low",
+   "impact_confidence": "NOT_APPLICABLE",
+   "impact_description": "Inventory Management changed.",
+   "integration_impact": false,
+   "key_changes": [
+    "Inventory Management change"
+   ],
+   "module_name": "Inventory Management",
+   "pillar": "SCM",
+   "risk_level": "High",
+   "risk_score": 4,
+   "risk_score_label": "4/5 — High",
+   "severity": "High",
+   "severity_basis": "llm",
+   "severity_justification": "LLM assessment",
+   "source_citation": "Inferred — verify against Oracle docs",
+   "transaction_impact": "Medium",
+   "ui_impact": "Low"
+  },
+  {
+   "affected_features": [
+    "Human Resources screen"
+   ],
+   "ai_impact": false,
+   "change_type": "Enhancement",
+   "citation_tier": "INFERRED",
+   "client_relevant": false,
+   "evidence": {
+    "applicability_status": "POTENTIAL",
+    "customer_scope_evidence": {
+     "matched_provenance_sources": [],
+     "matched_values": []
+    },
+    "decision_evidence": [
+     {
+      "checked_value": "HCM",
+      "result": "empty",
+      "source": "user_selected_modules"
+     },
+     {
+      "checked_value": "HCM",
+      "result": "empty",
+      "source": "project_selected_modules"
+     },
+     {
+      "checked_value": "HCM",
+      "result": "empty",
+      "source": "workbook_detected_modules"
+     }
+    ],
+    "decision_reason": "No overlap found between this finding's module/pillar and any declared customer scope.",
+    "integration": {
+     "evidence_source": "",
+     "source_type": "",
+     "status": "NOT_REQUIRED"
+    },
+    "linked_coverage_gap_modules": [],
+    "linked_regression_tests": {
+     "available": false,
+     "reason": "PROJECT_SCOPING_REQUIRED"
+    },
+    "match_strength": "NO_MATCH",
+    "needs_scope_review": false,
+    "release_feature_label": "Human Resources screen",
+    "resolution_status": "RESOLVED_MODULE"
+   },
+   "financial_impact": "Low",
+   "impact_confidence": "NOT_APPLICABLE",
+   "impact_description": "Human Resources changed.",
+   "integration_impact": false,
+   "key_changes": [
+    "Human Resources change"
+   ],
+   "module_name": "Human Resources",
+   "pillar": "HCM",
+   "risk_level": "High",
+   "risk_score": 4,
+   "risk_score_label": "4/5 — High",
+   "severity": "Medium",
+   "severity_basis": "llm",
+   "severity_justification": "LLM assessment",
+   "source_citation": "Inferred — verify against Oracle docs",
+   "transaction_impact": "Medium",
+   "ui_impact": "Low"
+  },
+  {
+   "affected_features": [
+    "Procurement screen"
+   ],
+   "ai_impact": false,
+   "change_type": "Enhancement",
+   "citation_tier": "INFERRED",
+   "client_relevant": false,
+   "evidence": {
+    "applicability_status": "POTENTIAL",
+    "customer_scope_evidence": {
+     "matched_provenance_sources": [],
+     "matched_values": []
+    },
+    "decision_evidence": [
+     {
+      "checked_value": "Procurement",
+      "result": "empty",
+      "source": "user_selected_modules"
+     },
+     {
+      "checked_value": "Procurement",
+      "result": "empty",
+      "source": "project_selected_modules"
+     },
+     {
+      "checked_value": "Procurement",
+      "result": "empty",
+      "source": "workbook_detected_modules"
+     }
+    ],
+    "decision_reason": "No overlap found between this finding's module/pillar and any declared customer scope.",
+    "integration": {
+     "evidence_source": "",
+     "source_type": "",
+     "status": "NOT_REQUIRED"
+    },
+    "linked_coverage_gap_modules": [],
+    "linked_regression_tests": {
+     "available": false,
+     "reason": "PROJECT_SCOPING_REQUIRED"
+    },
+    "match_strength": "NO_MATCH",
+    "needs_scope_review": false,
+    "release_feature_label": "Procurement screen",
+    "resolution_status": "RESOLVED_PILLAR"
+   },
+   "financial_impact": "Low",
+   "impact_confidence": "NOT_APPLICABLE",
+   "impact_description": "Procurement changed.",
+   "integration_impact": false,
+   "key_changes": [
+    "Procurement change"
+   ],
+   "module_name": "Procurement",
+   "pillar": "Financials",
+   "risk_level": "Medium",
+   "risk_score": 3,
+   "risk_score_label": "3/5 — Medium",
+   "severity": "Low",
+   "severity_basis": "llm",
+   "severity_justification": "LLM assessment",
+   "source_citation": "Inferred — verify against Oracle docs",
+   "transaction_impact": "Medium",
+   "ui_impact": "Low"
+  }
+ ],
+ "next_steps": [
+  {
+   "action_id": "RA-001",
+   "linked_finding": "",
+   "order": 1,
+   "owner_role": "",
+   "priority": "Immediate",
+   "title": "Migrate SOAP"
+  },
+  {
+   "action_id": "RA-002",
+   "linked_finding": "Payables",
+   "order": 2,
+   "owner_role": "Oracle Financials Consultant",
+   "priority": "Immediate",
+   "title": "Address High Impact: Payables"
+  },
+  {
+   "action_id": "RA-003",
+   "linked_finding": "General Ledger",
+   "order": 3,
+   "owner_role": "Oracle Financials Consultant",
+   "priority": "Immediate",
+   "title": "Address High Impact: General Ledger"
+  },
+  {
+   "action_id": "RA-004",
+   "linked_finding": "Inventory Management",
+   "order": 4,
+   "owner_role": "Oracle SCM Consultant",
+   "priority": "Immediate",
+   "title": "Address High Impact: Inventory Management"
+  },
+  {
+   "action_id": "RA-005",
+   "linked_finding": "Legacy SOAP",
+   "order": 5,
+   "owner_role": "Technical Architect / Integration Developer",
+   "priority": "Immediate",
+   "title": "Fix Integration: Legacy SOAP"
+  }
+ ],
+ "opt_in_tracker": [
+  {
+   "action_required": "See Oracle Cloud Readiness for configuration steps",
+   "business_impact": "master data upload for bulk maintenance of banks and bank branches in Japan Idea Lab Small scale Potential Setup Manage Tax Partners Exclusion of Receivables transactions from tax partner integration None Setup Required Payables Agent Payables Agent ",
+   "effort": "Medium",
+   "feature": "None Setup Required Payables Agent",
+   "module": "Finance",
+   "opt_in_required": true,
+   "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26d/fins26d/26D-fin-wn-t78734.htm",
+   "upgrade_dependency": "Verify Oracle patch/update level before enabling"
+  },
+  {
+   "action_required": "See Oracle Cloud Readiness for configuration steps",
+   "business_impact": "ance of banks and bank branches in Japan Idea Lab Small scale Potential Setup Manage Tax Partners Exclusion of Receivables transactions from tax partner integration None Setup Required Payables Agent Payables Agent for invoice ingestion, compliance a",
+   "effort": "Medium",
+   "feature": "Payables Agent",
+   "module": "Finance",
+   "opt_in_required": true,
+   "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26d/fins26d/26D-fin-wn-t78734.htm",
+   "upgrade_dependency": "Verify Oracle patch/update level before enabling"
+  },
+  {
+   "action_required": "See Oracle Cloud Readiness for configuration steps",
+   "business_impact": "x Partners Exclusion of Receivables transactions from tax partner integration None Setup Required Payables Agent Payables Agent for invoice ingestion, compliance and control AI agent Redwood Platform None Opt In Payables Agent Payables Period Close W",
+   "effort": "Medium",
+   "feature": "None Opt In Payables Agent",
+   "module": "Finance",
+   "opt_in_required": true,
+   "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26d/fins26d/26D-fin-wn-t78734.htm",
+   "upgrade_dependency": "Verify Oracle patch/update level before enabling"
+  },
+  {
+   "action_required": "See Oracle Cloud Readiness for configuration steps",
+   "business_impact": "onfigure procurement business functions Redwood Platform None Opt In plus Setup Common Procurement Create intake requests for procurement contracts Redwood Platform Small scale Potential Setup Common Procurement Intake Request Creation Assistant - Cr",
+   "effort": "Medium",
+   "feature": "Procurement Intake Request Creation Assistant",
+   "module": "Procurement",
+   "opt_in_required": true,
+   "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26d/proc26d/26D-procurement-wn-t78744.htm",
+   "upgrade_dependency": "Verify Oracle patch/update level before enabling"
+  }
+ ],
+ "overall_risk": "High",
+ "recommended_actions": [
+  {
+   "action_id": "RA-001",
+   "category": "Integration",
+   "citation_tier": "INFERRED",
+   "description": "d",
+   "priority": "Immediate",
+   "source_citation": "Inferred — verify against https://www.oracle.com/erp/cloud/readiness/26d/",
+   "title": "Migrate SOAP"
+  },
+  {
+   "action_id": "RA-002",
+   "category": "Testing",
+   "citation_tier": "INFERRED",
+   "dependencies": [],
+   "description": "High-severity finding in Payables: Payables changed.\n\nRequired changes:\n• Payables change",
+   "due_before_go_live": true,
+   "effort": "Medium",
+   "linked_finding": "Payables",
+   "owner_role": "Oracle Financials Consultant",
+   "priority": "Immediate",
+   "source_citation": "Inferred — verify against Oracle docs",
+   "title": "Address High Impact: Payables"
+  },
+  {
+   "action_id": "RA-003",
+   "category": "Testing",
+   "citation_tier": "INFERRED",
+   "dependencies": [],
+   "description": "High-severity finding in General Ledger: General Ledger changed.\n\nRequired changes:\n• General Ledger change",
+   "due_before_go_live": true,
+   "effort": "Medium",
+   "linked_finding": "General Ledger",
+   "owner_role": "Oracle Financials Consultant",
+   "priority": "Immediate",
+   "source_citation": "Inferred — verify against Oracle docs",
+   "title": "Address High Impact: General Ledger"
+  },
+  {
+   "action_id": "RA-004",
+   "category": "Testing",
+   "citation_tier": "INFERRED",
+   "dependencies": [],
+   "description": "High-severity finding in Inventory Management: Inventory Management changed.\n\nRequired changes:\n• Inventory Management change",
+   "due_before_go_live": true,
+   "effort": "Medium",
+   "linked_finding": "Inventory Management",
+   "owner_role": "Oracle SCM Consultant",
+   "priority": "Immediate",
+   "source_citation": "Inferred — verify against Oracle docs",
+   "title": "Address High Impact: Inventory Management"
+  },
+  {
+   "action_id": "RA-005",
+   "category": "Integration",
+   "citation_tier": "INFERRED",
+   "dependencies": [],
+   "description": "Removed change to Legacy SOAP: gone\n\nAction: migrate",
+   "due_before_go_live": true,
+   "effort": "High",
+   "linked_finding": "Legacy SOAP",
+   "owner_role": "Technical Architect / Integration Developer",
+   "priority": "Immediate",
+   "source_citation": "Inferred — verify against Oracle Readiness",
+   "title": "Fix Integration: Legacy SOAP"
+  }
+ ],
+ "redwood_impacts": [],
+ "regression_test_areas": [
+  {
+   "area": "Invoice entry",
+   "citation_tier": "INFERRED",
+   "module": "Payables",
+   "priority": "P1",
+   "rationale": "r",
+   "source_citation": "Inferred — verify against https://www.oracle.com/erp/cloud/readiness/26d/",
+   "test_scope": "ts"
+  },
+  {
+   "area": "Payables > Payables — Core Functional Regression",
+   "citation_tier": "INFERRED",
+   "estimated_cycles": 2,
+   "linked_finding": "Payables",
+   "module": "Payables",
+   "priority": "P1",
+   "rationale": "Coverage gap — no existing test found for High-severity finding: Payables changed.",
+   "source": "coverage_gap",
+   "source_citation": "Inferred — verify against Oracle docs",
+   "test_scenarios": [
+    "Verify Payables change in Payables — confirm business outcome matches pre-upgrade behavior",
+    "Regression test Payables screen — validate all existing configurations still function correctly",
+    "Test Payables — Core Functional Regression with boundary data and cross-module dependencies (multi-OU, multi-currency)"
+   ],
+   "test_scope": "Verify Payables — Core Functional Regression in Payables after  upgrade. Test all scenarios identified in: Payables changed.. Include edge cases, boundary data, and multi-org scenarios."
+  },
+  {
+   "area": "Payables > Integration Points Validation",
+   "citation_tier": "INFERRED",
+   "estimated_cycles": 2,
+   "linked_finding": "Payables",
+   "module": "Payables",
+   "priority": "P1",
+   "rationale": "Coverage gap — no existing test found for High-severity finding: Payables changed.",
+   "source": "coverage_gap",
+   "source_citation": "Inferred — verify against Oracle docs",
+   "test_scenarios": [
+    "Verify Payables change in Payables — confirm business outcome matches pre-upgrade behavior",
+    "Regression test Payables screen — validate all existing configurations still function correctly",
+    "Test Integration Points Validation with boundary data and cross-module dependencies (multi-OU, multi-currency)"
+   ],
+   "test_scope": "Verify Integration Points Validation in Payables after  upgrade. Test all scenarios identified in: Payables changed.. Include edge cases, boundary data, and multi-org scenarios."
+  },
+  {
+   "area": "General Ledger > General Ledger — Core Functional Regression",
+   "citation_tier": "INFERRED",
+   "estimated_cycles": 2,
+   "linked_finding": "General Ledger",
+   "module": "General Ledger",
+   "priority": "P1",
+   "rationale": "Coverage gap — no existing test found for High-severity finding: General Ledger changed.",
+   "source": "coverage_gap",
+   "source_citation": "Inferred — verify against Oracle docs",
+   "test_scenarios": [
+    "Verify General Ledger change in General Ledger — confirm business outcome matches pre-upgrade behavior",
+    "Regression test General Ledger screen — validate all existing configurations still function correctly",
+    "Test General Ledger — Core Functional Regression with boundary data and cross-module dependencies (multi-OU, multi-currency)"
+   ],
+   "test_scope": "Verify General Ledger — Core Functional Regression in General Ledger after  upgrade. Test all scenarios identified in: General Ledger changed.. Include edge cases, boundary data, and multi-org scenarios."
+  },
+  {
+   "area": "General Ledger > Integration Points Validation",
+   "citation_tier": "INFERRED",
+   "estimated_cycles": 2,
+   "linked_finding": "General Ledger",
+   "module": "General Ledger",
+   "priority": "P1",
+   "rationale": "Coverage gap — no existing test found for High-severity finding: General Ledger changed.",
+   "source": "coverage_gap",
+   "source_citation": "Inferred — verify against Oracle docs",
+   "test_scenarios": [
+    "Verify General Ledger change in General Ledger — confirm business outcome matches pre-upgrade behavior",
+    "Regression test General Ledger screen — validate all existing configurations still function correctly",
+    "Test Integration Points Validation with boundary data and cross-module dependencies (multi-OU, multi-currency)"
+   ],
+   "test_scope": "Verify Integration Points Validation in General Ledger after  upgrade. Test all scenarios identified in: General Ledger changed.. Include edge cases, boundary data, and multi-org scenarios."
+  },
+  {
+   "area": "Inventory Management > Inventory Valuation",
+   "citation_tier": "INFERRED",
+   "estimated_cycles": 2,
+   "linked_finding": "Inventory Management",
+   "module": "Inventory Management",
+   "priority": "P1",
+   "rationale": "Coverage gap — no existing test found for High-severity finding: Inventory Management changed.",
+   "source": "coverage_gap",
+   "source_citation": "Inferred — verify against Oracle docs",
+   "test_scenarios": [
+    "Verify Inventory Management change in Inventory Management — confirm business outcome matches pre-upgrade behavior",
+    "Regression test Inventory Management screen — validate all existing configurations still function correctly",
+    "Test Inventory Valuation with boundary data and cross-module dependencies (multi-OU, multi-currency)"
+   ],
+   "test_scope": "Verify Inventory Valuation in Inventory Management after  upgrade. Test all scenarios identified in: Inventory Management changed.. Include edge cases, boundary data, and multi-org scenarios."
+  },
+  {
+   "area": "Payables > Payables — AI Feature — AI Output Validation",
+   "citation_tier": "INFERRED",
+   "estimated_cycles": 1,
+   "linked_finding": "Payables — AI Feature",
+   "module": "Payables",
+   "priority": "P1",
+   "rationale": "Coverage gap — AI agent introduces automation risk with no existing test found.",
+   "source": "coverage_gap",
+   "source_citation": "Inferred — verify against Oracle docs",
+   "test_scenarios": [
+    "Enable Payables — AI Feature and validate AI suggestions match expected business rules",
+    "Test Payables — AI Feature with boundary/edge case data — verify no incorrect automation",
+    "Confirm existing approval workflows still trigger correctly when AI is active"
+   ],
+   "test_scope": "Validate Payables — AI Feature AI suggestions are accurate and do not bypass existing controls. Test with edge cases and boundary data."
+  },
+  {
+   "area": "Financials > Payables Agent is a new AI — AI Output Validation",
+   "citation_tier": "INFERRED",
+   "estimated_cycles": 1,
+   "linked_finding": "Payables Agent is a new AI",
+   "module": "Financials",
+   "priority": "P1",
+   "rationale": "Coverage gap — AI agent introduces automation risk with no existing test found.",
+   "source": "coverage_gap",
+   "source_citation": "Detected in release notes — verify against Oracle Readiness",
+   "test_scenarios": [
+    "Enable Payables Agent is a new AI and validate AI suggestions match expected business rules",
+    "Test Payables Agent is a new AI with boundary/edge case data — verify no incorrect automation",
+    "Confirm existing approval workflows still trigger correctly when AI is active"
+   ],
+   "test_scope": "Validate Payables Agent is a new AI AI suggestions are accurate and do not bypass existing controls. Test with edge cases and boundary data."
+  },
+  {
+   "area": "Finance > Payables Agent — AI Output Validation",
+   "citation_tier": "INFERRED",
+   "estimated_cycles": 1,
+   "linked_finding": "Payables Agent",
+   "module": "Finance",
+   "priority": "P1",
+   "rationale": "Coverage gap — AI agent introduces automation risk with no existing test found.",
+   "source": "coverage_gap",
+   "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26d/fins26d/26D-fin-wn-t78734.htm",
+   "test_scenarios": [
+    "Enable Payables Agent and validate AI suggestions match expected business rules",
+    "Test Payables Agent with boundary/edge case data — verify no incorrect automation",
+    "Confirm existing approval workflows still trigger correctly when AI is active"
+   ],
+   "test_scope": "Validate Payables Agent AI suggestions are accurate and do not bypass existing controls. Test with edge cases and boundary data."
+  },
+  {
+   "area": "Finance > None Setup Required Payables Agent — AI Output Validation",
+   "citation_tier": "INFERRED",
+   "estimated_cycles": 1,
+   "linked_finding": "None Setup Required Payables Agent",
+   "module": "Finance",
+   "priority": "P3",
+   "rationale": "Coverage gap — AI agent introduces automation risk with no existing test found. Listed from QAVA's agent data, not found in your release text — only relevant if you enable it.",
+   "source": "coverage_gap",
+   "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26d/fins26d/26D-fin-wn-t78734.htm",
+   "test_scenarios": [
+    "Enable None Setup Required Payables Agent and validate AI suggestions match expected business rules",
+    "Test None Setup Required Payables Agent with boundary/edge case data — verify no incorrect automation",
+    "Confirm existing approval workflows still trigger correctly when AI is active"
+   ],
+   "test_scope": "Validate None Setup Required Payables Agent AI suggestions are accurate and do not bypass existing controls. Test with edge cases and boundary data."
+  },
+  {
+   "area": "Finance > None Opt In Payables Agent — AI Output Validation",
+   "citation_tier": "INFERRED",
+   "estimated_cycles": 1,
+   "linked_finding": "None Opt In Payables Agent",
+   "module": "Finance",
+   "priority": "P3",
+   "rationale": "Coverage gap — AI agent introduces automation risk with no existing test found. Listed from QAVA's agent data, not found in your release text — only relevant if you enable it.",
+   "source": "coverage_gap",
+   "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26d/fins26d/26D-fin-wn-t78734.htm",
+   "test_scenarios": [
+    "Enable None Opt In Payables Agent and validate AI suggestions match expected business rules",
+    "Test None Opt In Payables Agent with boundary/edge case data — verify no incorrect automation",
+    "Confirm existing approval workflows still trigger correctly when AI is active"
+   ],
+   "test_scope": "Validate None Opt In Payables Agent AI suggestions are accurate and do not bypass existing controls. Test with edge cases and boundary data."
+  },
+  {
+   "area": "Finance > Oracle Erp Cloud Payables Agent — AI Output Validation",
+   "citation_tier": "INFERRED",
+   "estimated_cycles": 1,
+   "linked_finding": "Oracle Erp Cloud Payables Agent",
+   "module": "Finance",
+   "priority": "P3",
+   "rationale": "Coverage gap — AI agent introduces automation risk with no existing test found. Listed from QAVA's agent data, not found in your release text — only relevant if you enable it.",
+   "source": "coverage_gap",
+   "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26d/fins26d/26D-fin-wn-f51289.htm",
+   "test_scenarios": [
+    "Enable Oracle Erp Cloud Payables Agent and validate AI suggestions match expected business rules",
+    "Test Oracle Erp Cloud Payables Agent with boundary/edge case data — verify no incorrect automation",
+    "Confirm existing approval workflows still trigger correctly when AI is active"
+   ],
+   "test_scope": "Validate Oracle Erp Cloud Payables Agent AI suggestions are accurate and do not bypass existing controls. Test with edge cases and boundary data."
+  },
+  {
+   "area": "Finance > Page Yes Na Payables Agent — AI Output Validation",
+   "citation_tier": "INFERRED",
+   "estimated_cycles": 1,
+   "linked_finding": "Page Yes Na Payables Agent",
+   "module": "Finance",
+   "priority": "P3",
+   "rationale": "Coverage gap — AI agent introduces automation risk with no existing test found. Listed from QAVA's agent data, not found in your release text — only relevant if you enable it.",
+   "source": "coverage_gap",
+   "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26d/fins26d/26D-fin-wn-f51289.htm",
+   "test_scenarios": [
+    "Enable Page Yes Na Payables Agent and validate AI suggestions match expected business rules",
+    "Test Page Yes Na Payables Agent with boundary/edge case data — verify no incorrect automation",
+    "Confirm existing approval workflows still trigger correctly when AI is active"
+   ],
+   "test_scope": "Validate Page Yes Na Payables Agent AI suggestions are accurate and do not bypass existing controls. Test with edge cases and boundary data."
+  },
+  {
+   "area": "Finance > Insights Yes Na Payables Agent — AI Output Validation",
+   "citation_tier": "INFERRED",
+   "estimated_cycles": 1,
+   "linked_finding": "Insights Yes Na Payables Agent",
+   "module": "Finance",
+   "priority": "P3",
+   "rationale": "Coverage gap — AI agent introduces automation risk with no existing test found. Listed from QAVA's agent data, not found in your release text — only relevant if you enable it.",
+   "source": "coverage_gap",
+   "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26d/fins26d/26D-fin-wn-f51289.htm",
+   "test_scenarios": [
+    "Enable Insights Yes Na Payables Agent and validate AI suggestions match expected business rules",
+    "Test Insights Yes Na Payables Agent with boundary/edge case data — verify no incorrect automation",
+    "Confirm existing approval workflows still trigger correctly when AI is active"
+   ],
+   "test_scope": "Validate Insights Yes Na Payables Agent AI suggestions are accurate and do not bypass existing controls. Test with edge cases and boundary data."
+  },
+  {
+   "area": "Procurement > Procurement Intake Request Creation Assistant — AI Output Validation",
+   "citation_tier": "INFERRED",
+   "estimated_cycles": 1,
+   "linked_finding": "Procurement Intake Request Creation Assistant",
+   "module": "Procurement",
+   "priority": "P3",
+   "rationale": "Coverage gap — AI agent introduces automation risk with no existing test found. Listed from QAVA's agent data, not found in your release text — only relevant if you enable it.",
+   "source": "coverage_gap",
+   "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26d/proc26d/26D-procurement-wn-t78744.htm",
+   "test_scenarios": [
+    "Enable Procurement Intake Request Creation Assistant and validate AI suggestions match expected business rules",
+    "Test Procurement Intake Request Creation Assistant with boundary/edge case data — verify no incorrect automation",
+    "Confirm existing approval workflows still trigger correctly when AI is active"
+   ],
+   "test_scope": "Validate Procurement Intake Request Creation Assistant AI suggestions are accurate and do not bypass existing controls. Test with edge cases and boundary data."
+  },
+  {
+   "area": "Procurement > Supplier Portal Supplier Portal Advisor — AI Output Validation",
+   "citation_tier": "INFERRED",
+   "estimated_cycles": 1,
+   "linked_finding": "Supplier Portal Supplier Portal Advisor",
+   "module": "Procurement",
+   "priority": "P3",
+   "rationale": "Coverage gap — AI agent introduces automation risk with no existing test found. Listed from QAVA's agent data, not found in your release text — only relevant if you enable it.",
+   "source": "coverage_gap",
+   "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26d/proc26d/26D-procurement-wn-t75123.htm",
+   "test_scenarios": [
+    "Enable Supplier Portal Supplier Portal Advisor and validate AI suggestions match expected business rules",
+    "Test Supplier Portal Supplier Portal Advisor with boundary/edge case data — verify no incorrect automation",
+    "Confirm existing approval workflows still trigger correctly when AI is active"
+   ],
+   "test_scope": "Validate Supplier Portal Supplier Portal Advisor AI suggestions are accurate and do not bypass existing controls. Test with edge cases and boundary data."
+  },
+  {
+   "area": "Procurement > View Conversation Agent — AI Output Validation",
+   "citation_tier": "INFERRED",
+   "estimated_cycles": 1,
+   "linked_finding": "View Conversation Agent",
+   "module": "Procurement",
+   "priority": "P3",
+   "rationale": "Coverage gap — AI agent introduces automation risk with no existing test found. Listed from QAVA's agent data, not found in your release text — only relevant if you enable it.",
+   "source": "coverage_gap",
+   "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26d/proc26d/26D-procurement-wn-f50533.htm",
+   "test_scenarios": [
+    "Enable View Conversation Agent and validate AI suggestions match expected business rules",
+    "Test View Conversation Agent with boundary/edge case data — verify no incorrect automation",
+    "Confirm existing approval workflows still trigger correctly when AI is active"
+   ],
+   "test_scope": "Validate View Conversation Agent AI suggestions are accurate and do not bypass existing controls. Test with edge cases and boundary data."
+  },
+  {
+   "area": "Procurement > Prc Intelligent Agent — AI Output Validation",
+   "citation_tier": "INFERRED",
+   "estimated_cycles": 1,
+   "linked_finding": "Prc Intelligent Agent",
+   "module": "Procurement",
+   "priority": "P3",
+   "rationale": "Coverage gap — AI agent introduces automation risk with no existing test found. Listed from QAVA's agent data, not found in your release text — only relevant if you enable it.",
+   "source": "coverage_gap",
+   "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26d/proc26d/26D-procurement-wn-f50533.htm",
+   "test_scenarios": [
+    "Enable Prc Intelligent Agent and validate AI suggestions match expected business rules",
+    "Test Prc Intelligent Agent with boundary/edge case data — verify no incorrect automation",
+    "Confirm existing approval workflows still trigger correctly when AI is active"
+   ],
+   "test_scope": "Validate Prc Intelligent Agent AI suggestions are accurate and do not bypass existing controls. Test with edge cases and boundary data."
+  },
+  {
+   "area": "Procurement > Procurement Conversation Assistant — AI Output Validation",
+   "citation_tier": "INFERRED",
+   "estimated_cycles": 1,
+   "linked_finding": "Procurement Conversation Assistant",
+   "module": "Procurement",
+   "priority": "P3",
+   "rationale": "Coverage gap — AI agent introduces automation risk with no existing test found. Listed from QAVA's agent data, not found in your release text — only relevant if you enable it.",
+   "source": "coverage_gap",
+   "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26d/proc26d/26D-procurement-wn-f50533.htm",
+   "test_scenarios": [
+    "Enable Procurement Conversation Assistant and validate AI suggestions match expected business rules",
+    "Test Procurement Conversation Assistant with boundary/edge case data — verify no incorrect automation",
+    "Confirm existing approval workflows still trigger correctly when AI is active"
+   ],
+   "test_scope": "Validate Procurement Conversation Assistant AI suggestions are accurate and do not bypass existing controls. Test with edge cases and boundary data."
+  },
+  {
+   "area": "Procurement > Intake Request Creation Assistant — AI Output Validation",
+   "citation_tier": "INFERRED",
+   "estimated_cycles": 1,
+   "linked_finding": "Intake Request Creation Assistant",
+   "module": "Procurement",
+   "priority": "P3",
+   "rationale": "Coverage gap — AI agent introduces automation risk with no existing test found. Listed from QAVA's agent data, not found in your release text — only relevant if you enable it.",
+   "source": "coverage_gap",
+   "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26d/proc26d/26D-procurement-wn-f50314.htm",
+   "test_scenarios": [
+    "Enable Intake Request Creation Assistant and validate AI suggestions match expected business rules",
+    "Test Intake Request Creation Assistant with boundary/edge case data — verify no incorrect automation",
+    "Confirm existing approval workflows still trigger correctly when AI is active"
+   ],
+   "test_scope": "Validate Intake Request Creation Assistant AI suggestions are accurate and do not bypass existing controls. Test with edge cases and boundary data."
+  },
+  {
+   "area": "Procurement > Intake Request Summarization Agent — AI Output Validation",
+   "citation_tier": "INFERRED",
+   "estimated_cycles": 1,
+   "linked_finding": "Intake Request Summarization Agent",
+   "module": "Procurement",
+   "priority": "P3",
+   "rationale": "Coverage gap — AI agent introduces automation risk with no existing test found. Listed from QAVA's agent data, not found in your release text — only relevant if you enable it.",
+   "source": "coverage_gap",
+   "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26d/proc26d/26D-procurement-wn-f50312.htm",
+   "test_scenarios": [
+    "Enable Intake Request Summarization Agent and validate AI suggestions match expected business rules",
+    "Test Intake Request Summarization Agent with boundary/edge case data — verify no incorrect automation",
+    "Confirm existing approval workflows still trigger correctly when AI is active"
+   ],
+   "test_scope": "Validate Intake Request Summarization Agent AI suggestions are accurate and do not bypass existing controls. Test with edge cases and boundary data."
+  },
+  {
+   "area": "Procurement > Intake Request Summary Assistant — AI Output Validation",
+   "citation_tier": "INFERRED",
+   "estimated_cycles": 1,
+   "linked_finding": "Intake Request Summary Assistant",
+   "module": "Procurement",
+   "priority": "P3",
+   "rationale": "Coverage gap — AI agent introduces automation risk with no existing test found. Listed from QAVA's agent data, not found in your release text — only relevant if you enable it.",
+   "source": "coverage_gap",
+   "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26d/proc26d/26D-procurement-wn-f50312.htm",
+   "test_scenarios": [
+    "Enable Intake Request Summary Assistant and validate AI suggestions match expected business rules",
+    "Test Intake Request Summary Assistant with boundary/edge case data — verify no incorrect automation",
+    "Confirm existing approval workflows still trigger correctly when AI is active"
+   ],
+   "test_scope": "Validate Intake Request Summary Assistant AI suggestions are accurate and do not bypass existing controls. Test with edge cases and boundary data."
+  },
+  {
+   "area": "Self Service Procurement > Self Service Procurement Ai Agent — AI Output Validation",
+   "citation_tier": "INFERRED",
+   "estimated_cycles": 1,
+   "linked_finding": "Self Service Procurement Ai Agent",
+   "module": "Self Service Procurement",
+   "priority": "P3",
+   "rationale": "Coverage gap — AI agent introduces automation risk with no existing test found. Listed from QAVA's agent data, not found in your release text — only relevant if you enable it.",
+   "source": "coverage_gap",
+   "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26d/ssproc26d/26D-ssproc-wn-f50397.htm",
+   "test_scenarios": [
+    "Enable Self Service Procurement Ai Agent and validate AI suggestions match expected business rules",
+    "Test Self Service Procurement Ai Agent with boundary/edge case data — verify no incorrect automation",
+    "Confirm existing approval workflows still trigger correctly when AI is active"
+   ],
+   "test_scope": "Validate Self Service Procurement Ai Agent AI suggestions are accurate and do not bypass existing controls. Test with edge cases and boundary data."
+  },
+  {
+   "area": "Self Service Procurement > Procurement Policy Advisor — AI Output Validation",
+   "citation_tier": "INFERRED",
+   "estimated_cycles": 1,
+   "linked_finding": "Procurement Policy Advisor",
+   "module": "Self Service Procurement",
+   "priority": "P3",
+   "rationale": "Coverage gap — AI agent introduces automation risk with no existing test found. Listed from QAVA's agent data, not found in your release text — only relevant if you enable it.",
+   "source": "coverage_gap",
+   "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26d/ssproc26d/26D-ssproc-wn-f50397.htm",
+   "test_scenarios": [
+    "Enable Procurement Policy Advisor and validate AI suggestions match expected business rules",
+    "Test Procurement Policy Advisor with boundary/edge case data — verify no incorrect automation",
+    "Confirm existing approval workflows still trigger correctly when AI is active"
+   ],
+   "test_scope": "Validate Procurement Policy Advisor AI suggestions are accurate and do not bypass existing controls. Test with edge cases and boundary data."
+  },
+  {
+   "area": "Self Service Procurement > Purchase Requisition Status Advisor — AI Output Validation",
+   "citation_tier": "INFERRED",
+   "estimated_cycles": 1,
+   "linked_finding": "Purchase Requisition Status Advisor",
+   "module": "Self Service Procurement",
+   "priority": "P3",
+   "rationale": "Coverage gap — AI agent introduces automation risk with no existing test found. Listed from QAVA's agent data, not found in your release text — only relevant if you enable it.",
+   "source": "coverage_gap",
+   "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26d/ssproc26d/26D-ssproc-wn-f50397.htm",
+   "test_scenarios": [
+    "Enable Purchase Requisition Status Advisor and validate AI suggestions match expected business rules",
+    "Test Purchase Requisition Status Advisor with boundary/edge case data — verify no incorrect automation",
+    "Confirm existing approval workflows still trigger correctly when AI is active"
+   ],
+   "test_scope": "Validate Purchase Requisition Status Advisor AI suggestions are accurate and do not bypass existing controls. Test with edge cases and boundary data."
+  },
+  {
+   "area": "Self Service Procurement > Purchase Requisition Assistant — AI Output Validation",
+   "citation_tier": "INFERRED",
+   "estimated_cycles": 1,
+   "linked_finding": "Purchase Requisition Assistant",
+   "module": "Self Service Procurement",
+   "priority": "P3",
+   "rationale": "Coverage gap — AI agent introduces automation risk with no existing test found. Listed from QAVA's agent data, not found in your release text — only relevant if you enable it.",
+   "source": "coverage_gap",
+   "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26d/ssproc26d/26D-ssproc-wn-f50397.htm",
+   "test_scenarios": [
+    "Enable Purchase Requisition Assistant and validate AI suggestions match expected business rules",
+    "Test Purchase Requisition Assistant with boundary/edge case data — verify no incorrect automation",
+    "Confirm existing approval workflows still trigger correctly when AI is active"
+   ],
+   "test_scope": "Validate Purchase Requisition Assistant AI suggestions are accurate and do not bypass existing controls. Test with edge cases and boundary data."
+  },
+  {
+   "area": "Self Service Procurement > Purchase Requisition Chat Assistant — AI Output Validation",
+   "citation_tier": "INFERRED",
+   "estimated_cycles": 1,
+   "linked_finding": "Purchase Requisition Chat Assistant",
+   "module": "Self Service Procurement",
+   "priority": "P3",
+   "rationale": "Coverage gap — AI agent introduces automation risk with no existing test found. Listed from QAVA's agent data, not found in your release text — only relevant if you enable it.",
+   "source": "coverage_gap",
+   "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26d/ssproc26d/26D-ssproc-wn-f50397.htm",
+   "test_scenarios": [
+    "Enable Purchase Requisition Chat Assistant and validate AI suggestions match expected business rules",
+    "Test Purchase Requisition Chat Assistant with boundary/edge case data — verify no incorrect automation",
+    "Confirm existing approval workflows still trigger correctly when AI is active"
+   ],
+   "test_scope": "Validate Purchase Requisition Chat Assistant AI suggestions are accurate and do not bypass existing controls. Test with edge cases and boundary data."
+  },
+  {
+   "area": "Self Service Procurement > Purchase Requisition Agent — AI Output Validation",
+   "citation_tier": "INFERRED",
+   "estimated_cycles": 1,
+   "linked_finding": "Purchase Requisition Agent",
+   "module": "Self Service Procurement",
+   "priority": "P3",
+   "rationale": "Coverage gap — AI agent introduces automation risk with no existing test found. Listed from QAVA's agent data, not found in your release text — only relevant if you enable it.",
+   "source": "coverage_gap",
+   "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26d/ssproc26d/26D-ssproc-wn-f47411.htm",
+   "test_scenarios": [
+    "Enable Purchase Requisition Agent and validate AI suggestions match expected business rules",
+    "Test Purchase Requisition Agent with boundary/edge case data — verify no incorrect automation",
+    "Confirm existing approval workflows still trigger correctly when AI is active"
+   ],
+   "test_scope": "Validate Purchase Requisition Agent AI suggestions are accurate and do not bypass existing controls. Test with edge cases and boundary data."
+  }
+ ],
+ "release_version": "26D",
+ "risk_score": 50,
+ "stats": {
+  "ai_capabilities_count": 22,
+  "analysis_complete": true,
+  "analysis_status": "complete",
+  "analysis_warnings": [],
+  "breaking_changes": 2,
+  "critical_count": 1,
+  "deprecated_items": 2,
+  "groups_failed": 0,
+  "groups_total": 2,
+  "high_severity_count": 4,
+  "knowledge_canonical_module": null,
+  "knowledge_chunks_used": 0,
+  "knowledge_grounded": false,
+  "low_severity_count": 1,
+  "medium_severity_count": 1,
+  "opt_in_required_count": 4,
+  "redwood_changes_count": 0,
+  "total_actions": 5,
+  "total_impacted_modules": 5,
+  "total_regression_areas": 28
+ },
+ "summary_lines": [
+  "Analysis complete (2 of 2 passes succeeded).",
+  "5 modules impacted — 3 High, 1 Medium, 1 Low.",
+  "2 breaking/removed changes and 2 deprecated items need migration planning.",
+  "22 AI capabilities listed (3 found in your release text; 19 from QAVA's known / ingested agent data only — not named in your text, verify before relying on them).",
+  "4 opt-in features need an enable/skip decision.",
+  "28 regression areas (9 P1); 27 have no existing test in your library.",
+  "Evidence: 0 of 64 citations matched ingested Oracle documentation; the rest are inferred — verify against Oracle docs."
+ ],
+ "validation_summary": {
+  "confidence": 1.0,
+  "errors": [],
+  "valid": true
+ }
+}

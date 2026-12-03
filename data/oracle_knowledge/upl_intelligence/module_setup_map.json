@@ -1,0 +1,941 @@
+{
+ "_meta": {
+  "artifact": "module_setup_map",
+  "attribution": "Derived from Oracle repositories released under the Universal Permissive License 1.0; each record carries repo, commit, path and copyright. Licence text must accompany any redistribution of the source files themselves.",
+  "basis": "inferred_name_match",
+  "generated_by": "scripts/build_module_setup_map.py",
+  "live_store_written": false,
+  "reading": "Which registry areas a module pack's setup lives in. Names are joined by a hand-written table; no ordering between tasks is published or implied.",
+  "sme_review": "pending",
+  "source": {
+   "commit": "cab75890fcb954a553fa0e6fc3c8d3239d867c3a",
+   "copyright": "Copyright (c) 2026 Oracle and/or its affiliates.",
+   "licence": "UPL-1.0",
+   "path": "pillars",
+   "repo": "oracle/Fusion-Setup-Configuration-Registry"
+  },
+  "verification_level": "machine_extracted_from_vendor_file"
+ },
+ "counts": {
+  "gaps": [
+   "B2C Service",
+   "Field Service",
+   "Help Desk",
+   "Accounting Hub",
+   "Cash Management",
+   "Financials Common",
+   "Revenue Management",
+   "Tax",
+   "Career Development",
+   "HCM Integration",
+   "Journeys",
+   "Oracle Me",
+   "Skills",
+   "Succession Planning",
+   "Grants Management",
+   "Project Execution",
+   "Project Reporting",
+   "Demand Management",
+   "Order Promising",
+   "Product Development",
+   "Quality Management",
+   "SCM Common"
+  ],
+  "modules": 54,
+  "with_registry_tasks": 32
+ },
+ "modules": [
+  {
+   "gap": "no setup-task files for this module in the pinned registry commit (not the same as no setup in Oracle)",
+   "module": "B2C Service",
+   "pillar": "CX",
+   "registry": [],
+   "task_count": 0
+  },
+  {
+   "gap": "no setup-task files for this module in the pinned registry commit (not the same as no setup in Oracle)",
+   "module": "Field Service",
+   "pillar": "CX",
+   "registry": [],
+   "task_count": 0
+  },
+  {
+   "gap": "no setup-task files for this module in the pinned registry commit (not the same as no setup in Oracle)",
+   "module": "Help Desk",
+   "pillar": "CX",
+   "registry": [],
+   "task_count": 0
+  },
+  {
+   "gap": "no setup-task files for this module in the pinned registry commit (not the same as no setup in Oracle)",
+   "module": "Accounting Hub",
+   "pillar": "Financials",
+   "registry": [],
+   "task_count": 0
+  },
+  {
+   "gap": null,
+   "load_modes": {
+    "FSM": 2
+   },
+   "module": "Budgetary Control",
+   "pillar": "Financials",
+   "registry": [
+    {
+     "functional_areas": [
+      "Budgetary Control and Encumbrance Accounting"
+     ],
+     "offering": "Financials",
+     "pillar": "ERP",
+     "tasks": 2
+    }
+   ],
+   "task_count": 2
+  },
+  {
+   "gap": "no setup-task files for this module in the pinned registry commit (not the same as no setup in Oracle)",
+   "module": "Cash Management",
+   "pillar": "Financials",
+   "registry": [],
+   "task_count": 0
+  },
+  {
+   "gap": null,
+   "load_modes": {
+    "FSM": 9
+   },
+   "module": "Expenses",
+   "pillar": "Financials",
+   "registry": [
+    {
+     "functional_areas": [
+      "Expenses"
+     ],
+     "offering": "Financials",
+     "pillar": "ERP",
+     "tasks": 9
+    }
+   ],
+   "task_count": 9
+  },
+  {
+   "gap": "no setup-task files for this module in the pinned registry commit (not the same as no setup in Oracle)",
+   "module": "Financials Common",
+   "pillar": "Financials",
+   "registry": [],
+   "task_count": 0
+  },
+  {
+   "gap": null,
+   "load_modes": {
+    "FSM": 10
+   },
+   "module": "Fixed Assets",
+   "pillar": "Financials",
+   "registry": [
+    {
+     "functional_areas": [
+      "Fixed Assets"
+     ],
+     "offering": "Financials",
+     "pillar": "ERP",
+     "tasks": 10
+    }
+   ],
+   "task_count": 10
+  },
+  {
+   "gap": null,
+   "load_modes": {
+    "ESS": 1,
+    "FBDI": 2,
+    "FSM": 11,
+    "none": 10
+   },
+   "module": "General Ledger",
+   "pillar": "Financials",
+   "registry": [
+    {
+     "functional_areas": [
+      "Financial Reporting Structures",
+      "General Ledger",
+      "Legal Structures"
+     ],
+     "offering": "Financials",
+     "pillar": "ERP",
+     "tasks": 24
+    }
+   ],
+   "task_count": 24
+  },
+  {
+   "gap": null,
+   "load_modes": {
+    "FSM": 20
+   },
+   "module": "Payables",
+   "pillar": "Financials",
+   "registry": [
+    {
+     "functional_areas": [
+      "Payables",
+      "Payments"
+     ],
+     "offering": "Financials",
+     "pillar": "ERP",
+     "tasks": 20
+    }
+   ],
+   "task_count": 20
+  },
+  {
+   "gap": null,
+   "load_modes": {
+    "FBDI": 1,
+    "FSM": 11
+   },
+   "module": "Receivables",
+   "pillar": "Financials",
+   "registry": [
+    {
+     "functional_areas": [
+      "Customer Billing",
+      "Customer Payments",
+      "Customers",
+      "Receivables"
+     ],
+     "offering": "Financials",
+     "pillar": "ERP",
+     "tasks": 12
+    }
+   ],
+   "task_count": 12
+  },
+  {
+   "gap": "no setup-task files for this module in the pinned registry commit (not the same as no setup in Oracle)",
+   "module": "Revenue Management",
+   "pillar": "Financials",
+   "registry": [],
+   "task_count": 0
+  },
+  {
+   "gap": "no setup-task files for this module in the pinned registry commit (not the same as no setup in Oracle)",
+   "module": "Tax",
+   "pillar": "Financials",
+   "registry": [],
+   "task_count": 0
+  },
+  {
+   "gap": null,
+   "load_modes": {
+    "FSM": 3,
+    "REST": 6
+   },
+   "module": "Absence Management",
+   "pillar": "HCM",
+   "registry": [
+    {
+     "functional_areas": [
+      "Absence",
+      "Absence Management Common",
+      "Absences Additional"
+     ],
+     "offering": "Workforce Absence Management",
+     "pillar": "HCM",
+     "tasks": 9
+    }
+   ],
+   "task_count": 9
+  },
+  {
+   "gap": null,
+   "load_modes": {
+    "FSM": 1,
+    "HDL": 12,
+    "REST": 2
+   },
+   "module": "Benefits",
+   "pillar": "HCM",
+   "registry": [
+    {
+     "functional_areas": [
+      "Benefits Eligibility",
+      "Benefits General Configuration",
+      "Benefits Program and Plan Hierarchy"
+     ],
+     "offering": "Benefits Configuration",
+     "pillar": "HCM",
+     "tasks": 15
+    }
+   ],
+   "task_count": 15
+  },
+  {
+   "gap": "no setup-task files for this module in the pinned registry commit (not the same as no setup in Oracle)",
+   "module": "Career Development",
+   "pillar": "HCM",
+   "registry": [],
+   "task_count": 0
+  },
+  {
+   "gap": null,
+   "load_modes": {
+    "FSM": 21,
+    "HDL": 1,
+    "REST": 3
+   },
+   "module": "Compensation",
+   "pillar": "HCM",
+   "registry": [
+    {
+     "functional_areas": [
+      "Compensation Common",
+      "Compensation Data and Batch Controls",
+      "Grade Step Progression",
+      "Individual Compensation Plans and History",
+      "Salary and Base Pay",
+      "Total Rewards Statement",
+      "Workforce Compensation Plan"
+     ],
+     "offering": "Compensation",
+     "pillar": "HCM",
+     "tasks": 25
+    }
+   ],
+   "task_count": 25
+  },
+  {
+   "gap": null,
+   "load_modes": {
+    "FSM": 10,
+    "HDL": 2,
+    "REST": 28
+   },
+   "module": "Global Human Resources",
+   "pillar": "HCM",
+   "registry": [
+    {
+     "functional_areas": [
+      "Collective Agreements",
+      "Departments",
+      "Document Types",
+      "Employment Actions Framework",
+      "Enterprise",
+      "Global Human Resources Common",
+      "Grades",
+      "HCM Responsibilities",
+      "HCM Trees",
+      "Jobs",
+      "Legal and Legislative Organizations",
+      "Locations",
+      "Person Record",
+      "Positions",
+      "Seniority Dates",
+      "Supplementary Organizations"
+     ],
+     "offering": "Global Human Resources",
+     "pillar": "HCM",
+     "tasks": 40
+    }
+   ],
+   "task_count": 40
+  },
+  {
+   "gap": null,
+   "load_modes": {
+    "FSM": 17
+   },
+   "module": "Goal Management",
+   "pillar": "HCM",
+   "registry": [
+    {
+     "functional_areas": [
+      "Development Library Goals",
+      "Goal Management Common",
+      "Goal Plan",
+      "Performance Library Goals",
+      "Review Period"
+     ],
+     "offering": "Goal Management",
+     "pillar": "HCM",
+     "tasks": 17
+    }
+   ],
+   "task_count": 17
+  },
+  {
+   "gap": "no setup-task files for this module in the pinned registry commit (not the same as no setup in Oracle)",
+   "module": "HCM Integration",
+   "pillar": "HCM",
+   "registry": [],
+   "task_count": 0
+  },
+  {
+   "gap": "no setup-task files for this module in the pinned registry commit (not the same as no setup in Oracle)",
+   "module": "Journeys",
+   "pillar": "HCM",
+   "registry": [],
+   "task_count": 0
+  },
+  {
+   "gap": null,
+   "load_modes": {
+    "REST": 11
+   },
+   "module": "Learning",
+   "pillar": "HCM",
+   "registry": [
+    {
+     "functional_areas": [
+      "Learning Catalog",
+      "Learning Resources"
+     ],
+     "offering": "Learning Management",
+     "pillar": "HCM",
+     "tasks": 11
+    }
+   ],
+   "task_count": 11
+  },
+  {
+   "gap": "no setup-task files for this module in the pinned registry commit (not the same as no setup in Oracle)",
+   "module": "Oracle Me",
+   "pillar": "HCM",
+   "registry": [],
+   "task_count": 0
+  },
+  {
+   "gap": null,
+   "load_modes": {
+    "FSM": 52,
+    "HDL": 21,
+    "REST": 6,
+    "none": 9
+   },
+   "module": "Payroll",
+   "pillar": "HCM",
+   "registry": [
+    {
+     "functional_areas": [
+      "Calculation Cards and Calculation Values",
+      "Elements, Earnings and Deductions",
+      "HCM Extract",
+      "Legislation and Country Extension",
+      "Payroll Balances",
+      "Payroll Common",
+      "Payroll Cost Accounting",
+      "Payroll Definition and Calendar",
+      "Payroll Events and Retroactivity",
+      "Payroll Organization Cards",
+      "Payroll Payments and Payslip",
+      "Payroll Process Rule and Flow",
+      "Payroll Rates and Values",
+      "Payroll Tools"
+     ],
+     "offering": "Global Payroll",
+     "pillar": "HCM",
+     "tasks": 88
+    }
+   ],
+   "task_count": 88
+  },
+  {
+   "gap": null,
+   "load_modes": {
+    "FSM": 15,
+    "none": 1
+   },
+   "module": "Performance Management",
+   "pillar": "HCM",
+   "registry": [
+    {
+     "functional_areas": [
+      "Check-in Template",
+      "Performance Document Type",
+      "Performance Management Common",
+      "Performance Process Flow",
+      "Performance Role",
+      "Performance Template",
+      "Performance Template Section",
+      "Requested Feedback Template"
+     ],
+     "offering": "Performance Management",
+     "pillar": "HCM",
+     "tasks": 16
+    }
+   ],
+   "task_count": 16
+  },
+  {
+   "gap": null,
+   "load_modes": {
+    "FSM": 34,
+    "REST": 7,
+    "none": 1
+   },
+   "module": "Recruiting",
+   "pillar": "HCM",
+   "registry": [
+    {
+     "functional_areas": [
+      "Candidate Experience Configuration",
+      "Recruiting Common",
+      "Recruiting Configuration",
+      "Recruiting Content",
+      "Recruiting Foundation"
+     ],
+     "offering": "Recruiting",
+     "pillar": "HCM",
+     "tasks": 42
+    }
+   ],
+   "task_count": 42
+  },
+  {
+   "gap": "no setup-task files for this module in the pinned registry commit (not the same as no setup in Oracle)",
+   "module": "Skills",
+   "pillar": "HCM",
+   "registry": [],
+   "task_count": 0
+  },
+  {
+   "gap": "no setup-task files for this module in the pinned registry commit (not the same as no setup in Oracle)",
+   "module": "Succession Planning",
+   "pillar": "HCM",
+   "registry": [],
+   "task_count": 0
+  },
+  {
+   "gap": null,
+   "load_modes": {
+    "FSM": 20,
+    "REST": 8
+   },
+   "module": "Time and Labor",
+   "pillar": "HCM",
+   "registry": [
+    {
+     "functional_areas": [
+      "Time Clock Device",
+      "Time and Labor Additional",
+      "Time and Labor Common",
+      "Time and Labor Foundation",
+      "Time and Labor Rules",
+      "WFM Processes"
+     ],
+     "offering": "Workforce Time Management",
+     "pillar": "HCM",
+     "tasks": 28
+    }
+   ],
+   "task_count": 28
+  },
+  {
+   "gap": null,
+   "load_modes": {
+    "FBDI": 1,
+    "FSM": 20,
+    "REST": 26,
+    "none": 4
+   },
+   "module": "Procurement",
+   "pillar": "Procurement",
+   "registry": [
+    {
+     "functional_areas": [
+      "External Purchase Prices",
+      "Procurement Foundation",
+      "Purchasing Foundation",
+      "Self Service Procurement",
+      "Sourcing",
+      "Supplier Portal",
+      "Supplier Qualification",
+      "Suppliers"
+     ],
+     "offering": "Procurement",
+     "pillar": "SCM",
+     "tasks": 51
+    }
+   ],
+   "task_count": 51
+  },
+  {
+   "gap": "no setup-task files for this module in the pinned registry commit (not the same as no setup in Oracle)",
+   "module": "Grants Management",
+   "pillar": "Projects",
+   "registry": [],
+   "task_count": 0
+  },
+  {
+   "gap": null,
+   "load_modes": {
+    "FSM": 1,
+    "none": 6
+   },
+   "module": "Project Billing",
+   "pillar": "Projects",
+   "registry": [
+    {
+     "functional_areas": [
+      "Project Foundation"
+     ],
+     "offering": "Project Financial Management",
+     "pillar": "ERP",
+     "tasks": 7
+    }
+   ],
+   "task_count": 7
+  },
+  {
+   "gap": null,
+   "load_modes": {
+    "FSM": 1,
+    "none": 7
+   },
+   "module": "Project Costing",
+   "pillar": "Projects",
+   "registry": [
+    {
+     "functional_areas": [
+      "Project Control",
+      "Project Foundation"
+     ],
+     "offering": "Project Financial Management",
+     "pillar": "ERP",
+     "tasks": 8
+    }
+   ],
+   "task_count": 8
+  },
+  {
+   "gap": "no setup-task files for this module in the pinned registry commit (not the same as no setup in Oracle)",
+   "module": "Project Execution",
+   "pillar": "Projects",
+   "registry": [],
+   "task_count": 0
+  },
+  {
+   "gap": null,
+   "load_modes": {
+    "ESS": 1,
+    "FSM": 3,
+    "HDL": 2,
+    "none": 7
+   },
+   "module": "Project Management",
+   "pillar": "Projects",
+   "registry": [
+    {
+     "functional_areas": [
+      "Project Foundation",
+      "Project Organizations"
+     ],
+     "offering": "Project Financial Management",
+     "pillar": "ERP",
+     "tasks": 13
+    }
+   ],
+   "task_count": 13
+  },
+  {
+   "gap": "no setup-task files for this module in the pinned registry commit (not the same as no setup in Oracle)",
+   "module": "Project Reporting",
+   "pillar": "Projects",
+   "registry": [],
+   "task_count": 0
+  },
+  {
+   "gap": null,
+   "load_modes": {
+    "FSM": 5,
+    "REST": 16
+   },
+   "module": "Cost Management",
+   "pillar": "SCM",
+   "registry": [
+    {
+     "functional_areas": [
+      "Cost Accounting",
+      "Landed Cost Management"
+     ],
+     "offering": "Manufacturing and Supply Chain Materials Management",
+     "pillar": "SCM",
+     "tasks": 21
+    }
+   ],
+   "task_count": 21
+  },
+  {
+   "gap": "no setup-task files for this module in the pinned registry commit (not the same as no setup in Oracle)",
+   "module": "Demand Management",
+   "pillar": "SCM",
+   "registry": [],
+   "task_count": 0
+  },
+  {
+   "gap": null,
+   "load_modes": {
+    "FSM": 1,
+    "REST": 39
+   },
+   "module": "Inventory Management",
+   "pillar": "SCM",
+   "registry": [
+    {
+     "functional_areas": [
+      "Advanced Inventory Management",
+      "Facilities",
+      "Inventory Management",
+      "Items"
+     ],
+     "offering": "Manufacturing and Supply Chain Materials Management",
+     "pillar": "SCM",
+     "tasks": 40
+    }
+   ],
+   "task_count": 40
+  },
+  {
+   "gap": null,
+   "load_modes": {
+    "REST": 3
+   },
+   "module": "Maintenance",
+   "pillar": "SCM",
+   "registry": [
+    {
+     "functional_areas": [
+      "Maintenance Management"
+     ],
+     "offering": "Manufacturing and Supply Chain Materials Management",
+     "pillar": "SCM",
+     "tasks": 3
+    }
+   ],
+   "task_count": 3
+  },
+  {
+   "gap": null,
+   "load_modes": {
+    "FSM": 1,
+    "REST": 11
+   },
+   "module": "Manufacturing",
+   "pillar": "SCM",
+   "registry": [
+    {
+     "functional_areas": [
+      "Manufacturing Master Data"
+     ],
+     "offering": "Manufacturing and Supply Chain Materials Management",
+     "pillar": "SCM",
+     "tasks": 12
+    }
+   ],
+   "task_count": 12
+  },
+  {
+   "gap": null,
+   "load_modes": {
+    "FBDI": 1,
+    "FSM": 5,
+    "REST": 8
+   },
+   "module": "Order Management",
+   "pillar": "SCM",
+   "registry": [
+    {
+     "functional_areas": [
+      "Channel Revenue Management",
+      "Orders",
+      "Pricing"
+     ],
+     "offering": "Order Management",
+     "pillar": "SCM",
+     "tasks": 14
+    }
+   ],
+   "task_count": 14
+  },
+  {
+   "gap": "no setup-task files for this module in the pinned registry commit (not the same as no setup in Oracle)",
+   "module": "Order Promising",
+   "pillar": "SCM",
+   "registry": [],
+   "task_count": 0
+  },
+  {
+   "gap": "no setup-task files for this module in the pinned registry commit (not the same as no setup in Oracle)",
+   "module": "Product Development",
+   "pillar": "SCM",
+   "registry": [],
+   "task_count": 0
+  },
+  {
+   "gap": null,
+   "load_modes": {
+    "FBDI": 4,
+    "FSM": 27,
+    "REST": 10
+   },
+   "module": "Product Management",
+   "pillar": "SCM",
+   "registry": [
+    {
+     "functional_areas": [
+      "Advanced Catalogs",
+      "Catalogs",
+      "Change Orders",
+      "Index Management",
+      "Items",
+      "New Item Requests",
+      "Product Rules",
+      "Product Spoke Systems",
+      "Structures"
+     ],
+     "offering": "Product Management",
+     "pillar": "SCM",
+     "tasks": 41
+    }
+   ],
+   "task_count": 41
+  },
+  {
+   "gap": "no setup-task files for this module in the pinned registry commit (not the same as no setup in Oracle)",
+   "module": "Quality Management",
+   "pillar": "SCM",
+   "registry": [],
+   "task_count": 0
+  },
+  {
+   "gap": null,
+   "load_modes": {
+    "FSM": 1,
+    "REST": 2
+   },
+   "module": "Receiving",
+   "pillar": "SCM",
+   "registry": [
+    {
+     "functional_areas": [
+      "Receipt Accounting",
+      "Receiving"
+     ],
+     "offering": "Manufacturing and Supply Chain Materials Management",
+     "pillar": "SCM",
+     "tasks": 3
+    }
+   ],
+   "task_count": 3
+  },
+  {
+   "gap": null,
+   "load_modes": {
+    "FBDI": 1,
+    "FSM": 1,
+    "REST": 2
+   },
+   "module": "Replenishment Planning",
+   "pillar": "SCM",
+   "registry": [
+    {
+     "functional_areas": [
+      "Supply Chain Planning Configuration"
+     ],
+     "offering": "Supply Chain Planning",
+     "pillar": "SCM",
+     "tasks": 4
+    }
+   ],
+   "task_count": 4
+  },
+  {
+   "gap": "no setup-task files for this module in the pinned registry commit (not the same as no setup in Oracle)",
+   "module": "SCM Common",
+   "pillar": "SCM",
+   "registry": [],
+   "task_count": 0
+  },
+  {
+   "gap": null,
+   "load_modes": {
+    "REST": 11
+   },
+   "module": "Shipping",
+   "pillar": "SCM",
+   "registry": [
+    {
+     "functional_areas": [
+      "Carriers and Transit Times",
+      "Shipping"
+     ],
+     "offering": "Manufacturing and Supply Chain Materials Management",
+     "pillar": "SCM",
+     "tasks": 11
+    }
+   ],
+   "task_count": 11
+  },
+  {
+   "gap": null,
+   "load_modes": {
+    "REST": 1
+   },
+   "module": "Supply Chain Collaboration",
+   "pillar": "SCM",
+   "registry": [
+    {
+     "functional_areas": [
+      "Supply Chain Collaboration"
+     ],
+     "offering": "Manufacturing and Supply Chain Materials Management",
+     "pillar": "SCM",
+     "tasks": 1
+    }
+   ],
+   "task_count": 1
+  },
+  {
+   "gap": null,
+   "load_modes": {
+    "FBDI": 1,
+    "FSM": 1,
+    "REST": 2
+   },
+   "module": "Supply Chain Planning",
+   "pillar": "SCM",
+   "registry": [
+    {
+     "functional_areas": [
+      "Supply Chain Planning Configuration"
+     ],
+     "offering": "Supply Chain Planning",
+     "pillar": "SCM",
+     "tasks": 4
+    }
+   ],
+   "task_count": 4
+  },
+  {
+   "gap": null,
+   "load_modes": {
+    "FBDI": 1,
+    "FSM": 1,
+    "REST": 2
+   },
+   "module": "Supply Planning",
+   "pillar": "SCM",
+   "registry": [
+    {
+     "functional_areas": [
+      "Supply Chain Planning Configuration"
+     ],
+     "offering": "Supply Chain Planning",
+     "pillar": "SCM",
+     "tasks": 4
+    }
+   ],
+   "task_count": 4
+  }
+ ]
+}

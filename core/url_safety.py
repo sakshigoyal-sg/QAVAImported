@@ -73,8 +73,8 @@ def validate_outbound_url(url: str, *, resolve: bool = True, label: str = "URL")
     url = (url or "").strip()
     try:
         parsed = urlparse(url)
-    except Exception:
-        raise UnsafeURLError(f"Invalid {label}.")
+    except Exception as _err:
+        raise UnsafeURLError(f"Invalid {label}.") from _err
     if parsed.scheme not in _ALLOWED_SCHEMES:
         raise UnsafeURLError(f"{label} must use http or https.")
     if parsed.username or parsed.password:
@@ -99,13 +99,13 @@ def validate_outbound_url(url: str, *, resolve: bool = True, label: str = "URL")
     try:
         port = parsed.port or (443 if parsed.scheme == "https" else 80)
         infos = socket.getaddrinfo(host, port, proto=socket.IPPROTO_TCP)
-    except (socket.gaierror, UnicodeError, ValueError):
-        raise UnsafeURLError(f"{label} host could not be resolved.")
+    except (socket.gaierror, UnicodeError, ValueError) as _err:
+        raise UnsafeURLError(f"{label} host could not be resolved.") from _err
     for info in infos:
         try:
             addr = ipaddress.ip_address(info[4][0].split("%")[0])
-        except ValueError:
-            raise UnsafeURLError(f"{label} resolved to an unrecognised address.")
+        except ValueError as _err:
+            raise UnsafeURLError(f"{label} resolved to an unrecognised address.") from _err
         if not _is_public(addr):
             raise UnsafeURLError(f"{label} resolves to a private or internal address.")
     return url
@@ -152,15 +152,15 @@ def resolve_pinned_target(url: str, *, resolve: bool = True, label: str = "URL")
 
     try:
         infos = socket.getaddrinfo(host, port, proto=socket.IPPROTO_TCP)
-    except (socket.gaierror, UnicodeError, ValueError):
-        raise UnsafeURLError(f"{label} host could not be resolved.")
+    except (socket.gaierror, UnicodeError, ValueError) as _err:
+        raise UnsafeURLError(f"{label} host could not be resolved.") from _err
 
     pin_ip: Optional[ipaddress._BaseAddress] = None
     for info in infos:
         try:
             addr = ipaddress.ip_address(info[4][0].split("%")[0])
-        except ValueError:
-            raise UnsafeURLError(f"{label} resolved to an unrecognised address.")
+        except ValueError as _err:
+            raise UnsafeURLError(f"{label} resolved to an unrecognised address.") from _err
         if not _is_public(addr):
             raise UnsafeURLError(f"{label} resolves to a private or internal address.")
         if pin_ip is None:

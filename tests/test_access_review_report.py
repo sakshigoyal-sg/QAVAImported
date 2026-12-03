@@ -23,6 +23,8 @@ pytestmark = pytest.mark.anyio
 async def _isolated(monkeypatch, tmp_path):
     db_path = tmp_path / "isolated_portal.db"
     monkeypatch.setattr(_database, "DB_PATH", db_path)
+    from core.settings import settings
+    monkeypatch.setitem(settings.database_backend_map, "identity", "sqlite")
     await _database.init_db()
     sys.modules.pop("access_review_report", None)
     mod = importlib.import_module("access_review_report")

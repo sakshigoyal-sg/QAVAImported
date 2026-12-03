@@ -159,7 +159,7 @@ def test_suite_inspector_points_at_the_studio_not_the_legacy_flow_builder():
 
 # ── Stage C: legacy consolidation ───────────────────────────────────────────
 
-def test_legacy_flow_builder_entry_points_redirect_and_only_the_fallback_opens_it():
+def test_legacy_flow_builder_entry_points_redirect_to_test_discovery():
     # Flow Builder page deleted 2026-11-12; old URLs redirect to Studio's Test Discovery
     redirect = _fn(PORTAL, "_legacyRedirect")
     assert "route.page === 'flow-builder'" in redirect

@@ -88,7 +88,7 @@ def _read(path: Path) -> dict:
     except (OSError, ValueError) as exc:
         # The detail (a server path, a JSON position) belongs in the log, not in an API response.
         logger.error("Feature Adoption could not read %s: %s", path.name, exc)
-        raise FeatureAdoptionError(f"Could not read {path.name}. Check the server log.")
+        raise FeatureAdoptionError(f"Could not read {path.name}. Check the server log.") from exc
 
 
 def _release_path(release: str) -> Path:
@@ -113,7 +113,7 @@ def list_releases() -> List[dict]:
     return out
 
 
-def default_release() -> Optional[str]:
+def default_release(releases: Optional[List[dict]] = None) -> Optional[str]:
     """The last Oracle release that's actually shipped and has published content
     here, else the newest published release, else the newest of any.
 
@@ -123,7 +123,8 @@ def default_release() -> Optional[str]:
     quarter just because its catalogue has already been ingested and curated.
     Picking a specific release via ?release= still shows it regardless.
     """
-    releases = list_releases()
+    if releases is None:
+        releases = list_releases()
     published = [r for r in releases if r["status"] == "published"]
     pick = published or releases
     if not pick:

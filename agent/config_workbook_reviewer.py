@@ -135,8 +135,8 @@ class ConfigWorkbookReviewer:
         """
         try:
             import openpyxl
-        except ImportError:
-            raise ImportError("openpyxl not installed. Run: pip install openpyxl")
+        except ImportError as _err:
+            raise ImportError("openpyxl not installed. Run: pip install openpyxl") from _err
 
         p = Path(path)
         if not p.exists():

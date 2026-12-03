@@ -27,6 +27,7 @@ def _temp_db(monkeypatch, tmp_path):
     the real data/portal.db."""
     db_path = tmp_path / "test_repository_portal.db"
     monkeypatch.setattr(_database, "DB_PATH", db_path)
+    monkeypatch.setitem(settings.database_backend_map, "identity", "sqlite")
     yield db_path
 
 

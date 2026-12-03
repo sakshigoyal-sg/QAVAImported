@@ -28,7 +28,7 @@ from typing import Callable, Optional
 
 from core.automation_studio import adapters, agents, service, store
 from core.automation_studio.engine import Engine, EngineContext
-from core.automation_studio.playwright_driver import browser_self_test
+from core.automation_studio.playwright_driver import browser_self_test, create_run_driver
 
 logger = logging.getLogger(__name__)
 LEASE_SECONDS = 90
@@ -57,7 +57,7 @@ def _scope_check(user_id: int, project_id: int) -> None:
         try:
             await resolve_scope(user, project_id)
         except ScopeDeniedError as e:
-            raise ScopeRevokedError(str(e))
+            raise ScopeRevokedError(str(e)) from e
         # VAPT-008: still allowed to run automation with the role they hold IN this project
         project = await get_project_for_user(project_id, user)
         if not project:
@@ -139,20 +139,15 @@ def execute_run(run: dict, worker_id: str, driver_factory=None) -> str:
     fail_rec = {"v": None}      # the failed step that offered choices, for the live-pick window
     status, reason, summary = "BLOCKED", "", {}
     try:
-        allowed = list(env.get("allowed_hosts") or [])
-        from urllib.parse import urlparse
-        host = urlparse(env["base_url"]).hostname
-        if host and host not in allowed:
-            allowed.append(host)
         login = dict(ad.login_profile)
         login.update(env.get("login_profile") or {})
-        factory = driver_factory or _playwright_factory
-        from core.automation_studio.engine import LazyDriver
-        driver = LazyDriver(lambda: factory(
-            base_url=env["base_url"], allowed_hosts=allowed, evidence_dir=edir, browser=run["browser"],
-            idle_script=ad.idle_script, login_profile=login, username=env.get("credential_username", ""),
+        driver = create_run_driver(
+            driver_factory or _playwright_factory, environment=env,
+            evidence_dir=edir, browser=run["browser"], idle_script=ad.idle_script, login_profile=login,
+            username=env.get("credential_username", ""),
             password_provider=lambda: store.environment_password(pid, env["id"]),
-            upload_root=service.upload_root(pid), log=log))
+            upload_root=service.upload_root(pid), log=log,
+        )
         last_check = {"t": 0.0}
 
         def revalidate():

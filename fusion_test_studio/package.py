@@ -35,6 +35,7 @@ def verify_flow_package(package: Dict[str, Any], signing_key: bytes) -> None:
     envelope = {key: package[key] for key in ("schema_version", "kind", "payload")}
     digest = hashlib.sha256(_canonical(envelope)).hexdigest()
     signature = hmac.new(signing_key, digest.encode("ascii"), hashlib.sha256).hexdigest()
-    if not hmac.compare_digest(digest, package["content_hash"]) or not hmac.compare_digest(signature, package["signature"]):
+    if not hmac.compare_digest(digest, package["content_hash"]) or not hmac.compare_digest(
+        signature, package["signature"]
+    ):
         raise PackageIntegrityError("package integrity verification failed")
-

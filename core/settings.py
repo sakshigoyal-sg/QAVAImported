@@ -13,6 +13,7 @@ Example: MAX_FILE_SIZE_MB=100 uvicorn app:app
 from __future__ import annotations
 
 import os
+from core.env import env_value
 from pathlib import Path
 from typing import Set
 
@@ -252,7 +253,7 @@ class _Settings:
     # ── Environment ────────────────────────────────────────────────────────
     @property
     def env(self) -> str:
-        return os.environ.get("ENV", "development").lower()
+        return env_value("development")
 
     @property
     def is_production(self) -> bool:

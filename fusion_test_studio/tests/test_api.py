@@ -3,6 +3,7 @@ must be set before `fusion_test_studio.api` is first imported anywhere in the
 process, since auth.py parses FUSION_STUDIO_API_KEYS once at import time --
 this file is responsible for being the first (and only) importer of api.py
 in the test suite."""
+
 import os
 import tempfile
 
@@ -28,6 +29,7 @@ from fusion_test_studio import api
 # regardless of import order. This suite's evidence-prune tests must never
 # touch a developer's real evidence directory.
 import fusion_test_studio.browser_agent as _browser_agent
+
 _browser_agent.EVIDENCE_ROOT = os.environ["FUSION_STUDIO_EVIDENCE_DIR"]
 
 client = TestClient(api.app)
@@ -84,9 +86,17 @@ class AuthEnforcementTests(unittest.TestCase):
             ("post", "/api/admin/evidence/prune", {}),
         ):
             with self.subTest(path=path):
-                op = getattr(client, method)(path, json=body, headers=auth("operator-key")) if body is not None else getattr(client, method)(path, headers=auth("operator-key"))
+                op = (
+                    getattr(client, method)(path, json=body, headers=auth("operator-key"))
+                    if body is not None
+                    else getattr(client, method)(path, headers=auth("operator-key"))
+                )
                 self.assertEqual(op.status_code, 403)
-                admin = getattr(client, method)(path, json=body, headers=auth("admin-key")) if body is not None else getattr(client, method)(path, headers=auth("admin-key"))
+                admin = (
+                    getattr(client, method)(path, json=body, headers=auth("admin-key"))
+                    if body is not None
+                    else getattr(client, method)(path, headers=auth("admin-key"))
+                )
                 self.assertEqual(admin.status_code, 200)
 
 
@@ -98,7 +108,10 @@ class AuditTrailTests(unittest.TestCase):
         case_id = created.json()["id"]
         events = api.manager.audit_events("p-audit")
         self.assertTrue(
-            any(e["action"] == "CASE_CREATED" and e["target_id"] == case_id and e["actor"] == "operator-user" for e in events)
+            any(
+                e["action"] == "CASE_CREATED" and e["target_id"] == case_id and e["actor"] == "operator-user"
+                for e in events
+            )
         )
 
     def test_spoofed_reviewer_field_is_ignored_in_favor_of_the_authenticated_actor(self):

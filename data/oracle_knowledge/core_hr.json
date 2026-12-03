@@ -1,0 +1,643 @@
+{
+  "_meta": {
+    "pack": "core_hr",
+    "title": "Core HR (Global Human Resources)",
+    "generated_by": "scripts/build_oracle_knowledge_pack.py",
+    "generated_on": "2026-12-01",
+    "sources": [
+      "data/oracle_taxonomy.json",
+      "data/oracle_module_registry.json",
+      "release_features table (register ingested from the QC'd 26D change_register.json)"
+    ],
+    "scope_rule": "pillar starts with 'Human' and the Oracle readiness folder contains '/Global Human Resources/'",
+    "releases_covered": [
+      "26D"
+    ],
+    "sme_review": "pending",
+    "sme_reviewed_by": null,
+    "extension_policy": "Do not add an entry from general or training knowledge. A row belongs here only if it is read from the sources listed in _meta.sources. New content needs a source file first.",
+    "known_limits": [
+      "Only releases present in release_features are covered (26D today).",
+      "The process hierarchy is Oracle's taxonomy for the whole Employee Lifecycle, not a Core HR-only subset; no module-to-process mapping is asserted.",
+      "No configuration steps, field values or setup guidance are included; those need Oracle product-guide sources that are not ingested."
+    ]
+  },
+  "process": {
+    "name": "Hire to Retire",
+    "l1": "Employee Lifecycle",
+    "l2_to_l3": {
+      "Plan Workforce Deployment": [
+        "Manage Enterprise Structures",
+        "Manage Organizational Structures",
+        "Manage Divisions",
+        "Manage Departments",
+        "Manage Disability Organizations",
+        "Manage Grades (Grades, Grade Ladders, Grade Rates)",
+        "Manage Job Families",
+        "Manage Jobs",
+        "Manage Locations",
+        "Manage Reporting Establishments",
+        "Manage Positions",
+        "Manage Salary Basis"
+      ],
+      "Add Resources": [
+        "Manage Pending Worker",
+        "Hire or Rehire an Employee",
+        "Place or Renew Placement of a Contingent Worker",
+        "Add a Nonworker",
+        "Manage Employment Start Dates"
+      ],
+      "Manage Workforce Lifecycle": [
+        "Manage Temporary Assignment",
+        "Manage Work Relationships",
+        "Manage Areas of Responsibility",
+        "Promote Worker",
+        "Transfer Worker within the Same Legal Entity",
+        "Manage Direct Reports",
+        "Add Secondary Assignment",
+        "Manage Existing Assignment",
+        "End Assignment",
+        "Transfer Worker to a Different Legal Entity",
+        "Change Location",
+        "Change Working Hours",
+        "Manage Person Identifiers for External Applications",
+        "Add or Change Manager",
+        "Manage Role and Approval Delegation",
+        "Manage Journeys"
+      ],
+      "Manage Workforce Records": [
+        "Manage Records Retention Program",
+        "Share Data Access",
+        "Manage Documents of Record",
+        "Manage Seniority Dates",
+        "Use the Worker Directory"
+      ],
+      "Manage Labor Relations": [
+        "Manage Labor Unions & Collective Agreements",
+        "Manage Employment Contracts",
+        "Manage Mass Employee Communications"
+      ],
+      "Manage Employee Relations": [
+        "Manage Grievances",
+        "Manage Disciplinary Actions"
+      ],
+      "Manage Schedules": [
+        "Manage Work Pattern Structures",
+        "Manage and Assign Work Patterns",
+        "View Calendar",
+        "Manage Public Holidays and Other Events"
+      ],
+      "Manage Absences": [
+        "Maintain Absence Enrollments",
+        "Schedule and Record Absences",
+        "Manage Absence Processing",
+        "Report and Analyze Absence Data",
+        "Manage Leave of Absence",
+        "Manage Absence Donation"
+      ],
+      "Manage Personal Information": [
+        "Manage Demographic and Disability Information",
+        "Manage Family and Emergency Contacts",
+        "Manage Identification Information",
+        "Manage Contact Information"
+      ],
+      "Provide Employee Help Desk Support": [
+        "Capture Issue",
+        "Route and Assign Issue",
+        "Diagnose and Resolve Issue",
+        "Manage Help Desk Knowledge"
+      ],
+      "Manage Corporate Social Responsibilities": [
+        "Manage Volunteering",
+        "Participate in Volunteering"
+      ],
+      "Analyze Workforce Deployment": [
+        "Model Workforce Changes",
+        "Analyze Workforce Modeling Changes"
+      ],
+      "Manage Environment, Health and Safety": [
+        "Manage Environment, Health and Safety Incident",
+        "Create Environment, Health and Safety Incident",
+        "Manage Environment, Health and Safety Incident Investigation",
+        "Manage Environment, Health and Safety Incident Actions",
+        "Manage Environment, Health and Safety Incident Events",
+        "Close Environment, Health and Safety Incident"
+      ],
+      "Manage Separations": [
+        "Voluntary Resignation",
+        "Terminate Employee Work Relationship",
+        "Retirement",
+        "End Contingent Worker Placement",
+        "End Nonworker Relationship",
+        "Reverse or Correct Termination"
+      ],
+      "Manage Time and Labor": [
+        "Maintain Time and Labor Profiles and Rules",
+        "Report Time",
+        "Transfer Time",
+        "Approve Time",
+        "Monitor Time",
+        "Request Time Change"
+      ],
+      "Determine Staffing Strategy": [
+        "Set Baseline Staffing Strategy",
+        "Determine Demand",
+        "Create and Maintain Workload Plans"
+      ],
+      "Identify Scheduling Criteria": [
+        "Manage Work Pattern Structures",
+        "Manage Schedule & Attendance Rules",
+        "Create Schedule Generation Profiles"
+      ],
+      "Create and Manage Staffing Schedules": [
+        "Generate Draft and Planned Schedules",
+        "Employee Self Scheduling",
+        "Balance Schedule",
+        "Publish Schedule",
+        "Employee Schedule Updates"
+      ]
+    }
+  },
+  "modules": [
+    {
+      "module": "Document Records",
+      "in_module_registry": true,
+      "changes": [
+        {
+          "release": "26D",
+          "change_id": "26D-F50018",
+          "oracle_feature_id": "50018",
+          "feature_name": "Improved Approval Routing for Document Records Based on Assignment Context",
+          "impact": "Small scale",
+          "enablement": "None",
+          "ai_related": false,
+          "oracle_reference": "https://docs.oracle.com/en/cloud/saas/readiness/hcm/26d/hure-26d/26D-hr-wn-f50018.htm"
+        },
+        {
+          "release": "26D",
+          "change_id": "26D-F50019",
+          "oracle_feature_id": "50019",
+          "feature_name": "Generate Document Records from Uploaded Attachments with AI Assistance",
+          "impact": "Small scale",
+          "enablement": "Potential Setup",
+          "ai_related": true,
+          "oracle_reference": "https://docs.oracle.com/en/cloud/saas/readiness/hcm/26d/hure-26d/26D-hr-wn-f50019.htm"
+        }
+      ]
+    },
+    {
+      "module": "Employment",
+      "in_module_registry": true,
+      "changes": [
+        {
+          "release": "26D",
+          "change_id": "26D-F46449",
+          "oracle_feature_id": "46449",
+          "feature_name": "Redwood Experience for Mass Assignment Changes",
+          "impact": "None",
+          "enablement": "Setup Required",
+          "ai_related": false,
+          "oracle_reference": "https://docs.oracle.com/en/cloud/saas/readiness/hcm/26d/hure-26d/26D-hr-wn-f46449.htm"
+        },
+        {
+          "release": "26D",
+          "change_id": "26D-F47395",
+          "oracle_feature_id": "47395",
+          "feature_name": "Propagate Historical Assignment Changes to Future Records",
+          "impact": "None",
+          "enablement": "Setup Required",
+          "ai_related": false,
+          "oracle_reference": "https://docs.oracle.com/en/cloud/saas/readiness/hcm/26d/hure-26d/26D-hr-wn-f47395.htm"
+        },
+        {
+          "release": "26D",
+          "change_id": "26D-F50060",
+          "oracle_feature_id": "50060",
+          "feature_name": "Redwood Enabled by Default for Employment Pages in Update 27A",
+          "impact": "Larger scale",
+          "enablement": "None",
+          "ai_related": false,
+          "oracle_reference": "https://docs.oracle.com/en/cloud/saas/readiness/hcm/26d/hure-26d/26D-hr-wn-f50060.htm"
+        },
+        {
+          "release": "26D",
+          "change_id": "26D-F50067",
+          "oracle_feature_id": "50067",
+          "feature_name": "Show the Person number Step in the Redwood Edit Pending Worker Process",
+          "impact": "Small scale",
+          "enablement": "Potential Setup",
+          "ai_related": false,
+          "oracle_reference": "https://docs.oracle.com/en/cloud/saas/readiness/hcm/26d/hure-26d/26D-hr-wn-f50067.htm"
+        },
+        {
+          "release": "26D",
+          "change_id": "26D-F50122",
+          "oracle_feature_id": "50122",
+          "feature_name": "Configure Termination and Resignation Dates in Redwood",
+          "impact": "None",
+          "enablement": "Setup Required",
+          "ai_related": false,
+          "oracle_reference": "https://docs.oracle.com/en/cloud/saas/readiness/hcm/26d/hure-26d/26D-hr-wn-f50122.htm"
+        },
+        {
+          "release": "26D",
+          "change_id": "26D-F50992",
+          "oracle_feature_id": "50992",
+          "feature_name": "Retain Transaction Changes On Changing the Effective Date in Redwood Employment Processes",
+          "impact": "None",
+          "enablement": "Setup Required",
+          "ai_related": false,
+          "oracle_reference": "https://docs.oracle.com/en/cloud/saas/readiness/hcm/26d/hure-26d/26D-hr-wn-f50992.htm"
+        },
+        {
+          "release": "26D",
+          "change_id": "26D-F50993",
+          "oracle_feature_id": "50993",
+          "feature_name": "Enhancements to Assignment Change Assistant with AI Assistance",
+          "impact": "Larger scale",
+          "enablement": "Potential Setup",
+          "ai_related": true,
+          "oracle_reference": "https://docs.oracle.com/en/cloud/saas/readiness/hcm/26d/hure-26d/26D-hr-wn-f50993.htm"
+        },
+        {
+          "release": "26D",
+          "change_id": "26D-F50999",
+          "oracle_feature_id": "50999",
+          "feature_name": "Manage Document Records from Redwood Employment Contracts",
+          "impact": "Small scale",
+          "enablement": "None",
+          "ai_related": false,
+          "oracle_reference": "https://docs.oracle.com/en/cloud/saas/readiness/hcm/26d/hure-26d/26D-hr-wn-f50999.htm"
+        },
+        {
+          "release": "26D",
+          "change_id": "26D-F51041",
+          "oracle_feature_id": "51041",
+          "feature_name": "Synchronize Position Name and Blank Position Values Using HCM Data Loader (HDL)",
+          "impact": "Small scale",
+          "enablement": "None",
+          "ai_related": false,
+          "oracle_reference": "https://docs.oracle.com/en/cloud/saas/readiness/hcm/26d/hure-26d/26D-hr-wn-f51041.htm"
+        },
+        {
+          "release": "26D",
+          "change_id": "26D-F51042",
+          "oracle_feature_id": "51042",
+          "feature_name": "Enhanced Population Selection for Redwood Mass Legal Employer Change",
+          "impact": "Small scale",
+          "enablement": "None",
+          "ai_related": false,
+          "oracle_reference": "https://docs.oracle.com/en/cloud/saas/readiness/hcm/26d/hure-26d/26D-hr-wn-f51042.htm"
+        },
+        {
+          "release": "26D",
+          "change_id": "26D-F51184",
+          "oracle_feature_id": "51184",
+          "feature_name": "Translation for Actions, Action Reasons, and Assignment Statuses with Generative AI",
+          "impact": "Small scale",
+          "enablement": "None",
+          "ai_related": true,
+          "oracle_reference": "https://docs.oracle.com/en/cloud/saas/readiness/hcm/26d/hure-26d/26D-hr-wn-f51184.htm"
+        },
+        {
+          "release": "26D",
+          "change_id": "26D-F51283",
+          "oracle_feature_id": "51283",
+          "feature_name": "Inactivate Work Pattern Templates",
+          "impact": "Small scale",
+          "enablement": "None",
+          "ai_related": false,
+          "oracle_reference": "https://docs.oracle.com/en/cloud/saas/readiness/hcm/26d/hure-26d/26D-hr-wn-f51283.htm"
+        },
+        {
+          "release": "26D",
+          "change_id": "26D-F51290",
+          "oracle_feature_id": "51290",
+          "feature_name": "Separate Line Manager Access to Work Patterns",
+          "impact": "None",
+          "enablement": "Security Adjustment",
+          "ai_related": false,
+          "oracle_reference": "https://docs.oracle.com/en/cloud/saas/readiness/hcm/26d/hure-26d/26D-hr-wn-f51290.htm"
+        }
+      ]
+    },
+    {
+      "module": "Journeys",
+      "in_module_registry": true,
+      "changes": [
+        {
+          "release": "26D",
+          "change_id": "26D-F50004",
+          "oracle_feature_id": "50004",
+          "feature_name": "Security for Tasks in Journey Task Library",
+          "impact": "None",
+          "enablement": "Setup Required",
+          "ai_related": true,
+          "oracle_reference": "https://docs.oracle.com/en/cloud/saas/readiness/hcm/26d/hure-26d/26D-hr-wn-f50004.htm"
+        },
+        {
+          "release": "26D",
+          "change_id": "26D-F50005",
+          "oracle_feature_id": "50005",
+          "feature_name": "Process Automation Task Type No Longer Available in Journeys Setup",
+          "impact": "Small scale",
+          "enablement": "None",
+          "ai_related": false,
+          "oracle_reference": "https://docs.oracle.com/en/cloud/saas/readiness/hcm/26d/hure-26d/26D-hr-wn-f50005.htm"
+        },
+        {
+          "release": "26D",
+          "change_id": "26D-F50006",
+          "oracle_feature_id": "50006",
+          "feature_name": "Collection Tasks Available on My Tasks Tab",
+          "impact": "None",
+          "enablement": "Setup Required",
+          "ai_related": false,
+          "oracle_reference": "https://docs.oracle.com/en/cloud/saas/readiness/hcm/26d/hure-26d/26D-hr-wn-f50006.htm"
+        },
+        {
+          "release": "26D",
+          "change_id": "26D-F50007",
+          "oracle_feature_id": "50007",
+          "feature_name": "Add and View Collections Through Guided Journeys",
+          "impact": "None",
+          "enablement": "Setup Required",
+          "ai_related": false,
+          "oracle_reference": "https://docs.oracle.com/en/cloud/saas/readiness/hcm/26d/hure-26d/26D-hr-wn-f50007.htm"
+        },
+        {
+          "release": "26D",
+          "change_id": "26D-F50008",
+          "oracle_feature_id": "50008",
+          "feature_name": "Priority and Tags Available for Collection Tasks",
+          "impact": "Small scale",
+          "enablement": "None",
+          "ai_related": false,
+          "oracle_reference": "https://docs.oracle.com/en/cloud/saas/readiness/hcm/26d/hure-26d/26D-hr-wn-f50008.htm"
+        },
+        {
+          "release": "26D",
+          "change_id": "26D-F50009",
+          "oracle_feature_id": "50009",
+          "feature_name": "Add Tasks to Collection Using AI Assistance",
+          "impact": "None",
+          "enablement": "Setup Required",
+          "ai_related": true,
+          "oracle_reference": "https://docs.oracle.com/en/cloud/saas/readiness/hcm/26d/hure-26d/26D-hr-wn-f50009.htm"
+        },
+        {
+          "release": "26D",
+          "change_id": "26D-F50010",
+          "oracle_feature_id": "50010",
+          "feature_name": "Manage Journeys with AI Assistance",
+          "impact": "None",
+          "enablement": "Setup Required",
+          "ai_related": true,
+          "oracle_reference": "https://docs.oracle.com/en/cloud/saas/readiness/hcm/26d/hure-26d/26D-hr-wn-f50010.htm"
+        },
+        {
+          "release": "26D",
+          "change_id": "26D-F50011",
+          "oracle_feature_id": "50011",
+          "feature_name": "Additional Work Information Displayed in Assigned Journeys",
+          "impact": "Small scale",
+          "enablement": "None",
+          "ai_related": false,
+          "oracle_reference": "https://docs.oracle.com/en/cloud/saas/readiness/hcm/26d/hure-26d/26D-hr-wn-f50011.htm"
+        },
+        {
+          "release": "26D",
+          "change_id": "26D-F50012",
+          "oracle_feature_id": "50012",
+          "feature_name": "Force Close Journeys for Specific Workers",
+          "impact": "None",
+          "enablement": "Setup Required",
+          "ai_related": false,
+          "oracle_reference": "https://docs.oracle.com/en/cloud/saas/readiness/hcm/26d/hure-26d/26D-hr-wn-f50012.htm"
+        },
+        {
+          "release": "26D",
+          "change_id": "26D-F50013",
+          "oracle_feature_id": "50013",
+          "feature_name": "Assign Journey Tasks to Performer Groups",
+          "impact": "None",
+          "enablement": "Setup Required",
+          "ai_related": false,
+          "oracle_reference": "https://docs.oracle.com/en/cloud/saas/readiness/hcm/26d/hure-26d/26D-hr-wn-f50013.htm"
+        },
+        {
+          "release": "26D",
+          "change_id": "26D-F50014",
+          "oracle_feature_id": "50014",
+          "feature_name": "Journey Task Suggestions from Learn and Task Library in Onboard AI Assistant",
+          "impact": "None",
+          "enablement": "Setup Required",
+          "ai_related": true,
+          "oracle_reference": "https://docs.oracle.com/en/cloud/saas/readiness/hcm/26d/hure-26d/26D-hr-wn-f50014.htm"
+        },
+        {
+          "release": "26D",
+          "change_id": "26D-F50015",
+          "oracle_feature_id": "50015",
+          "feature_name": "Relevant Status Displayed for Expired Journeys",
+          "impact": "Small scale",
+          "enablement": "None",
+          "ai_related": false,
+          "oracle_reference": "https://docs.oracle.com/en/cloud/saas/readiness/hcm/26d/hure-26d/26D-hr-wn-f50015.htm"
+        }
+      ]
+    },
+    {
+      "module": "Nudges",
+      "in_module_registry": false,
+      "changes": [
+        {
+          "release": "26D",
+          "change_id": "26D-F49996",
+          "oracle_feature_id": "49996",
+          "feature_name": "Collection Task Available As Nudge Channel",
+          "impact": "Small scale",
+          "enablement": "None",
+          "ai_related": false,
+          "oracle_reference": "https://docs.oracle.com/en/cloud/saas/readiness/hcm/26d/hure-26d/26D-hr-wn-f49996.htm"
+        }
+      ]
+    },
+    {
+      "module": "Person",
+      "in_module_registry": false,
+      "changes": [
+        {
+          "release": "26D",
+          "change_id": "26D-F49282",
+          "oracle_feature_id": "49282",
+          "feature_name": "Person Data Assistant Workflow Agent Enhancements",
+          "impact": "None",
+          "enablement": "Setup Required",
+          "ai_related": true,
+          "oracle_reference": "https://docs.oracle.com/en/cloud/saas/readiness/hcm/26d/hure-26d/26D-hr-wn-f49282.htm"
+        },
+        {
+          "release": "26D",
+          "change_id": "26D-F49547",
+          "oracle_feature_id": "49547",
+          "feature_name": "Control the Display of the Edit Icon in the Photo Section of the Personal Details Page",
+          "impact": "None",
+          "enablement": "Setup Required",
+          "ai_related": false,
+          "oracle_reference": "https://docs.oracle.com/en/cloud/saas/readiness/hcm/26d/hure-26d/26D-hr-wn-f49547.htm"
+        },
+        {
+          "release": "26D",
+          "change_id": "26D-F49548",
+          "oracle_feature_id": "49548",
+          "feature_name": "Control the Display of Actions in the My Contacts Section of the Family and Emergency Contacts Page",
+          "impact": "None",
+          "enablement": "Setup Required",
+          "ai_related": false,
+          "oracle_reference": "https://docs.oracle.com/en/cloud/saas/readiness/hcm/26d/hure-26d/26D-hr-wn-f49548.htm"
+        },
+        {
+          "release": "26D",
+          "change_id": "26D-F49870",
+          "oracle_feature_id": "49870",
+          "feature_name": "Deprecating the Representative Agent (Supervisor Agent Type)",
+          "impact": "Small scale",
+          "enablement": "None",
+          "ai_related": true,
+          "oracle_reference": "https://docs.oracle.com/en/cloud/saas/readiness/hcm/26d/hure-26d/26D-hr-wn-f49870.htm"
+        },
+        {
+          "release": "26D",
+          "change_id": "26D-F50495",
+          "oracle_feature_id": "50495",
+          "feature_name": "Personal Information Assistant and Person Legislative Information Agents Are Replaced by Person Data Assistant Agent",
+          "impact": "Small scale",
+          "enablement": "None",
+          "ai_related": true,
+          "oracle_reference": "https://docs.oracle.com/en/cloud/saas/readiness/hcm/26d/hure-26d/26D-hr-wn-f50495.htm"
+        },
+        {
+          "release": "26D",
+          "change_id": "26D-F50577",
+          "oracle_feature_id": "50577",
+          "feature_name": "Create Business Rules to Identify Duplicate Family and Emergency Contacts",
+          "impact": "None",
+          "enablement": "Setup Required",
+          "ai_related": false,
+          "oracle_reference": "https://docs.oracle.com/en/cloud/saas/readiness/hcm/26d/hure-26d/26D-hr-wn-f50577.htm"
+        },
+        {
+          "release": "26D",
+          "change_id": "26D-F50873",
+          "oracle_feature_id": "50873",
+          "feature_name": "Redwood Enabled by Default for Person Pages",
+          "impact": "Small scale",
+          "enablement": "Potential Setup",
+          "ai_related": false,
+          "oracle_reference": "https://docs.oracle.com/en/cloud/saas/readiness/hcm/26d/hure-26d/26D-hr-wn-f50873.htm"
+        }
+      ]
+    },
+    {
+      "module": "Workforce Structures",
+      "in_module_registry": true,
+      "changes": [
+        {
+          "release": "26D",
+          "change_id": "26D-F49856",
+          "oracle_feature_id": "49856",
+          "feature_name": "Redwood Enabled by Default for Workforce Structures Pages",
+          "impact": "Small scale",
+          "enablement": "Potential Setup",
+          "ai_related": false,
+          "oracle_reference": "https://docs.oracle.com/en/cloud/saas/readiness/hcm/26d/hure-26d/26D-hr-wn-f49856.htm"
+        },
+        {
+          "release": "26D",
+          "change_id": "26D-F49977",
+          "oracle_feature_id": "49977",
+          "feature_name": "Advanced Search Available for Location LOV on Redwood Workforce Structures Pages",
+          "impact": "None",
+          "enablement": "Setup Required",
+          "ai_related": false,
+          "oracle_reference": "https://docs.oracle.com/en/cloud/saas/readiness/hcm/26d/hure-26d/26D-hr-wn-f49977.htm"
+        },
+        {
+          "release": "26D",
+          "change_id": "26D-F49978",
+          "oracle_feature_id": "49978",
+          "feature_name": "Advanced Search Available for Job LOV on Redwood Workforce Structures Pages",
+          "impact": "None",
+          "enablement": "Setup Required",
+          "ai_related": false,
+          "oracle_reference": "https://docs.oracle.com/en/cloud/saas/readiness/hcm/26d/hure-26d/26D-hr-wn-f49978.htm"
+        },
+        {
+          "release": "26D",
+          "change_id": "26D-F49979",
+          "oracle_feature_id": "49979",
+          "feature_name": "Advanced Search Available for Department LOV on Redwood Workforce Structures Pages",
+          "impact": "None",
+          "enablement": "Setup Required",
+          "ai_related": false,
+          "oracle_reference": "https://docs.oracle.com/en/cloud/saas/readiness/hcm/26d/hure-26d/26D-hr-wn-f49979.htm"
+        },
+        {
+          "release": "26D",
+          "change_id": "26D-F49982",
+          "oracle_feature_id": "49982",
+          "feature_name": "Configure HCM Search Views for Redwood Locations Search Page",
+          "impact": "None",
+          "enablement": "Setup Required",
+          "ai_related": false,
+          "oracle_reference": "https://docs.oracle.com/en/cloud/saas/readiness/hcm/26d/hure-26d/26D-hr-wn-f49982.htm"
+        },
+        {
+          "release": "26D",
+          "change_id": "26D-F49983",
+          "oracle_feature_id": "49983",
+          "feature_name": "Translation Editor with Generative AI on Redwood Departments, Job Families, Locations, and Positions Pages",
+          "impact": "None",
+          "enablement": "Setup Required",
+          "ai_related": true,
+          "oracle_reference": "https://docs.oracle.com/en/cloud/saas/readiness/hcm/26d/hure-26d/26D-hr-wn-f49983.htm"
+        },
+        {
+          "release": "26D",
+          "change_id": "26D-F50159",
+          "oracle_feature_id": "50159",
+          "feature_name": "Application-Wide Read-Only Mode Supported on Redwood Workforce Structures Pages",
+          "impact": "Small scale",
+          "enablement": "None",
+          "ai_related": false,
+          "oracle_reference": "https://docs.oracle.com/en/cloud/saas/readiness/hcm/26d/hure-26d/26D-hr-wn-f50159.htm"
+        },
+        {
+          "release": "26D",
+          "change_id": "26D-F51227",
+          "oracle_feature_id": "51227",
+          "feature_name": "Redwood Enabled by Default for Positions Pages and Guided Processes in Update 27A",
+          "impact": "Small scale",
+          "enablement": "Potential Setup",
+          "ai_related": false,
+          "oracle_reference": "https://docs.oracle.com/en/cloud/saas/readiness/hcm/26d/hure-26d/26D-hr-wn-f51227.htm"
+        },
+        {
+          "release": "26D",
+          "change_id": "26D-F51291",
+          "oracle_feature_id": "51291",
+          "feature_name": "View Multi-Select Receivable Materials Field Values in Summary of Changes for Redwood Locations",
+          "impact": "Small scale",
+          "enablement": "None",
+          "ai_related": false,
+          "oracle_reference": "https://docs.oracle.com/en/cloud/saas/readiness/hcm/26d/hure-26d/26D-hr-wn-f51291.htm"
+        }
+      ]
+    }
+  ],
+  "counts": {
+    "modules": 6,
+    "changes": 44
+  }
+}

@@ -24,7 +24,7 @@ Scenario types and their module chains:
 import logging
 import time
 import uuid
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from typing import List, Optional, Dict, Callable, Any
 
 from core.knowledge_graph import KnowledgeGraph, EntityType, Relation

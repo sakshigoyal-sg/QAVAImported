@@ -26,10 +26,8 @@ the same way, and the request returns to PLAN_APPROVED to prepare the load.
 from __future__ import annotations
 
 import hashlib
-import json
 import logging
 import re
-from typing import Optional
 
 from core import config_change as cc
 from core import fusion_environment as fe

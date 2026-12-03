@@ -16,7 +16,7 @@ import re
 from pathlib import Path
 from typing import List, Optional, Dict
 
-from core.knowledge_graph import KnowledgeGraph, EntityType, Relation
+from core.knowledge_graph import KnowledgeGraph, EntityType
 from core.oracle_intelligence.release_delta import ReleaseDelta, ModuleDelta
 
 logger = logging.getLogger(__name__)

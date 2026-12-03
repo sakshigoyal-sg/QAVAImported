@@ -6,13 +6,15 @@ All tools are Oracle Fusion / OIC focused.
 
 from __future__ import annotations
 
+import asyncio
 import json
 import logging
 import os
+import re
 import tempfile
 import time
 from pathlib import Path
-from typing import TYPE_CHECKING, Any, Optional
+from typing import TYPE_CHECKING, Optional
 
 if TYPE_CHECKING:
     from .agent import OracleAgent
@@ -281,6 +283,18 @@ TOOL_DEFINITIONS = [
 
 # ── Tool Executor ──────────────────────────────────────────────────────────────
 
+_PATHISH = re.compile(r"(?:[A-Za-z]:\\|/)[^\s'\"):,;]+|https?://\S+")
+_SQLISH = re.compile(r"(?is)\b(select|insert|update|delete|create|alter|drop)\b.*")
+
+
+def safe_tool_error(exc: BaseException, limit: int = 200) -> str:
+    """Error text that is safe to hand back to the LLM: type name, file paths and URLs replaced,
+    SQL fragments dropped, length capped."""
+    text = _PATHISH.sub("<path>", str(exc))
+    text = _SQLISH.sub("<sql omitted>", text).strip()
+    return f"{type(exc).__name__}: {text[:limit]}" if text else type(exc).__name__
+
+
 class ToolExecutor:
     """Executes tool calls from the LLM, routing to the appropriate agent method."""
 
@@ -298,7 +312,9 @@ class ToolExecutor:
             return json.dumps(result, default=str)
         except Exception as e:
             logger.exception("[ToolExecutor] Tool %s raised: %s", tool_name, e)
-            return json.dumps({"error": str(e), "tool": tool_name})
+            # CR-47: the model (and anything it later writes to a KB entry or a user) gets the error
+            # type and a short redacted message, never raw paths, URLs or SQL; the full text is in the log above.
+            return json.dumps({"error": safe_tool_error(e), "tool": tool_name})
 
     # ── Tool handlers ──────────────────────────────────────────────────────────
 

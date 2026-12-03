@@ -24,6 +24,8 @@ lint:
   stage: lint
   script:
     - python -m compileall -q app.py core agent orchestration plugins validation generators scripts
+    - pip install --cache-dir .cache/pip -r requirements-dev.txt
+    - ruff check --config pyproject.toml .   # CR-38: undefined names, unused imports, bare except, lost exception chains
 
 test:
   stage: test

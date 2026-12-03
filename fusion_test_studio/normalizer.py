@@ -39,38 +39,60 @@ def normalize_events(events: List[RecordingEvent]) -> List[SemanticStep]:
         event.validate()
         if event.event_type in NOISE_EVENTS:
             continue
-        if (event.event_type == "NAVIGATE" and steps and steps[-1].action == "NAVIGATE"
-                and (steps[-1].expected or {}).get("url") == event.url_pattern):
+        if (
+            event.event_type == "NAVIGATE"
+            and steps
+            and steps[-1].action == "NAVIGATE"
+            and (steps[-1].expected or {}).get("url") == event.url_pattern
+        ):
             continue
         target = event.element_label or event.element_name or event.page_title or "the page"
-        locators = build_locator_candidates(event.element_role, event.element_name, event.element_label,
-                                             event.attributes, page_url=event.url_pattern,
-                                             row_context=event.row_context)
+        locators = build_locator_candidates(
+            event.element_role,
+            event.element_name,
+            event.element_label,
+            event.attributes,
+            page_url=event.url_pattern,
+            row_context=event.row_context,
+        )
         confidence = locator_score(locators[0]) if locators else (0.95 if event.event_type == "NAVIGATE" else 0.45)
         target_locators: List = []
         description_kwargs = {"target": target}
         if event.event_type == "DRAG_AND_DROP":
             drop_target = event.target_label or event.target_name or "the target location"
-            target_locators = build_locator_candidates(event.target_role, event.target_name, event.target_label,
-                                                         event.target_attributes, page_url=event.url_pattern)
+            target_locators = build_locator_candidates(
+                event.target_role,
+                event.target_name,
+                event.target_label,
+                event.target_attributes,
+                page_url=event.url_pattern,
+            )
             # A drag is only as trustworthy as its weaker-scored end -- this
             # naturally pushes review_required true (below) when the drop
             # target scored low even though the source scored well, rather
             # than only ever judging the source's own confidence.
             confidence = min(confidence, locator_score(target_locators[0]) if target_locators else 0.45)
             description_kwargs["drop_target"] = drop_target
-        steps.append(SemanticStep(
-            step_id=f"step_{len(steps) + 1:03d}", sequence=len(steps) + 1,
-            action=event.event_type,
-            business_description=ACTION_DESCRIPTIONS[event.event_type].format(**description_kwargs),
-            object_key=_object_key(event), locator_candidates=locators,
-            value_binding=event.value_binding,
-            expected={"url": event.url_pattern} if event.event_type == "NAVIGATE" else None,
-            review_required=event.event_type in SENSITIVE_ACTIONS or confidence < 0.85,
-            confidence=confidence, source_event_ids=[event.event_id],
-            frame_path=event.frame_path, page_url=event.url_pattern, ancestor_context=event.ancestor_context,
-            row_context=event.row_context, target_locator_candidates=target_locators,
-        ))
+        steps.append(
+            SemanticStep(
+                step_id=f"step_{len(steps) + 1:03d}",
+                sequence=len(steps) + 1,
+                action=event.event_type,
+                business_description=ACTION_DESCRIPTIONS[event.event_type].format(**description_kwargs),
+                object_key=_object_key(event),
+                locator_candidates=locators,
+                value_binding=event.value_binding,
+                expected={"url": event.url_pattern} if event.event_type == "NAVIGATE" else None,
+                review_required=event.event_type in SENSITIVE_ACTIONS or confidence < 0.85,
+                confidence=confidence,
+                source_event_ids=[event.event_id],
+                frame_path=event.frame_path,
+                page_url=event.url_pattern,
+                ancestor_context=event.ancestor_context,
+                row_context=event.row_context,
+                target_locator_candidates=target_locators,
+            )
+        )
     return steps
 
 

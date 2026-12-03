@@ -1,0 +1,38 @@
+/* The SIT, E2E and UAT result tables share the same cells and emphasis. */
+#page-est .est-phase-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+#page-est .est-phase-table :is(th, td) {
+  padding: 6px 10px;
+  border: 1px solid #ebe1d1;
+  font-size: 12px;
+}
+
+#page-est .est-phase-table th,
+#page-est .est-phase-alternate {
+  background: #fcf8f1;
+}
+
+#page-est .est-phase-table th {
+  text-align: left;
+  font-weight: 600;
+}
+
+#page-est .est-phase-total {
+  background: #fff0f2;
+  font-weight: 600;
+}
+
+#page-est .est-phase-table :is(.est-phase-days, .est-phase-number) {
+  text-align: right;
+}
+
+#page-est .est-phase-days {
+  width: 120px;
+}
+
+#page-est .est-phase-owner {
+  width: 130px;
+}

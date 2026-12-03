@@ -763,6 +763,35 @@ def test_semantic_search_pushes_the_project_filter_into_the_vector_query(monkeyp
     assert captured == {}                                  # a caller who sees no project never reaches the store
 
 
+@pytest.mark.skipif(os.environ.get("QAVA_TESTS_USE_REAL_DB", "").lower() == "true",
+                    reason="requires pytest database isolation")
+def test_default_chroma_client_uses_the_session_database_directory():
+    from pathlib import Path
+    from core.copilot import vector_store
+
+    directory = Path(vector_store.CHROMA_DIR).resolve()
+    assert directory.parent == _database.DB_PATH.resolve().parent
+    assert directory.parent != (_database.BASE_DIR / "data").resolve()
+    vector_store._get_chroma()
+    assert (directory / "chroma.sqlite3").is_file()
+
+
+@pytest.mark.skipif(os.environ.get("QAVA_TESTS_USE_REAL_DB", "").lower() == "true",
+                    reason="requires pytest database isolation")
+def test_default_kb_and_output_paths_use_the_test_session():
+    from core import evidence_service, kb_design_references, knowledge_base
+    from core.settings import settings
+
+    root = _database.DB_PATH.parent
+    assert (settings.output_dir, settings.upload_dir) == (root / "outputs", root / "uploads")
+    assert evidence_service.STORAGE_ROOT == settings.output_dir / "evidence"
+    assert os.environ["STUDIO_EVIDENCE_ROOT"] == str(settings.output_dir / "studio_evidence")
+    assert knowledge_base.KB_DIR == root / "knowledge_base"
+    for path in (knowledge_base.SUBDIR_TG, knowledge_base.SUBDIR_IA, knowledge_base.SUBDIR_VA,
+                 knowledge_base.SUBDIR_TR, knowledge_base.SUBDIR_RQ, kb_design_references.SUBDIR_DR):
+        assert path.parent == knowledge_base.KB_DIR
+
+
 def test_small_tenant_is_not_starved_by_a_global_top_k(tmp_path, monkeypatch):
     """Reproduction on a REAL Chroma collection: 300 vectors across 5 big tenants, the 3 vectors of tenant
     'SMALL' are far from the query. The old code took the global top-40 then filtered -> 0 results."""
@@ -1049,6 +1078,8 @@ async def routes_env(monkeypatch, tmp_path):
     """Full temp database (init_db) + temp KB directories for route tests."""
     monkeypatch.setattr(_database, "DB_PATH", tmp_path / "routes_portal.db")
     monkeypatch.setitem(_settings.settings.database_backend_map, "identity", "sqlite")
+    # User IDs start over in this database, so their request histories must too.
+    monkeypatch.setattr("app._user_request_times", {})
     root = tmp_path / "kb_routes"
     dirs = {}
     for key, attr in (("tg", "SUBDIR_TG"), ("ia", "SUBDIR_IA"), ("va", "SUBDIR_VA"),
@@ -1370,3 +1401,11 @@ def test_scoped_module_list_holds_only_modules_the_project_has_tests_in(kg_db):
 
     # The unscoped (super_admin) graph is unchanged: every module, tested or not.
     assert {m["name"] for m in kg.get_module_coverage()} == {"Payroll", "Payables", "Marketing"}
+
+
+def test_embedding_dimension_mismatch_is_reported_as_retrieval_failed_never_grounded(copilot_env):
+    from core.copilot.vector_store import EmbeddingMismatchError
+    copilot_env["search_error"] = EmbeddingMismatchError("collection stores 384-dimension vectors but this process produces 1536")
+    result = qe.answer_query("Where is the invoice workbench?")
+    assert result["grounded"] is False and result["grounding_status"] == "retrieval_failed"
+    assert result["sources"] == [] and result["chunks_used"] == 0

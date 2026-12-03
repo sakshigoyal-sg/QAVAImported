@@ -1,0 +1,210 @@
+{
+ "Copilot": {
+  "files_scanned": 20,
+  "assets": {
+   "knowledge_service (shared grounding facade)": [
+    "core/copilot/embeddings.py",
+    "core/copilot/ingestion/oracle_readiness_ingester.py",
+    "core/copilot/rag/query_engine.py"
+   ],
+   "get_context (the only path that carries packs and process models)": [
+    "core/copilot/ingestion/oracle_readiness_ingester.py",
+    "core/copilot/vector_store.py"
+   ],
+   "module packs (54)": [],
+   "Core HR functional pack": [
+    "core/copilot/rag/query_engine.py"
+   ],
+   "process models": [],
+   "taxonomy": [
+    "core/copilot/rag/query_engine.py"
+   ],
+   "release register (26D etc.)": [
+    "core/copilot/ingestion/release_ingester.py"
+   ],
+   "knowledge graph": [],
+   "vector retrieval": [
+    "core/copilot/embeddings.py",
+    "core/copilot/ingestion/github_ingester.py",
+    "core/copilot/ingestion/oracle_doc_scraper.py",
+    "core/copilot/ingestion/oracle_product_docs_ingester.py",
+    "core/copilot/ingestion/oracle_readiness_ingester.py",
+    "core/copilot/ingestion/release_ingester.py",
+    "core/copilot/ingestion/youtube_ingester.py",
+    "core/copilot/rag/hybrid_retriever.py",
+    "core/copilot/rag/query_engine.py",
+    "core/copilot/rag/reranker.py"
+   ]
+  }
+ },
+ "Test generation": {
+  "files_scanned": 8,
+  "assets": {
+   "knowledge_service (shared grounding facade)": [
+    "core/scenario_composer.py",
+    "core/test_generator.py"
+   ],
+   "get_context (the only path that carries packs and process models)": [
+    "core/scenario_composer.py",
+    "core/test_generator.py"
+   ],
+   "module packs (54)": [],
+   "Core HR functional pack": [],
+   "process models": [],
+   "taxonomy": [
+    "core/p2p_golden_pack.py",
+    "core/scenario_interpreter.py"
+   ],
+   "release register (26D etc.)": [
+    "core/p2p_golden_pack.py"
+   ],
+   "knowledge graph": [
+    "core/scenario_builder.py"
+   ],
+   "vector retrieval": []
+  }
+ },
+ "FDD generation": {
+  "files_scanned": 6,
+  "assets": {
+   "knowledge_service (shared grounding facade)": [
+    "generators/fdd_generator.py"
+   ],
+   "get_context (the only path that carries packs and process models)": [
+    "generators/fdd_generator.py"
+   ],
+   "module packs (54)": [],
+   "Core HR functional pack": [],
+   "process models": [],
+   "taxonomy": [],
+   "release register (26D etc.)": [],
+   "knowledge graph": [],
+   "vector retrieval": []
+  }
+ },
+ "Configuration Studio": {
+  "files_scanned": 12,
+  "assets": {
+   "knowledge_service (shared grounding facade)": [],
+   "get_context (the only path that carries packs and process models)": [],
+   "module packs (54)": [],
+   "Core HR functional pack": [],
+   "process models": [],
+   "taxonomy": [],
+   "release register (26D etc.)": [
+    "core/config_platform/store.py"
+   ],
+   "knowledge graph": [
+    "core/config_platform/kg_sync.py"
+   ],
+   "vector retrieval": []
+  }
+ },
+ "Release assurance and impact": {
+  "files_scanned": 13,
+  "assets": {
+   "knowledge_service (shared grounding facade)": [
+    "core/impact_analyzer.py",
+    "core/release_knowledge.py"
+   ],
+   "get_context (the only path that carries packs and process models)": [
+    "core/impact_analyzer.py"
+   ],
+   "module packs (54)": [],
+   "Core HR functional pack": [],
+   "process models": [],
+   "taxonomy": [
+    "core/impact_analyzer.py"
+   ],
+   "release register (26D etc.)": [
+    "core/impact_analyzer.py",
+    "core/oracle_intelligence/release_engine.py",
+    "core/release_cycle.py",
+    "core/release_diff.py",
+    "core/release_knowledge.py",
+    "core/release_whats_new.py"
+   ],
+   "knowledge graph": [
+    "core/impact_analyzer.py",
+    "core/oracle_intelligence/release_engine.py",
+    "core/release_cycle.py",
+    "core/release_knowledge.py"
+   ],
+   "vector retrieval": [
+    "core/impact_analyzer.py",
+    "core/release_diff.py"
+   ]
+  }
+ },
+ "Process intelligence and KG": {
+  "files_scanned": 19,
+  "assets": {
+   "knowledge_service (shared grounding facade)": [
+    "core/knowledge_graph/graph.py",
+    "core/nav_resolver.py",
+    "core/taxonomy_coverage.py"
+   ],
+   "get_context (the only path that carries packs and process models)": [
+    "core/nav_resolver.py"
+   ],
+   "module packs (54)": [],
+   "Core HR functional pack": [],
+   "process models": [],
+   "taxonomy": [
+    "core/taxonomy_coverage.py"
+   ],
+   "release register (26D etc.)": [
+    "core/nav_resolver.py"
+   ],
+   "knowledge graph": [
+    "core/knowledge_graph/__init__.py",
+    "core/knowledge_graph/evidence_queries.py",
+    "core/knowledge_graph/graph.py",
+    "core/knowledge_graph/ingestion.py",
+    "core/knowledge_graph/producers/e2e_scenario.py",
+    "core/knowledge_graph/producers/execution_feedback.py",
+    "core/knowledge_graph/producers/execution_run.py",
+    "core/knowledge_graph/producers/execution_webhook.py",
+    "core/knowledge_graph/producers/test_generation.py",
+    "core/knowledge_graph/producers/video_discovery.py",
+    "core/knowledge_graph/project_process_map.py"
+   ],
+   "vector retrieval": []
+  }
+ },
+ "Automation Studio": {
+  "files_scanned": 24,
+  "assets": {
+   "knowledge_service (shared grounding facade)": [],
+   "get_context (the only path that carries packs and process models)": [],
+   "module packs (54)": [],
+   "Core HR functional pack": [],
+   "process models": [],
+   "taxonomy": [
+    "core/automation_studio/intelligence.py"
+   ],
+   "release register (26D etc.)": [],
+   "knowledge graph": [],
+   "vector retrieval": []
+  }
+ },
+ "Agentic workflows": {
+  "files_scanned": 25,
+  "assets": {
+   "knowledge_service (shared grounding facade)": [],
+   "get_context (the only path that carries packs and process models)": [],
+   "module packs (54)": [],
+   "Core HR functional pack": [],
+   "process models": [],
+   "taxonomy": [
+    "agent/config_workbook_reviewer.py"
+   ],
+   "release register (26D etc.)": [],
+   "knowledge graph": [
+    "agent/mesh/base_agent.py",
+    "agent/mesh/knowledge_mesh_agent.py"
+   ],
+   "vector retrieval": []
+  }
+ }
+}

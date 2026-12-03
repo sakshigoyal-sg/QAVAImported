@@ -30,7 +30,7 @@ from typing import Any, Dict, List, Optional
 from urllib.parse import urlparse
 
 from fastapi import APIRouter, Depends, File, Form, Header, HTTPException, Request, UploadFile
-from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, Response
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
 from pydantic import BaseModel, Field
 
 import core.database as _db
@@ -94,7 +94,7 @@ def _check_studio_target(url: str, label: str = "The application URL") -> None:
             return
         validate_outbound_url(url, resolve=True, label=label)
     except UnsafeURLError as e:
-        raise HTTPException(422, str(e))
+        raise HTTPException(422, str(e)) from e
 
 
 async def _project(project_id: int, user: dict, perm: Optional[Permission] = None) -> dict:
@@ -197,8 +197,8 @@ async def _project_scope(project_id: int, user: dict, perm: Optional[Permission]
     project = await _project(project_id, user, perm)
     try:
         scope = await resolve_scope(user, project_id)
-    except ScopeDeniedError:
-        raise HTTPException(404, "Project not found")
+    except ScopeDeniedError as _err:
+        raise HTTPException(404, "Project not found") from _err
     return scope, project
 
 
@@ -390,7 +390,6 @@ def _attention(project_id: int, runs: List[dict], tests: List[dict], runners_onl
 async def pulse(project_id: int, user: dict = Depends(get_current_user)):
     """Small, frequent status for the Studio header: runners, active runs, badges."""
     await _project(project_id, user)
-    now = time.time()
     workers = _runners(project_id)
     online = [w for w in workers if w["online"]]
     runs = store.list_runs(project_id, limit=400, top_level_only=False)
@@ -437,7 +436,7 @@ def _clean_env(body: EnvIn) -> dict:
     try:
         base = normalize_base_url(body.base_url, allow_loopback_http=_loopback_ok())
     except PolicyError as e:
-        raise HTTPException(422, str(e))
+        raise HTTPException(422, str(e)) from e
     _check_studio_target(base)
     hosts = []
     for h in [urlparse(base).hostname] + list(body.allowed_hosts):
@@ -703,7 +702,7 @@ async def sign_in_check(project_id: int, env_id: int, user: dict = Depends(get_c
     try:
         run = service.enqueue_test_run(project_id, user["id"], t, env, trigger="sign_in_check")
     except ValueError as e:
-        raise HTTPException(422, str(e))
+        raise HTTPException(422, str(e)) from e
     _audit(AuditEvent.STUDIO_RUN_REQUESTED, user, project_id, run["id"], {"kind": "sign_in_check", "environment": env_id})
     return {"run": run}
 
@@ -738,7 +737,7 @@ def _clean_conn(project_id: int, body: ConnIn) -> dict:
     try:
         base = normalize_base_url(body.base_url, allow_loopback_http=_loopback_ok())
     except PolicyError as e:
-        raise HTTPException(422, str(e))
+        raise HTTPException(422, str(e)) from e
     _check_studio_target(base, label="API address")
     path = urlparse(body.base_url.strip()).path.rstrip("/")
     d = body.model_dump()
@@ -754,7 +753,7 @@ def _clean_conn(project_id: int, body: ConnIn) -> dict:
         try:
             tok = normalize_base_url(body.token_url, allow_loopback_http=_loopback_ok())
         except PolicyError as e:
-            raise HTTPException(422, f"Token address: {e}")
+            raise HTTPException(422, f"Token address: {e}") from e
         _check_studio_target(tok, label="Token address")
         d["token_url"] = tok.rstrip("/") + urlparse(body.token_url.strip()).path
     else:
@@ -928,9 +927,9 @@ async def try_connection_request(project_id: int, env_id: int, conn_id: int, bod
             headers=expand(body.headers), body_type=body.body_type, body=expand(body.body),
             soap_action=body.soap_action, timeout=30.0)
     except api_step.ApiBlocked as e:
-        raise HTTPException(409, str(e))
+        raise HTTPException(409, str(e)) from e
     except api_step.ApiError as e:
-        raise HTTPException(502, str(e))
+        raise HTTPException(502, str(e)) from e
     _audit(AuditEvent.STUDIO_ENVIRONMENT_SAVED, user, project_id, env_id,
            {"api_connection": conn["name"], "test_request": method, "status": resp.status})
     detail = api_step.redacted_detail(request, resp, used + more)
@@ -1306,7 +1305,7 @@ async def run_test(project_id: int, test_id: int, body: RunIn, user: dict = Depe
         run = service.enqueue_test_run(project_id, user["id"], t, env, version=body.version, browser=body.browser,
                                        dataset_id=body.dataset_id)
     except ValueError as e:
-        raise HTTPException(422, str(e))
+        raise HTTPException(422, str(e)) from e
     _audit(AuditEvent.STUDIO_RUN_REQUESTED, user, project_id, run["id"], {"test": t["test_key"], "env": env["name"]})
     return {"run": run}
 
@@ -1441,8 +1440,8 @@ async def create_dataset(project_id: int, body: DatasetIn, user: dict = Depends(
     b = _clean_dataset(body)
     try:
         return store.save_dataset(project_id, user["id"], b.name, b.columns, b.rows, b.description)
-    except Exception:
-        raise HTTPException(409, "A data set with this name already exists")
+    except Exception as _err:
+        raise HTTPException(409, "A data set with this name already exists") from _err
 
 
 @router.put(_P + "/datasets/{dataset_id}")
@@ -1557,7 +1556,7 @@ async def run_suite(project_id: int, suite_id: int, body: SuiteRunIn, user: dict
     try:
         run = service.enqueue_suite(project_id, user["id"], s, env, browsers=body.browsers)
     except ValueError as e:
-        raise HTTPException(422, str(e))
+        raise HTTPException(422, str(e)) from e
     _audit(AuditEvent.STUDIO_RUN_REQUESTED, user, project_id, run["id"], {"suite": s["name"], "env": env["name"]})
     return {"run": run}
 
@@ -1655,7 +1654,7 @@ async def run_analysis_ai(project_id: int, run_id: int, user: dict = Depends(get
     try:
         return await asyncio.to_thread(intelligence.failure_analysis_ai, analysis, intelligence.get_llm())
     except intelligence.AIUnavailable as e:
-        raise HTTPException(503, f"AI failure analysis is not available: {e}")
+        raise HTTPException(503, f"AI failure analysis is not available: {e}") from e
 
 
 @router.post(_P + "/runs/{run_id}/cancel")
@@ -1680,7 +1679,7 @@ async def rerun(project_id: int, run_id: int, user: dict = Depends(get_current_u
             new = service.enqueue_test_run(project_id, user["id"], t, env, version=r["test_version"], browser=r["browser"],
                                            dataset_id=r["dataset_id"], trigger=f"rerun:{run_id}")
     except ValueError as e:
-        raise HTTPException(422, str(e))
+        raise HTTPException(422, str(e)) from e
     _audit(AuditEvent.STUDIO_RUN_REQUESTED, user, project_id, new["id"], {"rerun_of": run_id})
     return {"run": new}
 
@@ -2104,7 +2103,7 @@ async def add_source(project_id: int, title: str = Form(...), kind: str = Form("
         try:
             text = await asyncio.to_thread(discovery.extract_text, file.filename, raw)
         except ValueError as e:
-            raise HTTPException(422, str(e))
+            raise HTTPException(422, str(e)) from e
         filename = file.filename
     if not text.strip():
         raise HTTPException(422, "The document has no readable text")
@@ -2446,7 +2445,7 @@ async def generate_test_cases(project_id: int, body: GenCasesIn, user: dict = De
             designs, st = await asyncio.to_thread(intelligence.generate_test_designs_ai, p, reqs, srcs,
                                                   intelligence.get_llm())
         except intelligence.AIUnavailable as e:
-            raise HTTPException(503, f"AI test case generation is not available: {e} Use rule-based generation instead.")
+            raise HTTPException(503, f"AI test case generation is not available: {e} Use rule-based generation instead.") from e
         stats.update(st)
     else:
         designs = intelligence.generate_test_designs(p, reqs)
@@ -2759,7 +2758,7 @@ async def decide_healing(project_id: int, healing_id: int, decision: str, body: 
         try:
             res = agents.apply_healing(project_id, healing_id, user["id"], option=body.option if body else None)
         except ValueError as e:
-            raise HTTPException(409, str(e))
+            raise HTTPException(409, str(e)) from e
         res["verification"] = {"status": "NOT_YET_VERIFIED",
                                "note": "Accepted, not yet verified. Run a test that uses this element to confirm the repair."}
     elif decision == "reject":
@@ -3005,7 +3004,7 @@ async def agent_claim(authorization: Optional[str] = Header(None)):
                          if ver else "The test version no longer exists", {})
         return {"run": None}
     defn = ver["definition"]
-    from core.automation_studio.model import ENGINE_CAPABILITY, required_capability
+    from core.automation_studio.model import required_capability
     need = required_capability(defn)
     have = int((w.get("capabilities") or {}).get("engine") or 1)
     if need > have:
@@ -3164,7 +3163,7 @@ async def migration_preview(project_id: int, body: MigrationIn, user: dict = Dep
     try:
         return await migration.preview(project_id, body.format, body.id)
     except LookupError as e:
-        raise HTTPException(404, str(e))
+        raise HTTPException(404, str(e)) from e
 
 
 @router.post(_P + "/migration/import", status_code=201)
@@ -3174,9 +3173,9 @@ async def migration_import(project_id: int, body: MigrationIn, user: dict = Depe
     try:
         out = await migration.import_one(project_id, user["id"], body.format, body.id, body.folder or "Migrated")
     except LookupError as e:
-        raise HTTPException(404, str(e))
+        raise HTTPException(404, str(e)) from e
     except migration.MigrationRejected as e:
-        raise HTTPException(422, f"Not imported: {e}")
+        raise HTTPException(422, f"Not imported: {e}") from e
     if out.get("result") != "ALREADY_IMPORTED":
         _audit(AuditEvent.STUDIO_TEST_MIGRATED, user, project_id, out["test"]["id"],
                {"format": body.format, "legacy_id": body.id, "result": out["result"]})

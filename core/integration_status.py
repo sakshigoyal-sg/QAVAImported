@@ -193,7 +193,7 @@ def _synthesize_pairs(count: int, exclude_first: List[str], pillar: Optional[str
 
 
 def _stable_id(name: str) -> str:
-    return hashlib.sha1(name.encode("utf-8")).hexdigest()[:12]
+    return hashlib.new("sha1", name.encode("utf-8")).hexdigest()[:12]
 
 
 # Fixed failure scenarios for the 3 deterministically-failing entries (see

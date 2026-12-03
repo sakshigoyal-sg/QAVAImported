@@ -617,7 +617,12 @@ def _j(v: Any) -> str:
     return json.dumps(v if v is not None else None, ensure_ascii=False)
 
 
+
+from core.sql_identifiers import check_idents as _check_idents
+
+
 def _insert(table: str, values: Dict[str, Any]) -> int:
+    _check_idents(table, values)
     cols = ", ".join(values)
     with _conn() as c:
         cur = c.execute(f"INSERT INTO {table} ({cols}) VALUES ({', '.join('?' * len(values))})", list(values.values()))
@@ -637,6 +642,7 @@ def _one(sql: str, params: Iterable = ()) -> Optional[dict]:
 def _update(table: str, where: str, params: Iterable, values: Dict[str, Any]) -> int:
     if not values:
         return 0
+    _check_idents(table, values)
     sets = ", ".join(f"{k}=?" for k in values)
     with _conn() as c:
         return c.execute(f"UPDATE {table} SET {sets} WHERE {where}", list(values.values()) + list(params)).rowcount

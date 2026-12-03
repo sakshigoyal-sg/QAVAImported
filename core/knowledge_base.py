@@ -317,7 +317,7 @@ class KnowledgeBase:
             upsert_tc_embeddings(fresh, module, release, kb_entry_id=kb_id,
                                  project_id=entry.get("project_id") or "")
         except Exception as _emb_err:
-            logger.debug(f"KB incremental embedding skipped: {_emb_err}")
+            logger.debug("KB incremental embedding skipped: %s", _emb_err)
         # Full-detail index for match-engine reuse
         try:
             import core.database as _db
@@ -330,7 +330,7 @@ class KnowledgeBase:
                 provenance_status=entry.get("provenance_status", "resolved"),
             )
         except Exception as _idx_err:
-            logger.debug(f"KB TC indexing skipped: {_idx_err}")
+            logger.debug("KB TC indexing skipped: %s", _idx_err)
         # Wave 3 Packet 1A (ADR-076): synchronize eligibility for the row(s)
         # just indexed. Single hook point covers both save_test_generation
         # (direct save) and approve_entry's queued-entry promotion — rows
@@ -343,8 +343,8 @@ class KnowledgeBase:
                 kb_id, actor=(actor if actor is not None else "system"), source="kb_review_sync"
             )
         except Exception as _sync_err:
-            logger.debug(f"KB eligibility sync skipped: {_sync_err}")
-        logger.info(f"KB saved test_generation {kb_id[:8]} ({module}/{release})")
+            logger.debug("KB eligibility sync skipped: %s", _sync_err)
+        logger.info("KB saved test_generation %s (%s/%s)", kb_id[:8], module, release)
         return kb_id
 
     def save_test_generation(self, requirements: dict, test_data: dict, params: dict, job_stats: dict,
@@ -545,7 +545,7 @@ class KnowledgeBase:
         atomic_write_json(fname, entry)
         _DIR_CACHE.invalidate(fname)
         self._seed_kg(entry)
-        logger.info(f"KB saved impact_analysis {kb_id[:8]} ({module}/{release})")
+        logger.info("KB saved impact_analysis %s (%s/%s)", kb_id[:8], module, release)
         return kb_id
 
     def save_video_analysis(self, test_case: dict, params: dict, job_stats: dict,
@@ -601,7 +601,7 @@ class KnowledgeBase:
         SUBDIR_VA.mkdir(parents=True, exist_ok=True)
         atomic_write_json(fname, entry)
         _DIR_CACHE.invalidate(fname)
-        logger.info(f"KB saved video_analysis {kb_id[:8]} ({module}/{process})")
+        logger.info("KB saved video_analysis %s (%s/%s)", kb_id[:8], module, process)
         return kb_id
 
     # ── Retrieve ──────────────────────────────────────────────────────────────
@@ -760,7 +760,7 @@ class KnowledgeBase:
                             "process_name": h["module"],
                         } for h in hits]
             except Exception as e:
-                logger.debug(f"Semantic TC retrieval unavailable, using keyword: {e}")
+                logger.debug("Semantic TC retrieval unavailable, using keyword: %s", e)
 
         # ── Keyword fallback ───────────────────────────────────────────────────
         # Scope is part of the SQL WHERE (core/kb_scoped_queries.py), so other
@@ -769,7 +769,7 @@ class KnowledgeBase:
             from core.kb_scoped_queries import search_test_cases, STRICT
             return search_test_cases(query_text, module, limit, project_id=pid, mode=STRICT)
         except Exception as e:
-            logger.warning(f"KB TC retrieval failed: {e}")
+            logger.warning("KB TC retrieval failed: %s", e)
             return []
 
     # ── Match Engine (reuse / modify / generate decision) ───────────────────────
@@ -955,7 +955,7 @@ class KnowledgeBase:
                             return {"match_type": match_type, "tc": full, "score": score,
                                     "kb_reuse_mode": reuse_mode}
         except Exception as e:
-            logger.debug(f"find_match_for_requirement semantic search failed: {e}")
+            logger.debug("find_match_for_requirement semantic search failed: %s", e)
 
         # Keyword fallback — full detail is already in the row. Never scores
         # high enough to be REUSE_THRESHOLD-eligible, so it's always an
@@ -973,7 +973,7 @@ class KnowledgeBase:
                     return {"match_type": "modify", "tc": row, "score": 0.5,
                             "kb_reuse_mode": "ADAPT_TO_IMPLEMENTATION"}
         except Exception as e:
-            logger.debug(f"find_match_for_requirement keyword fallback failed: {e}")
+            logger.debug("find_match_for_requirement keyword fallback failed: %s", e)
 
         return {"match_type": "generate", "tc": None, "score": 0.0, "kb_reuse_mode": "NO_KB_MATCH"}
 
@@ -1165,7 +1165,6 @@ class KnowledgeBase:
         platform-wide upload; it carries no project_id."""
         project_id, scope_level, tier, provenance = _upload_scope(project_id, scope_level)
         kb_id = str(uuid.uuid4())
-        safe_module = module.replace(" ", "_")[:20]
         self._tag_feature_ids(test_cases, module)
         entry = {
             "kb_id": kb_id,
@@ -1205,10 +1204,10 @@ class KnowledgeBase:
                     kb_id, module, "", "", test_cases, filename,
                     project_id=project_id, scope_level=scope_level, provenance_status=provenance,
                 )
-                logger.info(f"KB indexed {indexed} individual test cases for {kb_id[:8]}")
+                logger.info("KB indexed %s individual test cases for %s", indexed, kb_id[:8])
             except Exception as _idx_err:
-                logger.warning(f"KB indexing failed: {_idx_err}")
-        logger.info(f"KB saved training/{training_type} {kb_id[:8]} ({module}, {len(test_cases)} TCs)")
+                logger.warning("KB indexing failed: %s", _idx_err)
+        logger.info("KB saved training/%s %s (%s, %s TCs)", training_type, kb_id[:8], module, len(test_cases))
         return kb_id
 
     def save_smart_upload(self, analysis: dict, project_id: Optional[str] = None,
@@ -1218,7 +1217,6 @@ class KnowledgeBase:
         project_id, scope_level, tier, provenance = _upload_scope(project_id, scope_level)
         kb_id = str(uuid.uuid4())
         module = analysis.get("module", "General")
-        safe_module = module.replace(" ", "_")[:20]
         oracle_release = analysis.get("oracle_release", "unknown")
         test_cases = analysis.get("test_cases", [])
         training_type = "test_cases" if test_cases else "business_process"
@@ -1278,10 +1276,10 @@ class KnowledgeBase:
                     kb_id, module, oracle_release, "", test_cases, analysis.get("filename", ""),
                     project_id=project_id, scope_level=scope_level, provenance_status=provenance,
                 )
-                logger.info(f"KB smart-upload indexed {indexed} TCs for {kb_id[:8]}")
+                logger.info("KB smart-upload indexed %s TCs for %s", indexed, kb_id[:8])
             except Exception as _idx_err:
-                logger.warning(f"KB smart-upload TC indexing failed: {_idx_err}")
-        logger.info(f"KB saved smart_upload {kb_id[:8]} ({module}, {len(test_cases)} TCs, {len(analysis.get('best_practices', []))} BPs)")
+                logger.warning("KB smart-upload TC indexing failed: %s", _idx_err)
+        logger.info("KB saved smart_upload %s (%s, %s TCs, %s BPs)", kb_id[:8], module, len(test_cases), len(analysis.get('best_practices', [])))
         return kb_id
 
     def _seed_kg(self, entry: dict) -> None:
@@ -1542,7 +1540,7 @@ class KnowledgeBase:
                             kb_id, actor=reviewer_id, source="kb_review_sync"
                         )
                     except Exception as _sync_err:
-                        logger.debug(f"KB eligibility sync skipped: {_sync_err}")
+                        logger.debug("KB eligibility sync skipped: %s", _sync_err)
                     if op_id:
                         if _sync_result and _sync_result.get("ok"):
                             mark_operation_completed(op_id)

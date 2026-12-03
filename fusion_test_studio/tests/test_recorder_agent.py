@@ -18,9 +18,14 @@ class RecorderAgentTests(unittest.TestCase):
         try:
             driver.page.set_content('<a href="#enterprise">Enterprise</a>')
             step = SemanticStep(
-                "step_ev1", 1, "CLICK", "Select Enterprise", "auto.enterprise",
-                [LocatorCandidate("role", "a:Enterprise", .9, .9, .9, "legacy recording")],
-                review_required=False, confidence=.9,
+                "step_ev1",
+                1,
+                "CLICK",
+                "Select Enterprise",
+                "auto.enterprise",
+                [LocatorCandidate("role", "a:Enterprise", 0.9, 0.9, 0.9, "legacy recording")],
+                review_required=False,
+                confidence=0.9,
             )
             result = driver.execute(step)
             self.assertEqual(result.status, "PASSED")
@@ -38,9 +43,14 @@ class RecorderAgentTests(unittest.TestCase):
         try:
             driver.page.set_content('<a href="#one">Enterprise</a><a href="#two">Enterprise</a>')
             step = SemanticStep(
-                "step_ev2", 1, "CLICK", "Select Enterprise", "auto.enterprise",
-                [LocatorCandidate("role", "link:Enterprise", .9, .9, .9, "recorded")],
-                review_required=False, confidence=.9,
+                "step_ev2",
+                1,
+                "CLICK",
+                "Select Enterprise",
+                "auto.enterprise",
+                [LocatorCandidate("role", "link:Enterprise", 0.9, 0.9, 0.9, "recorded")],
+                review_required=False,
+                confidence=0.9,
             )
             result = driver.execute(step)
             self.assertEqual(result.status, "FAILED")
@@ -55,9 +65,14 @@ class RecorderAgentTests(unittest.TestCase):
         try:
             driver.page.set_content('<a href="#enterprise">Enterprise</a>')
             step = SemanticStep(
-                "step_007", 7, "CLICK", "Select Enterprise", "auto.enterprise",
-                [LocatorCandidate("role", "a:Enterprise", .9, .9, .9, "legacy recording")],
-                review_required=False, confidence=.9,
+                "step_007",
+                7,
+                "CLICK",
+                "Select Enterprise",
+                "auto.enterprise",
+                [LocatorCandidate("role", "a:Enterprise", 0.9, 0.9, 0.9, "legacy recording")],
+                review_required=False,
+                confidence=0.9,
             )
             result = driver.execute(step)
             self.assertEqual(result.status, "PASSED")
@@ -73,9 +88,14 @@ class RecorderAgentTests(unittest.TestCase):
                 '<main><a href="#enterprise">Enterprise</a></main>'
             )
             step = SemanticStep(
-                "step_007", 7, "CLICK", "Select Enterprise", "auto.enterprise",
-                [LocatorCandidate("role", "link:Enterprise", .9, .9, .9, "recorded")],
-                review_required=False, confidence=.9,
+                "step_007",
+                7,
+                "CLICK",
+                "Select Enterprise",
+                "auto.enterprise",
+                [LocatorCandidate("role", "link:Enterprise", 0.9, 0.9, 0.9, "recorded")],
+                review_required=False,
+                confidence=0.9,
             )
             result = driver.execute(step)
             self.assertEqual(result.status, "PASSED")
@@ -88,9 +108,14 @@ class RecorderAgentTests(unittest.TestCase):
         try:
             driver.page.set_content('<a href="#one">Enterprise</a><a href="#two">Enterprise</a>')
             step = SemanticStep(
-                "step_007", 7, "CLICK", "Select Enterprise", "auto.enterprise",
-                [LocatorCandidate("role", "link:Enterprise", .9, .9, .9, "recorded")],
-                review_required=False, confidence=.9,
+                "step_007",
+                7,
+                "CLICK",
+                "Select Enterprise",
+                "auto.enterprise",
+                [LocatorCandidate("role", "link:Enterprise", 0.9, 0.9, 0.9, "recorded")],
+                review_required=False,
+                confidence=0.9,
             )
             result = driver.execute(step)
             self.assertEqual(result.status, "FAILED")
@@ -104,11 +129,17 @@ class RecorderAgentTests(unittest.TestCase):
         try:
             driver.page.set_content('<a href="#one">Enterprise</a><a href="#target">Enterprise</a>')
             step = SemanticStep(
-                "step_007", 7, "CLICK", "Select Enterprise", "auto.enterprise",
+                "step_007",
+                7,
+                "CLICK",
+                "Select Enterprise",
+                "auto.enterprise",
                 [
-                    LocatorCandidate("role", "link:Enterprise", .94, .9, .98, "accessible"),
-                    LocatorCandidate("attribute", "href=#target", .84, .86, .82, "recorded href"),
-                ], review_required=False, confidence=.9,
+                    LocatorCandidate("role", "link:Enterprise", 0.94, 0.9, 0.98, "accessible"),
+                    LocatorCandidate("attribute", "href=#target", 0.84, 0.86, 0.82, "recorded href"),
+                ],
+                review_required=False,
+                confidence=0.9,
             )
             result = driver.execute(step)
             self.assertEqual(result.status, "PASSED")
@@ -125,13 +156,19 @@ class RecorderAgentTests(unittest.TestCase):
                 '<button id="solutions">Solutions</button>'
                 '<div id="desktop" hidden><a href="#registration">Registration Forms</a></div>'
                 '<div id="mobile" hidden><a href="#registration">Registration Forms</a></div>'
-                '<script>solutions.onclick=()=>setTimeout(()=>desktop.hidden=false,200)</script>'
+                "<script>solutions.onclick=()=>setTimeout(()=>desktop.hidden=false,200)</script>"
             )
             driver.page.locator("#solutions").click()
             step = SemanticStep(
-                "step_005", 5, "CLICK", "Select Registration Forms", "auto.registration_forms",
-                [LocatorCandidate("attribute", "href=#registration", .84, .86, .82, "recorded href")],
-                review_required=False, confidence=.9, timeout_seconds=2,
+                "step_005",
+                5,
+                "CLICK",
+                "Select Registration Forms",
+                "auto.registration_forms",
+                [LocatorCandidate("attribute", "href=#registration", 0.84, 0.86, 0.82, "recorded href")],
+                review_required=False,
+                confidence=0.9,
+                timeout_seconds=2,
             )
             result = driver.execute(step)
             self.assertEqual(result.status, "PASSED")
@@ -152,15 +189,21 @@ class RecorderAgentTests(unittest.TestCase):
         driver = _ManagedBrowserPlaybackDriver(["example.com"], headless=True)
         try:
             driver.page.set_content(
-                '<style>#backdrop{position:fixed;inset:0;background:transparent}</style>'
+                "<style>#backdrop{position:fixed;inset:0;background:transparent}</style>"
                 '<a id="link" href="#registration">Registration Forms</a>'
                 '<div id="backdrop"></div>'
-                '<script>setTimeout(()=>backdrop.remove(),300)</script>'
+                "<script>setTimeout(()=>backdrop.remove(),300)</script>"
             )
             step = SemanticStep(
-                "step_005", 5, "CLICK", "Select Registration Forms", "auto.registration_forms",
-                [LocatorCandidate("attribute", "href=#registration", .84, .86, .82, "recorded href")],
-                review_required=False, confidence=.9, timeout_seconds=2,
+                "step_005",
+                5,
+                "CLICK",
+                "Select Registration Forms",
+                "auto.registration_forms",
+                [LocatorCandidate("attribute", "href=#registration", 0.84, 0.86, 0.82, "recorded href")],
+                review_required=False,
+                confidence=0.9,
+                timeout_seconds=2,
             )
             result = driver.execute(step)
             self.assertEqual(result.status, "PASSED")
@@ -173,13 +216,19 @@ class RecorderAgentTests(unittest.TestCase):
         try:
             driver.page.set_content(
                 '<a href="#top-level">Registration Forms</a>'
-                "<iframe srcdoc=\"<a href=&#39;#registration&#39;>Registration Forms</a>\"></iframe>"
+                '<iframe srcdoc="<a href=&#39;#registration&#39;>Registration Forms</a>"></iframe>'
             )
             driver.page.wait_for_timeout(200)
             step = SemanticStep(
-                "step_009", 9, "CLICK", "Select Registration Forms", "auto.registration_forms",
-                [LocatorCandidate("attribute", "href=#registration", .84, .86, .82, "recorded href")],
-                review_required=False, confidence=.9, frame_path="0",
+                "step_009",
+                9,
+                "CLICK",
+                "Select Registration Forms",
+                "auto.registration_forms",
+                [LocatorCandidate("attribute", "href=#registration", 0.84, 0.86, 0.82, "recorded href")],
+                review_required=False,
+                confidence=0.9,
+                frame_path="0",
             )
             result = driver.execute(step)
             self.assertEqual(result.status, "PASSED")
@@ -193,9 +242,16 @@ class RecorderAgentTests(unittest.TestCase):
         try:
             driver.page.set_content('<a href="#x">X</a>')
             step = SemanticStep(
-                "step_010", 10, "CLICK", "Select X", "auto.x",
-                [LocatorCandidate("attribute", "href=#x", .84, .86, .82, "recorded href")],
-                review_required=False, confidence=.9, frame_path="0/1/2/3/4/5", timeout_seconds=1,
+                "step_010",
+                10,
+                "CLICK",
+                "Select X",
+                "auto.x",
+                [LocatorCandidate("attribute", "href=#x", 0.84, 0.86, 0.82, "recorded href")],
+                review_required=False,
+                confidence=0.9,
+                frame_path="0/1/2/3/4/5",
+                timeout_seconds=1,
             )
             result = driver.execute(step)
             self.assertEqual(result.status, "FAILED")
@@ -212,30 +268,36 @@ class RecorderAgentTests(unittest.TestCase):
         try:
             driver.page.set_content(
                 '<div id="host"></div>'
-                '<script>'
-                '(function() {'
+                "<script>"
+                "(function() {"
                 '  let container = document.getElementById("host");'
-                '  for (let i = 0; i < 3; i++) {'
+                "  for (let i = 0; i < 3; i++) {"
                 '    const iframe = document.createElement("iframe");'
-                '    container.appendChild(iframe);'
-                '    iframe.contentDocument.open();'
-                '    if (i < 2) {'
-                '      iframe.contentDocument.write(\'<div id="inner-host"></div>\');'
-                '      iframe.contentDocument.close();'
+                "    container.appendChild(iframe);"
+                "    iframe.contentDocument.open();"
+                "    if (i < 2) {"
+                "      iframe.contentDocument.write('<div id=\"inner-host\"></div>');"
+                "      iframe.contentDocument.close();"
                 '      container = iframe.contentDocument.getElementById("inner-host");'
-                '    } else {'
-                '      iframe.contentDocument.write(\'<a href="#registration">Registration Forms</a>\');'
-                '      iframe.contentDocument.close();'
-                '    }'
-                '  }'
-                '})();'
-                '</script>'
+                "    } else {"
+                "      iframe.contentDocument.write('<a href=\"#registration\">Registration Forms</a>');"
+                "      iframe.contentDocument.close();"
+                "    }"
+                "  }"
+                "})();"
+                "</script>"
             )
             driver.page.wait_for_timeout(200)
             step = SemanticStep(
-                "step_011", 11, "CLICK", "Select Registration Forms", "auto.registration_forms",
-                [LocatorCandidate("attribute", "href=#registration", .84, .86, .82, "recorded href")],
-                review_required=False, confidence=.9, frame_path="0/0/0",
+                "step_011",
+                11,
+                "CLICK",
+                "Select Registration Forms",
+                "auto.registration_forms",
+                [LocatorCandidate("attribute", "href=#registration", 0.84, 0.86, 0.82, "recorded href")],
+                review_required=False,
+                confidence=0.9,
+                frame_path="0/0/0",
             )
             result = driver.execute(step)
             self.assertEqual(result.status, "PASSED")
@@ -252,14 +314,23 @@ class RecorderAgentTests(unittest.TestCase):
                 'column.addEventListener("drop", () => column.appendChild(card));</script>'
             )
             step = SemanticStep(
-                "step_drag1", 1, "DRAG_AND_DROP", "Drag Card 1 to In Progress", "auto.card_1",
-                [LocatorCandidate("text", "Card 1", .55, .55, .9, "visible text last resort")],
-                target_locator_candidates=[LocatorCandidate("attribute", "data-testid=column-in-progress", .95, .95, .82, "stable test id")],
-                review_required=False, confidence=.7,
+                "step_drag1",
+                1,
+                "DRAG_AND_DROP",
+                "Drag Card 1 to In Progress",
+                "auto.card_1",
+                [LocatorCandidate("text", "Card 1", 0.55, 0.55, 0.9, "visible text last resort")],
+                target_locator_candidates=[
+                    LocatorCandidate("attribute", "data-testid=column-in-progress", 0.95, 0.95, 0.82, "stable test id")
+                ],
+                review_required=False,
+                confidence=0.7,
             )
             result = driver.execute(step)
             self.assertEqual(result.status, "PASSED")
-            self.assertEqual(driver.page.eval_on_selector("#column", "el => el.contains(document.getElementById('card'))"), True)
+            self.assertEqual(
+                driver.page.eval_on_selector("#column", "el => el.contains(document.getElementById('card'))"), True
+            )
         finally:
             driver.close()
 
@@ -268,10 +339,18 @@ class RecorderAgentTests(unittest.TestCase):
         try:
             driver.page.set_content('<div id="card" draggable="true">Card 1</div>')
             step = SemanticStep(
-                "step_drag2", 1, "DRAG_AND_DROP", "Drag Card 1 to In Progress", "auto.card_1",
-                [LocatorCandidate("text", "Card 1", .55, .55, .9, "visible text last resort")],
-                target_locator_candidates=[LocatorCandidate("attribute", "data-testid=column-in-progress", .95, .95, .82, "stable test id")],
-                review_required=False, confidence=.7, timeout_seconds=1,
+                "step_drag2",
+                1,
+                "DRAG_AND_DROP",
+                "Drag Card 1 to In Progress",
+                "auto.card_1",
+                [LocatorCandidate("text", "Card 1", 0.55, 0.55, 0.9, "visible text last resort")],
+                target_locator_candidates=[
+                    LocatorCandidate("attribute", "data-testid=column-in-progress", 0.95, 0.95, 0.82, "stable test id")
+                ],
+                review_required=False,
+                confidence=0.7,
+                timeout_seconds=1,
             )
             result = driver.execute(step)
             self.assertEqual(result.status, "FAILED")
@@ -287,10 +366,18 @@ class RecorderAgentTests(unittest.TestCase):
         try:
             driver.page.set_content('<div id="card" draggable="true">Card 1</div>')
             step = SemanticStep(
-                "step_drag3", 1, "DRAG_AND_DROP", "Drag Card 1 to In Progress", "auto.card_1",
-                [LocatorCandidate("text", "Card 1", .55, .55, .9, "visible text last resort")],
-                target_locator_candidates=[LocatorCandidate("attribute", "data-testid=missing-column", .95, .95, .82, "stable test id")],
-                review_required=False, confidence=.7, timeout_seconds=1,
+                "step_drag3",
+                1,
+                "DRAG_AND_DROP",
+                "Drag Card 1 to In Progress",
+                "auto.card_1",
+                [LocatorCandidate("text", "Card 1", 0.55, 0.55, 0.9, "visible text last resort")],
+                target_locator_candidates=[
+                    LocatorCandidate("attribute", "data-testid=missing-column", 0.95, 0.95, 0.82, "stable test id")
+                ],
+                review_required=False,
+                confidence=0.7,
+                timeout_seconds=1,
             )
             result = driver.execute(step)
             self.assertEqual(result.status, "FAILED")
@@ -307,12 +394,18 @@ class RecorderAgentTests(unittest.TestCase):
                 '<input type="checkbox" data-testid="row-3-select">'
             )
             step = SemanticStep(
-                "step_ms1", 1, "MULTI_SELECT", "Select the required rows starting with row 1", "auto.row_1",
-                [LocatorCandidate("attribute", "data-testid=row-1-select", .95, .95, .82, "stable test id")],
+                "step_ms1",
+                1,
+                "MULTI_SELECT",
+                "Select the required rows starting with row 1",
+                "auto.row_1",
+                [LocatorCandidate("attribute", "data-testid=row-1-select", 0.95, 0.95, 0.82, "stable test id")],
                 additional_targets=[
-                    [LocatorCandidate("attribute", "data-testid=row-2-select", .95, .95, .82, "stable test id")],
-                    [LocatorCandidate("attribute", "data-testid=row-3-select", .95, .95, .82, "stable test id")],
-                ], review_required=False, confidence=.9,
+                    [LocatorCandidate("attribute", "data-testid=row-2-select", 0.95, 0.95, 0.82, "stable test id")],
+                    [LocatorCandidate("attribute", "data-testid=row-3-select", 0.95, 0.95, 0.82, "stable test id")],
+                ],
+                review_required=False,
+                confidence=0.9,
             )
             result = driver.execute(step)
             self.assertEqual(result.status, "PASSED")
@@ -328,22 +421,30 @@ class RecorderAgentTests(unittest.TestCase):
         driver = _ManagedBrowserPlaybackDriver(["example.com"], headless=True)
         try:
             driver.page.set_content(
-                '<input type="checkbox" data-testid="row-1-select">'
-                '<input type="checkbox" data-testid="row-3-select">'
+                '<input type="checkbox" data-testid="row-1-select"><input type="checkbox" data-testid="row-3-select">'
             )
             step = SemanticStep(
-                "step_ms2", 1, "MULTI_SELECT", "Select the required rows starting with row 1", "auto.row_1",
-                [LocatorCandidate("attribute", "data-testid=row-1-select", .95, .95, .82, "stable test id")],
+                "step_ms2",
+                1,
+                "MULTI_SELECT",
+                "Select the required rows starting with row 1",
+                "auto.row_1",
+                [LocatorCandidate("attribute", "data-testid=row-1-select", 0.95, 0.95, 0.82, "stable test id")],
                 additional_targets=[
-                    [LocatorCandidate("attribute", "data-testid=row-2-select", .95, .95, .82, "stable test id")],
-                    [LocatorCandidate("attribute", "data-testid=row-3-select", .95, .95, .82, "stable test id")],
-                ], review_required=False, confidence=.9, timeout_seconds=1,
+                    [LocatorCandidate("attribute", "data-testid=row-2-select", 0.95, 0.95, 0.82, "stable test id")],
+                    [LocatorCandidate("attribute", "data-testid=row-3-select", 0.95, 0.95, 0.82, "stable test id")],
+                ],
+                review_required=False,
+                confidence=0.9,
+                timeout_seconds=1,
             )
             result = driver.execute(step)
             self.assertEqual(result.status, "FAILED")
             self.assertIn("multi-select target 2 of 3", result.message)
-            self.assertFalse(driver.page.locator('[data-testid="row-1-select"]').is_checked(),
-                              "target 1 must never have been clicked once target 2 failed to resolve")
+            self.assertFalse(
+                driver.page.locator('[data-testid="row-1-select"]').is_checked(),
+                "target 1 must never have been clicked once target 2 failed to resolve",
+            )
         finally:
             driver.close()
 
@@ -361,15 +462,26 @@ class RecorderAgentTests(unittest.TestCase):
                 'column.addEventListener("drop", () => column.appendChild(card));</script>'
             )
             step = SemanticStep(
-                "step_drag_heal1", 1, "DRAG_AND_DROP", "Drag Card 1 to In Progress", "auto.card_1",
-                [LocatorCandidate("attribute", "id=stale-card-id", .8, .8, .8, "stale recorded id")],
-                target_locator_candidates=[LocatorCandidate("attribute", "data-testid=column-in-progress", .95, .95, .82, "stable test id")],
-                review_required=False, confidence=.7, timeout_seconds=1, ancestor_context=["Solutions"],
+                "step_drag_heal1",
+                1,
+                "DRAG_AND_DROP",
+                "Drag Card 1 to In Progress",
+                "auto.card_1",
+                [LocatorCandidate("attribute", "id=stale-card-id", 0.8, 0.8, 0.8, "stale recorded id")],
+                target_locator_candidates=[
+                    LocatorCandidate("attribute", "data-testid=column-in-progress", 0.95, 0.95, 0.82, "stable test id")
+                ],
+                review_required=False,
+                confidence=0.7,
+                timeout_seconds=1,
+                ancestor_context=["Solutions"],
             )
             result = driver.execute(step)
             self.assertEqual(result.status, "PASSED")
             self.assertIn("runtime-only healing recovery", result.message)
-            self.assertEqual(driver.page.eval_on_selector("#column", "el => el.contains(document.getElementById('card'))"), True)
+            self.assertEqual(
+                driver.page.eval_on_selector("#column", "el => el.contains(document.getElementById('card'))"), True
+            )
             self.assertEqual(len(driver.healing_events), 1)
             self.assertEqual(driver.healing_events[0].side, "source")
             self.assertEqual(driver.healing_events[0].disposition, "RUNTIME_RECOVERY")
@@ -389,15 +501,26 @@ class RecorderAgentTests(unittest.TestCase):
                 'column.addEventListener("drop", () => column.appendChild(card));</script>'
             )
             step = SemanticStep(
-                "step_drag_heal2", 1, "DRAG_AND_DROP", "Drag Card 1 to In Progress", "auto.card_1",
-                [LocatorCandidate("text", "Card 1", .55, .55, .9, "visible text last resort")],
-                target_locator_candidates=[LocatorCandidate("attribute", "data-testid=stale-column-id", .95, .95, .82, "stale recorded id")],
-                review_required=False, confidence=.7, timeout_seconds=1, ancestor_context=["Solutions"],
+                "step_drag_heal2",
+                1,
+                "DRAG_AND_DROP",
+                "Drag Card 1 to In Progress",
+                "auto.card_1",
+                [LocatorCandidate("text", "Card 1", 0.55, 0.55, 0.9, "visible text last resort")],
+                target_locator_candidates=[
+                    LocatorCandidate("attribute", "data-testid=stale-column-id", 0.95, 0.95, 0.82, "stale recorded id")
+                ],
+                review_required=False,
+                confidence=0.7,
+                timeout_seconds=1,
+                ancestor_context=["Solutions"],
             )
             result = driver.execute(step)
             self.assertEqual(result.status, "PASSED")
             self.assertIn("runtime-only healing recovery", result.message)
-            self.assertEqual(driver.page.eval_on_selector("#column", "el => el.contains(document.getElementById('card'))"), True)
+            self.assertEqual(
+                driver.page.eval_on_selector("#column", "el => el.contains(document.getElementById('card'))"), True
+            )
             self.assertEqual(len(driver.healing_events), 1)
             self.assertEqual(driver.healing_events[0].side, "target")
             self.assertEqual(driver.healing_events[0].disposition, "RUNTIME_RECOVERY")
@@ -413,20 +536,32 @@ class RecorderAgentTests(unittest.TestCase):
         driver = _ManagedBrowserPlaybackDriver(["example.com"], headless=True)
         try:
             driver.page.set_content(
-                '<table>'
+                "<table>"
                 '<tr data-oj-subid="row-1"><td>Alice</td><td><button>Edit</button></td></tr>'
                 '<tr data-oj-subid="row-2"><td>Bob</td><td><button>Edit</button></td></tr>'
                 '<tr data-oj-subid="row-3"><td>Carol</td><td><button>Edit</button></td></tr>'
-                '</table>'
+                "</table>"
             )
             step = SemanticStep(
-                "step_017", 17, "CLICK", "Select Edit for Bob", "auto.edit",
+                "step_017",
+                17,
+                "CLICK",
+                "Select Edit for Bob",
+                "auto.edit",
                 [
-                    LocatorCandidate("role", "button:Edit", .94, .90, .98, "accessible role and name"),
-                    LocatorCandidate("row_cell", "data-oj-subid=row-2::1", .80, .85, .65,
-                                      "stable row identity plus relative cell position"),
+                    LocatorCandidate("role", "button:Edit", 0.94, 0.90, 0.98, "accessible role and name"),
+                    LocatorCandidate(
+                        "row_cell",
+                        "data-oj-subid=row-2::1",
+                        0.80,
+                        0.85,
+                        0.65,
+                        "stable row identity plus relative cell position",
+                    ),
                 ],
-                review_required=False, confidence=.9, timeout_seconds=2,
+                review_required=False,
+                confidence=0.9,
+                timeout_seconds=2,
             )
             result = driver.execute(step)
             self.assertEqual(result.status, "PASSED")
@@ -446,15 +581,20 @@ class RecorderAgentTests(unittest.TestCase):
         try:
             driver.page.set_content(
                 '<div id="host"></div>'
-                '<script>'
+                "<script>"
                 'const root = host.attachShadow({mode:"open"});'
-                'root.innerHTML = \'<button id="inner">Registration Forms</button>\';'
-                '</script>'
+                "root.innerHTML = '<button id=\"inner\">Registration Forms</button>';"
+                "</script>"
             )
             step = SemanticStep(
-                "step_011", 11, "CLICK", "Select Registration Forms", "auto.registration_forms",
-                [LocatorCandidate("role", "button:Registration Forms", .94, .9, .98, "accessible role and name")],
-                review_required=False, confidence=.9,
+                "step_011",
+                11,
+                "CLICK",
+                "Select Registration Forms",
+                "auto.registration_forms",
+                [LocatorCandidate("role", "button:Registration Forms", 0.94, 0.9, 0.98, "accessible role and name")],
+                review_required=False,
+                confidence=0.9,
             )
             result = driver.execute(step)
             self.assertEqual(result.status, "PASSED")
@@ -466,9 +606,15 @@ class RecorderAgentTests(unittest.TestCase):
         try:
             driver.page.set_content('<button id="new-btn">Approve Order</button>')
             step = SemanticStep(
-                "step_012", 12, "CLICK", "Approve Order", "auto.approve_order",
-                [LocatorCandidate("attribute", "id=gone", .8, .8, .8, "stale recorded id")],
-                review_required=False, confidence=.9, timeout_seconds=1,
+                "step_012",
+                12,
+                "CLICK",
+                "Approve Order",
+                "auto.approve_order",
+                [LocatorCandidate("attribute", "id=gone", 0.8, 0.8, 0.8, "stale recorded id")],
+                review_required=False,
+                confidence=0.9,
+                timeout_seconds=1,
             )
             result = driver.execute(step)
             self.assertEqual(result.status, "FAILED")
@@ -485,9 +631,15 @@ class RecorderAgentTests(unittest.TestCase):
         try:
             driver.page.set_content('<button id="new-btn">Registration Forms</button>')
             step = SemanticStep(
-                "step_013", 13, "CLICK", "Select Registration Forms", "auto.registration_forms",
-                [LocatorCandidate("attribute", "id=old-stale-id", .8, .8, .8, "stale recorded id")],
-                review_required=False, confidence=.9, timeout_seconds=1,
+                "step_013",
+                13,
+                "CLICK",
+                "Select Registration Forms",
+                "auto.registration_forms",
+                [LocatorCandidate("attribute", "id=old-stale-id", 0.8, 0.8, 0.8, "stale recorded id")],
+                review_required=False,
+                confidence=0.9,
+                timeout_seconds=1,
             )
             result = driver.execute(step)
             self.assertEqual(result.status, "FAILED")
@@ -509,14 +661,21 @@ class RecorderAgentTests(unittest.TestCase):
         try:
             driver.page.set_content('<button id="new-btn">Submit the Order</button>')
             step = SemanticStep(
-                "step_016", 16, "CLICK", "Select Submit Order", "auto.submit_order",
-                [LocatorCandidate("attribute", "id=old-stale-id", .8, .8, .8, "stale recorded id")],
-                review_required=False, confidence=.9, timeout_seconds=1,
+                "step_016",
+                16,
+                "CLICK",
+                "Select Submit Order",
+                "auto.submit_order",
+                [LocatorCandidate("attribute", "id=old-stale-id", 0.8, 0.8, 0.8, "stale recorded id")],
+                review_required=False,
+                confidence=0.9,
+                timeout_seconds=1,
             )
             result = driver.execute(step)
             self.assertEqual(result.status, "FAILED")
-            self.assertEqual(len(driver.healing_events), 1,
-                              "a reworded label must still surface a reviewable healing proposal")
+            self.assertEqual(
+                len(driver.healing_events), 1, "a reworded label must still surface a reviewable healing proposal"
+            )
             self.assertIn(driver.healing_events[0].disposition, ("REVIEW_REQUIRED", "RUNTIME_RECOVERY"))
         finally:
             driver.close()
@@ -532,9 +691,15 @@ class RecorderAgentTests(unittest.TestCase):
                 '<nav role="navigation" aria-label="Solutions"><button id="new-btn">Registration Forms</button></nav>'
             )
             step = SemanticStep(
-                "step_013", 13, "CLICK", "Select Registration Forms", "auto.registration_forms",
-                [LocatorCandidate("attribute", "id=old-stale-id", .8, .8, .8, "stale recorded id")],
-                review_required=False, confidence=.9, timeout_seconds=1,
+                "step_013",
+                13,
+                "CLICK",
+                "Select Registration Forms",
+                "auto.registration_forms",
+                [LocatorCandidate("attribute", "id=old-stale-id", 0.8, 0.8, 0.8, "stale recorded id")],
+                review_required=False,
+                confidence=0.9,
+                timeout_seconds=1,
                 ancestor_context=["Solutions"],
             )
             result = driver.execute(step)
@@ -556,9 +721,15 @@ class RecorderAgentTests(unittest.TestCase):
                 '<nav role="navigation" aria-label="Solutions"><button id="new-btn">Registration Forms</button></nav>'
             )
             step = SemanticStep(
-                "step_015", 15, "CLICK", "Select Registration Forms", "auto.registration_forms",
-                [LocatorCandidate("attribute", "id=old-stale-id", .8, .8, .8, "stale recorded id")],
-                review_required=False, confidence=.9, timeout_seconds=1,
+                "step_015",
+                15,
+                "CLICK",
+                "Select Registration Forms",
+                "auto.registration_forms",
+                [LocatorCandidate("attribute", "id=old-stale-id", 0.8, 0.8, 0.8, "stale recorded id")],
+                review_required=False,
+                confidence=0.9,
+                timeout_seconds=1,
             )
             driver.execute(step)
             self.assertEqual(len(driver.healing_events), 1)
@@ -569,14 +740,21 @@ class RecorderAgentTests(unittest.TestCase):
             driver.close()
 
     def test_healing_in_a_production_environment_never_auto_continues_even_when_rediscovered(self):
-        driver = _ManagedBrowserPlaybackDriver(["example.com"], headless=True, enable_healing=True,
-                                                production_environment=True)
+        driver = _ManagedBrowserPlaybackDriver(
+            ["example.com"], headless=True, enable_healing=True, production_environment=True
+        )
         try:
             driver.page.set_content('<button id="new-btn">Registration Forms</button>')
             step = SemanticStep(
-                "step_014", 14, "CLICK", "Select Registration Forms", "auto.registration_forms",
-                [LocatorCandidate("attribute", "id=old-stale-id", .8, .8, .8, "stale recorded id")],
-                review_required=False, confidence=.9, timeout_seconds=1,
+                "step_014",
+                14,
+                "CLICK",
+                "Select Registration Forms",
+                "auto.registration_forms",
+                [LocatorCandidate("attribute", "id=old-stale-id", 0.8, 0.8, 0.8, "stale recorded id")],
+                review_required=False,
+                confidence=0.9,
+                timeout_seconds=1,
             )
             result = driver.execute(step)
             self.assertEqual(result.status, "FAILED")
@@ -590,13 +768,20 @@ class RecorderAgentTests(unittest.TestCase):
         try:
             driver.page.set_content(
                 '<a href="#top-level">Registration Forms</a>'
-                "<iframe srcdoc=\"<nav role=&#39;navigation&#39; aria-label=&#39;Solutions&#39;><button id=&#39;new-btn&#39;>Registration Forms</button></nav>\"></iframe>"
+                '<iframe srcdoc="<nav role=&#39;navigation&#39; aria-label=&#39;Solutions&#39;><button id=&#39;new-btn&#39;>Registration Forms</button></nav>"></iframe>'
             )
             driver.page.wait_for_timeout(200)
             step = SemanticStep(
-                "step_016", 16, "CLICK", "Select Registration Forms", "auto.registration_forms",
-                [LocatorCandidate("attribute", "id=old-stale-id", .8, .8, .8, "stale recorded id")],
-                review_required=False, confidence=.9, timeout_seconds=1, frame_path="0",
+                "step_016",
+                16,
+                "CLICK",
+                "Select Registration Forms",
+                "auto.registration_forms",
+                [LocatorCandidate("attribute", "id=old-stale-id", 0.8, 0.8, 0.8, "stale recorded id")],
+                review_required=False,
+                confidence=0.9,
+                timeout_seconds=1,
+                frame_path="0",
                 ancestor_context=["Solutions"],
             )
             result = driver.execute(step)
@@ -615,9 +800,14 @@ class RecorderAgentTests(unittest.TestCase):
         try:
             driver.page.set_content('<button id="approve-btn">Approve Order</button>')
             step = SemanticStep(
-                "step_015", 15, "APPROVE", "Approve Order", "auto.approve_order",
-                [LocatorCandidate("attribute", "id=approve-btn", .8, .9, .8, "recorded id")],
-                review_required=False, confidence=.9,
+                "step_015",
+                15,
+                "APPROVE",
+                "Approve Order",
+                "auto.approve_order",
+                [LocatorCandidate("attribute", "id=approve-btn", 0.8, 0.9, 0.8, "recorded id")],
+                review_required=False,
+                confidence=0.9,
             )
             result = driver.execute(step)
             self.assertEqual(result.status, "PASSED")
@@ -629,14 +819,35 @@ class RecorderAgentTests(unittest.TestCase):
         try:
             driver.page.set_content('<a href="#ok">X</a><button id="approve-btn">Approve Order</button>')
             flow = FlowDefinition(
-                "FLOW-sensitive", "Sensitive flow", 1, "proj", "SCM", "OM", "O2C", "AUTO",
+                "FLOW-sensitive",
+                "Sensitive flow",
+                1,
+                "proj",
+                "SCM",
+                "OM",
+                "O2C",
+                "AUTO",
                 [
-                    SemanticStep("step_001", 1, "CLICK", "Select X", "auto.x",
-                                 [LocatorCandidate("attribute", "href=#ok", .8, .9, .8, "r")],
-                                 review_required=False, confidence=.9),
-                    SemanticStep("step_002", 2, "APPROVE", "Approve Order", "auto.approve_order",
-                                 [LocatorCandidate("attribute", "id=approve-btn", .8, .9, .8, "r")],
-                                 review_required=False, confidence=.9),
+                    SemanticStep(
+                        "step_001",
+                        1,
+                        "CLICK",
+                        "Select X",
+                        "auto.x",
+                        [LocatorCandidate("attribute", "href=#ok", 0.8, 0.9, 0.8, "r")],
+                        review_required=False,
+                        confidence=0.9,
+                    ),
+                    SemanticStep(
+                        "step_002",
+                        2,
+                        "APPROVE",
+                        "Approve Order",
+                        "auto.approve_order",
+                        [LocatorCandidate("attribute", "id=approve-btn", 0.8, 0.9, 0.8, "r")],
+                        review_required=False,
+                        confidence=0.9,
+                    ),
                 ],
             )
             blocked = run_flow(flow, driver)
@@ -701,8 +912,11 @@ class RecorderAgentTests(unittest.TestCase):
         agent = ManagedRecorderAgent()
         try:
             agent.start(
-                "session-hosts", "project-a", "https://example.com",
-                ["example.com", "www.example.com"], headless=True,
+                "session-hosts",
+                "project-a",
+                "https://example.com",
+                ["example.com", "www.example.com"],
+                headless=True,
             )
             agent._guard_url("https://www.example.com/redirected")
             agent._guard_url("https://example.com/final")
@@ -714,8 +928,11 @@ class RecorderAgentTests(unittest.TestCase):
         agent = ManagedRecorderAgent()
         try:
             agent.start(
-                "session-multi", "project-a", "https://example.com",
-                ["example.com", "www.example.com"], headless=True,
+                "session-multi",
+                "project-a",
+                "https://example.com",
+                ["example.com", "www.example.com"],
+                headless=True,
             )
             second = agent._context.new_page()
             second.goto("https://www.example.com")
@@ -780,9 +997,14 @@ class RecorderAgentTests(unittest.TestCase):
         try:
             driver.page.set_content('<a href="https://example.org/private">Leave</a>')
             step = SemanticStep(
-                "step_001", 1, "CLICK", "Leave the approved application", "auto.leave",
-                [LocatorCandidate("role", "link:Leave", .9, .9, .9, "test")],
-                review_required=False, confidence=.9,
+                "step_001",
+                1,
+                "CLICK",
+                "Leave the approved application",
+                "auto.leave",
+                [LocatorCandidate("role", "link:Leave", 0.9, 0.9, 0.9, "test")],
+                review_required=False,
+                confidence=0.9,
             )
             result = driver.execute(step)
             self.assertEqual(result.status, "FAILED")
@@ -808,9 +1030,14 @@ class RecorderAgentTests(unittest.TestCase):
         try:
             driver.page.set_content('<a href="#enterprise">Enterprise</a>')
             step = SemanticStep(
-                "step_020", 20, "CLICK", "Select Enterprise", "auto.enterprise",
-                [LocatorCandidate("role", "link:Enterprise", .9, .9, .9, "recorded")],
-                review_required=False, confidence=.9,
+                "step_020",
+                20,
+                "CLICK",
+                "Select Enterprise",
+                "auto.enterprise",
+                [LocatorCandidate("role", "link:Enterprise", 0.9, 0.9, 0.9, "recorded")],
+                review_required=False,
+                confidence=0.9,
             )
             result = driver.execute(step)
             self.assertEqual(result.status, "PASSED")
@@ -823,9 +1050,14 @@ class RecorderAgentTests(unittest.TestCase):
         try:
             driver.page.set_content('<a href="#enterprise">Enterprise</a>')
             step = SemanticStep(
-                "step_021", 21, "CLICK", "Select Enterprise", "auto.enterprise",
-                [LocatorCandidate("role", "link:Enterprise", .9, .9, .9, "recorded")],
-                review_required=False, confidence=.9,
+                "step_021",
+                21,
+                "CLICK",
+                "Select Enterprise",
+                "auto.enterprise",
+                [LocatorCandidate("role", "link:Enterprise", 0.9, 0.9, 0.9, "recorded")],
+                review_required=False,
+                confidence=0.9,
             )
             result = driver.execute(step)
             self.assertEqual(result.status, "PASSED")

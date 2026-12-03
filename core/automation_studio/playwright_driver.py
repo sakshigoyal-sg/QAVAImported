@@ -27,7 +27,7 @@ from typing import Any, Dict, List, Optional
 import hashlib
 from urllib.parse import unquote, urljoin, urlparse
 
-from core.automation_studio.engine import Driver, ResolvedStep, RunBlocked, StepOutcome
+from core.automation_studio.engine import Driver, LazyDriver, ResolvedStep, RunBlocked, StepOutcome
 from core.automation_studio.locators import is_dynamic_id, normalize_role, text_similarity
 from core.automation_studio.model import DIALOG_VALUE_RE, MAIN_WINDOW, SCROLL_VALUE_RE, WINDOW_ACTIONS
 from core.automation_studio.redaction import host_allowed
@@ -40,6 +40,22 @@ MAX_FRAME_DEPTH = 4
 # percent-encoded. An identity survives a page that reorders or re-creates its frames.
 _FRAME_ID_RE = re.compile(r"^(name|title|src):(.+)$", re.S)
 MAX_DOWNLOAD_MB = 50
+
+
+def create_run_driver(factory, *, environment: dict, browser: str, evidence_dir: Path,
+                      idle_script: str, login_profile: dict, username: str,
+                      password_provider, upload_root: Optional[Path], log) -> LazyDriver:
+    """Share run setup while the caller owns credentials and network policy."""
+    base_url = environment["base_url"]
+    allowed_hosts = list(environment.get("allowed_hosts") or [])
+    host = urlparse(base_url).hostname
+    if host and host not in allowed_hosts:
+        allowed_hosts.append(host)
+    return LazyDriver(lambda: factory(
+        base_url=base_url, allowed_hosts=allowed_hosts, evidence_dir=evidence_dir,
+        browser=browser, idle_script=idle_script, login_profile=login_profile,
+        username=username, password_provider=password_provider, upload_root=upload_root, log=log,
+    ))
 
 
 class _FrameProblem(RuntimeError):
@@ -310,7 +326,8 @@ class PlaywrightDriver(Driver):
         try:
             self.page.close()
         except Exception:
-            pass
+            if not self.page.is_closed():
+                raise
         self._windows.pop(closing, None)
         self._use(MAIN_WINDOW, self._windows[MAIN_WINDOW])
         return self._ok(step, message=f"Closed window '{closing}'; back in the main window")
@@ -664,7 +681,7 @@ class PlaywrightDriver(Driver):
             if m and m.group(1) != "ERR_BLOCKED_BY_CLIENT":     # BLOCKED_BY_CLIENT = our own host policy
                 code = m.group(1)
                 why = next((t for k, t in _NET_ERR_TEXT.items() if code.startswith(k)), "the network request failed")
-                raise RunBlocked(f"Connection problem: could not reach {urlparse(url).hostname}: {why} ({code})")
+                raise RunBlocked(f"Connection problem: could not reach {urlparse(url).hostname}: {why} ({code})") from e
             raise
 
     def _ok(self, step: ResolvedStep, message: str = "Done", actual: str = "") -> StepOutcome:
@@ -742,7 +759,7 @@ class PlaywrightDriver(Driver):
                 dest, *_ = self._resolve(step.to_candidates, step.to_frame_path, 5.0)
             except _Unresolved as u:
                 raise RuntimeError("The drop target was not found: " + "; ".join(
-                    f"{r.get('strategy')}:{r.get('value')} → {r.get('matches')}" for r in u.report[:3]))
+                    f"{r.get('strategy')}:{r.get('value')} → {r.get('matches')}" for r in u.report[:3])) from u
             loc.drag_to(dest, timeout=5000)
         elif a == "download":
             return self._download(step, loc)
@@ -879,7 +896,7 @@ class PlaywrightDriver(Driver):
         except _Unresolved as u:
             raise RunBlocked("Sign-in problem: the sign-in page did not match the environment's sign-in profile ("
                              + "; ".join(f"{r.get('strategy')}:{r.get('value')} → {r.get('matches')}" for r in u.report[:3])
-                             + ")")
+                             + ")") from u
         try:
             self.page.wait_for_load_state("domcontentloaded", timeout=30000)
         except Exception:

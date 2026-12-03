@@ -31,7 +31,6 @@ defaults (oracle/oracledev/portal @ localhost:5432).
 import argparse
 import asyncio
 import hashlib
-import os
 import sqlite3
 import sys
 from pathlib import Path
@@ -228,16 +227,9 @@ async def main() -> int:
         return 1
 
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-    from core.pg_password import require_postgres_password
-    pg_dsn = (
-        f"postgresql://{os.environ.get('POSTGRES_USER', 'oracle')}:"
-        f"{require_postgres_password()}@"
-        f"{os.environ.get('POSTGRES_HOST', 'localhost')}:"
-        f"{os.environ.get('POSTGRES_PORT', '5432')}/"
-        f"{os.environ.get('POSTGRES_DB', 'portal')}"
-    )
+    from core.pg_password import postgres_dsn
 
-    pool = await asyncpg.create_pool(dsn=pg_dsn, min_size=1, max_size=2)
+    pool = await asyncpg.create_pool(dsn=postgres_dsn(), min_size=1, max_size=2)
     try:
         report = await migrate(sqlite_path, pool, args.dry_run)
     finally:

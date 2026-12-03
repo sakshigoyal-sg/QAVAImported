@@ -156,11 +156,11 @@ def build_fdd_pdf(fdd_data: dict, output_dir: str, job_id: str) -> str:
             SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle,
             PageBreak, HRFlowable,
         )
-    except ImportError:
+    except ImportError as _err:
         raise ImportError(
             "reportlab is required for PDF export. "
             "Run: pip install reportlab"
-        )
+        ) from _err
 
     # Colours
     C_H1  = HexColor("#1F3864")
@@ -584,5 +584,5 @@ def build_fdd_pdf(fdd_data: dict, output_dir: str, job_id: str) -> str:
 
     # ─── Build ────────────────────────────────────────────────────────────────
     doc.build(story, onFirstPage=_header_footer, onLaterPages=_header_footer)
-    logger.info(f"FDD PDF saved: {out_path}")
+    logger.info("FDD PDF saved: %s", out_path)
     return str(out_path)

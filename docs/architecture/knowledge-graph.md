@@ -75,7 +75,7 @@ Four producers exist today:
 e.g. `from core.knowledge_graph.producers.execution_run import`.)
 
 Adding a new entity type or producer: see
-`.claude/skills/knowledge-graph-change.md`.
+`.claude/skills/knowledge-graph-change/SKILL.md`.
 
 A fifth producer exists (2026-10-04): `producers/release_relationships.py` —
 writes an Oracle release's relationships file (`oracle_fusion_26d_
@@ -383,3 +383,16 @@ needed. (Answer shape: `automation/runner.py` completes a run →
 observation batches → `ingestion.py::submit_observations()` writes via
 `graph.py` → `core/evidence_engine.py` aggregates status on next read →
 surfaced via `get_project_attention_queue()` / Project Dashboard.)
+
+
+### OTM collection projection and rollback
+
+The projection worker shares one SQLite write transaction between the
+collection-owned scenario observations, their edges and the ownership ledger.
+It rechecks the collection generation under that transaction before any owned
+write. Collection rollback takes the same SQLite write lock and commits graph
+removal, ledger cleanup and the generation status together. Shared module and
+reviewed test-case projection retains its own lifecycle. Caller cancellation
+can leave a worker running through commit or rollback. Retrying the same
+registration checks and repairs missing projection records without rewriting
+complete scenario observations.

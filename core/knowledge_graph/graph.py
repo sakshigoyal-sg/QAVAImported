@@ -27,6 +27,7 @@ Usage:
     at_risk = kg.impact_propagation("26B", "General Ledger")
 """
 import hashlib
+from contextlib import contextmanager
 import json
 import logging
 import re
@@ -92,12 +93,13 @@ def _conn():
     return c
 
 
-def _execute_write(conn, sql: str, params: tuple) -> None:
+def _execute_write(conn, sql: str, params: tuple, *, commit: bool = True) -> None:
     """Thin execute+commit wrapper — exists so add_entity()/add_edge() share
     one call shape, not because it retries (it doesn't; see _conn()'s
     docstring for why not)."""
     conn.execute(sql, params)
-    conn.commit()
+    if commit:
+        conn.commit()
 
 
 # Entity types that are shared Oracle reference data rather than any one
@@ -136,12 +138,18 @@ def _scoped_read_conn(visible_project_ids):
 
 class KnowledgeGraph:
 
-    def __init__(self, visible_project_ids=None, scope_pillars=None):
+    def __init__(self, visible_project_ids=None, scope_pillars=None, *, transaction: Optional[sqlite3.Connection] = None):
         """visible_project_ids=None (the default) is the full, unscoped graph,
         unchanged for every existing caller. A list scopes find_entities(),
         get_module_coverage() and get_stats() to that tenant's projects plus
         shared reference entities — used by the /api/knowledge-graph/* routes
-        for non-admin users."""
+        for non-admin users. A caller may bind an active, unscoped SQLite
+        transaction for producer entity/edge writes, entity lookups and
+        owned-entity removal. That caller owns commit, rollback and close.
+        """
+        if transaction is not None and (visible_project_ids is not None or not transaction.in_transaction):
+            raise ValueError("Graph transaction must be active and unscoped")
+        self._transaction = transaction
         self._visible_project_ids = (None if visible_project_ids is None
                                      else list(visible_project_ids))
         # Pillars the visible projects are in scope for (e.g. HCM, Financials). None = no restriction.
@@ -166,6 +174,17 @@ class KnowledgeGraph:
         if self._visible_project_ids is None:
             return _conn()
         return _scoped_read_conn(self._visible_project_ids)
+
+    @contextmanager
+    def _write_connection(self):
+        if self._transaction is not None:
+            yield self._transaction
+            return
+        conn = _conn()
+        try:
+            yield conn
+        finally:
+            conn.close()
 
     # ── Entity CRUD ────────────────────────────────────────────────────────────
 
@@ -229,37 +248,35 @@ class KnowledgeGraph:
             entity_scope = "GOVERNED_GLOBAL"
         else:
             entity_scope = "UNCLASSIFIED"
-        conn = _conn()
-        try:
-            _execute_write(conn, """
-                INSERT INTO kg_entities (id, type, name, props_json, project_id, created_at, entity_scope)
-                VALUES (?,?,?,?,?,?,?)
-                ON CONFLICT(id) DO UPDATE SET
-                    name = excluded.name,
-                    entity_scope = excluded.entity_scope,
-                    props_json = json_set(
-                        json_patch(kg_entities.props_json, excluded.props_json),
-                        '$._meta.observation_count',
-                        COALESCE(json_extract(kg_entities.props_json, '$._meta.observation_count'), 0) + 1,
-                        '$._meta.first_observed_at',
-                        COALESCE(json_extract(kg_entities.props_json, '$._meta.first_observed_at'), ?),
-                        '$._meta.last_observed_at', ?,
-                        '$._meta.confidence',
-                        max(
-                            COALESCE(json_extract(kg_entities.props_json, '$._meta.confidence'), 0),
-                            COALESCE(json_extract(excluded.props_json, '$._meta.confidence'), 0)
+        with self._write_connection() as conn:
+            try:
+                _execute_write(conn, """
+                    INSERT INTO kg_entities (id, type, name, props_json, project_id, created_at, entity_scope)
+                    VALUES (?,?,?,?,?,?,?)
+                    ON CONFLICT(id) DO UPDATE SET
+                        name = excluded.name,
+                        entity_scope = excluded.entity_scope,
+                        props_json = json_set(
+                            json_patch(kg_entities.props_json, excluded.props_json),
+                            '$._meta.observation_count',
+                            COALESCE(json_extract(kg_entities.props_json, '$._meta.observation_count'), 0) + 1,
+                            '$._meta.first_observed_at',
+                            COALESCE(json_extract(kg_entities.props_json, '$._meta.first_observed_at'), ?),
+                            '$._meta.last_observed_at', ?,
+                            '$._meta.confidence',
+                            max(
+                                COALESCE(json_extract(kg_entities.props_json, '$._meta.confidence'), 0),
+                                COALESCE(json_extract(excluded.props_json, '$._meta.confidence'), 0)
+                            )
                         )
-                    )
-            """, (eid, entity_type.value, name, props_json, project_id, now, entity_scope, now, now))
-        except Exception as e:
-            raise KGWriteError(f"add_entity failed for {entity_type.value}:{name[:60]!r}: {e}") from e
-        finally:
-            conn.close()
+                """, (eid, entity_type.value, name, props_json, project_id, now, entity_scope, now, now),
+                    commit=self._transaction is None)
+            except Exception as e:
+                raise KGWriteError(f"add_entity failed for {entity_type.value}:{name[:60]!r}: {e}") from e
         return eid
 
     def get_entity(self, entity_id: str) -> Optional[dict]:
-        conn = _conn()
-        try:
+        with self._write_connection() as conn:
             row = conn.execute(
                 "SELECT * FROM kg_entities WHERE id=?", (entity_id,)
             ).fetchone()
@@ -268,8 +285,6 @@ class KnowledgeGraph:
             d = dict(row)
             d["props"] = json.loads(d.get("props_json") or "{}")
             return d
-        finally:
-            conn.close()
 
     def remove_entities(self, entity_ids: List[str]) -> int:
         """Hard delete — the ONE deliberate exception to this graph's
@@ -291,23 +306,23 @@ class KnowledgeGraph:
         was never a real entity, is silently a no-op, not an error)."""
         if not entity_ids:
             return 0
-        conn = _conn()
-        try:
-            placeholders = ",".join("?" for _ in entity_ids)
-            conn.execute(
-                f"DELETE FROM kg_edges WHERE from_id IN ({placeholders}) OR to_id IN ({placeholders})",
-                (*entity_ids, *entity_ids),
-            )
-            cur = conn.execute(
-                f"DELETE FROM kg_entities WHERE id IN ({placeholders})", tuple(entity_ids)
-            )
-            conn.commit()
-            return cur.rowcount
-        except Exception as e:
-            conn.rollback()
-            raise KGWriteError(f"remove_entities failed for {len(entity_ids)} id(s): {e}") from e
-        finally:
-            conn.close()
+        with self._write_connection() as conn:
+            try:
+                placeholders = ",".join("?" for _ in entity_ids)
+                conn.execute(
+                    f"DELETE FROM kg_edges WHERE from_id IN ({placeholders}) OR to_id IN ({placeholders})",
+                    (*entity_ids, *entity_ids),
+                )
+                cur = conn.execute(
+                    f"DELETE FROM kg_entities WHERE id IN ({placeholders})", tuple(entity_ids)
+                )
+                if self._transaction is None:
+                    conn.commit()
+                return cur.rowcount
+            except Exception as e:
+                if self._transaction is None:
+                    conn.rollback()
+                raise KGWriteError(f"remove_entities failed for {len(entity_ids)} id(s): {e}") from e
 
     def remove_kb_entry(self, kb_id: str) -> int:
         """Cascade delete for one KB entry (knowledge_base.py's delete_entry):
@@ -446,8 +461,7 @@ class KnowledgeGraph:
         touches entity_scope. A plain re-fetch of an already-correctly-
         classified row (the common case after the first reclassifying
         write) skips the upsert entirely — no unnecessary write per call."""
-        conn = _conn()
-        try:
+        with self._write_connection() as conn:
             row = conn.execute(
                 "SELECT id, entity_scope FROM kg_entities WHERE type=? AND name=? LIMIT 1",
                 (entity_type.value, name)
@@ -457,8 +471,6 @@ class KnowledgeGraph:
                     return self.add_entity(entity_type, name, props, project_id,
                                             entity_id=row["id"], governed_global=governed_global)
                 return row["id"]
-        finally:
-            conn.close()
         return self.add_entity(entity_type, name, props, project_id, governed_global=governed_global)
 
     # ── Edge CRUD ─────────────────────────────────────────────────────────────
@@ -490,23 +502,22 @@ class KnowledgeGraph:
         Raises KGWriteError if the write genuinely fails to persist — see
         add_entity()'s docstring for the same contract — or if the
         endpoints don't exist, or belong to two different real projects."""
-        conn = _conn()
-        try:
-            scope, owner_project_id = self._derive_edge_scope(conn, from_id, to_id)
-            _execute_write(conn, """
-                INSERT INTO kg_edges (from_id, to_id, relation, weight, created_at, edge_scope, edge_project_id)
-                VALUES (?,?,?,?,?,?,?)
-                ON CONFLICT(from_id, to_id, relation) DO UPDATE SET
-                    weight = kg_edges.weight + excluded.weight,
-                    edge_scope = excluded.edge_scope,
-                    edge_project_id = excluded.edge_project_id
-            """, (from_id, to_id, relation.value, weight, time.time(), scope, owner_project_id))
-        except KGWriteError:
-            raise
-        except Exception as e:
-            raise KGWriteError(f"add_edge failed for {from_id}->{to_id} ({relation.value}): {e}") from e
-        finally:
-            conn.close()
+        with self._write_connection() as conn:
+            try:
+                scope, owner_project_id = self._derive_edge_scope(conn, from_id, to_id)
+                _execute_write(conn, """
+                    INSERT INTO kg_edges (from_id, to_id, relation, weight, created_at, edge_scope, edge_project_id)
+                    VALUES (?,?,?,?,?,?,?)
+                    ON CONFLICT(from_id, to_id, relation) DO UPDATE SET
+                        weight = kg_edges.weight + excluded.weight,
+                        edge_scope = excluded.edge_scope,
+                        edge_project_id = excluded.edge_project_id
+                """, (from_id, to_id, relation.value, weight, time.time(), scope, owner_project_id),
+                    commit=self._transaction is None)
+            except KGWriteError:
+                raise
+            except Exception as e:
+                raise KGWriteError(f"add_edge failed for {from_id}->{to_id} ({relation.value}): {e}") from e
 
     @staticmethod
     def _derive_edge_scope(conn, from_id: str, to_id: str):

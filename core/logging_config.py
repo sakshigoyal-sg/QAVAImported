@@ -18,8 +18,8 @@ import json
 import logging
 import logging.handlers
 import os
+from core.env import env_value
 import re
-import time
 from typing import Any
 
 # ── Sensitive-value redaction ──────────────────────────────────────────────────
@@ -213,7 +213,7 @@ def configure_logging(level: str | None = None) -> None:
     redirect of stdout does not grow a second, unrotated copy. start_server.sh
     sets both.
     """
-    env   = os.environ.get("ENV", "development").lower()
+    env   = env_value("development")
     level = level or os.environ.get("LOG_LEVEL", "INFO").upper()
 
     root = logging.getLogger()

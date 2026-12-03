@@ -538,6 +538,38 @@ FOLLOW_UP_QUESTIONS:\n1. [first follow-up question]\n2. [second follow-up questi
 
 # ── Main answer_query function ────────────────────────────────────────────────
 
+def _supplement_with_functional_pack(question: str, chunks: list, module: str, limit: int = 3) -> list:
+    """Append verified Core HR pack quotes (core/oracle_functional_pack.py) after the vector hits.
+
+    The pack's chapters are not in the vector store, so vector retrieval alone cannot ground Core HR functional questions
+    (retrieval-only benchmark, dev split: 0/5 before this). Hits are verbatim Oracle quotes with URLs, appended AFTER the vector
+    results (never displacing them) and only for questions that name Core HR concepts. Off with ENABLE_FUNCTIONAL_PACK=false."""
+    if os.environ.get("ENABLE_FUNCTIONAL_PACK", "true").strip().lower() in ("0", "false", "no", "off"):
+        return chunks
+    try:
+        from core.knowledge_service import resolve_module
+        from core.oracle_functional_pack import search as pack_search
+        _, pillar = resolve_module(module) if module and module != "GENERAL" else (None, None)
+        extra = pack_search(question, k=limit, pillar=pillar)
+    except Exception as e:  # supplementary: never blocks an answer, but the failure is logged
+        logger.warning("Functional pack lookup failed: %s", e)
+        return chunks
+    return list(chunks) + extra[:limit]
+
+
+_OVERRETRIEVE = 3  # candidates fetched per slot; applicability re-ranking then trims back to n_chunks (never drops on its own)
+
+
+def _apply_applicability(chunks: list, question: str, module: str, n_chunks: int) -> list:
+    """Demote release-mismatched and off-family chunks (never exclude), then trim. Falls back to plain trimming on any error."""
+    try:
+        from core.copilot.rag.applicability import rerank
+        return rerank(chunks, question, module=module if module != "GENERAL" else "", n=n_chunks)
+    except Exception as e:  # noqa: BLE001 - re-ranking is an improvement, never a reason to fail retrieval
+        logger.warning("applicability re-ranking skipped: %s", e)
+        return chunks[:n_chunks]
+
+
 def answer_query(
     question:       str,
     role:           str   = "functional_consultant",
@@ -593,7 +625,7 @@ def answer_query(
 
     if embeddings_available():
         try:
-            from core.copilot.vector_store import search_multi, COLLECTION_CLIENT
+            from core.copilot.vector_store import search_multi, COLLECTION_CLIENT, EmbeddingMismatchError
             from core.copilot.rag.intent_classifier import intent_to_content_type_filter
 
             query_embedding     = embed_single(question)
@@ -602,7 +634,7 @@ def answer_query(
 
             chunks = search_multi(
                 query_embedding=query_embedding,
-                n_results=n_chunks,
+                n_results=n_chunks * _OVERRETRIEVE,
                 module_filter=module if module != "GENERAL" else None,
                 prefer_redwood=(ui_type == "redwood"),
             )
@@ -625,9 +657,13 @@ def answer_query(
                     chunks.extend(client_chunks)
                     chunks.sort(key=lambda x: x["distance"])
                     chunks = chunks[:n_chunks]
+                except EmbeddingMismatchError:
+                    raise
                 except Exception as client_err:
                     logger.warning("Project document search failed for project %s: %s", project_id, client_err)
 
+            chunks = _apply_applicability(chunks, question, module, n_chunks)
+            chunks = _supplement_with_functional_pack(question, chunks, module)
             rag_active = True
             if len(chunks) < MIN_CHUNKS_WARNING:
                 logger.warning(
@@ -637,7 +673,7 @@ def answer_query(
         except Exception as emb_err:
             logger.warning("Embedding/vector search failed, using LLM-only mode: %s", emb_err)
             rag_note = "_llm_only"
-            retrieval_failed = True
+            retrieval_failed = True  # includes EmbeddingMismatchError (ADR-099): reported, never shown as "no sources"
     else:
         # No OPENAI_API_KEY — run in LLM-only mode using the model's training knowledge
         logger.info("Embeddings unavailable (no OPENAI_API_KEY) — LLM-only mode for copilot")
@@ -787,11 +823,13 @@ def answer_query_stream(
 
     chunks = search_multi(
         query_embedding=query_emb,
-        n_results=MAX_CONTEXT_CHUNKS,
+        n_results=MAX_CONTEXT_CHUNKS * _OVERRETRIEVE,
         module_filter=module if module != "GENERAL" else None,
         prefer_redwood=(ui_type == "redwood"),
     )
 
+    chunks        = _apply_applicability(chunks, question, module, MAX_CONTEXT_CHUNKS)
+    chunks        = _supplement_with_functional_pack(question, chunks, module)
     nav_prefix    = build_navigation_prefix(chunks, question)
     context       = format_chunks_as_context(chunks)
     system_prompt = build_system_prompt(role=role, module=module, ui_type=ui_type, intent=intent)

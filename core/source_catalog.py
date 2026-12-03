@@ -11,7 +11,7 @@ import urllib.request
 import urllib.error
 from datetime import date
 from pathlib import Path
-from typing import Dict, List, Optional
+from typing import List, Optional
 
 DATA_DIR = Path(__file__).resolve().parent.parent / "data"
 SOURCE_CATALOG_PATH = DATA_DIR / "oracle_source_catalog.json"
@@ -188,7 +188,9 @@ class SourceCatalog:
         url = src["root_url"]
         status_code = None
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+            from core.url_safety import validate_outbound_url
+            validate_outbound_url(url, label="source URL")   # raises UnsafeURLError -> status None
+            req = urllib.request.Request(url, headers={"User-Agent": "QAVA-source-check/1.0"})
             with urllib.request.urlopen(req, timeout=timeout) as resp:
                 status_code = resp.status
         except urllib.error.HTTPError as e:

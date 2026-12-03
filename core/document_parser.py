@@ -8,7 +8,6 @@ and what to do — never a raw library exception that quotes a server temp path.
 """
 
 import logging
-import os
 import re
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -110,7 +109,7 @@ def _refuse_unsafe_content(*, data: Optional[bytes] = None, path: Optional[str] 
         elif data is not None:
             scan_upload(data, filename=filename)
     except UnsafeUploadContentError as exc:
-        raise DocumentParseError(str(exc))
+        raise DocumentParseError(str(exc)) from exc
 
 
 def _refuse_zip_bomb(bytes_data: Optional[bytes] = None, path: Optional[str] = None) -> None:
@@ -123,7 +122,7 @@ def _refuse_zip_bomb(bytes_data: Optional[bytes] = None, path: Optional[str] = N
         elif bytes_data is not None:
             check_zip_bomb(bytes_data)
     except UnsafeUploadError as exc:
-        raise DocumentParseError(str(exc))
+        raise DocumentParseError(str(exc)) from exc
 
 
 def _translate_parse_error(exc: Exception, ext: str) -> DocumentParseError:
@@ -193,8 +192,8 @@ def parse_document(file_path: str, doc_type_hint: str = "AUTO") -> ParsedDocumen
 def _parse_pdf(file_path: str) -> ParsedDocument:
     try:
         import pdfplumber
-    except ImportError:
-        raise ImportError("pdfplumber not installed. Run: pip install pdfplumber")
+    except ImportError as _err:
+        raise ImportError("pdfplumber not installed. Run: pip install pdfplumber") from _err
 
     text_parts = []
     sections = []
@@ -317,8 +316,8 @@ def _docx_table_text(table) -> str:
 def _parse_docx(file_path: str) -> ParsedDocument:
     try:
         from docx import Document
-    except ImportError:
-        raise ImportError("python-docx not installed. Run: pip install python-docx")
+    except ImportError as _err:
+        raise ImportError("python-docx not installed. Run: pip install python-docx") from _err
 
     doc = Document(file_path)
     text_parts = []
@@ -376,8 +375,8 @@ def _parse_docx(file_path: str) -> ParsedDocument:
 def _parse_excel(file_path: str) -> ParsedDocument:
     try:
         import openpyxl
-    except ImportError:
-        raise ImportError("openpyxl not installed. Run: pip install openpyxl")
+    except ImportError as _err:
+        raise ImportError("openpyxl not installed. Run: pip install openpyxl") from _err
 
     wb = openpyxl.load_workbook(file_path, read_only=True, data_only=True)
     text_parts = []
@@ -391,12 +390,9 @@ def _parse_excel(file_path: str) -> ParsedDocument:
         for ws in wb.worksheets:
             sheet_name = ws.title
             hidden = str(getattr(ws, "sheet_state", "visible") or "visible") != "visible"
-            try:
-                # Read-only mode trusts the sheet's declared <dimension>; files
-                # written by some tools declare A1 and only ONE row came back.
-                ws.reset_dimensions()
-            except Exception:
-                pass
+            # Read-only mode trusts the declared dimension. Reject a reset
+            # failure via the parser's error boundary to avoid partial input.
+            ws.reset_dimensions()
             rows_text = []
             row_count = 0
             capped = False
