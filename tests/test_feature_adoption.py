@@ -45,7 +45,9 @@ def assess(playbooks, scope=("Finance",), prof=None, **kw):
 def test_releases_are_data_and_default_is_published():
     codes = [r["release"] for r in fa.list_releases()]
     assert {"26C", "26D"} <= set(codes)
-    assert fa.default_release() == "26C"
+    # The default follows the calendar (the last release Oracle has shipped), not a fixed code.
+    from core import release_calendar
+    assert fa.default_release() == release_calendar.current_verified_release()["release"]
 
 
 def test_26c_and_26d_are_both_published_with_real_curated_content():

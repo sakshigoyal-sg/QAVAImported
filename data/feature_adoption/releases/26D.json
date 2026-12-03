@@ -3,7 +3,7 @@
   "release": "26D",
   "label": "Oracle 26D",
   "status": "published",
-  "source": "Feature names, descriptions, change types and opt-in flags come from the Oracle readiness documentation already ingested into data/release_features/26D.json (643 features across all 5 pillars). This file covers a curated subset across demo1's five scoped pillars (Finance, SCM, Procurement, Projects, Manufacturing), matching the curation depth of 26C's dataset rather than all 643 features. Configuration steps, test areas and value ratings are implementation guidance, not Oracle statements. 11 real HCM features (Global Payroll, Payroll for India, Absence Management) from the same file were added for the HCM and Finance project.",
+  "source": "Feature names, descriptions, change types and opt-in flags come from the Oracle readiness documentation already ingested into data/release_features/26D.json (643 features across all 5 pillars). This file covers a curated subset across the Finance, SCM, Procurement, Projects, Manufacturing and HCM pillars, matching the curation depth of 26C's dataset rather than all 643 features. Configuration steps, test areas and value ratings are implementation guidance, not Oracle statements.",
   "extension_policy": "Do not add features that are not in the ingested Oracle readiness documentation (data/release_features/26D.json). Guidance fields are implementation knowledge and must not be presented as Oracle recommendations. To widen coverage, pick additional real entries from that file for the module::area pairs in data/feature_adoption/playbooks.json."
  },
  "features": [

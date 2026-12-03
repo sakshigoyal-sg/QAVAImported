@@ -1,0 +1,34 @@
+{
+  "kb_id": "36d34e8c-1e3f-49f9-9bec-c6d28d29ea6a",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T23:04:29.607228+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T23:04:29.607228+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Help Desk",
+    "oracle_release": "26B",
+    "pillar": "CX",
+    "guide_code": "farhd",
+    "guide_title": "Implementing Help Desk",
+    "chapter_title": "How do I set global locale for knowledge?",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/fusion-service/farhd/set-global-local-for-knowledge.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "cx",
+    "farhd",
+    "help desk",
+    "oracle_docs"
+  ],
+  "content": "Oracle CX \u2014 Help Desk: Implementing Help Desk. Chapter: How do I set global locale for knowledge?. Sections: . If you're using a single Global Knowledge Locale, you can set it globally so each user doesn't need to set it for themselves. To set the global language preference: In Setup and Maintenance, go to: Offering: Help Desk Functional Area: Knowledge Management Task: Manage Knowledge Locales On the Manage Locales page, select a locale from the Default Preferred Knowledge Locale drop-down list. Set the Default Preferred Knowledge Locale. The checked box indicates that the English-US locale is active, which means an author can create knowledge in that locale. Note: Use an account that's tied to an employee record in Core HR, as a Resource party-ID must be associated with the user to manage knowledge locales.",
+  "chapter_title": "How do I set global locale for knowledge?",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/fusion-service/farhd/set-global-local-for-knowledge.html",
+  "guide_title": "Implementing Help Desk",
+  "product": "Help Desk",
+  "pillar": "CX"
+}

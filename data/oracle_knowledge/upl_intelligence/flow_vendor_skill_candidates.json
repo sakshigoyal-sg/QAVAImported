@@ -1,0 +1,667 @@
+{
+ "_meta": {
+  "artifact": "flow_vendor_skill_candidates",
+  "generated_by": "scripts/build_upl_intelligence.py",
+  "reading": "Per stage of the four business flows: Oracle-published setup skills whose functional-area name equals (exact) or contains (lexical) the stage name, restricted to the flow's own domain prefixes. Candidates are NOT verified mappings; stage coverage in cross_module.json is unchanged and reflects corpus text only.",
+  "attribution": "Derived from Oracle repositories released under the Universal Permissive License 1.0; each record carries repo, commit, path and copyright. Licence text must accompany any redistribution of the source files themselves.",
+  "licence_check": "text check at the pinned commit (scripts/acquire_upl_repos.py); not legal advice",
+  "live_store_written": false,
+  "verification_level": "machine_extracted_from_vendor_file",
+  "sme_review": "pending"
+ },
+ "summary": {
+  "R2R": {
+   "stages": 19,
+   "stages_with_vendor_skill_candidate": 2,
+   "stages_corpus_uncovered_but_vendor_candidate": 0
+  },
+  "S2P": {
+   "stages": 14,
+   "stages_with_vendor_skill_candidate": 3,
+   "stages_corpus_uncovered_but_vendor_candidate": 0
+  },
+  "O2C": {
+   "stages": 31,
+   "stages_with_vendor_skill_candidate": 4,
+   "stages_corpus_uncovered_but_vendor_candidate": 1
+  },
+  "P2M": {
+   "stages": 18,
+   "stages_with_vendor_skill_candidate": 2,
+   "stages_corpus_uncovered_but_vendor_candidate": 0
+  }
+ },
+ "flows": {
+  "R2R": [
+   {
+    "stage": "Manage Revenue",
+    "corpus_covered": false,
+    "exact_functional_area_match": [],
+    "lexical_candidates": [],
+    "evidence_class": "lexical_candidate_requires_sme_confirmation"
+   },
+   {
+    "stage": "Maintain Accounting Master Data",
+    "corpus_covered": false,
+    "exact_functional_area_match": [],
+    "lexical_candidates": [],
+    "evidence_class": "lexical_candidate_requires_sme_confirmation"
+   },
+   {
+    "stage": "Manage Budgets",
+    "corpus_covered": false,
+    "exact_functional_area_match": [],
+    "lexical_candidates": [],
+    "evidence_class": "lexical_candidate_requires_sme_confirmation"
+   },
+   {
+    "stage": "Capture Transactions",
+    "corpus_covered": false,
+    "exact_functional_area_match": [],
+    "lexical_candidates": [],
+    "evidence_class": "lexical_candidate_requires_sme_confirmation"
+   },
+   {
+    "stage": "Manage Direct Taxes",
+    "corpus_covered": false,
+    "exact_functional_area_match": [],
+    "lexical_candidates": [],
+    "evidence_class": "lexical_candidate_requires_sme_confirmation"
+   },
+   {
+    "stage": "Manage Indirect Taxes",
+    "corpus_covered": false,
+    "exact_functional_area_match": [],
+    "lexical_candidates": [],
+    "evidence_class": "lexical_candidate_requires_sme_confirmation"
+   },
+   {
+    "stage": "Manage Cost and Profit Planning",
+    "corpus_covered": false,
+    "exact_functional_area_match": [],
+    "lexical_candidates": [],
+    "evidence_class": "lexical_candidate_requires_sme_confirmation"
+   },
+   {
+    "stage": "Manage Receipt Accounting",
+    "corpus_covered": true,
+    "exact_functional_area_match": [
+     "scm.manufacturing-and-supply-chain-materials-management.receipt-accounting",
+     "scm.manufacturing-and-supply-chain-materials-management.receipt-accounting.manage-receipt-accounting-profile-options"
+    ],
+    "lexical_candidates": [],
+    "evidence_class": "lexical_candidate_requires_sme_confirmation"
+   },
+   {
+    "stage": "Manage Cost Accounting",
+    "corpus_covered": true,
+    "exact_functional_area_match": [
+     "scm.manufacturing-and-supply-chain-materials-management.cost-accounting",
+     "scm.manufacturing-and-supply-chain-materials-management.cost-accounting.cost-analysis-groups",
+     "scm.manufacturing-and-supply-chain-materials-management.cost-accounting.cost-books",
+     "scm.manufacturing-and-supply-chain-materials-management.cost-accounting.cost-component-mappings",
+     "scm.manufacturing-and-supply-chain-materials-management.cost-accounting.cost-elements"
+    ],
+    "lexical_candidates": [],
+    "evidence_class": "lexical_candidate_requires_sme_confirmation"
+   },
+   {
+    "stage": "Close Accounting Period",
+    "corpus_covered": false,
+    "exact_functional_area_match": [],
+    "lexical_candidates": [],
+    "evidence_class": "lexical_candidate_requires_sme_confirmation"
+   },
+   {
+    "stage": "Financial Close Orchestration",
+    "corpus_covered": false,
+    "exact_functional_area_match": [],
+    "lexical_candidates": [],
+    "evidence_class": "lexical_candidate_requires_sme_confirmation"
+   },
+   {
+    "stage": "Consolidate Financial Information",
+    "corpus_covered": false,
+    "exact_functional_area_match": [],
+    "lexical_candidates": [],
+    "evidence_class": "lexical_candidate_requires_sme_confirmation"
+   },
+   {
+    "stage": "Manage Financial Reporting and Analysis",
+    "corpus_covered": false,
+    "exact_functional_area_match": [],
+    "lexical_candidates": [],
+    "evidence_class": "lexical_candidate_requires_sme_confirmation"
+   },
+   {
+    "stage": "Manage Cash",
+    "corpus_covered": false,
+    "exact_functional_area_match": [],
+    "lexical_candidates": [],
+    "evidence_class": "lexical_candidate_requires_sme_confirmation"
+   },
+   {
+    "stage": "Manage Cash Transactions",
+    "corpus_covered": false,
+    "exact_functional_area_match": [],
+    "lexical_candidates": [],
+    "evidence_class": "lexical_candidate_requires_sme_confirmation"
+   },
+   {
+    "stage": "Manage Investment and Debt",
+    "corpus_covered": false,
+    "exact_functional_area_match": [],
+    "lexical_candidates": [],
+    "evidence_class": "lexical_candidate_requires_sme_confirmation"
+   },
+   {
+    "stage": "Manage Risk",
+    "corpus_covered": false,
+    "exact_functional_area_match": [],
+    "lexical_candidates": [],
+    "evidence_class": "lexical_candidate_requires_sme_confirmation"
+   },
+   {
+    "stage": "Manage Banking",
+    "corpus_covered": false,
+    "exact_functional_area_match": [],
+    "lexical_candidates": [],
+    "evidence_class": "lexical_candidate_requires_sme_confirmation"
+   },
+   {
+    "stage": "Analyze Cash Management",
+    "corpus_covered": false,
+    "exact_functional_area_match": [],
+    "lexical_candidates": [],
+    "evidence_class": "lexical_candidate_requires_sme_confirmation"
+   }
+  ],
+  "S2P": [
+   {
+    "stage": "Manage Supplier Negotiations",
+    "corpus_covered": true,
+    "exact_functional_area_match": [],
+    "lexical_candidates": [],
+    "evidence_class": "lexical_candidate_requires_sme_confirmation"
+   },
+   {
+    "stage": "Manage Supplier Agreements",
+    "corpus_covered": true,
+    "exact_functional_area_match": [],
+    "lexical_candidates": [],
+    "evidence_class": "lexical_candidate_requires_sme_confirmation"
+   },
+   {
+    "stage": "Manage Supplier Information",
+    "corpus_covered": true,
+    "exact_functional_area_match": [],
+    "lexical_candidates": [],
+    "evidence_class": "lexical_candidate_requires_sme_confirmation"
+   },
+   {
+    "stage": "Manage Procurement Catalog",
+    "corpus_covered": true,
+    "exact_functional_area_match": [],
+    "lexical_candidates": [
+     "scm.procurement.self-service-procurement.manage-catalog-category-hierarchy"
+    ],
+    "evidence_class": "lexical_candidate_requires_sme_confirmation"
+   },
+   {
+    "stage": "Manage Supplier Contracts",
+    "corpus_covered": true,
+    "exact_functional_area_match": [],
+    "lexical_candidates": [],
+    "evidence_class": "lexical_candidate_requires_sme_confirmation"
+   },
+   {
+    "stage": "Manage Requisitions",
+    "corpus_covered": true,
+    "exact_functional_area_match": [],
+    "lexical_candidates": [],
+    "evidence_class": "lexical_candidate_requires_sme_confirmation"
+   },
+   {
+    "stage": "Track and Manage Delivery of Goods and Services",
+    "corpus_covered": true,
+    "exact_functional_area_match": [],
+    "lexical_candidates": [],
+    "evidence_class": "lexical_candidate_requires_sme_confirmation"
+   },
+   {
+    "stage": "Manage Purchase Orders",
+    "corpus_covered": true,
+    "exact_functional_area_match": [],
+    "lexical_candidates": [],
+    "evidence_class": "lexical_candidate_requires_sme_confirmation"
+   },
+   {
+    "stage": "Manage Procurement Cards",
+    "corpus_covered": false,
+    "exact_functional_area_match": [],
+    "lexical_candidates": [],
+    "evidence_class": "lexical_candidate_requires_sme_confirmation"
+   },
+   {
+    "stage": "Manage Invoices",
+    "corpus_covered": true,
+    "exact_functional_area_match": [],
+    "lexical_candidates": [],
+    "evidence_class": "lexical_candidate_requires_sme_confirmation"
+   },
+   {
+    "stage": "Manage Payments",
+    "corpus_covered": true,
+    "exact_functional_area_match": [
+     "erp.financials.payments",
+     "erp.financials.payments.manage-disbursement-system-options",
+     "erp.financials.payments.manage-formats",
+     "erp.financials.payments.manage-payment-codes",
+     "erp.financials.payments.manage-payment-methods"
+    ],
+    "lexical_candidates": [],
+    "evidence_class": "lexical_candidate_requires_sme_confirmation"
+   },
+   {
+    "stage": "Manage Accounts Payable Balances",
+    "corpus_covered": true,
+    "exact_functional_area_match": [],
+    "lexical_candidates": [],
+    "evidence_class": "lexical_candidate_requires_sme_confirmation"
+   },
+   {
+    "stage": "Analyze Procurement",
+    "corpus_covered": true,
+    "exact_functional_area_match": [],
+    "lexical_candidates": [],
+    "evidence_class": "lexical_candidate_requires_sme_confirmation"
+   },
+   {
+    "stage": "Manage Expenses",
+    "corpus_covered": true,
+    "exact_functional_area_match": [
+     "erp.financials.expenses",
+     "erp.financials.expenses.manage-auto-submission-and-matching-options",
+     "erp.financials.expenses.manage-conversion-rates-and-policies",
+     "erp.financials.expenses.manage-corporate-card-programs",
+     "erp.financials.expenses.manage-expense-fields-by-category"
+    ],
+    "lexical_candidates": [],
+    "evidence_class": "lexical_candidate_requires_sme_confirmation"
+   }
+  ],
+  "O2C": [
+   {
+    "stage": "Manage Sales Orders",
+    "corpus_covered": true,
+    "exact_functional_area_match": [],
+    "lexical_candidates": [
+     "scm.order-management.orders.reservation-priority-for-sales-orders",
+     "scm.order-management.orders.revision-preferences-for-sales-orders"
+    ],
+    "evidence_class": "lexical_candidate_requires_sme_confirmation"
+   },
+   {
+    "stage": "Manage Demand Releases",
+    "corpus_covered": false,
+    "exact_functional_area_match": [],
+    "lexical_candidates": [],
+    "evidence_class": "lexical_candidate_requires_sme_confirmation"
+   },
+   {
+    "stage": "Analyze Order Fulfillment",
+    "corpus_covered": false,
+    "exact_functional_area_match": [],
+    "lexical_candidates": [],
+    "evidence_class": "lexical_candidate_requires_sme_confirmation"
+   },
+   {
+    "stage": "Manage Fulfilment",
+    "corpus_covered": false,
+    "exact_functional_area_match": [],
+    "lexical_candidates": [],
+    "evidence_class": "lexical_candidate_requires_sme_confirmation"
+   },
+   {
+    "stage": "Manage Returns",
+    "corpus_covered": false,
+    "exact_functional_area_match": [],
+    "lexical_candidates": [],
+    "evidence_class": "lexical_candidate_requires_sme_confirmation"
+   },
+   {
+    "stage": "Manage Customers",
+    "corpus_covered": true,
+    "exact_functional_area_match": [
+     "erp.financials.customers",
+     "erp.financials.customers.manage-customer-uploads"
+    ],
+    "lexical_candidates": [],
+    "evidence_class": "lexical_candidate_requires_sme_confirmation"
+   },
+   {
+    "stage": "Manage Landed Costs",
+    "corpus_covered": false,
+    "exact_functional_area_match": [],
+    "lexical_candidates": [
+     "scm.manufacturing-and-supply-chain-materials-management.landed-cost-management",
+     "scm.manufacturing-and-supply-chain-materials-management.landed-cost-management.landed-cost-charges",
+     "scm.manufacturing-and-supply-chain-materials-management.landed-cost-management.landed-cost-reference-types",
+     "scm.manufacturing-and-supply-chain-materials-management.landed-cost-management.landed-cost-routes",
+     "scm.manufacturing-and-supply-chain-materials-management.landed-cost-management.manage-landed-cost-profile-options"
+    ],
+    "evidence_class": "lexical_candidate_requires_sme_confirmation"
+   },
+   {
+    "stage": "Manage Global Trade",
+    "corpus_covered": true,
+    "exact_functional_area_match": [],
+    "lexical_candidates": [],
+    "evidence_class": "lexical_candidate_requires_sme_confirmation"
+   },
+   {
+    "stage": "Bill Customers",
+    "corpus_covered": true,
+    "exact_functional_area_match": [],
+    "lexical_candidates": [],
+    "evidence_class": "lexical_candidate_requires_sme_confirmation"
+   },
+   {
+    "stage": "Manage Customer Bills",
+    "corpus_covered": true,
+    "exact_functional_area_match": [],
+    "lexical_candidates": [],
+    "evidence_class": "lexical_candidate_requires_sme_confirmation"
+   },
+   {
+    "stage": "Process Customer Payments",
+    "corpus_covered": true,
+    "exact_functional_area_match": [],
+    "lexical_candidates": [
+     "erp.financials.customer-payments.manage-funds-capture-process-profiles"
+    ],
+    "evidence_class": "lexical_candidate_requires_sme_confirmation"
+   },
+   {
+    "stage": "Manage Credit",
+    "corpus_covered": true,
+    "exact_functional_area_match": [],
+    "lexical_candidates": [],
+    "evidence_class": "lexical_candidate_requires_sme_confirmation"
+   },
+   {
+    "stage": "Manage Collections",
+    "corpus_covered": true,
+    "exact_functional_area_match": [],
+    "lexical_candidates": [],
+    "evidence_class": "lexical_candidate_requires_sme_confirmation"
+   },
+   {
+    "stage": "Manage Accounts Receivable Balances",
+    "corpus_covered": true,
+    "exact_functional_area_match": [],
+    "lexical_candidates": [],
+    "evidence_class": "lexical_candidate_requires_sme_confirmation"
+   },
+   {
+    "stage": "Manage Warehouse Administration",
+    "corpus_covered": false,
+    "exact_functional_area_match": [],
+    "lexical_candidates": [],
+    "evidence_class": "lexical_candidate_requires_sme_confirmation"
+   },
+   {
+    "stage": "Manage Warehouse Labor",
+    "corpus_covered": false,
+    "exact_functional_area_match": [],
+    "lexical_candidates": [],
+    "evidence_class": "lexical_candidate_requires_sme_confirmation"
+   },
+   {
+    "stage": "Manage Inventory Operations",
+    "corpus_covered": true,
+    "exact_functional_area_match": [],
+    "lexical_candidates": [],
+    "evidence_class": "lexical_candidate_requires_sme_confirmation"
+   },
+   {
+    "stage": "Manage Inbound Materials Management",
+    "corpus_covered": true,
+    "exact_functional_area_match": [],
+    "lexical_candidates": [],
+    "evidence_class": "lexical_candidate_requires_sme_confirmation"
+   },
+   {
+    "stage": "Manage Cross Docking",
+    "corpus_covered": false,
+    "exact_functional_area_match": [],
+    "lexical_candidates": [],
+    "evidence_class": "lexical_candidate_requires_sme_confirmation"
+   },
+   {
+    "stage": "Manage Outbound Materials Management",
+    "corpus_covered": true,
+    "exact_functional_area_match": [],
+    "lexical_candidates": [],
+    "evidence_class": "lexical_candidate_requires_sme_confirmation"
+   },
+   {
+    "stage": "Manage Value-Added Services",
+    "corpus_covered": false,
+    "exact_functional_area_match": [],
+    "lexical_candidates": [],
+    "evidence_class": "lexical_candidate_requires_sme_confirmation"
+   },
+   {
+    "stage": "Analyze Materials Management and Logistics",
+    "corpus_covered": false,
+    "exact_functional_area_match": [],
+    "lexical_candidates": [],
+    "evidence_class": "lexical_candidate_requires_sme_confirmation"
+   },
+   {
+    "stage": "Manage Transportation Network",
+    "corpus_covered": false,
+    "exact_functional_area_match": [],
+    "lexical_candidates": [],
+    "evidence_class": "lexical_candidate_requires_sme_confirmation"
+   },
+   {
+    "stage": "Manage Transportation Sourcing",
+    "corpus_covered": false,
+    "exact_functional_area_match": [],
+    "lexical_candidates": [],
+    "evidence_class": "lexical_candidate_requires_sme_confirmation"
+   },
+   {
+    "stage": "Manage Transportation Orders",
+    "corpus_covered": false,
+    "exact_functional_area_match": [],
+    "lexical_candidates": [],
+    "evidence_class": "lexical_candidate_requires_sme_confirmation"
+   },
+   {
+    "stage": "Manage Shipment Planning and Optimization",
+    "corpus_covered": false,
+    "exact_functional_area_match": [],
+    "lexical_candidates": [],
+    "evidence_class": "lexical_candidate_requires_sme_confirmation"
+   },
+   {
+    "stage": "Manage Booking / Tendering",
+    "corpus_covered": false,
+    "exact_functional_area_match": [],
+    "lexical_candidates": [],
+    "evidence_class": "lexical_candidate_requires_sme_confirmation"
+   },
+   {
+    "stage": "Track Shipments and Manage Events",
+    "corpus_covered": false,
+    "exact_functional_area_match": [],
+    "lexical_candidates": [],
+    "evidence_class": "lexical_candidate_requires_sme_confirmation"
+   },
+   {
+    "stage": "Manage Fleet",
+    "corpus_covered": false,
+    "exact_functional_area_match": [],
+    "lexical_candidates": [],
+    "evidence_class": "lexical_candidate_requires_sme_confirmation"
+   },
+   {
+    "stage": "Manage Freight Payment and Audit",
+    "corpus_covered": false,
+    "exact_functional_area_match": [],
+    "lexical_candidates": [],
+    "evidence_class": "lexical_candidate_requires_sme_confirmation"
+   },
+   {
+    "stage": "Analyze Transportation Management",
+    "corpus_covered": false,
+    "exact_functional_area_match": [],
+    "lexical_candidates": [],
+    "evidence_class": "lexical_candidate_requires_sme_confirmation"
+   }
+  ],
+  "P2M": [
+   {
+    "stage": "Manage Demand Planning",
+    "corpus_covered": true,
+    "exact_functional_area_match": [],
+    "lexical_candidates": [],
+    "evidence_class": "lexical_candidate_requires_sme_confirmation"
+   },
+   {
+    "stage": "Manage Supply Planning",
+    "corpus_covered": true,
+    "exact_functional_area_match": [],
+    "lexical_candidates": [
+     "scm.supply-chain-planning",
+     "scm.supply-chain-planning.supply-chain-planning-configuration",
+     "scm.supply-chain-planning.supply-chain-planning-configuration.configure-planning-analytics",
+     "scm.supply-chain-planning.supply-chain-planning-configuration.load-planning-data-from-files",
+     "scm.supply-chain-planning.supply-chain-planning-configuration.manage-planning-measures"
+    ],
+    "evidence_class": "lexical_candidate_requires_sme_confirmation"
+   },
+   {
+    "stage": "Manage Integrated Demand and Supply Planning",
+    "corpus_covered": true,
+    "exact_functional_area_match": [],
+    "lexical_candidates": [],
+    "evidence_class": "lexical_candidate_requires_sme_confirmation"
+   },
+   {
+    "stage": "Manage Planning Collaboration",
+    "corpus_covered": true,
+    "exact_functional_area_match": [],
+    "lexical_candidates": [],
+    "evidence_class": "lexical_candidate_requires_sme_confirmation"
+   },
+   {
+    "stage": "Manage Replenishment Planning",
+    "corpus_covered": true,
+    "exact_functional_area_match": [],
+    "lexical_candidates": [],
+    "evidence_class": "lexical_candidate_requires_sme_confirmation"
+   },
+   {
+    "stage": "Manage Production Scheduling",
+    "corpus_covered": true,
+    "exact_functional_area_match": [],
+    "lexical_candidates": [],
+    "evidence_class": "lexical_candidate_requires_sme_confirmation"
+   },
+   {
+    "stage": "Manage Backlog Planning",
+    "corpus_covered": true,
+    "exact_functional_area_match": [],
+    "lexical_candidates": [],
+    "evidence_class": "lexical_candidate_requires_sme_confirmation"
+   },
+   {
+    "stage": "Manage Sales and Operations Planning",
+    "corpus_covered": true,
+    "exact_functional_area_match": [],
+    "lexical_candidates": [],
+    "evidence_class": "lexical_candidate_requires_sme_confirmation"
+   },
+   {
+    "stage": "Manage Order Promising",
+    "corpus_covered": true,
+    "exact_functional_area_match": [],
+    "lexical_candidates": [],
+    "evidence_class": "lexical_candidate_requires_sme_confirmation"
+   },
+   {
+    "stage": "Analyze Supply Chain Planning",
+    "corpus_covered": true,
+    "exact_functional_area_match": [],
+    "lexical_candidates": [
+     "scm.supply-chain-planning",
+     "scm.supply-chain-planning.supply-chain-planning-configuration",
+     "scm.supply-chain-planning.supply-chain-planning-configuration.configure-planning-analytics",
+     "scm.supply-chain-planning.supply-chain-planning-configuration.load-planning-data-from-files",
+     "scm.supply-chain-planning.supply-chain-planning-configuration.manage-planning-measures"
+    ],
+    "evidence_class": "lexical_candidate_requires_sme_confirmation"
+   },
+   {
+    "stage": "Manage Enterprise Quality",
+    "corpus_covered": true,
+    "exact_functional_area_match": [],
+    "lexical_candidates": [],
+    "evidence_class": "lexical_candidate_requires_sme_confirmation"
+   },
+   {
+    "stage": "Define Manufacturing Environment",
+    "corpus_covered": false,
+    "exact_functional_area_match": [],
+    "lexical_candidates": [],
+    "evidence_class": "lexical_candidate_requires_sme_confirmation"
+   },
+   {
+    "stage": "Manage Production Master Data",
+    "corpus_covered": false,
+    "exact_functional_area_match": [],
+    "lexical_candidates": [],
+    "evidence_class": "lexical_candidate_requires_sme_confirmation"
+   },
+   {
+    "stage": "Manage Production",
+    "corpus_covered": false,
+    "exact_functional_area_match": [],
+    "lexical_candidates": [],
+    "evidence_class": "lexical_candidate_requires_sme_confirmation"
+   },
+   {
+    "stage": "Execute Production",
+    "corpus_covered": false,
+    "exact_functional_area_match": [],
+    "lexical_candidates": [],
+    "evidence_class": "lexical_candidate_requires_sme_confirmation"
+   },
+   {
+    "stage": "Manage Production Costs",
+    "corpus_covered": false,
+    "exact_functional_area_match": [],
+    "lexical_candidates": [],
+    "evidence_class": "lexical_candidate_requires_sme_confirmation"
+   },
+   {
+    "stage": "Manage Production Quality",
+    "corpus_covered": false,
+    "exact_functional_area_match": [],
+    "lexical_candidates": [],
+    "evidence_class": "lexical_candidate_requires_sme_confirmation"
+   },
+   {
+    "stage": "Analyze Production",
+    "corpus_covered": false,
+    "exact_functional_area_match": [],
+    "lexical_candidates": [],
+    "evidence_class": "lexical_candidate_requires_sme_confirmation"
+   }
+  ]
+ }
+}

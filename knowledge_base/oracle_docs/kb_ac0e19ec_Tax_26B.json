@@ -1,0 +1,37 @@
+{
+  "kb_id": "ac0e19ec-86a4-4b9d-a74a-2254b3e58c32",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:33:49.288757+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:33:49.288757+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Tax",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "fautx",
+    "guide_title": "Using Tax",
+    "chapter_title": "Transaction Tax Thresholds",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fautx/transaction-tax-thresholds.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fautx",
+    "financials",
+    "oracle_docs",
+    "tax",
+    "threshold basis",
+    "threshold range",
+    "threshold type"
+  ],
+  "content": "Oracle Financials \u2014 Tax: Using Tax. Chapter: Transaction Tax Thresholds. Sections: Threshold Type, Threshold Basis, Threshold Range, Evaluation Order. During transaction tax calculation, use threshold\ncontrols to apply minimum or maximum limits to tax rates, taxable\namounts, or tax amounts if these limits are enforced by tax authorities. Define thresholds for a: Tax if these limits are evaluated\nfor all transactions to which that tax applies Tax jurisdiction if these limits\nare applied to all purchases and sales that occur in that tax jurisdiction Tax rule if these limits are only\napplicable in certain circumstances Threshold attributes and processing include: Threshold type Threshold basis Threshold range Evaluation order Threshold Type Specify the minimum or maximum limit for\na tax rate, taxable amount, and tax amount to meet the needs of the\ntax regulation. You can create multiple threshold types for a date\nperiod. Threshold Basis Select the threshold basis to comply with tax authority\nrequirements of imposing limits for taxable or tax amounts either\nfor the entire document or for each item line of the document. You\ncan't define the same threshold type for both line and document in\nthe same period. Threshold Range Specify the minimum, maximum, or both minimum and\nmaximum values for the threshold type. Enter the values in the tax\ncurrency. If the transaction currency is different from the tax currency\nthen the thresholds are converted to transaction currency for evaluation. If the tax rate determined for a tax line is: Within the range of the minimum\nand maximum rate threshold, then the tax rate is retained Lower than the minimum value, then\nthe tax rate is replaced with zero More than the maximum threshold\nvalue, then the tax rate is replaced with the maximum threshold value The same approach applies to the taxable and tax\namount thresholds. Evaluation Order If you define more than one threshold type for a\ntax, the evaluation order is: Tax rate thresholds Taxable basis Tax amount If a tax rate rule is successfully evaluated for\na tax line, then: If there are tax rate thresholds\nvalues defined for the tax rule, they are considered for tax rate\nthreshold evaluation. If there are no threshold values\ndefined for the tax rule, the application determines if there are\nthreshold values defined for the tax jurisdiction. If so, they are\nconsidered for tax rate threshold evaluation. If there are no threshold values\ndefined for the tax jurisdiction, the application considers the threshold\nvalues defined for the tax for tax rate threshold evaluation. If the threshold basis is Document , then the threshold values defined for the tax\nrules aren't considered The same approach applies to taxable basis and tax\namount thresholds. The only difference is the tax rule considered,\nwhich are the taxable basis rules and tax calculation rules, respectively. Other considerations in threshold evaluation are\nif the: Line amount is inclusive of tax,\nthen the taxable basis and tax amount thresholds aren't considered\nfor the inclusive tax lines. Tax line is updated, then the updated\nvalues are considered and the thresholds",
+  "chapter_title": "Transaction Tax Thresholds",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fautx/transaction-tax-thresholds.html",
+  "guide_title": "Using Tax",
+  "product": "Tax",
+  "pillar": "Financials"
+}

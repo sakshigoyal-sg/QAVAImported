@@ -1,0 +1,36 @@
+{
+  "kb_id": "620d0cd5-98a0-4c89-9d2d-705143979486",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:42:21.814753+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:42:21.814753+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Time and Labor",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "fautl",
+    "guide_title": "Using Time and Labor",
+    "chapter_title": "How Scheduler Profiles Are Used",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/fautl/how-scheduler-profiles-are-used.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fautl",
+    "hcm",
+    "oracle_docs",
+    "planned schedule and view published schedule pages",
+    "team schedule pages",
+    "time and labor"
+  ],
+  "content": "Oracle HCM \u2014 Time and Labor: Using Time and Labor. Chapter: How Scheduler Profiles Are Used. Sections: Team Schedule Pages, Planned Schedule and View Published Schedule Pages. To plan and publish workforce management (WFM) schedules, you need to be linked to a scheduler profile. The purpose of the profile depends on whether you're a time and labor manager or line manager and what schedule pages you use. Team Schedule Pages The page that a time and labor manager open for their client groups uses the profile to identify the options for the Scheduling Group filter. The page that a line manager opens for their team doesn't use the profile because they can filter by only their organizational hierarchy. Planned Schedule and View Published Schedule Pages If you plan and view published schedules in the Time\nManagement work area, the profile identifies the first day of the\nschedule week. For example, the default profile has the week starting\non Sunday. The profile also identifies the shift labels that you see on the schedule. For example, your team schedule shows the shift short name for shifts with defined limits. For shifts without limits, it shows the start and end time or the duration. Shifts with defined limits have people working a fixed number of hours each day, with specific start and end times. Shifts without limits have people available for certain durations in a day or in a specific period of the day. For example, people are available for 8 hours between 8:00a and 8:00p. The profile can include the resources required for each day of the week and any allowed staffing differences over and below those requirements. The profile can also specify colors for overstaffing and understaffing to help with staffing analyses.",
+  "chapter_title": "How Scheduler Profiles Are Used",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/fautl/how-scheduler-profiles-are-used.html",
+  "guide_title": "Using Time and Labor",
+  "product": "Time and Labor",
+  "pillar": "HCM"
+}

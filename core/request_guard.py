@@ -14,13 +14,21 @@ Why it exists (confirmed 2026-11-04 against the running app):
 What it does, only for body-carrying methods (POST/PUT/PATCH/DELETE):
 
 1. multipart/form-data is accepted only from a caller presenting a valid, unexpired
-   portal session JWT - or on the two Studio prefixes that authenticate with their
-   own tokens. Anyone else gets 401 before a single body byte is read.
+   portal session JWT - or on an explicitly declared own-token prefix
+   (``OWN_AUTH_EXEMPTIONS``) that allows multipart. Anyone else gets 401 before a
+   single body byte is read.
 2. Body size ceilings, checked against Content-Length up front and against the bytes
    actually streamed (chunked bodies have no Content-Length):
-     - authenticated / own-token multipart   MAX_UPLOAD_BODY_MB  (default 1024)
+     - authenticated multipart               MAX_UPLOAD_BODY_MB  (default 1024)
      - authenticated / own-token other       MAX_JSON_BODY_MB    (default 32)
+     - own-token multipart                   the exemption's own ``max_multipart_mb``
      - anonymous (login, lead form, webhook) MAX_ANON_BODY_KB    (default 256)
+
+Own-token exemptions are self-checking: ``tests/test_request_guard_exemptions.py``
+introspects ``app.routes`` and fails if a route under an exempt prefix does not
+authenticate with one of that exemption's declared ``token_checks``, if a
+multipart route outside the prefixes lacks a portal-session dependency, or if a
+prefix is widened beyond the routes it was declared for.
 
 It never authenticates anything: the route's own dependency stays the authority.
 The JWT check here is only "is it worth reading this body at all".
@@ -30,15 +38,64 @@ from __future__ import annotations
 import json
 import logging
 import os
-from typing import Optional
+from dataclasses import dataclass
+from typing import Optional, Tuple
 
 logger = logging.getLogger(__name__)
 
 _BODY_METHODS = frozenset({"POST", "PUT", "PATCH", "DELETE"})
 
+
+@dataclass(frozen=True)
+class OwnAuthExemption:
+    """A path prefix whose callers authenticate with their own tokens, not a portal JWT.
+
+    prefix            narrow path prefix (must end with "/"); matched against scope["path"]
+    token_checks      names of the handler-side functions that authenticate every route
+                      under the prefix - the exemption test requires each route to reach one
+    allow_multipart   whether an anonymous-looking multipart body may pass to the route at all
+    max_multipart_mb  body ceiling for multipart on this prefix (whatever token is presented):
+                      the routes authenticate inside the handler, AFTER FastAPI has parsed the
+                      body, so this is what bounds an unauthenticated upload here
+    reason            why the exemption exists
+    """
+    prefix: str
+    token_checks: Tuple[str, ...]
+    allow_multipart: bool
+    max_multipart_mb: int
+    reason: str
+
+
 # Callers on these prefixes authenticate with their own tokens (Automation Studio
 # recorder / runner agent), not a portal JWT, so they cannot be pre-validated here.
-OWN_AUTH_PREFIXES = ("/api/studio/agent/", "/api/studio/recorder/")
+# Adding an entry is a security decision: tests/test_request_guard_exemptions.py pins it.
+OWN_AUTH_EXEMPTIONS: Tuple[OwnAuthExemption, ...] = (
+    OwnAuthExemption(
+        prefix="/api/studio/agent/",
+        token_checks=("_agent",),
+        allow_multipart=True,           # POST .../runs/{run_id}/evidence (screenshots, 5 MB cap in the route)
+        max_multipart_mb=16,
+        reason="Automation Studio customer-hosted runner agent: per-worker runner token",
+    ),
+    OwnAuthExemption(
+        prefix="/api/studio/recorder/",
+        token_checks=("_rec_session", "claim_recorder_session"),
+        allow_multipart=False,          # every recorder route takes JSON
+        max_multipart_mb=1,
+        reason="Automation Studio browser recorder extension: pairing code, then recorder session token",
+    ),
+)
+
+# Backwards-compatible view of the prefixes.
+OWN_AUTH_PREFIXES: Tuple[str, ...] = tuple(e.prefix for e in OWN_AUTH_EXEMPTIONS)
+
+
+def own_auth_exemption(path: str) -> Optional[OwnAuthExemption]:
+    """The exemption covering ``path``, or None."""
+    for e in OWN_AUTH_EXEMPTIONS:
+        if path.startswith(e.prefix):
+            return e
+    return None
 
 
 def _int_env(name: str, default: int) -> int:
@@ -86,15 +143,20 @@ class RequestGuardMiddleware:
 
         headers = dict(scope.get("headers") or [])
         multipart = headers.get(b"content-type", b"").split(b";")[0].strip().lower() == b"multipart/form-data"
-        own_auth = scope.get("path", "").startswith(OWN_AUTH_PREFIXES)
+        exemption = own_auth_exemption(scope.get("path", ""))
+        own_auth = exemption is not None
         authed = _has_valid_session_jwt(headers)
 
-        if multipart and not (authed or own_auth):
+        if multipart and not (authed or (own_auth and exemption.allow_multipart)):
             await _respond(send, 401, "Not authenticated",
                            [(b"www-authenticate", b"Bearer")])
             return
 
-        if authed or own_auth:
+        if own_auth and multipart:
+            # Own-token routes authenticate inside the handler, after the body is parsed:
+            # the exemption's own ceiling, not the 1 GB portal-upload one, bounds it.
+            limit = exemption.max_multipart_mb * 1024 * 1024
+        elif authed or own_auth:
             limit = self.max_upload if multipart else self.max_json
         else:
             limit = self.max_anon

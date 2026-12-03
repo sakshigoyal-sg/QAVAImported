@@ -1,0 +1,34 @@
+{
+  "kb_id": "08bbed8e-960c-4f2f-ab84-9ed17c3e25e8",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:56:20.765908+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:56:20.765908+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Supply Chain Collaboration",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "faucc",
+    "guide_title": "Using Supply Chain Collaboration",
+    "chapter_title": "Contract Manufacturing Collaboration with Suppliers",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faucc/contract-manufacturing-collaboration-with-suppliers.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faucc",
+    "oracle_docs",
+    "scm",
+    "supply chain collaboration"
+  ],
+  "content": "Oracle SCM \u2014 Supply Chain Collaboration: Using Supply Chain Collaboration. Chapter: Contract Manufacturing Collaboration with Suppliers. Sections: . The contract manufacturing collaboration\nprocess enables suppliers (contract manufacturers) to manage production\nreports. In the Oracle Supplier Portal Overview work area, the supplier can: Navigate to the collaboration area\nand upload production reports to update manufacturing progress. The\ntransactions uploaded by the supplier are automatically submitted\nto manufacturing so that the completion status and materials usage\nstatus of the contract manufacturing work order can be updated. Search and view completed production\nreports for their assigned purchase orders.",
+  "chapter_title": "Contract Manufacturing Collaboration with Suppliers",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faucc/contract-manufacturing-collaboration-with-suppliers.html",
+  "guide_title": "Using Supply Chain Collaboration",
+  "product": "Supply Chain Collaboration",
+  "pillar": "SCM"
+}

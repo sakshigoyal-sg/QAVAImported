@@ -1,0 +1,37 @@
+{
+  "kb_id": "38ce9f70-399a-44ea-8fbf-d20c4366e731",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:34:47.924096+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:34:47.924096+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Payables",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "faipp",
+    "guide_title": "Implementing Payables Invoice to Pay",
+    "chapter_title": "Considerations for Integrated Invoice Imaging for Oracle Cloud Implementations",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faipp/considerations-for-integrated-invoice-imaging-for-oracle-cloud.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "attaching invoice images in email",
+    "chapter",
+    "faipp",
+    "financials",
+    "oracle_docs",
+    "payables",
+    "processing invoices",
+    "scanning invoice images"
+  ],
+  "content": "Oracle Financials \u2014 Payables: Implementing Payables Invoice to Pay. Chapter: Considerations for Integrated Invoice Imaging for Oracle Cloud Implementations. Sections: Scanning Invoice Images, Attaching Invoice Images in Email, Processing Invoices. The integrated invoice imaging solution for\nOracle Cloud provides scanned image import, intelligent character\nrecognition, and automatic invoice creation. In addition, the solution\nroutes invoices with exceptions to accounts payables personnel for\nreview and completion. Scanning Invoice Images Review these critical points for scanning\ninvoices. Consider any legal requirements for\nprocessing and storing invoices in the same country that received\nthe invoices. Scan invoices using the TIFF image format with International Telegraph and Telephone Consultative Committee Group IV compression at 300 dpi. Use only grayscale invoices for scanning. Scanning this way provides the optimal balance between scan quality and image size. Note: Avoid the JPEG format because the lossy compression logic results in loss\nof image details, affecting recognition accuracy. Enable adaptive thresholding technology on scanners to remove background colors, gray scaling, and gradients for pure black and white images. Black and white images provide optimal Optical Character Recognition accuracy and a reduced image size. To achieve a higher rate of recognition: Define purchase order numbers as\na combination of letters and numbers instead of using the default\nseven-digit numeric format. For example, define purchase order numbers\nlike CN388392. Implement a uniform numbering scheme\nfor purchase orders across all business units. Attaching Invoice Images in Email Review these critical points for attaching invoice images in email. Include invoice images in email attachments in the following ways: Invoice with single page in an attachment Invoice with multiple pages in an attachment Multiple invoices in an attachment Invoices with single and multiple pages in multiple attachments Organize invoices within the attachments for successful recognition. Here's what you can do. Invoices Organizing method Invoices with single page in an attachment You don't have to place a blank page between invoices as a separator. An invoice with multiple pages in an attachment Place a blank page at the end or beginning of the attachment. This method prevents processing each page as a single page invoice. More than one invoice with multiple pages in a batch Insert a blank page between the invoices. Invoices with single and multiple pages in an attachment Insert a blank page between the invoices. Note: If you've supporting documentation, there's a designated separator page you can insert between the invoice and the supporting documentation. For more information, see How to Attach Supporting Documents to the Invoice through the Invoice Imaging Solution: Doc ID 2017464.1 Processing Invoices Review these critical points for processing\ninvoices. Schedule the Import Payables Invoices\nand Validate Payables Invoices processes to run every 15 to 30 minutes. Define distribution sets for your supplier\nsites. Change the invoice routing rule to achieve the specialization that you want within your payables department. For",
+  "chapter_title": "Considerations for Integrated Invoice Imaging for Oracle Cloud Implementations",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faipp/considerations-for-integrated-invoice-imaging-for-oracle-cloud.html",
+  "guide_title": "Implementing Payables Invoice to Pay",
+  "product": "Payables",
+  "pillar": "Financials"
+}

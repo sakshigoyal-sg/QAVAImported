@@ -1,0 +1,36 @@
+{
+  "kb_id": "89abd7ee-ce21-4c43-9865-90c68923f798",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:39:07.058175+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:39:07.058175+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Global Human Resources",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faigh",
+    "guide_title": "Implementing Global Human Resources",
+    "chapter_title": "Overview of Implementing Global Human Resources",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faigh/overview-of-implementing-global-human-resources.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faigh",
+    "global human resources",
+    "hcm",
+    "oracle_docs",
+    "security reference",
+    "setup tasks for implementing oracle global human resources"
+  ],
+  "content": "Oracle HCM \u2014 Global Human Resources: Implementing Global Human Resources. Chapter: Overview of Implementing Global Human Resources. Sections: Setup Tasks for Implementing Oracle Global Human Resources, Security Reference. This guide describes how to use the task lists and tasks in the Workforce Deployment offering to implement Oracle Fusion Cloud Global Human Resources. This topic explains the scope of this guide and summarizes the setup tasks. The following table lists the task lists within Workforce\nDeployment that are covered in other guides: Task List Guide Define Batch Data Loads Define Extracts Oracle Fusion Cloud HCM HCM Data Loading Business Objects Note: This guide also covers Oracle Taleo Recruiting Cloud\nService Integration. Oracle Fusion Cloud HCM HCM Extracts Define Security for Human Capital Management Oracle Fusion Cloud HCM Securing HCM Define Payroll Define Payroll Legislations Oracle Fusion Cloud Human Resources Implementing Global Payroll Define Absences Oracle Fusion Cloud Human Resources Implementing Absence Management Define Transactional Business Intelligence Configuration Oracle Fusion Cloud HCM Administering Analytics and Reports for HCM Setup Tasks for Implementing Oracle Global Human Resources To implement Oracle Global Human Resources, sign-in as a user with Application Implementation Consultant role and opt into the offerings applicable to your business requirements. Other users must include the Functional Setup User role in addition to other roles or privileges needed to perform specific setup activities. Before you begin implementing Oracle Global Human Resources, you must complete the initial application setup. This table lists the setup tasks required to implement the Oracle Global Human Resources. You can do the task configurations using the Setup and Maintenance work area on the My Enterprise tab on the Home page. Implementation Tasks List Task Name What You Must Do Where to Find Information (Search on the Oracle Help Center for titles listed in this column) Prerequisite Tasks for Oracle Global Human Resources Setup Define Common Applications Configuration for Human Capital Management or Define Geographies for HCM Manage Geographies Use the territory code to verify predefined geographies and load any additionally required local geographies. You can import Oracle-licensed data from Loqate, for those countries where the data is available. Overview of Geographies Select Address Style and Address Validation Check the address style and address validation for your country. Change Address Style and Address Validation Settings Define Common Applications Configuration for Human Capital Management Manage Currencies Create or enable any currency for displaying monetary amounts, assigning currency to ledgers, entering transactions, recording balances, or for any reporting purposes. When do I create or enable currencies? Set Up Enterprise Structures Define Enterprise Structures for Human Capital Management Manage Enterprise HCM Information Manage enterprise HCM information to specify work day information, person, worker, and assignment number generation, person name languages, user and role provisioning, position management, and so on. Enterp",
+  "chapter_title": "Overview of Implementing Global Human Resources",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faigh/overview-of-implementing-global-human-resources.html",
+  "guide_title": "Implementing Global Human Resources",
+  "product": "Global Human Resources",
+  "pillar": "HCM"
+}

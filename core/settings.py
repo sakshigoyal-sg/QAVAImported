@@ -13,8 +13,11 @@ Example: MAX_FILE_SIZE_MB=100 uvicorn app:app
 from __future__ import annotations
 
 import os
+from core.env import env_value
 from pathlib import Path
 from typing import Set
+
+from core.version import APP_VERSION as _APP_VERSION
 
 # ---------------------------------------------------------------------------
 # Simple settings class (avoids adding pydantic-settings as a new dep while
@@ -250,7 +253,7 @@ class _Settings:
     # ── Environment ────────────────────────────────────────────────────────
     @property
     def env(self) -> str:
-        return os.environ.get("ENV", "development").lower()
+        return env_value("development")
 
     @property
     def is_production(self) -> bool:
@@ -267,7 +270,8 @@ class _Settings:
         return not self.is_production
 
     # ── Application metadata ───────────────────────────────────────────────
-    app_version: str = "1.4.0"
+    # OPS-027: the VERSION file is the single source of truth (core/version.py).
+    app_version: str = _APP_VERSION
     app_title: str = "InfoBeans QAVA"
     app_description: str = (
         "AI-powered test case generation and release impact analysis "

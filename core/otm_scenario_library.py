@@ -34,6 +34,8 @@ Isolation guarantee (extends, never touches, Packet 1A's guarantees):
 """
 from __future__ import annotations
 
+import asyncio
+from contextlib import closing
 import hashlib
 import json
 import logging
@@ -41,7 +43,7 @@ import re
 import sqlite3
 import time
 import urllib.parse
-from typing import Any, Dict, List, Optional
+from typing import Dict, List, Optional
 
 logger = logging.getLogger(__name__)
 
@@ -649,52 +651,52 @@ async def register_scenario_library(actor_id: int, collection_key: str = COLLECT
             if existing_active:
                 existing_active = dict(existing_active)
                 await conn.execute("COMMIT")
-                if existing_active["content_hash"] == content_hash:
-                    return existing_active  # idempotent no-op
-                raise ScenarioLibraryConflictError(
-                    f"collection_key {collection_key!r} is already REGISTERED under a different "
-                    f"content hash — roll back the existing generation first (rollback_scenario_library) "
-                    f"rather than silently replacing the frozen baseline"
-                )
+                if existing_active["content_hash"] != content_hash:
+                    raise ScenarioLibraryConflictError(
+                        f"collection_key {collection_key!r} is already REGISTERED under a different "
+                        f"content hash — roll back the existing generation first (rollback_scenario_library) "
+                        f"rather than silently replacing the frozen baseline"
+                    )
 
-            now = time.time()
-            cur = await conn.execute(
-                "INSERT INTO otm_scenario_library_collections (collection_key, content_hash, status, registered_by, registered_at) "
-                "VALUES (?,?,?,?,?)",
-                (collection_key, content_hash, "REGISTERED", actor_id, now),
-            )
-            collection_id = cur.lastrowid
-
-            for s in LIBRARY_SCENARIOS:
-                snap = source_snapshots[s["canonical_id"]]
-                await conn.execute(
-                    "INSERT INTO otm_scenario_library_scenarios "
-                    "(collection_id, canonical_id, title, journey_name, source_maturity, ai_functional_review_status, "
-                    " business_outcome, otm_status_group, otm_status_code, integration_response, trigger_text, "
-                    " evidence_required, configuration_dependencies_json, version_dependency, "
-                    " automation_design_classification, blocking_reason, "
-                    " oracle_source_refs_json, oracle_source_url, oracle_source_title, source_release, "
-                    " source_validation_status, source_snapshot_hash) "
-                    "VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
-                    (collection_id, s["canonical_id"], s["title"], s["journey_name"], s["source_maturity"],
-                     s["ai_functional_review_status"], s["business_outcome"], s["otm_status_group"],
-                     s["otm_status_code"], s["integration_response"], s["trigger_text"],
-                     s["evidence_required"], json.dumps(s["configuration_dependencies"]),
-                     s["version_dependency"], s["automation_design_classification"], s["blocking_reason"],
-                     json.dumps(snap["refs"]), snap["primary_url"], snap["primary_title"],
-                     snap["release"], snap["validation_status"], snap["snapshot_hash"]),
-                )
-
-            for step in LIBRARY_JOURNEY_STEPS:
-                await conn.execute(
-                    "INSERT INTO otm_scenario_library_journey_steps (collection_id, step_order, step_label, scenario_ref, step_type) "
+            else:
+                now = time.time()
+                cur = await conn.execute(
+                    "INSERT INTO otm_scenario_library_collections (collection_key, content_hash, status, registered_by, registered_at) "
                     "VALUES (?,?,?,?,?)",
-                    (collection_id, step["step_order"], step["step_label"], step["scenario_ref"], step["step_type"]),
+                    (collection_key, content_hash, "REGISTERED", actor_id, now),
                 )
+                collection_id = cur.lastrowid
 
-            await conn.execute("COMMIT")
+                for s in LIBRARY_SCENARIOS:
+                    snap = source_snapshots[s["canonical_id"]]
+                    await conn.execute(
+                        "INSERT INTO otm_scenario_library_scenarios "
+                        "(collection_id, canonical_id, title, journey_name, source_maturity, ai_functional_review_status, "
+                        " business_outcome, otm_status_group, otm_status_code, integration_response, trigger_text, "
+                        " evidence_required, configuration_dependencies_json, version_dependency, "
+                        " automation_design_classification, blocking_reason, "
+                        " oracle_source_refs_json, oracle_source_url, oracle_source_title, source_release, "
+                        " source_validation_status, source_snapshot_hash) "
+                        "VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                        (collection_id, s["canonical_id"], s["title"], s["journey_name"], s["source_maturity"],
+                         s["ai_functional_review_status"], s["business_outcome"], s["otm_status_group"],
+                         s["otm_status_code"], s["integration_response"], s["trigger_text"],
+                         s["evidence_required"], json.dumps(s["configuration_dependencies"]),
+                         s["version_dependency"], s["automation_design_classification"], s["blocking_reason"],
+                         json.dumps(snap["refs"]), snap["primary_url"], snap["primary_title"],
+                         snap["release"], snap["validation_status"], snap["snapshot_hash"]),
+                    )
 
-        except sqlite3.IntegrityError:
+                for step in LIBRARY_JOURNEY_STEPS:
+                    await conn.execute(
+                        "INSERT INTO otm_scenario_library_journey_steps (collection_id, step_order, step_label, scenario_ref, step_type) "
+                        "VALUES (?,?,?,?,?)",
+                        (collection_id, step["step_order"], step["step_label"], step["scenario_ref"], step["step_type"]),
+                    )
+
+                await conn.execute("COMMIT")
+
+        except sqlite3.IntegrityError as _err:
             try:
                 await conn.execute("ROLLBACK")
             except Exception:
@@ -708,13 +710,11 @@ async def register_scenario_library(actor_id: int, collection_key: str = COLLECT
                 (collection_key,),
             ) as cur:
                 existing_active = await cur.fetchone()
-            if existing_active:
-                existing_active = dict(existing_active)
-                if existing_active["content_hash"] == content_hash:
-                    return existing_active
-            raise ScenarioLibraryConflictError(
-                f"collection_key {collection_key!r} registration conflict could not be resolved deterministically"
-            )
+            if not existing_active or existing_active["content_hash"] != content_hash:
+                raise ScenarioLibraryConflictError(
+                    f"collection_key {collection_key!r} registration conflict could not be resolved deterministically"
+                ) from _err
+            existing_active = dict(existing_active)
         except Exception:
             try:
                 await conn.execute("ROLLBACK")
@@ -722,23 +722,22 @@ async def register_scenario_library(actor_id: int, collection_key: str = COLLECT
                 pass
             raise
 
-    audit_log(AuditEvent.OTM_SCENARIO_LIBRARY_REGISTERED, user_id=actor_id, resource_id=str(collection_id),
-              metadata={"collection_key": collection_key, "content_hash": content_hash, "scenario_count": 28})
+    if existing_active:
+        collection_id = existing_active["id"]
+    else:
+        audit_log(AuditEvent.OTM_SCENARIO_LIBRARY_REGISTERED, user_id=actor_id, resource_id=str(collection_id),
+                  metadata={"collection_key": collection_key, "content_hash": content_hash, "scenario_count": 28})
 
-    # Knowledge Graph projection is best-effort and never blocks
-    # registration — matches this codebase's "validation never crashes"
-    # convention (core/knowledge_graph writes already treat a single failed
-    # observation as loggable, not fatal, per ingestion.py's own docstring).
-    # A failed/partial projection can always be re-run directly via
-    # project_into_knowledge_graph(collection_id, actor_id) — it is
-    # idempotent (deterministic entity ids, ON CONFLICT DO NOTHING ledger
-    # inserts), so re-running after a fix is always safe.
+    # The collection remains registered if projection fails. Repeating the
+    # same registration repairs an incomplete projection for its existing ID.
     try:
         await project_into_knowledge_graph(collection_id, actor_id)
     except Exception as e:
         logger.warning("register_scenario_library: Knowledge Graph projection failed for collection %s: %s",
                         collection_id, e)
 
+    if existing_active:
+        return existing_active
     return {"id": collection_id, "collection_key": collection_key, "content_hash": content_hash,
             "status": "REGISTERED", "registered_by": actor_id, "registered_at": now}
 
@@ -750,7 +749,8 @@ async def inspect_scenario_library_dependents(collection_key: str, content_hash:
     async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
         conn.row_factory = aiosqlite.Row
         async with conn.execute(
-            "SELECT * FROM otm_scenario_library_collections WHERE collection_key=? AND content_hash=?",
+            "SELECT * FROM otm_scenario_library_collections WHERE collection_key=? AND content_hash=? "
+            "ORDER BY (status='REGISTERED') DESC, id DESC LIMIT 1",
             (collection_key, content_hash),
         ) as cur:
             row = await cur.fetchone()
@@ -815,37 +815,7 @@ async def rollback_scenario_library(collection_key: str, content_hash: str, acto
     if prior_collection_status == "ROLLED_BACK":
         return {"status": "already_rolled_back", **dependents}
 
-    collection_id = dependents["collection_id"]
-    now = time.time()
-
-    # Graph rollback first — removes ONLY this collection's exclusively-
-    # owned E2E_SCENARIO entities (never the shared module or the 88 test
-    # cases; see rollback_scenario_library_graph_projection's docstring).
-    # Best-effort, matching registration's projection: never blocks the
-    # DB-level rollback below.
-    try:
-        graph_entities_removed = await rollback_scenario_library_graph_projection(collection_id)
-    except Exception as e:
-        logger.warning("rollback_scenario_library: graph-projection rollback failed for collection %s: %s",
-                        collection_id, e)
-        graph_entities_removed = 0
-    dependents["graph_entities_removed"] = graph_entities_removed
-
-    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
-        await conn.execute("DELETE FROM otm_scenario_library_project_journey_drafts WHERE collection_id=?", (collection_id,))
-        await conn.execute("DELETE FROM otm_scenario_library_project_overlays WHERE collection_id=?", (collection_id,))
-        await conn.execute("DELETE FROM otm_scenario_library_journey_steps WHERE collection_id=?", (collection_id,))
-        await conn.execute("DELETE FROM otm_scenario_library_scenarios WHERE collection_id=?", (collection_id,))
-        await conn.execute(
-            "UPDATE otm_scenario_library_collections SET status='ROLLED_BACK', rolled_back_by=?, rolled_back_at=? WHERE id=?",
-            (actor_id, now, collection_id),
-        )
-        await conn.commit()
-
-    audit_log(AuditEvent.OTM_SCENARIO_LIBRARY_ROLLED_BACK, user_id=actor_id, resource_id=str(collection_id),
-              metadata={"collection_key": collection_key, "content_hash": content_hash, **dependents})
-
-    return {"status": "rolled_back", **dependents}
+    return await asyncio.to_thread(_rollback_collection, dependents, actor_id)
 
 
 async def get_scenario_library(collection_key: str = COLLECTION_KEY) -> Optional[dict]:
@@ -1199,11 +1169,11 @@ async def _write_draft_with_revision(project_id: int, collection_id: int, expect
                     (project_id, org_id, collection_id, json.dumps(new_steps), actor_id, now, actor_id, now),
                 )
                 await conn.commit()
-            except sqlite3.IntegrityError:
+            except sqlite3.IntegrityError as _err:
                 raise DraftRevisionConflictError(
                     f"journey draft for project {project_id} was already customized by another "
                     f"request since revision 0 was read — reload the latest draft and reapply your change"
-                )
+                ) from _err
             new_revision = 1
         else:
             cur = await conn.execute(
@@ -1519,17 +1489,32 @@ async def project_into_knowledge_graph(collection_id: int, actor_id: int) -> dic
     and the 88 test cases are shared graph content, never collection-owned,
     never touched by this collection's rollback. Also runs the idempotent
     quarantined-entity cleanup (not collection-owned, a KB-wide fact)."""
+    scenarios = await list_scenarios(collection_id)
+    # The worker owns the complete transaction. Cancelling the await does
+    # not interrupt SQLite or split its commit from the ownership ledger.
+    return await asyncio.to_thread(_project_graph_content, collection_id, scenarios)
+
+
+def _project_graph_content(collection_id: int, scenarios: List[dict]):
     from core.knowledge_graph.graph import KnowledgeGraph
     from core.knowledge_graph.entity_types import EntityType as _EntityType
-    from core.knowledge_graph.relations import Relation as _Relation
-    from core.knowledge_graph.ingestion import Observation, EdgeObservation, ObservationBatch, submit_observations
+
+    from core.knowledge_graph.graph import seed_from_kb_entry, _conn as _kg_conn
+
+    with closing(_kg_conn()) as conn, conn:
+        conn.execute("BEGIN IMMEDIATE")
+        active = conn.execute(
+            "SELECT 1 FROM otm_scenario_library_collections WHERE id=? AND status='REGISTERED'",
+            (collection_id,),
+        ).fetchone()
+        if not active:
+            return {"module_entity_id": None, "test_case_entries_projected": 0, "scenario_entities_owned": 0}
+        module_eid = KnowledgeGraph(transaction=conn).find_or_create(
+            _EntityType.MODULE, KG_MODULE_NAME, {"pillar": KG_MODULE_PILLAR}, governed_global=True,
+        )
+        owned_count = _project_owned_scenarios(conn, collection_id, scenarios, module_eid)
 
     kg = KnowledgeGraph()
-
-    # 1. Module (shared, global — find_or_create is the existing idempotent
-    # lookup-or-insert every module entity already goes through).
-    module_eid = kg.find_or_create(_EntityType.MODULE, KG_MODULE_NAME, {"pillar": KG_MODULE_PILLAR},
-                                    governed_global=True)
 
     # 2. The 88 reviewed test cases — reuse seed_from_kb_entry verbatim,
     # but ONLY for a KB entry that has no test_case entity linked to this
@@ -1549,7 +1534,6 @@ async def project_into_knowledge_graph(collection_id: int, actor_id: int) -> dic
     # fix at the root, so it is worked around here by skipping re-seeding
     # for any KB entry this module already has test_case coverage for,
     # which also happens to be the correct idempotent behavior regardless.
-    from core.knowledge_graph.graph import seed_from_kb_entry, _conn as _kg_conn
     test_case_entries = _eligible_transportation_management_kb_entries()
     already_projected_kb_ids = set()
     if module_eid:
@@ -1576,16 +1560,35 @@ async def project_into_knowledge_graph(collection_id: int, actor_id: int) -> dic
                             kb_id[:8] if kb_id else "?", e)
 
     _remove_quarantined_entities_from_graph(kg)
+    return {
+        "module_entity_id": module_eid,
+        "test_case_entries_projected": len(test_case_entries),
+        "scenario_entities_owned": owned_count,
+    }
 
-    # 3. The 28 scenarios — E2E_SCENARIO entities, PART_OF the module,
-    # explicitly non-executable/design-stage.
-    scenarios = await list_scenarios(collection_id)
-    owned_entity_ids: List[str] = []
+
+def _project_owned_scenarios(conn, collection_id: int, scenarios: List[dict], module_eid: str) -> int:
+    from core.knowledge_graph.graph import KGWriteError, KnowledgeGraph
+    from core.knowledge_graph.entity_types import EntityType
+    from core.knowledge_graph.relations import Relation
+    from core.knowledge_graph.ingestion import Observation, EdgeObservation, ObservationBatch, submit_observations
+
+    kg = KnowledgeGraph(transaction=conn)
+    existing = {r[0] for r in conn.execute(
+        "SELECT p.entity_id FROM otm_scenario_library_graph_projections p "
+        "JOIN kg_entities e ON e.id=p.entity_id AND e.type='e2e_scenario' "
+        "JOIN kg_edges edge ON edge.from_id=e.id AND edge.to_id=? AND edge.relation=? "
+        "WHERE p.collection_id=?",
+        (module_eid, Relation.PART_OF.value, collection_id),
+    )}
+    now = time.time()
     for s in scenarios:
         identity_key = _scenario_graph_identity_key(s["canonical_id"])
+        if identity_key in existing:
+            continue
         observations = [
             Observation(
-                ref="scenario:0", entity_type=_EntityType.E2E_SCENARIO, name=s["title"],
+                ref="scenario:0", entity_type=EntityType.E2E_SCENARIO, name=s["title"],
                 props={
                     "canonical_id": s["canonical_id"],
                     "journey_name": s["journey_name"],
@@ -1600,60 +1603,65 @@ async def project_into_knowledge_graph(collection_id: int, actor_id: int) -> dic
                 origin="document_extraction", source_ref=str(collection_id), identity_key=identity_key,
             ),
             Observation(
-                ref="mod:0", entity_type=_EntityType.MODULE, name=KG_MODULE_NAME, props={},
+                ref="mod:0", entity_type=EntityType.MODULE, name=KG_MODULE_NAME, props={},
                 origin="document_extraction", source_ref=str(collection_id), identity_key=module_eid,
             ),
         ]
-        edges = [EdgeObservation(from_ref="scenario:0", to_ref="mod:0", relation=_Relation.PART_OF,
+        edges = [EdgeObservation(from_ref="scenario:0", to_ref="mod:0", relation=Relation.PART_OF,
                                    origin="document_extraction")]
         batch = ObservationBatch(project_id="", source_type="document_extraction",
                                    observations=observations, edges=edges)
         result = submit_observations(kg, batch)
-        scenario_eid = result.ref_to_id.get("scenario:0")
-        if scenario_eid:
-            owned_entity_ids.append(scenario_eid)
-
-    now = time.time()
-    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
-        for eid in owned_entity_ids:
-            await conn.execute(
-                "INSERT INTO otm_scenario_library_graph_projections (collection_id, entity_id, entity_type, created_at) "
-                "VALUES (?,?,?,?) ON CONFLICT(collection_id, entity_id) DO NOTHING",
-                (collection_id, eid, "e2e_scenario", now),
-            )
-        await conn.commit()
-
-    return {
-        "module_entity_id": module_eid,
-        "test_case_entries_projected": len(test_case_entries),
-        "scenario_entities_owned": len(owned_entity_ids),
-    }
+        if result.errors:
+            raise KGWriteError(f"OTM scenario projection failed: {result.errors[0]}")
+        conn.execute(
+            "INSERT INTO otm_scenario_library_graph_projections "
+            "(collection_id, entity_id, entity_type, created_at) VALUES (?,?,?,?) "
+            "ON CONFLICT(collection_id, entity_id) DO NOTHING",
+            (collection_id, result.ref_to_id["scenario:0"], "e2e_scenario", now),
+        )
+    return len(scenarios)
 
 
-async def rollback_scenario_library_graph_projection(collection_id: int) -> int:
-    """Removes ONLY the graph entities otm_scenario_library_graph_projections
-    records as owned by this exact collection_id (the 28 E2E_SCENARIO
-    entities) — never the shared MODULE entity, never any TEST_CASE
-    entity, never another collection's or another project's entities.
-    Idempotent: a collection with no recorded projection (never projected,
-    or already rolled back) is a safe no-op. Returns the number of entity
-    rows actually removed from the graph."""
-    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
-        conn.row_factory = aiosqlite.Row
-        async with conn.execute(
-            "SELECT entity_id FROM otm_scenario_library_graph_projections WHERE collection_id=?",
+def _rollback_collection(dependents: dict, actor_id: int) -> dict:
+    from core.knowledge_graph.graph import KnowledgeGraph, _conn
+
+    collection_id = dependents["collection_id"]
+    with closing(_conn()) as conn, conn:
+        conn.execute("BEGIN IMMEDIATE")
+        active = conn.execute(
+            "SELECT 1 FROM otm_scenario_library_collections WHERE id=? AND status='REGISTERED'",
             (collection_id,),
-        ) as cur:
-            rows = await cur.fetchall()
-        owned_ids = [r["entity_id"] for r in rows]
+        ).fetchone()
+        if not active:
+            return {"status": "already_rolled_back", **dependents}
 
-        if owned_ids:
-            from core.knowledge_graph.graph import KnowledgeGraph
-            removed = KnowledgeGraph().remove_entities(owned_ids)
-        else:
-            removed = 0
-
-        await conn.execute("DELETE FROM otm_scenario_library_graph_projections WHERE collection_id=?", (collection_id,))
-        await conn.commit()
-
-    return removed
+        owned = conn.execute(
+            "SELECT p.entity_id, EXISTS ("
+            "SELECT 1 FROM otm_scenario_library_graph_projections other "
+            "JOIN otm_scenario_library_collections c ON c.id=other.collection_id "
+            "WHERE other.entity_id=p.entity_id AND other.collection_id<>p.collection_id AND c.status='REGISTERED'"
+            ") AS shared FROM otm_scenario_library_graph_projections p WHERE p.collection_id=?",
+            (collection_id,),
+        ).fetchall()
+        removed = KnowledgeGraph(transaction=conn).remove_entities(
+            [row["entity_id"] for row in owned if not row["shared"]],
+        )
+        for table in (
+            "otm_scenario_library_graph_projections",
+            "otm_scenario_library_project_journey_drafts",
+            "otm_scenario_library_project_overlays",
+            "otm_scenario_library_journey_steps",
+            "otm_scenario_library_scenarios",
+        ):
+            conn.execute(f"DELETE FROM {table} WHERE collection_id=?", (collection_id,))
+        conn.execute(
+            "UPDATE otm_scenario_library_collections SET status='ROLLED_BACK', "
+            "rolled_back_by=?, rolled_back_at=? WHERE id=?",
+            (actor_id, time.time(), collection_id),
+        )
+    dependents["graph_entities_removed"] = removed
+    dependents["graph_projection_count"] = len(owned)
+    audit_log(AuditEvent.OTM_SCENARIO_LIBRARY_ROLLED_BACK, user_id=actor_id, resource_id=str(collection_id),
+              metadata=dependents)
+    return {"status": "rolled_back", **dependents}

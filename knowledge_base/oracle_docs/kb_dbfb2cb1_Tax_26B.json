@@ -1,0 +1,35 @@
+{
+  "kb_id": "dbfb2cb1-21d9-4002-8ad1-0b3558862bd5",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:33:51.767913+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:33:51.767913+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Tax",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "fautx",
+    "guide_title": "Using Tax",
+    "chapter_title": "Tax Point Basis",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fautx/tax-point-basis.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "exception configuration for tax point basis",
+    "fautx",
+    "financials",
+    "oracle_docs",
+    "tax"
+  ],
+  "content": "Oracle Financials \u2014 Tax: Using Tax. Chapter: Tax Point Basis. Sections: Exception Configuration for Tax Point Basis. Comply with tax regulations by assigning\nthe correct tax point basis for a tax. The value you select determines\nthe event at which the taxes for an invoice are reported. The following table describes the tax point basis\nvalues: Tax Point Basis Result Payment If a tax on a purchase invoice has Payment as the tax point basis, then the\nrecoverable tax is debited to an interim account on invoice accounting.\nOn accounting for the corresponding payment, a proportionate tax amount\nis recovered and the same is reported as of that payment date. The approach is the same for the tax liability on\na sales invoice. Invoice A tax point basis of Invoice is the default where the tax recovery and liability are reported\nas of the invoice date. Accounting Specify the tax point basis as Accounting for a tax when the tax authorities mandate\nthat tax recovery and liability occur on accounting for an invoice.\nYou must report on the accounting date for the invoice. Delivery For taxes you can claim tax recovery on receipt of\ncorresponding goods, specify the tax point basis as Delivery . Taxes on the invoice are calculated\nwith the tax rate as of the receipt date. These tax lines are reported\nas of the receipt date. For the sales transactions, the shipment date is\nbe used as a basis for tax rate determination and accounting. If the tax authorities mandate that the recovery\nis accounted on the goods receipt event, then: Enable the Allow delivery-based tax calculation option for the configuration\nowner tax options that you created for the relevant business unit\nor legal entity. Specify the Report Delivery-Based Taxes on option as Receipt . This configuration enables recoverable taxes with\ntax point basis of Delivery to\nbe accounted on receipt accounting. For consigned purchases, consumption of goods is\nthe event at which ownership changes. Consumption of goods is the\nevent at which recoverable delivery-based taxes is accounted. Exception Configuration for Tax Point Basis If tax regulations require tax point basis to vary\nbased on party registration, then specify tax point basis at the tax\nregistration or a tax registration rule. You can also specify tax\npoint basis at tax rate to meet specific needs. When these exceptions\nare configured, then the tax calculation process considers the following\norder of evaluation, with tax being the most generic option when the\nprior specific options aren't configured. Tax registration rule Tax rate Party tax registration Tax",
+  "chapter_title": "Tax Point Basis",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fautx/tax-point-basis.html",
+  "guide_title": "Using Tax",
+  "product": "Tax",
+  "pillar": "Financials"
+}

@@ -1,0 +1,34 @@
+{
+  "kb_id": "47567f6d-e208-4cfb-8557-cdb3e8586ce7",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:46:04.585444+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:46:04.585444+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Performance Management",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faipm",
+    "guide_title": "Implementing Performance Management",
+    "chapter_title": "Considerations for Adding or Removing Competencies in Talent Profile Competency Sections",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faipm/considerations-for-adding-or-removing-competencies-in-talent-profile-competency-sections.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faipm",
+    "hcm",
+    "oracle_docs",
+    "performance management"
+  ],
+  "content": "Oracle HCM \u2014 Performance Management: Implementing Performance Management. Chapter: Considerations for Adding or Removing Competencies in Talent Profile Competency Sections. Sections: . Here are some things to consider when adding or removing competencies in talent profile competency sections. Competencies added by managers or employees to the performance document are added to the employee's talent profile with the evaluator type configured in the performance template. Talent profile approvals aren\u2019t triggered when adding or removing a competency directly in a performance document person profile competency section. If you use approvals in talent profiles and don\u2019t want these to be bypassed in the performance document, you can use personalization to hide the add and remove buttons in the performance document. Any changes made to competencies in a person profile competency section in a performance document will update any other in-progress performance documents with person profile competency sections where the set goals or evaluation tasks aren't complete. For example, if a new competency is added in a midyear performance document, that competency is displayed in the employee\u2019s talent profile and added to the end of year performance document, if created. You can exclude competencies that don\u2019t need evaluating by marking them as not ready to evaluate, rather than removing them from the performance document. Only competencies added directly in performance documents can be deleted. Competencies in an employee's talent profile that have come from another source, can\u2019t be removed in performance documents, and must be removed from the original source. Competencies deleted by employees won\u2019t be removed from other in-progress performance documents if they\u2019ve already been evaluated by the manager. If a competency is removed from an employee\u2019s Talent person profile but has been evaluated in a performance document and has ratings or comments from a contributor (worker, manager, or participant) then it won\u2019t be removed from the performance document. If the ratings or comments are removed and the performance document is updated, then the competency is removed from the performance document.",
+  "chapter_title": "Considerations for Adding or Removing Competencies in Talent Profile Competency Sections",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faipm/considerations-for-adding-or-removing-competencies-in-talent-profile-competency-sections.html",
+  "guide_title": "Implementing Performance Management",
+  "product": "Performance Management",
+  "pillar": "HCM"
+}

@@ -1,0 +1,37 @@
+{
+  "kb_id": "6e4621f0-2668-418c-8200-2485f1be1beb",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:30:09.110884+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:30:09.110884+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "General Ledger",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "faugl",
+    "guide_title": "Using General Ledger",
+    "chapter_title": "Overview of Journal Entry and Actions",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faugl/overview-of-journal-entry-and-actions.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "approving journal\nentries",
+    "chapter",
+    "creating journal\nentries",
+    "faugl",
+    "financials",
+    "general ledger",
+    "oracle_docs",
+    "posting journal\nentries"
+  ],
+  "content": "Oracle Financials \u2014 General Ledger: Using General Ledger. Chapter: Overview of Journal Entry and Actions. Sections: Creating Journal\nEntries, Approving Journal\nEntries, Posting Journal\nEntries, Editing Journal Entries. Journal entries are posted to the ledger to\nrecord data from accounting transactions that reflect your entity's\nbusiness events. Journal creation, approval, posting, and editing\nwork together in the recording process to produce accurate financial\nrecords. Creating Journal\nEntries The process begins with creating journals. You can create\njournals in several ways: Enter manually directly in the ledger. Use a spreadsheet interface. Import journals into the ledger. Create automatically from formulas or\nprocesses. All methods produce a journal entry consisting of: A batch that determines the accounting\nperiod of all journals associated with the batch. One or more journals, with a category\nand a currency assigned to each. Note: For cross-currency journals, the currency is assigned\nat the line level. Lines that contain the accounting for\nthe transaction. Note: You can view the combined description for the entire\naccount combination on all lines simultaneously during journal entry. Save to create the journal entry. Complete the journal\nto submit it for posting. After creation, apply an optional journal approval process\nto the entry. A journal entry that has been saved, completed, and,\nif necessary, approved, is available for posting. Approving Journal\nEntries If you're using journal approval, you can select the Request Approval action for the journal\nbatch to initiate the approval process. After the batch is approved,\nyou must then post it. If you skip the action of requesting approval,\nand instead select to post the batch, or if the batch is picked up\nfor posting through an AutoPost criteria set, the batch proceeds through\nthe approval process, after which posting is automatically submitted. Note: You can edit approved journals that aren't posted.\nAfter you make your changes, you must resubmit the journal for approval.\nFor more information, see this topic: Can I edit a journal that's\napproved and not yet posted? Posting Journal\nEntries You can post journal entries only in open accounting\nperiods. Keep all but the current periods closed to prevent\nposting of amounts in incorrect periods. During the posting process,\nthe journal entry is validated and, if successful, the credit and\ndebit amounts are updated to their respective accounts in the ledger.\nYou can't change a journal entry that's posted. Once posting has finished successfully, run reports\nand performs queries on the updated account balances in the ledger. Note: You can configure security using the Post privilege\nto allow certain users to review and post journals, but not create\nor modify them. Editing Journal Entries Edit journal entries as needed before they're posted.\nAfter posting, either reverse and enter the journal again, or enter\na new journal to correct the amounts in question. Note: You can edit approved journals that aren't posted.\nAfter you make your changes, you must resubmit the journal for approval.\nFor more information, see this topic: Can I edit a journal that's\napproved and not y",
+  "chapter_title": "Overview of Journal Entry and Actions",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faugl/overview-of-journal-entry-and-actions.html",
+  "guide_title": "Using General Ledger",
+  "product": "General Ledger",
+  "pillar": "Financials"
+}

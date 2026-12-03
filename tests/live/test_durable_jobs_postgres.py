@@ -13,7 +13,7 @@ this table is PostgreSQL-only in the first place).
 
 Run explicitly with:
     RUN_LIVE_POSTGRES_TESTS=true POSTGRES_USER=oracle POSTGRES_PASSWORD=oracledev \\
-    POSTGRES_DB=portal POSTGRES_HOST=localhost POSTGRES_PORT=5432 \\
+    POSTGRES_DB=portal_test POSTGRES_HOST=localhost POSTGRES_PORT=5432 \\
     .venv/bin/python3 -m pytest tests/live/test_durable_jobs_postgres.py -v
 """
 import os
@@ -31,11 +31,25 @@ from core.durable_jobs import CLAIM_SQL, RECLAIM_STALE_SQL, ensure_schema  # noq
 
 _LIVE_ENABLED = os.environ.get("RUN_LIVE_POSTGRES_TESTS", "false").lower() in ("1", "true", "yes")
 
-pytestmark = pytest.mark.skipif(
-    not _LIVE_ENABLED,
-    reason="Live PostgreSQL job-queue tests require RUN_LIVE_POSTGRES_TESTS=true "
-           "and a reachable POSTGRES_* instance (see module docstring).",
+# Refuse to touch the live app's database: IDENTITY (users/organizations/
+# copilot_projects) lives in POSTGRES_DB=portal, and an unset POSTGRES_DB falls
+# back to 'portal' in core/*'s DSN builders. A hard crash mid-test there could
+# leave rows in real tables. Use the dedicated portal_test database instead.
+_NOT_LIVE_APP_DB = pytest.mark.skipif(
+    os.environ.get("POSTGRES_DB", "portal").strip().lower() == "portal",
+    reason="Refusing to run live PostgreSQL tests against POSTGRES_DB=portal (the live app's "
+           "database, also the default when unset). Set POSTGRES_DB=portal_test — create it once "
+           "with: docker compose exec postgres createdb -U oracle portal_test",
 )
+
+pytestmark = [
+    pytest.mark.skipif(
+        not _LIVE_ENABLED,
+        reason="Live PostgreSQL job-queue tests require RUN_LIVE_POSTGRES_TESTS=true "
+               "and a reachable POSTGRES_* instance (see module docstring).",
+    ),
+    _NOT_LIVE_APP_DB,
+]
 
 
 def _dsn() -> str:
@@ -44,7 +58,7 @@ def _dsn() -> str:
         f"{os.environ.get('POSTGRES_PASSWORD', 'oracledev')}@"
         f"{os.environ.get('POSTGRES_HOST', 'localhost')}:"
         f"{os.environ.get('POSTGRES_PORT', '5432')}/"
-        f"{os.environ.get('POSTGRES_DB', 'portal')}"
+        f"{os.environ.get('POSTGRES_DB', 'portal_test')}"
     )
 
 

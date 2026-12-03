@@ -1,0 +1,34 @@
+{
+  "kb_id": "fbcc1b0b-6b84-4ff9-9a89-f73d22d9c65f",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:56:17.267586+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:56:17.267586+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Supply Chain Collaboration",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "faucc",
+    "guide_title": "Using Supply Chain Collaboration",
+    "chapter_title": "Supply Collaboration User Roles",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faucc/supply-collaboration-user-roles.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faucc",
+    "oracle_docs",
+    "scm",
+    "supply chain collaboration"
+  ],
+  "content": "Oracle SCM \u2014 Supply Chain Collaboration: Using Supply Chain Collaboration. Chapter: Supply Collaboration User Roles. Sections: . Here are the supply collaboration user roles: User Role Description Supply Chain Planner Manages supply plans in Oracle Planning Central or Oracle Supply Planning Releases order forecasts to suppliers\nrequesting order commits Supply Chain Collaboration Planner Reviews order forecasts and supplier\ncommits Reviews and manages exceptions\naround supply planning commits Updates commits on behalf of a\nsupplier Supplier Demand Planner Reviews order forecasts Provides commits to order forecasts\nusing supplier portal, collaboration messaging, or direct web services Supply Chain Application Administrator Manages supply collaboration network Manages collaboration plans Manages collaboration planners Defines aggregation schedules Enables and reviews Business to\nBusiness (B2B) messages Supply Chain Integration Specialist Uses the Export Collaboration Order\nForecasts scheduled process",
+  "chapter_title": "Supply Collaboration User Roles",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faucc/supply-collaboration-user-roles.html",
+  "guide_title": "Using Supply Chain Collaboration",
+  "product": "Supply Chain Collaboration",
+  "pillar": "SCM"
+}

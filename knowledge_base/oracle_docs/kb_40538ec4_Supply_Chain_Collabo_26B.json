@@ -1,0 +1,34 @@
+{
+  "kb_id": "40538ec4-c368-4b19-8876-0e84932a6623",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:56:14.132104+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:56:14.132104+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Supply Chain Collaboration",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "faucc",
+    "guide_title": "Using Supply Chain Collaboration",
+    "chapter_title": "Supply Collaboration Components",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faucc/supply-collaboration-components.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faucc",
+    "oracle_docs",
+    "scm",
+    "supply chain collaboration"
+  ],
+  "content": "Oracle SCM \u2014 Supply Chain Collaboration: Using Supply Chain Collaboration. Chapter: Supply Collaboration Components. Sections: . The supply collaboration process provides\nyou with a seamless flow of information by bringing together supply\nplanning, order forecasts, and supplier commits. This figure provides an overview of the supply\ncollaboration components: Based on the process and actions performed, the supply\ncollaboration components are: Decomposition Orchestration Execution systems The following table describes the supply collaboration\ncomponents, the internal processes, and the corresponding actions. Supply Collaboration Components Internal Process Actions Supply plan creation applications Supply plans are created in Oracle Supply Planning or Oracle Planning Central. The Publish Order Forecast scheduled process filters\nthe supply plan data by: Supply plan Organization for supply planning Planner, which is the Supply Demand\nPlanner ID Category Item, which is the enterprise item\nID Supplier Supplier site Record the supply plans in the\nSupply Planning tables Record the supply plan data in\nthe Supply Chain Collaboration interface tables after the scheduled\nprocess is run Interface Tables The data is ready for collaboration. Store supply forecast and commit data in the Supply\nChain Collaboration interface tables Decomposition The Supply Collaboration Decomposition scheduled\nprocess: Reads the payloads from the interface\ntables Evaluates forecast exceptions Creates or updates an order forecast,\nused by Supply Chain Collaboration to publish to suppliers Assigns and launches the orchestration\nprocess Order forecast quantities are sent and stored in\ndaily time buckets. However, they're displayed in weekly, monthly,\nor period aggregations. Create order forecasts Update order forecast mid-cycle Launch orchestration process Orchestration Orchestrates supply by: Assigning an orchestration process\nand starting orchestration Running the determined business\nprocess Grouping Business to Business (B2B)\nmessages by supplier site per plan Publish forecasts to Oracle Supplier Portal and Supply Chain Collaboration Send B2B messages Execution systems Suppliers use the Supplier Portal to process commits\nfor the order forecasts received from Supply Chain Collaboration. Collaboration planners use the Supply Chain Collaboration\nto process commits on behalf of suppliers. Supplier provides commits Contract Manufacturer reviews order\nforecasts for their upstream suppliers Collaboration planner reviews order\nforecasts and provides commits The entities that are created and managed during\ncollaboration are: Supply plans: Contain the supply\norders created for a supply request, which are published to Supply\nChain Collaboration. These plans are created in Supply Planning or\nPlanning Central. Collaboration plans: Contain the\norder forecasts based on the supply plans that are eligible for collaboration\nfor a specified collaboration period. These plans are created in Supply\nChain Collaboration. Order forecasts: Contain the forecast\nand commit quantities by the suggested date that's used to create\nthe time",
+  "chapter_title": "Supply Collaboration Components",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faucc/supply-collaboration-components.html",
+  "guide_title": "Using Supply Chain Collaboration",
+  "product": "Supply Chain Collaboration",
+  "pillar": "SCM"
+}

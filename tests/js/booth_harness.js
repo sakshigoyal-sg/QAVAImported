@@ -93,5 +93,17 @@ setImmediate(() => setImmediate(() => {
   out.aliasesOk = Object.keys(relevance._aliases || {}).filter((p) => p !== '_note').every((p) =>
     Object.keys(relevance._aliases[p]).every((k) => api.MODULES_BY_PILLAR[p].indexOf(k) !== -1 && !!relevance[p][relevance._aliases[p][k]]));
   out.vocab = { pillars: api.PILLARS, industries: api.INDUSTRIES, modules: api.MODULES_BY_PILLAR };
+  // VAPT-038: idle reset clears a typed-but-unsent email, the selection and the saved state
+  api.applySelection({ industries: ['Manufacturing'], pillars: ['ERP'], modules: { ERP: ['Financials'] } });
+  st.lead.work_email = 'visitor@example.com'; st.consent = true; st.step = 4;
+  store['evt26d.v2'] = JSON.stringify({ v: 2, step: 4, email: 'visitor@example.com' });
+  api.idleTouch();
+  const t0 = api.idleLast();
+  const early = api.idleCheck(t0 + api.IDLE_MS - 1);
+  const keptEmail = st.lead.work_email;
+  const fired = api.idleCheck(t0 + api.IDLE_MS + 1);
+  out.idle = { ms: api.IDLE_MS, early, keptEmail, fired, email: st.lead.work_email, consent: st.consent, step: st.step,
+    industries: st.industries.size, pillars: st.pillars.size, stored: Object.prototype.hasOwnProperty.call(store, 'evt26d.v2'),
+    again: api.idleCheck(api.idleLast() + api.IDLE_MS + 1) };
   process.stdout.write(JSON.stringify(out));
 }));

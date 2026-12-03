@@ -132,7 +132,7 @@ def main():
         if n_ok:
             params = {"module": l0, "oracle_release": "AUTO", "doc_type": "l3_gap_closure",
                        "filename": f"{l0} — Bulk Coverage Gap Closure"}
-            kb_id = kb.save_test_generation(requirements, test_data, params,
+            kb.save_test_generation(requirements, test_data, params,
                                              test_data.get("generation_stats", {}), auto_verified=True)
             generated_total += n_ok
             state["total_generated"] = generated_total

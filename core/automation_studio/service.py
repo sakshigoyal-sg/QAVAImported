@@ -1,6 +1,7 @@
 """Studio business operations shared by routes, the worker and the scheduler."""
 from __future__ import annotations
 
+import logging
 import os
 import time
 from datetime import datetime, timedelta
@@ -9,6 +10,8 @@ from typing import Dict, List, Optional
 
 from core.automation_studio import adapters, store
 from core.automation_studio.model import SCHEMA, assertion_count, new_node_id, validate_definition
+
+logger = logging.getLogger(__name__)
 
 BASE_DIR = Path(__file__).resolve().parents[2]
 SYSTEM_SIGN_IN_NAME = "Sign in & open task"
@@ -75,6 +78,43 @@ def runnable_version(test: dict, allow_draft: bool) -> Optional[int]:
     return int(test["approved_version"]) if test.get("approved_version") else None
 
 
+def unattended(run: dict) -> bool:
+    """VAPT-023: a suite child or a scheduled run executes without a person
+    choosing that exact version, so it may only use approved content."""
+    return bool(run.get("parent_run_id")) or str(run.get("trigger") or "").startswith("schedule")
+
+
+def component_version(component: dict, pinned: Optional[int], approved_only: bool) -> Optional[int]:
+    """The version of a called component to execute. A manual run may use a
+    component's latest draft; an unattended run (suite, schedule) uses only its
+    approved version, or nothing."""
+    if pinned:
+        return int(pinned)
+    if component.get("approved_version"):
+        return int(component["approved_version"])
+    return None if approved_only else int(component["latest_version"])
+
+
+def unapproved_components(project_id: int, d: dict) -> List[str]:
+    """Names of components (followed transitively) that have no approved version."""
+    from core.automation_studio.model import referenced_components
+    seen, out, todo = set(), [], list(referenced_components(d))
+    while todo:
+        cid = todo.pop()
+        if cid in seen:
+            continue
+        seen.add(cid)
+        c = store.get_test(project_id, cid)
+        if not c or c["kind"] != "component":
+            continue          # reported by reference_problems
+        if not c.get("approved_version"):
+            out.append(c["name"])
+            continue
+        v = store.get_version(project_id, cid, int(c["approved_version"]))
+        todo += list(referenced_components((v or {}).get("definition") or {}))
+    return out
+
+
 def reference_problems(project_id: int, d: dict, self_id: Optional[int] = None) -> List[str]:
     """Objects, components and data sets a definition points to must exist in
     THIS project. A reference to anything else (deleted, or another project's
@@ -114,9 +154,32 @@ def preflight(project_id: int, test: dict, version: int, env: dict) -> List[str]
         problems.append("The environment has no approved hosts")
     if env.get("tier") == "PROD":
         problems.append("Automated runs against a PROD environment are not allowed")
-    from core.automation_studio.model import referenced_secrets
+    if env.get("enabled") is False:
+        problems.append(f"The environment '{env.get('name', '')}' is deactivated; activate it in Environments to run here")
+    from core.automation_studio.model import referenced_components, referenced_connections, referenced_secrets
+    # the test and every component it uses (a secret or connection used only inside a component counts too)
+    defs, seen, todo = [defn], set(), list(referenced_components(defn))
+    while todo:
+        cid = todo.pop()
+        if cid in seen:
+            continue
+        seen.add(cid)
+        ct = store.get_test(project_id, cid)
+        cv = store.get_version(project_id, cid) if ct else None
+        if cv and cv.get("definition"):
+            defs.append(cv["definition"])
+            todo += referenced_components(cv["definition"])
     known = {s["name"] for s in store.list_secrets(project_id)}
-    for name in referenced_secrets(defn):
+    needed = {n for d in defs for n in referenced_secrets(d)}
+    if env.get("id"):
+        for cname in sorted({n for d in defs for n in referenced_connections(d)}):
+            c = store.connection_by_name(project_id, env["id"], cname)
+            if not c:
+                problems.append(f"API connection '{cname}' is not defined for the environment '{env.get('name', '')}' "
+                                f"(add it in Environments › API connections)")
+            elif c.get("secret_name"):
+                needed.add(c["secret_name"])
+    for name in sorted(needed):
         if name not in known:
             problems.append(f"Secret '{name}' is referenced but not defined in this project's Test Data › Secrets")
     return problems
@@ -152,10 +215,20 @@ def enqueue_suite(project_id: int, user_id: int, suite: dict, env: dict, trigger
         if not t:
             problems.append(f"Test #{m['test_id']} no longer exists")
             continue
-        v = runnable_version(t, allow_draft=False) or t["latest_version"]
+        # VAPT-023: suites (and the schedules that start them) run approved
+        # versions only; a draft is never executed unattended.
+        v = runnable_version(t, allow_draft=False)
+        if not v:
+            problems.append(f"{t['test_key']} has no approved version; suites and schedules run approved tests only")
+            continue
         p = preflight(project_id, t, v, env)
         if p:
             problems.append(f"{t['test_key']}: {p[0]}")
+        else:
+            ver = store.get_version(project_id, t["id"], v)
+            pending = unapproved_components(project_id, (ver or {}).get("definition") or {})
+            if pending:
+                problems.append(f"{t['test_key']} calls a component that is not approved: {', '.join(pending[:3])}")
         tests[t["id"]] = (t, v)
     if problems:
         raise ValueError("; ".join(problems[:5]))
@@ -181,6 +254,57 @@ def enqueue_suite(project_id: int, user_id: int, suite: dict, env: dict, trigger
             prev = child["id"]
     store.refresh_parent(project_id, parent["id"])
     return store.get_run(project_id, parent["id"])
+
+
+def missed_run_estimate(sched: dict, now: float) -> int:
+    """How many intervals a schedule's `next_run_at` has already fallen behind
+    `now` — i.e. runs that will never actually execute because
+    run_due_schedules() only ever advances a schedule ONE step at a time
+    (never floods a backlog of catch-up runs). Returns 0 for a schedule that
+    is not overdue, or whose cadence cannot be computed (no interval and no
+    daily_at)."""
+    next_at = sched.get("next_run_at")
+    if next_at is None or next_at > now:
+        return 0
+    interval_min = int(sched.get("interval_minutes") or 0)
+    if interval_min > 0:
+        interval_seconds = interval_min * 60
+    elif sched.get("daily_at"):
+        interval_seconds = 86400
+    else:
+        return 0
+    return int((now - next_at) // interval_seconds)
+
+
+def record_missed_schedules(now: Optional[float] = None) -> List[dict]:
+    """OPS-015: called once at worker start, BEFORE the first run_due_schedules()
+    advances each overdue schedule's next_run_at to the next real slot. Without
+    this, a worker that was down for N intervals silently loses N-1 runs — the
+    schedule looks healthy (it ran "on time" the moment the worker came back),
+    with no trace that anything was skipped. This only observes and logs/records;
+    it does not change next_run_at or enqueue anything, so it never races with
+    run_due_schedules()'s own advance-and-enqueue step.
+
+    Returns a list of {schedule_id, project_id, name, missed} for whatever was
+    found overdue (for the caller to log a summary), and persists each
+    schedule's running `missed_run_count` total via store.update_schedule."""
+    now = now if now is not None else time.time()
+    found = []
+    for sched in store.all_enabled_schedules():
+        missed = missed_run_estimate(sched, now)
+        if missed <= 0:
+            continue
+        total = int(sched.get("missed_run_count") or 0) + missed
+        store.update_schedule(sched["project_id"], sched["id"], {"missed_run_count": total})
+        entry = {"schedule_id": sched["id"], "project_id": sched["project_id"],
+                 "name": sched.get("name", ""), "missed": missed, "missed_run_count_total": total}
+        found.append(entry)
+        logger.warning(
+            "Studio schedule %s (project %s, %r) missed %d run(s) while the worker was not running "
+            "(total missed to date: %d)",
+            sched["id"], sched["project_id"], sched.get("name", ""), missed, total,
+        )
+    return found
 
 
 def next_schedule_time(sched: dict, after: float) -> Optional[float]:

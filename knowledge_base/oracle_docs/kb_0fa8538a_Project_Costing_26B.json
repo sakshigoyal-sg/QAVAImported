@@ -1,0 +1,37 @@
+{
+  "kb_id": "0fa8538a-c53f-47ed-a048-1bcbb264bdf4",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:58:24.304512+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:58:24.304512+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Project Costing",
+    "oracle_release": "26B",
+    "pillar": "Projects",
+    "guide_code": "oapjc",
+    "guide_title": "Using Project Costing",
+    "chapter_title": "Sponsored Project Costs Capture",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/oapjc/sponsored-project-costs-capture.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "capturing sponsored project costs on the manage\nunprocessed costs page",
+    "chapter",
+    "oapjc",
+    "oracle_docs",
+    "prerequisite conditions",
+    "prerequisite steps",
+    "project costing",
+    "projects"
+  ],
+  "content": "Oracle Projects \u2014 Project Costing: Using Project Costing. Chapter: Sponsored Project Costs Capture. Sections: Prerequisite Conditions, Prerequisite Steps, Capturing Sponsored Project Costs on the Manage\nUnprocessed Costs Page, Adjusting Sponsored Project Costs on the Manage\nProject Costs Page. Grants accountants can capture and adjust\nsponsored project costs in the Costs work area or by using the Costs\nfile-based data import Excel templates. Prerequisite Conditions To capture and adjust sponsored project costs: The Grants Management offering\nmust be implemented. The projects must be sponsored. Sponsored projects must be associated\nwith at least one valid award or contract, and one external funding\nsource. Prerequisite Steps The grants administrator creates and submits the\nawards in the Awards work area. The sponsored project from the award\nis automatically associated to the contract line. Capturing Sponsored Project Costs on the Manage\nUnprocessed Costs Page On the Manage Unprocessed Costs page, depending on the number of awards or funding sources, and if funding patterns (see the Award Distribution section for more information) are associated with the sponsored project, the grants accountant enters a sponsored project transaction with an associated award or contract: For sponsored projects that are\nassociated to a single award and funding source, the contract number\nand funding source are automatically derived. For sponsored projects that are\nassociated to one award with multiple funding sources, only the contract\nnumber is automatically derived. You must select the funding source\nfrom the list of values. For sponsored projects that are\nassociated to multiple awards, you must select the award and funding\nsource from the list of values. Adjusting Sponsored Project Costs on the Manage\nProject Costs Page You can edit the contract and funding source for\na cost transaction that belongs to a sponsored project, which is associated\nto multiple awards or funding sources. You can perform a transfer,\nor a split and transfer adjustment, for sponsored project cost transactions,\nbetween contracts and funding sources within the same project or across\nprojects.",
+  "chapter_title": "Sponsored Project Costs Capture",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/oapjc/sponsored-project-costs-capture.html",
+  "guide_title": "Using Project Costing",
+  "product": "Project Costing",
+  "pillar": "Projects"
+}

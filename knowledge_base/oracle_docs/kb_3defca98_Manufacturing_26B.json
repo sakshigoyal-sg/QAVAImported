@@ -1,0 +1,34 @@
+{
+  "kb_id": "3defca98-545e-42f3-af50-87353ed22a4d",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:50:51.690736+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:50:51.690736+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Manufacturing",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "faumf",
+    "guide_title": "Using Manufacturing",
+    "chapter_title": "Overview of Dependencies and Interactions With Other Cloud Applications",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faumf/overview-of-dependencies-and-interactions-with-other-cloud.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faumf",
+    "manufacturing",
+    "oracle_docs",
+    "scm"
+  ],
+  "content": "Oracle SCM \u2014 Manufacturing: Using Manufacturing. Chapter: Overview of Dependencies and Interactions With Other Cloud Applications. Sections: . To support discrete and process manufacturing business processes, Oracle Manufacturing integrates with the following supply chain management applications: Oracle Product Management Applications: Manufacturing references items and item structures maintained in Oracle Product Model to create and manage work definitions, work orders, and record material transactions. Manufacturing processes the item structure changes in Product Model to the impacted work definitions. Manufacturing lead times calculated in Manufacturing are updated in the Product Model. Production Exceptions reported in Manufacturing are stored and maintained as Quality Issues in the Oracle Quality Issue and Action Management application. Oracle Fusion Supply Chain Management Common Components: Manufacturing references Plant Parameters, Unit of Measure (UOM), calendars, shifts, and exceptions maintained in the Supply Chain Management Common Components application, for work definition and work execution. Default Expenditure Types defined in the Supply Chain Management Common Components application are defaulted on to project-specific work orders, resource, and orderless transactions. Manufacturing interacts with Supply Chain Management Common Components to perform Project cost transaction validations. Oracle Fusion Trading Community Model: Labor resource instances in Manufacturing can be optionally associated to a person record maintained in the Trading Community Model. Employees and Contingent Workers defined in Human Capital Management can be associated to Manufacturing through the Trading Community Model. Oracle Fusion Cloud Supply Chain Planning Applications: Manufacturing interacts with Oracle Fusion Production Scheduling for constrained work order scheduling. Oracle Supply Chain Planning applications collect manufacturing data for unconstrained and constrained supply planning, replenishment planning, and sales and operations planning. Oracle Supply Chain Planning applications use the lead time values calculated by Manufacturing and stored in the Product Model. Oracle Fusion Cloud Inventory Management: Subinventories, locators, lots and serials maintained in Inventory Management are used in Manufacturing for work order-based and orderless execution. Material transactions created in Manufacturing are interfaced to Inventory Management. On-hand and reservation details maintained in the Inventory Management application are displayed in work orders. Work order supply reservations in Inventory Management are updated when performing operations transactions in Manufacturing. Manufacturing uses inventory on-hand quantities maintained in Inventory Management to calculate the material availability and shortage at work order level. Manufacturing interacts with Inventory Management to pick materials that are required to execute a work order. Oracle Fusion Warehouse Management System: Oracle Manufacturing integrates with Warehouse Management System via Inventory Management and Oracle Integrat",
+  "chapter_title": "Overview of Dependencies and Interactions With Other Cloud Applications",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faumf/overview-of-dependencies-and-interactions-with-other-cloud.html",
+  "guide_title": "Using Manufacturing",
+  "product": "Manufacturing",
+  "pillar": "SCM"
+}

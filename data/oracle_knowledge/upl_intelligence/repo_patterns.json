@@ -1,0 +1,610 @@
+{
+ "_meta": {
+  "artifact": "repo_patterns",
+  "generated_by": "scripts/build_upl_intelligence.py",
+  "reading": "Per-repository purpose (first README paragraph, quoted) and file composition.",
+  "attribution": "Derived from Oracle repositories released under the Universal Permissive License 1.0; each record carries repo, commit, path and copyright. Licence text must accompany any redistribution of the source files themselves.",
+  "licence_check": "text check at the pinned commit (scripts/acquire_upl_repos.py); not legal advice",
+  "live_store_written": false,
+  "verification_level": "machine_extracted_from_vendor_file",
+  "sme_review": "pending"
+ },
+ "repos": [
+  {
+   "repo": "oracle-samples/cloud-asset-fusion-serverless-vbcs-sample",
+   "commit": "25f70d630a92ac27ea85961cd5d6f49579873cdb",
+   "commit_date": "2023-08-24T12:20:35+03:00",
+   "licence": "UPL-1.0",
+   "copyright": "Copyright (c) 2020, 2023 Oracle and/or its affiliates.",
+   "title": "Serverless SaaS Extensions using Oracle Functions, OCI API Gateway and VBCS",
+   "purpose_excerpt": "This repository contains source code to accompany a recent blog article by Angelo Santagata and Mike Muller on a [Cloud Native Approach to Extending Your SaaS applications ](https://www.ateam-oracle.com/the-cloud-native-approach-to-extendin",
+   "files_kept": 76,
+   "by_category": {
+    "other": 5,
+    "guidance": 8,
+    "source": 35,
+    "configuration_definition": 27,
+    "test": 1
+   },
+   "top_extensions": {
+    ".java": 22,
+    ".json": 19,
+    ".md": 6,
+    ".js": 6,
+    ".yaml": 4,
+    ".html": 4
+   },
+   "third_party_notice_files": [
+    "THIRD_PARTY_LICENSES.txt"
+   ],
+   "archived_upstream": false
+  },
+  {
+   "repo": "oracle-samples/sample-serverless-saas-erp-dataload",
+   "commit": "063670f17a24e07e768bda749f445ecd5f72a173",
+   "commit_date": "2023-08-24T12:13:15+03:00",
+   "licence": "UPL-1.0",
+   "copyright": "Copyright (c) 2021 Oracle and/or its affiliates.",
+   "title": "Serverless SaaS ERP Data Loading",
+   "purpose_excerpt": "This solution shows how you can use components in Oracle Cloud Infrastructure (OCI) to build a serverless data loading solution for Oracle Fusion ERP. This solution specifically targets components such as OCI Cloud Functions, Object Storage",
+   "files_kept": 41,
+   "by_category": {
+    "other": 17,
+    "guidance": 8,
+    "source": 4,
+    "configuration_definition": 8,
+    "test": 4
+   },
+   "top_extensions": {
+    ".tf": 10,
+    ".txt": 5,
+    ".template": 5,
+    ".py": 4,
+    ".sh": 4,
+    ".json": 4
+   },
+   "third_party_notice_files": [
+    "THIRD_PARTY_LICENSE.txt"
+   ],
+   "archived_upstream": false
+  },
+  {
+   "repo": "oracle-samples/cloud-asset-hcm-dataloading-using-java-samples",
+   "commit": "0ddfbc61f83b8eae509bf0918b972fb2e420dd10",
+   "commit_date": "2023-04-27T18:03:58+01:00",
+   "licence": "UPL-1.0",
+   "copyright": "Copyright (c) 2018, 2023 Oracle and/or its affiliates.",
+   "title": "HCM Data Loading using Java Example",
+   "purpose_excerpt": "This repository contains source code giving an example of how to load data into Oracle HCM using pure java.  This sample code was developed using JDeveloper however can easily be imported into other IDEs such as Eclipse and NetBeans.",
+   "files_kept": 133,
+   "by_category": {
+    "other": 6,
+    "guidance": 4,
+    "configuration_definition": 3,
+    "schema": 14,
+    "source": 106
+   },
+   "top_extensions": {
+    ".java": 110,
+    ".xsd": 8,
+    ".md": 3,
+    ".jpr": 2,
+    ".xml": 2,
+    ".wsdl": 2
+   },
+   "third_party_notice_files": [],
+   "archived_upstream": false
+  },
+  {
+   "repo": "oracle-samples/vbcs-oic-fs-identity-propagation-sample",
+   "commit": "1313e00020bb310602ac9602ae27f421bfec57a7",
+   "commit_date": "2023-08-24T16:53:06+03:00",
+   "licence": "UPL-1.0",
+   "copyright": "Copyright (c) 2021, Oracle and/or its affiliates.",
+   "title": "OIC/FA End-to-End User Identity Propagation",
+   "purpose_excerpt": "This repository contains source code to accompany a recent blog article by Greg Mally and Mike Muller on [Identity Propagation - VBCS > IC > Fusion Apps ](https://www.ateam-oracle.com/identity-propagation-vbcs-%3E-ic-%3E-fusion-apps).",
+   "files_kept": 104,
+   "by_category": {
+    "other": 17,
+    "guidance": 8,
+    "configuration_definition": 52,
+    "source": 14,
+    "schema": 13
+   },
+   "top_extensions": {
+    ".json": 29,
+    ".xml": 13,
+    ".properties": 9,
+    ".xsd": 7,
+    ".xsl": 7,
+    ".md": 6
+   },
+   "third_party_notice_files": [
+    "THIRD_PARTY_LICENSES.txt"
+   ],
+   "archived_upstream": false
+  },
+  {
+   "repo": "oracle/cloud-asset-integration-oic-parkinglotpattern-sample",
+   "commit": "319146ea21b79020779ec527af5e8dd720d5df8a",
+   "commit_date": "2020-08-30T21:01:37+05:30",
+   "licence": "UPL-1.0",
+   "copyright": "Copyright (c) 2020, Oracle and/or its affiliates.",
+   "title": "cloud.asset.integration-oic-parkinglotpattern",
+   "purpose_excerpt": "In this Project, we will illustrate a simple practical example of using the parking lot pattern with Oracle Integration Cloud (OIC).",
+   "files_kept": 136,
+   "by_category": {
+    "guidance": 4,
+    "configuration_definition": 65,
+    "schema": 38,
+    "other": 29
+   },
+   "top_extensions": {
+    ".properties": 24,
+    ".xml": 23,
+    ".wsdl": 20,
+    ".xsd": 18,
+    ".json": 18,
+    ".jca": 11
+   },
+   "third_party_notice_files": [],
+   "archived_upstream": true
+  },
+  {
+   "repo": "oracle/cloud-asset-oda-agent-handover",
+   "commit": "f1492384fa720c8832ea607c5792d6898b2af92a",
+   "commit_date": "2021-11-21T11:45:42+02:00",
+   "licence": "UPL-1.0",
+   "copyright": "Copyright (c) 2019, Oracle and/or its affiliates.",
+   "title": "Integrating Oracle Digital Assistant (ODA) with an Agent System",
+   "purpose_excerpt": "This project allows ODA (19.1.3 and above) to handover a user chat to a third party Agent Handover system other than Oracle Service Cloud.",
+   "files_kept": 59,
+   "by_category": {
+    "guidance": 4,
+    "other": 4,
+    "configuration_definition": 5,
+    "source": 15,
+    "schema": 30,
+    "test": 1
+   },
+   "top_extensions": {
+    ".json": 35,
+    ".js": 16,
+    "": 4,
+    ".md": 3,
+    ".txt": 1
+   },
+   "third_party_notice_files": [
+    "THIRDPARTY.md",
+    " THIRD_PARTY_LICENSES.txt"
+   ],
+   "archived_upstream": true
+  },
+  {
+   "repo": "oracle/cloud-asset-hcm-dataloading-using-soacs-samples",
+   "commit": "5a266ee98d6763421149d6f0dca285950fd60059",
+   "commit_date": "2020-03-12T16:36:38Z",
+   "licence": "UPL-1.0",
+   "copyright": "Copyright © 2018, Oracle and/or its affiliates. All rights reserved.",
+   "title": null,
+   "purpose_excerpt": "",
+   "files_kept": 38,
+   "by_category": {
+    "other": 5,
+    "configuration_definition": 14,
+    "schema": 15,
+    "test": 2,
+    "guidance": 2
+   },
+   "top_extensions": {
+    ".xml": 16,
+    ".xsd": 8,
+    ".wsdl": 7,
+    ".jpr": 2,
+    ".bpel": 2,
+    ".txt": 1
+   },
+   "third_party_notice_files": [],
+   "archived_upstream": true
+  },
+  {
+   "repo": "oracle/cloud-asset-erp-dataloading-using-java",
+   "commit": "b69d09db5f8296123a25e54a7595bec0a7ab85a7",
+   "commit_date": "2022-08-26T07:54:52-07:00",
+   "licence": "UPL-1.0",
+   "copyright": "Copyright (c) 2019 Oracle,Inc",
+   "title": "**Java Code sample for loading bulk data into Oracle ERP cloud**",
+   "purpose_excerpt": "This repository contains code and configuration file for a command line tool that loads bulk data in a .csv file into Oracle ERP Cloud. The code can be complied and run as a command line tool, or it can be used as a baseline for other Java ",
+   "files_kept": 4,
+   "by_category": {
+    "other": 1,
+    "guidance": 1,
+    "source": 1,
+    "configuration_definition": 1
+   },
+   "top_extensions": {
+    "": 1,
+    ".md": 1,
+    ".properties": 1,
+    ".java": 1
+   },
+   "third_party_notice_files": [],
+   "archived_upstream": true
+  },
+  {
+   "repo": "oracle/cloud-asset-oda-recruitmentbot",
+   "commit": "c5e9b00c2bace59540b0b0e72bf2b5858a61dc54",
+   "commit_date": "2020-01-09T19:26:48+01:00",
+   "licence": "UPL-1.0",
+   "copyright": "Copyright © 2019, Oracle and/or its affiliates. All rights reserved.",
+   "title": "Recruitment Bot",
+   "purpose_excerpt": "This sample Oracle Digital Assistant demonstrates how you can use open questions combined with an active listening approach to create an intelligent conversation with the bot user, while extracting as much information as possible. The bot i",
+   "files_kept": 38,
+   "by_category": {
+    "other": 3,
+    "guidance": 2,
+    "configuration_definition": 30,
+    "source": 3
+   },
+   "top_extensions": {
+    ".json": 29,
+    "": 3,
+    ".js": 3,
+    ".md": 2,
+    ".yaml": 1
+   },
+   "third_party_notice_files": [
+    "THIRD_PARTY_LICENSES"
+   ],
+   "archived_upstream": true
+  },
+  {
+   "repo": "oracle/cloud-asset-digital-assistant-smalltalk-bot",
+   "commit": "bbe41d61359d8f69856f1236fc473e63f3b53a0c",
+   "commit_date": "2022-04-11T10:17:51+02:00",
+   "licence": "UPL-1.0",
+   "copyright": "Copyright (c) 2020, Oracle and/or its affiliates.",
+   "title": "Digital Assistant Smalltalk Skill and Custom Component",
+   "purpose_excerpt": "Copyright (c) 2020, Oracle and/or its affiliates.",
+   "files_kept": 100,
+   "by_category": {
+    "other": 2,
+    "guidance": 11,
+    "source": 14,
+    "configuration_definition": 72,
+    "test": 1
+   },
+   "top_extensions": {
+    ".json": 71,
+    ".js": 14,
+    ".md": 10,
+    "": 2,
+    ".txt": 1,
+    ".yaml": 1
+   },
+   "third_party_notice_files": [
+    "THIRD_PARTY_LICENSES.txt"
+   ],
+   "archived_upstream": true
+  },
+  {
+   "repo": "oracle-samples/fusion-cloudnative-360-sample",
+   "commit": "77072eac5d974acff2b86ca91da25126e735d01d",
+   "commit_date": "2023-08-22T19:43:38+10:00",
+   "licence": "UPL-1.0",
+   "copyright": "Copyright (c) 2021, Oracle and/or its affiliates",
+   "title": "Cloud native SaaS example: Customer 360 view using Oracle Cloud Functions, Oracle Sales, and Oracle Autonomous JSON Database",
+   "purpose_excerpt": "This solution shows you how you can use Oracle Cloud Functions to process Oracle CX Sales custom and standard object data, transform the XML data to JSON, merge and store data in Oracle Autonomous JSON Database as JSON documents, and displa",
+   "files_kept": 48,
+   "by_category": {
+    "other": 4,
+    "guidance": 7,
+    "source": 17,
+    "configuration_definition": 20
+   },
+   "top_extensions": {
+    ".json": 18,
+    ".js": 7,
+    ".md": 4,
+    ".groovy": 4,
+    ".html": 4,
+    ".txt": 3
+   },
+   "third_party_notice_files": [
+    "THIRD_PARTY_LICENSES.txt"
+   ],
+   "archived_upstream": false
+  },
+  {
+   "repo": "oracle/cloud-asset-fusion-jcs-extension-with-idcs",
+   "commit": "d5525bdf89e471c6847068bdb13f40ef3b8632a2",
+   "commit_date": "2019-11-28T10:42:07Z",
+   "licence": "UPL-1.0",
+   "copyright": "Copyright © 2018, Oracle and/or its affiliates. All rights reserved.",
+   "title": "This sample shows how to extend Oracle Fusion Cloud Applications with Oracle Java Cloud Service secured by Oracle Identity Cloud Service",
+   "purpose_excerpt": "Oracle Java Cloud Service (JCS) can be used to extend Oracle Engagement Cloud (Sales Cloud) by building custom web pages and embedding them into Sales Cloud.  One desired feature is to have the extension secured by Oracle Identity Cloud Ser",
+   "files_kept": 13,
+   "by_category": {
+    "guidance": 2,
+    "other": 5,
+    "configuration_definition": 3,
+    "source": 3
+   },
+   "top_extensions": {
+    ".xml": 3,
+    ".java": 3,
+    ".md": 2,
+    "": 1,
+    ".jws": 1,
+    ".jpr": 1
+   },
+   "third_party_notice_files": [],
+   "archived_upstream": true
+  },
+  {
+   "repo": "oracle-samples/bicc-extract-logs-server-sample",
+   "commit": "d4221e7237298d30b8707c59ba932ff68b294a48",
+   "commit_date": "2024-11-25T14:29:37-06:00",
+   "licence": "UPL-1.0",
+   "copyright": "Copyright (c) 2022, 2023, Oracle and/or its affiliates",
+   "title": "BICC Extract Status Monitoring REST Service",
+   "purpose_excerpt": "* koa-logger 3.2.1",
+   "files_kept": 45,
+   "by_category": {
+    "guidance": 4,
+    "source": 2,
+    "configuration_definition": 39
+   },
+   "top_extensions": {
+    ".json": 39,
+    ".md": 3,
+    ".js": 1,
+    ".txt": 1,
+    ".html": 1
+   },
+   "third_party_notice_files": [],
+   "archived_upstream": false
+  },
+  {
+   "repo": "oracle/cloud-asset-oci-msfailovercluster",
+   "commit": "ba96db269a3ebae56a76200aa8c88dec25715b76",
+   "commit_date": "2020-02-25T07:32:40-07:00",
+   "licence": "UPL-1.0",
+   "copyright": "Copyright (c) 2020, Oracle and/or its affiliates.",
+   "title": "Script for Implementing Cluster IP Failover for a Windows Failover Cluster on OCI",
+   "purpose_excerpt": "Microsoft Windows allows you to configure a [failover cluster](https://docs.microsoft.com/en-us/windows-server/failover-clustering/failover-clustering-overview).",
+   "files_kept": 9,
+   "by_category": {
+    "guidance": 4,
+    "source": 2,
+    "configuration_definition": 2,
+    "other": 1
+   },
+   "top_extensions": {
+    ".py": 2,
+    ".txt": 2,
+    ".md": 2,
+    ".xml": 1,
+    ".json": 1,
+    "": 1
+   },
+   "third_party_notice_files": [
+    "THIRD_PARTY_LICENSES.txt"
+   ],
+   "archived_upstream": true
+  },
+  {
+   "repo": "oracle-samples/hcm-onboarding-photo-sample",
+   "commit": "85947366bd5487543ef30dd006801e3e9cdd88e9",
+   "commit_date": "2023-10-13T20:56:42+03:00",
+   "licence": "UPL-1.0",
+   "copyright": "Copyright (c) 2022, 2023 Oracle and/or its affiliates.",
+   "title": "Oracle Human Capital Management Worker Profile Photo Loader",
+   "purpose_excerpt": "This repository contains code for an application built on [Oracle Cloud Infrastructure (OCI)](https://www.oracle.com/cloud/) using Oracle Functions and NodeJS to integrate with Oracle Human Capital Management Cloud.",
+   "files_kept": 10,
+   "by_category": {
+    "guidance": 4,
+    "source": 4,
+    "configuration_definition": 2
+   },
+   "top_extensions": {
+    ".js": 4,
+    ".md": 3,
+    ".txt": 1,
+    ".yaml": 1,
+    ".json": 1
+   },
+   "third_party_notice_files": [],
+   "archived_upstream": false
+  },
+  {
+   "repo": "oracle-samples/oci-streaming-datasync-sample",
+   "commit": "73bf9f648988879c28dcd7d6aecff33aa0f72091",
+   "commit_date": "2023-08-24T11:08:24+03:00",
+   "licence": "UPL-1.0",
+   "copyright": "Copyright (c) 2022, 2023 Oracle and/or its affiliates.",
+   "title": "Data Syncing using Oracle Cloud Infrastructure(OCI) - Streaming Pattern",
+   "purpose_excerpt": "There are many instances where there is a need for syncing data from source application/s to target application/s.",
+   "files_kept": 25,
+   "by_category": {
+    "other": 12,
+    "guidance": 4,
+    "configuration_definition": 6,
+    "source": 3
+   },
+   "top_extensions": {
+    ".tf": 11,
+    ".md": 3,
+    ".yaml": 3,
+    ".xml": 3,
+    ".java": 3,
+    "": 1
+   },
+   "third_party_notice_files": [],
+   "archived_upstream": false
+  },
+  {
+   "repo": "oracle/cloud-asset-fusion-unifiedtasklist-sample",
+   "commit": "08d18cb09715d3c6fd9086c758d1b6ad855cca41",
+   "commit_date": "2020-11-30T21:21:32-08:00",
+   "licence": "UPL-1.0",
+   "copyright": "Copyright (c) 2020, Oracle and/or its affiliates.",
+   "title": "Cloud-Based Unified Task List",
+   "purpose_excerpt": "This repository contains code for Oracle Visual Builder (VBCS)-based web application that collects tasks from multiple applications for an enterprise and provides an unified view for users.",
+   "files_kept": 48,
+   "by_category": {
+    "other": 4,
+    "guidance": 5,
+    "source": 13,
+    "configuration_definition": 26
+   },
+   "top_extensions": {
+    ".json": 26,
+    ".js": 7,
+    ".html": 5,
+    ".md": 3,
+    "": 2,
+    ".txt": 2
+   },
+   "third_party_notice_files": [],
+   "archived_upstream": true
+  },
+  {
+   "repo": "oracle/cloud-asset-ics-agentkeystore-scripts",
+   "commit": "f14ca2e6aafa78318a39b3a1f28a68ca775e2772",
+   "commit_date": "2018-11-29T15:00:45-07:00",
+   "licence": "UPL-1.0",
+   "copyright": "Copyright © 2018, Oracle and/or its affiliates. All rights reserved.",
+   "title": null,
+   "purpose_excerpt": "",
+   "files_kept": 8,
+   "by_category": {
+    "guidance": 2,
+    "source": 5,
+    "other": 1
+   },
+   "top_extensions": {
+    ".sh": 3,
+    ".md": 2,
+    ".py": 2,
+    "": 1
+   },
+   "third_party_notice_files": [],
+   "archived_upstream": true
+  },
+  {
+   "repo": "oracle-samples/project-task-risk-with-nlp-sample",
+   "commit": "9430cf2f805df1bff18ebf9ff4f3f361f3df9da7",
+   "commit_date": "2023-08-24T13:15:16+03:00",
+   "licence": "UPL-1.0",
+   "copyright": "Copyright (c) 2022, Oracle and/or its affiliates",
+   "title": "Predict The Oracle Project Management Project/Task Risk Sentiment with NLP using Oracle Data Science",
+   "purpose_excerpt": "Many organizations require project managers/supervisors to provide regular project status updates as part of the delivery assurance process. These updates typically consist of text commentary and an associated red-amber-green (RAG) status, ",
+   "files_kept": 17,
+   "by_category": {
+    "other": 2,
+    "guidance": 6,
+    "configuration_definition": 6,
+    "source": 3
+   },
+   "top_extensions": {
+    ".yaml": 4,
+    ".md": 3,
+    ".txt": 3,
+    ".py": 2,
+    "": 1,
+    ".xml": 1
+   },
+   "third_party_notice_files": [],
+   "archived_upstream": false
+  },
+  {
+   "repo": "oracle/fusion-ai-studio",
+   "commit": "d80de9655e6d9c11d0267982ef305b5cb6ab9677",
+   "commit_date": "2026-11-25T09:55:00-08:00",
+   "licence": "UPL-1.0",
+   "copyright": "Copyright (c) 2022 Oracle and/or its affiliates.",
+   "title": "Oracle Fusion AI Agent Studio Sample Apps and Workflows",
+   "purpose_excerpt": "Explore the [**Fusion AI Agent Studio documentation**](https://oracle.github.io/fusion-ai-studio/) for guidance on **agentic applications, workflows, Fusion Claw, and other platform capabilities**. Use these resources to learn what's availa",
+   "files_kept": 386,
+   "by_category": {
+    "skill": 88,
+    "workflow": 162,
+    "guidance": 27,
+    "other": 109
+   },
+   "top_extensions": {
+    ".wf": 149,
+    ".md": 120,
+    ".bo": 97,
+    ".app": 8,
+    ".policy": 2,
+    ".policytemplate": 2
+   },
+   "third_party_notice_files": [
+    "THIRD_PARTY_LICENSES.txt"
+   ],
+   "archived_upstream": false
+  },
+  {
+   "repo": "oracle/Fusion-Setup-Configuration-Registry",
+   "commit": "cab75890fcb954a553fa0e6fc3c8d3239d867c3a",
+   "commit_date": "2026-11-20T15:01:22-08:00",
+   "licence": "UPL-1.0",
+   "copyright": "Copyright (c) 2026 Oracle and/or its affiliates.",
+   "title": "FSCR — Oracle Fusion Setup and Configuration Registry",
+   "purpose_excerpt": "implementation questions into guided, reviewable work.**",
+   "files_kept": 6937,
+   "by_category": {
+    "guidance": 4122,
+    "skill": 1205,
+    "configuration_definition": 925,
+    "source": 591,
+    "other": 14,
+    "workflow": 25,
+    "schema": 53,
+    "test": 2
+   },
+   "top_extensions": {
+    ".md": 5350,
+    ".json": 869,
+    ".py": 556,
+    ".xml": 43,
+    ".csv": 32,
+    ".html": 26
+   },
+   "third_party_notice_files": [],
+   "archived_upstream": false
+  },
+  {
+   "repo": "oracle-samples/fusion-ai-skills",
+   "commit": "308e912e4c7fc2952c3fee0361ab97767e8801cf",
+   "commit_date": "2026-09-04T12:11:48-05:00",
+   "licence": "UPL-1.0",
+   "copyright": "Copyright (c) 2026 Oracle and/or its affiliates.",
+   "title": "Fusion AI Skills",
+   "purpose_excerpt": "This repository contains reusable Oracle Fusion AI agent skills. Skills package domain-specific instructions, reference material, examples, assets, and optional automation to help architects and delivery teams design and implement Oracle Fu",
+   "files_kept": 276,
+   "by_category": {
+    "guidance": 107,
+    "other": 25,
+    "skill": 37,
+    "configuration_definition": 17,
+    "source": 34,
+    "test": 2,
+    "workflow": 19,
+    "schema": 35
+   },
+   "top_extensions": {
+    ".md": 109,
+    ".py": 42,
+    ".txt": 38,
+    "": 28,
+    ".json": 24,
+    ".csv": 16
+   },
+   "third_party_notice_files": [],
+   "archived_upstream": false
+  }
+ ]
+}

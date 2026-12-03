@@ -1,0 +1,37 @@
+{
+  "kb_id": "075287ce-c913-40b7-8a96-5651af396c7d",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:54:37.151362+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:54:37.151362+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Product Development",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "faupd",
+    "guide_title": "Using Product Development",
+    "chapter_title": " Overview of Product Development Business Objects",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faupd/overview-of-product-development-business-objects.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faupd",
+    "items and documents",
+    "manufacturer parts and manufacturers",
+    "oracle_docs",
+    "product development",
+    "scm",
+    "structures"
+  ],
+  "content": "Oracle SCM \u2014 Product Development: Using Product Development. Chapter:  Overview of Product Development Business Objects. Sections: Items and Documents, Manufacturer Parts and Manufacturers, Structures, Formulas, Change Orders and Change Requests. You can manage the design and development\nof products by using the following building blocks: Items Documents Manufacturer parts and their manufacturers Structures Formulas Change orders and change requests Items and Documents You can create items in Product Development or Product\nInformation Management work areas to represent the parts and assemblies\nof a product. A document is another type of item or part, representing\ndescription or specification of items. The specific attributes of\neach new business object describe the characteristics of the item\nor document and, taken together, the particular product. In this way,\nitem and document business objects carry the necessary technical and\nengineering information of the product. Manufacturer Parts and Manufacturers A manufacturer part is an item produced by a manufacturer. A manufacturer part can be related to any item designed or produced by your company. You can add the approved manufacturers list (AML) on an item\u2019s AML tab. You can also add AML on the Structure tab of the item. A document may not be associated with a manufacturer part. An item which is associated with a manufacturer part and belongs to a structure will have an icon next to it on the Structure table that indicates the association with a manufacturer part. Manufacturer parts are identified with manufacturer part numbers. Oracle Product Development requires a manufacturer to be created before you may even create a manufacturer part produced by that manufacturer. Note: Item grade is calculated for items only, not for documents nor for manufacturer parts. However, the configuration of item grade may allow the AML situation to be considered in the calculation of the item grade. Structures A structure is used to define the hierarchy of components that make up an item. It includes all items and supporting documents required for an assembly or subassembly. Each structure specifies the components involved, their quantities, and their relationships to the parent item, ensuring correct representation of the product design and build process. Formulas A formula is used to define how products are created from ingredients. This can be used in real-world manufacturing scenarios more accurately, including multiple outputs and ingredient-level control. They allow manufacturers to specify multiple outputs, including a primary product, and any co-products or by-products that result from the process. The Formula business object captures and maintains details of all products and ingredients defined in the formula. Change Orders and Change Requests Change orders and change requests enable\nyou to manage the modifications to an item in your company's design\nand manufacturing processes. When a change order is used to formalize the enrichment\nof an item (adding and modifying item attributes) or the construction\nof a structure, no further modification on any scale can be effected\nwithout an additional change order. Change orders, like items, can\nbe initiated",
+  "chapter_title": " Overview of Product Development Business Objects",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faupd/overview-of-product-development-business-objects.html",
+  "guide_title": "Using Product Development",
+  "product": "Product Development",
+  "pillar": "SCM"
+}

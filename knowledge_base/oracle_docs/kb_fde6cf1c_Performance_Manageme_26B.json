@@ -1,0 +1,37 @@
+{
+  "kb_id": "fde6cf1c-272a-4735-9c68-35f81f9b84cc",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:46:01.493285+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:46:01.493285+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Performance Management",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faipm",
+    "guide_title": "Implementing Performance Management",
+    "chapter_title": "How Competencies are Populated in Performance Documents",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faipm/how-competencies-are-populated-in-performance-documents.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "content library competencies",
+    "faipm",
+    "hcm",
+    "model profile competencies",
+    "oracle_docs",
+    "performance management",
+    "talent profile competencies"
+  ],
+  "content": "Oracle HCM \u2014 Performance Management: Implementing Performance Management. Chapter: How Competencies are Populated in Performance Documents. Sections: Content Library Competencies, Model Profile Competencies, Talent Profile Competencies. Let\u2019s look at how competencies are populated in a performance document. Performance documents can include competencies from these sources: Content library Model profile that the employee matches Talent profile Any other specified profile Content Library Competencies The competencies in the content library apply to model profile competency sections. These competencies are populated based on the job, position, or organization profile. Workers and managers can also add a specific competency for an employee from the content library in the performance document. Model Profile Competencies If new competencies are added to a model profile you can update the performance document to bring the latest changes in. You can use the update competencies action to update competencies in the performance document. However, if you remove competencies from a model profile after a performance document is created, then you need to manually remove them from the performance document. If weights and minimum weights are enabled in the performance document, these default in the performance document with competencies populated from a model profile. Changes to the weights in a model profile won\u2019t update the weights that already exist in the performance document. Talent Profile Competencies Competency sections in a performance document that are populated from the employees talent profile are automatically synchronized. This means if new competencies are added or removed from the employee\u2019s talent profile they are also added or removed in the performance document. Competencies are only removed if they haven't been evaluated. Target proficiency is populated with the model profile competencies (using the minimum proficiency) and can\u2019t be updated in the performance document. Use Minimum Proficiency in the model or talent profile to define the target proficiency in the performance document. After you\u2019ve added the competency to the performance document, the target proficiency isn\u2019t updated, and can\u2019t be edited. If there are common competencies defined and added to a performance template for all employees at the organization level then when you create a performance document, the performance document can inherit those competencies from the performance template. Competency evaluation topics are automatically populated with competencies from a model or person profile. Competency sections are either updated from the model profiles that they\u2019re associated with or from the employee\u2019s talent profile.",
+  "chapter_title": "How Competencies are Populated in Performance Documents",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faipm/how-competencies-are-populated-in-performance-documents.html",
+  "guide_title": "Implementing Performance Management",
+  "product": "Performance Management",
+  "pillar": "HCM"
+}

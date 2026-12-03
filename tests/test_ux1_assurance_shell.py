@@ -15,7 +15,9 @@ SHELL = (ROOT / "static" / "pages" / "product-shell.js").read_text(encoding="utf
 
 
 def test_three_assurance_surfaces_share_the_journey_shell():
-    assert INDEX.count('class="assurance-journey"') == 3
+    # Since navigation Stage A the bar is rendered by QavaUI.renderBreadcrumb
+    # into one mount per surface (see tests/test_shared_breadcrumb.py).
+    assert INDEX.count('class="assurance-journey-mount"') == 3
     assert 'id="page-platform-intel" class="page hidden assurance-page"' in INDEX
     assert 'id="page-taxonomy-coverage" class="page hidden assurance-page"' in INDEX
     assert 'id="page-automation" class="page hidden assurance-page"' in INDEX
@@ -24,7 +26,7 @@ def test_three_assurance_surfaces_share_the_journey_shell():
 def test_navigation_uses_customer_facing_workspace_names():
     assert "Release Command Centre" in INDEX
     assert "Business Process Coverage" in INDEX
-    assert "Automation Operations" in INDEX
+    assert "Release coverage and comparison" in INDEX
 
 
 def test_release_workspace_explains_customer_impact_boundary():
@@ -39,7 +41,7 @@ def test_coverage_workspace_keeps_unassessed_distinct_from_gap():
 
 def test_shared_assurance_styles_include_responsive_and_focus_states():
     assert ".assurance-page" in CSS
-    assert ".assurance-journey button:focus-visible" in CSS
+    assert ".qv-steps button:focus-visible" in CSS
     assert "@media (max-width: 1060px)" in CSS
     assert "@media (max-width: 680px)" in CSS
     assert "width: calc(100% - var(--sidebar-w))" in CSS
@@ -54,8 +56,11 @@ def test_every_page_is_supported_by_the_shared_product_shell():
 
 
 def test_sidebar_is_grouped_by_customer_workflow():
-    for group in ("OVERVIEW", "DESIGN &amp; BUILD", "RELEASE INTELLIGENCE", "KNOWLEDGE &amp; INSIGHT", "PLATFORM"):
-        assert group in INDEX
+    # Workspace navigation (2026-11-29): Projects, then collapsible workspaces.
+    assert 'data-page="projects"' in INDEX
+    for sid, label in (("release-validation", "Release Validation"), ("implementation", "Implementation"),
+                       ("automation", "Automation"), ("knowledge", "Knowledge"), ("administration", "Administration")):
+        assert f'data-section="{sid}"' in INDEX and f"<span>{label}</span>" in INDEX, sid
 
 
 def test_command_palette_uses_visible_authorized_navigation_only():

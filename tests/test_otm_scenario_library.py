@@ -21,6 +21,8 @@ exclusion, and audit records.
 """
 import asyncio
 import json
+import sqlite3
+import threading
 
 import pytest
 
@@ -1061,6 +1063,253 @@ async def test_concurrent_registration_produces_exactly_one_collection():
         assert c[0] == 10
 
 
+async def test_registration_projects_all_scenarios_while_another_writer_commits(monkeypatch):
+    from core.knowledge_graph import graph
+
+    loop = asyncio.get_running_loop()
+    write_attempted = asyncio.Event()
+    list_scenarios = otm_lib.list_scenarios
+    connect = graph._conn
+
+    def traced_connection():
+        conn = connect()
+
+        def notify_project_write(statement):
+            if statement.lstrip().startswith(("INSERT INTO kg_entities", "BEGIN IMMEDIATE")):
+                loop.call_soon_threadsafe(write_attempted.set)
+
+        conn.execute("PRAGMA busy_timeout=1500")
+        conn.set_trace_callback(notify_project_write)
+        return conn
+
+    async with otm_lib._repo.connection(otm_lib.DatabaseDomain.AUTOMATION) as writer:
+        async def hold_write_lock(collection_id):
+            scenarios = await list_scenarios(collection_id)
+            await writer.execute("BEGIN IMMEDIATE")
+            monkeypatch.setattr(graph, "_conn", traced_connection)
+            return scenarios
+
+        async def commit_when_projection_starts():
+            await asyncio.wait_for(write_attempted.wait(), timeout=5)
+            await writer.commit()
+
+        monkeypatch.setattr(otm_lib, "list_scenarios", hold_write_lock)
+        collection, _ = await asyncio.gather(_registered_collection(), commit_when_projection_starts())
+    assert await _projection_counts(collection["id"]) == (28, 28, 28)
+
+
+async def _projection_counts(collection_id):
+    async with otm_lib._repo.connection(otm_lib.DatabaseDomain.AUTOMATION) as conn:
+        cursor = await conn.execute(
+            "SELECT (SELECT COUNT(*) FROM kg_entities WHERE type='e2e_scenario'), "
+            "(SELECT COUNT(*) FROM kg_edges WHERE relation='part_of' AND from_id IN "
+            "(SELECT id FROM kg_entities WHERE type='e2e_scenario')), "
+            "(SELECT COUNT(*) FROM otm_scenario_library_graph_projections WHERE collection_id=?)",
+            (collection_id,),
+        )
+        return tuple(await cursor.fetchone())
+
+
+async def test_cancelled_registration_leaves_no_partial_projection(monkeypatch):
+    from core.knowledge_graph import ingestion
+
+    loop = asyncio.get_running_loop()
+    wrote_graph = asyncio.Event()
+    worker_done = asyncio.Event()
+    resume = threading.Event()
+    submit = ingestion.submit_observations
+    worker = otm_lib._project_graph_content
+
+    def pause_after_first_observation(kg, batch):
+        result = submit(kg, batch)
+        if not resume.is_set():
+            loop.call_soon_threadsafe(wrote_graph.set)
+            assert resume.wait(timeout=5)
+        return result
+
+    def tracked_worker(*args):
+        try:
+            return worker(*args)
+        finally:
+            loop.call_soon_threadsafe(worker_done.set)
+
+    monkeypatch.setattr(ingestion, "submit_observations", pause_after_first_observation)
+    monkeypatch.setattr(otm_lib, "_project_graph_content", tracked_worker)
+    task = asyncio.create_task(_registered_collection())
+    try:
+        await asyncio.wait_for(wrote_graph.wait(), timeout=5)
+        collection = await otm_lib.get_scenario_library()
+        assert await _projection_counts(collection["id"]) == (0, 0, 0)
+        task.cancel()
+        with pytest.raises(asyncio.CancelledError):
+            await task
+    finally:
+        resume.set()
+        await asyncio.wait_for(worker_done.wait(), timeout=5)
+    assert await _projection_counts(collection["id"]) == (28, 28, 28)
+    assert (await _registered_collection())["id"] == collection["id"]
+    assert await _projection_counts(collection["id"]) == (28, 28, 28)
+
+
+@pytest.mark.parametrize("failure, error", [
+    ("observation", "OTM scenario projection failed"),
+    ("ledger", "injected ledger failure"),
+])
+async def test_projection_rolls_back_and_retry_repairs_registration(monkeypatch, failure, error):
+    from core.knowledge_graph.graph import KGWriteError
+
+    project = otm_lib.project_into_knowledge_graph
+
+    async def skip_initial_projection(*_):
+        return {}
+
+    with monkeypatch.context() as m:
+        m.setattr(otm_lib, "project_into_knowledge_graph", skip_initial_projection)
+        collection = await _registered_collection()
+    collection_id = collection["id"]
+
+    if failure == "observation":
+        add_edge = KnowledgeGraph.add_edge
+        seen = 0
+
+        def fail_second_edge(self, *args, **kwargs):
+            nonlocal seen
+            seen += 1
+            if seen == 2:
+                raise KGWriteError("injected edge failure")
+            return add_edge(self, *args, **kwargs)
+
+        with monkeypatch.context() as m:
+            m.setattr(KnowledgeGraph, "add_edge", fail_second_edge)
+            with pytest.raises(KGWriteError, match=error):
+                await project(collection_id, 1)
+    else:
+        async with otm_lib._repo.connection(otm_lib.DatabaseDomain.AUTOMATION) as conn:
+            await conn.execute(
+                "CREATE TRIGGER fail_projection BEFORE INSERT ON otm_scenario_library_graph_projections "
+                "WHEN (SELECT COUNT(*) FROM otm_scenario_library_graph_projections) = 1 "
+                "BEGIN SELECT RAISE(ABORT, 'injected ledger failure'); END"
+            )
+            await conn.commit()
+        with pytest.raises(sqlite3.IntegrityError, match=error):
+            await project(collection_id, 1)
+        async with otm_lib._repo.connection(otm_lib.DatabaseDomain.AUTOMATION) as conn:
+            await conn.execute("DROP TRIGGER fail_projection")
+            await conn.commit()
+
+    assert await _projection_counts(collection_id) == (0, 0, 0)
+    assert (await _registered_collection())["id"] == collection_id
+    assert await _projection_counts(collection_id) == (28, 28, 28)
+    entity_id = otm_lib._scenario_graph_identity_key(otm_lib.LIBRARY_SCENARIOS[0]["canonical_id"])
+    entity = KnowledgeGraph().get_entity(entity_id)
+    await _registered_collection()
+    assert KnowledgeGraph().get_entity(entity_id) == entity
+
+
+async def test_stale_projection_cannot_recreate_graph_after_rollback_and_reregistration(monkeypatch):
+    loop = asyncio.get_running_loop()
+    worker_started = asyncio.Event()
+    resume = threading.Event()
+    worker = otm_lib._project_graph_content
+
+    def paused_worker(*args):
+        loop.call_soon_threadsafe(worker_started.set)
+        assert resume.wait(timeout=5)
+        return worker(*args)
+
+    monkeypatch.setattr(otm_lib, "_project_graph_content", paused_worker)
+    first = asyncio.create_task(_registered_collection())
+    try:
+        await asyncio.wait_for(worker_started.wait(), timeout=5)
+        old = await otm_lib.get_scenario_library()
+        result = await otm_lib.rollback_scenario_library(
+            old["collection_key"], old["content_hash"], actor_id=1, confirm=True,
+        )
+        assert result["status"] == "rolled_back"
+        monkeypatch.setattr(otm_lib, "_project_graph_content", worker)
+        new = await _registered_collection()
+    finally:
+        resume.set()
+        await asyncio.wait_for(first, timeout=5)
+
+    assert new["id"] != old["id"]
+    assert await _projection_counts(old["id"]) == (28, 28, 0)
+    assert await _projection_counts(new["id"]) == (28, 28, 28)
+    result = await otm_lib.rollback_scenario_library(
+        new["collection_key"], new["content_hash"], actor_id=1, confirm=True,
+    )
+    assert result["collection_id"] == new["id"]
+    assert result["graph_entities_removed"] == 28
+    assert await _projection_counts(new["id"]) == (0, 0, 0)
+
+
+async def test_rollback_waits_for_inflight_projection_and_removes_its_writes(monkeypatch):
+    from core.knowledge_graph import ingestion
+
+    loop = asyncio.get_running_loop()
+    wrote_graph = asyncio.Event()
+    rollback_started = asyncio.Event()
+    resume = threading.Event()
+    submit = ingestion.submit_observations
+    rollback_worker = otm_lib._rollback_collection
+
+    def pause_first_observation(kg, batch):
+        result = submit(kg, batch)
+        if not resume.is_set():
+            loop.call_soon_threadsafe(wrote_graph.set)
+            assert resume.wait(timeout=5)
+        return result
+
+    def signal_rollback(*args):
+        loop.call_soon_threadsafe(rollback_started.set)
+        return rollback_worker(*args)
+
+    monkeypatch.setattr(ingestion, "submit_observations", pause_first_observation)
+    monkeypatch.setattr(otm_lib, "_rollback_collection", signal_rollback)
+    registration = asyncio.create_task(_registered_collection())
+    try:
+        await asyncio.wait_for(wrote_graph.wait(), timeout=5)
+        collection = await otm_lib.get_scenario_library()
+        rollback = asyncio.create_task(otm_lib.rollback_scenario_library(
+            collection["collection_key"], collection["content_hash"], actor_id=1, confirm=True,
+        ))
+        await asyncio.wait_for(rollback_started.wait(), timeout=5)
+        assert not rollback.done()
+    finally:
+        resume.set()
+        await asyncio.wait_for(registration, timeout=5)
+    assert (await asyncio.wait_for(rollback, timeout=5))["graph_entities_removed"] == 28
+    assert await _projection_counts(collection["id"]) == (0, 0, 0)
+    assert await otm_lib.get_scenario_library() is None
+
+
+async def test_rollback_failure_restores_graph_ledger_and_collection_until_retry():
+    collection = await _registered_collection()
+    collection_id = collection["id"]
+    async with otm_lib._repo.connection(otm_lib.DatabaseDomain.AUTOMATION) as conn:
+        await conn.execute(
+            "CREATE TRIGGER fail_rollback BEFORE UPDATE ON otm_scenario_library_collections "
+            "BEGIN SELECT RAISE(ABORT, 'injected rollback failure'); END"
+        )
+        await conn.commit()
+
+    async def rollback():
+        return await otm_lib.rollback_scenario_library(
+            collection["collection_key"], collection["content_hash"], actor_id=1, confirm=True,
+        )
+
+    with pytest.raises(sqlite3.IntegrityError, match="injected rollback failure"):
+        await rollback()
+    assert (await otm_lib.get_scenario_library())["id"] == collection_id
+    assert await _projection_counts(collection_id) == (28, 28, 28)
+    async with otm_lib._repo.connection(otm_lib.DatabaseDomain.AUTOMATION) as conn:
+        await conn.execute("DROP TRIGGER fail_rollback")
+        await conn.commit()
+    assert (await rollback())["graph_entities_removed"] == 28
+    assert (await rollback())["status"] == "already_rolled_back"
+    assert await _projection_counts(collection_id) == (0, 0, 0)
+
+
 # ── Classification totals / journey composition (unchanged behavior) ──────
 
 async def test_classification_totals_equal_28():
@@ -1926,6 +2175,12 @@ async def test_reregistration_and_retry_are_idempotent_in_graph(monkeypatch, tg_
     monkeypatch.setattr(_kb, "SUBDIR_TG", tg_dir)
     collection = await _registered_collection()
 
+    # Simulate graph content left behind by the earlier split commit.
+    entity_id = otm_lib._scenario_graph_identity_key(otm_lib.LIBRARY_SCENARIOS[0]["canonical_id"])
+    async with otm_lib._repo.connection(otm_lib.DatabaseDomain.AUTOMATION) as conn:
+        await conn.execute("DELETE FROM otm_scenario_library_graph_projections WHERE entity_id=?", (entity_id,))
+        await conn.commit()
+
     # Re-run the projection directly (simulating a retry) — must not duplicate.
     await otm_lib.project_into_knowledge_graph(collection["id"], actor_id=1)
     await otm_lib.project_into_knowledge_graph(collection["id"], actor_id=1)
@@ -1942,6 +2197,7 @@ async def test_reregistration_and_retry_are_idempotent_in_graph(monkeypatch, tg_
     finally:
         conn.close()
     assert scenario_count == 28  # not 56
+    assert await _projection_counts(collection["id"]) == (28, 28, 28)
 
 
 async def test_rollback_removes_only_collection_owned_scenario_projections():

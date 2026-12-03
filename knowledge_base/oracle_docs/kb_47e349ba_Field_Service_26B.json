@@ -1,0 +1,34 @@
+{
+  "kb_id": "47e349ba-5b77-47e2-aa15-2709d7c03d1a",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T23:04:59.106749+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T23:04:59.106749+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Field Service",
+    "oracle_release": "26B",
+    "pillar": "CX",
+    "guide_code": "faaca",
+    "guide_title": "Using Core Application \u2014 Field Service",
+    "chapter_title": "Update Activities and Sync Offline After Overnight End Time",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/field-service/faaca/c-update-activities-sync-offline-after-overnight-end.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "cx",
+    "faaca",
+    "field service",
+    "oracle_docs"
+  ],
+  "content": "Oracle CX \u2014 Field Service: Using Core Application \u2014 Field Service. Chapter: Update Activities and Sync Offline After Overnight End Time. Sections: . You can complete the activities that you worked on after the Overnight end time. You can change the status of Started activities to a final status and work with the inventory for these activities. Be aware that the option Allow update activities and offline sync after overnight within the following number of hours must be selected on the Business Rules page. What you can do after the overnight cutoff After the overnight end time, Oracle Fusion Field Service shows supported actions for eligible past activities within the configured past-update window. You can: Move Pending activities. Stop travel or start En Route activities. Reopen Cancelled, Completed, or Not Done activities. For Started activities, change the activity status to Completed, Suspended, or Not Done and perform supported inventory actions. The application collects the data and synchronized to the server. You can perform these actions for single activities and segmentable activities and their segments. Past activity actions are available only during the configured past-update window. The Allow update activities and offline sync after overnight within the following number of hours and Overnight work Business Rules control this window. If an activity falls outside the configured window, the application doesn't show the applicable move, update, or reopen actions, and the REST API rejects these actions. Custom plugins for completion Some organizations use custom plugins instead of the standard completion pages to support 24/7 field operations. When the Business Rules setting Allow offline sync and update activities after overnight within the following number of hours is configured, plugins can also support after-hours updates for in-progress work. Plugins can determine whether updates are currently allowed using an updateAllowed flag provided to the plugin. If updateAllowed = true , the plugin can continue to submit supported activity/inventory actions and field updates within the allowed window. If updateAllowed = false , the allowed update window has ended and the plugin should block submission and guide the mobile worker to the next step. What you can\u2019t do after the overnight cutoff You can\u2019t start new activities after overnight ends. You can\u2019t manage inventory for activities that are not in Started status. How suspending activity works Suspending an activity after the Overnight work ends as follows: When you suspend a single activity action, the application: Creates a 'Suspended' activity in the route of the original activity. Moves the original activity to the non-scheduled pool, changes its status to 'Pending', and defines its position in route as 'not-ordered'. When you suspend a segment of a segmentable activity, the application: Creates a 'Suspended' segment in the route of the original segment. Increases the Time to complete value for the master segmentable activity corresponding to the time of the suspended segment. Note: You must enable the Allow access to non-scheduled pool ",
+  "chapter_title": "Update Activities and Sync Offline After Overnight End Time",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/field-service/faaca/c-update-activities-sync-offline-after-overnight-end.html",
+  "guide_title": "Using Core Application \u2014 Field Service",
+  "product": "Field Service",
+  "pillar": "CX"
+}

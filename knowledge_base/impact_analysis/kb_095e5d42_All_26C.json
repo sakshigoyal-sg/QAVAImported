@@ -1416,5 +1416,9 @@
       "citation_tier": "VERIFIED"
     }
   ],
-  "executive_summary": "Oracle Fusion Cloud 26C delivers targeted enhancements across the Financials, Procurement, and Projects pillars, with the primary documented change being an opt-in retroactive pay adjustment capability in Global Payroll (noted here for cross-pillar awareness only). The release continues Oracle's AI Expansion theme, with intelligent automation and agentic capabilities expected across Payables, Procurement, and Project Management sub-modules. Grounded documentation confirms the standard opt-in/auto-enabled delivery model is in effect, meaning functional teams must audit the Feature Opt-In console before go-live. Given the Financials and Procurement depth of this release, regression risk is concentrated in period-close processes, supplier invoice automation, procurement approval workflows, and project costing derivation."
+  "executive_summary": "Oracle Fusion Cloud 26C delivers targeted enhancements across the Financials, Procurement, and Projects pillars, with the primary documented change being an opt-in retroactive pay adjustment capability in Global Payroll (noted here for cross-pillar awareness only). The release continues Oracle's AI Expansion theme, with intelligent automation and agentic capabilities expected across Payables, Procurement, and Project Management sub-modules. Grounded documentation confirms the standard opt-in/auto-enabled delivery model is in effect, meaning functional teams must audit the Feature Opt-In console before go-live. Given the Financials and Procurement depth of this release, regression risk is concentrated in period-close processes, supplier invoice automation, procurement approval workflows, and project costing derivation.",
+  "project_id": null,
+  "scope_level": "project",
+  "knowledge_tier": "private",
+  "provenance_status": "quarantined"
 }

@@ -1,0 +1,1866 @@
+{
+ "sqlite_master": [
+  [
+   "table",
+   "schema_migrations",
+   "schema_migrations",
+   "CREATE TABLE schema_migrations (\n    step_id     TEXT PRIMARY KEY,\n    checksum    TEXT NOT NULL,\n    outcome     TEXT NOT NULL,\n    applied_at  REAL NOT NULL,\n    app_version TEXT NOT NULL DEFAULT ''\n)"
+  ],
+  [
+   "index",
+   "sqlite_autoindex_schema_migrations_1",
+   "schema_migrations",
+   null
+  ],
+  [
+   "table",
+   "project_members",
+   "project_members",
+   "CREATE TABLE project_members (\n                id          INTEGER PRIMARY KEY AUTOINCREMENT,\n                project_id  INTEGER NOT NULL REFERENCES copilot_projects(id) ON DELETE CASCADE,\n                user_id     INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,\n                role        TEXT    NOT NULL DEFAULT 'analyst',\n                invited_by  INTEGER REFERENCES users(id) ON DELETE SET NULL,\n                joined_at   REAL    NOT NULL, expires_at REAL,\n                UNIQUE(project_id, user_id)\n            )"
+  ],
+  [
+   "index",
+   "sqlite_autoindex_project_members_1",
+   "project_members",
+   null
+  ],
+  [
+   "table",
+   "sqlite_sequence",
+   "sqlite_sequence",
+   "CREATE TABLE sqlite_sequence(name,seq)"
+  ],
+  [
+   "index",
+   "idx_pm_project",
+   "project_members",
+   "CREATE INDEX idx_pm_project ON project_members(project_id)"
+  ],
+  [
+   "index",
+   "idx_pm_user",
+   "project_members",
+   "CREATE INDEX idx_pm_user    ON project_members(user_id)"
+  ],
+  [
+   "table",
+   "retention_authorizations",
+   "retention_authorizations",
+   "CREATE TABLE retention_authorizations (\n                id              INTEGER PRIMARY KEY AUTOINCREMENT,\n                table_name      TEXT    NOT NULL CHECK (table_name IN ('audit_log', 'event_leads')),\n                reason          TEXT    NOT NULL CHECK (reason IN ('retention', 'erasure_request')),\n                max_row_id      INTEGER,\n                row_id          INTEGER,\n                archive_sha256  TEXT    NOT NULL DEFAULT '',\n                authorized_by   TEXT    NOT NULL DEFAULT '',\n                created_at      REAL    NOT NULL\n            )"
+  ],
+  [
+   "trigger",
+   "trg_retention_auth_no_update",
+   "retention_authorizations",
+   "CREATE TRIGGER trg_retention_auth_no_update\n            BEFORE UPDATE ON retention_authorizations\n            BEGIN\n                SELECT RAISE(ABORT, 'retention_authorizations is append-only');\n            END"
+  ],
+  [
+   "trigger",
+   "trg_retention_auth_no_delete",
+   "retention_authorizations",
+   "CREATE TRIGGER trg_retention_auth_no_delete\n            BEFORE DELETE ON retention_authorizations\n            BEGIN\n                SELECT RAISE(ABORT, 'retention_authorizations is append-only');\n            END"
+  ],
+  [
+   "table",
+   "audit_log",
+   "audit_log",
+   "CREATE TABLE audit_log (\n                id            INTEGER PRIMARY KEY AUTOINCREMENT,\n                event         TEXT    NOT NULL,\n                user_id       INTEGER NOT NULL DEFAULT 0,\n                project_id    TEXT    NOT NULL DEFAULT '',\n                resource_id   TEXT    NOT NULL DEFAULT '',\n                metadata_json TEXT    NOT NULL DEFAULT '{}',\n                created_at    REAL    NOT NULL\n            )"
+  ],
+  [
+   "index",
+   "idx_al_user",
+   "audit_log",
+   "CREATE INDEX idx_al_user    ON audit_log(user_id, created_at DESC)"
+  ],
+  [
+   "index",
+   "idx_al_project",
+   "audit_log",
+   "CREATE INDEX idx_al_project ON audit_log(project_id, created_at DESC)"
+  ],
+  [
+   "index",
+   "idx_al_event",
+   "audit_log",
+   "CREATE INDEX idx_al_event   ON audit_log(event, created_at DESC)"
+  ],
+  [
+   "trigger",
+   "trg_audit_log_no_update",
+   "audit_log",
+   "CREATE TRIGGER trg_audit_log_no_update\n            BEFORE UPDATE ON audit_log\n            BEGIN\n                SELECT RAISE(ABORT, 'audit_log is append-only \u2014 rows are never updated');\n            END"
+  ],
+  [
+   "trigger",
+   "trg_audit_log_no_delete",
+   "audit_log",
+   "CREATE TRIGGER trg_audit_log_no_delete\n            BEFORE DELETE ON audit_log\n            WHEN NOT EXISTS (\n                SELECT 1 FROM retention_authorizations a\n                WHERE a.table_name = 'audit_log' AND a.reason = 'retention'\n                  AND a.archive_sha256 != '' AND OLD.id <= a.max_row_id\n            )\n            BEGIN\n                SELECT RAISE(ABORT, 'audit_log is append-only \u2014 rows are deleted only by an archived retention run');\n            END"
+  ],
+  [
+   "table",
+   "prompt_versions",
+   "prompt_versions",
+   "CREATE TABLE prompt_versions (\n                id          TEXT    PRIMARY KEY,\n                name        TEXT    NOT NULL,\n                version     TEXT    NOT NULL DEFAULT 'v1',\n                template    TEXT    NOT NULL,\n                is_active   INTEGER NOT NULL DEFAULT 0,\n                created_by  INTEGER NOT NULL DEFAULT 0,\n                created_at  REAL    NOT NULL,\n                eval_score  REAL,\n                notes       TEXT    NOT NULL DEFAULT ''\n            )"
+  ],
+  [
+   "index",
+   "sqlite_autoindex_prompt_versions_1",
+   "prompt_versions",
+   null
+  ],
+  [
+   "index",
+   "idx_pv_name",
+   "prompt_versions",
+   "CREATE INDEX idx_pv_name ON prompt_versions(name, is_active)"
+  ],
+  [
+   "table",
+   "telemetry_events",
+   "telemetry_events",
+   "CREATE TABLE telemetry_events (\n                id            INTEGER PRIMARY KEY AUTOINCREMENT,\n                event_type    TEXT    NOT NULL,\n                job_type      TEXT    NOT NULL DEFAULT '',\n                project_id    TEXT    NOT NULL DEFAULT '',\n                user_id       INTEGER NOT NULL DEFAULT 0,\n                module        TEXT    NOT NULL DEFAULT '',\n                provider      TEXT    NOT NULL DEFAULT '',\n                model         TEXT    NOT NULL DEFAULT '',\n                duration_ms   INTEGER NOT NULL DEFAULT 0,\n                input_tokens  INTEGER NOT NULL DEFAULT 0,\n                output_tokens INTEGER NOT NULL DEFAULT 0,\n                cost_usd      REAL    NOT NULL DEFAULT 0,\n                quality_score REAL,\n                error         TEXT,\n                created_at    REAL    NOT NULL\n            )"
+  ],
+  [
+   "index",
+   "idx_te_type",
+   "telemetry_events",
+   "CREATE INDEX idx_te_type    ON telemetry_events(event_type, created_at DESC)"
+  ],
+  [
+   "index",
+   "idx_te_project",
+   "telemetry_events",
+   "CREATE INDEX idx_te_project ON telemetry_events(project_id, created_at DESC)"
+  ],
+  [
+   "index",
+   "idx_te_user",
+   "telemetry_events",
+   "CREATE INDEX idx_te_user    ON telemetry_events(user_id, created_at DESC)"
+  ],
+  [
+   "table",
+   "kg_entities",
+   "kg_entities",
+   "CREATE TABLE kg_entities (\n                id          TEXT    PRIMARY KEY,\n                type        TEXT    NOT NULL,\n                name        TEXT    NOT NULL,\n                props_json  TEXT    NOT NULL DEFAULT '{}',\n                project_id  TEXT    NOT NULL DEFAULT '',\n                created_at  REAL    NOT NULL\n            , entity_scope TEXT NOT NULL DEFAULT 'UNCLASSIFIED')"
+  ],
+  [
+   "index",
+   "sqlite_autoindex_kg_entities_1",
+   "kg_entities",
+   null
+  ],
+  [
+   "index",
+   "idx_kg_type",
+   "kg_entities",
+   "CREATE INDEX idx_kg_type    ON kg_entities(type)"
+  ],
+  [
+   "index",
+   "idx_kg_project",
+   "kg_entities",
+   "CREATE INDEX idx_kg_project ON kg_entities(project_id)"
+  ],
+  [
+   "table",
+   "kg_edges",
+   "kg_edges",
+   "CREATE TABLE kg_edges (\n                from_id    TEXT NOT NULL,\n                to_id      TEXT NOT NULL,\n                relation   TEXT NOT NULL,\n                weight     REAL NOT NULL DEFAULT 1.0,\n                created_at REAL NOT NULL, edge_scope TEXT NOT NULL DEFAULT 'UNCLASSIFIED', edge_project_id TEXT NOT NULL DEFAULT '',\n                PRIMARY KEY (from_id, to_id, relation)\n            )"
+  ],
+  [
+   "index",
+   "sqlite_autoindex_kg_edges_1",
+   "kg_edges",
+   null
+  ],
+  [
+   "index",
+   "idx_kg_edge_from",
+   "kg_edges",
+   "CREATE INDEX idx_kg_edge_from ON kg_edges(from_id, relation)"
+  ],
+  [
+   "index",
+   "idx_kg_edge_to",
+   "kg_edges",
+   "CREATE INDEX idx_kg_edge_to   ON kg_edges(to_id, relation)"
+  ],
+  [
+   "table",
+   "users",
+   "users",
+   "CREATE TABLE users (\n                id           INTEGER PRIMARY KEY AUTOINCREMENT,\n                email        TEXT    NOT NULL UNIQUE,\n                username     TEXT    NOT NULL,\n                hashed_pw    TEXT    NOT NULL,\n                created_at   REAL    NOT NULL,\n                last_login   REAL\n            , role TEXT NOT NULL DEFAULT 'user', client_name TEXT NOT NULL DEFAULT '', allowed_features TEXT NOT NULL DEFAULT '', theme_variant TEXT NOT NULL DEFAULT '', org_id INTEGER REFERENCES organizations(id))"
+  ],
+  [
+   "index",
+   "sqlite_autoindex_users_1",
+   "users",
+   null
+  ],
+  [
+   "table",
+   "platform_api_keys",
+   "platform_api_keys",
+   "CREATE TABLE platform_api_keys (\n                id            INTEGER PRIMARY KEY AUTOINCREMENT,\n                provider      TEXT    NOT NULL UNIQUE,\n                encrypted_key TEXT    NOT NULL,\n                updated_at    REAL    NOT NULL,\n                updated_by    INTEGER REFERENCES users(id)\n            )"
+  ],
+  [
+   "index",
+   "sqlite_autoindex_platform_api_keys_1",
+   "platform_api_keys",
+   null
+  ],
+  [
+   "table",
+   "job_history",
+   "job_history",
+   "CREATE TABLE job_history (\n                id                INTEGER PRIMARY KEY AUTOINCREMENT,\n                job_id            TEXT    NOT NULL UNIQUE,\n                user_id           INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,\n                job_type          TEXT    NOT NULL,\n                status            TEXT    NOT NULL,\n                progress          INTEGER NOT NULL DEFAULT 0,\n                message           TEXT    NOT NULL DEFAULT '',\n                error             TEXT,\n                created_at        REAL    NOT NULL,\n                completed_at      REAL,\n                params_json       TEXT    NOT NULL DEFAULT '{}',\n                stats_json        TEXT    NOT NULL DEFAULT '{}',\n                output_excel_path TEXT,\n                output_json_path  TEXT,\n                output_word_path  TEXT\n            , output_pdf_path TEXT, project_id INTEGER REFERENCES copilot_projects(id))"
+  ],
+  [
+   "index",
+   "sqlite_autoindex_job_history_1",
+   "job_history",
+   null
+  ],
+  [
+   "index",
+   "idx_jh_user",
+   "job_history",
+   "CREATE INDEX idx_jh_user ON job_history(user_id, created_at DESC)"
+  ],
+  [
+   "table",
+   "copilot_projects",
+   "copilot_projects",
+   "CREATE TABLE copilot_projects (\n                id              INTEGER PRIMARY KEY AUTOINCREMENT,\n                user_id         INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,\n                name            TEXT    NOT NULL,\n                client_name     TEXT    NOT NULL DEFAULT '',\n                modules_scope   TEXT    NOT NULL DEFAULT '[]',\n                go_live_date    TEXT,\n                status          TEXT    NOT NULL DEFAULT 'active',\n                created_at      REAL    NOT NULL\n            , org_id INTEGER REFERENCES organizations(id))"
+  ],
+  [
+   "index",
+   "idx_cp_user",
+   "copilot_projects",
+   "CREATE INDEX idx_cp_user ON copilot_projects(user_id)"
+  ],
+  [
+   "table",
+   "test_execution_records",
+   "test_execution_records",
+   "CREATE TABLE test_execution_records (\n                id            INTEGER PRIMARY KEY AUTOINCREMENT,\n                project_id    INTEGER NOT NULL REFERENCES copilot_projects(id) ON DELETE CASCADE,\n                job_id        TEXT    NOT NULL,\n                tc_id         TEXT    NOT NULL,\n                tc_name       TEXT    NOT NULL DEFAULT '',\n                bp_key        TEXT    NOT NULL DEFAULT '',\n                result        TEXT    NOT NULL,\n                notes         TEXT    NOT NULL DEFAULT '',\n                failure_type  TEXT    NOT NULL DEFAULT '',\n                root_cause    TEXT    NOT NULL DEFAULT '',\n                executed_by   INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,\n                executed_at   REAL    NOT NULL,\n                created_at    REAL    NOT NULL\n            , source TEXT NOT NULL DEFAULT 'manual', run_id TEXT)"
+  ],
+  [
+   "index",
+   "idx_ter_project",
+   "test_execution_records",
+   "CREATE INDEX idx_ter_project ON test_execution_records(project_id, executed_at DESC)"
+  ],
+  [
+   "index",
+   "idx_ter_tc",
+   "test_execution_records",
+   "CREATE INDEX idx_ter_tc      ON test_execution_records(project_id, job_id, tc_id)"
+  ],
+  [
+   "index",
+   "idx_ter_bp",
+   "test_execution_records",
+   "CREATE INDEX idx_ter_bp      ON test_execution_records(project_id, bp_key)"
+  ],
+  [
+   "table",
+   "executable_test_definitions",
+   "executable_test_definitions",
+   "CREATE TABLE executable_test_definitions (\n                id                  INTEGER PRIMARY KEY AUTOINCREMENT,\n                project_id          INTEGER NOT NULL REFERENCES copilot_projects(id) ON DELETE CASCADE,\n                tc_entity_id        TEXT    NOT NULL,\n                job_id              TEXT    NOT NULL,\n                tc_id               TEXT    NOT NULL,\n                steps_json          TEXT    NOT NULL,\n                environment_binding TEXT    NOT NULL DEFAULT '',\n                version             INTEGER NOT NULL DEFAULT 1,\n                status              TEXT    NOT NULL DEFAULT 'ACTIVE',\n                approved_by         INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,\n                approved_at         REAL    NOT NULL\n            , force_fail_step INTEGER NOT NULL DEFAULT 0, force_fail_message TEXT NOT NULL DEFAULT '')"
+  ],
+  [
+   "index",
+   "idx_etd_tc",
+   "executable_test_definitions",
+   "CREATE INDEX idx_etd_tc ON executable_test_definitions(project_id, tc_entity_id, status)"
+  ],
+  [
+   "table",
+   "execution_runs",
+   "execution_runs",
+   "CREATE TABLE execution_runs (\n                id                          INTEGER PRIMARY KEY AUTOINCREMENT,\n                run_id                      TEXT    NOT NULL UNIQUE,\n                project_id                  INTEGER NOT NULL REFERENCES copilot_projects(id) ON DELETE CASCADE,\n                tc_entity_id                TEXT    NOT NULL,\n                job_id                      TEXT    NOT NULL,\n                tc_id                       TEXT    NOT NULL,\n                environment                 TEXT    NOT NULL DEFAULT '',\n                oracle_release              TEXT    NOT NULL DEFAULT '',\n                adapter                     TEXT    NOT NULL DEFAULT '',\n                started_at                  REAL    NOT NULL,\n                completed_at                REAL,\n                overall_status              TEXT    NOT NULL DEFAULT 'RUNNING',\n                triggered_by                INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,\n                data_context_json           TEXT    NOT NULL DEFAULT '{}',\n                page_url                    TEXT    NOT NULL DEFAULT '',\n                observed_message            TEXT    NOT NULL DEFAULT '',\n                failure_classification      TEXT,\n                failure_classification_source TEXT  NOT NULL DEFAULT 'SYSTEM',\n                trace_path                  TEXT    NOT NULL DEFAULT '',\n                log_path                    TEXT    NOT NULL DEFAULT ''\n            , suite_run_id TEXT, suite_id INTEGER, release_phase TEXT, release_cycle_id INTEGER)"
+  ],
+  [
+   "index",
+   "sqlite_autoindex_execution_runs_1",
+   "execution_runs",
+   null
+  ],
+  [
+   "index",
+   "idx_er_project",
+   "execution_runs",
+   "CREATE INDEX idx_er_project ON execution_runs(project_id, started_at DESC)"
+  ],
+  [
+   "index",
+   "idx_er_tc",
+   "execution_runs",
+   "CREATE INDEX idx_er_tc      ON execution_runs(project_id, tc_entity_id, started_at DESC)"
+  ],
+  [
+   "table",
+   "execution_steps",
+   "execution_steps",
+   "CREATE TABLE execution_steps (\n                id                  INTEGER PRIMARY KEY AUTOINCREMENT,\n                run_id              TEXT    NOT NULL REFERENCES execution_runs(run_id) ON DELETE CASCADE,\n                step_no             INTEGER NOT NULL,\n                action              TEXT    NOT NULL,\n                target_description  TEXT    NOT NULL DEFAULT '',\n                status              TEXT    NOT NULL DEFAULT 'PENDING',\n                started_at          REAL,\n                completed_at        REAL,\n                error_message       TEXT    NOT NULL DEFAULT '',\n                screenshot_path     TEXT    NOT NULL DEFAULT '',\n                page_url            TEXT    NOT NULL DEFAULT ''\n            )"
+  ],
+  [
+   "index",
+   "idx_es_run",
+   "execution_steps",
+   "CREATE INDEX idx_es_run ON execution_steps(run_id, step_no)"
+  ],
+  [
+   "table",
+   "automation_suites",
+   "automation_suites",
+   "CREATE TABLE automation_suites (\n                id              INTEGER PRIMARY KEY AUTOINCREMENT,\n                project_id      INTEGER NOT NULL REFERENCES copilot_projects(id) ON DELETE CASCADE,\n                name            TEXT    NOT NULL,\n                description     TEXT    NOT NULL DEFAULT '',\n                scope_label     TEXT    NOT NULL DEFAULT '',\n                last_run_id     TEXT,\n                created_at      REAL    NOT NULL\n            )"
+  ],
+  [
+   "index",
+   "idx_asu_project",
+   "automation_suites",
+   "CREATE INDEX idx_asu_project ON automation_suites(project_id)"
+  ],
+  [
+   "table",
+   "automation_suite_members",
+   "automation_suite_members",
+   "CREATE TABLE automation_suite_members (\n                suite_id            INTEGER NOT NULL REFERENCES automation_suites(id) ON DELETE CASCADE,\n                test_definition_id  INTEGER NOT NULL REFERENCES executable_test_definitions(id) ON DELETE CASCADE,\n                UNIQUE(suite_id, test_definition_id)\n            )"
+  ],
+  [
+   "index",
+   "sqlite_autoindex_automation_suite_members_1",
+   "automation_suite_members",
+   null
+  ],
+  [
+   "index",
+   "idx_asm_suite",
+   "automation_suite_members",
+   "CREATE INDEX idx_asm_suite ON automation_suite_members(suite_id)"
+  ],
+  [
+   "table",
+   "impact_regression_suite_lineage",
+   "impact_regression_suite_lineage",
+   "CREATE TABLE impact_regression_suite_lineage (\n                id                      INTEGER PRIMARY KEY AUTOINCREMENT,\n                impact_job_id           TEXT    NOT NULL,\n                project_id              INTEGER NOT NULL,\n                automation_suite_id     INTEGER NOT NULL REFERENCES automation_suites(id),\n                preview_hash            TEXT    NOT NULL,\n                selected_ids_hash       TEXT    NOT NULL,\n                approval_context_hash   TEXT    NOT NULL DEFAULT '',\n                selection_reason_json   TEXT    NOT NULL,\n                excluded_json           TEXT    NOT NULL DEFAULT '[]',\n                approved_by             INTEGER NOT NULL,\n                approved_at             REAL    NOT NULL\n            )"
+  ],
+  [
+   "index",
+   "idx_irsl_job",
+   "impact_regression_suite_lineage",
+   "CREATE UNIQUE INDEX idx_irsl_job ON impact_regression_suite_lineage(impact_job_id)"
+  ],
+  [
+   "index",
+   "idx_irsl_project",
+   "impact_regression_suite_lineage",
+   "CREATE INDEX idx_irsl_project ON impact_regression_suite_lineage(project_id)"
+  ],
+  [
+   "trigger",
+   "trg_irsl_no_update",
+   "impact_regression_suite_lineage",
+   "CREATE TRIGGER trg_irsl_no_update\n            BEFORE UPDATE ON impact_regression_suite_lineage\n            BEGIN\n                SELECT RAISE(ABORT, 'impact_regression_suite_lineage is append-only \u2014 rows are never updated');\n            END"
+  ],
+  [
+   "trigger",
+   "trg_irsl_no_delete",
+   "impact_regression_suite_lineage",
+   "CREATE TRIGGER trg_irsl_no_delete\n            BEFORE DELETE ON impact_regression_suite_lineage\n            BEGIN\n                SELECT RAISE(ABORT, 'impact_regression_suite_lineage is append-only \u2014 rows are never deleted');\n            END"
+  ],
+  [
+   "table",
+   "project_release_cycles",
+   "project_release_cycles",
+   "CREATE TABLE project_release_cycles (\n                id                  INTEGER PRIMARY KEY AUTOINCREMENT,\n                project_id          INTEGER NOT NULL,\n                release             TEXT    NOT NULL,\n                test_pod_date       TEXT    NOT NULL,\n                production_date     TEXT    NOT NULL,\n                date_source         TEXT    NOT NULL DEFAULT 'standard_cohort_a',\n                confirmed_by        INTEGER,\n                confirmed_at        REAL,\n                impact_job_id       TEXT,\n                suite_id            INTEGER REFERENCES automation_suites(id),\n                last_suite_run_id   INTEGER,\n                assessment_id       INTEGER,\n                status              TEXT    NOT NULL DEFAULT 'SETUP',\n                created_at          REAL    NOT NULL,\n                updated_at          REAL    NOT NULL\n            )"
+  ],
+  [
+   "index",
+   "idx_prc_project_release",
+   "project_release_cycles",
+   "CREATE UNIQUE INDEX idx_prc_project_release\n                ON project_release_cycles(project_id, release)"
+  ],
+  [
+   "table",
+   "release_opt_in_decisions",
+   "release_opt_in_decisions",
+   "CREATE TABLE release_opt_in_decisions (\n                id                  INTEGER PRIMARY KEY AUTOINCREMENT,\n                release_cycle_id    INTEGER NOT NULL REFERENCES project_release_cycles(id) ON DELETE CASCADE,\n                project_id          INTEGER NOT NULL,\n                feature_id          TEXT    NOT NULL,\n                decision            TEXT    NOT NULL,\n                rationale           TEXT    NOT NULL DEFAULT '',\n                decided_by          INTEGER NOT NULL,\n                decided_at          REAL    NOT NULL\n            )"
+  ],
+  [
+   "index",
+   "idx_roid_cycle",
+   "release_opt_in_decisions",
+   "CREATE INDEX idx_roid_cycle ON release_opt_in_decisions(release_cycle_id)"
+  ],
+  [
+   "index",
+   "idx_roid_project",
+   "release_opt_in_decisions",
+   "CREATE INDEX idx_roid_project ON release_opt_in_decisions(project_id)"
+  ],
+  [
+   "trigger",
+   "trg_roid_no_update",
+   "release_opt_in_decisions",
+   "CREATE TRIGGER trg_roid_no_update\n            BEFORE UPDATE ON release_opt_in_decisions\n            BEGIN\n                SELECT RAISE(ABORT, 'release_opt_in_decisions is append-only \u2014 rows are never updated');\n            END"
+  ],
+  [
+   "trigger",
+   "trg_roid_no_delete",
+   "release_opt_in_decisions",
+   "CREATE TRIGGER trg_roid_no_delete\n            BEFORE DELETE ON release_opt_in_decisions\n            BEGIN\n                SELECT RAISE(ABORT, 'release_opt_in_decisions is append-only \u2014 rows are never deleted');\n            END"
+  ],
+  [
+   "table",
+   "event_leads",
+   "event_leads",
+   "CREATE TABLE event_leads (\n                id                  INTEGER PRIMARY KEY AUTOINCREMENT,\n                full_name           TEXT    NOT NULL,\n                company             TEXT    NOT NULL,\n                work_email          TEXT    NOT NULL,\n                industries          TEXT    NOT NULL DEFAULT '[]',\n                pillars             TEXT    NOT NULL DEFAULT '[]',\n                modules             TEXT    NOT NULL DEFAULT '[]',\n                consent             INTEGER NOT NULL,\n                shown_change_ids    TEXT    NOT NULL DEFAULT '[]',\n                campaign_source     TEXT    NOT NULL DEFAULT 'oracle-ai-world-2026',\n                ip_hash             TEXT    NOT NULL DEFAULT '',\n                created_at          REAL    NOT NULL\n            )"
+  ],
+  [
+   "index",
+   "idx_event_leads_email",
+   "event_leads",
+   "CREATE INDEX idx_event_leads_email ON event_leads(work_email)"
+  ],
+  [
+   "index",
+   "idx_event_leads_created",
+   "event_leads",
+   "CREATE INDEX idx_event_leads_created ON event_leads(created_at)"
+  ],
+  [
+   "trigger",
+   "trg_event_leads_no_update",
+   "event_leads",
+   "CREATE TRIGGER trg_event_leads_no_update\n            BEFORE UPDATE ON event_leads\n            BEGIN\n                SELECT RAISE(ABORT, 'event_leads is append-only \u2014 rows are never updated');\n            END"
+  ],
+  [
+   "trigger",
+   "trg_event_leads_no_delete",
+   "event_leads",
+   "CREATE TRIGGER trg_event_leads_no_delete\n            BEFORE DELETE ON event_leads\n            WHEN NOT EXISTS (\n                SELECT 1 FROM retention_authorizations a\n                WHERE a.table_name = 'event_leads'\n                  AND ((a.reason = 'retention' AND OLD.id <= a.max_row_id)\n                    OR (a.reason = 'erasure_request' AND a.row_id = OLD.id))\n            )\n            BEGIN\n                SELECT RAISE(ABORT, 'event_leads is append-only \u2014 rows are deleted only by retention or an erasure request');\n            END"
+  ],
+  [
+   "table",
+   "marketing_leads",
+   "marketing_leads",
+   "CREATE TABLE marketing_leads (\n                id              INTEGER PRIMARY KEY AUTOINCREMENT,\n                work_email      TEXT    NOT NULL,\n                source_page     TEXT    NOT NULL DEFAULT 'homepage-hero',\n                ip_hash         TEXT    NOT NULL DEFAULT '',\n                notified        INTEGER NOT NULL DEFAULT 0,\n                created_at      REAL    NOT NULL\n            )"
+  ],
+  [
+   "index",
+   "idx_marketing_leads_email",
+   "marketing_leads",
+   "CREATE INDEX idx_marketing_leads_email ON marketing_leads(work_email)"
+  ],
+  [
+   "index",
+   "idx_marketing_leads_created",
+   "marketing_leads",
+   "CREATE INDEX idx_marketing_leads_created ON marketing_leads(created_at)"
+  ],
+  [
+   "table",
+   "environment_profiles",
+   "environment_profiles",
+   "CREATE TABLE environment_profiles (\n                id                       INTEGER PRIMARY KEY AUTOINCREMENT,\n                project_id               INTEGER NOT NULL REFERENCES copilot_projects(id) ON DELETE CASCADE,\n                organization_id          INTEGER,\n                name                     TEXT    NOT NULL,\n                environment_type         TEXT    NOT NULL DEFAULT 'test',\n                oracle_base_url          TEXT    NOT NULL DEFAULT '',\n                oracle_release           TEXT    NOT NULL DEFAULT '',\n                credential_ref           TEXT    NOT NULL DEFAULT '',\n                capability_level         TEXT    NOT NULL DEFAULT 'L0',\n                allowed_adapter          TEXT    NOT NULL DEFAULT '',\n                allowed_action_classes_json TEXT NOT NULL DEFAULT '[]',\n                approval_owner_id        INTEGER,\n                approval_expires_at      REAL,\n                connection_test_status   TEXT    NOT NULL DEFAULT 'untested',\n                connection_test_at       REAL,\n                is_active                INTEGER NOT NULL DEFAULT 1,\n                created_by               INTEGER NOT NULL,\n                created_at               REAL    NOT NULL,\n                updated_by               INTEGER,\n                updated_at               REAL    NOT NULL\n            )"
+  ],
+  [
+   "index",
+   "idx_ep_project",
+   "environment_profiles",
+   "CREATE INDEX idx_ep_project ON environment_profiles(project_id, is_active)"
+  ],
+  [
+   "table",
+   "automation_flows",
+   "automation_flows",
+   "CREATE TABLE automation_flows (\n                id                INTEGER PRIMARY KEY AUTOINCREMENT,\n                project_id        INTEGER NOT NULL REFERENCES copilot_projects(id) ON DELETE CASCADE,\n                name              TEXT    NOT NULL,\n                module             TEXT    NOT NULL DEFAULT '',\n                created_by        INTEGER NOT NULL,\n                created_at        REAL    NOT NULL\n            )"
+  ],
+  [
+   "index",
+   "idx_af_project",
+   "automation_flows",
+   "CREATE INDEX idx_af_project ON automation_flows(project_id)"
+  ],
+  [
+   "table",
+   "automation_flow_versions",
+   "automation_flow_versions",
+   "CREATE TABLE automation_flow_versions (\n                id                       INTEGER PRIMARY KEY AUTOINCREMENT,\n                flow_id                  INTEGER NOT NULL REFERENCES automation_flows(id) ON DELETE CASCADE,\n                project_id               INTEGER NOT NULL REFERENCES copilot_projects(id) ON DELETE CASCADE,\n                version_number           INTEGER NOT NULL,\n                status                   TEXT    NOT NULL DEFAULT 'DRAFT',\n                previous_version_id      INTEGER REFERENCES automation_flow_versions(id),\n                steps_json               TEXT    NOT NULL DEFAULT '[]',\n                object_refs_json         TEXT    NOT NULL DEFAULT '[]',\n                locator_candidates_json  TEXT    NOT NULL DEFAULT '[]',\n                test_data_refs_json      TEXT    NOT NULL DEFAULT '[]',\n                environment_binding_json TEXT    NOT NULL DEFAULT '{}',\n                preconditions_json       TEXT    NOT NULL DEFAULT '[]',\n                assertions_json          TEXT    NOT NULL DEFAULT '[]',\n                recovery_policy_json     TEXT    NOT NULL DEFAULT '{}',\n                source                   TEXT    NOT NULL DEFAULT 'manual',\n                created_by               INTEGER NOT NULL,\n                created_at               REAL    NOT NULL,\n                submitted_at             REAL,\n                approved_by              INTEGER,\n                approved_at              REAL,\n                activated_at             REAL,\n                retired_at               REAL,\n                UNIQUE(flow_id, version_number)\n            )"
+  ],
+  [
+   "index",
+   "sqlite_autoindex_automation_flow_versions_1",
+   "automation_flow_versions",
+   null
+  ],
+  [
+   "index",
+   "idx_afv_flow",
+   "automation_flow_versions",
+   "CREATE INDEX idx_afv_flow ON automation_flow_versions(flow_id, version_number DESC)"
+  ],
+  [
+   "index",
+   "idx_afv_project",
+   "automation_flow_versions",
+   "CREATE INDEX idx_afv_project ON automation_flow_versions(project_id)"
+  ],
+  [
+   "index",
+   "idx_afv_active",
+   "automation_flow_versions",
+   "CREATE INDEX idx_afv_active ON automation_flow_versions(flow_id, status)"
+  ],
+  [
+   "table",
+   "automation_flow_version_lineage",
+   "automation_flow_version_lineage",
+   "CREATE TABLE automation_flow_version_lineage (\n                id                                INTEGER PRIMARY KEY AUTOINCREMENT,\n                version_id                        INTEGER NOT NULL UNIQUE REFERENCES automation_flow_versions(id) ON DELETE CASCADE,\n                project_id                        INTEGER NOT NULL REFERENCES copilot_projects(id) ON DELETE CASCADE,\n                flow_id                           INTEGER NOT NULL REFERENCES automation_flows(id) ON DELETE CASCADE,\n                source_kind                       TEXT    NOT NULL DEFAULT 'OTM_SCENARIO_LIBRARY',\n                collection_id                     INTEGER NOT NULL,\n                collection_key                    TEXT    NOT NULL,\n                content_hash                      TEXT    NOT NULL,\n                canonical_id                      TEXT    NOT NULL,\n                scenario_title                    TEXT    NOT NULL,\n                source_snapshot_hash              TEXT    NOT NULL DEFAULT '',\n                oracle_source_refs_json           TEXT    NOT NULL DEFAULT '[]',\n                source_maturity                   TEXT    NOT NULL DEFAULT '',\n                ai_functional_review_status       TEXT    NOT NULL DEFAULT '',\n                automation_design_classification  TEXT    NOT NULL DEFAULT '',\n                generation_outcome                TEXT    NOT NULL DEFAULT '',\n                warnings_json                     TEXT    NOT NULL DEFAULT '[]',\n                coverage_json                     TEXT    NOT NULL DEFAULT '{}',\n                created_by                        INTEGER NOT NULL,\n                created_at                        REAL    NOT NULL\n            )"
+  ],
+  [
+   "index",
+   "sqlite_autoindex_automation_flow_version_lineage_1",
+   "automation_flow_version_lineage",
+   null
+  ],
+  [
+   "index",
+   "idx_afvl_project",
+   "automation_flow_version_lineage",
+   "CREATE INDEX idx_afvl_project ON automation_flow_version_lineage(project_id)"
+  ],
+  [
+   "index",
+   "idx_afvl_collection",
+   "automation_flow_version_lineage",
+   "CREATE INDEX idx_afvl_collection ON automation_flow_version_lineage(collection_id, canonical_id)"
+  ],
+  [
+   "table",
+   "automation_objects",
+   "automation_objects",
+   "CREATE TABLE automation_objects (\n                id                          INTEGER PRIMARY KEY AUTOINCREMENT,\n                project_id                  INTEGER NOT NULL REFERENCES copilot_projects(id) ON DELETE CASCADE,\n                semantic_name               TEXT    NOT NULL,\n                oracle_module               TEXT    NOT NULL DEFAULT '',\n                oracle_page                 TEXT    NOT NULL DEFAULT '',\n                redwood_applicable          INTEGER NOT NULL DEFAULT 1,\n                classic_applicable          INTEGER NOT NULL DEFAULT 0,\n                source                      TEXT    NOT NULL DEFAULT 'manual',\n                verification_state          TEXT    NOT NULL DEFAULT 'unverified',\n                last_verified_release       TEXT    NOT NULL DEFAULT '',\n                last_successful_execution_at REAL,\n                is_active                   INTEGER NOT NULL DEFAULT 1,\n                created_by                  INTEGER NOT NULL,\n                created_at                  REAL    NOT NULL\n            )"
+  ],
+  [
+   "index",
+   "idx_ao_project",
+   "automation_objects",
+   "CREATE INDEX idx_ao_project ON automation_objects(project_id, is_active)"
+  ],
+  [
+   "table",
+   "automation_object_locator_versions",
+   "automation_object_locator_versions",
+   "CREATE TABLE automation_object_locator_versions (\n                id                       INTEGER PRIMARY KEY AUTOINCREMENT,\n                object_id                INTEGER NOT NULL REFERENCES automation_objects(id) ON DELETE CASCADE,\n                project_id               INTEGER NOT NULL REFERENCES copilot_projects(id) ON DELETE CASCADE,\n                version_number           INTEGER NOT NULL,\n                locator_candidates_json  TEXT    NOT NULL DEFAULT '[]',\n                fingerprint_metadata_json TEXT   NOT NULL DEFAULT '{}',\n                created_by               INTEGER NOT NULL,\n                created_at               REAL    NOT NULL,\n                UNIQUE(object_id, version_number)\n            )"
+  ],
+  [
+   "index",
+   "sqlite_autoindex_automation_object_locator_versions_1",
+   "automation_object_locator_versions",
+   null
+  ],
+  [
+   "index",
+   "idx_aolv_object",
+   "automation_object_locator_versions",
+   "CREATE INDEX idx_aolv_object ON automation_object_locator_versions(object_id, version_number DESC)"
+  ],
+  [
+   "trigger",
+   "trg_aolv_no_update",
+   "automation_object_locator_versions",
+   "CREATE TRIGGER trg_aolv_no_update\n            BEFORE UPDATE ON automation_object_locator_versions\n            BEGIN\n                SELECT RAISE(ABORT, 'automation_object_locator_versions is append-only \u2014 locator changes create a new version, never an update');\n            END"
+  ],
+  [
+   "trigger",
+   "trg_aolv_no_delete",
+   "automation_object_locator_versions",
+   "CREATE TRIGGER trg_aolv_no_delete\n            BEFORE DELETE ON automation_object_locator_versions\n            BEGIN\n                SELECT RAISE(ABORT, 'automation_object_locator_versions is append-only \u2014 rows are never deleted');\n            END"
+  ],
+  [
+   "table",
+   "otm_scenario_library_collections",
+   "otm_scenario_library_collections",
+   "CREATE TABLE otm_scenario_library_collections (\n                id              INTEGER PRIMARY KEY AUTOINCREMENT,\n                collection_key  TEXT    NOT NULL,\n                content_hash    TEXT    NOT NULL,\n                status          TEXT    NOT NULL DEFAULT 'REGISTERED',\n                registered_by   INTEGER NOT NULL,\n                registered_at   REAL    NOT NULL,\n                rolled_back_by  INTEGER,\n                rolled_back_at  REAL\n            )"
+  ],
+  [
+   "index",
+   "idx_oslc_key",
+   "otm_scenario_library_collections",
+   "CREATE INDEX idx_oslc_key ON otm_scenario_library_collections(collection_key)"
+  ],
+  [
+   "table",
+   "otm_scenario_library_scenarios",
+   "otm_scenario_library_scenarios",
+   "CREATE TABLE otm_scenario_library_scenarios (\n                id                             INTEGER PRIMARY KEY AUTOINCREMENT,\n                collection_id                  INTEGER NOT NULL REFERENCES otm_scenario_library_collections(id) ON DELETE CASCADE,\n                canonical_id                   TEXT    NOT NULL,\n                title                          TEXT    NOT NULL DEFAULT '',\n                journey_name                   TEXT    NOT NULL DEFAULT '',\n                source_maturity                TEXT    NOT NULL,\n                ai_functional_review_status    TEXT    NOT NULL,\n                business_outcome               TEXT    NOT NULL DEFAULT 'NOT_DOCUMENTED',\n                otm_status_group               TEXT    NOT NULL DEFAULT 'NOT_DOCUMENTED',\n                otm_status_code                TEXT    NOT NULL DEFAULT 'NOT_DOCUMENTED',\n                integration_response           TEXT    NOT NULL DEFAULT 'NOT_DOCUMENTED',\n                trigger_text                   TEXT    NOT NULL DEFAULT '',\n                evidence_required               TEXT    NOT NULL DEFAULT '',\n                configuration_dependencies_json TEXT   NOT NULL DEFAULT '[]',\n                version_dependency              TEXT,\n                automation_design_classification TEXT  NOT NULL,\n                blocking_reason                 TEXT,\n                oracle_source_refs_json         TEXT    NOT NULL DEFAULT '[]',\n                oracle_source_url               TEXT,\n                oracle_source_title             TEXT,\n                source_release                  TEXT,\n                source_validation_status        TEXT    NOT NULL DEFAULT 'NOT_DOCUMENTED',\n                source_snapshot_hash            TEXT,\n                UNIQUE(collection_id, canonical_id)\n            )"
+  ],
+  [
+   "index",
+   "sqlite_autoindex_otm_scenario_library_scenarios_1",
+   "otm_scenario_library_scenarios",
+   null
+  ],
+  [
+   "index",
+   "idx_osls_collection",
+   "otm_scenario_library_scenarios",
+   "CREATE INDEX idx_osls_collection ON otm_scenario_library_scenarios(collection_id)"
+  ],
+  [
+   "index",
+   "idx_osls_classification",
+   "otm_scenario_library_scenarios",
+   "CREATE INDEX idx_osls_classification ON otm_scenario_library_scenarios(collection_id, automation_design_classification)"
+  ],
+  [
+   "table",
+   "otm_scenario_library_journey_steps",
+   "otm_scenario_library_journey_steps",
+   "CREATE TABLE otm_scenario_library_journey_steps (\n                id             INTEGER PRIMARY KEY AUTOINCREMENT,\n                collection_id  INTEGER NOT NULL REFERENCES otm_scenario_library_collections(id) ON DELETE CASCADE,\n                step_order     INTEGER NOT NULL,\n                step_label     TEXT    NOT NULL,\n                scenario_ref   TEXT,\n                step_type      TEXT    NOT NULL DEFAULT 'SCENARIO',\n                UNIQUE(collection_id, step_order)\n            )"
+  ],
+  [
+   "index",
+   "sqlite_autoindex_otm_scenario_library_journey_steps_1",
+   "otm_scenario_library_journey_steps",
+   null
+  ],
+  [
+   "index",
+   "idx_osljs_collection",
+   "otm_scenario_library_journey_steps",
+   "CREATE INDEX idx_osljs_collection ON otm_scenario_library_journey_steps(collection_id, step_order)"
+  ],
+  [
+   "table",
+   "otm_scenario_library_project_overlays",
+   "otm_scenario_library_project_overlays",
+   "CREATE TABLE otm_scenario_library_project_overlays (\n                id             INTEGER PRIMARY KEY AUTOINCREMENT,\n                project_id     INTEGER NOT NULL,\n                org_id         INTEGER,\n                collection_id  INTEGER NOT NULL REFERENCES otm_scenario_library_collections(id) ON DELETE CASCADE,\n                overlay_json   TEXT    NOT NULL DEFAULT '{}',\n                updated_by     INTEGER NOT NULL,\n                updated_at     REAL    NOT NULL,\n                UNIQUE(project_id, collection_id)\n            )"
+  ],
+  [
+   "index",
+   "sqlite_autoindex_otm_scenario_library_project_overlays_1",
+   "otm_scenario_library_project_overlays",
+   null
+  ],
+  [
+   "index",
+   "idx_oslpo_project",
+   "otm_scenario_library_project_overlays",
+   "CREATE INDEX idx_oslpo_project ON otm_scenario_library_project_overlays(project_id, collection_id)"
+  ],
+  [
+   "table",
+   "otm_scenario_library_project_journey_drafts",
+   "otm_scenario_library_project_journey_drafts",
+   "CREATE TABLE otm_scenario_library_project_journey_drafts (\n                id             INTEGER PRIMARY KEY AUTOINCREMENT,\n                project_id     INTEGER NOT NULL,\n                org_id         INTEGER,\n                collection_id  INTEGER NOT NULL REFERENCES otm_scenario_library_collections(id) ON DELETE CASCADE,\n                steps_json     TEXT    NOT NULL DEFAULT '[]',\n                is_customized  INTEGER NOT NULL DEFAULT 0,\n                revision       INTEGER NOT NULL DEFAULT 1,\n                created_by     INTEGER NOT NULL,\n                created_at     REAL    NOT NULL,\n                updated_by     INTEGER NOT NULL,\n                updated_at     REAL    NOT NULL,\n                UNIQUE(project_id, collection_id)\n            )"
+  ],
+  [
+   "index",
+   "sqlite_autoindex_otm_scenario_library_project_journey_drafts_1",
+   "otm_scenario_library_project_journey_drafts",
+   null
+  ],
+  [
+   "index",
+   "idx_osljd_project",
+   "otm_scenario_library_project_journey_drafts",
+   "CREATE INDEX idx_osljd_project ON otm_scenario_library_project_journey_drafts(project_id, collection_id)"
+  ],
+  [
+   "table",
+   "otm_scenario_library_graph_projections",
+   "otm_scenario_library_graph_projections",
+   "CREATE TABLE otm_scenario_library_graph_projections (\n                id             INTEGER PRIMARY KEY AUTOINCREMENT,\n                collection_id  INTEGER NOT NULL REFERENCES otm_scenario_library_collections(id) ON DELETE CASCADE,\n                entity_id      TEXT    NOT NULL,\n                entity_type    TEXT    NOT NULL,\n                created_at     REAL    NOT NULL,\n                UNIQUE(collection_id, entity_id)\n            )"
+  ],
+  [
+   "index",
+   "sqlite_autoindex_otm_scenario_library_graph_projections_1",
+   "otm_scenario_library_graph_projections",
+   null
+  ],
+  [
+   "index",
+   "idx_oslgp_collection",
+   "otm_scenario_library_graph_projections",
+   "CREATE INDEX idx_oslgp_collection ON otm_scenario_library_graph_projections(collection_id)"
+  ],
+  [
+   "table",
+   "copilot_chat_sessions",
+   "copilot_chat_sessions",
+   "CREATE TABLE copilot_chat_sessions (\n                id          INTEGER PRIMARY KEY AUTOINCREMENT,\n                user_id     INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,\n                project_id  INTEGER REFERENCES copilot_projects(id) ON DELETE SET NULL,\n                title       TEXT    NOT NULL DEFAULT 'New Conversation',\n                created_at  REAL    NOT NULL,\n                updated_at  REAL    NOT NULL\n            , session_type TEXT NOT NULL DEFAULT 'qa')"
+  ],
+  [
+   "index",
+   "idx_cs_user",
+   "copilot_chat_sessions",
+   "CREATE INDEX idx_cs_user ON copilot_chat_sessions(user_id, updated_at DESC)"
+  ],
+  [
+   "table",
+   "copilot_chat_messages",
+   "copilot_chat_messages",
+   "CREATE TABLE copilot_chat_messages (\n                id               INTEGER PRIMARY KEY AUTOINCREMENT,\n                session_id       INTEGER NOT NULL REFERENCES copilot_chat_sessions(id) ON DELETE CASCADE,\n                role             TEXT    NOT NULL,\n                content          TEXT    NOT NULL,\n                sources_json     TEXT    NOT NULL DEFAULT '[]',\n                nav_steps_json   TEXT    NOT NULL DEFAULT 'null',\n                feedback         TEXT,\n                user_role        TEXT    NOT NULL DEFAULT 'user',\n                created_at       REAL    NOT NULL\n            , payload_json TEXT NOT NULL DEFAULT 'null')"
+  ],
+  [
+   "index",
+   "idx_cm_session",
+   "copilot_chat_messages",
+   "CREATE INDEX idx_cm_session ON copilot_chat_messages(session_id, created_at ASC)"
+  ],
+  [
+   "table",
+   "copilot_knowledge_sources",
+   "copilot_knowledge_sources",
+   "CREATE TABLE copilot_knowledge_sources (\n                id              INTEGER PRIMARY KEY AUTOINCREMENT,\n                source_type     TEXT    NOT NULL,\n                url             TEXT    NOT NULL UNIQUE,\n                url_hash        TEXT    NOT NULL UNIQUE,\n                title           TEXT    NOT NULL DEFAULT '',\n                channel         TEXT    NOT NULL DEFAULT '',\n                module_tag      TEXT    NOT NULL DEFAULT '',\n                ui_type         TEXT    NOT NULL DEFAULT 'classic',\n                content_type    TEXT    NOT NULL DEFAULT 'general',\n                oracle_release  TEXT    NOT NULL DEFAULT '',\n                chunk_count     INTEGER NOT NULL DEFAULT 0,\n                status          TEXT    NOT NULL DEFAULT 'pending',\n                error_msg       TEXT,\n                ingested_at     REAL,\n                created_at      REAL    NOT NULL\n            )"
+  ],
+  [
+   "index",
+   "sqlite_autoindex_copilot_knowledge_sources_1",
+   "copilot_knowledge_sources",
+   null
+  ],
+  [
+   "index",
+   "sqlite_autoindex_copilot_knowledge_sources_2",
+   "copilot_knowledge_sources",
+   null
+  ],
+  [
+   "index",
+   "idx_ks_module",
+   "copilot_knowledge_sources",
+   "CREATE INDEX idx_ks_module ON copilot_knowledge_sources(module_tag)"
+  ],
+  [
+   "index",
+   "idx_ks_status",
+   "copilot_knowledge_sources",
+   "CREATE INDEX idx_ks_status ON copilot_knowledge_sources(status)"
+  ],
+  [
+   "table",
+   "copilot_ingestion_logs",
+   "copilot_ingestion_logs",
+   "CREATE TABLE copilot_ingestion_logs (\n                id                  INTEGER PRIMARY KEY AUTOINCREMENT,\n                run_type            TEXT    NOT NULL,\n                sources_found       INTEGER NOT NULL DEFAULT 0,\n                sources_ingested    INTEGER NOT NULL DEFAULT 0,\n                chunks_created      INTEGER NOT NULL DEFAULT 0,\n                redwood_items       INTEGER NOT NULL DEFAULT 0,\n                errors              INTEGER NOT NULL DEFAULT 0,\n                duration_seconds    REAL    NOT NULL DEFAULT 0,\n                summary_json        TEXT    NOT NULL DEFAULT '{}',\n                started_at          REAL    NOT NULL,\n                completed_at        REAL\n            )"
+  ],
+  [
+   "table",
+   "copilot_client_documents",
+   "copilot_client_documents",
+   "CREATE TABLE copilot_client_documents (\n                id          INTEGER PRIMARY KEY AUTOINCREMENT,\n                project_id  INTEGER NOT NULL REFERENCES copilot_projects(id) ON DELETE CASCADE,\n                user_id     INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,\n                name        TEXT    NOT NULL,\n                doc_type    TEXT    NOT NULL DEFAULT 'general',\n                file_path   TEXT    NOT NULL,\n                chunk_count INTEGER NOT NULL DEFAULT 0,\n                uploaded_at REAL    NOT NULL\n            )"
+  ],
+  [
+   "index",
+   "idx_cd_project",
+   "copilot_client_documents",
+   "CREATE INDEX idx_cd_project ON copilot_client_documents(project_id)"
+  ],
+  [
+   "table",
+   "webhook_sources",
+   "webhook_sources",
+   "CREATE TABLE webhook_sources (\n                id                          INTEGER PRIMARY KEY AUTOINCREMENT,\n                source_id                   TEXT    NOT NULL UNIQUE,\n                project_id                  INTEGER NOT NULL REFERENCES copilot_projects(id) ON DELETE CASCADE,\n                provider                    TEXT    NOT NULL,\n                secret_encrypted            TEXT    NOT NULL,\n                previous_secret_encrypted   TEXT,\n                previous_secret_expires_at  REAL,\n                status                      TEXT    NOT NULL DEFAULT 'active',\n                created_by                  INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,\n                created_at                  REAL    NOT NULL,\n                last_used_at                REAL\n            )"
+  ],
+  [
+   "index",
+   "sqlite_autoindex_webhook_sources_1",
+   "webhook_sources",
+   null
+  ],
+  [
+   "index",
+   "idx_ws_project",
+   "webhook_sources",
+   "CREATE INDEX idx_ws_project ON webhook_sources(project_id)"
+  ],
+  [
+   "table",
+   "execution_webhook_events",
+   "execution_webhook_events",
+   "CREATE TABLE execution_webhook_events (\n                id              INTEGER PRIMARY KEY AUTOINCREMENT,\n                source_id       TEXT    NOT NULL DEFAULT '',\n                delivery_id     TEXT    NOT NULL DEFAULT '',\n                provider        TEXT    NOT NULL DEFAULT '',\n                project_id      INTEGER,\n                tc_id           TEXT    NOT NULL DEFAULT '',\n                run_id          TEXT    NOT NULL DEFAULT '',\n                result          TEXT    NOT NULL DEFAULT '',\n                state           TEXT    NOT NULL DEFAULT 'RECEIVED',\n                reject_reason   TEXT    NOT NULL DEFAULT '',\n                error_message   TEXT    NOT NULL DEFAULT '',\n                retry_count     INTEGER NOT NULL DEFAULT 0,\n                received_at     REAL    NOT NULL,\n                processed_at    REAL,\n                kg_applied      INTEGER NOT NULL DEFAULT 0,\n                kb_applied      INTEGER NOT NULL DEFAULT 0\n            )"
+  ],
+  [
+   "index",
+   "idx_ewe_source_delivery",
+   "execution_webhook_events",
+   "CREATE UNIQUE INDEX idx_ewe_source_delivery\n                ON execution_webhook_events(source_id, delivery_id) WHERE delivery_id != ''"
+  ],
+  [
+   "index",
+   "idx_ewe_received",
+   "execution_webhook_events",
+   "CREATE INDEX idx_ewe_received ON execution_webhook_events(received_at DESC)"
+  ],
+  [
+   "index",
+   "idx_ewe_project",
+   "execution_webhook_events",
+   "CREATE INDEX idx_ewe_project  ON execution_webhook_events(project_id, received_at DESC)"
+  ],
+  [
+   "table",
+   "release_features",
+   "release_features",
+   "CREATE TABLE release_features (\n                id                              INTEGER PRIMARY KEY AUTOINCREMENT,\n                release                         TEXT    NOT NULL,\n                change_id                       TEXT    NOT NULL,\n                oracle_feature_id               TEXT    NOT NULL DEFAULT '',\n                feature_name                    TEXT    NOT NULL DEFAULT '',\n                pillar                          TEXT    NOT NULL DEFAULT '',\n                module                          TEXT    NOT NULL DEFAULT '',\n                product_area                    TEXT    NOT NULL DEFAULT '',\n                oracle_impact_classification    TEXT    NOT NULL DEFAULT '',\n                oracle_enablement_classification TEXT   NOT NULL DEFAULT '',\n                our_customer_impact             TEXT    NOT NULL DEFAULT '',\n                testing_priority                TEXT    NOT NULL DEFAULT '',\n                testing_coverage                TEXT    NOT NULL DEFAULT '',\n                security_kind                   TEXT    NOT NULL DEFAULT '',\n                integration_change               TEXT   NOT NULL DEFAULT '',\n                redwood_ui_change_kind          TEXT    NOT NULL DEFAULT '',\n                ai_related                      INTEGER NOT NULL DEFAULT 0,\n                agentic_ai                      INTEGER NOT NULL DEFAULT 0,\n                generative_ai                   INTEGER NOT NULL DEFAULT 0,\n                confidence                      TEXT    NOT NULL DEFAULT '',\n                source_files                    TEXT    NOT NULL DEFAULT '',\n                oracle_reference                TEXT    NOT NULL DEFAULT '',\n                full_row_json                   TEXT    NOT NULL DEFAULT '{}',\n                ingested_at                     REAL    NOT NULL,\n                ingestion_source                TEXT    NOT NULL DEFAULT ''\n            )"
+  ],
+  [
+   "index",
+   "idx_rf_release_change",
+   "release_features",
+   "CREATE UNIQUE INDEX idx_rf_release_change\n                ON release_features(release, change_id)"
+  ],
+  [
+   "index",
+   "idx_rf_module",
+   "release_features",
+   "CREATE INDEX idx_rf_module  ON release_features(module)"
+  ],
+  [
+   "index",
+   "idx_rf_feature",
+   "release_features",
+   "CREATE INDEX idx_rf_feature  ON release_features(oracle_feature_id)"
+  ],
+  [
+   "table",
+   "durable_oracle_patterns",
+   "durable_oracle_patterns",
+   "CREATE TABLE durable_oracle_patterns (\n                id              INTEGER PRIMARY KEY AUTOINCREMENT,\n                category        TEXT    NOT NULL,\n                name            TEXT    NOT NULL,\n                description     TEXT    NOT NULL DEFAULT '',\n                evidence_example TEXT   NOT NULL DEFAULT '',\n                durable         INTEGER NOT NULL DEFAULT 1,\n                derived_from    TEXT    NOT NULL DEFAULT '',\n                ingested_at     REAL    NOT NULL\n            )"
+  ],
+  [
+   "index",
+   "idx_dop_category_name",
+   "durable_oracle_patterns",
+   "CREATE UNIQUE INDEX idx_dop_category_name\n                ON durable_oracle_patterns(category, name)"
+  ],
+  [
+   "table",
+   "oracle_navigation_paths",
+   "oracle_navigation_paths",
+   "CREATE TABLE oracle_navigation_paths (\n                id                  INTEGER PRIMARY KEY AUTOINCREMENT,\n                module              TEXT    NOT NULL DEFAULT '',\n                work_area           TEXT    NOT NULL DEFAULT '',\n                task                TEXT    NOT NULL DEFAULT '',\n                page                TEXT    NOT NULL DEFAULT '',\n                action              TEXT    NOT NULL DEFAULT '',\n                redwood_equivalent  TEXT    NOT NULL DEFAULT '',\n                source_url          TEXT    NOT NULL DEFAULT '',\n                confidence          TEXT    NOT NULL DEFAULT 'LOW',\n                release_introduced  TEXT    NOT NULL DEFAULT '',\n                observation_count   INTEGER NOT NULL DEFAULT 1,\n                first_observed_at   REAL    NOT NULL,\n                last_observed_at    REAL    NOT NULL\n            )"
+  ],
+  [
+   "index",
+   "idx_onp_path",
+   "oracle_navigation_paths",
+   "CREATE UNIQUE INDEX idx_onp_path\n                ON oracle_navigation_paths(work_area, task, page, action)"
+  ],
+  [
+   "table",
+   "release_image_evidence",
+   "release_image_evidence",
+   "CREATE TABLE release_image_evidence (\n                id                  INTEGER PRIMARY KEY AUTOINCREMENT,\n                release             TEXT    NOT NULL,\n                change_id           TEXT    NOT NULL,\n                image_path          TEXT    NOT NULL DEFAULT '',\n                inspected           INTEGER NOT NULL DEFAULT 0,\n                legible             TEXT    NOT NULL DEFAULT '',\n                adds_detail         TEXT    NOT NULL DEFAULT '',\n                contradiction_found INTEGER NOT NULL DEFAULT 0,\n                finding_text        TEXT    NOT NULL DEFAULT '',\n                ingested_at         REAL    NOT NULL\n            )"
+  ],
+  [
+   "index",
+   "idx_rie_change",
+   "release_image_evidence",
+   "CREATE INDEX idx_rie_change ON release_image_evidence(release, change_id)"
+  ],
+  [
+   "index",
+   "idx_jh_created",
+   "job_history",
+   "CREATE INDEX idx_jh_created ON job_history(created_at)"
+  ],
+  [
+   "index",
+   "idx_te_created",
+   "telemetry_events",
+   "CREATE INDEX idx_te_created ON telemetry_events(created_at)"
+  ],
+  [
+   "index",
+   "idx_ewe_source_delivery_lookup",
+   "execution_webhook_events",
+   "CREATE INDEX idx_ewe_source_delivery_lookup\n                ON execution_webhook_events(source_id, delivery_id)"
+  ],
+  [
+   "index",
+   "idx_al_created",
+   "audit_log",
+   "CREATE INDEX idx_al_created ON audit_log(created_at)"
+  ],
+  [
+   "index",
+   "idx_al_resource",
+   "audit_log",
+   "CREATE INDEX idx_al_resource ON audit_log(resource_id, created_at)"
+  ],
+  [
+   "index",
+   "idx_kg_type_project",
+   "kg_entities",
+   "CREATE INDEX idx_kg_type_project ON kg_entities(type, project_id, created_at)"
+  ],
+  [
+   "index",
+   "idx_jh_project",
+   "job_history",
+   "CREATE INDEX idx_jh_project ON job_history(project_id, created_at DESC)"
+  ],
+  [
+   "index",
+   "idx_ter_run",
+   "test_execution_records",
+   "CREATE INDEX idx_ter_run ON test_execution_records(run_id)"
+  ],
+  [
+   "index",
+   "idx_er_suite_run",
+   "execution_runs",
+   "CREATE INDEX idx_er_suite_run ON execution_runs(suite_run_id)"
+  ],
+  [
+   "index",
+   "idx_er_suite_id",
+   "execution_runs",
+   "CREATE INDEX idx_er_suite_id ON execution_runs(suite_id, started_at DESC)"
+  ],
+  [
+   "index",
+   "idx_er_release_phase",
+   "execution_runs",
+   "CREATE INDEX idx_er_release_phase ON execution_runs(release_phase)"
+  ],
+  [
+   "index",
+   "idx_er_release_cycle_id",
+   "execution_runs",
+   "CREATE INDEX idx_er_release_cycle_id ON execution_runs(release_cycle_id)"
+  ],
+  [
+   "table",
+   "organizations",
+   "organizations",
+   "CREATE TABLE organizations (\n                    id          INTEGER PRIMARY KEY AUTOINCREMENT,\n                    name        TEXT    NOT NULL UNIQUE,\n                    created_at  REAL    NOT NULL\n                )"
+  ],
+  [
+   "index",
+   "sqlite_autoindex_organizations_1",
+   "organizations",
+   null
+  ],
+  [
+   "index",
+   "idx_cp_org",
+   "copilot_projects",
+   "CREATE INDEX idx_cp_org ON copilot_projects(org_id)"
+  ],
+  [
+   "index",
+   "idx_users_org",
+   "users",
+   "CREATE INDEX idx_users_org ON users(org_id)"
+  ],
+  [
+   "index",
+   "idx_oslc_key_active",
+   "otm_scenario_library_collections",
+   "CREATE UNIQUE INDEX idx_oslc_key_active ON otm_scenario_library_collections(collection_key) WHERE status='REGISTERED'"
+  ],
+  [
+   "index",
+   "idx_etd_project_tc_active",
+   "executable_test_definitions",
+   "CREATE UNIQUE INDEX idx_etd_project_tc_active ON executable_test_definitions(project_id, tc_entity_id) WHERE status='ACTIVE'"
+  ],
+  [
+   "index",
+   "idx_kg_edge_scope",
+   "kg_edges",
+   "CREATE INDEX idx_kg_edge_scope ON kg_edges(edge_scope, edge_project_id)"
+  ],
+  [
+   "index",
+   "idx_kg_entity_scope",
+   "kg_entities",
+   "CREATE INDEX idx_kg_entity_scope ON kg_entities(entity_scope)"
+  ],
+  [
+   "index",
+   "idx_pm_expires",
+   "project_members",
+   "CREATE INDEX idx_pm_expires ON project_members(expires_at) WHERE expires_at IS NOT NULL"
+  ],
+  [
+   "table",
+   "kb_tc_index",
+   "kb_tc_index",
+   "CREATE TABLE kb_tc_index (\n            id              INTEGER PRIMARY KEY AUTOINCREMENT,\n            kb_entry_id     TEXT    NOT NULL,\n            module          TEXT    NOT NULL DEFAULT '',\n            release         TEXT    NOT NULL DEFAULT '',\n            process_name    TEXT    NOT NULL DEFAULT '',\n            tc_name         TEXT    NOT NULL DEFAULT '',\n            tc_type         TEXT    NOT NULL DEFAULT '',\n            priority        TEXT    NOT NULL DEFAULT '',\n            preconditions   TEXT    NOT NULL DEFAULT '',\n            steps_text      TEXT    NOT NULL DEFAULT '',\n            expected_result TEXT    NOT NULL DEFAULT '',\n            test_data_raw   TEXT    NOT NULL DEFAULT '',\n            source_filename TEXT    NOT NULL DEFAULT '',\n            search_blob     TEXT    NOT NULL DEFAULT '',\n            created_at      REAL    NOT NULL DEFAULT 0\n        , feature_tags TEXT NOT NULL DEFAULT '[]', business_context_values TEXT NOT NULL DEFAULT '[]', execution_system TEXT NOT NULL DEFAULT '', eligibility_status TEXT NOT NULL DEFAULT 'PENDING_REVIEW', eligibility_reason TEXT, eligibility_synced_at TEXT, kb_project_id TEXT, kb_scope_level TEXT NOT NULL DEFAULT 'project', kb_provenance_status TEXT NOT NULL DEFAULT 'quarantined', content_class TEXT, maturity TEXT, verification_level TEXT, source_grounding TEXT, ui_profile TEXT, automation_ready INTEGER NOT NULL DEFAULT 0, environment_verified INTEGER NOT NULL DEFAULT 0, oracle_source_refs TEXT, related_verified_case_id TEXT, similarity_score REAL, overlap_classification TEXT, scenario_id TEXT, case_id TEXT, source_document_hash TEXT, source_document_version TEXT, ingestion_run_id TEXT, ingestion_timestamp TEXT)"
+  ],
+  [
+   "index",
+   "idx_kbidx_module",
+   "kb_tc_index",
+   "CREATE INDEX idx_kbidx_module ON kb_tc_index(module)"
+  ],
+  [
+   "index",
+   "idx_kbidx_entry",
+   "kb_tc_index",
+   "CREATE INDEX idx_kbidx_entry  ON kb_tc_index(kb_entry_id)"
+  ],
+  [
+   "index",
+   "idx_kbidx_tc_name",
+   "kb_tc_index",
+   "CREATE INDEX idx_kbidx_tc_name ON kb_tc_index(tc_name)"
+  ],
+  [
+   "index",
+   "idx_kbidx_created",
+   "kb_tc_index",
+   "CREATE INDEX idx_kbidx_created ON kb_tc_index(created_at)"
+  ],
+  [
+   "table",
+   "kb_review_sync_operations",
+   "kb_review_sync_operations",
+   "CREATE TABLE kb_review_sync_operations (\n            operation_id   TEXT PRIMARY KEY,\n            kb_entry_id    TEXT NOT NULL,\n            operation_type TEXT NOT NULL,             -- APPROVE | REJECT\n            state          TEXT NOT NULL DEFAULT 'PENDING',  -- PENDING | COMPLETED | FAILED\n            requested_by   TEXT NOT NULL,\n            requested_at   TEXT NOT NULL DEFAULT (datetime('now')),\n            last_error     TEXT,\n            retry_count    INTEGER NOT NULL DEFAULT 0,\n            completed_at   TEXT\n        )"
+  ],
+  [
+   "index",
+   "sqlite_autoindex_kb_review_sync_operations_1",
+   "kb_review_sync_operations",
+   null
+  ],
+  [
+   "index",
+   "idx_kb_sync_ops_entry",
+   "kb_review_sync_operations",
+   "CREATE INDEX idx_kb_sync_ops_entry ON kb_review_sync_operations(kb_entry_id)"
+  ],
+  [
+   "index",
+   "idx_kb_sync_ops_state",
+   "kb_review_sync_operations",
+   "CREATE INDEX idx_kb_sync_ops_state ON kb_review_sync_operations(state)"
+  ],
+  [
+   "table",
+   "kb_eligibility_migration_snapshot",
+   "kb_eligibility_migration_snapshot",
+   "CREATE TABLE kb_eligibility_migration_snapshot (\n            id           INTEGER PRIMARY KEY AUTOINCREMENT,\n            run_id       TEXT NOT NULL,\n            tc_index_id  INTEGER NOT NULL,\n            old_status   TEXT,\n            old_reason   TEXT,\n            captured_at  TEXT NOT NULL DEFAULT (datetime('now'))\n        )"
+  ],
+  [
+   "index",
+   "idx_kb_elig_snapshot_run",
+   "kb_eligibility_migration_snapshot",
+   "CREATE INDEX idx_kb_elig_snapshot_run ON kb_eligibility_migration_snapshot(run_id)"
+  ],
+  [
+   "index",
+   "idx_kbidx_content_class",
+   "kb_tc_index",
+   "CREATE INDEX idx_kbidx_content_class ON kb_tc_index(content_class)"
+  ],
+  [
+   "table",
+   "kb_design_reference_ingestions",
+   "kb_design_reference_ingestions",
+   "CREATE TABLE kb_design_reference_ingestions (\n            id              INTEGER PRIMARY KEY AUTOINCREMENT,\n            run_id          TEXT NOT NULL UNIQUE,\n            source_filename TEXT NOT NULL,\n            source_hash     TEXT NOT NULL,\n            source_version  TEXT,\n            supersedes      TEXT,\n            scenario_count  INTEGER,\n            case_count      INTEGER,\n            step_count      INTEGER,\n            status          TEXT NOT NULL DEFAULT 'completed',\n            ingested_at     TEXT NOT NULL DEFAULT (datetime('now'))\n        )"
+  ],
+  [
+   "index",
+   "sqlite_autoindex_kb_design_reference_ingestions_1",
+   "kb_design_reference_ingestions",
+   null
+  ],
+  [
+   "index",
+   "idx_kb_dr_ingest_hash",
+   "kb_design_reference_ingestions",
+   "CREATE INDEX idx_kb_dr_ingest_hash ON kb_design_reference_ingestions(source_hash)"
+  ],
+  [
+   "index",
+   "idx_kb_dr_ingest_hash_unique",
+   "kb_design_reference_ingestions",
+   "CREATE UNIQUE INDEX idx_kb_dr_ingest_hash_unique ON kb_design_reference_ingestions(source_hash)"
+  ],
+  [
+   "table",
+   "fusion_connections",
+   "fusion_connections",
+   "CREATE TABLE fusion_connections (\n    environment_profile_id INTEGER PRIMARY KEY,\n    project_id             INTEGER NOT NULL,\n    tier                   TEXT    NOT NULL,\n    environment_name       TEXT    NOT NULL DEFAULT '',\n    pod_url                TEXT    NOT NULL,\n    iam_domain_url         TEXT    NOT NULL DEFAULT '',\n    oauth_client_id        TEXT    NOT NULL DEFAULT '',\n    redirect_url           TEXT    NOT NULL DEFAULT '',\n    scopes_json            TEXT    NOT NULL DEFAULT '{}',\n    fusion_release         TEXT    NOT NULL DEFAULT '',\n    maintenance_pack       TEXT    NOT NULL DEFAULT '',\n    instance_fingerprint   TEXT    NOT NULL DEFAULT '',\n    connection_state       TEXT    NOT NULL DEFAULT 'NOT_CONNECTED',\n    connected_by           INTEGER,\n    connected_at           REAL,\n    token_expires_at       REAL,\n    disconnected_by        INTEGER,\n    disconnected_at        REAL,\n    last_preflight_json    TEXT    NOT NULL DEFAULT '{}',\n    created_by             INTEGER NOT NULL,\n    created_at             REAL    NOT NULL,\n    updated_at             REAL    NOT NULL\n)"
+  ],
+  [
+   "index",
+   "idx_fc_project",
+   "fusion_connections",
+   "CREATE INDEX idx_fc_project ON fusion_connections(project_id)"
+  ],
+  [
+   "table",
+   "customer_documents",
+   "customer_documents",
+   "CREATE TABLE customer_documents (\n    id           INTEGER PRIMARY KEY AUTOINCREMENT,\n    project_id   INTEGER NOT NULL,\n    doc_type     TEXT    NOT NULL,\n    title        TEXT    NOT NULL,\n    version      TEXT    NOT NULL DEFAULT '1',\n    filename     TEXT    NOT NULL,\n    sha256       TEXT    NOT NULL,\n    page_count   INTEGER NOT NULL DEFAULT 0,\n    pages_json   TEXT    NOT NULL DEFAULT '[]',\n    extraction_state TEXT NOT NULL DEFAULT 'PENDING',\n    extraction_note  TEXT NOT NULL DEFAULT '',\n    uploaded_by  INTEGER NOT NULL,\n    uploaded_at  REAL    NOT NULL,\n    UNIQUE(project_id, sha256)\n)"
+  ],
+  [
+   "index",
+   "sqlite_autoindex_customer_documents_1",
+   "customer_documents",
+   null
+  ],
+  [
+   "table",
+   "design_requirements",
+   "design_requirements",
+   "CREATE TABLE design_requirements (\n    id             INTEGER PRIMARY KEY AUTOINCREMENT,\n    project_id     INTEGER NOT NULL,\n    document_id    INTEGER NOT NULL,\n    req_key        TEXT    NOT NULL,\n    kind           TEXT    NOT NULL,\n    status         TEXT    NOT NULL,\n    extracted_status TEXT  NOT NULL DEFAULT '',\n    text           TEXT    NOT NULL,\n    target_object  TEXT    NOT NULL DEFAULT '',\n    target_field   TEXT    NOT NULL DEFAULT '',\n    expected_value TEXT    NOT NULL DEFAULT '',\n    scope          TEXT    NOT NULL DEFAULT '',\n    page           INTEGER,\n    section_path   TEXT    NOT NULL DEFAULT '',\n    quote          TEXT    NOT NULL,\n    conflict_group TEXT    NOT NULL DEFAULT '',\n    status_note    TEXT    NOT NULL DEFAULT '',\n    created_at     REAL    NOT NULL\n)"
+  ],
+  [
+   "index",
+   "idx_dr_project",
+   "design_requirements",
+   "CREATE INDEX idx_dr_project ON design_requirements(project_id, status)"
+  ],
+  [
+   "table",
+   "integration_requirements",
+   "integration_requirements",
+   "CREATE TABLE integration_requirements (\n    id                   INTEGER PRIMARY KEY AUTOINCREMENT,\n    project_id           INTEGER NOT NULL,\n    requirement_id       INTEGER,\n    document_id          INTEGER NOT NULL,\n    name                 TEXT    NOT NULL,\n    source_system        TEXT    NOT NULL DEFAULT 'MISSING',\n    target_system        TEXT    NOT NULL DEFAULT 'MISSING',\n    interface            TEXT    NOT NULL DEFAULT 'MISSING',\n    direction            TEXT    NOT NULL DEFAULT 'MISSING',\n    data_mapping         TEXT    NOT NULL DEFAULT 'MISSING',\n    endpoint             TEXT    NOT NULL DEFAULT 'MISSING',\n    auth_method          TEXT    NOT NULL DEFAULT 'MISSING',\n    schedule             TEXT    NOT NULL DEFAULT 'MISSING',\n    dependencies         TEXT    NOT NULL DEFAULT 'MISSING',\n    owner                TEXT    NOT NULL DEFAULT 'MISSING',\n    status               TEXT    NOT NULL,\n    connectivity_status  TEXT    NOT NULL DEFAULT 'NOT_EXECUTED',\n    transaction_status   TEXT    NOT NULL DEFAULT 'NOT_EXECUTED',\n    page                 INTEGER,\n    section_path         TEXT    NOT NULL DEFAULT '',\n    quote                TEXT    NOT NULL DEFAULT '',\n    created_at           REAL    NOT NULL\n)"
+  ],
+  [
+   "index",
+   "idx_ir_project",
+   "integration_requirements",
+   "CREATE INDEX idx_ir_project ON integration_requirements(project_id)"
+  ],
+  [
+   "table",
+   "design_decisions",
+   "design_decisions",
+   "CREATE TABLE design_decisions (\n    id                    INTEGER PRIMARY KEY AUTOINCREMENT,\n    project_id            INTEGER NOT NULL,\n    subject_key           TEXT    NOT NULL,\n    chosen_requirement_id INTEGER,\n    chosen_value          TEXT    NOT NULL,\n    reason                TEXT    NOT NULL,\n    decided_by            INTEGER NOT NULL,\n    decided_at            REAL    NOT NULL\n)"
+  ],
+  [
+   "index",
+   "idx_dd_subject",
+   "design_decisions",
+   "CREATE INDEX idx_dd_subject ON design_decisions(project_id, subject_key)"
+  ],
+  [
+   "table",
+   "config_snapshots",
+   "config_snapshots",
+   "CREATE TABLE config_snapshots (\n    id                   INTEGER PRIMARY KEY AUTOINCREMENT,\n    project_id           INTEGER NOT NULL,\n    environment_id       INTEGER NOT NULL,\n    instance_fingerprint TEXT    NOT NULL,\n    task_code            TEXT    NOT NULL,\n    rows_json            TEXT    NOT NULL,\n    sha256               TEXT    NOT NULL,\n    fscr_commit          TEXT    NOT NULL,\n    session_id           INTEGER,\n    captured_at          REAL    NOT NULL\n)"
+  ],
+  [
+   "index",
+   "idx_cs_lookup",
+   "config_snapshots",
+   "CREATE INDEX idx_cs_lookup ON config_snapshots(project_id, environment_id, task_code, captured_at)"
+  ],
+  [
+   "table",
+   "fscr_sessions",
+   "fscr_sessions",
+   "CREATE TABLE fscr_sessions (\n    id                INTEGER PRIMARY KEY AUTOINCREMENT,\n    project_id        INTEGER NOT NULL,\n    environment_id    INTEGER NOT NULL,\n    purpose           TEXT    NOT NULL,\n    objective_json    TEXT    NOT NULL,\n    status            TEXT    NOT NULL DEFAULT 'RUNNING',\n    result_json       TEXT    NOT NULL DEFAULT '{}',\n    change_request_id INTEGER,\n    started_by        INTEGER NOT NULL,\n    started_at        REAL    NOT NULL,\n    ended_at          REAL\n)"
+  ],
+  [
+   "index",
+   "idx_fs_project",
+   "fscr_sessions",
+   "CREATE INDEX idx_fs_project ON fscr_sessions(project_id, started_at)"
+  ],
+  [
+   "table",
+   "fscr_session_events",
+   "fscr_session_events",
+   "CREATE TABLE fscr_session_events (\n    id           INTEGER PRIMARY KEY AUTOINCREMENT,\n    session_id   INTEGER NOT NULL,\n    kind         TEXT    NOT NULL,\n    payload_json TEXT    NOT NULL,\n    at           REAL    NOT NULL\n)"
+  ],
+  [
+   "index",
+   "idx_fse_session",
+   "fscr_session_events",
+   "CREATE INDEX idx_fse_session ON fscr_session_events(session_id, id)"
+  ],
+  [
+   "table",
+   "config_change_requests",
+   "config_change_requests",
+   "CREATE TABLE config_change_requests (\n    id                   INTEGER PRIMARY KEY AUTOINCREMENT,\n    project_id           INTEGER NOT NULL,\n    environment_id       INTEGER NOT NULL,\n    title                TEXT    NOT NULL,\n    task_code            TEXT    NOT NULL,\n    operation            TEXT    NOT NULL,\n    plan_json            TEXT    NOT NULL,\n    plan_sha256          TEXT    NOT NULL,\n    state                TEXT    NOT NULL,\n    reversibility        TEXT    NOT NULL DEFAULT '',\n    recovery_procedure   TEXT    NOT NULL DEFAULT '',\n    baseline_snapshot_id INTEGER,\n    pending_command_json TEXT    NOT NULL DEFAULT '',\n    requested_by         INTEGER NOT NULL,\n    plan_approved_by     INTEGER,\n    created_at           REAL    NOT NULL,\n    updated_at           REAL    NOT NULL\n)"
+  ],
+  [
+   "index",
+   "idx_ccr_project",
+   "config_change_requests",
+   "CREATE INDEX idx_ccr_project ON config_change_requests(project_id, state)"
+  ],
+  [
+   "table",
+   "config_change_events",
+   "config_change_events",
+   "CREATE TABLE config_change_events (\n    id           INTEGER PRIMARY KEY AUTOINCREMENT,\n    request_id   INTEGER NOT NULL,\n    from_state   TEXT    NOT NULL,\n    to_state     TEXT    NOT NULL,\n    actor_id     INTEGER,\n    note         TEXT    NOT NULL DEFAULT '',\n    payload_json TEXT    NOT NULL DEFAULT '{}',\n    at           REAL    NOT NULL\n)"
+  ],
+  [
+   "index",
+   "idx_cce_request",
+   "config_change_events",
+   "CREATE INDEX idx_cce_request ON config_change_events(request_id, id)"
+  ],
+  [
+   "table",
+   "execution_approvals",
+   "execution_approvals",
+   "CREATE TABLE execution_approvals (\n    id                   INTEGER PRIMARY KEY AUTOINCREMENT,\n    request_id           INTEGER NOT NULL,\n    approver_id          INTEGER NOT NULL,\n    environment_id       INTEGER NOT NULL,\n    instance_fingerprint TEXT    NOT NULL,\n    operation            TEXT    NOT NULL,\n    task_code            TEXT    NOT NULL,\n    argv_sha256          TEXT    NOT NULL,\n    workspace_files_json TEXT    NOT NULL,\n    fscr_commit          TEXT    NOT NULL,\n    baseline_sha256      TEXT    NOT NULL,\n    approved_at          REAL    NOT NULL,\n    expires_at           REAL    NOT NULL\n)"
+  ],
+  [
+   "index",
+   "idx_ea_request",
+   "execution_approvals",
+   "CREATE INDEX idx_ea_request ON execution_approvals(request_id, id)"
+  ],
+  [
+   "table",
+   "execution_attempts",
+   "execution_attempts",
+   "CREATE TABLE execution_attempts (\n    id          INTEGER PRIMARY KEY AUTOINCREMENT,\n    request_id  INTEGER NOT NULL,\n    approval_id INTEGER NOT NULL UNIQUE,\n    started_by  INTEGER NOT NULL,\n    started_at  REAL    NOT NULL\n)"
+  ],
+  [
+   "index",
+   "sqlite_autoindex_execution_attempts_1",
+   "execution_attempts",
+   null
+  ],
+  [
+   "table",
+   "verification_checks",
+   "verification_checks",
+   "CREATE TABLE verification_checks (\n    id           INTEGER PRIMARY KEY AUTOINCREMENT,\n    project_id   INTEGER NOT NULL,\n    request_id   INTEGER,\n    check_type   TEXT    NOT NULL,\n    subject      TEXT    NOT NULL,\n    expected_json TEXT   NOT NULL DEFAULT '{}',\n    actual_json  TEXT    NOT NULL DEFAULT '{}',\n    status       TEXT    NOT NULL,\n    executed     INTEGER NOT NULL DEFAULT 0,\n    evidence_ref TEXT    NOT NULL DEFAULT '',\n    note         TEXT    NOT NULL DEFAULT '',\n    created_at   REAL    NOT NULL\n)"
+  ],
+  [
+   "index",
+   "idx_vc_project",
+   "verification_checks",
+   "CREATE INDEX idx_vc_project ON verification_checks(project_id, request_id)"
+  ],
+  [
+   "trigger",
+   "trg_fscr_session_events_no_update",
+   "fscr_session_events",
+   "CREATE TRIGGER trg_fscr_session_events_no_update BEFORE UPDATE ON fscr_session_events\nBEGIN SELECT RAISE(ABORT, 'fscr_session_events is append-only'); END"
+  ],
+  [
+   "trigger",
+   "trg_fscr_session_events_no_delete",
+   "fscr_session_events",
+   "CREATE TRIGGER trg_fscr_session_events_no_delete BEFORE DELETE ON fscr_session_events\nBEGIN SELECT RAISE(ABORT, 'fscr_session_events is append-only'); END"
+  ],
+  [
+   "trigger",
+   "trg_config_change_events_no_update",
+   "config_change_events",
+   "CREATE TRIGGER trg_config_change_events_no_update BEFORE UPDATE ON config_change_events\nBEGIN SELECT RAISE(ABORT, 'config_change_events is append-only'); END"
+  ],
+  [
+   "trigger",
+   "trg_config_change_events_no_delete",
+   "config_change_events",
+   "CREATE TRIGGER trg_config_change_events_no_delete BEFORE DELETE ON config_change_events\nBEGIN SELECT RAISE(ABORT, 'config_change_events is append-only'); END"
+  ],
+  [
+   "trigger",
+   "trg_design_decisions_no_update",
+   "design_decisions",
+   "CREATE TRIGGER trg_design_decisions_no_update BEFORE UPDATE ON design_decisions\nBEGIN SELECT RAISE(ABORT, 'design_decisions is append-only'); END"
+  ],
+  [
+   "trigger",
+   "trg_design_decisions_no_delete",
+   "design_decisions",
+   "CREATE TRIGGER trg_design_decisions_no_delete BEFORE DELETE ON design_decisions\nBEGIN SELECT RAISE(ABORT, 'design_decisions is append-only'); END"
+  ],
+  [
+   "trigger",
+   "trg_execution_approvals_no_update",
+   "execution_approvals",
+   "CREATE TRIGGER trg_execution_approvals_no_update BEFORE UPDATE ON execution_approvals\nBEGIN SELECT RAISE(ABORT, 'execution_approvals is append-only'); END"
+  ],
+  [
+   "trigger",
+   "trg_execution_approvals_no_delete",
+   "execution_approvals",
+   "CREATE TRIGGER trg_execution_approvals_no_delete BEFORE DELETE ON execution_approvals\nBEGIN SELECT RAISE(ABORT, 'execution_approvals is append-only'); END"
+  ],
+  [
+   "trigger",
+   "trg_execution_attempts_no_update",
+   "execution_attempts",
+   "CREATE TRIGGER trg_execution_attempts_no_update BEFORE UPDATE ON execution_attempts\nBEGIN SELECT RAISE(ABORT, 'execution_attempts is append-only'); END"
+  ],
+  [
+   "trigger",
+   "trg_execution_attempts_no_delete",
+   "execution_attempts",
+   "CREATE TRIGGER trg_execution_attempts_no_delete BEFORE DELETE ON execution_attempts\nBEGIN SELECT RAISE(ABORT, 'execution_attempts is append-only'); END"
+  ],
+  [
+   "table",
+   "studio_environments",
+   "studio_environments",
+   "CREATE TABLE studio_environments (\n    id INTEGER PRIMARY KEY AUTOINCREMENT,\n    project_id INTEGER NOT NULL,\n    name TEXT NOT NULL,\n    application_type TEXT NOT NULL,\n    tier TEXT NOT NULL DEFAULT 'TEST',\n    base_url TEXT NOT NULL,\n    tenant TEXT NOT NULL DEFAULT '',\n    allowed_hosts_json TEXT NOT NULL DEFAULT '[]',\n    auth_type TEXT NOT NULL DEFAULT 'form_login',\n    login_profile_json TEXT NOT NULL DEFAULT '{}',\n    credential_mode TEXT NOT NULL DEFAULT 'stored',\n    credential_username TEXT NOT NULL DEFAULT '',\n    credential_secret_enc TEXT NOT NULL DEFAULT '',\n    oidc_json TEXT NOT NULL DEFAULT '{}',\n    runner_provider TEXT NOT NULL DEFAULT 'local',\n    status TEXT NOT NULL DEFAULT 'NOT_CHECKED',\n    last_check_json TEXT NOT NULL DEFAULT '{}',\n    is_fixture INTEGER NOT NULL DEFAULT 0,\n    active INTEGER NOT NULL DEFAULT 1,\n    created_by INTEGER NOT NULL,\n    created_at REAL NOT NULL,\n    updated_at REAL NOT NULL\n, enabled INTEGER NOT NULL DEFAULT 1)"
+  ],
+  [
+   "index",
+   "idx_se_project",
+   "studio_environments",
+   "CREATE INDEX idx_se_project ON studio_environments(project_id)"
+  ],
+  [
+   "table",
+   "studio_secrets",
+   "studio_secrets",
+   "CREATE TABLE studio_secrets (\n    id INTEGER PRIMARY KEY AUTOINCREMENT,\n    project_id INTEGER NOT NULL,\n    name TEXT NOT NULL,\n    value_enc TEXT NOT NULL,\n    description TEXT NOT NULL DEFAULT '',\n    created_by INTEGER NOT NULL,\n    created_at REAL NOT NULL,\n    updated_at REAL NOT NULL,\n    UNIQUE(project_id, name)\n)"
+  ],
+  [
+   "index",
+   "sqlite_autoindex_studio_secrets_1",
+   "studio_secrets",
+   null
+  ],
+  [
+   "table",
+   "studio_connections",
+   "studio_connections",
+   "CREATE TABLE studio_connections (\n    id INTEGER PRIMARY KEY AUTOINCREMENT,\n    project_id INTEGER NOT NULL,\n    environment_id INTEGER NOT NULL,\n    name TEXT NOT NULL,\n    kind TEXT NOT NULL DEFAULT 'rest',\n    base_url TEXT NOT NULL,\n    auth_type TEXT NOT NULL DEFAULT 'none',\n    username TEXT NOT NULL DEFAULT '',\n    secret_name TEXT NOT NULL DEFAULT '',\n    token_url TEXT NOT NULL DEFAULT '',\n    scopes_json TEXT NOT NULL DEFAULT '[]',\n    api_key_header TEXT NOT NULL DEFAULT '',\n    headers_json TEXT NOT NULL DEFAULT '{}',\n    description TEXT NOT NULL DEFAULT '',\n    created_by INTEGER NOT NULL,\n    created_at REAL NOT NULL,\n    updated_at REAL NOT NULL,\n    UNIQUE(project_id, environment_id, name)\n)"
+  ],
+  [
+   "index",
+   "sqlite_autoindex_studio_connections_1",
+   "studio_connections",
+   null
+  ],
+  [
+   "index",
+   "idx_sconn_env",
+   "studio_connections",
+   "CREATE INDEX idx_sconn_env ON studio_connections(project_id, environment_id)"
+  ],
+  [
+   "table",
+   "studio_integration_links",
+   "studio_integration_links",
+   "CREATE TABLE studio_integration_links (\n    id INTEGER PRIMARY KEY AUTOINCREMENT,\n    project_id INTEGER NOT NULL,\n    test_id INTEGER NOT NULL,\n    subject TEXT NOT NULL,\n    created_by INTEGER NOT NULL,\n    created_at REAL NOT NULL,\n    UNIQUE(project_id, test_id, subject)\n)"
+  ],
+  [
+   "index",
+   "sqlite_autoindex_studio_integration_links_1",
+   "studio_integration_links",
+   null
+  ],
+  [
+   "index",
+   "idx_sil_project",
+   "studio_integration_links",
+   "CREATE INDEX idx_sil_project ON studio_integration_links(project_id, subject)"
+  ],
+  [
+   "table",
+   "studio_live_picks",
+   "studio_live_picks",
+   "CREATE TABLE studio_live_picks (\n    id INTEGER PRIMARY KEY AUTOINCREMENT,\n    run_id INTEGER NOT NULL,\n    project_id INTEGER NOT NULL,\n    kind TEXT NOT NULL,\n    x REAL,\n    y REAL,\n    status TEXT NOT NULL DEFAULT 'PENDING',\n    result_json TEXT NOT NULL DEFAULT '{}',\n    requested_by INTEGER,\n    created_at REAL NOT NULL,\n    expires_at REAL,\n    done_at REAL\n)"
+  ],
+  [
+   "index",
+   "idx_slp_run",
+   "studio_live_picks",
+   "CREATE INDEX idx_slp_run ON studio_live_picks(run_id, id)"
+  ],
+  [
+   "table",
+   "studio_tests",
+   "studio_tests",
+   "CREATE TABLE studio_tests (\n    id INTEGER PRIMARY KEY AUTOINCREMENT,\n    project_id INTEGER NOT NULL,\n    test_key TEXT NOT NULL,\n    kind TEXT NOT NULL DEFAULT 'test',\n    name TEXT NOT NULL,\n    description TEXT NOT NULL DEFAULT '',\n    application_type TEXT NOT NULL DEFAULT 'generic_web',\n    folder TEXT NOT NULL DEFAULT '',\n    tags_json TEXT NOT NULL DEFAULT '[]',\n    priority TEXT NOT NULL DEFAULT 'MEDIUM',\n    state TEXT NOT NULL DEFAULT 'DRAFT',\n    origin TEXT NOT NULL DEFAULT 'manual',\n    review_status TEXT NOT NULL DEFAULT 'HUMAN_AUTHORED',\n    source_refs_json TEXT NOT NULL DEFAULT '[]',\n    process_id INTEGER,\n    latest_version INTEGER NOT NULL DEFAULT 0,\n    approved_version INTEGER,\n    is_system INTEGER NOT NULL DEFAULT 0,\n    created_by INTEGER NOT NULL,\n    created_at REAL NOT NULL,\n    updated_at REAL NOT NULL, deleted_at REAL,\n    UNIQUE(project_id, test_key)\n)"
+  ],
+  [
+   "index",
+   "sqlite_autoindex_studio_tests_1",
+   "studio_tests",
+   null
+  ],
+  [
+   "index",
+   "idx_st_project",
+   "studio_tests",
+   "CREATE INDEX idx_st_project ON studio_tests(project_id, kind)"
+  ],
+  [
+   "table",
+   "studio_test_versions",
+   "studio_test_versions",
+   "CREATE TABLE studio_test_versions (\n    id INTEGER PRIMARY KEY AUTOINCREMENT,\n    test_id INTEGER NOT NULL,\n    project_id INTEGER NOT NULL,\n    version INTEGER NOT NULL,\n    definition_json TEXT NOT NULL,\n    change_note TEXT NOT NULL DEFAULT '',\n    created_by INTEGER NOT NULL,\n    created_at REAL NOT NULL,\n    UNIQUE(test_id, version)\n)"
+  ],
+  [
+   "index",
+   "sqlite_autoindex_studio_test_versions_1",
+   "studio_test_versions",
+   null
+  ],
+  [
+   "table",
+   "studio_test_events",
+   "studio_test_events",
+   "CREATE TABLE studio_test_events (\n    id INTEGER PRIMARY KEY AUTOINCREMENT,\n    test_id INTEGER NOT NULL,\n    project_id INTEGER NOT NULL,\n    event TEXT NOT NULL,\n    detail_json TEXT NOT NULL DEFAULT '{}',\n    user_id INTEGER NOT NULL,\n    created_at REAL NOT NULL\n)"
+  ],
+  [
+   "table",
+   "studio_objects",
+   "studio_objects",
+   "CREATE TABLE studio_objects (\n    id INTEGER PRIMARY KEY AUTOINCREMENT,\n    project_id INTEGER NOT NULL,\n    application_type TEXT NOT NULL DEFAULT 'generic_web',\n    name TEXT NOT NULL,\n    page TEXT NOT NULL DEFAULT '',\n    object_type TEXT NOT NULL DEFAULT 'element',\n    candidates_json TEXT NOT NULL DEFAULT '[]',\n    frame_path TEXT NOT NULL DEFAULT '',\n    fingerprint_json TEXT NOT NULL DEFAULT '{}',\n    sensitive INTEGER NOT NULL DEFAULT 0,\n    version INTEGER NOT NULL DEFAULT 1,\n    needs_review INTEGER NOT NULL DEFAULT 0,\n    created_by INTEGER NOT NULL,\n    created_at REAL NOT NULL,\n    updated_at REAL NOT NULL\n)"
+  ],
+  [
+   "index",
+   "idx_so_project",
+   "studio_objects",
+   "CREATE INDEX idx_so_project ON studio_objects(project_id)"
+  ],
+  [
+   "table",
+   "studio_object_versions",
+   "studio_object_versions",
+   "CREATE TABLE studio_object_versions (\n    id INTEGER PRIMARY KEY AUTOINCREMENT,\n    object_id INTEGER NOT NULL,\n    project_id INTEGER NOT NULL,\n    version INTEGER NOT NULL,\n    candidates_json TEXT NOT NULL,\n    reason TEXT NOT NULL DEFAULT '',\n    created_by INTEGER NOT NULL,\n    created_at REAL NOT NULL,\n    UNIQUE(object_id, version)\n)"
+  ],
+  [
+   "index",
+   "sqlite_autoindex_studio_object_versions_1",
+   "studio_object_versions",
+   null
+  ],
+  [
+   "table",
+   "studio_datasets",
+   "studio_datasets",
+   "CREATE TABLE studio_datasets (\n    id INTEGER PRIMARY KEY AUTOINCREMENT,\n    project_id INTEGER NOT NULL,\n    name TEXT NOT NULL,\n    description TEXT NOT NULL DEFAULT '',\n    columns_json TEXT NOT NULL DEFAULT '[]',\n    rows_json TEXT NOT NULL DEFAULT '[]',\n    created_by INTEGER NOT NULL,\n    created_at REAL NOT NULL,\n    updated_at REAL NOT NULL,\n    UNIQUE(project_id, name)\n)"
+  ],
+  [
+   "index",
+   "sqlite_autoindex_studio_datasets_1",
+   "studio_datasets",
+   null
+  ],
+  [
+   "table",
+   "studio_suites",
+   "studio_suites",
+   "CREATE TABLE studio_suites (\n    id INTEGER PRIMARY KEY AUTOINCREMENT,\n    project_id INTEGER NOT NULL,\n    name TEXT NOT NULL,\n    description TEXT NOT NULL DEFAULT '',\n    members_json TEXT NOT NULL DEFAULT '[]',\n    parallelism INTEGER NOT NULL DEFAULT 1,\n    stop_on_failure INTEGER NOT NULL DEFAULT 0,\n    browsers_json TEXT NOT NULL DEFAULT '[\"chromium\"]',\n    environment_id INTEGER,\n    tags_json TEXT NOT NULL DEFAULT '[]',\n    created_by INTEGER NOT NULL,\n    created_at REAL NOT NULL,\n    updated_at REAL NOT NULL\n)"
+  ],
+  [
+   "table",
+   "studio_runs",
+   "studio_runs",
+   "CREATE TABLE studio_runs (\n    id INTEGER PRIMARY KEY AUTOINCREMENT,\n    project_id INTEGER NOT NULL,\n    kind TEXT NOT NULL DEFAULT 'test',\n    test_id INTEGER,\n    test_version INTEGER,\n    suite_id INTEGER,\n    parent_run_id INTEGER,\n    environment_id INTEGER,\n    dataset_id INTEGER,\n    browser TEXT NOT NULL DEFAULT 'chromium',\n    runner_provider TEXT NOT NULL DEFAULT 'local',\n    worker_id TEXT NOT NULL DEFAULT '',\n    status TEXT NOT NULL DEFAULT 'QUEUED',\n    verdict_reason TEXT NOT NULL DEFAULT '',\n    requested_by INTEGER NOT NULL,\n    trigger TEXT NOT NULL DEFAULT 'manual',\n    priority INTEGER NOT NULL DEFAULT 5,\n    depends_on_run_ids_json TEXT NOT NULL DEFAULT '[]',\n    lease_expires_at REAL,\n    cancel_requested INTEGER NOT NULL DEFAULT 0,\n    is_fixture_environment INTEGER NOT NULL DEFAULT 0,\n    summary_json TEXT NOT NULL DEFAULT '{}',\n    rca_json TEXT NOT NULL DEFAULT '{}',\n    evidence_dir TEXT NOT NULL DEFAULT '',\n    created_at REAL NOT NULL,\n    started_at REAL,\n    finished_at REAL\n)"
+  ],
+  [
+   "index",
+   "idx_sr_project",
+   "studio_runs",
+   "CREATE INDEX idx_sr_project ON studio_runs(project_id, created_at)"
+  ],
+  [
+   "index",
+   "idx_sr_queue",
+   "studio_runs",
+   "CREATE INDEX idx_sr_queue ON studio_runs(status, priority, created_at)"
+  ],
+  [
+   "table",
+   "studio_run_steps",
+   "studio_run_steps",
+   "CREATE TABLE studio_run_steps (\n    id INTEGER PRIMARY KEY AUTOINCREMENT,\n    run_id INTEGER NOT NULL,\n    project_id INTEGER NOT NULL,\n    seq INTEGER NOT NULL,\n    node_id TEXT NOT NULL DEFAULT '',\n    path TEXT NOT NULL DEFAULT '',\n    iteration TEXT NOT NULL DEFAULT '',\n    action TEXT NOT NULL DEFAULT '',\n    description TEXT NOT NULL DEFAULT '',\n    status TEXT NOT NULL,\n    message TEXT NOT NULL DEFAULT '',\n    expected TEXT NOT NULL DEFAULT '',\n    actual TEXT NOT NULL DEFAULT '',\n    is_assertion INTEGER NOT NULL DEFAULT 0,\n    mutating INTEGER NOT NULL DEFAULT 0,\n    attempts INTEGER NOT NULL DEFAULT 0,\n    winning_candidate TEXT NOT NULL DEFAULT '',\n    winning_index INTEGER,\n    candidates_report_json TEXT NOT NULL DEFAULT '[]',\n    object_id INTEGER,\n    screenshot TEXT NOT NULL DEFAULT '',\n    started_at REAL,\n    duration_ms INTEGER NOT NULL DEFAULT 0\n, detail_json TEXT)"
+  ],
+  [
+   "index",
+   "idx_srs_run",
+   "studio_run_steps",
+   "CREATE INDEX idx_srs_run ON studio_run_steps(run_id, seq)"
+  ],
+  [
+   "table",
+   "studio_run_logs",
+   "studio_run_logs",
+   "CREATE TABLE studio_run_logs (\n    id INTEGER PRIMARY KEY AUTOINCREMENT,\n    run_id INTEGER NOT NULL,\n    project_id INTEGER NOT NULL,\n    level TEXT NOT NULL DEFAULT 'info',\n    message TEXT NOT NULL,\n    created_at REAL NOT NULL\n)"
+  ],
+  [
+   "table",
+   "studio_schedules",
+   "studio_schedules",
+   "CREATE TABLE studio_schedules (\n    id INTEGER PRIMARY KEY AUTOINCREMENT,\n    project_id INTEGER NOT NULL,\n    name TEXT NOT NULL,\n    suite_id INTEGER NOT NULL,\n    environment_id INTEGER NOT NULL,\n    interval_minutes INTEGER NOT NULL DEFAULT 0,\n    daily_at TEXT NOT NULL DEFAULT '',\n    next_run_at REAL,\n    enabled INTEGER NOT NULL DEFAULT 1,\n    last_run_id INTEGER,\n    created_by INTEGER NOT NULL,\n    created_at REAL NOT NULL\n, missed_run_count INTEGER NOT NULL DEFAULT 0)"
+  ],
+  [
+   "table",
+   "studio_workers",
+   "studio_workers",
+   "CREATE TABLE studio_workers (\n    id INTEGER PRIMARY KEY AUTOINCREMENT,\n    project_id INTEGER,\n    name TEXT NOT NULL,\n    kind TEXT NOT NULL DEFAULT 'agent',\n    token_hash TEXT NOT NULL DEFAULT '',\n    capabilities_json TEXT NOT NULL DEFAULT '{}',\n    status TEXT NOT NULL DEFAULT 'NEVER_SEEN',\n    last_seen_at REAL,\n    current_run_id INTEGER,\n    created_by INTEGER NOT NULL DEFAULT 0,\n    created_at REAL NOT NULL,\n    revoked INTEGER NOT NULL DEFAULT 0\n, token_issued_at REAL, token_expires_at REAL)"
+  ],
+  [
+   "table",
+   "studio_recorder_sessions",
+   "studio_recorder_sessions",
+   "CREATE TABLE studio_recorder_sessions (\n    id INTEGER PRIMARY KEY AUTOINCREMENT,\n    project_id INTEGER NOT NULL,\n    environment_id INTEGER NOT NULL,\n    user_id INTEGER NOT NULL,\n    test_id INTEGER,\n    name TEXT NOT NULL DEFAULT '',\n    pairing_code TEXT NOT NULL,\n    token_hash TEXT NOT NULL DEFAULT '',\n    status TEXT NOT NULL DEFAULT 'WAITING_FOR_EXTENSION',\n    allowed_hosts_json TEXT NOT NULL DEFAULT '[]',\n    application_type TEXT NOT NULL DEFAULT 'generic_web',\n    last_seq INTEGER NOT NULL DEFAULT 0,\n    created_at REAL NOT NULL,\n    expires_at REAL NOT NULL,\n    finished_at REAL\n, edits_json TEXT NOT NULL DEFAULT '{}', paused INTEGER NOT NULL DEFAULT 0)"
+  ],
+  [
+   "table",
+   "studio_recorder_events",
+   "studio_recorder_events",
+   "CREATE TABLE studio_recorder_events (\n    id INTEGER PRIMARY KEY AUTOINCREMENT,\n    session_id INTEGER NOT NULL,\n    project_id INTEGER NOT NULL,\n    seq INTEGER NOT NULL,\n    payload_json TEXT NOT NULL,\n    received_at REAL NOT NULL,\n    UNIQUE(session_id, seq)\n)"
+  ],
+  [
+   "index",
+   "sqlite_autoindex_studio_recorder_events_1",
+   "studio_recorder_events",
+   null
+  ],
+  [
+   "table",
+   "studio_sources",
+   "studio_sources",
+   "CREATE TABLE studio_sources (\n    id INTEGER PRIMARY KEY AUTOINCREMENT,\n    project_id INTEGER NOT NULL,\n    title TEXT NOT NULL,\n    kind TEXT NOT NULL,\n    filename TEXT NOT NULL DEFAULT '',\n    sha256 TEXT NOT NULL,\n    text TEXT NOT NULL,\n    created_by INTEGER NOT NULL,\n    created_at REAL NOT NULL,\n    UNIQUE(project_id, sha256)\n)"
+  ],
+  [
+   "index",
+   "sqlite_autoindex_studio_sources_1",
+   "studio_sources",
+   null
+  ],
+  [
+   "table",
+   "studio_processes",
+   "studio_processes",
+   "CREATE TABLE studio_processes (\n    id INTEGER PRIMARY KEY AUTOINCREMENT,\n    project_id INTEGER NOT NULL,\n    name TEXT NOT NULL,\n    domain TEXT NOT NULL DEFAULT '',\n    description TEXT NOT NULL DEFAULT '',\n    steps_json TEXT NOT NULL DEFAULT '[]',\n    scenarios_json TEXT NOT NULL DEFAULT '[]',\n    actors_json TEXT NOT NULL DEFAULT '[]',\n    source_ids_json TEXT NOT NULL DEFAULT '[]',\n    confidence REAL NOT NULL DEFAULT 0,\n    generated_by TEXT NOT NULL DEFAULT 'rules',\n    review_status TEXT NOT NULL DEFAULT 'NEEDS_REVIEW',\n    reviewed_by INTEGER,\n    created_by INTEGER NOT NULL,\n    created_at REAL NOT NULL,\n    updated_at REAL NOT NULL\n, updated_by INTEGER, module TEXT NOT NULL DEFAULT '', functional_area TEXT NOT NULL DEFAULT '', discovery_id INTEGER, flow_json TEXT NOT NULL DEFAULT '{}', meta_json TEXT NOT NULL DEFAULT '{}')"
+  ],
+  [
+   "table",
+   "studio_healing",
+   "studio_healing",
+   "CREATE TABLE studio_healing (\n    id INTEGER PRIMARY KEY AUTOINCREMENT,\n    project_id INTEGER NOT NULL,\n    object_id INTEGER,\n    test_id INTEGER,\n    run_id INTEGER,\n    node_id TEXT NOT NULL DEFAULT '',\n    kind TEXT NOT NULL DEFAULT 'locator',\n    current_json TEXT NOT NULL DEFAULT '[]',\n    proposed_json TEXT NOT NULL DEFAULT '[]',\n    evidence_json TEXT NOT NULL DEFAULT '{}',\n    confidence REAL NOT NULL DEFAULT 0,\n    status TEXT NOT NULL DEFAULT 'PROPOSED',\n    decided_by INTEGER,\n    decided_at REAL,\n    created_at REAL NOT NULL\n)"
+  ],
+  [
+   "table",
+   "studio_discoveries",
+   "studio_discoveries",
+   "CREATE TABLE studio_discoveries (\n    id INTEGER PRIMARY KEY AUTOINCREMENT,\n    project_id INTEGER NOT NULL,\n    source_ids_json TEXT NOT NULL DEFAULT '[]',\n    mode TEXT NOT NULL DEFAULT 'rules',\n    summary_json TEXT NOT NULL DEFAULT '{}',\n    stats_json TEXT NOT NULL DEFAULT '{}',\n    created_by INTEGER NOT NULL,\n    created_at REAL NOT NULL\n)"
+  ],
+  [
+   "index",
+   "idx_sdisc_project",
+   "studio_discoveries",
+   "CREATE INDEX idx_sdisc_project ON studio_discoveries(project_id, id)"
+  ],
+  [
+   "table",
+   "studio_requirements",
+   "studio_requirements",
+   "CREATE TABLE studio_requirements (\n    id INTEGER PRIMARY KEY AUTOINCREMENT,\n    project_id INTEGER NOT NULL,\n    req_key TEXT NOT NULL,\n    source_id INTEGER,\n    process_id INTEGER,\n    discovery_id INTEGER,\n    kind TEXT NOT NULL DEFAULT 'requirement',\n    text TEXT NOT NULL,\n    module TEXT NOT NULL DEFAULT '',\n    functional_area TEXT NOT NULL DEFAULT '',\n    conditions_json TEXT NOT NULL DEFAULT '[]',\n    source_ref_json TEXT NOT NULL DEFAULT '{}',\n    meta_json TEXT NOT NULL DEFAULT '{}',\n    fingerprint TEXT NOT NULL,\n    generated_by TEXT NOT NULL DEFAULT 'rules',\n    review_status TEXT NOT NULL DEFAULT 'NEEDS_REVIEW',\n    reviewed_by INTEGER,\n    created_by INTEGER NOT NULL,\n    created_at REAL NOT NULL,\n    updated_at REAL NOT NULL, updated_by INTEGER,\n    UNIQUE(project_id, fingerprint),\n    UNIQUE(project_id, req_key)\n)"
+  ],
+  [
+   "index",
+   "sqlite_autoindex_studio_requirements_1",
+   "studio_requirements",
+   null
+  ],
+  [
+   "index",
+   "sqlite_autoindex_studio_requirements_2",
+   "studio_requirements",
+   null
+  ],
+  [
+   "index",
+   "idx_sreq_project",
+   "studio_requirements",
+   "CREATE INDEX idx_sreq_project ON studio_requirements(project_id, process_id)"
+  ],
+  [
+   "table",
+   "studio_test_designs",
+   "studio_test_designs",
+   "CREATE TABLE studio_test_designs (\n    id INTEGER PRIMARY KEY AUTOINCREMENT,\n    project_id INTEGER NOT NULL,\n    design_key TEXT NOT NULL,\n    process_id INTEGER,\n    name TEXT NOT NULL,\n    module TEXT NOT NULL DEFAULT '',\n    test_type TEXT NOT NULL,\n    priority TEXT NOT NULL DEFAULT 'MEDIUM',\n    requirement_ids_json TEXT NOT NULL DEFAULT '[]',\n    preconditions_json TEXT NOT NULL DEFAULT '[]',\n    test_data_json TEXT NOT NULL DEFAULT '[]',\n    steps_json TEXT NOT NULL DEFAULT '[]',\n    dependencies_json TEXT NOT NULL DEFAULT '[]',\n    source_refs_json TEXT NOT NULL DEFAULT '[]',\n    assumptions_json TEXT NOT NULL DEFAULT '[]',\n    missing_info_json TEXT NOT NULL DEFAULT '[]',\n    overlaps_json TEXT NOT NULL DEFAULT '[]',\n    tags_json TEXT NOT NULL DEFAULT '[]',\n    duplicate_of INTEGER,\n    fingerprint TEXT NOT NULL,\n    generated_by TEXT NOT NULL DEFAULT 'rules',\n    status TEXT NOT NULL DEFAULT 'PROPOSED',\n    edited INTEGER NOT NULL DEFAULT 0,\n    test_id INTEGER,\n    reviewed_by INTEGER,\n    created_by INTEGER NOT NULL,\n    created_at REAL NOT NULL,\n    updated_at REAL NOT NULL,\n    UNIQUE(project_id, fingerprint),\n    UNIQUE(project_id, design_key)\n)"
+  ],
+  [
+   "index",
+   "sqlite_autoindex_studio_test_designs_1",
+   "studio_test_designs",
+   null
+  ],
+  [
+   "index",
+   "sqlite_autoindex_studio_test_designs_2",
+   "studio_test_designs",
+   null
+  ],
+  [
+   "index",
+   "idx_std_project",
+   "studio_test_designs",
+   "CREATE INDEX idx_std_project ON studio_test_designs(project_id, process_id)"
+  ],
+  [
+   "table",
+   "studio_trace_links",
+   "studio_trace_links",
+   "CREATE TABLE studio_trace_links (\n    id INTEGER PRIMARY KEY AUTOINCREMENT,\n    project_id INTEGER NOT NULL,\n    requirement_id INTEGER NOT NULL,\n    test_id INTEGER NOT NULL,\n    origin TEXT NOT NULL DEFAULT 'manual',\n    test_version INTEGER,\n    created_by INTEGER NOT NULL,\n    created_at REAL NOT NULL,\n    removed_by INTEGER,\n    removed_at REAL\n)"
+  ],
+  [
+   "index",
+   "idx_stl_project",
+   "studio_trace_links",
+   "CREATE INDEX idx_stl_project ON studio_trace_links(project_id, requirement_id)"
+  ],
+  [
+   "trigger",
+   "trg_stv_noupd",
+   "studio_test_versions",
+   "CREATE TRIGGER trg_stv_noupd BEFORE UPDATE ON studio_test_versions BEGIN SELECT RAISE(ABORT, 'studio_test_versions is append-only'); END"
+  ],
+  [
+   "trigger",
+   "trg_stv_nodel",
+   "studio_test_versions",
+   "CREATE TRIGGER trg_stv_nodel BEFORE DELETE ON studio_test_versions BEGIN SELECT RAISE(ABORT, 'studio_test_versions is append-only'); END"
+  ],
+  [
+   "trigger",
+   "trg_sov_noupd",
+   "studio_object_versions",
+   "CREATE TRIGGER trg_sov_noupd BEFORE UPDATE ON studio_object_versions BEGIN SELECT RAISE(ABORT, 'studio_object_versions is append-only'); END"
+  ],
+  [
+   "trigger",
+   "trg_sov_nodel",
+   "studio_object_versions",
+   "CREATE TRIGGER trg_sov_nodel BEFORE DELETE ON studio_object_versions BEGIN SELECT RAISE(ABORT, 'studio_object_versions is append-only'); END"
+  ],
+  [
+   "trigger",
+   "trg_ste_noupd",
+   "studio_test_events",
+   "CREATE TRIGGER trg_ste_noupd BEFORE UPDATE ON studio_test_events BEGIN SELECT RAISE(ABORT, 'studio_test_events is append-only'); END"
+  ],
+  [
+   "trigger",
+   "trg_srs_frozen",
+   "studio_run_steps",
+   "CREATE TRIGGER trg_srs_frozen BEFORE UPDATE ON studio_run_steps WHEN (SELECT status FROM studio_runs WHERE id=OLD.run_id) IN ('PASSED','FAILED','NOT_VERIFIED','BLOCKED','CANCELLED') BEGIN SELECT RAISE(ABORT, 'steps of a finished run are immutable'); END"
+  ]
+ ],
+ "schema_migrations": [
+  [
+   "add_column:users.role",
+   "3d3d6d75ddca1594",
+   "applied"
+  ],
+  [
+   "add_column:users.client_name",
+   "c7dfd9977225b72b",
+   "applied"
+  ],
+  [
+   "add_column:users.allowed_features",
+   "a752b791d4eb577a",
+   "applied"
+  ],
+  [
+   "add_column:users.theme_variant",
+   "f7d8e0d1b41a4ff8",
+   "applied"
+  ],
+  [
+   "add_column:job_history.output_pdf_path",
+   "309353eae80a677e",
+   "applied"
+  ],
+  [
+   "add_column:job_history.project_id",
+   "c2cc028cac0feda7",
+   "applied"
+  ],
+  [
+   "create_index:idx_jh_project",
+   "cf88d17e5169ffe3",
+   "ensured"
+  ],
+  [
+   "add_column:copilot_chat_sessions.session_type",
+   "4d7b3c283d927488",
+   "applied"
+  ],
+  [
+   "add_column:copilot_chat_messages.payload_json",
+   "1390df8a07522540",
+   "applied"
+  ],
+  [
+   "add_column:test_execution_records.source",
+   "24dfd3d75ba52fd7",
+   "applied"
+  ],
+  [
+   "add_column:test_execution_records.run_id",
+   "01982d4d151c90d0",
+   "applied"
+  ],
+  [
+   "create_index:idx_ter_run",
+   "868cc5ecae62be93",
+   "ensured"
+  ],
+  [
+   "add_column:executable_test_definitions.force_fail_step",
+   "3c0b9feed0315349",
+   "applied"
+  ],
+  [
+   "add_column:executable_test_definitions.force_fail_message",
+   "6f874f95f302b6df",
+   "applied"
+  ],
+  [
+   "add_column:execution_runs.suite_run_id",
+   "2ca07e38e196bf60",
+   "applied"
+  ],
+  [
+   "create_index:idx_er_suite_run",
+   "e76fa9d62b452773",
+   "ensured"
+  ],
+  [
+   "add_column:execution_runs.suite_id",
+   "a3e272db52b539a4",
+   "applied"
+  ],
+  [
+   "create_index:idx_er_suite_id",
+   "3bdfce52aa6521fe",
+   "ensured"
+  ],
+  [
+   "add_column:execution_runs.release_phase",
+   "f85f21dc0702b71b",
+   "applied"
+  ],
+  [
+   "create_index:idx_er_release_phase",
+   "f970185fd65431ab",
+   "ensured"
+  ],
+  [
+   "add_column:execution_runs.release_cycle_id",
+   "95af1856ab834929",
+   "applied"
+  ],
+  [
+   "create_index:idx_er_release_cycle_id",
+   "f60878cc5a0d65e8",
+   "ensured"
+  ],
+  [
+   "create_table:organizations",
+   "726fa2e523dbc617",
+   "ensured"
+  ],
+  [
+   "add_column:users.org_id",
+   "84c960406f1bab5f",
+   "applied"
+  ],
+  [
+   "add_column:copilot_projects.org_id",
+   "675849f87c9b9e97",
+   "applied"
+  ],
+  [
+   "create_index:idx_cp_org",
+   "0462e5c70a171847",
+   "ensured"
+  ],
+  [
+   "create_index:idx_users_org",
+   "003299c500a38351",
+   "ensured"
+  ],
+  [
+   "add_column:execution_webhook_events.kg_applied",
+   "7974a9d177054b40",
+   "already_present"
+  ],
+  [
+   "add_column:execution_webhook_events.kb_applied",
+   "a3c07b58f3b83350",
+   "already_present"
+  ],
+  [
+   "add_column:otm_scenario_library_collections.rolled_back_by",
+   "62759988bd5c4389",
+   "already_present"
+  ],
+  [
+   "add_column:otm_scenario_library_collections.rolled_back_at",
+   "f8e8ff6dccd4cb1d",
+   "already_present"
+  ],
+  [
+   "add_column:otm_scenario_library_scenarios.title",
+   "42167e0532bc99bd",
+   "already_present"
+  ],
+  [
+   "add_column:otm_scenario_library_scenarios.oracle_source_refs_json",
+   "843cd7b67b0145e8",
+   "already_present"
+  ],
+  [
+   "add_column:otm_scenario_library_scenarios.oracle_source_url",
+   "400a3ff2b97a5d07",
+   "already_present"
+  ],
+  [
+   "add_column:otm_scenario_library_scenarios.oracle_source_title",
+   "7186a1dcfc54dce6",
+   "already_present"
+  ],
+  [
+   "add_column:otm_scenario_library_scenarios.source_release",
+   "865168f43b6a4168",
+   "already_present"
+  ],
+  [
+   "add_column:otm_scenario_library_scenarios.source_validation_status",
+   "b08b9d77a8b2b997",
+   "already_present"
+  ],
+  [
+   "add_column:otm_scenario_library_scenarios.source_snapshot_hash",
+   "c79d6a3b7acb83b4",
+   "already_present"
+  ],
+  [
+   "add_column:otm_scenario_library_project_journey_drafts.revision",
+   "5663888d2600bfbb",
+   "already_present"
+  ],
+  [
+   "add_column:otm_scenario_library_project_journey_drafts.is_customized",
+   "12519497025b0ae2",
+   "already_present"
+  ],
+  [
+   "add_column:project_members.expires_at",
+   "5cfc394f7b7c544f",
+   "applied"
+  ],
+  [
+   "create_index:idx_pm_expires",
+   "2923866218a10afb",
+   "ensured"
+  ]
+ ]
+}

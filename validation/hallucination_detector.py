@@ -12,7 +12,6 @@ Returns a list of (field, reason) tuples. Empty list = no issues detected.
 from __future__ import annotations
 
 import re
-from typing import Any
 
 # Canonical Oracle Fusion module name fragments (partial match is enough)
 _KNOWN_MODULE_FRAGMENTS = {

@@ -1,0 +1,36 @@
+{
+  "kb_id": "0a874c89-a962-405e-b74e-7055ea59360e",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T23:00:42.756533+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T23:00:42.756533+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Project Management",
+    "oracle_release": "26B",
+    "pillar": "Projects",
+    "guide_code": "oapfm",
+    "guide_title": "Implementing Project Financial Management and Grants Management",
+    "chapter_title": "Example of Using Multiple Project and Business Units",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/oapfm/example-of-using-multiple-project-and-business-units.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "multiple project units with multiple business\nunits",
+    "oapfm",
+    "oracle_docs",
+    "project management",
+    "projects",
+    "single project unit with multiple business units"
+  ],
+  "content": "Oracle Projects \u2014 Project Management: Implementing Project Financial Management and Grants Management. Chapter: Example of Using Multiple Project and Business Units. Sections: Single Project Unit with Multiple Business Units, Multiple Project Units with Multiple Business\nUnits. A project unit defines a set of rules and options for creating and managing the nonfinancial aspects of projects, such as project definition, scheduling, and reporting. You can define one or more project units based on how granular you want to separate processing options, reference data, security, and other controls. The list of project units can be different and independent from the list of business units that perform your enterprise financials functions, such as payables and receivables. Following are two examples of associating project\nunits and business units. Single Project Unit with Multiple Business Units A consulting company has offices in the US, Canada,\nand Mexico. Each location uses local purchasing and payables practices.\nThe company uses projects to track time and expenses for billing through\ncontracts. The following graphic illustrates an example of single\nproject unit that is associated with multiple business units. Multiple Project Units with Multiple Business\nUnits A products and services company has main offices in\nthe US and a warehouse and sales office in Canada. Due to operations\nin two different countries, the company partitions financial data\nby using two business units. The research processes are the same in\nboth countries, so a single project unit facilitates common project\nmanagement practices. The company has an information technology (IT)\nservices project unit that is associated with US business unit. It\nalso has a sales and consulting project unit that is associated with\nboth the US and Canadian business units. The consulting line of business\nuses projects to manage consulting engagements and provide billing\ndetails to contracts. The internal real estate line of business uses\nprojects to manage the US and Canada facilities, including new construction\nand repairs. The following graphic illustrates an example of multiple\nproject units that are associated with multiple business units.",
+  "chapter_title": "Example of Using Multiple Project and Business Units",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/oapfm/example-of-using-multiple-project-and-business-units.html",
+  "guide_title": "Implementing Project Financial Management and Grants Management",
+  "product": "Project Management",
+  "pillar": "Projects"
+}

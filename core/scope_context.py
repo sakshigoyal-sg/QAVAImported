@@ -19,21 +19,34 @@ Deliberately a thin wrapper over the existing, already-tested visibility
 rule (core/database.py::_project_visibility_where / get_project_for_user /
 get_visible_projects — the same logic app.py's _kg_for_user /
 _kg_visible_project_ids already used for the Knowledge Graph) rather than a
-new membership model. core/database.py's `project_members` table is defined
-but dead (confirmed: never queried anywhere) — org_id-based visibility is
-the real, enforced membership mechanism today, and ScopeContext resolves
-against that, not against project_members.
+new membership model. Since G1-1 Step 3 (2026-11-04) that rule is: the
+project owner OR an explicit `project_members` row, for every role except
+super_admin (who sees everything). Same-org org_admin visibility was removed.
+
+SEC-040 (2026-11-08): a context minted here carries a private marker
+(`_VERIFIED`) that core/repository_scope.py::require_project_scope() checks,
+so repository functions taking `scope=` can refuse a hand-built context.
 """
 from __future__ import annotations
 
 import logging
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Optional
 
 import core.database as _db
 from core.rbac import is_privileged_user
 
 logger = logging.getLogger(__name__)
+
+# SEC-040 (2026-11-08): a ScopeContext is only accepted by
+# core/repository_scope.py::require_project_scope() when it was produced by
+# resolve_scope() below — i.e. after a real
+# get_project_for_user() lookup. The marker is a private module object, so a
+# ScopeContext built by hand (e.g. from a raw request int) does not carry it.
+# This guards against the accidental case ("I had a project_id, so I wrapped
+# it"), not against deliberately hostile in-process code, which could import
+# the marker; there is no in-process boundary against that.
+_VERIFIED = object()
 
 
 class ScopeDeniedError(Exception):
@@ -62,6 +75,8 @@ class ScopeContext:
     org_id: Optional[int]
     is_privileged: bool
     project_id: Optional[str]
+    # Set only by resolve_scope(); see _VERIFIED above.
+    _verified: object = field(default=None, repr=False, compare=False)
 
     def requires_project(self, operation: str = "") -> str:
         """Return project_id or raise ScopeDeniedError — for call sites that
@@ -86,13 +101,24 @@ async def resolve_scope(
     silently dropping to an unscoped context. If it's omitted/blank, the
     returned context simply carries no project (fine for a user-wide list
     operation; callers needing one must call .requires_project())."""
+    scope, _project = await _resolve(current_user, requested_project_id)
+    return scope
+
+
+def is_verified_scope(scope: object) -> bool:
+    """True only for a ScopeContext minted by resolve_scope()."""
+    return isinstance(scope, ScopeContext) and scope._verified is _VERIFIED
+
+
+async def _resolve(current_user: dict, requested_project_id: Optional[object]):
     is_priv = is_privileged_user(current_user)
     validated_project_id: Optional[str] = None
+    project = None
     if requested_project_id is not None and str(requested_project_id).strip():
         try:
             pid_int = int(requested_project_id)
-        except (TypeError, ValueError):
-            raise ScopeDeniedError(f"malformed project_id: {requested_project_id!r}")
+        except (TypeError, ValueError) as _err:
+            raise ScopeDeniedError(f"malformed project_id: {requested_project_id!r}") from _err
         project = await _db.get_project_for_user(pid_int, current_user)
         if project is None:
             raise ScopeDeniedError(
@@ -105,7 +131,8 @@ async def resolve_scope(
         org_id=current_user.get("org_id"),
         is_privileged=is_priv,
         project_id=validated_project_id,
-    )
+        _verified=_VERIFIED,
+    ), project
 
 
 async def visible_project_ids(current_user: dict) -> Optional[list]:

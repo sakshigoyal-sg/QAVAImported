@@ -31,3 +31,8 @@ dt { color: var(--muted); font-size: 12px; } dd { margin: 0; overflow-wrap: anyw
 .cand { display: flex; gap: 4px; margin-bottom: 4px; } .cand select { width: 105px; flex: none; }
 .warn { background: #fffbeb; border: 1px solid #fde68a; color: #92400e; border-radius: 6px; padding: 6px 8px; margin-bottom: 6px; font-size: 12px; }
 .save { border-top: 1px solid var(--line); margin-top: 10px; padding-top: 4px; }
+
+.badge.win { background: #dbeafe; color: #1e40af; } .badge.added { background: #fef3c7; color: #92400e; }
+.adder { border: 1px solid var(--line); border-radius: 8px; padding: 8px; margin: 6px 0; }
+.adder textarea { width: 100%; min-height: 54px; font: 12px ui-monospace, SFMono-Regular, Menlo, monospace; box-sizing: border-box; }
+.adder .two { display: flex; gap: 6px; } .adder .two > * { flex: 1; min-width: 0; }

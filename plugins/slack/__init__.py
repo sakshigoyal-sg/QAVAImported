@@ -41,9 +41,11 @@ class SlackPlugin(Plugin):
 
         # The webhook URL is a credential (anyone holding it can post to the channel) and the
         # caller supplies it, so it is checked here and not only by the route in front of us.
-        from core.url_safety import validate_outbound_url, UnsafeURLError
+        # Pinned to the validated IP so a DNS record that changes between this check and the
+        # connect below can't retarget the request (DNS rebinding).
+        from core.url_safety import resolve_pinned_target, UnsafeURLError
         try:
-            await asyncio.to_thread(validate_outbound_url, self.webhook_url, label="Slack webhook URL")
+            pinned = await asyncio.to_thread(resolve_pinned_target, self.webhook_url, label="Slack webhook URL")
         except UnsafeURLError as e:
             return {"success": False, "error": str(e)}
 
@@ -83,7 +85,8 @@ class SlackPlugin(Plugin):
 
         try:
             async with httpx.AsyncClient(timeout=10, follow_redirects=False) as client:
-                resp = await client.post(self.webhook_url, json=message)
+                resp = await client.post(pinned.request_url, json=message,
+                                          headers=pinned.extra_headers, extensions=pinned.extensions)
             if resp.status_code == 200:
                 return {"success": True}
             return {"success": False, "error": f"Slack returned HTTP {resp.status_code}."}

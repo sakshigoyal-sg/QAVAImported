@@ -18,11 +18,9 @@ from __future__ import annotations
 import asyncio
 import logging
 import time
-from typing import Any
 
 from .agent import OracleAgent
 from .portal_client import PortalClient
-from .memory import AgentMemory
 from .knowledge_ingester import KnowledgeIngester
 from .tools import ToolExecutor
 from .sub_agents import MonitoringAgent, QualityAgent, KnowledgeAgent, ReportAgent
@@ -106,6 +104,7 @@ class ManagerAgent:
         model: str = "claude-opus-4-6",
         provider: str = "anthropic",
         memory_dir: str = "agent_memory",
+        memory_scope=None,
     ):
         self.portal_url = portal_url
         self.portal_email = portal_email
@@ -125,6 +124,7 @@ class ManagerAgent:
             model=model,
             provider=provider,
             memory_dir=memory_dir,
+            memory_scope=memory_scope,
         )
 
     # ── Main entry points ──────────────────────────────────────────────────────

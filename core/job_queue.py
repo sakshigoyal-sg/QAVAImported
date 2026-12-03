@@ -36,23 +36,16 @@ import json
 import logging
 import os
 import time
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List
 
 from core.durable_jobs import DDL
+
+from core.pg_password import postgres_dsn as _dsn
+from core.postgres_bootstrap import connect_with_schema
 
 logger = logging.getLogger(__name__)
 
 _schema_ready = False
-
-
-def _dsn() -> str:
-    return (
-        f"postgresql://{os.environ.get('POSTGRES_USER', 'oracle')}:"
-        f"{os.environ.get('POSTGRES_PASSWORD', 'oracledev')}@"
-        f"{os.environ.get('POSTGRES_HOST', 'localhost')}:"
-        f"{os.environ.get('POSTGRES_PORT', '5432')}/"
-        f"{os.environ.get('POSTGRES_DB', 'portal')}"
-    )
 
 
 async def _connect():
@@ -75,27 +68,25 @@ async def _connect():
     if not settings.enable_durable_job_queue:
         return None
     try:
-        import asyncpg
-        conn = await asyncpg.connect(dsn=_dsn())
-        if not _schema_ready:
-            for stmt in DDL.strip().split(";\n\n"):
-                stmt = stmt.strip()
-                if stmt:
-                    await conn.execute(stmt + ";")
-            _schema_ready = True
+        statements = (stmt.strip() + ";" for stmt in DDL.strip().split(";\n\n") if stmt.strip()) if not _schema_ready else ()
+        conn = await connect_with_schema(_dsn(), statements)
+        _schema_ready = True
         return conn
     except Exception as e:
         logger.warning("job_queue: PostgreSQL unavailable, durable job envelope disabled for this call: %s", e)
         return None
 
 
-async def mark_job_running(job_id: str, job_type: str, user_id: int, params: Dict[str, Any]) -> None:
-    """Best-effort: write the durable envelope at job creation. `params`
-    should already be redacted (callers pass job.params, which is built via
-    app.py's _safe_params())."""
+async def mark_job_running(job_id: str, job_type: str, user_id: int, params: Dict[str, Any]) -> bool:
+    """Write the durable envelope at job creation. `params` should already be
+    redacted (callers pass job.params, which is built via app.py's
+    _safe_params()). Never raises; returns True only once the row is
+    committed (or already existed), False if the queue is disabled or the
+    write failed — app.py::_track_job awaits this before scheduling the job
+    body and logs loudly on False (ADR-079(a))."""
     conn = await _connect()
     if conn is None:
-        return
+        return False
     try:
         payload = json.dumps({"user_id": user_id, "job_type": job_type, "params": params}, default=str)
         now = time.time()
@@ -107,8 +98,10 @@ async def mark_job_running(job_id: str, job_type: str, user_id: int, params: Dic
             """,
             job_id, job_type, f"pid-{os.getpid()}", now, payload,
         )
+        return True
     except Exception as e:
-        logger.warning("job_queue.mark_job_running failed for %s: %s", job_id, e)
+        logger.error("job_queue.mark_job_running failed for %s: %s", job_id, e)
+        return False
     finally:
         await conn.close()
 

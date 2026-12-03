@@ -1,0 +1,34 @@
+{
+  "kb_id": "ecf4b757-60ed-44e3-a798-d5b9d972b347",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:41:57.993782+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:41:57.993782+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Payroll",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faagp",
+    "guide_title": "Administering Global Payroll",
+    "chapter_title": "Use Transaction Design Studio to Configure Field Displays",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faagp/use-transaction-design-studio-to-configure-field-displays.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faagp",
+    "hcm",
+    "oracle_docs",
+    "payroll"
+  ],
+  "content": "Oracle HCM \u2014 Payroll: Administering Global Payroll. Chapter: Use Transaction Design Studio to Configure Field Displays. Sections: . Use the Transaction Design Studio (TDS) to configure transactions and pages for responsive applications. TDS is available within the HCM Experience Design Studio. You can control the visibility of attributes that are displayed either as Delivered or Enabled , and the availability of fields and sections of a transaction based on the user's role, person's business unit, or legal employer. By default, the responsive pages display the often used attributes and hide the less often used attributes. Use Page Composer to personalize the responsive pages and display the attributes and tabs delivered within the feature. Here's how you start HCM Experience Design Studio: Sign in to the application as Human Capital Management Application Administrator with Access HCM Page Configurator (HRC_ACCESS_HCM_TRANSACTION_CONFIGURATOR_PRIV) privilege. This privilege provides you access to TDS in HCM Experience Design Studio. Enable a sandbox to compose data for configuring business objects. On the Home page, click the HCM Experience Design Studio quick action under the My Client Groups tab. Under Settings and Actions , click Edit Pages . Select the site layer and click OK .",
+  "chapter_title": "Use Transaction Design Studio to Configure Field Displays",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faagp/use-transaction-design-studio-to-configure-field-displays.html",
+  "guide_title": "Administering Global Payroll",
+  "product": "Payroll",
+  "pillar": "HCM"
+}

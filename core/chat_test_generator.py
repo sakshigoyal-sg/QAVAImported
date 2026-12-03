@@ -46,7 +46,7 @@ def _strip_release_tag(tc_name: str):
     return _RELEASE_TAG_RE.sub("", tc_name, count=1), m.group(1).upper()
 
 
-def _hydrate_kb_hits(hits: list) -> list:
+def _hydrate_kb_hits(hits: list, project_id: Optional[object] = None) -> list:
     """KnowledgeBase.retrieve_relevant_test_cases() (semantic search) only
     returns shallow metadata — tc_name/module/test_type/relevance, no steps
     at all. This was the real cause of both the missing-detail and the
@@ -71,10 +71,19 @@ def _hydrate_kb_hits(hits: list) -> list:
     few-shot grounding text handed to the model (_build_similar_tc_context
     reads these same dicts directly), so the model isn't shown "[26A] "-
     prefixed examples to imitate in fresh generations either."""
-    import core.database as _db
+    # VAPT-006: resolve by name INSIDE the caller's scope (kb_scoped_queries,
+    # STRICT). The unscoped lookup returned the newest same-named row from
+    # ANY tenant (or a quarantined legacy row), so a correctly scoped
+    # semantic hit was hydrated with another project's steps and test data.
+    # No project -> nothing (fail closed, like retrieve_relevant_test_cases).
+    from core.kb_scoped_queries import STRICT, get_full_tc_by_name
+    pid = str(project_id).strip() if project_id not in (None, "") else ""
+    if not pid:
+        return []
     hydrated = []
     for h in hits:
-        full = _db.get_full_tc_by_name_sync(h.get("tc_name", ""), h.get("module", ""))
+        full = get_full_tc_by_name(h.get("tc_name", ""), h.get("module", ""),
+                                   project_id=pid, mode=STRICT)
         if not full or not full.get("steps_text"):
             continue
         step_count = len([p for p in full["steps_text"].split(" | ") if p.strip()])
@@ -301,7 +310,7 @@ def generate_for_scope(
         kb = KnowledgeBase()
         hits = kb.retrieve_relevant_test_cases(query_text, module=detected_module, limit=6,
                                                 caller_project_id=params.get("project_id"))
-        kb_block = _build_similar_tc_context(_hydrate_kb_hits(hits))
+        kb_block = _build_similar_tc_context(_hydrate_kb_hits(hits, params.get("project_id")))
     except Exception as e:
         logger.warning("[ChatTestGen] KB grounding lookup failed, generating unaided: %s", e)
         kb_block = ""
@@ -385,7 +394,7 @@ def generate_without_inventory(
         if test_type:
             filtered = [h for h in hits if (h.get("test_type") or "").lower() == test_type.lower()]
             hits = filtered or hits
-        hydrated = _hydrate_kb_hits(hits)
+        hydrated = _hydrate_kb_hits(hits, caller_project_id)
     except Exception as e:
         logger.warning("[ChatTestGen] KB search failed, skipping to general-knowledge fallback: %s", e)
         hydrated = []

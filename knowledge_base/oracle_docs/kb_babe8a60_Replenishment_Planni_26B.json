@@ -1,0 +1,36 @@
+{
+  "kb_id": "babe8a60-644d-409b-b80e-ae417fa60e40",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:55:51.862316+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:55:51.862316+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Replenishment Planning",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "faurp",
+    "guide_title": "Using Replenishment Planning",
+    "chapter_title": "How to Enable the Replenishment Planning Work Area",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faurp/how-to-enable-the-replenishment-planning-work-area.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "assign the applicable job role to the applicable\nusers",
+    "chapter",
+    "faurp",
+    "opt in to the replenishment planning feature",
+    "oracle_docs",
+    "replenishment planning",
+    "scm"
+  ],
+  "content": "Oracle SCM \u2014 Replenishment Planning: Using Replenishment Planning. Chapter: How to Enable the Replenishment Planning Work Area. Sections: Opt In to the Replenishment Planning Feature, Assign the Applicable Job Role to the Applicable\nUsers. To enable the Replenishment Planning work\narea, you must perform two setup tasks. You can perform these tasks in any order, but you\nmust do both before a user can access the work area. Opt in to the Replenishment Planning\nfeature Assign a job role to the applicable\nusers Opt In to the Replenishment Planning Feature You perform this opt in one time for your overall\nsite. Offering: Supply Chain Planning Feature: Replenishment Planning For more information regarding how to opt in to features,\nrefer to the Using Functional Setup Manager guide, Offering Configuration\nchapter in the Oracle Help Center. Assign the Applicable Job Role to the Applicable\nUsers Assign a job role to the user associated with each of your replenishment planners that includes these privileges: Monitor Replenishment Planning Work Area (MSC_MONITOR_REPLENISHMENT_PLANNING_WORK_AREA_PRIV) Manage Segments (MSC_MANAGE_SEGMENTS_PRIV) For more information regarding how to assign job\nroles to users, refer to the Securing SCM guide, Role Provisioning\nchapter in the Oracle Help Center.",
+  "chapter_title": "How to Enable the Replenishment Planning Work Area",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faurp/how-to-enable-the-replenishment-planning-work-area.html",
+  "guide_title": "Using Replenishment Planning",
+  "product": "Replenishment Planning",
+  "pillar": "SCM"
+}

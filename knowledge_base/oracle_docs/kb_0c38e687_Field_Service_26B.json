@@ -1,0 +1,34 @@
+{
+  "kb_id": "0c38e687-8eb3-4b91-897e-642175ac202a",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T23:05:09.675794+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T23:05:09.675794+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Field Service",
+    "oracle_release": "26B",
+    "pillar": "CX",
+    "guide_code": "faaca",
+    "guide_title": "Using Core Application \u2014 Field Service",
+    "chapter_title": "Restart or Reload the Application",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/field-service/faaca/t-restart-the-application.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "cx",
+    "faaca",
+    "field service",
+    "oracle_docs"
+  ],
+  "content": "Oracle CX \u2014 Field Service: Using Core Application \u2014 Field Service. Chapter: Restart or Reload the Application. Sections: . You can restart or reload the application. Due to server side or in browser functions, a blank screen was displayed when the application did not load. Now, the application will detect such errors arising during the loading process and will try to automatically resolve them. For users this may lead to slightly longer time of loading. However, all the issues cannot be automatically fixed. In such situations, the solution is to reload the application or in some cases clear the cache and restart the application. Whenever such a situation occurs, the application displays a screen prompting that the application is unable to load: Click Reload to reload the application to fix the issue with a simple reload. If that doesn't work, click Clear the cache and Reload. This will clear the cache and reload the application thereby, solving all the cases that were causing the issue. This action will clear data related to Oracle Field Service from the device and any such data that was not synced to the server may be lost. you will be redirected to the login page from where you can login to the application as usual. Now, the application will detect such errors arising during the loading process and will try to automatically resolve them.",
+  "chapter_title": "Restart or Reload the Application",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/field-service/faaca/t-restart-the-application.html",
+  "guide_title": "Using Core Application \u2014 Field Service",
+  "product": "Field Service",
+  "pillar": "CX"
+}

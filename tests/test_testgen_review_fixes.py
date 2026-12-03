@@ -960,6 +960,25 @@ def test_xlsx_hidden_sheet_is_tagged_and_trailing_blank_columns_trimmed(tmp_path
     assert any("hidden" in w for w in parsed.warnings)
 
 
+def test_workbook_dimension_reset_failure_does_not_return_partial_input(tmp_path, monkeypatch):
+    import openpyxl
+    from openpyxl.worksheet._read_only import ReadOnlyWorksheet
+
+    wb = openpyxl.Workbook()
+    wb.active.append(["First row"])
+    wb.active.append(["A row that might be omitted"])
+    path = tmp_path / "requirements.xlsx"
+    wb.save(path)
+
+    def fail_reset(sheet):
+        raise RuntimeError("private parser diagnostic")
+
+    monkeypatch.setattr(ReadOnlyWorksheet, "reset_dimensions", fail_reset)
+    with pytest.raises(DocumentParseError, match="could not be read") as error:
+        parse_document(str(path))
+    assert "private parser diagnostic" not in str(error.value)
+
+
 def test_csv_handles_windows_encoding_and_semicolon_delimiter(tmp_path):
     parsed = parse_document(_write(tmp_path, "cp.csv", "name;qty\ncaf\xe9;1\nth\xe9;2\n".encode("cp1252")))
     assert "café | 1" in parsed.raw_text and "name | qty" in parsed.raw_text
@@ -1133,3 +1152,132 @@ def test_topup_failure_reports_only_the_requirements_that_still_have_gaps(monkey
         module_prefix="PAY", kb_block="", section_name="", context_block="",
         test_type_mandate=None, fr_matches={}, variant_families=None, tc_id_start=1, system_prompt="sys")
     assert added == [] and [f["id"] for f in failed] == ["FR-002"]
+
+
+# ── G1-2: durable, queryable record of which provider served each call ──────
+
+def test_record_provider_call_writes_a_durable_telemetry_row(monkeypatch):
+    seen = {}
+
+    def fake_record(**kwargs):
+        seen.update(kwargs)
+    import core.database as _db
+    monkeypatch.setattr(_db, "record_telemetry_event_sync", fake_record)
+
+    tg._record_provider_call("anthropic", "claude-opus-5-5", "test_generation", 1234)
+    assert seen["event_type"] == "provider_call"
+    assert seen["provider"] == "anthropic"
+    assert seen["model"] == "claude-opus-5-5"
+    assert seen["job_type"] == "test_generation"
+    assert seen["duration_ms"] == 1234
+    assert seen.get("error") is None
+
+
+def test_record_provider_call_on_failure_carries_the_error(monkeypatch):
+    seen = {}
+
+    def fake_record(**kwargs):
+        seen.update(kwargs)
+    import core.database as _db
+    monkeypatch.setattr(_db, "record_telemetry_event_sync", fake_record)
+
+    tg._record_provider_call("groq", "m", "impact_analysis", 50, error="rate limited")
+    assert seen["error"] == "rate limited"
+    assert seen["job_type"] == "impact_analysis"
+
+
+def test_record_provider_call_never_raises_even_if_telemetry_write_fails(monkeypatch):
+    import core.database as _db
+
+    def boom(**kwargs):
+        raise RuntimeError("db is down")
+    monkeypatch.setattr(_db, "record_telemetry_event_sync", boom)
+    tg._record_provider_call("anthropic", "m", "video_analysis", 1)  # must not raise
+
+
+def test_call_ai_records_a_provider_call_on_success(monkeypatch):
+    seen = {}
+
+    def fake_impl(client, provider, model, sp, up, max_tokens=4096, call_purpose="", temperature=0.25):
+        return "ok"
+    monkeypatch.setattr(tg, "_call_ai_impl", fake_impl)
+
+    def fake_record_provider_call(provider, model, call_purpose, duration_ms, error=None):
+        seen.update(provider=provider, model=model, call_purpose=call_purpose, error=error)
+    monkeypatch.setattr(tg, "_record_provider_call", fake_record_provider_call)
+
+    out = tg.call_ai(object(), "anthropic", "claude-opus-5-5", "sys", "user", call_purpose="test_generation")
+    assert out == "ok"
+    assert seen == {"provider": "anthropic", "model": "claude-opus-5-5",
+                    "call_purpose": "test_generation", "error": None}
+
+
+def test_call_ai_records_a_provider_call_on_failure(monkeypatch):
+    seen = {}
+
+    def fake_impl(*a, **k):
+        raise RuntimeError("provider exploded")
+    monkeypatch.setattr(tg, "_call_ai_impl", fake_impl)
+
+    def fake_record_provider_call(provider, model, call_purpose, duration_ms, error=None):
+        seen.update(provider=provider, model=model, error=error)
+    monkeypatch.setattr(tg, "_record_provider_call", fake_record_provider_call)
+
+    with pytest.raises(RuntimeError):
+        tg.call_ai(object(), "groq", "m", "sys", "user", call_purpose="impact_analysis")
+    assert seen["provider"] == "groq" and "provider exploded" in seen["error"]
+
+
+def test_call_ai_refuses_a_disallowed_provider_even_called_directly(monkeypatch):
+    # G1-2 (2026-11-23): the mandatory, fail-closed gateway check — this must
+    # hold even if a caller bypasses get_enterprise_providers()'s own
+    # filtering entirely and hands call_ai() a disallowed provider directly.
+    from core.enterprise_provider import ProviderNotAllowedError
+    monkeypatch.setenv("ALLOWED_LLM_PROVIDERS_CUSTOMER_CONTENT", "anthropic")
+
+    def fake_impl(*a, **k):
+        raise AssertionError("must never reach the real provider dispatch")
+    monkeypatch.setattr(tg, "_call_ai_impl", fake_impl)
+
+    with pytest.raises(ProviderNotAllowedError):
+        tg.call_ai(object(), "groq", "m", "sys", "user", call_purpose="test_generation")
+
+
+def test_call_ai_allows_a_listed_provider(monkeypatch):
+    monkeypatch.setenv("ALLOWED_LLM_PROVIDERS_CUSTOMER_CONTENT", "anthropic,groq")
+    monkeypatch.setattr(tg, "_call_ai_impl", lambda *a, **k: "ok")
+    assert tg.call_ai(object(), "groq", "m", "sys", "user") == "ok"
+
+
+def test_call_ai_applies_gateway_data_minimization_when_enabled(monkeypatch):
+    # G1-6 (2026-11-23): minimization now runs inside call_ai() itself, so it
+    # covers every caller, not only the 3 document-text call sites that
+    # already pre-minimize their own raw text.
+    monkeypatch.setenv("ENABLE_DATA_MINIMIZATION", "true")
+    seen = {}
+
+    def fake_impl(client, provider, model, sp, up, max_tokens=4096, call_purpose="", temperature=0.25):
+        seen["system_prompt"] = sp
+        seen["user_prompt"] = up
+        return "ok"
+    monkeypatch.setattr(tg, "_call_ai_impl", fake_impl)
+
+    tg.call_ai(object(), "anthropic", "m", "contact j.smith@example.com for help",
+               "customer SSN is 123-45-6789", call_purpose="test_generation")
+    assert "j.smith@example.com" not in seen["system_prompt"]
+    assert "[REDACTED_EMAIL]" in seen["system_prompt"]
+    assert "123-45-6789" not in seen["user_prompt"]
+    assert "[REDACTED_SSN]" in seen["user_prompt"]
+
+
+def test_call_ai_skips_minimization_when_disabled(monkeypatch):
+    monkeypatch.delenv("ENABLE_DATA_MINIMIZATION", raising=False)
+    seen = {}
+
+    def fake_impl(client, provider, model, sp, up, max_tokens=4096, call_purpose="", temperature=0.25):
+        seen["user_prompt"] = up
+        return "ok"
+    monkeypatch.setattr(tg, "_call_ai_impl", fake_impl)
+
+    tg.call_ai(object(), "anthropic", "m", "sys", "SSN 123-45-6789", call_purpose="test_generation")
+    assert seen["user_prompt"] == "SSN 123-45-6789"

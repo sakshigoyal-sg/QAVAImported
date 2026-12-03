@@ -5,6 +5,7 @@ the queue/generation mechanics themselves via a fake, injectable "agent" (a
 test-only subclass overriding _loop), which is the only seam RecorderWorker
 offers since its real _loop always constructs its own ManagedRecorderAgent.
 """
+
 import queue
 import time
 import unittest

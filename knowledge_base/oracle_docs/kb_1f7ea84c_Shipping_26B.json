@@ -1,0 +1,36 @@
+{
+  "kb_id": "1f7ea84c-810f-42cd-aa46-d24536091b39",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:54:19.523368+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:54:19.523368+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Shipping",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "famlo",
+    "guide_title": "Using Shipping",
+    "chapter_title": "Considerations for Demand Selection",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/famlo/considerations-for-demand-selection.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "famlo",
+    "oracle_docs",
+    "sales order, requested and scheduled dates, and\nitem details",
+    "scm",
+    "shipping",
+    "shipping details"
+  ],
+  "content": "Oracle SCM \u2014 Shipping: Using Shipping. Chapter: Considerations for Demand Selection. Sections: Sales Order, Requested and Scheduled Dates, and\nItem Details, Shipping Details. Demand selection criteria impact the way lines are selected for picking. Before selecting demand selection criteria, consider: Your organization's preferred criteria\nbased on details pertaining to sales order, requested and scheduled\ndates, and item Your organization's preferred criteria\nfor order fulfillment and processing Note: Organizations can be selected using Ship From Organization field in Manage Pick Wave Release Rule only if shipping parameters are setup for those organizations. Sales Order, Requested and Scheduled Dates, and\nItem Details Before selecting the sales order, requested\nand scheduled dates, and item details, you must plan how your organization\nwill create a pick wave. Which subinventory will you use? Your choice of subinventory will result in the selection\nof those order lines that are planned to be sourced from the specified\nsubinventory. The source subinventory is specified for the order lines\nduring the sales order creation stage. Which sales order will you select? Determine if the shipment lines to be pick released\nare for a specific sales order. Which customer will you select? Determine if the shipment lines to be pick released are\nfor a specific customer. Which shipment set will you select? If your organization groups order lines within a sales\norder to ship together based on customer specifications, then those\nsets of lines are shipped together in the same shipment. You can select\nthe appropriate shipment set number from where the order lines will\nbe selected. Which destination type will you select? Determine if the shipment lines to be pick released\nare for a specific geography, zone, or ship-to location. What are the specified date ranges? Determine the from and to scheduled ship dates and\nfrom and to requested ship dates. What item details will you specify? Consider if you are creating a pick wave for a specific\nitem. If yes, then specify the catalog and category name along with\nthe item name and description. Shipping Details The selected shipping method will enable selection\nof those order lines that are planned for shipping using the specified\nshipping method.",
+  "chapter_title": "Considerations for Demand Selection",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/famlo/considerations-for-demand-selection.html",
+  "guide_title": "Using Shipping",
+  "product": "Shipping",
+  "pillar": "SCM"
+}

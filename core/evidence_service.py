@@ -35,7 +35,6 @@ import asyncio
 import hashlib
 import logging
 import mimetypes
-import os
 import time
 import uuid
 from pathlib import Path
@@ -43,20 +42,13 @@ from typing import Any, Dict, Optional
 
 from core.evidence_metadata import DDL
 
+from core.pg_password import postgres_dsn as _dsn
+from core.postgres_bootstrap import connect_with_schema
+
 logger = logging.getLogger(__name__)
 
 _schema_ready = False
 STORAGE_ROOT = Path("outputs/evidence")
-
-
-def _dsn() -> str:
-    return (
-        f"postgresql://{os.environ.get('POSTGRES_USER', 'oracle')}:"
-        f"{os.environ.get('POSTGRES_PASSWORD', 'oracledev')}@"
-        f"{os.environ.get('POSTGRES_HOST', 'localhost')}:"
-        f"{os.environ.get('POSTGRES_PORT', '5432')}/"
-        f"{os.environ.get('POSTGRES_DB', 'portal')}"
-    )
 
 
 async def _connect():
@@ -69,11 +61,9 @@ async def _connect():
     if not settings.enable_evidence_metadata_service:
         return None
     try:
-        import asyncpg
-        conn = await asyncpg.connect(dsn=_dsn())
-        if not _schema_ready:
-            await conn.execute(DDL)
-            _schema_ready = True
+        statements = () if _schema_ready else (DDL,)
+        conn = await connect_with_schema(_dsn(), statements)
+        _schema_ready = True
         return conn
     except Exception as e:
         logger.warning("evidence_service: PostgreSQL unavailable, evidence write skipped: %s", e)

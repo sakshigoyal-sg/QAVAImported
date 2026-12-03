@@ -1,0 +1,931 @@
+{
+ "_meta": {
+  "artifact": "implementation_guide_order",
+  "generated_by": "scripts/build_upl_intelligence.py",
+  "reading": "Chapter titles and URLs Oracle lists in FSCR product guidance. Numbered chapters mirror the order of Oracle's implementation guide for that offering; un-numbered entries are additional references. Pointers only: no page was fetched.",
+  "attribution": "Derived from Oracle repositories released under the Universal Permissive License 1.0; each record carries repo, commit, path and copyright. Licence text must accompany any redistribution of the source files themselves.",
+  "licence_check": "text check at the pinned commit (scripts/acquire_upl_repos.py); not legal advice",
+  "live_store_written": false,
+  "verification_level": "machine_extracted_from_vendor_file",
+  "sme_review": "pending",
+  "source_dir": {
+   "repo": "oracle/Fusion-Setup-Configuration-Registry",
+   "commit": "cab75890fcb954a553fa0e6fc3c8d3239d867c3a",
+   "path": "knowledge/product-guidance/pillars",
+   "licence": "UPL-1.0",
+   "copyright": "Copyright (c) 2026 Oracle and/or its affiliates."
+  }
+ },
+ "offerings": [
+  {
+   "pillar": "cx",
+   "offering": "configure-price-quote",
+   "chapter_count": 1,
+   "chapters": [
+    {
+     "order": null,
+     "title": "Oracle Fusion Cloud Configure, Price, Quote Implementation Guide",
+     "url": "https://help-cxsales.oraclecloud.com/cpq/Default.htm#BestPractices/BestPracticesOverview.htm",
+     "release_in_url": null,
+     "relevance": "high"
+    }
+   ],
+   "path": "knowledge/product-guidance/pillars/cx/configure-price-quote/reference.md"
+  },
+  {
+   "pillar": "cx",
+   "offering": "customer-data-management",
+   "chapter_count": 1,
+   "chapters": [
+    {
+     "order": null,
+     "title": "Oracle Fusion Cloud Customer Data Management Implementation Guide",
+     "url": "https://docs.oracle.com/en/cloud/saas/customer-data-management/faicd/toc.htm",
+     "release_in_url": null,
+     "relevance": "high"
+    }
+   ],
+   "path": "knowledge/product-guidance/pillars/cx/customer-data-management/reference.md"
+  },
+  {
+   "pillar": "cx",
+   "offering": "customer-loyalty",
+   "chapter_count": 1,
+   "chapters": [
+    {
+     "order": null,
+     "title": "Oracle Fusion Cloud Customer Loyalty Implementation Guide",
+     "url": "https://docs.oracle.com/en/cloud/saas/loyalty/books.html",
+     "release_in_url": null,
+     "relevance": "high"
+    }
+   ],
+   "path": "knowledge/product-guidance/pillars/cx/customer-loyalty/reference.md"
+  },
+  {
+   "pillar": "cx",
+   "offering": "enterprise-contracts",
+   "chapter_count": 1,
+   "chapters": [
+    {
+     "order": null,
+     "title": "Oracle Fusion Cloud Enterprise Contracts Implementation Guide",
+     "url": "https://docs.oracle.com/en/cloud/saas/sales/oacts/toc.htm",
+     "release_in_url": null,
+     "relevance": "high"
+    }
+   ],
+   "path": "knowledge/product-guidance/pillars/cx/enterprise-contracts/reference.md"
+  },
+  {
+   "pillar": "cx",
+   "offering": "field-service",
+   "chapter_count": 1,
+   "chapters": [
+    {
+     "order": null,
+     "title": "Oracle Fusion Cloud Field Service Implementation Guide",
+     "url": "https://docs.oracle.com/en/cloud/saas/field-service/implement.html",
+     "release_in_url": null,
+     "relevance": "high"
+    }
+   ],
+   "path": "knowledge/product-guidance/pillars/cx/field-service/reference.md"
+  },
+  {
+   "pillar": "cx",
+   "offering": "help-desk",
+   "chapter_count": 1,
+   "chapters": [
+    {
+     "order": null,
+     "title": "Oracle Fusion Cloud Help Desk Implementation Guide",
+     "url": "https://docs.oracle.com/en/cloud/saas/fusion-service/farhd/toc.htm",
+     "release_in_url": null,
+     "relevance": "high"
+    }
+   ],
+   "path": "knowledge/product-guidance/pillars/cx/help-desk/reference.md"
+  },
+  {
+   "pillar": "cx",
+   "offering": "marketing",
+   "chapter_count": 1,
+   "chapters": [
+    {
+     "order": null,
+     "title": "Oracle Fusion Cloud Marketing Implementation Guide",
+     "url": "https://docs.oracle.com/en/cloud/saas/marketing/books.html",
+     "release_in_url": null,
+     "relevance": "high"
+    }
+   ],
+   "path": "knowledge/product-guidance/pillars/cx/marketing/reference.md"
+  },
+  {
+   "pillar": "cx",
+   "offering": "sales",
+   "chapter_count": 1,
+   "chapters": [
+    {
+     "order": null,
+     "title": "Oracle Fusion Cloud Sales Implementation Guide",
+     "url": "https://docs.oracle.com/en/cloud/saas/sales/fadsi/index.html",
+     "release_in_url": null,
+     "relevance": "high"
+    }
+   ],
+   "path": "knowledge/product-guidance/pillars/cx/sales/reference.md"
+  },
+  {
+   "pillar": "cx",
+   "offering": "sales-marketing",
+   "chapter_count": 1,
+   "chapters": [
+    {
+     "order": null,
+     "title": "Oracle Fusion Cloud Sales and Marketing Implementation Guide",
+     "url": "https://docs.oracle.com/en/cloud/saas/sales/books.html",
+     "release_in_url": null,
+     "relevance": "high"
+    }
+   ],
+   "path": "knowledge/product-guidance/pillars/cx/sales-marketing/reference.md"
+  },
+  {
+   "pillar": "cx",
+   "offering": "service",
+   "chapter_count": 1,
+   "chapters": [
+    {
+     "order": null,
+     "title": "Oracle Fusion Cloud Service Implementation Guide",
+     "url": "https://docs.oracle.com/en/cloud/saas/fusion-service/implement.html",
+     "release_in_url": null,
+     "relevance": "high"
+    }
+   ],
+   "path": "knowledge/product-guidance/pillars/cx/service/reference.md"
+  },
+  {
+   "pillar": "cx",
+   "offering": "subscriptions",
+   "chapter_count": 1,
+   "chapters": [
+    {
+     "order": null,
+     "title": "Oracle Fusion Cloud Subscriptions Implementation Guide",
+     "url": "https://docs.oracle.com/en/cloud/saas/subscription-management/implement.html",
+     "release_in_url": null,
+     "relevance": "high"
+    }
+   ],
+   "path": "knowledge/product-guidance/pillars/cx/subscriptions/reference.md"
+  },
+  {
+   "pillar": "erp",
+   "offering": "financials",
+   "chapter_count": 1,
+   "chapters": [
+    {
+     "order": null,
+     "title": "Oracle Fusion Cloud Financials Implementation Guide",
+     "url": "https://docs.oracle.com/en/cloud/saas/financials/26c/facsf/overview-of-implementing-oracle-financials-cloud.html",
+     "release_in_url": "26C",
+     "relevance": "high"
+    }
+   ],
+   "path": "knowledge/product-guidance/pillars/erp/financials/reference.md"
+  },
+  {
+   "pillar": "erp",
+   "offering": "fusion-accounting-hub",
+   "chapter_count": 1,
+   "chapters": [
+    {
+     "order": null,
+     "title": "Oracle Fusion Cloud Fusion Accounting Hub Implementation Guide",
+     "url": "https://docs.oracle.com/en/cloud/saas/financials/26c/faiac/index.html",
+     "release_in_url": "26C",
+     "relevance": "high"
+    }
+   ],
+   "path": "knowledge/product-guidance/pillars/erp/fusion-accounting-hub/reference.md"
+  },
+  {
+   "pillar": "erp",
+   "offering": "grants-management",
+   "chapter_count": 1,
+   "chapters": [
+    {
+     "order": null,
+     "title": "Oracle Fusion Cloud Grants Management Implementation Guide",
+     "url": "https://docs.oracle.com/en/cloud/saas/project-management/26c/oapfm/index.html",
+     "release_in_url": "26C",
+     "relevance": "high"
+    }
+   ],
+   "path": "knowledge/product-guidance/pillars/erp/grants-management/reference.md"
+  },
+  {
+   "pillar": "erp",
+   "offering": "project-execution-management",
+   "chapter_count": 1,
+   "chapters": [
+    {
+     "order": null,
+     "title": "Oracle Fusion Cloud Project Execution Management Implementation Guide",
+     "url": "https://docs.oracle.com/en/cloud/saas/project-management/26c/oapex/index.html",
+     "release_in_url": "26C",
+     "relevance": "high"
+    }
+   ],
+   "path": "knowledge/product-guidance/pillars/erp/project-execution-management/reference.md"
+  },
+  {
+   "pillar": "erp",
+   "offering": "project-financial-management",
+   "chapter_count": 1,
+   "chapters": [
+    {
+     "order": null,
+     "title": "Oracle Fusion Cloud Project Financial Management Implementation Guide",
+     "url": "https://docs.oracle.com/en/cloud/saas/project-management/26c/oapfm/index.html",
+     "release_in_url": "26C",
+     "relevance": "high"
+    }
+   ],
+   "path": "knowledge/product-guidance/pillars/erp/project-financial-management/reference.md"
+  },
+  {
+   "pillar": "erp",
+   "offering": "public-sector-permits",
+   "chapter_count": 1,
+   "chapters": [
+    {
+     "order": null,
+     "title": "Oracle Fusion Cloud Public Sector Permits Implementation Guide",
+     "url": "https://docs.oracle.com/en/cloud/saas/public-sector/books.html",
+     "release_in_url": null,
+     "relevance": "high"
+    }
+   ],
+   "path": "knowledge/product-guidance/pillars/erp/public-sector-permits/reference.md"
+  },
+  {
+   "pillar": "erp",
+   "offering": "risk-and-security",
+   "chapter_count": 1,
+   "chapters": [
+    {
+     "order": null,
+     "title": "Oracle Fusion Cloud Risk Management Implementation Guide",
+     "url": "https://docs.oracle.com/en/cloud/saas/risk-management-and-compliance/26c/farrm/index.html",
+     "release_in_url": "26C",
+     "relevance": "high"
+    }
+   ],
+   "path": "knowledge/product-guidance/pillars/erp/risk-and-security/reference.md"
+  },
+  {
+   "pillar": "hcm",
+   "offering": "absence-management",
+   "chapter_count": 1,
+   "chapters": [
+    {
+     "order": null,
+     "title": "Oracle Fusion Cloud HCM Absence Management Implementation Guide",
+     "url": "https://docs.oracle.com/en/cloud/saas/human-resources/faiam/index.html",
+     "release_in_url": null,
+     "relevance": "high"
+    }
+   ],
+   "path": "knowledge/product-guidance/pillars/hcm/absence-management/reference.md"
+  },
+  {
+   "pillar": "hcm",
+   "offering": "compensation",
+   "chapter_count": 1,
+   "chapters": [
+    {
+     "order": null,
+     "title": "Oracle Fusion Cloud HCM Compensation Implementation Guide",
+     "url": "https://docs.oracle.com/en/cloud/saas/human-resources/faiwc/index.html",
+     "release_in_url": null,
+     "relevance": "high"
+    }
+   ],
+   "path": "knowledge/product-guidance/pillars/hcm/compensation/reference.md"
+  },
+  {
+   "pillar": "hcm",
+   "offering": "global-human-resources",
+   "chapter_count": 1,
+   "chapters": [
+    {
+     "order": null,
+     "title": "Oracle Fusion Cloud HCM Global Human Resources Implementation Guide",
+     "url": "https://docs.oracle.com/en/cloud/saas/human-resources/faigh/overview-of-implementing-global-human-resources.html",
+     "release_in_url": null,
+     "relevance": "high"
+    }
+   ],
+   "path": "knowledge/product-guidance/pillars/hcm/global-human-resources/reference.md"
+  },
+  {
+   "pillar": "hcm",
+   "offering": "goal-management",
+   "chapter_count": 1,
+   "chapters": [
+    {
+     "order": null,
+     "title": "Oracle Fusion Cloud HCM Goal Management Implementation Guide",
+     "url": "https://docs.oracle.com/en/cloud/saas/talent-management/faigm/overview-of-implementing-goal-management.html",
+     "release_in_url": null,
+     "relevance": "high"
+    }
+   ],
+   "path": "knowledge/product-guidance/pillars/hcm/goal-management/reference.md"
+  },
+  {
+   "pillar": "hcm",
+   "offering": "hcm-security",
+   "chapter_count": 1,
+   "chapters": [
+    {
+     "order": null,
+     "title": "Oracle Fusion Cloud HCM Security Implementation Guide",
+     "url": "https://docs.oracle.com/en/cloud/saas/human-resources/ochus/overview-of-securing-oracle-hcm-cloud.html",
+     "release_in_url": null,
+     "relevance": "high"
+    }
+   ],
+   "path": "knowledge/product-guidance/pillars/hcm/hcm-security/reference.md"
+  },
+  {
+   "pillar": "hcm",
+   "offering": "hcm-tool",
+   "chapter_count": 1,
+   "chapters": [
+    {
+     "order": null,
+     "title": "Oracle Fusion Cloud HCM Tools Implementation Guide",
+     "url": "https://docs.oracle.com/en/cloud/saas/human-resources/books.html",
+     "release_in_url": null,
+     "relevance": "high"
+    }
+   ],
+   "path": "knowledge/product-guidance/pillars/hcm/hcm-tool/reference.md"
+  },
+  {
+   "pillar": "hcm",
+   "offering": "learning-management",
+   "chapter_count": 1,
+   "chapters": [
+    {
+     "order": null,
+     "title": "Oracle Fusion Cloud HCM Learning Management Implementation Guide",
+     "url": "https://docs.oracle.com/en/cloud/saas/talent-management/faiml/index.html",
+     "release_in_url": null,
+     "relevance": "high"
+    }
+   ],
+   "path": "knowledge/product-guidance/pillars/hcm/learning-management/reference.md"
+  },
+  {
+   "pillar": "hcm",
+   "offering": "payroll",
+   "chapter_count": 3,
+   "chapters": [
+    {
+     "order": null,
+     "title": "Oracle Fusion Cloud HCM Payroll Implementation Guide",
+     "url": "https://docs.oracle.com/en/cloud/saas/human-resources/faigp/setup-tasks-for-implementing-global-payroll.html",
+     "release_in_url": null,
+     "relevance": "high"
+    },
+    {
+     "order": null,
+     "title": "Oracle Fusion Cloud HCM Payroll for India Implementation Guide",
+     "url": "https://docs.oracle.com/en/cloud/saas/human-resources/fapid/index.html",
+     "release_in_url": null,
+     "relevance": "high"
+    },
+    {
+     "order": null,
+     "title": "Oracle Fusion Cloud HCM Payroll for the United Kingdom Implementation Guide",
+     "url": "https://docs.oracle.com/en/cloud/saas/human-resources/fapuk/index.html",
+     "release_in_url": null,
+     "relevance": "high"
+    }
+   ],
+   "path": "knowledge/product-guidance/pillars/hcm/payroll/reference.md"
+  },
+  {
+   "pillar": "hcm",
+   "offering": "performance-management",
+   "chapter_count": 1,
+   "chapters": [
+    {
+     "order": null,
+     "title": "Oracle Fusion Cloud HCM Performance Management Implementation Guide",
+     "url": "https://docs.oracle.com/en/cloud/saas/talent-management/faipm/overview-of-implementing-performance-management.html",
+     "release_in_url": null,
+     "relevance": "high"
+    }
+   ],
+   "path": "knowledge/product-guidance/pillars/hcm/performance-management/reference.md"
+  },
+  {
+   "pillar": "hcm",
+   "offering": "recruiting",
+   "chapter_count": 1,
+   "chapters": [
+    {
+     "order": null,
+     "title": "Oracle Fusion Cloud HCM Recruiting Implementation Guide",
+     "url": "https://docs.oracle.com/en/cloud/saas/talent-management/faimh/overview-of-implementing-recruiting.html",
+     "release_in_url": null,
+     "relevance": "high"
+    }
+   ],
+   "path": "knowledge/product-guidance/pillars/hcm/recruiting/reference.md"
+  },
+  {
+   "pillar": "hcm",
+   "offering": "time-and-labor",
+   "chapter_count": 1,
+   "chapters": [
+    {
+     "order": null,
+     "title": "Oracle Fusion Cloud HCM Time and Labor Implementation Guide",
+     "url": "https://docs.oracle.com/en/cloud/saas/human-resources/faitl/overview-of-implementing-time-and-labor.html",
+     "release_in_url": null,
+     "relevance": "high"
+    }
+   ],
+   "path": "knowledge/product-guidance/pillars/hcm/time-and-labor/reference.md"
+  },
+  {
+   "pillar": "hcm",
+   "offering": "workforce-scheduling",
+   "chapter_count": 1,
+   "chapters": [
+    {
+     "order": null,
+     "title": "Oracle Fusion Cloud HCM Workforce Scheduling Implementation Guide",
+     "url": "https://docs.oracle.com/en/cloud/saas/human-resources/faiws/index.html",
+     "release_in_url": null,
+     "relevance": "high"
+    }
+   ],
+   "path": "knowledge/product-guidance/pillars/hcm/workforce-scheduling/reference.md"
+  },
+  {
+   "pillar": "scm",
+   "offering": "manufacturing-and-supply-chain-materials-management",
+   "chapter_count": 5,
+   "chapters": [
+    {
+     "order": null,
+     "title": "Oracle Fusion Cloud Manufacturing and Supply Chain Materials Management Implementation Guide",
+     "url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26c/faims/overview-of-implementing-manufacturing-and-supply-chain.html",
+     "release_in_url": "26C",
+     "relevance": "high"
+    },
+    {
+     "order": null,
+     "title": "Using Inventory Management",
+     "url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26c/famml/index.html",
+     "release_in_url": "26C",
+     "relevance": "high"
+    },
+    {
+     "order": null,
+     "title": "Using Receiving",
+     "url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26d/famli/index.html",
+     "release_in_url": "26D",
+     "relevance": "high"
+    },
+    {
+     "order": null,
+     "title": "Using Shipping",
+     "url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26d/famlo/index.html",
+     "release_in_url": "26D",
+     "relevance": "high"
+    },
+    {
+     "order": null,
+     "title": "How do I set up Oracle Advanced Inventory Management?",
+     "url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26d/famia/index.html",
+     "release_in_url": "26D",
+     "relevance": "high"
+    }
+   ],
+   "path": "knowledge/product-guidance/pillars/scm/manufacturing-and-supply-chain-materials-management/reference.md"
+  },
+  {
+   "pillar": "scm",
+   "offering": "order-management",
+   "chapter_count": 4,
+   "chapters": [
+    {
+     "order": null,
+     "title": "Implementing Channel Revenue Management",
+     "url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26d/facri/index.html",
+     "release_in_url": "26D",
+     "relevance": "high"
+    },
+    {
+     "order": null,
+     "title": "Using Deductions and Settlement",
+     "url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26d/fauds/index.html",
+     "release_in_url": "26D",
+     "relevance": "high"
+    },
+    {
+     "order": null,
+     "title": "Using Customer Channel Management",
+     "url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26d/faccm/index.html",
+     "release_in_url": "26D",
+     "relevance": "high"
+    },
+    {
+     "order": null,
+     "title": "Using Supplier Channel Management",
+     "url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26d/facru/index.html",
+     "release_in_url": "26D",
+     "relevance": "high"
+    }
+   ],
+   "path": "knowledge/product-guidance/pillars/scm/order-management/channel-revenue-management/reference.md"
+  },
+  {
+   "pillar": "scm",
+   "offering": "order-management",
+   "chapter_count": 2,
+   "chapters": [
+    {
+     "order": null,
+     "title": "Oracle Fusion Cloud Order Management Implementation Guide",
+     "url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26c/faiom/index.html",
+     "release_in_url": "26C",
+     "relevance": "high"
+    },
+    {
+     "order": null,
+     "title": "Set Up Coverage for Sales Orders",
+     "url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26c/faiom/set-up-coverage-for-sales-orders.html",
+     "release_in_url": "26C",
+     "relevance": "high"
+    }
+   ],
+   "path": "knowledge/product-guidance/pillars/scm/order-management/reference.md"
+  },
+  {
+   "pillar": "scm",
+   "offering": "procurement",
+   "chapter_count": 35,
+   "chapters": [
+    {
+     "order": null,
+     "title": "Oracle Fusion Cloud Procurement Implementation Guide",
+     "url": "https://docs.oracle.com/en/cloud/saas/procurement/26c/oapro/implement-procurement.html",
+     "release_in_url": "26C",
+     "relevance": "high"
+    },
+    {
+     "order": 1,
+     "title": "Overview",
+     "url": "https://docs.oracle.com/en/cloud/saas/procurement/26d/oapro/implement-procurement.html",
+     "release_in_url": "26D",
+     "relevance": "high"
+    },
+    {
+     "order": 2,
+     "title": "Getting Started with a Procurement Rapid Implementation",
+     "url": "https://docs.oracle.com/en/cloud/saas/procurement/26d/oapro/get-started-with-your-procurement-rapid-implementation.html",
+     "release_in_url": "26D",
+     "relevance": "high"
+    },
+    {
+     "order": 3,
+     "title": "Synchronization of Users and Roles from LDAP",
+     "url": "https://docs.oracle.com/en/cloud/saas/procurement/26d/oapro/user-and-role-synchronization-explained.html",
+     "release_in_url": "26D",
+     "relevance": "high"
+    },
+    {
+     "order": 4,
+     "title": "Implementation Users",
+     "url": "https://docs.oracle.com/en/cloud/saas/procurement/26d/oapro/overview-of-implementation-users.html",
+     "release_in_url": "26D",
+     "relevance": "high"
+    },
+    {
+     "order": 5,
+     "title": "Currencies and Currency Rates",
+     "url": "https://docs.oracle.com/en/cloud/saas/procurement/26d/oapro/considerations-for-defining-currencies.html",
+     "release_in_url": "26D",
+     "relevance": "high"
+    },
+    {
+     "order": 6,
+     "title": "Enterprise Structures for Procurement",
+     "url": "https://docs.oracle.com/en/cloud/saas/procurement/26d/oapro/overview.html",
+     "release_in_url": "26D",
+     "relevance": "high"
+    },
+    {
+     "order": 7,
+     "title": "Budgetary Control and Encumbrance Accounting",
+     "url": "https://docs.oracle.com/en/cloud/saas/procurement/26d/oapro/how-you-define-the-funds-reservation-point-for-purchasing.html",
+     "release_in_url": "26D",
+     "relevance": "high"
+    },
+    {
+     "order": 8,
+     "title": "Security for Procurement",
+     "url": "https://docs.oracle.com/en/cloud/saas/procurement/26d/oapro/overview-of-security.html",
+     "release_in_url": "26D",
+     "relevance": "high"
+    },
+    {
+     "order": 9,
+     "title": "Approval Management for Procurement",
+     "url": "https://docs.oracle.com/en/cloud/saas/procurement/26d/oapro/overview-of-managing-approvals-and-notifications.html",
+     "release_in_url": "26D",
+     "relevance": "high"
+    },
+    {
+     "order": 10,
+     "title": "Help Configuration",
+     "url": "https://docs.oracle.com/en/cloud/saas/procurement/26d/oapro/set-up-help.html",
+     "release_in_url": "26D",
+     "relevance": "high"
+    },
+    {
+     "order": 11,
+     "title": "Application Toolkit Configuration",
+     "url": "https://docs.oracle.com/en/cloud/saas/procurement/26d/oapro/set-up-reports-for-scheduling.html",
+     "release_in_url": "26D",
+     "relevance": "high"
+    },
+    {
+     "order": 12,
+     "title": "Maintain Common Reference Objects",
+     "url": "https://docs.oracle.com/en/cloud/saas/procurement/26d/oapro/why-can-t-i-edit-setup-data.html",
+     "release_in_url": "26D",
+     "relevance": "high"
+    },
+    {
+     "order": 13,
+     "title": "Maintain Audit Policies",
+     "url": "https://docs.oracle.com/en/cloud/saas/procurement/26d/oapro/audit-policies.html",
+     "release_in_url": "26D",
+     "relevance": "high"
+    },
+    {
+     "order": 14,
+     "title": "Enterprise Scheduler Job Definitions",
+     "url": "https://docs.oracle.com/en/cloud/saas/procurement/26d/oapro/overview-of-managing-job-definitions-and-job-sets.html",
+     "release_in_url": "26D",
+     "relevance": "high"
+    },
+    {
+     "order": 15,
+     "title": "Applications Core Configuration",
+     "url": "https://docs.oracle.com/en/cloud/saas/procurement/26d/oapro/import-flexfields-lookups-or-profile-values-using-web-services.html",
+     "release_in_url": "26D",
+     "relevance": "high"
+    },
+    {
+     "order": 16,
+     "title": "Collaboration Messaging",
+     "url": "https://docs.oracle.com/en/cloud/saas/procurement/26d/oapro/overview-of-collaboration-messaging-framework-in-procurement.html",
+     "release_in_url": "26D",
+     "relevance": "high"
+    },
+    {
+     "order": 17,
+     "title": "Other Common Setup and Maintenance Tasks",
+     "url": "https://docs.oracle.com/en/cloud/saas/procurement/26d/oapro/configure-infolet-display.html",
+     "release_in_url": "26D",
+     "relevance": "high"
+    },
+    {
+     "order": 18,
+     "title": "Common Procurement Configuration",
+     "url": "https://docs.oracle.com/en/cloud/saas/procurement/26d/oapro/how-catalogs-work-together.html",
+     "release_in_url": "26D",
+     "relevance": "high"
+    },
+    {
+     "order": 19,
+     "title": "Personalize Supplier Registration",
+     "url": "https://docs.oracle.com/en/cloud/saas/procurement/26d/oapro/personalize-supplier-registration.html",
+     "release_in_url": "26D",
+     "relevance": "high"
+    },
+    {
+     "order": 20,
+     "title": "Purchasing Configuration",
+     "url": "https://docs.oracle.com/en/cloud/saas/procurement/26d/oapro/examples-of-purchase-order-line-types.html",
+     "release_in_url": "26D",
+     "relevance": "high"
+    },
+    {
+     "order": 21,
+     "title": "Self Service Procurement Configuration",
+     "url": "https://docs.oracle.com/en/cloud/saas/procurement/26d/oapro/set-up-elastic-search-for-catalog-shopping.html",
+     "release_in_url": "26D",
+     "relevance": "high"
+    },
+    {
+     "order": 22,
+     "title": "Supplier Portal Configuration",
+     "url": "https://docs.oracle.com/en/cloud/saas/procurement/26d/oapro/how-supplier-user-provisioning-works.html",
+     "release_in_url": "26D",
+     "relevance": "high"
+    },
+    {
+     "order": 23,
+     "title": "Sourcing Configuration",
+     "url": "https://docs.oracle.com/en/cloud/saas/procurement/26d/oapro/example-of-negotiation-styles.html",
+     "release_in_url": "26D",
+     "relevance": "high"
+    },
+    {
+     "order": 24,
+     "title": "Supplier Qualification Management",
+     "url": "https://docs.oracle.com/en/cloud/saas/procurement/26d/oapro/how-questions-are-used.html",
+     "release_in_url": "26D",
+     "relevance": "high"
+    },
+    {
+     "order": 25,
+     "title": "Procurement Contracts Configuration",
+     "url": "https://docs.oracle.com/en/cloud/saas/procurement/26d/oapro/how-contract-terms-library-setups-work-together.html",
+     "release_in_url": "26D",
+     "relevance": "high"
+    },
+    {
+     "order": 26,
+     "title": "External Integration",
+     "url": "https://docs.oracle.com/en/cloud/saas/procurement/26d/oapro/overview-of-web-services.html",
+     "release_in_url": "26D",
+     "relevance": "high"
+    },
+    {
+     "order": 27,
+     "title": "File-Based Data Import (FBDI) and File Import and Export",
+     "url": "https://docs.oracle.com/en/cloud/saas/procurement/26d/oapro/overview-of-files-for-import-and-export.html",
+     "release_in_url": "26D",
+     "relevance": "high"
+    },
+    {
+     "order": 28,
+     "title": "Importing and Exporting Setup Data",
+     "url": "https://docs.oracle.com/en/cloud/saas/procurement/26d/oapro/overview-of-moving-common-reference-objects.html",
+     "release_in_url": "26D",
+     "relevance": "high"
+    },
+    {
+     "order": 29,
+     "title": "Supply Chain Management Integration",
+     "url": "https://docs.oracle.com/en/cloud/saas/procurement/26d/oapro/how-you-set-up-manufacturing.html",
+     "release_in_url": "26D",
+     "relevance": "high"
+    },
+    {
+     "order": 30,
+     "title": "Deep Links",
+     "url": "https://docs.oracle.com/en/cloud/saas/procurement/26d/oapro/deep-links.html",
+     "release_in_url": "26D",
+     "relevance": "high"
+    },
+    {
+     "order": 31,
+     "title": "Define Message Processing and Delivery Method Parameters",
+     "url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26d/facmm/define-message-processing-and-delivery-method-parameters.html#s20069041",
+     "release_in_url": "26D",
+     "relevance": "high"
+    },
+    {
+     "order": 32,
+     "title": "Create User-Defined Collaboration Messaging Service Providers",
+     "url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26d/facmm/create-user-defined-collaboration-messaging-service-providers.html",
+     "release_in_url": "26D",
+     "relevance": "high"
+    },
+    {
+     "order": 33,
+     "title": "Troubleshoot Errors",
+     "url": "https://docs.oracle.com/en/cloud/saas/procurement/26d/oapro/assign-a-user-to-a-business-unit-that-supports-requisitioning.html",
+     "release_in_url": "26D",
+     "relevance": "high"
+    },
+    {
+     "order": 34,
+     "title": "New Features in Your Quarterly Update",
+     "url": "https://docs.oracle.com/en/cloud/saas/procurement/26d/oapro/readiness-for-oracle-fusion-cloud-procurement-updates.html",
+     "release_in_url": "26D",
+     "relevance": "high"
+    }
+   ],
+   "path": "knowledge/product-guidance/pillars/scm/procurement/reference.md"
+  },
+  {
+   "pillar": "scm",
+   "offering": "product-management",
+   "chapter_count": 0,
+   "chapters": [],
+   "path": "knowledge/product-guidance/pillars/scm/product-management/reference.md"
+  },
+  {
+   "pillar": "scm",
+   "offering": "supply-chain-planning",
+   "chapter_count": 11,
+   "chapters": [
+    {
+     "order": null,
+     "title": "Oracle Fusion Cloud Supply Chain Planning Implementation Guide",
+     "url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26c/faivc/overview-of-supply-chain-planning-implementation.html",
+     "release_in_url": "26C",
+     "relevance": "high"
+    },
+    {
+     "order": null,
+     "title": "Implementing Supply Chain Planning",
+     "url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26d/faivc/index.html",
+     "release_in_url": "26D",
+     "relevance": "high"
+    },
+    {
+     "order": null,
+     "title": "Using Supply Chain Planning Common Features",
+     "url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26c/faspf/index.html",
+     "release_in_url": "26C",
+     "relevance": "high"
+    },
+    {
+     "order": null,
+     "title": "About Oracle Fusion Cloud Supply Chain Planning",
+     "url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26d/faips/scp-about-oracle-fusion-cloud-supply-chain-planning.html",
+     "release_in_url": "26D",
+     "relevance": "high"
+    },
+    {
+     "order": null,
+     "title": "Security Reference for Supply Chain Planning",
+     "url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26d/fasvc/index.html",
+     "release_in_url": "26D",
+     "relevance": "high"
+    },
+    {
+     "order": null,
+     "title": "Using Backlog Management",
+     "url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26d/faubm/index.html",
+     "release_in_url": "26D",
+     "relevance": "high"
+    },
+    {
+     "order": null,
+     "title": "Using Demand Management",
+     "url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26d/fasdm/index.html",
+     "release_in_url": "26D",
+     "relevance": "high"
+    },
+    {
+     "order": null,
+     "title": "Using Production Scheduling",
+     "url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26c/fapsu/index.html",
+     "release_in_url": "26C",
+     "relevance": "high"
+    },
+    {
+     "order": null,
+     "title": "Using Replenishment Planning",
+     "url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26d/faurp/index.html",
+     "release_in_url": "26D",
+     "relevance": "high"
+    },
+    {
+     "order": null,
+     "title": "Using Sales and Operations Planning",
+     "url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26d/fasop/index.html",
+     "release_in_url": "26D",
+     "relevance": "high"
+    },
+    {
+     "order": null,
+     "title": "Using Supply Planning",
+     "url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26c/fausp/index.html",
+     "release_in_url": "26C",
+     "relevance": "high"
+    }
+   ],
+   "path": "knowledge/product-guidance/pillars/scm/supply-chain-planning/reference.md"
+  }
+ ]
+}

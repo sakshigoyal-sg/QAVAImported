@@ -1,0 +1,34 @@
+{
+  "kb_id": "19135eed-675d-4dce-8109-56df394c7b7d",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:45:09.868730+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:45:09.868730+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Recruiting",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faimh",
+    "guide_title": "Implementing Recruiting",
+    "chapter_title": "Configure a Career Site",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faimh/configure-a-career-site.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faimh",
+    "hcm",
+    "oracle_docs",
+    "recruiting"
+  ],
+  "content": "Oracle HCM \u2014 Recruiting: Implementing Recruiting. Chapter: Configure a Career Site. Sections: . You configure external career sites by enabling and configuring different options and features such as headers, footers, search filters, work location display, talent community sign-up, cookie consent message. These configuration options are available on the career site's General tab. Option Description Header Links You can configure up to 5 main navigation menus and 6 navigation submenus. You can reorder the display of header links using the drag and drop functionality. Click Preview to see how the links are displayed in the header. Make sure your header displays well in all screen resolutions. The display will depend on how many navigation menus you add and how long the labels are. Depending on the screen resolution, a horizontal bar might be displayed in the header area. To avoid that, you can shorten link labels or use custom CSS for wrapping text or reducing spacing. Footer Links You can configure up to 5 main navigation menus and 3 navigation submenus. You can choose 5 links for mobile and tablet. You can reorder the display of footer links using the drag and drop functionality. Click Preview to see how the links are displayed in the footer. SEO Optimization You can increase your career site's visibility with search engines. Enter an organization name, organization URL, and organization logo to help search engines tie the career site page to your organization. For details, see Configure Search Engine Optimization . Search Filters You can decide which of these search filters are visible to candidates on career sites. Locations Work Locations (this filter requires Oracle Search) Workplace Job Functions Categories Organizations (the Organizations filter requires Oracle Search. Posting Dates You can configure career site search filters to display more than 10 values. For details, see Configure Career Site Search Filters . You can also add descriptive flexfields (DFFs) created with Transaction Design Studio. For details, see Add Job Requisition Flexfields as Search Filters in Career Sites . You can add job requisition flexfields as career site context filters. This lets you post requisitions to career sites based on a flexfield value. First select the context in which your DFF resides, and then select the appropriate DFF. Once selected it's added to the site context filters. Select the appropriate values from the drop-down list. Note: Only independent DFFs are supported. Custom filters aren't visible on the tiles for site lists. Candidate Experience site context DFFs aren't honored in job recommendations. This means if Similar Jobs and Recommended Jobs are enabled on the site, some jobs not matching the set DFF site context can be recommended. For example, if the DFF value you selected as a context filter is \u201cAlumni\u201d, you might see a job in the Similar Jobs section on that site that doesn't have that Alumni DFF value. Work Location Display You can decide what work location details are displayed to candidates within the description of jobs on the",
+  "chapter_title": "Configure a Career Site",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faimh/configure-a-career-site.html",
+  "guide_title": "Implementing Recruiting",
+  "product": "Recruiting",
+  "pillar": "HCM"
+}

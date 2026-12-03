@@ -1,0 +1,34 @@
+{
+  "kb_id": "9c5800cb-6693-4317-81a9-4576c4389023",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T23:05:26.880349+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T23:05:26.880349+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Field Service",
+    "oracle_release": "26B",
+    "pillar": "CX",
+    "guide_code": "fagsf",
+    "guide_title": "Getting Started with Oracle Fusion Field Service",
+    "chapter_title": "Enable Field Service Offering",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/field-service/fagsf/t-enable-field-service-offering.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "cx",
+    "fagsf",
+    "field service",
+    "oracle_docs"
+  ],
+  "content": "Oracle CX \u2014 Field Service: Getting Started with Oracle Fusion Field Service. Chapter: Enable Field Service Offering. Sections: . When you buy a subscription for Oracle Fusion Field Service , Oracle sends a Welcome email to the primary account administrator. This user can either perform the steps themselves or create another user to manage that process. The user performing these steps must have the 'ASM_CONFIGURE_OFFERING_PRIV' privilege, which is typically assigned to the primary account administrator by default. Before you start configuring Oracle Fusion Field Service , ensure that these prerequisites are completed: In the Cloud Console, your tenancy administrator must add the Oracle Fusion Field Service subscription to an existing environment family, as described in the To add new application subscriptions topic in the Oracle Cloud Infrastructure documentation. You must enable the Field Service offering using Oracle Functional Setup Manager. To enable the Field Service offering: Sign in using the credentials you've received in the Welcome email. Go to Navigator > My Enterprise > Offerings . On the Offerings page, select the Field Service offering. If you don't have access to the Offerings page, verify that the 'ASM_CONFIGURE_OFFERING_PRIV' privilege is assigned to your user record through the Security Console. Click Opt In Features . Select the checkbox in the Enable column. On the Opt In page, click Done . The Field Service offering is now enabled and you return to the Offerings page.",
+  "chapter_title": "Enable Field Service Offering",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/field-service/fagsf/t-enable-field-service-offering.html",
+  "guide_title": "Getting Started with Oracle Fusion Field Service",
+  "product": "Field Service",
+  "pillar": "CX"
+}

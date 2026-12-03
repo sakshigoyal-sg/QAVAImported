@@ -1,4 +1,5 @@
 """Durable at-least-once delivery outbox for recorded portal drafts."""
+
 import json
 import sqlite3
 from pathlib import Path
@@ -25,16 +26,22 @@ class SyncOutbox:
 
     def enqueue(self, delivery: Dict) -> None:
         with self._db() as conn:
-            existing = conn.execute("SELECT payload_json FROM recorder_sync_outbox WHERE delivery_id=?", (delivery["delivery_id"],)).fetchone()
+            existing = conn.execute(
+                "SELECT payload_json FROM recorder_sync_outbox WHERE delivery_id=?", (delivery["delivery_id"],)
+            ).fetchone()
             payload = json.dumps(delivery, sort_keys=True, separators=(",", ":"))
             if existing and existing["payload_json"] != payload:
                 raise ValueError("delivery ID already belongs to different content")
-            conn.execute("INSERT OR IGNORE INTO recorder_sync_outbox(delivery_id,project_id,payload_json) VALUES(?,?,?)",
-                         (delivery["delivery_id"], delivery["project_id"], payload))
+            conn.execute(
+                "INSERT OR IGNORE INTO recorder_sync_outbox(delivery_id,project_id,payload_json) VALUES(?,?,?)",
+                (delivery["delivery_id"], delivery["project_id"], payload),
+            )
 
     def pending(self) -> List[Dict]:
         with self._db() as conn:
-            rows = conn.execute("SELECT * FROM recorder_sync_outbox WHERE status!='ACKNOWLEDGED' ORDER BY created_at").fetchall()
+            rows = conn.execute(
+                "SELECT * FROM recorder_sync_outbox WHERE status!='ACKNOWLEDGED' ORDER BY created_at"
+            ).fetchall()
         return [dict(row) for row in rows]
 
     def flush(self, sender: Callable[[Dict], Dict]) -> List[Dict]:
@@ -46,12 +53,15 @@ class SyncOutbox:
                 if result.get("status") not in {"DRAFT_CREATED", "IDEMPOTENT_REPLAY"}:
                     raise RuntimeError("portal did not acknowledge the draft")
                 with self._db() as conn:
-                    conn.execute("UPDATE recorder_sync_outbox SET status='ACKNOWLEDGED',attempt_count=attempt_count+1,last_error='',portal_result_json=?,acknowledged_at=CURRENT_TIMESTAMP WHERE delivery_id=?",
-                                 (json.dumps(result, sort_keys=True), row["delivery_id"]))
+                    conn.execute(
+                        "UPDATE recorder_sync_outbox SET status='ACKNOWLEDGED',attempt_count=attempt_count+1,last_error='',portal_result_json=?,acknowledged_at=CURRENT_TIMESTAMP WHERE delivery_id=?",
+                        (json.dumps(result, sort_keys=True), row["delivery_id"]),
+                    )
                 outcomes.append(result)
             except Exception as exc:
                 with self._db() as conn:
-                    conn.execute("UPDATE recorder_sync_outbox SET status='RETRY',attempt_count=attempt_count+1,last_error=? WHERE delivery_id=?",
-                                 (type(exc).__name__, row["delivery_id"]))
+                    conn.execute(
+                        "UPDATE recorder_sync_outbox SET status='RETRY',attempt_count=attempt_count+1,last_error=? WHERE delivery_id=?",
+                        (type(exc).__name__, row["delivery_id"]),
+                    )
         return outcomes
-

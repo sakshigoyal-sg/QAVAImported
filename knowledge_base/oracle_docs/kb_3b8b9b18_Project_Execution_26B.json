@@ -1,0 +1,34 @@
+{
+  "kb_id": "3b8b9b18-ad18-4386-b97c-132c3ecd3361",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:59:10.324380+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:59:10.324380+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Project Execution",
+    "oracle_release": "26B",
+    "pillar": "Projects",
+    "guide_code": "oapem",
+    "guide_title": "Using Project Execution Management",
+    "chapter_title": "Overview of Project Execution Management",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/oapem/overview-of-project-execution-management.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "oapem",
+    "oracle_docs",
+    "project execution",
+    "projects"
+  ],
+  "content": "Oracle Projects \u2014 Project Execution: Using Project Execution Management. Chapter: Overview of Project Execution Management. Sections: . Create and manage your projects, collaborate on project and nonproject tasks, and find best-fit resources to staff projects. Project Execution Management includes these features: Project planning Work plan templates for tasks and resource assignments Project plan and task execution Progress tracking Project performance and analysis Issue tracking Resource schedules and assignments Calculation of resource utilization",
+  "chapter_title": "Overview of Project Execution Management",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/oapem/overview-of-project-execution-management.html",
+  "guide_title": "Using Project Execution Management",
+  "product": "Project Execution",
+  "pillar": "Projects"
+}

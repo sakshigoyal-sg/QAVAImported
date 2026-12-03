@@ -274,11 +274,12 @@ async def _run(preset: str, dry_run: bool) -> None:
         if scoped_defs:
             await _db.sync_suite_members(scoped_suite["id"], [d["id"] for d in scoped_defs])
 
-    smoke_members = await get_suite_member_definitions(smoke_suite["id"])
+    await get_suite_member_definitions(smoke_suite["id"])
     # This script no longer runs the scoped suite itself (see the Run
     # History note below) but still fetches its membership so the growth
     # step above is reflected and so it's available if a future wave needs it.
-    scoped_members = await get_suite_member_definitions(scoped_suite["id"]) if scoped_suite else []
+    if scoped_suite:
+        await get_suite_member_definitions(scoped_suite["id"])
 
     active_defs = await _get_active_definitions(project_id, limit=10_000)
     if len(active_defs) < 30:

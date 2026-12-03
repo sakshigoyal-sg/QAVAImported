@@ -1,0 +1,34 @@
+{
+  "kb_id": "646416b5-7b27-4b5c-8d70-15e0066437c6",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T23:05:11.696251+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T23:05:11.696251+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Field Service",
+    "oracle_release": "26B",
+    "pillar": "CX",
+    "guide_code": "faaca",
+    "guide_title": "Using Core Application \u2014 Field Service",
+    "chapter_title": "User Interface Elements",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/field-service/faaca/c-coreappnterface.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "cx",
+    "faaca",
+    "field service",
+    "oracle_docs"
+  ],
+  "content": "Oracle CX \u2014 Field Service: Using Core Application \u2014 Field Service. Chapter: User Interface Elements. Sections: . The user interface is organized into pages, sections, and features, which help you accomplish your daily activities. This table lists the user interface elements and gives the action you can perform with it. User Interface Element Action You Can Perform Resource tree Organize the elements of your organization\u2014both personnel and equipment, into hierarchical groups, usually based on geographic location. Work area View the resource\u2019s schedule in the work area. Expand the Resource tree and select a resource for which you want to view the details. Lower work area Drill down the schedule in the work area to review the schedule, and drag and drop tasks from one resource to another. Menu tabs Access the frequently-used pages. You can configure the way you want to display the tabs, by choosing a theme on the User options page. You can use custom properties on any of the Core Application pages. When custom property values exceed 255 bytes, the entire value is shown in the activity details, API responses, and Outbound Messages. Only the first 255 bytes are used for search, visibility conditions, activity inventory list columns and their sorting, and travel, activity duration, visit, Work Zone Keys. If you create a new condition with long values, only the first 255 bytes are used with historic data; all the long values that are added after you create the new condition will use the full set of data.",
+  "chapter_title": "User Interface Elements",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/field-service/faaca/c-coreappnterface.html",
+  "guide_title": "Using Core Application \u2014 Field Service",
+  "product": "Field Service",
+  "pillar": "CX"
+}

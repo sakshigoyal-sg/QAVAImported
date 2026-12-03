@@ -4,7 +4,8 @@ Scrapes Oracle Cloud Saas docs, chunks, embeds, and upserts to ChromaDB.
 Respects robots.txt. Never crashes — all errors logged and skipped.
 Depends on: beautifulsoup4, httpx, core/copilot/embeddings.py, core/copilot/vector_store.py
 """
-import hashlib, logging, re, time
+from core.source_authorization import gated
+import logging, re, time
 from typing import Optional
 import httpx
 
@@ -134,6 +135,7 @@ def _find_doc_links(html: str, base_url: str) -> list[str]:
         return []
 
 
+@gated("oracle_help_center_docs")
 def run_oracle_doc_ingestion() -> dict:
     """
     Scrape Oracle official docs, chunk, embed, and store.
@@ -240,16 +242,10 @@ def run_oracle_doc_ingestion() -> dict:
                     pass
 
     duration = time.time() - start
-    print(f"\n{'='*55}")
-    print(f"Oracle Docs Ingestion Complete")
-    print(f"{'='*55}")
-    print(f"  Pages found:    {stats['pages_found']}")
-    print(f"  Ingested:       {stats['ingested']}")
-    print(f"  Skipped:        {stats['skipped']}")
-    print(f"  Errors:         {stats['errors']}")
-    print(f"  Chunks created: {stats['chunks']}")
-    print(f"  Time taken:     {duration:.0f}s")
-    print(f"{'='*55}\n")
+    logger.info(
+        "Oracle Docs ingestion complete: pages=%s ingested=%s skipped=%s errors=%s chunks=%s duration=%.0fs",
+        stats["pages_found"], stats["ingested"], stats["skipped"], stats["errors"], stats["chunks"], duration,
+    )
 
     stats["duration_seconds"] = duration
     return stats

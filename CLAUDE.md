@@ -9,7 +9,7 @@
 ## Quick Start
 
 ```bash
-python3 -m venv .venv && source .venv/bin/activate
+python3.12 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 cp .env.example .env        # fill in API keys
 python3 app.py              # → http://localhost:8000
@@ -25,14 +25,11 @@ python3 run_agent.py --mode manager   # autonomous agent (separate terminal)
 ./dev/verify.py                                     # full gate (~3 min): on request, or before a merge to main
 ```
 
-**Default is targeted tests, not the full gate** (set by the repo owner,
-2026-09-30, to cut time and tokens): after a change, run only the test files
-covering the code you touched. Run the full `./dev/verify.py` only when asked
-or before a merge to `main`, and never re-run it just to close out a session.
-It wraps `pytest tests/` and `tests/sample_run.py` using `.venv/bin/python3`
-explicitly — system `python3`/`python` are not guaranteed to be the right
-interpreter. See `docs/ENGINEERING_BASELINE.md` for the baseline and its own
-docstring for what's deliberately not wired in.
+Targeted tests are the default (owner decision 2026-09-30); the full gate only on request or before a merge to `main`.
+Always use `.venv/bin/python3`. Tests never touch the real database (`portal_test` Postgres + temp SQLite, see
+`tests/conftest.py`). Do not run two pytest sessions at once. Lint: `ruff check --config pyproject.toml .` (CI enforces it).
+New request bodies use a Pydantic model (`_validated_body`); schema changes are a new step in `core/schema/` plus a regenerated
+`tests/test_schema_snapshot.py` snapshot. Full detail: [`docs/reference/testing-and-lint.md`](docs/reference/testing-and-lint.md).
 
 ---
 
@@ -48,7 +45,7 @@ A development task is not complete until:
 5. No unrelated changes are bundled into the diff.
 6. Known limitations are stated explicitly, not silently accepted.
 
-This is the canonical definition — every `.claude/skills/*.md` file that
+This is the canonical definition — every `.claude/skills/*/SKILL.md` file that
 mentions "Definition of Done" points back here rather than restating it.
 
 ---
@@ -77,9 +74,10 @@ Condensed map. Per-file detail (history, invariants, known limitations, ADR link
 entry there before changing a file, and record new detail there, not here.
 
 ```
-app.py                 FastAPI server, every HTTP route (~150)
+app.py                 FastAPI composition root and legacy HTTP routes
+core/api_routes/       Capability routers (Release Explorer, Telemetry, Estimation, Workflows) included by app.py
 run_agent.py           autonomous agent CLI
-.claude/skills/        on-demand skills: product areas + process skills
+.claude/skills/        registered skills: product areas + process skills
                        (feature-development, frontend-change, backend-api-change,
                        knowledge-graph-change, database-change)
 core/                  business logic, no HTTP
@@ -136,604 +134,47 @@ outputs/ uploads/      generated files (gitignored)
 
 ---
 
-## Feature Flags (all in .env)
+## Rules that always apply (digest; full text in the reference docs below)
 
-| Flag | Default | Layer | What it does |
-|---|---|---|---|
-| `ENABLE_AI_VALIDATION` | false | P0 | Schema + confidence gate on all LLM outputs |
-| `AI_VALIDATION_CONFIDENCE` | 0.7 | P0 | Minimum confidence score (0.0–1.0) |
-| `ENABLE_REDIS` | false | P0 | Hybrid agent memory (Redis TTL + JSON fallback) |
-| `REDIS_URL` | redis://localhost:6379 | P0 | Redis connection string |
-| `MAX_TOKENS_PER_REQUEST` | 8000 | P0 | Hard token cap per LLM call |
-| `MAX_DAILY_COST_USD` | 50 | P0 | Hard daily spend cap |
-| `RATE_LIMIT_RPM` | 60 | P0 | Max job requests per minute (global) |
-| `USE_NEW_AGENTS` | false | P1 | OrchestratorAgent + ValidatorAgent loop |
-| `ENABLE_DEBATE_MODE` | false | P1 | Multi-model debate: parallel gen → cross-critique → synthesis |
-| `DEBATE_PROVIDERS` | groq | P1 | Comma-separated secondary providers for debate (primary auto-included) |
-| `ENABLE_QUERY_REWRITING` | false | P2 | 3-variant RAG query expansion |
-| `ENABLE_HYBRID_RETRIEVAL` | false | P2 | Vector + BM25 RRF fusion |
-| `ENABLE_RERANKING` | false | P2 | Cross-encoder post-reranking |
-| `RERANKER_MODEL` | cross-encoder/ms-marco-MiniLM-L-6-v2 | P2 | Reranker model |
-| `ENABLE_NAV_RESOLVER` | false | P2 | Resolve+verify Oracle Fusion Redwood navigation via retrieval (`core/nav_resolver.py`) before test-case generation, instead of letting the generator invent it |
-| `ENABLE_EVIDENCE_ENGINE` | **true** | P4 | `core/evidence_engine.py` aggregation — Project Dashboard's attention queue depends on this |
-| `ENABLE_FUSION_EXECUTION` | false | P4 | Real Oracle Fusion browser execution vs `automation/mock_adapter.py` |
-| `ENABLE_EVIDENCE_AI_SUMMARY` | false | P4 | LLM-generated summary layered on top of evidence-engine aggregation |
-| `ENABLE_ENVIRONMENT_CAPABILITY_GATE` | false | Wave 2 | `core/capability_gate.py`'s L0–L4 execution-authorization gate (ADR-060) |
-| `ENABLE_EVIDENCE_METADATA_SERVICE` | false | Wave 2 | `core/evidence_service.py`'s content-addressed evidence writes (ADR-062) |
-| `ENABLE_ASSURANCE_STATE_MACHINE` | false | Wave 2 | `core/assurance_engine.py`'s event-sourced approval state machine (ADR-063) |
-| `ENABLE_RELEASE_CYCLE` | false | Pilot | Quarterly Release Cycle feature (`core/release_cycle.py`) — gated additionally by `RELEASE_CYCLE_PILOT_PROJECT_IDS` below |
-| `ENABLE_CONFIG_EXECUTION` | false | Config platform | Allows the one approved L4 Fusion write (FSCR Departments CREATE, DEV/TEST only, ADR-089) |
-| `CONFIG_ALLOW_SELF_APPROVAL` | false | Config platform | Lets a requester approve their own change (single-person pilots only) |
-| `CONFIG_EXECUTION_APPROVAL_TTL_SECONDS` | 1800 | Config platform | Execution approval lifetime |
-| `FSCR_SESSION_MAX_TURNS` / `CONFIG_AGENT_ANTHROPIC_MODEL` | 40 / claude-opus-5-5 | Config platform | FSCR session turn cap; Anthropic model for the two agents (OpenAI-compatible providers are the fallback) |
-| `RELEASE_CYCLE_PILOT_PROJECT_IDS` | (empty) | Pilot | Comma-separated project ids allowed to see the Release Cycle feature; every route 404s for any other project even when `ENABLE_RELEASE_CYCLE=true`. Currently `685` (demo1) only |
+- **Tenancy**: resolve a project claim with `core.scope_context.resolve_scope()`; never read an IDENTITY table (`users`, `organizations`,
+  `copilot_projects`, `api_keys`) through a non-IDENTITY connection; KB/KG reads go through the scoped helpers (`core/kb_scoped_queries.py`, `_kg_for_user`).
+- **Auth/RBAC**: every new route authenticates; LLM POST routes go in `_LLM_ROUTE_PATTERNS` and need `_REQUIRE_CREATE_JOB`; a new public route must be added to the allow-list in `tests/test_api_authz_matrix.py`.
+- **Frontend**: inline handler arguments use `jsArg(x)`, links use `safeHref()`, no native `alert/confirm/prompt` (use `ui-kit.js`); never put the session token in a URL.
+- **Outbound calls** go through `core/url_safety.py`; every LLM call goes through `call_ai()` (allow-list, minimisation, cost cap); untrusted text is wrapped with `fence()`.
+- **Files**: every `.xlsx` passes `harden_workbook()`, every CSV cell `neutralize_text()`. Never commit `data/.fernet_key`, `.env` or secrets.
+- **Oracle knowledge**: never from model memory; only sources in `docs/KNOWLEDGE_SOURCES.md`; resolve names against `data/oracle_taxonomy.json` first (see Knowledge Layer rules below).
+- **Honest output**: failures are reported as failures (no "completed, nothing found"); unknown values are `null`/"Not assessed", never invented defaults.
+- **Git**: work on `develop`; merge `origin/main` into `develop` before pushing; commit with explicit pathspecs (the working tree holds unrelated changes); push only when asked.
 
-Not centralized in `core/settings.py` — read directly via `os.environ` in their
-own modules instead: `ENABLE_QUERY_REWRITING` (`hybrid_retriever.py`... actually
-`query_rewriter.py`), `ENABLE_HYBRID_RETRIEVAL` (`hybrid_retriever.py`),
-`ENABLE_RERANKING` (`reranker.py`). Functionally identical to the others —
-just don't assume every flag lives in `settings.py` when grepping for one.
+- Implementation readiness reads one scoped snapshot from `core/config_platform/store.py`. Report aggregation and recorded-integration assessment run against those rows after the connection closes.
+- Project Health owns its asynchronous render lifecycle in `static/pages/project-health.js`. Place shared card and donut markup in `static/shared-dashboard-cards.js`; keep navigation and authentication in the portal shell.
 
-**Operational tunables (2026-11-04 review; all optional, all in `.env`):**
+## Where the detail lives
 
-| Variable | Default | What it does |
-|---|---|---|
-| `IMPACT_MAX_CHUNKS` / `IMPACT_CHUNK_CONCURRENCY` / `IMPACT_FAILED_CHUNK_COOLOFF` / `IMPACT_TIGHT_TPM_CEILING` | see `core/impact_chunking.py` | Impact analysis splits release text over ~32K chars (or over a low-TPM provider's ceiling) into excerpts and merges the results; no flag — unchanged behaviour at or below 32K chars |
-| `JOB_STALL_SECONDS` / `UPLOAD_RETENTION_HOURS` | 3600 / 24 | Stall reaper window; age at which orphaned temp uploads are deleted |
-| `MAX_UPLOAD_BODY_MB` / `MAX_JSON_BODY_MB` / `MAX_ANON_BODY_KB` | 1024 / 32 / 256 | Request-guard body ceilings (see Security Controls) |
-| `ENABLE_API_DOCS` | on in dev, off if `ENV=production` | Swagger / ReDoc / `openapi.json` |
-| `KNOWLEDGE_SOURCE_TIMEOUT_SECONDS` / `COPILOT_LLM_TIMEOUT_SECONDS` | 60 / 90 | Per-source timeout inside `get_context()`; copilot answer timeout |
-| `FDD_MAX_FILES` | 15 | Files accepted per FDD generation upload |
-| `POSTGRES_CONNECT_TIMEOUT` | 10 | Seconds before an IDENTITY-on-Postgres connect fails (was 60) |
-| `WATCHDOG_MIN_BACKOFF` / `WATCHDOG_MAX_BACKOFF` / `WATCHDOG_HEALTHY_SECONDS` | 3 / 60 / 60 | `start_server.sh` restart back-off |
+Load the matching file before changing that area (path-scoped rules in `.claude/rules/` point here automatically).
 
-**Currently active (develop branch):** most P0/P1 flags ON, plus `ENABLE_EVIDENCE_ENGINE` (defaults true), `ENABLE_ASSURANCE_STATE_MACHINE`, `ENABLE_RELEASE_CYCLE` (pilot, project 685 only). Verify against `.env` for the exact current set rather than trusting this line — it drifts.
-
----
-
-## Agent Architecture
-
-### Classic Pipeline (USE_NEW_AGENTS=false)
-
-```
-ManagerAgent
-  ├─ Phase 1 ──────────── MonitoringAgent   (portal health + all activity)
-  ├─ Phase 2 (parallel) ─ QualityAgent      (score jobs, add KB if score < 65/100)
-  │                        KnowledgeAgent   (fetch Oracle docs, enrich KB)
-  └─ Phase 3 ──────────── ReportAgent       (coverage gaps + markdown report)
-```
-
-### New Pipeline (USE_NEW_AGENTS=true)
-
-```
-ManagerAgent
-  └─ OrchestratorAgent (all 7 tools, MAX_TOOL_ITERATIONS=25)
-       Goal → Plan → Execute → ValidatorAgent → Replan (max 2x)
-
-ValidatorAgent (rule-based, no LLM):
-  6 checks → score 0–100 → pass if ≥ 60
-  [health_check_done, activity_fetched, quality_evaluated,
-   kb_enriched, report_generated, result_substantive]
-```
-
-All agents share: `PortalClient` · `AgentMemory` · `ToolExecutor` · AI client
-
----
-
-## Platform Services Layer
-
-**Undocumented here until 2026-08-12** — a fresh drift audit found this whole
-layer was added (commit `3ef7152`, 2026-07-08, "platform services scaffolding")
-and genuinely wired into `app.py`'s startup and live routes, but never made it
-into this file. It predates/parallels the simpler per-feature architecture
-documented elsewhere in this file; treat both as real and current.
-
-- **`core/model_router/`** — `ModelRouter` (`router.py`) routes by `TaskType`
-  against `policy.py`'s `DEFAULT_POLICIES`. Routes: `/api/model-router/*`.
-- **`core/prompt_store/`** — `PromptStore` (`store.py`), versioned system
-  prompts, seeded via `seed_default_prompts()` at startup. Routes: `/api/prompts/*`.
-- **`plugins/`** (top-level, not under `core/`) — `PluginRegistry`
-  (`registry.py`), `Capability` ABC (`base.py`), built-in `jira/` and `slack/`
-  plugins loaded via `load_builtin_plugins()` at startup. Routes: `/api/plugins/*`.
-- **`agent/mesh/`** — `AgentMesh` (`mesh.py`, `get_default_mesh()`),
-  `MeshAgent` ABC (`base_agent.py`), capability-index peer-to-peer dispatch
-  (`protocol.py`'s `AgentCapability`/`AgentMessage`). Built-in agents:
-  `knowledge_mesh_agent.py`, `quality_mesh_agent.py`,
-  `release_intelligence_agent.py`. Routes: `/api/agents/mesh*`.
-- **`core/audit.py`** / **`core/rbac.py`** — audit-log writes and the 5-role
-  permission model (`viewer < analyst < project_admin < org_admin <
-  super_admin`, see `core/rbac.py`, 79 lines). Routes: `/api/audit`.
-
-If you're extending this layer, check for an existing capability/route first —
-`grep -rn "class.*Capability\|@app\..*model-router\|@app\..*plugins" app.py core/model_router core/prompt_store plugins agent/mesh` —
-this file's own drift here is exactly the kind of gap that makes rediscovery
-via grep necessary rather than trusting a doc.
-
----
-
-## Security Controls (hardening pass 2026-10-17)
-
-Rules to keep when touching auth, routes or the SPA. Tests: `tests/test_security_hardening.py`.
-
-- **Privileged users** — `core/rbac.py::is_privileged_user()`: any `super_admin` plus the exact
-  `CORE_ACCOUNTS` emails in `core/seed_accounts.py` (demo1/demo2 are `project_admin` by role but
-  treated as admins). Gate with `Depends(require_privileged())`. Used for KB writes, KG reindex,
-  mesh dispatch, and the unscoped knowledge-graph view.
-- **Knowledge graph tenancy** — `/api/knowledge-graph/*`, `/api/coverage/heatmap` and scenario
-  coverage use `_kg_for_user()` / `_kg_visible_project_ids()` in `app.py`. Non-privileged users get
-  `KnowledgeGraph(visible_project_ids=[…])`, whose read methods run on a connection with TEMP views
-  shadowing `kg_entities`/`kg_edges` (`graph.py::_scoped_read_conn`). Default constructor = full graph,
-  unchanged for every internal caller.
-- **Login** — `core/auth_store.py` (SYSTEM domain, SQLite): 3 failed attempts → 24h lock, counted the
-  same for unknown emails; unknown emails also pay the bcrypt cost (`burn_password_check`).
-  `scripts/unlock_account.py <email>` / `--list`.
-- **Tokens** — 12h (`PORTAL_TOKEN_EXPIRE_HOURS`), carry a `jti`, revoked by `/auth/logout`. `?token=`
-  accepts only 5-minute GET-only download tokens (`POST /auth/download-token`); the SPA's
-  `_openDownload(path)` / `<a data-dl="/path">` fetch one. Never put the session token in a URL.
-- **Inline handlers** — build every string argument with `jsArg(x)` (`portal.js`):
-  `onclick="fn(${jsArg(x)})"`. Never `'${escapeHtml(x)}'` — the browser decodes `&#39;` before the
-  handler runs. Data-built links use `safeHref(url)` (http/https only).
-- **Outbound URLs** — anything the server requests on a user's behalf (webhooks, plugin config, Jira)
-  goes through `core/url_safety.py::validate_outbound_url` (resolves DNS, rejects private/loopback/
-  link-local/metadata). Form webhooks: `_clean_webhook()`. Known gap: DNS rebinding between check and
-  connect.
-- **Cost/rate gate** — `cost_and_rate_gate` middleware covers every POST in `_LLM_ROUTE_PATTERNS`
-  (global `RATE_LIMIT_RPM`/`MAX_DAILY_COST_USD` + per-user `RATE_LIMIT_RPM_PER_USER`, default 20).
-  Add new LLM-backed routes to that list.
-- **Errors** — catch-all handlers use `_server_error()` / `_server_error_body()` (log the exception,
-  return a fixed message); don't put `str(e)` from an unexpected exception in a response.
-- **Secrets** — `data/.fernet_key` written 0600 via `core/database.py::write_secret_file`; rotate with
-  `scripts/rotate_fernet_key.py` (re-encrypts `api_keys` and `webhook_sources`). In production a missing
-  key is fatal instead of silently regenerated. Agent tools only fetch `AGENT_URL_ALLOWLIST` hosts
-  (default `oracle.com`) and only ingest files under the upload/temp dirs.
-- **CSP `'unsafe-eval'`** (`add_security_headers` in `app.py`) is granted only on
-  `/assets/videos/*.html` (the 4 self-contained marketing-site product-tab animation
-  bundles, which compile JSX to JS at load time via `new Function(...)`) — confirmed live
-  2026-10-25 that without it the browser throws `EvalError` and the animation never
-  renders. Never extend `'unsafe-eval'` to any other route; every other page keeps the
-  strict `script-src 'self' 'unsafe-inline'`.
-- **Request guard** (`core/request_guard.py`, outermost ASGI middleware, 2026-11-04) — FastAPI parses a
-  body before it resolves auth, so an anonymous multipart upload used to be spooled to disk before the
-  401. The guard refuses `multipart/form-data` unless the caller presents a valid portal session JWT (or
-  is on a Studio own-token prefix — `OWN_AUTH_PREFIXES`, **hard-coded**: a new token-authenticated upload
-  route elsewhere must be added there or it gets a 401) and caps bodies: `MAX_UPLOAD_BODY_MB` (1024)
-  authenticated multipart, `MAX_JSON_BODY_MB` (32) other authenticated, `MAX_ANON_BODY_KB` (256)
-  anonymous (login, lead form, execution webhook). Route-level limits (e.g. 150 MB documents) still apply.
-- **Route matrix** — `tests/test_api_authz_matrix.py` introspects `app.routes`, pins the intentionally
-  public allow-list (health, login/logout/register, event-booth catalogue + lead POST,
-  `/api/copilot/roles`, the HMAC-signed execution webhook, static/marketing/SPA pages, Studio token
-  routes) and requires every other route to reject anonymous and garbage tokens and every
-  `{project_id}` route to run a visibility check. A new public route must be added to that list on
-  purpose. `/api/docs`, `/api/redoc` and `/openapi.json` are off when `ENV=production` unless
-  `ENABLE_API_DOCS=true`.
-- **Seeded accounts** — with `ENV=production`, a `core/seed_accounts.py::CORE_ACCOUNTS` entry whose
-  `*_PASSWORD` env var is unset is **not provisioned** (the committed default passwords never become live
-  production credentials; an existing account keeps whatever password it has). Development is unchanged.
-  Login lockout (`core/auth_store.py`) is atomic: concurrent guesses cannot exceed the 3 attempts.
-- **Workbooks** — every generated `.xlsx` passes through `core/excel_safety.py::harden_workbook(wb)`
-  immediately before `wb.save(...)` (all builders and the five `app.py` sites). openpyxl turns any string
-  starting with `=` into a live formula; the guard keeps only allow-listed pure functions and converts
-  the rest to inert text. New builders must call it (`tests/test_excel_hardening_wiring.py` guards the
-  builders). CSV sinks use `neutralize_text()`.
-- **Jobs and uploads** — the stall reaper (`app.py::cleanup_old_jobs`) fails any unfinished job with no
-  log activity for `JOB_STALL_SECONDS` (default 3600; it used to compare against a status that does not
-  exist and never fired) and sets `job.cancelled` so a merely slow worker stops at its next checkpoint;
-  `UPLOAD_RETENTION_HOURS` (24) sweeps orphaned temp uploads. `GET /agent/activity` returns a non-admin
-  only their own jobs (plus KB events of their visible projects). Prompt-store writes
-  (`POST /api/prompts/*`) are platform-admin actions, and approving an environment for an L4 Fusion
-  **write** needs a platform admin plus a valid expiry of at most 365 days (`write_approval_problem`).
-  `GET /api/telemetry/dashboard?project_id=` runs `resolve_scope`; without `project_id` it is still the
-  platform-wide aggregate for any signed-in user (known gap).
-- **Compression** — `core/http_compression.py::SelectiveGZipMiddleware` gzips text-like responses only
-  (SPA js/css, JSON, CSV); binary downloads, 206 and already-encoded responses pass through untouched.
-
----
-
-## Fusion Test Studio (`fusion_test_studio/`)
-
-Standalone record-and-playback test-management module, deliberately isolated from the portal:
-no imports from it, never writes `data/portal.db`, its own SQLite DB (`FUSION_STUDIO_DB`, tempdir
-default) and its own FastAPI app on port 8090 (`uvicorn fusion_test_studio.api:app --port 8090`),
-never mounted into `app.py`. Pipeline: recording (browser extension or managed Chromium) →
-semantic normalization → governed DRAFT→READY approval → Playwright playback → suites, plans and
-immutable evidence reports. API-key auth with viewer/operator/admin roles (`FUSION_STUDIO_API_KEYS`,
-fails closed when unset).
-
-Full design, every hardening pass, and the known-limitations backlog:
-[`docs/architecture/fusion-test-studio.md`](docs/architecture/fusion-test-studio.md). Read it before
-changing anything under `fusion_test_studio/` — several approaches there (closed-shadow-DOM detection,
-a generic ADF locator library) were tried and deliberately dropped.
-
----
-
-## API Routes
-
-~150 routes in `app.py`. Full table with per-route contracts, permissions and caveats:
-[`docs/architecture/api-routes.md`](docs/architecture/api-routes.md). For the exact
-current set, `grep -n "@app.\(get\|post\|put\|patch\|delete\)" app.py`.
-
-**Sitemap** (which pages exist and how they're reached — real marketing URLs vs.
-the portal SPA's client-side-only page tree, and the gap that the SPA has no
-deep-linkable routes today): [`docs/architecture/sitemap.md`](docs/architecture/sitemap.md).
-
-| Area | Routes |
+| Area | Reference |
 |---|---|
-| Auth | `POST /auth/login` (JWT), `/auth/register` (closed) |
-| Jobs | `POST /upload` (test gen), `/scenario/generate`, `/impact/analyze`, `/enterprise/impact`, `/video/upload`, `/fdd/generate`, `/batch/*`; `GET /status/{job_id}`, `/download/{job_id}`, `/history`, `/agent/activity` |
-| KB | `/kb/entries`, `/kb/upload`, `/kb/stats` (no `/api/knowledge-base`) |
-| Copilot | `POST /api/copilot/sessions`, `/api/copilot/chat` (no `/api/copilot/query`) |
-| Projects | `/api/copilot/projects` (org-visibility aware) and the `/api/copilot/projects/{id}/...` family: test-cases, executions, automation-suites (+ `/operations`), environments, flows/flow-versions/objects, otm-scenario-library, release-cycles (pilot), configuration-review, feature-adoption, release-assurance, integration-status, attention-queue, impact-jobs/regression-suite |
-| Releases | `/api/releases`, `/api/releases/{r}/whats-new`, `/api/release-explorer/{r}` (+ `/changes/{id}`, `/changes/{id}/images/{name}`), `/api/intelligence/*` |
-| Event booth (public, no login) | `/api/event/26d-impact/catalogue`, `/industry-relevance`, `POST /leads`; `/leads/export` is privileged-only |
-| Platform | `/api/knowledge-graph/*`, `/api/scenarios/*`, `/api/taxonomy/*`, `/api/agents/mesh*`, `/api/prompts/*`, `/api/model-router/*`, `/api/plugins/*`, `/api/readiness/*`, `/api/regression/*`, `/api/audit`, `/api/telemetry/*`, `/api/cost-stats`, `/api/v1/workflows*` |
-| Config platform | `/api/config-platform/fscr`, `/connections` (admin), `/projects/{id}/connections/{env}/approve|connect|status|preflight|disconnect` (admin), `/projects/{id}/design-documents`, `/design-requirements`, `/design-decisions`, `/integrations` (+`/check-connectivity`, `/transaction-result`), `/environments`, `/snapshots`, `/sessions`, `/assistant/chat`, `/change-requests` (+`/propose`, `/approve-plan`, `/prepare`, `/approve-execution`, `/execute`, `/reconcile`, `/resolve-reconciliation`, `/verify`, `/tests/select`, `/tests/collect`, `/close/{reject|cancel}`), `/readiness` (+`.md`, `.xlsx`) |
-| Health | `GET /health` (no `/api/health`) |
+| Feature flags, operational tunables, backups, retention, logging | [`docs/reference/feature-flags-and-ops.md`](docs/reference/feature-flags-and-ops.md) |
+| Auth, RBAC, security headers, uploads, workbooks, VAPT fixes | [`docs/reference/security-controls.md`](docs/reference/security-controls.md) |
+| Privacy, pseudonyms, retention, provider allow-list, gateway | [`docs/reference/privacy-data-governance.md`](docs/reference/privacy-data-governance.md) |
+| Tenant scope, project membership, scoped KB/KG | [`docs/reference/tenant-scope.md`](docs/reference/tenant-scope.md) |
+| Platform services (model router, prompts, plugins, mesh) | [`docs/reference/platform-services.md`](docs/reference/platform-services.md) |
+| Automation Studio model and rules | [`docs/reference/automation-studio-rules.md`](docs/reference/automation-studio-rules.md) |
+| API routes summary, navigation, sitemap | [`docs/reference/api-routes-and-navigation.md`](docs/reference/api-routes-and-navigation.md) |
+| Release knowledge layer, local corpus RAG, verified vs upcoming release | [`docs/reference/release-knowledge-layer.md`](docs/reference/release-knowledge-layer.md) |
+| Release Explorer, event booth, configuration execution platform | [`docs/reference/release-explorer-event-config.md`](docs/reference/release-explorer-event-config.md) |
+| 2026-11-04 multi-agent review contract changes | [`docs/reference/review-pass-2026-11-04.md`](docs/reference/review-pass-2026-11-04.md) |
+| Testing, lint, schema snapshot | [`docs/reference/testing-and-lint.md`](docs/reference/testing-and-lint.md) |
+| Agent pipelines, Fusion Test Studio summary, KB entry schema, docker-compose infrastructure, data-flow pointers | [`docs/reference/architecture-notes.md`](docs/reference/architecture-notes.md) |
 
-Failure reasons shown in the Automation page and the Project Dashboard attention queue come from
-the execution record's real `failure_type` / notes, or read "Not yet classified" — the old
-hash-of-test-id `_categorizeFailure()` (which invented root causes) was removed 2026-11-04.
+## Skills, agents and test selection
 
----
-
-## KB Entry Schema (P1 — post-migration)
-
-```json
-{
-  "kb_id":             "uuid",
-  "entry_type":        "test_generation | impact_analysis | video_analysis",
-  "created_at":        "ISO datetime",
-  "oracle_version":    "26A",
-  "confidence":        0.8,
-  "verified_by_human": false,
-  "expires_at":        "created_at + 90 days",
-  "usage_count":       0,
-  "source":            "auto_save",
-  "meta":              { "module": "...", "oracle_release": "..." }
-}
-```
-
-Migration: `python3 scripts/add_kb_metadata.py` (idempotent).
-
----
-
-## Data Flows and Extension Recipes
-
-Step-by-step flows (Release Impact Analysis, What's New catalog, multi-model debate,
-autonomous agent cycle, RAG copilot) and the recipes for adding a sub-agent, tool or
-workflow: [`docs/architecture/data-flows.md`](docs/architecture/data-flows.md).
-
----
-
-## Release Knowledge Layer (implemented 2026-10-04)
-
-Closes the Critical/High gaps from `analysis/portal_knowledge_gaps.md` (an architecture
-assessment of how the portal's existing knowledge assets — `core/knowledge_graph/`,
-`core/copilot/` RAG, the Navigation Resolver, `data/oracle_taxonomy.json` — should connect
-to the already-QC'd external Oracle 26D release audit). Full design docs: `analysis/portal_
-knowledge_architecture_assessment.md`, `analysis/portal_knowledge_schema.md`.
-
-- **`core/release_knowledge.py`** — structured access to four new tables (schema in
-  `core/database.py`'s `init_db()`): `release_features` (change_register.json-shaped,
-  upsert on `release, change_id`), `durable_oracle_patterns` (permanent_oracle_fusion_
-  knowledge.json-shaped, upsert on `category, name`), `oracle_navigation_paths` (verified
-  Redwood nav paths, merge semantics mirroring `graph.py::add_entity`'s atomic upsert —
-  confidence is a running max, never downgraded), `release_image_evidence` (linked by
-  `release, change_id`, never vectorized — see the assessment doc §10). All four are
-  additive; nothing existing was altered.
-- **`core/knowledge_graph/producers/release_relationships.py`** — writes a release's
-  relationships file (`oracle_fusion_26d_relationships.json`-shaped) into the graph as
-  **`GOVERNED_GLOBAL`** `CHANGE`/`MODULE`/`PROCESS`/`INTEGRATION`/`AI_AGENT`/`RELEASE`
-  entities — release knowledge is shared reference data, never one project's state. Required
-  two small additive extensions: `Observation`/`submit_observations()` in `core/knowledge_
-  graph/ingestion.py` gained a `governed_global: bool = False` field (default preserves every
-  existing producer's behavior); `relations.py` gained one new relation, `RELATES_TO_PROCESS`
-  (`CHANGE → PROCESS`), kept deliberately distinct from `AFFECTED_BY` because the edge is
-  Tier-4 shared-terminology *inference*, not an Oracle-stated fact — see the producer's own
-  docstring for the full mapping from the relationships file's 11 sub-keys onto this
-  vocabulary. `feature_to_related_feature` (same-pillar cross-listing) is kept as a `CHANGE`
-  prop, not an edge — it's a documentation artifact, not a business relationship.
-- **`core/nav_resolver.py`** — a HIGH/MEDIUM-confidence resolution is now persisted into
-  `oracle_navigation_paths` (`_persist_verified_path`, best-effort, never blocks resolution).
-  Repeat queries for the same work_area/task/page accumulate `observation_count` instead of
-  re-deriving from scratch every time.
-- **`core/knowledge_service.py`** — `get_context()` gained two new `GroundedContext` fields,
-  `release_features` and `durable_patterns`, queried concurrently alongside the existing
-  ChromaDB/KG calls. Lookup order for `release_features` (`_query_release_features`) was
-  tuned against a real benchmark (see below): **raw module name first** (what `change_
-  register.json` actually stores, e.g. "Payables Agent"), **then** `entity_registry.json`'s
-  resolved canonical name (e.g. "Accounts Payable" — a confirmed, real vocabulary mismatch
-  between the two), **then** a keyword fallback. This single reordering moved the benchmark's
-  structured-grounding rate from 58.9% to 96.4% on the same sample — see `scripts/run_
-  release_knowledge_benchmark.py`.
-- **`scripts/ingest_release_knowledge.py`** — idempotent loader for the external,
-  already-QC'd `change_register.json`, `oracle_fusion_26d_relationships.json`, `permanent_
-  oracle_fusion_knowledge.json`, and `work/image_evidence_26D.json` (paths are external —
-  see the script's own `_EXTERNAL_*` constants; this is intentional, per the Knowledge
-  Layer operating rules below, not an oversight). `--dry-run` reports counts without writing.
-  **Not yet run against the real `data/portal.db`** — every verification in this session ran
-  against an isolated temp DB (same pattern as `tests/test_regression_suite_lineage.py`'s
-  `_isolated_env` fixture); running it for real is a separate, explicit decision.
-- **`scripts/run_release_knowledge_benchmark.py`** — a narrow, real benchmark (NOT the full
-  `analysis/portal_evaluation_framework.md` suite — no live LLM calls, so it cannot score
-  generation quality) measuring whether `get_context()` surfaces the exact, correct Oracle
-  feature for a stratified 56-feature sample. Result: 96.4% structured-grounding rate, 89.3%
-  KG-traversal rate (see `evaluation/results/release_knowledge_grounding_benchmark.json`).
-  This is evidence toward closing the knowledge-layer gap — **not** a claim about the
-  separate ">80% Oracle Fusion benchmark" question, which needs a full generation-quality run.
-
-**Resolved 2026-11-04:** `list_release_features_sync`'s exact-match path used to cap at 10 rows,
-so a module with more than 10 real feature rows could miss a specific `change_id`. The lookup is now
-ranked by the query (feature-name aware) before the cap, so the right row surfaces. (Not re-run
-against the 56-feature benchmark in that pass — re-run `scripts/run_release_knowledge_benchmark.py`
-before quoting the 96.4% / 100.0% figures again.)
-
-### Follow-on correctness fix (2026-10-04, same day): `_query_knowledge_graph`'s module resolution
-
-Running the ingestion above against the real `data/portal.db` (not just an isolated test DB)
-surfaced a real production-scale bug the clean-DB verification couldn't: the live graph
-already holds **254 real `MODULE` entities** from genuine project/test-case activity, and
-`_query_knowledge_graph`'s old `name_contains` + `limit=1` lookup could silently return an
-unrelated module sharing a substring (e.g. "Payables" matching "Touchless Payables" instead
-of the feature's own "Payables Agent"). Live KG-traversal rate on the same 56-feature
-benchmark: **39.3%**, versus 89.3% on the clean test DB.
-
-Fixed with a new `_resolve_module_entity_ids()` helper — deterministic, four-step resolution
-(exact canonical match → exact raw-module match → `data/oracle_module_registry.json`'s
-`alias_index` → a bounded, ambiguity-guarded `name_contains` fallback that returns nothing
-rather than guessing when multiple distinct names collide), reusing `identity.py`'s existing
-`resolve_identity`/`normalize_name` rather than inventing new matching logic. Deliberately
-**unions** every exact match rather than picking one — the graph can legitimately hold the
-same real module under two spellings (a release producer's raw register name and a
-pre-existing job's canonical name), and both sets of related entities are real. A second,
-subtler issue found during live diagnosis: even with correct resolution, a busy real module
-can have more entities than the pre-existing `[:15]` result cap (confirmed: "Applications
-Security" had 18 incoming `BELONGS_TO` entities, with the one `CHANGE` entity landing at
-position 17) — fixed by sorting `CHANGE` entities first before the (unchanged, still 15) cap
-is applied, so the cap trims the least release-relevant tail instead of arbitrarily dropping
-the entity this facade's release-knowledge callers actually need.
-
-**Result, same live DB, same 56-feature benchmark: KG-traversal rate 39.3% → 100.0%,
-structured `release_features` grounding unchanged at 96.4%.** 6 new regression tests in
-`tests/test_release_knowledge.py` reproduce the exact collision/ambiguity/truncation
-scenarios rather than depending on the live DB's real 254 rows. `core/nav_resolver.py`,
-entity/relation types, project scoping, and `GOVERNED_GLOBAL` behavior are untouched.
-
-### `data/release_features/{release}.json` now built from the structured register, not a web crawl (2026-10-05)
-
-The What's New/Release Diff file catalog (`core/copilot/ingestion/release_ingester.py`) was
-originally built by crawling 9 configured Oracle Cloud Readiness source URLs and running LLM
-extraction per page. Two real problems, found live for 26D: (1) those 9 sources only ever
-covered 2 of Oracle's 5 pillars (ERP + SCM) — HCM and Industries were never in scope for the
-crawl at all, no matter how many times it ran; (2) once the LLM provider cascade
-(Anthropic capped, then Groq/OpenRouter/Together/Cerebras as fallback) started rate-limiting
-mid-crawl, `_extract_structured_features()` silently returned `[]` for a provider failure —
-indistinguishable from a page genuinely having zero features (fixed separately, see
-`_EXTRACTION_FAILED` sentinel + `retry_failed_extractions()`, still useful for any future
-release without a structured register).
-
-The real fix: the external `change_register.json` — already fully ingested into
-`core/release_knowledge.py`'s `release_features` SQLite table via
-`scripts/ingest_release_knowledge.py` — covers all 643 real 26D features across all 5
-pillars, QC'd and complete, with zero further network or LLM calls needed.
-`build_catalog_from_structured_register(release)` (same file) now builds the file catalog
-directly from that table. Field mapping (every value traced to a real register column, never
-invented): `feature_id` ← `change_id` (the same durable key already used by the KG producer's
-`CHANGE` identity and the SQLite table — not re-derived via `FeatureTaxonomy`, which exists for
-fuzzy-deduping chained web pages, not needed against an already-deduped register);
-`change_type` ← `our_change_nature` mapped onto the catalog's existing `new`/`enhanced`/`removed`
-vocabulary; `description` ← `summary`; `opt_in_required` ← `"Opt In" in
-oracle_enablement_classification`; `is_ai_related` ← `ai_related`. `effort` /
-`how_to_enable` / `how_to_use` / `benefits` stay `null` — the register has no field in that
-vocabulary, and guessing one from `oracle_impact_classification` (which classifies *scale*,
-not implementation effort) would be exactly the fabrication the extension policy forbids.
-Grouping uses the register's own (finer-grained, 159-value) `module` field rather than the
-crawl path's 5 coarse buckets — a disclosed, deliberate change.
-
-**Result: 26D's file catalog went from 141 features (3 of 5 modules populated, 2 pillars'
-worth of source URLs) to 643 features across 159 real modules and all 5 pillars — built from
-data the portal already had locally, zero new web requests or LLM calls.** The structured
-56-feature grounding benchmark (a different, SQLite-backed code path) was unaffected: 96.4%
-structured grounding / 100.0% KG traversal, unchanged. 2 new regression tests in
-`tests/test_release_ingester_structured_features.py`.
-
-**Known gaps confirmed, not fixed in that pass, closed in the follow-up below**: ChromaDB's
-`COLLECTION_ORACLE` had only 400 26D chunks (5 web-crawled modules); `data/discovered_agents_
-26D.json` had only 122 entries from those same modules. Release Diff's `module_coverage` gap
-(chapter-level `knowledge_base/oracle_docs/` entries) was investigated and found to need a
-genuinely different source (see below) — still open, honestly reported by `compare_releases()`.
-
-### Local-corpus RAG + agent-registry ingestion (2026-10-05, same day): closing the HCM/Industries gap
-
-The already-downloaded `Oracle_26D_Release_Notes/` markdown corpus (811 real feature files,
-audited in `work/26d_local_corpus_audit.md`: 93.1% directly referenced by the 643-row register,
-the rest confirmed-by-reading navigation/TOC pages) is now ingested via **`ingest_local_corpus()`**
-(same file as above) — reusing the existing `chunk_text()`/`embed_texts()`/`upsert_chunks()`
-machinery (local sentence-transformers embeddings, zero network, zero LLM call) into the same
-`COLLECTION_ORACLE` collection the web crawl already writes to (no second RAG corpus). Files are
-filtered to register-referenced content only (41 "Feature Summary.md" TOC pages + 15 thin cover
-pages excluded) and content-hash-deduplicated (41 cross-pillar-listed duplicate files → 25
-skipped). Chunk ids are derived from content hash, so re-running is a true no-op (verified live:
-second run → 0 new chunks, all recognized as already-upserted). The existing regex-based
-`_extract_ai_agents()`/`_save_discovered_agents()` (unchanged, no LLM) also ran against this
-corpus, adding 183 new `discovered_agents_26D.json` entries (tagged
-`discovered_from: "release_ingester_local_corpus"` with per-entry `source_file` provenance) —
-122 → 305 total, now covering HCM (140 new) and Industries (15 new), not just the 5 web-crawled
-modules.
-
-**Result: 400 → 2,166 ChromaDB chunks for 26D, all 5 pillars represented** (was 2 of 5).
-Retrieval verified with representative queries across HCM/Industries/Finance/SCM/cross-pillar/
-AI-agent/Redwood themes — every hit carried real, traceable provenance (`source_file`/`url`/
-`feature_ids`), no hallucination observed. Structured register (643/159, untouched), the
-56-feature benchmark (96.4%/100.0%, unchanged), and all 180 existing + new regression tests
-remain green. Full before/after, retrieval evaluation, agent-registry breakdown, and an
-extended image-coverage-gap re-analysis (still 0 new images inspected, per instruction) are in
-`work/26d_complete_knowledge_coverage.md`.
-
-**Confirmed still BLOCKED, not closeable from local data**: Release Diff's `module_coverage`
-needs Oracle Help Center *product guide* chapters (`oracle_product_docs_ingester.py`'s source
-type), not Oracle Cloud Readiness *release notes* (what this corpus and the web crawl both are)
-— a structurally different source that would require either crawling Oracle Help Center or a
-separate sourcing decision. Left open and honestly reported, not fabricated.
-
-### Verified release vs. upcoming preview — projects never get analyzed against an unreleased quarter (2026-10-05)
-
-Once `data/release_features/26D.json` existed (previous section), `core/release_calendar.py`'s
-`active_release()` — which picks the *next* release whose standard production date is still
-ahead of today, used as the default release for `core/release_cycle.py`'s project cycle — started
-returning `26D` well before Oracle has actually shipped it. Combined with
-`should_auto_analyze()`'s catalogue-file check (also previous section), this caused a real,
-observed regression on demo1 (project 685): the Release Window card auto-triggered a genuine
-Impact Analysis job against the full 643-feature/159-module 26D catalogue, which is **far larger**
-than the 9-source-URL web crawl it replaced. Every pillar-group LLM call hit Groq's 8,000 TPM
-limit (`413 Request too large`) and failed, producing a *real, completed* job with
-**0 impacted modules / 0 findings of any severity** — and that job's id got written over the
-presentation-config pointer (`project_presentation/{id}.json`'s `latest_release_assessment_job_id`)
-that the Release Assurance dashboard reads, replacing demo1's real 26C findings (18 modules
-impacted, 14 critical) with this blank 26D result. The data itself wasn't wrong or fabricated —
-it was a real but premature live-fire against a release Oracle hasn't actually released,
-surfaced as if it were the project's current verified state.
-
-Fixed by separating two concepts that were previously conflated under `active_release()`:
-- **`core/release_calendar.py::current_verified_release()`** (new) — the most recent release
-  whose production date has already passed, i.e. the last one Oracle has actually shipped.
-  `active_release()` is unchanged and still answers "what's the next release coming" (used for
-  calendar/countdown purposes); `current_verified_release()` answers "what's safe to treat as
-  this project's current, analyzed state" — a release's readiness content can be real and
-  already ingested ahead of its own General Availability without that release having gone live.
-- **`core/release_cycle.py::get_or_create_cycle()`** — now defaults to
-  `current_verified_release()` (falling back to `active_release()` only in the bootstrap edge
-  case where nothing has shipped yet), so a project's cycle, auto-analysis, Release Assurance
-  card, and the full Release Cycle page all operate on the last *verified* release (26C today),
-  never silently fast-forwarding to an upcoming one just because its catalogue file exists.
-- **`core/release_cycle.py::get_upcoming_release_preview()`** (new) — read-only: window dates
-  plus `get_release_catalog()`'s real counts/AI-summary for the next, not-yet-live release.
-  Never touches `project_release_cycles`, never triggers a job. Backs the new
-  `GET /api/copilot/projects/{id}/release-cycles/upcoming` route.
-- **Frontend** (`static/pages/release-cycle.js`, `static/index.html`): the Command Center's
-  compact Release Window card and the full Release Cycle page both now show the verified
-  release's real status plus a distinctly-styled, separate "What's Upcoming — Oracle {release}"
-  section (amber "Preview · not yet verified against your environment" label) with its feature/
-  opt-in/module/AI counts and a button straight into the existing What's New modal
-  (`whatsNewOpen()`, unchanged) for the full detailed breakdown — reusing, not duplicating, that
-  already-built view.
-- demo1's corrupted state was repaired, not just prevented going forward:
-  `project_presentation/685.json`'s `latest_release_assessment_job_id` was restored to the real
-  26C job; the stray auto-fired 26D `project_release_cycles` row (id 1, the broken 0-finding
-  job) is left in place as inert history — nothing reads it by default any more, since
-  `get_or_create_cycle()`'s default is now 26C.
-- **Resolved 2026-11-04**: the payload-size problem (`analyze_release_impact`'s per-pillar-group
-  prompt exceeding Groq's 8,000 TPM limit against the 643-feature catalogue) is fixed by
-  `core/impact_chunking.py` — see "Multi-agent review pass" below. A failed analysis can no longer
-  finish as a "completed" job with 0 findings.
-- 3 new tests in `tests/test_release_calendar.py` for `current_verified_release()`; one stale
-  test in `tests/test_release_cycle_setup.py` (which had used 26D as its "no catalogue" example)
-  updated to use a placeholder release code instead, since 26D now legitimately has one; 2
-  existing tests in `tests/test_release_cycle_status.py` updated for `get_or_create_cycle()`'s
-  new no-arg default-release signature. 90/90 relevant tests passing; live-verified against the
-  real running server as demo1 — Release Assurance now shows real 26C findings, the Release
-  Cycle page shows the verified 26C cycle plus the separate 26D preview card, and both preview
-  entry points open the existing What's New modal correctly.
-
----
-
-## Tenant-Scope Enforcement (G1-1, 2026-11)
-
-Cross-tenant isolation for customer KB/test-case data, implemented in two steps:
-
-- **Step 1 (KB containment)** — `core/knowledge_base.py` entries and `kb_tc_index` rows
-  carry `project_id`/`scope_level`/`knowledge_tier`/`provenance_status`; read-time gates
-  (`_entry_in_scope`/`_row_in_scope`) exclude quarantined/cross-project content. All 1372
-  legacy KB files migrated to `provenance_status="quarantined"`
-  (`scripts/migrate_kb_legacy_quarantine.py`, one-time, already run).
-- **Step 2 (`core/scope_context.py`)** — `ScopeContext`/`resolve_scope(current_user,
-  requested_project_id)` is the one place a request's project claim (body field, stored
-  job.project_id, mesh payload key, workflow context key) gets verified against DB-recorded
-  visibility (`core.database.get_project_for_user`'s owner/org/super_admin rule — the same
-  one `_kg_for_user` already used) rather than trusted as-is. `ScopeDeniedError` on failure;
-  callers never fall back to unscoped. `visible_project_ids(current_user)` generalizes
-  `_kg_visible_project_ids`. Wired in at: chat-session creation (`POST
-  /api/test-chat/message`), `GET /api/audit` (now filters by the caller's visible projects —
-  `core.audit.get_audit_log`'s new `project_ids` IN-filter), `POST
-  /api/agents/mesh/dispatch` (every capability's payload `project_id`, not just
-  `PREDICT_REGRESSION`), `POST /api/v1/workflows/run` (context `project_id`), and
-  background-job mid-run revalidation (`app.py::_revalidate_job_scope`, called before each
-  job's main KB read/write phase in `run_generation_job`/`run_impact_job` — catches
-  membership revoked after job creation, not just at creation time). The KG test-case
-  semantic index (`core/tc_semantic_index.py`, ChromaDB `COLLECTION_KG_TC`) now carries
-  `project_id` metadata and `semantic_tc_search`'s `caller_project_id` filter (closes a Step 1
-  known gap).
-- **`core/repository_scope.py::require_scope()`** remains the separate "a query forgot to
-  pass any scope at all" guard (not yet called from any `core/database.py` site) — use
-  `resolve_scope()` to produce a legitimate scope value, `require_scope()` to guard a
-  repository-layer call with it.
-- **Step 3 (`project_members`, 2026-11-04) — Project-Level Membership Enforcement.**
-  `_project_visibility_where()` (`core/database.py`) no longer grants same-org `org_admin`
-  visibility: it now reads **owner OR explicit `project_members` row**, for every non-`super_admin`
-  role. This reverses ADR-034's org-level-grouping choice (`docs/DECISIONS.md`) after a reviewer's
-  regression test showed same-org `org_admin` access let anyone with that role read another
-  project's private KB/chat/job/embedding data — broader than the approved v3 access model allows.
-  `super_admin` is unchanged (sees everything); mutating routes stay on the separate, untouched
-  owner-only `get_project()`. Because `get_project_for_user`/`get_visible_projects`/`resolve_scope`/
-  `visible_project_ids`/`_kg_for_user` all share this one function, the fix applies automatically
-  across KB, chat, audit, workflows, agent mesh, jobs, embeddings, and Knowledge Graph — no other
-  call site changed. New data-access functions: `add_project_member`/`remove_project_member`/
-  `is_project_member`/`list_project_members` (`core/database.py`), each membership grant/revoke
-  logged via `core.audit.AuditEvent.PROJECT_MEMBER_ADDED`/`PROJECT_MEMBER_REMOVED`. Membership is
-  binary (exists = access) — `project_members.role` is stored but not yet interpreted for
-  graduated permissions. No membership-management UI/routes exist yet (`list_project_members` is
-  for testability only) — a deliberate, separate follow-up, not part of this step.
-- **Known gap, stated not fixed**: `agent/memory.py`/`agent/redis_memory.py`'s AgentMemory
-  state has zero tenant scoping — confirmed no end-user-reachable route exposes it today (the
-  whole ManagerAgent/ReportAgent pipeline is CLI-only, `run_agent.py`), but any future mesh
-  capability reading it must gate with `core.scope_context` first.
-- Tests: `tests/test_scope_context.py`, `tests/test_scope_context_routes.py`,
-  `tests/test_job_scope_revalidation.py`, `tests/test_tc_semantic_index_scoping.py`,
-  `tests/test_kb_tenant_scoping.py`, `tests/test_project_membership.py`.
-
----
-
-## Multi-agent review pass (2026-11-04)
-
-Eight parallel reviews (generation, impact/release, KB/RAG/KG, config/FDD/video/estimation, security/API,
-portal UI, page modules + event booth, data layer/platform) merged into `develop`. The **recorder
-(Automation Studio, `fusion_test_studio/`, `automation/`) was deliberately not touched.** Findings that were
-reported but not fixed, with severity and file:line, are in
-[`docs/REVIEW_2026-11-04.md`](docs/REVIEW_2026-11-04.md) — read it before assuming an area is clean.
-Contract changes worth knowing (additive unless stated):
-
-- **Honest failure instead of "completed, nothing found"** — impact analysis raises `ImpactAnalysisError` when
-  every model call fails; a partial run carries `analysis_status`, `analysis_complete`, `failed_groups`,
-  `groups_*`, `text_coverage` and is never linked as a project's assessment or saved to the KB. Release
-  sign-off carries an (overridable) `analysis_incomplete` blocker; `POST /api/copilot/projects/{id}/release-cycles/{release}/reanalyze`
-  re-runs a failed cycle. New result fields: `summary_lines`, `next_steps`, `severity_basis`, `detection_source`,
-  `ai_detection_note`, `source_excerpts`. Modules: `core/impact_chunking.py`, `core/impact_result_utils.py`.
-- **Test generation** — `Job.cancelled` / `Job.no_retry`; `/status/{id}` gains `error_message`;
-  `generation_stats.warnings`; batch upload returns `skipped` and batch status/download are owner-only;
-  `DocumentParseError` + `validate_upload` (zip-bomb guard, 422 for unreadable files); `/enterprise/generate`
-  passes `project_id`; `core/testgen_support.py`. Truncated model JSON is salvaged per element and only the unmet
-  slots are re-requested (no whole-chunk regeneration).
-- **Knowledge layer** — copilot chat responses add `grounded` / `grounding_status`; `sources` may be `[]` (with `n`)
-  and a zero-source answer shows an explicit banner instead of a fabricated "Knowledge Base" citation; 404/502 are
-  now returned instead of ungrounded text. KB/KG listings are tenant-scoped inside the SQL/Chroma query (not after
-  `LIMIT`); `get_context(project_id)` adds `source_status` and a per-source timeout; retrieved text is fenced
-  against prompt injection; `retrieve_relevant_test_cases` fails closed without a project; JSON KB import
-  quarantines instead of letting an entry declare itself global. New: `core/kb_index.py`, `core/kb_scoped_queries.py`,
-  `core/copilot/ingestion/client_docs.py`. KG: `seed_from_kb_entry` used `tc_id[:8]`, which collapsed 3,219 test
-  cases into 498 entities — fixed (re-seed to repair existing graphs).
-- **Readiness, estimation, video, FDD** — readiness `overall` may be `null` and each dimension carries `assessed`
-  ("Not assessed" instead of invented 50/70/80 defaults); estimation returns 422 for unknown input and an
-  `assumptions` block; video analysis never invents steps for failed batches and adds `analysis_warnings`;
-  `core/export_helpers.py`, `generators/fdd_normalize.py`; environment exceptions accept `expires_on`;
-  integration defects are keyed `<project>:<id>`.
-- **Platform** — `EvaluationResult.overall` may be `None` (unscored; the engine no longer invents 0.70/0.5);
-  workflow status `not_implemented` and sub-agent status `incomplete` exist; `PromptStoreError`; 9 new indexes
-  (suite rollup 441 → 0.04 ms, webhook lookup 8.6 → <0.01 ms on a synthetic 300k-row DB); `tests/conftest.py`
-  carries a pytest ≥ 9 shim for sync tests that depend on async autouse fixtures.
-- **UI** — `static/ui-kit.js` loads **before** `portal.js` and provides `showToast`, `uiConfirm`, `uiPrompt`
-  (no native `alert/confirm/prompt`); page modules share `window.F2UI` (`product-shell.js`) whose toast delegates to
-  `showToast`. Demo pacing/"Simulated" handling applies to demo accounts only. The event booth keeps its state in
-  `sessionStorage` key `evt26d.v2`; `opt_in_ends_26d` now means *exactly* "ends with 26D"; the catalogue is served
-  gzip + ETag (`core.event_catalogue.http_parts`).
+- `.claude/skills/<name>/SKILL.md` (registered skills; descriptions say when to use) and `.claude/agents/` (read-only reviewers: architecture, security, Oracle accuracy, AI/agent, QA/automation, UX, code, silent failures). Invoke reviewers by risk, with a bounded scope; never all at once. Third-party text: `.claude/THIRD_PARTY_NOTICES.md`.
+- `.claude/rules/*.md` load automatically when files matching their `paths:` are touched.
+- **Shared context index for both agents: [`docs/engineering/CONTEXT_INDEX.md`](docs/engineering/CONTEXT_INDEX.md)** (pointers only; edit there, not in copies). Both agents are independent leads with the same project context.
+- Two agents (Claude Code and Codex) share this file: `AGENTS.md` is a thin adapter, the task board is `/Users/shailesh.goyal/my-project/qava-coordination/` (outside git), worktrees under `/Users/shailesh.goyal/my-project/qava-worktrees/`, one-hop read-only hand-off via `dev/agent_bridge.py`.
+- Choose tests with `python3 dev/select_tests.py` (one grouped batch per logical change; `UNMAPPED` means widen). Docs, skill and memory changes need no application tests.
 
 ---
 
@@ -749,20 +190,11 @@ Contract changes worth knowing (additive unless stated):
 
 ## Python Compatibility
 
-Target Python 3.9+: `Optional[X]`/`Union[X, Y]`/`List`/`Dict` from `typing`, never `X | None`
-(the one exception, `core/logging_config.py`, is safe only because it has
-`from __future__ import annotations`).
-
----
-
-## Infrastructure (docker-compose.yml)
-
-```bash
-docker compose up -d redis      # P0: agent memory cache (port 6379)
-docker compose up -d postgres   # P2: drop-in SQLite → PostgreSQL
-docker compose up -d qdrant     # P2: vector DB for RAG (port 6333)
-docker compose up -d            # all three
-```
+Runtime: **Python 3.12; minimum 3.10** (since 2026-11-13, VAPT-028 / OPS-023 — 3.9 is end-of-life and
+`requirements.txt` no longer installs on it; see `security-assessment/python-upgrade-report.md`). Create the
+venv with `python3.12 -m venv .venv`, not the macOS system `python3`. House style is unchanged: keep
+`Optional[X]`/`Union[X, Y]`/`List`/`Dict` from `typing` rather than `X | None`, for consistency with the
+existing code. `vendor/fscr/` keeps its own `.fscr-venv`.
 
 ---
 
@@ -817,83 +249,3 @@ Full plan: `.claude/plans/crystalline-drifting-sloth.md`. Full source list:
 7. No phase is done without a before/after comparison on `evaluation/` fixtures (accuracy,
    hallucination score, citation/provenance coverage, token cost) — see the plan's
    Verification section.
-
----
-
-## Release Explorer (2026-10-25)
-
-Portal page `static/pages/release-explorer.js` (sidebar: Release Intelligence → Release Explorer): every Oracle
-**26D** change by pillar and module, a full page per change, Overview / All changes / Opt-in / AI / Testing /
-Geographic / Tax views. Login-only; 26D only for now. Not on the public marketing site on purpose: it embeds
-Oracle's own screenshots, which are served behind login and shown from blob URLs (`_apiFetch`, never a token in a URL).
-
-- **Data** is built offline into `data/release_explorer/26D/` (not hand-edited): `scripts/export_26d_explorer_data.py`
-  (list rows from the external `change_register.json`) → `scripts/consolidate_drive_advisory.py <pass1> [<pass2>]`
-  (Drive advisory PDFs → `advisory_fields.json` / `advisory_extra.json`, joined on the feature id inside the doc URL) →
-  `scripts/build_26d_feature_details.py` (full Oracle text, screenshots as webp, matched tests, geo/tax, analysis; merges
-  advisory fields, adds `advisory_extra` features as **not yet classified** rows, `nc: true`). Run in that order; the export
-  rewrites `changes.json` from scratch.
-- **Counts:** 643 register changes + 83 features Oracle's advisory pages carry that the local notes lacked (mostly Warehouse
-  Management; 18 are older opt-ins). 19 opt-ins end with 26D (`ox`). SCM is 325 after a 2026-10-25 fix (see below).
-- **Pillar cross-listing fix (2026-10-25):** the external register files every Procurement/Sourcing/Supplier change under
-  ERP only (its `pillar`/`pillars_listed_in` columns), but Oracle's own readiness-doc URL puts them under
-  `readiness/scm/` — Oracle treats Procurement as part of its SCM readiness bundle. `export_26d_explorer_data.py::row()`
-  now cross-lists a change as SCM too (keeping ERP, not overriding the register) whenever its `oracle_reference` URL
-  matches `readiness/scm/` and SCM isn't already listed — 57 changes affected, SCM membership 268 → 325. Found by
-  comparing against Opkey's own 26D SCM advisory, which claims 305 (a number that itself doesn't reconcile with its own
-  per-module breakdown, which sums to 334 — a known Opkey inconsistency, not ours).
-- **Matched tests** are an embedding shortlist from `knowledge_base/test_generation` reranked by a cross-encoder: 78 of 643
-  match, 32 strongly, each shown with its real `tc_id` from the generated library (not from an Oracle test pack — these
-  are our own cases, seeded in part from Oracle's standard business-process taxonomy). No match is shown as a coverage
-  gap, never forced.
-- **Geographic / Tax** are read from Oracle's wording (country and tax terms in title, module, summary), not an Oracle
-  field. Stated on the page.
-- **Known limits:** two Drive PDFs (77 MB and 99 MB) would not read, Oracle's own local text covers them; the 83 added
-  features have no type/priority/test classification yet; images are 47 MB under `data/` (check before committing);
-  no per-change deep link yet (the page is in-SPA).
-- Tests: `tests/test_release_explorer.py`.
-
-## Oracle AI World event booth: 26D Release Impact page (2026-10-25)
-
-Public, **no-login** webpage for InfoBeans' Oracle AI World booth, opened via QR code: visitor picks industry →
-Fusion pillars → modules → leaves contact details → sees which real Oracle 26D changes matter to them. Separate
-from the Release Explorer above on purpose — this page never shows internal data (test library, internal
-analysis, internal classification codes). Full design: [`docs/architecture/event-26d-impact.md`](docs/architecture/event-26d-impact.md).
-
-- **Frontend:** `static/marketing/oracle-ai-site/event-26d-impact/` (plain JS, no framework), served at
-  `/event-26d-impact/`.
-- **Data:** `scripts/export_26d_event_catalogue.py` builds `data/event_catalogue/26D/catalogue.json` from the
-  already-verified `data/release_explorer/26D/` dataset, stripping every internal-only field and excluding
-  changes with no traceable Oracle doc link. `core/event_catalogue.py` is the public, auth-agnostic reader
-  (mirrors `core/release_explorer.py`'s shape). 652 verified changes across ERP/SCM/HCM and a synthesized
-  cross-cutting "Platform, AI Agents and Redwood" pillar.
-- **Known gap:** CX and EPM have zero verified 26D content (never ingested) — shown honestly on the page, not
-  fabricated.
-- **Leads:** real backend storage (`core/database.py`'s `event_leads` table, SYSTEM domain, append-only), no
-  CRM connected yet (`plugins/crm/__init__.py` is a registered but inert stub — see the doc above for exactly
-  what's needed to activate one). `GET /api/event/26d-impact/leads/export` (privileged-only) gives a CSV today.
-- **Privacy notice:** `static/marketing/oracle-ai-site/event-26d-impact/privacy.html` is a placeholder pending
-  legal review — no privacy policy exists elsewhere in this repo to link to instead.
-- Tests: `tests/test_event_catalogue.py`, `tests/test_event_leads.py`.
-
-## Configuration execution platform (2026-11-01)
-
-Customer FDD/TDD/KDD → requirements with provenance → planning assistant → two approvals → one
-Oracle FSCR change in a DEV/TEST pod → Fusion readback → tests, integration readiness and a readiness
-report. Full design, safety model and what is verified: [`docs/architecture/config-execution.md`](docs/architecture/config-execution.md).
-ADRs 086–089.
-
-- **FSCR only through its router.** `vendor/fscr/` (gitignored, pinned commit, `scripts/setup_fscr.py`,
-  own Python 3.10+ `.fscr-venv`). Every Fusion action runs in `core/fscr/session.py`, entered at
-  `router/implementation-router/SKILL.md`; `core/fscr/session_tools.py` is the enforcement boundary.
-  Never call an FSCR pillar script directly; bump the pin only after `scripts/check_fscr_upgrade.py`.
-- **Executable in this phase:** HCM Departments CREATE only (`core/fscr/registry.EXECUTABLE_OPERATIONS`).
-  Procurement approval rules are MANUAL (FSCR advises against automating approval management).
-- **Two approvals**, payload-bound, expiring; no self-approval; no retried writes; OUTCOME_UNKNOWN and
-  reconciliation; success only from readback; readback PASS is never process proof
-  (`core/verification_status.py`).
-- **Pilot connections:** admin-only Setup page, FSCR PKCE login on the server host, per-environment
-  token HOME under `data/fscr_tokens/` (gitignored). Not a hosted multi-customer model yet.
-- **Not verified against a real pod yet** — every pod-dependent step reports NOT VERIFIED until one is
-  connected. Tests: `tests/test_fscr_session_tools.py`, `test_fscr_session.py`, `test_design_extraction.py`,
-  `test_config_change.py`, `test_config_platform_api.py`. Extraction eval: `scripts/run_design_extraction_eval.py`.

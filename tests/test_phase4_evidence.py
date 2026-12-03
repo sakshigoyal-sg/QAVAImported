@@ -195,3 +195,40 @@ class TestAggregateStatuses:
 
 if __name__ == "__main__":
     pytest.main([__file__, "-v", "--tb=short"])
+
+
+def test_fusion_cleanup_releases_playwright_even_if_the_browser_close_fails():
+    from unittest.mock import Mock
+
+    from automation.fusion_playwright_adapter import FusionPlaywrightAdapter
+
+    adapter = object.__new__(FusionPlaywrightAdapter)
+    browser = Mock()
+    browser.close.side_effect = RuntimeError("fixture browser already disconnected")
+    playwright = Mock()
+    adapter._page, adapter._browser, adapter._pw = object(), browser, playwright
+
+    with pytest.raises(RuntimeError, match="fixture browser already disconnected"):
+        adapter.cleanup()
+    adapter.cleanup()
+    browser.close.assert_called_once_with()
+    playwright.stop.assert_called_once_with()
+    assert adapter._page is adapter._browser is adapter._pw is None
+
+
+def test_adapter_cleanup_failure_preserves_result_and_logs_run_id(tmp_path, caplog):
+    from automation.executable_step import ExecutableStep, ExecutableTest
+    from automation.mock_adapter import MockAdapter
+    from automation.runner import run_execution
+
+    class FailingCleanup(MockAdapter):
+        def cleanup(self):
+            raise RuntimeError("private browser and path diagnostics")
+
+    definition = ExecutableTest(tc_entity_id="cleanup-test", steps=[
+        ExecutableStep(step_no=1, action="assert_text", target="fixture", value="expected"),
+    ])
+    result = run_execution("cleanup-fixture", definition, FailingCleanup(), str(tmp_path))
+    assert result["overall_status"] == "PASSED"
+    assert "Execution adapter cleanup failed for run cleanup-fixture (RuntimeError)" in caplog.text
+    assert "private browser and path diagnostics" not in caplog.text

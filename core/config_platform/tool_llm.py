@@ -36,6 +36,24 @@ class NoToolProvider(RuntimeError):
     pass
 
 
+def _budget_error_class():
+    from core.cost_tracker import DailyBudgetExhausted
+
+    class ToolBudgetExhausted(NoToolProvider, DailyBudgetExhausted):
+        """The daily AI cost cap is reached. A NoToolProvider (so existing
+        callers stop the conversation cleanly) and a CostLimitError (so it is
+        never retried on another provider)."""
+    return ToolBudgetExhausted
+
+
+def _approx_tokens(system: str, messages: list, extra: int = 0) -> int:
+    try:
+        chars = len(system or "") + len(json.dumps(messages, default=str))
+    except (TypeError, ValueError):
+        chars = len(system or "")
+    return chars // 4 + int(extra or 0)
+
+
 def _candidates(state: Dict) -> List[tuple]:
     from core.enterprise_provider import get_enterprise_providers, is_provider_circuit_broken
 
@@ -120,8 +138,19 @@ def chat_turn(system: str, tools: list, messages: list, state: Optional[Dict] = 
     answered, so a conversation stays on one provider unless it fails."""
     from core.enterprise_provider import mark_provider_failure
 
+    from core.cost_tracker import cost_tracker
+    from core.prompt_safety import with_untrusted_rule
+
+    system = with_untrusted_rule(system)   # VAPT-030: documents and tool results are data
     state = state if state is not None else {}
     errors = []
+    # VAPT-021: every agent turn counts against MAX_DAILY_COST_USD. Refused
+    # before the call when the day's real spend has reached the cap; usage is
+    # recorded after it (estimated from text size: the neutral turn format does
+    # not carry the provider's own token counts).
+    reason = cost_tracker.budget_exhausted()
+    if reason:
+        raise _budget_error_class()(reason)
     for provider, key, model in _candidates(state):
         try:
             if provider == "anthropic":
@@ -130,6 +159,13 @@ def chat_turn(system: str, tools: list, messages: list, state: Optional[Dict] = 
                 out = _openai_turn(provider, key, model, system, tools, messages, max_tokens)
             state["provider"] = provider
             out.update(provider=provider, model=model)
+            try:
+                cost_tracker.record_llm_call(
+                    provider, model, input_tokens=_approx_tokens(system, messages),
+                    output_tokens=_approx_tokens("", out.get("content") or []),
+                    call_purpose="config_tool_turn", job_type="config_platform")
+            except Exception:
+                logger.debug("tool turn usage not recorded", exc_info=True)
             return out
         except Exception as e:
             logger.warning("tool turn failed on %s: %s", provider, type(e).__name__)

@@ -31,7 +31,12 @@ class ReleaseIntelligenceAgent(MeshAgent):
         payload = message.payload or {}
         try:
             from core.oracle_intelligence import OracleReleaseIntelligence
-            delta = OracleReleaseIntelligence().compare_releases(
+            # VAPT-006: scope KB reads to the payload's project (verified by
+            # POST /api/agents/mesh/dispatch via resolve_scope); with no
+            # project, fail closed to shared (global/infobeans) content only.
+            _pid = payload.get("project_id")
+            _scope = [str(_pid)] if _pid not in (None, "") else []
+            delta = OracleReleaseIntelligence(visible_project_ids=_scope).compare_releases(
                 payload.get("from_release", ""),
                 payload.get("to_release", ""),
             )

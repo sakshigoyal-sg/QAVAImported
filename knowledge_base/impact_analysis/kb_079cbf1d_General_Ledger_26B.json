@@ -503,5 +503,9 @@
       "source_citation": "Oracle Readiness URL: https://docs.oracle.com/en/cloud/saas/fusion/26b/whats-new.html"
     }
   ],
-  "executive_summary": "The Oracle Fusion Cloud 26B release introduces significant changes to the General Ledger pillar, including the new Ledger Agent AI feature, Redwood Journal Entry Experience, and deprecation of Classic GL Journal Import. The overall risk of this release is High due to the introduction of AI capabilities, breaking changes, and deprecated features. Critical actions include reviewing and updating journal entry options, migrating to FBDI v2, and testing journal entry processing with AI-powered Ledger Agent. The estimated testing effort is Medium to High, and the go/no-go recommendation is to proceed with caution and thorough testing."
+  "executive_summary": "The Oracle Fusion Cloud 26B release introduces significant changes to the General Ledger pillar, including the new Ledger Agent AI feature, Redwood Journal Entry Experience, and deprecation of Classic GL Journal Import. The overall risk of this release is High due to the introduction of AI capabilities, breaking changes, and deprecated features. Critical actions include reviewing and updating journal entry options, migrating to FBDI v2, and testing journal entry processing with AI-powered Ledger Agent. The estimated testing effort is Medium to High, and the go/no-go recommendation is to proceed with caution and thorough testing.",
+  "project_id": null,
+  "scope_level": "project",
+  "knowledge_tier": "private",
+  "provenance_status": "quarantined"
 }

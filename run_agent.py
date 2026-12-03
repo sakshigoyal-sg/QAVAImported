@@ -18,6 +18,13 @@ Usage:
   python run_agent.py --diff-configs <old> <new>     # diff two config workbook versions
   python run_agent.py --report                       # print latest insights report then exit
   python run_agent.py --status                       # print agent memory stats then exit
+
+Agent memory namespace (SEC-070):
+  --project <id>       read/write only that project's agent memory
+  --platform-global    the platform-global namespace (operational stats, Oracle reference
+                       knowledge); this is also the default when neither flag is given
+  Commands that store customer-derived content (--ingest-file, --ingest-dir, --ingest-text,
+  --review-config) refuse to run until one of the two flags is given explicitly.
 """
 
 import argparse
@@ -124,6 +131,7 @@ def _build_agent(cfg: dict, provider=None, api_key=None, model=None):
         model=m,
         provider=p,
         memory_dir=cfg["memory_dir"],
+        memory_scope=cfg.get("memory_scope"),
     )
 
 
@@ -141,7 +149,47 @@ def _build_manager_agent(cfg: dict, provider=None, api_key=None, model=None):
         model=m,
         provider=p,
         memory_dir=cfg["memory_dir"],
+        memory_scope=cfg.get("memory_scope"),
     )
+
+
+def _open_memory(cfg: dict):
+    """AgentMemory in the namespace the operator declared (default: platform-global)."""
+    from agent.memory import AgentMemory
+    return AgentMemory(memory_dir=cfg["memory_dir"], scope=cfg.get("memory_scope"))
+
+
+# Commands whose output is customer-derived (local files, pasted text, config
+# workbooks): they must not silently land in the platform-global namespace.
+_EXPLICIT_SCOPE_COMMANDS = ("ingest_file", "ingest_dir", "ingest_text", "review_config")
+
+
+def resolve_memory_scope(args) -> tuple:
+    """Return (MemoryScope, error_message_or_None) for parsed CLI args.
+
+    --project <id> -> that project's namespace; --platform-global -> global;
+    neither -> global, except for _EXPLICIT_SCOPE_COMMANDS, which get an error.
+    The CLI runs as an operator with direct filesystem access, so the project id is
+    format-validated here; it is not checked against a portal user's visibility."""
+    from agent.memory import MemoryScope, MemoryScopeError
+    project = getattr(args, "project", None)
+    platform_global = bool(getattr(args, "platform_global", False))
+    if project is not None and platform_global:
+        return None, "--project and --platform-global are mutually exclusive"
+    if project is not None:
+        try:
+            return MemoryScope.project(project), None
+        except MemoryScopeError as e:
+            return None, str(e)
+    if not platform_global:
+        needs = [c for c in _EXPLICIT_SCOPE_COMMANDS if getattr(args, c, None)]
+        if needs:
+            flag = "--" + needs[0].replace("_", "-")
+            return None, (
+                f"{flag} stores customer-derived content in agent memory: pass "
+                "--project <id> (that project's namespace) or --platform-global explicitly"
+            )
+    return MemoryScope.global_(), None
 
 
 def _cascade_providers(cfg: dict) -> list:
@@ -277,9 +325,9 @@ async def cmd_ingest_text(cfg: dict, module: str = ""):
     if not text.strip():
         print("No content provided.")
         return
-    title = input("Enter a title for this knowledge entry: ").strip() or "Manual Oracle Knowledge"
+    title = (await asyncio.to_thread(input, "Enter a title for this knowledge entry: ")).strip() or "Manual Oracle Knowledge"
     if not module:
-        module = input("Module (P2P/O2C/HCM/SCM/Finance/OIC/Security/general): ").strip() or "general"
+        module = (await asyncio.to_thread(input, "Module (P2P/O2C/HCM/SCM/Finance/OIC/Security/general): ")).strip() or "general"
     result = await agent.ingest_text(text, title=title, module=module)
     print(json.dumps(result, indent=2))
 
@@ -288,12 +336,11 @@ async def cmd_ingest_file(cfg: dict, path: str, module: str = ""):
     """Ingest a single PDF, Excel, Word, or video file."""
     from pathlib import Path as _Path
     from agent.knowledge_ingester import KnowledgeIngester
-    from agent.memory import AgentMemory
     p = _Path(path)
     if not p.exists():
         print(f"Error: File not found: {path}")
         return
-    memory = AgentMemory(memory_dir=cfg["memory_dir"])
+    memory = _open_memory(cfg)
     ingester = KnowledgeIngester(memory, None)
     logger.info("Ingesting file: %s (module=%s)", p.name, module or "auto-detect")
     result = await ingester.ingest_file(str(p), module=module)
@@ -308,7 +355,6 @@ async def cmd_ingest_dir(cfg: dict, directory: str, module: str = ""):
     """Ingest all supported files from a directory recursively."""
     from pathlib import Path as _Path
     from agent.knowledge_ingester import KnowledgeIngester
-    from agent.memory import AgentMemory
     supported = {".pdf", ".xlsx", ".xls", ".docx", ".doc", ".mp4", ".mov", ".avi", ".mkv"}
     d = _Path(directory)
     if not d.exists():
@@ -320,7 +366,7 @@ async def cmd_ingest_dir(cfg: dict, directory: str, module: str = ""):
         print(f"Supported types: {', '.join(sorted(supported))}")
         return
     print(f"Found {len(files)} files to ingest...")
-    memory = AgentMemory(memory_dir=cfg["memory_dir"])
+    memory = _open_memory(cfg)
     ingester = KnowledgeIngester(memory, None)
     total_facts = 0
     total_practices = 0
@@ -350,14 +396,13 @@ async def cmd_review_config(cfg: dict, path: str, module: str = "", release_note
     """Parse and review an Oracle Fusion config workbook."""
     from pathlib import Path as _Path
     from agent.config_workbook_reviewer import ConfigWorkbookReviewer
-    from agent.memory import AgentMemory
 
     p = _Path(path)
     if not p.exists():
         print(f"Error: File not found: {path}")
         return
 
-    memory = AgentMemory(memory_dir=cfg["memory_dir"])
+    memory = _open_memory(cfg)
     reviewer = ConfigWorkbookReviewer(memory)
 
     print(f"Parsing config workbook: {p.name} ...")
@@ -379,33 +424,37 @@ async def cmd_review_config(cfg: dict, path: str, module: str = "", release_note
 
     print("\n" + report)
 
-    # Persist to memory
-    memory.store_config_workbook(
-        filename=p.name,
-        module=detected_module,
-        summary={
-            "config_items_count": workbook_data.get("config_items_count", 0),
-            "completeness_score": validation.get("completeness_score", 0),
-            "tbd_count": validation.get("tbd_count", 0),
-            "high_risk_tbd_count": validation.get("high_risk_tbd_count", 0),
-            "sheet_names": workbook_data.get("sheet_names", []),
-        },
-    )
-    print(f"\n✓ Config workbook review stored in agent memory.")
+    # Persist to memory — project namespaces only (agent/memory.py refuses global).
+    from agent.memory import MemoryScopeError
+    try:
+        memory.store_config_workbook(
+            filename=p.name,
+            module=detected_module,
+            summary={
+                "config_items_count": workbook_data.get("config_items_count", 0),
+                "completeness_score": validation.get("completeness_score", 0),
+                "tbd_count": validation.get("tbd_count", 0),
+                "high_risk_tbd_count": validation.get("high_risk_tbd_count", 0),
+                "sheet_names": workbook_data.get("sheet_names", []),
+            },
+        )
+    except MemoryScopeError as e:
+        print(f"\nNot stored in agent memory: {e}")
+        return
+    print(f"\n✓ Config workbook review stored in agent memory ({memory.scope.namespace}).")
 
 
 async def cmd_generate_config_tests(cfg: dict, path: str, module: str = "", output: str = ""):
     """Generate test cases from a config workbook and save to JSON."""
     from pathlib import Path as _Path
     from agent.config_workbook_reviewer import ConfigWorkbookReviewer
-    from agent.memory import AgentMemory
 
     p = _Path(path)
     if not p.exists():
         print(f"Error: File not found: {path}")
         return
 
-    memory = AgentMemory(memory_dir=cfg["memory_dir"])
+    memory = _open_memory(cfg)
     reviewer = ConfigWorkbookReviewer(memory)
     workbook_data = reviewer.parse_workbook(str(p))
     if not workbook_data.get("success"):
@@ -434,14 +483,13 @@ async def cmd_impact_analysis(cfg: dict, path: str, module: str = "", release_no
     """Run release impact analysis on a config workbook."""
     from pathlib import Path as _Path
     from agent.config_workbook_reviewer import ConfigWorkbookReviewer
-    from agent.memory import AgentMemory
 
     p = _Path(path)
     if not p.exists():
         print(f"Error: File not found: {path}")
         return
 
-    memory = AgentMemory(memory_dir=cfg["memory_dir"])
+    memory = _open_memory(cfg)
     reviewer = ConfigWorkbookReviewer(memory)
     workbook_data = reviewer.parse_workbook(str(p))
     if not workbook_data.get("success"):
@@ -512,10 +560,9 @@ async def cmd_diff_configs(cfg: dict, old_path: str, new_path: str):
 
 async def cmd_report(cfg: dict):
     """Print latest insights report."""
-    from agent.memory import AgentMemory
     from agent.report_builder import build_insights_report
 
-    memory = AgentMemory(memory_dir=cfg["memory_dir"])
+    memory = _open_memory(cfg)
     report = build_insights_report(
         kb_stats={},
         recent_scores=memory.get_recent_quality_scores(5),
@@ -530,8 +577,7 @@ async def cmd_report(cfg: dict):
 
 async def cmd_status(cfg: dict):
     """Print agent memory stats."""
-    from agent.memory import AgentMemory
-    memory = AgentMemory(memory_dir=cfg["memory_dir"])
+    memory = _open_memory(cfg)
     stats = memory.get_stats()
     knowledge = memory.get_knowledge_summary()
     quality = memory.get_average_quality()
@@ -539,6 +585,12 @@ async def cmd_status(cfg: dict):
     print("\n" + "=" * 60)
     print("Oracle Autonomous Agent — Status")
     print("=" * 60)
+    print(f"\nMemory namespace: {memory.scope.namespace}")
+    legacy = memory.legacy_unscoped_summary() if memory.scope.is_global else None
+    if legacy and any(v for k, v in legacy.items() if k != "path"):
+        print(f"  Legacy unscoped file (kept, not read by any namespace): "
+              f"{legacy['facts']} facts, {legacy['quality_scores']} quality scores, "
+              f"{legacy['improvement_history']} improvements, {legacy['config_workbooks']} config workbooks")
     print(f"\nAgent Stats:")
     for k, v in stats.items():
         print(f"  {k:<30}: {v}")
@@ -594,9 +646,19 @@ def main():
                         help="Release notes text for impact analysis (used with --review-config or --impact-analysis)")
     parser.add_argument("--output", default="",
                         help="Output file path (used with --generate-config-tests)")
+    parser.add_argument("--project", metavar="PROJECT_ID", default=None,
+                        help="Agent memory namespace: read/write only this project's memory")
+    parser.add_argument("--platform-global", action="store_true",
+                        help="Agent memory namespace: the platform-global one (default when --project is absent)")
     args = parser.parse_args()
 
+    scope, scope_error = resolve_memory_scope(args)
+    if scope_error:
+        parser.error(scope_error)
+
     cfg = _get_config()
+    cfg["memory_scope"] = scope
+    logger.info("Agent memory namespace: %s", scope.namespace)
 
     # ── ManagerAgent dispatch (checked before all other commands) ─────────────
     if args.manager:

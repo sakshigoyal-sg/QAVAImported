@@ -1,0 +1,34 @@
+{
+  "kb_id": "9d53bcf9-6bf3-4bab-98e1-9499aac02bf2",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:52:24.244827+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:52:24.244827+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Supply Chain Planning",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "faivc",
+    "guide_title": "Implementing Supply Chain Planning",
+    "chapter_title": "Overview of Supply Chain Planning Implementation",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faivc/overview-of-supply-chain-planning-implementation.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faivc",
+    "oracle_docs",
+    "scm",
+    "supply chain planning"
+  ],
+  "content": "Oracle SCM \u2014 Supply Chain Planning: Implementing Supply Chain Planning. Chapter: Overview of Supply Chain Planning Implementation. Sections: . To implement Oracle Fusion Cloud Supply Chain Planning, you perform the tasks specified in the Supply Chain Planning offering. The Supply Chain Planning offering is available on the Offerings page in the Setup and Maintenance work area. The Supply Chain Planning offering includes the following\ntask lists: Define Common Applications Configuration\nfor Supply Chain Planning Define Supply Chain Planning Configuration Define Extensions for Supply Chain\nPlanning The setup and implementation of Oracle Supply Chain Planning follows the implementation of these other applications to collect data from the Oracle Fusion source system: Oracle Fusion Cloud Product Lifecycle Management Oracle Supply Chain Materials Management\nCloud Oracle Fusion Cloud Order Management Oracle Fusion Cloud Procurement Oracle Fusion Cloud Manufacturing Note: If you plan to implement only the Supply Chain Planning offering, and you have a completely external source system from where you plan to collect data, you do not have to install other applications. Implement only the Supply Chain Planning offering, and then load data from external fulfillment systems using CSV files. The tasks that comprise the Define Common Applications Configuration and Define Extensions task lists are documented in the Oracle Fusion Cloud SCM Implementing Common Features for SCM guide. When you set up Oracle Supply Chain Planning, you have already performed the tasks in these task lists for the other applications. You can perform additional setup for these tasks if needed. For example, if you need to set up additional users, you can do so. The Define Supply Chain Planning Configuration task list is specific to the Supply Chain Planning offering. The setup tasks that comprise this task list are documented in the Oracle Fusion Cloud SCM Implementing Supply Chain Planning guide.",
+  "chapter_title": "Overview of Supply Chain Planning Implementation",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faivc/overview-of-supply-chain-planning-implementation.html",
+  "guide_title": "Implementing Supply Chain Planning",
+  "product": "Supply Chain Planning",
+  "pillar": "SCM"
+}

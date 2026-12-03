@@ -12,6 +12,7 @@ logic that can be unit-tested without a server.
 from __future__ import annotations
 
 import re
+from collections import Counter
 from typing import Tuple
 
 
@@ -146,3 +147,27 @@ def relevant_starter_cases(steps_data: dict, scenario_text: str, min_overlap: in
         if len(entry_words & wanted) >= min_overlap:
             out[name] = info
     return out
+
+def summarize_published_cases(cases: list, scenario_count: int) -> dict:
+    """Count the final case population, including cases added by KB reuse."""
+    types = Counter()
+    requirements = set()
+    for case in cases:
+        case_type = case.get("test_type")
+        if isinstance(case_type, str):
+            types[case_type] += 1
+        requirement = case.get("requirement_id")
+        if requirement:
+            requirements.add(requirement)
+    return {
+        "test_cases_count": len(cases),
+        "scenarios_count": scenario_count,
+        "positive_count": types["Positive"],
+        "negative_count": types["Validation"],
+        "boundary_count": types["Boundary"],
+        "security_count": types["Security"],
+        "integration_count": types["Integration"],
+        "reconciliation_count": types["Reconciliation"],
+        "resilience_count": types["Resilience"],
+        "requirements_covered": len(requirements),
+    }

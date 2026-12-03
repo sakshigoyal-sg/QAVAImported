@@ -30,7 +30,7 @@ import json
 import logging
 import os
 import time
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List
 
 from core.taxonomy_coverage import taxonomy_pillar_for_path, validate_taxonomy_l3_path
 

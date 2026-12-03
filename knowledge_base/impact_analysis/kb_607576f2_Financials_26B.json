@@ -612,5 +612,9 @@
       "citation_confidence": 0.67
     }
   ],
-  "executive_summary": "The Oracle Fusion Cloud 26B release introduces significant changes to financial processes, including the introduction of an AI-powered invoice matching agent and enhanced budgeting and forecasting capabilities. The release also includes updates to the tax calculation engine and payment batch submission process. The overall risk of this release is High, and it is recommended that customers take immediate action to update their configurations and test their systems to ensure a smooth transition. The estimated effort for this release is Medium, and it is recommended that customers allocate sufficient resources to complete the necessary tasks before go-live."
+  "executive_summary": "The Oracle Fusion Cloud 26B release introduces significant changes to financial processes, including the introduction of an AI-powered invoice matching agent and enhanced budgeting and forecasting capabilities. The release also includes updates to the tax calculation engine and payment batch submission process. The overall risk of this release is High, and it is recommended that customers take immediate action to update their configurations and test their systems to ensure a smooth transition. The estimated effort for this release is Medium, and it is recommended that customers allocate sufficient resources to complete the necessary tasks before go-live.",
+  "project_id": null,
+  "scope_level": "project",
+  "knowledge_tier": "private",
+  "provenance_status": "quarantined"
 }

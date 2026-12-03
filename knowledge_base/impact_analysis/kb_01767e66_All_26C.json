@@ -494,5 +494,9 @@
       "citation_confidence": 0.6
     }
   ],
-  "executive_summary": "The Oracle Fusion Cloud 26C release includes significant changes to the Financials, Procurement, and Projects pillars, with a focus on improved user experience, automation, and integration. The overall risk of this release is High, with critical changes to journal entry processing, supplier registration, and project billing. The top 3 risk areas are journal entry processing, supplier registration, and project billing. Critical actions include enabling the Redwood-enabled journal entry feature, updating supplier registration templates, and configuring project billing. The estimated testing effort is High, and the go/no-go recommendation is to proceed with caution."
+  "executive_summary": "The Oracle Fusion Cloud 26C release includes significant changes to the Financials, Procurement, and Projects pillars, with a focus on improved user experience, automation, and integration. The overall risk of this release is High, with critical changes to journal entry processing, supplier registration, and project billing. The top 3 risk areas are journal entry processing, supplier registration, and project billing. Critical actions include enabling the Redwood-enabled journal entry feature, updating supplier registration templates, and configuring project billing. The estimated testing effort is High, and the go/no-go recommendation is to proceed with caution.",
+  "project_id": null,
+  "scope_level": "project",
+  "knowledge_tier": "private",
+  "provenance_status": "quarantined"
 }

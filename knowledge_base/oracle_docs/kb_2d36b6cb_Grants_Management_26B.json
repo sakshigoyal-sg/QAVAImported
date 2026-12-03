@@ -1,0 +1,34 @@
+{
+  "kb_id": "2d36b6cb-ca6b-4e50-9aa7-ec99f890258e",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T23:00:17.075502+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T23:00:17.075502+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Grants Management",
+    "oracle_release": "26B",
+    "pillar": "Projects",
+    "guide_code": "faugr",
+    "guide_title": "Using Grants Management",
+    "chapter_title": "What awards appear in the Awards work area?",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/faugr/what-awards-appear-in-the-awards-work-area.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faugr",
+    "grants management",
+    "oracle_docs",
+    "projects"
+  ],
+  "content": "Oracle Projects \u2014 Grants Management: Using Grants Management. Chapter: What awards appear in the Awards work area?. Sections: . Depending on the user role, the awards and related award projects are displayed in the Awards work area. For example, if you're both a grants administrator and a principal investigator, you can view the awards in the Awards work area for all the business units that you're assigned to and also the awards for which you're the principal investigator. The following table describes the roles and the corresponding\nawards and award projects that are displayed in the Awards work area. Role Awards and Award Projects Displayed in Awards Work\nArea Grants Administrator Awards within a business unit that are assigned to\nthe user Principal Investigator Awards assigned to the user as of current date Grants Department Administrator Awards belonging to organizations that are assigned\nto the user Award Participant Awards assigned to the user",
+  "chapter_title": "What awards appear in the Awards work area?",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/faugr/what-awards-appear-in-the-awards-work-area.html",
+  "guide_title": "Using Grants Management",
+  "product": "Grants Management",
+  "pillar": "Projects"
+}

@@ -81,6 +81,31 @@ def test_entry_in_scope_missing_fields_default_quarantined():
     assert kb._entry_in_scope({}, "proj-A") is False
 
 
+# ── expires_at (2026-11-05 review: was written at save time, never checked on read) ──
+
+def test_entry_in_scope_excludes_an_expired_entry():
+    kb = KnowledgeBase()
+    entry = {"provenance_status": "resolved", "scope_level": "global", "project_id": None,
+              "expires_at": "2020-01-01T00:00:00+00:00"}
+    assert kb._entry_in_scope(entry, "proj-A") is False
+
+
+def test_entry_in_scope_keeps_an_unexpired_entry():
+    kb = KnowledgeBase()
+    entry = {"provenance_status": "resolved", "scope_level": "global", "project_id": None,
+              "expires_at": "2099-01-01T00:00:00+00:00"}
+    assert kb._entry_in_scope(entry, "proj-A") is True
+
+
+def test_entry_in_scope_fails_open_on_missing_or_unparseable_expiry():
+    kb = KnowledgeBase()
+    no_expiry = {"provenance_status": "resolved", "scope_level": "global", "project_id": None}
+    bad_expiry = {"provenance_status": "resolved", "scope_level": "global", "project_id": None,
+                   "expires_at": "not-a-date"}
+    assert kb._entry_in_scope(no_expiry, "proj-A") is True
+    assert kb._entry_in_scope(bad_expiry, "proj-A") is True
+
+
 # ── _row_in_scope (kb_tc_index SQL row gate) ────────────────────────────────
 
 def test_row_in_scope_matches_entry_rule():
@@ -123,6 +148,21 @@ def test_retrieve_excludes_quarantined_and_cross_project(_isolated_env):
     # No caller project at all -> nothing project-scoped is visible either.
     results_noctx = kb.retrieve_test_examples("Finance", "AUTO", caller_project_id=None)
     assert results_noctx == []
+
+
+def test_retrieve_excludes_an_expired_entry(_isolated_env):
+    tg_dir = _isolated_env["tg_dir"]
+    kb = KnowledgeBase()
+    (tg_dir / "kb_stale_Finance_AUTO.json").write_text(json.dumps({
+        "kb_id": "stale", "entry_type": "test_generation",
+        "meta": {"module": "Finance", "oracle_release": "AUTO"},
+        "keywords": ["finance"],
+        "project_id": None, "scope_level": "global",
+        "knowledge_tier": "private", "provenance_status": "resolved",
+        "expires_at": "2020-01-01T00:00:00+00:00",
+    }))
+    results = kb.retrieve_test_examples("Finance", "AUTO", caller_project_id="proj-A")
+    assert "stale" not in {e["kb_id"] for e in results}
 
 
 # ── Read-chokepoint integration: find_match_for_requirement (SQL rows) ──────

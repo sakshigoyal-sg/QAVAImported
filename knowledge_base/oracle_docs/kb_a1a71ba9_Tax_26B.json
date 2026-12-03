@@ -1,0 +1,37 @@
+{
+  "kb_id": "a1a71ba9-dddb-4a4c-9b91-927ba72ffb3d",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:33:36.673961+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:33:36.673961+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Tax",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "fautx",
+    "guide_title": "Using Tax",
+    "chapter_title": "Tax Calculation on Transactions",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fautx/tax-calculation-on-transactions.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "determine applicable tax regimes and taxes",
+    "fautx",
+    "financials",
+    "oracle_docs",
+    "tax",
+    "tax calculation",
+    "tax status and rate"
+  ],
+  "content": "Oracle Financials \u2014 Tax: Using Tax. Chapter: Tax Calculation on Transactions. Sections: Determine Applicable Tax Regimes and Taxes, Tax Status and Rate, Tax Calculation, Tax Recovery. Taxes for a transaction are determined by evaluating\nthe transaction information in the context of applicable tax configuration. Note: The default rule type values you assign to the tax\nas a part of the minimum tax configuration requirements are used as\na basis. You can define tax rules to vary the tax determination and\ncalculation. Following are the four broad processes involved in\ndetermination of taxes, and are listed in the order in which they're\nevaluated: Determine applicable tax regimes\nand taxes Tax status and rate Tax calculation Tax recovery Determine Applicable Tax Regimes and Taxes The first step is to determine the first party for\nthe transaction. It is usually the first-party legal entity for the\ntransaction, but can also be a business unit. The first-party legal\nentity generally subscribes to several tax regimes of which some may\napply to the transaction. The tax regimes applicable depend on the\nconfiguration owner tax options created for the first party and the\ntransaction event class. You assign a regime determination template\nto the tax option, which lists the tax locations for the transactions. Of the tax regimes to which the first party subscribes,\nthe tax determination process selects those with countries matching\nthe countries assigned to the relevant transaction location. The tax\ndetermination process considers all taxes for these tax regimes that\nare enabled and effective as of the transaction date as candidates\nfor further evaluation. For the candidate tax, if the default value for tax\napplicability is set to Applicable , then it is considered to be applicable. For each applicable tax, the tax determination process\ndetermines the location type assigned for the default place of supply\nand the geography type. The tax determination process determines the\ntransaction location address for the location type. The relevant information\non the address is the geography value for the geography type assigned\nto the tax. For the tax, the tax determination process determines\nif a tax jurisdiction is defined for the geography value. If there\nis one, then the tax and the relevant tax jurisdiction is applicable\nto the transaction. For each applicable tax, a valid tax registration\nthat is used for reporting is determined. The tax determination process\ndetermines this based on the party type assigned to the default tax\nregistration for the tax. For this party on the transaction, determine\nthe most specific tax registration for tax regime, tax, and tax jurisdiction\ncombination, effective as of the transaction date. The tax and tax\njurisdiction are optional for defining registrations. Tax Status and Rate For the tax, the tax determination process selects\nthe tax status that has default effectivity as of the transaction\ndate. For this tax status, the default tax rate that's applicable\nas of the transaction date is determined. You can optionally define\ntax rates for tax jurisdictions. You usually define these for state,\nprovincial, and city taxe",
+  "chapter_title": "Tax Calculation on Transactions",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fautx/tax-calculation-on-transactions.html",
+  "guide_title": "Using Tax",
+  "product": "Tax",
+  "pillar": "Financials"
+}

@@ -20,7 +20,7 @@ import re
 # load, including a brand-new tab, because the browser's shared cache (not
 # per-tab) had the old assets/site.css cached from earlier in the session.
 # Bump this string any time site.css changes.
-CSS_VERSION = "20261027b"
+CSS_VERSION = "20261130d"
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
@@ -54,14 +54,14 @@ NAV_GROUPS = [
     ]),
     ("Resources", [
         ("case-studies", "Case Studies",
-         "Six engagements with the baseline, the work and the result."),
-        ("roi-analysis", "ROI Analysis",
-         "Testing effort and lifecycle cost, computed from your real scope."),
+         "Seven engagements with the baseline, the work and the result."),
+        # ROI Analysis hidden from nav/footer/sitemap (2026-11-27); the page is
+        # still built at roi-analysis/ but nothing links to it.
         ("comparison", "Competitive Positioning",
          "Where this sits next to record and playback tools and test management platforms."),
     ]),
 ]
-NAV_SINGLES = [("approach", "Approach")]
+NAV_SINGLES = [("security", "Security"), ("approach", "Approach")]
 
 # Product name used in the nav badge and every <title>. Was "Oracle AI" —
 # changed because it put the site's most AI-forward words on every page, which
@@ -145,9 +145,7 @@ def head(title, desc, depth):
   <meta name="robots" content="noindex, nofollow">
   <title>{title}</title>
   <meta name="description" content="{desc}" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@200;300;400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{r}assets/fonts/fonts.css" />
   <link rel="stylesheet" href="{r}assets/site.css?v={CSS_VERSION}" />
 </head>
 <body>
@@ -183,6 +181,7 @@ def nav(active, depth):
     <a href="{r}" style="display:flex;align-items:center;gap:16px;text-decoration:none;">
       <img src="{r}assets/qava-logo-white.svg" alt="Qava by InfoBeans" width="138" height="44" style="display:block;" />
     </a>
+    <img src="{r}assets/oracle-partner-badge.png" alt="Oracle Partner" class="nav-partner-badge" width="212" height="52" />
   </div>
   <button type="button" class="nav-burger" data-nav-burger aria-expanded="false" aria-label="Open menu">
     <span></span><span></span><span></span>
@@ -215,7 +214,6 @@ def footer(depth):
           <a href="{r}implementation-testing/">Fusion Testing</a>
           <a href="{r}release-validation/">Quarterly Release Validation</a>
           <a href="{r}fdd-generation/">FDD Generation</a>
-          <a href="{r}roi-analysis/">ROI Analysis</a>
         </div>
       </div>
       <div>
@@ -237,7 +235,7 @@ def footer(depth):
     </div>
     <div class="footer-bottom">
       <span>&copy; 2026 InfoBeans Technologies Ltd. All rights reserved.</span>
-      <span style="opacity:.6">SOC 2 and ISO certified. Certificates and scope available on request. &middot; <a href="{r}sitemap/" style="color:inherit;text-decoration:underline">Sitemap</a></span>
+      <span style="opacity:.6">InfoBeans is ISO 27001, ISO 42001 and SOC 2 Type II certified. <a href="{r}security/#certifications" style="color:inherit;text-decoration:underline">See certifications</a>. &middot; <a href="{r}sitemap/" style="color:inherit;text-decoration:underline">Sitemap</a></span>
     </div>
   </div>
 </footer>
@@ -341,8 +339,8 @@ TESTIMONIALS = [
          quote="Testing was one of the biggest workstreams in our Fusion HCM and ERP program. Our full regression used to take close to 11 weeks. We now complete it in about four weeks, and we have seen the same improvement in the releases that followed.",
          role="Head of QA", org="Leading BFSI group"),
     dict(tag="fdd", case=6,
-         metric="Release impact review", short="70% faster",
-         headline="70%", caption="faster review of each quarterly release",
+         metric="Release validation", short="70% faster",
+         headline="70%", caption="faster validation of each quarterly release",
          before="Known after planning had started", after="Known before planning begins",
          quote="Before a release, we now know much earlier what has changed across Financials, Procurement and HCM and what we need to test. Earlier, we often found out how much work was involved only after the release planning had started.",
          role="Director of Applications", org="Public sector agency"),
@@ -540,27 +538,98 @@ def comparison():
 
 
 # ── Security ledger, shared by the security page ──────────────────────────────
+# 2026-11-25: dropped the SOC 2/ISO question outright (not reworded -- removed)
+# rather than keep restating an "in progress" certification on every pass.
 SEC_QA = [
     ("Which model does the platform run on?",
-     "InfoBeans' own custom small language model (SLM), built specifically for Oracle Fusion work: reading release documents and requirements, and drafting test cases and FDD sections. We are building it now and it will be ready soon."),
+     "A purpose-built intelligence engine from InfoBeans, tuned specifically for Oracle ERP work: reading release documents and requirements, and drafting test cases and FDD sections, with custom flows built for Oracle Fusion and tailored further by industry."),
     ("Where does our data go?",
-     "Nowhere else. We don't use your data: it is never used to train a model and never shared with another client. Once a project is created, everything in it, from documents and requirements to test cases and results, stays inside that project and is kept separate from every other project."),
+     "Nowhere else. We don't use your data: it is never used to train a model and never shared with another client. Once a project is created, everything in it, from documents and requirements to test cases and results, stays inside that project and is kept separate from every other project. We also support region-based hosting, so your data can stay in the geography your governance policies call for."),
     ("Where does a human have to sign off?",
      "Four places. An SME approves scope before generation. Anything classified as a submit, approve, or delete action needs explicit confirmation before it runs. A person reviews results before they count as release sign off. And any locator or script the self healing engine repairs is held for review before a later run is allowed to trust it."),
-    ("Are you SOC 2 or ISO certified?",
-     "Yes. InfoBeans holds current SOC 2 and ISO certification."),
     ("What happens to a test case the platform is not sure about?",
      "It is marked for review rather than guessed. The platform will not invent an Oracle navigation path or a module name it cannot resolve against its own grounded reference data. Unresolved items surface as gaps for an SME, which is the behaviour you want when the alternative is a confident wrong answer."),
 ]
 
 
 def security_ledger():
+    # No row numbering (2026-11-25, direct request) -- .sec-q's left rule
+    # in site.css marks each row instead of a "01/02/03" counter.
     rows = "".join(
-        f'<div class="sec-row"><div class="sec-num">{i:02d}</div>'
-        f'<div class="sec-q">{q}</div><div class="sec-a">{a}</div></div>'
-        for i, (q, a) in enumerate(SEC_QA, 1)
+        f'<div class="sec-row"><div class="sec-q">{q}</div><div class="sec-a">{a}</div></div>'
+        for q, a in SEC_QA
     )
     return f'<div class="sec-ledger">{rows}</div>'
+
+
+# ── Security, Privacy & Governance grid, security page (2026-11-25) ───────────
+# Six points, same shape as our internal "Qava Security, Privacy & Governance"
+# slide, so a reviewer who has seen that slide finds the identical claims
+# here, publicly, rather than a weaker or different web version of them.
+# Plain card grid (.gov-card, site.css, same visual treatment as .step-card)
+# -- the chip row this used to carry alongside it was dropped (2026-11-25,
+# direct feedback that the earlier tinted-band + pill-chip version read as
+# generic/templated): every chip duplicated a card already below it.
+SEC_GOVERNANCE = [
+    ("gate", "Access security",
+     "SSO, MFA, role-based access control and least-privilege permissions, so every account only sees and does what its role allows."),
+    ("shield", "Data protection",
+     "Encryption in transit and at rest, secrets held in a managed key store, and data minimisation applied before anything reaches a model."),
+    ("link", "Secure integration",
+     "Oracle Fusion access runs through OAuth and approved REST APIs only, with every outbound connection pinned to an approved host, never a shared static credential."),
+    ("server", "Data governance",
+     "Defined retention and deletion windows, PII masking in logs, and region-based hosting so your data can stay in the geography your policies require."),
+    ("table", "Auditability",
+     "Every privileged action, access attempt and test result is logged, time-stamped and kept for audit, not just the pass or fail outcome."),
+    ("sparkle", "Responsible AI",
+     "Controlled, approved model access, no training on your data, and a human sign-off before anything the platform drafts is treated as final."),
+]
+
+
+def security_governance():
+    tiles = "".join(
+        f'<div class="gov-card"><div class="gov-ic">{LINE_ICONS[ic]}</div>'
+        f'<div class="gov-title">{t}</div><div class="gov-desc">{d}</div></div>'
+        for ic, t, d in SEC_GOVERNANCE
+    )
+    return f"""<div class="gov-grid">{tiles}</div>
+<p class="gov-foot">We support region-based hosting and data residency, so your data can stay in the jurisdiction your governance policies call for, and the platform is built with GDPR-aligned practices: data minimisation before a document ever reaches a model, defined retention periods, and the ability to export or delete a person's data on request. Security and compliance controls are aligned to your own policies and deployment requirements, not a one-size-fits-all default.</p>
+"""
+
+
+# ── InfoBeans certifications (security page, 2026-11-30) ─────────────────────
+# These are the COMPANY's (InfoBeans Technologies) certifications and alignments,
+# not a certification of the QAVA product itself; the page says so. Official
+# marks are the certifying bodies' trademarks: drop the file the body or the
+# auditor issued into assets/certifications/<slug>.svg (or .png / .webp) and the
+# build uses it. Until a file exists the card is name and scope only, never a look-alike logo.
+SEC_CERTS = [
+    ("iso-27001", "ISO/IEC 27001:2022", "Information Security Management System"),
+    ("iso-42001", "ISO/IEC 42001:2023", "AI Management System"),
+    ("soc-2-type-2", "SOC 2 Type II", "Security, availability and confidentiality controls, audited over time"),
+    ("cmmi-5", "CMMI Level 5", "Process maturity for delivery and quality"),
+    ("iso-9001", "ISO 9001:2015", "Quality Management System"),
+    ("iso-14001", "ISO 14001:2015", "Environmental Management System"),
+    ("iso-45001", "ISO 45001:2018", "Occupational Health and Safety Management System"),
+]
+
+
+def _cert_logo(slug, name):
+    for ext in ("svg", "png", "webp"):
+        if os.path.exists(os.path.join(HERE, "assets", "certifications", f"{slug}.{ext}")):
+            return f'<div class="cert-logo-box"><img class="cert-logo" src="../assets/certifications/{slug}.{ext}" alt="{name} certification mark" loading="lazy"></div>'
+    return ""   # no official file yet: the name below carries the card
+
+
+def security_certifications():
+    cards = "".join(
+        f'<li class="cert-card">{_cert_logo(slug, name)}<div class="cert-name">{name}</div>'
+        f'<div class="cert-desc">{desc}</div></li>'
+        for slug, name, desc in SEC_CERTS
+    )
+    return f"""<ul class="cert-grid">{cards}</ul>
+<p class="gov-foot">These are InfoBeans' company-level certifications. They describe how InfoBeans runs its engineering, quality and information-security practices, including the teams that build and operate QAVA. They are not a separate certification of the QAVA product itself. Ask for a certificate or audit report and we will send it.</p>
+"""
 
 
 def build(slug, title, desc, body, depth=1, active=None):

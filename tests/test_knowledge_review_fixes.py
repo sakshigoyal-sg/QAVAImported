@@ -264,6 +264,40 @@ def test_seed_from_kb_entry_keeps_every_test_case_and_is_idempotent(kg_db):
     assert len(tcs) == 9
 
 
+def test_remove_kb_entry_cascades_but_keeps_shared_entities(kg_db):
+    """Before this fix, deleting a KB entry removed its JSON/SQL/vector copies but
+    left its seed_from_kb_entry() graph nodes behind forever - a deleted entry's
+    test cases and KB_ENTRY node kept being served by the KG indefinitely. This
+    must remove exactly the entry's own KB_ENTRY + TEST_CASE nodes, never the
+    shared governed_global MODULE/RELEASE entities another entry still uses."""
+    kg = KnowledgeGraph()
+    kb_id = "0255cf12-1111-2222-3333-444455556666"
+    entry = {"kb_id": kb_id, "entry_type": "test_generation",
+             "project_id": "685", "meta": {"module": "Supplier Management", "oracle_release": "26B"},
+             "test_cases": [{"tc_id": f"0255cf12-{n:03d}", "tc_name": f"Supplier scenario number {n}"}
+                            for n in range(1, 4)]}
+    seed_from_kb_entry(kg, entry)
+
+    other_kb_id = "deadbeef-9999-8888-7777-666655554444"
+    other_entry = {"kb_id": other_kb_id, "entry_type": "test_generation",
+                   "project_id": "685", "meta": {"module": "Supplier Management", "oracle_release": "26B"},
+                   "test_cases": [{"tc_id": "deadbeef-001", "tc_name": "Other entry's own case"}]}
+    seed_from_kb_entry(kg, other_entry)
+
+    removed = kg.remove_kb_entry(kb_id)
+    assert removed == 4  # 1 KB_ENTRY + 3 TEST_CASE nodes
+
+    remaining_tcs = {e["name"] for e in kg.find_entities(EntityType.TEST_CASE, project_id="685", limit=100)}
+    assert remaining_tcs == {"Other entry's own case"}
+    assert kg.find_entities(EntityType.KB_ENTRY, project_id="685", limit=100)
+    assert len(kg.find_entities(EntityType.MODULE, limit=100)) == 1   # shared entity survives
+    assert len(kg.find_entities(EntityType.RELEASE, limit=100)) == 1  # shared entity survives
+
+    # Idempotent: a second delete (or an unknown id) is a no-op, not an error.
+    assert kg.remove_kb_entry(kb_id) == 0
+    assert kg.remove_kb_entry("") == 0
+
+
 # ══════════════════════════════════════════════════════════════════════════════
 # B. knowledge_service
 # ══════════════════════════════════════════════════════════════════════════════
@@ -729,6 +763,35 @@ def test_semantic_search_pushes_the_project_filter_into_the_vector_query(monkeyp
     assert captured == {}                                  # a caller who sees no project never reaches the store
 
 
+@pytest.mark.skipif(os.environ.get("QAVA_TESTS_USE_REAL_DB", "").lower() == "true",
+                    reason="requires pytest database isolation")
+def test_default_chroma_client_uses_the_session_database_directory():
+    from pathlib import Path
+    from core.copilot import vector_store
+
+    directory = Path(vector_store.CHROMA_DIR).resolve()
+    assert directory.parent == _database.DB_PATH.resolve().parent
+    assert directory.parent != (_database.BASE_DIR / "data").resolve()
+    vector_store._get_chroma()
+    assert (directory / "chroma.sqlite3").is_file()
+
+
+@pytest.mark.skipif(os.environ.get("QAVA_TESTS_USE_REAL_DB", "").lower() == "true",
+                    reason="requires pytest database isolation")
+def test_default_kb_and_output_paths_use_the_test_session():
+    from core import evidence_service, kb_design_references, knowledge_base
+    from core.settings import settings
+
+    root = _database.DB_PATH.parent
+    assert (settings.output_dir, settings.upload_dir) == (root / "outputs", root / "uploads")
+    assert evidence_service.STORAGE_ROOT == settings.output_dir / "evidence"
+    assert os.environ["STUDIO_EVIDENCE_ROOT"] == str(settings.output_dir / "studio_evidence")
+    assert knowledge_base.KB_DIR == root / "knowledge_base"
+    for path in (knowledge_base.SUBDIR_TG, knowledge_base.SUBDIR_IA, knowledge_base.SUBDIR_VA,
+                 knowledge_base.SUBDIR_TR, knowledge_base.SUBDIR_RQ, kb_design_references.SUBDIR_DR):
+        assert path.parent == knowledge_base.KB_DIR
+
+
 def test_small_tenant_is_not_starved_by_a_global_top_k(tmp_path, monkeypatch):
     """Reproduction on a REAL Chroma collection: 300 vectors across 5 big tenants, the 3 vectors of tenant
     'SMALL' are far from the query. The old code took the global top-40 then filtered -> 0 results."""
@@ -1015,6 +1078,8 @@ async def routes_env(monkeypatch, tmp_path):
     """Full temp database (init_db) + temp KB directories for route tests."""
     monkeypatch.setattr(_database, "DB_PATH", tmp_path / "routes_portal.db")
     monkeypatch.setitem(_settings.settings.database_backend_map, "identity", "sqlite")
+    # User IDs start over in this database, so their request histories must too.
+    monkeypatch.setattr("app._user_request_times", {})
     root = tmp_path / "kb_routes"
     dirs = {}
     for key, attr in (("tg", "SUBDIR_TG"), ("ia", "SUBDIR_IA"), ("va", "SUBDIR_VA"),
@@ -1140,6 +1205,34 @@ async def test_kb_delete_route_refuses_a_wildcard_instead_of_wiping_the_kb(route
             resp = await c.delete(f"/kb/entries/{hostile}", headers=_auth(admin))
             assert resp.status_code == 404, hostile
     assert keep.exists()
+
+
+@pytest.mark.anyio
+async def test_kb_create_and_delete_emit_audit_events(routes_env):
+    """KB_CREATE/KB_DELETE/KB_SMART_INGEST were defined in the AuditEvent enum but
+    no route ever called audit_log with them - KB writes left no governance trail."""
+    from core.audit import get_audit_log
+    admin = await _user(role="super_admin", email="admin-audit@test.local")
+    entry_json = json.dumps({
+        "kb_id": "audit-0001-aaaa", "entry_type": "test_generation",
+        "meta": {"module": "Finance", "oracle_release": "26B"}, "test_cases": [],
+    }).encode()
+
+    async with _client() as c:
+        up = await c.post("/kb/upload",
+                          files={"file": ("entry.json", entry_json, "application/json")},
+                          data={"entry_type": "test_generation"}, headers=_auth(admin))
+        assert up.status_code == 200
+        kb_id = up.json()["kb_id"]
+
+        created = await get_audit_log(resource_id=kb_id)
+        assert any(r["event"] == "kb_create" for r in created)
+
+        de = await c.delete(f"/kb/entries/{kb_id}", headers=_auth(admin))
+        assert de.status_code == 200
+
+        deleted = await get_audit_log(resource_id=kb_id)
+        assert any(r["event"] == "kb_delete" for r in deleted)
 
 
 @pytest.mark.anyio
@@ -1277,3 +1370,42 @@ async def test_module_download_never_borrows_another_tenants_steps(routes_env):
                      test_cases=[{"tc_name": "Create Purchase Order Zeta", "steps": steps("TENANT-A-OWN-STEP")}])
         resp = await c.get("/api/knowledge-graph/modules/Purchasing/test-cases/download?fmt=json", headers=_auth(me))
     assert "TENANT-A-OWN-STEP" in resp.text and "TENANT-B-SECRET-STEP" not in resp.text
+
+
+def test_scoped_module_list_holds_only_modules_the_project_has_tests_in(kg_db):
+    """Modules are shared reference entities. A client's Process Map listed every module any project ever
+    created, each at 0%, so a project whose tests were linked showed '0 of 8 modules covered'."""
+    kg = KnowledgeGraph()
+    payroll = kg.add_entity(EntityType.MODULE, "Payroll", props={"pillar": "HCM"}, project_id="", governed_global=True)
+    payables = kg.add_entity(EntityType.MODULE, "Payables", props={"pillar": "Financials"}, project_id="", governed_global=True)
+    marketing = kg.add_entity(EntityType.MODULE, "Marketing", props={"pillar": "CX"}, project_id="", governed_global=True)
+    tc_a = kg.add_entity(EntityType.TEST_CASE, "Run payroll", project_id="A")
+    tc_b = kg.add_entity(EntityType.TEST_CASE, "Pay invoice", project_id="B")
+    kg.add_edge(tc_a, payroll, Relation.BELONGS_TO)
+    kg.add_edge(tc_b, payables, Relation.BELONGS_TO)
+
+    only_a = KnowledgeGraph(visible_project_ids=["A"])
+    assert [m["name"] for m in only_a.get_module_coverage("A")] == ["Payroll"]
+    s = only_a.get_stats()
+    assert s["by_type"]["module"] == 1 and s["coverage_summary"] == {
+        "total_modules": 1, "covered_modules": 1, "gap_modules": 0, "coverage_pct": 100}
+
+    # A project in scope for HCM and Financials lists every module of those pillars (an untested one is a gap)
+    # and no CX module, even one it has tests in.
+    tc_m = kg.add_entity(EntityType.TEST_CASE, "Send campaign", project_id="A")
+    kg.add_edge(tc_m, marketing, Relation.BELONGS_TO)
+    scoped = KnowledgeGraph(visible_project_ids=["A"], scope_pillars=["HCM", "Financials"])
+    cov = {m["name"]: m["tc_count"] for m in scoped.get_module_coverage("A")}
+    assert cov == {"Payroll": 1, "Payables": 0}
+    assert [m["name"] for m in KnowledgeGraph(visible_project_ids=["A"]).get_module_coverage("A")] == ["Marketing", "Payroll"]
+
+    # The unscoped (super_admin) graph is unchanged: every module, tested or not.
+    assert {m["name"] for m in kg.get_module_coverage()} == {"Payroll", "Payables", "Marketing"}
+
+
+def test_embedding_dimension_mismatch_is_reported_as_retrieval_failed_never_grounded(copilot_env):
+    from core.copilot.vector_store import EmbeddingMismatchError
+    copilot_env["search_error"] = EmbeddingMismatchError("collection stores 384-dimension vectors but this process produces 1536")
+    result = qe.answer_query("Where is the invoice workbench?")
+    assert result["grounded"] is False and result["grounding_status"] == "retrieval_failed"
+    assert result["sources"] == [] and result["chunks_used"] == 0

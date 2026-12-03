@@ -1,0 +1,36 @@
+{
+  "kb_id": "124db45a-b224-40cc-837a-7295375ed190",
+  "entry_type": "oracle_docs_guide",
+  "created_at": "2026-11-22T22:49:27.457418+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:49:27.457418+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Skills",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faudy",
+    "guide_title": "Using Dynamic Skills",
+    "guide_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faudy/index.html",
+    "chapters_ingested": 15,
+    "source_type": "oracle_docs"
+  },
+  "keywords": [
+    "documentation",
+    "faudy",
+    "hcm",
+    "oracle_docs",
+    "skills"
+  ],
+  "summary": {
+    "guide_title": "Using Dynamic Skills",
+    "product": "Skills",
+    "pillar": "HCM",
+    "chapters_ingested": 15,
+    "topics_covered": "Pathway 1; Pathway 2; Pathway 3; Pathway 4; Pathway 5; Accessing Skills Center; Required Skills; Other Skills",
+    "guide_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faudy/index.html"
+  }
+}

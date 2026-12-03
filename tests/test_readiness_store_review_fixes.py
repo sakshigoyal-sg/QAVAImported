@@ -173,3 +173,47 @@ async def test_model_answers_with_wrong_types_are_coerced_or_dropped_not_a_crash
 
     result = dx.extract_document(1, doc["id"], units, "FDD", fn=fake_llm)
     assert result["kept"] >= 1
+
+
+async def test_readiness_uses_one_scoped_snapshot_even_if_a_check_arrives_mid_read(monkeypatch):
+    import sqlite3
+
+    rid = _verified_change({"Name": "Test Department"})
+    store.add_check(1, rid, "functional", "Worker assignment", "FAIL", executed=True)
+    store.add_check(2, None, "functional", "Other project's result", "PASS", executed=True)
+
+    original_connect = store._repo.connection_sync
+    with sqlite3.connect(str(_database.DB_PATH)) as conn:
+        assert conn.execute("PRAGMA journal_mode=WAL").fetchone()[0] == "wal"
+
+    opens = []
+    writes = []
+
+    class SnapshotConnection(sqlite3.Connection):
+        def execute(self, sql, params=()):
+            if sql.startswith("SELECT * FROM verification_checks") and not writes:
+                with sqlite3.connect(str(_database.DB_PATH), timeout=1) as writer:
+                    writer.execute(
+                        "INSERT INTO verification_checks "
+                        "(project_id, request_id, check_type, subject, status, executed, created_at) "
+                        "VALUES (1, ?, 'functional', 'Worker assignment', 'PASS', 1, 100)",
+                        (rid,),
+                    )
+                writes.append(True)
+            return super().execute(sql, params)
+
+    def connect(domain):
+        opens.append(domain)
+        return sqlite3.connect(str(_database.DB_PATH), factory=SnapshotConnection)
+
+    monkeypatch.setattr(store._repo, "connection_sync", connect)
+    report = ir.build_report(1)
+    assert len(opens) == 1 and writes == [True]
+    assert report["overall"]["tests_failed"] == 1
+    assert report["overall"]["tests_passed"] == 0
+    assert [row["id"] for row in report["traceability"]["changes_not_yet_tested"]] == [rid]
+    monkeypatch.setattr(store._repo, "connection_sync", original_connect)
+    follow_up = ir.build_report(1)
+    assert follow_up["overall"]["tests_passed"] == 1
+    assert follow_up["overall"]["tests_failed"] == 0
+    assert follow_up["traceability"]["changes_not_yet_tested"] == []

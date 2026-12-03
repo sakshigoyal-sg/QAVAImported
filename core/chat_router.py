@@ -12,7 +12,6 @@ this is a "ship the simpler thing first" call, not a permanent one.
 """
 from __future__ import annotations
 
-import json
 import logging
 from typing import Optional
 
@@ -136,14 +135,14 @@ Return the routing JSON now."""
             user_prompt=user_prompt,
         )
     except Exception as e:
-        logger.warning(f"[ChatRouter] Intent classification failed, falling back to plain chat: {e}")
+        logger.warning("[ChatRouter] Intent classification failed, falling back to plain chat: %s", e)
         return {"action": "chat", "process_id": None, "fr_ids": [], "test_type": None,
                 "count": None, "feedback": None, "export_format": None,
                 "reply_hint": "I had trouble understanding that — could you rephrase?"}
 
     action = result.get("action")
     if action not in VALID_ACTIONS:
-        logger.warning(f"[ChatRouter] Unrecognized action '{action}', falling back to chat")
+        logger.warning("[ChatRouter] Unrecognized action '%s', falling back to chat", action)
         action = "chat"
 
     return {

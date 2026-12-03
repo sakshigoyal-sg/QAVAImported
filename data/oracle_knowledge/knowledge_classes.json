@@ -1,0 +1,31 @@
+{
+  "_meta": {
+    "purpose": "Release-aware maintenance policy per class of Oracle knowledge. Freshness is decided from release applicability, last verification and supersession; the ingestion/creation date is never evidence of freshness.",
+    "governance": "ADR-098 in docs/DECISIONS.md; docs/KNOWLEDGE_SOURCES.md remains the list of approved sources (ADR-096 pauses new docs.oracle.com ingestion).",
+    "windows_note": "verification_window_days are proposed defaults for the owner to adjust, not Oracle facts.",
+    "extension_policy": "A new class is added here with a decision row; never inline in code.",
+    "sme_review": "pending"
+  },
+  "classes": {
+    "foundational_functional": {"release_bound": false, "verification_window_days": 365, "min_evidence": "inspected_oracle_artifact",
+      "identity": "topic id in data/oracle_taxonomy.json + source URL", "update": "re-verify against the current edition; change only on a confirmed difference, keep the old text in history",
+      "note": "Concepts that persist across releases (enterprise structures, person/assignment model). Still carries the edition it was read from."},
+    "release_documentation": {"release_bound": true, "verification_window_days": 120, "min_evidence": "inspected_oracle_artifact",
+      "identity": "(release, canonical URL)", "update": "a new release edition is a NEW record; the prior edition stays, marked superseded_by when the new one is verified; same release + changed hash = update in place with archived version"},
+    "quarterly_release_changes": {"release_bound": true, "verification_window_days": 90, "min_evidence": "inspected_oracle_artifact",
+      "identity": "(release, feature/change id)", "update": "one record set per release, never overwritten across releases; corrections inside a release update in place with history"},
+    "rest_api_business_objects": {"release_bound": true, "verification_window_days": 90, "min_evidence": "inspected_oracle_artifact",
+      "identity": "(release, resource name, version)", "update": "schema-level diff per release; added/removed/changed attributes recorded; never merged across releases"},
+    "redwood_changes": {"release_bound": true, "verification_window_days": 90, "min_evidence": "inspected_oracle_artifact",
+      "identity": "(release, page or flow id)", "update": "per-release record; a Redwood page replacing a classic page supersedes the classic record for releases where it is delivered, not for earlier ones"},
+    "fscr_updates": {"release_bound": false, "verification_window_days": 90, "min_evidence": "inspected_oracle_artifact",
+      "identity": "(upstream repository, commit or tag)", "update": "compare upstream commit with reviewed_commit (scripts/oracle_source_registry.py); a difference means inspect, not auto-update"},
+    "agent_studio_agentic": {"release_bound": true, "verification_window_days": 60, "min_evidence": "inspected_oracle_artifact",
+      "identity": "(release or announcement date, artifact)", "update": "announcements are recorded as announcements; promoted to runtime knowledge only after an inspected artifact exists"},
+    "fusion_claw": {"release_bound": false, "verification_window_days": 60, "min_evidence": "inspected_oracle_artifact",
+      "identity": "(artifact, version)", "update": "unverified until an inspected artifact is read; see the oracle-agentic-research skill"},
+    "customer_specific": {"release_bound": false, "verification_window_days": 180, "min_evidence": "customer_or_sme_confirmation",
+      "identity": "(project id, document or configuration id)", "update": "project-scoped; never copied into global knowledge; stale when the customer's own release or configuration changes"}
+  },
+  "evidence_classes": ["inspected_oracle_artifact", "customer_or_sme_confirmation", "announcement", "unverified"]
+}

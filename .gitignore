@@ -23,6 +23,7 @@ htmlcov/
 # Virtual environments
 venv/
 .venv/
+.venv*/
 env/
 ENV/
 
@@ -38,6 +39,12 @@ data/.fernet_key.*
 *.key
 *.pem
 oci_api_key*
+
+# PRIV-013/G2-15: retention archive key + encrypted audit_log archives, and
+# ad-hoc manual DB backups taken before a schema/trigger change — never commit
+data/.retention_archive_key
+data/retention_archives/
+data/manual_backups/
 
 # Project outputs (generated files — don't commit)
 outputs/
@@ -70,14 +77,20 @@ Thumbs.db
 logs/
 
 # Agent memory
-# agent_state.json persists agent learning — commit it to preserve knowledge across deploys.
-# Exclude only the runtime log:
+# SEC-071 (2026-11-13): the legacy single-file agent_state.json predates the
+# per-project/global namespacing (SEC-070) and was a real git-tracked-secret
+# risk if agent memory ever picks up anything sensitive. Untracked via
+# `git rm --cached` (kept on disk — see that command's own note); excluded
+# here so it is never re-added.
 agent_memory/*.log
-# agent_memory/agent_state.json  ← uncomment to exclude from git entirely
+agent_memory/global/
+agent_memory/projects/
+agent_memory/agent_state.json
 
 # Server watchdog runtime log
 watchdog.log
 data/backups/
+data/backups_cleanup/
 
 # Ad-hoc marketing/presentation exports and agent scratch work generated at
 # the repo root by unrelated sessions — never part of the shipped app, and
@@ -96,3 +109,20 @@ data/backups/
 vendor/fscr/
 .fscr-venv/
 data/fscr_tokens/
+
+# G3-5: scripts/run_vuln_scan.py's local SLA-tracking state — machine/run-specific, not shared
+data/vuln_scan_state.json
+
+# Controlled local datasets (ADR-096 / ADR-100): produced and used locally, never committed. See data/oracle_knowledge/controlled_datasets.json.
+/data/oracle_knowledge/modules/
+/data/oracle_knowledge/process_models/
+/data/oracle_knowledge/domain_coverage.json
+/data/oracle_knowledge/core_hr_functional.json
+/data/oracle_knowledge/knowledge_conflicts.json
+/data/oracle_knowledge/kb_dedup_applied_manifest.json
+/data/oracle_knowledge/ombp_intelligence/
+/evaluation/oracle_benchmark/pilot.json
+/evaluation/oracle_benchmark/drafts/
+/evaluation/oracle_benchmark/results/
+/knowledge_base/_quarantine/
+/tests/controlled/

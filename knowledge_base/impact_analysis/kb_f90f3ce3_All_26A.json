@@ -363,5 +363,9 @@
   "confidence": 0.8,
   "verified_by_human": false,
   "expires_at": "2026-06-13T18:26:47.544519+00:00",
-  "usage_count": 0
+  "usage_count": 0,
+  "project_id": null,
+  "scope_level": "project",
+  "knowledge_tier": "private",
+  "provenance_status": "quarantined"
 }

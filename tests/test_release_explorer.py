@@ -91,11 +91,11 @@ def test_routes_require_a_known_release_and_change():
 
     import app
     user = {"id": 1}
-    listing = asyncio.run(app.release_explorer_changes("26D", user))
+    listing = asyncio.run(app.release_explorer_changes("26D", current_user=user))
     assert listing["count"] == len(listing["rows"])
     one = listing["rows"][0]["id"]
     assert asyncio.run(app.release_explorer_change("26D", one, user))["row"]["id"] == one
-    for bad in (lambda: app.release_explorer_changes("99Z", user),
+    for bad in (lambda: app.release_explorer_changes("99Z", current_user=user),
                 lambda: app.release_explorer_change("26D", "26D-F1", user),
                 lambda: app.release_explorer_image("26D", one, "../x.webp", user)):
         try:

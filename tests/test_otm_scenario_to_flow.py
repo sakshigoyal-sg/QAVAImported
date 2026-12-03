@@ -7,6 +7,7 @@ real data/portal.db. No AI provider/client is configured anywhere in this
 suite (KB-only path, matching the route's own scope).
 """
 import asyncio
+import json
 import uuid
 
 import aiosqlite
@@ -80,12 +81,18 @@ async def _draft_flow(project_id, user_id, name="Test Flow"):
     return flow, version
 
 
-def _seed_matching_kb_case(scenario_title):
+def _seed_matching_kb_case(scenario_title, project_id):
     """A KB test case whose name/steps strongly keyword-overlap with the
     scenario's own governed title, so the (semantic-disabled) keyword
     fallback retrieval matches it deterministically."""
+    from core.kb_eligibility import sync_eligibility_for_kb_entry
+
+    kb_id = str(uuid.uuid4())
+    (_kb.SUBDIR_TG / f"kb_{kb_id[:8]}_OTM_AUTO.json").write_text(
+        json.dumps({"kb_id": kb_id, "review_status": "approved", "verified_by_human": True}),
+    )
     index_test_cases_sync(
-        kb_entry_id=str(uuid.uuid4()), module="Transportation Management", release="AUTO",
+        kb_entry_id=kb_id, module="Transportation Management", release="AUTO",
         process_name="Order Intake & Release",
         test_cases=[{
             "tc_name": scenario_title,
@@ -97,7 +104,10 @@ def _seed_matching_kb_case(scenario_title):
             "expected_result": "Order release created from the Order Base.",
         }],
         source_filename="",
+        project_id=str(project_id),
+        provenance_status="verified",
     )
+    assert sync_eligibility_for_kb_entry(kb_id)["status"] == "ELIGIBLE"
 
 
 CANDIDATE_ID = "OTM-ORD-001"  # AUTOMATION_DESIGN_CANDIDATE, title starts with a recognized action verb
@@ -285,7 +295,7 @@ class TestGenerateRoute:
         await _registered_collection()
         collection = await otm_lib.get_scenario_library()
         scenario = await otm_lib.get_scenario(collection["id"], CANDIDATE_ID)
-        _seed_matching_kb_case(scenario["title"])
+        _seed_matching_kb_case(scenario["title"], ctx["project_id"])
         flow, version = await _draft_flow(ctx["project_id"], ctx["user_id"])
 
         res = await self._post_as(await self._user(ctx), ctx["project_id"], version["id"], CANDIDATE_ID)
@@ -323,7 +333,7 @@ class TestGenerateRoute:
         await _registered_collection()
         collection = await otm_lib.get_scenario_library()
         scenario = await otm_lib.get_scenario(collection["id"], ENV_MAPPING_ID)
-        _seed_matching_kb_case(scenario["title"])
+        _seed_matching_kb_case(scenario["title"], ctx["project_id"])
         flow, version = await _draft_flow(ctx["project_id"], ctx["user_id"])
         res = await self._post_as(await self._user(ctx), ctx["project_id"], version["id"], ENV_MAPPING_ID)
         assert res.status_code in (200, 422)
@@ -335,7 +345,7 @@ class TestGenerateRoute:
         await _registered_collection()
         collection = await otm_lib.get_scenario_library()
         scenario = await otm_lib.get_scenario(collection["id"], SPLIT_SCOPE_ID)
-        _seed_matching_kb_case(scenario["title"])
+        _seed_matching_kb_case(scenario["title"], ctx["project_id"])
         flow, version = await _draft_flow(ctx["project_id"], ctx["user_id"])
         res = await self._post_as(await self._user(ctx), ctx["project_id"], version["id"], SPLIT_SCOPE_ID)
         assert res.status_code in (200, 422)
@@ -372,7 +382,7 @@ class TestGenerateRoute:
         await _registered_collection()
         collection = await otm_lib.get_scenario_library()
         scenario = await otm_lib.get_scenario(collection["id"], CANDIDATE_ID)
-        _seed_matching_kb_case(scenario["title"])
+        _seed_matching_kb_case(scenario["title"], ctx["project_id"])
         flow, version = await _draft_flow(ctx["project_id"], ctx["user_id"])
         res = await self._post_as(await self._user(ctx), ctx["project_id"], version["id"], CANDIDATE_ID)
         assert "api_key" not in res.text
@@ -692,7 +702,7 @@ class TestRegenerationContract:
         await _registered_collection()
         collection = await otm_lib.get_scenario_library()
         scenario = await otm_lib.get_scenario(collection["id"], CANDIDATE_ID)
-        _seed_matching_kb_case(scenario["title"])
+        _seed_matching_kb_case(scenario["title"], ctx["project_id"])
         flow, version = await _draft_flow(ctx["project_id"], ctx["user_id"])
         user = {"id": ctx["user_id"], "email": f"user{ctx['user_id']}@example.com", "role": "project_admin"}
 
@@ -1070,7 +1080,7 @@ class TestLineageConflictNarrowing:
         await _registered_collection()
         collection = await otm_lib.get_scenario_library()
         scenario = await otm_lib.get_scenario(collection["id"], CANDIDATE_ID)
-        _seed_matching_kb_case(scenario["title"])
+        _seed_matching_kb_case(scenario["title"], ctx["project_id"])
         flow, version = await _draft_flow(ctx["project_id"], ctx["user_id"])
         user = {"id": ctx["user_id"], "email": f"user{ctx['user_id']}@example.com", "role": "project_admin"}
 

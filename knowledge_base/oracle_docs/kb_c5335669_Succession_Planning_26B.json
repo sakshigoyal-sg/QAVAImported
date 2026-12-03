@@ -1,0 +1,35 @@
+{
+  "kb_id": "c5335669-9396-4a12-a449-2d12ee556099",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:48:15.131451+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:48:15.131451+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Succession Planning",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "fatrs",
+    "guide_title": "Implementing Talent Review and Succession Management",
+    "chapter_title": "Setup Tasks for Implementing Talent Review",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/fatrs/setup-tasks-for-implementing-talent-review.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fatrs",
+    "hcm",
+    "oracle_docs",
+    "security reference",
+    "succession planning"
+  ],
+  "content": "Oracle HCM \u2014 Succession Planning: Implementing Talent Review and Succession Management. Chapter: Setup Tasks for Implementing Talent Review. Sections: Security Reference. To implement Oracle Fusion Cloud Talent Review, you need to have the privileges of an application implementation consultant. Oracle Fusion Cloud Talent Review is part of the Workforce Development offering of Oracle Fusion Cloud Human Capital Management. Review the tasks listed in this table that are available in the Setup and Maintenance work area before you set up Oracle Talent Review. Task Name Description Recommended Help Manage Administrator Profile Values Talent Review Profile Option Values Configure profile options related to Oracle Talent Review. Talent Review Profile Options Talent Review Descriptive Flexfields Define a segment for descriptive flexfields for Oracle Talent Review. Descriptive Flexfields for Talent Review Configure Talent Review Dashboard Options Create and update templates that facilitators can use to configure talent review meetings. Talent Review Template Ratings Options Box Chart Matrix Options Talent Review Data Options Analytic Options in the Talent Review Meeting Template Population Filters in the Talent Review Meeting Template Actions Options in the Talent Review Meeting Template Color Code Options in the Talent Review Meeting Template Talent Review Display Options Potential Assessment Configure a potential assessment questionnaire. Guidelines for Configuring a Potential Assessment Configure a Potential Assessment Talent Review Notification Settings Configure notifications for actions done by reviewers, facilitators and reminder notifications. Talent Review Life Cycle Configure Notifications in Talent Review Using Reports Manage Feedback Visibility Control the visibility settings for notes associated with talent review meetings. Considerations for Configuring Anytime Feedback Visibility Options Checklist Templates Create a checklist template with Talent Review Box Assignment event for journeys. Configure a Talent Review Box Assignment Event for Journeys Configure HCM Data Loader Control the HCM Data Loader and HCM Spreadsheet Data Loader import and load processes. HCM Data Loader Configuration Parameters You can also configure notifications for tasks associated with a Talent Review meeting. Use the Talent Review Tasks Alert template in Alerts Composer to do this. For more information about this, see the Overview of Alerts for Talent Review Tasks topic. You can use Transaction Design Studio (TDS) to configure some Oracle Talent Review pages. This table shows the actions that you can use to configure Talent Review pages and the page for which the action applies. Action Page Prepare Review Content Prepare Review Content Talent Review Notes Notes For more information about this, see the How You Configure Talent Review Pages Using Transaction Design Studio topic. Security Reference The tasks that people can do and the data that they can see on Talent Review pages depend on their roles, duties, and privileges. For information about these factors, see these two guides: Securing HCM Security Reference for HCM",
+  "chapter_title": "Setup Tasks for Implementing Talent Review",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/fatrs/setup-tasks-for-implementing-talent-review.html",
+  "guide_title": "Implementing Talent Review and Succession Management",
+  "product": "Succession Planning",
+  "pillar": "HCM"
+}

@@ -1,0 +1,34 @@
+{
+  "kb_id": "30dd3036-3bb2-48bd-abda-7b2c65129713",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:57:14.398404+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:57:14.398404+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "SCM Common",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "fammi",
+    "guide_title": "Getting Started with Manufacturing and Supply Chain Implementation",
+    "chapter_title": "Create Locations",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fammi/create-locations.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fammi",
+    "oracle_docs",
+    "scm",
+    "scm common"
+  ],
+  "content": "Oracle SCM \u2014 SCM Common: Getting Started with Manufacturing and Supply Chain Implementation. Chapter: Create Locations. Sections: . A location identifies the physical address\nof a plant. You must associate a location with inventory and manufacturing\norganizations. The locations that you create exist as separate structures\nthat you can use for reporting. The steps to create locations are: Sign in to the Setup and Maintenance\nwork area and select Manufacturing and Supply\nChain Materials Management . Click Setup . Select the Enterprise Profile functional\narea. In the Enterprise Profile region,\nin the Show list of values, select All Tasks . The following figure shows the Manage Locations\nlink in the Enterprise Profile region. Click Manage Locations and click the Create icon ( Plus icon) in the Results in Table region. On the Create Location page, enter\ninformation in the following fields: Effective Start Date Location Set Name Code Status Country Address Line 1 City State ZIP Code When\nyou enter the Pin Code, the City, State, and County are populated\nautomatically. Also, the name of the field changes based on the country\nyou select. It can appear as ZIP Code, Postal Code, Pin Code and so\non. County Click Submit and click Yes to confirm that you want to continue with the request. Click OK . On the Manage Locations page, click Done to return to the Setup and Maintenance\nwork area.",
+  "chapter_title": "Create Locations",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fammi/create-locations.html",
+  "guide_title": "Getting Started with Manufacturing and Supply Chain Implementation",
+  "product": "SCM Common",
+  "pillar": "SCM"
+}

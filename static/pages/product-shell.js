@@ -4,21 +4,22 @@
 // backend authorization and project ownership remain enforced by each route.
 const PRODUCT_PAGE_META = {
   projects: ["Overview", "Projects"],
+  "release-validation": ["Release validation", "Release Validation"],
+  implementation: ["Implementation", "Implementation"],
   "platform-intel": ["Release intelligence", "Release Command Centre"],
-  impact: ["Release intelligence", "Oracle Release Analysis"],
+  impact: ["Release intelligence", "Release Analysis"],
   "impact-detail": ["Release intelligence", "Analysis Detail"],
   "release-explorer": ["Release intelligence", "Release Explorer"],
   "feature-adoption": ["Release intelligence", "Feature Adoption"],
   "release-cycle": ["Release intelligence", "Release Cycle"],
   "config-review": ["Release intelligence", "Configuration Review"],
   "taxonomy-coverage": ["Release intelligence", "Business Process Coverage"],
-  automation: ["Release intelligence", "Automation Operations"],
+  automation: ["Release intelligence", "Release coverage and comparison"],
   "automation-run-detail": ["Release intelligence", "Execution Evidence"],
   "regression-suite-review": ["Release intelligence", "Regression Suite Review"],
   "automation-studio": ["Automation", "Automation Studio"],
   testgen: ["Design & build", "Generate Test Cases"],
   "test-chat": ["Design & build", "Scenario Workspace"],
-  "flow-builder": ["Design & build", "Flow Builder"],
   "config-studio": ["Design & build", "Configuration Studio"],
   config: ["Design & build", "Configuration Review"],
   "config-results": ["Design & build", "Configuration Review Results"],
@@ -35,22 +36,25 @@ const PRODUCT_PAGE_META = {
   "platform-dash": ["Administration", "Platform Dashboard"],
   "platform-review": ["Administration", "SME Review Queue"],
   "platform-mesh": ["Administration", "Agent Mesh"],
+  "platform-settings": ["Administration", "Platform Settings"],
   history: ["Administration", "Job History"],
 };
 
 const PRODUCT_COMMANDS = [
+  ["Release Validation", "Open an Oracle release and validate it", "release-validation", "qvReleaseValidationInit"],
+  ["Implementation", "FDDs, configuration and test preparation for a project", "implementation", "qvImplementationInit"],
   ["Release Command Centre", "Compare Oracle releases and review material change", "platform-intel", "platformIntelInit"],
-  ["Oracle Release Analysis", "Assess customer-specific impact", "impact", ""],
+  ["Release Analysis", "Assess customer-specific impact", "impact", ""],
   ["Release Explorer", "Browse every Oracle change by pillar and module", "release-explorer", "rxInit"],
   ["Feature Adoption", "See what Oracle's new features mean for a project", "feature-adoption", "faInit"],
   ["Configuration Review", "Compare business-unit configuration with a reference", "config-review", "crvInit"],
   ["Business Process Coverage", "Review governed process and test coverage", "taxonomy-coverage", "platformTaxonomyCoverageInit"],
-  ["Automation Operations", "Review suites, runs and execution evidence", "automation", "automationInit"],
+  ["Release coverage and comparison", "Coverage, execution evidence and release comparison", "automation", "automationInit"],
+  ["Automation Studio", "Record, build, run and report on automated tests", "automation-studio", "stInit"],
   ["Projects", "Open project command centres", "projects", "pdInit"],
   ["Generate Test Cases", "Create implementation and regression tests", "testgen", ""],
   ["Scenario Workspace", "Discover and compose business scenarios", "test-chat", "testChatInit"],
   ["Configuration Studio", "From design documents to a verified Fusion change", "config-studio", "csInit"],
-  ["Flow Builder", "Design governed automation flows", "flow-builder", "fbInit"],
   ["FDD Generation", "Create functional design documents", "fdd", ""],
   ["Implementation Copilot", "Search project and Oracle knowledge", "copilot", "copilotInit"],
   ["Knowledge Graph", "Inspect governed entities and relationships", "platform-kg", "platformKgInit"],
@@ -339,6 +343,7 @@ let _productCommandReturnFocus = null;
 
 function productShellPageChanged(page) {
   const meta = PRODUCT_PAGE_META[page] || ["Workspace", page || "Portal"];
+  if (page === "platform-kg" && typeof _scopedAccount !== "undefined" && _scopedAccount) meta[1] = "Process Map";
   document.title = `${meta[1]} · QAVA`;
   if (window.F2UI) {
     if (window.F2UI._last && window.F2UI._last !== page) window.F2UI.pageLeft(window.F2UI._last);
@@ -374,6 +379,13 @@ async function productShellSetEnvironment(name, projectId) {
   }
 }
 
+// Programmatic topbar selection: through the project-context contract when it
+// is loaded, else the original direct .value write (never fires 'change').
+function _productShellSelectProject(select, projectId, source) {
+  if (window.QavaProjectContext) { window.QavaProjectContext.set(projectId, { source }); return; }
+  select.value = projectId === null || projectId === undefined ? "" : String(projectId);
+}
+
 async function productShellInit(user) {
   productShellPageChanged(typeof _currentPage === "string" ? _currentPage : "testgen");
   const select = document.getElementById("product-project-context");
@@ -392,10 +404,12 @@ async function productShellInit(user) {
     // account (see pdInit) — its own "+ New Project" button disappears with
     // that page's chrome, so this topbar switcher is now the one place every
     // account (1 project or many) can start a second project.
-    const newProjectOption = document.createElement("option");
-    newProjectOption.value = "__new__";
-    newProjectOption.textContent = "+ New project…";
-    select.appendChild(newProjectOption);
+    if (typeof _scopedAccount === "undefined" || !_scopedAccount) {
+      const newProjectOption = document.createElement("option");
+      newProjectOption.value = "__new__";
+      newProjectOption.textContent = "+ New project…";
+      select.appendChild(newProjectOption);
+    }
     select.dataset.loaded = "1";
     // Shares the one project-list cache with portal.js's pdInit/pdOpenDetail
     // so a page reached before pdInit runs (e.g. clicking a nav item first)
@@ -410,15 +424,20 @@ async function productShellInit(user) {
     // already scoped to it. Pre-select it so the topbar reflects that.
     // Setting .value programmatically does not fire 'change', so this never
     // triggers the navigation the listener below performs for a real user pick.
+    // Writes go through window.QavaProjectContext (static/project-context.js,
+    // the Stage A project-context contract — doc 07), which sets the same
+    // .value without firing 'change', remembers it and notifies subscribers.
     if (projects.length === 1) {
-      select.value = String(projects[0].id);
+      _productShellSelectProject(select, projects[0].id, "init");
     }
+    // A real user pick: project-context.js has its own 'change' listener that
+    // remembers + notifies; this one keeps the existing navigation side effects.
     select.addEventListener("change", () => {
       if (!select.value) return;
       if (select.value === "__new__") {
         navigateTo("projects");
         if (typeof pdManageProjects === "function") pdManageProjects();
-        select.value = projects.length === 1 ? String(projects[0].id) : "";
+        _productShellSelectProject(select, projects.length === 1 ? projects[0].id : null, "topbar");
         return;
       }
       navigateTo("projects");

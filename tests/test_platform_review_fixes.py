@@ -356,9 +356,9 @@ def test_two_memories_in_one_process_do_not_share_state(tmp_path):
 def test_loading_an_old_state_file_does_not_alias_the_module_defaults(tmp_path):
     from agent import memory as _memory
     d = tmp_path / "old"
-    d.mkdir()
-    (d / "agent_state.json").write_text(json.dumps({"oracle_knowledge": {"facts": []}}))  # keys missing
-    m = _memory.AgentMemory(memory_dir=str(d))
+    (d / "projects" / "1").mkdir(parents=True)     # SEC-070: per-project namespace dir
+    (d / "projects" / "1" / "agent_state.json").write_text(json.dumps({"oracle_knowledge": {"facts": []}}))  # keys missing
+    m = _memory.AgentMemory(memory_dir=str(d), scope="1")
     m.log_improvement("t", "a", "r")
     m.store_config_workbook("wb.xlsx", "Finance", {"k": 1})
     assert _memory._DEFAULT_STATE["improvement_history"] == []
@@ -377,34 +377,38 @@ def test_quality_trend_is_correct_for_an_odd_number_of_scores(tmp_path):
 def test_save_is_atomic_and_leaves_no_temp_files(tmp_path):
     from agent.memory import AgentMemory
     m = AgentMemory(memory_dir=str(tmp_path))
+    ns = m.path.parent                                   # SEC-070: namespace directory
     for i in range(5):
         m.add_fact(f"fact number {i}", "t")
-    assert sorted(p.name for p in tmp_path.iterdir()) == ["agent_state.json"]
-    assert json.loads((tmp_path / "agent_state.json").read_text())["agent_stats"]["kb_entries_added"] == 5
+    assert sorted(p.name for p in ns.iterdir()) == ["agent_state.json"]
+    assert json.loads((ns / "agent_state.json").read_text())["agent_stats"]["kb_entries_added"] == 5
 
 
 def test_a_failed_write_keeps_the_previous_state_file(tmp_path, monkeypatch):
     from agent import memory as _memory
     m = _memory.AgentMemory(memory_dir=str(tmp_path))
+    ns = m.path.parent                                   # SEC-070: namespace directory
     m.add_fact("kept fact", "t")
     monkeypatch.setattr(_memory.json, "dump", lambda *a, **k: (_ for _ in ()).throw(OSError("disk full")))
     with pytest.raises(OSError):
         m.add_fact("lost fact", "t")
     monkeypatch.undo()
-    saved = json.loads((tmp_path / "agent_state.json").read_text())
+    saved = json.loads((ns / "agent_state.json").read_text())
     assert [f["fact"] for f in saved["oracle_knowledge"]["facts"]] == ["kept fact"]
-    assert [p.name for p in tmp_path.iterdir()] == ["agent_state.json"]      # temp file cleaned up
+    assert [p.name for p in ns.iterdir()] == ["agent_state.json"]      # temp file cleaned up
 
 
 def test_an_unreadable_state_file_is_kept_not_overwritten(tmp_path):
     from agent.memory import AgentMemory
-    (tmp_path / "agent_state.json").write_text("{ this is not json")
+    ns = tmp_path / "global"                             # SEC-070: namespace directory
+    ns.mkdir()
+    (ns / "agent_state.json").write_text("{ this is not json")
     AgentMemory(memory_dir=str(tmp_path))
-    names = sorted(p.name for p in tmp_path.iterdir())
+    names = sorted(p.name for p in ns.iterdir())
     assert "agent_state.json" in names
     aside = [n for n in names if n.startswith("agent_state.corrupt-")]
     assert len(aside) == 1
-    assert (tmp_path / aside[0]).read_text() == "{ this is not json"
+    assert (ns / aside[0]).read_text() == "{ this is not json"
 
 
 def test_unbounded_collections_are_capped_on_save(tmp_path, monkeypatch):
@@ -760,6 +764,7 @@ async def test_pg_connect_uses_a_bounded_timeout(monkeypatch):
         return _Raw()
 
     monkeypatch.setitem(sys.modules, "asyncpg", types.SimpleNamespace(connect=_connect))
+    monkeypatch.setenv("POSTGRES_PASSWORD", "mock-connection-only")
     monkeypatch.delenv("POSTGRES_CONNECT_TIMEOUT", raising=False)
     from core.repository import PostgresConnectionProvider
     async with PostgresConnectionProvider().connection():
@@ -876,6 +881,39 @@ def test_development_log_format_is_redacted_too():
     assert "provider said" in out        # the rest of the message is untouched
 
 
+def test_email_in_a_free_text_log_line_is_masked_not_removed(caplog):
+    # G2-16: an email landing in a free-text message (not a structured field) is
+    # masked, not scrubbed outright — a log reader can still tell two different
+    # accounts apart without the full address being recoverable from the log file.
+    from core.logging_config import _JsonFormatter, _redact, _redact_text
+    line = _JsonFormatter().format(_record("user j.smith@example.com failed login"))
+    assert "j.smith@example.com" not in line
+    assert "j***@example.com" in line
+    assert "failed login" in line
+    # dict values go through the same path as free-text messages
+    assert _redact({"actor": "pat@example.com"})["actor"] == "p***@example.com"
+
+
+def test_ssn_and_card_in_a_free_text_log_line_are_redacted(caplog):
+    # G2-16 broadened (2026-11-23): same high-confidence-only shapes as
+    # core/data_minimization.py (strict SSN, Luhn-valid card) — never phone
+    # numbers/generic numeric ids, which collide with Oracle's own PO/item/
+    # assignment-number formats.
+    from core.logging_config import _JsonFormatter, _redact_text
+    line = _JsonFormatter().format(
+        _record("payment failed: card 4111-1111-1111-1111, SSN 123-45-6789"))
+    assert "4111-1111-1111-1111" not in line
+    assert "123-45-6789" not in line
+    assert "[REDACTED_CARD]" in line
+    assert "[REDACTED_SSN]" in line
+    assert "payment failed" in line
+    # An invalid (non-Luhn) card-shaped number is left alone — matches
+    # core.data_minimization's deliberate high-confidence-only posture.
+    assert _redact_text("order number 4111-1111-1111-1112") == "order number 4111-1111-1111-1112"
+    # a key already treated as sensitive is unaffected by the email rule
+    assert _redact_text("no email here") == "no email here"
+
+
 # ── telemetry write failures are visible (once) ───────────────────────────────
 
 def test_first_telemetry_write_failure_is_a_warning_and_repeats_are_debug(monkeypatch, tmp_path, caplog):
@@ -905,7 +943,7 @@ def _watchdog_dir(tmp_path, fake_python_body):
     (d / "app.py").write_text("")
     (d / ".venv" / "bin" / "activate").write_text('export PATH="$PWD/.venv/bin:$PATH"\n')
     fake = d / ".venv" / "bin" / "python3"
-    fake.write_text("#!/bin/bash\n" + fake_python_body)
+    fake.write_text('#!/bin/bash\nif [ "$1" = "-c" ]; then exit 0; fi\n' + fake_python_body)
     fake.chmod(0o755)
     return d
 
@@ -962,12 +1000,12 @@ class _FakeRedis:
     def __init__(self, state=None, raises=False):
         self.state, self.raises, self.pushed = state, raises, []
 
-    def pull_state(self):
+    def pull_state(self, namespace=None):          # SEC-070: namespaced
         if self.raises:
             raise ConnectionError("redis went away")
         return self.state
 
-    def push_state(self, state):
+    def push_state(self, state, namespace=None):
         self.pushed.append(state)
 
 
@@ -981,8 +1019,8 @@ def test_a_stale_redis_snapshot_does_not_replace_a_newer_json_file(tmp_path, mon
     _redis_env(monkeypatch, _FakeRedis())
     m = AgentMemory(memory_dir=str(tmp_path))
     m.add_fact("learned after the snapshot", "t")
-    on_disk_stamp = json.loads((tmp_path / "agent_state.json").read_text())["_saved_at"]
-    stale = {"oracle_knowledge": {"facts": []}, "_saved_at": on_disk_stamp - 3600}
+    on_disk_stamp = json.loads(m.path.read_text())["_saved_at"]
+    stale = {"oracle_knowledge": {"facts": []}, "_saved_at": on_disk_stamp - 3600, "_scope": "global"}
     _redis_env(monkeypatch, _FakeRedis(stale))
     again = AgentMemory(memory_dir=str(tmp_path))
     assert [f["fact"] for f in again._state["oracle_knowledge"]["facts"]] == ["learned after the snapshot"]
@@ -993,7 +1031,7 @@ def test_a_newer_redis_snapshot_is_used_and_its_missing_keys_are_filled(tmp_path
     _redis_env(monkeypatch, _FakeRedis())
     AgentMemory(memory_dir=str(tmp_path)).add_fact("older file fact", "t")
     newer = {"oracle_knowledge": {"facts": [{"fact": "from redis", "source": "r", "module": "general", "added_at": "x"}]},
-             "_saved_at": time.time() + 3600}
+             "_saved_at": time.time() + 3600, "_scope": "global"}   # SEC-070: snapshots are namespace-stamped
     _redis_env(monkeypatch, _FakeRedis(newer))
     m = AgentMemory(memory_dir=str(tmp_path))
     assert [f["fact"] for f in m._state["oracle_knowledge"]["facts"]] == ["from redis"]

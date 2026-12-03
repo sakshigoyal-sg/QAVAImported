@@ -61,6 +61,18 @@
       color: rgba(255,255,255,.5);
       letter-spacing: .04em;
     }
+    /* Oracle Partner badge (2026-11-25) -- the source image is opaque white,
+       so it reads as a small chip on the dark nav rather than needing its
+       own background. A thin rule on the left instead of a border all round
+       keeps it from looking like a button. */
+    .nav-partner-badge {
+      height: 52px;
+      width: auto;
+      border-radius: 5px;
+      padding: 4px 10px;
+      background: #fff;
+      margin-left: 2px;
+    }
     .nav-links {
       display: flex;
       align-items: center;
@@ -1087,18 +1099,19 @@
     /* Security ledger */
     .sec-ledger { margin-top: 10px; border-top: 2px solid var(--charcoal); }
     /* Question and answer sit in their own columns so the hairline rule
-       never spans a half-empty row. */
+       never spans a half-empty row. No leading number column (2026-11-25,
+       direct request to drop the 01/02 ledger numbering) -- the red
+       left-rule on .sec-q carries the same "distinct row" signal instead. */
     .sec-row {
-      display: grid; grid-template-columns: 2.2rem 0.95fr 1.6fr;
-      gap: 0 32px; padding: 18px 0;
+      display: grid; grid-template-columns: 0.95fr 1.6fr;
+      gap: 0 32px; padding: 20px 0;
       border-bottom: 1px solid var(--border);
       align-items: start;
     }
-    .sec-num {
-      font-size: 13px; font-weight: 600; color: var(--red);
-      font-variant-numeric: tabular-nums; padding-top: 3px;
+    .sec-q {
+      font-size: 15px; font-weight: 500; color: var(--text);
+      padding-left: 14px; border-left: 2px solid var(--red-soft);
     }
-    .sec-q { font-size: 15px; font-weight: 500; color: var(--text); }
     .sec-a { font-size: 14px; line-height: 1.7; color: var(--text-2); max-width: 70ch; }
     .sec-foot {
       margin-top: 18px; font-size: 13.5px; line-height: 1.65; color: var(--text-2);
@@ -1106,12 +1119,56 @@
     }
     @media (max-width: 860px) {
       .sec-row { grid-template-columns: 1fr; gap: 7px 0; }
-      .sec-num { display: none; }
       .cmp-row { grid-template-columns: 1fr; gap: 6px; }
       .cmp-row:first-child { display: none; }
       .cmp-them::before { content: "Scripting tools: "; color: var(--text); font-weight: 500; }
       .cmp-ours::before { content: "InfoBeans: "; color: var(--red); font-weight: 500; }
     }
+
+    /* Security & Governance grid (security page, 2026-11-25; plainer pass
+       2026-11-25 -- the tinted gradient band + pill-chip row read as generic
+       AI-tool-generated decoration rather than part of this site. Dropped
+       the band container and the chip row (redundant with the cards below
+       it anyway) and restyled the cards to match .step-card exactly -- same
+       white/bordered/hover-lift treatment already used for "How it works"
+       elsewhere on the site, just without its CSS-counter numbering, which
+       this section must not have. */
+    .gov-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .gov-card {
+      padding: 28px 26px 26px; border-radius: 12px;
+      border: 1px solid var(--border); background: var(--pure-white);
+      transition: border-color .2s ease, transform .2s ease;
+    }
+    .gov-card:hover { border-color: var(--red-soft); transform: translateY(-2px); }
+    .gov-ic {
+      width: 44px; height: 44px; display: grid; place-items: center; margin-bottom: 20px;
+      border: 1px solid var(--border); border-radius: 12px; color: var(--red);
+    }
+    .gov-ic svg { width: 21px; height: 21px; }
+    .gov-title { font-size: 17px; font-weight: 600; letter-spacing: -.01em; color: var(--text); margin-bottom: 8px; }
+    .gov-desc { font-size: 14px; line-height: 1.62; color: var(--text-2); }
+    .gov-foot { margin-top: 30px; font-size: 16px; line-height: 1.75; color: var(--text-2); max-width: none; }
+    @media (max-width: 860px) {
+      .gov-grid { grid-template-columns: 1fr; }
+    }
+    /* InfoBeans certifications (security page, 2026-11-30). Same white/bordered card as .gov-card; the mark
+       sits on a fixed-height row so logos of different shapes line up. */
+    .cert-grid { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
+    .cert-card {
+      flex: 0 0 calc(25% - 12px); box-sizing: border-box; display: flex; flex-direction: column; align-items: center; text-align: center;
+      padding: 26px 20px 24px; border-radius: 12px; border: 1px solid var(--border); background: var(--pure-white);
+    }
+    /* One fixed box for every mark, so differently shaped logos share a centre line and a baseline. */
+    .cert-logo-box { width: 100%; height: 96px; display: flex; align-items: center; justify-content: center; margin-bottom: 18px; }
+    .cert-logo { max-width: 120px; max-height: 88px; width: auto; height: auto; object-fit: contain; }
+    .cert-name { font-size: 16px; font-weight: 600; letter-spacing: -.01em; color: var(--text); margin-bottom: 6px; }
+    .cert-desc { font-size: 14px; line-height: 1.55; color: var(--text-2); }
+    @media (max-width: 1000px) { .cert-card { flex-basis: calc(50% - 8px); } }
+    @media (max-width: 560px) { .cert-card { flex-basis: 100%; } }
+    /* The Q&A section right before proof() (.sec-last-zone, below) otherwise
+       stacks its own 96px bottom padding with proof-band's 96px top padding
+       -- ~190px of flat empty space with nothing marking it as intentional. */
+    .sec-last-zone { padding-bottom: 24px; }
 
     /* ══════════════════════ UTILITIES ══════════════════════ */
     @media (max-width: 900px) {
@@ -1385,6 +1442,9 @@ section.offer-zone.hub-product { padding-top: 48px; padding-bottom: 0; }
   .nav-links::-webkit-scrollbar { display: none; }
   .nav-link { font-size: 13px; padding-bottom: 8px; flex: 0 0 auto; }
   .nav-logo img { width: 116px; height: auto; }
+  /* The nav is already tight against the burger + Sign in/Talk to us buttons
+     at this width -- the badge stays on tablet/desktop only. */
+  .nav-partner-badge { display: none; }
 }
 
 .result-banner + .offer-zone { padding-top: 0; }
@@ -1685,6 +1745,10 @@ section { padding: var(--band-y) var(--band-x); }
 .calc-input:focus, .calc-select:focus { outline: none; border-color: var(--red); }
 .calc-input[type="number"] { font-variant-numeric: tabular-nums; }
 .calc-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; }
+/* A 2-up .calc-row field whose label wraps to a second line (e.g. "Number of
+   personalizations / customizations") otherwise pushes its own input down
+   below its single-line neighbor's input, so the row reads misaligned. */
+.calc-row .calc-label { min-height: 36px; line-height: 1.4; }
 .calc-toggle-group { display: flex; gap: 10px; }
 .calc-toggle {
   flex: 1; text-align: center; padding: 11px 14px; border-radius: 8px;
@@ -1823,9 +1887,39 @@ section { padding: var(--band-y) var(--band-x); }
    direct siblings (the panel div sits between them), so the sitewide
    ".offer-zone + .offer-zone { padding-top:0 }" collapse rule never matches
    here -- both sections keep their full 96px band padding, doubling to a
-   real, reported ~190px dead gap under the tabs. Re-establish the collapse
-   across the wrapper. */
-.offer-zone + .roi-tab-panel > section.offer-zone:first-of-type { padding-top: 0; }
+   real, reported ~190px dead gap under the tabs. Re-established directly on
+   every .roi-tab-panel's own first section, not via the adjacent-sibling
+   combinator -- that only ever matched the FIRST tab panel (whose previous
+   sibling really is the tabs' .offer-zone); the second tab panel's previous
+   sibling is the first tab panel div, not an .offer-zone, so it kept its
+   full padding and the gap reappeared only on that tab (2026-11-26, direct
+   feedback). */
+.roi-tab-panel > section.offer-zone:first-of-type { padding-top: 0; }
+
+/* ROI page felt too spacious end to end (user feedback, 2026-11-26): the
+   sitewide 96px --band-y section padding (plus the 88px grey/white seam
+   rule) suits pages with denser content per section, but this page's
+   calculator/output sections are comparatively light, so the same rhythm
+   reads as dead space. Tighten it here only. */
+.roi-page section.offer-zone { padding-top: 48px; padding-bottom: 48px; }
+.roi-page .roi-tab-panel > section.offer-zone:first-of-type,
+.roi-page .offer-zone + .offer-zone { padding-top: 0; }
+.roi-page .zone-head { margin-bottom: 20px; }
+.roi-page .page-hero { padding-bottom: 20px; }
+
+/* Calculator input + live estimate side by side (user feedback, 2026-11-26):
+   the estimate used to sit in its own full-width section below the inputs,
+   so it was out of view until you scrolled past a wide, mostly empty dark
+   banner. A sticky sidebar keeps the estimate in view the moment an input
+   changes, and the narrower column also removes the dead space in
+   .calc-total-strip, which only ever looked empty at full page width. */
+.calc-two-col { display: grid; grid-template-columns: 1.15fr 1fr; gap: 40px; align-items: start; }
+.calc-two-col-output { position: sticky; top: 96px; }
+@media (max-width: 960px) {
+  .calc-two-col { grid-template-columns: 1fr; gap: 28px; }
+  .calc-two-col-output { position: static; }
+}
+.roi-page .page-hero:has(.ph-grid-solo) + .offer-zone { padding-top: 16px; }
 
 /* Total row for the by-activity table -- distinct from an ordinary data row. */
 .calc-band-row-3-total {
@@ -2061,6 +2155,12 @@ section { padding: var(--band-y) var(--band-x); }
 .lead-submit { flex: 0 0 auto; border-radius: 0; box-shadow: none; padding: 16px 26px; font-size: 15px; font-weight: 500; white-space: nowrap; }
 .lead-secondary { display: inline-block; margin-top: 16px; font-size: 13.5px; font-weight: 500; color: var(--text-2); text-decoration: none; }
 .lead-secondary:hover { color: var(--red); text-decoration: none; }
+/* Honeypot: off-screen, not display:none (some bots skip hidden fields but
+   still fill an off-screen one) -- a real visitor never tabs into it. */
+.lead-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.lead-status { margin-top: 10px; font-size: 13.5px; font-weight: 500; min-height: 1.4em; }
+.lead-status-ok { color: var(--ib-charcoal, #2f2f39); }
+.lead-status-error { color: var(--red); }
 @media (max-width: 480px) {
   /* .lead-field's flex-basis:220px is a MAIN-AXIS basis -- once the form
      flips to column, that axis is vertical, so the field was stretching
@@ -2189,13 +2289,21 @@ section.offer-zone.hub-product { padding-bottom: 56px; }
 .iba-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 28px; }
 .iba-col { display: flex; flex-direction: column; gap: 16px; }
 .iba-lbl { display: flex; align-items: center; justify-content: center; gap: 10px; font: 600 15px 'Lexend', sans-serif; color: #524e4e; }
+.iba-lbl-sub { margin-top: -10px; font: 400 12.5px/1.5 'Lexend', sans-serif; color: #938d8d; text-align: center; }
 .iba-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .iba-tile { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 16px 18px; border-radius: 10px; text-align: center; }
 .iba-app { background: var(--pure-white); }
 .iba-app b { font: 700 22px/1 'Lexend', sans-serif; letter-spacing: -.5px; color: var(--text); }
 .iba-tool { border: 1px solid #e8e6e6; }
 .iba-tool b { font: 600 17px/1.2 'Lexend', sans-serif; color: var(--text); }
-.iba-tile span { font: 400 13px/1.35 'Lexend', sans-serif; color: #736f6f; }
+.iba-tool-icon { margin-bottom: 2px; }
+/* The two .iba-grid instances (pillars, tools) are independent grids with
+   independent row heights, so a tile whose subtitle wraps to two lines
+   (e.g. "Financials & procurement") stretches its own grid's row taller
+   than the other grid's matching row, leaving the two columns visibly
+   uneven side by side. Reserve 2 lines of subtitle height on every tile so
+   both grids size their rows the same regardless of which labels wrap. */
+.iba-tile span { display: block; min-height: 35px; font: 400 13px/1.35 'Lexend', sans-serif; color: #736f6f; }
 .iba-build {
   display: flex; align-items: center; justify-content: space-between; gap: 16px 24px; flex-wrap: wrap;
   margin-top: 24px; padding: 18px 24px; border-radius: 10px; background: var(--text);
@@ -2341,6 +2449,14 @@ section.offer-zone.hub-product { padding-bottom: 56px; }
 
 /* ── 30a. Page hero: breadcrumb, one-line title, side-by-side sub + ICP ── */
 .page-hero { padding: 60px var(--band-x) 64px; position: relative; overflow: hidden; }
+/* A hero with no media and no side column (plain text sub only, e.g.
+   Security, Contact, Sitemap) leaves nothing to fill its own bottom
+   padding or the next section's top padding -- together these read as a
+   single oversized gap rather than two small ones. Tightened for that
+   layout only; a hero with media/actions keeps the fuller padding above,
+   which that figure or side column actually needs to breathe. */
+.page-hero:has(.ph-grid-solo) { padding-bottom: 28px; }
+.page-hero:has(.ph-grid-solo) + .offer-zone { padding-top: 28px; }
 .page-hero::after {
   content: ""; position: absolute; top: 0; right: 0; width: 46%; height: 100%;
   background-image: radial-gradient(var(--band-line) 1.2px, transparent 1.2px);
@@ -2553,7 +2669,7 @@ section.offer-zone.hub-product { padding-bottom: 56px; }
 
 .tms-picker { display: flex; flex-direction: column; gap: 4px; }
 .tms-pick {
-  position: relative; overflow: hidden; display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 14px;
+  position: relative; overflow: hidden; display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 14px;
   align-items: start; padding: 16px 20px; border: 0; border-radius: 8px; background: transparent;
   text-align: left; cursor: pointer; font-family: inherit; transition: background-color .12s ease;
 }
@@ -2564,7 +2680,23 @@ section.offer-zone.hub-product { padding-bottom: 56px; }
 .tms-pick-k { display: block; font: 500 11px/1.3 'Lexend', sans-serif; letter-spacing: 1px; text-transform: uppercase; color: #a79c8c; }
 .tms-pick-v { display: block; font: 600 17px/1.3 'Lexend', sans-serif; color: var(--text); margin-top: 3px; }
 .tms-pick-o { display: block; font: 400 13px/1.35 'Lexend', sans-serif; color: var(--text-2); margin-top: 2px; }
-.tms-pick.is-active .tms-pick-n, .tms-pick.is-active .tms-pick-v { color: var(--red); }
+.tms-pick.is-active .tms-pick-v { color: var(--red); }
+.tms-pick-ic {
+  width: 40px; height: 40px; border-radius: 11px; display: grid; place-items: center;
+  background: rgba(167,156,140,.14); color: #a79c8c;
+  transition: background-color .25s ease, color .25s ease, box-shadow .25s ease, transform .25s ease;
+}
+.tms-pick-ic svg { width: 20px; height: 20px; }
+.tms-pick:hover .tms-pick-ic { color: var(--red); transform: translateY(-1px); }
+.tms-pick.is-active .tms-pick-ic { background: var(--red); color: #fff; box-shadow: 0 10px 20px -10px rgba(234,27,61,.7); }
+/* Position in the rotation, shown without numbers: the current story is a
+   longer pill that fills in step with the auto-advance timer. */
+.tms-dots { display: flex; align-items: center; gap: 6px; flex: none; }
+.tms-dots i { width: 7px; height: 7px; border-radius: 999px; background: rgba(167,156,140,.32); }
+.tms-dots i.on { position: relative; overflow: hidden; width: 34px; background: var(--red-soft); }
+.tms-dots i.on::after { content: ""; position: absolute; inset: 0; background: var(--red); transform-origin: left center; }
+.tms.is-playing .tms-spot.is-active .tms-dots i.on::after { animation: rdBarGrow var(--tms-dur, 8s) linear both; }
+.tms.is-paused .tms-spot.is-active .tms-dots i.on::after { animation-play-state: paused; }
 .tms-pick-bar { position: absolute; left: 0; bottom: 0; width: 0; height: 3px; background: var(--red); }
 .tms.is-playing .tms-pick.is-active .tms-pick-bar { animation: rdProgress var(--tms-dur, 8s) linear forwards; }
 .tms.is-paused .tms-pick.is-active .tms-pick-bar { animation-play-state: paused; }
@@ -2706,10 +2838,10 @@ section.offer-zone[style*="gray-bg"] + section.offer-zone:not([style*="gray-bg"]
   border-radius: var(--radius-md); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
   padding: 28px 0;
 }
-.ss-item { padding: 4px 28px; border-left: 1px solid rgba(255,255,255,.28); }
+.ss-item { padding: 4px 28px; border-left: 1px solid rgba(255,255,255,.28); text-align: center; }
 .ss-item:first-child { border-left: none; }
 .ss-num { font-size: 36px; font-weight: 700; line-height: 1; letter-spacing: -.02em; margin-bottom: 10px; }
-.ss-label { font-size: 13.5px; line-height: 1.5; color: rgba(255,255,255,.9); max-width: 230px; }
+.ss-label { font-size: 13.5px; line-height: 1.5; color: rgba(255,255,255,.9); max-width: 230px; margin: 0 auto; }
 .ss-note { max-width: 1200px; margin: 14px auto 0; font-size: 12.5px; line-height: 1.55; color: var(--text-2); }
 .ss-note a { color: var(--text); font-weight: 500; }
 .stats-strip + .tm-band { padding-top: 72px; }
@@ -2728,11 +2860,30 @@ section.offer-zone[style*="gray-bg"] + section.offer-zone:not([style*="gray-bg"]
 
 /* ── 30o. Page hero without a side panel (Case Studies) ── */
 .ph-grid-solo { grid-template-columns: 1fr; }
-.ph-grid-solo .page-sub { max-width: 820px; }
+.ph-grid-solo .page-sub { max-width: none; }
 /* Six case study tiles: tones 4-6 */
 .case-tile-c4 .case-tile-media { background: var(--purple); }
 .case-tile-c5 .case-tile-media { background: #1f68cc; }
 .case-tile-c6 .case-tile-media { background: var(--green); }
+/* Seventh case: a full-width featured tile above the grid of six, so the
+   3-column grid has no orphan. */
+.case-tile-c7 .case-tile-media { background: #24304a; }
+.case-tile-featured { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); }
+.case-tile-featured .case-tile-media { height: auto; min-height: 300px; padding: 34px 0 0 34px; }
+.case-tile-featured .case-tile-media img { width: 135%; }
+.case-tile-featured .case-tile-body { padding: 34px 36px 30px; }
+.case-tile-featured .case-tile-h { font-size: 23px; line-height: 1.3; }
+.case-tile-featured .case-tile-kpi { display: flex; gap: 36px; }
+.case-tile-featured .case-tile-kpi > div + div { padding-left: 36px; border-left: 1px solid var(--border-soft); }
+@media (max-width: 1000px) {
+  .case-tile-featured { display: flex; }
+  .case-tile-featured .case-tile-media { min-height: 200px; height: 200px; padding: 26px 26px 0; }
+  .case-tile-featured .case-tile-media img { width: 160%; }
+  .case-tile-featured .case-tile-body { padding: 26px 26px 24px; }
+  .case-tile-featured .case-tile-h { font-size: 18px; line-height: 1.38; }
+  .case-tile-featured .case-tile-kpi { gap: 20px; }
+  .case-tile-featured .case-tile-kpi > div + div { padding-left: 20px; }
+}
 
 /* Divider between the lifecycle section and "One platform, connected end to
    end": both sit on the same cream, so without a rule they ran together. */

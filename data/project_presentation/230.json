@@ -1,17 +1,17 @@
 {
   "application": "Oracle Fusion Cloud",
-  "release": "Oracle 26C Quarterly Update",
+  "release": "Oracle 26D Quarterly Update",
   "test_cycle": "Year-End Close Readiness",
   "environment": "Test",
-  "latest_release_assessment_job_id": "1f07c123-b80d-49f6-8370-20c41e0851b6",
+  "latest_release_assessment_job_id": "a735392c-e551-465a-821d-ab4208885614",
   "latest_config_review": {
-    "completeness_score": 58,
-    "missing_fields_count": 0,
-    "high_risk_tbd_count": 8,
-    "overall_risk": "",
-    "module": "Mixed: Finance, Order Management, Receivables",
-    "oracle_release": "26C",
-    "filename": "Order_to_Cash_Financials_Config_Workbook.xlsx",
-    "reviewed_at": 1791270140.585644
+    "completeness_score": 56,
+    "missing_fields_count": 5,
+    "high_risk_tbd_count": 2,
+    "overall_risk": "High",
+    "module": "Mixed: Core HR, Payroll",
+    "oracle_release": "26D",
+    "filename": "demo2_core_hr_payroll_workbook.xlsx",
+    "reviewed_at": 1796047468.93292
   }
 }

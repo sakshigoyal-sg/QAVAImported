@@ -36,7 +36,6 @@ from __future__ import annotations
 import re
 from typing import Any, Dict, List, Optional
 
-import core.database as db
 
 # Splits a multi-step business-process description ("create sales order,
 # approve sales order, ship, ship confirm, receive, create invoice, create
@@ -169,7 +168,7 @@ def parse_steps_text(steps_text: str) -> List[Dict[str, str]]:
     return parsed
 
 
-def _find_one_match(clause: str, module: str) -> Optional[Dict[str, Any]]:
+def _find_one_match(clause: str, module: str, project_id: str) -> Optional[Dict[str, Any]]:
     """Single-clause version of the old whole-query search: best-matching
     KB test case for one focused business action, or None.
 
@@ -183,7 +182,11 @@ def _find_one_match(clause: str, module: str) -> Optional[Dict[str, Any]]:
     for this clause in this module") and easy to spot on review; a
     same-shaped-but-wrong-verb match is not."""
     expanded = _expand_abbreviations(clause)
-    hits = db.search_test_cases_sync(expanded, module=module, limit=15)
+    # VAPT-006: scope is part of the SQL WHERE (core/kb_scoped_queries.py,
+    # STRICT) — only this project's rows plus shared global/infobeans rows,
+    # never another tenant's or a quarantined legacy row.
+    from core.kb_scoped_queries import STRICT, search_test_cases
+    hits = search_test_cases(expanded, module=module, limit=15, project_id=project_id, mode=STRICT)
     if not hits:
         return None
     hits = _rerank_for_flow_drafting(hits, expanded)
@@ -199,7 +202,8 @@ def _find_one_match(clause: str, module: str) -> Optional[Dict[str, Any]]:
     return None
 
 
-def generate_flow_steps_from_kb(query: str, module: str = "") -> Optional[Dict[str, Any]]:
+def generate_flow_steps_from_kb(query: str, module: str = "",
+                                project_id: Optional[object] = None) -> Optional[Dict[str, Any]]:
     """Finds the best-matching existing KB test case(s) for `query` and
     drafts flow steps from their recorded steps. Returns None if nothing
     matches at all — callers must treat that as "no draft available",
@@ -219,6 +223,11 @@ def generate_flow_steps_from_kb(query: str, module: str = "") -> Optional[Dict[s
     asyncio.to_thread if called from a hot path, though the SQLite read
     here is small and fast enough not to require it for a one-shot user
     action."""
+    # VAPT-006: `project_id` is the route's already-verified project. No
+    # project -> no draft (fail closed, as retrieve_relevant_test_cases does).
+    pid = str(project_id).strip() if project_id not in (None, "") else ""
+    if not pid:
+        return None
     clauses = [c.strip() for c in _CLAUSE_SPLIT_RE.split(query) if c.strip()]
     if not clauses:
         return None
@@ -226,7 +235,7 @@ def generate_flow_steps_from_kb(query: str, module: str = "") -> Optional[Dict[s
     matched: List[Dict[str, str]] = []
     steps: List[Dict[str, str]] = []
     for clause in clauses:
-        found = _find_one_match(clause, module)
+        found = _find_one_match(clause, module, pid)
         if not found:
             continue
         tc = found["tc"]

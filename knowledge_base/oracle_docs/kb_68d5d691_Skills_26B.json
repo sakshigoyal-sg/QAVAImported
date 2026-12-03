@@ -1,0 +1,37 @@
+{
+  "kb_id": "68d5d691-631c-4f4f-98ad-4ae8ee03d9b7",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:49:19.128632+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:49:19.128632+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Skills",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faudy",
+    "guide_title": "Using Dynamic Skills",
+    "chapter_title": "Components of Skills Center",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faudy/components-of-skills-center.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faudy",
+    "hcm",
+    "oracle_docs",
+    "skill center resources",
+    "skill detail",
+    "skill levels",
+    "skills"
+  ],
+  "content": "Oracle HCM \u2014 Skills: Using Dynamic Skills. Chapter: Components of Skills Center. Sections: Skill Levels, Skill Center Resources, Skill Detail, Skill Validation. Skill Levels Skill levels come from the rating model associated with the content section used by the Skills Center. If skill levels are enabled for the Skills Center, you can specify the level of a skill already developed to convey your proficiency for that skill. You can specify a skill level on your profile and update the level if not yet validated. Once the skill level has been validated, you can no longer update it. Skill Center Resources You can browse the following resources available to you based on your current skill set in your Skills Center: Career ambassadors, that is, co-workers who possess the skills you are currently developing and can work with you to close your skill gaps. You may yourself sign up to be a career ambassador on the Skills and Development panel in your Connections profile. Learning items that include your current skill set and skill levels as learning outcomes, or items with outcomes that include the skill you\u2019re looking at in Skills Center. If no learning outcomes match the skill and level, you won\u2019t see any learning resources listed. After you complete a learning item, any corresponding skills outcomes and levels are added to or updated on your profile as skills you recently developed. Gigs available to you based on your current skill set in your Skills Center. You may complete a gig within the Opportunity Marketplace application to acquire skills. Once you complete a gig, the skills from the gig are added or updated on your profile as skills you have recently developed. Job requisitions available to you based on your current skill set in your Skills Center. Careers based on your full talent profile. You may review how well you qualify for the career and identify development opportunities and resources to help you grow within the organization. You can also explore additional careers of interest. The learning item outcomes, gigs and job requisitions must use the same content section as the Skills Center. Skill Detail You can view the details of any skill in the system to examine its status as applicable and take a specific action. You can check if the skill is already on your profile as an existing skill or a developing skill and optionally update the skill level. You can view the career ambassadors, learning items, and gigs available to you to develop your proficiency in the skill. If the skill is not available in your profile, you can add it as an existing skill or a developing skill and optionally update the skill level. If it's an existing skill, you can review the endorsements received thus far and request further endorsements. If you've achieved the highest level attainable for the skill, you are now considered an expert in the skill. Skill Validation A validated skill and skill level helps establish the credibility of your proficiency within the organization. The system will automatically validate your skill and skill level (for applicable skill levels and system setup) based on the evidence accumulated from ",
+  "chapter_title": "Components of Skills Center",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faudy/components-of-skills-center.html",
+  "guide_title": "Using Dynamic Skills",
+  "product": "Skills",
+  "pillar": "HCM"
+}

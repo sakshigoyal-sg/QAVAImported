@@ -1,0 +1,37 @@
+{
+  "kb_id": "de0bc044-87dd-4389-b564-9e1ddfc3d9a9",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:32:41.162697+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:32:41.162697+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Expenses",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "fawde",
+    "guide_title": "Using Expenses",
+    "chapter_title": "How You Split Expenses",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fawde/how-you-split-expenses.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "expenses",
+    "fawde",
+    "financials",
+    "oracle_docs",
+    "split expenses across accounts",
+    "split expenses across projects",
+    "split itemization lines"
+  ],
+  "content": "Oracle Financials \u2014 Expenses: Using Expenses. Chapter: How You Split Expenses. Sections: Split Expenses Across Projects, Split Expenses Across Accounts, Split Itemization Lines, Approve and Audit Split Expenses. If you're working on different projects in company, you might want to split some common expenses across the projects. For example, you might want to split your telephone expense across your different projects. Oracle Expenses provides you with the convenience of splitting your expenses across projects or accounts based on the privileges that are assigned to you. To split the expenses, you must provide split percentages or split amounts at the expense item level or itemization level. Any allocation specified at the expense item level automatically applies to itemization lines created for that expense item. However, you can update individual itemization lines to change the allocation method or proportions as required. When the split allocation is applied to the expense item or itemization line, the application displays a split icon next to the amount to indicate that the expense item or itemization line is split. Note: You can\u2019t split the Personal expense itemization lines. To split the expenses at expense item level, you select a set of expense items in the report and provide either the split percentages or split amounts. All the selected expense items are split based on the split proportions that you specify. Split Expenses Across Projects Here are the steps to split expenses across projects: In the Expenses work area, open the expense report you want to split. On the Expense Report page, select the expense item or itemized line you want to split. Click Split Allocation. Note: If you have the privileges to split your expenses across projects as well as accounts, the Split Allocation list provides you the By account and By project options. The Split Allocation dialog box displays the allocation settings that you used in your previous expense report. Any split allocation specified at the expense item level automatically applies to itemization lines created for that expense item. However, you can update individual itemization lines to change the split allocation as required. Click the Use Percentage or the Use Amount option to split the expense. The different projects into which the expenses were split appear as separate lines along with their corresponding split percentages or amounts. The amount field displays the value based on the percentage and vice versa. You can modify the split allocation settings by: Changing the split percentage for the projects Changing the split amount for the projects Changing the project details, such as project number, task number, and so on Adding a new project by clicking Add and then entering the project details Removing a project by clicking Delete. As you keep modifying the split allocation details, the remaining percentage is displayed, which indicates the split percentage left to be allocated. If you select the Amount option, the amounts are split across projects by the same proportion. You can modify the split allocation settings by: Adding an amount in the Amount field for the projects. Changing the project d",
+  "chapter_title": "How You Split Expenses",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fawde/how-you-split-expenses.html",
+  "guide_title": "Using Expenses",
+  "product": "Expenses",
+  "pillar": "Financials"
+}

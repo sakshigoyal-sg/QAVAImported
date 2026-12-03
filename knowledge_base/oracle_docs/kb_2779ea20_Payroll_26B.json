@@ -1,0 +1,34 @@
+{
+  "kb_id": "2779ea20-cc1c-4520-b103-a87c708d3cff",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:41:19.021260+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:41:19.021260+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Payroll",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "oapay",
+    "guide_title": "Using Global Payroll for Employees",
+    "chapter_title": "View My Year-End Documents",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/oapay/view-my-year-end-documents.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "hcm",
+    "oapay",
+    "oracle_docs",
+    "payroll"
+  ],
+  "content": "Oracle HCM \u2014 Payroll: Using Global Payroll for Employees. Chapter: View My Year-End Documents. Sections: . Use the redesigned Year-End Documents page to quickly access and view your year-end documents. You can view the documents for a specific date range and for all of your payroll relationships. Navigate to Me > Quick Actions > Year-End Documents to open the page. You can also use a deep link to access the page. The redesigned page offers you the following: View by default, year-end documents for the last three years. Enter a From Date and To Date , to view year-end documents for a specific date range. If you have multiple payroll relationships, documents pertaining to all of your payroll relationships are displayed on the page. Use the Open PDF option to view the PDF version of a document. When you search for documents over a span of years, a separate tile is displayed on the page for each year. The year-specific tiles are differentiated by distinct colors or pictures to allow easy access of documents for each specific year. Use the Preview Year-End option to preview a document without downloading it to your local drive. Use the ORA_PAY_ENABLE_PREVIEW_MODE profile option to enable preview of the year-end PDF documents without downloading the document.",
+  "chapter_title": "View My Year-End Documents",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/oapay/view-my-year-end-documents.html",
+  "guide_title": "Using Global Payroll for Employees",
+  "product": "Payroll",
+  "pillar": "HCM"
+}

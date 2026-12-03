@@ -216,11 +216,29 @@ def _call_provider(
     ``role_system_prompt``, when set, is appended to ``system`` — it's what
     gives a same-provider debate role (e.g. "skeptic") a different lens on
     top of the task's own instructions, rather than replacing them.
+
+    SEC-080 (2026-11-23): every debate call used to bypass core.test_generator
+    .call_ai's gateway entirely — a debate (1 primary + N fallbacks × 3
+    phases) could run well past MAX_DAILY_COST_USD/MAX_TOKENS_PER_REQUEST
+    with no enforcement, and sent raw (non-minimized) prompt text regardless
+    of ENABLE_DATA_MINIMIZATION. Both are now applied at this one real
+    dispatch point, same as call_ai's gateway. Real per-call token/cost
+    recording (cost_tracker.record_llm_call with actual usage, as call_ai's
+    non-debate path does) is NOT replicated here — it would need per-SDK
+    response-usage extraction for 5 different providers; this closes the
+    enforcement gap, not full usage telemetry parity, and is disclosed, not
+    hidden.
     """
     if role_system_prompt:
         system = f"{system}\n\n{role_system_prompt}"
 
+    from .cost_tracker import cost_tracker as _ct
+    from .data_minimization import minimize_text as _minimize
+    system = _minimize(system)
+    user = _minimize(user)
+
     def _try(p: str, m: str) -> str:
+        _ct.check_call_budget(p, _ct.estimate_call_tokens(system, user, max_tokens))
         if p == "anthropic":
             return _call_anthropic(system, user, m, max_tokens)
         if p == "openai":
@@ -795,6 +813,15 @@ def _build_engine(
 
     Uses _has_key() (copilot pattern) — no client object creation needed.
     """
+    # PRIV-004/005: debate mode sends the same customer-content prompt to
+    # every participant provider — apply the same allow-list used by
+    # get_enterprise_providers(). Unset = every provider, no behaviour change.
+    from core.enterprise_provider import is_provider_allowed_for_customer_content
+    if not is_provider_allowed_for_customer_content(primary_provider):
+        logger.warning("[Debate] Primary provider '%s' is not on the customer-content "
+                        "allow-list — debate skipped entirely", primary_provider)
+        return None
+
     debate_providers_env = os.environ.get("DEBATE_PROVIDERS", "").strip()
 
     participants: List[Participant] = [
@@ -811,6 +838,9 @@ def _build_engine(
                 continue
             if pname not in _KEY_MAP:
                 logger.warning("[Debate] Unknown provider '%s' in DEBATE_PROVIDERS — skipped", pname)
+                continue
+            if not is_provider_allowed_for_customer_content(pname):
+                logger.info("[Debate] '%s' is not on the customer-content allow-list — skipped", pname)
                 continue
             if not _has_key(pname):
                 logger.info("[Debate] No API key for '%s' (%s) — skipped", pname, _KEY_MAP[pname])

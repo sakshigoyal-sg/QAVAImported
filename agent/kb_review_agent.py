@@ -17,7 +17,7 @@ cleanup decisions stay with the SME.
 import json
 import logging
 from collections import defaultdict
-from datetime import datetime, timezone, timedelta
+from datetime import datetime, timezone
 from pathlib import Path
 
 logger = logging.getLogger(__name__)

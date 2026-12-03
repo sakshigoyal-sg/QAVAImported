@@ -6,10 +6,8 @@
   <meta name="robots" content="noindex, nofollow">
   <title>Implementation | InfoBeans QAVA</title>
   <meta name="description" content="Agentic capabilities across the whole Oracle Fusion implementation: requirements, configuration review, testing and effort estimation, built by InfoBeans." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@200;300;400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../assets/site.css?v=20261027b" />
+  <link rel="stylesheet" href="../assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="../assets/site.css?v=20261130d" />
 </head>
 <body>
 <nav class="nav">
@@ -17,6 +15,7 @@
     <a href="../" style="display:flex;align-items:center;gap:16px;text-decoration:none;">
       <img src="../assets/qava-logo-white.svg" alt="Qava by InfoBeans" width="138" height="44" style="display:block;" />
     </a>
+    <img src="../assets/oracle-partner-badge.png" alt="Oracle Partner" class="nav-partner-badge" width="212" height="52" />
   </div>
   <button type="button" class="nav-burger" data-nav-burger aria-expanded="false" aria-label="Open menu">
     <span></span><span></span><span></span>
@@ -28,8 +27,8 @@
     </div><div class="nav-group" data-nav-group>
       <button type="button" class="nav-link nav-group-btn"
               aria-expanded="false" aria-controls="navmenu-1">Resources<svg class="nav-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
-      <div class="nav-menu" id="navmenu-1"><a class="nav-menu-item" href="../case-studies/"><span class="nmi-t">Case Studies</span><span class="nmi-d">Six engagements with the baseline, the work and the result.</span></a><a class="nav-menu-item" href="../roi-analysis/"><span class="nmi-t">ROI Analysis</span><span class="nmi-d">Testing effort and lifecycle cost, computed from your real scope.</span></a><a class="nav-menu-item" href="../comparison/"><span class="nmi-t">Competitive Positioning</span><span class="nmi-d">Where this sits next to record and playback tools and test management platforms.</span></a></div>
-    </div><a href="../approach/" class="nav-link">Approach</a></div>
+      <div class="nav-menu" id="navmenu-1"><a class="nav-menu-item" href="../case-studies/"><span class="nmi-t">Case Studies</span><span class="nmi-d">Seven engagements with the baseline, the work and the result.</span></a><a class="nav-menu-item" href="../comparison/"><span class="nmi-t">Competitive Positioning</span><span class="nmi-d">Where this sits next to record and playback tools and test management platforms.</span></a></div>
+    </div><a href="../security/" class="nav-link">Security</a><a href="../approach/" class="nav-link">Approach</a></div>
   <div class="nav-actions" style="display:flex;align-items:center;gap:10px;">
     <a href="/app" class="btn btn-outline" style="padding:8px 18px;font-size:13.5px;">Sign in</a>
     <a href="../contact/" class="btn btn-red" style="padding:8px 18px;font-size:13.5px;">Talk to us</a>
@@ -86,7 +85,7 @@
           <div class="stg-kicker">Stage 01 of 05</div>
           <h3 class="stg-title">Requirements in, a structured FDD out</h3>
           <p class="stg-desc">Every section of the generated FDD traces back to the requirement that produced it, on your own document templates. Your SME reviews it line by line instead of drafting from a blank page.</p>
-          <div class="stg-stat"><b>85%</b><span>faster first FDD draft</span></div>
+          <div class="stg-stat"><b>85%</b><span>faster FDD turnaround</span></div>
           <button type="button" class="stg-next" data-stg-go="1">Next: Configuration Review <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
         </div>
         <figure class="stg-media">
@@ -110,7 +109,7 @@
           <div class="stg-kicker">Stage 03 of 05</div>
           <h3 class="stg-title">Coverage planned, scripts pulled from the library first</h3>
           <p class="stg-desc">Coverage is planned against your configured modules from the same taxonomy the FDD used. Matching scripts come from the automation library before anything is generated, and the suite runs unattended overnight.</p>
-          <div class="stg-stat"><b>70%</b><span>overall testing effort reduction</span></div>
+          <div class="stg-stat"><b>80%</b><span>overall testing effort reduction</span></div>
           <button type="button" class="stg-next" data-stg-go="3">Next: Estimate &amp; Plan <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
         </div>
         <figure class="stg-media">
@@ -134,7 +133,7 @@
           <div class="stg-kicker">Stage 05 of 05</div>
           <h3 class="stg-title">Hypercare, then every quarterly release after it</h3>
           <p class="stg-desc">Automated checks keep running against the live system through hypercare, not just at go live. Every quarterly release after that gets read and mapped to the modules you actually run before anyone opens a ticket.</p>
-          <div class="stg-stat"><b>70%</b><span>faster release impact review</span></div>
+          <div class="stg-stat"><b>70%</b><span>faster release validation</span></div>
           
         </div>
         <figure class="stg-media">
@@ -226,7 +225,6 @@
           <a href="../implementation-testing/">Fusion Testing</a>
           <a href="../release-validation/">Quarterly Release Validation</a>
           <a href="../fdd-generation/">FDD Generation</a>
-          <a href="../roi-analysis/">ROI Analysis</a>
         </div>
       </div>
       <div>
@@ -248,10 +246,10 @@
     </div>
     <div class="footer-bottom">
       <span>&copy; 2026 InfoBeans Technologies Ltd. All rights reserved.</span>
-      <span style="opacity:.6">SOC 2 and ISO certified. Certificates and scope available on request. &middot; <a href="../sitemap/" style="color:inherit;text-decoration:underline">Sitemap</a></span>
+      <span style="opacity:.6">InfoBeans is ISO 27001, ISO 42001 and SOC 2 Type II certified. <a href="../security/#certifications" style="color:inherit;text-decoration:underline">See certifications</a>. &middot; <a href="../sitemap/" style="color:inherit;text-decoration:underline">Sitemap</a></span>
     </div>
   </div>
 </footer>
 </body>
 </html>
-<script src="../assets/nav.js?v=20261027b"></script>
+<script src="../assets/nav.js?v=20261130d"></script>

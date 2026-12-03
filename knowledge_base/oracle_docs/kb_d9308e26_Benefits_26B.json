@@ -1,0 +1,36 @@
+{
+  "kb_id": "d9308e26-31d5-43a4-8704-c0036d0ba210",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-11-22T22:40:14.226844+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-11-22T22:40:14.226844+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Benefits",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "facmb",
+    "guide_title": "Using Benefits",
+    "chapter_title": "The Assign and Update Benefits Relationships Process",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/facmb/the-assign-and-update-benefits-relationships-process.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "benefits",
+    "chapter",
+    "facmb",
+    "hcm",
+    "how benefits\nrelationship assignments and updates are processed",
+    "oracle_docs",
+    "settings that affect processing"
+  ],
+  "content": "Oracle HCM \u2014 Benefits: Using Benefits. Chapter: The Assign and Update Benefits Relationships Process. Sections: Settings That Affect Processing, How Benefits\nRelationship Assignments and Updates Are Processed. Use this process to ensure that the benefits\nrelationship information for multiple workers is accurate. You run\nthe process from the Evaluation and Reporting work area, Processes\ntab, Maintenance Processes subtab. The process assigns and updates worker benefits relationships\non the basis of the configuration that exists in the Configure Default\nBenefits Relationships page. Settings That Affect Processing The following table describes the options that affect\nprocessing. Parameter Effect of Selecting Create default benefits relationship assignment configuration Select to create the default configuration for the\nworker's legal entity in the Configure Default Benefits Relationships\npage, if no setup exists. You might want to do this when you rehire\na worker or transfer a worker to a different legal entity. The process creates default configurations for both\nusages: normal and unrestricted life event processing. Assign benefits relationship for life event processing Select to assign the worker a benefits relationship\nfor life event processing based on worker information and the default\nbenefits relationship configuration. Assign benefits relationship for unrestricted processing Select to assign the worker a benefits relationship\nfor unrestricted benefits processing based on worker information and\nthe default benefits relationship configuration. Benefits Relationship to Delete Select whether you want to delete the life event\ntype of benefits relationship or the unrestricted type of benefits\nrelationship. Mode of Deletion Select whether you want to delete the relationship\nor end date it. End Date If you have selected End\nDate as the mode of deletion, you can set the date on\nwhich you want to end the benefits relationship. How Benefits\nRelationship Assignments and Updates Are Processed If you decide to assign a benefits relationship to\nworkers, the process, if required, updates worker assignments associated\nwith the benefits relationship. For example, if a worker's primary\nassignment changed, the process updates the benefits relationship\nwith the new assignment. You manage the worker's benefits relationship details\nusing the Manage Benefits Relationship task in the Benefits Service\nCenter page.",
+  "chapter_title": "The Assign and Update Benefits Relationships Process",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/facmb/the-assign-and-update-benefits-relationships-process.html",
+  "guide_title": "Using Benefits",
+  "product": "Benefits",
+  "pillar": "HCM"
+}
