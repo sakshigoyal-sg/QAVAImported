@@ -231,8 +231,24 @@ function _rxRenderBody() {
 function _rxTile(label, value, sub, onclick, tone) {
   return `<button type="button" class="rx-tile ${tone || ''}" ${onclick ? `onclick="${onclick}"` : 'disabled'}><span class="rx-tile-l">${_rxEsc(label)}</span><span class="rx-tile-v">${_rxEsc(value)}</span><span class="rx-tile-s">${_rxEsc(sub || '')}</span></button>`;
 }
+// One capitalisation rule for Oracle's enablement routes: sentence case, product names and acronyms kept.
+function _rxRouteLabel(k) {
+  if (k === 'None') return 'Switched on for you';
+  const t = String(k == null ? '' : k).replace(/\s*\|\s*/g, ' plus ');
+  let out = t.charAt(0) + t.slice(1).toLowerCase();
+  [['visual builder', 'Visual Builder'], ['application composer', 'Application Composer'], ['rest apis', 'REST APIs'], ['bi subject', 'BI subject']].forEach(([a, b]) => { out = out.replace(new RegExp(a, 'i'), b); });
+  return out;
+}
+
+// Every breakdown lists the largest first; "not stated / unclear / not yet classified" always sit last.
+const _RX_LAST = new Set(['Unclear', 'Not yet classified', 'Not stated', 'No action stated', 'unclear', 'unclassified', 'none_stated', 'Not stated']);
+function _rxSorted(items) {
+  const last = (it) => (_RX_LAST.has(it[0]) || _RX_LAST.has(it[2]) ? 1 : 0);
+  return items.slice().sort((a, b) => last(a) - last(b) || b[1] - a[1]);
+}
+
 function _rxBars(items, mx, onclickFn) {
-  return items.map(([label, n, key]) => `<button type="button" class="rx-bar" ${onclickFn ? `onclick="${onclickFn(key)}"` : 'disabled'}><span class="rx-bar-l">${_rxEsc(label)}</span><span class="rx-bar-t"><span class="rx-bar-f" style="width:${mx ? (n / mx) * 100 : 0}%"></span></span><span class="rx-bar-n">${n}</span></button>`).join('');
+  return _rxSorted(items).map(([label, n, key]) => `<button type="button" class="rx-bar" ${onclickFn ? `onclick="${onclickFn(key)}"` : 'disabled'}><span class="rx-bar-l">${_rxEsc(label)}</span><span class="rx-bar-t"><span class="rx-bar-f" style="width:${mx ? (n / mx) * 100 : 0}%"></span></span><span class="rx-bar-n">${n}</span></button>`).join('');
 }
 
 function _rxOverview() {
@@ -280,7 +296,7 @@ function _rxOverview() {
   const advisoryNote = nc ? `<p class="rx-note"><b>${nc}</b> of these changes come from Oracle’s advisory pages that our local release notes did not include. They are shown with Oracle’s own wording and are not yet classified by type, action or testing priority.</p>` : '';
   const typeItems = Object.keys(RX_TYPE).filter((k) => type[k]).map((k) => [RX_TYPE[k], type[k], k]);
   const actionItems = Object.keys(RX_ACTION).filter((k) => action[k]).map((k) => [RX_ACTION[k], action[k], k]);
-  const routeItems = Object.keys(route).sort((a, b) => route[b] - route[a]).map((k) => [k === 'None' ? 'Switched on for you' : k, route[k], k]);
+  const routeItems = Object.keys(route).sort((a, b) => route[b] - route[a]).map((k) => [_rxRouteLabel(k), route[k], k]);
   h += '<div class="rx-two">';
   h += `<div><h3 class="rx-h3">By change type</h3>${advisoryNote}<div class="rx-bars">${_rxBars(typeItems, Math.max(...typeItems.map((i) => i[1])), (k) => `rxGo('changes','type',${jsArg(k)})`)}</div></div>`;
   h += `<div><h3 class="rx-h3">What your team has to do</h3><div class="rx-bars">${_rxBars(actionItems, Math.max(...actionItems.map((i) => i[1])), (k) => `rxGo('changes','action',${jsArg(k)})`)}</div></div>`;
@@ -338,7 +354,7 @@ function _rxRenderFacetBar() {
     _rxSel('All lenses', 'lens', lensOpts) +
     _rxSel('All product areas', 'area', _rxFacetOpts('area', (r) => r.a, null, f.area, _rxAlpha('area', (r) => r.a))) +
     _rxSel('All modules', 'module', _rxFacetOpts('module', (r) => r.m, null, f.module, _rxAlpha('module', (r) => r.m))) +
-    _rxSel('All enablement routes', 'route', _rxFacetOpts('route', (r) => r.oe, (k) => (k === 'None' ? 'Switched on for you' : k), f.route)) +
+    _rxSel('All enablement routes', 'route', _rxFacetOpts('route', (r) => r.oe, _rxRouteLabel, f.route)) +
     _rxSel('All impact scales', 'scale', _rxFacetOpts('scale', (r) => r.oi, null, f.scale)) +
     `<button type="button" class="rx-clear" onclick="rxClear()">Clear filters</button>` +
     `<button type="button" class="rx-clear" onclick="rxExportCsv()">Export CSV</button>`; });
@@ -366,7 +382,7 @@ function rxExportCsv() {
   if (!window.F2UI || !list.length) return;
   const head = ['Change ID', 'Change', 'Pillars', 'Product area', 'Module', 'Type', 'Oracle enablement', 'Oracle impact scale', 'What your team does', 'Testing priority', 'Summary', 'Oracle documentation'];
   F2UI.downloadCsv(`release-explorer-${RX_RELEASE}-${list.length}-changes.csv`, [head].concat(list.map((r) => [
-    r.id, r.n, r.p.join(' / '), r.a, r.m, RX_TYPE[r.t] || r.t, r.oe === 'None' ? 'Switched on for you' : r.oe, r.oi,
+    r.id, r.n, r.p.join(' / '), r.a, r.m, RX_TYPE[r.t] || r.t, _rxRouteLabel(r.oe), r.oi,
     RX_ACTION[r.ca] || r.ca, r.nc ? 'Not yet classified' : (RX_PRIO[r.tp] || r.tp), r.s, r.u && r.u.indexOf('https://') === 0 ? r.u : ''])));
   F2UI.toast(`Exported ${list.length} ${_rxPlural(list.length, 'change', 'changes')}.`, 'ok');
 }
@@ -561,7 +577,7 @@ function _rxDetailPane(r, d, shots) {
   let h = '<div class="rx-facts">';
   h += _rxFact('Pillar', r.p.join(', ')) + _rxFact('Product area', r.a) + _rxFact('Module', r.m);
   h += _rxFact('Introduced in', `Oracle ${RX_RELEASE}`) + _rxFact('Change type', RX_TYPE[r.t] || r.t);
-  h += _rxFact('Oracle enablement', r.oe === 'None' ? 'Switched on for you' : r.oe) + _rxFact('Oracle scale of impact', r.oi);
+  h += _rxFact('Oracle enablement', _rxRouteLabel(r.oe)) + _rxFact('Oracle scale of impact', r.oi);
   h += _rxFact('What your team does', RX_ACTION[r.ca] || r.ca) + _rxFact('Customer impact (our reading)', r.ci && r.ci !== 'UNKNOWN' ? r.ci.toLowerCase() : '');
   h += _rxFact('Business process', r.bp) + _rxFact('Countries named', (r.geo || []).join(', '));
   h += _rxFact('Opt-in ends with', r.ox ? `Oracle ${r.ox}` : '') + _rxFact('Tax terms', (r.tx || []).join(', ')) + _rxFact('Redwood UI automation risk', r.rw && r.rr !== 'none' ? r.rr : '');

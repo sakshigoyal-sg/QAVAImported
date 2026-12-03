@@ -75,7 +75,7 @@ function _fddGo(stage) {
   const h = document.getElementById('fdd2-focus'); if (h) h.focus();
 }
 function fddChooseDraft() { _fddGo('choose'); }
-function fddUploadNew() { _fddResetSources(); fddDemo.draftMode = false; _fddGo('start'); }
+function fddUploadNew() { _fddResetSources(); fddDemo.sel = new Set(); /* a new document starts with nothing chosen; Select all stays one click */ fddDemo.draftMode = false; _fddGo('start'); }
 function fddContinueDraft() {
   if (!fddDemo.src) _fddResetSources();
   fddDemo.draftMode = true; fddDemo.generated = null; fddDemo.stage = 'done'; _fddRender(); fddDemoOpenViewer();

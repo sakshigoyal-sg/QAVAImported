@@ -7913,14 +7913,24 @@ function _donutSvg(segments, centreValue, centreLabel) {
   const R = 54, C = 2 * Math.PI * R;
   let offset = 0;
   const ring = total > 0
-    ? segments.filter(sg => sg.value > 0).map(sg => {
-        const len = (sg.value / total) * C;
+    ? (() => {
+        // A tiny but real segment (for example 10 blocked of 1,248) must stay visible: give each non-zero arc at least MIN px of
+        // the ring and take the difference proportionally from the larger arcs.
+        const vis = segments.filter(sg => sg.value > 0), MIN = 7;
+        let lens = vis.map(sg => (sg.value / total) * C);
+        const small = lens.filter(l => l < MIN).length;
+        if (small && small < vis.length) {
+          const spare = lens.filter(l => l >= MIN).reduce((a, l) => a + l, 0), need = lens.filter(l => l < MIN).reduce((a, l) => a + (MIN - l), 0);
+          lens = lens.map(l => (l < MIN ? MIN : l - need * (l / spare)));
+        }
+        return vis.map((sg, i) => { const len = lens[i];
         const dash = `<circle cx="70" cy="70" r="${R}" fill="none" stroke="${sg.color}" stroke-width="18"
           stroke-dasharray="${len.toFixed(2)} ${(C - len).toFixed(2)}"
           stroke-dashoffset="${(-offset).toFixed(2)}" transform="rotate(-90 70 70)"></circle>`;
         offset += len;
         return dash;
-      }).join('')
+      }).join('');
+      })()
     : `<circle cx="70" cy="70" r="${R}" fill="none" stroke="${_AUTO_CHART_COLORS.empty}" stroke-width="18"></circle>`;
   return `<svg class="ac-donut" viewBox="0 0 140 140" role="img" aria-label="${_esc(centreLabel)}">
     ${ring}
