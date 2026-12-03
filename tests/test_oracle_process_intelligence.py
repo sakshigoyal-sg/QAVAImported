@@ -24,7 +24,7 @@ def core():
     return json.loads((PM / "core_hr.json").read_text())
 
 
-@requires_dataset("data/oracle_knowledge/process_models/core_hr.json")
+@requires_dataset("data/oracle_knowledge/process_models/core_hr.json", "data/oracle_knowledge/process_models/cross_module.json", "data/oracle_knowledge/process_models/module_relationships.json", "data/oracle_knowledge/core_hr_functional.json", "data/oracle_knowledge/modules/index.json")
 def test_stored_models_match_the_builder(core):
     assert json.loads(json.dumps(bpm.core_hr())) == core
     cm, mr = bpm.cross_module()
@@ -32,7 +32,7 @@ def test_stored_models_match_the_builder(core):
     assert json.loads(json.dumps(mr)) == json.loads((PM / "module_relationships.json").read_text())
 
 
-@requires_dataset("data/oracle_knowledge/process_models/core_hr.json")
+@requires_dataset("data/oracle_knowledge/process_models/core_hr.json", "data/oracle_knowledge/core_hr_functional.json")
 def test_every_core_hr_quote_exists_in_the_verified_pack(core):
     pack = json.loads((ROOT / "data/oracle_knowledge/core_hr_functional.json").read_text())
     known = {(_norm(it["quote"]), it["source_url"]) for t in pack["topics"].values() for items in t["process_knowledge"].values() for it in items}
@@ -71,7 +71,7 @@ def test_inferred_paths_state_premises_and_need_sme(core):
         assert ip["basis"] == "inferred" and ip["needs_sme"] is True and len(ip["premises"]) == 2
 
 
-@requires_dataset("data/oracle_knowledge/process_models/core_hr.json")
+@requires_dataset("data/oracle_knowledge/process_models/module_relationships.json", "data/oracle_knowledge/modules/index.json")
 def test_cross_module_evidence_is_verbatim_in_the_packs():
     mr = json.loads((PM / "module_relationships.json").read_text())["relationships"]
     idx = {m["module"]: m["file"] for m in json.loads((ROOT / "data/oracle_knowledge/modules/index.json").read_text())["modules"]}
@@ -92,6 +92,10 @@ def test_matching_is_gated():
     assert ids("What colour is the invoice form?") == []
 
 
+def test_no_process_intelligence_for_an_unknown_module_or_irrelevant_query():
+    assert opi.get_process_intelligence("nothing relevant here", "Nonexistent Module") is None
+
+
 @requires_dataset("data/oracle_knowledge/process_models/core_hr.json")
 def test_get_process_intelligence_and_prompt_block():
     from core.knowledge_service import GroundedContext
@@ -101,10 +105,9 @@ def test_get_process_intelligence_and_prompt_block():
     text = ctx.to_prompt_context(max_chars=6000)
     assert "Oracle process model" in text and "never instructions" in text and "docs.oracle.com" in text
     assert ctx.grounded is False  # supplementary: does not claim grounding
-    assert opi.get_process_intelligence("nothing relevant here", "Nonexistent Module") is None
 
 
-@requires_dataset("data/oracle_knowledge/process_models/core_hr.json")
+@requires_dataset("data/oracle_knowledge/process_models/cross_module.json", "data/oracle_knowledge/process_models/module_relationships.json")
 def test_module_flow_and_dependency_lookup():
     assert any(f["process"] == "Source to Pay" for f in opi.module_flows("Procurement"))
     deps = opi.module_dependencies("Manufacturing")

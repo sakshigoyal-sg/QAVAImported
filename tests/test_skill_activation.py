@@ -19,7 +19,7 @@ def test_no_two_skill_descriptions_are_near_duplicates():
     assert csa.run()["overlapping_pairs"] == []
 
 
-@requires_dataset("data/oracle_knowledge/modules/index.json")
+@requires_dataset("data/oracle_knowledge/modules/index.json", "data/oracle_knowledge/process_models/cross_module.json", "data/oracle_knowledge/process_models/core_hr.json", "data/oracle_knowledge/domain_coverage.json")
 def test_generated_skill_references_are_current():
     p = subprocess.run([sys.executable, str(ROOT / "scripts/build_skill_references.py"), "--check"], capture_output=True, text=True)
     assert p.returncode == 0, p.stdout

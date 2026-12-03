@@ -47,6 +47,30 @@ def test_unknown_release_is_neutral():
     assert out[0]["metadata"].get("release", "") == ""  # 26D demoted below the unknown-release chunk, which is not penalised
 
 
+def _rerank_manufacturing_with_edges(monkeypatch, edges):
+    monkeypatch.setattr(A, "_edges", lambda: edges)
+    hr = chunk(0.30, "Recruiting")                 # HCM chunk for an SCM question: unrelated
+    proc = chunk(0.31, "Procurement")              # Procurement chunk for a Manufacturing question
+    own = chunk(0.40, "Manufacturing")
+    out = A.rerank([hr, proc, own], "How do I configure back-to-back with Procurement?", module="MFG")
+    return out, {c["metadata"]["module"]: c["_applicability"]["adjustments"] for c in out}
+
+
+def test_published_dependency_is_kept_and_unrelated_family_demoted_synthetic_edges(monkeypatch):
+    out, tags = _rerank_manufacturing_with_edges(monkeypatch, (("SCM", "Procurement", "requires_setup_in", "Manufacturing", "Procurement"),))
+    assert any(t.startswith("off_family") for t in tags["Recruiting"])
+    assert any(t.startswith("legitimate_dependency") for t in tags["Procurement"])
+    assert not any(t.startswith("off_family") for t in tags["Procurement"])
+    assert out[0]["metadata"]["module"] == "Procurement"
+
+
+def test_without_published_edges_every_cross_family_chunk_is_demoted_not_invented_as_a_dependency(monkeypatch):
+    # edges file absent: no dependency is asserted, so the cross-family Procurement chunk is demoted like any other (honest, not dropped)
+    out, tags = _rerank_manufacturing_with_edges(monkeypatch, ())
+    assert len(out) == 3
+    assert any(t.startswith("off_family") for t in tags["Procurement"]) and not any(t.startswith("legitimate_dependency") for t in tags["Procurement"])
+
+
 @requires_dataset("data/oracle_knowledge/process_models/module_relationships.json")
 def test_off_family_demoted_but_published_dependency_kept():
     manufacturing_q = "How do I configure back-to-back with Procurement?"

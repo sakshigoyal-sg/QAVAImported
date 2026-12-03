@@ -1,4 +1,5 @@
 """Setup-task lookup (Fusion Setup Configuration Registry, UPL-1.0) and its consumption through get_context."""
+import pytest
 from _controlled_data import requires_dataset
 from core import oracle_setup_intelligence as S
 from core.knowledge_service import GroundedContext
@@ -43,18 +44,41 @@ def test_prompt_context_labels_status_and_does_not_make_context_grounded():
     assert ctx.grounded is False
 
 
-@requires_dataset("data/oracle_knowledge/modules/index.json")
-def test_module_setup_map_joins_only_real_registry_areas_and_reports_gaps():
-    import json
-    from pathlib import Path
-    import scripts.build_module_setup_map as M
-    root = Path(M.ROOT)
-    assert json.loads((root / "data/oracle_knowledge/upl_intelligence/module_setup_map.json").read_text()) == json.loads(json.dumps(M.build(), sort_keys=True))
+def _assert_shipped_setup_map_answers():
+    """Runtime assertions over the SHIPPED module_setup_map.json (committed data): never gated, so a missing or malformed map fails them."""
     pay = S.setup_areas_for_module("Payables")
     assert pay["task_count"] == 20 and pay["gap"] is None and pay["registry"][0]["functional_areas"] == ["Payables", "Payments"]
     tax = S.setup_areas_for_module("Tax")
     assert tax["task_count"] == 0 and "not the same as no setup in Oracle" in tax["gap"]
     assert S.setup_areas_for_module("No Such Module") is None
+
+
+def test_module_setup_map_answers_from_the_shipped_map_and_reports_gaps():
+    _assert_shipped_setup_map_answers()
+
+
+def test_missing_or_malformed_shipped_setup_map_fails_the_runtime_assertions(tmp_path, monkeypatch):
+    # the shipped-map assertions must fail loudly, not skip, when the map is absent or damaged
+    for content in (None, "{not json", "[]"):
+        f = tmp_path / "module_setup_map.json"
+        if content is None:
+            f.unlink(missing_ok=True)
+        else:
+            f.write_text(content)
+        monkeypatch.setattr(S, "_MAP_FILE", f)
+        monkeypatch.setattr(S, "_state", {})
+        with pytest.raises((AssertionError, TypeError, AttributeError)):
+            _assert_shipped_setup_map_answers()
+
+
+@requires_dataset("data/oracle_knowledge/modules/index.json")
+def test_shipped_setup_map_equals_the_builder_output():
+    # builder inputs: the shipped registry hierarchy and the controlled module index
+    import json
+    from pathlib import Path
+    import scripts.build_module_setup_map as M
+    root = Path(M.ROOT)
+    assert json.loads((root / "data/oracle_knowledge/upl_intelligence/module_setup_map.json").read_text()) == json.loads(json.dumps(M.build(), sort_keys=True))
 
 
 def test_business_objects_and_security_codes_are_oracle_named_and_reach_the_prompt():
@@ -75,3 +99,10 @@ def test_tasks_without_declared_objects_carry_none_not_invented_ones():
     tasks = [t for o in h["pillars"].values() for f in o.values() for a in f.values() for t in a["tasks"]]
     assert any(t["business_objects"] for t in tasks) and any(not t["business_objects"] for t in tasks)
     assert all(t["business_objects"] is None or isinstance(t["business_objects"], list) for t in tasks)
+
+
+def test_task_search_works_after_the_module_map_was_read_first_in_a_fresh_process(monkeypatch):
+    # regression: setup_areas_for_module() used to populate the shared cache and make the task index look already loaded (KeyError 'idf')
+    monkeypatch.setattr(S, "_state", {})
+    S.setup_areas_for_module("Payables")
+    assert S.find_setup_tasks("Set up absence plans and absence types", pillar="HCM")

@@ -43,7 +43,7 @@ def _tokens(text: str) -> list:
 
 
 def _load() -> dict:
-    if _state:
+    if "idf" in _state:  # not `if _state`: setup_areas_for_module() caches its own key first and must not make the task index look loaded
         return _state
     _state.update({"tasks": [], "idf": {}, "avg": 1.0, "meta": {}})
     try:

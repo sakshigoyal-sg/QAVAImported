@@ -79,7 +79,7 @@ def test_release_impact_names_the_register_modules_it_matched(packs):
         assert p["release_impact"]["matched_register_modules"] and "approximate" in p["release_impact"]["match_basis"]
 
 
-@requires_dataset("data/oracle_knowledge/modules/index.json")
+@requires_dataset("data/oracle_knowledge/domain_coverage.json")
 def test_domain_coverage_reports_missing_sources_instead_of_filling_them():
     d = json.loads((ROOT / "data/oracle_knowledge/domain_coverage.json").read_text())
     assert d["_meta"]["sme_review"] == "pending"
@@ -90,7 +90,7 @@ def test_domain_coverage_reports_missing_sources_instead_of_filling_them():
     assert d["technical"]["HDL"]["sample"], "HDL is documented in the local corpus and should carry quotes"
 
 
-@requires_dataset("data/oracle_knowledge/modules/index.json")
+@requires_dataset("data/oracle_knowledge/domain_coverage.json")
 def test_domain_coverage_samples_are_verbatim(corpus):
     d = json.loads((ROOT / "data/oracle_knowledge/domain_coverage.json").read_text())
     for section in ("technical", "domains"):
@@ -99,13 +99,16 @@ def test_domain_coverage_samples_are_verbatim(corpus):
                 assert _n(it["text"]) in corpus[it["source_url"]], f"{section}/{name}"
 
 
+def test_unknown_or_empty_module_has_no_intelligence_and_nothing_is_invented():
+    assert omi.get_module_intelligence("Transportation Management") is None  # no pack: absence is reported, not invented
+    assert omi.get_module_intelligence("") is None
+
+
 @requires_dataset("data/oracle_knowledge/modules/index.json")
-def test_runtime_lookup_returns_labelled_quotes_and_none_for_unknown():
+def test_runtime_lookup_returns_labelled_quotes():
     mi = omi.get_module_intelligence("Payables", facets=("security", "prerequisites"), per_facet=2)
     assert mi and mi["verification_level"] == "machine_verified_quote" and mi["sme_review"] == "pending"
     assert mi["facets"]["security"] and all(i["source_url"] for i in mi["facets"]["security"])
-    assert omi.get_module_intelligence("Transportation Management") is None  # no pack: absence is reported, not invented
-    assert omi.get_module_intelligence("") is None
 
 
 @requires_dataset("data/oracle_knowledge/modules/index.json")
