@@ -60,6 +60,23 @@ def test_mixed_inputs_skip_only_when_a_whole_dataset_is_missing(checkout):
     assert reason and "data/ds_file.json" in reason and "data/ds_dir/" not in reason
 
 
+def test_mixed_inputs_with_a_damaged_present_dataset_are_not_skipped(checkout):
+    root, reg = checkout
+    (root / "data/ds_dir").mkdir(parents=True)  # present dataset, required file missing; the other dataset is absent
+    assert skip_reason(["data/ds_dir/index.json", "data/ds_file.json"], root=root, registry=reg) is None
+    (root / "data/ds_dir/index.json").write_text("{broken")  # present, malformed
+    assert skip_reason(["data/ds_dir/index.json", "data/ds_file.json"], root=root, registry=reg) is None
+    (root / "data/ds_dir/index.json").write_text("{}")  # intact: the absent dataset alone justifies the skip
+    assert skip_reason(["data/ds_dir/index.json", "data/ds_file.json"], root=root, registry=reg)
+
+
+@pytest.mark.parametrize("bad", ["data/ds_dir/../shipped_map.json", "/etc/passwd", "data/ds_dir/./index.json", "data//ds_dir/index.json", "data\\ds_dir\\x.json", "", "data/ds_dir/.."])
+def test_noncanonical_paths_are_rejected(checkout, bad):
+    root, reg = checkout
+    with pytest.raises(ValueError):
+        skip_reason([bad], root=root, registry=reg)
+
+
 @pytest.mark.parametrize("content", [None, "{broken", "{}", '{"datasets": []}', '{"datasets": [{"path": ""}]}'])
 def test_missing_or_malformed_registry_cannot_be_evaluated(tmp_path, content):
     reg = tmp_path / "reg.json"
