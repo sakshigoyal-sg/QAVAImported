@@ -6,16 +6,65 @@
     "sme_review": "pending"
   },
   "datasets": [
-    {"path": "data/oracle_knowledge/modules/", "kind": "prefix", "reason": "module packs quote chapter text (ADR-096)"},
-    {"path": "data/oracle_knowledge/process_models/", "kind": "prefix", "reason": "process models quote chapter text (ADR-096)"},
-    {"path": "data/oracle_knowledge/domain_coverage.json", "kind": "file", "reason": "samples quote chapter text (ADR-096)"},
-    {"path": "data/oracle_knowledge/core_hr_functional.json", "kind": "file", "reason": "Core HR statements quote chapter text (ADR-096)"},
-    {"path": "data/oracle_knowledge/knowledge_conflicts.json", "kind": "file", "reason": "derived from the restricted corpus (ADR-096)"},
-    {"path": "data/oracle_knowledge/kb_dedup_applied_manifest.json", "kind": "file", "reason": "records the local quarantine move of restricted files (ADR-096)"},
-    {"path": "data/oracle_knowledge/ombp_intelligence/", "kind": "prefix", "reason": "OMBP-derived, reuse on hold (ADR-100)"},
-    {"path": "evaluation/oracle_benchmark/pilot.json", "kind": "file", "reason": "benchmark items quote chapter text (ADR-096)"},
-    {"path": "evaluation/oracle_benchmark/drafts/", "kind": "prefix", "reason": "benchmark drafts (ADR-096)"},
-    {"path": "evaluation/oracle_benchmark/results/", "kind": "prefix", "reason": "benchmark results over the pilot set"},
-    {"path": "knowledge_base/_quarantine/", "kind": "prefix", "reason": "quarantined restricted entries (ADR-096)"}
+    {
+      "path": "data/oracle_knowledge/modules/",
+      "kind": "prefix",
+      "reason": "module packs quote chapter text (ADR-096)"
+    },
+    {
+      "path": "data/oracle_knowledge/process_models/",
+      "kind": "prefix",
+      "reason": "process models quote chapter text (ADR-096)"
+    },
+    {
+      "path": "data/oracle_knowledge/domain_coverage.json",
+      "kind": "file",
+      "reason": "samples quote chapter text (ADR-096)"
+    },
+    {
+      "path": "data/oracle_knowledge/core_hr_functional.json",
+      "kind": "file",
+      "reason": "Core HR statements quote chapter text (ADR-096)"
+    },
+    {
+      "path": "data/oracle_knowledge/knowledge_conflicts.json",
+      "kind": "file",
+      "reason": "derived from the restricted corpus (ADR-096)"
+    },
+    {
+      "path": "data/oracle_knowledge/kb_dedup_applied_manifest.json",
+      "kind": "file",
+      "reason": "records the local quarantine move of restricted files (ADR-096)"
+    },
+    {
+      "path": "data/oracle_knowledge/ombp_intelligence/",
+      "kind": "prefix",
+      "reason": "OMBP-derived, reuse on hold (ADR-100)"
+    },
+    {
+      "path": "evaluation/oracle_benchmark/pilot.json",
+      "kind": "file",
+      "reason": "benchmark items quote chapter text (ADR-096)"
+    },
+    {
+      "path": "evaluation/oracle_benchmark/drafts/",
+      "kind": "prefix",
+      "reason": "benchmark drafts (ADR-096)"
+    },
+    {
+      "path": "evaluation/oracle_benchmark/results/",
+      "kind": "prefix",
+      "reason": "benchmark results over the pilot set"
+    },
+    {
+      "path": "knowledge_base/_quarantine/",
+      "kind": "prefix",
+      "reason": "quarantined restricted entries (ADR-096)"
+    },
+    {
+      "path": "tests/controlled/",
+      "kind": "prefix",
+      "reason": "local tests holding workbook-derived assertions (ADR-100 hold)"
+    }
   ]
 }

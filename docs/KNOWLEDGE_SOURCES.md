@@ -162,3 +162,11 @@ produced and used locally but are not in the shared repository. They are listed 
 quarantine). Where one is absent the runtime returns its explicit unavailable/ungrounded result (no substitute is invented), tests that need
 it skip with the reason stated (`tests/_controlled_data.py`), and `dev/check_skills.py` reports cited-but-absent controlled paths as a note.
 A dataset leaves the list only through a recorded authorization decision (`source_authorization.json`) and an ADR note.
+
+How the gate stays honest: a test may skip only for a path registered in `controlled_datasets.json`, only when the whole registered
+dataset is absent, and never on a partial or damaged install (it then runs and fails); `tests/_controlled_data.py` enforces this and
+`tests/test_controlled_data_gating.py` tests it. Assertions about shipped data (for example `upl_intelligence/module_setup_map.json`) are never
+gated. The OMBP processing code (`scripts/build_ombp_intelligence.py`, `core/oracle_ombp.py`) is generic and tested on synthetic fixtures;
+its workbook-derived tables live in the controlled local `ombp_intelligence/builder_config.json`, and the assertions about the actual
+workbook content in the git-ignored `tests/controlled/test_ombp_workbook_facts.py`.
+

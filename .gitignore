@@ -112,3 +112,17 @@ data/fscr_tokens/
 
 # G3-5: scripts/run_vuln_scan.py's local SLA-tracking state — machine/run-specific, not shared
 data/vuln_scan_state.json
+
+# Controlled local datasets (ADR-096 / ADR-100): produced and used locally, never committed. See data/oracle_knowledge/controlled_datasets.json.
+/data/oracle_knowledge/modules/
+/data/oracle_knowledge/process_models/
+/data/oracle_knowledge/domain_coverage.json
+/data/oracle_knowledge/core_hr_functional.json
+/data/oracle_knowledge/knowledge_conflicts.json
+/data/oracle_knowledge/kb_dedup_applied_manifest.json
+/data/oracle_knowledge/ombp_intelligence/
+/evaluation/oracle_benchmark/pilot.json
+/evaluation/oracle_benchmark/drafts/
+/evaluation/oracle_benchmark/results/
+/knowledge_base/_quarantine/
+/tests/controlled/
