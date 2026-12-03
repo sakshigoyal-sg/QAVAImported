@@ -137,7 +137,7 @@ outputs/ uploads/      generated files (gitignored)
 ## Rules that always apply (digest; full text in the reference docs below)
 
 - **Tenancy**: resolve a project claim with `core.scope_context.resolve_scope()`; never read an IDENTITY table (`users`, `organizations`,
-  `copilot_projects`, `api_keys`) through a non-IDENTITY connection; KB/KG reads go through the scoped helpers (`core/kb_scoped_queries.py`, `_kg_for_user`).
+  `copilot_projects`, `api_keys`) through a non-IDENTITY connection; Process Map statistics accept an optional verified project ID; KB/KG reads go through the scoped helpers (`core/kb_scoped_queries.py`, `_kg_for_user`).
 - **Auth/RBAC**: every new route authenticates; LLM POST routes go in `_LLM_ROUTE_PATTERNS` and need `_REQUIRE_CREATE_JOB`; a new public route must be added to the allow-list in `tests/test_api_authz_matrix.py`.
 - **Frontend**: inline handler arguments use `jsArg(x)`, links use `safeHref()`, no native `alert/confirm/prompt` (use `ui-kit.js`); never put the session token in a URL.
 - **Outbound calls** go through `core/url_safety.py`; every LLM call goes through `call_ai()` (allow-list, minimisation, cost cap); untrusted text is wrapped with `fence()`.

@@ -195,6 +195,7 @@ function _crvRenderSetup() {
         </div>
         <div class="crv-field">
           <div class="crv-label" id="crv-compare-label">Compare against</div>
+          ${compareCards ? `<button type="button" id="crv-toggle-all" class="btn-ghost" onclick="crvToggleAll()">Select all</button>` : ''}
           <div class="crv-bu-grid" role="group" aria-labelledby="crv-compare-label">${compareCards}</div>
           <div class="crv-field-error hidden" id="crv-setup-error" role="alert"></div>
         </div>
@@ -230,6 +231,15 @@ function crvOnReference(code) {
   _crvEl('crv-reference')?.focus();
 }
 
+function crvToggleAll() {
+  const boxes = Array.from(document.querySelectorAll('#crv-view-setup .crv-bu-card input'));
+  const select = boxes.some(box => !box.checked);
+  boxes.forEach(box => { box.checked = select; });
+  crv.selected = new Set(select ? boxes.map(box => box.value) : []);
+  _crvRenderSetup();
+  _crvEl('crv-toggle-all')?.focus();
+}
+
 function crvToggleBu(code, on) {
   if (on) crv.selected.add(code); else crv.selected.delete(code);
   document.querySelectorAll('#crv-view-setup .crv-bu-card').forEach((card) => {
@@ -244,6 +254,8 @@ function crvToggleBu(code, on) {
 
 function _crvUpdateSelectionNote() {
   const n = crv.selected.size;
+  const toggle = _crvEl('crv-toggle-all');
+  if (toggle) toggle.textContent = n === crv.overview.business_units.length - 1 ? 'Clear all' : 'Select all';
   const el = _crvEl('crv-selection-note');
   if (el) el.textContent = n ? `${n} business ${_crvPlural(n, 'unit', 'units')} selected` : '';
 }

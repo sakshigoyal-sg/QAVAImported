@@ -172,6 +172,8 @@ Query and aggregation are separate modules on purpose: `evidence_queries.py`
 has no opinion about what a gap *means*; `evidence_engine.py` is the only
 place that decides.
 
+The Process Map requests graph statistics and the coverage heatmap for its selected project. The statistics endpoint validates an explicit project through `resolve_scope` and counts that project’s graph plus shared reference entities. With no project selection it uses the caller’s existing visible scope.
+
 ## Process Map integration (`project_process_map.py`)
 
 The graph-native counterpart to `core/process_map.py` (which builds a map

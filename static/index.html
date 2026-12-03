@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="/style.css?v=20261202framework4" />
+<link rel="stylesheet" href="/style.css?v=20261203qa1" />
 <link rel="stylesheet" href="/pages/estimation.css?v=1" />
 <link rel="stylesheet" href="/pages/config-review.css?v=1" />
 <link rel="stylesheet" href="/pages/feature-adoption.css?v=1" />
@@ -788,7 +788,7 @@
         <p class="page-subtitle">See what changed in an Oracle release and exactly how it affects your implementation.</p>
       </div>
       <div style="display:flex;gap:10px;align-items:center">
-        <button class="btn-outline" onclick="whatsNewOpenLatest()">&#10024; What's New</button>
+        <button class="btn-outline" onclick="whatsNewOpenLatest()">Latest release notes</button>
         <div class="header-badge impact-badge" id="ia-risk-badge" style="display:none"></div>
       </div>
     </div>
@@ -867,8 +867,8 @@
           <div class="field-group">
             <label class="field-label">Oracle Release</label>
             <select id="ia-oracle-release" class="field-input">
-              <option value="26D" selected>26D &mdash; November 2026 (current)</option>
-              <option value="26C">26C &mdash; August 2026 (previous)</option>
+              <option value="26D" selected>26D (current) · Nov 2026</option>
+              <option value="26C">26C (previous) · Aug 2026</option>
               <option value="26B">26B &mdash; May 2026</option>
               <option value="26A">26A &mdash; February 2026</option>
               <option value="25D">25D &mdash; November 2025</option>
@@ -1226,18 +1226,18 @@
           <div class="field-group">
             <label class="field-label">Frame Interval (seconds)</label>
             <select id="vc-interval" class="field-input">
-              <option value="1">Every 1 second &mdash; detailed</option>
-              <option value="2" selected>Every 2 seconds &mdash; balanced</option>
-              <option value="3">Every 3 seconds &mdash; fast</option>
-              <option value="5">Every 5 seconds &mdash; large videos</option>
+              <option value="1">1 sec · detailed</option>
+              <option value="2" selected>2 sec · balanced</option>
+              <option value="3">3 sec · fast</option>
+              <option value="5">5 sec · large videos</option>
             </select>
           </div>
           <div class="field-group mt-3">
             <label class="field-label">Max Frames to Analyze</label>
             <select id="vc-maxframes" class="field-input">
-              <option value="30">30 frames &mdash; quick run</option>
-              <option value="60" selected>60 frames &mdash; standard</option>
-              <option value="100">100 frames &mdash; long recording</option>
+              <option value="30">30 · quick run</option>
+              <option value="60" selected>60 · standard</option>
+              <option value="100">100 · long recording</option>
             </select>
           </div>
           <div class="field-hint mt-2">Longer videos and more frames = more API calls and time. Start with defaults.</div>
@@ -1246,7 +1246,7 @@
         <div class="card">
           <div class="field-group" style="margin:0">
             <label class="field-label">Project <span class="optional-tag">optional</span></label>
-            <select id="vc-project-select" class="field-input">
+            <select id="vc-project-select" class="field-input" onchange="this.title=this.selectedOptions[0].textContent">
               <option value="">No Project</option>
             </select>
             <div class="field-hint mt-2">Links this video's extracted process/test case into that project's Knowledge Graph.</div>
@@ -2322,7 +2322,7 @@
 
       <div class="copilot-role-wrap">
         <label class="copilot-label" for="cp-role-select">Your Role</label>
-        <select id="cp-role-select" class="copilot-role-select">
+        <select id="cp-role-select" class="field-input copilot-role-select">
           <option value="functional_consultant">Functional Consultant</option>
           <option value="finance_user">Finance User</option>
           <option value="technical_consultant">Technical Consultant</option>
@@ -2688,7 +2688,7 @@
       </div>
       <button class="assurance-inspector-close" onclick="automationInspectorClose()" aria-label="Close">&times;</button>
     </div>
-    <div class="input-toggle" style="margin:14px 20px 0;flex-wrap:wrap">
+    <div class="input-toggle" style="margin:14px 20px 0;flex-wrap:wrap;flex-shrink:0;gap:4px;padding:4px">
       <button class="toggle-btn active" id="automation-inspector-tab-overview" onclick="automationInspectorTab('overview')">Overview</button>
       <button class="toggle-btn" id="automation-inspector-tab-tests" onclick="automationInspectorTab('tests')">Tests</button>
       <button class="toggle-btn" id="automation-inspector-tab-evidence" onclick="automationInspectorTab('evidence')">Evidence</button>
@@ -3280,7 +3280,7 @@
       <h1 class="page-title" id="kg-page-title">Knowledge Graph</h1>
       <p class="page-subtitle">Browse entities, relationships, and test case coverage across your Oracle AI knowledge base</p>
     </div>
-    <button class="btn-outline" style="align-self:flex-start" onclick="platformKgRefresh()">&#8635; Refresh</button>
+    <button class="btn-outline" id="kg-refresh" style="align-self:flex-start" onclick="platformKgRefresh()">&#8635; Refresh</button>
   </div>
 
   <!-- Stats row (dynamically populated) -->
@@ -3313,7 +3313,7 @@
   <div style="margin-top:12px">
     <div class="card">
       <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:14px">
-        <div class="card-title" style="margin:0">Entity Browser</div>
+        <div class="card-title" id="kg-entity-heading" style="margin:0">Entity Browser</div>
         <span id="kg-result-count" style="font-size:11px;color:var(--ib-text-2)"></span>
       </div>
 
@@ -3332,7 +3332,7 @@
       <!-- Search + project filter -->
       <div style="margin-bottom:12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap">
         <input type="text" id="kg-search-input" class="field-input" placeholder="Filter by name…" style="max-width:320px" oninput="kgSearch()" />
-        <select id="kg-project-select" class="field-input" style="max-width:220px" onchange="kgProjectFilterChanged()">
+        <select id="kg-project-select" class="field-input" style="width:auto;max-width:100%" onchange="kgProjectFilterChanged()">
           <option value="">All Projects</option>
         </select>
         <button class="btn-outline" id="kg-view-process-map-btn" style="display:none;font-size:12px;padding:6px 14px" onclick="pmOpenForProject(window._kgProjectFilter)">View Process Map</button>
@@ -3356,7 +3356,8 @@
         <select id="cov-module-filter" class="field-input" style="max-width:200px;font-size:12px">
           <option value="">All Modules</option>
         </select>
-        <input type="number" id="cov-threshold" class="field-input" style="max-width:80px;font-size:12px" value="3" min="1" max="20" title="Min TCs to consider 'covered'">
+        <label id="cov-threshold-label" for="cov-threshold">Minimum test cases for coverage</label>
+        <input type="number" id="cov-threshold" aria-labelledby="cov-threshold-label" class="field-input" style="max-width:80px;font-size:12px" value="3" min="1" max="20" title="Min TCs to consider 'covered'">
         <button class="btn-primary" style="font-size:12px;padding:6px 14px" onclick="runCoverageAnalysis()">Analyze</button>
         <button class="btn-secondary" id="cov-download-btn" style="font-size:12px;padding:6px 14px;display:none" onclick="downloadCoverageReport()" title="Export Excel" aria-label="Export Excel">↓</button>
       </div>
@@ -3379,7 +3380,7 @@
       <p class="page-subtitle">Every copilot project's knowledge graph, process coverage, and manual test execution history in one place</p>
     </div>
     <div style="display:flex;gap:8px;align-self:flex-start">
-      <button class="btn-primary" onclick="pdShowCreateForm()">+ New Project</button>
+      <button class="btn-primary" onclick="pdManageProjects()">+ New Project</button>
       <button class="btn-outline" onclick="pdInit(true)">&#8635; Refresh</button>
     </div>
   </div>
@@ -3873,7 +3874,7 @@
 <script src="/project-context.js?v=20261107a"></script>
 <script src="/shared-dashboard-cards.js?v=20261202framework4"></script>
 <script src="/pages/project-health.js?v=20261202framework4"></script>
-<script src="/portal.js?v=20261202framework4"></script>
+<script src="/portal.js?v=20261203qa1"></script>
 <script src="/pages/estimation.js?v=1"></script>
 <script src="/pages/config-workbook-review.js?v=1"></script>
 <script src="/vendor/flow-canvas/qava-flow-canvas.bundle.js?v=20261105a"></script>
@@ -3884,9 +3885,9 @@
 <script src="/pages/impact-detail.js?v=20261202framework4"></script>
 <script src="/pages/regression-suite-review.js?v=20261105b"></script>
 <script src="/pages/release-cycle.js?v=20261105b"></script>
-<script src="/pages/config-review.js?v=20261105b"></script>
-<script src="/pages/feature-adoption.js?v=20261130a"></script>
-<script src="/pages/release-explorer.js?v=20261129a"></script>
+<script src="/pages/config-review.js?v=20261203qa1"></script>
+<script src="/pages/feature-adoption.js?v=20261203qa1"></script>
+<script src="/pages/release-explorer.js?v=20261203qa1"></script>
 <script src="/pages/fdd-demo-data.js?v=20261123b"></script>
 <script src="/pages/fdd-demo-data-hcm.js?v=20261130a"></script>
 <script src="/pages/fdd-demo.js?v=20261130d"></script>
@@ -3894,7 +3895,7 @@
 <script src="/pages/platform-settings.js?v=20261110a"></script>
 <script src="/pages/product-shell.js?v=20261129nav2"></script>
 <script src="/workspace-nav.js?v=20261129kx"></script>
-<script src="/workspace-rail.js?v=20261129k"></script>
+<script src="/workspace-rail.js?v=20261203qa1"></script>
 <script src="/workspace-sections.js?v=20261129k"></script>
 
 <!-- ─── Navigation Warning Modal ─────────────────────────────────── -->

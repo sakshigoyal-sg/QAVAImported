@@ -109,7 +109,7 @@
     },
     "26D-finance_cash_management-F51477": {
       "state": "REQUIRES_REVIEW",
-      "note": "Cash Processing Agent for receipt processing and cash application is a medium-impact change to how receipts are matched; needs review."
+      "note": "Cash Processing Agent for receipt processing and cash application changes how receipts are matched and needs review."
     },
     "26D-finance_revenue_management-F50617": {
       "state": "REQUIRES_REVIEW",

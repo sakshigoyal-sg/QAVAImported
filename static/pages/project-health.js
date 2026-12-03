@@ -112,10 +112,7 @@ window.QavaProjectHealth = (() => {
         const r = s.last_result;
         const n = r ? (r.passed || 0) + (r.failed || 0) + (r.blocked || 0) : 0;
         const pct = n ? Math.round(((r.passed || 0) / n) * 100) : null;
-        const seg = (v, cls) => n && v ? `<span class="pd-stack-seg ${cls}" style="width:${(v / n) * 100}%"></span>` : '';
-        const bar = r
-          ? `<div class="pd-stack">${seg(r.passed, 'pass')}${seg(r.failed, 'fail')}${seg(r.blocked, 'blocked')}</div>`
-          : `<div class="pd-stack pd-stack-empty"></div>`;
+        const bar = QavaDashboardCards.resultBar(r);
         let pill;
         if (!r) pill = '<span class="pd-pill pd-pill-neutral">Not run</span>';
         else if (r.failed > 0) pill = `<span class="pd-pill pd-pill-fail">${r.failed} failed</span>`;
@@ -223,13 +220,13 @@ window.QavaProjectHealth = (() => {
             : `All ${integration.total} connected`) : 'No integration scan available',
         onClick: GOTO_INTEGRATIONS }),
       QavaDashboardCards.kpiCard({ tone: lrPct == null ? 'brand' : (lr.failed > 0 ? 'red' : (lr.blocked > 0 ? 'amber' : 'green')), icon: I.clock, label: 'Last Automation Run',
-        value: lastSuite ? formatDate(lastSuite.last_run) : '—', pct: lrPct,
+        value: lastSuite ? formatDate(lastSuite.last_run) : '—', pct: lrPct, result: lr,
         sub: lastSuite ? `${lastSuite.name}${lrPct != null ? ` · ${lrPct}% passed` : ''}` : 'No suite has been run yet',
         onClick: GOTO_AUTOMATION }),
       QavaDashboardCards.kpiCard({ tone: ctx.openAttention > 0 ? 'amber' : 'green', icon: I.alert, label: 'Attention Items',
         value: ctx.openAttention || 0,
         sub: ctx.openAttention > 0
-          ? `Failing or regressed tests${window._pdAttentionTotal > ctx.openAttention ? ` · ${window._pdAttentionTotal} open items in the Attention Queue` : ''}`
+          ? `Tests needing review${window._pdAttentionTotal > ctx.openAttention ? ` + ${window._pdAttentionTotal - ctx.openAttention} other items = ${window._pdAttentionTotal} open` : ''}`
           : (window._pdAttentionTotal > 0 ? `No failing tests · ${window._pdAttentionTotal} open items in the Attention Queue` : 'No open evidence gaps'),
         onClick: GOTO_OVERVIEW }),
       QavaDashboardCards.kpiCard({ tone: 'blue', icon: I.bolt, label: 'Automation Coverage',

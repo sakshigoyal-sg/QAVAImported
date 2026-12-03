@@ -193,13 +193,21 @@ async def test_kg_entities_scoped_to_callers_projects_for_non_admins():
 @pytest.mark.anyio
 async def test_kg_stats_scoped_for_non_admins():
     from core.knowledge_graph import KnowledgeGraph, EntityType
-    owner, _ = await _user()
+    owner, owner_token = await _user()
     _, other_token = await _user()
     proj = await create_project(owner["id"], "P", "C", ["Financials"])
+    empty = await create_project(owner["id"], "Empty", "C", ["Financials"])
     for i in range(3):
         KnowledgeGraph().add_entity(EntityType.TEST_CASE, f"tc-{i}", {}, project_id=str(proj["id"]))
     async with _client() as c:
-        r = await c.get("/api/knowledge-graph/stats", headers=_h(other_token))
+        url = "/api/knowledge-graph/stats"
+        for project, expected in [(proj, 3), (empty, 0)]:
+            selected = await c.get(url, headers=_h(owner_token), params={"project_id": project["id"]})
+            assert selected.status_code == 200
+            assert selected.json()["by_type"].get("test_case", 0) == expected
+        denied = await c.get(url, headers=_h(other_token), params={"project_id": proj["id"]})
+        assert denied.status_code == 404
+        r = await c.get(url, headers=_h(other_token))
     assert r.status_code == 200
     assert r.json()["by_type"].get("test_case", 0) == 0
 

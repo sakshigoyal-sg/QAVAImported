@@ -128,7 +128,7 @@ function _rxMatch(r, skip) {
 }
 function _rxScope() { return rx.rows.filter(_rxInPillar); }
 function _rxCount(rows, fn) { const c = {}; rows.forEach((r) => { const k = fn(r); if (k != null && k !== '') c[k] = (c[k] || 0) + 1; }); return c; }
-function _rxPct(n, t) { return t ? `${Math.round((n / t) * 100)}%` : '0%'; }
+function _rxPct(n, t) { return t ? `${Number((100 * n / t).toFixed(1))}%` : '0%'; }
 function _rxChip(cls, text) { return `<span class="rx-chip ${cls || ''}">${_rxEsc(text)}</span>`; }
 function _rxRowChips(r) {
   let c = _rxChip(`t-${r.t}`, RX_TYPE[r.t] || r.t);
@@ -202,7 +202,7 @@ function _rxRender() {
   _rxKeep(_rxEl('rx-pillars'), () => {
     const box = _rxEl('rx-pillars');
     box.setAttribute('role', 'group'); box.setAttribute('aria-label', 'Pillar');
-    box.innerHTML = RX_PILLARS.map((p) => `<button type="button" class="rx-pill${rx.pillar === p[0] ? ' on' : ''}" data-f2-key="pill-${p[0] || 'all'}" aria-pressed="${rx.pillar === p[0]}" onclick="rxSetPillar(${jsArg(p[0])})">${_rxEsc(p[1])} <b>${counts[p[0]]}</b></button>`).join('');
+    box.innerHTML = RX_PILLARS.map((p) => `<button type="button" class="rx-pill${rx.pillar === p[0] ? ' on' : ''}" data-f2-key="pill-${p[0] || 'all'}" aria-pressed="${rx.pillar === p[0]}" onclick="rxSetPillar(${jsArg(p[0])})">${_rxEsc(p[1])} <b>${counts[p[0]]}</b></button>`).join('') + '<span class="rx-note">Changes can belong to multiple pillars.</span>';
   });
   const tabCount = (k) => { const save = rx.tab; rx.tab = k; const n = scope.filter(_rxTabPred).length; rx.tab = save; return n; };
   _rxKeep(_rxEl('rx-tabs'), () => {
@@ -264,7 +264,8 @@ function _rxOverview() {
   });
   h += '</div>';
 
-  h += '<h3 class="rx-h3">Oracle’s own scale of impact</h3><div class="rx-tiles three">';
+  if (prio.unrated) h += `<p class="rx-note">${prio.unrated} additional changes have no testing priority yet.</p>`;
+  h += '<h3 class="rx-h3">Oracle’s own scale of impact</h3><div class="rx-tiles scale">';
   [['Larger scale', 'Major process changes'], ['Small scale', 'Minor process changes'], ['None', 'No process impact']].forEach(([k, s]) => {
     h += _rxTile(k, scale[k] || 0, `${s} · ${_rxPct(scale[k] || 0, n)}`, `rxGo('changes','scale',${jsArg(k)})`);
   });
@@ -289,15 +290,15 @@ function _rxOverview() {
 
   // Impact by module: stacked by testing priority, each row opens that module's changes
   const byMod = {};
-  rows.forEach((r) => { const m = byMod[r.m] || (byMod[r.m] = { high: 0, medium: 0, low: 0, n: 0 }); m[r.tp === 'none' ? 'low' : r.tp]++; m.n++; });
+  rows.forEach((r) => { const m = byMod[r.m] || (byMod[r.m] = { high: 0, medium: 0, low: 0, unrated: 0, n: 0 }); m[r.tp === 'none' ? 'low' : r.tp]++; m.n++; });
   const modList = Object.keys(byMod).sort((a, b) => byMod[b].n - byMod[a].n).slice(0, 18);
   const mx = byMod[modList[0]].n;
   h += `<h3 class="rx-h3">Impact by module <span class="rx-h3-s">top ${modList.length} of ${Object.keys(byMod).length}, stacked by testing priority. Click one to open its changes.</span></h3><div class="rx-modchart">`;
   modList.forEach((m) => {
     const b = byMod[m], w = (x) => `${(x / mx) * 100}%`;
-    h += `<button type="button" class="rx-mrow" onclick="rxGo('changes','module',${jsArg(m)})"><span class="rx-mname">${_rxEsc(m)}</span><span class="rx-mtrack"><span class="s-high" style="width:${w(b.high)}"></span><span class="s-med" style="width:${w(b.medium)}"></span><span class="s-low" style="width:${w(b.low)}"></span></span><span class="rx-mn">${b.n}</span></button>`;
+    h += `<button type="button" class="rx-mrow" onclick="rxGo('changes','module',${jsArg(m)})"><span class="rx-mname">${_rxEsc(m)}</span><span class="rx-mtrack"><span class="s-high" style="width:${w(b.high)}"></span><span class="s-med" style="width:${w(b.medium)}"></span><span class="s-low" style="width:${w(b.low)}"></span><span class="s-unrated" style="width:${w(b.unrated)}"></span></span><span class="rx-mn">${b.n}</span></button>`;
   });
-  h += '</div><div class="rx-legend"><span><i class="s-high"></i>Regression first</span><span><i class="s-med"></i>Cover the changed flow</span><span><i class="s-low"></i>Watch</span></div>';
+  h += '</div><div class="rx-legend"><span><i class="s-high"></i>Regression first</span><span><i class="s-med"></i>Cover the changed flow</span><span><i class="s-low"></i>Watch</span><span><i class="s-unrated"></i>Not yet rated</span></div>';
   h += `<p class="rx-note">Source: Oracle’s ${RX_RELEASE} readiness notes. Oracle’s impact scale and enablement route are Oracle’s words. Change type, action, testing priority and the lenses are our classification of what each page says. Customer impact could not be judged from the text for ${rows.filter((r) => r.ci === 'UNKNOWN').length} changes here, and testing priority is a judgement, not a fact.</p>`;
   return h;
 }
@@ -339,7 +340,7 @@ function _rxRenderFacetBar() {
     _rxSel('All modules', 'module', _rxFacetOpts('module', (r) => r.m, null, f.module, _rxAlpha('module', (r) => r.m))) +
     _rxSel('All enablement routes', 'route', _rxFacetOpts('route', (r) => r.oe, (k) => (k === 'None' ? 'Switched on for you' : k), f.route)) +
     _rxSel('All impact scales', 'scale', _rxFacetOpts('scale', (r) => r.oi, null, f.scale)) +
-    `<button type="button" class="rx-clear" onclick="rxClear()">Clear</button>` +
+    `<button type="button" class="rx-clear" onclick="rxClear()">Clear filters</button>` +
     `<button type="button" class="rx-clear" onclick="rxExportCsv()">Export CSV</button>`; });
 }
 
@@ -377,7 +378,7 @@ function _rxRenderList() {
   const tc = _rxCount(list, (r) => r.t);
   const parts = Object.keys(tc).sort((a, b) => tc[b] - tc[a]).map((k) => `${tc[k]} ${(RX_TYPE[k] || k).toLowerCase()}`);
   const scope = rx.f.module || rx.pillar || 'all pillars';
-  _rxEl('rx-sum').innerHTML = `<b>${list.length}</b> ${_rxPlural(list.length, 'change', 'changes')} in ${_rxEsc(scope)}${parts.length ? ` <span>${_rxEsc(parts.join(' · '))}</span>` : ''}${_rxActiveFilters().length ? ` <span>Filtered by ${_rxEsc(_rxActiveFilters().join(', '))}. <button type="button" class="rx-clear" onclick="rxClear()">Clear all filters</button></span>` : ''}`;
+  _rxEl('rx-sum').innerHTML = `<b>${list.length}</b> ${_rxPlural(list.length, 'change', 'changes')} in ${_rxEsc(scope)}${parts.length ? ` <span>${_rxEsc(parts.join(' · '))}</span>` : ''}${_rxActiveFilters().length ? ` <span>Filtered by ${_rxEsc(_rxActiveFilters().join(', '))}.</span>` : ''}`;
   let h = list.slice(0, rx.shown).map((r) => `<div class="rx-row"><button type="button" class="rx-rowh" data-id="${_rxEsc(r.id)}" onclick="rxOpen(${jsArg(r.id)})">` +
     `<span class="rx-rn">${_rxEsc(r.n)}</span><span class="rx-rs">${_rxEsc(r.s)}</span>` +
     `<span class="rx-rm">${_rxEsc(r.m)}${r.p.length > 1 ? ` · ${_rxEsc(r.p.join(', '))}` : ''}${r.im ? ` · ${r.im} screenshots` : ''}</span>` +
@@ -389,12 +390,16 @@ function _rxRenderList() {
 
 // ── testing, geographic, tax ─────────────────────────────────────────────────
 
+function _rxTestType(key) {
+  const acronyms = { e2e: 'E2E', ui: 'UI', api: 'API', ai: 'AI', redwood: 'Redwood' };
+  return key.split('_').map((word, i) => acronyms[word] || (i ? word : word.charAt(0).toUpperCase() + word.slice(1))).join(' ');
+}
 function _rxTesting() {
   const rows = _rxScope();
   const matched = rows.filter((r) => r.tm > 0).length;
   const gap = rows.filter((r) => (r.tp === 'high' || r.tp === 'medium') && !r.tm).length;
   const types = _rxCount(rows.flatMap((r) => r.tt.map((t) => ({ t }))), (x) => x.t);
-  const typeItems = Object.keys(types).sort((a, b) => types[b] - types[a]).map((k) => [k.replace(/_/g, ' '), types[k], k]);
+  const typeItems = Object.keys(types).sort((a, b) => types[b] - types[a]).map((k) => [_rxTestType(k), types[k], k]);
   let h = '<p class="rx-lead">What each change needs tested, and how much of it our generated test library already covers. A change with no match is new coverage to write, not a failure of the match.</p>';
   h += '<div class="rx-tiles">';
   h += _rxTile('Changes to test', rows.filter((r) => r.tp !== 'none' && r.tp !== 'unrated').length, 'Anything with a testing priority', '');
@@ -402,8 +407,8 @@ function _rxTesting() {
   h += _rxTile('Test in our library', matched, `${_rxPct(matched, rows.length)} of changes have a related test`, '', 'good');
   h += _rxTile('Coverage to write', gap, 'High or medium priority with no related test', '', 'warn');
   h += '</div>';
-  h += `<div class="rx-two"><div><h3 class="rx-h3">Test types called for</h3><div class="rx-bars">${_rxBars(typeItems, typeItems.length ? typeItems[0][1] : 0)}</div></div>`;
-  h += '<div><h3 class="rx-h3">How to read the match</h3><p class="rx-note">Related tests come from our generated library by meaning, then a stricter second pass. A <b>Matched</b> label is a strong fit. <b>Related</b> means close but worth reading before you reuse it.</p></div></div>';
+  h += `<div><h3 class="rx-h3">Test types called for</h3><div class="rx-bars">${_rxBars(typeItems, typeItems.length ? typeItems[0][1] : 0)}</div></div>`;
+  h += '<div><h3 class="rx-h3">How to read the match</h3><p class="rx-note">Related tests come from our generated library by meaning, then a stricter second pass. A <b>Matched</b> label is a strong fit. <b>Related</b> means close but worth reading before you reuse it.</p></div>';
   h += '<h3 class="rx-h3">Changes by priority</h3>';
   return h;
 }
@@ -533,7 +538,7 @@ function _rxDetailPane(r, d, shots) {
   }
   if (t === 'shots') {
     if (!shots.length) return '<div class="rx-state"><div class="rx-state-text">None.</div></div>';
-    return `<div class="rx-shots">${shots.map((b, i) => `<figure class="rx-shot"><a data-rx-shot="${i}" target="_blank" rel="noopener"><img alt="${_rxEsc(b[2])}" data-src="${_rxEsc(b[1])}"></a><figcaption aria-hidden="true">${_rxEsc(b[2])}</figcaption></figure>`).join('')}</div><p class="rx-note">Screenshots are from Oracle’s ${RX_RELEASE} readiness notes.</p>`;
+    return `<div class="rx-shots">${shots.map((b, i) => `<figure class="rx-shot"><a data-rx-shot="${i}" target="_blank" rel="noopener" title="Open full-size screenshot in a new tab"><img alt="${_rxEsc(b[2])}" data-src="${_rxEsc(b[1])}"><span class="rx-shot-open">View full size ↗</span></a><figcaption aria-hidden="true">${_rxEsc(b[2])}</figcaption></figure>`).join('')}</div><p class="rx-note">Screenshots are from Oracle’s ${RX_RELEASE} readiness notes.</p>`;
   }
   if (t === 'tests') {
     let h = '<div class="rx-tests"><div><h4>From our test library</h4>';
@@ -543,7 +548,7 @@ function _rxDetailPane(r, d, shots) {
     h += '</div><div><h4>Scenario to cover</h4>';
     h += `<p>${_rxEsc(r.to || 'No specific test objective was derived for this change.')}</p>`;
     h += `<p class="rx-meta">Priority: ${_rxEsc(RX_PRIO[r.tp] || r.tp)} · ${_rxEsc(RX_COVER[r.tc] || '')}</p>`;
-    if (r.tt.length) h += `<p class="rx-meta">Test types: ${_rxEsc(r.tt.join(', ').replace(/_/g, ' '))}</p>`;
+    if (r.tt.length) h += `<p class="rx-meta">Test types: ${_rxEsc(r.tt.map(_rxTestType).join(', '))}</p>`;
     if (r.bp) h += `<p class="rx-meta">Business process: ${_rxEsc(r.bp)}</p>`;
     return `${h}</div></div>`;
   }

@@ -7969,7 +7969,7 @@ function _passRateLineChart(trend) {
     `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4.5" fill="${colorFor(p.pct)}" stroke="#fff" stroke-width="1.5">
        <title>${_esc(p.r.run_id + ' · ' + p.r.date + ' · ' + p.pct + '%')}</title>
      </circle>
-     ${showValue(i) ? `<text x="${p.x.toFixed(1)}" y="${(p.y - 10).toFixed(1)}" text-anchor="middle" class="ac-line-value">${p.pct}%</text>` : ''}`
+     ${showValue(i) ? `<text x="${p.x.toFixed(1)}" y="${(p.y - 10).toFixed(1)}" text-anchor="${i === 0 ? 'start' : (i === points.length - 1 ? 'end' : 'middle')}" class="ac-line-value">${p.pct}%</text>` : ''}`
   ).join('');
 
   // Date labels: keep at least ~70px between them (always keep the first/last).
@@ -9744,6 +9744,15 @@ async function platformDashRefresh() {
 // ════════════════════════════════════════════════════════════════════════════
 
 let _kgPageLoaded = false;
+let _kgRefreshVersion = 0;
+let _kgSearchVersion = 0;
+document.addEventListener('qava:project-change', event => {
+  window._kgProjectFilter = String(event.detail.projectId || '');
+  const select = document.getElementById('kg-project-select');
+  if (select) select.value = window._kgProjectFilter;
+  if (_currentPage === 'platform-kg') platformKgRefresh();
+  else { _kgPageLoaded = false; ++_kgRefreshVersion; ++_kgSearchVersion; }
+});
 
 async function platformKgInit() {
   if (_kgPageLoaded) return;
@@ -10105,7 +10114,7 @@ function _renderKgComposition(stats) {
   ];
 
   el.innerHTML = `
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start">
       <div>
         <div style="font-size:11px;font-weight:700;color:#625e5c;text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px">Graph Nodes (Entities)</div>
         <div style="display:flex;flex-direction:column;gap:6px">
@@ -10158,86 +10167,103 @@ function _renderKgComposition(stats) {
 
 async function platformKgRefresh() {
   _kgPageLoaded = true;
+  const version = ++_kgRefreshVersion;
+  ++_kgSearchVersion;
+  const project = window._kgProjectFilter ?? String(window.QavaProjectContext?.get() || '');
+  window._kgProjectFilter = project;
+  const query = project ? '?project_id=' + encodeURIComponent(project) : '';
+  const button = document.getElementById('kg-refresh');
+  button.disabled = true;
+  button.textContent = 'Refreshing…';
   // Store full stats for use in module rendering
   window._kgStats = null;
   window._kgHeatmap = null;
   try {
     const [statsRes, heatmapRes] = await Promise.all([
-      _apiFetch('/api/knowledge-graph/stats'),
-      _apiFetch('/api/coverage/heatmap'),
+      _apiFetch('/api/knowledge-graph/stats' + query),
+      _apiFetch('/api/coverage/heatmap' + query),
     ]);
 
-    if (statsRes.ok) {
-      const stats = await statsRes.json();
-      window._kgStats = stats;
-      const types = stats.by_type || {};
-      const cov   = stats.coverage_summary || {};
-      const covPct = cov.coverage_pct || 0;
-      const covColor = covPct >= 80 ? '#16a34a' : covPct >= 50 ? '#d97706' : '#dc2626';
+    if (version !== _kgRefreshVersion) return;
+    if (!statsRes.ok || !heatmapRes.ok) throw new Error('Could not refresh graph data.');
+    const [stats, heatmap] = await Promise.all([statsRes.json(), heatmapRes.json()]);
+    if (version !== _kgRefreshVersion) return;
+    window._kgStats = stats;
+    const types = stats.by_type || {};
+    const cov   = stats.coverage_summary || {};
+    const covPct = cov.coverage_pct || 0;
+    const covColor = covPct >= 80 ? '#16a34a' : covPct >= 50 ? '#d97706' : '#dc2626';
 
-      // ── Top stats bar ──
-      const ai = stats.ai_intelligence || {};
-      const bar = document.getElementById('kg-stats-bar');
-      if (bar) {
-        bar.innerHTML = [
-          { val: (types.test_case || 0).toLocaleString(), lbl: 'Test Cases',     color: '#ea1b3d' },
-          { val: (types.module    || 0).toLocaleString(), lbl: 'Modules',         color: '#2563eb' },
-          { val: (ai.ai_based_test_cases || 0).toLocaleString(), lbl: `Oracle AI Feature TCs${ai.ai_tc_pct ? ' ('+ai.ai_tc_pct+'%)' : ''}`, color: '#9333ea', ai: true },
-          { val: (ai.ai_agents_registered || 0).toLocaleString(), lbl: 'Oracle AI Agents', color: '#c026d3', ai: true },
-          ...(types.e2e_scenario ? [{ val: types.e2e_scenario.toLocaleString(), lbl: 'E2E Scenarios', color: '#0891b2' }] : []),
-          { val: `${covPct}%`,                             lbl: 'Module Coverage', color: covColor  },
-        ].map(s => `<div class="stat-card"${s.ai ? ' style="cursor:pointer" onclick="kgShowAITestCases()" title="Test cases that exercise Oracle Fusion AI capabilities (Ledger Agent, Payments Agent, etc.)"' : ''}>
-          <div class="stat-value" style="color:${s.color}">${s.ai ? '✨ ' : ''}${s.val}</div>
-          <div class="stat-label">${_esc(s.lbl)}</div>
-        </div>`).join('');
-      }
-
-      // ── Pillar coverage strip ──
-      const pillarStrip = document.getElementById('kg-pillar-strip');
-      if (pillarStrip) {
-        const modsByPillar = stats.modules_by_pillar || {};
-        const covByPillar  = stats.coverage_by_pillar || {};
-        const pillarOrder  = ['Finance','Financials','HCM','SCM','Procurement','Projects','Manufacturing','CX','EPM','Platform'];
-        pillarStrip.innerHTML = pillarOrder.filter(p => modsByPillar[p]).map(p => {
-          const color = _PILLAR_COLORS[p] || '#625e5c';
-          const c     = covByPillar[p] || {};
-          const pct   = c.modules ? Math.round(c.covered / c.modules * 100) : 0;
-          const tcs   = c.tcs || 0;
-          return `<div style="display:flex;flex-direction:column;gap:2px;padding:6px 10px;
-              border:1px solid ${color}44;border-radius:4px;cursor:pointer;min-width:100px;
-              background:${color}08;transition:background 0.15s"
-            onmouseover="this.style.background=${jsArg(color + '18')}"
-            onmouseout="this.style.background=${jsArg(color + '08')}"
-            onclick="kgFilterByPillar(this,${jsArg(p)})">
-            <div style="display:flex;align-items:center;gap:5px">
-              <span style="width:8px;height:8px;border-radius:2px;background:${color};flex-shrink:0"></span>
-              <span style="font-size:11px;font-weight:700;color:var(--ib-text)">${_esc(p)}</span>
-            </div>
-            <div style="font-size:10px;color:#625e5c">${c.covered||0}/${modsByPillar[p]} covered</div>
-            <div style="font-size:10px;color:#6b6762">${tcs.toLocaleString()} TCs</div>
-            <div style="height:3px;background:#ebe1d1;border-radius:2px;margin-top:2px">
-              <div style="height:3px;background:${color};border-radius:2px;width:${pct}%"></div>
-            </div>
-          </div>`;
-        }).join('');
-      }
-
-      // ── KG Composition panel ──
-      _renderKgComposition(stats);
+    // ── Top stats bar ──
+    const ai = stats.ai_intelligence || {};
+    const bar = document.getElementById('kg-stats-bar');
+    if (bar) {
+      bar.innerHTML = [
+        { val: (types.test_case || 0).toLocaleString(), lbl: 'Test Cases',     color: '#ea1b3d' },
+        { val: (types.module    || 0).toLocaleString(), lbl: 'Modules',         color: '#2563eb' },
+        { val: (ai.ai_based_test_cases || 0).toLocaleString(), lbl: `Oracle AI Feature TCs${ai.ai_tc_pct ? ' ('+ai.ai_tc_pct+'%)' : ''}`, color: '#9333ea', ai: true },
+        { val: (ai.ai_agents_registered || 0).toLocaleString(), lbl: 'Oracle AI Agents (release registry)', color: '#c026d3', ai: true },
+        ...(types.e2e_scenario ? [{ val: types.e2e_scenario.toLocaleString(), lbl: 'E2E Scenarios', color: '#0891b2' }] : []),
+        { val: `${covPct}%`,                             lbl: 'Module Coverage', color: covColor  },
+      ].map(s => `<div class="stat-card"${s.ai ? ' style="cursor:pointer" onclick="kgShowAITestCases()" title="Test cases that exercise Oracle Fusion AI capabilities (Ledger Agent, Payments Agent, etc.)"' : ''}>
+        <div class="stat-value" style="color:${s.color}">${s.val}</div>
+        <div class="stat-label">${_esc(s.lbl)}</div>
+      </div>`).join('');
     }
 
-    if (heatmapRes.ok) {
-      const hdata = await heatmapRes.json();
-      window._kgHeatmap = hdata.modules || [];
-      _renderHeatmap(document.getElementById('kg-heatmap'), hdata.modules || []);
+    // ── Pillar coverage strip ──
+    const pillarStrip = document.getElementById('kg-pillar-strip');
+    if (pillarStrip) {
+      const modsByPillar = stats.modules_by_pillar || {};
+      const covByPillar  = stats.coverage_by_pillar || {};
+      const pillarOrder  = ['Finance','Financials','HCM','SCM','Procurement','Projects','Manufacturing','CX','EPM','Platform'];
+      pillarStrip.innerHTML = pillarOrder.filter(p => modsByPillar[p]).map(p => {
+        const color = _PILLAR_COLORS[p] || '#625e5c';
+        const c     = covByPillar[p] || {};
+        const pct   = c.modules ? Math.round(c.covered / c.modules * 100) : 0;
+        const tcs   = c.tcs || 0;
+        return `<div style="display:flex;flex-direction:column;gap:2px;padding:6px 10px;
+            border:1px solid ${color}44;border-radius:4px;cursor:pointer;min-width:100px;
+            background:${color}08;transition:background 0.15s"
+          onmouseover="this.style.background=${jsArg(color + '18')}"
+          onmouseout="this.style.background=${jsArg(color + '08')}"
+          onclick="kgFilterByPillar(this,${jsArg(p)})">
+          <div style="display:flex;align-items:center;gap:5px">
+            <span style="width:8px;height:8px;border-radius:2px;background:${color};flex-shrink:0"></span>
+            <span style="font-size:11px;font-weight:700;color:var(--ib-text)">${_esc(p)}</span>
+          </div>
+          <div style="font-size:10px;color:#625e5c">${c.covered||0}/${modsByPillar[p]} covered</div>
+          <div style="font-size:10px;color:#6b6762">${tcs.toLocaleString()} TCs</div>
+          <div style="height:3px;background:#ebe1d1;border-radius:2px;margin-top:2px">
+            <div style="height:3px;background:${color};border-radius:2px;width:${pct}%"></div>
+          </div>
+        </div>`;
+      }).join('');
     }
 
-    kgSearch();
+    // ── KG Composition panel ──
+    _renderKgComposition(stats);
+    window._kgHeatmap = heatmap.modules || [];
+    _renderHeatmap(document.getElementById('kg-heatmap'), window._kgHeatmap);
+
+    const select = document.getElementById('kg-project-select');
+    await _loadProjectOptions(select);
+    if (version !== _kgRefreshVersion) return;
+    select.value = window._kgProjectFilter;
+    await kgSearch();
     _loadCoverageModuleFilter();
-    _loadProjectOptions(document.getElementById('kg-project-select'));
     _kgUpdateProcessMapBtn();
   } catch (e) {
+    if (version !== _kgRefreshVersion) return;
+    document.getElementById('kg-stats-bar').textContent = 'Could not refresh graph data.';
+    for (const id of ['kg-composition', 'kg-pillar-strip', 'kg-entity-results', 'kg-result-count']) document.getElementById(id).replaceChildren();
+    _kgPageLoaded = false;
     console.error('[platform-kg]', e);
+  } finally {
+    if (version === _kgRefreshVersion) {
+      button.disabled = false;
+      button.textContent = '↻ Refresh';
+    }
   }
 }
 
@@ -10270,6 +10296,7 @@ async function _loadProjectOptions(selectEl, includeAllOption) {
       o.dataset.clientName = p.client_name || '';
       selectEl.appendChild(o);
     });
+    if (selectEl.id === 'vc-project-select') selectEl.title = selectEl.selectedOptions[0]?.textContent || '';
     // Generate Test Cases: default Project to the account's one assigned
     // project for a scoped account (Phase 5 §14) — a general rule for any
     // single-project scoped account, not demo1-specific.
@@ -10322,6 +10349,7 @@ let _pdProjectsCache = [];
 function pdShowCreateForm() {
   document.getElementById('pd-create-form').classList.remove('hidden');
   document.getElementById('pd-create-error').textContent = '';
+  document.getElementById('pd-new-name').focus();
 }
 
 function pdHideCreateForm() {
@@ -10427,7 +10455,7 @@ function _pdRenderList(projects) {
       <div style="display:flex;justify-content:space-between;align-items:center">
         <div>
           <div style="font-weight:600;font-size:14px">${escapeHtml(p.name)}</div>
-          <div style="font-size:12px;color:var(--ib-text-2)">${escapeHtml(p.client_name || 'No client')} ${p.go_live_date ? '&middot; Go live ' + fmtDate(p.go_live_date) : ''}</div>
+          <div style="font-size:12px;color:var(--ib-text-2)">${escapeHtml(p.client_name || 'No client')} &middot; Go live ${p.go_live_date ? fmtDate(p.go_live_date) : 'not set'}</div>
         </div>
         <span class="status-badge" style="text-transform:capitalize">${escapeHtml(p.status || 'active')}</span>
       </div>
@@ -10970,7 +10998,7 @@ async function _pdLoadAttentionQueue(projectId, isCurrent = () => Number(project
         const rowHtml = head + shown.map(i => {
           const d = detailFor(i);
           const sub = [i._tcId, i._module].filter(Boolean).join(' · ');
-          const badge = d ? `<span style="justify-self:start;font-size:11.5px;font-weight:600;padding:3px 10px;border-radius:999px;white-space:nowrap;background:${d.bg};color:${d.color}">${escapeHtml(d.pill)}</span>` : '<span></span>';
+          const badge = d ? `<span style="justify-self:start;font-size:11.5px;font-weight:600;padding:3px 10px;border-radius:999px;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere;background:${d.bg};color:${d.color}">${escapeHtml(d.pill)}</span>` : '<span>—</span>';
           const cause = d ? d.cause : (i.reason || '');
           return `
           <div style="${COLS}padding:12px 8px;border-bottom:1px solid var(--border)">
@@ -11299,8 +11327,9 @@ function _kgUpdateProcessMapBtn() {
 function kgProjectFilterChanged() {
   const sel = document.getElementById('kg-project-select');
   window._kgProjectFilter = sel ? sel.value : '';
+  if (sel) sel.title = sel.selectedOptions[0]?.textContent || '';
   _kgUpdateProcessMapBtn();
-  kgSearch();
+  platformKgRefresh();
 }
 
 function kgFilterByPillar(btn, pillar) {
@@ -11422,6 +11451,7 @@ const _PILLAR_COLORS = {
 };
 
 async function kgSearch(keepAll) {
+  const version = ++_kgSearchVersion;
   if (!keepAll && !window._kgKeepAll) window._kgShowAll = false;
   const activeTab = document.querySelector('#kg-type-tabs .platform-type-tab.active');
   const type  = activeTab?.dataset.type || 'test_case';
@@ -11439,8 +11469,17 @@ async function kgSearch(keepAll) {
     if (pillarFilter) url += `&pillar=${encodeURIComponent(pillarFilter)}`;
     if (window._kgProjectFilter) url += `&project_id=${encodeURIComponent(window._kgProjectFilter)}`;
     const res = await _apiFetch(url);
-    if (!res.ok) { el.innerHTML = '<div style="color:var(--ib-text-2);font-size:13px;padding:12px 0">No results found.</div>'; return; }
+    if (version !== _kgSearchVersion) return;
+    if (!res.ok) throw new Error('Entity request failed');
     const entities = await res.json();
+    if (version !== _kgSearchVersion) return;
+    const heading = document.getElementById('kg-entity-heading');
+    if (heading) heading.textContent = _entityLabel(type);
+    const firstStat = document.querySelector('#kg-stats-bar .stat-card');
+    if (firstStat && window._kgStats) {
+      firstStat.querySelector('.stat-value').textContent = (window._kgStats.by_type?.[type] || 0).toLocaleString();
+      firstStat.querySelector('.stat-label').textContent = _entityLabel(type);
+    }
     if (countEl) countEl.textContent = entities.length ? `${entities.length} found` : '';
     if (!entities.length) {
       el.innerHTML = `<div style="color:var(--ib-text-2);font-size:13px;padding:16px 0;text-align:center">
@@ -11595,12 +11634,13 @@ async function kgSearch(keepAll) {
             </div>
           </td>
           <td style="font-size:11px;color:#625e5c;max-width:400px">
-            ${propPairs.length ? propPairs.join(' &nbsp;&middot;&nbsp; ') : '<span style="color:#ddd0bb">—</span>'}
+            ${propPairs.length ? propPairs.map(pair => `<div>${pair}</div>`).join('') : '<span style="color:#ddd0bb">—</span>'}
           </td>
         </tr>`;
       }).join('')}</tbody>
     </table>${entities.length > _kgShown.length ? `<div style="padding:10px 12px"><a href="#" onclick="window._kgShowAll=true;kgSearch(true);return false" style="font-size:12px;font-weight:700">Show all ${entities.length}</a></div>` : ''}`;
   } catch (e_) {
+    if (version !== _kgSearchVersion) return;
     el.innerHTML = '<div style="color:#dc2626;font-size:13px;padding:12px 0">Failed to load entities.</div>';
   }
 }
@@ -12277,6 +12317,9 @@ function _platformPostAuth() {
   _refreshReviewBadge();
   _dashLoaded = false;
   _kgPageLoaded = false;
+  delete window._kgProjectFilter;
+  ++_kgRefreshVersion;
+  ++_kgSearchVersion;
   _intelLoaded = false;
   _meshLoaded = false;
 }

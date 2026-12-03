@@ -219,7 +219,7 @@ function faApplyKpi(kind) {
   const live = ['RELEVANT', 'REVIEW_REQUIRED', 'POTENTIALLY_RELEVANT'];
   const map = {
     all: [{}, ''],
-    relevant: [{ relevance: ['RELEVANT', 'REVIEW_REQUIRED'] }, 'Features relevant to your project'],
+    relevant: [{ relevance: ['RELEVANT', 'REVIEW_REQUIRED'] }, 'Relevant or review required'],
     review: [{ recommendation: ['Review First'] }, 'Features recommended for review'],
     attention: [{ priority: ['attention'] }, 'Features that need attention'],
     high: [{ impact: ['High'], relevance: live }, 'High-impact features'],
@@ -290,7 +290,7 @@ function _faRender() {
   // (RELEVANT + REVIEW_REQUIRED + POTENTIALLY_RELEVANT, the backend's own
   // ACTIONABLE set in core/feature_adoption.py) is what both the ring and
   // the center now agree on.
-  const relevantShare = Math.round((actionable / donutTotal) * 100);
+  const relevantShare = Number(((actionable / donutTotal) * 100).toFixed(2));
 
   _faEl('fa-view-main').innerHTML = `
     ${assumed}${prov}
@@ -315,6 +315,7 @@ function _faRender() {
       </div>
       <div class="card fa-card fa-chart">
         <div class="card-title">By module</div>
+        <div class="fa-module-key">${live.map(k => `<span><i class="fa-dot fa-bg-${FA_REL[k].tone}"></i>${_faEsc(FA_REL[k].label)}</span>`).join('')}</div>
         ${_faModuleBars(_faAreaCounts(d.features), prov_)}
       </div>
       <div class="card fa-card fa-chart">
@@ -352,7 +353,7 @@ function _faDonut(s, keys, total, share, word) {
     offset += pct;
     return arc;
   }).join('');
-  const rows = keys.map((k) => `<li><button class="fa-leg-row" onclick="faShowRelevance(${jsArg(k)})"><span class="fa-dot fa-bg-${FA_REL[k].tone}"></span><span class="fa-leg-name">${_faEsc(FA_REL[k].label)}</span><b>${s.relevance_counts[k]}</b><span class="fa-leg-pct">${Math.round(s.relevance_counts[k] / total * 100)}%</span></button></li>`).join('');
+  const rows = keys.map((k) => `<li><button class="fa-leg-row" onclick="faShowRelevance(${jsArg(k)})"><span class="fa-dot fa-bg-${FA_REL[k].tone}"></span><span class="fa-leg-name">${_faEsc(FA_REL[k].label)}</span><b>${s.relevance_counts[k]}</b><span class="fa-leg-pct">(${Number((s.relevance_counts[k] / total * 100).toFixed(2))}%)</span></button></li>`).join('');
   return `<div class="fa-donut-wrap">
     <div class="fa-donut">
       <svg viewBox="0 0 42 42" role="img" aria-label="${total} features: ${share}% ${word}"><circle class="fa-donut-track" cx="21" cy="21" r="${R}"/>${arcs}</svg>
@@ -425,7 +426,7 @@ function _faRelevantSection(d) {
   const sub = s.potentially_relevant ? ` · ${s.potentially_relevant} more potentially relevant` : '';
   const body = rows.length ? `
     <div class="fa-table-wrap"><table class="fa-table fa-table-flat">
-      <thead><tr><th scope="col">Feature</th><th scope="col">Module</th><th scope="col">Why relevant</th><th scope="col">Impact</th><th scope="col">Effort</th><th scope="col">Recommendation</th></tr></thead>
+      <thead><tr><th scope="col">Feature</th><th scope="col">Module</th><th scope="col">Why relevant</th><th scope="col">Impact</th><th scope="col">Adoption effort</th><th scope="col">Recommendation</th></tr></thead>
       <tbody>${rows.map((f) => `
         <tr class="fa-row" tabindex="0" onclick="faOpen(${jsArg(f.id)})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();faOpen(${jsArg(f.id)})}">
           <td class="fa-c-name"><span class="fa-name">${_faEsc(f.name)}</span></td>
@@ -434,7 +435,7 @@ function _faRelevantSection(d) {
           <td>${_faLevel(f.impact)}</td><td>${_faEffort(f)}</td><td>${_faRecTag(f.recommendation)}</td>
         </tr>`).join('')}</tbody>
     </table></div>
-    <div class="fa-more"><button class="fa-link" onclick="faApplyKpi('relevant')">View all ${s.relevant_to_project} in the list below</button></div>`
+    <div class="fa-more"><button class="fa-link" onclick="faApplyKpi('relevant')">Show all ${s.relevant_to_project} relevant or review-required features</button></div>`
     : `<div class="fa-hint">${d.has_profile ? 'Nothing in this release maps to an area this project has configured.' : 'Features appear here once the project’s areas are mapped.'}</div>`;
   return `<div class="card fa-card">
     <div class="fa-card-head"><div class="card-title" style="margin-bottom:0;">Relevant to your project</div><span class="fa-hint">${_faEsc(heading)}${_faEsc(sub)}</span></div>
@@ -450,7 +451,7 @@ function _faPaintList(keepSearchFocus) {
   const activeKey = (c.relevance && c.relevance.length === 1) ? c.relevance[0] : (c.relevance && c.relevance.length ? null : 'ALL');
   _faEl('fa-chips').innerHTML = FA_CHIPS.map((chip) => {
     const n = chip.key === 'ALL' ? _faFiltered({ relevance: [] }).length : _faFiltered({ relevance: [chip.key] }).length;
-    const on = activeKey === chip.key && !(c.flag && c.flag.length);
+    const on = (activeKey === chip.key || (c.relevance || []).includes(chip.key)) && !(c.flag && c.flag.length);
     return `<button class="fa-chip ${on ? 'is-active' : ''}" aria-pressed="${on}" onclick="faChip(${jsArg(chip.key)})">${_faEsc(chip.label)} <span>${n}</span></button>`;
   }).join('');
 

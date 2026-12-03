@@ -170,7 +170,13 @@ function qvRenderProjectViews() {
     name.textContent = project;
     name.classList.toggle('hidden', !(open && project));
   }
-  if (!open) { mount.innerHTML = ''; return; }
+  if (!open) {
+    if (_qvRailSection === 'projects' && shown === 'projects' && !window._pdCurrentProjectId) {
+      mount.classList.remove('hidden');
+      mount.innerHTML = '<a class="nav-item nav-subitem qv-view active" href="#projects" aria-current="page" onclick="event.preventDefault();pdInit(false,true)">Projects</a>';
+    } else mount.innerHTML = '';
+    return;
+  }
   const hadFocus = document.activeElement && document.activeElement.classList && document.activeElement.classList.contains('qv-view') ? document.activeElement.textContent.trim() : null;
   const views = tabs.map((b) => {
     const tab = b.getAttribute('data-pdtab');

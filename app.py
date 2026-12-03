@@ -10877,9 +10877,20 @@ async def _kg_scope_pillars(current_user: dict, project_id: str = "") -> Optiona
 
 
 @app.get("/api/knowledge-graph/stats")
-async def kg_stats(current_user: dict = Depends(get_current_user)):
+async def kg_stats(current_user: dict = Depends(get_current_user), project_id: str = ""):
     """Graph entity and edge counts by type, plus AI-intelligence indicators."""
-    stats = await asyncio.to_thread((await _kg_for_user(current_user)).get_stats)   # ~10 queries: off the event loop
+    if project_id:
+        from core.knowledge_graph import KnowledgeGraph
+        try:
+            scope = await resolve_scope(current_user, project_id)
+            selected = scope.requires_project("graph statistics")
+        except ScopeDeniedError as exc:
+            raise HTTPException(status_code=404, detail="Project not found.") from exc
+        graph = KnowledgeGraph(visible_project_ids=[selected],
+                               scope_pillars=await _kg_scope_pillars(current_user, selected))
+    else:
+        graph = await _kg_for_user(current_user)
+    stats = await asyncio.to_thread(graph.get_stats)
     # Attach live semantic-index status
     try:
         from core.tc_semantic_index import get_index_stats

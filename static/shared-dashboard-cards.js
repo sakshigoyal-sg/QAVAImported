@@ -16,12 +16,10 @@ window.QavaDashboardCards = (() => {
     let arcs = '';
     if (total) {
       const visible = segments.filter(s => s.value > 0);
-      const gap = visible.length > 1 ? 2.5 : 0;
       let offset = 0;
       arcs = visible.map(s => {
         const len = (s.value / total) * circumference;
-        const dash = Math.max(len - gap, 0.5);
-        const el = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${s.color}" stroke-width="${stroke}" stroke-dasharray="${dash.toFixed(2)} ${(circumference - dash).toFixed(2)}" stroke-dashoffset="${(-offset).toFixed(2)}" transform="rotate(-90 ${cx} ${cy})"><title>${escapeHtml(s.label)}: ${s.value}</title></circle>`;
+        const el = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${s.color}" stroke-width="${stroke}" stroke-dasharray="${len.toFixed(2)} ${(circumference - len).toFixed(2)}" stroke-dashoffset="${(-offset).toFixed(2)}" transform="rotate(-90 ${cx} ${cy})"><title>${escapeHtml(s.label)}: ${s.value}</title></circle>`;
         offset += len;
         return el;
       }).join('');
@@ -38,10 +36,19 @@ window.QavaDashboardCards = (() => {
     return `<svg class="pd-donut-svg" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" role="img" aria-label="${escapeHtml(alt)}">${track}${arcs}${center}</svg>`;
   }
 
+  function resultBar(result) {
+    const statuses = [['passed', 'pass'], ['failed', 'fail'], ['blocked', 'blocked']];
+    const total = statuses.reduce((sum, [key]) => sum + ((result && result[key]) || 0), 0);
+    if (!total) return '<div class="pd-stack pd-stack-empty"></div>';
+    const segments = statuses.filter(([key]) => result[key] > 0).map(([key, cls]) =>
+      `<span class="pd-stack-seg ${cls}" style="width:${100 * result[key] / total}%" title="${key}: ${Number(result[key])}"></span>`);
+    return `<div class="pd-stack">${segments.join('')}</div>`;
+  }
+
   function kpiCard(o) {
-    const bar = o.pct != null
+    const bar = o.result ? resultBar(o.result) : (o.pct != null
       ? `<div class="pd-kpi-bar"><div class="pd-kpi-bar-fill" style="width:${Math.max(0, Math.min(100, o.pct))}%"></div></div>`
-      : '';
+      : '');
     // o.onClick is always a hardcoded JS call this file constructs, never
     // user-supplied data — inserted raw (escapeHtml would mangle the quotes
     // an onclick="..." attribute needs).
@@ -95,5 +102,5 @@ window.QavaDashboardCards = (() => {
   // built here): automationInit() awaits the real data fetch before this
   // function's continuation runs, so the id lookup below only ever races a
   // project that genuinely has no such suite, never a slow load.
-  return Object.freeze({ donutSvg, kpiCard, donutCard });
+  return Object.freeze({ donutSvg, kpiCard, donutCard, resultBar });
 })();
