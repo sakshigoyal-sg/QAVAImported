@@ -47,10 +47,7 @@ python-multipart==0.0.31   # py3.10+; CVE-2026-24486/40347/42561/53538/53539/535
 # ── Database / async I/O ──────────────────────────────────────────────────────
 aiosqlite==0.22.1
 aiofiles==25.1.0
-# asyncpg: Wave 1 Packet 1.2 (ADR-050) — used today only by
-# scripts/migrate_identity_to_postgres.py (standalone migration-mechanics
-# tool). No app.py/core/database.py code path touches it yet; that's
-# Packet 1.4's job.
+# Runtime driver for optional PostgreSQL IDENTITY and service stores, plus migration tooling.
 asyncpg==0.31.0
 
 # ── Document processing ───────────────────────────────────────────────────────

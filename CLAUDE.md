@@ -146,6 +146,9 @@ outputs/ uploads/      generated files (gitignored)
 - **Honest output**: failures are reported as failures (no "completed, nothing found"); unknown values are `null`/"Not assessed", never invented defaults.
 - **Git**: work on `develop`; merge `origin/main` into `develop` before pushing; commit with explicit pathspecs (the working tree holds unrelated changes); push only when asked.
 
+- Implementation readiness reads one scoped snapshot from `core/config_platform/store.py`. Report aggregation and recorded-integration assessment run against those rows after the connection closes.
+- Project Health owns its asynchronous render lifecycle in `static/pages/project-health.js`. Place shared card and donut markup in `static/shared-dashboard-cards.js`; keep navigation and authentication in the portal shell.
+
 ## Where the detail lives
 
 Load the matching file before changing that area (path-scoped rules in `.claude/rules/` point here automatically).

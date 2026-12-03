@@ -12,6 +12,9 @@ from datetime import datetime
 from pathlib import Path
 from typing import Optional
 
+from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
+from openpyxl.utils import get_column_letter
+
 from .output_builder import (
     ORACLE_RED, ORACLE_BLUE, ORACLE_ORANGE, ORACLE_LIGHT_GRAY,
     INFOBEANS,
@@ -34,85 +37,57 @@ def _timestamp() -> str:
 
 # ─── Excel ────────────────────────────────────────────────────────────────────
 
-def build_config_excel(
-    workbook_data: dict,
-    validation: dict,
-    test_cases: list,
-    impact: Optional[dict],
-    output_dir: str,
-    release_whats_new: Optional[dict] = None,
-) -> str:
-    """Build a 4-sheet Config Review Excel workbook. Returns file path."""
-    from openpyxl import Workbook
-    from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
-    from openpyxl.utils import get_column_letter
+class _ConfigWorkbookStyles:
+    def __init__(self):
+        self.red_fill    = PatternFill("solid", fgColor=ORACLE_RED)
+        self.blue_fill   = PatternFill("solid", fgColor=ORACLE_BLUE)
+        self.gray_fill   = PatternFill("solid", fgColor=ORACLE_LIGHT_GRAY)
+        self.green_fill  = PatternFill("solid", fgColor=GREEN)
+        self.amber_fill  = PatternFill("solid", fgColor=AMBER)
+        self.white_fill  = PatternFill("solid", fgColor="FFFFFF")
+        self.red_soft    = PatternFill("solid", fgColor=RED_SOFT.replace("#",""))
+        self.amber_soft  = PatternFill("solid", fgColor="FEF3C7")
+        self.green_soft  = PatternFill("solid", fgColor="DCFCE7")
+        self.blue_soft   = PatternFill("solid", fgColor="E0F2FE")
+        self.orange_fill = PatternFill("solid", fgColor=ORACLE_ORANGE)
 
-    # Customer workbook cells and model-written test cases: strip control characters up front
-    # (openpyxl raises on them) - the data is otherwise unchanged.
-    workbook_data, validation, test_cases, impact, release_whats_new = (
-        clean_tree(workbook_data), clean_tree(validation), clean_tree(test_cases), clean_tree(impact),
-        clean_tree(release_whats_new))
+        self.thin = Border(
+            left=Side(style="thin", color="CCCCCC"),
+            right=Side(style="thin", color="CCCCCC"),
+            top=Side(style="thin", color="CCCCCC"),
+            bottom=Side(style="thin", color="CCCCCC"),
+        )
 
-    wb = Workbook()
-
-    # ── Style helpers ──────────────────────────────────────────────────────────
-    red_fill    = PatternFill("solid", fgColor=ORACLE_RED)
-    blue_fill   = PatternFill("solid", fgColor=ORACLE_BLUE)
-    gray_fill   = PatternFill("solid", fgColor=ORACLE_LIGHT_GRAY)
-    green_fill  = PatternFill("solid", fgColor=GREEN)
-    amber_fill  = PatternFill("solid", fgColor=AMBER)
-    white_fill  = PatternFill("solid", fgColor="FFFFFF")
-    red_soft    = PatternFill("solid", fgColor=RED_SOFT.replace("#",""))
-    amber_soft  = PatternFill("solid", fgColor="FEF3C7")
-    green_soft  = PatternFill("solid", fgColor="DCFCE7")
-    blue_soft   = PatternFill("solid", fgColor="E0F2FE")
-    orange_fill = PatternFill("solid", fgColor=ORACLE_ORANGE)
-
-    thin = Border(
-        left=Side(style="thin", color="CCCCCC"),
-        right=Side(style="thin", color="CCCCCC"),
-        top=Side(style="thin", color="CCCCCC"),
-        bottom=Side(style="thin", color="CCCCCC"),
-    )
-
-    def hdr(cell, fill=None, size=9, bold=True, color="FFFFFF"):
-        cell.fill = fill or red_fill
+    def hdr(self, cell, fill=None, size=9, bold=True, color="FFFFFF"):
+        cell.fill = fill or self.red_fill
         cell.font = Font(bold=bold, size=size, color=color)
         cell.alignment = Alignment(horizontal="center", vertical="center", wrap_text=True)
-        cell.border = thin
+        cell.border = self.thin
 
-    def dat(cell, fill=None, size=9, bold=False, align="left", wrap=True):
+    def dat(self, cell, fill=None, size=9, bold=False, align="left", wrap=True):
         if fill:
             cell.fill = fill
         cell.font = Font(size=size, bold=bold)
         cell.alignment = Alignment(horizontal=align, vertical="top", wrap_text=wrap)
-        cell.border = thin
+        cell.border = self.thin
 
+    @staticmethod
     def set_col_widths(ws, widths: dict):
         for col, width in widths.items():
             ws.column_dimensions[get_column_letter(col)].width = width
 
-    def title_row(ws, text, cols="A:F", height=32):
-        ws.merge_cells(f"{cols}1")
-        c = ws["A1"]
-        c.value = text
-        c.fill = red_fill
-        c.font = Font(bold=True, size=13, color="FFFFFF")
-        c.alignment = Alignment(horizontal="center", vertical="center")
-        ws.row_dimensions[1].height = height
 
-    module   = workbook_data.get("module_detected", "General")
+def _write_summary_sheet(wb, styles, workbook_data, validation, test_cases, impact, module):
     filename = workbook_data.get("filename", "Config Workbook")
     score    = validation.get("completeness_score", 0)
     status   = validation.get("status", "UNKNOWN")
 
-    # ── Sheet 1: Summary Dashboard ─────────────────────────────────────────────
     ws1 = wb.active
     ws1.title = "Summary"
     ws1.merge_cells("A1:G1")
     c = ws1["A1"]
     c.value = "ORACLE FUSION — CONFIGURATION WORKBOOK REVIEW"
-    c.fill = red_fill
+    c.fill = styles.red_fill
     c.font = Font(bold=True, size=14, color="FFFFFF")
     c.alignment = Alignment(horizontal="center", vertical="center")
     ws1.row_dimensions[1].height = 34
@@ -142,7 +117,7 @@ def build_config_excel(
 
     if impact and areas:
         risk_level = impact.get("overall_risk_level", "LOW")
-        risk_fill = red_fill if risk_level == "HIGH" else amber_fill if risk_level == "MEDIUM" else green_fill
+        risk_fill = styles.red_fill if risk_level == "HIGH" else styles.amber_fill if risk_level == "MEDIUM" else styles.green_fill
         stat_labels = ["Release Risk", "Areas Impacted", "Config Changes Req.", "Retest Required", "Critical (High-Sev)", "Workbook Complete"]
         stat_values = [
             risk_level,
@@ -152,9 +127,9 @@ def build_config_excel(
             high_sev_count,
             f"{score}/100",
         ]
-        fills_row = [risk_fill, orange_fill, red_fill, amber_fill, red_fill, blue_fill]
+        fills_row = [risk_fill, styles.orange_fill, styles.red_fill, styles.amber_fill, styles.red_fill, styles.blue_fill]
     else:
-        score_fill = green_fill if score >= 80 else amber_fill if score >= 60 else red_fill
+        score_fill = styles.green_fill if score >= 80 else styles.amber_fill if score >= 60 else styles.red_fill
         stat_labels = ["Completeness", "Total Items", "Configured", "TBD / Pending", "High-Risk TBD", "Tests Generated"]
         stat_values = [
             f"{score}/100 {status}",
@@ -164,17 +139,17 @@ def build_config_excel(
             validation.get("high_risk_tbd_count", 0),
             len(test_cases),
         ]
-        fills_row = [score_fill, blue_fill, green_fill, amber_fill, red_fill, blue_fill]
+        fills_row = [score_fill, styles.blue_fill, styles.green_fill, styles.amber_fill, styles.red_fill, styles.blue_fill]
 
     ws1.row_dimensions[4].height = 18
     ws1.row_dimensions[5].height = 36
     for ci, (lbl, val, fl) in enumerate(zip(stat_labels, stat_values, fills_row), 1):
         lc = ws1.cell(row=4, column=ci, value=lbl)
         lc.fill = fl; lc.font = Font(bold=True, size=9, color="FFFFFF")
-        lc.alignment = Alignment(horizontal="center", vertical="center"); lc.border = thin
+        lc.alignment = Alignment(horizontal="center", vertical="center"); lc.border = styles.thin
         vc = ws1.cell(row=5, column=ci, value=val)
         vc.fill = fl; vc.font = Font(bold=True, size=16 if ci > 1 else 13, color="FFFFFF")
-        vc.alignment = Alignment(horizontal="center", vertical="center"); vc.border = thin
+        vc.alignment = Alignment(horizontal="center", vertical="center"); vc.border = styles.thin
 
     # Detail table
     details = [
@@ -192,11 +167,11 @@ def build_config_excel(
 
     for rn, (lbl, val) in enumerate(details, 7):
         lc = ws1.cell(row=rn, column=1, value=lbl)
-        lc.fill = gray_fill; lc.font = Font(bold=True, size=9)
-        lc.border = thin; lc.alignment = Alignment(horizontal="left", vertical="top")
+        lc.fill = styles.gray_fill; lc.font = Font(bold=True, size=9)
+        lc.border = styles.thin; lc.alignment = Alignment(horizontal="left", vertical="top")
         ws1.merge_cells(f"B{rn}:G{rn}")
         vc = ws1.cell(row=rn, column=2, value=str(val))
-        vc.font = Font(size=9); vc.border = thin
+        vc.font = Font(size=9); vc.border = styles.thin
         vc.alignment = Alignment(horizontal="left", vertical="top", wrap_text=True)
         ws1.row_dimensions[rn].height = est_row_height([lbl, str(val)], [26, 107], font_pt=9, min_height=18)
 
@@ -206,20 +181,21 @@ def build_config_excel(
         rn = len(details) + 8
         ws1.merge_cells(f"A{rn}:G{rn}")
         c = ws1.cell(row=rn, column=1, value="ISSUES IDENTIFIED")
-        c.fill = amber_fill; c.font = Font(bold=True, size=10, color="FFFFFF")
-        c.alignment = Alignment(horizontal="left", vertical="center"); c.border = thin
+        c.fill = styles.amber_fill; c.font = Font(bold=True, size=10, color="FFFFFF")
+        c.alignment = Alignment(horizontal="left", vertical="center"); c.border = styles.thin
         ws1.row_dimensions[rn].height = 20
         for i, issue in enumerate(issues, rn+1):
             ws1.merge_cells(f"A{i}:G{i}")
             c = ws1.cell(row=i, column=1, value=f"• {issue}")
-            c.fill = amber_soft; c.font = Font(size=9)
+            c.fill = styles.amber_soft; c.font = Font(size=9)
             c.alignment = Alignment(horizontal="left", vertical="top", wrap_text=True)
-            c.border = thin
+            c.border = styles.thin
             ws1.row_dimensions[i].height = est_row_height([f"• {issue}"], [151], font_pt=9, min_height=18)
 
-    set_col_widths(ws1, {1:26, 2:35, 3:18, 4:18, 5:18, 6:18, 7:18})
+    styles.set_col_widths(ws1, {1:26, 2:35, 3:18, 4:18, 5:18, 6:18, 7:18})
 
-    # ── Sheet 2: Config Items ──────────────────────────────────────────────────
+
+def _write_items_sheet(wb, styles, items):
     ws2 = wb.create_sheet("Config Items")
     ws2.freeze_panes = "A2"
 
@@ -232,14 +208,16 @@ def build_config_excel(
     headers2 = ["Sheet / Area", "Parameter / Config Item", "Configured Value", "Status", "Notes", "TBD?", "Compliance-Sensitive?"]
     widths2   = {1:20, 2:40, 3:35, 4:14, 5:40, 6:10, 7:12}
     for ci, h in enumerate(headers2, 1):
-        hdr(ws2.cell(row=1, column=ci, value=h))
+        styles.hdr(ws2.cell(row=1, column=ci, value=h))
     ws2.row_dimensions[1].height = 20
-    set_col_widths(ws2, widths2)
+    styles.set_col_widths(ws2, widths2)
 
-    for ri, item in enumerate(workbook_data.get("config_items", []), 2):
+    for ri, item in enumerate(items, 2):
         is_tbd = item.get("is_tbd", False)
         is_hr  = item.get("is_high_risk", False)
-        row_fill = red_soft if (is_hr and is_tbd) else amber_soft if is_tbd else green_soft if not is_tbd else white_fill
+        row_fill = styles.green_soft
+        if is_tbd:
+            row_fill = styles.red_soft if is_hr else styles.amber_soft
 
         vals = [
             item.get("sheet", ""),
@@ -252,14 +230,15 @@ def build_config_excel(
         ]
         for ci, v in enumerate(vals, 1):
             c = ws2.cell(row=ri, column=ci, value=v)
-            dat(c, fill=row_fill)
+            styles.dat(c, fill=row_fill)
             if ci == 6 and is_tbd:
                 c.font = Font(size=9, bold=True, color=AMBER)
             if ci == 7 and is_hr:
                 c.font = Font(size=9, bold=True, color=ORACLE_RED)
         ws2.row_dimensions[ri].height = est_row_height(vals, [widths2[i] for i in sorted(widths2)], font_pt=9, min_height=16)
 
-    # ── Sheet 3: Test Cases ────────────────────────────────────────────────────
+
+def _write_cases_sheet(wb, styles, test_cases):
     ws3 = wb.create_sheet("Config Test Cases")
     ws3.freeze_panes = "A2"
 
@@ -267,12 +246,12 @@ def build_config_excel(
                 "Priority", "Action Required", "Objective", "Pre-conditions", "Steps", "Expected Result", "Source"]
     widths3   = {1:10, 2:38, 3:12, 4:20, 5:12, 6:11, 7:20, 8:45, 9:40, 10:60, 11:45, 12:20}
     for ci, h in enumerate(headers3, 1):
-        hdr(ws3.cell(row=1, column=ci, value=h))
+        styles.hdr(ws3.cell(row=1, column=ci, value=h))
     ws3.row_dimensions[1].height = 20
-    set_col_widths(ws3, widths3)
+    styles.set_col_widths(ws3, widths3)
 
-    tc_fills = {"Positive": green_soft, "Negative": red_soft, "Boundary": amber_soft}
-    tc_fill_default = PatternFill("solid", fgColor="FFFFFF")
+    tc_fills = {"Positive": styles.green_soft, "Negative": styles.red_soft, "Boundary": styles.amber_soft}
+    tc_fill_default = styles.white_fill
     critical_fill = PatternFill("solid", fgColor="FFD6D6")
     for ri, tc in enumerate(test_cases, 2):
         priority = tc.get("priority", "")
@@ -308,7 +287,7 @@ def build_config_excel(
         ]
         for ci, v in enumerate(vals, 1):
             c = ws3.cell(row=ri, column=ci, value=v)
-            dat(c, fill=tf)
+            styles.dat(c, fill=tf)
             if ci == 6 and is_critical:
                 c.font = Font(size=9, bold=True, color=ORACLE_RED)
             if ci == 7 and action:
@@ -316,31 +295,32 @@ def build_config_excel(
         ws3.row_dimensions[ri].height = est_row_height(
             [as_text(v) for v in vals], [widths3[i] for i in sorted(widths3)], font_pt=9, min_height=16)
 
-    # ── Sheet 4: High-Risk & TBD ───────────────────────────────────────────────
+
+def _write_sensitive_items_sheet(wb, styles, items):
     ws4 = wb.create_sheet("High-Risk & TBD")
     ws4.freeze_panes = "A2"
 
     ws4.merge_cells("A1:F1")
     c = ws4["A1"]
     c.value = "COMPLIANCE-SENSITIVE AND TBD CONFIG ITEMS — VERIFY BEFORE UAT"
-    c.fill = red_fill; c.font = Font(bold=True, size=12, color="FFFFFF")
+    c.fill = styles.red_fill; c.font = Font(bold=True, size=12, color="FFFFFF")
     c.alignment = Alignment(horizontal="center", vertical="center")
     ws4.row_dimensions[1].height = 28
 
     headers4 = ["Sheet / Area", "Parameter", "Current Value", "Flag", "Action Required", "Owner"]
     widths4   = {1:22, 2:40, 3:30, 4:16, 5:55, 6:20}
     for ci, h in enumerate(headers4, 1):
-        hdr(ws4.cell(row=2, column=ci, value=h), fill=blue_fill)
+        styles.hdr(ws4.cell(row=2, column=ci, value=h), fill=styles.blue_fill)
     ws4.row_dimensions[2].height = 20
-    set_col_widths(ws4, widths4)
+    styles.set_col_widths(ws4, widths4)
 
     ri = 3
-    high_risk_tbd = [i for i in workbook_data.get("config_items", [])
+    high_risk_tbd = [i for i in items
                      if i.get("is_high_risk") or i.get("is_tbd")]
     for item in high_risk_tbd:
         is_hr = item.get("is_high_risk", False)
         is_tbd = item.get("is_tbd", False)
-        row_fill = PatternFill("solid", fgColor="FEE2E2") if is_hr else PatternFill("solid", fgColor="FEF3C7")
+        row_fill = styles.red_soft if is_hr else styles.amber_soft
         action = (
             "CRITICAL: Finalise decision and update config before UAT" if is_hr and is_tbd else
             "COMPLIANCE-SENSITIVE: Verify setting is correct and add dedicated test case" if is_hr else
@@ -352,173 +332,202 @@ def build_config_excel(
         ]
         for ci, v in enumerate(vals, 1):
             c = ws4.cell(row=ri, column=ci, value=v)
-            dat(c, fill=row_fill)
+            styles.dat(c, fill=row_fill)
             if ci == 4:
                 c.font = Font(size=9, bold=True, color=ORACLE_RED if is_hr else AMBER)
         ws4.row_dimensions[ri].height = est_row_height(vals, [widths4[i] for i in sorted(widths4)], font_pt=9, min_height=18)
         ri += 1
 
-    # ── Sheet 5: Release Impact (always present now) ───────────────────────────
-    if impact:
-        ws5 = wb.create_sheet("Release Impact")
-        ws5.freeze_panes = "A3"
 
-        risk = impact.get("overall_risk_level", "LOW")
-        risk_fill = red_fill if risk == "HIGH" else orange_fill if risk == "MEDIUM" else green_fill
-        rn_flag = " — Release Notes Applied" if impact.get("release_notes_provided") else ""
+def _write_release_impact_sheet(wb, styles, impact):
+    ws5 = wb.create_sheet("Release Impact")
+    ws5.freeze_panes = "A3"
 
-        ws5.merge_cells("A1:G1")
-        c = ws5["A1"]
-        c.value = f"IMPACTED AREAS & RELEASE IMPACT — Overall Risk: {risk}{rn_flag}"
-        c.fill = risk_fill; c.font = Font(bold=True, size=12, color="FFFFFF")
-        c.alignment = Alignment(horizontal="center", vertical="center")
-        ws5.row_dimensions[1].height = 28
+    risk = impact.get("overall_risk_level", "LOW")
+    risk_fill = styles.red_fill if risk == "HIGH" else styles.orange_fill if risk == "MEDIUM" else styles.green_fill
+    rn_flag = " — Release Notes Applied" if impact.get("release_notes_provided") else ""
 
-        # ── Section A: Impacted process areas ─────────────────────────────────
-        ws5.merge_cells("A2:G2")
-        c = ws5["A2"]
-        c.value = "BUSINESS PROCESS AREAS TO TEST"
-        c.fill = blue_fill; c.font = Font(bold=True, size=10, color="FFFFFF")
-        c.alignment = Alignment(horizontal="left", vertical="center"); c.border = thin
-        ws5.row_dimensions[2].height = 20
+    ws5.merge_cells("A1:G1")
+    c = ws5["A1"]
+    c.value = f"IMPACTED AREAS & RELEASE IMPACT — Overall Risk: {risk}{rn_flag}"
+    c.fill = risk_fill; c.font = Font(bold=True, size=12, color="FFFFFF")
+    c.alignment = Alignment(horizontal="center", vertical="center")
+    ws5.row_dimensions[1].height = 28
 
-        # "Severity" (not "Priority") — the Config Test Cases sheet already has its
-        # own "Priority" column for individual test cases; using the same word here
-        # for area-level severity made two different-but-related scales look like
-        # a data mismatch when their counts didn't line up 1:1.
-        headers_a = ["Process Area", "Severity", "Test Focus", "Driven by Config Items"]
-        widths5   = {1:36, 2:12, 3:55, 4:45, 5:1, 6:1, 7:1}
-        for ci, h in enumerate(headers_a, 1):
-            hdr(ws5.cell(row=3, column=ci, value=h), fill=blue_fill)
-        ws5.row_dimensions[3].height = 18
+    # ── Section A: Impacted process areas ─────────────────────────────────
+    ws5.merge_cells("A2:G2")
+    c = ws5["A2"]
+    c.value = "BUSINESS PROCESS AREAS TO TEST"
+    c.fill = styles.blue_fill; c.font = Font(bold=True, size=10, color="FFFFFF")
+    c.alignment = Alignment(horizontal="left", vertical="center"); c.border = styles.thin
+    ws5.row_dimensions[2].height = 20
 
-        ri5 = 4
-        _sev_fill = {
-            "HIGH": PatternFill("solid", fgColor="FEE2E2"),
-            "MEDIUM": PatternFill("solid", fgColor="FEF3C7"),
-            "LOW": PatternFill("solid", fgColor="E0F2FE"),
-        }
-        for area in impact.get("impacted_areas", []):
-            severity = area.get("severity", "")
-            is_high = severity == "HIGH"
-            row_fill = _sev_fill.get(severity, PatternFill("solid", fgColor="FFFFFF"))
+    # "Severity" (not "Priority") — the Config Test Cases sheet already has its
+    # own "Priority" column for individual test cases; using the same word here
+    # for area-level severity made two different-but-related scales look like
+    # a data mismatch when their counts didn't line up 1:1.
+    headers_a = ["Process Area", "Severity", "Test Focus", "Driven by Config Items"]
+    widths5   = {1:36, 2:12, 3:55, 4:45, 5:1, 6:1, 7:1}
+    for ci, h in enumerate(headers_a, 1):
+        styles.hdr(ws5.cell(row=3, column=ci, value=h), fill=styles.blue_fill)
+    ws5.row_dimensions[3].height = 18
+
+    ri5 = 4
+    _sev_fill = {
+        "HIGH": styles.red_soft,
+        "MEDIUM": styles.amber_soft,
+        "LOW": styles.blue_soft,
+    }
+    for area in impact.get("impacted_areas", []):
+        severity = area.get("severity", "")
+        is_high = severity == "HIGH"
+        row_fill = _sev_fill.get(severity, styles.white_fill)
+        vals = [
+            area.get("area", ""),
+            severity,
+            area.get("test_focus", ""),
+            ", ".join(area.get("driven_by", [])),
+        ]
+        for ci, v in enumerate(vals, 1):
+            c = ws5.cell(row=ri5, column=ci, value=v)
+            styles.dat(c, fill=row_fill)
+            if ci == 2:
+                c.font = Font(size=9, bold=True, color=ORACLE_RED if is_high else AMBER)
+        ws5.row_dimensions[ri5].height = est_row_height(vals, [36, 12, 55, 45], font_pt=9, min_height=18)
+        ri5 += 1
+
+    # ── Section B: TBD risks ───────────────────────────────────────────────
+    tbd_risks = impact.get("tbd_risks", [])
+    if tbd_risks:
+        ri5 += 1
+        ws5.merge_cells(f"A{ri5}:G{ri5}")
+        c = ws5.cell(row=ri5, column=1, value="TBD CONFIG ITEMS — IMPACT UNKNOWN UNTIL DECIDED")
+        c.fill = styles.amber_fill; c.font = Font(bold=True, size=10, color="FFFFFF")
+        c.alignment = Alignment(horizontal="left", vertical="center"); c.border = styles.thin
+        ws5.row_dimensions[ri5].height = 20
+        ri5 += 1
+        for tbd in tbd_risks:
+            ws5.merge_cells(f"A{ri5}:G{ri5}")
+            c = ws5.cell(row=ri5, column=1,
+                         value=f"• {tbd.get('parameter','')} (Sheet: {tbd.get('sheet','')}) — {tbd.get('note','')}")
+            styles.dat(c, fill=styles.amber_soft)
+            ws5.row_dimensions[ri5].height = est_row_height([c.value], [150], font_pt=9, min_height=16)
+            ri5 += 1
+
+    # ── Section C: Recommendations ─────────────────────────────────────────
+    recs = impact.get("recommendations", [])
+    if recs:
+        ri5 += 1
+        ws5.merge_cells(f"A{ri5}:G{ri5}")
+        c = ws5.cell(row=ri5, column=1, value="RECOMMENDATIONS")
+        c.fill = styles.blue_fill; c.font = Font(bold=True, size=10, color="FFFFFF")
+        c.alignment = Alignment(horizontal="left", vertical="center"); c.border = styles.thin
+        ws5.row_dimensions[ri5].height = 20
+        for rec in recs:
+            ri5 += 1
+            ws5.merge_cells(f"A{ri5}:G{ri5}")
+            c = ws5.cell(row=ri5, column=1, value=f"• {rec}")
+            styles.dat(c, fill=styles.blue_soft)
+            ws5.row_dimensions[ri5].height = est_row_height([c.value], [150], font_pt=9, min_height=18)
+
+    styles.set_col_widths(ws5, widths5)
+
+
+def _write_new_features_sheet(wb, styles, release_whats_new):
+    ws6 = wb.create_sheet("New Features & AI")
+    ws6.freeze_panes = "A3"
+
+    counts = release_whats_new.get("counts", {})
+    ws6.merge_cells("A1:E1")
+    c = ws6["A1"]
+    c.value = (f"RELEASE {release_whats_new.get('release','')} — "
+               f"{counts.get('total',0)} feature(s), {counts.get('opt_in',0)} opt-in, "
+               f"{counts.get('mandatory',0)} mandatory")
+    c.fill = styles.blue_fill; c.font = Font(bold=True, size=12, color="FFFFFF")
+    c.alignment = Alignment(horizontal="center", vertical="center")
+    ws6.row_dimensions[1].height = 24
+
+    headers6 = ["Module", "Feature", "Type", "Opt-In / Mandatory", "Description"]
+    widths6 = {1: 18, 2: 34, 3: 12, 4: 16, 5: 60}
+    for ci, h in enumerate(headers6, 1):
+        styles.hdr(ws6.cell(row=2, column=ci, value=h), fill=styles.blue_fill)
+    ws6.row_dimensions[2].height = 18
+
+    ri6 = 3
+    for rwn_module, feats in (release_whats_new.get("modules") or {}).items():
+        for f in feats:
+            opt_in = bool(f.get("opt_in_required"))
+            row_fill = styles.amber_soft if opt_in else styles.green_soft
             vals = [
-                area.get("area", ""),
-                severity,
-                area.get("test_focus", ""),
-                ", ".join(area.get("driven_by", [])),
+                rwn_module, f.get("feature_name", ""), f.get("change_type", ""),
+                "Opt-In" if opt_in else "Mandatory", f.get("description", ""),
             ]
             for ci, v in enumerate(vals, 1):
-                c = ws5.cell(row=ri5, column=ci, value=v)
-                dat(c, fill=row_fill)
-                if ci == 2:
-                    c.font = Font(size=9, bold=True, color=ORACLE_RED if is_high else AMBER)
-            ws5.row_dimensions[ri5].height = est_row_height(vals, [36, 12, 55, 45], font_pt=9, min_height=18)
-            ri5 += 1
+                styles.dat(ws6.cell(row=ri6, column=ci, value=v), fill=row_fill)
+            ri6 += 1
+    styles.set_col_widths(ws6, widths6)
 
-        # ── Section B: TBD risks ───────────────────────────────────────────────
-        tbd_risks = impact.get("tbd_risks", [])
-        if tbd_risks:
-            ri5 += 1
-            ws5.merge_cells(f"A{ri5}:G{ri5}")
-            c = ws5.cell(row=ri5, column=1, value="TBD CONFIG ITEMS — IMPACT UNKNOWN UNTIL DECIDED")
-            c.fill = amber_fill; c.font = Font(bold=True, size=10, color="FFFFFF")
-            c.alignment = Alignment(horizontal="left", vertical="center"); c.border = thin
-            ws5.row_dimensions[ri5].height = 20
-            ri5 += 1
-            for tbd in tbd_risks:
-                ws5.merge_cells(f"A{ri5}:G{ri5}")
-                c = ws5.cell(row=ri5, column=1,
-                             value=f"• {tbd.get('parameter','')} (Sheet: {tbd.get('sheet','')}) — {tbd.get('note','')}")
-                dat(c, fill=amber_soft)
-                ws5.row_dimensions[ri5].height = est_row_height([c.value], [150], font_pt=9, min_height=16)
-                ri5 += 1
-
-        # ── Section C: Recommendations ─────────────────────────────────────────
-        recs = impact.get("recommendations", [])
-        if recs:
-            ri5 += 1
-            ws5.merge_cells(f"A{ri5}:G{ri5}")
-            c = ws5.cell(row=ri5, column=1, value="RECOMMENDATIONS")
-            c.fill = blue_fill; c.font = Font(bold=True, size=10, color="FFFFFF")
-            c.alignment = Alignment(horizontal="left", vertical="center"); c.border = thin
-            ws5.row_dimensions[ri5].height = 20
-            for rec in recs:
-                ri5 += 1
-                ws5.merge_cells(f"A{ri5}:G{ri5}")
-                c = ws5.cell(row=ri5, column=1, value=f"• {rec}")
-                dat(c, fill=blue_soft)
-                ws5.row_dimensions[ri5].height = est_row_height([c.value], [150], font_pt=9, min_height=18)
-
-        set_col_widths(ws5, widths5)
-
-    # ── Sheet 6: New Features & AI Capabilities (optional — only when the
-    # caller supplied a release_whats_new payload from core/release_whats_new.py) ──
-    if release_whats_new and release_whats_new.get("available"):
-        ws6 = wb.create_sheet("New Features & AI")
-        ws6.freeze_panes = "A3"
-
-        counts = release_whats_new.get("counts", {})
-        ws6.merge_cells("A1:E1")
-        c = ws6["A1"]
-        c.value = (f"RELEASE {release_whats_new.get('release','')} — "
-                   f"{counts.get('total',0)} feature(s), {counts.get('opt_in',0)} opt-in, "
-                   f"{counts.get('mandatory',0)} mandatory")
-        c.fill = blue_fill; c.font = Font(bold=True, size=12, color="FFFFFF")
-        c.alignment = Alignment(horizontal="center", vertical="center")
-        ws6.row_dimensions[1].height = 24
-
-        headers6 = ["Module", "Feature", "Type", "Opt-In / Mandatory", "Description"]
-        widths6 = {1: 18, 2: 34, 3: 12, 4: 16, 5: 60}
-        for ci, h in enumerate(headers6, 1):
-            hdr(ws6.cell(row=2, column=ci, value=h), fill=blue_fill)
-        ws6.row_dimensions[2].height = 18
-
-        ri6 = 3
-        for rwn_module, feats in (release_whats_new.get("modules") or {}).items():
-            for f in feats:
-                opt_in = bool(f.get("opt_in_required"))
-                row_fill = amber_soft if opt_in else green_soft
-                vals = [
-                    rwn_module, f.get("feature_name", ""), f.get("change_type", ""),
-                    "Opt-In" if opt_in else "Mandatory", f.get("description", ""),
-                ]
-                for ci, v in enumerate(vals, 1):
-                    dat(ws6.cell(row=ri6, column=ci, value=v), fill=row_fill)
-                ri6 += 1
-        set_col_widths(ws6, widths6)
-
-        # AI capabilities block, appended below the feature table.
-        ai = release_whats_new.get("ai_summary") or {}
-        agents = ai.get("agents") or []
+    # AI capabilities block, appended below the feature table.
+    ai = release_whats_new.get("ai_summary") or {}
+    agents = ai.get("agents") or []
+    ri6 += 1
+    ws6.merge_cells(f"A{ri6}:E{ri6}")
+    carried = ai.get("agents_carried_from")
+    title = (f"AI CAPABILITIES — {len(agents)} agent(s)"
+             + (f" (carried forward from {carried})" if carried else ""))
+    c = ws6.cell(row=ri6, column=1, value=title)
+    c.fill = styles.red_fill; c.font = Font(bold=True, size=10, color="FFFFFF")
+    c.alignment = Alignment(horizontal="left", vertical="center"); c.border = styles.thin
+    ws6.row_dimensions[ri6].height = 20
+    ri6 += 1
+    headers_ai = ["Agent", "Module", "Risk", "Enablement", "Description"]
+    for ci, h in enumerate(headers_ai, 1):
+        styles.hdr(ws6.cell(row=ri6, column=ci, value=h), fill=styles.red_fill)
+    ws6.row_dimensions[ri6].height = 18
+    for a in agents:
+        ri6 += 1
+        vals = [a.get("agent_name", ""), a.get("module", ""), a.get("risk_level", ""),
+                a.get("enablement", ""), a.get("description", "")]
+        for ci, v in enumerate(vals, 1):
+            styles.dat(ws6.cell(row=ri6, column=ci, value=v), fill=styles.blue_soft)
+    if not agents:
         ri6 += 1
         ws6.merge_cells(f"A{ri6}:E{ri6}")
-        carried = ai.get("agents_carried_from")
-        title = (f"AI CAPABILITIES — {len(agents)} agent(s)"
-                 + (f" (carried forward from {carried})" if carried else ""))
-        c = ws6.cell(row=ri6, column=1, value=title)
-        c.fill = red_fill; c.font = Font(bold=True, size=10, color="FFFFFF")
-        c.alignment = Alignment(horizontal="left", vertical="center"); c.border = thin
-        ws6.row_dimensions[ri6].height = 20
-        ri6 += 1
-        headers_ai = ["Agent", "Module", "Risk", "Enablement", "Description"]
-        for ci, h in enumerate(headers_ai, 1):
-            hdr(ws6.cell(row=ri6, column=ci, value=h), fill=red_fill)
-        ws6.row_dimensions[ri6].height = 18
-        for a in agents:
-            ri6 += 1
-            vals = [a.get("agent_name", ""), a.get("module", ""), a.get("risk_level", ""),
-                    a.get("enablement", ""), a.get("description", "")]
-            for ci, v in enumerate(vals, 1):
-                dat(ws6.cell(row=ri6, column=ci, value=v), fill=blue_soft)
-        if not agents:
-            ri6 += 1
-            ws6.merge_cells(f"A{ri6}:E{ri6}")
-            dat(ws6.cell(row=ri6, column=1,
-                         value=f"No curated AI-agent entries for {release_whats_new.get('release','')} yet."),
-                fill=PatternFill("solid", fgColor="FFFFFF"))
+        styles.dat(ws6.cell(row=ri6, column=1,
+                     value=f"No curated AI-agent entries for {release_whats_new.get('release','')} yet."),
+            fill=styles.white_fill)
 
-    # ── Save ──────────────────────────────────────────────────────────────────
+
+def build_config_excel(
+    workbook_data: dict,
+    validation: dict,
+    test_cases: list,
+    impact: Optional[dict],
+    output_dir: str,
+    release_whats_new: Optional[dict] = None,
+) -> str:
+    """Build the configuration review workbook and return its file path."""
+    from openpyxl import Workbook
+
+    # Customer workbook cells and model-written test cases: strip control characters up front
+    # (openpyxl raises on them) - the data is otherwise unchanged.
+    workbook_data, validation, test_cases, impact, release_whats_new = (
+        clean_tree(workbook_data), clean_tree(validation), clean_tree(test_cases), clean_tree(impact),
+        clean_tree(release_whats_new))
+
+    wb = Workbook()
+    styles = _ConfigWorkbookStyles()
+    module = workbook_data.get("module_detected", "General")
+    items = workbook_data.get("config_items", [])
+    _write_summary_sheet(wb, styles, workbook_data, validation, test_cases, impact, module)
+    _write_items_sheet(wb, styles, items)
+    _write_cases_sheet(wb, styles, test_cases)
+    _write_sensitive_items_sheet(wb, styles, items)
+    if impact:
+        _write_release_impact_sheet(wb, styles, impact)
+    if release_whats_new and release_whats_new.get("available"):
+        _write_new_features_sheet(wb, styles, release_whats_new)
+
     Path(output_dir).mkdir(parents=True, exist_ok=True)
     module_safe = re.sub(r"[^A-Za-z0-9_-]+", "_", module)[:40].strip("_")
     filename_out = f"ConfigReview_{module_safe}_{_timestamp()}.xlsx"

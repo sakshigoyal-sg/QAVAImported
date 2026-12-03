@@ -13,11 +13,12 @@ from __future__ import annotations
 
 import io
 import time
-from collections import defaultdict
+from collections import Counter, defaultdict
 from typing import Dict, List
 
 from core import config_testing, integration_readiness
 from core.config_platform import store
+from core.design_extraction import consolidate_integration_rows
 from core.configuration_review import canon_value as canonical_value
 from core.verification_status import (BLOCKED, FAIL, NEEDS_MANUAL_VALIDATION, NOT_EXECUTED, PASS,
                                       process_readiness)
@@ -30,72 +31,115 @@ def _process_for(obj: str) -> str:
     return PROCESS_OF_OBJECT.get((obj or "").lower(), f"Other: {obj or 'unassigned'}")
 
 
-def build_report(project_id: int) -> Dict:
-    reqs = store.list_requirements(project_id)
-    changes = store.list_change_requests(project_id)
-    checks = config_testing.latest_by_subject(store.list_checks(project_id))
-    integrations = integration_readiness.assess(project_id)
+_FUNCTIONAL_TYPES = ("functional", "regression", "e2e")
 
-    by_state = defaultdict(int)
-    for c in changes:
-        by_state[c["state"]] += 1
+
+def build_report(project_id: int) -> Dict:
+    snapshot = store.read_readiness_snapshot(project_id)
+    checks = config_testing.latest_by_subject(snapshot.checks)
+    integrations = integration_readiness.assess_recorded_results(
+        consolidate_integration_rows(snapshot.integrations), snapshot.checks,
+    )
+    return _summarize(project_id, snapshot.requirements, snapshot.changes, checks, integrations)
+
+
+def _summarize(project_id, reqs, changes, checks, integrations):
+    config_reqs = [r for r in reqs if r["target_object"] and r["target_field"] and r["status"] != "outdated"]
+    configured, unconfigured = _partition_requirements(config_reqs, changes)
+    fn_checks = [c for c in checks if c["check_type"] in _FUNCTIONAL_TYPES]
+    object_by_request = {c["id"]: _change_object(c).lower() for c in changes}
+    checks_by_object = defaultdict(list)
+    passed_requests = set()
+    for check in checks:
+        request = check["request_id"]
+        if request not in object_by_request:
+            continue
+        checks_by_object[object_by_request[request]].append(check)
+        if check["check_type"] in ("functional", "e2e") and check["status"] == PASS:
+            passed_requests.add(request)
+
+    processes = _process_summaries(config_reqs, changes, checks_by_object, integrations)
+    overall = _overall(reqs, changes, len(configured), len(unconfigured), fn_checks, integrations)
+    trace = _traceability(configured, unconfigured, changes, passed_requests, fn_checks, integrations, processes)
+    outstanding = _outstanding_actions(reqs, changes, integrations, fn_checks)
+    return {"project_id": project_id, "generated_at": time.time(), "overall": overall, "processes": processes,
+            "traceability": trace, "outstanding_actions": outstanding,
+            "basis": ("Counts and statuses come from stored requirements, change requests, Fusion readbacks "
+                      "and recorded test and integration results. A configuration readback PASS is not "
+                      "treated as proof that a process works.")}
+
+
+def _change_object(change):
+    return (change["plan"] or {}).get("object") or "Department"
+
+
+def _partition_requirements(config_reqs, changes):
     configured_fields = defaultdict(dict)  # object -> {field: the value a VERIFIED change set}
     for c in changes:
         if c["state"] == "VERIFIED":
             plan = c["plan"] or {}
             for f, v in (plan.get("target") or {}).items():
-                configured_fields[(plan.get("object") or "Department").lower()][f.lower()] = v
+                configured_fields[_change_object(c).lower()][f.lower()] = v
 
-    def _satisfied(r) -> bool:
-        """Configured AND verified means a verified change set this field to the value the
-        requirement asks for. Counting a requirement as done because the same field was touched
-        (to a different value) overstated readiness."""
-        done = configured_fields.get(r["target_object"].lower(), {})
-        field_key = r["target_field"].lower()
-        if field_key not in done:
-            return False
-        expected = r.get("expected_value")
-        if expected in (None, ""):
-            return True        # the requirement states no value: the field was configured and verified
-        return canonical_value(done[field_key]) == canonical_value(expected)
+    configured, unconfigured = [], []
+    for requirement in config_reqs:
+        bucket = configured if _requirement_satisfied(requirement, configured_fields) else unconfigured
+        bucket.append(requirement)
+    return configured, unconfigured
 
-    config_reqs = [r for r in reqs if r["target_object"] and r["target_field"] and r["status"] != "outdated"]
-    configured = [r for r in config_reqs if _satisfied(r)]
-    unconfigured = [r for r in config_reqs if r not in configured]
-    fn_checks = [c for c in checks if c["check_type"] in ("functional", "regression", "e2e")]
 
-    def count(status, types=("functional", "regression", "e2e")):
-        return sum(1 for c in checks if c["check_type"] in types and c["status"] == status)
+def _requirement_satisfied(r, configured_fields) -> bool:
+    """Configured AND verified means a verified change set this field to the value the
+    requirement asks for. Counting a requirement as done because the same field was touched
+    (to a different value) overstated readiness."""
+    done = configured_fields.get(r["target_object"].lower(), {})
+    field_key = r["target_field"].lower()
+    if field_key not in done:
+        return False
+    expected = r.get("expected_value")
+    if expected in (None, ""):
+        return True        # the requirement states no value: the field was configured and verified
+    return canonical_value(done[field_key]) == canonical_value(expected)
 
-    overall = {
-        "requirements_identified": len([r for r in reqs if r["status"] != "outdated"]),
-        "requirements_with_config_values": len(config_reqs),
-        "requirements_configured_and_verified": len(configured),
+
+def _overall(reqs, changes, configured_count, unconfigured_count, fn_checks, integrations):
+    by_state = Counter(c["state"] for c in changes)
+    counts = Counter(c["status"] for c in fn_checks)
+    verified_integrations = sum(1 for i in integrations if i["readiness"] == "CONFIGURED_AND_VERIFIED")
+    return {
+        "requirements_identified": sum(1 for r in reqs if r["status"] != "outdated"),
+        "requirements_with_config_values": configured_count + unconfigured_count,
+        "requirements_configured_and_verified": configured_count,
         "requirements_open": sum(1 for r in reqs if r["status"] in ("open_question", "assumption", "conflict")),
         "changes_by_state": dict(by_state),
         "changes_verified": by_state.get("VERIFIED", 0),
         "changes_failed_or_partial": by_state.get("FAILED", 0) + by_state.get("PARTIAL", 0),
         "changes_outcome_unknown": by_state.get("OUTCOME_UNKNOWN", 0) + by_state.get("RECONCILIATION_REQUIRED", 0),
-        "tests_passed": count(PASS),
-        "tests_failed": count(FAIL),
-        "tests_blocked_or_not_executed": count(BLOCKED) + count(NOT_EXECUTED) + count(NEEDS_MANUAL_VALIDATION),
+        "tests_passed": counts.get(PASS, 0),
+        "tests_failed": counts.get(FAIL, 0),
+        "tests_blocked_or_not_executed": counts.get(BLOCKED, 0) + counts.get(NOT_EXECUTED, 0) + counts.get(NEEDS_MANUAL_VALIDATION, 0),
         "integrations_identified": len(integrations),
-        "integrations_verified": sum(1 for i in integrations if i["readiness"] == "CONFIGURED_AND_VERIFIED"),
-        "integrations_pending": sum(1 for i in integrations if i["readiness"] != "CONFIGURED_AND_VERIFIED"),
+        "integrations_verified": verified_integrations,
+        "integrations_pending": len(integrations) - verified_integrations,
     }
 
+
+def _process_summaries(config_reqs, changes, checks_by_object, integrations):
     processes: Dict[str, Dict] = {}
-    objects = {r["target_object"] for r in config_reqs} | {((c["plan"] or {}).get("object") or "Department")
-                                                           for c in changes}
-    for obj in sorted(o for o in objects if o):
-        name = _process_for(obj)
-        obj_changes = [c for c in changes if ((c["plan"] or {}).get("object") or "Department").lower() == obj.lower()]
-        obj_change_ids = {c["id"] for c in obj_changes}
-        obj_checks = [c for c in checks if c["request_id"] in obj_change_ids]
+    objects = {r["target_object"] for r in config_reqs}
+    by_object = defaultdict(list)
+    for change in changes:
+        obj = _change_object(change)
+        objects.add(obj)
+        by_object[obj.lower()].append(change)
+    for obj in sorted(objects):
+        key = obj.lower()
+        obj_changes = by_object[key]
+        obj_checks = checks_by_object[key]
         cfg = ("Working" if any(c["state"] == "VERIFIED" for c in obj_changes)
                else "Failed" if any(c["state"] in ("FAILED", "PARTIAL") for c in obj_changes)
                else "In progress" if obj_changes else "Not started")
-        func = [c for c in obj_checks if c["check_type"] in ("functional", "regression", "e2e")]
+        func = [c for c in obj_checks if c["check_type"] in _FUNCTIONAL_TYPES]
         func_status = ("Fail" if any(c["status"] == FAIL for c in func) else
                        "Pass" if func and all(c["status"] == PASS for c in func) else
                        "Blocked" if any(c["status"] == BLOCKED for c in func) else
@@ -109,7 +153,7 @@ def build_report(project_id: int) -> Dict:
         sec = [c for c in obj_checks if "role" in c["subject"].lower()]
         security = "Verified" if sec and all(c["status"] == PASS for c in sec) else "Pending"
         e2e = process_readiness(obj_checks)
-        processes[name] = {
+        processes[_process_for(obj)] = {
             "object": obj, "configuration": cfg, "functional_testing": func_status, "integration": integ,
             "security": security, "end_to_end": e2e,
             "end_to_end_label": {"VALIDATED": "Ready", "CONFIGURED_NOT_PROCESS_TESTED": "Partial: configured, "
@@ -119,6 +163,10 @@ def build_report(project_id: int) -> Dict:
                              for i in deps],
         }
 
+    return processes
+
+
+def _outstanding_actions(reqs, changes, integrations, fn_checks):
     outstanding: List[str] = []
     for r in reqs:
         if r["status"] == "conflict":
@@ -139,24 +187,22 @@ def build_report(project_id: int) -> Dict:
         if c["status"] in (NOT_EXECUTED, NEEDS_MANUAL_VALIDATION):
             outstanding.append(f"Run or record: {c['subject'][:140]}")
 
-    trace = {
+    return outstanding
+
+
+def _traceability(configured, unconfigured, changes, passed_requests, fn_checks, integrations, processes):
+    return {
         "requirements_configured": [_r(r) for r in configured],
         "requirements_without_configuration": [_r(r) for r in unconfigured],
         "changes_applied_successfully": [_c(c) for c in changes if c["state"] == "VERIFIED"],
         "changes_not_yet_tested": [_c(c) for c in changes if c["state"] in ("VERIFIED", "APPLIED_UNVERIFIED")
-                                   and not any(k["request_id"] == c["id"] and k["check_type"] in ("functional", "e2e")
-                                               and k["status"] == PASS for k in checks)],
+                                   and c["id"] not in passed_requests],
         "tests_failed": [_k(c) for c in fn_checks if c["status"] == FAIL],
         "tests_blocked": [_k(c) for c in fn_checks if c["status"] == BLOCKED],
         "integrations_pending": [{"name": i["name"], "readiness": i["readiness"]} for i in integrations
                                  if i["readiness"] != "CONFIGURED_AND_VERIFIED"],
         "processes_passed_testing": [p for p, v in processes.items() if v["end_to_end"] == "VALIDATED"],
     }
-    return {"project_id": project_id, "generated_at": time.time(), "overall": overall, "processes": processes,
-            "traceability": trace, "outstanding_actions": outstanding,
-            "basis": ("Counts and statuses come from stored requirements, change requests, Fusion readbacks "
-                      "and recorded test and integration results. A configuration readback PASS is not "
-                      "treated as proof that a process works.")}
 
 
 def _r(r):

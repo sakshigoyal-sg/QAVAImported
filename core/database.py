@@ -3593,7 +3593,6 @@ async def get_execution_runs_for_release_cycle(release_cycle_id: int) -> list:
             (release_cycle_id,),
         ) as cur:
             return [dict(r) for r in await cur.fetchall()]
-        await conn.commit()
 
 
 # ── Quarterly release cycle (project_release_cycles / release_opt_in_decisions) ──
@@ -3637,8 +3636,10 @@ async def create_release_cycle(project_id: int, release: str, test_pod_date: str
             "VALUES (?,?,?,?,?,'SETUP',?,?)",
             (project_id, release, test_pod_date, production_date, date_source, now, now),
         )
+        async with conn.execute("SELECT * FROM project_release_cycles WHERE id=?", (cur.lastrowid,)) as result:
+            row = await result.fetchone()
         await conn.commit()
-        return await get_release_cycle_by_id(cur.lastrowid)
+        return dict(row)
 
 
 # Every column a caller may update through this generic setter — a fail-closed
@@ -3656,19 +3657,28 @@ async def update_release_cycle(cycle_id: int, *, scope=None, **fields) -> Option
     unknown = set(fields) - _RELEASE_CYCLE_UPDATABLE_FIELDS
     if unknown:
         raise ValueError(f"Not an updatable project_release_cycles column: {sorted(unknown)}")
-    if scope is not None and not await get_release_cycle_by_id(cycle_id, scope=scope):
-        return None
     if not fields:
         return await get_release_cycle_by_id(cycle_id, scope=scope)
+
+    where, params = "id=?", (cycle_id,)
+    if scope is not None:
+        where += " AND project_id=?"
+        params = (cycle_id, _scope_pid(scope, operation="update_release_cycle"))
+
     fields["updated_at"] = time.time()
     set_clause = ", ".join(f"{k}=?" for k in fields)
     async with _repo.connection(DatabaseDomain.SYSTEM) as conn:
+        conn.row_factory = aiosqlite.Row
         await conn.execute(
-            f"UPDATE project_release_cycles SET {set_clause} WHERE id=?",
-            (*fields.values(), cycle_id),
+            f"UPDATE project_release_cycles SET {set_clause} WHERE {where}",
+            (*fields.values(), *params),
         )
+        # Read our own write before releasing the transaction. A second writer
+        # can update this cycle after commit without changing this response.
+        async with conn.execute(f"SELECT * FROM project_release_cycles WHERE {where}", params) as cur:
+            row = await cur.fetchone()
         await conn.commit()
-    return await get_release_cycle_by_id(cycle_id, scope=scope)
+        return dict(row) if row else None
 
 
 _OPT_IN_DECISIONS = {"Adopt", "Defer", "Not applicable"}

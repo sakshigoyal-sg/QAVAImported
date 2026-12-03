@@ -3,9 +3,11 @@
 
 ## API Routes
 
-~150 routes in `app.py`. Full table with per-route contracts, permissions and caveats:
-[`docs/architecture/api-routes.md`](docs/architecture/api-routes.md). For the exact
-current set, `grep -n "@app.\(get\|post\|put\|patch\|delete\)" app.py`.
+The full route table lists contracts, permissions and caveats in
+[API routes](../architecture/api-routes.md). `app.py` registers legacy handlers and mounts capability routers.
+Configuration Review, Feature Adoption and environment profiles live in the corresponding modules under
+`core/api_routes/`. Legacy requests that use authenticated JSON parsing with extra fields share the
+`request_bodies.py` dependency there. The registered OpenAPI document gives the schema for public API routes.
 
 **Sitemap** (which pages exist and how they're reached — real marketing URLs vs.
 the portal SPA's client-side-only page tree, and the gap that the SPA has no

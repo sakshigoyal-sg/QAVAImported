@@ -22,7 +22,7 @@ import json
 import sqlite3
 import time
 from contextlib import contextmanager
-from typing import Any, Dict, Iterable, List, Optional
+from typing import Any, Dict, Iterable, List, NamedTuple, Optional
 
 from core.repository import DatabaseDomain, router as _repo
 
@@ -407,10 +407,16 @@ def replace_requirements(project_id: int, document_id: int, rows: List[dict]) ->
         return ids
 
 
+_REQUIREMENTS_SQL = (
+    "SELECT r.*, d.title AS document_title, d.doc_type, d.version AS document_version "
+    "FROM design_requirements r JOIN customer_documents d ON d.id=r.document_id AND d.project_id=r.project_id "
+    "WHERE r.project_id=?"
+)
+_REQUIREMENTS_ORDER = " ORDER BY r.document_id, r.page, r.id"
+
+
 def list_requirements(project_id: int, status: Optional[str] = None, kind: Optional[str] = None) -> List[dict]:
-    sql = ("SELECT r.*, d.title AS document_title, d.doc_type, d.version AS document_version "
-           "FROM design_requirements r JOIN customer_documents d ON d.id=r.document_id AND d.project_id=r.project_id "
-           "WHERE r.project_id=?")
+    sql = _REQUIREMENTS_SQL
     params: List[Any] = [project_id]
     if status:
         sql += " AND r.status=?"
@@ -418,7 +424,7 @@ def list_requirements(project_id: int, status: Optional[str] = None, kind: Optio
     if kind:
         sql += " AND r.kind=?"
         params.append(kind)
-    return _select(sql + " ORDER BY r.document_id, r.page, r.id", params)
+    return _select(sql + _REQUIREMENTS_ORDER, params)
 
 
 def set_requirement_conflicts(project_id: int, groups: Dict[str, List[int]]) -> None:
@@ -439,14 +445,17 @@ def create_integration(project_id: int, document_id: int, values: Dict[str, Any]
     return _insert("integration_requirements", row)
 
 
+_INTEGRATIONS_SQL = (
+    "SELECT i.*, d.doc_type FROM integration_requirements i JOIN customer_documents d "
+    "ON d.id=i.document_id AND d.project_id=i.project_id WHERE i.project_id=? "
+    "ORDER BY CASE d.doc_type WHEN 'TDD' THEN 0 WHEN 'KDD' THEN 1 WHEN 'FDD' THEN 2 ELSE 3 END, i.id"
+)
+
+
 def list_integrations(project_id: int) -> List[dict]:
     """Technical design documents first (TDD, then KDD, FDD, others), so their
     more specific integration details take precedence when rows merge."""
-    return _select(
-        "SELECT i.*, d.doc_type FROM integration_requirements i JOIN customer_documents d "
-        "ON d.id=i.document_id AND d.project_id=i.project_id WHERE i.project_id=? "
-        "ORDER BY CASE d.doc_type WHEN 'TDD' THEN 0 WHEN 'KDD' THEN 1 WHEN 'FDD' THEN 2 ELSE 3 END, i.id",
-        (project_id,))
+    return _select(_INTEGRATIONS_SQL, (project_id,))
 
 
 def record_decision(project_id: int, subject_key: str, chosen_value: str, reason: str, decided_by: int,
@@ -529,8 +538,11 @@ def get_change_request(project_id: int, request_id: int) -> Optional[dict]:
     return _one("SELECT * FROM config_change_requests WHERE project_id=? AND id=?", (project_id, request_id))
 
 
+_CHANGES_SQL = "SELECT * FROM config_change_requests WHERE project_id=? ORDER BY id DESC"
+
+
 def list_change_requests(project_id: int) -> List[dict]:
-    return _select("SELECT * FROM config_change_requests WHERE project_id=? ORDER BY id DESC", (project_id,))
+    return _select(_CHANGES_SQL, (project_id,))
 
 
 def requests_in_state(state: str) -> List[dict]:
@@ -596,8 +608,35 @@ def add_check(project_id: int, request_id: Optional[int], check_type: str, subje
     })
 
 
+_CHECKS_SQL = "SELECT * FROM verification_checks WHERE project_id=? ORDER BY id"
+
+
 def list_checks(project_id: int, request_id: Optional[int] = None) -> List[dict]:
     if request_id is None:
-        return _select("SELECT * FROM verification_checks WHERE project_id=? ORDER BY id", (project_id,))
+        return _select(_CHECKS_SQL, (project_id,))
     return _select("SELECT * FROM verification_checks WHERE project_id=? AND request_id=? ORDER BY id",
                    (project_id, request_id))
+
+
+class ReadinessSnapshot(NamedTuple):
+    requirements: List[dict]
+    changes: List[dict]
+    checks: List[dict]
+    integrations: List[dict]
+
+
+def read_readiness_snapshot(project_id: int) -> ReadinessSnapshot:
+    """Read requirements, changes, checks and integrations from one project snapshot."""
+    with _conn() as conn:
+        conn.execute("BEGIN")
+        requirements = conn.execute(_REQUIREMENTS_SQL + _REQUIREMENTS_ORDER,
+                                    (project_id,)).fetchall()
+        changes = conn.execute(_CHANGES_SQL, (project_id,)).fetchall()
+        checks = conn.execute(_CHECKS_SQL, (project_id,)).fetchall()
+        integrations = conn.execute(_INTEGRATIONS_SQL, (project_id,)).fetchall()
+    return ReadinessSnapshot(
+        requirements=[_row(row) for row in requirements],
+        changes=[_row(row) for row in changes],
+        checks=[_row(row) for row in checks],
+        integrations=[_row(row) for row in integrations],
+    )

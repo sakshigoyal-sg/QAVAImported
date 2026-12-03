@@ -72,3 +72,59 @@ PostgreSQL environment values should be raw credentials and database names. The 
 The coordination handoff records the direct SDK calls in the optional intent-classification fallback, which both portal RAG paths disable. RAG answers and configuration tool turns already account for estimated usage, but the inspected paths do not carry SDK-reported counts into those records. These provider paths and Oracle business components remain with Claude. Portal smoke tags group application tests. Claude’s technical integration skill records OMBP as `no_local_source`, so verified process grouping awaits authorized source and component evidence. The project has no runtime evidence in this package for Redwood, live Oracle or worker-isolated business data. Candidate dependency removals were left in place.
 
 The native skill check verified discovery through the installed CLI. Claude’s integrity checker still needs its sync mode to explicitly accept the canonical symlink. Preserve existing untracked skill copies before bringing the tracked link into their checkout.
+
+## Package 3 — release and Studio boundaries
+
+Compared with the accepted Codex review fixes at `d8adc08b`.
+
+| Area | Measured change |
+| --- | --- |
+| HTTP composition | Ten operations moved to three capability routers. `app.py` fell from 13,684 to 13,414 lines. The selected OpenAPI operations and two request schemas matched the baseline byte for byte after sorting keys. |
+| Portal CSS | 516 lines of Configuration Review and Feature Adoption styling moved out of the shared stylesheet. The shared file fell from 8,016 to 7,500 lines. Computed styles matched in eight Chrome comparisons across desktop, tablet and mobile widths and both motion settings. |
+| Release I/O | The 26C/26D catalog route went from four JSON reads to two per request. Default assessment went from five release-data reads to three. The same request's catalog supplies the default and the response. There is no new cross-request cache. |
+| Release-cycle persistence | Connection opens for create, unscoped update and verified-scope update changed from 2/2/3 to 1/1/1. A scoped update applies the project predicate in SQL, and the transaction reads back its own write before commit. The benchmark used disposable SQLite. |
+| Studio execution | The hosted runner and customer agent share lazy browser preparation and base-host allowlist assembly. Their launch factories retain their deployment-specific network and credential policies. |
+| Playwright | Six ad hoc polling assertions became locator assertions in three specs. Five changed journeys passed against a loopback portal and a disposable project. |
+| Dependency and architecture checks | Tests check portal asset wiring, authentication and mounting on the moved configuration and adoption routes, shared request-body behavior, the two shared Studio runtime pins and the agent image’s Playwright release. `pip check` passed in the existing environment. |
+
+The measurements count file reads and connection opens directly. Timing was a local 20-invocation spot check and is not a production latency claim. The dependency work checks the current install and cross-runtime pins. A clean image build and fresh package resolution were outside this checkpoint. The provider, knowledge and live Oracle paths did not participate in the validation.
+
+## Package 4 — reporting, lifecycle and execution reliability
+
+Compared with Codex package 3 at `30043be7`. Source measures use the original
+baseline rules, including maintained tests and excluding vendor bundles and
+generated site pages.
+
+| Area | Change and evidence |
+| --- | --- |
+| Readiness persistence | Requirements, changes, checks and integrations are read in one explicit project-scoped SQLite transaction. Indexing removes repeated check scans and requirement list comparisons. With 900 changes, 900 requirements and 900 recorded checks, connection opens fell from 5 to 1, SELECTs from 5 to 4, and JSON decodes from 4,500 to 2,700. Report output matched with the generated timestamp excluded. Median time across 11 local calls was 81.0 → 24.55 ms and traced peak allocation was 4.38 → 3.88 MB. A deterministic WAL regression inserts a result through a second connection during the report and verifies which report sees it. |
+| Backend complexity | The branch proxy for `build_report` fell from 96 to 1 (largest new report helper 32). `build_config_excel` fell from 104 to 5 (largest sheet writer 26). Four workbook variants matched at the individual XLSX archive-member level, excluding generated core metadata. Existing cell sanitization, sheet order, print layout and formula protection were exercised. |
+| Job results | `run_generation_job` counts its published cases and requirement IDs in one traversal instead of eight. Its branch proxy fell from 92 to 76. Publication statistics still take precedence over the pre-merge generation counts. Scope, provider calls, job states and cancellation remain in the existing orchestrator. |
+| Portal | `portal.js` fell from 12,630 to 12,286 lines. The two new modules total 392 lines. Project Health owns a render token that invalidates stale project and logout responses. Project Health, Release Assurance and Impact Detail use the shared card or donut renderers. Delayed responses and keyboard suite navigation passed in Chromium. The two matching card-hover rules use one declaration block. Four browser comparisons reproduced the previous computed styles. |
+| Error handling | The parser now reports an XLSX dimension-reset failure through its public parse-error boundary. A Studio popup that remains open after a close error stays tracked and the step fails. Phase 4 teardown still stops Playwright if browser close fails, and the runner logs the cleanup failure without overwriting the execution verdict. |
+| Packaging | The customer agent contract test stages the Dockerfile's actual COPY inputs. A separate run booted its CLI with only the runtime dependency closure staged from installed packages in isolation. `pip check` passed. Fresh resolution did not obtain the pinned Playwright distribution from the configured index in this environment. Docker was unavailable. |
+
+Maintained source grew from 242,098 to 242,521 lines, including 254 lines of
+tests. App composition and the portal shell are smaller, while report helpers
+and browser modules account for relocation and the lifecycle guards account
+for new behavior. The exact Python duplicate-body metric stayed at two
+groups. Parsing 25 portal-shell and page JS files before the change and 27
+afterward found zero exact duplicate named-function bodies of at least ten
+lines, excluding location and comment metadata. This measure does not cover
+renamed variants, arrow functions, markup fragments or embedded site code.
+
+The exception re-count against the package 3 commit found 804 broad handlers,
+74 pass-only handlers and 517 literal mutable-global assignments. After this
+package the counts were 803, 71 and 517. The structural exception inventory
+distinguishes raise, diagnostic, return and remaining branches. The pass-only
+sites were reviewed in full and classified for follow-up. Forty-five CSS
+candidate groups repeat within a file and 38 span files. The 83-group measure,
+which requires three semicolons per block, is unchanged by the shorter hover
+merge. Cross-file matches can load under different stylesheets. No mass
+consolidation or deletion was warranted. The frontend render token is now
+page-owned and existing global fixtures and unrelated mutable runtime stores
+were preserved.
+
+The remaining completed work and limits are recorded in the Package 4
+coordination handoff. Navigator executable tags and industry coverage still
+require approved repository access and verification.

@@ -390,12 +390,9 @@ def _parse_excel(file_path: str) -> ParsedDocument:
         for ws in wb.worksheets:
             sheet_name = ws.title
             hidden = str(getattr(ws, "sheet_state", "visible") or "visible") != "visible"
-            try:
-                # Read-only mode trusts the sheet's declared <dimension>; files
-                # written by some tools declare A1 and only ONE row came back.
-                ws.reset_dimensions()
-            except Exception:
-                pass
+            # Read-only mode trusts the declared dimension. Reject a reset
+            # failure via the parser's error boundary to avoid partial input.
+            ws.reset_dimensions()
             rows_text = []
             row_count = 0
             capped = False

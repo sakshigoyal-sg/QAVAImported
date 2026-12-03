@@ -1,6 +1,5 @@
 import { expect } from '@playwright/test';
 import { test } from './portal-test';
-import { pollUntil } from './helpers';
 
 // Live wiring smoke for the Stage A project-context contract
 // (static/project-context.js). The contract itself is unit-tested in isolation by
@@ -11,7 +10,7 @@ test('QavaProjectContext mirrors the topbar switcher in the real app', async ({ 
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(String(e)));
   await login();
-  await pollUntil(page, () => (document.getElementById('product-project-context') as HTMLSelectElement | null)?.dataset.loaded === '1');
+  await expect(page.locator('#product-project-context')).toHaveAttribute('data-loaded', '1', { timeout: 15_000 });
 
   const state = await page.evaluate(() => {
     const sel = document.getElementById('product-project-context') as HTMLSelectElement;
