@@ -239,12 +239,10 @@
       el.classList.remove("is-fit");
       if (window.innerWidth < 761) return;
       el.classList.add("is-fit");
-      var max = parseFloat(window.getComputedStyle(el).fontSize);
+      // One size for every page title: a title that does not fit on one line wraps (balanced) instead of
+      // shrinking, so the headings no longer differ in size from page to page.
       var avail = el.clientWidth, need = el.scrollWidth;
-      if (need <= avail) return;
-      var size = Math.floor(max * avail / need * 0.985);
-      if (size < MIN_PX) { el.classList.remove("is-fit"); return; }
-      el.style.fontSize = size + "px";
+      if (need > avail) el.classList.remove("is-fit");
     });
   }
   fitTitles();

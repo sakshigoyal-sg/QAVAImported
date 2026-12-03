@@ -2975,3 +2975,21 @@ body, body *, body *::before, body *::after { text-transform: none !important; }
 .adv-table td{padding:10px 12px;border-top:1px solid var(--border);vertical-align:top;color:var(--text)}
 .adv-two-col{display:grid;grid-template-columns:1fr 1fr;gap:32px}
 @media(max-width:820px){.adv-two-col{grid-template-columns:1fr}}
+
+/* ── Tracker fixes, 2026-12-03 ─────────────────────────────────────────────── */
+/* Approach ledger: header cells align with the columns they head (all left), not centred over left-aligned text. */
+.cmp-row:first-child > * { text-align: left; }
+/* Comparison table: the empty corner cell is not part of the table. */
+.compet-table thead th:first-child { border-bottom: 0; background: none; }
+/* header titles share one top line; the one-line descriptions under them start at the same height */
+.compet-table thead th:not(:first-child) { vertical-align: top; padding-top: 20px; }
+/* Case study dialog: the close button sits in the dialog's padding gutter, clear of the KPI cards. */
+.case-dialog-close { margin: -28px -50px 0 16px; }
+@media (max-width: 640px) { .case-dialog-close { width: 34px; height: 34px; margin: -30px -20px 0 8px; } }
+/* ROI page: less dead space between the title block, the tabs and the first panel. */
+.page-hero + .offer-zone:has(.roi-tabs) { padding-top: 20px; }
+.roi-tab-panel > section.offer-zone:first-of-type { padding-top: 0; }
+.roi-tabs + .roi-tab-panel, .roi-tabs { margin-bottom: 0; }
+.nav-logo img[alt^="Qava"] { height: 52px; width: auto; }
+/* Product screenshots share the hero frame's corner radius. */
+.shot { border-radius: 10px; }

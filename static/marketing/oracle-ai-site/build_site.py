@@ -20,7 +20,7 @@ import re
 # load, including a brand-new tab, because the browser's shared cache (not
 # per-tab) had the old assets/site.css cached from earlier in the session.
 # Bump this string any time site.css changes.
-CSS_VERSION = "20261130d"
+CSS_VERSION = "20261203b"
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
@@ -45,7 +45,7 @@ NAV_GROUPS = [
     ("Solutions", [
         ("implementation", "Implementation Assurance",
          "Requirements, FDD, configuration and test coverage through to go live."),
-        ("implementation-testing", "Fusion Testing",
+        ("fusion-testing", "Fusion Testing",
          "Unattended SIT, E2E and UAT with self healing execution."),
         ("release-validation", "Quarterly Release Validation",
          "Every Oracle release read and mapped to the modules you run."),
@@ -57,6 +57,9 @@ NAV_GROUPS = [
          "Seven engagements with the baseline, the work and the result."),
         # ROI Analysis hidden from nav/footer/sitemap (2026-11-27); the page is
         # still built at roi-analysis/ but nothing links to it.
+        # The footer's Resources column is built from this list, so the header dropdown and the footer can never disagree.
+        ("release-advisory-26d", "26D Release Advisory",
+         "What Oracle's 26D release changes, read and mapped to the modules you run."),
         ("comparison", "Competitive Positioning",
          "Where this sits next to record and playback tools and test management platforms."),
     ]),
@@ -179,7 +182,7 @@ def nav(active, depth):
     return f"""<nav class="nav">
   <div class="nav-logo">
     <a href="{r}" style="display:flex;align-items:center;gap:16px;text-decoration:none;">
-      <img src="{r}assets/qava-logo-white.svg" alt="Qava by InfoBeans" width="138" height="44" style="display:block;" />
+      <img src="{r}assets/qava-logo-white.svg" alt="Qava by InfoBeans" width="162" height="52" style="display:block;" />
     </a>
     <img src="{r}assets/oracle-partner-badge.png" alt="Oracle Partner" class="nav-partner-badge" width="212" height="52" />
   </div>
@@ -197,12 +200,15 @@ def nav(active, depth):
 
 def footer(depth):
     r = rel(depth)
+    resource_links = "\n          ".join(
+        f'<a href="{r}{slug}/">{label}</a>'
+        for group, items in NAV_GROUPS if group == "Resources" for slug, label, *_ in items)
     return f"""<footer>
   <div class="footer-inner">
     <div class="footer-top footer-top-4">
       <div>
-        <img src="{r}assets/qava-logo-white.svg" alt="Qava by InfoBeans" height="40"
-             style="display:block;height:40px;width:auto;margin-bottom:12px;" />
+        <img src="{r}assets/qava-logo-white.svg" alt="Qava by InfoBeans" height="56"
+             style="display:block;height:56px;width:auto;margin-bottom:12px;" />
         <div class="footer-brand-desc">A test assurance platform for Oracle Fusion, built by
           <a href="https://infobeans.ai/" target="_blank" rel="noopener" style="color:rgba(255,255,255,.6);text-decoration:underline">InfoBeans</a>.
           Implementation testing, quarterly release validation and FDD generation, run unattended and reviewed by your team.</div>
@@ -211,7 +217,7 @@ def footer(depth):
         <div class="footer-col-title">Solutions</div>
         <div class="footer-links">
           <a href="{r}implementation/">Implementation Assurance</a>
-          <a href="{r}implementation-testing/">Fusion Testing</a>
+          <a href="{r}fusion-testing/">Fusion Testing</a>
           <a href="{r}release-validation/">Quarterly Release Validation</a>
           <a href="{r}fdd-generation/">FDD Generation</a>
         </div>
@@ -219,15 +225,14 @@ def footer(depth):
       <div>
         <div class="footer-col-title">Resources</div>
         <div class="footer-links">
-          <a href="{r}case-studies/">Case Studies</a>
-          <a href="{r}release-advisory-26d/">26D Release Advisory</a>
-          <a href="{r}security/">Security &amp; Architecture</a>
+          {resource_links}
         </div>
       </div>
       <div>
         <div class="footer-col-title">Company</div>
         <div class="footer-links">
           <a href="{r}approach/">Our Approach</a>
+          <a href="{r}security/">Security &amp; Architecture</a>
           <a href="{r}contact/">Contact</a>
           <a href="https://infobeans.ai/" target="_blank" rel="noopener">infobeans.ai</a>
         </div>
@@ -346,6 +351,9 @@ TESTIMONIALS = [
          role="Director of Applications", org="Public sector agency"),
 ]
 
+
+# Same order as the case studies page (1 to 6), so the home page and Case Studies never list them differently.
+TESTIMONIALS.sort(key=lambda t: t["case"])
 
 def testimonials(depth, tag=None, title="What changed for the teams using it", exclude_tag=None):
     """Client stories band: one story card at a time (metric, before/after,
@@ -632,6 +640,18 @@ def security_certifications():
 """
 
 
+def _sharp_screenshots(html):
+    """Product screenshots are 3520px wide but shown at 500-1000px; browsers downscale that badly and the text turns soft.
+    Offer a 1280px Lanczos-resized copy (made once, see assets/*@1280.png) so the browser picks a near-native size."""
+    def add(m):
+        src = m.group(1)
+        small = src[:-4] + "@1280.png"
+        if not os.path.exists(os.path.join(HERE, small.split("assets/", 1)[1].join(["assets/", ""]))):
+            return m.group(0)
+        return f'<img src="{small}" srcset="{small} 1280w, {src} 3520w" sizes="(max-width: 1100px) 100vw, 1100px"'
+    return re.sub(r'<img src="((?:\.\./)*assets/(?:product|variant)-[a-z-]+\.png)"', add, html)
+
+
 def build(slug, title, desc, body, depth=1, active=None):
     # Same cache-bust rationale as assets/site.css's own ?v= query string
     # (see CSS_VERSION's comment) -- a JS file has no other cache-control
@@ -641,6 +661,7 @@ def build(slug, title, desc, body, depth=1, active=None):
         for src in GLOBAL_SCRIPTS + EXTRA_SCRIPTS.get(slug, [])
     )
     html = head(title, desc, depth) + nav(active if active is not None else slug, depth) + body + footer(depth) + scripts
+    html = _sharp_screenshots(html)
     out = os.path.join(HERE, slug, "index.html") if slug else os.path.join(HERE, "index.html")
     os.makedirs(os.path.dirname(out), exist_ok=True)
     open(out, "w", encoding="utf-8").write(html)

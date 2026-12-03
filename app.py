@@ -47,7 +47,7 @@ configure_logging()
 
 from fastapi import BackgroundTasks, Depends, FastAPI, File, Form, HTTPException, Request, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse, JSONResponse, Response
+from fastapi.responses import FileResponse, JSONResponse, RedirectResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator
 from typing import Literal
@@ -13350,7 +13350,7 @@ async def serve_oracle_ai_site(full_path: str = ""):
 # reachable only at its existing /marketing/oracle-ai-site/variant-c/ path.
 _MARKETING_ROOT_SLUGS = frozenset({
     "approach", "case-studies", "comparison", "contact", "fdd-generation",
-    "implementation", "implementation-testing", "release-advisory-26d",
+    "implementation", "fusion-testing", "implementation-testing", "release-advisory-26d",
     "release-validation", "roi-analysis", "security", "sitemap",
     "event-26d-impact",  # Oracle AI World 2026-10-25 booth page — QR code points here
 })
@@ -13360,6 +13360,9 @@ _MARKETING_ROOT_SLUGS = frozenset({
 async def serve_marketing_root_page(slug: str):
     if slug not in _MARKETING_ROOT_SLUGS:
         return Response(status_code=404)
+    if slug == "implementation-testing":
+        # The page is named Fusion Testing, so its address is too; the old address keeps working for existing links.
+        return RedirectResponse("/fusion-testing/", status_code=301)
     return await serve_oracle_ai_site(f"{slug}/")
 
 

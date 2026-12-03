@@ -401,7 +401,7 @@ PRODUCT_SOLUTIONS = [
          stat=("80%", "less testing effort"),
          video="assets/videos/fusion-testing.html", dur=26,
          cap="",
-         href="implementation-testing/"),
+         href="fusion-testing/"),
     dict(tab="Quarterly Release Validation",
          headline="Every quarterly update, ready before Production",
          body="Generative AI reads Oracle's readiness document and separates mandatory from opt in changes. Risk is ranked against the modules you run, and a regression suite is built for your team to approve.",
@@ -1035,7 +1035,7 @@ def build_all(g):
      "Set up a pilot run", 1,
      secondary=("Read two similar engagements", "case-studies/"))}
 """
-    written.append(build("implementation-testing",
+    written.append(build("fusion-testing",
                          "Fusion Testing | InfoBeans QAVA",
                          "Unattended Oracle Fusion SIT, E2E and UAT testing across ERP, SCM, HCM and Transportation Management.",
                          body))
@@ -1334,14 +1334,12 @@ def build_all(g):
         ICP) + f"""
 <section class="offer-zone">
   <div class="section-inner">
-    <div class="steps-grid three">
+    <div class="steps-grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:32px 40px;align-items:start;">
       <div>{sitemap_group("Home", [("", "Home")])}</div>
       {sitemap_sections}
       <div>{sitemap_group("Company", [
           *[(slug, label) for slug, label in nav_singles],
           ("contact", "Contact"),
-          ("security", "Security &amp; Architecture"),
-          ("release-advisory-26d", "26D Release Advisory"),
       ])}</div>
     </div>
   </div>
@@ -1411,9 +1409,11 @@ def build_all(g):
     _agent_sample = []
     for _pl in ("ERP", "SCM", "HCM"):
         _agent_sample += [x for x in _agentic if x["pillars"][0] == _pl][:8]
+    # Oracle publishes some agents under the same title in different modules; a repeated title carries its module so two cards never read as one.
+    _agent_name_count = _Counter(x["name"] for x in _agent_sample)
     _agent_tiles = "".join(
         f'<div class="ai-tile"><div class="ai-tile-top"><span class="ai-tile-ic">{LINE_ICONS["sparkle"]}</span>'
-        f'<span class="ai-tile-mod">{_e(x["pillars"][0])}</span></div><div class="ai-tile-name">{_e(x["name"])}</div></div>'
+        f'<span class="ai-tile-mod">{_e(x["pillars"][0])}{(" &middot; " + _e(x["module"])) if _agent_name_count[x["name"]] > 1 and x.get("module") else ""}</span></div><div class="ai-tile-name">{_e(x["name"])}</div></div>'
         for x in _agent_sample)
 
     # Larger scale

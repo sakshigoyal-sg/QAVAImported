@@ -34,7 +34,7 @@ by `static/marketing/oracle-ai-site/build_site.py`, which writes
 ```
 /                           home / hub
 ├── /implementation/              ─┐
-├── /implementation-testing/       │ Solutions (nav group)
+├── /fusion-testing/       │ Solutions (nav group; /implementation-testing/ redirects here)
 ├── /release-validation/           │
 ├── /fdd-generation/              ─┘
 ├── /case-studies/                ─┐
