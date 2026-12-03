@@ -116,7 +116,9 @@
 #page-feature-adoption .fa-tag { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 500; padding: 3px 9px; border-radius: 6px; background: var(--ts); color: var(--t); white-space: nowrap; }
 #page-feature-adoption .fa-rec { display: inline-block; font-size: 13px; font-weight: 500; color: var(--t); white-space: nowrap; }
 #page-feature-adoption .fa-state-tag { font-size: 11.5px; color: var(--ib-text-2); border: 1px solid var(--border); border-radius: 6px; padding: 2px 8px; white-space: nowrap; }
-#page-feature-adoption .fa-level { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; white-space: nowrap; }
+#page-feature-adoption .fa-module-key { display: flex; gap: 4px 12px; flex-wrap: wrap; font-size: 12px; }
+#page-feature-adoption .fa-module-key span { display: inline-flex; align-items: center; gap: 4px; }
+#page-feature-adoption .fa-level { min-width: 6.5em; display: inline-flex; align-items: center; gap: 8px; font-size: 13px; white-space: nowrap; }
 #page-feature-adoption .fa-meter { display: inline-flex; gap: 2px; }
 #page-feature-adoption .fa-meter i { width: 5px; height: 12px; border-radius: 1px; background: var(--border); }
 #page-feature-adoption .fa-meter.fa-lvl-low i.on { background: #8a93a5; }
@@ -184,7 +186,7 @@
 #page-feature-adoption .fa-d-table td { text-align: right; color: var(--ib-text); font-variant-numeric: tabular-nums; }
 #page-feature-adoption .fa-d-table thead th { font-size: 11px; letter-spacing: .05em; text-transform: uppercase; color: var(--ib-text-2); }
 #page-feature-adoption .fa-d-table .fa-d-total th, #page-feature-adoption .fa-d-table .fa-d-total td { font-weight: 500; border-bottom: 0; }
-#page-feature-adoption .fa-d-scope td.is-req { font-weight: 500; }
+#page-feature-adoption .fa-d-scope td.is-req { font-weight: 700; color: var(--ib-text); }
 #page-feature-adoption .fa-d-scope td { color: var(--ib-text-2); }
 #page-feature-adoption .fa-d-overall { display: flex; align-items: center; gap: 10px; font-size: 14px; margin-bottom: 8px; }
 #page-feature-adoption .fa-d-dims { list-style: none; }
