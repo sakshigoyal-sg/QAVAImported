@@ -153,3 +153,12 @@ Oracle's Legal Notices page (`https://docs.oracle.com/en/dcommon/html/cpyr.htm`)
 - Impact: 8.8 MB of 11.2 MB chapter characters (79%) are exact duplicates (storage and repo size). Retrieval: ChromaDB `global_oracle_knowledge` holds 7,212 embeddings, of which 1,859 come from these entries; 233 document texts occur more than once (488 extra embeddings), so the retrieval and prompt-token effect is bounded to those, not 4,561. A representative retrieval and accuracy comparison was not run (needs the embedding model and a benchmark); not measured.
 - Proposed reversible approach (not executed): (1) make the ingester idempotent (key on chapter_url + content hash); (2) apply the manifest by moving the 4,467 exact duplicates to `knowledge_base/_quarantine/<date>/` (not deleting), keeping the earliest entry; (3) re-point or re-embed only the 488 duplicated embeddings; (4) compare top-5 retrieval for a fixed query set before/after; (5) restore by moving files back. The 94 non-exact rows stay for review. Requires owner approval; deduplication is moot for distribution while ADR-096 holds.
 
+
+## Controlled local datasets (not published to git)
+
+Derived datasets that quote docs.oracle.com text (ADR-096) or originate from the internal OMBP workbooks (ADR-100, reuse on hold) are
+produced and used locally but are not in the shared repository. They are listed in `data/oracle_knowledge/controlled_datasets.json`
+(module packs, process models, domain coverage, Core HR functional pack, OMBP intelligence, the Oracle benchmark pilot, the dedup
+quarantine). Where one is absent the runtime returns its explicit unavailable/ungrounded result (no substitute is invented), tests that need
+it skip with the reason stated (`tests/_controlled_data.py`), and `dev/check_skills.py` reports cited-but-absent controlled paths as a note.
+A dataset leaves the list only through a recorded authorization decision (`source_authorization.json`) and an ADR note.

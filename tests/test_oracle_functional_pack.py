@@ -1,4 +1,5 @@
 """Core HR functional pack lookup: verbatim quotes, relevance gate, Copilot integration (no API, no vector store)."""
+from _controlled_data import requires_dataset
 import json
 from pathlib import Path
 
@@ -21,6 +22,7 @@ NOT_HR = [
 ]
 
 
+@requires_dataset("data/oracle_knowledge/core_hr_functional.json")
 def test_every_hit_is_a_verbatim_quote_from_the_pack():
     data = json.loads((ROOT / "data/oracle_knowledge/core_hr_functional.json").read_text())
     quotes = {" ".join(it["quote"].split()) for t in data["topics"].values() for items in (t.get("process_knowledge") or {}).values()
@@ -35,6 +37,7 @@ def test_every_hit_is_a_verbatim_quote_from_the_pack():
 
 
 @pytest.mark.parametrize("question,url_part", HR_QUESTIONS)
+@requires_dataset("data/oracle_knowledge/core_hr_functional.json")
 def test_core_hr_questions_find_the_chapter(question, url_part):
     assert any(url_part in h["metadata"]["url"] for h in pack.search(question, k=3))
 
@@ -44,6 +47,7 @@ def test_non_hr_questions_get_nothing(question):
     assert pack.search(question, k=3) == []
 
 
+@requires_dataset("data/oracle_knowledge/core_hr_functional.json")
 def test_resolved_non_hcm_pillar_vetoes_the_pack():
     q = "What are business units used for in enterprise structures?"
     assert pack.search(q, k=3)
@@ -62,6 +66,7 @@ def copilot(monkeypatch):
     return state
 
 
+@requires_dataset("data/oracle_knowledge/core_hr_functional.json")
 def test_copilot_grounds_a_core_hr_question_on_pack_quotes_when_the_store_has_none(copilot):
     r = qe.answer_query("What are business units used for in the Enterprise Structures Configurator?")
     assert r["grounded"] is True and r["grounding_status"] == "grounded"

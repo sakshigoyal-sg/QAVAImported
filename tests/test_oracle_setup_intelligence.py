@@ -1,4 +1,5 @@
 """Setup-task lookup (Fusion Setup Configuration Registry, UPL-1.0) and its consumption through get_context."""
+from _controlled_data import requires_dataset
 from core import oracle_setup_intelligence as S
 from core.knowledge_service import GroundedContext
 
@@ -42,6 +43,7 @@ def test_prompt_context_labels_status_and_does_not_make_context_grounded():
     assert ctx.grounded is False
 
 
+@requires_dataset("data/oracle_knowledge/modules/index.json")
 def test_module_setup_map_joins_only_real_registry_areas_and_reports_gaps():
     import json
     from pathlib import Path

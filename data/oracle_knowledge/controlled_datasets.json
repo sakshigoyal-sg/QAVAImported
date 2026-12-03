@@ -1,0 +1,21 @@
+{
+  "_meta": {
+    "purpose": "Datasets that are produced and used locally but are NOT published to the shared git remote. Code and skills may cite them; tools treat an absent one as 'not in this checkout' (never as a pass) and runtime lookups return their explicit unavailable result.",
+    "why": "ADR-096 (docs.oracle.com text is restricted: no push or external distribution) and ADR-100 (infobeans_internal_ombp_workbooks: all reuse actions on hold, no recorded rights confirmation). These files carry verbatim Oracle documentation text or OMBP-derived content.",
+    "release_rule": "A dataset moves out of this list only through a recorded authorization decision in data/oracle_knowledge/source_authorization.json plus an ADR note.",
+    "sme_review": "pending"
+  },
+  "datasets": [
+    {"path": "data/oracle_knowledge/modules/", "kind": "prefix", "reason": "module packs quote chapter text (ADR-096)"},
+    {"path": "data/oracle_knowledge/process_models/", "kind": "prefix", "reason": "process models quote chapter text (ADR-096)"},
+    {"path": "data/oracle_knowledge/domain_coverage.json", "kind": "file", "reason": "samples quote chapter text (ADR-096)"},
+    {"path": "data/oracle_knowledge/core_hr_functional.json", "kind": "file", "reason": "Core HR statements quote chapter text (ADR-096)"},
+    {"path": "data/oracle_knowledge/knowledge_conflicts.json", "kind": "file", "reason": "derived from the restricted corpus (ADR-096)"},
+    {"path": "data/oracle_knowledge/kb_dedup_applied_manifest.json", "kind": "file", "reason": "records the local quarantine move of restricted files (ADR-096)"},
+    {"path": "data/oracle_knowledge/ombp_intelligence/", "kind": "prefix", "reason": "OMBP-derived, reuse on hold (ADR-100)"},
+    {"path": "evaluation/oracle_benchmark/pilot.json", "kind": "file", "reason": "benchmark items quote chapter text (ADR-096)"},
+    {"path": "evaluation/oracle_benchmark/drafts/", "kind": "prefix", "reason": "benchmark drafts (ADR-096)"},
+    {"path": "evaluation/oracle_benchmark/results/", "kind": "prefix", "reason": "benchmark results over the pilot set"},
+    {"path": "knowledge_base/_quarantine/", "kind": "prefix", "reason": "quarantined restricted entries (ADR-096)"}
+  ]
+}

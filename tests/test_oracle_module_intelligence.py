@@ -1,4 +1,5 @@
 """Module intelligence packs: every item is a verbatim quote of an ingested chapter, statuses are honest, runtime view is labelled."""
+from _controlled_data import requires_dataset
 import json
 import re
 from pathlib import Path
@@ -33,6 +34,7 @@ def packs():
     return [(e, json.loads((MODS / e["file"]).read_text())) for e in idx]
 
 
+@requires_dataset("data/oracle_knowledge/modules/index.json")
 def test_every_facet_item_is_a_verbatim_quote_of_its_cited_chapter(corpus, packs):
     checked = 0
     for entry, pack in packs:
@@ -45,6 +47,7 @@ def test_every_facet_item_is_a_verbatim_quote_of_its_cited_chapter(corpus, packs
     assert checked > 1000
 
 
+@requires_dataset("data/oracle_knowledge/modules/index.json")
 def test_security_objects_and_process_links_are_traceable(corpus, packs):
     for _, pack in packs:
         for o in pack["security_objects"]:
@@ -53,6 +56,7 @@ def test_security_objects_and_process_links_are_traceable(corpus, packs):
             assert link["evidence_url"] in corpus and link["match"]
 
 
+@requires_dataset("data/oracle_knowledge/modules/index.json")
 def test_packs_are_never_sme_verified_and_state_their_gaps(packs):
     assert len(packs) >= 40
     for entry, pack in packs:
@@ -67,6 +71,7 @@ def test_packs_are_never_sme_verified_and_state_their_gaps(packs):
         assert entry["chapters"] == pack["chapters_used"]
 
 
+@requires_dataset("data/oracle_knowledge/modules/index.json")
 def test_release_impact_names_the_register_modules_it_matched(packs):
     matched = [p for _, p in packs if p["release_impact"].get("features")]
     assert matched
@@ -74,6 +79,7 @@ def test_release_impact_names_the_register_modules_it_matched(packs):
         assert p["release_impact"]["matched_register_modules"] and "approximate" in p["release_impact"]["match_basis"]
 
 
+@requires_dataset("data/oracle_knowledge/modules/index.json")
 def test_domain_coverage_reports_missing_sources_instead_of_filling_them():
     d = json.loads((ROOT / "data/oracle_knowledge/domain_coverage.json").read_text())
     assert d["_meta"]["sme_review"] == "pending"
@@ -84,6 +90,7 @@ def test_domain_coverage_reports_missing_sources_instead_of_filling_them():
     assert d["technical"]["HDL"]["sample"], "HDL is documented in the local corpus and should carry quotes"
 
 
+@requires_dataset("data/oracle_knowledge/modules/index.json")
 def test_domain_coverage_samples_are_verbatim(corpus):
     d = json.loads((ROOT / "data/oracle_knowledge/domain_coverage.json").read_text())
     for section in ("technical", "domains"):
@@ -92,6 +99,7 @@ def test_domain_coverage_samples_are_verbatim(corpus):
                 assert _n(it["text"]) in corpus[it["source_url"]], f"{section}/{name}"
 
 
+@requires_dataset("data/oracle_knowledge/modules/index.json")
 def test_runtime_lookup_returns_labelled_quotes_and_none_for_unknown():
     mi = omi.get_module_intelligence("Payables", facets=("security", "prerequisites"), per_facet=2)
     assert mi and mi["verification_level"] == "machine_verified_quote" and mi["sme_review"] == "pending"
@@ -100,6 +108,7 @@ def test_runtime_lookup_returns_labelled_quotes_and_none_for_unknown():
     assert omi.get_module_intelligence("") is None
 
 
+@requires_dataset("data/oracle_knowledge/modules/index.json")
 def test_prompt_context_labels_module_intelligence_and_does_not_make_it_grounding():
     mi = omi.get_module_intelligence("Payables", facets=("prerequisites", "security", "exceptions"), per_facet=2)
     ctx = GroundedContext(feature="test_generation", module="Payables", release=None, query="q", module_intelligence=mi)

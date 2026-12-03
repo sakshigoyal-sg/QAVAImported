@@ -1,4 +1,5 @@
 """Process models: every element traces to stored verbatim text; matching is gated; nothing is invented. No network, no LLM."""
+from _controlled_data import requires_dataset
 import json
 import re
 import sys
@@ -23,6 +24,7 @@ def core():
     return json.loads((PM / "core_hr.json").read_text())
 
 
+@requires_dataset("data/oracle_knowledge/process_models/core_hr.json")
 def test_stored_models_match_the_builder(core):
     assert json.loads(json.dumps(bpm.core_hr())) == core
     cm, mr = bpm.cross_module()
@@ -30,6 +32,7 @@ def test_stored_models_match_the_builder(core):
     assert json.loads(json.dumps(mr)) == json.loads((PM / "module_relationships.json").read_text())
 
 
+@requires_dataset("data/oracle_knowledge/process_models/core_hr.json")
 def test_every_core_hr_quote_exists_in_the_verified_pack(core):
     pack = json.loads((ROOT / "data/oracle_knowledge/core_hr_functional.json").read_text())
     known = {(_norm(it["quote"]), it["source_url"]) for t in pack["topics"].values() for items in t["process_knowledge"].values() for it in items}
@@ -47,6 +50,7 @@ def test_every_core_hr_quote_exists_in_the_verified_pack(core):
     assert n > 400
 
 
+@requires_dataset("data/oracle_knowledge/process_models/core_hr.json")
 def test_relationships_are_evidenced_and_labels_are_honest(core):
     quotes = {_norm(e["quote"]) for p in core["processes"] for els in p["dimensions"].values() for e in els if "quote" in e}
     assert core["relationships"]
@@ -60,12 +64,14 @@ def test_relationships_are_evidenced_and_labels_are_honest(core):
             assert r["relation_label_support"] >= 2 and "textual order" in r["label_note"]
 
 
+@requires_dataset("data/oracle_knowledge/process_models/core_hr.json")
 def test_inferred_paths_state_premises_and_need_sme(core):
     assert core["inferred_paths"]
     for ip in core["inferred_paths"]:
         assert ip["basis"] == "inferred" and ip["needs_sme"] is True and len(ip["premises"]) == 2
 
 
+@requires_dataset("data/oracle_knowledge/process_models/core_hr.json")
 def test_cross_module_evidence_is_verbatim_in_the_packs():
     mr = json.loads((PM / "module_relationships.json").read_text())["relationships"]
     idx = {m["module"]: m["file"] for m in json.loads((ROOT / "data/oracle_knowledge/modules/index.json").read_text())["modules"]}
@@ -77,6 +83,7 @@ def test_cross_module_evidence_is_verbatim_in_the_packs():
             assert ev["quote"] in texts
 
 
+@requires_dataset("data/oracle_knowledge/process_models/core_hr.json")
 def test_matching_is_gated():
     ids = lambda q, **k: [p["id"] for p in opi.find_core_hr_processes(q, **k)]  # noqa: E731
     assert "global_transfers" in ids("What happens to the work relationship on a global transfer?", pillar="HCM")
@@ -85,6 +92,7 @@ def test_matching_is_gated():
     assert ids("What colour is the invoice form?") == []
 
 
+@requires_dataset("data/oracle_knowledge/process_models/core_hr.json")
 def test_get_process_intelligence_and_prompt_block():
     from core.knowledge_service import GroundedContext
     pi = opi.get_process_intelligence("rehire a terminated worker into a new legal employer", "Global Human Resources", "", pillar="HCM")
@@ -96,6 +104,7 @@ def test_get_process_intelligence_and_prompt_block():
     assert opi.get_process_intelligence("nothing relevant here", "Nonexistent Module") is None
 
 
+@requires_dataset("data/oracle_knowledge/process_models/core_hr.json")
 def test_module_flow_and_dependency_lookup():
     assert any(f["process"] == "Source to Pay" for f in opi.module_flows("Procurement"))
     deps = opi.module_dependencies("Manufacturing")

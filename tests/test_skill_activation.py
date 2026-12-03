@@ -1,4 +1,5 @@
 """Skill discovery and activation proxy plus generated-reference drift. No network, no model calls."""
+from _controlled_data import requires_dataset
 import subprocess
 import sys
 from pathlib import Path
@@ -18,6 +19,7 @@ def test_no_two_skill_descriptions_are_near_duplicates():
     assert csa.run()["overlapping_pairs"] == []
 
 
+@requires_dataset("data/oracle_knowledge/modules/index.json")
 def test_generated_skill_references_are_current():
     p = subprocess.run([sys.executable, str(ROOT / "scripts/build_skill_references.py"), "--check"], capture_output=True, text=True)
     assert p.returncode == 0, p.stdout

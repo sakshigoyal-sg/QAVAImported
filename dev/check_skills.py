@@ -39,11 +39,27 @@ def parse_front(text: str) -> tuple:
     return fm, text[m.end():]
 
 
+def _controlled() -> list:
+    """Paths the repository intentionally does not publish (data/oracle_knowledge/controlled_datasets.json)."""
+    try:
+        import json
+        return [d["path"] for d in json.loads((ROOT / "data/oracle_knowledge/controlled_datasets.json").read_text())["datasets"]]
+    except (OSError, ValueError, KeyError):
+        return []
+
+
+CONTROLLED = _controlled()
+CONTROLLED_ABSENT: set = set()
+
+
 def path_exists(p: str) -> bool:
     if any(c in p for c in "<>*{}$") or p.endswith("/"):
         return True  # placeholder / glob / directory mention: not checkable here
     if p in RUNTIME_ONLY:
         return True  # gitignored runtime file, absent from a fresh checkout
+    if any(p == c or (c.endswith("/") and p.startswith(c)) for c in CONTROLLED) and not (ROOT / p).exists():
+        CONTROLLED_ABSENT.add(p)  # cited, intentionally unpublished, reported below rather than silently accepted
+        return True
     return (ROOT / p).exists() or (ROOT / (p + ".py")).exists() or bool(glob.glob(str(ROOT / p)))
 
 
@@ -101,6 +117,8 @@ def check() -> tuple:
         errors += [f"codex mirror: stale skill {n} not in .claude/skills" for n in sorted(extra)]
     else:
         notes.append("no .agents/skills mirror (Codex reads .claude/skills directly per AGENTS.md)")
+    if CONTROLLED_ABSENT:
+        notes.append(f"{len(CONTROLLED_ABSENT)} cited path(s) are controlled datasets not present in this checkout (controlled_datasets.json): " + ", ".join(sorted(CONTROLLED_ABSENT)))
     return errors, notes
 
 

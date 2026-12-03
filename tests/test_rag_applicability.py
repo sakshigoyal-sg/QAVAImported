@@ -1,4 +1,5 @@
 """Release applicability and product-family relevance re-ranking (core/copilot/rag/applicability.py). Pure functions, no store or model."""
+from _controlled_data import requires_dataset
 from core.copilot.rag import applicability as A
 
 
@@ -46,6 +47,7 @@ def test_unknown_release_is_neutral():
     assert out[0]["metadata"].get("release", "") == ""  # 26D demoted below the unknown-release chunk, which is not penalised
 
 
+@requires_dataset("data/oracle_knowledge/process_models/module_relationships.json")
 def test_off_family_demoted_but_published_dependency_kept():
     manufacturing_q = "How do I configure back-to-back with Procurement?"
     hr = chunk(0.30, "Recruiting")                 # HCM chunk for an SCM question: unrelated
