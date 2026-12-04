@@ -17,11 +17,11 @@ ROOT = Path(__file__).resolve().parent.parent
 
 def test_rubric_counts_covered_cells_and_flags_source_gaps():
     pack = {"topics": {
-        "a": {"chapters": [1, 2], "matched_total": 2, "process_knowledge": {"business_rules": [1], "configuration": [1], "exceptions": []}},
+        "a": {"chapters": [1, 2], "matched_total": 2, "process_knowledge": {"business_rules": [{"source_url": "u1"}, {"source_url": "u2"}], "configuration": [{"source_url": "u1"}], "exceptions": []}},
         "b": {"chapters": [], "matched_total": 0, "process_knowledge": {}},
         "c": {"chapters": [1], "matched_total": 1, "process_knowledge": {}}}}
     r = rubric.measure(pack)["summary"]
-    assert r["cells"] == 3 * len(rubric.DIMS) and r["covered"] == 2
+    assert r["cells"] == 3 * len(rubric.DIMS) and r["covered"] == 2 and r["strong_covered"] == 1  # only business_rules has 2+ distinct chapters
     assert r["topics_with_all_chapters_missing"] == ["b"] and r["topics_evidenced"] == 1
 
 

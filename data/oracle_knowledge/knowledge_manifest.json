@@ -130,7 +130,7 @@
         "core_hr_grounding"
       ],
       "bundle": {
-        "sha256": "f13c455300955ba30ce71b71f820e1f898c85689fe9b879ce87ccc0f84b7f9a6",
+        "sha256": "ed5af340b12402e6f0d97a322e7acb52e26055d4787b99e5bc6066d585f847df",
         "files": 1
       }
     },
@@ -347,7 +347,11 @@
         ]
       },
       "provides": [],
-      "note": "derived measurement; inherits the restricted upstream"
+      "note": "derived measurement; inherits the restricted upstream",
+      "bundle": {
+        "sha256": "68b569a4978abad408bbbf86bb905dc2f46299d3cca25f529ac26750fe1231da",
+        "files": 1
+      }
     },
     {
       "id": "core_hr_rubric",
@@ -364,7 +368,11 @@
         ]
       },
       "provides": [],
-      "note": "derived measurement; inherits the restricted upstream"
+      "note": "derived measurement; inherits the restricted upstream",
+      "bundle": {
+        "sha256": "7a344d6689706938677ae74b91a47208fc64ffd4554090f6244e8d0ee3964872",
+        "files": 1
+      }
     },
     {
       "id": "testing_requirements",
@@ -388,7 +396,11 @@
       "provides": [
         "testing_requirements"
       ],
-      "note": "labelled derived_test_design_inference"
+      "note": "labelled derived_test_design_inference",
+      "bundle": {
+        "sha256": "8cfd235ebdddfb94d14573f91d06790ca4b5432be0ab1f2e4400710b9e00ca38",
+        "files": 1
+      }
     }
   ],
   "capabilities": [

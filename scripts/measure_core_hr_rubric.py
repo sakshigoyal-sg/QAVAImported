@@ -26,11 +26,13 @@ def measure(pack: dict) -> dict:
     for tid, t in pack["topics"].items():
         pk = t.get("process_knowledge") or {}
         covered = [d for d in DIMS if pk.get(d)]
-        topics.append({"topic": tid, "chapters_matched": t.get("matched_total", len(t.get("chapters", []))), "dimensions_covered": covered,
+        strong = [d for d in covered if len({i.get("source_url") for i in pk[d]}) >= 2]  # 2+ distinct chapters; one chapter is a thin cell
+        topics.append({"topic": tid, "chapters_matched": t.get("matched_total", len(t.get("chapters", []))), "dimensions_covered": covered, "dimensions_strong": strong,
                        "dimensions_missing": [d for d in DIMS if d not in covered],
                        "status": "source_gap" if not t.get("chapters") else ("evidenced" if covered else "chapters_only")})
     cells = len(topics) * len(DIMS)
     done = sum(len(t["dimensions_covered"]) for t in topics)
+    done_strong = sum(len(t["dimensions_strong"]) for t in topics)
     per_dim = {d: sum(1 for t in topics if d in t["dimensions_covered"]) for d in DIMS}
     return {"_meta": {"purpose": "coverage of the Core HR rubric (topics x dimensions); not correctness, not answer accuracy", "generated_by": "scripts/measure_core_hr_rubric.py",
                       "rubric_basis": "chapter structure of Oracle guides fawhr and faigh via the Core HR functional pack topics",
@@ -38,6 +40,7 @@ def measure(pack: dict) -> dict:
                       "limits": ["dimension applicability per topic is SME-pending, so the percentage understates coverage of applicable cells where a dimension does not apply",
                                  "chapter text in the local cache is capped, so a missing dimension may be a read limit, not an Oracle gap"]},
             "summary": {"topics": len(topics), "dimensions": len(DIMS), "cells": cells, "covered": done, "coverage_pct": round(100 * done / cells, 1),
+                        "strong_covered": done_strong, "strong_coverage_pct": round(100 * done_strong / cells, 1),
                         "topics_with_all_chapters_missing": [t["topic"] for t in topics if t["status"] == "source_gap"],
                         "topics_evidenced": sum(1 for t in topics if t["status"] == "evidenced"), "per_dimension_topics_covered": per_dim},
             "topics": topics}
@@ -54,7 +57,7 @@ def main() -> int:
         return 0 if OUT.exists() and OUT.read_text(encoding="utf-8") == text else 1
     OUT.write_text(text, encoding="utf-8")
     s = res["summary"]
-    print(f"topics={s['topics']} cells={s['cells']} covered={s['covered']} ({s['coverage_pct']}%) evidenced_topics={s['topics_evidenced']} source_gap={s['topics_with_all_chapters_missing']}")
+    print(f"topics={s['topics']} cells={s['cells']} covered={s['covered']} ({s['coverage_pct']}%) strong={s['strong_covered']} ({s['strong_coverage_pct']}%) evidenced_topics={s['topics_evidenced']} source_gap={s['topics_with_all_chapters_missing']}")
     print("per dimension:", s["per_dimension_topics_covered"])
     return 0
 
