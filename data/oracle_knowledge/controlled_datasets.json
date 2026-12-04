@@ -75,6 +75,11 @@
       "path": "data/oracle_knowledge/core_hr_rubric.json",
       "kind": "file",
       "reason": "rubric coverage derived from the restricted Core HR pack (ADR-096)"
+    },
+    {
+      "path": "data/oracle_knowledge/testing_requirements.json",
+      "kind": "file",
+      "reason": "test requirements derived from restricted Oracle text, each tied to a cited premise (ADR-096)"
     }
   ]
 }

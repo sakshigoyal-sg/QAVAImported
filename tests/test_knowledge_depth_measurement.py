@@ -26,12 +26,20 @@ def test_rubric_counts_covered_cells_and_flags_source_gaps():
 
 
 def test_matrix_summary_labels_and_percentages():
-    cells = {d: {"state": "gap"} for d in matrix.DIMENSIONS}
-    cells["navigation"] = {"state": "documented"}
-    cells["setup_dependencies"] = {"state": "inferred"}
+    cells = {d: matrix.cell("gap", []) for d in matrix.DIMENSIONS}
+    cells["navigation"] = matrix.cell("documented", ["u1", "u2", "u3"])
+    cells["setup_dependencies"] = matrix.cell("inferred", ["a"])
     s = matrix.summarise([{"module": "M", "pillar": "projects", "cells": cells}])["projects"]
     assert s["by_state"] == {"documented": 1, "inferred": 1, "gap": 12, "source_missing": 0}
+    assert s["strong_cells"] == 1 and s["thin_cells"] == 1
     assert s["documented_pct"] == round(100 / 14, 1) and s["evidence_coverage_pct"] == round(200 / 14, 1)
+
+
+def test_strength_counts_distinct_evidence_so_a_mention_is_thin():
+    assert matrix.cell("documented", ["u", "u", "u"])["strength"] == "thin"  # three mentions of one chapter are still one source
+    assert matrix.cell("documented", ["a", "b"])["strength"] == "moderate"
+    assert matrix.cell("documented", ["a", "b", "c"])["strength"] == "strong"
+    assert matrix.cell("gap", [])["strength"] == "none"
 
 
 def test_cell_never_claims_documented_without_evidence():

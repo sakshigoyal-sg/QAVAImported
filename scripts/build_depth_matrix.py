@@ -66,8 +66,14 @@ def pillar_of(entry: dict) -> str:
     return "other"
 
 
+STRENGTHS = ("strong", "moderate", "thin", "none")
+
+
 def cell(state: str, evidence: list, basis: str = "") -> dict:
-    return {"state": state, "evidence_count": len(evidence), "evidence": evidence[:3], "basis": basis}
+    """strength counts DISTINCT evidence items (chapters, registry areas): 3+ strong, 2 moderate, 1 thin. A thin cell is a mention, not depth."""
+    n = len(set(evidence))
+    strength = "none" if not evidence else ("strong" if n >= 3 else "moderate" if n == 2 else "thin")
+    return {"state": state, "evidence_count": len(evidence), "distinct_evidence": n, "strength": strength, "evidence": sorted(set(evidence))[:3], "basis": basis}
 
 
 def build(root: Path) -> dict:
@@ -82,6 +88,10 @@ def build(root: Path) -> dict:
             for m in st.get("modules", []):
                 flow_ev.setdefault(m["module"], []).extend(l["evidence_url"] for l in m.get("links", []) if l.get("evidence_url"))
     core_hr = _json(kd / "process_models" / "core_hr.json")
+    treq = {}
+    tr_path = kd / "testing_requirements.json"
+    if tr_path.exists():
+        treq = _json(tr_path)["modules"]
     modules = []
     for e in idx:
         pillar = pillar_of(e)
@@ -109,7 +119,9 @@ def build(root: Path) -> dict:
                                       if reg else cell("gap", [], s.get("gap", "no registry areas for this module")))
         cells["cross_module_dependencies"] = (cell("inferred", flow_ev[e["module"]], "taxonomy task name found in a cited chapter; flow membership, not asserted as dependency order")
                                              if flow_ev.get(e["module"]) else cell("gap", [], "no taxonomy-linked flow evidence"))
-        cells["testing_automation"] = cell("gap", [], "no authorised source; recorded as labelled inference only in A2 step 5")
+        reqs = list(treq.get(e["module"], [])) + (treq.get("Core HR (functional pack)", []) if pillar == "core_hr" else [])
+        cells["testing_automation"] = (cell("inferred", [r["source_url"] for r in reqs], f"{len(reqs)} template-derived test requirements, each tied to one cited premise; labelled inference, not Oracle guidance")
+                                       if reqs else cell("gap", [], "no testing requirements derived (no qualifying cited premise)"))
         rel = e.get("release_26d_features", 0)
         cells["implementation_release"] = cell("documented", [f"release_26d_features:{rel}"], "26D features linked to this module") if rel else cell("gap", [], "no 26D features linked")
         modules.append({"module": e["module"], "pillar": pillar, "chapters_local": e["chapters"], "cells": cells})
@@ -129,7 +141,9 @@ def summarise(modules: list) -> dict:
         counts = Counter()
         for d in DIMENSIONS:
             counts.update(v["dimensions"][d])
-        out[pillar] = {"modules": v["modules"], "cells": total, "by_state": {s: counts.get(s, 0) for s in STATES},
+        strong = sum(1 for m in modules if m["pillar"] == pillar for d in DIMENSIONS if m["cells"][d]["strength"] == "strong")
+        thin = sum(1 for m in modules if m["pillar"] == pillar for d in DIMENSIONS if m["cells"][d]["strength"] == "thin")
+        out[pillar] = {"modules": v["modules"], "cells": total, "strong_cells": strong, "thin_cells": thin, "strong_pct": round(100 * strong / total, 1), "by_state": {s: counts.get(s, 0) for s in STATES},
                        "evidence_coverage_pct": round(100 * (counts["documented"] + counts["inferred"]) / total, 1),
                        "documented_pct": round(100 * counts["documented"] / total, 1),
                        "dimensions": {d: {s: v["dimensions"][d].get(s, 0) for s in STATES} for d in DIMENSIONS}}
@@ -143,7 +157,7 @@ def main() -> int:
     a = ap.parse_args()
     data = build(Path(a.root))
     result = {"_meta": {"purpose": "evidence presence per knowledge dimension, not correctness or completeness", "generated_by": "scripts/build_depth_matrix.py",
-                        "contains": "counts and identifiers only, no Oracle text", "sme_review": "pending", "dimensions": DIMENSIONS, "states": list(STATES),
+                        "contains": "counts and identifiers only, no Oracle text", "sme_review": "pending", "dimensions": DIMENSIONS, "states": list(STATES), "strengths": list(STRENGTHS), "strength_reading": "strong = 3+ distinct evidence items, moderate = 2, thin = 1 (a mention, not depth)",
                         "reading": "documented = a cited local source item exists; inferred = derived by name match/co-mention; gap = no authorised local source; source_missing = needs a source decision"},
               "summary": summarise(data["modules"]), "modules": data["modules"]}
     text = json.dumps(result, indent=1) + "\n"
@@ -151,7 +165,7 @@ def main() -> int:
         return 0 if OUT.exists() and OUT.read_text(encoding="utf-8") == text else 1
     OUT.write_text(text, encoding="utf-8")
     for p, s in result["summary"].items():
-        print(f"{p:18} modules={s['modules']:2} documented={s['documented_pct']:5}% evidence={s['evidence_coverage_pct']:5}% {s['by_state']}")
+        print(f"{p:18} modules={s['modules']:2} documented={s['documented_pct']:5}% evidence={s['evidence_coverage_pct']:5}% strong={s['strong_pct']:5}% thin={s['thin_cells']:3} {s['by_state']}")
     return 0
 
 

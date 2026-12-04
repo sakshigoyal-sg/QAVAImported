@@ -365,6 +365,30 @@
       },
       "provides": [],
       "note": "derived measurement; inherits the restricted upstream"
+    },
+    {
+      "id": "testing_requirements",
+      "class": 4,
+      "path": "data/oracle_knowledge/testing_requirements.json",
+      "kind": "file",
+      "distribution": "controlled",
+      "upstream_sources": [
+        "oracle_help_center_docs"
+      ],
+      "audiences": {
+        "P0": [
+          "dev"
+        ],
+        "P1": [
+          "dev",
+          "staging",
+          "production"
+        ]
+      },
+      "provides": [
+        "testing_requirements"
+      ],
+      "note": "labelled derived_test_design_inference"
     }
   ],
   "capabilities": [
@@ -461,6 +485,21 @@
         "oracle accuracy benchmark",
         "measured oracle accuracy",
         "answer accuracy"
+      ]
+    },
+    {
+      "id": "testing_requirements",
+      "name": "Derived testing requirements",
+      "requires": [
+        "testing_requirements"
+      ],
+      "consumers": [
+        "core/oracle_testing_requirements.py",
+        "core/knowledge_service.get_context"
+      ],
+      "claim_terms": [
+        "derived testing requirements",
+        "testing requirements from oracle"
       ]
     }
   ]
