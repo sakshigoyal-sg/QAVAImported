@@ -130,3 +130,6 @@ data/vuln_scan_state.json
 /evaluation/oracle_benchmark/results/
 /knowledge_base/_quarantine/
 /tests/controlled/
+/evaluation/oracle_functional_data/
+/data/oracle_knowledge/testing_requirements_evaluation.json
+/evaluation/oracle_functional_heldout_access.log

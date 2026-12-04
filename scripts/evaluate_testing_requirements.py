@@ -13,7 +13,6 @@ Usage: evaluate_testing_requirements.py [--root DIR] [--write]
 import argparse
 import collections
 import json
-import math
 import re
 import sys
 from pathlib import Path

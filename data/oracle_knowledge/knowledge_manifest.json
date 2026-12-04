@@ -398,7 +398,7 @@
       ],
       "note": "labelled derived_test_design_inference",
       "bundle": {
-        "sha256": "8cfd235ebdddfb94d14573f91d06790ca4b5432be0ab1f2e4400710b9e00ca38",
+        "sha256": "d524d9e54ad31bb684c02f9ba6dfaadfd2871c4d265deb753f14c7fccd2b115e",
         "files": 1
       }
     },
@@ -421,6 +421,48 @@
       "bundle": {
         "sha256": "3a42e105fd34985604d9d7ee172052b3c12b4e3675bf21809a0647e5a0a948f8",
         "files": 6
+      }
+    },
+    {
+      "id": "functional_eval",
+      "class": 6,
+      "path": "evaluation/oracle_functional_data/",
+      "kind": "prefix",
+      "distribution": "controlled",
+      "upstream_sources": [
+        "oracle_help_center_docs"
+      ],
+      "audiences": {
+        "P0": [
+          "dev"
+        ]
+      },
+      "provides": [],
+      "note": "dev and sealed held-out functional tasks, split by source chapter; measures retrieval and evidence only",
+      "bundle": {
+        "sha256": "fd1ea40cee7b2f2d7c04afe7646b81e6d7439c612bfb8fd0d023205068f3b736",
+        "files": 4
+      }
+    },
+    {
+      "id": "testing_requirements_evaluation",
+      "class": 4,
+      "path": "data/oracle_knowledge/testing_requirements_evaluation.json",
+      "kind": "file",
+      "distribution": "controlled",
+      "upstream_sources": [
+        "oracle_help_center_docs"
+      ],
+      "audiences": {
+        "P0": [
+          "dev"
+        ]
+      },
+      "provides": [],
+      "note": "quality evaluation of derived testing requirements",
+      "bundle": {
+        "sha256": "d276b4855adcd7e8922dea3e9bd5adb4065196306e43a2c3fe732c9e3ada6b8e",
+        "files": 1
       }
     }
   ],
