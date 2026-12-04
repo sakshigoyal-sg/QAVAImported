@@ -331,6 +331,40 @@
         "sha256": "172ed3c0037b5ca906da816e6813eb2d780a012b1b2cc378221eebe1341a43db",
         "files": 1
       }
+    },
+    {
+      "id": "depth_matrix",
+      "class": 4,
+      "path": "data/oracle_knowledge/depth_matrix.json",
+      "kind": "file",
+      "distribution": "controlled",
+      "upstream_sources": [
+        "oracle_help_center_docs"
+      ],
+      "audiences": {
+        "P0": [
+          "dev"
+        ]
+      },
+      "provides": [],
+      "note": "derived measurement; inherits the restricted upstream"
+    },
+    {
+      "id": "core_hr_rubric",
+      "class": 4,
+      "path": "data/oracle_knowledge/core_hr_rubric.json",
+      "kind": "file",
+      "distribution": "controlled",
+      "upstream_sources": [
+        "oracle_help_center_docs"
+      ],
+      "audiences": {
+        "P0": [
+          "dev"
+        ]
+      },
+      "provides": [],
+      "note": "derived measurement; inherits the restricted upstream"
     }
   ],
   "capabilities": [

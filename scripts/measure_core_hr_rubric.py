@@ -5,7 +5,7 @@ Denominator: the 30 topics of the Core HR functional pack, defined from the chap
 with the 13 process-knowledge dimensions the pack records. A cell is covered when at least one machine-verified quote supports that
 dimension for that topic. Not every dimension applies to every topic; applicability is SME-pending, so the raw percentage is a floor of
 what is evidenced, never a statement about implementation completeness or answer accuracy.
-Writes data/oracle_knowledge/core_hr_rubric.json (counts and topic ids only, no Oracle text).
+Writes core_hr_rubric.json under the external bundle (QAVA_KNOWLEDGE_DIR) or the checkout. Controlled: derived from the restricted pack, never committed.
 Usage: measure_core_hr_rubric.py [--root DIR] [--check]
 """
 import argparse
@@ -14,7 +14,9 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "data" / "oracle_knowledge" / "core_hr_rubric.json"
+sys.path.insert(0, str(ROOT))
+from core import knowledge_assets as ka  # noqa: E402
+OUT = (ka.external_root() or ROOT) / "data" / "oracle_knowledge" / "core_hr_rubric.json"
 DIMS = ["business_purpose", "prerequisites", "configuration", "process_sequence", "required_data", "business_rules", "responsible_roles",
         "security_restrictions", "supported_interfaces", "cross_module_dependencies", "exceptions", "negative_scenarios", "expected_outcomes"]
 
@@ -43,7 +45,7 @@ def measure(pack: dict) -> dict:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--root", default=str(ROOT))
+    ap.add_argument("--root", default=str(ka.external_root() or ROOT))
     ap.add_argument("--check", action="store_true")
     a = ap.parse_args()
     res = measure(json.loads((Path(a.root) / "data/oracle_knowledge/core_hr_functional.json").read_text(encoding="utf-8")))

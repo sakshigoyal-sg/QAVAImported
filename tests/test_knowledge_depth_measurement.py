@@ -4,6 +4,8 @@ import json
 import sys
 from pathlib import Path
 
+import pytest
+
 from tests._controlled_data import requires_dataset
 
 SCRIPTS = Path(__file__).resolve().parent.parent / "scripts"
@@ -37,7 +39,9 @@ def test_cell_never_claims_documented_without_evidence():
 
 
 def test_matrix_has_no_cell_without_a_state_or_basis():
-    data = json.loads((ROOT / "data/oracle_knowledge/depth_matrix.json").read_text())
+    if not matrix.OUT.exists():
+        pytest.skip("depth_matrix.json is a controlled output (derived from restricted packs); not present here")
+    data = json.loads(matrix.OUT.read_text())
     for m in data["modules"]:
         for d, c in m["cells"].items():
             assert c["state"] in matrix.STATES and c["basis"], (m["module"], d)
@@ -48,10 +52,10 @@ def test_matrix_has_no_cell_without_a_state_or_basis():
 @requires_dataset("data/oracle_knowledge/modules/", "data/oracle_knowledge/process_models/")
 def test_committed_depth_matrix_matches_controlled_packs():
     assert matrix.OUT.exists()
-    assert matrix.build(ROOT)["modules"] == json.loads(matrix.OUT.read_text())["modules"]
+    assert matrix.build(matrix.ka.external_root() or ROOT)["modules"] == json.loads(matrix.OUT.read_text())["modules"]
 
 
 @requires_dataset("data/oracle_knowledge/core_hr_functional.json")
 def test_committed_rubric_matches_controlled_pack():
-    pack = json.loads((ROOT / "data/oracle_knowledge/core_hr_functional.json").read_text())
+    pack = json.loads((rubric.ka.resolve_path("data/oracle_knowledge/core_hr_functional.json")).read_text())
     assert rubric.measure(pack) == json.loads(rubric.OUT.read_text())

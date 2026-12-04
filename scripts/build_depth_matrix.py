@@ -3,7 +3,7 @@
 
 Every cell is one of: documented (a cited local source item exists), inferred (relationship derived by name match or co-mention; the
 evidence is listed and the cell is labelled), gap (no authorised local source), source_missing (needs a source decision). Nothing is
-filled from model memory. The output carries counts and identifiers only, no Oracle text. Cells measure evidence presence, never
+filled from model memory. The output carries counts and chapter URLs only, no Oracle text, but it is CONTROLLED (derived from the restricted corpus; never committed) until a publication decision is recorded. Cells measure evidence presence, never
 correctness or implementation completeness; every pack stays sme_review: pending.
 
 Usage: build_depth_matrix.py [--root DIR] [--check]    (reads controlled packs from DIR, default this checkout; writes data/oracle_knowledge/depth_matrix.json)
@@ -16,7 +16,9 @@ from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "data" / "oracle_knowledge" / "depth_matrix.json"
+sys.path.insert(0, str(ROOT))
+from core import knowledge_assets as ka  # noqa: E402
+OUT = (ka.external_root() or ROOT) / "data" / "oracle_knowledge" / "depth_matrix.json"
 
 DIMENSIONS = ["business_purpose_lifecycle", "enterprise_structures", "functional_configuration", "setup_dependencies", "business_objects",
               "roles_security", "navigation", "approvals", "business_rules", "integrations", "exceptions", "cross_module_dependencies",
@@ -42,7 +44,16 @@ FACET_FOR = {"functional_configuration": "configuration", "roles_security": "sec
 
 
 def _json(p: Path):
+    """Read a dataset file from the given root, falling back to this checkout for shipped (git-tracked) data."""
+    if not p.exists():
+        try:
+            p = ROOT / p.relative_to(_json.root)
+        except ValueError:
+            pass
     return json.loads(p.read_text(encoding="utf-8"))
+
+
+_json.root = ROOT
 
 
 def pillar_of(entry: dict) -> str:
@@ -60,6 +71,7 @@ def cell(state: str, evidence: list, basis: str = "") -> dict:
 
 
 def build(root: Path) -> dict:
+    _json.root = root
     kd = root / "data" / "oracle_knowledge"
     idx = _json(kd / "modules" / "index.json")["modules"]
     setup = {m["module"]: m for m in _json(kd / "upl_intelligence" / "module_setup_map.json")["modules"]}
@@ -126,7 +138,7 @@ def summarise(modules: list) -> dict:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--root", default=str(ROOT))
+    ap.add_argument("--root", default=str(ka.external_root() or ROOT))
     ap.add_argument("--check", action="store_true")
     a = ap.parse_args()
     data = build(Path(a.root))

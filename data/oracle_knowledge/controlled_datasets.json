@@ -65,6 +65,16 @@
       "path": "tests/controlled/",
       "kind": "prefix",
       "reason": "local tests holding workbook-derived assertions (ADR-100 hold)"
+    },
+    {
+      "path": "data/oracle_knowledge/depth_matrix.json",
+      "kind": "file",
+      "reason": "per-module evidence counts and chapter URLs derived from the restricted corpus; derived data inherits the restriction until a publication decision is recorded (ADR-096)"
+    },
+    {
+      "path": "data/oracle_knowledge/core_hr_rubric.json",
+      "kind": "file",
+      "reason": "rubric coverage derived from the restricted Core HR pack (ADR-096)"
     }
   ]
 }
