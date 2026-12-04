@@ -14,10 +14,11 @@ import json
 import math
 import re
 from collections import Counter
-from pathlib import Path
+
+from core import knowledge_assets
 from typing import Optional
 
-PACK_PATH = Path(__file__).resolve().parent.parent / "data" / "oracle_knowledge" / "core_hr_functional.json"
+PACK_PATH = knowledge_assets.resolve_path("data/oracle_knowledge/core_hr_functional.json")
 MIN_TERMS = 2
 MIN_SCORE = 6.0
 _STOP = set("the and for are with that this what which when how does you your can will not from into have has was were its "

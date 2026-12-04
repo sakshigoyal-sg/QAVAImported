@@ -9,10 +9,11 @@ from __future__ import annotations
 
 import json
 import re
-from pathlib import Path
+
+from core import knowledge_assets
 from typing import Optional
 
-_DIR = Path(__file__).resolve().parent.parent / "data" / "oracle_knowledge" / "modules"
+_DIR = knowledge_assets.resolve_path("data/oracle_knowledge/modules")
 _index: Optional[list] = None
 _packs: dict = {}
 FACETS = ("prerequisites", "configuration", "navigation", "security", "integrations", "business_rules", "exceptions")

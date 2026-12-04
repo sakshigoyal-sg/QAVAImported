@@ -9,10 +9,11 @@ from __future__ import annotations
 
 import json
 import re
-from pathlib import Path
+
+from core import knowledge_assets
 from typing import Dict, List, Optional
 
-_DIR = Path(__file__).resolve().parent.parent / "data" / "oracle_knowledge" / "process_models"
+_DIR = knowledge_assets.resolve_path("data/oracle_knowledge/process_models")
 _cache: Dict[str, dict] = {}
 PROMPT_DIMS = ("prerequisites", "business_rules", "validation", "execution_stages")
 

@@ -35,22 +35,34 @@ class KnowledgeStore(Protocol):
 
 
 class LocalFilesystemStore:
-    def __init__(self, root: Path):
-        self.root = Path(root)
+    """Local directories searched in order: a dataset is read from the first root that holds it (so a configured external bundle wins
+    over the checkout, and shipped datasets still come from the checkout when the bundle does not carry them)."""
+
+    def __init__(self, root: Path, *fallbacks: Path):
+        self.roots = [Path(root), *[Path(f) for f in fallbacks]]
+        self.root = self.roots[0]
+
+    def _where(self, rel: str) -> Path:
+        r = rel.rstrip("/")
+        for root in self.roots:
+            if (root / r).exists():
+                return root
+        return self.roots[0]
 
     def exists(self, rel: str) -> bool:
-        return (self.root / rel.rstrip("/")).exists()
+        return (self._where(rel) / rel.rstrip("/")).exists()
 
     def read_bytes(self, rel: str) -> bytes:
-        return (self.root / rel).read_bytes()
+        return (self._where(rel) / rel).read_bytes()
 
     def list_files(self, rel_prefix: str) -> List[str]:
-        base = self.root / rel_prefix.rstrip("/")
+        root = self._where(rel_prefix)
+        base = root / rel_prefix.rstrip("/")
         if base.is_file():
             return [rel_prefix.rstrip("/")]
         if not base.is_dir():
             return []
-        return sorted(p.relative_to(self.root).as_posix() for p in base.rglob("*") if p.is_file())
+        return sorted(p.relative_to(root).as_posix() for p in base.rglob("*") if p.is_file())
 
 
 @dataclass
@@ -70,8 +82,24 @@ def settings_from_env(manifest: Optional[Dict[str, Any]] = None) -> Settings:
     return Settings(posture, env)
 
 
+def external_root() -> Optional[Path]:
+    """Configured external bundle location (QAVA_KNOWLEDGE_DIR), or None. Lets worktrees and environments share one copy of the
+    controlled datasets instead of duplicating them; the directory mirrors repository-relative paths."""
+    v = os.environ.get("QAVA_KNOWLEDGE_DIR", "").strip()
+    return Path(v).expanduser() if v else None
+
+
 def default_store() -> LocalFilesystemStore:
-    return LocalFilesystemStore(Path(os.environ.get("QAVA_KNOWLEDGE_DIR") or ROOT))
+    ext = external_root()
+    return LocalFilesystemStore(ext, ROOT) if ext else LocalFilesystemStore(ROOT)
+
+
+def resolve_path(rel: str) -> Path:
+    """Where consumers should read a dataset path from: the external bundle when it holds it, otherwise the checkout."""
+    ext = external_root()
+    if ext and (ext / rel.rstrip("/")).exists():
+        return ext / rel.rstrip("/")
+    return ROOT / rel.rstrip("/")
 
 
 def load_manifest(path: Optional[Path] = None) -> Dict[str, Any]:

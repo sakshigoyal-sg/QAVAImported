@@ -163,3 +163,24 @@ def test_grounded_context_reports_unavailable_capabilities(monkeypatch):
     ctx = GroundedContext(feature="f", module="m", release=None, query="q")
     ctx.source_availability = {"module_intelligence": "unavailable", "setup_intelligence": "available"}
     assert ctx.unavailable_capabilities == ["module_intelligence"]
+
+
+def test_external_bundle_wins_and_checkout_fills_the_rest(tmp_path, monkeypatch):
+    ext, repo = tmp_path / "ext", tmp_path / "repo"
+    (ext / "k").mkdir(parents=True)
+    (ext / "k/held.json").write_text('{"from": "ext"}')
+    build(repo)  # checkout carries both datasets; the bundle carries only the controlled one
+    store = ka.LocalFilesystemStore(ext, repo)
+    assert store.read_bytes("k/held.json") == b'{"from": "ext"}'
+    assert store.list_files("k/open/") == ["k/open/a.json"]  # shipped dataset still comes from the checkout
+    st = ka.Settings("P0", "dev")
+    assert set(states(manifest(), store, settings=st).values()) == {"available"}
+
+
+def test_resolve_path_prefers_external_when_present(tmp_path, monkeypatch):
+    (tmp_path / "data/oracle_knowledge/modules").mkdir(parents=True)
+    monkeypatch.setenv("QAVA_KNOWLEDGE_DIR", str(tmp_path))
+    assert ka.resolve_path("data/oracle_knowledge/modules") == tmp_path / "data/oracle_knowledge/modules"
+    assert ka.resolve_path("data/oracle_knowledge/process_models") == ka.ROOT / "data/oracle_knowledge/process_models"
+    monkeypatch.delenv("QAVA_KNOWLEDGE_DIR")
+    assert ka.resolve_path("data/oracle_knowledge/modules") == ka.ROOT / "data/oracle_knowledge/modules"

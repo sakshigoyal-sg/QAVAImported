@@ -11,10 +11,11 @@ from __future__ import annotations
 
 import json
 import re
-from pathlib import Path
+
+from core import knowledge_assets
 from typing import List, Optional
 
-_DIR = Path(__file__).resolve().parent.parent / "data" / "oracle_knowledge" / "ombp_intelligence"
+_DIR = knowledge_assets.resolve_path("data/oracle_knowledge/ombp_intelligence")
 _cache: dict = {}
 
 
