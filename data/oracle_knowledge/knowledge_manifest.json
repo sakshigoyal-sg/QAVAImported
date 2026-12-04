@@ -1,0 +1,281 @@
+{
+  "_meta": {
+    "purpose": "Dataset manifest and capability registry for Oracle knowledge assets (A1, controlled-knowledge architecture). Holds paths, rights references and integrity hashes only, never restricted content.",
+    "rule": "Rights decide where a dataset may be loaded; availability decides what the product claims. A derived dataset inherits the most restrictive upstream source. Local storage is not permission for reuse.",
+    "postures": {
+      "P0": "restricted datasets load only for audience 'dev' (owner's development machine); shared environments run without them",
+      "P1": "restricted datasets may also load in the named internal audiences after the owner records that internal runtime storage is permitted",
+      "P2": "restricted datasets may be published; requires recorded Oracle/Legal permission"
+    },
+    "default_posture": "P0",
+    "audiences": [
+      "dev",
+      "ci",
+      "staging",
+      "production"
+    ],
+    "sme_review": "pending",
+    "hashes": "bundle.sha256 is the sha256 over sorted 'relative_path:file_sha256' lines; refresh with scripts/build_knowledge_manifest.py"
+  },
+  "datasets": [
+    {
+      "id": "upl_setup_intelligence",
+      "class": 4,
+      "path": "data/oracle_knowledge/upl_intelligence/",
+      "kind": "prefix",
+      "distribution": "git",
+      "upstream_sources": [
+        "oracle_github_upl"
+      ],
+      "audiences": {
+        "P0": [
+          "dev",
+          "ci",
+          "staging",
+          "production"
+        ]
+      },
+      "provides": [
+        "setup_intelligence"
+      ],
+      "required_files": [
+        "setup_task_hierarchy.json",
+        "module_setup_map.json"
+      ],
+      "note": "UPL-1.0 derived, shipped in git with attribution",
+      "bundle": {
+        "sha256": "ec14cfcd3bd1193462232feedf59976b4d2c31fdddbd054f0a8c3836b3d6f4d6",
+        "files": 10
+      }
+    },
+    {
+      "id": "module_packs",
+      "class": 4,
+      "path": "data/oracle_knowledge/modules/",
+      "kind": "prefix",
+      "distribution": "controlled",
+      "upstream_sources": [
+        "oracle_help_center_docs"
+      ],
+      "audiences": {
+        "P0": [
+          "dev"
+        ],
+        "P1": [
+          "dev",
+          "staging",
+          "production"
+        ]
+      },
+      "provides": [
+        "module_intelligence"
+      ],
+      "required_files": [
+        "index.json"
+      ],
+      "bundle": {
+        "sha256": "da818ec844e9448696f60d5133032a51fbc39875d35fafb0b7befb4ef27b39a5",
+        "files": 55
+      }
+    },
+    {
+      "id": "process_models",
+      "class": 4,
+      "path": "data/oracle_knowledge/process_models/",
+      "kind": "prefix",
+      "distribution": "controlled",
+      "upstream_sources": [
+        "oracle_help_center_docs"
+      ],
+      "audiences": {
+        "P0": [
+          "dev"
+        ],
+        "P1": [
+          "dev",
+          "staging",
+          "production"
+        ]
+      },
+      "provides": [
+        "process_intelligence"
+      ],
+      "bundle": {
+        "sha256": "b5aa3c719c7fac63e8c43baa29700f9610d3ef7f88ff8d93194c594ac389f6f8",
+        "files": 3
+      }
+    },
+    {
+      "id": "core_hr_functional_pack",
+      "class": 4,
+      "path": "data/oracle_knowledge/core_hr_functional.json",
+      "kind": "file",
+      "distribution": "controlled",
+      "upstream_sources": [
+        "oracle_help_center_docs"
+      ],
+      "audiences": {
+        "P0": [
+          "dev"
+        ],
+        "P1": [
+          "dev",
+          "staging",
+          "production"
+        ]
+      },
+      "provides": [
+        "core_hr_grounding"
+      ],
+      "bundle": {
+        "sha256": "f13c455300955ba30ce71b71f820e1f898c85689fe9b879ce87ccc0f84b7f9a6",
+        "files": 1
+      }
+    },
+    {
+      "id": "domain_coverage",
+      "class": 4,
+      "path": "data/oracle_knowledge/domain_coverage.json",
+      "kind": "file",
+      "distribution": "controlled",
+      "upstream_sources": [
+        "oracle_help_center_docs"
+      ],
+      "audiences": {
+        "P0": [
+          "dev"
+        ],
+        "P1": [
+          "dev",
+          "staging",
+          "production"
+        ]
+      },
+      "provides": [
+        "domain_coverage_report"
+      ],
+      "bundle": {
+        "sha256": "0c0a7a50a0276729c3c50b4612608f0d4509ae88df3dcbd48fe7d69ed4064a15",
+        "files": 1
+      }
+    },
+    {
+      "id": "ombp_map",
+      "class": 7,
+      "path": "data/oracle_knowledge/ombp_intelligence/",
+      "kind": "prefix",
+      "distribution": "controlled",
+      "upstream_sources": [
+        "infobeans_internal_ombp_workbooks"
+      ],
+      "audiences": {
+        "P0": [
+          "dev"
+        ]
+      },
+      "provides": [
+        "ombp_coverage_map"
+      ],
+      "note": "reuse on hold (ADR-100); not extendable to shared audiences by posture alone",
+      "bundle": {
+        "sha256": "c647971e5c4dfddc025193558b8b5519e7c7938b69b02983b8f4781962ce98e3",
+        "files": 5
+      }
+    },
+    {
+      "id": "oracle_benchmark_pilot",
+      "class": 6,
+      "path": "evaluation/oracle_benchmark/pilot.json",
+      "kind": "file",
+      "distribution": "controlled",
+      "upstream_sources": [
+        "oracle_help_center_docs"
+      ],
+      "audiences": {
+        "P0": [
+          "dev"
+        ]
+      },
+      "provides": [
+        "oracle_benchmark"
+      ],
+      "bundle": {
+        "sha256": "6f8ee375431b27373430ddfec38cc64e0bec80b01dc8458a1d1a09bab41ac8a1",
+        "files": 1
+      }
+    }
+  ],
+  "capabilities": [
+    {
+      "id": "setup_intelligence",
+      "name": "Oracle setup task catalogue",
+      "requires": [
+        "upl_setup_intelligence"
+      ],
+      "consumers": [
+        "core/oracle_setup_intelligence.py",
+        "core/knowledge_service.get_context"
+      ]
+    },
+    {
+      "id": "module_intelligence",
+      "name": "Module guide excerpts",
+      "requires": [
+        "module_packs"
+      ],
+      "consumers": [
+        "core/oracle_module_intelligence.py"
+      ]
+    },
+    {
+      "id": "process_intelligence",
+      "name": "Process models and flows",
+      "requires": [
+        "process_models"
+      ],
+      "consumers": [
+        "core/oracle_process_intelligence.py"
+      ]
+    },
+    {
+      "id": "core_hr_grounding",
+      "name": "Core HR functional reference",
+      "requires": [
+        "core_hr_functional_pack"
+      ],
+      "consumers": [
+        "core/oracle_functional_pack.py"
+      ]
+    },
+    {
+      "id": "domain_coverage_report",
+      "name": "Domain coverage report",
+      "requires": [
+        "domain_coverage"
+      ],
+      "consumers": [
+        "scripts/build_domain_coverage.py"
+      ]
+    },
+    {
+      "id": "ombp_coverage_map",
+      "name": "OMBP coverage map",
+      "requires": [
+        "ombp_map"
+      ],
+      "consumers": [
+        "core/oracle_ombp.py"
+      ]
+    },
+    {
+      "id": "oracle_benchmark",
+      "name": "Oracle accuracy benchmark items",
+      "requires": [
+        "oracle_benchmark_pilot"
+      ],
+      "consumers": [
+        "evaluation/oracle_benchmark"
+      ]
+    }
+  ]
+}
