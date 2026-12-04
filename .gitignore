@@ -20,6 +20,10 @@ build/
 htmlcov/
 .coverage
 
+# Playwright output when invoked from the repository root
+/test-results/
+/playwright-report/
+
 # Virtual environments
 venv/
 .venv/
