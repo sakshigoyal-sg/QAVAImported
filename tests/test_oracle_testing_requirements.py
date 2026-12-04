@@ -57,3 +57,12 @@ def test_quality_filter_drops_boilerplate_fragments_and_foreign_hosts():
                   mk("Payment terms require assignment ahead of validation checks.", "https://example.com/z")]}
     ev.assess(mods)
     assert [ev.usable(r["_flags"]) for r in mods["M"]] == [True, False, False, False]
+
+
+def test_testing_requirements_section_survives_the_prompt_cap():
+    from core.knowledge_service import GroundedContext
+    reqs = {"label": "x", "requirements": [{"type": "rule", "requirement": f"Confirm the rule holds: statement number {i}", "source_url": "u"} for i in range(5)]}
+    ctx = GroundedContext(feature="", module="M", release="", query="", canonical_module="M", canonical_pillar="",
+                          chunks=[{"text": "x" * 400, "metadata": {"url": "u"}}] * 5, testing_requirements=reqs)
+    out = ctx.to_prompt_context(max_chars=2000)
+    assert len(out) <= 2000 and "Test coverage to consider" in out and "statement number 2" in out and "statement number 3" not in out

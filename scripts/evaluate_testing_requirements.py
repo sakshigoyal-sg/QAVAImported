@@ -100,12 +100,23 @@ def prompt_cost(root: Path, mods: dict) -> dict:
         shown = {" ".join(it["text"].split())[:260] for f in ("prerequisites", "security", "exceptions") for it in ((mi or {}).get("facets", {}).get(f) or [])[:2]}
         premises = [r["premise"] for r in v[:4]]
         already = sum(1 for p in premises if any(p[:80] in s for s in shown))
-        rows.append({"module": m, "added_chars": len(b) - len(a), "truncated_at_4000": len(b) > 4000 and len(a) <= 4000, "premises_already_in_guide_section": already, "premises_in_requirements": len(premises)})
+        chunks = [{"text": "x" * 400, "metadata": {"url": "https://docs.oracle.com/" + "u" * 80}}] * 3  # three retrieved excerpts, a common case when retrieval is on
+        surv = {}
+        for label, extra in (("no_chunks", []), ("three_chunks", chunks)):
+            ctx = GroundedContext(**K, module_intelligence=mi, chunks=extra, testing_requirements=with_req.testing_requirements)
+            lines = [r["requirement"][:140] for r in with_req.testing_requirements["requirements"][:3]]
+            for cap in (2000, 3000):  # the real caps: test generation uses 2000, impact analysis 3000
+                out = ctx.to_prompt_context(cap)
+                shown = sum(1 for x in lines if x in out)
+                surv[f"{label}@{cap}"] = 0 if "Test coverage to consider" not in out else (2 if shown == len(lines) else 1)  # 0 cut off, 1 partly shown, 2 whole
+        rows.append({"survival": surv, "module": m, "added_chars": len(b) - len(a), "truncated_at_4000": len(b) > 4000 and len(a) <= 4000, "premises_already_in_guide_section": already, "premises_in_requirements": len(premises)})
     n = max(1, len(rows))
     return {"modules": len(rows), "mean_added_chars": round(sum(r["added_chars"] for r in rows) / n),
             "cut_by_4000_cap": sum(1 for r in rows if r["truncated_at_4000"]),
             "premises_duplicating_guide_section": sum(r["premises_already_in_guide_section"] for r in rows),
-            "premises_shown": sum(r["premises_in_requirements"] for r in rows), "rows": rows}
+            "premises_shown": sum(r["premises_in_requirements"] for r in rows),
+            "section_survival_by_cap": {k: {"cut_off": sum(1 for r in rows if r["survival"][k] == 0), "partly": sum(1 for r in rows if r["survival"][k] == 1),
+                                            "whole": sum(1 for r in rows if r["survival"][k] == 2)} for k in rows[0]["survival"]} if rows else {}, "rows": rows}
 
 
 def main() -> int:
@@ -120,7 +131,7 @@ def main() -> int:
         OUT.write_text(json.dumps(res, indent=1) + "\n", encoding="utf-8")
     q, c = res["quality"], res["prompt_cost"]
     print(json.dumps({"requirements": q["requirements"], "flags": q["flag_counts"], "usable": q["usable_after_filter"], "usable_pct": q["usable_pct"],
-                      "prompt": {k: c[k] for k in ("modules", "mean_added_chars", "cut_by_4000_cap", "premises_duplicating_guide_section", "premises_shown")}}, indent=1))
+                      "prompt": {k: c[k] for k in ("modules", "mean_added_chars", "premises_duplicating_guide_section", "premises_shown", "section_survival_by_cap")}}, indent=1))
     return 0
 
 
