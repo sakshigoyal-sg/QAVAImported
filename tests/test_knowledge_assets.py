@@ -184,3 +184,24 @@ def test_resolve_path_prefers_external_when_present(tmp_path, monkeypatch):
     assert ka.resolve_path("data/oracle_knowledge/process_models") == ka.ROOT / "data/oracle_knowledge/process_models"
     monkeypatch.delenv("QAVA_KNOWLEDGE_DIR")
     assert ka.resolve_path("data/oracle_knowledge/modules") == ka.ROOT / "data/oracle_knowledge/modules"
+
+
+def test_grounding_summary_lists_sources_and_unavailable_capabilities():
+    from core.knowledge_service import GroundedContext, ProvenanceRecord, grounding_summary
+    ctx = GroundedContext(feature="f", module="m", release=None, query="q")
+    ctx.provenance = [ProvenanceRecord("taxonomy", "x"), ProvenanceRecord("catalog:fdd", "y"), ProvenanceRecord("taxonomy", "z")]
+    ctx.source_availability = {"core_hr_grounding": "unavailable"}
+    ctx.source_status = {"chunks": "error"}
+    s = grounding_summary(ctx)
+    assert s == {"sources_used": ["catalog", "taxonomy"], "capabilities_unavailable": ["core_hr_grounding"], "retrievers_failed": ["chunks"]}
+    assert grounding_summary(None)["sources_used"] == []
+
+
+def test_copilot_notice_only_when_core_hr_question_and_capability_unavailable(monkeypatch):
+    from core.copilot.rag import query_engine as qe
+    q = "How do I set up legal employers, business units and jobs in Core HR?"
+    monkeypatch.setattr(ka, "capability_status", lambda cid=None, **k: {"state": "unavailable"})
+    assert qe.capability_notice(q, "") and "Core HR reference not available" in qe.capability_notice(q, "")
+    assert qe.capability_notice("What is the weather?", "") == ""
+    monkeypatch.setattr(ka, "capability_status", lambda cid=None, **k: {"state": "available"})
+    assert qe.capability_notice(q, "") == ""

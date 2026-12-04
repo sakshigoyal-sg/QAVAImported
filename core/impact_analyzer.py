@@ -3535,6 +3535,11 @@ def _analysis_status(failed_groups: list, final_modules: list, final_configs: li
     return "complete"
 
 
+def _grounding_provenance(grounded_ctx) -> dict:
+    from .knowledge_service import grounding_summary
+    return grounding_summary(grounded_ctx)
+
+
 def _build_impact_stats(result: dict, provider: str, model: str, grounded_ctx: object, status: str,
                         groups_total: int, failed_groups: list, analysis_warnings: list,
                         llm_trace: list, pillar_group_trace: list) -> dict:
@@ -3589,6 +3594,7 @@ def _build_impact_stats(result: dict, provider: str, model: str, grounded_ctx: o
         "knowledge_grounded":       bool(grounded_ctx and grounded_ctx.grounded),
         "knowledge_chunks_used":    len(grounded_ctx.chunks) if grounded_ctx else 0,
         "knowledge_canonical_module": grounded_ctx.canonical_module if grounded_ctx else None,
+        "grounding_provenance":     _grounding_provenance(grounded_ctx),
         # 2026-07-30 — same cross-machine diagnostics pattern as
         # core/test_generator.py's generate_test_cases(): environment
         # fingerprint, KB state, per-pillar-group pass/fail, and every LLM

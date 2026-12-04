@@ -117,6 +117,7 @@ def _scrub(result: dict) -> dict:
     """Result as JSON-comparable data, minus timing / environment / order-dependent fields."""
     data = json.loads(json.dumps(result, default=str, sort_keys=True))
     data.get("stats", {}).pop("diagnostics", None)
+    data.get("stats", {}).pop("grounding_provenance", None)  # depends on which knowledge datasets this environment holds
     data.pop("analysis_date", None)
     # Hallucination-gate warnings depend on module registries other tests may have loaded first.
     data.get("validation_summary", {}).pop("warnings", None)

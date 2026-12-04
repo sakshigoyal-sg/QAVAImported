@@ -15,7 +15,8 @@
       "production"
     ],
     "sme_review": "pending",
-    "hashes": "bundle.sha256 is the sha256 over sorted 'relative_path:file_sha256' lines; refresh with scripts/build_knowledge_manifest.py"
+    "hashes": "bundle.sha256 is the sha256 over sorted 'relative_path:file_sha256' lines; refresh with scripts/build_knowledge_manifest.py",
+    "claims_rule": "A capability that needs a controlled dataset must not be named by its claim_terms on any shipped product surface (static/), because a clean deployment lacks it. Enforced by tests/test_knowledge_claims.py."
   },
   "datasets": [
     {
@@ -225,6 +226,10 @@
       ],
       "consumers": [
         "core/oracle_module_intelligence.py"
+      ],
+      "claim_terms": [
+        "module guide excerpts",
+        "verified module guides"
       ]
     },
     {
@@ -235,6 +240,10 @@
       ],
       "consumers": [
         "core/oracle_process_intelligence.py"
+      ],
+      "claim_terms": [
+        "process models",
+        "verified process flows"
       ]
     },
     {
@@ -245,6 +254,11 @@
       ],
       "consumers": [
         "core/oracle_functional_pack.py"
+      ],
+      "claim_terms": [
+        "verified core hr",
+        "core hr functional reference",
+        "core hr reference"
       ]
     },
     {
@@ -255,6 +269,9 @@
       ],
       "consumers": [
         "scripts/build_domain_coverage.py"
+      ],
+      "claim_terms": [
+        "domain coverage report"
       ]
     },
     {
@@ -265,6 +282,9 @@
       ],
       "consumers": [
         "core/oracle_ombp.py"
+      ],
+      "claim_terms": [
+        "ombp coverage"
       ]
     },
     {
@@ -275,6 +295,11 @@
       ],
       "consumers": [
         "evaluation/oracle_benchmark"
+      ],
+      "claim_terms": [
+        "oracle accuracy benchmark",
+        "measured oracle accuracy",
+        "answer accuracy"
       ]
     }
   ]

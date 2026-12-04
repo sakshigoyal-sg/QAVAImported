@@ -3759,6 +3759,11 @@ def _ground_kb_block(kb_block: str, detected_module: str, detected_release: str,
     return kb_block, _grounded
 
 
+def _grounding_summary(grounded) -> dict:
+    from .knowledge_service import grounding_summary
+    return grounding_summary(grounded)
+
+
 def _prepare_generation(ctx: _GenCtx, kb_examples, similar_tcs) -> tuple:
     """Derive prompts, KB/KG context and match results onto ctx. Returns (reuse_tcs, grounded, kb_state, frs)."""
     from datetime import date as _date
@@ -4547,6 +4552,7 @@ def _build_generation_stats(ctx: _GenCtx, all_test_cases: list, all_scenarios: l
         "knowledge_grounded":       bool(grounded and grounded.grounded),
         "knowledge_chunks_used":    len(grounded.chunks) if grounded else 0,
         "knowledge_canonical_module": grounded.canonical_module if grounded else None,
+        "grounding_provenance":     _grounding_summary(grounded),
         # Cross-machine diagnostics — see _env_fingerprint()/_kb_state_fingerprint()
         # module docstring. Shareable as-is: one JSON file per run, diffable
         # across teammates' machines to explain divergent case counts on the

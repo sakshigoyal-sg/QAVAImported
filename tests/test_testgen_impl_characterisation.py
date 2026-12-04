@@ -89,6 +89,7 @@ def _norm(out):
     out = json.loads(json.dumps(out, default=str))
     for tc in out["test_cases"]:
         tc["created_date"] = "D"
+    out["generation_stats"].pop("grounding_provenance", None)  # depends on which knowledge datasets this environment holds
     d = out["generation_stats"]["diagnostics"]
     d["environment"] = "E"
     d["kb_state"] = "K"

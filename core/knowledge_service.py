@@ -862,6 +862,15 @@ def _run_sources(jobs: dict) -> tuple:
     return results, status
 
 
+def grounding_summary(ctx: Optional[GroundedContext]) -> dict:
+    """What actually grounded one output, for job metadata: the source kinds that contributed, the Oracle intelligence capabilities that
+    could not contribute in this environment, and any retriever that failed. Reporting only; an empty summary means no context."""
+    if ctx is None:
+        return {"sources_used": [], "capabilities_unavailable": [], "retrievers_failed": []}
+    return {"sources_used": sorted({p.source.split(":")[0] for p in ctx.provenance if p.source not in ("none",)}),
+            "capabilities_unavailable": ctx.unavailable_capabilities, "retrievers_failed": ctx.degraded_sources}
+
+
 # ─── Main entry point ─────────────────────────────────────────────────────────
 
 def get_context(

@@ -557,6 +557,24 @@ def _supplement_with_functional_pack(question: str, chunks: list, module: str, l
     return list(chunks) + extra[:limit]
 
 
+_CORE_HR_NOTICE = ("ℹ️ **Core HR reference not available in this environment.** This answer uses the document index only, "
+                   "without the verified Core HR functional reference.\n\n---\n\n")
+
+
+def capability_notice(question: str, module: str = "") -> str:
+    """Plain notice when a capability this question would normally use is unavailable here; empty otherwise. Never raises."""
+    try:
+        from core.knowledge_assets import capability_status
+        from core.knowledge_service import resolve_module
+        from core.oracle_functional_pack import is_core_hr_question
+        _, pillar = resolve_module(module) if module and module != "GENERAL" else (None, None)
+        if is_core_hr_question(question, pillar) and (capability_status("core_hr_grounding") or {}).get("state") != "available":
+            return _CORE_HR_NOTICE
+    except Exception as e:
+        logger.warning("Capability notice check failed: %s", e)
+    return ""
+
+
 _OVERRETRIEVE = 3  # candidates fetched per slot; applicability re-ranking then trims back to n_chunks (never drops on its own)
 
 
@@ -752,6 +770,7 @@ def answer_query(
 
     # Prepend structured navigation if found
     answer = (nav_prefix + raw_answer_clean).strip()
+    _cap_notice = capability_notice(question, module)
 
     # 9. Build sources list and append inline citations to answer. Citations
     # are exactly the provenance of the chunks the model was shown — none are
@@ -763,6 +782,7 @@ def answer_query(
     else:
         grounding_status = "retrieval_failed" if retrieval_failed else "no_sources_found"
         answer = (_UNGROUNDED_RETRIEVAL_FAILED_BANNER if retrieval_failed else _UNGROUNDED_BANNER) + answer
+    answer = _cap_notice + answer
 
     latency = int((time.time() - t_start) * 1000)
     logger.info(
@@ -785,6 +805,7 @@ def answer_query(
         "rag_active":          rag_active,
         "grounded":            grounded,
         "grounding_status":    grounding_status,   # grounded | no_sources_found | retrieval_failed
+        "capability_notice":   _cap_notice.strip(),
         "suggested_questions": suggested_questions,
     }
 
@@ -858,6 +879,9 @@ def answer_query_stream(
     }
     yield _json.dumps(meta) + "\n"
 
+    _cap_notice = capability_notice(question, module)
+    if _cap_notice:
+        yield _cap_notice
     # Yield nav prefix if present
     if nav_prefix:
         yield nav_prefix
