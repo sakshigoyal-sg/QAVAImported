@@ -16,6 +16,7 @@ Read order for any task: **1 → 4**, then the rows of 2, 3 and 5 that match. Pa
 |---|---|
 | Tenancy, auth, security, privacy, uploads, workbooks | `docs/reference/tenant-scope.md`, `security-controls.md`, `privacy-data-governance.md`; rules `.claude/rules/{security,tenancy}.md` |
 | Backend, models, flags, ops, platform services | `docs/reference/{platform-services,feature-flags-and-ops,api-routes-and-navigation,architecture-notes}.md`, `docs/architecture/` |
+| Knowledge assets (manifest, loader, capabilities, external bundle, backup) | `docs/architecture/knowledge-assets.md`, `data/oracle_knowledge/knowledge_manifest.json` |
 | Knowledge graph, RAG, release knowledge | `docs/architecture/knowledge-graph.md`, `docs/reference/release-knowledge-layer.md`, skills `copilot-rag`, `knowledge-graph-change` |
 | Automation Studio and framework | `docs/architecture/automation-studio/`, `docs/reference/automation-studio-rules.md`, `.claude/rules/automation-studio.md` |
 | Config execution, FSCR, OMBP, Redwood, Agent Studio, Fusion Claw | `docs/architecture/config-execution.md`, skills `fscr-config-execution`, `oracle-agentic-research`, `config-workbook`; register `docs/engineering/skill-acquisition-register.md` |
