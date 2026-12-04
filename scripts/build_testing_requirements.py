@@ -58,6 +58,21 @@ def _add(out: list, seen: set, kind: str, statement: str, url: str, where: str, 
                 "source_url": url, "where": where})
 
 
+def filter_unusable(mods: dict) -> int:
+    """Drop requirements the Package C evaluation flags as noise (see evaluate_testing_requirements.py). Returns how many were dropped."""
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import evaluate_testing_requirements as ev
+    ev.assess(mods)
+    dropped = 0
+    for m, v in mods.items():
+        keep = [r for r in v if ev.usable(r["_flags"])]
+        dropped += len(v) - len(keep)
+        for r in keep:
+            r.pop("_flags", None)
+        mods[m] = keep
+    return dropped
+
+
 def build(root: Path) -> dict:
     kd = root / "data" / "oracle_knowledge"
     mods = {}
@@ -75,7 +90,8 @@ def build(root: Path) -> dict:
             for it in (mp.get("facets") or {}).get(facet) or []:
                 _add(out, seen, kind, it.get("text", ""), it.get("source_url", ""), f"{e['module']}:{facet}", "verbatim_quote")
         mods[e["module"]] = out
-    return {"_meta": {"purpose": "test requirements derived from cited premises by fixed templates", "label": "derived_test_design_inference",
+    dropped = filter_unusable(mods)
+    return {"_meta": {"quality_filter": {"dropped": dropped, "rules": "boilerplate, fused-heading fragment, fewer than 2 rare tokens, near-duplicate in module, unapproved source host"}, "purpose": "test requirements derived from cited premises by fixed templates", "label": "derived_test_design_inference",
                       "generated_by": "scripts/build_testing_requirements.py", "min_premise_words": MIN_WORDS, "sme_review": "pending",
                       "controlled": "derived from restricted Oracle text (ADR-096); never committed",
                       "reading": "a requirement says what a test should cover given the cited fact; it is not Oracle guidance and not proof the test passes"},
