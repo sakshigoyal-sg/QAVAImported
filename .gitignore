@@ -124,6 +124,7 @@ data/vuln_scan_state.json
 /data/oracle_knowledge/depth_matrix.json
 /data/oracle_knowledge/core_hr_rubric.json
 /data/oracle_knowledge/testing_requirements.json
+/data/oracle_knowledge/sme_packs/
 /evaluation/oracle_benchmark/pilot.json
 /evaluation/oracle_benchmark/drafts/
 /evaluation/oracle_benchmark/results/

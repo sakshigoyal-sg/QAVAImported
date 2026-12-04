@@ -401,6 +401,27 @@
         "sha256": "8cfd235ebdddfb94d14573f91d06790ca4b5432be0ab1f2e4400710b9e00ca38",
         "files": 1
       }
+    },
+    {
+      "id": "sme_packs",
+      "class": 4,
+      "path": "data/oracle_knowledge/sme_packs/",
+      "kind": "prefix",
+      "distribution": "controlled",
+      "upstream_sources": [
+        "oracle_help_center_docs"
+      ],
+      "audiences": {
+        "P0": [
+          "dev"
+        ]
+      },
+      "provides": [],
+      "note": "review packs; decision fields are the only human input and are backed up",
+      "bundle": {
+        "sha256": "3a42e105fd34985604d9d7ee172052b3c12b4e3675bf21809a0647e5a0a948f8",
+        "files": 6
+      }
     }
   ],
   "capabilities": [

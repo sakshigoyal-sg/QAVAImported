@@ -80,6 +80,11 @@
       "path": "data/oracle_knowledge/testing_requirements.json",
       "kind": "file",
       "reason": "test requirements derived from restricted Oracle text, each tied to a cited premise (ADR-096)"
+    },
+    {
+      "path": "data/oracle_knowledge/sme_packs/",
+      "kind": "prefix",
+      "reason": "SME review packs quote Oracle text (ADR-096)"
     }
   ]
 }
