@@ -16,7 +16,8 @@
     ],
     "sme_review": "pending",
     "hashes": "bundle.sha256 is the sha256 over sorted 'relative_path:file_sha256' lines; refresh with scripts/build_knowledge_manifest.py",
-    "claims_rule": "A capability that needs a controlled dataset must not be named by its claim_terms on any shipped product surface (static/), because a clean deployment lacks it. Enforced by tests/test_knowledge_claims.py."
+    "claims_rule": "A capability that needs a controlled dataset must not be named by its claim_terms on any shipped product surface (static/), because a clean deployment lacks it. Enforced by tests/test_knowledge_claims.py.",
+    "backup_scope": "Every path in controlled_datasets.json must be a dataset here (tests/test_knowledge_assets.py), so the encrypted bundle covers all controlled assets. Datasets with provides [] are recovery-only."
   },
   "datasets": [
     {
@@ -202,6 +203,132 @@
       ],
       "bundle": {
         "sha256": "6f8ee375431b27373430ddfec38cc64e0bec80b01dc8458a1d1a09bab41ac8a1",
+        "files": 1
+      }
+    },
+    {
+      "id": "knowledge_conflicts",
+      "class": 4,
+      "path": "data/oracle_knowledge/knowledge_conflicts.json",
+      "kind": "file",
+      "distribution": "controlled",
+      "upstream_sources": [
+        "oracle_help_center_docs"
+      ],
+      "audiences": {
+        "P0": [
+          "dev"
+        ]
+      },
+      "provides": [],
+      "note": "derived from the restricted corpus; inventory/recovery only",
+      "bundle": {
+        "sha256": "680ffb00fd5e6f69b5d760e092098aa356ac282f385e08ef4f13078410a19dec",
+        "files": 1
+      }
+    },
+    {
+      "id": "kb_dedup_applied_manifest",
+      "class": 4,
+      "path": "data/oracle_knowledge/kb_dedup_applied_manifest.json",
+      "kind": "file",
+      "distribution": "controlled",
+      "upstream_sources": [
+        "oracle_help_center_docs"
+      ],
+      "audiences": {
+        "P0": [
+          "dev"
+        ]
+      },
+      "provides": [],
+      "note": "records the local quarantine move; recovery only",
+      "bundle": {
+        "sha256": "e7379e994c09b67af21edd07e6ca64d17144711f7a00d49445f56a2de1d0218d",
+        "files": 1
+      }
+    },
+    {
+      "id": "benchmark_drafts",
+      "class": 6,
+      "path": "evaluation/oracle_benchmark/drafts/",
+      "kind": "prefix",
+      "distribution": "controlled",
+      "upstream_sources": [
+        "oracle_help_center_docs"
+      ],
+      "audiences": {
+        "P0": [
+          "dev"
+        ]
+      },
+      "provides": [],
+      "note": "benchmark drafts; evaluation runner only",
+      "bundle": {
+        "sha256": "14292f41f0c0f479d4576fcc4d6ff5305ffdc7877333c94b15ad0573f4075cee",
+        "files": 8
+      }
+    },
+    {
+      "id": "benchmark_results",
+      "class": 6,
+      "path": "evaluation/oracle_benchmark/results/",
+      "kind": "prefix",
+      "distribution": "controlled",
+      "upstream_sources": [
+        "oracle_help_center_docs"
+      ],
+      "audiences": {
+        "P0": [
+          "dev"
+        ]
+      },
+      "provides": [],
+      "note": "results over the pilot set",
+      "bundle": {
+        "sha256": "e2cc282eff8c70c0618bbc0ecb06932ccb218cb2e4c725bc9f1055385063dda6",
+        "files": 1
+      }
+    },
+    {
+      "id": "kb_quarantine",
+      "class": 7,
+      "path": "knowledge_base/_quarantine/",
+      "kind": "prefix",
+      "distribution": "controlled",
+      "upstream_sources": [
+        "oracle_help_center_docs"
+      ],
+      "audiences": {
+        "P0": [
+          "dev"
+        ]
+      },
+      "provides": [],
+      "note": "quarantined restricted entries; local recovery copy, never read by the runtime",
+      "bundle": {
+        "sha256": "2662327255a4e22e3b71607a24750e895dfe1a222c033815bf6ce3e53ad165de",
+        "files": 4453
+      }
+    },
+    {
+      "id": "controlled_tests",
+      "class": 7,
+      "path": "tests/controlled/",
+      "kind": "prefix",
+      "distribution": "controlled",
+      "upstream_sources": [
+        "infobeans_internal_ombp_workbooks"
+      ],
+      "audiences": {
+        "P0": [
+          "dev"
+        ]
+      },
+      "provides": [],
+      "note": "workbook-derived local tests (ADR-100 hold)",
+      "bundle": {
+        "sha256": "172ed3c0037b5ca906da816e6813eb2d780a012b1b2cc378221eebe1341a43db",
         "files": 1
       }
     }

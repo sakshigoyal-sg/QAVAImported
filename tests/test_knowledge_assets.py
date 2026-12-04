@@ -205,3 +205,9 @@ def test_copilot_notice_only_when_core_hr_question_and_capability_unavailable(mo
     assert qe.capability_notice("What is the weather?", "") == ""
     monkeypatch.setattr(ka, "capability_status", lambda cid=None, **k: {"state": "available"})
     assert qe.capability_notice(q, "") == ""
+
+
+def test_every_controlled_path_is_in_the_backup_manifest():
+    reg = json.loads((ka.ROOT / "data/oracle_knowledge/controlled_datasets.json").read_text())
+    covered = {d["path"] for d in ka.load_manifest()["datasets"] if d["distribution"] == "controlled"}
+    assert {d["path"] for d in reg["datasets"]} <= covered, "controlled path missing from knowledge_manifest.json: the backup would skip it"
