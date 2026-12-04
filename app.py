@@ -2502,6 +2502,11 @@ async def _supervise(factory, name: str, restart_delay: float = 30.0):
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     await _db.init_db()
+    try:  # one startup line saying which Oracle intelligence capabilities exist in this environment (A1)
+        from core.knowledge_assets import summary_line as _knowledge_summary
+        logger.info("[Startup] %s", _knowledge_summary())
+    except Exception as _ke:
+        logger.warning("[Startup] knowledge capability summary unavailable: %s", _ke)
     # 2026-11-24: prime the in-memory platform-keys cache (core/enterprise_provider.py)
     # so the provider cascade sees an admin-configured key immediately on startup,
     # not only on the next set/delete via the admin routes.
@@ -10651,6 +10656,8 @@ async def get_kb_eligibility_health(
 from core.api_routes.telemetry import get_telemetry_dashboard, router as _telemetry_router  # noqa: E402,F401
 
 app.include_router(_telemetry_router)
+from core.api_routes.knowledge_capabilities import router as _knowledge_capabilities_router  # noqa: E402
+app.include_router(_knowledge_capabilities_router)
 
 
 @app.get("/api/prompts")

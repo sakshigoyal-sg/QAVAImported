@@ -90,6 +90,9 @@ class GroundedContext:
     setup_intelligence: Optional[dict] = None
 
     provenance: list = field(default_factory=list)   # list[ProvenanceRecord]
+    # Availability of the Oracle intelligence capabilities in THIS environment (core/knowledge_assets.py): {capability_id: state}, where
+    # state is available | degraded | unavailable. Lets callers and job metadata say which grounding sources could not be used.
+    source_availability: dict = field(default_factory=dict)
     grounded: bool = False                             # True if anything above taxonomy/kb_fewshot was found
 
     # Which retrievers contributed (review fix): one of "ok" | "empty" |
@@ -99,6 +102,11 @@ class GroundedContext:
     # nothing, so a caller could not tell "no Oracle documentation exists
     # for this" from "the vector store was down".
     source_status: dict = field(default_factory=dict)
+
+    @property
+    def unavailable_capabilities(self) -> list:
+        """Oracle intelligence capabilities that could not contribute in this environment (not the same as 'found nothing')."""
+        return sorted(k for k, v in self.source_availability.items() if v != "available")
 
     @property
     def degraded_sources(self) -> list:
@@ -999,6 +1007,13 @@ def get_context(
     if ctx.setup_intelligence:
         for t in ctx.setup_intelligence["tasks"]:
             provenance.append(ProvenanceRecord(source="setup_intelligence", detail=f"{ctx.setup_intelligence['source'].get('repo')}:{t['path']}", confidence=0.6))
+    try:
+        from core.knowledge_assets import capability_status
+        ctx.source_availability = {c["id"]: c["state"] for c in capability_status()
+                                   if c["id"] in ("module_intelligence", "process_intelligence", "setup_intelligence", "core_hr_grounding")}
+    except Exception as e:  # reporting only: never blocks generation, but the failure is visible
+        logger.warning("[KnowledgeService] capability availability unavailable (%s)", e)
+        source_status["knowledge_assets"] = "error"
     ctx.provenance = provenance
     ctx.grounded = bool(chunks or ctx.catalog_entry or kg_related or release_features or durable_patterns)
 

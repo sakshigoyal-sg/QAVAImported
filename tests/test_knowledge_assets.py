@@ -144,3 +144,22 @@ def test_real_manifest_covers_every_controlled_dataset_it_names():
     for d in ka.load_manifest()["datasets"]:
         if d["distribution"] == "controlled":
             assert d["path"] in paths, f"{d['id']} is controlled in the knowledge manifest but not in controlled_datasets.json"
+
+
+def test_endpoint_shapes_differ_for_user_and_admin(monkeypatch):
+    import asyncio
+
+    from core.api_routes.knowledge_capabilities import get_knowledge_capabilities as handler
+    monkeypatch.undo()
+    user = asyncio.run(handler(current_user={"role": "project_admin"}))
+    admin = asyncio.run(handler(current_user={"role": "super_admin"}))
+    assert all("datasets" not in c for c in user["capabilities"]) and "posture" not in user
+    assert all("datasets" in c for c in admin["capabilities"]) and admin["posture"] in ("P0", "P1", "P2")
+    assert all(c["reason"] in ("", "Not available in this environment.") for c in user["capabilities"])
+
+
+def test_grounded_context_reports_unavailable_capabilities(monkeypatch):
+    from core.knowledge_service import GroundedContext
+    ctx = GroundedContext(feature="f", module="m", release=None, query="q")
+    ctx.source_availability = {"module_intelligence": "unavailable", "setup_intelligence": "available"}
+    assert ctx.unavailable_capabilities == ["module_intelligence"]
